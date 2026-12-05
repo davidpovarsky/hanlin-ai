@@ -11,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, nfc, bluetooth, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -20,6 +20,8 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "apple_notifications"
         case .contacts: "apple_contacts"
         case .messageCompose: "apple_message_compose"
+        case .nfc: "apple_nfc"
+        case .bluetooth: "apple_bluetooth"
         case .maps: "apple_maps"
         case .location: "apple_location"
         case .weather: "apple_weather"
@@ -54,6 +56,8 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "Apple notifications"
         case .contacts: "Apple contacts"
         case .messageCompose: "messageComposeNative.title"
+        case .nfc: "nfcNative.title"
+        case .bluetooth: "bluetoothNative.title"
         case .maps: "Apple Maps"
         case .location: "Location"
         case .weather: "Apple Weather"
@@ -89,6 +93,8 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "bell.badge"
         case .contacts: "person.crop.rectangle.stack"
         case .messageCompose: "envelope"
+        case .nfc: "wave.3.right.circle"
+        case .bluetooth: "antenna.radiowaves.left.and.right"
         case .maps: "map"
         case .location: "location"
         case .weather: "cloud.sun"
@@ -123,6 +129,8 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "notifications"
         case .contacts: "contacts"
         case .messageCompose: "message_compose"
+        case .nfc: "nfc"
+        case .bluetooth: "bluetooth"
         case .maps: "maps"
         case .location: "location"
         case .weather: "weather"
@@ -157,6 +165,20 @@ struct AppleNativeTool: NativeTool {
         case .cloud: return entries.map(HanlinSystemServicesBroker.cloudHostDescriptor)
         case .screenCapture: return entries.map(HanlinSystemServicesBroker.screenCaptureHostDescriptor)
         case .speechSynthesis: return entries.map(HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor)
+        case .visionKit:
+            let rooms = HanlinAppleCapabilityCatalog.search(.init(family: "roomplan")).filter {
+                $0.operationID == "roomplan.capabilities" || HanlinSystemServicesBroker.roomPlanHostIsInstalled
+            }
+            return entries + rooms
+        case .bluetooth:
+            let bluetooth = entries.filter {
+                $0.operationID == "bluetooth.capabilities" || HanlinSystemServicesBroker.bluetoothHostIsInstalled
+            }
+            // Only original global membership can expose this additive family.
+            let setup = HanlinAppleCapabilityCatalog.search(.init(family: "accessory_setup")).filter {
+                $0.operationID == "accessory_setup.capabilities" || HanlinSystemServicesBroker.accessorySetupHostIsInstalled
+            }
+            return bluetooth + setup
         default: return entries
         }
     }
@@ -175,7 +197,7 @@ struct AppleNativeTool: NativeTool {
     private var toolDescription: String {
         switch kind {
         case .system:
-            "Read the actual current OS, application, storage, thermal and power information. Missing optional values mean unavailable, not zero."
+            "Read current native device information, one fresh network-path observation, or actual Core Haptics hardware support; explicitly play a finite haptic-only pattern through the original native System service. Omit operationID for the original device-information call. system.network_information accepts only an optional bounded timeoutSeconds and preserves actual status, cost, constraints, IP/DNS support and interfaces. A satisfied path does not prove Internet or server access; no connection probe or ongoing monitor is started. Haptic playback requires the actual application foreground and the original selected operation's typed parameters. Preserve native submission, first terminal outcome, completion and separate context/cleanup errors. No automatic replay, custom audio, loop or invented permission is supported. Native completion does not prove feedback was physically felt. Missing optional values mean unavailable, not zero."
         case .catalog:
             "Discover implemented native Apple APIs, exact input/output schemas, Swift symbols, consumer bindings, examples, OS and permission requirements, and verification status. Discovery never requests system permission. An exposed API may still require OS authorization."
         case .notifications:
@@ -201,7 +223,7 @@ struct AppleNativeTool: NativeTool {
         case .dataDetection:
             Self.dataDetectionToolDescription
         case .media:
-            Self.mediaToolDescription
+            Self.mediaToolDescription + " " + Self.mediaAudioConversionToolDescription + " " + Self.mediaVideoCodecToolDescription
         case .music:
             "Use original MusicKit for explicit authorization, subscription availability, catalog/library search, supported playlist changes and application-player control. Native account and OS authorization are required as reported; discovery and reads never request permission. Keep catalog versus library identity and only open MusicKit-returned URLs. Never automatically repeat an acknowledged mutation."
         case .shazam:
@@ -218,8 +240,12 @@ struct AppleNativeTool: NativeTool {
             Self.screenCaptureToolDescription
         case .messageCompose:
             Self.messageComposeToolDescription
+        case .nfc:
+            Self.nfcToolDescription
+        case .bluetooth:
+            Self.bluetoothToolDescription + " " + Self.accessorySetupToolDescription
         case .visionKit:
-            Self.visionKitToolDescription
+            Self.visionKitToolDescription + " " + Self.roomPlanToolDescription
         case .tabular:
             "Read authorized CSV or typed tables with original Apple TabularData. Inspect, select, filter, sort, join, group, summarize, handle missing values and export CSV. Each input or right object contains a typed table, csvBase64, or optional csvOptions with a resource in inputAttachments. Handles bind only external sides in left-then-right order. Use no filesystem paths. Scalar strings preserve exact Int64 and distinguish missing values from empty strings; numeric summaries report native precision. Row limits bound previews, not full admitted CSV exports. Original inputs remain unchanged."
         case .motion:
@@ -240,7 +266,7 @@ struct AppleNativeTool: NativeTool {
     func openAIToolSchema() -> [String: Any] {
         let parameters: [String: Any]
         if kind == .system {
-            parameters = NativeToolSchema.object(properties: [:])
+            parameters = Self.systemToolSchema()
         } else if kind == .catalog {
             parameters = NativeToolSchema.object(properties: [
                 "text": NativeToolSchema.string(description: "Text in identifiers, descriptions or keywords."),
@@ -328,9 +354,27 @@ struct AppleNativeTool: NativeTool {
         var nativeResponse: String?
         var visionRequest: HanlinVisionOperationRequest?
         var isVisionTracking = false
+        var isMediaAudioConversion = false
+        var isMediaVideoCodec = false
+        var isAccessorySetup = false
+        var isRoomPlan = false
+        var systemOperationID: String?
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
+            if kind == .bluetooth {
+                // The one original Tool admits two native request families.
+                // Bound the shared envelope before Data/JSON allocation; each
+                // selected family retains its stricter native request policy.
+                let maximum = max(HanlinAppleBluetoothBudget.standard.maximumWireBytes,
+                    HanlinAppleAccessorySetupBudget.standard.maximumWireBytes) + 4_096
+                guard argumentsJSON.utf8.count <= maximum else {
+                    throw HanlinHostServiceError.invalidRequest("The Bluetooth tool request exceeds its combined native wire limit.")
+                }
+            }
+            if kind == .nfc, argumentsJSON.utf8.count > HanlinAppleNFCBudget.standard.maximumWireBytes + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The NFC request exceeds its original wire limit.")
+            }
             if kind == .messageCompose, argumentsJSON.utf8.count > HanlinAppleMessageComposeRequest.maximumWireBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The composition request exceeds its original wire limit.")
             }
@@ -340,20 +384,64 @@ struct AppleNativeTool: NativeTool {
             if kind == .dataDetection, argumentsJSON.utf8.count > HanlinDataDetectionRequest.maximumRequestBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The data detection request exceeds its original Host wire limit.")
             }
-            if kind == .visionKit, argumentsJSON.utf8.count > HanlinAppleVisionKitBudget.standard.maximumRequestBytes + 4_096 {
-                throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its original Host wire limit.")
+            if kind == .visionKit {
+                let maximum = max(HanlinAppleVisionKitBudget.standard.maximumRequestBytes,
+                    HanlinAppleRoomPlanBudget.standard.maximumWireBytes) + 4_096
+                guard argumentsJSON.utf8.count <= maximum else {
+                    throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its combined native wire limit.")
+                }
             }
             if kind == .imageEditing {
                 // The fixed tool family is known before its envelope is parsed.
                 // Reuse the original trusted input policy for the whole envelope.
                 try HanlinAppleImageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
+            if kind == .vision {
+                // This original tool also admits Tracking; preserve both native
+                // family ceilings before selecting their stricter request decoder.
+                try HanlinAppleVisionInputBudget.standard.validateToolEnvelopeWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .pdf {
+                // Admit the known PDF envelope with the original trusted policy
+                // before the Tool allocates Data or parses caller JSON.
+                try HanlinApplePDFInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .contacts {
+                // Bound the known Contacts envelope before allocating its JSON data.
+                try HanlinAppleContactsInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .motion {
+                // The fixed Tool family supplies the original native wire policy.
+                try HanlinAppleMotionInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .naturalLanguage {
+                // Bound the known family before allocating or parsing its envelope.
+                try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .media || kind == .mediaIntelligence || kind == .shazam || kind == .photos {
+                // The fixed tool family is known before attachment keys are parsed.
+                // Media/video/Photos requests later apply the stricter external-only limit.
+                // Shazam can retain an inline custom catalog with external audio.
+                try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
+                    argumentsJSON.utf8.count, externalInputs: false)
+            }
+            if kind == .speech {
+                // This envelope admits both original file and PCM operations.
+                // Keep each selected decoder's tighter policy after routing.
+                let maximum = max(try HanlinSpeechOperationRequest.defaultFileInputBudget.maximumRequestByteCount(),
+                    HanlinAppleSpeechStreamLimits.standard.maximumWireBytes)
+                guard argumentsJSON.utf8.count <= maximum else {
+                    throw HanlinHostServiceError.invalidRequest("The Speech request exceeds its original input wire limit.")
+                }
+            }
             let response: String
             if kind == .catalog {
                 response = try await AgentHostServicesAdapter.appleCapabilities(queryJSON: argumentsJSON)
             } else if kind == .system {
-                _ = try NativeToolJSON.validatedDictionary(from: argumentsJSON, allowedKeys: [])
-                response = try await AgentHostServicesAdapter.invokeApple(operationID: "system.information")
+                let invocation = try Self.systemToolInvocation(argumentsJSON)
+                systemOperationID = invocation.operationID
+                response = try await AgentHostServicesAdapter.invokeApple(operationID: invocation.operationID,
+                    parametersJSON: invocation.parametersJSON)
             } else {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment", "inputAttachments"]) }
@@ -368,13 +456,53 @@ struct AppleNativeTool: NativeTool {
                       case var .object(parameters) = arguments["parameters"] ?? .object([:]) else {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
+                isRoomPlan = kind == .visionKit && operationID.hasPrefix("roomplan.")
+                if kind == .visionKit && !isRoomPlan,
+                   argumentsJSON.utf8.count > HanlinAppleVisionKitBudget.standard.maximumRequestBytes + 4_096 {
+                    throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its original Host wire limit.")
+                }
                 isVisionTracking = kind == .vision && operationID == "vision.track_object"
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
                 if kind == .visionKit {
-                    let request = try Self.visionKitRequest(operationID: operationID, parameters: parameters)
+                    if isRoomPlan {
+                        let request = try Self.roomPlanRequest(operationID: operationID, parameters: parameters)
+                        if request.operation == .captureRoom {
+                            try Task.checkCancellation()
+                            return try Self.roomPlanSessionRequired(request)
+                        }
+                    } else {
+                        let request = try Self.visionKitRequest(operationID: operationID, parameters: parameters)
+                        if request.operation != .capabilities {
+                            try Task.checkCancellation()
+                            return try Self.visionKitSessionRequired(request)
+                        }
+                    }
+                }
+                if kind == .bluetooth {
+                    isAccessorySetup = operationID.hasPrefix("accessory_setup.")
+                    if !isAccessorySetup,
+                       argumentsJSON.utf8.count > HanlinAppleBluetoothBudget.standard.maximumWireBytes + 4_096 {
+                        throw HanlinHostServiceError.invalidRequest("The Bluetooth request exceeds its original wire limit.")
+                    }
+                    if isAccessorySetup {
+                        let request = try Self.accessorySetupRequest(operationID: operationID, parameters: parameters)
+                        if request.operation != .capabilities {
+                            try Task.checkCancellation()
+                            return try Self.accessorySetupSessionRequired(request)
+                        }
+                    } else {
+                        let request = try Self.bluetoothRequest(operationID: operationID, parameters: parameters)
+                        if request.operation != .capabilities {
+                            try Task.checkCancellation()
+                            return try Self.bluetoothSessionRequired(request)
+                        }
+                    }
+                }
+                if kind == .nfc {
+                    let request = try Self.nfcRequest(operationID: operationID, parameters: parameters)
                     if request.operation != .capabilities {
                         try Task.checkCancellation()
-                        return try Self.visionKitSessionRequired(request)
+                        return try Self.nfcSessionRequired(request)
                     }
                 }
                 if kind == .messageCompose {
@@ -410,8 +538,18 @@ struct AppleNativeTool: NativeTool {
                         parameters: parameters, attachments: arguments["inputAttachments"])
                 }
                 if kind == .media {
-                    attachmentHandles = try Self.validateMediaInputs(operationID: operationID,
-                        parameters: parameters, attachments: arguments["inputAttachments"])
+                    isMediaVideoCodec = HanlinAppleMediaVideoCodecHostRequest.operation(for: operationID) != nil
+                    isMediaAudioConversion = HanlinAppleMediaAudioConversionHostRequest.operation(for: operationID) != nil
+                    if isMediaVideoCodec {
+                        attachmentHandles = try Self.validateMediaVideoCodecInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"])
+                    } else if isMediaAudioConversion {
+                        attachmentHandles = try Self.validateMediaAudioConversionInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"])
+                    } else {
+                        attachmentHandles = try Self.validateMediaInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"])
+                    }
                 }
                 if kind == .shazam || kind == .musicUnderstanding {
                     attachmentHandles = try Self.validateAppleAudioAnalysisInputs(operationID: operationID,
@@ -546,6 +684,8 @@ struct AppleNativeTool: NativeTool {
                 let sink = context.progressHandler
                 let selectedKind = kind
                 let selectedVisionTracking = isVisionTracking
+                let selectedMediaAudioConversion = isMediaAudioConversion
+                let selectedMediaVideoCodec = isMediaVideoCodec
                 let attachments = try await Self.resolveInputs(attachmentHandles, context: context,
                     trackingBudget: selectedVisionTracking ? .standard : nil)
                 let hasVisionImage = arguments["imageAttachment"] != nil
@@ -558,18 +698,19 @@ struct AppleNativeTool: NativeTool {
                     let result = try await AgentHostServicesAdapter.invokeApple(
                         operationID: operationID, parametersJSON: parametersJSON, context: hostContext,
                         inputs: inputs, comparisonInput: comparison, progress: { encoded in
-                            if !selectedVisionTracking, sink == nil { return }
+                            if !selectedVisionTracking && !selectedMediaAudioConversion, sink == nil { return }
                             do { try await Self.requireCurrentAttachments(attachments) }
                             catch {
-                                if selectedVisionTracking {
-                                    // This awaited receiver runs in the original native
-                                    // tracking task. Stop it before another frame is read.
+                                if selectedVisionTracking || selectedMediaAudioConversion {
+                                    // The awaited receiver runs in the original native
+                                    // task. Stop further reads and uncommitted output.
                                     withUnsafeCurrentTask { $0?.cancel() }
                                 }
                                 return
                             }
                             guard let sink else { return }
-                            await Self.deliverNativeProgress(encoded, kind: selectedKind, sink: sink)
+                            await Self.deliverNativeProgress(encoded, kind: selectedKind,
+                                mediaAudioConversion: selectedMediaAudioConversion, sink: sink)
                         })
                     var output = LeasedNativeOutput(response: result)
                     if selectedKind == .vision, hasVisionImage,
@@ -593,7 +734,9 @@ struct AppleNativeTool: NativeTool {
                             from: Data(leased.value.response.utf8)), result.receipt?.committed == true {
                         nativeResponse = leased.value.response
                     }
-                    if selectedKind == .media, Self.hasCommittedMediaFile(leased.value.response) {
+                    if selectedKind == .media, !selectedMediaVideoCodec,
+                       (selectedMediaAudioConversion ? Self.hasCommittedMediaAudioConversionFile(leased.value.response)
+                        : Self.hasCommittedMediaFile(leased.value.response)) {
                         // Preserve a real file-publication receipt on late cancellation
                         // or revocation. Inline/read bytes still require a live lease.
                         nativeResponse = leased.value.response
@@ -616,15 +759,30 @@ struct AppleNativeTool: NativeTool {
             // Keep the actual native acknowledgment even if presentation or file
             // retention subsequently fails. Never turn that ambiguity into a replay.
             nativeResponse = response
-            let blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
-                visionRequest: visionRequest, visionSourceFile: visionSourceFile,
-                translationRequest: translationRequest)
+            let blocks: [NativeUIBlock]
+            if kind == .system, systemOperationID == "system.network_information" {
+                blocks = try Self.networkInformationResultBlocks(json: response)
+            } else if kind == .system, let systemOperationID, Self.hapticsOperationIDs.contains(systemOperationID) {
+                blocks = try Self.hapticsResultBlocks(operationID: systemOperationID, json: response)
+            } else if kind == .bluetooth && isAccessorySetup {
+                blocks = try Self.accessorySetupResultBlocks(json: response)
+            } else if kind == .visionKit && isRoomPlan {
+                blocks = try Self.roomPlanResultBlocks(json: response)
+            } else {
+                blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
+                    visionRequest: visionRequest, visionSourceFile: visionSourceFile,
+                    translationRequest: translationRequest, mediaAudioConversion: isMediaAudioConversion,
+                    mediaVideoCodec: isMediaVideoCodec)
+            }
             let partial = (kind == .translation &&
                 (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .soundAnalysis &&
                 (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
-                (kind == .media &&
-                (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
+                (kind == .media && !isMediaVideoCodec &&
+                 (isMediaAudioConversion
+                  ? blocks.contains(where: { $0.type == .error })
+                  : (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed")) ||
+                (kind == .system && systemOperationID == "system.play_haptic_pattern" && Self.hapticsResultIsIncomplete(response)) ||
                 (kind == .motion && Self.motionResultIsIncomplete(response)) ||
                 (kind == .health && Self.healthResultIsIncomplete(response)) ||
                 (kind == .cloud && Self.cloudResultIsIncomplete(response)) ||
@@ -947,10 +1105,10 @@ struct AppleNativeTool: NativeTool {
         case .screenCapture: Self.screenCaptureComposer
         case .tabular: Self.tabularComposer
         case .messageCompose: Self.messageComposeComposer
-        case .visionKit: Self.visionKitComposer
+        case .visionKit: Self.visionKitAndRoomPlanComposer
         case .speechSynthesis: Self.speechSynthesisComposer
         case .dataDetection: Self.dataDetectionComposer
-        case .system, .cloud, .catalog: nil
+        case .system, .cloud, .nfc, .bluetooth, .catalog: nil
         }
     }
 
@@ -962,7 +1120,7 @@ struct AppleNativeTool: NativeTool {
         }
         guard case let .object(configuration) = value else { return }
         if kind == .visionKit {
-            try Self.applyVisionKitComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+            try Self.applyVisionKitAndRoomPlanComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
         }
         if kind == .messageCompose {
             try Self.applyMessageComposeComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
@@ -1235,14 +1393,21 @@ struct AppleNativeTool: NativeTool {
     private func resultBlocks(json: String, context: NativeToolExecutionContext, visionTracking: Bool = false,
                               visionRequest: HanlinVisionOperationRequest? = nil,
                               visionSourceFile: NativeUIFileReference? = nil,
-                              translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
+                              translationRequest: HanlinTranslationRequest? = nil,
+                              mediaAudioConversion: Bool = false, mediaVideoCodec: Bool = false) async throws -> [NativeUIBlock] {
         if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
         if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
+        if kind == .nfc { return try Self.nfcResultBlocks(json: json) }
+        if kind == .bluetooth { return try Self.bluetoothResultBlocks(json: json) }
         if kind == .visionKit { return try Self.visionKitResultBlocks(json: json) }
         if kind == .speechSynthesis { return try await speechSynthesisResultBlocks(json: json) }
         if kind == .dataDetection { return try await dataDetectionResultBlocks(json: json, context: context) }
         if kind == .tabular { return try await tabularResultBlocks(json: json) }
-        if kind == .media { return try Self.mediaResultBlocks(json: json) }
+        if kind == .media {
+            if mediaVideoCodec { return try Self.mediaVideoCodecResultBlocks(json: json) }
+            if mediaAudioConversion { return try Self.mediaAudioConversionResultBlocks(json: json) }
+            return try Self.mediaResultBlocks(json: json)
+        }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
         if kind == .health { return try Self.healthResultBlocks(json: json) }
         if kind == .cloud { return try Self.cloudResultBlocks(json: json) }
@@ -1719,12 +1884,14 @@ struct AppleNativeTool: NativeTool {
     }
 
     private static func deliverNativeProgress(_ encoded: String, kind: Kind,
+                                               mediaAudioConversion: Bool = false,
                                                sink: @MainActor @Sendable (String) -> Void) {
         let data = Data(encoded.utf8)
         if kind == .speechSynthesis {
             deliverSpeechSynthesisProgress(encoded, sink: sink)
         } else if kind == .media {
-            deliverMediaProgress(encoded, sink: sink)
+            if mediaAudioConversion { deliverMediaAudioConversionProgress(encoded, sink: sink) }
+            else { deliverMediaProgress(encoded, sink: sink) }
         } else if kind == .vision {
             deliverVisionTrackingProgress(encoded, sink: sink)
         } else if kind == .motion {

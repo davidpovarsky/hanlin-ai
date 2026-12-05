@@ -165,6 +165,15 @@ public struct HanlinMediaRequest: Codable, Sendable {
     public var effectiveOutputMode: HanlinMediaOutputMode { outputMode ?? .file }
 
     public static func decode(_ json: String, externalInputCount: Int? = nil) throws -> Self {
+        try decode(json, externalInputCount: externalInputCount, inputBudget: .standard)
+    }
+
+    /// The policy comes from trusted Swift Host code, never from request JSON.
+    public static func decode(_ json: String, externalInputCount: Int? = nil,
+                              inputBudget: HanlinAppleMediaInputBudget) throws -> Self {
+        try inputBudget.validate()
+        if let externalInputCount { try inputBudget.validateInputCount(externalInputCount) }
+        try inputBudget.validateWireByteCount(json.utf8.count, externalInputs: externalInputCount != nil)
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let name = object["operation"] as? String, let operation = HanlinMediaOperation(rawValue: name) else {
@@ -196,20 +205,39 @@ public struct HanlinMediaRequest: Codable, Sendable {
                 "extendedLanguageTag", "localeIdentifier", "dataType"])
         }
         let request = try JSONDecoder().decode(Self.self, from: data)
-        try request.validate(externalInputCount: externalInputCount)
+        try request.validate(externalInputCount: externalInputCount, inputBudget: inputBudget)
         return request
     }
     public func validate(externalInputCount: Int? = nil) throws {
-        let encoded = try JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:]
+        try validate(externalInputCount: externalInputCount, inputBudget: .standard)
+    }
+
+    public func validate(externalInputCount: Int? = nil,
+                         inputBudget: HanlinAppleMediaInputBudget) throws {
+        try inputBudget.validate()
+        if let externalInputCount { try inputBudget.validateInputCount(externalInputCount) }
+        guard (externalInputCount != nil) != (inputBase64 != nil) else {
+            throw Self.invalid("exactly_one_authorized_input_set_required")
+        }
+        let inlineEncodedByteCount = try inputBudget.validateSourceValues(self)
+        let encoder = JSONEncoder()
+        // This encoding only validates the original typed request. Keeping Base64
+        // slashes unescaped lets actual option/structure bytes be counted apart.
+        encoder.outputFormatting = [.withoutEscapingSlashes]
+        let encodedData = try encoder.encode(self)
+        try inputBudget.validateSerializedRequestByteCount(encodedData.count,
+            inlineEncodedByteCount: inlineEncodedByteCount)
+        let encoded = try JSONSerialization.jsonObject(with: encodedData) as? [String: Any] ?? [:]
         guard Set(encoded.keys).isSubset(of: operation.requestKeys) else { throw Self.invalid("unexpected_operation_parameter") }
-        guard (externalInputCount != nil) != (inputBase64 != nil) else { throw Self.invalid("exactly_one_authorized_input_set_required") }
         let count: Int
         if let externalInputCount { count = externalInputCount }
         else {
             let values = inputBase64!
-            guard values.allSatisfy({ Data(base64Encoded: $0)?.isEmpty == false }) else { throw Self.invalid("invalid_input_base64") }
+            var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
+            for value in values { try admission.decodeInline(value) }
             count = values.count
         }
+        try inputBudget.validateInputCount(count)
         guard count > 0, operation == .compose || count == 1 else { throw Self.invalid("invalid_input_count") }
         for value in [presetName, fileType].compactMap({ $0 }) where value.isEmpty { throw Self.invalid("empty_native_export_option") }
         if let fileLengthLimitBytes {

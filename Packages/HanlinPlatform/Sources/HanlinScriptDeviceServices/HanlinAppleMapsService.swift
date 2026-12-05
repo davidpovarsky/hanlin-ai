@@ -9,12 +9,17 @@ public final class HanlinAppleMapsService {
     public init() {}
 
     public func execute(_ request: HanlinMapOperationRequest) async throws -> HanlinMapOperationResult {
+        try await execute(request, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinMapOperationRequest,
+                        inputBudget: HanlinAppleMapInputBudget) async throws -> HanlinMapOperationResult {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         var result = HanlinMapOperationResult(operation: request.operation)
         switch request.operation {
         case .search, .nearby:
-            result.items = try await searchNative(request).map(Self.item)
+            result.items = try await searchNative(request, inputBudget: inputBudget).map(Self.item)
         case .directions:
             let directions = MKDirections(request: try Self.directionsRequest(request))
             let cancellation = HanlinAppleMapRequestCancellation { directions.cancel() }
@@ -44,7 +49,7 @@ public final class HanlinAppleMapsService {
                 .init(name: $0.key, rawValue: $0.value.rawValue)
             }.sorted { $0.name < $1.name }
         case .mapURL:
-            result.mapURL = try Self.mapsURL(request).absoluteString
+            result.mapURL = try Self.mapsURL(request, inputBudget: inputBudget).absoluteString
         }
         return result
     }
@@ -52,8 +57,13 @@ public final class HanlinAppleMapsService {
     /// Legacy host consumers requiring MKMapItem values delegate here rather than
     /// issue another search or reconstruct place data from lossy JSON.
     public func searchNative(_ request: HanlinMapOperationRequest) async throws -> [MKMapItem] {
+        try await searchNative(request, inputBudget: .standard)
+    }
+
+    public func searchNative(_ request: HanlinMapOperationRequest,
+                             inputBudget: HanlinAppleMapInputBudget) async throws -> [MKMapItem] {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         let search: MKLocalSearch
         switch request.operation {
         case .search:
@@ -96,7 +106,12 @@ public final class HanlinAppleMapsService {
     }
 
     public static func mapsURL(_ request: HanlinMapOperationRequest) throws -> URL {
-        try request.validate()
+        try mapsURL(request, inputBudget: .standard)
+    }
+
+    public static func mapsURL(_ request: HanlinMapOperationRequest,
+                               inputBudget: HanlinAppleMapInputBudget) throws -> URL {
+        try request.validate(inputBudget: inputBudget)
         guard request.operation == .mapURL else {
             throw HanlinAppleDeviceServiceError.invalidRequest("map_url_operation_required")
         }

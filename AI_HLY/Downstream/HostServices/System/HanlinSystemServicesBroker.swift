@@ -23,6 +23,8 @@ public actor HanlinSystemServicesBroker {
 
     let cloudService: HanlinAppleCloudService?
     let cloudSharingPresenter: HanlinCloudSharingPresenter?
+    let accessorySetupConfiguration: HanlinAppleAccessorySetupConfiguration?
+    let accessorySetupBudget: HanlinAppleAccessorySetupBudget
     var screenCaptureRecordingLease: HanlinAppleScreenCaptureHostOutputLease?
     let prepareScreenCaptureBackgroundMicrophone:
         (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)?
@@ -30,9 +32,13 @@ public actor HanlinSystemServicesBroker {
     public init(cloudService: HanlinAppleCloudService? = nil,
                 cloudSharingPresenter: HanlinCloudSharingPresenter? = nil,
                 prepareScreenCaptureBackgroundMicrophone:
-                    (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)? = nil) {
+                    (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)? = nil,
+                accessorySetupConfiguration: HanlinAppleAccessorySetupConfiguration? = nil,
+                accessorySetupBudget: HanlinAppleAccessorySetupBudget = .standard) {
         self.cloudService = cloudService
         self.cloudSharingPresenter = cloudSharingPresenter
+        self.accessorySetupConfiguration = accessorySetupConfiguration
+        self.accessorySetupBudget = accessorySetupBudget
         self.prepareScreenCaptureBackgroundMicrophone = prepareScreenCaptureBackgroundMicrophone
     }
     
@@ -278,6 +284,22 @@ extension HanlinSystemServicesBroker {
         #endif
     }
 
+    private nonisolated static var nfcHostIsInstalled: Bool {
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(CoreNFC) && canImport(UIKit)
+        true
+        #else
+        false
+        #endif
+    }
+
+    nonisolated static var bluetoothHostIsInstalled: Bool {
+        #if os(iOS) && canImport(CoreBluetooth) && canImport(UIKit)
+        true
+        #else
+        false
+        #endif
+    }
+
     private nonisolated static func mediaOperation(_ operationID: String) -> HanlinMediaOperation? {
         guard operationID.hasPrefix("media."),
               let operation = HanlinMediaOperation(rawValue: String(operationID.dropFirst("media.".count))) else { return nil }
@@ -294,25 +316,54 @@ extension HanlinSystemServicesBroker {
             let requestedConsumer = query.consumer
             query.consumer = nil // Filter after applying this installed host's bindings.
             let snapshot = try await HanlinAppleCapabilityCatalog.liveSnapshot(query)
+            let accessorySetupFacts: HanlinAppleAccessorySetupCapabilities?
+            if snapshot.contains(where: { $0.family == "accessory_setup" }) {
+                accessorySetupFacts = await HanlinAppleBluetoothService.accessorySetupCapabilities(
+                    configuration: accessorySetupConfiguration, budget: accessorySetupBudget)
+            } else {
+                accessorySetupFacts = nil
+            }
+            let roomPlanFacts: HanlinAppleRoomPlanCapabilities?
+            if snapshot.contains(where: { $0.family == "roomplan" }) {
+                roomPlanFacts = await HanlinAppleVisionService().roomPlanCapabilities()
+            } else {
+                roomPlanFacts = nil
+            }
             let entries = snapshot.filter {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil ||
+                    HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil ||
+                    HanlinAppleMediaVideoCodecHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "bluetooth", "accessory_setup", "speechSynthesis", "dataDetection", "visionkit", "roomplan"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
-                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
+                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || ["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                 if bound {
-                    let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
+                    let configured = (entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections") &&
+                        (entry.family != "accessory_setup" || entry.operationID == "accessory_setup.capabilities" ||
+                         accessorySetupFacts?.configurationValid == true)
                     let allowed = context.allowsAppleAPI && configured &&
-                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (entry.operationID == "system.information"
+                        (entry.family != "nfc" || entry.operationID == "nfc.capabilities" || Self.nfcHostIsInstalled) &&
+                        (entry.family != "bluetooth" || entry.operationID == "bluetooth.capabilities" || Self.bluetoothHostIsInstalled) &&
+                        (entry.family != "accessory_setup" || entry.operationID == "accessory_setup.capabilities" ||
+                         (Self.accessorySetupHostIsInstalled && accessorySetupFacts?.platformSupported == true)) &&
+                        (entry.family != "roomplan" || entry.operationID == "roomplan.capabilities" ||
+                         (Self.roomPlanHostIsInstalled && roomPlanFacts?.platformSupported == true &&
+                          roomPlanFacts?.hardwareSupported == true && roomPlanFacts?.cameraUsageDescriptionPresent == true)) &&
+                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                         || context.effectiveCapabilities.contains(where: {
-                            HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
+                            HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(
+                                entry.family == "accessory_setup" ? "bluetooth" : entry.family == "roomplan" ? "camera" : entry.family)
                         })
                         || context.effectiveCapabilities.contains("all"))
                     let nativeUIContinuation = (entry.family == "message_compose" && entry.operationID != "message_compose.capabilities") ||
-                        (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities")
+                        (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities") ||
+                        (entry.family == "roomplan" && entry.operationID != "roomplan.capabilities") ||
+                        (entry.family == "nfc" && entry.operationID != "nfc.capabilities") ||
+                        (entry.family == "bluetooth" && entry.operationID != "bluetooth.capabilities") ||
+                        (entry.family == "accessory_setup" && entry.operationID != "accessory_setup.capabilities")
                     for consumer in ["agent", "expo", "nativescript"] {
                         entry.exposure[consumer] = allowed && (!nativeUIContinuation || consumer == "agent") ? "exposed" : "notExposed"
                     }
@@ -322,7 +373,9 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
                     if entry.family == "message_compose" { entry.toolIDs = ["apple_message_compose"] }
-                    if entry.family == "visionkit" { entry.toolIDs = ["apple_visionkit"] }
+                    if entry.family == "nfc" { entry.toolIDs = ["apple_nfc"] }
+                    if entry.family == "bluetooth" || entry.family == "accessory_setup" { entry.toolIDs = ["apple_bluetooth"] }
+                    if entry.family == "visionkit" || entry.family == "roomplan" { entry.toolIDs = ["apple_visionkit"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
                     if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
@@ -352,10 +405,15 @@ extension HanlinSystemServicesBroker {
                         entry.toolIDs = ["apple_screen_capture"]
                     }
                     if entry.family == "media" {
-                        entry = Self.mediaHostDescriptor(entry)
+                        if HanlinAppleMediaVideoCodecHostRequest.operation(for: entry.operationID) == nil {
+                            let receiptSchema: [String: Any]? =
+                                HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil
+                                ? ["$ref": "#/$defs/HanlinMediaAudioConversionReceipt"] : nil
+                            entry = Self.mediaHostDescriptor(entry, nativeReceiptSchema: receiptSchema)
+                        }
                         entry.toolIDs = ["apple_media"]
                     }
-                    if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
+                    if ["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID) { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
                 return entry
@@ -402,11 +460,27 @@ extension HanlinSystemServicesBroker {
         try Task.checkCancellation()
         let inputFamily = String(operationID.prefix { $0 != "." })
         let mediaOperation = Self.mediaOperation(operationID)
+        let mediaAudioConversion = HanlinAppleMediaAudioConversionHostRequest.operation(for: operationID)
         let tracksVisionObject = operationID == "vision.track_object"
-        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "tabular"].contains(inputFamily),
+        guard inputs.isEmpty || mediaOperation != nil || mediaAudioConversion != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "tabular"].contains(inputFamily),
               comparisonInput == nil || (inputFamily == "vision" && !tracksVisionObject),
               !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 || tracksVisionObject else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
+        }
+        if HanlinAppleMediaVideoCodecHostRequest.operation(for: operationID) != nil {
+            try requireCapability("media", in: context)
+            let request = try HanlinAppleMediaVideoCodecHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            return try await executeMediaVideoCodecRequest(request, context: context)
+        }
+        if mediaAudioConversion != nil {
+            try requireCapability("media", in: context)
+            // Admit the selected operation with its shared native policy before
+            // generic parameter Data, JSON parsing, or resource access.
+            let request = try HanlinAppleMediaAudioConversionHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            return try await executeMediaAudioConversionRequest(request, inputs: inputs,
+                context: context, progress: progress)
         }
         if tracksVisionObject {
             try requireCapability("vision", in: context)
@@ -422,6 +496,53 @@ extension HanlinSystemServicesBroker {
             try requireAppleOperation(operationID, context: context)
             try requireCapability("vision", in: context)
             return try Self.appleJSON(result)
+        }
+        if ["system.haptics_capabilities", "system.play_haptic_pattern"].contains(operationID) {
+            try requireCapability("system", in: context)
+            guard inputs.isEmpty else {
+                throw HanlinHostServiceError.invalidRequest("Haptic operations do not accept external file inputs.")
+            }
+            if operationID == "system.haptics_capabilities" {
+                try HanlinAppleHapticPatternRequest.validateCapabilitiesJSON(parametersJSON)
+                let result = try HanlinAppleSystemService.hapticsCapabilities()
+                try Task.checkCancellation()
+                try requireAppleOperation(operationID, context: context)
+                return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+            }
+            let request = try HanlinAppleHapticPatternRequest.decode(parametersJSON)
+            let result = try await HanlinAppleSystemService.playHapticPattern(request,
+                checkCurrent: { [self] in
+                    try requireAppleOperation(operationID, context: context)
+                    try requireCapability("system", in: context)
+                })
+            // The original service enforces real application foreground state.
+            // Feedback presents no UI and never manufactures presentation authority.
+            // Preserve attempted/accepted native effects, including late context or
+            // cleanup errors; the caller must never automatically replay them.
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+        }
+        if operationID == "system.network_information" {
+            // Observe local native path state through the original system service.
+            // Its strict request is admitted before generic parameter Data/JSON.
+            let request = try HanlinAppleNetworkInformationRequest.decode(parametersJSON)
+            let result = try await HanlinAppleSystemService.networkInformation(request)
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+        }
+        if inputFamily == "roomplan" {
+            try requireCapability("camera", in: context)
+            let request = try Self.roomPlanRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Room capture requires the original visible NativeApp continuation.")
+            }
+            let result = try await roomPlanCapabilities(context: context)
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("camera", in: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if inputFamily == "visionkit" {
             try requireCapability("camera", in: context)
@@ -456,8 +577,14 @@ extension HanlinSystemServicesBroker {
         if inputFamily == "speech" {
             try requireCapability("speech", in: context)
             // The authorized method is known before generic parameter parsing.
-            // The shared decoder applies PCM-only admission before Data/JSON;
-            // existing file operations retain their original wire behavior.
+            // The existing Host decoder retains its separate PCM admission.
+            // File requests use the native family's compatible trusted policy
+            // before that decoder allocates canonical parameter Data/JSON.
+            if let operation = HanlinSpeechOperation(rawValue: String(operationID.dropFirst("speech.".count))),
+               !operation.isPCMOperation {
+                try HanlinSpeechOperationRequest.defaultFileInputBudget.validateWireByteCount(
+                    parametersJSON.utf8.count, externalInputs: !inputs.isEmpty)
+            }
             let request = try HanlinAppleSpeechHostRequest.decode(operationID: operationID,
                 parametersJSON: parametersJSON, inputCount: inputs.count)
             let result = try await HanlinAppleSpeechService().execute(request,
@@ -470,6 +597,42 @@ extension HanlinSystemServicesBroker {
             let request = try HanlinAppleSpeechSynthesisHostRequest.decode(operationID: operationID,
                 parametersJSON: parametersJSON, inputCount: inputs.count)
             return try await executeSpeechSynthesisRequest(request, context: context, progress: progress)
+        }
+        if inputFamily == "accessory_setup" {
+            try requireCapability("bluetooth", in: context)
+            let request = try Self.accessorySetupRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count, budget: accessorySetupBudget)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Accessory setup actions require the original visible NativeApp continuation.")
+            }
+            let facts = try await accessorySetupCapabilities(context: context)
+            try requireAccessorySetupAuthority(operation: .capabilities, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(facts), as: UTF8.self)
+        }
+        if inputFamily == "bluetooth" {
+            try requireCapability("bluetooth", in: context)
+            let request = try Self.bluetoothRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Bluetooth actions require the original visible NativeApp continuation.")
+            }
+            let result = try await bluetoothCapabilities(context: context)
+            try requireBluetoothAuthority(operation: .capabilities, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+        }
+        if inputFamily == "nfc" {
+            try requireCapability("nfc", in: context)
+            let request = try Self.nfcRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "NFC scanning requires the original visible NativeApp continuation.")
+            }
+            let result = try await nfcCapabilities(context: context)
+            try requireNFCAuthority(operation: .capabilities, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if inputFamily == "message_compose" {
             try requireCapability("message_compose", in: context)
@@ -493,6 +656,84 @@ extension HanlinSystemServicesBroker {
             // Direct typed dispatch already knows the authorized operation.
             // Bound its parameter string before any Data/JSON allocation here.
             try HanlinAppleImageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "vision" && !tracksVisionObject {
+            // Tracking retains its original earlier typed Host decoder and route.
+            try HanlinAppleVisionInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "pdf" {
+            // Typed dispatch knows the family before generic parameter parsing.
+            try HanlinApplePDFInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "contacts" {
+            // Apply the original trusted Contacts policy before generic JSON parsing.
+            try HanlinAppleContactsInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "motion" {
+            // Admit the known native family before generic parameter Data.
+            try requireCapability("motion", in: context)
+            try HanlinAppleMotionInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "calendar" {
+            // The original registered operation and authority are already known.
+            // Admit its parameter bytes before generic Data and JSON parsing.
+            try requireCapability("calendar", in: context)
+            try HanlinAppleCalendarInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "location" {
+            // The registered native family supplies its trusted input policy.
+            // Keep maps on its separate original contract.
+            try requireCapability("location", in: context)
+            try HanlinAppleLocationInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "cloudkit" {
+            // Reuse the original Cloud ceiling before generic parameter Data.
+            // Container, collection and resource authority remain downstream.
+            try requireCapability("cloud", in: context)
+            try HanlinAppleCloudRequest.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "music" {
+            // Use the same trusted policy as direct native Music requests,
+            // before generic parameter Data or canonical JSON is allocated.
+            try requireCapability("music", in: context)
+            try HanlinAppleMusicInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "alarms" {
+            // Admit the registered Alarm request with its original policy,
+            // before generic parameter Data or canonical JSON is allocated.
+            try requireCapability("alarms", in: context)
+            try HanlinAppleAlarmInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "maps" {
+            // Apply the original MapKit request policy before generic parsing.
+            // Native search, route and map output limits remain downstream.
+            try requireCapability("maps", in: context)
+            try HanlinAppleMapInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "screen_capture" {
+            // Admit the original capture request before generic parameter Data.
+            // Session ownership and recording cleanup remain in the native route.
+            try requireCapability("screen_capture", in: context)
+            try HanlinAppleScreenCaptureInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if operationID == "notifications.schedule" {
+            // Only scheduling uses this policy; read/removal operations retain
+            // their original contracts. Admit before generic parameter Data.
+            try HanlinAppleNotificationInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "natural_language" {
+            // The registered operation identifies the original policy before Data.
+            try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if mediaOperation != nil || inputFamily == "media_intelligence" || inputFamily == "photos" {
+            // Original typed resources determine the external-only wire branch.
+            try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
+                parametersJSON.utf8.count, externalInputs: !inputs.isEmpty)
+        }
+        if inputFamily == "shazam" {
+            // External audio can coexist with an inline custom catalog.
+            try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
+                parametersJSON.utf8.count, externalInputs: false)
         }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
@@ -537,7 +778,8 @@ extension HanlinSystemServicesBroker {
             if request.operation == .requestAuthorization, !context.canPresentUI {
                 throw HanlinHostServiceError.invalidCallerContext("Music authorization requires the original active application UI context.")
             }
-            return try await Self.appleJSON(HanlinAppleMusicService().execute(request))
+            let result = try await HanlinAppleMusicService().execute(request)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if operationID.hasPrefix("shazam.") {
             try requireCapability("shazam", in: context)

@@ -10,8 +10,14 @@ public struct HanlinAppleMusicService: Sendable {
 
     @MainActor
     public func execute(_ request: HanlinMusicRequest) async throws -> HanlinMusicResult {
+        try await execute(request, inputBudget: .standard)
+    }
+
+    @MainActor
+    public func execute(_ request: HanlinMusicRequest,
+                        inputBudget: HanlinAppleMusicInputBudget) async throws -> HanlinMusicResult {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         #if canImport(MusicKit) && (os(iOS) || os(macOS))
         if request.operation.mutatesLibrary {
             #if os(macOS) || targetEnvironment(macCatalyst)

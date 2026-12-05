@@ -120,10 +120,17 @@ extension HanlinAppleTabularService {
     // In particular, a bounded row count alone cannot admit a join that repeats
     // a large string thousands of times before serialization can reject it.
     static func rowByteUpperBounds(_ frame: DataFrame) throws -> [Int] {
-        var costs = Array(repeating: 0, count: frame.shape.rows)
+        try rowByteUpperBounds(frame, limit: frame.shape.rows)
+    }
+    static func rowByteUpperBounds(_ frame: DataFrame, limit: Int) throws -> [Int] {
+        // Bound the preview before allocating costs or visiting native cells.
+        // Range.prefix retains the original nonnegative-limit precondition and
+        // clamps an oversized limit without allocating for omitted rows.
+        let rowCount = (0..<frame.shape.rows).prefix(limit).count
+        var costs = Array(repeating: 0, count: rowCount)
         for column in frame.columns {
             try Task.checkCancellation()
-            for index in 0..<frame.shape.rows {
+            for index in 0..<rowCount {
                 let cost: Int
                 if let value = column[index] {
                     if let string = value as? String { cost = string.utf8.count * 6 + 2 }
@@ -137,7 +144,7 @@ extension HanlinAppleTabularService {
     }
     static func requireOutputBudget(_ frame: DataFrame, limit: Int) throws {
         let overhead = frame.columns.reduce(128) { $0 + $1.name.utf8.count * 6 + 128 }
-        let bytes = try rowByteUpperBounds(frame).prefix(limit).reduce(overhead, +)
+        let bytes = try rowByteUpperBounds(frame, limit: limit).reduce(overhead, +)
         guard bytes <= HanlinTabularLimits.maximumOutputBytes else { throw HanlinTabularRequest.invalid("conservative_serialized_output_byte_limit") }
     }
 }

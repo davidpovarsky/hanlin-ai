@@ -12,21 +12,39 @@ public struct HanlinAppleShazamService: Sendable {
     @concurrent
     public func execute(_ request: HanlinShazamRequest,
                         input: HanlinAppleResourceInput? = nil) async throws -> HanlinShazamResult {
+        try await execute(request, input: input, inputBudget: .standard)
+    }
+
+    @concurrent
+    public func execute(_ request: HanlinShazamRequest,
+                        input: HanlinAppleResourceInput? = nil,
+                        inputBudget: HanlinAppleMediaInputBudget) async throws -> HanlinShazamResult {
         try Task.checkCancellation()
-        try request.validate(externalAudioProvided: input != nil)
+        let reservedInline = try request.validatedNonAudioAdmission(
+            externalAudioProvided: input != nil, inputBudget: inputBudget)
         #if canImport(ShazamKit) && canImport(AVFoundation)
+        var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
         var result = HanlinShazamResult(operation: request.operation)
         switch request.operation {
         case .generateSignature, .matchAudio:
             let original: HanlinAppleResourceInput
             if let input { original = input }
-            else if let bytes = request.audioBase64 { original = .data(try HanlinShazamRequest.bytes(bytes, name: "audio")) }
+            else if let bytes = request.audioBase64 {
+                original = .data(try HanlinShazamRequest.bytes(bytes, name: "audio", admission: reservedInline))
+            }
             else { throw HanlinShazamRequest.invalid("audio_required") }
-            let snapshot = try HanlinAppleResourceAccess.fileSnapshot(original, checkCancellation: { try Task.checkCancellation() })
+            let kind: HanlinAppleMediaInputAdmission.SourceKind
+            switch original { case .data: kind = .inline; case .fileURL: kind = .file }
+            let snapshot = try HanlinAppleResourceAccess.fileSnapshot(original,
+                maximumByteCount: reservedInline.maximumNextReadByteCount(for: kind),
+                checkCancellation: { try Task.checkCancellation() })
             // Native async signature generation has no public cancel method.
             // Keep its snapshot alive until Apple finishes, then honor cancellation.
             defer { snapshot.cleanup() }
             guard case .fileURL(let url) = snapshot.input else { throw HanlinShazamRequest.invalid("file_snapshot_required") }
+            let byteCount = try Self.snapshotByteCount(url)
+            try reservedInline.validateByteCount(byteCount, kind: kind)
+            try admission.recordByteCount(byteCount, kind: kind)
             let asset = HanlinAppleMediaService.nativeAsset(url: url, preciseTiming: true,
                 mimeType: try HanlinAppleMediaService.snapshotMIMEType(url, original: original))
             if try await asset.load(.hasProtectedContent) { throw HanlinAppleShazamError.protectedContent }
@@ -34,11 +52,13 @@ public struct HanlinAppleShazamService: Sendable {
             let signature = try await SHSignatureGenerator.signature(from: asset)
             try Task.checkCancellation()
             result.signature = try Self.signatureValue(signature)
-            if request.operation == .matchAudio { result.match = try await Self.match(signature, request: request) }
+            if request.operation == .matchAudio {
+                result.match = try await Self.match(signature, request: request, admission: admission)
+            }
         case .signatureInfo:
-            result.signature = try Self.signatureValue(try Self.signature(request))
+            result.signature = try Self.signatureValue(try Self.signature(request, admission: &admission))
         case .sliceSignature:
-            let signature = try Self.signature(request)
+            let signature = try Self.signature(request, admission: &admission)
             guard let start = request.startSeconds, let duration = request.durationSeconds else { throw HanlinShazamRequest.invalid("slice_range_required") }
             let slices = try signature.slices(from: start, duration: duration, stride: request.strideSeconds)
             for try await slice in slices {
@@ -48,12 +68,15 @@ public struct HanlinAppleShazamService: Sendable {
             }
         case .catalogInfo:
             guard let source = request.catalog else { throw HanlinShazamRequest.invalid("explicit_catalog_required") }
-            result.catalogInfo = Self.catalogInfo(try Self.nativeCatalog(request), source: source)
+            result.catalogInfo = Self.catalogInfo(try Self.nativeCatalog(request, admission: &admission), source: source)
         case .createCatalog:
             let catalog = SHCustomCatalog()
             for reference in request.references ?? [] {
                 try Task.checkCancellation()
-                let signature = try SHSignature(dataRepresentation: HanlinShazamRequest.bytes(reference.signatureBase64, name: "reference_signature"))
+                let bytes = try HanlinShazamRequest.bytes(reference.signatureBase64,
+                    name: "reference_signature", admission: admission)
+                try admission.recordByteCount(bytes.count, kind: .inline)
+                let signature = try SHSignature(dataRepresentation: bytes)
                 var properties: [SHMediaItemProperty: Any] = [Self.customID: reference.identifier]
                 if let title = reference.title { properties[.title] = title }
                 if let subtitle = reference.subtitle { properties[.subtitle] = subtitle }
@@ -64,7 +87,8 @@ public struct HanlinAppleShazamService: Sendable {
             result.customCatalogBase64 = catalog.dataRepresentation.base64EncodedString()
             result.catalogInfo = Self.catalogInfo(catalog, source: .custom)
         case .matchSignature:
-            result.match = try await Self.match(try Self.signature(request), request: request)
+            let signature = try Self.signature(request, admission: &admission)
+            result.match = try await Self.match(signature, request: request, admission: admission)
         }
         try Task.checkCancellation()
         return result
@@ -79,8 +103,16 @@ extension HanlinAppleShazamService {
     static var customID: SHMediaItemProperty { SHMediaItemProperty("com.hanlin.referenceIdentifier") }
 
     static func signature(_ request: HanlinShazamRequest) throws -> SHSignature {
+        var admission = try HanlinAppleMediaInputAdmission(budget: .standard)
+        return try signature(request, admission: &admission)
+    }
+
+    static func signature(_ request: HanlinShazamRequest,
+                          admission: inout HanlinAppleMediaInputAdmission) throws -> SHSignature {
         guard let bytes = request.signatureBase64 else { throw HanlinShazamRequest.invalid("signature_required") }
-        return try SHSignature(dataRepresentation: HanlinShazamRequest.bytes(bytes, name: "signature"))
+        let data = try HanlinShazamRequest.bytes(bytes, name: "signature", admission: admission)
+        try admission.recordByteCount(data.count, kind: .inline)
+        return try SHSignature(dataRepresentation: data)
     }
 
     static func signatureValue(_ signature: SHSignature) throws -> HanlinShazamSignature {
@@ -91,12 +123,20 @@ extension HanlinAppleShazamService {
     }
 
     static func nativeCatalog(_ request: HanlinShazamRequest) throws -> SHCatalog {
+        var admission = try HanlinAppleMediaInputAdmission(budget: .standard)
+        return try nativeCatalog(request, admission: &admission)
+    }
+
+    static func nativeCatalog(_ request: HanlinShazamRequest,
+                              admission: inout HanlinAppleMediaInputAdmission) throws -> SHCatalog {
         guard let source = request.catalog else { throw HanlinShazamRequest.invalid("explicit_catalog_required") }
         switch source {
         case .shazam: return SHSession().catalog
         case .custom:
             guard let bytes = request.customCatalogBase64 else { throw HanlinShazamRequest.invalid("custom_catalog_required") }
-            return try SHCustomCatalog(dataRepresentation: HanlinShazamRequest.bytes(bytes, name: "custom_catalog"))
+            let data = try HanlinShazamRequest.bytes(bytes, name: "custom_catalog", admission: admission)
+            try admission.recordByteCount(data.count, kind: .inline)
+            return try SHCustomCatalog(dataRepresentation: data)
         }
     }
 
@@ -116,10 +156,20 @@ extension HanlinAppleShazamService {
               frequencySkew: item.frequencySkew, confidence: item.confidence)
     }
 
-    private static func match(_ signature: SHSignature, request: HanlinShazamRequest) async throws -> HanlinShazamMatch {
+    private static func snapshotByteCount(_ url: URL) throws -> Int {
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        guard let count = Int(exactly: try file.seekToEnd()) else {
+            throw HanlinMediaRequest.invalid("snapshot_byte_count_overflow")
+        }
+        return count
+    }
+
+    private static func match(_ signature: SHSignature, request: HanlinShazamRequest,
+                              admission: HanlinAppleMediaInputAdmission) async throws -> HanlinShazamMatch {
         let operation = await HanlinShazamMatchOperation()
         return try await withTaskCancellationHandler {
-            try await operation.run(signature: signature, request: request)
+            try await operation.run(signature: signature, request: request, admission: admission)
         } onCancel: {
             Task { @MainActor in operation.cancel() }
         }
@@ -139,9 +189,11 @@ private final class HanlinShazamMatchOperation: NSObject, SHSessionDelegate {
     private var finished = false
     private var info: HanlinShazamCatalogInfo?
 
-    func run(signature: SHSignature, request: HanlinShazamRequest) async throws -> HanlinShazamMatch {
+    func run(signature: SHSignature, request: HanlinShazamRequest,
+             admission: HanlinAppleMediaInputAdmission) async throws -> HanlinShazamMatch {
         try Task.checkCancellation()
-        let catalog = try HanlinAppleShazamService.nativeCatalog(request)
+        var admission = admission
+        let catalog = try HanlinAppleShazamService.nativeCatalog(request, admission: &admission)
         guard let source = request.catalog else { throw HanlinShazamRequest.invalid("explicit_catalog_required") }
         let info = HanlinAppleShazamService.catalogInfo(catalog, source: source)
         guard signature.duration.isFinite,

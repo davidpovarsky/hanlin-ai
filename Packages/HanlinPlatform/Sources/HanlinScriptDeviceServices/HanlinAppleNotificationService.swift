@@ -23,10 +23,15 @@ public actor HanlinAppleNotificationService {
     }
 
     public func schedule(_ notification: HanlinScriptLocalNotification) async throws {
+        try await schedule(notification, inputBudget: .standard)
+    }
+
+    public func schedule(_ notification: HanlinScriptLocalNotification,
+                         inputBudget: HanlinAppleNotificationInputBudget) async throws {
         try Task.checkCancellation()
         // Build and validate before any system prompt. Direct Swift calls and
         // decoded agent/SDK calls have exactly the same native preconditions.
-        let request = try Self.nativeRequest(notification)
+        let request = try Self.nativeRequest(notification, inputBudget: inputBudget)
         if let category = notification.categoryIdentifier {
             let categories = await center.notificationCategories()
             try Task.checkCancellation()
@@ -52,7 +57,13 @@ public actor HanlinAppleNotificationService {
 
     /// Pure native request construction, without authorization or submission.
     nonisolated static func nativeRequest(_ notification: HanlinScriptLocalNotification) throws -> UNNotificationRequest {
-        try HanlinAppleNotificationScheduleRequest.validate(notification)
+        try nativeRequest(notification, inputBudget: .standard)
+    }
+
+    nonisolated static func nativeRequest(
+        _ notification: HanlinScriptLocalNotification, inputBudget: HanlinAppleNotificationInputBudget
+    ) throws -> UNNotificationRequest {
+        try HanlinAppleNotificationScheduleRequest.validate(notification, inputBudget: inputBudget)
         let content = UNMutableNotificationContent()
         content.title = notification.title
         content.subtitle = notification.subtitle
@@ -147,7 +158,13 @@ public actor HanlinAppleNotificationService {
     public func scheduleWithReceipt(
         _ notification: HanlinScriptLocalNotification
     ) async throws -> HanlinAppleMutationReceipt {
-        try await schedule(notification)
+        try await scheduleWithReceipt(notification, inputBudget: .standard)
+    }
+
+    public func scheduleWithReceipt(
+        _ notification: HanlinScriptLocalNotification, inputBudget: HanlinAppleNotificationInputBudget
+    ) async throws -> HanlinAppleMutationReceipt {
+        try await schedule(notification, inputBudget: inputBudget)
         return .init(operationID: "notifications.schedule",
                      ids: [notification.id], meaning: .acceptedBySystem)
     }

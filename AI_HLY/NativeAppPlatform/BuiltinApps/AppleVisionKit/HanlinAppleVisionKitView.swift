@@ -11,13 +11,18 @@ struct HanlinAppleVisionKitView: View {
     var body: some View {
         Group {
             if let session = context.session {
-                HanlinAppleVisionKitBoundView(context: context, session: session)
+                if HanlinAppleVisionKitRoute.isRoomPlanRoute(context.initialRoute) {
+                    HanlinAppleRoomPlanView(context: context)
+                } else {
+                    HanlinAppleVisionKitBoundView(context: context, session: session)
+                }
             } else {
                 ContentUnavailableView(text("unavailable"), systemImage: "doc.viewfinder",
                                        description: Text(text("sessionEnded")))
             }
         }
-        .navigationTitle(text("title"))
+        .navigationTitle(HanlinAppleVisionKitRoute.isRoomPlanRoute(context.initialRoute)
+            ? RuntimeL10n.appleNative("roomPlanNative.title") : text("title"))
         .navigationBarTitleDisplayMode(.inline)
     }
     private func text(_ key: String) -> String { RuntimeL10n.appleNative("visionKitNative." + key) }
@@ -39,6 +44,15 @@ private struct HanlinAppleVisionKitBoundView: View {
         Group {
             if let controller {
                 Form {
+                    Section {
+                        NavigationLink {
+                            HanlinAppleRoomPlanView(context: context, overview: true)
+                        } label: {
+                            Label(RuntimeL10n.appleNative("roomPlanNative.title"), systemImage: "viewfinder")
+                        }
+                        .disabled(session.isClosed || controller.isWorking)
+                        .accessibilityIdentifier("hanlin-visionkit-room-capture")
+                    }
                     Section(text("availability")) {
                         LabeledContent(text("documentMode"),
                             value: text(controller.capabilities?.documentCameraSupported == true ? "available" : "unavailable"))

@@ -57,6 +57,7 @@ public struct HanlinAppleAlarmSchedule: Codable, Hashable, Sendable {
     }
 
     public func validate(now: Date = Date()) throws {
+        try validateWeekdayCount()
         switch kind {
         case .fixed:
             guard let fixedDate, fixedDate.timeIntervalSince1970.isFinite, fixedDate > now,
@@ -68,6 +69,13 @@ public struct HanlinAppleAlarmSchedule: Codable, Hashable, Sendable {
                   (0...59).contains(minute), Set(weekdays ?? []).count == (weekdays ?? []).count else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("valid_civil_alarm_schedule")
             }
+        }
+    }
+
+    func validateWeekdayCount() throws {
+        guard (weekdays?.count ?? 0) <= HanlinAppleAlarmWeekday.allCases.count else {
+            let reason = kind == .fixed ? "future_fixed_alarm_schedule" : "valid_civil_alarm_schedule"
+            throw HanlinAppleDeviceServiceError.invalidRequest(reason)
         }
     }
 }
@@ -142,15 +150,28 @@ public struct HanlinAlarmOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String, now: Date = Date()) throws -> Self {
+        try decode(json, now: now, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, now: Date = Date(),
+                              inputBudget: HanlinAppleAlarmInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         let request = try HanlinAppleWireRequest.decoder().decode(Self.self, from: data)
         try validateJSON(data, keys: request.operation.requestKeys)
-        try request.validate(now: now)
+        try request.validate(now: now, inputBudget: inputBudget)
         return request
     }
 
     public func validate(now: Date = Date()) throws {
-        try Self.validateJSON(JSONEncoder().encode(self), keys: operation.requestKeys)
+        try validate(now: now, inputBudget: .standard)
+    }
+
+    public func validate(now: Date = Date(), inputBudget: HanlinAppleAlarmInputBudget) throws {
+        try inputBudget.validateRequestValues(self)
+        let data = try JSONEncoder().encode(self)
+        try inputBudget.validateWireByteCount(data.count)
+        try Self.validateJSON(data, keys: operation.requestKeys)
         if operation.isMutation || operation == .get {
             guard id != nil else { throw HanlinAppleDeviceServiceError.invalidRequest("alarm_id_required") }
         }
@@ -204,7 +225,8 @@ public struct HanlinAlarmOperationRequest: Codable, Sendable {
             throw HanlinAppleDeviceServiceError.invalidRequest("alarm_request_object")
         }
         func object(_ value: Any, allowed: Set<String>) throws -> [String: Any] {
-            guard let object = value as? [String: Any], Set(object.keys).isSubset(of: allowed),
+            guard let object = value as? [String: Any], object.count <= allowed.count,
+                  Set(object.keys).isSubset(of: allowed),
                   !object.values.contains(where: { $0 is NSNull }) else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("unknown_null_or_invalid_alarm_field")
             }

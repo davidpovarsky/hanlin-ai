@@ -178,14 +178,25 @@ public struct HanlinPDFOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String, externalInputCount: Int = 0) throws -> Self {
+        try decode(json, externalInputCount: externalInputCount, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, externalInputCount: Int = 0,
+                              inputBudget: HanlinApplePDFInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         let request = try HanlinAppleWireRequest.decoder().decode(Self.self, from: data)
         try validateObject(data, keys: request.operation.requestKeys)
-        try request.validate(externalInputCount: externalInputCount)
+        try request.validate(externalInputCount: externalInputCount, inputBudget: inputBudget)
         return request
     }
 
     public func validate(externalInputCount: Int = 0) throws {
+        try validate(externalInputCount: externalInputCount, inputBudget: .standard)
+    }
+
+    public func validate(externalInputCount: Int = 0, inputBudget: HanlinApplePDFInputBudget) throws {
+        try inputBudget.validate()
         let supplied: [String: Bool] = [
             "inputsBase64": inputsBase64 != nil, "passwords": passwords != nil,
             "pageNumbers": pageNumbers != nil, "pageRange": pageRange != nil, "pageGroups": pageGroups != nil,
@@ -217,6 +228,8 @@ public struct HanlinPDFOperationRequest: Codable, Sendable {
               inputsBase64?.allSatisfy({ !$0.isEmpty }) != false else {
             throw HanlinAppleDeviceServiceError.invalidRequest("pdf_input_count")
         }
+        try inputBudget.validateInputCount(count)
+        if let inputsBase64 { try inputBudget.validateInlineSourceValues(inputsBase64) }
         if let passwords, passwords.count != count { throw HanlinAppleDeviceServiceError.invalidRequest("pdf_password_input_count") }
         guard pageNumbers == nil || pageRange == nil else { throw HanlinAppleDeviceServiceError.invalidRequest("ambiguous_pdf_page_selection") }
         if let pageNumbers {

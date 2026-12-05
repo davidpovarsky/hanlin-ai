@@ -13,8 +13,15 @@ public struct HanlinAppleMediaIntelligenceService: Sendable {
     @concurrent
     public func execute(_ request: HanlinMediaIntelligenceRequest,
                         input: HanlinAppleResourceInput? = nil) async throws -> HanlinMediaIntelligenceResult {
+        try await execute(request, input: input, inputBudget: .standard)
+    }
+
+    @concurrent
+    public func execute(_ request: HanlinMediaIntelligenceRequest,
+                        input: HanlinAppleResourceInput? = nil,
+                        inputBudget: HanlinAppleMediaInputBudget) async throws -> HanlinMediaIntelligenceResult {
         try Task.checkCancellation()
-        try request.validate(externalVideoProvided: input != nil)
+        try request.validate(externalVideoProvided: input != nil, inputBudget: inputBudget)
         var result = HanlinMediaIntelligenceResult(operation: request.operation)
         if request.operation == .capabilities {
             result.capabilities = Self.capabilities
@@ -22,14 +29,25 @@ public struct HanlinAppleMediaIntelligenceService: Sendable {
         }
         #if canImport(MediaIntelligence) && canImport(AVFoundation)
         if #available(macOS 27.0, iOS 27.0, *) {
+            var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
             let original: HanlinAppleResourceInput
             if let input { original = input }
-            else if let bytes = request.videoBase64 { original = .data(try HanlinMediaIntelligenceRequest.bytes(bytes)) }
+            else if let bytes = request.videoBase64 {
+                original = .data(try HanlinMediaIntelligenceRequest.bytes(bytes, inputBudget: inputBudget))
+            }
             else { throw HanlinMediaIntelligenceRequest.invalid("video_required") }
-            let snapshot = try HanlinAppleResourceAccess.fileSnapshot(original, checkCancellation: { try Task.checkCancellation() })
+            let kind: HanlinAppleMediaInputAdmission.SourceKind
+            switch original { case .data: kind = .inline; case .fileURL: kind = .file }
+            let maximumSnapshotBytes = try HanlinMediaIntelligenceRequest.maximumSnapshotByteCount(
+                for: kind, inputBudget: inputBudget)
+            let snapshot = try HanlinAppleResourceAccess.fileSnapshot(original,
+                maximumByteCount: maximumSnapshotBytes, checkCancellation: { try Task.checkCancellation() })
             defer { snapshot.cleanup() }
             guard case .fileURL(let sourceURL) = snapshot.input,
                   let identifier = request.sourceIdentifier else { throw HanlinMediaIntelligenceRequest.invalid("authorized_video_and_identifier_required") }
+            let originalSnapshotBytes = try Self.snapshotByteCount(sourceURL)
+            try admission.recordByteCount(originalSnapshotBytes, kind: kind)
+            try Self.validateNativeCopyByteCount(originalSnapshotBytes, admission: admission)
             let mimeType = try HanlinAppleMediaService.snapshotMIMEType(sourceURL, original: original)
             let asset = HanlinAppleMediaService.nativeAsset(url: sourceURL, preciseTiming: true, mimeType: mimeType)
             if try await asset.load(.hasProtectedContent) { throw HanlinAppleMediaIntelligenceError.protectedContent }
@@ -56,6 +74,11 @@ public struct HanlinAppleMediaIntelligenceService: Sendable {
             var url = directory.appendingPathComponent("authorized-video")
             if let mimeType, let ext = UTType(mimeType: mimeType)?.preferredFilenameExtension { url.appendPathExtension(ext) }
             try FileManager.default.copyItem(at: sourceURL, to: url)
+            let nativeCopyBytes = try Self.snapshotByteCount(url)
+            try Self.validateNativeCopyByteCount(nativeCopyBytes, admission: admission)
+            guard nativeCopyBytes == originalSnapshotBytes else {
+                throw HanlinMediaIntelligenceRequest.invalid("snapshot_changed_during_native_copy")
+            }
             try Task.checkCancellation()
             // A caller's display/source identifier is not a content-version key.
             // Give the native snapshot a distinct identity to prevent a shared
@@ -86,6 +109,25 @@ public struct HanlinAppleMediaIntelligenceService: Sendable {
         }
         #endif
         throw HanlinAppleMediaIntelligenceError.frameworkUnavailable
+    }
+
+    private static func snapshotByteCount(_ url: URL) throws -> Int {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        guard let count = Int(exactly: try handle.seekToEnd()) else {
+            throw HanlinMediaRequest.invalid("snapshot_byte_count_overflow")
+        }
+        return count
+    }
+
+    /// The private native-format copy consumes the remaining byte allowance,
+    /// while the original input ledger still describes exactly one user input.
+    private static func validateNativeCopyByteCount(_ count: Int,
+        admission: HanlinAppleMediaInputAdmission) throws {
+        guard count >= 0,
+              count <= admission.budget.maximumTotalSnapshotByteCount - admission.snapshotByteCount else {
+            throw HanlinMediaRequest.invalid("total_snapshot_byte_limit_exceeded")
+        }
     }
 
     static var capabilities: HanlinMediaIntelligenceCapabilities {

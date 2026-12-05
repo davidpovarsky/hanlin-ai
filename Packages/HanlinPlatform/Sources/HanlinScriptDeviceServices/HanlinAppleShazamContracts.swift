@@ -60,39 +60,77 @@ public struct HanlinShazamRequest: Codable, Sendable {
     public var usesNetwork: Bool { operation.matchesAudio && catalog == .shazam }
 
     public static func decode(_ json: String, externalAudioProvided: Bool = false) throws -> Self {
+        try decode(json, externalAudioProvided: externalAudioProvided, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, externalAudioProvided: Bool = false,
+                              inputBudget: HanlinAppleMediaInputBudget) throws -> Self {
+        // An external audio source can coexist with an inline custom catalog.
+        // It does not select the shared policy's options-only wire branch.
+        try inputBudget.validateWireByteCount(json.utf8.count, externalInputs: false)
         guard let data = json.data(using: .utf8),
               let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let raw = object["operation"] as? String,
               let operation = HanlinShazamOperation(rawValue: raw) else { throw invalid("operation_required") }
         try validateObject(object, keys: operation.requestKeys)
         if let references = object["references"] {
+            guard let nativeReferences = references as? NSArray else { throw invalid("invalid_references") }
+            // Enforce the original input count before the element-wise Swift
+            // bridge and row validation. An external audio input keeps its slot.
+            let reservedInputs = externalAudioProvided ? 1 : 0
+            guard nativeReferences.count <= inputBudget.maximumInputCount - reservedInputs else {
+                throw HanlinMediaRequest.invalid("input_count_limit_exceeded")
+            }
             guard let rows = references as? [[String: Any]] else { throw invalid("invalid_references") }
             for row in rows {
                 try validateObject(row, keys: ["identifier", "signatureBase64", "title", "subtitle", "artist"])
             }
         }
         let result = try JSONDecoder().decode(Self.self, from: data)
-        try result.validate(externalAudioProvided: externalAudioProvided)
+        try result.validate(externalAudioProvided: externalAudioProvided, inputBudget: inputBudget)
         return result
     }
 
     public func validate(externalAudioProvided: Bool = false) throws {
-        let data = try JSONEncoder().encode(self)
+        try validate(externalAudioProvided: externalAudioProvided, inputBudget: .standard)
+    }
+
+    public func validate(externalAudioProvided: Bool = false,
+                         inputBudget: HanlinAppleMediaInputBudget) throws {
+        _ = try validatedNonAudioAdmission(externalAudioProvided: externalAudioProvided, inputBudget: inputBudget)
+    }
+
+    /// Validation reserves the actual decoded non-audio inputs before an audio
+    /// snapshot is read. This value is byte accounting, never file authority.
+    /// Native execution uses its own ledger and records each acquired input once.
+    func validatedNonAudioAdmission(externalAudioProvided: Bool,
+                                    inputBudget: HanlinAppleMediaInputBudget) throws -> HanlinAppleMediaInputAdmission {
+        try inputBudget.validate()
+        let encodedCount = try validateSourceValues(externalAudioProvided: externalAudioProvided,
+                                                   inputBudget: inputBudget)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.withoutEscapingSlashes]
+        let data = try encoder.encode(self)
+        try inputBudget.validateSerializedRequestByteCount(data.count, inlineEncodedByteCount: encodedCount)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw Self.invalid("object_required") }
         try Self.validateObject(object, keys: operation.requestKeys)
+        var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
+        func record(_ value: String, name: String) throws {
+            let bytes = try Self.bytes(value, name: name, admission: admission)
+            try admission.recordByteCount(bytes.count, kind: .inline)
+        }
         if operation.usesAudio {
             guard (audioBase64 != nil) != externalAudioProvided else { throw Self.invalid("exactly_one_authorized_audio_source_required") }
-            if let audioBase64 { _ = try Self.bytes(audioBase64, name: "audio") }
         } else if externalAudioProvided { throw Self.invalid("audio_not_used_by_operation") }
         if [.signatureInfo, .sliceSignature, .matchSignature].contains(operation) {
             guard let signatureBase64 else { throw Self.invalid("signature_required") }
-            _ = try Self.bytes(signatureBase64, name: "signature")
+            try record(signatureBase64, name: "signature")
         }
         if operation.matchesAudio || operation == .catalogInfo {
             guard let catalog else { throw Self.invalid("explicit_catalog_required") }
             if catalog == .custom {
                 guard let customCatalogBase64 else { throw Self.invalid("custom_catalog_required") }
-                _ = try Self.bytes(customCatalogBase64, name: "custom_catalog")
+                try record(customCatalogBase64, name: "custom_catalog")
             } else if customCatalogBase64 != nil { throw Self.invalid("custom_catalog_disallowed_for_shazam") }
         }
         if let timeoutSeconds,
@@ -114,14 +152,84 @@ public struct HanlinShazamRequest: Codable, Sendable {
             for reference in references {
                 guard !reference.identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                       identifiers.insert(reference.identifier).inserted else { throw Self.invalid("unique_reference_identifiers_required") }
-                _ = try Self.bytes(reference.signatureBase64, name: "reference_signature")
+                try record(reference.signatureBase64, name: "reference_signature")
             }
         }
+        if operation.usesAudio {
+            if let audioBase64 {
+                _ = try Self.bytes(audioBase64, name: "audio", admission: admission)
+            } else if externalAudioProvided {
+                // The actual data/file kind and byte count are checked by the
+                // original resource path. Reserve an input slot before that read.
+                _ = try admission.maximumNextReadByteCount(for: .file)
+            }
+        }
+        return admission
     }
 
     static func bytes(_ value: String, name: String) throws -> Data {
+        try bytes(value, name: name, admission: HanlinAppleMediaInputAdmission(budget: .standard))
+    }
+
+    static func bytes(_ value: String, name: String,
+                      admission: HanlinAppleMediaInputAdmission) throws -> Data {
+        let maximum = try admission.maximumNextReadByteCount(for: .inline)
+        guard value.utf8.count <= (try HanlinAppleMediaInputBudget.encodedByteCount(for: maximum)) else {
+            throw HanlinMediaRequest.invalid("inline_input_byte_limit_exceeded")
+        }
         guard let data = Data(base64Encoded: value), !data.isEmpty else { throw invalid(name + "_requires_nonempty_base64") }
+        try admission.validateByteCount(data.count, kind: .inline)
         return data
+    }
+
+    /// Bound already-owned typed fields before the original JSONEncoder runs.
+    /// Exact serialized metadata and actual Base64 padding are checked afterward.
+    private func validateSourceValues(externalAudioProvided: Bool,
+                                      inputBudget: HanlinAppleMediaInputBudget) throws -> Int {
+        var overhead = 0
+        func text(_ value: String?) throws {
+            guard let value else { return }
+            let count = value.utf8.count
+            guard count <= inputBudget.maximumRequestOverheadByteCount - overhead else {
+                throw HanlinMediaRequest.invalid("request_overhead_byte_limit_exceeded")
+            }
+            overhead += count
+        }
+        try text(operation.rawValue)
+        try text(catalog?.rawValue)
+        var inputs = externalAudioProvided ? 1 : 0
+        var encoded = 0
+        let maximumOne = try HanlinAppleMediaInputBudget.encodedByteCount(for:
+            min(inputBudget.maximumInlineInputByteCount,
+                min(inputBudget.maximumTotalInlineInputByteCount, inputBudget.maximumTotalSnapshotByteCount)))
+        let maximumTotal = try inputBudget.maximumRequestByteCount() - inputBudget.maximumRequestOverheadByteCount
+        func binary(_ value: String?) throws {
+            guard let value else { return }
+            guard inputs < inputBudget.maximumInputCount else {
+                throw HanlinMediaRequest.invalid("input_count_limit_exceeded")
+            }
+            inputs += 1
+            let count = value.utf8.count
+            guard count <= maximumOne else { throw HanlinMediaRequest.invalid("inline_input_byte_limit_exceeded") }
+            guard count <= maximumTotal - encoded else {
+                throw HanlinMediaRequest.invalid("total_inline_input_byte_limit_exceeded")
+            }
+            encoded += count
+        }
+        try binary(audioBase64)
+        try binary(signatureBase64)
+        try binary(customCatalogBase64)
+        if let references {
+            guard references.count <= inputBudget.maximumInputCount - inputs else {
+                throw HanlinMediaRequest.invalid("input_count_limit_exceeded")
+            }
+            for reference in references {
+                try text(reference.identifier); try text(reference.title)
+                try text(reference.subtitle); try text(reference.artist)
+                try binary(reference.signatureBase64)
+            }
+        }
+        return encoded
     }
     static func invalid(_ value: String) -> HanlinAppleDeviceServiceError { .invalidRequest("shazam_" + value) }
     private static func validateObject(_ object: [String: Any], keys: Set<String>) throws {

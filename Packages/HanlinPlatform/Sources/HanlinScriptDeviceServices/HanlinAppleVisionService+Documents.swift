@@ -10,11 +10,12 @@ extension HanlinAppleVisionService {
     /// worker keeps coordinated file/ImageIO preparation off the calling actor;
     /// its lifetime is joined and cancelled by this original service invocation.
     func executeDocument(_ options: HanlinVisionOperationRequest,
-                         input: HanlinAppleVisionInput?) async throws -> HanlinVisionOperationResult {
+                         input: HanlinAppleVisionInput?,
+                         inputBudget: HanlinAppleVisionInputBudget) async throws -> HanlinVisionOperationResult {
         #if !os(watchOS)
         let cancellation = HanlinAppleVisionCancellation()
         let work = Task.detached(priority: .userInitiated) {
-            try await Self.performDocument(options, input: input, cancellation: cancellation)
+            try await Self.performDocument(options, input: input, inputBudget: inputBudget, cancellation: cancellation)
         }
         return try await withTaskCancellationHandler {
             do {
@@ -36,7 +37,7 @@ extension HanlinAppleVisionService {
 #if !os(watchOS)
 extension HanlinAppleVisionService {
     private static func performDocument(_ options: HanlinVisionOperationRequest,
-                                        input: HanlinAppleVisionInput?,
+                                        input: HanlinAppleVisionInput?, inputBudget: HanlinAppleVisionInputBudget,
                                         cancellation: HanlinAppleVisionCancellation) async throws -> HanlinVisionOperationResult {
         try Task.checkCancellation()
         try cancellation.check()
@@ -104,8 +105,10 @@ extension HanlinAppleVisionService {
             result.warnings.append("Simulator document analysis uses native advertised CPU stages: " + selectedStages.sorted().joined(separator: ", "))
         }
         #endif
+        var admission = try HanlinAppleVisionInputAdmission(budget: inputBudget)
         let prepared = try prepare(input: input, base64: options.imageBase64, orientation: options.orientation,
-                                   maximumDimension: options.maximumImageDimension, cancellation: cancellation)
+                                   maximumDimension: options.maximumImageDimension, admission: &admission,
+                                   cancellation: cancellation)
         defer { prepared.resource.cleanup() }
         result.image = prepared.info
         try Task.checkCancellation()

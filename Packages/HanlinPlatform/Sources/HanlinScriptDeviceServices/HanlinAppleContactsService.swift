@@ -56,8 +56,13 @@ public actor HanlinAppleContactsService {
     }
 
     public func execute(_ request: HanlinContactOperationRequest) async throws -> HanlinContactOperationResult {
+        try await execute(request, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinContactOperationRequest,
+                        inputBudget: HanlinAppleContactsInputBudget) async throws -> HanlinContactOperationResult {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         if request.operation == .authorizationStatus {
             return result(request)
         }
@@ -113,7 +118,7 @@ public actor HanlinAppleContactsService {
                 }
                 contact = mutable
             }
-            if let fields = request.item { try Self.apply(fields, to: contact) }
+            if let fields = request.item { try Self.apply(fields, to: contact, inputBudget: inputBudget) }
             try Task.checkCancellation()
             let save = CNSaveRequest()
             save.shouldRefetchContacts = true
@@ -203,17 +208,7 @@ public actor HanlinAppleContactsService {
             receipt.affectedIdentifiers = contacts.map(\.identifier)
             return receipt
         case .importVCard:
-            guard let data = Data(base64Encoded: request.vCardBase64 ?? "") else {
-                throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard")
-            }
-            let imported = try CNContactVCardSerialization.contacts(with: data)
-            guard !imported.isEmpty else { throw HanlinAppleDeviceServiceError.invalidRequest("empty_vcard") }
-            let contacts = try imported.map { value -> CNMutableContact in
-                guard let mutable = value.mutableCopy() as? CNMutableContact else {
-                    throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard_mutability")
-                }
-                return mutable
-            }
+            let contacts = try Self.preparedVCardContacts(request.vCardBase64 ?? "", inputBudget: inputBudget)
             let save = CNSaveRequest()
             save.shouldRefetchContacts = true
             for contact in contacts { save.add(contact, toContainerWithIdentifier: request.containerIdentifier) }
@@ -221,6 +216,31 @@ public actor HanlinAppleContactsService {
             try store.execute(save)
             return verifiedMutation(request, identifiers: contacts.map(\.identifier))
         }
+    }
+
+    /// The original parser and mutable-copy preparation, before the one original
+    /// save transaction. Byte admission precedes parsing; the native parser can
+    /// allocate before its result count is known. No alternative vCard parser.
+    nonisolated static func preparedVCardContacts(
+        _ base64: String,
+        inputBudget: HanlinAppleContactsInputBudget
+    ) throws -> [CNMutableContact] {
+        try Task.checkCancellation()
+        let data = try inputBudget.vCardData(base64, invalidReason: "contact_vcard")
+        let imported = try CNContactVCardSerialization.contacts(with: data)
+        try Task.checkCancellation()
+        guard !imported.isEmpty else { throw HanlinAppleDeviceServiceError.invalidRequest("empty_vcard") }
+        try inputBudget.validateImportedContactCount(imported.count)
+        var contacts: [CNMutableContact] = []
+        contacts.reserveCapacity(imported.count)
+        for value in imported {
+            try Task.checkCancellation()
+            guard let mutable = value.mutableCopy() as? CNMutableContact else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard_mutability")
+            }
+            contacts.append(mutable)
+        }
+        return contacts
     }
 
     private func authorize() async throws {
@@ -358,7 +378,12 @@ public actor HanlinAppleContactsService {
     }
 
     nonisolated static func apply(_ fields: HanlinContactFields, to contact: CNMutableContact) throws {
-        try fields.validate()
+        try apply(fields, to: contact, inputBudget: .standard)
+    }
+
+    nonisolated static func apply(_ fields: HanlinContactFields, to contact: CNMutableContact,
+                                  inputBudget: HanlinAppleContactsInputBudget) throws {
+        try fields.validate(inputBudget: inputBudget)
         let clear = Set(fields.clearFields ?? [])
         if let value = fields.contactType { contact.contactType = value == .organization ? .organization : .person }
         if let value = fields.namePrefix { contact.namePrefix = value }
@@ -408,7 +433,7 @@ public actor HanlinAppleContactsService {
                 .init(label: $0.label, value: CNInstantMessageAddress(username: $0.username, service: $0.service))
             }
         }
-        if let image = fields.imageBase64 { contact.imageData = Data(base64Encoded: image) }
+        if let image = fields.imageBase64 { contact.imageData = try inputBudget.imageData(image) }
         if clear.contains("namePrefix") { contact.namePrefix = "" }
         if clear.contains("givenName") { contact.givenName = "" }
         if clear.contains("middleName") { contact.middleName = "" }

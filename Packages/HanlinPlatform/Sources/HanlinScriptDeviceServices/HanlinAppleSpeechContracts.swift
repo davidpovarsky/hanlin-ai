@@ -85,9 +85,17 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
     public init(operation: HanlinSpeechOperation) { self.operation = operation }
     public var effectiveEngine: HanlinSpeechEngine { [.detectActivity, .detectActivityPCM].contains(operation) ? .detector : (engine ?? .transcriber) }
 
+    /// Non-PCM requests reuse the original trusted Media policy. The 32 MiB
+    /// metadata allowance preserves the already-qualified legacy file request
+    /// with a contextual string larger than the separate 24 MiB PCM wire cap.
+    /// All input-kind/count/aggregate byte defaults remain the Media defaults.
+    /// Static Swift policy is not Codable and cannot be supplied by request JSON.
+    public static let defaultFileInputBudget = HanlinAppleMediaInputBudget(
+        maximumRequestOverheadByteCount: 32 * 1_024 * 1_024)
+
     /// Bounded finite PCM transport entry point. Hosts select this decoder from
     /// the already-admitted operation ID, before allocating/parsing JSON data.
-    /// The existing file decoder keeps its original file-size behavior.
+    /// File requests use their separate trusted input policy below.
     public static func decodePCM(_ json: String, externalPCMProvided: Bool = false) throws -> Self {
         guard json.utf8.count <= HanlinAppleSpeechStreamLimits.standard.maximumWireBytes else {
             throw invalid("pcm_wire_byte_limit_exceeded")
@@ -99,11 +107,21 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String, externalAudioProvided: Bool = false) throws -> Self {
-        try decodeData(Data(json.utf8), externalAudioProvided: externalAudioProvided, externalPCMProvided: false)
+        try decode(json, externalAudioProvided: externalAudioProvided, inputBudget: defaultFileInputBudget)
+    }
+
+    public static func decode(_ json: String, externalAudioProvided: Bool = false,
+                              inputBudget: HanlinAppleMediaInputBudget) throws -> Self {
+        // One external audio input excludes inline audio, so only options remain
+        // in that wire request. This decoder never resolves a path or a grant.
+        try inputBudget.validateWireByteCount(json.utf8.count, externalInputs: externalAudioProvided)
+        return try decodeData(Data(json.utf8), externalAudioProvided: externalAudioProvided,
+                              externalPCMProvided: false, inputBudget: inputBudget)
     }
 
     private static func decodeData(_ data: Data, externalAudioProvided: Bool,
-                                   externalPCMProvided: Bool) throws -> Self {
+                                   externalPCMProvided: Bool,
+                                   inputBudget: HanlinAppleMediaInputBudget = defaultFileInputBudget) throws -> Self {
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let name = object["operation"] as? String, let operation = HanlinSpeechOperation(rawValue: name) else {
             throw invalid("operation_required")
@@ -120,11 +138,21 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
             for chunk in chunks { try validateObject(chunk, keys: ["framePosition", "frameCount", "planes"]) }
         }
         let request = try JSONDecoder().decode(Self.self, from: data)
-        try request.validate(externalAudioProvided: externalAudioProvided, externalPCMProvided: externalPCMProvided)
+        try request.validate(externalAudioProvided: externalAudioProvided, externalPCMProvided: externalPCMProvided,
+                             inputBudget: inputBudget)
         return request
     }
 
     public func validate(externalAudioProvided: Bool = false, externalPCMProvided: Bool = false) throws {
+        try validate(externalAudioProvided: externalAudioProvided, externalPCMProvided: externalPCMProvided,
+                     inputBudget: Self.defaultFileInputBudget)
+    }
+
+    public func validate(externalAudioProvided: Bool = false, externalPCMProvided: Bool = false,
+                         inputBudget: HanlinAppleMediaInputBudget) throws {
+        let fileInlineEncodedByteCount: Int?
+        if operation.isPCMOperation { fileInlineEncodedByteCount = nil }
+        else { fileInlineEncodedByteCount = try validateFileSourceValues(inputBudget: inputBudget) }
         // Validate PCM bounds before encoding a typed request for the existing
         // strict operation-key check; no native objects or model calls occur.
         if operation.requiresPCM {
@@ -155,7 +183,15 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
             try Self.unique(transcriptionOptions); try Self.unique(reportingOptions)
             try Self.unique(attributeOptions); try Self.unique(contentHints)
         }
-        let encoded = try JSONEncoder().encode(self)
+        let encoder = JSONEncoder()
+        // Preserve the original PCM encoder exactly. File Base64 slashes are
+        // payload bytes, rather than an accidental metadata-escaping charge.
+        if !operation.isPCMOperation { encoder.outputFormatting = [.withoutEscapingSlashes] }
+        let encoded = try encoder.encode(self)
+        if let fileInlineEncodedByteCount {
+            try inputBudget.validateSerializedRequestByteCount(encoded.count,
+                inlineEncodedByteCount: fileInlineEncodedByteCount)
+        }
         if operation.isPCMOperation && encoded.count > HanlinAppleSpeechStreamLimits.standard.maximumWireBytes {
             throw Self.invalid("pcm_wire_byte_limit_exceeded")
         }
@@ -164,7 +200,9 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
         if let locale, locale.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { throw Self.invalid("empty_locale") }
         if operation.requiresAudio {
             guard externalAudioProvided != (audioBase64 != nil) else { throw Self.invalid("exactly_one_audio_input_required") }
-            if let audioBase64, Data(base64Encoded: audioBase64)?.isEmpty != false { throw Self.invalid("invalid_audio_base64") }
+            if let audioBase64 {
+                _ = try Self.fileAudioData(audioBase64, admission: HanlinAppleMediaInputAdmission(budget: inputBudget))
+            }
         } else if externalAudioProvided { throw Self.invalid("audio_input_not_applicable") }
 
         if [.reserveLocale, .releaseLocale, .transcribeFile, .transcribePCM].contains(operation) ||
@@ -216,6 +254,59 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
         if let audioTrackID, audioTrackID == 0 { throw Self.invalid("nonzero_audio_track_id_required") }
         try Self.unique(transcriptionOptions); try Self.unique(reportingOptions)
         try Self.unique(attributeOptions); try Self.unique(contentHints)
+    }
+
+    /// Bound already-owned file/legacy values before JSONEncoder allocates its
+    /// strict-field-validation copy. Count empty strings and option elements;
+    /// exact JSON punctuation/escaping is checked after that bounded encoding.
+    private func validateFileSourceValues(inputBudget: HanlinAppleMediaInputBudget) throws -> Int {
+        try inputBudget.validate()
+        guard pcmFormat == nil, chunks == nil else { throw Self.invalid("unexpected_operation_parameter") }
+        var overhead = 0
+        func add(_ count: Int) throws {
+            guard count >= 0, count <= inputBudget.maximumRequestOverheadByteCount - overhead else {
+                throw HanlinMediaRequest.invalid("request_overhead_byte_limit_exceeded")
+            }
+            overhead += count
+        }
+        func text(_ value: String?) throws { if let value { try add(value.utf8.count) } }
+        func strings(_ values: [String]?) throws {
+            if let values {
+                try add(values.count)
+                for value in values { try text(value) }
+            }
+        }
+        func options<T: RawRepresentable>(_ values: [T]?) throws where T.RawValue == String {
+            if let values {
+                try add(values.count)
+                for value in values { try text(value.rawValue) }
+            }
+        }
+        try text(operation.rawValue); try text(engine?.rawValue); try text(companionEngine?.rawValue)
+        try text(locale); try strings(contextualStrings); try text(taskHint?.rawValue)
+        try options(transcriptionOptions); try options(reportingOptions)
+        try options(attributeOptions); try options(contentHints)
+        try text(modelRetention?.rawValue); try text(priority?.rawValue); try text(sensitivity?.rawValue)
+        guard let audioBase64 else { return 0 }
+        try inputBudget.validateInputCount(1)
+        let maximum = min(inputBudget.maximumInlineInputByteCount,
+            min(inputBudget.maximumTotalInlineInputByteCount, inputBudget.maximumTotalSnapshotByteCount))
+        guard audioBase64.utf8.count <= (try HanlinAppleMediaInputBudget.encodedByteCount(for: maximum)) else {
+            throw HanlinMediaRequest.invalid("inline_input_byte_limit_exceeded")
+        }
+        return audioBase64.utf8.count
+    }
+
+    /// Foundation remains the only Base64 decoder. Actual decoded bytes enforce
+    /// padding-sensitive bounds while preserving the original Speech error.
+    static func fileAudioData(_ value: String, admission: HanlinAppleMediaInputAdmission) throws -> Data {
+        let maximum = try admission.maximumNextReadByteCount(for: .inline)
+        guard value.utf8.count <= (try HanlinAppleMediaInputBudget.encodedByteCount(for: maximum)) else {
+            throw HanlinMediaRequest.invalid("inline_input_byte_limit_exceeded")
+        }
+        guard let data = Data(base64Encoded: value), !data.isEmpty else { throw invalid("invalid_audio_base64") }
+        try admission.validateByteCount(data.count, kind: .inline)
+        return data
     }
 
     private static func validateObject(_ object: [String: Any], keys: Set<String>) throws {
