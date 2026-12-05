@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-05T19:15:41.648433+00:00",
+  "operation": "OTZ-SDK3AEB-NATIVE20-PUBLISH-82e3b3e5",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source/Scripts/SDK/native_artifacts.py",
+    "publish",
+    "--catalog",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/publisher-handoff/publish/native-artifacts.json",
+    "--assets",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/assets"
+  ],
+  "publisherSHA256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+  "catalogSHA256Before": "76e3621b8e15bb50a9c4266306a374b8d0fd536dabd848f6773486ebbc95ce02",
+  "decisionSHA256": "45671bec43a750eccd0725270b96210779f3bc039777ce896c66438157f1cf39",
+  "freeBytesBefore": 10087579648,
+  "maxSequentialReadbackFileBytes": 76373168,
+  "pid": 9300,
+  "publisherPID": 9306
+}

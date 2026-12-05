@@ -1,0 +1,518 @@
+{
+  "schema": "otz-sdk15-original-source-membership-v1",
+  "atUTC": "2026-12-05T19:09:08.544418+00:00",
+  "generatorSource": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "native04Source": "306d1970e77b19778716bca3b2c06ac1f368d6f9",
+  "graphPath": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-qualification04/dump-package.stdout",
+  "graphSHA256": "259f819a6936338985bbbadbbb411c60a841eb9d059775777561f01d772dbab2",
+  "packageSHA256": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+  "applicationSourceCount": 643,
+  "selectedProducts": [
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptExtensions",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "missingStandaloneTypes": [
+    {
+      "type": "HanlinAgentWorkspaceAccess",
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "bfe2ae54061066d43ec19867a77ba5ee8e6ff385a12942284ffc7910888a1bfa",
+      "sameAsNative04Source": true
+    },
+    {
+      "type": "HanlinSystemServicesBroker",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "63f573ba078b841c4582da142704d576fe9b41d51e30460de71c66706c90fde5",
+      "sameAsNative04Source": true
+    },
+    {
+      "type": "MiniAppsStudioLibraryLoadState",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+      "sameAsNative04Source": true
+    },
+    {
+      "type": "MiniAppsDeveloperWorkspace",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "0dd7f82fc9f8bc3e10a1dfcfaf77a4addaed26cb8844a0a7665048c5033ddb2a",
+      "sameAsNative04Source": true
+    },
+    {
+      "type": "MiniAppsEditorInspection",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "bb1e8f08c2193a3f823a15bd57156282f05a141893de50c2bd8d382c07d874c1",
+      "sameAsNative04Source": true
+    },
+    {
+      "type": "HanlinRuntimeAppleBinding",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "29b93fceeb6a0fad3f7dace346bc294e8defbf206d5a391bde5cadac26af522f",
+      "sameAsNative04Source": true
+    },
+    {
+      "type": "SkillRuntimeContract",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+      "target": "AI_Hanlin",
+      "presentInActualSelected15": true,
+      "sha256": "f55711a2584481a336a86d83e36bc7490712c5fdc2e25637ba4736caac03dcb2",
+      "sameAsNative04Source": true
+    }
+  ],
+  "scope": "Actual unchanged original generated SwiftPM source membership, not compiler/runtime acceptance. Standalone MiniApps PBX shared-source list remains separate and its failed native25 is NOT_RUN.",
+  "applicationDependencies": [
+    {
+      "byName": [
+        "HanlinPresentationKit",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinRichUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinChatUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinAgentTestingUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinChatPresentation",
+        null
+      ]
+    },
+    {
+      "product": [
+        "A2UISwiftCore",
+        "a2ui",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "A2UISwiftUI",
+        "a2ui",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "BasicCatalog",
+        "a2ui",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "BasicCatalogSwiftUI",
+        "a2ui",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "SwiftTreeSitter",
+        "swift-tree-sitter",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "TreeSitter",
+        "tree-sitter",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "TreeSitterBash",
+        "tree-sitter-bash",
+        null,
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinSkillFormat",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinHostContracts",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinAgentCore",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinPersistenceAdapters",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinParityMiniApp",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinSefariaMiniApp",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "TorahLibraryKit",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinWikipediaMiniApp",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinTextStudioMiniApp",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinMiniAppCore",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinNativeScriptRuntime",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinExpoRuntime",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinExpoNativeAPI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptDeviceServices",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptingApplicationRuntime",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptExtensions",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptingSDK",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptStore",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptCompiler",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinScriptContracts",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "CQuickJS",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinPlatformContracts",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "IOSSystemLite",
+        null
+      ]
+    },
+    {
+      "product": [
+        "MCP",
+        "swift-sdk",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "SWCompression",
+        "SWCompression",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "Logging",
+        "swift-log",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "CoreXLSX",
+        "CoreXLSX",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "RichTextKit",
+        "RichTextKit",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "LaTeXSwiftUI",
+        "LaTeXSwiftUI",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "ZIPFoundation",
+        "ZIPFoundation",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "MarkdownUI",
+        "MarkdownUI",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "SwiftStreamingMarkdown",
+        "hanlin-streaming-markdown",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "SwiftSoup",
+        "SwiftSoup",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "LLM",
+        "LLM.swift",
+        null,
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinProductSplit",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinA2UI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinLocalization",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinExtensionContracts",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinTranslationUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "ExpoWidgets",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "ExpoWidgetsHost",
+        null
+      ]
+    },
+    {
+      "product": [
+        "LRUCache",
+        "LRUCache",
+        null,
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinCameraCaptureUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinExternalBridge",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinExternalBridgeUI",
+        null
+      ]
+    },
+    {
+      "product": [
+        "HanlinNodeBridge",
+        "HanlinNodeBridge",
+        null,
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinPythonBridge",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinAgentActivityCore",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinAgentActivityUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinWidgetUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinMiniAppsUI",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinMiniAppsBridge",
+        null
+      ]
+    },
+    {
+      "byName": [
+        "HanlinMiniAppsPicker",
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "started": "2026-12-05T18:42:10.075767+00:00",
+  "owner": "/root/sdk_documents",
+  "scope": "Original production_runtimes25 after exactly two existing HostContracts PBX membership additions and original resolved Kit lock; original implementation/runner/native producer outputs unchanged",
+  "sourceRevision": "306d1970e77b19778716bca3b2c06ac1f368d6f9",
+  "sourceBase": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25-host-graph-repair/source",
+  "status": "ORIGINAL_RUNNER_TERMINAL",
+  "toolchain": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "storagePlan": {
+    "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25-host-graph-repair/source",
+    "workspace_lock_key": "ed74aa5055fbe8d0a8fd0b09.workspace.lock",
+    "project": "HanlinAI",
+    "profile": "otz-original-hostcontracts-production25-ios272",
+    "job_key": "66019785ca21180e59497855",
+    "package_key": "39cb2b033e25cb17889da186",
+    "derived": "/Users/m1/caches/managed/derived/66019785ca21180e59497855",
+    "sources": "/Users/m1/caches/managed/sources/66019785ca21180e59497855",
+    "packages": "/Users/m1/caches/managed/packages/39cb2b033e25cb17889da186"
+  },
+  "originalRunnerSHA256": "f2988fc3e79e05798d8747cd552d97d567de43f57535d2e28c1515f9e1e9b79c",
+  "resourceWrapperSHA256": "ed8e303ca3b7109da7039ba5c67c8184ebef9c46b917d0e60c39cce9ba3d2836",
+  "equivalenceReceiptSHA256": "5d35e925a1a24f7382973f620c9130be0ba367c5c77efc94746d181161ce0e78",
+  "cacheReuse": {
+    "derived": "/Users/m1/caches/managed/derived/dd6f9d76d5d2c14fc852b6b6",
+    "sources": "/Users/m1/caches/managed/sources/2c6cb4cbeab2764b1366a985",
+    "owner": "/root/sdk_documents",
+    "priorAttempt": "Original27.2 execution02 terminal BUILD_FAILED",
+    "newPlanDerivedUnused": "/Users/m1/caches/managed/derived/66019785ca21180e59497855",
+    "newPlanSourcesUnused": "/Users/m1/caches/managed/sources/66019785ca21180e59497855",
+    "reusePassingTestProof": false,
+    "fullOriginalBuildAnd25SelectorsExecute": true
+  },
+  "freeBytesBefore": 15359754240,
+  "incrementalBudget": {
+    "ownGrowthGiB": 5,
+    "ownMarginGiB": 1,
+    "otherProducerReservedGiB": 8,
+    "coreHostReservedBytes": 0,
+    "basis": "All source/prepared20/runtime and current27.2 compiled external dependency cache already materialized. Own growth covers fresh original simulator (~2.3GB observed), changed-source recompilation/intermediate overlap, app/tests/fixtures/producer export; only5GiB growth is reserved, not prior cumulative output. Other producer4GiB+4GiB margin retained. Core explicitly released its unconsumed1.5GB host reservation before this attempt."
+  },
+  "combinedRequiredFreeBytes": 15032385536,
+  "actualRuntime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "version": "27.2",
+    "buildversion": "24B8117",
+    "supportedArchitectures": [
+      "arm64"
+    ]
+  },
+  "actualSDK": "27.2",
+  "resolvedLockBeforeSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec",
+  "effectiveEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "PATH": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25-host-graph-repair/bin:/opt/homebrew/opt/python@3.12/libexec/bin:/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "SPLIT_EVIDENCE": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25-host-graph-repair/execution04",
+    "SPLIT_DERIVED_DATA": "/Users/m1/caches/managed/derived/dd6f9d76d5d2c14fc852b6b6",
+    "SPLIT_NATIVE_TEST_SCOPE": "production_runtimes",
+    "SPLIT_REUSE_NATIVE_PROOF": "0",
+    "SPLIT_EXECUTION_ORIGIN": "local-mac",
+    "OTZ_XCODE_COMMAND_LOG": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25-host-graph-repair/execution04/effective-xcode-commands.jsonl"
+  },
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25-host-graph-repair/source/Scripts/ProductSplit/run_native_acceptance.py"
+  ],
+  "nativeStarted": "2026-12-05T18:42:12.766807+00:00",
+  "runnerPID": 88935,
+  "exit": 1,
+  "originalAcceptance": {
+    "status": "BUILD_FAILED",
+    "ui": "NOT_RUN",
+    "storage_boundary": "NOT_RUN",
+    "test_scope": "production_runtimes",
+    "selectors": [
+      "HanlinMiniAppsTests/CrossAppInvocationTests",
+      "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests",
+      "HanlinMiniAppsUITests/MiniAppsPreferencesInteractionUITests/testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests",
+      "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests"
+    ],
+    "simulator": "39078D57-2692-40CA-899C-94128A8EFA1B",
+    "architecture": "arm64",
+    "error": "xcodebuild exit 65; see build.log",
+    "duration_seconds": 614.4237258434296
+  },
+  "finished": "2026-12-05T18:52:27.329627+00:00",
+  "freeBytesAfter": 12350824448,
+  "resolvedLockAfterSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec"
+}

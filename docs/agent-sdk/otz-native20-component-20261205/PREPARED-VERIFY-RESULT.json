@@ -1,0 +1,159 @@
+{
+  "status": "VERIFIED_ORIGINAL_PREPARED_FULL20",
+  "started_at": "2026-12-05T17:23:39.888881+00:00",
+  "ended_at": "2026-12-05T17:23:41.938836+00:00",
+  "exit_code": 0,
+  "source": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "artifact_id": 15812850452,
+  "artifact_sha256": "6aff68e3fa1e52af930487bdd2eeb9ea64d4d84d30a2fdb9d5b9b538e6b2fdbb",
+  "catalog_sha256": "76e3621b8e15bb50a9c4266306a374b8d0fd536dabd848f6773486ebbc95ce02",
+  "catalog_state": "prepared",
+  "catalog_unchanged": true,
+  "verifier_unchanged": true,
+  "archive_count": 20,
+  "native_slice_count": 36,
+  "assets": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/assets",
+  "checks": [
+    {
+      "target": "ReactNativeHeaders",
+      "archive": "ReactNativeHeaders.xcframework.zip",
+      "bytes": 2220185,
+      "sha256": "07308f1396b99af3869dfddae0ab0b5e516e003b1139e99712d7df579fa4dbbb",
+      "matches": true
+    },
+    {
+      "target": "React",
+      "archive": "React.xcframework.zip",
+      "bytes": 21788220,
+      "sha256": "49f1c6e2afaf34d96199b292da71b4d17368e38843ff4e2e4f332fa72e728a6a",
+      "matches": true
+    },
+    {
+      "target": "ReactNativeDependencies",
+      "archive": "ReactNativeDependencies.xcframework.zip",
+      "bytes": 4839521,
+      "sha256": "504cc21eafccbc670002ae099cc0eca6d9dac04e576fe2e1446ea3df6e0a43e3",
+      "matches": true
+    },
+    {
+      "target": "hermesvm",
+      "archive": "hermesvm.xcframework.zip",
+      "bytes": 5311162,
+      "sha256": "12568d390897d770570c10abfff9a6502c14912457742d6aafe2eb52bfadd841",
+      "matches": true
+    },
+    {
+      "target": "ExpoModulesJSI",
+      "archive": "ExpoModulesJSI.xcframework.zip",
+      "bytes": 7973546,
+      "sha256": "1a033aceb040823f53b663f90911a046eef13119cb82cb4335edcdcbe68b2f62",
+      "matches": true
+    },
+    {
+      "target": "ExpoModulesCore",
+      "archive": "ExpoModulesCore.xcframework.zip",
+      "bytes": 14697438,
+      "sha256": "acf96f9b56acd1e379a71afd07296b5cd8e580cc783538d932c1a75519eb5b8a",
+      "matches": true
+    },
+    {
+      "target": "ExpoModulesWorklets",
+      "archive": "ExpoModulesWorklets.xcframework.zip",
+      "bytes": 1061338,
+      "sha256": "582112403a03c294edb1ec280c6efb650da3a82372789a81cf32a1cd6b76ac54",
+      "matches": true
+    },
+    {
+      "target": "ExpoUI",
+      "archive": "ExpoUI.xcframework.zip",
+      "bytes": 20072687,
+      "sha256": "aa68e83fd39ff406d06d1a4053b39526a08b0caaf491dda989433e7218e5fc28",
+      "matches": true
+    },
+    {
+      "target": "ExpoAsset",
+      "archive": "ExpoAsset.xcframework.zip",
+      "bytes": 236279,
+      "sha256": "05188704c6e50707c901e6d6f771741d4e3f36f0c5c190f5be238eeb7e0818b8",
+      "matches": true
+    },
+    {
+      "target": "ExpoBrownfield",
+      "archive": "ExpoBrownfield.xcframework.zip",
+      "bytes": 1177660,
+      "sha256": "caaf34abf0d81eb8f490f0b575cb0c1a9ff003e7049396d9af0032fd5d21d5d8",
+      "matches": true
+    },
+    {
+      "target": "Libffi",
+      "archive": "Libffi.xcframework.zip",
+      "bytes": 52120,
+      "sha256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+      "matches": true
+    },
+    {
+      "target": "TNSWidgets",
+      "archive": "TNSWidgets.xcframework.zip",
+      "bytes": 5898178,
+      "sha256": "861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e",
+      "matches": true
+    },
+    {
+      "target": "NSCWinterTC",
+      "archive": "NSCWinterTC.xcframework.zip",
+      "bytes": 2843711,
+      "sha256": "2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190",
+      "matches": true
+    },
+    {
+      "target": "NodeMobile",
+      "archive": "NodeMobile.xcframework.zip",
+      "bytes": 62632862,
+      "sha256": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+      "matches": true
+    },
+    {
+      "target": "Python",
+      "archive": "Python.xcframework.zip",
+      "bytes": 38395469,
+      "sha256": "cd0978e95d2b68ac234cf2bad7d8ac83e4ed3afd6266bee402141e3ed9eb2d13",
+      "matches": true
+    },
+    {
+      "target": "HanlinExpoHeaderSupport",
+      "archive": "HanlinExpoHeaderSupport.zip",
+      "bytes": 10675681,
+      "sha256": "90b3af259a3347adffb021f56e66ff82e926ea1e8668d5774b1d384650394c45",
+      "matches": true
+    },
+    {
+      "target": "HanlinExpoWidgetRuntimeSupport",
+      "archive": "HanlinExpoWidgetRuntimeSupport.zip",
+      "bytes": 40469,
+      "sha256": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+      "matches": true
+    },
+    {
+      "target": "HanlinNativeScriptHostSupport",
+      "archive": "HanlinNativeScriptHostSupport.zip",
+      "bytes": 12838209,
+      "sha256": "2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9",
+      "matches": true
+    },
+    {
+      "target": "HanlinNodeHostSupport",
+      "archive": "HanlinNodeHostSupport.zip",
+      "bytes": 76373168,
+      "sha256": "34098d58c105bc92f9500fa0ddd8f9f8e085548fa2034e00f096e2a83c812735",
+      "matches": true
+    },
+    {
+      "target": "HanlinPythonHostSupport",
+      "archive": "HanlinPythonHostSupport.zip",
+      "bytes": 360,
+      "sha256": "9a69b3ab8a633dfa68df54bc94a780593372eec8305ca6df6962d4ff0aae89a8",
+      "matches": true
+    }
+  ],
+  "boundary": "Original full20 ZIP checksums, archive paths, Info.plist parsing and all native slice hashes. No native build, no runtime/UI acceptance, no code signing performed, no publication, no receiver edits."
+}

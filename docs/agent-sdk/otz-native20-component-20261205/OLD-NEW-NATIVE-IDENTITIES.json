@@ -1,0 +1,172 @@
+{
+  "old_source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "new_source": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "inputs_equal": true,
+  "rows": [
+    {
+      "target": "ReactNativeHeaders",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "React",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "ReactNativeDependencies",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "hermesvm",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "ExpoModulesJSI",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "ExpoModulesCore",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "ExpoModulesWorklets",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "ExpoUI",
+      "zip_equal": false,
+      "fields_changed": [
+        "libraries",
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": false,
+      "binary_changes": []
+    },
+    {
+      "target": "ExpoAsset",
+      "zip_equal": false,
+      "fields_changed": [
+        "libraries",
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": false,
+      "binary_changes": []
+    },
+    {
+      "target": "ExpoBrownfield",
+      "zip_equal": false,
+      "fields_changed": [
+        "bytes",
+        "checksum"
+      ],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "Libffi",
+      "zip_equal": true,
+      "fields_changed": [],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "TNSWidgets",
+      "zip_equal": true,
+      "fields_changed": [],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "NSCWinterTC",
+      "zip_equal": true,
+      "fields_changed": [],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "NodeMobile",
+      "zip_equal": true,
+      "fields_changed": [],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "Python",
+      "zip_equal": true,
+      "fields_changed": [],
+      "libraries_equal": true,
+      "binary_changes": []
+    },
+    {
+      "target": "HanlinExpoHeaderSupport",
+      "zip_equal": true,
+      "fields_changed": []
+    },
+    {
+      "target": "HanlinExpoWidgetRuntimeSupport",
+      "zip_equal": true,
+      "fields_changed": []
+    },
+    {
+      "target": "HanlinNativeScriptHostSupport",
+      "zip_equal": true,
+      "fields_changed": []
+    },
+    {
+      "target": "HanlinNodeHostSupport",
+      "zip_equal": false,
+      "fields_changed": [
+        "checksum",
+        "bytes"
+      ]
+    },
+    {
+      "target": "HanlinPythonHostSupport",
+      "zip_equal": true,
+      "fields_changed": []
+    }
+  ]
+}

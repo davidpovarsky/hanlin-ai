@@ -1,0 +1,127 @@
+{
+  "schema": "otz-original-native-component-publication-decision-v1",
+  "atUTC": "2026-12-05T19:15:40.849505+00:00",
+  "operation": "OTZ-SDK3AEB-NATIVE20-PUBLISH-82e3b3e5",
+  "rootConversation": "conv-82e3b3e5c46a40c0b1fb8f431a3bba27",
+  "executionOwner": "/root/sdk_documents",
+  "authority": "User's current integration/release instruction and explicit root decision, Asana1221195184750608 under reserved operation1221194843735369",
+  "decision": "APPROVED_ORIGINAL_NATIVE_COMPONENT_PUBLICATION_ONLY",
+  "supersedes": "Earlier conservative scheduling condition requiring standalone25 before this component publication; it is not a change to test assertions or any claim of standalone/App acceptance.",
+  "evidence": [
+    {
+      "path": "sdk3aeb-prepared-intake/VERIFY-RESULT.json",
+      "bytes": 5441,
+      "sha256": "04753a482b84ea8c9696a3b34fc2171d8b76f6ac0823f669b380983974ffffd2"
+    },
+    {
+      "path": "sdk3aeb-prepared-intake/APPLE-CHECK-RESULT.json",
+      "bytes": 38346,
+      "sha256": "6cd11a6bf0bd8586e0eedfb94f1fc008627873a0bdc3b6b974068b4a68a410bb"
+    },
+    {
+      "path": "sdk3aeb-prepared-intake/APPLE-CHECK-ADDENDUM.json",
+      "bytes": 3396,
+      "sha256": "c5d77cfbf243d46a850cebcfc539b789b2be570524768e7ec58aa2f825773ec3"
+    },
+    {
+      "path": "publisher-handoff/OLD-NEW-NATIVE-IDENTITIES.json",
+      "bytes": 3576,
+      "sha256": "ae07b8b2015ef59c60de85c127759bf4be9eef5623572afd8a6ecc95816fdd52"
+    },
+    {
+      "path": "publisher-handoff/SELECTED15-MISSING-TYPE-MEMBERSHIP.json",
+      "bytes": 9515,
+      "sha256": "7d89ef42c8c4e5c23a4a9e420879cfcdb9181ecf1adea6b897cc4ce99e6d8026"
+    },
+    {
+      "path": "publisher-handoff/SELECTED15-DEPENDENCY-MEMBERSHIP.json",
+      "bytes": 16768,
+      "sha256": "f41294305acf76c94cae9929b41306cf78802e8673176ee1a817da2c4476ddb9"
+    },
+    {
+      "path": "publisher-handoff/PREPARED-NODE-FULL-SOURCE-QUALIFICATION.json",
+      "bytes": 1646481,
+      "sha256": "2c7b6c8c9c3e918bd3362084cd75aa6b0ed27da29b2ab4ed3bea0a9bbb480dec"
+    },
+    {
+      "path": "publisher-handoff/accepted-e09-run.json",
+      "bytes": 14746,
+      "sha256": "48748dabe1bca190855ff0729671ad3f0fd276b6e1c7406649b97e8e6662cc29"
+    },
+    {
+      "path": "publisher-handoff/accepted-e09-job.json",
+      "bytes": 9882,
+      "sha256": "1d3786c7f561335c29c8a81e952960cfddf117c32128c62d54cdf5f0a35b6280"
+    },
+    {
+      "path": "publisher-handoff/prepared3aeb-run.json",
+      "bytes": 13046,
+      "sha256": "5986611b104a70ba95543b669a37a4e33ae3df5ed9753e31c811e424e9287054"
+    },
+    {
+      "path": "publisher-handoff/prepared3aeb-job.json",
+      "bytes": 6845,
+      "sha256": "9dcff39b8ba6a71f8845caabbaf3143b3ee1b78a90bc10b554742f73b304f7ff"
+    },
+    {
+      "path": "native25-host-graph-repair/NATIVE25-RESULT04.json",
+      "bytes": 5577,
+      "sha256": "893a596a15ed2aab5c637b39fb344c45aa6a6cea679d8633827f0905d486c75a"
+    }
+  ],
+  "documentation": {
+    "source": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+    "path": "docs/agent-sdk/NATIVE_ARTIFACT_DISTRIBUTION.md",
+    "sha256": "f7967fa18bbe30e7e1fddb1025867683cc33edb481441b295723683d2d3bc12a",
+    "lines": {
+      "55": "Original producer and relevant gates precede original direct CLI.",
+      "65": "Separate SUCCESS-run workflow is not invoked.",
+      "100": "Actual Apple host build remains the integration/embedding/signing/execution gate.",
+      "132": "Full validation is not required to export prepared inputs.",
+      "154": "Workflow success condition remains unchanged."
+    }
+  },
+  "qualification": {
+    "nativeRecipeInputsEqual": 16,
+    "nativeBinaryHashesEqual": 36,
+    "preparedArchiveVerification": 20,
+    "currentNodeSourceInputsVerified": 8836,
+    "actualSelected15ApplicationSources": 643,
+    "standaloneMissingTypesPresent": 7,
+    "boundedOriginalDependencyCandidatesPresent": 116
+  },
+  "limitations": {
+    "historical47264940363": "FAILED",
+    "historical47338510426": "FAILED",
+    "localStandalone25": "FAILED_BUILD_TESTS_NOT_RUN",
+    "wholeSDKApplication": "NOT_ACCEPTED",
+    "MaktabahHostBuildNativeAndUI": "REQUIRED_BEFORE_TESTFLIGHT",
+    "TestFlight": "NOT_STARTED"
+  },
+  "mac1ReadOnlyPrepublication": {
+    "atUTC": "2026-12-05T19:14:33.546982+00:00",
+    "freeBytes": 10346299392,
+    "publisherProcesses": []
+  },
+  "mac2ReadOnlyPrepublication": {
+    "atUTC": "2026-12-05T19:14:36.239929+00:00",
+    "freeBytes": 7431843840,
+    "publisherProcesses": [],
+    "githubChecks": [
+      {
+        "endpoint": "releases/tags/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+        "returncode": 1,
+        "stdout": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/releases/releases#get-a-release-by-tag-name\",\"status\":\"404\"}",
+        "stderr": "gh: Not Found (HTTP 404)\n"
+      },
+      {
+        "endpoint": "git/ref/tags/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+        "returncode": 1,
+        "stdout": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+        "stderr": "gh: Not Found (HTTP 404)\n"
+      }
+    ]
+  },
+  "defaultManifestChanged": false,
+  "activeHanlinProducerRefsChanged": false
+}

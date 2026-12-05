@@ -1,0 +1,707 @@
+{
+  "schema": "otz-sdk15-original-dependency-membership-v1",
+  "atUTC": "2026-12-05T19:09:41.886439+00:00",
+  "graphSHA256": "259f819a6936338985bbbadbbb411c60a841eb9d059775777561f01d772dbab2",
+  "candidateCount": 116,
+  "presentCount": 116,
+  "unmapped": [],
+  "members": [
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/AgentActivityModels.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/AgentEvent.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/AgentEventAccumulator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/AgentRunLifecycleCoordinator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Evidence/AgentEvidenceAccumulator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Evidence/AgentEvidenceDeduplicator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Evidence/AgentEvidenceExtractor.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Evidence/AgentEvidenceItem.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Presentation/AgentActivityDeduplicator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/ToolPresentation/ToolPresentationProfile.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/ToolPresentation/ToolResultPresentationCoordinator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Transcript/AgentTranscriptAccumulator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Transcript/AgentTranscriptItem.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentActivity/Transcript/AgentTranscriptValidation.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsConfiguration.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsJournal.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsRecorder.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsSession.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentTokenUsage.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/Analysis/SkillSyntaxFindings.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinInstalledSkillSource.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillCatalog+InvocationPolicy.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillCatalog.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/SkillImporter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/SkillModels.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/SkillStore.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/ToolResultStore.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentArtifactDescriptor.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentEditorPersistence.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentEditorSupport.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentPresentation.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentTeamHostAvailability.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowProtectedInputs.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/CanonicalTools/HanlinCanonicalToolAuthority.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentPresentationContracts.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppConversationStore.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppSplitOriginCoordinator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppToolConsent.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinConversationMutation.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinConversationRunLease.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinConversationStreamProjection.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinDefaultChatPolicy.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinInlineToolError.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinModelPromptCachePreferences.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinNativeA2UIAcceptanceProvider.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinToolApprovalScopeFactory.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinToolApprovalStore.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilityError.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIContentLimits.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIFrameLifetime.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIIngress.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultOwner.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultProjectionSource.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UISession.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinChatContentProjection.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinMediaCatalog.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinChatStreamBuffer.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinTypographyBridge.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/EmbeddedResults/HanlinEmbeddedResultResolver.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/EmbeddedResults/HanlinEmbeddedResultSession.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/NativeScript/HanlinNativeScriptPOCView.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeBackgroundContinuation.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeLifecycleBridge.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillOpenClawProjection.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeAnalysis.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeFactsProvider.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeInstalledIdentity.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeNodeCapabilityAdapter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeOpenClaw.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationModelConfiguration.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationMessageSnapshot.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolResultStorage.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinJavaScriptCoreSession.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinQuickJSSession.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptPackageLoader.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptValueBridge.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptingError.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptingPerformanceSignposts.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptingProviderRegistry.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/Scripting/HanlinWorkerScriptingSessions.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Model/HanlinAppleModelCatalogAdapter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Model/HanlinCoreAIModelCatalogAdapter.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinAgentAssistantToolExports.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinAgentWorkflowTools.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinAgentWorkspaceTool.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinMiniAppAssistantToolExports.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    },
+    {
+      "path": "AI_HLY/Services/DataServices/HanlinAppProviderCredentials.swift",
+      "owners": [
+        "AI_Hanlin"
+      ]
+    }
+  ],
+  "scope": "All heuristic original-source dependency candidates mapped to actual generated SwiftPM target owners; this is not a replacement for real App compilation."
+}

@@ -1,0 +1,49 @@
+{
+  "status": "PASS_10_SIGNED_WRAPPERS_18_SIGNED_FRAMEWORKS_20_NATIVE_IDENTITIES",
+  "at": "2026-12-05T17:30:11.422174+00:00",
+  "raw_result_sha256": "6cd11a6bf0bd8586e0eedfb94f1fc008627873a0bdc3b6b974068b4a68a410bb",
+  "raw_result_preserved": true,
+  "catalog_sha256": "76e3621b8e15bb50a9c4266306a374b8d0fd536dabd848f6773486ebbc95ce02",
+  "signed_wrappers_passed": 10,
+  "signed_inner_frameworks_passed": 18,
+  "native_architecture_and_hash_checks_passed": 20,
+  "mistargeted_diagnostic_calls": [
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=2",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64: bundle format unrecognized, invalid, or unsuitable\n"
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=2",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator: bundle format unrecognized, invalid, or unsuitable\n"
+    }
+  ],
+  "original_header_static_library_types": [
+    {
+      "binary": "ios-arm64/libReactNativeHeaders-ios.a",
+      "file_exit": 0,
+      "file_description": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64/libReactNativeHeaders-ios.a: current ar archive random library"
+    },
+    {
+      "binary": "ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a",
+      "file_exit": 0,
+      "file_description": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a: Mach-O universal binary with 2 architectures: [x86_64:current ar archive random library] [arm64:current ar archive random library]\n/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a (for architecture x86_64):\tcurrent ar archive\n/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/apple-check/ReactNativeHeaders/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a (for architecture arm64):\tcurrent ar archive"
+    }
+  ],
+  "explanation": "The prior launcher aggregated two invalid codesign calls against slice directories of original header static libraries. These are not signable framework bundles. Every actual signed XCFramework wrapper and all18 contained framework bundles passed strict Apple codesign. All20 original binaries passed lipo architecture and SHA256 checks. No signing, product replacement, waiver of an actual signature failure, or rerun occurred."
+}

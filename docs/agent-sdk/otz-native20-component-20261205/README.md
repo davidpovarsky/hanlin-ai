@@ -1,0 +1,9 @@
+# Original native SDK component publication
+
+The original direct publisher completed the reserved operation OTZ-SDK3AEB-NATIVE20-PUBLISH-82e3b3e5 on 2026-12-05. All 20 authentic prepared artifacts were published without rebuilding or resigning. The unchanged original publisher independently downloaded and verified every public URL; a separate public catalog fetch was byte-identical. docs/native-artifacts.json is that exact public catalog.
+
+This source descends from 306d1970e77b19778716bca3b2c06ac1f368d6f9, preserving its original two-reference HostContracts membership repair and actual resolved Kit fc4 lock. Original generator, installer, all-products root manifest and native implementation files are unchanged. The native binary producer remains 3aeb0fd6fbe13fe101665626a38efb8191318c16 in the catalog.
+
+Qualification is limited to the native component cohort: 16 unchanged native recipe inputs, all 36 unchanged native binary identities from accepted e09 producer, original Host/lifecycle/native preparation/export results, actual Apple signature checks, all 20 archive checks, and current Node source validation across 8,836 files. The selected15 consumer profile contains all 643 original application sources, including all six files defining the seven missing standalone types and all 116 bounded original dependency candidates.
+
+Original standalone25 remains BUILD_FAILED with all tests NOT_RUN. The 84-source standalone MiniApps target has a distinct incomplete source membership boundary; it is retained for further repair. Neither historical failed GitHub run is relabelled. The unchanged original 25-test runner and assertions remain available on the protected repair branch. This component publication does not establish whole-SDK, Maktabah, simulator, physical-device or TestFlight acceptance. Actual consumer installation, host compilation, native/UI/resource/embedding/signing and release gates remain required.

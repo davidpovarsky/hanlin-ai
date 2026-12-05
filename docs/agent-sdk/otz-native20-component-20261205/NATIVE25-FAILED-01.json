@@ -1,0 +1,91 @@
+{
+  "started": "2026-12-05T17:52:46.866060+00:00",
+  "owner": "/root/sdk_documents",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source",
+  "scope": "Original production_runtimes25 on actual Xcode27.0/iOS27.0; PREPARED producer restoration, no published consumer installation.",
+  "toolchain": "/Applications/Xcode.app/Contents/Developer",
+  "sourceRevision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "status": "ORIGINAL_RUNNER_TERMINAL",
+  "storagePlan": {
+    "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source",
+    "workspace_lock_key": "6c334ef4c4e9a7cb9cce236c.workspace.lock",
+    "project": "HanlinAI",
+    "profile": "otz-original3aeb-production25-ios27",
+    "job_key": "2c6cb4cbeab2764b1366a985",
+    "package_key": "4e474579081c780c07da37bd",
+    "derived": "/Users/m1/caches/managed/derived/2c6cb4cbeab2764b1366a985",
+    "sources": "/Users/m1/caches/managed/sources/2c6cb4cbeab2764b1366a985",
+    "packages": "/Users/m1/caches/managed/packages/4e474579081c780c07da37bd"
+  },
+  "originalRunnerSHA256": "f2988fc3e79e05798d8747cd552d97d567de43f57535d2e28c1515f9e1e9b79c",
+  "resourceWrapperSHA256": "64b6d832300fb653e516b52d481c614faa3cc345fb456ab51891f6b7dd2c38bc",
+  "restorationReceiptSHA256": "12f22d865ed4b89ee22663b8a8dfdba023e75795769bc21ed296fb32146b112a",
+  "freeBytesBefore": 40041504768,
+  "incrementalBudget": {
+    "estimatedDerivedAndResolverGiB": 12,
+    "marginGiB": 5,
+    "basis": "Source and all prepared outputs already staged; independent APFS source-cache clones; no native rebuild or full runtime download."
+  },
+  "cacheSnapshot": {
+    "source": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+    "destination": "/Users/m1/caches/managed/sources/2c6cb4cbeab2764b1366a985",
+    "mode": "APFS copy on write; separate mutable checkout/repository/artifact trees",
+    "workspaceStateCopied": false,
+    "prebuiltsCopied": false,
+    "parts": [
+      "checkouts",
+      "repositories",
+      "artifacts"
+    ]
+  },
+  "actualSDK": "27.0",
+  "actualRuntime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "version": "27.0",
+    "buildversion": "24A434",
+    "supportedArchitectures": [
+      "arm64"
+    ]
+  },
+  "effectiveEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "PATH": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/bin:/opt/homebrew/opt/python@3.12/libexec/bin:/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "SPLIT_EVIDENCE": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/execution01",
+    "SPLIT_DERIVED_DATA": "/Users/m1/caches/managed/derived/2c6cb4cbeab2764b1366a985",
+    "SPLIT_NATIVE_TEST_SCOPE": "production_runtimes",
+    "SPLIT_REUSE_NATIVE_PROOF": "0",
+    "SPLIT_EXECUTION_ORIGIN": "local-mac",
+    "OTZ_XCODE_COMMAND_LOG": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/execution01/effective-xcode-commands.jsonl"
+  },
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source/Scripts/ProductSplit/run_native_acceptance.py"
+  ],
+  "nativeStarted": "2026-12-05T17:53:00.113713+00:00",
+  "runnerPID": 56595,
+  "exit": 1,
+  "originalAcceptance": {
+    "status": "BUILD_FAILED",
+    "ui": "NOT_RUN",
+    "storage_boundary": "NOT_RUN",
+    "test_scope": "production_runtimes",
+    "selectors": [
+      "HanlinMiniAppsTests/CrossAppInvocationTests",
+      "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests",
+      "HanlinMiniAppsUITests/MiniAppsPreferencesInteractionUITests/testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests",
+      "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests"
+    ],
+    "simulator": "3881A338-FF6A-4C49-826B-11F48B2832E7",
+    "architecture": "arm64",
+    "error": "xcodebuild exit 65; see build.log",
+    "duration_seconds": 454.7517192363739
+  },
+  "finished": "2026-12-05T18:00:35.037538+00:00",
+  "freeBytesAfter": 33070804992
+}

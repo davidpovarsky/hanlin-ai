@@ -1,0 +1,120 @@
+{
+  "started": "2026-12-05T18:17:29.614731+00:00",
+  "owner": "/root/sdk_documents",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source",
+  "scope": "Original production_runtimes25 on actual Xcode27.2/iOS27.2; PREPARED producer restoration, no published consumer installation.",
+  "toolchain": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "sourceRevision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "status": "ORIGINAL_RUNNER_TERMINAL",
+  "storagePlan": {
+    "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source",
+    "workspace_lock_key": "6c334ef4c4e9a7cb9cce236c.workspace.lock",
+    "project": "HanlinAI",
+    "profile": "otz-original3aeb-production25-ios272",
+    "job_key": "dd6f9d76d5d2c14fc852b6b6",
+    "package_key": "39cb2b033e25cb17889da186",
+    "derived": "/Users/m1/caches/managed/derived/dd6f9d76d5d2c14fc852b6b6",
+    "sources": "/Users/m1/caches/managed/sources/dd6f9d76d5d2c14fc852b6b6",
+    "packages": "/Users/m1/caches/managed/packages/39cb2b033e25cb17889da186"
+  },
+  "originalRunnerSHA256": "f2988fc3e79e05798d8747cd552d97d567de43f57535d2e28c1515f9e1e9b79c",
+  "resourceWrapperSHA256": "ed8e303ca3b7109da7039ba5c67c8184ebef9c46b917d0e60c39cce9ba3d2836",
+  "restorationReceiptSHA256": "12f22d865ed4b89ee22663b8a8dfdba023e75795769bc21ed296fb32146b112a",
+  "freeBytesBefore": 21898579968,
+  "incrementalBudget": {
+    "estimatedDerivedAndResolverGiB": 12,
+    "marginGiB": 5,
+    "basis": "Source and all prepared outputs already staged; independent APFS source-cache clones; no native rebuild or full runtime download."
+  },
+  "cacheReuse": {
+    "source": "/Users/m1/caches/managed/sources/2c6cb4cbeab2764b1366a985",
+    "owner": "/root/sdk_documents",
+    "sourceAttempt": "execution01",
+    "kind": "Reuse own terminal attempt source checkout/artifact cache; no previous DerivedData or test proof reused",
+    "planSourcesNotCreated": "/Users/m1/caches/managed/sources/dd6f9d76d5d2c14fc852b6b6"
+  },
+  "originalResolutionDelta": {
+    "origin": "Original Xcode27.0 scheme resolution during attempt01; no manual lock editing",
+    "beforeSHA256": "d8788fc53d7c1c2b59561c63685bdd005aa2b3e23932042c3275978402220529",
+    "afterSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec",
+    "beforePins": 42,
+    "afterPins": 42,
+    "changed": [
+      {
+        "identity": "torahinspectorkit",
+        "before": {
+          "identity": "torahinspectorkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+          }
+        },
+        "after": {
+          "identity": "torahinspectorkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+          }
+        }
+      }
+    ],
+    "added": [],
+    "removed": [],
+    "beforeOriginHash": "dabc84019399abf47a8db408b9d8025c7e486b3ff49ec1301ddc0ec81565251d",
+    "afterOriginHash": "41d36fd76fc7db87b0ba2a6b974eb9679cf349147a8f3575760639bdc1b3580b"
+  },
+  "resolvedLockBeforeSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec",
+  "actualSDK": "27.2",
+  "actualRuntime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "version": "27.2",
+    "buildversion": "24B8117",
+    "supportedArchitectures": [
+      "arm64"
+    ]
+  },
+  "effectiveEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "PATH": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/bin272:/opt/homebrew/opt/python@3.12/libexec/bin:/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "SPLIT_EVIDENCE": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/execution02",
+    "SPLIT_DERIVED_DATA": "/Users/m1/caches/managed/derived/dd6f9d76d5d2c14fc852b6b6",
+    "SPLIT_NATIVE_TEST_SCOPE": "production_runtimes",
+    "SPLIT_REUSE_NATIVE_PROOF": "0",
+    "SPLIT_EXECUTION_ORIGIN": "local-mac",
+    "OTZ_XCODE_COMMAND_LOG": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/execution02/effective-xcode-commands.jsonl"
+  },
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source/Scripts/ProductSplit/run_native_acceptance.py"
+  ],
+  "nativeStarted": "2026-12-05T18:17:30.782493+00:00",
+  "runnerPID": 75279,
+  "exit": 1,
+  "originalAcceptance": {
+    "status": "BUILD_FAILED",
+    "ui": "NOT_RUN",
+    "storage_boundary": "NOT_RUN",
+    "test_scope": "production_runtimes",
+    "selectors": [
+      "HanlinMiniAppsTests/CrossAppInvocationTests",
+      "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests",
+      "HanlinMiniAppsUITests/MiniAppsPreferencesInteractionUITests/testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests",
+      "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests"
+    ],
+    "simulator": "9B778A14-3803-4D4A-B344-EC4793D1AD89",
+    "architecture": "arm64",
+    "error": "xcodebuild exit 65; see build.log",
+    "duration_seconds": 588.2593688964844
+  },
+  "finished": "2026-12-05T18:27:19.168976+00:00",
+  "freeBytesAfter": 15338446848,
+  "resolvedLockAfterSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec"
+}
