@@ -74,7 +74,11 @@ final class HanlinConversationStreamProjection {
                 guard targets.allSatisfy(isOriginalRow), messages.allSatisfy({ row in
                     isOriginalRow(row) || (row.role == "information" && row.record == nil && row.modelContext == nil)
                 }) else { throw HanlinHostError.staleContext }
-                try mutation(save)
+                // Borrow the original writer only for this synchronous mutation.
+                // The standard-library scope checks that it cannot escape.
+                try withoutActuallyEscaping(save) { scopedSave in
+                    try mutation(scopedSave)
+                }
             }
         } catch {
             persistenceFailure = error
