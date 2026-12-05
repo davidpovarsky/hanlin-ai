@@ -474,7 +474,7 @@ struct HanlinUnifiedHostServicesTests {
             #expect(write == #"{"ok":true}"#)
             let read = try await Self.nativeFileCall(native, "files.read",
                 values: ["path": "bytes.bin", "area": area])
-            let encoded = try #require(Self.nativeFileBase64(read))
+            let encoded = try #require(try Self.nativeFileBase64(read))
             #expect(Data(base64Encoded: encoded) == bytes)
             let actualURL = fixture.roots[0].appending(path: area.capitalized).appending(path: "bytes.bin")
             #expect(try Data(contentsOf: actualURL) == bytes)

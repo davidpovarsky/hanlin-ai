@@ -149,7 +149,7 @@ struct HanlinWorkspaceLayoutContinuityTests {
             #expect(homeField(in: host.view) !== home)
             #expect(mount.bridge.activeEndpoint?.registrationToken != endpoint.registrationToken)
             #expect(mount.bridge.activeEndpoint?.readInputCommit?()?.id != input.id)
-            let saved = try #require(fixture.snapshot(sceneID: mount.sceneID))
+            let saved = try #require(try fixture.snapshot(sceneID: mount.sceneID))
             #expect(saved.values["$draft"] == .string(homeText))
             var obsoleteContinuations = 0
             do {

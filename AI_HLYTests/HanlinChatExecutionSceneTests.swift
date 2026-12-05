@@ -279,7 +279,7 @@ struct HanlinChatExecutionSceneTests {
             #expect(secondInput.id != firstInput.id)
             #expect(mount.bridge.activeEndpoint?.currentMessage == composerDraft)
             #expect(composerField(in: host.view)?.text == composerDraft)
-            let restored = try #require(fixture.snapshot(sceneID: sceneID))
+            let restored = try #require(try fixture.snapshot(sceneID: sceneID))
             #expect(restored.values["$draft"] == .string(saved))
             try fixture.expectNoConversationExecution()
             try await leave(fixture, mount: mount, in: host.view)
@@ -303,8 +303,8 @@ struct HanlinChatExecutionSceneTests {
                 try editHome("Second window חלון שני", in: secondHost.view)
                 try await activate("hanlin-agent-home-save", in: secondHost.view)
                 try await eventually { try fixture.snapshot(sceneID: secondScene)?.values["$draft"] == .string("Second window חלון שני") }
-                let firstState = try #require(fixture.snapshot(sceneID: firstScene))
-                let secondState = try #require(fixture.snapshot(sceneID: secondScene))
+                let firstState = try #require(try fixture.snapshot(sceneID: firstScene))
+                let secondState = try #require(try fixture.snapshot(sceneID: secondScene))
                 #expect(firstState.values["$draft"] == .string("First window חלון ראשון"))
                 #expect(secondState.values["$draft"] == .string("Second window חלון שני"))
                 #expect(homeField(in: firstHost.view)?.text == "First window חלון ראשון")
@@ -383,7 +383,7 @@ struct HanlinChatExecutionSceneTests {
             originalEndpoint.onSendUser()
             originalEndpoint.onSendObserve()
             try fixture.expectNoConversationExecution()
-            let saved = try #require(fixture.snapshot(sceneID: originalScene))
+            let saved = try #require(try fixture.snapshot(sceneID: originalScene))
             #expect(saved.values["$draft"] == .string("Saved before scope change נשמר"))
             #expect(try fixture.snapshot(sceneID: changedScene) == nil)
 
