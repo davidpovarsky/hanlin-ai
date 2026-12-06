@@ -63,7 +63,7 @@ public struct HanlinMarkdownView: View {
     private var presentationDirection: LayoutDirection {
         guard responseMotion.streaming == .wordReveal, documentParts == nil,
               citationGroups.isEmpty, !imageConfig.enabled,
-              text.rangeOfCharacter(from: CharacterSet(charactersIn: "\n\r\t*_\`[]#|>")) == nil,
+              text.rangeOfCharacter(from: CharacterSet(charactersIn: "\n\r\t*_`[]#|>")) == nil,
               let direction = HanlinML231Paragraph.uniformDirection(in: text)
         else { return layoutDirection }
         return direction
