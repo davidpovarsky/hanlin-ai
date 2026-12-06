@@ -193,6 +193,15 @@ enum HanlinML231Paragraph {
     private static let left = try? NSRegularExpression(pattern: #"\p{Bidi_Class=L}"#)
     private static let right = try? NSRegularExpression(pattern: #"[\p{Bidi_Class=R}\p{Bidi_Class=AL}]"#)
 
+    /// Content direction only for an unambiguous single-script paragraph.
+    static func uniformDirection(in text: String) -> LayoutDirection? {
+        let range = NSRange(location: 0, length: (text as NSString).length)
+        let hasLTR = left?.firstMatch(in: text, range: range) != nil
+        let hasRTL = right?.firstMatch(in: text, range: range) != nil
+        guard hasLTR != hasRTL else { return nil }
+        return hasRTL ? .rightToLeft : .leftToRight
+    }
+
     static func words(in content: NSAttributedString) -> (words: [HanlinML231Word], rtl: Bool)? {
         let text = content.string
         guard !text.isEmpty, !text.contains("\n"), !text.contains("\r"), !text.contains("\t"),

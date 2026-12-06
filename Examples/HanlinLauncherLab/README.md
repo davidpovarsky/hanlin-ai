@@ -313,3 +313,11 @@ The ML-231 original frame is unchanged. The existing native Markdown
 natural-direction option is used for ML-231, including its settled document,
 so an English answer does not jump to the right at completion in a Hebrew
 interface. Hanlin Original continues to use its original interface policy.
+
+### 1.4.8 (22) — scoped native direction handoff
+
+Build 21 improved punctuation but the completed English row remained
+right-aligned inside an RTL host. Build 22 scopes the Markdown environment
+to the content direction for simple, single-direction prose only when
+ML-231 is selected. The original Flow and per-word effects are unchanged.
+Rich Markdown and Hanlin Original retain the interface direction.

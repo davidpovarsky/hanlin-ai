@@ -48,15 +48,25 @@ public struct HanlinMarkdownView: View {
         let _ = dynamicTypeSize
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts)
-            // ML-231 live prose follows its content. Keep the settled native
-            // paragraph in that same natural direction, not the UI locale.
-            .markdownParagraphLayout(responseMotion.streaming == .wordReveal ? .natural : .interface)
+            .markdownParagraphLayout(.interface)
             .markdownLiveParagraphRenderer(liveParagraphRenderer)
             .transaction { if responseMotion.streaming == .wordReveal { $0.animation = nil } }
             // A growing sentence or a new part changes its scoped link, not
             // the source icon. Do not cancel/restart downloads for each delta.
             .task(id: citationIconURLs) { await loadCitationIcons() }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, presentationDirection)
+    }
+
+    /// Match the original Flow's direction only for simple homogeneous prose.
+    /// Do not change the layout of rich Markdown or Hanlin Original.
+    private var presentationDirection: LayoutDirection {
+        guard responseMotion.streaming == .wordReveal, documentParts == nil,
+              citationGroups.isEmpty, !imageConfig.enabled,
+              text.rangeOfCharacter(from: CharacterSet(charactersIn: "\n\r\t*_\`[]#|>")) == nil,
+              let direction = HanlinML231Paragraph.uniformDirection(in: text)
+        else { return layoutDirection }
+        return direction
     }
 
     private var liveParagraphRenderer: MarkdownLiveParagraphRenderer? {
