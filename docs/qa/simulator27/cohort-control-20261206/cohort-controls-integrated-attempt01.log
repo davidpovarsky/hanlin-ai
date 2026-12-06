@@ -1,0 +1,48 @@
+test_all_passing_cohorts_execute_full_order_without_shrinking_frozen_plan (test_run_app_cohort_control.CohortControlTests.test_all_passing_cohorts_execute_full_order_without_shrinking_frozen_plan) ... ok
+test_default_non_fail_fast_mode_continues_after_failed_cohort (test_run_app_cohort_control.CohortControlTests.test_default_non_fail_fast_mode_continues_after_failed_cohort) ... ok
+test_default_retains_original_order_and_original_selector_objects (test_run_app_cohort_control.CohortControlTests.test_default_retains_original_order_and_original_selector_objects) ... ok
+test_every_full_permutation_retains_all_twenty_eight_frozen_obligations (test_run_app_cohort_control.CohortControlTests.test_every_full_permutation_retains_all_twenty_eight_frozen_obligations) ... ok
+test_execution_ledger_cannot_replace_raw_evidence_or_make_not_run_cases_pass (test_run_app_cohort_control.CohortControlTests.test_execution_ledger_cannot_replace_raw_evidence_or_make_not_run_cases_pass) ... ok
+test_existing_execution_ledger_is_never_overwritten (test_run_app_cohort_control.CohortControlTests.test_existing_execution_ledger_is_never_overwritten) ... ok
+test_first_failed_cohort_stops_and_all_remaining_cases_stay_not_run (test_run_app_cohort_control.CohortControlTests.test_first_failed_cohort_stops_and_all_remaining_cases_stay_not_run) ... ok
+test_invalid_cli_order_is_rejected_before_any_native_command (test_run_app_cohort_control.CohortControlTests.test_invalid_cli_order_is_rejected_before_any_native_command) ... ok
+test_invalid_frozen_identities_are_rejected_even_without_an_override (test_run_app_cohort_control.CohortControlTests.test_invalid_frozen_identities_are_rejected_even_without_an_override) ... ok
+test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification (test_run_app_cohort_control.CohortControlTests.test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification) ... 
+  test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification (test_run_app_cohort_control.CohortControlTests.test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification) (recording_fails=False) ... FAIL
+  test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification (test_run_app_cohort_control.CohortControlTests.test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification) (recording_fails=True) ... FAIL
+test_missing_duplicate_unknown_extra_empty_or_whitespace_order_is_rejected (test_run_app_cohort_control.CohortControlTests.test_missing_duplicate_unknown_extra_empty_or_whitespace_order_is_rejected) ... ok
+test_recording_failure_stops_even_when_native_cases_report_pass (test_run_app_cohort_control.CohortControlTests.test_recording_failure_stops_even_when_native_cases_report_pass) ... ok
+test_skipped_missing_or_unproven_cases_cannot_continue_as_passing_cohort (test_run_app_cohort_control.CohortControlTests.test_skipped_missing_or_unproven_cases_cannot_continue_as_passing_cohort) ... ok
+
+======================================================================
+FAIL: test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification (test_run_app_cohort_control.CohortControlTests.test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification) (recording_fails=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-ui-cohort-control-8c41bf36/source/Scripts/CI/SimulatorAcceptance/test_run_app_cohort_control.py", line 220, in test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification
+    verify.assert_called_once_with(evidence, "149203", self.plan["candidate_source_sha"])
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 961, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 949, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: verify(PosixPath('/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/tmpoidvenf5/evidence'), '149203', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+  Actual: verify(PosixPath('/private/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/tmpoidvenf5/evidence'), '149203', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+======================================================================
+FAIL: test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification (test_run_app_cohort_control.CohortControlTests.test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification) (recording_fails=True)
+----------------------------------------------------------------------
+gate.GateError: Actual cohort recording failed; see recording-summary.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-ui-cohort-control-8c41bf36/source/Scripts/CI/SimulatorAcceptance/test_run_app_cohort_control.py", line 216, in test_main_dispatch_stops_after_original_cleanup_and_keeps_full_verification
+    self.assertRaisesRegex(gate.GateError, "Full original matrix did not pass"):
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Full original matrix did not pass" does not match "Actual cohort recording failed; see recording-summary.json"
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.033s
+
+FAILED (failures=2)
