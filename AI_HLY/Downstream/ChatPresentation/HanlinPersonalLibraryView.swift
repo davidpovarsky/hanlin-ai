@@ -1,6 +1,7 @@
 import HanlinLocalization
 import SwiftData
 import SwiftUI
+import UIKit
 
 /// A transient navigation request; the original SwiftData record remains the owner.
 struct HanlinConversationSelection: Identifiable {
@@ -14,40 +15,74 @@ struct HanlinConversationSelection: Identifiable {
 struct HanlinSidebarActions: View {
     let onOpenSettings: () -> Void
     let onOpenVision: () -> Void
+    @Environment(\.locale) private var locale
+    @ScaledMetric(relativeTo: .title2) private var symbolPointSize: CGFloat = 22
 
     var body: some View {
-        GlassEffectContainer(spacing: 12) {
-            HStack {
-                Button(action: onOpenVision) {
-                    Label(String(localized: "视觉", bundle: HanlinLocalization.bundle), systemImage: "eye")
-                        .frame(minWidth: 44, minHeight: 44)
-                        .padding(7)
-                        .contentShape(Circle())
-                        .glassEffect(.regular.interactive(), in: Circle())
-                }
-                .accessibilityIdentifier("hanlin-vision-tab")
-                .accessibilityActivationPoint(UnitPoint.center)
-                Spacer(minLength: 12)
-                Button(action: onOpenSettings) {
-                    Label(hanlin: "Settings", systemImage: "gearshape")
-                        .frame(minWidth: 44, minHeight: 44)
-                        .padding(7)
-                        .contentShape(Circle())
-                        .glassEffect(.regular.interactive(), in: Circle())
-                }
-                .accessibilityIdentifier("hanlin-settings-tab")
-                .accessibilityActivationPoint(UnitPoint.center)
-            }
-            .labelStyle(.iconOnly)
-            .font(.title2)
-            .foregroundStyle(.primary)
-            // Keep each native Button's accessibility target separate from its glass artwork.
-            .buttonStyle(.plain)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("hanlin-sidebar-actions")
+        HStack {
+            HanlinNativeSidebarAction(
+                title: String(localized: "视觉", bundle: HanlinLocalization.bundle, locale: locale),
+                systemImage: "eye", symbolPointSize: symbolPointSize,
+                identifier: "hanlin-vision-tab", action: onOpenVision)
+            Spacer(minLength: 12)
+            HanlinNativeSidebarAction(
+                title: String(localized: "Settings", bundle: HanlinLocalization.bundle, locale: locale),
+                systemImage: "gearshape", symbolPointSize: symbolPointSize,
+                identifier: "hanlin-settings-tab", action: onOpenSettings)
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-sidebar-actions")
+    }
+}
+
+/// UIKit owns the visible button and its accessibility hit geometry together.
+private struct HanlinNativeSidebarAction: UIViewRepresentable {
+    let title: String
+    let systemImage: String
+    let symbolPointSize: CGFloat
+    let identifier: String
+    let action: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(action: action) }
+
+    func makeUIView(context: Context) -> UIButton {
+        let button = UIButton(type: .system)
+        button.addTarget(context.coordinator, action: #selector(Coordinator.activate),
+                         for: .primaryActionTriggered)
+        return button
+    }
+
+    func updateUIView(_ button: UIButton, context: Context) {
+        context.coordinator.action = action
+        var configuration = UIButton.Configuration.glass()
+        configuration.image = UIImage(
+            systemName: systemImage,
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: symbolPointSize, weight: .regular))
+        configuration.baseForegroundColor = .label
+        configuration.cornerStyle = .capsule
+        configuration.contentInsets = NSDirectionalEdgeInsets(top: 7, leading: 7, bottom: 7, trailing: 7)
+        button.configuration = configuration
+        button.accessibilityLabel = title
+        button.accessibilityIdentifier = identifier
+        button.isAccessibilityElement = true
+        button.isEnabled = context.environment.isEnabled
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIButton, context: Context) -> CGSize? {
+        let imageSize = uiView.configuration?.image?.size ?? .zero
+        let diameter = max(44, max(imageSize.width, imageSize.height)) + 14
+        return CGSize(width: diameter, height: diameter)
+    }
+
+    @MainActor
+    final class Coordinator: NSObject {
+        var action: () -> Void
+
+        init(action: @escaping () -> Void) { self.action = action }
+
+        @objc func activate() { action() }
     }
 }
 

@@ -282,12 +282,12 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         }
         input.typeText(draft.isEmpty ? XCUIKeyboardKey.delete.rawValue : draft)
         let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            // Correlate identity, geometry and value from one fresh native snapshot.
-            // Separate attribute queries can each traverse the long editor's AX tree.
+            // Keep identity and geometry in one snapshot, but request the full value.
+            // XCTest can populate a snapshot with its truncated accessibility value.
             guard let runtime = self.runtime(), let snapshot = try? input.snapshot(),
                   let editor = self.correlatedEditor(in: runtime, snapshot: snapshot) else { return false }
-            return draft.isEmpty ? (editor.isPlaceholder || (snapshot.value as? String) == "")
-                : (snapshot.value as? String) == draft
+            let value = input.value as? String
+            return draft.isEmpty ? (editor.isPlaceholder || value == "") : value == draft
         }, object: input)
         XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed,
                        "Native editing must produce the exact requested draft.")
