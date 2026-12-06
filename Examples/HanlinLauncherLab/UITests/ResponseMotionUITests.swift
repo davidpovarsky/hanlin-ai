@@ -6,10 +6,10 @@ final class ResponseMotionUITests: XCTestCase {
     private func openLab() -> XCUIApplication {
         let app = XCUIApplication()
         app.launch()
-        let entry = app.buttons["lab-response-motion"]
-        XCTAssertTrue(entry.waitForExistence(timeout: 12))
-        entry.tap()
-        XCTAssertTrue(app.navigationBars["Response Animation Lab"].waitForExistence(timeout: 8))
+        let picker = app.buttons["motion-fixture-picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 12), "Fixtures must be available in the main chat")
+        XCTAssertTrue(app.buttons["lab-send"].exists, "Original composer remains on screen")
+        XCTAssertFalse(app.navigationBars["Response Animation Lab"].exists, "No separate modal")
         return app
     }
 
@@ -30,6 +30,7 @@ final class ResponseMotionUITests: XCTestCase {
 
     func testIndependentSelectionRunStopAndReplay() {
         let app = openLab()
+        app.buttons["motion-settings"].tap()
         let thinking = app.segmentedControls["motion-thinking-picker"]
         let stream = app.segmentedControls["motion-streaming-picker"]
         XCTAssertTrue(thinking.waitForExistence(timeout: 5))
@@ -37,12 +38,14 @@ final class ResponseMotionUITests: XCTestCase {
         stream.buttons["Word reveal"].tap()
         XCTAssertTrue(thinking.buttons["Dot Orb"].isSelected)
         XCTAssertTrue(stream.buttons["Word reveal"].isSelected)
+        app.buttons["motion-settings"].tap()
         tapVisible(app.buttons["motion-run"], in: app)
         waitStatus("Thinking", app: app, timeout: 5)
         tapVisible(app.buttons["motion-stop"], in: app)
         waitStatus("Stopped", app: app)
         tapVisible(app.buttons["motion-run"], in: app)
         waitStatus("Finished", app: app, timeout: 15)
+        app.buttons["motion-settings"].tap()
         stream.buttons["Original"].tap()
         XCTAssertTrue(thinking.buttons["Dot Orb"].isSelected)
         XCTAssertTrue(stream.buttons["Original"].isSelected)
@@ -66,6 +69,8 @@ final class ResponseMotionUITests: XCTestCase {
         waitStatus("Finished", app: app, timeout: 15)
         let carousel = app.descendants(matching: .any)["motion-photo-carousel"].firstMatch
         XCTAssertTrue(carousel.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["lab-send"].exists)
+        XCTAssertFalse(app.navigationBars["Response Animation Lab"].exists)
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "ML231 image fixture"
         screenshot.lifetime = .keepAlways

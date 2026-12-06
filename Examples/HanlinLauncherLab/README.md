@@ -226,3 +226,18 @@ canonical attributes remain authoritative. Links, wrapping/uncertain geometry,
 attachments and large bursts retain safe native presentation; completed
 history does not replay. Device appearance and performance remain acceptance
 gates. The bundled photo cards are the selected upstream sample assets.
+
+## 1.4.1 (15) — All fixtures inline in the actual main conversation
+
+Removed the independent modal transcript and its stream task. The main
+conversation exposes an inline fixture picker, Run, Pause/Resume, Stop,
+Step and Reset. Its compact settings disclosure controls both independent
+SDK motion options, timing, delta shape, appearance, orb size/phase/particles
+and photo replay. Every fixture appends a real local user/assistant pair to
+the same LabSession and renders through LabMessageRow, HanlinChatView and
+the original composer; history, normal typed messages, plugins and
+attachments remain part of the same conversation. A demo does not clear
+the user's unsubmitted draft. No model call is made. Reset removes only the
+most recent demo pair. The SDK indicator now accepts optional orb size and
+particle density without changing its defaults. The UI tests assert the main
+composer remains mounted and that the former modal navigation bar is absent.

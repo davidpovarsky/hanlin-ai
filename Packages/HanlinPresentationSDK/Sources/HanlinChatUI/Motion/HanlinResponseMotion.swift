@@ -164,6 +164,8 @@ public struct HanlinThinkingIndicator: View {
     public let isThinking: Bool
     public let isResponding: Bool
     public let stoppedAt: Date?
+    public let orbSize: CGFloat
+    public let particles: Int
     @Environment(\.hanlinResponseMotion) private var style
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.chatMotion) private var motion
@@ -171,9 +173,11 @@ public struct HanlinThinkingIndicator: View {
     @Environment(\.hanlinActivityBranchVisible) private var visible
 
     public init(title: String, startedAt: Date, phase: HanlinOrbPhase = .scanning,
-                isThinking: Bool, isResponding: Bool, stoppedAt: Date? = nil) {
+                isThinking: Bool, isResponding: Bool, stoppedAt: Date? = nil,
+                orbSize: CGFloat = 72, particles: Int = 170) {
         self.title = title; self.startedAt = startedAt; self.phase = phase
         self.isThinking = isThinking; self.isResponding = isResponding; self.stoppedAt = stoppedAt
+        self.orbSize = orbSize; self.particles = particles
     }
 
     public var body: some View {
@@ -183,7 +187,7 @@ public struct HanlinThinkingIndicator: View {
             } else {
                 HStack(spacing: 12) {
                     HanlinThinkingOrb(phase: isThinking ? phase : .scanning,
-                                      isActive: isResponding, size: isThinking ? 72 : 36)
+                                      isActive: isResponding, size: isThinking ? orbSize : 36, particles: particles)
                     if isThinking {
                         VStack(alignment: .leading, spacing: 3) {
                             HanlinOrbThinkingTitle(title, startedAt: startedAt, isActive: isThinking && isResponding)

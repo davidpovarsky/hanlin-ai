@@ -3,7 +3,7 @@ import UIKit
 import HanlinChatUI
 
 /// These are local, deterministic fixtures. No request is sent to a model.
-private enum ResponseFixture: String, CaseIterable, Identifiable {
+enum ResponseFixture: String, CaseIterable, Identifiable {
     case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
@@ -57,215 +57,30 @@ private enum ResponseFixture: String, CaseIterable, Identifiable {
         }
     }
     var includesImages: Bool { self == .images || self == .imagesOnly }
+    var defaults: (ChunkStyle, Double, Double) {
+        switch self {
+        case .rapidBursts: return (.bursts, 20, 0.5)
+        case .slowStream: return (.words, 450, 0.5)
+        case .longThinking: return (.words, 75, 12)
+        case .activityPhases: return (.words, 75, 9)
+        case .unicode: return (.characters, 45, 1)
+        default: return (.words, 75, 2)
+        }
+    }
 }
 
-private enum ChunkStyle: String, CaseIterable, Identifiable {
+enum ChunkStyle: String, CaseIterable, Identifiable {
     case characters, words, bursts
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
 }
 
-@MainActor
-struct LabResponseMotionView: View {
-    @Binding var selection: HanlinResponseMotion
-    let hebrew: Bool
-    @Environment(\.dismiss) private var dismiss
-    @State private var fixture: ResponseFixture = .shortHebrew
-    @State private var chunkStyle: ChunkStyle = .words
-    @State private var interval = 75.0
-    @State private var wait = 2.0
-    @State private var text = ""
-    @State private var custom = ResponseFixture.custom.text
-    @State private var chunks: [String] = []
-    @State private var cursor = 0
-    @State private var task: Task<Void, Never>?
-    @State private var generation = UUID()
-    @State private var began: Date?
-    @State private var phase = HanlinOrbPhase.scanning
-    @State private var phaseTitle = "Thinking"
-    @State private var running = false
-    @State private var thinking = false
-    @State private var paused = false
-    @State private var pausedAt: Date?
-    @State private var stepping = false
-    @State private var cancelled = false
-    @State private var showsImages = false
-    @State private var imageReplay = 0
-    @State private var scheme: ColorScheme? = nil
-    @State private var rtl = false
-    @State private var reduce = false
-    @State private var orbSize = 90.0
-    @State private var particles = 170.0
 
-    private var fixtureText: String { fixture == .custom ? custom : fixture.text }
-    private var status: String {
-        if thinking { return paused ? "Paused thinking" : "Thinking" }
-        if running { return paused ? "Paused" : "Streaming" }
-        if cancelled { return "Stopped" }
-        if cursor > 0 || began != nil { return "Finished" }
-        return "Ready · press Run"
-    }
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    controls
-                    preview
-                    orbInspector
-                    photoInspector
-                    Text("Local fixtures only. The word-reveal setting uses ML-231 motion in the existing native Markdown renderer; images are bundled test assets. History is never sent to a model.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-                .padding(20)
-                .frame(maxWidth: 850)
-                .frame(maxWidth: .infinity)
-            }
-            .navigationTitle("Response Animation Lab")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { halt(); dismiss() }
-                }
-            }
-        }
-        .hanlinResponseMotion(selection)
-        .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
-        .hanlinChatMotion(reduce ? .none : .relaxed)
-        .preferredColorScheme(scheme)
-        .onAppear { rtl = hebrew; fixture = hebrew ? .shortHebrew : .shortEnglish }
-        .onDisappear { halt() }
-    }
-
-    private var controls: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Independent SDK options").font(.headline)
-            Picker("Thinking animation", selection: $selection.thinking) {
-                Text("Original").tag(HanlinThinkingAnimation.original)
-                Text("Dot Orb").tag(HanlinThinkingAnimation.dotOrb)
-            }.pickerStyle(.segmented).accessibilityIdentifier("motion-thinking-picker")
-            Picker("Streaming animation", selection: $selection.streaming) {
-                Text("Original").tag(HanlinStreamingAnimation.original)
-                Text("Word reveal").tag(HanlinStreamingAnimation.wordReveal)
-            }.pickerStyle(.segmented).accessibilityIdentifier("motion-streaming-picker")
-            Divider()
-            Picker("Scenario", selection: $fixture) {
-                ForEach(ResponseFixture.allCases) { Text($0.title).tag($0) }
-            }.accessibilityIdentifier("motion-fixture-picker")
-                .onChange(of: fixture) { _, next in
-                    reset()
-                    switch next {
-                    case .rapidBursts: chunkStyle = .bursts; interval = 20; wait = 0.5
-                    case .slowStream: chunkStyle = .words; interval = 450; wait = 0.5
-                    case .longThinking: wait = 12
-                    case .activityPhases: wait = 9
-                    case .unicode: chunkStyle = .characters; interval = 45; wait = 1
-                    default: chunkStyle = .words; interval = 75; wait = 2
-                    }
-                }
-            if fixture == .custom {
-                TextEditor(text: $custom).frame(minHeight: 100)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(.secondary.opacity(0.3)))
-            }
-            Picker("Chunk type", selection: $chunkStyle) {
-                ForEach(ChunkStyle.allCases) { Text($0.title).tag($0) }
-            }.pickerStyle(.segmented)
-            Text("Delta interval: \(Int(interval)) ms").font(.caption.monospacedDigit())
-            Slider(value: $interval, in: 15...700, step: 5)
-            Text("Thinking delay: \(wait, specifier: "%.1f") s").font(.caption.monospacedDigit())
-            Slider(value: $wait, in: 0...15, step: 0.5)
-            HStack {
-                Picker("Appearance", selection: $scheme) {
-                    Text("System").tag(nil as ColorScheme?)
-                    Text("Light").tag(ColorScheme.light as ColorScheme?)
-                    Text("Dark").tag(ColorScheme.dark as ColorScheme?)
-                }
-                Toggle("RTL", isOn: $rtl)
-                Toggle("No motion (test)", isOn: $reduce)
-            }.font(.subheadline)
-            HStack {
-                Button { run() } label: { Label("Run / Replay", systemImage: "play.fill") }
-                    .buttonStyle(.borderedProminent).accessibilityIdentifier("motion-run")
-                Button { pauseOrResume() } label: {
-                    Label(paused ? "Resume" : "Pause", systemImage: paused ? "play.fill" : "pause.fill")
-                }.buttonStyle(.bordered).disabled(!running && !paused)
-                Button("Stop", role: .cancel) { halt() }.buttonStyle(.bordered).disabled(!running && !paused).accessibilityIdentifier("motion-stop")
-                Button("Step") { step() }.buttonStyle(.bordered).disabled(stepping).accessibilityIdentifier("motion-step")
-                Button("Reset") { reset() }.buttonStyle(.bordered).accessibilityIdentifier("motion-reset")
-            }
-            HStack {
-                Text(status).font(.subheadline.weight(.medium)).accessibilityIdentifier("motion-status")
-                Spacer()
-                Text("\(cursor) / \(chunks.count) deltas").font(.caption.monospacedDigit()).accessibilityIdentifier("motion-delta-count")
-            }
-        }
-    }
-
-    private var preview: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Actual Hanlin SDK transcript").font(.headline)
-            HanlinUserMessageBubble(text: fixture.title, containerWidth: 680)
-            HanlinAssistantMessageBubble(isResponding: running) {
-                if let began, fixture != .history {
-                    HanlinThinkingIndicator(title: phaseTitle, startedAt: began, phase: phase,
-                                            isThinking: thinking, isResponding: running && !paused, stoppedAt: pausedAt)
-                }
-                if !text.isEmpty {
-                    HanlinMessageMarkdownView(text: text, isStreaming: (running && !paused && !thinking) || stepping)
-                    HanlinMessageActionBar(actions: .init(copy: { UIPasteboard.general.string = text }),
-                                           state: .init(isCopied: false))
-                }
-                if showsImages {
-                    LabMotionPhotos(replay: imageReplay)
-                }
-                if !running && began != nil && text.isEmpty && !showsImages {
-                    Text(cancelled ? "Stopped before receiving text." : "No text in this response.")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }
-        }
-        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background, in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(.secondary.opacity(0.15)))
-    }
-
-    private var orbInspector: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("All nine original orb shapes").font(.headline)
-            HanlinThinkingOrb(phase: phase, isActive: true, size: orbSize, particles: Int(particles))
-                .frame(maxWidth: .infinity).frame(height: 160)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 105))]) {
-                ForEach(HanlinOrbPhase.allCases, id: \.rawValue) { mode in
-                    Button(String(describing: mode).capitalized) {
-                        phase = mode; phaseTitle = String(describing: mode).capitalized
-                    }.buttonStyle(.bordered).tint(phase == mode ? .accentColor : .secondary)
-                }
-            }
-            Text("Size: \(Int(orbSize)) pt")
-            Slider(value: $orbSize, in: 36...155)
-            Text("Particles: \(Int(particles))")
-            Slider(value: $particles, in: 100...320, step: 10)
-        }
-    }
-
-    private var photoInspector: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Image entrance and swipe").font(.headline)
-            HStack {
-                Button("Reveal / Replay photos") { imageReplay += 1; showsImages = true }
-                    .buttonStyle(.borderedProminent).accessibilityIdentifier("motion-show-images")
-                Button("Hide photos") { showsImages = false }.buttonStyle(.bordered)
-            }
-            Text("The original city, mountain and beach photos appear in the transcript above. Swipe the actual cards.")
-                .font(.caption).foregroundStyle(.secondary)
-        }
-    }
-
-    private func makeChunks(_ source: String) -> [String] {
-        switch chunkStyle {
+extension ChunkStyle {
+    func chunks(_ source: String) -> [String] {
+        switch self {
         case .characters: return source.map(String.init)
         case .words:
-            // Preserve all original whitespace and punctuation, including newlines.
             var result: [String] = []
             var token = ""
             for character in source {
@@ -287,107 +102,133 @@ struct LabResponseMotionView: View {
             return result
         }
     }
+}
 
-    private func run() {
-        reset()
-        chunks = makeChunks(fixtureText)
-        if fixture == .history {
-            text = fixtureText; cursor = chunks.count
-            return
-        }
-        began = .now
-        phase = .scanning
-        phaseTitle = rtl ? "חושב" : "Thinking"
-        thinking = wait > 0
-        running = true
-        continueRun(delay: wait)
-    }
+/// Only controls; all answers are displayed by the main chat's actual rows.
+@MainActor
+struct LabResponseControls: View {
+    @Bindable var session: LabSession
+    let hebrew: Bool
+    @State private var expanded = false
 
-    private func continueRun(delay: Double) {
-        let run = UUID()
-        generation = run
-        task = Task { @MainActor in
-            if delay > 0 && thinking {
-                let stages: [HanlinOrbPhase] = fixture == .activityPhases ? HanlinOrbPhase.allCases : [.scanning]
-                for mode in stages {
-                    guard !Task.isCancelled, generation == run else { return }
-                    phase = mode
-                    if fixture == .activityPhases { phaseTitle = String(describing: mode).capitalized }
-                    try? await Task.sleep(for: .seconds(delay / Double(stages.count)))
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Menu {
+                    ForEach(ResponseFixture.allCases) { fixture in
+                        Button {
+                            session.selectFixture(fixture)
+                        } label: {
+                            if session.fixture == fixture { Label(fixture.title, systemImage: "checkmark") }
+                            else { Text(fixture.title) }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "sparkles")
+                        Text(session.fixture.title).lineLimit(1)
+                        Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                    }
+                    .font(.subheadline.weight(.medium))
                 }
-            }
-            guard !Task.isCancelled, generation == run else { return }
-            thinking = false
-            while cursor < chunks.count {
-                guard !Task.isCancelled, generation == run else { return }
-                appendOne()
-                if fixture == .cancellation && cursor >= max(1, chunks.count / 2) {
-                    halt(); return
+                .accessibilityIdentifier("motion-fixture-picker")
+                Spacer(minLength: 2)
+                Button {
+                    session.runDemo()
+                } label: {
+                    Label(hebrew ? "הפעל" : "Run", systemImage: "play.fill")
                 }
-                try? await Task.sleep(for: .milliseconds(Int(interval)))
+                .buttonStyle(.borderedProminent).controlSize(.small)
+                .accessibilityIdentifier("motion-run")
+                Button {
+                    withAnimation(.snappy) { expanded.toggle() }
+                } label: {
+                    Image(systemName: expanded ? "chevron.up" : "slider.horizontal.3")
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Animation settings")
+                .accessibilityIdentifier("motion-settings")
             }
-            guard !Task.isCancelled, generation == run else { return }
-            finish()
-        }
-    }
-
-    private func appendOne() {
-        guard cursor < chunks.count else { return }
-        text += chunks[cursor]; cursor += 1
-    }
-
-    private func finish() {
-        thinking = false; paused = false; pausedAt = nil; stepping = false; running = false; task = nil
-        if fixture.includesImages { imageReplay += 1; showsImages = true }
-    }
-
-    private func pauseOrResume() {
-        if paused {
-            var remaining = 0.0
-            if let pausedAt, let began, thinking {
-                remaining = max(0, wait - pausedAt.timeIntervalSince(began))
-                self.began = began.addingTimeInterval(Date().timeIntervalSince(pausedAt))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    Button { session.pauseOrResume() } label: {
+                        Label(session.demoPaused ? (hebrew ? "המשך" : "Resume") : (hebrew ? "השהה" : "Pause"),
+                              systemImage: session.demoPaused ? "play.fill" : "pause.fill")
+                    }.disabled(!session.isStreaming && !session.demoPaused)
+                    Button { session.stop() } label: { Label(hebrew ? "עצור" : "Stop", systemImage: "stop.fill") }
+                        .disabled(!session.isResponseActive).accessibilityIdentifier("motion-stop")
+                    Button { session.stepDemo() } label: { Label(hebrew ? "צעד" : "Step", systemImage: "forward.frame.fill") }
+                        .disabled(session.demoStepping).accessibilityIdentifier("motion-step")
+                    Button { session.resetDemo() } label: { Label(hebrew ? "איפוס" : "Reset", systemImage: "arrow.counterclockwise") }
+                        .accessibilityIdentifier("motion-reset")
+                    Text(session.demoStatus).font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("motion-status")
+                    Text("\(session.demoCursor) / \(session.demoChunks.count)")
+                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("motion-delta-count")
+                }.buttonStyle(.bordered).controlSize(.small)
             }
-            pausedAt = nil; paused = false; stepping = false; running = true
-            continueRun(delay: thinking ? remaining : 0)
-        } else {
-            generation = UUID(); task?.cancel(); task = nil
-            running = false; paused = true; pausedAt = .now; stepping = false
+            if expanded {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(hebrew ? "אנימציות עצמאיות" : "Independent animation styles").font(.caption.weight(.semibold))
+                        Picker("Thinking", selection: $session.responseMotion.thinking) {
+                            Text("Original").tag(HanlinThinkingAnimation.original)
+                            Text("Dot Orb").tag(HanlinThinkingAnimation.dotOrb)
+                        }.pickerStyle(.segmented).accessibilityIdentifier("motion-thinking-picker")
+                        Picker("Streaming", selection: $session.responseMotion.streaming) {
+                            Text("Original").tag(HanlinStreamingAnimation.original)
+                            Text("Word reveal").tag(HanlinStreamingAnimation.wordReveal)
+                        }.pickerStyle(.segmented).accessibilityIdentifier("motion-streaming-picker")
+                        if session.fixture == .custom {
+                            TextEditor(text: $session.demoCustom)
+                                .frame(minHeight: 90)
+                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(.secondary.opacity(0.3)))
+                                .accessibilityLabel("Custom response")
+                        }
+                        Picker("Chunk type", selection: $session.demoChunkStyle) {
+                            ForEach(ChunkStyle.allCases) { Text($0.title).tag($0) }
+                        }.pickerStyle(.segmented)
+                        Text("Delta interval: \(Int(session.demoInterval)) ms").font(.caption.monospacedDigit())
+                        Slider(value: $session.demoInterval, in: 15...700, step: 5)
+                        Text("Thinking delay: \(session.demoWait, specifier: "%.1f") s").font(.caption.monospacedDigit())
+                        Slider(value: $session.demoWait, in: 0...15, step: 0.5)
+                        HStack {
+                            Picker("Appearance", selection: $session.demoScheme) {
+                                Text("System").tag(nil as ColorScheme?)
+                                Text("Light").tag(ColorScheme.light as ColorScheme?)
+                                Text("Dark").tag(ColorScheme.dark as ColorScheme?)
+                            }
+                            Toggle("No motion", isOn: $session.demoReduce)
+                        }.font(.subheadline)
+                        Menu {
+                            ForEach(HanlinOrbPhase.allCases, id: \.rawValue) { phase in
+                                Button(String(describing: phase).capitalized) { session.setDemoPhase(phase) }
+                            }
+                        } label: {
+                            Label("Orb phase: " + String(describing: session.demoPhase).capitalized, systemImage: "circle.dotted")
+                        }
+                        Text("Orb size: \(Int(session.demoOrbSize)) pt").font(.caption)
+                        Slider(value: $session.demoOrbSize, in: 36...155)
+                        Text("Particles: \(Int(session.demoParticles))").font(.caption)
+                        Slider(value: $session.demoParticles, in: 100...320, step: 10)
+                        HStack {
+                            Button("Reveal / Replay photos") { session.revealDemoPhotos() }
+                                .accessibilityIdentifier("motion-show-images")
+                            Button("Hide photos") { session.hideDemoPhotos() }
+                        }.buttonStyle(.bordered).controlSize(.small)
+                    }.padding(.vertical, 4)
+                }.frame(maxHeight: 265)
+            }
         }
-    }
-
-    private func step() {
-        if chunks.isEmpty {
-            reset(); chunks = makeChunks(fixtureText); began = .now
-        }
-        generation = UUID(); task?.cancel(); task = nil
-        thinking = false; paused = true; pausedAt = .now; running = false
-        guard cursor < chunks.count else { finish(); return }
-        stepping = true
-        appendOne()
-        let token = generation
-        task = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(500))
-            guard !Task.isCancelled, generation == token else { return }
-            stepping = false
-            if cursor >= chunks.count { finish() }
-        }
-    }
-
-    private func halt() {
-        generation = UUID(); task?.cancel(); task = nil
-        cancelled = running || paused
-        running = false; paused = false; pausedAt = nil; stepping = false; thinking = false
-    }
-
-    private func reset() {
-        halt()
-        text = ""; chunks = []; cursor = 0; began = nil
-        showsImages = false; cancelled = false
+        .padding(.horizontal, 14).padding(.vertical, 9)
+        .background(Color(uiColor: .secondarySystemBackground))
+        .accessibilityIdentifier("motion-inline-controls")
     }
 }
 
-private struct LabMotionPhotos: View {
+struct LabMotionPhotos: View {
     let replay: Int
     var body: some View {
         HanlinResponsePhotoCarousel(photos: [

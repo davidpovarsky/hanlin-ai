@@ -8,7 +8,7 @@ import HanlinPresentationKit
 import HanlinChatUI
 import HanlinPlatformContracts
 
-private struct LabMessage: Identifiable {
+struct LabMessage: Identifiable {
     let id = UUID()
     let isUser: Bool
     var text: String
@@ -16,12 +16,18 @@ private struct LabMessage: Identifiable {
     var selectedConfigurations: [HanlinCapabilityAttachment] = []
     var attachmentNames: [String] = []
     var responseStartedAt: Date? = nil
+    var responsePhase: HanlinOrbPhase = .scanning
+    var responseTitle: String? = nil
+    var isThinking = false
+    var showsResponsePhotos = false
+    var photoReplay = 0
+    var responseNotice: String? = nil
 }
 
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
 /// the original Hanlin SDK; this host only owns transcript, draft and replies.
 @MainActor @Observable
-private final class LabSession {
+final class LabSession {
     let draft = HanlinComposerDraft()
     let plugins = LabPluginStore()
     var images: [LabImageAttachment] = []
@@ -100,47 +106,259 @@ private final class LabSession {
         }
     }
     private var streamTask: Task<Void, Never>?
+    private var generation = UUID()
+    private var activeResponseID: UUID?
+    private var lastDemoPair: (UUID, UUID)?
+    private var isDemoResponse = false
+    private var responseFixture: ResponseFixture?
+    private var responsePhaseIndex = 0
+    private var remainingThinking = 0.0
+    private var thinkingDeadline: Date?
+    private var runInterval = 45.0
+
+    var showDemoControls = true
+    var fixture: ResponseFixture = .shortHebrew
+    var demoChunkStyle: ChunkStyle = .words
+    var demoCustom = ResponseFixture.custom.text
+    var demoInterval = 75.0
+    var demoWait = 2.0
+    var demoChunks: [String] = []
+    var demoCursor = 0
+    var demoPaused = false
+    var demoPausedAt: Date?
+    var demoStepping = false
+    var demoStatus = "Ready"
+    var demoPhase: HanlinOrbPhase = .scanning
+    var demoOrbSize = 72.0
+    var demoParticles = 170.0
+    var demoScheme: ColorScheme? = nil
+    var demoReduce = false
+    var isResponseActive: Bool { isStreaming || demoPaused || demoStepping }
+
+    func isCurrent(_ id: UUID) -> Bool { activeResponseID == id && isResponseActive }
+    private var responseIndex: Int? {
+        guard let activeResponseID else { return nil }
+        return messages.firstIndex(where: { $0.id == activeResponseID })
+    }
+
+    func selectFixture(_ value: ResponseFixture) {
+        fixture = value
+        (demoChunkStyle, demoInterval, demoWait) = value.defaults
+    }
 
     func sendDraft() { send(draft.text) }
     func send(_ raw: String) {
         let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !value.isEmpty, !isStreaming else { return }
+        guard !value.isEmpty, !isResponseActive else { return }
         let chosen = plugins.selected
         let configurations = plugins.attachments
         let names = images.indices.map { "Photo " + String($0 + 1) } + files.map { $0.name }
+        let pluginNames = chosen.map { $0.title + " — " + $0.mode(true) }.joined(separator: "\n- ")
+        let answer = chosen.isEmpty
+            ? "זוהי תשובת הדגמה מקומית של Hanlin SDK. אפשר לבחור Plugin, Skill או כלי באמצעות הכפתור בתחתית הצ׳אט או באמצעות @."
+            : "### היכולות שצירפת\n\n- " + pluginNames + "\n\nהבחירה נשמרה בהודעה. זוהי הדגמת ממשק בלבד; לא הופעלו כלים או חיבורים חיצוניים."
         draft.text = ""
         plugins.clear()
         clearMedia()
-        messages.append(.init(isUser: true, text: value, selections: chosen,
-                              selectedConfigurations: configurations, attachmentNames: names))
-        messages.append(.init(isUser: false, text: "", responseStartedAt: .now))
-        let responseID = messages[messages.count - 1].id
+        begin(user: .init(isUser: true, text: value, selections: chosen,
+                         selectedConfigurations: configurations, attachmentNames: names),
+              answer: answer, fixture: nil, chunks: .words, interval: 45,
+              wait: responseMotion.thinking == .dotOrb ? 1.8 : 0)
+        continueStream()
+    }
+
+    func runDemo() {
+        stop()
+        let selected = fixture
+        begin(user: .init(isUser: true, text: selected.title),
+              answer: selected == .custom ? demoCustom : selected.text,
+              fixture: selected, chunks: demoChunkStyle, interval: demoInterval, wait: demoWait)
+        if selected == .history {
+            if let index = responseIndex {
+                messages[index].text = selected.text
+                messages[index].responseStartedAt = nil
+            }
+            demoCursor = demoChunks.count
+            finish()
+        } else { continueStream() }
+    }
+
+    private func begin(user: LabMessage, answer: String, fixture: ResponseFixture?,
+                       chunks: ChunkStyle, interval: Double, wait: Double) {
+        generation = UUID()
+        streamTask?.cancel()
+        responseFixture = fixture
+        isDemoResponse = fixture != nil
+        demoChunks = chunks.chunks(answer)
+        demoCursor = 0
+        demoPaused = false; demoPausedAt = nil; demoStepping = false
+        isStreaming = false
+        demoPhase = .scanning
+        responsePhaseIndex = 0
+        remainingThinking = max(0, wait)
+        thinkingDeadline = nil
+        runInterval = interval
+        let response = LabMessage(isUser: false, text: "", responseStartedAt: .now,
+                                  responsePhase: demoPhase, isThinking: wait > 0 && fixture != .history)
+        messages.append(user); messages.append(response)
+        activeResponseID = response.id
+        if isDemoResponse { lastDemoPair = (user.id, response.id) }
+        demoStatus = wait > 0 ? "Thinking" : "Streaming"
+    }
+
+    private func continueStream() {
+        guard responseIndex != nil else { stop(); return }
+        let token = UUID()
+        generation = token
+        demoPaused = false; demoPausedAt = nil; demoStepping = false
         isStreaming = true
         streamTask = Task { @MainActor [weak self] in
-            let names = chosen.map { $0.title + " — " + $0.mode(true) }.joined(separator: "\n- ")
-            let answer = chosen.isEmpty
-                ? "זוהי תשובת הדגמה מקומית של Hanlin SDK. אפשר לבחור Plugin, Skill או כלי באמצעות הכפתור בתחתית הצ׳אט או באמצעות @."
-                : "### היכולות שצירפת\n\n- " + names + "\n\nהבחירה נשמרה בהודעה. זוהי הדגמת ממשק בלבד; לא הופעלו כלים או חיבורים חיצוניים."
-            if self?.responseMotion.thinking == .dotOrb {
-                try? await Task.sleep(for: .milliseconds(1800))
-                guard !Task.isCancelled else { return }
+            guard let self else { return }
+            if self.remainingThinking > 0 {
+                self.demoStatus = "Thinking"
+                let stages = self.responseFixture == .activityPhases ? HanlinOrbPhase.allCases : [.scanning]
+                while self.responsePhaseIndex < stages.count && self.remainingThinking > 0 {
+                    guard !Task.isCancelled, self.generation == token else { return }
+                    if self.responseFixture == .activityPhases { self.setDemoPhase(stages[self.responsePhaseIndex]) }
+                    let duration = self.remainingThinking / Double(stages.count - self.responsePhaseIndex)
+                    self.thinkingDeadline = Date().addingTimeInterval(duration)
+                    try? await Task.sleep(for: .seconds(duration))
+                    guard !Task.isCancelled, self.generation == token else { return }
+                    self.thinkingDeadline = nil
+                    self.remainingThinking = max(0, self.remainingThinking - duration)
+                    self.responsePhaseIndex += 1
+                }
             }
-            for part in answer.split(separator: " ", omittingEmptySubsequences: false) {
-                guard !Task.isCancelled, let self,
-                      let index = self.messages.firstIndex(where: { $0.id == responseID }) else { return }
-                self.messages[index].text += part + " "
-                try? await Task.sleep(for: .milliseconds(45))
+            guard !Task.isCancelled, self.generation == token, let index = self.responseIndex else { return }
+            self.messages[index].isThinking = false
+            self.demoStatus = "Streaming"
+            while self.demoCursor < self.demoChunks.count {
+                guard !Task.isCancelled, self.generation == token else { return }
+                self.appendOne()
+                if self.responseFixture == .cancellation && self.demoCursor >= max(1, self.demoChunks.count / 2) {
+                    self.stop(); return
+                }
+                try? await Task.sleep(for: .milliseconds(Int(self.isDemoResponse ? self.demoInterval : self.runInterval)))
             }
-            self?.isStreaming = false
-            self?.streamTask = nil
+            // Allow the last word to settle before retiring the streaming state.
+            if self.responseMotion.streaming == .wordReveal && !self.demoChunks.isEmpty {
+                try? await Task.sleep(for: .milliseconds(450))
+            }
+            guard !Task.isCancelled, self.generation == token else { return }
+            self.finish()
         }
     }
 
-    func stop() {
-        streamTask?.cancel()
-        streamTask = nil
-        isStreaming = false
+    private func appendOne() {
+        guard let index = responseIndex, demoCursor < demoChunks.count else { return }
+        messages[index].text += demoChunks[demoCursor]
+        demoCursor += 1
     }
+
+    private func finish() {
+        if let index = responseIndex {
+            messages[index].isThinking = false
+            if responseFixture?.includesImages == true {
+                messages[index].showsResponsePhotos = true
+                messages[index].photoReplay += 1
+            } else if messages[index].text.isEmpty {
+                messages[index].responseNotice = "No text in this response."
+            }
+        }
+        isStreaming = false; demoPaused = false; demoPausedAt = nil; demoStepping = false
+        remainingThinking = 0; thinkingDeadline = nil
+        streamTask = nil
+        demoStatus = "Finished"
+    }
+
+    func pauseOrResume() {
+        if demoPaused {
+            if let index = responseIndex, let pause = demoPausedAt, let start = messages[index].responseStartedAt {
+                messages[index].responseStartedAt = start.addingTimeInterval(Date().timeIntervalSince(pause))
+            }
+            generation = UUID(); streamTask?.cancel(); streamTask = nil
+            continueStream()
+        } else if isStreaming {
+            if let deadline = thinkingDeadline {
+                let originalSlice = remainingThinking / Double(max(1, (responseFixture == .activityPhases ? 9 : 1) - responsePhaseIndex))
+                remainingThinking = max(0, remainingThinking - max(0, originalSlice - max(0, deadline.timeIntervalSinceNow)))
+            }
+            thinkingDeadline = nil
+            generation = UUID(); streamTask?.cancel(); streamTask = nil
+            isStreaming = false; demoPaused = true; demoPausedAt = .now; demoStepping = false
+            demoStatus = "Paused"
+        }
+    }
+
+    func stepDemo() {
+        if !isDemoResponse || !isResponseActive || responseIndex == nil {
+            stop()
+            begin(user: .init(isUser: true, text: fixture.title),
+                  answer: fixture == .custom ? demoCustom : fixture.text, fixture: fixture,
+                  chunks: demoChunkStyle, interval: demoInterval, wait: 0)
+        }
+        generation = UUID(); streamTask?.cancel(); streamTask = nil
+        remainingThinking = 0; thinkingDeadline = nil
+        if let index = responseIndex { messages[index].isThinking = false }
+        isStreaming = false; demoPaused = true; demoPausedAt = .now
+        demoStatus = "Paused"
+        guard demoCursor < demoChunks.count else { finish(); return }
+        demoStepping = true
+        appendOne()
+        let token = generation
+        streamTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard let self, !Task.isCancelled, self.generation == token else { return }
+            self.demoStepping = false; self.streamTask = nil
+            if self.demoCursor >= self.demoChunks.count { self.finish() }
+        }
+    }
+
+    func setDemoPhase(_ phase: HanlinOrbPhase) {
+        demoPhase = phase
+        guard let index = responseIndex, isResponseActive else { return }
+        messages[index].responsePhase = phase
+        messages[index].responseTitle = String(describing: phase).capitalized
+    }
+
+    func revealDemoPhotos() {
+        if responseIndex == nil {
+            begin(user: .init(isUser: true, text: ResponseFixture.imagesOnly.title),
+                  answer: "", fixture: .imagesOnly, chunks: .words, interval: 75, wait: 0)
+            finish()
+        }
+        if let index = responseIndex {
+            messages[index].showsResponsePhotos = true; messages[index].photoReplay += 1
+            messages[index].responseNotice = nil
+        }
+    }
+
+    func hideDemoPhotos() {
+        if let index = responseIndex { messages[index].showsResponsePhotos = false }
+    }
+
+    func resetDemo() {
+        stop()
+        if let (user, response) = lastDemoPair {
+            messages.removeAll { $0.id == user || $0.id == response }
+        }
+        lastDemoPair = nil; activeResponseID = nil; isDemoResponse = false
+        responseFixture = nil; demoChunks = []; demoCursor = 0
+        demoStatus = "Ready"
+    }
+
+    func stop() {
+        let wasActive = isResponseActive
+        generation = UUID(); streamTask?.cancel(); streamTask = nil
+        if wasActive, let index = responseIndex {
+            messages[index].isThinking = false
+            messages[index].responseNotice = "Stopped"
+        }
+        isStreaming = false; demoPaused = false; demoPausedAt = nil; demoStepping = false
+        remainingThinking = 0; thinkingDeadline = nil
+        if wasActive { demoStatus = "Stopped" }
+    }
+
 }
 
 private enum LabModes: String, CaseIterable, Identifiable {
@@ -298,7 +516,6 @@ private struct LabExperimentRoot: View {
     @State private var hebrew = true
     @State private var showsLauncherLab = false
     @State private var showsPluginCenter = false
-    @State private var showsMotionLab = false
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var compactColumn: NavigationSplitViewColumn = .detail
 
@@ -332,7 +549,10 @@ private struct LabExperimentRoot: View {
                     Button { showsLauncherLab = true } label: {
                         Label(hebrew ? "מעבדת חלוניות" : "Launcher lab", systemImage: "rectangle.on.rectangle")
                     }
-                    Button { showsMotionLab = true } label: {
+                    Button {
+                        session.showDemoControls = true
+                        compactColumn = .detail
+                    } label: {
                         Label(hebrew ? "מעבדת אנימציות ותשובות" : "Response animation lab", systemImage: "sparkles.rectangle.stack")
                     }
                     .accessibilityIdentifier("lab-response-motion")
@@ -354,10 +574,16 @@ private struct LabExperimentRoot: View {
             .navigationTitle("Hanlin")
             .navigationSplitViewColumnWidth(min: 230, ideal: 275, max: 340)
         } detail: {
-            LabChat(session: session, labels: labels)
+            LabChat(session: session, labels: labels, showsResponseControls: true)
                 .navigationTitle(hebrew ? "צ׳אט חדש" : "New chat")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { session.showDemoControls.toggle() } label: {
+                            Label(hebrew ? "הדגמות" : "Demos", systemImage: "sparkles.rectangle.stack").labelStyle(.iconOnly)
+                        }
+                        .accessibilityIdentifier("motion-toggle-controls")
+                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { showsPluginCenter = true } label: {
                             Label("Plugins", systemImage: "square.grid.2x2")
@@ -370,9 +596,8 @@ private struct LabExperimentRoot: View {
         }
         .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
         .hanlinResponseMotion(session.responseMotion)
-        .sheet(isPresented: $showsMotionLab) {
-            LabResponseMotionView(selection: Binding(get: { session.responseMotion }, set: { session.responseMotion = $0 }), hebrew: hebrew)
-        }
+        .hanlinChatMotion(session.demoReduce ? .none : .relaxed)
+        .preferredColorScheme(session.demoScheme)
         .task {
             #if targetEnvironment(simulator)
             session.loadDrawerFixture()
@@ -398,6 +623,7 @@ private struct LabExperimentRoot: View {
 private struct LabChat: View {
     let session: LabSession
     let labels: HanlinLauncherLabels
+    var showsResponseControls = false
     @Environment(\.layoutDirection) private var direction
     @State private var isExpanded = false
     @State private var activePage: String?
@@ -496,7 +722,7 @@ private struct LabChat: View {
     }
 
     private func send() {
-        if session.isStreaming { session.stop() }
+        if session.isResponseActive { session.stop() }
         else {
             session.sendDraft()
             query = nil
@@ -627,6 +853,11 @@ private struct LabChat: View {
     }
 
     var body: some View {
+        VStack(spacing: 0) {
+        if showsResponseControls && session.showDemoControls {
+            LabResponseControls(session: session, hebrew: hebrew)
+            Divider()
+        }
         GeometryReader { geo in
             let inputHeight = max(44, editorHeight) + 16 + accessoryHeight
             let showDrawer = session.activeCount > 0 && !isExpanded && LabDrawerGeometry.maximum(geo.size.height, input: inputHeight) >= LabDrawerGeometry.handle
@@ -639,12 +870,6 @@ private struct LabChat: View {
                         ForEach(session.messages) { message in
                             LabMessageRow(message: message, session: session,
                                           containerWidth: max(160, geo.size.width - 32))
-                        }
-                        if session.isStreaming {
-                            HStack(spacing: 8) {
-                                ProgressView().controlSize(.mini)
-                                Text(hebrew ? "מנסח תשובה…" : "Writing…").font(.caption).foregroundStyle(.secondary)
-                            }
                         }
                     }
                     .padding(16)
@@ -710,7 +935,7 @@ private struct LabChat: View {
                                     .frame(height: max(38, editorHeight))
                                     .frame(maxWidth: .infinity)
                                 Button(action: send) {
-                                    Image(systemName: session.isStreaming ? "stop.fill" : "arrow.up")
+                                    Image(systemName: session.isResponseActive ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
                                         .foregroundStyle(.white)
                                         .frame(width: 34, height: 34)
@@ -719,8 +944,8 @@ private struct LabChat: View {
                                         .contentShape(Rectangle())
                                 }
                                 .buttonStyle(LabSolidPressStyle())
-                                .opacity(!session.isStreaming && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.38 : 1)
-                                .disabled(!session.isStreaming && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                .opacity(!session.isResponseActive && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.38 : 1)
+                                .disabled(!session.isResponseActive && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                                 .accessibilityLabel(labels.send)
                                 .accessibilityIdentifier("lab-send")
                             }
@@ -737,6 +962,8 @@ private struct LabChat: View {
                 }
             }
         }
+        }
+        .hanlinResponseMotion(session.responseMotion)
         .onChange(of: session.activeCount) { old, new in
             if old == 0 || new == 0 {
                 drawerNaturalHeight = 0
@@ -876,7 +1103,7 @@ private struct LabMessageRow: View {
             UIPasteboard.general.string = message.text
             isCopied = true
         }, select: { isSelecting = true }, delete: {
-            if session.isStreaming { session.stop() }
+            if session.isResponseActive { session.stop() }
             session.messages.removeAll { $0.id == message.id }
         })
     }
@@ -907,28 +1134,33 @@ private struct LabMessageRow: View {
                     }
                 }
             } else {
-                HanlinAssistantMessageBubble(
-                    isResponding: session.isStreaming && message.id == session.messages.last?.id
-                ) {
+                HanlinAssistantMessageBubble(isResponding: session.isCurrent(message.id)) {
                     Label("Hanlin", systemImage: "sparkles")
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         .chatMessagePreviewSource(presentPreview)
-                    if let started = message.responseStartedAt {
+                    if let started = message.responseStartedAt,
+                       session.isCurrent(message.id) || !message.text.isEmpty || message.showsResponsePhotos {
                         HanlinThinkingIndicator(
-                            title: direction == .rightToLeft ? "חושב" : "Thinking",
-                            startedAt: started,
-                            isThinking: session.isStreaming && message.id == session.messages.last?.id && message.text.isEmpty,
-                            isResponding: session.isStreaming && message.id == session.messages.last?.id
+                            title: message.responseTitle ?? (direction == .rightToLeft ? "חושב" : "Thinking"),
+                            startedAt: started, phase: message.responsePhase,
+                            isThinking: session.isCurrent(message.id) && message.isThinking,
+                            isResponding: session.isCurrent(message.id) && !session.demoPaused,
+                            stoppedAt: session.isCurrent(message.id) ? session.demoPausedAt : nil,
+                            orbSize: session.demoOrbSize, particles: Int(session.demoParticles)
                         )
-                    } else if message.text.isEmpty && session.isStreaming && message.id == session.messages.last?.id {
-                        ProgressView().controlSize(.small)
                     }
                     if !message.text.isEmpty {
                         HanlinMessageMarkdownView(text: message.text,
-                            isStreaming: session.isStreaming && message.id == session.messages.last?.id)
+                            isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking)
                             .environment(\.chatMessageLongPressPreview, presentPreview)
                         HanlinMessageActionBar(actions: actions,
                             state: .init(isCopied: isCopied, copyFeedback: isCopied))
+                    }
+                    if message.showsResponsePhotos {
+                        LabMotionPhotos(replay: message.photoReplay)
+                    }
+                    if let notice = message.responseNotice {
+                        Text(notice).font(.caption).foregroundStyle(.secondary)
                     }
                 }
             }
