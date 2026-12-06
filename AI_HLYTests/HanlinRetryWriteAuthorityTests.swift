@@ -223,7 +223,7 @@ struct HanlinRetryWriteAuthorityTests {
 
     @Test
     func anEphemeralRetryNeverTouchesThePersistentContext() async throws {
-        try await withFixture { f in
+        try await withFixture { (f: Fixture) async throws -> Void in
             let temporary = ChatRecords(id: UUID(), name: "Temporary", type: "chat")
             let user = ChatMessages(role: "user", text: "Temporary request", record: temporary)
             let answer = ChatMessages(role: "assistant", text: "Temporary answer", record: temporary)
@@ -468,7 +468,7 @@ struct HanlinRetryWriteAuthorityTests {
 
     @Test
     func aDetachedDraftCannotBeSavedIntoThePersistentContext() async throws {
-        try await withFixture { f in
+        try await withFixture { (f: Fixture) async throws -> Void in
             let temporary = ChatRecords(id: UUID(), name: "Temporary draft", type: "chat")
             temporary.input = "Keep this local text"
             let scope = HanlinApplicationLegacyWriteAuthority.capture(for: temporary, in: f.context)
@@ -561,7 +561,7 @@ struct HanlinRetryWriteAuthorityTests {
 
     @Test
     func ephemeralDeparturePreservesItsDraftWithoutFlushingPersistentEdits() async throws {
-        try await withFixture { f in
+        try await withFixture { (f: Fixture) async throws -> Void in
             let temporary = ChatRecords(id: UUID(), name: "Temporary departure", type: "chat")
             f.foreign.name = "Keep unrelated pending title"
             let scope = HanlinApplicationLegacyWriteAuthority.capture(for: temporary, in: f.context)
@@ -673,7 +673,7 @@ struct HanlinRetryWriteAuthorityTests {
 
     @Test
     func detachedTemporaryImportStaysLocalAndPreservesForeignPendingEdits() async throws {
-        try await withFixture { f in
+        try await withFixture { (f: Fixture) async throws -> Void in
             let record = ChatRecords(id: UUID(), name: "Temporary imported conversation", type: "chat")
             let old = ChatMessages(role: "user", text: "Existing local question", record: record)
             record.messages = [old]
