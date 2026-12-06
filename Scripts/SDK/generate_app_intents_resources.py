@@ -134,6 +134,9 @@ KEYS += (
     "Alarm ID",
 )
 
+# Ask Hanlin forwards these optional values to the original request policy.
+KEYS += ('Use Knowledge', 'Temperature', 'Top P', 'Maximum Output Tokens', 'The selected model does not support knowledge retrieval.')
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}
