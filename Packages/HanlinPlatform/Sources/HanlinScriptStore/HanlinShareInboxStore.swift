@@ -68,6 +68,15 @@ public struct HanlinShareInboxStore: Sendable {
     /// Neither this URL nor the provider's temporary URL is saved in metadata.
     public func copyFile(_ source: URL, batchID: UUID, ordinal: Int, typeIdentifier: String,
                          suggestedName: String? = nil) throws -> HanlinShareItem {
+        try copyFile(source, batchID: batchID, ordinal: ordinal, typeIdentifier: typeIdentifier,
+                     suggestedName: suggestedName, checkingCancellation: {})
+    }
+
+    /// The asynchronous provider loader supplies its original request lifetime.
+    /// Synchronous callers retain the same public API and copy behavior.
+    func copyFile(_ source: URL, batchID: UUID, ordinal: Int, typeIdentifier: String,
+                  suggestedName: String?, checkingCancellation: @Sendable () throws -> Void) throws -> HanlinShareItem {
+        try checkingCancellation()
         guard source.isFileURL else { throw HanlinShareInboxError.invalidFile }
         let staging = try stagingDirectory(batchID)
         try Self.requireDirectory(staging)
@@ -95,12 +104,17 @@ public struct HanlinShareInboxStore: Sendable {
         }
         if !Self.protection.isEmpty { try FileManager.default.setAttributes(Self.protection, ofItemAtPath: destination.path) }
         var hash = SHA256(), count: Int64 = 0
-        while let data = try input.read(upToCount: 1024 * 1024), !data.isEmpty {
+        while true {
+            try checkingCancellation()
+            guard let data = try input.read(upToCount: 1024 * 1024), !data.isEmpty else { break }
+            try checkingCancellation()
             try output.write(contentsOf: data)
             hash.update(data: data)
             count += Int64(data.count)
         }
+        try checkingCancellation()
         try output.synchronize()
+        try checkingCancellation()
         complete = true
         return .init(id: id, ordinal: ordinal, content: .file, typeIdentifier: typeIdentifier,
                      name: suggestedName ?? source.lastPathComponent, text: nil,
