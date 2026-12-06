@@ -1,0 +1,152 @@
+{
+  "status": "FAILED_PRESERVED",
+  "source": "65deb34f7ded7e957a074b5eb79a7a81d5b34235",
+  "attempt": "attempt02",
+  "startedUTC": "2026-12-06T18:28:42.554444+00:00",
+  "nativeExecutions": 0,
+  "stages": [
+    {
+      "stage": "resolve",
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+        "--config-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+        "--skip-update",
+        "resolve"
+      ],
+      "pid": 28710,
+      "pgid": 28710,
+      "exit": 0,
+      "timeout": false,
+      "signals": [],
+      "seconds": 13.686,
+      "log": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/resolve.log",
+      "logSHA256": "8df32890c6ca087e13d58b3f5dcfebe421036cc48d749810d155771a4c42b6f6",
+      "ownedGroupRemaining": [],
+      "groupEmpty": true
+    },
+    {
+      "stage": "test",
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+        "--config-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+        "--disable-automatic-resolution",
+        "--jobs",
+        "2",
+        "--filter",
+        "HanlinChatInlineThinkingBoundaryTests",
+        "--xunit-output",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/results.xml"
+      ],
+      "pid": 29088,
+      "pgid": 29088,
+      "exit": 0,
+      "timeout": false,
+      "signals": [],
+      "seconds": 100.274,
+      "log": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/test.log",
+      "logSHA256": "150e63318c42c3da1c1bf8248ae458d8213515a38b4029eea69a13e2f0121acd",
+      "ownedGroupRemaining": [],
+      "groupEmpty": true
+    }
+  ],
+  "owner": "/root/backlog_product",
+  "sourceReview": "e5eb5d4086a9c1b33f4ed48df1de0215dc1960c4bd24d4b5d7b8f8bb8a0933f3",
+  "admissionSHA256": "1c5b754ad9b686110b22b6b3f7aae2d4a71012651bc4a00e07489625976c66be",
+  "postResolveResources": {
+    "atUTC": "2026-12-06T18:29:12.394438+00:00",
+    "positiveControlPID": 28611,
+    "native": [
+      {
+        "pid": 25931,
+        "ppid": 5285,
+        "pgid": 25931,
+        "uid": 501,
+        "ruid": 501,
+        "lstart": "darwin:1796581351.185449",
+        "start_tvsec": 1796581351,
+        "start_tvusec": 185449,
+        "native_status": 2,
+        "comm": "xcodebuild",
+        "native_identity_api": "proc_pidinfo/PROC_PIDTBSDINFO",
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "executable_status": "NATIVE_PATH"
+      }
+    ],
+    "nativeArgumentHashes": [
+      {
+        "pid": 25931,
+        "argvSHA256": "6a8b36de3cce4f3920fa625dbadc8b2d6b9d5a2470dcd8215feac946298ac04c"
+      }
+    ],
+    "otherNativeGroups": [
+      25931
+    ],
+    "nativeGroupCountIsNotAnAdmissionGate": true,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+    "freePercentage": 39,
+    "freeBytes": 25750241280,
+    "uid501Processes": 2398,
+    "uid501Means": "real UID from original ruid observation; effective UID retained separately",
+    "memorySamples": [
+      {
+        "monotonic": 1065567.073537708,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+        "freePercentage": 39,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 8077380157,
+        "swapOutBytes": 829882433536,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 9216.00M  used = 7703.19M  free = 1512.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    11655.\nPages active:                                 194840.\nPages inactive:                               183494.\nPages speculative:                             10621.\nPages throttled:                                   0.\nPages wired down:                             402130.\nPages purgeable:                                 728.\n\"Translation faults\":                    50188678479.\nPages copy-on-write:                      1398121577.\nPages zero filled:                       21391927529.\nPages reactivated:                        3083223841.\nPages purged:                              172387307.\nFile-backed pages:                            157987.\nAnonymous pages:                              230968.\nPages stored in compressor:                   630767.\nPages occupied by compressor:                 212308.\nDecompressions:                           2818150783.\nCompressions:                             4100417614.\nPageins:                                  2407007211.\nPageouts:                                   10520580.\nSwapins:                                    41820997.\nSwapouts:                                   50652004.\n"
+      },
+      {
+        "monotonic": 1065569.223596,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+        "freePercentage": 39,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 8077380157,
+        "swapOutBytes": 829882433536,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 9216.00M  used = 7703.19M  free = 1512.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     9682.\nPages active:                                 196087.\nPages inactive:                               184234.\nPages speculative:                             11055.\nPages throttled:                                   0.\nPages wired down:                             402066.\nPages purgeable:                                 418.\n\"Translation faults\":                    50188717687.\nPages copy-on-write:                      1398123111.\nPages zero filled:                       21391933616.\nPages reactivated:                        3083223841.\nPages purged:                              172387627.\nFile-backed pages:                            158691.\nAnonymous pages:                              232685.\nPages stored in compressor:                   629086.\nPages occupied by compressor:                 211924.\nDecompressions:                           2818152815.\nCompressions:                             4100417614.\nPageins:                                  2407007847.\nPageouts:                                   10520580.\nSwapins:                                    41821069.\nSwapouts:                                   50652004.\n"
+      }
+    ],
+    "swapGrowthBytes": 0,
+    "swapOutGrowthBytes": 0,
+    "sampleSeconds": 2.150058292085305,
+    "processHeadroom": 1102,
+    "additionalProcessReserve": 16
+  },
+  "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/results.xml'"
+  },
+  "ownedGroupRemaining": [],
+  "allOwnedGroupsEmpty": true,
+  "finishedUTC": "2026-12-06T18:30:52.743535+00:00",
+  "nativePlatform": "macOS",
+  "iOSAccepted": false,
+  "fullApplicationBuild": false
+}

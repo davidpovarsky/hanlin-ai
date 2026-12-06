@@ -1,0 +1,144 @@
+{
+  "status": "AUTHORED_NOT_RUN",
+  "sourceBase": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "testMethods": 14,
+  "nativeInvocations": 36,
+  "selection": [
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "invocations": 6
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "invocations": 7
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "everyScalarDeltaPreservesTheOriginalUnicodeBytesAndChannels",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "invocations": 6
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "invocations": 7
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "dedicatedReasoningKeepsItsOrderWhileAClosingDelimiterResolves",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "dedicatedReasoningKeepsLiteralPrefixOrderWhenTheCandidateDoesNotClose",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "terminalWithoutDeltaDrainsInterleavedReasoningWithoutInventingSuccess",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "aLargeDeltaAndManySegmentsKeepExactPayloadBytes",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalTransportPreservesOneByteUnicodeAndNaturalEOFTail",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalTransportCancellationDoesNotPublishABufferedEOFOrManufactureCompletion",
+      "arguments": null,
+      "invocations": 1
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalTransportFailureRetainsItsFailureAndDoesNotFlushALateLiteralTail",
+      "arguments": null,
+      "invocations": 1
+    }
+  ],
+  "scope": [
+    "Every opening split (6)",
+    "Every closing split (7)",
+    "Unicode scalar splits and whole payload with exact UTF8 bytes, including Prepend U+0600",
+    "Multiple segments and literal near-prefix fallback",
+    "Unfinished prefix drain at DONE, stop, length and natural EOF",
+    "Dedicated reasoning/content interleaving while close unresolved",
+    "Finish-without-delta and tool_calls without invented isDone",
+    "128KB payload and 1000 segments",
+    "Original offline replay natural EOF",
+    "Original engine one-byte transport, cancellation and network failure"
+  ],
+  "limitations": [
+    "Source-only candidate. No native compile, new test run, or pre-fix runtime reproduction has occurred.",
+    "Not evidence that the older NVIDIA/Build98201 incident had this cause; the historical first divergence remains not established.",
+    "While a closing delimiter prefix is unresolved, dedicated reasoning is buffered until prefix resolution or a normal completion boundary. This preserves text/channel order but delays those fragments.",
+    "Four terminal modes in each unfinished-prefix parameter case are internal assertions, not separately counted native test invocations.",
+    "The large-payload case verifies exact bytes and segment behavior, not an elapsed-time performance acceptance.",
+    "Actual transport cases use the original HanlinChatEngine and URLSession with a per-configuration, exact-host local URLProtocol. No external provider endpoint or account is called.",
+    "Cancellation closure proves original protocol stopLoading plus original transport trace end; it does not claim unrelated producers, OS UI, SDK-agent parity, or full-app acceptance.",
+    "Existing UTF8 trace and offline replay cases were inspected, not executed again."
+  ]
+}
