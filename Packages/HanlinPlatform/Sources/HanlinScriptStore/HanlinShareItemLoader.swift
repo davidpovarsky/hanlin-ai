@@ -52,9 +52,10 @@ public enum HanlinShareItemLoader {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { continuation in
                 guard pending.begin(continuation) else { return }
-                let progress = load(provider, store: store, batchID: batchID, ordinal: ordinal) {
-                    pending.complete($0)
-                }
+                let progress = load(
+                    provider, store: store, batchID: batchID, ordinal: ordinal,
+                    checkingCancellation: { try pending.checkCancellation() }
+                ) { pending.complete($0) }
                 pending.install(progress)
             }
         } onCancel: {
@@ -70,6 +71,14 @@ public enum HanlinShareItemLoader {
     public static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,
                             batchID: UUID, ordinal: Int,
                             completion: @escaping @Sendable (HanlinShareItem) -> Void) -> Progress? {
+        load(provider, store: store, batchID: batchID, ordinal: ordinal,
+             checkingCancellation: {}, completion: completion)
+    }
+
+    private static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,
+                             batchID: UUID, ordinal: Int,
+                             checkingCancellation: @escaping @Sendable () throws -> Void,
+                             completion: @escaping @Sendable (HanlinShareItem) -> Void) -> Progress? {
         let fileType = provider.registeredTypeIdentifiers.first {
             guard let type = UTType($0) else { return false }
             return type.conforms(to: .data) && !type.conforms(to: .text) && !type.conforms(to: .url)
@@ -80,7 +89,8 @@ public enum HanlinShareItemLoader {
                 guard error == nil, let url else {
                     completion(.rejected(ordinal: ordinal, typeIdentifier: fileType, failure: .providerFailed)); return
                 }
-                copy(url, store: store, batchID: batchID, ordinal: ordinal, type: fileType, name: name, completion: completion)
+                copy(url, store: store, batchID: batchID, ordinal: ordinal, type: fileType, name: name,
+                     checkingCancellation: checkingCancellation, completion: completion)
             }
         }
         if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
@@ -89,7 +99,8 @@ public enum HanlinShareItemLoader {
                     completion(.rejected(ordinal: ordinal, typeIdentifier: UTType.url.identifier, failure: .providerFailed)); return
                 }
                 if url.isFileURL {
-                    copy(url, store: store, batchID: batchID, ordinal: ordinal, type: UTType.fileURL.identifier, name: nil, completion: completion)
+                    copy(url, store: store, batchID: batchID, ordinal: ordinal, type: UTType.fileURL.identifier, name: nil,
+                         checkingCancellation: checkingCancellation, completion: completion)
                 } else {
                     completion(.text(url.absoluteString, ordinal: ordinal, typeIdentifier: UTType.url.identifier, isURL: true))
                 }
@@ -116,7 +127,8 @@ public enum HanlinShareItemLoader {
                 guard error == nil, let url else {
                     completion(.rejected(ordinal: ordinal, typeIdentifier: textFileType, failure: .providerFailed)); return
                 }
-                copy(url, store: store, batchID: batchID, ordinal: ordinal, type: textFileType, name: name, completion: completion)
+                copy(url, store: store, batchID: batchID, ordinal: ordinal, type: textFileType, name: name,
+                     checkingCancellation: checkingCancellation, completion: completion)
             }
         }
         completion(.rejected(ordinal: ordinal, typeIdentifier: provider.registeredTypeIdentifiers.first ?? "unknown", failure: .unsupportedType))
@@ -125,9 +137,16 @@ public enum HanlinShareItemLoader {
 
     private static func copy(_ url: URL, store: HanlinShareInboxStore, batchID: UUID,
                              ordinal: Int, type: String, name: String?,
+                             checkingCancellation: @Sendable () throws -> Void,
                              completion: @Sendable (HanlinShareItem) -> Void) {
-        do { completion(try store.copyFile(url, batchID: batchID, ordinal: ordinal, typeIdentifier: type, suggestedName: name)) }
-        catch { completion(.rejected(ordinal: ordinal, typeIdentifier: type, failure: .copyFailed)) }
+        do {
+            completion(try store.copyFile(
+                url, batchID: batchID, ordinal: ordinal, typeIdentifier: type,
+                suggestedName: name, checkingCancellation: checkingCancellation
+            ))
+        } catch {
+            completion(.rejected(ordinal: ordinal, typeIdentifier: type, failure: .copyFailed))
+        }
     }
 }
 
@@ -168,6 +187,11 @@ final class HanlinShareItemLoadContinuation: @unchecked Sendable {
 
     func cancel() {
         resolve(.failure(CancellationError()), cancelled: true)
+    }
+
+    /// Provider callbacks may already be copying when their awaiting task ends.
+    func checkCancellation() throws {
+        if lock.withLock({ wasCancelled }) { throw CancellationError() }
     }
 
     private func resolve(_ result: Result<HanlinShareItem, Error>, cancelled: Bool) {
