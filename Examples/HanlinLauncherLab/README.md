@@ -256,3 +256,17 @@ action panel, on its Active items page using the same accessory content.
 The active-page grip supports an interactive downward return, as well
 as a tap and native close controls. No new runtime or attachment editor.
 The threshold is a provisional lab design value, not a production policy.
+
+## 1.4.3 (17) — continuous native glass morph
+
+The active accessory surface no longer swaps the rear drawer for a measured
+detail page at the end of a gesture. The SDK owns a single progress scalar,
+one grip gesture and a stable content viewport. The native panel material
+keeps its original glass ID and travels toward the plus in the original
+GlassEffectContainer; the independently tucked rear material recedes.
+The leading inset, height, native material approach, radius, grip, toolbar
+reveal and launcher rotation derive from the same progress. Both gesture
+commit endpoints preserve the surface/content identity. The gesture uses
+unanimated direct changes and a non-bouncing smooth settle. Natural height
+measurement is held during dragging and settling. Other action center pages
+continue using the native measured panel.
