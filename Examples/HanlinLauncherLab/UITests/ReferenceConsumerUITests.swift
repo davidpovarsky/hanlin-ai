@@ -44,26 +44,43 @@ final class ReferenceConsumerUITests: XCTestCase {
         run.tap()
         let initial = app.descendants(matching: .any)["hanlin-model-request-status"].firstMatch
         XCTAssertTrue(initial.waitForExistence(timeout: 6), app.debugDescription)
-        let orb = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "hanlin-activity-orb-"))
-        XCTAssertTrue(orb.firstMatch.waitForExistence(timeout: 5), app.debugDescription)
-        let breathing = orb.matching(identifier: "hanlin-activity-orb-3").firstMatch
-        XCTAssertTrue(breathing.exists, app.debugDescription)
-        XCTAssertEqual(orb.count, 1)
-        let searching = orb.matching(identifier: "hanlin-activity-orb-0").firstMatch
-        XCTAssertTrue(searching.waitForExistence(timeout: 10), app.debugDescription)
+        // Native DisclosureGroup owns the accessibility identifier of its
+        // descendants. The real AX tree exposes the Canvas as a 72pt square
+        // and the elapsed clock as a StaticText in the canonical root.
+        let clockPredicate = NSPredicate(format: "label MATCHES %@", "[0-9]{1,2}:[0-9]{2}")
+        let clocks = app.staticTexts.matching(clockPredicate)
+        XCTAssertTrue(clocks.firstMatch.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertEqual(clocks.count, 1)
+        func assertSingleOrb(in root: XCUIElement) {
+            XCTAssertTrue(root.exists, app.debugDescription)
+            let canvas = root.descendants(matching: .other).allElementsBoundByIndex.filter {
+                abs($0.frame.width - 72) < 1 && abs($0.frame.height - 72) < 1
+            }
+            XCTAssertEqual(canvas.count, 1, app.debugDescription)
+            XCTAssertEqual(root.staticTexts.matching(clockPredicate).count, 1)
+            XCTAssertEqual(clocks.count, 1)
+        }
+        // Root stays the original canonical DisclosureGroup once tools arrive.
+        let root = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(root.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(root.staticTexts["Searching the web"].waitForExistence(timeout: 5), app.debugDescription)
+        assertSingleOrb(in: root)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-agent-activity-toggle"].firstMatch.exists)
-        XCTAssertEqual(orb.count, 1)
         let snapshot = XCTAttachment(screenshot: app.screenshot())
         snapshot.name = "Canonical Orb during search"
         snapshot.lifetime = .keepAlways
         add(snapshot)
-        let gathering = orb.matching(identifier: "hanlin-activity-orb-5").firstMatch
-        XCTAssertTrue(gathering.waitForExistence(timeout: 14), app.debugDescription)
-        XCTAssertEqual(orb.count, 1)
+        let reading = root.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Reading")).firstMatch
+        XCTAssertTrue(reading.waitForExistence(timeout: 16), app.debugDescription)
+        assertSingleOrb(in: root)
+        let next = XCTAttachment(screenshot: app.screenshot())
+        next.name = "Canonical Orb during source reading"
+        next.lifetime = .keepAlways
+        add(next)
         let stop = app.buttons["motion-stop"]
         XCTAssertTrue(stop.exists)
         stop.tap()
-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: orb.firstMatch)
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: clocks.firstMatch)
         XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 6), .completed)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-agent-activity-toggle"].firstMatch.exists)
     }
