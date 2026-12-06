@@ -1,0 +1,246 @@
+{
+  "schema": "hanlin.apple-native.original-app11-native-qualification.v1",
+  "status": "ELEVEN_ORIGINAL_NATIVE_APP_METHODS_EXECUTED_PASS",
+  "atUTC": "2026-12-06T20:39:30.336026+00:00",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "tree": "caadf269139e97ade79bcce0bf3bd9c76376a35a",
+  "task": "1221037587993893",
+  "nativeMethods": 11,
+  "nativeInvocations": 11,
+  "qualifiedInvocations": [
+    {
+      "method": "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.011861085891723633,
+      "rawNativePassLine": "✔ Test routeOnlyPresentsAndRejectsCallerAuthority() passed after 0.011 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.002916097640991211,
+      "rawNativePassLine": "✔ Test openingAndRefreshingNeverRequestAccess() passed after 0.002 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.001779794692993164,
+      "rawNativePassLine": "✔ Test explicitButtonUsesOneOriginalRequestAndThenReadsSubscription() passed after 0.001 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.00021219253540039062,
+      "rawNativePassLine": "✔ Test deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest() passed after 0.001 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.000247955322265625,
+      "rawNativePassLine": "✔ Test inactiveNativePromptDoesNotCancelOrReplay() passed after 0.001 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.0002460479736328125,
+      "rawNativePassLine": "✔ Test backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay() passed after 0.001 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.0002319812774658203,
+      "rawNativePassLine": "✔ Test closedOriginalOwnerCannotStartOrPopulateAnotherSession() passed after 0.001 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.0036580562591552734,
+      "rawNativePassLine": "✔ Test invalidResultCannotClaimSuccessfulAuthorization() passed after 0.003 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.002162933349609375,
+      "rawNativePassLine": "✔ Test subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission() passed after 0.002 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.00023889541625976562,
+      "rawNativePassLine": "✔ Test screenCaptureProjectionDoesNotInventPersistentPermission() passed after 0.001 seconds."
+    },
+    {
+      "method": "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+      "arguments": null,
+      "status": "Passed",
+      "durationInSeconds": 0.006642341613769531,
+      "rawNativePassLine": "✔ Test canonicalProviderUsesOriginalNativeAccessScreen() passed after 0.006 seconds."
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/BOUND.json",
+      "sha256": "cfbd69f38cdff1572b440b9fea4a6f5f2707581340f64551bcbc13f80b562e44"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/NATIVE-PLAN-c806e88d.json",
+      "sha256": "25d4b03e9b9d5b9180fdee684a7b01e5cfc13bd998d709bd9c35b424d82dc228"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/SOURCE-PRODUCT-CLOSURE.json",
+      "sha256": "0edabff34cf54f14b71a0be49b352de7e7303d33427fee44bbde7fa9a165143d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/ROOT-SOURCE-PEER.json",
+      "sha256": "06703eecf05f9decc96ae32fceea51037a057b1ea850afa8a847a84f072bb99e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/PRIOR-LEDGER-LOOKUP.json",
+      "sha256": "19acd8ecb6a06da262c52615efdf80076911a64144def1249ef2cec7a8ceb056"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-original11-native-c806e88d/BEFORE-APPLE-MUSIC-APP.json",
+      "sha256": "b14f2720e509245411e95dce62260bd44efaab5afa75de35fe9e3cf8e851be0a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/receipt.json",
+      "sha256": "1a7f10e47fa34671559001d9b9c47461850c8ec7cbc0f78836f2758f83c6b1ee"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/EXACT-INVOCATIONS.json",
+      "sha256": "a1623c5d5c9c309c5678f2af9f4fc81d89ab6dae50fb49f24be769dfc3a525dd"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/results.json",
+      "sha256": "05baa9d22b07a6af12cf71bc6e937a06b643adbfa7a1b72c8dcf806330b0cc4d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/test-apple-music-app/test-without-building.log",
+      "sha256": "7ccf67ddf4aad01c9f9f03c494ec024667fbcbb35db84e82acba7f04533250c6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-retry3-c806e88d/build/receipt.json",
+      "sha256": "14c6eacfba9dc06d5d8cb480e0d2aa733825ee3534f52bc10fae8a44c3d8c597"
+    }
+  ],
+  "testSourceSHA256": {
+    "AI_HLYTests/FoundationJSONShadowAdapterTests.swift": "0143e376dab5abb27f7dd1ac29adcbd62f18a5a7e8ebfcf8794bc87dfe954110",
+    "AI_HLYTests/HanlinAgentHomeFactoryTests.swift": "322b5814aee125fac46dc7535c4652ae38db75490c34dfff0b4f18a1ba914aaa",
+    "AI_HLYTests/HanlinAgentVersionPersistenceTests.swift": "a1fdb467b27fcf0bd24aee9f63ee303822a5387c21050ab6540973789df2fc02",
+    "AI_HLYTests/HanlinAgentWorkflowWireTests.swift": "7227a898b9f64b3e0f7b5f5778dff991b8b2d2a74969bf26ba3b8852c156a38a",
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift": "40b1b6168cc8885f71614af51c22e800b83d596c4f64fd95c52cb91cc61139aa",
+    "AI_HLYTests/HanlinAppleMusicNativeAppTests.swift": "197cf0f3727c2f36c7fb54860ee9699b870a15086ae11a6232da9db4dfca1fcb",
+    "AI_HLYTests/HanlinApplePhotosHostTests.swift": "f8719bc6579486c31b92b6779edbac6f99da66154bebb11d1b60e02f89896c7a",
+    "AI_HLYTests/HanlinAppleScreenCaptureResultDecodingTests.swift": "4b1367ec26efd541344e0026582e2210f1d5fe544c38a660b04cbba2b2420560",
+    "AI_HLYTests/HanlinAppleWeatherInputAdmissionHostTests.swift": "902a9937573969290063a508dd89603c6b27acdf1e239b2d4ff5a3d1bff46bea",
+    "AI_HLYTests/HanlinAskShortcutsTests.swift": "6976d6c93a35f55def110323c34d30a6d60ef283755b4284f555eb419d5c6b5d",
+    "AI_HLYTests/HanlinConversationProjectionTests.swift": "5689f0ed337357edaabe99cb7fa1ea0c9d7d9792614a39c5dd6ff56e8f5d2da6",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift": "a06e2d1d2d83d4637fc361ea5227bc2e7f7bb79a433065c66060880e9a65e163",
+    "AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift": "89406b1a3f931aec7558315a2cc69b8a5c85878d297c8e4d8212aaf03ae570f5",
+    "AI_HLYTests/HanlinNativeCatalogPublicationTests.swift": "02c86675d2fd6751230351549d4d4030c38add9da12f7cbdcc6453b94e3967ab",
+    "AI_HLYTests/HanlinWorkspacePreviewOwnershipTests.swift": "b6799fc3c0f0129bac8f39943290bd4f1aad4a9f9cdb09de9367f34f92f0fa38",
+    "AI_HLYTests/SkillResourceDraftTests.swift": "5b00953ea2cac2faa86858e00c2e4d81e79695a651af752f0f9426f21b8c98b6",
+    "AI_HLYTests/SkillStoreAndImportTests.swift": "1823a7c7feb5308c69cd45aadf822b00ef9a4acd5a3997bb15220eee0573eb31",
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleWeatherContracts.swift": "1ee79288d290cb0ce0e633a65def57c08d2d0d12709c7b71cbc04b6b8f13886c",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b"
+  },
+  "unitHostIdentity": {
+    "appBundleIdentifier": "com.itorah.chavrusachat",
+    "configuration": "Debug",
+    "isUITestBundle": false,
+    "module": "AI_HLYTests",
+    "originalApplicationPackage": {
+      "bundleIdentifier": "source.HanlinApplication",
+      "bytes": 304155264,
+      "executable": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct",
+      "framework": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework",
+      "product": "HanlinApplication",
+      "sourceTarget": "AI_Hanlin"
+    },
+    "originalSDKResourceBundles": [
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "PlugIns/AI_HLYTests.xctest/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "PlugIns/AI_HLYTests.xctest/HanlinSDK_AI_Hanlin.bundle"
+      }
+    ],
+    "productSHA256": {
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "baeef54b79b4cdd0b38aee7afff27c5b602622e75988bf06a88bffc55cb30227",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "f5374777c8ce8926ec38f3729642061c30314ea8a14ac91a0c58433dc64cbc07",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "97eadf8c0a5a82d5aa90c042e33ce4b434f4bcce8ded909114f5b5234a06be53",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+    },
+    "target": "AI_HLYTests",
+    "testBundle": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest",
+    "testBundleIdentifier": "com.itorah.chavrusachat.tests",
+    "testHost": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app",
+    "unitHostEnvironment": "1"
+  },
+  "sourceProductClosureSHA256": "0edabff34cf54f14b71a0be49b352de7e7303d33427fee44bbde7fa9a165143d",
+  "sameOriginalBuildReused": true,
+  "newBuilds": 0,
+  "previousPassingInvocationsReplayed": 0,
+  "originalEightComponent45Replayed": false,
+  "newAuthoredTests": 0,
+  "freshGroupsEmpty": [
+    28593,
+    28624,
+    28697,
+    29012,
+    29849,
+    29860
+  ],
+  "ownedSimulator": "08F65F2A-570F-4C01-8C44-DD7876BA40EC",
+  "ownedSimulatorFreshState": "Shutdown",
+  "nativePlatform": "iOS Simulator27.0 / Xcode27.2",
+  "nativeExecutionDuringQualification": 0,
+  "noAccountMutationOrRealAuthorizationRequest": true,
+  "limits": [
+    "Original native app controller/session component acceptance, using injected immutable provider receipts and original passive currentStatus read.",
+    "No physical Apple authorization UI, live account, MusicKit subscription availability, rendered fullApp UI or TestFlight acceptance inferred.",
+    "Eleven original existing cases were absent from the retained90-proof ledger; separate8component45 results were not replayed or recounted."
+  ]
+}

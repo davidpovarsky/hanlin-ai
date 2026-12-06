@@ -1,0 +1,28 @@
+{
+  "status": "SOURCE_ONLY_BOUND_ORIGINAL_FAILED3_NATIVE_PLAN",
+  "atUTC": "2026-12-06T20:14:32.780181+00:00",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "tree": "caadf269139e97ade79bcce0bf3bd9c76376a35a",
+  "oldDriverSHA256": "8f6b5460cf1e5efec5bad383b251551bd52ceadcc4dac08be6eb6128f8174fde",
+  "driverSHA256": "f16f535fe2f99642c0cbe485688ded5e2dc5d5ca4ecf44734c87805dfcfe4b92",
+  "launcherSHA256": "1abec41fbbb0f9e2b256d8f61a79d060599d4cc68109c31d64bae63cefb212ed",
+  "planSHA256": "0560f04ad5766adb4a47cc6edfdb9cecd02aeacb8d68a8a14fe7bfafb595b3d8",
+  "sourceIntakeSHA256": "7f87883b3665f5bf230176db7c9b89fcc55537fed4c61799f674c2bd7a9b718d",
+  "driverDiffSHA256": "70f640d97a4b3c95d54aa0593b6c1d2b207894c395337f3b51d052e348cd7aef",
+  "launcherDiffSHA256": "4beddb36873716fb2dcc750ac67e1a166db396a7a129ea4a830cf27bc5c6782d",
+  "sixOriginalFunctionASTsByteIdentical": true,
+  "originalBuildEnumeration": {
+    "sourceFiles": 19,
+    "methods": 135,
+    "invocations": 219
+  },
+  "runtimeOnly": {
+    "HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot()": null,
+    "HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost()": null,
+    "HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable()": null
+  },
+  "runtimeMethods": 3,
+  "runtimeInvocations": 3,
+  "prior7RetainedWithoutReplay": true,
+  "actualNativeExecutions": 0
+}

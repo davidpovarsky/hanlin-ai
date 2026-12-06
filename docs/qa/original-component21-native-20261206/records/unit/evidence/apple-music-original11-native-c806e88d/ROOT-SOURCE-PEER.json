@@ -1,0 +1,42 @@
+{
+  "schema": "hanlin.root.original-music-app11-source-review.v1",
+  "owner": "/root",
+  "status": "ORIGINAL_EXISTING_APP11_PROPOSED_NATIVE_NOT_RUN",
+  "task": "1221037587993893",
+  "candidateHostSource": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "sourceTestPath": "AI_HLYTests/HanlinAppleMusicNativeAppTests.swift",
+  "testSHA256": "197cf0f3727c2f36c7fb54860ee9699b870a15086ae11a6232da9db4dfca1fcb",
+  "originalControllerSHA256": "e2f6cc11c15a97d2640f119aaec26904d2e72360df663ebecd7e4e8a2774a5c5",
+  "originalEvidenceDocSHA256": "85fe07a30b2181875f21e7c2a624034f4e3dc645b775840ecf1b264dd1a57561",
+  "methods": [
+    "routeOnlyPresentsAndRejectsCallerAuthority",
+    "openingAndRefreshingNeverRequestAccess",
+    "explicitButtonUsesOneOriginalRequestAndThenReadsSubscription",
+    "deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest",
+    "inactiveNativePromptDoesNotCancelOrReplay",
+    "backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay",
+    "closedOriginalOwnerCannotStartOrPopulateAnotherSession",
+    "invalidResultCannotClaimSuccessfulAuthorization",
+    "subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission",
+    "screenCaptureProjectionDoesNotInventPersistentPermission",
+    "canonicalProviderUsesOriginalNativeAccessScreen"
+  ],
+  "priorLedger": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/apple-music-app11-prior-ledger-20261206/PRIOR-LEDGER-LOOKUP.json",
+    "sha256": "19acd8ecb6a06da262c52615efdf80076911a64144def1249ef2cec7a8ceb056",
+    "proofFiles": 90,
+    "all11Absent": true
+  },
+  "sourceReview": [
+    "The existing original NativeAppSession, route, host/platform/session identity checks, session-owned task cancellation and controller are used.",
+    "The existing injected operation supplies immutable MusicKit-status receipts to exercise request deduplication, inactive prompt, background/closed-owner behavior, malformed results and subscription failure. No test initiates real MusicAuthorization.request or changes a live account.",
+    "The canonical-provider test does read original MusicAuthorization.currentStatus passively; screen-capture projection stays notRequested and does not claim persistent permission.",
+    "All eleven methods and helpers remain unchanged. Original8 component methods/45 executions and separate media-service cohorts are excluded from this proposed gate."
+  ],
+  "decision": "After current10 and release-priority admissions, bind this as a separate existing original-app11 gate to the exact current original app/test products if source/input and compile membership remain identical; otherwise require actual impact review. Do not add11 to current10 or infer physical/account/renderedUI acceptance.",
+  "productionChanges": 0,
+  "newTestsAuthored": 0,
+  "nativeInvocations": 0,
+  "ownershipLimit": "Own90-proof absence is bounded, not universal proof of every external session; current ownership and process admission must be rechecked before execution.",
+  "atUTC": "2026-12-06T16:26:29.000701+00:00"
+}
