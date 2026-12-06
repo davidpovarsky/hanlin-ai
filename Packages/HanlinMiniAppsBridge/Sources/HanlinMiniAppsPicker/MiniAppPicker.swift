@@ -234,14 +234,23 @@ private struct MiniAppPickerEditor: View {
         List {
             Section(MiniAppPickerText.string("Favorites")) {
                 ForEach(favorites) { item in
-                    if let onLaunch, !isEditing {
-                        Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
-                            .accessibilityIdentifier("miniapps-launch-\(item.id)")
-                    } else { row(item) }
-                }
-                .onDelete { offsets in
-                    let ids = offsets.map { favorites[$0].id }
-                    update(.removeFavorites(ids))
+                    HStack {
+                        if isEditing {
+                            Button {
+                                update(.removeFavorites([item.id]))
+                            } label: {
+                                Label(MiniAppPickerText.string("Remove from Favorites"), systemImage: "minus.circle")
+                                    .labelStyle(.iconOnly)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel(MiniAppPickerText.string("Remove from Favorites") + ": " + item.title(locale: locale))
+                            .accessibilityIdentifier("miniapps-remove-favorite-\(item.id)")
+                        }
+                        if let onLaunch, !isEditing {
+                            Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
+                                .accessibilityIdentifier("miniapps-launch-\(item.id)")
+                        } else { row(item) }
+                    }
                 }
                 .onMove { offsets, destination in
                     var draft = preferences
@@ -262,6 +271,7 @@ private struct MiniAppPickerEditor: View {
                             }
                             .buttonStyle(.borderless)
                             .accessibilityLabel(MiniAppPickerText.string("Add to Favorites") + ": " + item.title(locale: locale))
+                            .accessibilityIdentifier("miniapps-add-favorite-\(item.id)")
                         }
                         if let onLaunch, !isEditing {
                             Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
