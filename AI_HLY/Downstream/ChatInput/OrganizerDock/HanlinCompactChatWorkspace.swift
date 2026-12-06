@@ -279,34 +279,21 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     private func workspaceSurface(insets: EdgeInsets) -> some View {
-        VStack(spacing: 0) {
-            navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
-                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-            if composerVisible {
-                // The reveal paints behind the status bar. Only the composer
-                // needs a smaller budget so its topmost attachment stays usable.
-                // Navigation still owns its native bar and bottom avoidance is
-                // already reflected in the measured workspace.
-                // Protect the controls beside a landscape camera cutout too.
-                anchoredComposer(availableSize: CGSize(
-                    width: max(0, workspaceSize.width - insets.leading - insets.trailing),
-                    height: max(0, workspaceSize.height - insets.top)))
-                    .padding(.leading, insets.leading)
-                    .padding(.trailing, insets.trailing)
-                    .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
-                        isComposerPanelInputFocused = focused
+        Group {
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                VStack(spacing: 0) {
+                    navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    persistentComposer(insets: insets)
+                }
+            } else {
+                // Keep the dock on the same native split-column stack as its
+                // pushed Chat. That Chat deliberately has no second composer.
+                navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        persistentComposer(insets: insets)
                     }
-                    .background {
-                        HanlinCompactSearchFocusRegistration(
-                            owner: keyboardOwner, isFocused: isComposerPanelInputFocused
-                        )
-                        .accessibilityHidden(true)
-                        .allowsHitTesting(false)
-                    }
-                    .onDisappear { isComposerPanelInputFocused = false }
-                    .compactWorkspaceGeometryProbe("composer")
-                    .fixedSize(horizontal: false, vertical: true)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
@@ -319,6 +306,36 @@ struct HanlinCompactChatWorkspace: View {
         }
         .compactWorkspaceGeometryProbe("workspace")
         .animation(.spring(response: 0.36, dampingFraction: 0.88), value: composerVisible)
+    }
+
+    @ViewBuilder
+    private func persistentComposer(insets: EdgeInsets) -> some View {
+        if composerVisible {
+            // The reveal paints behind the status bar. Only the composer
+            // needs a smaller budget so its topmost attachment stays usable.
+            // Navigation still owns its native bar and bottom avoidance is
+            // already reflected in the measured workspace.
+            // Protect the controls beside a landscape camera cutout too.
+            anchoredComposer(availableSize: CGSize(
+                width: max(0, workspaceSize.width - insets.leading - insets.trailing),
+                height: max(0, workspaceSize.height - insets.top)))
+                .padding(.leading, insets.leading)
+                .padding(.trailing, insets.trailing)
+                .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
+                    isComposerPanelInputFocused = focused
+                }
+                .background {
+                    HanlinCompactSearchFocusRegistration(
+                        owner: keyboardOwner, isFocused: isComposerPanelInputFocused
+                    )
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+                }
+                .onDisappear { isComposerPanelInputFocused = false }
+                .compactWorkspaceGeometryProbe("composer")
+                .fixedSize(horizontal: false, vertical: true)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
     }
 
     private var historySidebar: some View {
