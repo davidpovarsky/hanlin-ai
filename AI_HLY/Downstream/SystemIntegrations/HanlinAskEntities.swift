@@ -81,6 +81,17 @@ public enum HanlinAskResponseMode: String, AppEnum {
     ]
 }
 
+public enum HanlinAskToolMode: String, AppEnum {
+    case off, appDefaults, selectedOnly
+    public static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("Tool Mode", table: "HanlinAppIntents"))
+    public static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
+        .off: .init(title: LocalizedStringResource("Off", table: "HanlinAppIntents")),
+        .appDefaults: .init(title: LocalizedStringResource("App Defaults", table: "HanlinAppIntents")),
+        .selectedOnly: .init(title: LocalizedStringResource("Selected Only", table: "HanlinAppIntents"))
+    ]
+}
+
 /// TransientAppEntity lets Shortcuts read typed properties without creating a
 /// second result database. JSON preserves the versioned machine-readable value.
 public struct HanlinAskResponseEntity: TransientAppEntity {

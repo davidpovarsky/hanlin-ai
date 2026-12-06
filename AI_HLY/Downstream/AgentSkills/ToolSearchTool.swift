@@ -44,6 +44,8 @@ public enum ToolSearchTool {
         session: AssistantCapabilitySession,
         searchProvider: (String, Int, Int, Set<String>) -> [CanonicalToolSearchRecord]
     ) -> String {
+        do { try session.requireCurrentCapabilityRestriction() }
+        catch { return "Error: The original capability selection is no longer current." }
         guard let data = argumentsJSON.data(using: .utf8),
               let args = try? JSONDecoder().decode(Arguments.self, from: data) else {
             return "Error: Invalid arguments for tool_search. Expected JSON with 'query'."
@@ -56,7 +58,8 @@ public enum ToolSearchTool {
 
         let limit = min(max(args.limit ?? 10, 1), 50)
         let offset = max(args.offset ?? 0, 0)
-        let results = searchProvider(query, limit, offset, session.activeSkillToolHints)
+        let found = searchProvider(query, limit, offset, session.activeSkillToolHints)
+        let results = session.capabilityRestriction == nil ? found : found.filter { session.permitsToolAlias($0.alias) }
 
         guard !results.isEmpty else {
             if offset > 0 {

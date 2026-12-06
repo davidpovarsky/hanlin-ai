@@ -231,6 +231,9 @@ enum AssistantToolBridge {
     let executors: Executors
     let legacySources: [HanlinCanonicalToolAuthority.LegacySource]
     let agentProfiles: [HanlinAgentProfile]
+    let capabilityRestriction: [HanlinCapabilityAttachment]?
+    let restrictedToolAliases: Set<String>?
+    let restrictedSkillIDs: Set<HanlinSkillID>?
     var capabilityCatalog: [HanlinComposerCapabilityDescriptor] {
       HanlinComposerCapabilities.catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: agentProfiles)
     }
@@ -239,22 +242,69 @@ enum AssistantToolBridge {
       authority: HanlinCanonicalToolAuthority,
       executors: Executors = .live,
       legacySources: [HanlinCanonicalToolAuthority.LegacySource] = [],
-      agentProfiles: [HanlinAgentProfile] = []
+      agentProfiles: [HanlinAgentProfile] = [],
+      capabilityRestriction: [HanlinCapabilityAttachment]? = nil,
+      restrictedToolAliases: Set<String>? = nil,
+      restrictedSkillIDs: Set<HanlinSkillID>? = nil
     ) {
       self.authority = authority
       self.executors = executors
       self.legacySources = legacySources
       self.agentProfiles = agentProfiles
+      self.capabilityRestriction = capabilityRestriction
+      self.restrictedToolAliases = capabilityRestriction == nil ? nil : (restrictedToolAliases ?? [])
+      self.restrictedSkillIDs = capabilityRestriction == nil ? nil : (restrictedSkillIDs ?? [])
+    }
+
+    func permitsAlias(_ alias: String) -> Bool {
+      restrictedToolAliases?.contains(alias) ?? true
+    }
+
+    var restrictedToolRoutes: [String: HanlinLogicalToolID]? {
+      guard let restrictedToolAliases else { return nil }
+      return Dictionary(uniqueKeysWithValues: restrictedToolAliases.compactMap { alias in
+        authority.resolution(alias: alias).map { (alias, $0.route.logicalToolID) }
+      })
+    }
+
+    func applyingCapabilityRestriction(_ scope: AssistantToolRequestScope,
+                                      previousTools: Set<HanlinLogicalToolID>? = nil,
+                                      previousSkills: Set<HanlinSkillID>? = nil) async throws -> PreparedTools {
+      guard let restriction = scope.capabilityRestriction else {
+        guard capabilityRestriction == nil else { throw HanlinHostError.staleContext }
+        return self
+      }
+      var resolved = try await HanlinComposerCapabilities.resolveRestriction(restriction,
+        availableAliases: Set(authority.schemasByAlias.keys),
+        resolveAliases: { AssistantCapabilitySession.resolveAliases(for: $0, using: self) },
+        capabilityCatalog: capabilityCatalog)
+      if let ceiling = scope.capabilityToolCeiling {
+        resolved.aliases = resolved.aliases.filter { alias in
+          authority.resolution(alias: alias).map { ceiling.contains($0.route.logicalToolID) } == true
+        }
+      }
+      if let ceiling = scope.capabilitySkillCeiling { resolved.skills.formIntersection(ceiling) }
+      if let previousTools {
+        resolved.aliases = resolved.aliases.filter { alias in
+          authority.resolution(alias: alias).map { previousTools.contains($0.route.logicalToolID) } == true
+        }
+      }
+      if let previousSkills { resolved.skills.formIntersection(previousSkills) }
+      return PreparedTools(authority: authority, executors: executors,
+        legacySources: legacySources, agentProfiles: agentProfiles,
+        capabilityRestriction: restriction, restrictedToolAliases: resolved.aliases,
+        restrictedSkillIDs: resolved.skills)
     }
 
     var mcpAliases: [String] {
-      authority.schemasByAlias.keys.filter { $0.hasPrefix("mcp__") }.sorted()
+      authority.schemasByAlias.keys.filter { $0.hasPrefix("mcp__") && permitsAlias($0) }.sorted()
     }
 
     func refreshingMCPTools(
       scope: AssistantToolRequestScope,
       scriptingRegistry: HanlinScriptingProviderRegistry = .shared
     ) async throws -> PreparedTools {
+      guard scope.capabilityRestriction == capabilityRestriction else { throw HanlinHostError.staleContext }
       try HanlinComposerCapabilities.validate(scope.capabilityAttachments, catalog: capabilityCatalog)
       var nativeSources = try NativeToolBridge.canonicalSourcesForRequest(
         explicitToolNames: HanlinComposerCapabilities.explicitNativeNames(in: scope.capabilityAttachments))
@@ -264,7 +314,7 @@ enum AssistantToolBridge {
       let scriptSources = try HanlinScriptCanonicalAdapter.project(
         await scriptingRegistry.snapshots()
       )
-      return PreparedTools(
+      let refreshed = PreparedTools(
         authority: try HanlinCanonicalToolAuthority.build(
           nativeSources: nativeSources,
           mcpTools: mcpTools,
@@ -274,19 +324,22 @@ enum AssistantToolBridge {
         executors: executors,
         legacySources: legacySources, agentProfiles: agentProfiles
       )
+      return try await refreshed.applyingCapabilityRestriction(scope,
+        previousTools: restrictedToolRoutes.map { Set($0.values) }, previousSkills: restrictedSkillIDs)
     }
 
     var schemas: [[String: Any]] {
-      authority.modelSchemas
+      guard let restrictedToolAliases else { return authority.modelSchemas }
+      return authority.schemas(forAliases: restrictedToolAliases)
     }
 
     func schemas(for exposedAliases: Set<String>) -> [[String: Any]] {
-      authority.schemas(forAliases: exposedAliases)
+      authority.schemas(forAliases: Set(exposedAliases.filter(permitsAlias)))
     }
 
     func schemaSizes() -> [String: Int] {
       var sizes: [String: Int] = [:]
-      for (alias, schema) in authority.schemasByAlias {
+      for (alias, schema) in authority.schemasByAlias where permitsAlias(alias) {
         if let data = try? JSONSerialization.data(withJSONObject: schema) {
           sizes[alias] = data.count
         } else {
@@ -304,7 +357,7 @@ enum AssistantToolBridge {
       allowedAliases: Set<String>? = nil
     ) -> [CanonicalToolSearchRecord] {
       CanonicalToolSearchRecord.search(
-        authority.searchableMetadata().filter { allowedAliases?.contains($0.alias) ?? true },
+        authority.searchableMetadata().filter { permitsAlias($0.alias) && (allowedAliases?.contains($0.alias) ?? true) },
         query: query, limit: limit, offset: offset, preferredAliases: preferredAliases)
     }
 
@@ -335,6 +388,18 @@ enum AssistantToolBridge {
     ) async -> NativeToolResult? {
       guard let resolution = authority.resolution(alias: alias) else {
         return nil
+      }
+      if capabilityRestriction != nil || context.capabilitySession?.capabilityRestriction != nil {
+        guard let session = context.capabilitySession,
+              session.capabilityRestriction == capabilityRestriction, permitsAlias(alias) else {
+          return NativeToolResult(modelText: "This tool is outside the original request's selected capabilities. No operation was dispatched.",
+                                  outcome: .rejectedByAvailability)
+        }
+        do { try session.requireCurrentCapabilityRestriction() }
+        catch {
+          return NativeToolResult(modelText: "The original capability selection is no longer current. No operation was dispatched.",
+                                  outcome: .rejectedByAvailability)
+        }
       }
       guard context.capabilitySession?.permitsToolAlias(alias) ?? true else {
         return NativeToolResult(modelText: "This tool is disabled in the selected agent profile. No operation was dispatched.",
@@ -438,7 +503,7 @@ enum AssistantToolBridge {
         miniAppTools: miniAppTools,
         executeLegacy: legacyExecutor
       )
-      return PreparedTools(
+      let prepared = PreparedTools(
         authority: try HanlinCanonicalToolAuthority.build(
           nativeSources: nativeSources,
           mcpTools: mcpTools,
@@ -448,6 +513,7 @@ enum AssistantToolBridge {
         executors: executors,
         legacySources: selectedLegacySources, agentProfiles: agentProfiles
       )
+      return try await prepared.applyingCapabilityRestriction(scope)
     } catch {
       NativeToolTraceLogger.shared.log(
         "canonical_tool_authority_build_failed",

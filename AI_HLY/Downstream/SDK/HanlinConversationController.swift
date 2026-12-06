@@ -14,6 +14,9 @@ public struct HanlinConversationRequest: Sendable {
     public var urls: [URL]
     public var prompts: [PromptCard]
     public var capabilityAttachments: [HanlinCapabilityAttachment]
+    /// An optional upper bound for this turn. nil keeps the original policy;
+    /// an explicit empty array permits no tools or Skills.
+    public var capabilityRestriction: [HanlinCapabilityAttachment]?
     public var search: Bool
     public var knowledge: Bool
     public var tools: Bool
@@ -42,7 +45,8 @@ public struct HanlinConversationRequest: Sendable {
                 maxTokens: Int? = nil, historyLimit: Int? = nil, systemMessage: String? = nil,
                 imageSize: String = "square", imageReversePrompt: String = "",
                 observation: Bool = false, interaction: HanlinHostInteractionRequest? = nil,
-                capabilityAttachments: [HanlinCapabilityAttachment] = [], userInitiated: Bool = true) {
+                capabilityAttachments: [HanlinCapabilityAttachment] = [], userInitiated: Bool = true,
+                capabilityRestriction: [HanlinCapabilityAttachment]? = nil) {
         self.text = text
         self.modelRecordID = modelRecordID
         self.images = images
@@ -50,6 +54,7 @@ public struct HanlinConversationRequest: Sendable {
         self.urls = urls
         self.prompts = prompts
         self.capabilityAttachments = capabilityAttachments
+        self.capabilityRestriction = capabilityRestriction
         self.search = search
         self.knowledge = knowledge
         self.tools = tools
@@ -399,6 +404,9 @@ public final class HanlinConversationController {
             guard let modelName = model.name else { throw HanlinConversationControllerError.unavailableModel }
             let admittedProfile = try model.agentProfileSnapshot()
             try HanlinComposerCapabilities.validate(request.capabilityAttachments)
+            if let restriction = request.capabilityRestriction {
+                try HanlinComposerCapabilities.validate(restriction)
+            }
             if !request.capabilityAttachments.isEmpty && !model.supportsToolUse {
                 throw HanlinComposerCapabilityError.toolsUnsupported
             }
@@ -448,7 +456,8 @@ public final class HanlinConversationController {
                 conversation: record, conversationID: conversationID, sceneID: sceneID,
                 rowID: assistant.id, uiRunID: coordinator.runID, temporary: false,
                 interaction: request.interaction)
-            let originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: false)
+            var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: false)
+            originalToolScope.capabilityRestriction = request.capabilityRestriction
             let toolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: request.capabilityAttachments)
             try requireCurrent(token)
             state = .streaming

@@ -186,6 +186,9 @@ enum HanlinComposerCapabilities {
                       attachments: [HanlinCapabilityAttachment],
                       catalog: [HanlinComposerCapabilityDescriptor]? = nil) throws -> AssistantToolRequestScope {
         try validate(attachments, catalog: catalog)
+        if let restriction = original.capabilityRestriction {
+            try validate(restriction, catalog: catalog)
+        }
         var scope = original
         scope.capabilityAttachments = attachments
         for attachment in attachments where attachment.reference.kind == .mcp {
@@ -198,6 +201,39 @@ enum HanlinComposerCapabilities {
             scope.mcpServerIDs.insert(id)
         }
         return scope
+    }
+
+    /// Resolve a request's upper bound through the same capability identities,
+    /// Skill invocation policy and provider aliases used by explicit selections.
+    /// A missing selection never becomes the unrestricted catalog.
+    static func resolveRestriction(_ attachments: [HanlinCapabilityAttachment],
+                                   availableAliases: Set<String>,
+                                   resolveAliases: @MainActor (HanlinCapabilityAttachment) throws -> [String],
+                                   catalog: HanlinSkillCatalog = .shared,
+                                   store: SkillStore = .shared,
+                                   capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws
+        -> (aliases: Set<String>, skills: Set<HanlinSkillID>) {
+        try validate(attachments, catalog: capabilityCatalog)
+        var aliases = Set<String>()
+        var skills = Set<HanlinSkillID>()
+        for attachment in attachments {
+            if attachment.reference.kind == .skill {
+                guard let skill = catalog.resolve(rawID: attachment.reference.capabilityID),
+                      try await catalog.permitsInvocation(skill.id, source: .user, store: store) else {
+                    throw HanlinComposerCapabilityError.unavailable(attachment.title)
+                }
+                try Task.checkCancellation()
+                skills.insert(skill.id)
+                aliases.formUnion(skill.preferredToolIDs.filter(availableAliases.contains))
+            } else {
+                let resolved = try resolveAliases(attachment).filter(availableAliases.contains)
+                guard !resolved.isEmpty else {
+                    throw HanlinComposerCapabilityError.unavailable(attachment.title)
+                }
+                aliases.formUnion(resolved)
+            }
+        }
+        return (aliases, skills)
     }
 
     #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
