@@ -87,10 +87,10 @@ final class HanlinShareItemLoadContinuation: @unchecked Sendable {
     private var wasCancelled = false
 
     func begin(_ continuation: CheckedContinuation<HanlinShareItem, Error>) -> Bool {
-        let terminal = lock.withLock {
+        let terminal = lock.withLock { () -> Result<HanlinShareItem, Error>? in
             if let outcome { return outcome }
             self.continuation = continuation
-            return nil as Result<HanlinShareItem, Error>?
+            return nil
         }
         if let terminal {
             continuation.resume(with: terminal)
