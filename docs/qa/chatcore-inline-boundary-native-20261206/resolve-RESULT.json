@@ -1,0 +1,28 @@
+{
+  "stage": "resolve",
+  "argv": [
+    "/usr/bin/xcrun",
+    "swift",
+    "package",
+    "--package-path",
+    "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+    "--config-path",
+    "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+    "--skip-update",
+    "resolve"
+  ],
+  "pid": 28710,
+  "pgid": 28710,
+  "exit": 0,
+  "timeout": false,
+  "signals": [],
+  "seconds": 13.686,
+  "log": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/resolve.log",
+  "logSHA256": "8df32890c6ca087e13d58b3f5dcfebe421036cc48d749810d155771a4c42b6f6",
+  "ownedGroupRemaining": [],
+  "groupEmpty": true
+}
