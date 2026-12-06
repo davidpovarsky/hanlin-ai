@@ -118,6 +118,10 @@
     "AI_HLY/Downstream/TorahStudy/TorahStudyNavigationRouter.swift",
     "AI_HLY/NativeAgentExtensions/Diagnostics/NativeToolTraceLogger.swift",
     "AI_HLY/NativeAgentExtensions/UI/NativeUIBlock.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift",
     "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift",
     "AI_HLY/NativeAppPlatform/Actions/NativeAppAction.swift",
     "AI_HLY/NativeAppPlatform/Actions/NativeAppActionBus.swift",
@@ -209,6 +213,7 @@
     "AI_HLY/NativeAppPlatform/Services/NativeAppPasteboardBroker.swift",
     "AI_HLY/NativeAppPlatform/Services/NativeAppPlatformServices.swift",
     "AI_HLY/NativeAppPlatform/Services/NativeAppStorageBroker.swift",
+    "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift",
     "AI_HLY/NativeAppPlatform/Support/NativeAppColor.swift",
     "AI_HLY/NativeAppPlatform/Support/NativeAppJSON.swift"
   ],
@@ -224,7 +229,8 @@
     "AI_HLY/Downstream/SDK/HanlinApplicationNotificationDelegate.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationWorkspaceAccess.swift",
     "AI_HLY/NativeAppPlatform/Core/NativeAppAssistantProviding.swift",
-    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift"
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess+OriginalConversation.swift"
   ],
   "data_policy": "AI stores remain in place. No automatic live migration.",
   "shared_resources": [
@@ -258,6 +264,7 @@
     "HanlinExpoWidgetsOriginal": "Original Expo Widgets module, JavaScript runtime, timelines and ActivityKit/AppIntent implementations; installation lifecycle follows each shipping product",
     "HanlinMiniAppsBridge": "Shared Foundation request, result, catalog and attachment mailbox; engines remain in MiniApps.",
     "HanlinMiniAppsPicker": "Native SwiftUI app chooser and shared favorites, visibility and window preferences.",
-    "HanlinHostContracts": "Original host session and trigger contracts used by shared call contexts and notification ingress; no AgentCore or AI application dependency."
+    "HanlinHostContracts": "Original host session and trigger contracts used by shared call contexts and notification ingress; no AgentCore or AI application dependency.",
+    "HanlinRichUI": "Original SDK rich presentation, used by the shared NativeUIRenderer map surface."
   }
 }

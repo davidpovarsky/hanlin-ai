@@ -113,6 +113,10 @@
     "AI_HLY/Downstream/TorahStudy/TorahStudyNavigationRouter.swift",
     "AI_HLY/NativeAgentExtensions/Diagnostics/NativeToolTraceLogger.swift",
     "AI_HLY/NativeAgentExtensions/UI/NativeUIBlock.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift",
     "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift",
     "AI_HLY/NativeAppPlatform/Actions/NativeAppAction.swift",
     "AI_HLY/NativeAppPlatform/Actions/NativeAppActionBus.swift",
@@ -204,6 +208,7 @@
     "AI_HLY/NativeAppPlatform/Services/NativeAppPasteboardBroker.swift",
     "AI_HLY/NativeAppPlatform/Services/NativeAppPlatformServices.swift",
     "AI_HLY/NativeAppPlatform/Services/NativeAppStorageBroker.swift",
+    "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift",
     "AI_HLY/NativeAppPlatform/Support/NativeAppColor.swift",
     "AI_HLY/NativeAppPlatform/Support/NativeAppJSON.swift"
   ],
@@ -269,7 +274,8 @@
     "HanlinExpoWidgetsOriginal",
     "HanlinWidgetUI",
     "HanlinCameraCaptureUI",
-    "HanlinHostContracts"
+    "HanlinHostContracts",
+    "HanlinRichUI"
   ],
   "native_framework_refs": [
     "A10000000000000000000020",
@@ -290,7 +296,8 @@
     "AI_HLY/Downstream/SDK/HanlinApplicationNotificationDelegate.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationWorkspaceAccess.swift",
     "AI_HLY/NativeAppPlatform/Core/NativeAppAssistantProviding.swift",
-    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift"
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift",
+    "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess+OriginalConversation.swift"
   ],
   "application_services_cut": "6837d0aef974a3c763b4d1ef878d63715ebb47cb",
   "ui_test_target": "F9AB2938F7BF9D8F3F6C9844",

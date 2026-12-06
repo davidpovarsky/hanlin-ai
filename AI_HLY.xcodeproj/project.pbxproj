@@ -1427,6 +1427,30 @@
 			isa = PBXBuildFile;
 			fileRef = AC1CAFFD704848AD295B44CB;
 		};
+		AC1900000000000000000064 = {
+			isa = PBXBuildFile;
+			productRef = AC1800000000000000000003;
+		};
+		AC1C1DFA35EAE398E57121F4 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C08CF27FF81DEEB2B914B;
+		};
+		AC1C0AAD3E5D874EB9C691CE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C0D2D67DB8649C2098B8C;
+		};
+		AC1CB76B9919A89284452354 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CEA792F9F108829625F22;
+		};
+		AC1CFE77C51286FE6F4116BF = {
+			isa = PBXBuildFile;
+			fileRef = AC1CF3A97EE3DB81F077098A;
+		};
+		AC1C25AA6AD1CC80D3C657EE = {
+			isa = PBXBuildFile;
+			fileRef = AC1CC8520129D14C9DC1A89A;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -3054,6 +3078,36 @@
 			path = "AI_HLY/Downstream/RuntimeCore/UI/RuntimeLogsView.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		AC1C08CF27FF81DEEB2B914B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C0D2D67DB8649C2098B8C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CEA792F9F108829625F22 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CF3A97EE3DB81F077098A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CC8520129D14C9DC1A89A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -3782,6 +3836,7 @@
 				"NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift" ,
 				"NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift" ,
 				"NativeAgentExtensions/UI/NativeUIRenderer.swift" ,
+				"NativeAgentExtensions/UI/NativeUIRetainedFileAccess+OriginalConversation.swift" ,
 				"NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift" ,
 				"NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift" ,
 				"NativeAppPlatform/Actions/NativeAppAction.swift" ,
@@ -3886,6 +3941,7 @@
 				"NativeAppPlatform/Services/NativeAppPasteboardBroker.swift" ,
 				"NativeAppPlatform/Services/NativeAppPlatformServices.swift" ,
 				"NativeAppPlatform/Services/NativeAppStorageBroker.swift" ,
+				"NativeAppPlatform/Support/ActivityViewController.swift" ,
 				"NativeAppPlatform/Support/NativeAppColor.swift" ,
 				"NativeAppPlatform/Support/NativeAppJSON.swift" ,
 				"Resource" ,
@@ -4236,6 +4292,7 @@
 				"AC1900000000000000000055" ,
 				"AC1900000000000000000063" ,
 				"AC1500000000000000000005" ,
+				"AC1900000000000000000064" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -4629,6 +4686,11 @@
 				"AC1C2957C29FF52B2CB16665" ,
 				"AC1C9653972E449678F03DA7" ,
 				"AC1CAFFD704848AD295B44CB" ,
+				"AC1C08CF27FF81DEEB2B914B" ,
+				"AC1C0D2D67DB8649C2098B8C" ,
+				"AC1CEA792F9F108829625F22" ,
+				"AC1CF3A97EE3DB81F077098A" ,
+				"AC1CC8520129D14C9DC1A89A" ,
 			);
 			"name" = "MiniApps Shared Implementation";
 			"sourceTree" = "<group>";
@@ -4861,6 +4923,7 @@
 				"AC1900000000000000000044" ,
 				"AC1900000000000000000062" ,
 				"AC1500000000000000000002" ,
+				"AC1800000000000000000003" ,
 			);
 			"productName" = "HanlinMiniApps";
 			"productReference" = "F80000000000000000000002";
@@ -5771,6 +5834,11 @@
 				"AC1CEECD3C7E5ED3E5442210" ,
 				"AC1C4AD325A6A33CB89B877A" ,
 				"AC1C3E983F14627D6A11E488" ,
+				"AC1C1DFA35EAE398E57121F4" ,
+				"AC1C0AAD3E5D874EB9C691CE" ,
+				"AC1CB76B9919A89284452354" ,
+				"AC1CFE77C51286FE6F4116BF" ,
+				"AC1C25AA6AD1CC80D3C657EE" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};

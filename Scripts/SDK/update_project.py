@@ -26,6 +26,7 @@ PRODUCTS={"HanlinApplication":"AC1900000000000000000002","HanlinA2UI":"AC1900000
           "HanlinCameraCaptureUI":"AC1900000000000000000062",
            "HanlinMiniAppsUI":"AC1900000000000000000045",
            "HanlinPresentationKit":"AC1800000000000000000002",
+           "HanlinRichUI":"AC1800000000000000000003",
            "TorahLibraryKit":"F70000000000000000000051"}
 
 # Preserve existing target/build IDs. Four slots per target remain disjoint
@@ -44,12 +45,13 @@ EXTRA_PRODUCT_BUILDS = {
     ("HanlinScriptingWidgets", "HanlinExpoWidgetsExtension"): "AC1900000000000000000057",
     ("HanlinMiniApps", "HanlinWidgetUI"): "AC1900000000000000000055",
     ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063",
+    ("HanlinMiniApps", "HanlinRichUI"): "AC1900000000000000000064",
     ("HanlinMiniApps", "HanlinHostContracts"): "AC1500000000000000000005"
 }
 TARGET_PRODUCTS={
     "HanlinApp": ["HanlinApplication"],
     "AI_HLYTests": ["HanlinApplication"],
-    "HanlinMiniApps": ["HanlinA2UI", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinExtensionContracts", "HanlinMiniAppsUI", "HanlinPresentationKit", "TorahLibraryKit", "HanlinTranslationUI", "HanlinExpoWidgetsOriginal", "HanlinWidgetUI", "HanlinCameraCaptureUI", "HanlinHostContracts"],
+    "HanlinMiniApps": ["HanlinA2UI", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinExtensionContracts", "HanlinMiniAppsUI", "HanlinPresentationKit", "TorahLibraryKit", "HanlinTranslationUI", "HanlinExpoWidgetsOriginal", "HanlinWidgetUI", "HanlinCameraCaptureUI", "HanlinHostContracts", "HanlinRichUI"],
     "ChavrusaChatShare": ["HanlinShareExtensionUI", "HanlinExtensionContracts"],
     "ChavrusaChatNotificationService": ["HanlinNotificationExtension", "HanlinExtensionContracts"],
     "ChavrusaChatTranslationProvider": ["HanlinTranslationUI", "HanlinExtensionContracts"],
@@ -614,6 +616,11 @@ def update(package=None):
         "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
         "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
         "AI_HLY/NativeAgentExtensions/UI/NativeUIBlock.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift",
+        "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift",
         "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift",
         "AI_HLY/NativeAppPlatform/Actions/NativeAppAction.swift",
         "AI_HLY/NativeAppPlatform/Actions/NativeAppActionBus.swift",
