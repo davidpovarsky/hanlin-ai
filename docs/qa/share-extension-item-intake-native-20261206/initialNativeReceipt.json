@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T12:02:28.774125+00:00",
+  "status": "FAILED",
+  "sourceSHA": "b59ae61d5d5fc4c4471975c06106ead8323b3ecf",
+  "returncode": 1,
+  "timedOut": false,
+  "elapsedSeconds": 15.253,
+  "selectedTestMethods": [
+    "bodyOnlyPreservesUnicodeWhitespaceAndPublishesOriginalBatch",
+    "bodiesAndAttachmentsKeepInputOrderAndRepeatedItems",
+    "onlyExactPlainTextBodyDuplicatesAreSuppressed",
+    "bodyInsertionPreservesOwnedFileIdentityAndMetadata",
+    "providerErrorsRemainVisibleBesideTheBodyAndFollowingItems",
+    "emptyExtensionItemsDoNotFabricateAnImport",
+    "allBodiesAndProviderMembershipAreSnapshottedBeforeTheFirstAwait",
+    "cancellationAfterAnOwnedFileDoesNotPublishAPartialBatch"
+  ],
+  "executedPassed": [
+    "bodiesAndAttachmentsKeepInputOrderAndRepeatedItems",
+    "onlyExactPlainTextBodyDuplicatesAreSuppressed",
+    "bodyInsertionPreservesOwnedFileIdentityAndMetadata",
+    "providerErrorsRemainVisibleBesideTheBodyAndFollowingItems",
+    "emptyExtensionItemsDoNotFabricateAnImport",
+    "allBodiesAndProviderMembershipAreSnapshottedBeforeTheFirstAwait",
+    "cancellationAfterAnOwnedFileDoesNotPublishAPartialBatch"
+  ],
+  "executedFailed": [
+    "bodyOnlyPreservesUnicodeWhitespaceAndPublishesOriginalBatch"
+  ],
+  "runtimePlatform": "native macOS",
+  "iOSUIKitAccepted": false,
+  "fullApplicationBuild": false,
+  "admissionSHA256": "8f3c28838f1710392c8e459d1928ed187fbe8703e31362e92ce9a8fe11e90b4f",
+  "log": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/swift-share-extension-item-intake.log",
+  "logSHA256": "68a7c0ff21a5ac5db4f38b374bc44bd57cc686eb05de9d37c46a6763e4b5e469",
+  "ownedProcessGroupRemaining": [],
+  "psPositiveControl": [
+    "24816 24815 24813   501 Sun Dec  6 13:02:11 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-intake-b59ae61d-attempt01.py"
+  ],
+  "availableAfterBytes": 134654857216
+}
