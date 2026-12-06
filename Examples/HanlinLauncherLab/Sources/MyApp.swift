@@ -28,6 +28,7 @@ struct LabMessage: Identifiable {
     var isThinking = false
     var showsResponsePhotos = false
     var photoReplay = 0
+    var photoPresentation = HanlinPhotoCarouselPresentation()
     var responseNotice: String? = nil
     var agentRun: AgentRun? = nil
     var activityState: MessageOpenUIStateStore? = nil
@@ -65,6 +66,26 @@ final class LabSession {
     }
 
     #if targetEnvironment(simulator)
+    func loadScrollStabilityFixture() {
+        guard ProcessInfo.processInfo.arguments.contains("-LabScrollStabilityFixture"),
+              messages.count == 1 else { return }
+        messages = [LabMessage(isUser: false, text: "Scroll stability history start")]
+        for index in 0..<6 {
+            messages.append(.init(isUser: true, text: "Earlier message \(index)"))
+            messages.append(.init(isUser: false, text: String(repeating: "Earlier retained transcript content. ", count: 36)))
+        }
+        var rich = LabMessage(isUser: false, text: "Scroll retention anchor\n\n" + ResponseFixture.code.text)
+        rich.showsResponsePhotos = true
+        rich.photoReplay = 1
+        // A historical photo is already revealed before the first mount.
+        _ = rich.photoPresentation.begin(revealID: 1, firstID: "city", animated: false)
+        messages.append(rich)
+        for index in 0..<6 {
+            messages.append(.init(isUser: true, text: "Later message \(index)"))
+            messages.append(.init(isUser: false, text: String(repeating: "Later transcript content remains scrollable. ", count: 42)))
+        }
+    }
+
     func loadDrawerFixture() {
         let args = ProcessInfo.processInfo.arguments
         let fileOnly = args.contains("-LabDrawerFileOnlyFixture") || args.contains("-LabDrawerIPAFixture")
@@ -843,6 +864,7 @@ private struct LabExperimentRoot: View {
         .task {
             #if targetEnvironment(simulator)
             session.loadDrawerFixture()
+            session.loadScrollStabilityFixture()
             if ProcessInfo.processInfo.arguments.contains("-LabReasoningOnlyFixture") {
                 session.loadPresentationAcceptanceFixture(reasoningOnly: true)
             } else if ProcessInfo.processInfo.arguments.contains("-LabTimingOnlyFixture") {
@@ -911,6 +933,8 @@ private struct LabChat: View {
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
+    @State private var transcriptPosition = ScrollPosition(edge: .bottom)
+    @State private var transcriptFollow = ChatAutoFollowController()
 
     private var hebrew: Bool { direction == .rightToLeft }
     private var draft: Binding<String> {
@@ -1157,6 +1181,8 @@ private struct LabChat: View {
                         ForEach(session.messages) { message in
                             LabMessageRow(message: message, session: session,
                                           containerWidth: max(160, geo.size.width - 32))
+                                .hanlinMotionInScrollViewport()
+                                .id(message.id)
                         }
                     }
                     .padding(16)
@@ -1164,7 +1190,46 @@ private struct LabChat: View {
                     .frame(maxWidth: 820)
                     .frame(maxWidth: .infinity)
                 }
-                .defaultScrollAnchor(.bottom)
+                .accessibilityIdentifier("lab-transcript-scroll")
+                .defaultScrollAnchor(.bottom, for: .initialOffset)
+                .defaultScrollAnchor(.bottom, for: .alignment)
+                .scrollPosition($transcriptPosition)
+                .onScrollGeometryChange(for: ChatAutoFollowPosition.self) { geometry in
+                    ChatAutoFollowPosition(layout: .init(
+                        contentHeight: Double(geometry.contentSize.height),
+                        viewportHeight: Double(geometry.containerSize.height),
+                        topInset: Double(geometry.contentInsets.top),
+                        bottomInset: Double(geometry.contentInsets.bottom)),
+                        contentOffsetY: Double(geometry.contentOffset.y))
+                } action: { old, new in
+                    transcriptFollow.updatePosition(new)
+                    // Only follow real live content changes. Historical remount
+                    // and user-driven scrolling do not request a bottom jump.
+                    if session.isResponseActive,
+                       old.layout != new.layout {
+                        transcriptFollow.scheduleScroll(animated: false) { _ in
+                            transcriptPosition.scrollTo(edge: .bottom)
+                        }
+                    }
+                }
+                .onScrollPhaseChange { _, phase in
+                    switch phase {
+                    case .tracking, .interacting, .decelerating:
+                        if !transcriptFollow.state.isUserInteracting {
+                            transcriptFollow.userInteractionBegan()
+                        }
+                    case .idle:
+                        transcriptFollow.userInteractionEnded()
+                    default: break
+                    }
+                }
+                .onChange(of: session.messages.count) { old, new in
+                    if new > old {
+                        transcriptFollow.beginRun()
+                        transcriptPosition.scrollTo(edge: .bottom)
+                    }
+                }
+                .onDisappear { transcriptFollow.invalidateLayout() }
             } composer: {
                 VStack(spacing: 0) {
                     HanlinMorphComposer(
@@ -1424,7 +1489,8 @@ private struct LabMessageRow: View {
         let projection = citationProjection(text, namespace: namespace)
         HanlinMessageMarkdownView(text: projection.markdown, citationGroups: projection.groups,
             isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
-            isLiveResponse: session.isCurrent(message.id) && !message.isThinking)
+            isLiveResponse: session.isCurrent(message.id) && !message.isThinking,
+            retentionID: message.id.uuidString + ":" + namespace)
             .environment(\.chatMessageLongPressPreview, presentPreview)
             .environment(\.openURL, OpenURLAction { url in
                 if let group = projection.groups.first(where: { $0.url == url }) {
@@ -1522,7 +1588,7 @@ private struct LabMessageRow: View {
                             state: .init(isCopied: message.isCopied, copyFeedback: message.copyFeedback))
                     }
                     if message.showsResponsePhotos {
-                        LabMotionPhotos(replay: message.photoReplay)
+                        LabMotionPhotos(replay: message.photoReplay, presentation: message.photoPresentation)
                     }
                     if let notice = message.responseNotice {
                         Text(notice).font(.caption).foregroundStyle(.secondary)

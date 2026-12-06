@@ -22,16 +22,18 @@ public struct HanlinActivityTitle: View {
     private let active: Bool
     private let startedAt: Date?
     private let stoppedAt: Date?
+    private let revealsOnCompletion: Bool
     @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(_ title: String, font: Font, baseColor: Color = .secondary, isActive: Bool,
-                startedAt: Date? = nil, stoppedAt: Date? = nil) {
+                startedAt: Date? = nil, stoppedAt: Date? = nil, revealsOnCompletion: Bool = true) {
         self.title = title
         self.font = font
         self.baseColor = baseColor
         self.active = isActive
         self.startedAt = startedAt
         self.stoppedAt = stoppedAt
+        self.revealsOnCompletion = revealsOnCompletion
     }
 
     public var body: some View {
@@ -39,7 +41,9 @@ public struct HanlinActivityTitle: View {
             .font(font)
             .foregroundStyle(active ? (appearance.activeTitle ?? .gray) : baseColor)
             .chatShimmer(isActive: active, startedAt: startedAt, stoppedAt: stoppedAt)
-            .hanlinLabelReveal(isActive: active)
+            // The activity row already owns its live/result crossfade.
+            // Its title can opt out of a second blur/opacity replay.
+            .hanlinLabelReveal(isActive: revealsOnCompletion && active)
     }
 }
 

@@ -109,8 +109,11 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
             isPhysicallyHidden: nativeContentHidden, content: disclosureContent,
             onNaturalSizeChange: { size in
                 guard size.width.isFinite, size.height.isFinite,
-                      size.width > 0, size.height >= 0,
-                      nativeNaturalSize != size else { return }
+                      size.width > 0, size.height >= 0 else { return }
+                // Ignore subpixel noise from repeated native probes.
+                if let old = nativeNaturalSize,
+                   abs(old.width - size.width) < 0.25,
+                   abs(old.height - size.height) < 0.25 { return }
                 nativeNaturalSize = size
             })
         #else

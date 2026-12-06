@@ -274,12 +274,13 @@ struct LabResponseControls: View {
 
 struct LabMotionPhotos: View {
     let replay: Int
+    let presentation: HanlinPhotoCarouselPresentation
     var body: some View {
         HanlinResponsePhotoCarousel(photos: [
             .init(id: "city", image: Image("ml231-city"), title: "Bangkok", subtitle: "2 days"),
             .init(id: "mountains", image: Image("ml231-mountains"), title: "Chiang Mai", subtitle: "3 days"),
             .init(id: "beach", image: Image("ml231-beach"), title: "Krabi", subtitle: "2 days")
-        ], revealID: replay)
+        ], revealID: replay, presentation: presentation)
         .accessibilityIdentifier("motion-photo-carousel")
     }
 }

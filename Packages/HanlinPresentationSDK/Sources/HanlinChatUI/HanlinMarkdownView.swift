@@ -12,6 +12,7 @@ public struct HanlinMarkdownView: View {
     public let text: String
     private let isStreaming: Bool
     private let isLiveResponse: Bool
+    private let retentionID: String?
     @Environment(\.hanlinResponseMotion) private var responseMotion
     @Environment(\.chatMotion) private var chatMotion
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -36,9 +37,11 @@ public struct HanlinMarkdownView: View {
                 contextMenuItems: [TextContextMenuItem] = [],
                 onRendered: (@MainActor @Sendable () -> Void)? = nil,
                 onSelectionAction: (@MainActor @Sendable (String, MarkdownTextSelection) -> Void)? = nil,
-                documentParts: [MarkdownDocumentPart]? = nil, isStreaming: Bool = false, isLiveResponse: Bool? = nil) {
+                documentParts: [MarkdownDocumentPart]? = nil, isStreaming: Bool = false, isLiveResponse: Bool? = nil,
+                retentionID: String? = nil) {
         self.text = text; self.imageConfig = imageConfig; self.isStreaming = isStreaming
         self.isLiveResponse = isLiveResponse ?? isStreaming
+        self.retentionID = retentionID
         self.documentParts = documentParts
         self.citationGroups = citationGroups; self.contextMenuItems = contextMenuItems
         self.onRendered = onRendered; self.onSelectionAction = onSelectionAction
@@ -47,7 +50,8 @@ public struct HanlinMarkdownView: View {
     public var body: some View {
         let _ = dynamicTypeSize
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
-        MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts)
+        MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts,
+            retentionID: retentionID, retainsCompletedDocument: !isLiveResponse)
             .markdownParagraphLayout(.interface)
             .markdownLiveParagraphRenderer(liveParagraphRenderer)
             .transaction { if responseMotion.streaming == .wordReveal { $0.animation = nil } }
@@ -71,11 +75,12 @@ public struct HanlinMarkdownView: View {
 
     private var liveParagraphRenderer: MarkdownLiveParagraphRenderer? {
         guard isLiveResponse, responseMotion.streaming == .wordReveal,
-              chatMotion.isAnimated, !reduceMotion, !voiceOver, branchVisible, scene == .active else { return nil }
-        let animating = isStreaming
+              chatMotion.isAnimated, !reduceMotion, !voiceOver else { return nil }
+        // Visibility is a clock gate, not a different document renderer.
+        let animating = isStreaming && branchVisible && scene == .active
         return { content in
             guard let paragraph = HanlinML231Paragraph.words(in: content) else { return nil }
-            return AnyView(HanlinML231AnswerView(words: paragraph.words, rightToLeft: paragraph.rtl, isAnimating: animating))
+            return AnyView(HanlinML231RetainedParagraph(words: paragraph.words, rightToLeft: paragraph.rtl, isAnimating: animating, retentionID: retentionID))
         }
     }
 

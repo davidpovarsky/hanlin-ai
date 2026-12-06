@@ -52,7 +52,7 @@ public struct HanlinActivityHierarchyHeader: View {
                         : depth == 0 ? HanlinTypography.body.weight(.medium) : HanlinTypography.callout,
                     baseColor: isHistory ? Color.secondary.opacity(0.8)
                         : Color.primary.opacity(depth == 0 ? 0.88 : 0.73),
-                    isActive: isActive)
+                    isActive: isActive, revealsOnCompletion: false)
                     .fixedSize(horizontal: false, vertical: true)
                     .layoutPriority(1)
             }

@@ -40,6 +40,17 @@ final class HanlinML231OriginalTests: XCTestCase {
         XCTAssertEqual(reveal.progress(for: 0, at: start.addingTimeInterval(5.2)), p, accuracy: 0.000001)
     }
 
+    func testOffscreenSettlementPreservesPrefixAndOnlyNewWordsAnimate() {
+        var reveal = HanlinML231RevealState()
+        reveal.update([word("Hello"), word("world")], at: start)
+        reveal.settle(at: start.addingTimeInterval(0.05))
+        XCTAssertTrue(reveal.isSettled(at: start.addingTimeInterval(0.05)))
+        reveal.update([word("Hello"), word("world"), word("again")], at: start.addingTimeInterval(1))
+        XCTAssertEqual(reveal.progress(for: 0, at: start.addingTimeInterval(1)), 1)
+        XCTAssertEqual(reveal.progress(for: 1, at: start.addingTimeInterval(1)), 1)
+        XCTAssertEqual(reveal.progress(for: 2, at: start.addingTimeInterval(1)), 0)
+    }
+
     func testEligibilityUsesTextDirectionAndPreservesRichFallback() throws {
         for (text, rtl) in [("Hello world!", false), ("שלום עולם!", true), ("مرحبا بالعالم", true)] {
             let result = try XCTUnwrap(HanlinML231Paragraph.words(in: NSAttributedString(string: text)))

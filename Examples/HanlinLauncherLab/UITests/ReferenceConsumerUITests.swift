@@ -173,4 +173,47 @@ final class ReferenceConsumerUITests: XCTestCase {
         let hidden = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: output)
         XCTAssertEqual(XCTWaiter.wait(for: [hidden], timeout: 8), .completed)
     }
+
+
+    func testCompletedPhotoAndCodeRowRemainsStableOnScrollReturn() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabScrollStabilityFixture"]
+        app.launch()
+        let named = app.scrollViews["lab-transcript-scroll"].firstMatch
+        let transcript = named.waitForExistence(timeout: 10) ? named :
+            app.scrollViews.allElementsBoundByIndex.max { $0.frame.height < $1.frame.height }!
+        let carousel = app.descendants(matching: .any)["motion-photo-carousel"].firstMatch
+        // The fixture is inserted after launch; the initial scroll anchor may
+        // resolve at either end. Establish the top before searching forward.
+        func visible(_ element: XCUIElement) -> Bool {
+            guard element.exists else { return false }
+            let intersection = element.frame.intersection(transcript.frame)
+            return !intersection.isNull && intersection.height > 100
+        }
+        func move(towardBottom: Bool) {
+            let start = transcript.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: towardBottom ? 0.72 : 0.28))
+            let end = transcript.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: towardBottom ? 0.28 : 0.72))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        for _ in 0..<9 { transcript.swipeDown(velocity: .fast) }
+        func seekCarousel(towardBottom: Bool) {
+            for _ in 0..<22 {
+                if visible(carousel) { return }
+                move(towardBottom: towardBottom)
+            }
+            XCTAssertTrue(visible(carousel), app.debugDescription)
+        }
+        seekCarousel(towardBottom: true)
+        let height = carousel.frame.height
+        XCTAssertGreaterThan(height, 200)
+        let initial = XCTAttachment(screenshot: app.screenshot())
+        initial.name = "Completed rich row on first scroll"; initial.lifetime = .keepAlways; add(initial)
+        for _ in 0..<9 { transcript.swipeUp(velocity: .fast) }
+        XCTAssertFalse(visible(carousel), "Rich row must leave the viewport")
+        seekCarousel(towardBottom: false)
+        XCTAssertEqual(carousel.frame.height, height, accuracy: 1)
+        let returned = XCTAttachment(screenshot: app.screenshot())
+        returned.name = "Completed rich row on return"; returned.lifetime = .keepAlways; add(returned)
+    }
 }

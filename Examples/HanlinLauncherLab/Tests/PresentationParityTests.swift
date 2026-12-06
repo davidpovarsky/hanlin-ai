@@ -7,6 +7,37 @@ import HanlinChatUI
 
 @MainActor @Suite("Shared shimmer and tool-free history")
 struct PresentationParityTests {
+    @Test func photoRevealGenerationPreservesSelectionOnRemount() {
+        let state = HanlinPhotoCarouselPresentation()
+        let now = Date(timeIntervalSinceReferenceDate: 100)
+        #expect(state.begin(revealID: 1, firstID: "first", animated: true, now: now))
+        state.selectedID = "second"
+        state.settle(revealID: 1)
+        #expect(!state.begin(revealID: 1, firstID: "first", animated: true, now: now.addingTimeInterval(5)))
+        #expect(state.selectedID == "second")
+        #expect(state.began == now)
+        #expect(state.settled)
+        #expect(state.begin(revealID: 2, firstID: "first", animated: true, now: now.addingTimeInterval(6)))
+        state.settle(revealID: 1)
+        #expect(!state.settled)
+    }
+
+    @Test func userScrollSuppressesAutomaticFollowUntilReturnToBottom() {
+        let owner = ChatAutoFollowController()
+        owner.beginRun()
+        owner.updateLayout(.init(contentHeight: 2500, viewportHeight: 700, topInset: 0, bottomInset: 0))
+        owner.userInteractionBegan()
+        #expect(!owner.shouldRequestScrollForVisualUpdate())
+        owner.updateNearBottom(false)
+        owner.userInteractionEnded()
+        #expect(owner.mode == .pausedByUser)
+        #expect(owner.scheduleScroll(animated: false) { _ in } == nil)
+        owner.userInteractionBegan()
+        owner.updateNearBottom(true)
+        owner.userInteractionEnded()
+        #expect(owner.mode == .following)
+    }
+
     @Test func neutralDefaultAndExplicitColorPrecedence() {
         var appearance = HanlinChatAppearance()
         let neutral = appearance.resolvedShimmerColors()

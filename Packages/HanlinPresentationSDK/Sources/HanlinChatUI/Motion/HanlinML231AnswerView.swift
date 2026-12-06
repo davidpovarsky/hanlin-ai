@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import SwiftUI
 import UIKit
+import SwiftStreamingMarkdown
 
 // Tommy Purcell Motion Lab: ThinkingDotOrb, MIT.
 // Exact source revision 66f36378724c093793b7534e2c01aea272f5dc22.
@@ -92,6 +93,12 @@ struct HanlinML231RevealState {
         }
     }
 
+    mutating func settle(at now: Date) {
+        for index in entries.indices {
+            entries[index].start = min(entries[index].start, now.addingTimeInterval(-Self.duration))
+        }
+    }
+
     mutating func shift(by interval: TimeInterval) {
         for index in entries.indices { entries[index].start = entries[index].start.addingTimeInterval(interval) }
     }
@@ -132,22 +139,66 @@ struct HanlinML231AnswerFrame: View {
 /// Only the original ML-231 effect; never rasterizes a glyph or runs TextKit
 /// animation layers. Rich/ambiguous paragraphs are returned to the canonical
 /// Markdown renderer by the host.
+/// The original renderer remains mounted while a row is visible. This bounded,
+/// message-scoped snapshot prevents replay of its prefix after lazy remount.
+@MainActor private enum HanlinML231Retention {
+    final class Box {
+        let reveal: HanlinML231RevealState
+        init(_ reveal: HanlinML231RevealState) { self.reveal = reveal }
+    }
+    static let snapshots: NSCache<NSString, Box> = {
+        let cache = NSCache<NSString, Box>()
+        cache.countLimit = 96
+        cache.totalCostLimit = 8 * 1024 * 1024
+        return cache
+    }()
+    static func load(_ key: String?) -> HanlinML231RevealState? {
+        guard let key else { return nil }
+        return snapshots.object(forKey: key as NSString)?.reveal
+    }
+    static func store(_ reveal: HanlinML231RevealState, key: String?) {
+        guard let key, reveal.entries.count <= 10_000 else { return }
+        let bytes = reveal.entries.reduce(0) { $0 + $1.word.s.utf8.count + 96 }
+        snapshots.setObject(Box(reveal), forKey: key as NSString, cost: bytes)
+    }
+}
+
+struct HanlinML231RetainedParagraph: View {
+    let words: [HanlinML231Word]
+    let rightToLeft: Bool
+    let isAnimating: Bool
+    let retentionID: String?
+    @Environment(\.markdownLiveParagraphIdentity) private var blockID
+
+    var body: some View {
+        HanlinML231AnswerView(words: words, rightToLeft: rightToLeft,
+            isAnimating: isAnimating, retentionKey: retentionID.flatMap { scope in
+                blockID.map { scope + ":" + $0 }
+            })
+    }
+}
+
 struct HanlinML231AnswerView: View {
     let words: [HanlinML231Word]
     let rightToLeft: Bool
     let isAnimating: Bool
+    let retentionKey: String?
     @State private var reveal: HanlinML231RevealState
     @State private var settled = false
     @State private var pausedAt: Date?
 
-    init(words: [HanlinML231Word], rightToLeft: Bool, isAnimating: Bool = true) {
+    init(words: [HanlinML231Word], rightToLeft: Bool, isAnimating: Bool = true, retentionKey: String? = nil) {
         self.words = words
         self.rightToLeft = rightToLeft
         self.isAnimating = isAnimating
+        self.retentionKey = retentionKey
         let now = Date()
-        var initial = HanlinML231RevealState()
+        var initial = HanlinML231Retention.load(retentionKey) ?? HanlinML231RevealState()
+        initial.settle(at: now)
         initial.update(words, at: now)
+        if !isAnimating { initial.settle(at: now) }
         _reveal = State(initialValue: initial)
+        _settled = State(initialValue: initial.isSettled(at: now))
         _pausedAt = State(initialValue: isAnimating ? nil : now)
     }
 
@@ -169,16 +220,28 @@ struct HanlinML231AnswerView: View {
             }
         }
         #endif
+        .onAppear { HanlinML231Retention.store(reveal, key: retentionKey) }
+        .onDisappear {
+            reveal.settle(at: .now)
+            HanlinML231Retention.store(reveal, key: retentionKey)
+        }
         .onChange(of: words) { _, next in
             reveal.update(next, at: pausedAt ?? .now)
-            settled = false
+            if isAnimating { settled = false }
+            else { reveal.settle(at: pausedAt ?? .now); settled = true }
+            HanlinML231Retention.store(reveal, key: retentionKey)
         }
         .onChange(of: isAnimating) { _, active in
             let now = Date()
             if active {
+                // Previously visible words must not replay after scrolling.
                 if let pausedAt { reveal.shift(by: max(0, now.timeIntervalSince(pausedAt))) }
                 pausedAt = nil
-            } else { pausedAt = now }
+            } else {
+                reveal.settle(at: now)
+                settled = true
+                pausedAt = now
+            }
         }
         // The original timeline defines all motion. Never implicitly animate
         // layout, word insertion, direction changes, or the parent bubble.
