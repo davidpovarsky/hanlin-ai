@@ -11,10 +11,12 @@ extension AssistantCapabilitySession {
             byKey[selection.id] = selection.attachment
         }
         for attachment in capabilityAttachments { byKey[attachment.selectionKey] = attachment }
+        for attachment in capabilityRestriction ?? [] { byKey[attachment.selectionKey] = attachment }
         return byKey.values.sorted { $0.selectionKey < $1.selectionKey }
     }
 
     func permitsSkill(_ id: HanlinSkillID) -> Bool {
+        guard permitsRestrictedSkill(id) else { return false }
         guard let agentProfile else { return true }
         return agentProfile.exposure(for: .init(kind: .skill, sourceID: "hanlin.skills",
             capabilityID: id.rawValue)) != .disabled
@@ -69,6 +71,9 @@ extension AssistantCapabilitySession {
         let isInitialResolution = profileAllowedToolAliases == nil
         profileAllowedToolAliases = Set(policies.filter { $0.value != .disabled }.map(\.key))
         profileDirectToolAliases = Set(policies.filter { $0.value == .direct }.map(\.key))
+        if capabilityRestriction != nil {
+            profileDirectToolAliases = profileDirectToolAliases.filter(permitsToolAlias)
+        }
         profileComposerConfigurations = defaults
         if isInitialResolution {
             // MCP/global defaults cannot turn explicitly deferred agent tools into direct schemas.
@@ -80,14 +85,18 @@ extension AssistantCapabilitySession {
         }
         for selection in agentProfile.tools where selection.attachment.reference.kind == .skill && selection.exposure == .direct {
             let rawID = selection.attachment.reference.capabilityID
+            if capabilityRestriction != nil,
+               let id = try? HanlinSkillID(validating: rawID), !permitsRestrictedSkill(id) { continue }
             guard let skill = catalog.resolve(rawID: rawID),
                   permitsSkill(skill.id),
                   try await catalog.permitsInvocation(skill.id, source: .user, store: store) else {
                 throw HanlinComposerCapabilityError.unavailable(selection.attachment.title)
             }
+            try requireCurrentCapabilitySkill(skill.id)
             if !isSkillLoaded(skill.id) {
                 let text = await catalog.loadInstructions(for: skill)
                 try Task.checkCancellation()
+                try requireCurrentCapabilitySkill(skill.id)
                 recordSkillLoaded(id: skill.id, instructionText: text,
                     preferredToolIDs: skill.preferredToolIDs.filter(permitsToolAlias))
             }
@@ -101,6 +110,13 @@ extension AssistantCapabilitySession {
 
     func resolvedAliases(for attachment: HanlinCapabilityAttachment,
                          using prepared: AssistantToolBridge.PreparedTools) -> [String] {
+        Self.resolveAliases(for: attachment, using: prepared)
+    }
+
+    /// The original provider resolver is also used to bind a request restriction.
+    /// It remains a projection of the already admitted canonical authority.
+    static func resolveAliases(for attachment: HanlinCapabilityAttachment,
+                               using prepared: AssistantToolBridge.PreparedTools) -> [String] {
         let names = HanlinComposerCapabilities.explicitNativeNames(in: [attachment])
         let miniAppNames: Set<String>
         if attachment.reference.kind == .miniApp && attachment.reference.capabilityID != "assistantTools",

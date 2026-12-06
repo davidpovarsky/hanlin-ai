@@ -137,6 +137,9 @@ KEYS += (
 # Ask Hanlin forwards these optional values to the original request policy.
 KEYS += ('Use Knowledge', 'Temperature', 'Top P', 'Maximum Output Tokens', 'The selected model does not support knowledge retrieval.')
 
+# Ask tool mode binds the original request policy, including an explicit empty bound.
+KEYS += ('Tool Mode', 'Off', 'App Defaults', 'Selected Only')
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}

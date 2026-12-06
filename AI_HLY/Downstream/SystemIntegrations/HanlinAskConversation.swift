@@ -211,7 +211,7 @@ enum HanlinAskConversation {
                     conversationID: String?, modelID: UUID?, tools: Bool,
                     capabilities: [HanlinAskCapabilityEntity], search: Bool, knowledge: Bool,
                     reasoning: Bool, thinkingLength: Int, temperature: Double?,
-                    topP: Double?, maxTokens: Int?, systemMessage: String?,
+                    topP: Double?, maxTokens: Int?, systemMessage: String?, selectedOnly: Bool = false,
                     onApproval: @escaping @MainActor (HanlinConversationApproval) async throws -> Bool)
         async throws -> HanlinAskCompletedResponse {
         try Task.checkCancellation()
@@ -276,7 +276,8 @@ enum HanlinAskConversation {
             images: prepared.images, documents: prepared.documents, urls: urls,
             search: search, knowledge: knowledge, tools: tools, reasoning: reasoning,
             thinkingLength: thinkingLength, temperature: temperature, topP: topP, maxTokens: maxTokens,
-            systemMessage: systemMessage, capabilityAttachments: attachments)
+            systemMessage: systemMessage, capabilityAttachments: attachments,
+            capabilityRestriction: tools ? (selectedOnly ? attachments : nil) : [])
         let stream = try controller.send(request) { admitted = $0 }
         requestAccepted = true
         do {

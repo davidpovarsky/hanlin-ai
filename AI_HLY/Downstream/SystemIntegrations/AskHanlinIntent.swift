@@ -24,8 +24,12 @@ public struct AskHanlinIntent: AppIntent {
     public var conversationID: String?
     @Parameter(title: LocalizedStringResource("Response Mode", table: "HanlinAppIntents"), default: .returnOnly)
     public var responseMode: HanlinAskResponseMode
-    @Parameter(title: LocalizedStringResource("Use Tools", table: "HanlinAppIntents"), default: true)
-    public var useTools: Bool
+    @Parameter(title: LocalizedStringResource("Tool Mode", table: "HanlinAppIntents"), default: .appDefaults)
+    public var toolMode: HanlinAskToolMode
+    public var useTools: Bool {
+        get { toolMode != .off }
+        set { toolMode = newValue ? .appDefaults : .off }
+    }
     @Parameter(title: LocalizedStringResource("Attached Capabilities", table: "HanlinAppIntents"),
                description: LocalizedStringResource("Attach available tools, skills, MiniApps, or MCP servers using the same selection as chat.", table: "HanlinAppIntents"))
     public var capabilities: [HanlinAskCapabilityEntity]?
@@ -55,7 +59,7 @@ public struct AskHanlinIntent: AppIntent {
             \.$model
             \.$conversationID
             \.$responseMode
-            \.$useTools
+            \.$toolMode
             \.$capabilities
             \.$search
             \.$knowledge
@@ -75,7 +79,8 @@ public struct AskHanlinIntent: AppIntent {
             conversationID: conversationID, modelID: model?.id, tools: useTools,
             capabilities: capabilities ?? [], search: search, knowledge: knowledge, reasoning: reasoning,
             thinkingLength: thinkingLength, temperature: temperature, topP: topP,
-            maxTokens: maxTokens, systemMessage: systemMessage
+            maxTokens: maxTokens, systemMessage: systemMessage,
+            selectedOnly: toolMode == .selectedOnly
         ) { approval in
             guard responseMode == .showResponse else { throw HanlinAskError.interactionRequired }
             let allow = IntentChoiceOption(title: LocalizedStringResource("Allow", table: "HanlinAppIntents"))

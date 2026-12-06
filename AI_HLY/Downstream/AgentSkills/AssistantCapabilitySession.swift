@@ -16,6 +16,16 @@ public final class AssistantCapabilitySession {
     public let chatID: String?
     public let isTemporaryChat: Bool
     public let capabilityAttachments: [HanlinCapabilityAttachment]
+    /// Frozen for the original request. nil preserves its existing policy;
+    /// an empty selection remains an empty permission set.
+    public let capabilityRestriction: [HanlinCapabilityAttachment]?
+    private(set) var restrictedToolAliases: Set<String> = []
+    private var restrictedToolRoutes: [String: HanlinLogicalToolID] = [:]
+    private(set) var restrictedSkillIDs: Set<HanlinSkillID> = []
+    private var restrictionWasResolved = false
+    private var restrictionWasRevoked = false
+    private weak var restrictionParent: AssistantCapabilitySession?
+    private var restrictionParentID: UUID?
     public private(set) var resultStore: ToolResultStore
     public private(set) var hostSession: HanlinHostSession?
     var hostCallIdentities: [String: HanlinHostCallIdentity] = [:]
@@ -63,6 +73,7 @@ public final class AssistantCapabilitySession {
         resultStore: ToolResultStore? = nil,
         initialExposedAliases: Set<String> = [],
         capabilityAttachments: [HanlinCapabilityAttachment] = [],
+        capabilityRestriction: [HanlinCapabilityAttachment]? = nil,
         agentProfile: HanlinAgentProfile? = nil,
         availableAgentProfiles: [HanlinAgentProfile] = [],
         agentAncestorIDs: [UUID] = [],
@@ -73,6 +84,7 @@ public final class AssistantCapabilitySession {
         self.chatID = chatID
         self.isTemporaryChat = isTemporaryChat
         self.capabilityAttachments = capabilityAttachments
+        self.capabilityRestriction = capabilityRestriction
         self.agentProfile = agentProfile
         self.availableAgentProfiles = availableAgentProfiles
         self.agentAncestorIDs = agentAncestorIDs
@@ -84,7 +96,124 @@ public final class AssistantCapabilitySession {
             storageKey = "chat-" + SHA256.hash(data: Data(chatID.utf8)).map { String(format: "%02x", $0) }.joined()
         } else { storageKey = "session-" + id.uuidString }
         self.resultStore = resultStore ?? ToolResultStore(directory: base.appending(path: "Hanlin/ToolResults/\(storageKey)", directoryHint: .isDirectory))
-        self.exposedToolAliases = initialExposedAliases
+        self.exposedToolAliases = capabilityRestriction == nil ? initialExposedAliases : []
+    }
+
+    /// Only the original delegated factory binds a parent; copying selection
+    /// values cannot grant a child more authority or detach it from revocation.
+    func inheritCapabilityRestriction(from parent: AssistantCapabilitySession) throws {
+        guard capabilityRestriction == parent.capabilityRestriction,
+              !restrictionWasResolved, restrictionParentID == nil, parent !== self else {
+            throw HanlinHostError.staleContext
+        }
+        guard capabilityRestriction != nil else { return }
+        try parent.requireCurrentCapabilityRestriction()
+        restrictionParent = parent
+        restrictionParentID = parent.id
+    }
+
+    func restrictingChildScope(_ original: AssistantToolRequestScope) throws -> AssistantToolRequestScope {
+        guard let capabilityRestriction else { return original }
+        try requireCurrentCapabilityRestriction()
+        var scope = original
+        scope.capabilityRestriction = capabilityRestriction
+        scope.capabilityToolCeiling = Set(restrictedToolRoutes.filter { permitsToolAlias($0.key) }.map(\.value))
+        scope.capabilitySkillCeiling = Set(restrictedSkillIDs.filter(permitsSkill))
+        return scope
+    }
+
+    /// Refreshes may remove permissions. They cannot admit new aliases or Skills
+    /// into a request whose explicit selection was already resolved.
+    func bindCapabilityRestriction(attachments: [HanlinCapabilityAttachment]?,
+                                   routes: [String: HanlinLogicalToolID], skills: Set<HanlinSkillID>) throws {
+        guard capabilityRestriction == attachments else { throw HanlinHostError.staleContext }
+        guard capabilityRestriction != nil else { return }
+        guard !restrictionWasRevoked else { throw HanlinHostError.staleContext }
+        var admittedRoutes = routes
+        if restrictionWasResolved {
+            let ceiling = Set(restrictedToolRoutes.values)
+            admittedRoutes = admittedRoutes.filter { ceiling.contains($0.value) }
+            restrictedSkillIDs.formIntersection(skills)
+        } else {
+            restrictedSkillIDs = skills
+            restrictionWasResolved = true
+        }
+        if let parentID = restrictionParentID {
+            guard let parent = restrictionParent, parent.id == parentID else {
+                revokeCapabilityRestriction()
+                throw HanlinHostError.staleContext
+            }
+            try parent.requireCurrentCapabilityRestriction()
+            admittedRoutes = admittedRoutes.filter { parent.permitsToolIdentity($0.value) }
+            restrictedSkillIDs = restrictedSkillIDs.filter(parent.permitsSkill)
+        }
+        restrictedToolRoutes = admittedRoutes
+        restrictedToolAliases = Set(admittedRoutes.keys)
+        exposedToolAliases = exposedToolAliases.filter(permitsToolAlias)
+        discoveredToolAliases.removeAll { !permitsToolAlias($0) }
+        retainLoadedSkills(allowedIDs: Set(loadedSkillIDs.filter(permitsSkill)))
+    }
+
+    func requireCurrentCapabilityRestriction() throws {
+        guard let capabilityRestriction else { return }
+        // Cancellation belongs to this invocation. It must not revoke an
+        // otherwise current parent when a cancelled child validates its ceiling.
+        try Task.checkCancellation()
+        do {
+            guard restrictionWasResolved, !restrictionWasRevoked else { throw HanlinHostError.staleContext }
+            if let parentID = restrictionParentID {
+                guard let parent = restrictionParent, parent.id == parentID else { throw HanlinHostError.staleContext }
+                try parent.requireCurrentCapabilityRestriction()
+            }
+            try HanlinComposerCapabilities.validate(capabilityRestriction,
+                catalog: HanlinComposerCapabilities.catalog()
+                    + HanlinAgentAssistantToolExports.descriptors(profiles: availableAgentProfiles))
+        } catch {
+            revokeCapabilityRestriction()
+            throw error
+        }
+    }
+
+    /// Revalidate after a Skill policy/loader suspension and before publishing
+    /// instructions or reading a resource from that same selected Skill.
+    func requireCurrentCapabilitySkill(_ skillID: HanlinSkillID) throws {
+        try Task.checkCancellation()
+        try requireCurrentCapabilityRestriction()
+        guard permitsSkill(skillID) else { throw HanlinHostError.denied }
+    }
+
+    /// A raw workflow Apple API operation has no selectable canonical tool
+    /// identity. Restricted requests must use their original selected native
+    /// tool route; a workflow name cannot confer the profile's free-API grant.
+    func requireUnrestrictedAppleAPI() throws {
+        try Task.checkCancellation()
+        try requireCurrentCapabilityRestriction()
+        guard capabilityRestriction == nil else { throw HanlinHostError.denied }
+    }
+
+    func revokeCapabilityRestriction() {
+        guard capabilityRestriction != nil else { return }
+        restrictionWasRevoked = true
+        restrictedToolAliases.removeAll()
+        restrictedToolRoutes.removeAll()
+        restrictedSkillIDs.removeAll()
+        exposedToolAliases.removeAll()
+        discoveredToolAliases.removeAll()
+        explicitlySelectedToolAliases.removeAll()
+        explicitSelectionInstruction = nil
+        composerConfigurationsByAlias.removeAll()
+        retainLoadedSkills(allowedIDs: [])
+    }
+
+    func permitsRestrictedSkill(_ id: HanlinSkillID) -> Bool {
+        guard capabilityRestriction != nil else { return true }
+        guard restrictionWasResolved, !restrictionWasRevoked, restrictedSkillIDs.contains(id) else { return false }
+        if restrictionParentID != nil { return restrictionParent?.permitsSkill(id) == true }
+        return true
+    }
+
+    func permitsToolIdentity(_ identity: HanlinLogicalToolID) -> Bool {
+        restrictedToolRoutes.contains { $0.value == identity && permitsToolAlias($0.key) }
     }
 
     func bindRetainedAgentAuthority(_ current: HanlinAgentProfile, context: ModelContext) throws {
@@ -174,6 +303,7 @@ public final class AssistantCapabilitySession {
     }
 
     func recordExplicitSkill(_ id: HanlinSkillID) {
+        guard capabilityRestriction == nil || permitsSkill(id) else { return }
         explicitlySelectedSkillIDs.insert(id)
     }
 
@@ -185,7 +315,8 @@ public final class AssistantCapabilitySession {
         var configurations: [String: HanlinJSONValue] = [:]
         var selections: [HanlinJSONValue] = []
         for attachment in capabilityAttachments {
-            let aliases = aliasesByAttachment[attachment.id] ?? []
+            let resolved = aliasesByAttachment[attachment.id] ?? []
+            let aliases = capabilityRestriction == nil ? resolved : resolved.filter(permitsToolAlias)
             for alias in aliases where attachment.configuration != .object([:]) {
                 if let existing = configurations[alias], existing != attachment.configuration {
                     throw HanlinComposerCapabilityError.invalid("Choose one configuration for each attached action.")
@@ -203,7 +334,8 @@ public final class AssistantCapabilitySession {
             ]))
         }
         composerConfigurationsByAlias = configurations
-        explicitlySelectedToolAliases = Set(aliasesByAttachment.values.flatMap { $0 })
+        let selected = Set(aliasesByAttachment.values.flatMap { $0 })
+        explicitlySelectedToolAliases = capabilityRestriction == nil ? selected : selected.filter(permitsToolAlias)
         exposeTools(aliases: explicitlySelectedToolAliases.sorted())
         let data = try HanlinJSONValue.array(selections).canonicalJSONData()
         explicitSelectionInstruction = """
@@ -213,6 +345,13 @@ public final class AssistantCapabilitySession {
     }
 
     func permitsToolAlias(_ alias: String) -> Bool {
+        if capabilityRestriction != nil {
+            guard restrictionWasResolved, !restrictionWasRevoked, restrictedToolAliases.contains(alias) else { return false }
+            if restrictionParentID != nil {
+                guard let identity = restrictedToolRoutes[alias],
+                      restrictionParent?.permitsToolIdentity(identity) == true else { return false }
+            }
+        }
         guard agentProfile != nil else { return true }
         return profileAllowedToolAliases?.contains(alias) == true
     }
@@ -223,6 +362,8 @@ public final class AssistantCapabilitySession {
         instructionText: String,
         preferredToolIDs: [String] = []
     ) {
+        guard capabilityRestriction == nil || permitsSkill(id) else { return }
+        let preferredToolIDs = capabilityRestriction == nil ? preferredToolIDs : preferredToolIDs.filter(permitsToolAlias)
         let isNew = loadedSkillIDs.insert(id).inserted
         let trimmed = instructionText.trimmingCharacters(in: .whitespacesAndNewlines)
         if isNew { loadedInstructionsBySkill[id] = trimmed }
@@ -245,7 +386,8 @@ public final class AssistantCapabilitySession {
         loadedToolHintsBySkill = loadedToolHintsBySkill.filter { allowedIDs.contains($0.key) }
         let retainedInstructions = Set(loadedInstructionsBySkill.values)
         loadedInstructionTexts.removeAll { !retainedInstructions.contains($0) }
-        activeSkillToolHints = Set(loadedToolHintsBySkill.values.flatMap { $0 })
+        let hints = Set(loadedToolHintsBySkill.values.flatMap { $0 })
+        activeSkillToolHints = capabilityRestriction == nil ? hints : hints.filter(permitsToolAlias)
     }
 
     /// Expose tool aliases for model-visibility in subsequent recursive rounds.
@@ -266,6 +408,10 @@ public final class AssistantCapabilitySession {
               let conversation = chatID.flatMap(UUID.init(uuidString:)),
               current.chatID == conversation, bound.chatID == conversation,
               current.isTemporaryChat == isTemporaryChat, bound.isTemporaryChat == isTemporaryChat else { return }
+        if capabilityRestriction != nil,
+           !current.mcpGloballyEnabled || (bound.mcpServerIDs.contains(serverID) && !current.mcpServerIDs.contains(serverID)) {
+            revokeCapabilityRestriction()
+        }
         // Disabled snapshots can still contain dormant preferences. Enabling
         // one server must never reactivate those or retain a removed selection.
         if !bound.mcpGloballyEnabled { bound.mcpServerIDs.removeAll() }
@@ -273,7 +419,7 @@ public final class AssistantCapabilitySession {
         if !current.mcpGloballyEnabled {
             bound.mcpGloballyEnabled = false
             bound.mcpServerIDs.removeAll()
-        } else if agentProfile == nil && current.mcpServerIDs.contains(serverID) {
+        } else if agentProfile == nil && capabilityRestriction == nil && current.mcpServerIDs.contains(serverID) {
             bound.mcpGloballyEnabled = true
             bound.mcpServerIDs.insert(serverID)
         }
@@ -296,7 +442,7 @@ public final class AssistantCapabilitySession {
 
     /// Check if a skill is already loaded.
     public func isSkillLoaded(_ id: HanlinSkillID) -> Bool {
-        loadedSkillIDs.contains(id)
+        loadedSkillIDs.contains(id) && (capabilityRestriction == nil || permitsSkill(id))
     }
 
     /// Check if a skill is already loaded by raw string ID.
@@ -312,6 +458,7 @@ public final class AssistantCapabilitySession {
 
     /// Clears exposed tools/instructions. Referenced results remain available to history.
     public func reset() {
+        revokeCapabilityRestriction()
         loadedSkillIDs.removeAll()
         loadedInstructionTexts.removeAll()
         loadedInstructionsBySkill.removeAll()

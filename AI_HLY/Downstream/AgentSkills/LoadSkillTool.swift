@@ -38,6 +38,8 @@ public enum LoadSkillTool {
         availableAliases: Set<String>? = nil,
         store: SkillStore = .shared
     ) async -> String {
+        do { try session.requireCurrentCapabilityRestriction() }
+        catch { return "Error: The original capability selection is no longer current." }
         guard let data = argumentsJSON.data(using: .utf8),
               let args = try? JSONDecoder().decode(Arguments.self, from: data) else {
             return "Error: Invalid arguments for load_skill. Expected JSON with 'skill_id'."
@@ -49,6 +51,10 @@ public enum LoadSkillTool {
                 return "Error: '\(args.skill_id)' is a callable tool name, not a skill_id. It is now exposed and ready to call directly as `\(args.skill_id)`."
             }
             let visible = await catalog.modelVisibleSkills(store: store).filter { session.permitsSkill($0.id) }
+            do {
+                try Task.checkCancellation()
+                try session.requireCurrentCapabilityRestriction()
+            } catch { return "Error: The original capability selection is no longer current." }
             if let matchingSkill = visible.first(where: { $0.preferredToolIDs.contains(args.skill_id) }) {
                 return "Error: '\(args.skill_id)' is a tool name belonging to skill '\(matchingSkill.id.rawValue)'. Call `load_skill(skill_id: \"\(matchingSkill.id.rawValue)\")` or call `\(args.skill_id)` directly."
             }
@@ -64,6 +70,7 @@ public enum LoadSkillTool {
                 return "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center."
             }
             try Task.checkCancellation()
+            try session.requireCurrentCapabilitySkill(descriptor.id)
         } catch {
             return "Error: Could not evaluate this Skill's current invocation policy. Recheck it in Skill Center."
         }
@@ -71,7 +78,9 @@ public enum LoadSkillTool {
         let candidateAliases: [String]
         let unavailableAliases: [String]
         if let available = availableAliases {
-            candidateAliases = descriptor.preferredToolIDs.filter { available.contains($0) }
+            candidateAliases = descriptor.preferredToolIDs.filter {
+                available.contains($0) && (session.capabilityRestriction == nil || session.permitsToolAlias($0))
+            }
             unavailableAliases = descriptor.preferredToolIDs.filter { !available.contains($0) }
         } else {
             candidateAliases = descriptor.preferredToolIDs.filter(session.permitsToolAlias)
@@ -104,6 +113,8 @@ public enum LoadSkillTool {
         }
 
         let instructions = await catalog.loadInstructions(for: descriptor)
+        do { try session.requireCurrentCapabilitySkill(descriptor.id) }
+        catch { return "Error: The original Skill selection is no longer current." }
         session.recordSkillLoaded(
             id: descriptor.id,
             instructionText: instructions,
