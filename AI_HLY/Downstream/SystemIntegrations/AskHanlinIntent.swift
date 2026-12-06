@@ -1,0 +1,107 @@
+import AppIntents
+import Foundation
+import HanlinChatUI
+import HanlinLocalization
+import SwiftUI
+
+public struct AskHanlinIntent: AppIntent {
+    public static let title = LocalizedStringResource("Ask Hanlin", table: "HanlinAppIntents")
+    public static let description = IntentDescription(LocalizedStringResource(
+        "Send a question and attachments through your Hanlin model or agent and return its response.",
+        table: "HanlinAppIntents"))
+    public static let openAppWhenRun = false
+
+    @Parameter(title: LocalizedStringResource("Question", table: "HanlinAppIntents"))
+    public var prompt: String?
+    @Parameter(title: LocalizedStringResource("Files", table: "HanlinAppIntents"))
+    public var files: [IntentFile]?
+    @Parameter(title: LocalizedStringResource("URLs", table: "HanlinAppIntents"))
+    public var urls: [URL]?
+    @Parameter(title: LocalizedStringResource("Model or Agent", table: "HanlinAppIntents"))
+    public var model: HanlinAskModelEntity?
+    @Parameter(title: LocalizedStringResource("Conversation ID", table: "HanlinAppIntents"),
+               description: LocalizedStringResource("Leave empty to start a new conversation. Use a previous response's Conversation ID to continue.", table: "HanlinAppIntents"))
+    public var conversationID: String?
+    @Parameter(title: LocalizedStringResource("Response Mode", table: "HanlinAppIntents"), default: .returnOnly)
+    public var responseMode: HanlinAskResponseMode
+    @Parameter(title: LocalizedStringResource("Use Tools", table: "HanlinAppIntents"), default: true)
+    public var useTools: Bool
+    @Parameter(title: LocalizedStringResource("Attached Capabilities", table: "HanlinAppIntents"),
+               description: LocalizedStringResource("Attach available tools, skills, MiniApps, or MCP servers using the same selection as chat.", table: "HanlinAppIntents"))
+    public var capabilities: [HanlinAskCapabilityEntity]?
+    @Parameter(title: LocalizedStringResource("Use Search", table: "HanlinAppIntents"), default: false)
+    public var search: Bool
+    @Parameter(title: LocalizedStringResource("Use Reasoning", table: "HanlinAppIntents"), default: false)
+    public var reasoning: Bool
+    @Parameter(title: LocalizedStringResource("Thinking Length", table: "HanlinAppIntents"), default: 0)
+    public var thinkingLength: Int
+    @Parameter(title: LocalizedStringResource("System Message", table: "HanlinAppIntents"))
+    public var systemMessage: String?
+
+    public init() {}
+
+    public static var parameterSummary: some ParameterSummary {
+        Summary("Ask \(\.$prompt)") {
+            \.$files
+            \.$urls
+            \.$model
+            \.$conversationID
+            \.$responseMode
+            \.$useTools
+            \.$capabilities
+            \.$search
+            \.$reasoning
+            \.$thinkingLength
+            \.$systemMessage
+        }
+    }
+
+    @MainActor
+    public func perform() async throws -> some IntentResult & ReturnsValue<HanlinAskResponseEntity> {
+        var answer = try await HanlinAskConversation.run(
+            prompt: prompt, files: files ?? [], urls: urls ?? [],
+            conversationID: conversationID, modelID: model?.id, tools: useTools,
+            capabilities: capabilities ?? [], search: search, reasoning: reasoning,
+            thinkingLength: thinkingLength, systemMessage: systemMessage
+        ) { approval in
+            guard responseMode == .showResponse else { throw HanlinAskError.interactionRequired }
+            let allow = IntentChoiceOption(title: LocalizedStringResource("Allow", table: "HanlinAppIntents"))
+            let decline = IntentChoiceOption(title: LocalizedStringResource("Decline", table: "HanlinAppIntents"))
+            let chosen = try await requestChoice(between: [allow, decline],
+                dialog: IntentDialog(stringLiteral: approval.toolName),
+                view: Text(verbatim: approval.reviewText))
+            return chosen == allow
+        }
+        try Task.checkCancellation()
+        if responseMode == .showResponse {
+            let askMore = IntentChoiceOption(title: LocalizedStringResource("Ask More", table: "HanlinAppIntents"))
+            // Finish is a successful user choice. Apple's actual dismissal is
+            // allowed to throw cancellation; never convert it into a result.
+            let finish = IntentChoiceOption(title: LocalizedStringResource("Finish", table: "HanlinAppIntents"))
+            let chosen = try await requestChoice(between: [askMore, finish],
+                view: HanlinAskResponseView(response: answer.response))
+            answer.status = chosen == finish ? .finish : .success
+        }
+        try Task.checkCancellation()
+        return .result(value: try HanlinAskResponseEntity(answer))
+    }
+}
+
+private struct HanlinAskResponseView: View {
+    let response: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image("applogo", bundle: HanlinLocalization.bundle)
+                    .resizable().scaledToFit().frame(width: 28, height: 28)
+                    .accessibilityHidden(true)
+                Text(verbatim: "Hanlin").font(.headline)
+            }
+            ScrollView {
+                HanlinMessageMarkdownView(text: response)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding()
+    }
+}
