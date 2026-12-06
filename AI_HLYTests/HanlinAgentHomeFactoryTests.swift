@@ -739,6 +739,14 @@ extension ProductionProviderConformanceTests {
             try row.setAgentProfile(edited, in: fixture.context); try fixture.context.save()
             let current = try #require(try row.agentProfileSnapshot())
             try #require(current.revision == 2)
+            // Home is rowless, but its saved parent profile still owns the original
+            // durable authority. An unpersisted fixture profile must fail closed.
+            let parentRow = AllModels(id: parent.id, name: "conformance-model_agent_" + parent.id.uuidString,
+                displayName: parent.name, identity: "agent", position: 2, company: "CONFORMANCE")
+            try parentRow.setAgentProfile(parent, in: fixture.context)
+            fixture.context.insert(parentRow); try fixture.context.save()
+            try #require(try parentRow.agentProfileSnapshot() == parent)
+            try HanlinAgentAssistantToolExports.requireCurrent(parent, context: fixture.context)
             let expected = selection == "retained" ? retained : current
             let historyBefore = try row.agentVersionHistory()
             try #require(historyBefore.snapshots == [retained])
