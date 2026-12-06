@@ -23,6 +23,8 @@ public struct HanlinCapturedStreamReplayResult: Sendable {
     public let directFinishReason: String?
     public let sdkFinishReason: String?
     public let sdkError: String?
+    public let directRefusal: HanlinProviderRefusalError?
+    public let sdkRefusal: HanlinProviderRefusalError?
     public let warnings: [String]
     public let firstContentMismatchByteOffset: Int?
     public let fetchCount: Int
@@ -50,6 +52,7 @@ public enum HanlinCapturedStreamReplay {
         let parser = HanlinChatStreamParser(apiType: configuration.apiType)
         var pending = Data(), directContent = "", directReasoning = ""
         var directFinish: String?, directDone = false, warnings: [String] = []
+        var directRefusal = HanlinProviderRefusalState()
         func parse(_ line: Data, partial: Bool) {
             if directDone { return }
             guard let text = String(data: line, encoding: .utf8) else {
@@ -59,6 +62,7 @@ public enum HanlinCapturedStreamReplay {
             if partial { warnings.append("Source ends in an unterminated SSE line.") }
             if text.contains("\u{FFFD}") { warnings.append("Source already contains U+FFFD; presence alone does not identify corruption.") }
             guard let event = parser.parse(line: text) else { return }
+            directRefusal.observe(fragment: event.refusal, finishReason: event.finishReason)
             directContent += event.content ?? ""
             directReasoning += event.reasoning ?? ""
             directFinish = event.finishReason ?? directFinish
@@ -85,6 +89,7 @@ public enum HanlinCapturedStreamReplay {
         let engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
         var events: [HanlinAISDKStreamEvent] = [], sdkContent = "", sdkReasoning = ""
         var sdkFinish: String?, sdkError: String?
+        var sdkRefusal: HanlinProviderRefusalError?
         do {
             let stream = try await engine.stream(
                 messages: [.init(role: .user, text: "Offline captured response replay")],
@@ -104,6 +109,7 @@ public enum HanlinCapturedStreamReplay {
         catch {
             if Task.isCancelled { throw CancellationError() }
             sdkError = String(describing: error)
+            sdkRefusal = error as? HanlinProviderRefusalError
         }
         let count = await source.fetchCount
         if count > 1 { warnings.append("SDK requested another attempt; no recorded response was replayed twice and no network fallback exists.") }
@@ -111,6 +117,7 @@ public enum HanlinCapturedStreamReplay {
             directContent: directContent, directReasoning: directReasoning,
             sdkContent: sdkContent, sdkReasoning: sdkReasoning, sdkEvents: events,
             directFinishReason: directFinish, sdkFinishReason: sdkFinish, sdkError: sdkError,
+            directRefusal: directRefusal.error, sdkRefusal: sdkRefusal,
             warnings: warnings, firstContentMismatchByteOffset: firstMismatch(directContent, sdkContent), fetchCount: count)
     }
 
