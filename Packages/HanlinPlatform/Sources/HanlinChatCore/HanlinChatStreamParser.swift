@@ -9,7 +9,19 @@ import Foundation
 public final class HanlinChatStreamParser: @unchecked Sendable {
     private let apiType: String
     private var inThinkTag: Bool = false
+    // Only a possible ASCII delimiter prefix is retained between content deltas.
     private var buffer: String = ""
+    private final class PendingReasoningFragment {
+        let isDelimiter: Bool
+        var text: String
+        init(_ text: String, isDelimiter: Bool) {
+            self.text = text
+            self.isDelimiter = isDelimiter
+        }
+    }
+    // Dedicated reasoning may arrive while a closing delimiter is unresolved.
+    // Coalesce adjacent fragments, preserving their order if the prefix is literal.
+    private var pendingReasoning: [PendingReasoningFragment] = []
     private var anthropicToolBlocks: [Int: (id: String, name: String)] = [:]
     private var anthropicUsageSnapshot: [String: Any] = [:]
 
@@ -26,7 +38,9 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
         let payloadText = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
         if payloadText == "[DONE]" {
-            return HanlinChatStreamEvent(isDone: true)
+            var event = finish() ?? HanlinChatStreamEvent()
+            event.isDone = true
+            return event
         }
 
         guard let data = payloadText.data(using: .utf8),
@@ -34,14 +48,20 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             return nil
         }
 
+        var event: HanlinChatStreamEvent
         switch apiType {
         case "anthropic":
-            return parseAnthropic(json: json)
+            event = parseAnthropic(json: json)
         case "gemini":
-            return parseGemini(json: json)
+            event = parseGemini(json: json)
         default:
-            return parseOpenAI(json: json)
+            event = parseOpenAI(json: json)
         }
+        if event.isDone || event.finishReason != nil, let tail = finish() {
+            if let content = tail.content { event.content = (event.content ?? "") + content }
+            if let reasoning = tail.reasoning { event.reasoning = (event.reasoning ?? "") + reasoning }
+        }
+        return event
     }
 
     /// Parses a multi-line SSE chunk into an array of events.
@@ -54,6 +74,22 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             }
         }
         return events
+    }
+
+    /// Drains a literal unfinished delimiter at a normal transport EOF.
+    /// This does not invent a provider finish reason or a successful completion.
+    /// Callers must retain their original cancellation/error handling.
+    public func finish() -> HanlinChatStreamEvent? {
+        let wasThinking = inThinkTag
+        let tail = wasThinking ? drainPendingReasoning(keepingDelimiter: true) : buffer
+        buffer.removeAll(keepingCapacity: true)
+        pendingReasoning.removeAll(keepingCapacity: true)
+        inThinkTag = false
+        guard !tail.isEmpty else { return nil }
+        return HanlinChatStreamEvent(
+            content: wasThinking ? nil : tail,
+            reasoning: wasThinking ? tail : nil
+        )
     }
 
     // MARK: - OpenAI Parser
@@ -92,7 +128,11 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
         // Dedicated reasoning content
         if let reasoning = delta["reasoning_content"] as? String ?? delta["reasoning"] as? String, !reasoning.isEmpty {
-            event.reasoning = reasoning
+            if inThinkTag && !buffer.isEmpty {
+                appendPendingReasoning(reasoning, isDelimiter: false)
+            } else {
+                event.reasoning = reasoning
+            }
         }
 
         // Content (handles potential inline <think>...</think> tags)
@@ -298,28 +338,55 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
     private func processInlineThinking(_ text: String) -> (content: String?, reasoning: String?) {
         var contentResult = ""
         var reasoningResult = ""
+        var remaining = text[...]
 
-        buffer += text
-
-        while !buffer.isEmpty {
-            if !inThinkTag {
-                if let openRange = buffer.range(of: "<think>") {
-                    contentResult += String(buffer[..<openRange.lowerBound])
-                    buffer = String(buffer[openRange.upperBound...])
-                    inThinkTag = true
+        if !buffer.isEmpty {
+            let delimiter = inThinkTag ? "</think>" : "<think>"
+            let combined = buffer + text
+            if combined != delimiter && delimiter.hasPrefix(combined) {
+                buffer = combined
+                if inThinkTag { appendPendingReasoning(text, isDelimiter: true) }
+                return (nil, nil)
+            }
+            if combined.hasPrefix(delimiter) {
+                if inThinkTag {
+                    reasoningResult += drainPendingReasoning(keepingDelimiter: false)
+                }
+                let end = combined.utf8.index(combined.utf8.startIndex, offsetBy: delimiter.utf8.count)
+                remaining = combined[end...]
+                inThinkTag.toggle()
+            } else {
+                if inThinkTag {
+                    reasoningResult += drainPendingReasoning(keepingDelimiter: true)
                 } else {
                     contentResult += buffer
-                    buffer = ""
                 }
-            } else {
-                if let closeRange = buffer.range(of: "</think>") {
-                    reasoningResult += String(buffer[..<closeRange.lowerBound])
-                    buffer = String(buffer[closeRange.upperBound...])
-                    inThinkTag = false
+            }
+            buffer.removeAll(keepingCapacity: true)
+        }
+
+        while !remaining.isEmpty {
+            let delimiter = inThinkTag ? "</think>" : "<think>"
+            if let range = remaining.range(of: delimiter) {
+                if inThinkTag {
+                    reasoningResult += remaining[..<range.lowerBound]
                 } else {
-                    reasoningResult += buffer
-                    buffer = ""
+                    contentResult += remaining[..<range.lowerBound]
                 }
+                remaining = remaining[range.upperBound...]
+                inThinkTag.toggle()
+            } else {
+                let boundary = Self.partialDelimiterStart(in: remaining, delimiter: delimiter)
+                if inThinkTag {
+                    reasoningResult += remaining[..<boundary]
+                } else {
+                    contentResult += remaining[..<boundary]
+                }
+                buffer = String(remaining[boundary...])
+                if inThinkTag && !buffer.isEmpty {
+                    appendPendingReasoning(buffer, isDelimiter: true)
+                }
+                break
             }
         }
 
@@ -327,5 +394,33 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             contentResult.isEmpty ? nil : contentResult,
             reasoningResult.isEmpty ? nil : reasoningResult
         )
+    }
+
+    private static func partialDelimiterStart(in text: Substring, delimiter: String) -> String.Index {
+        // At most seven ASCII bytes are inspected/retained; payload Unicode is
+        // neither normalized nor iterated byte-by-byte by this delimiter matcher.
+        for count in (1..<delimiter.utf8.count).reversed() {
+            if text.utf8.suffix(count).elementsEqual(delimiter.utf8.prefix(count)) {
+                return text.utf8.index(text.utf8.endIndex, offsetBy: -count)
+            }
+        }
+        return text.endIndex
+    }
+
+    private func appendPendingReasoning(_ text: String, isDelimiter: Bool) {
+        if let last = pendingReasoning.last, last.isDelimiter == isDelimiter {
+            last.text += text
+        } else {
+            pendingReasoning.append(PendingReasoningFragment(text, isDelimiter: isDelimiter))
+        }
+    }
+
+    private func drainPendingReasoning(keepingDelimiter: Bool) -> String {
+        var text = ""
+        for fragment in pendingReasoning where keepingDelimiter || !fragment.isDelimiter {
+            text += fragment.text
+        }
+        pendingReasoning.removeAll(keepingCapacity: true)
+        return text
     }
 }
