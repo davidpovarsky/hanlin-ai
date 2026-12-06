@@ -1,0 +1,72 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 80]
+[3 / 52] HanlinShareCancellationFocused_HanlinScriptContracts
+[4 / 63] HanlinPlatformContracts
+[9 / 64] HanlinPlatformContracts
+[12 / 64] HanlinPlatformContracts
+[13 / 64] HanlinPlatformContracts
+[14 / 64] HanlinPlatformContracts
+[16 / 66] HanlinScriptContracts
+[17 / 66] HanlinMiniAppCore
+[17 / 74] HanlinMiniAppCore
+[19 / 85] HanlinMiniAppCore
+[27 / 79] HanlinScriptContracts
+[30 / 79] HanlinScriptContracts
+[31 / 79] HanlinScriptContracts
+[32 / 79] HanlinScriptContracts
+[33 / 79] HanlinPlatformContracts
+[36 / 79] HanlinPlatformContracts
+[38 / 79] HanlinMiniAppCore
+[41 / 80] HanlinScriptStore
+[42 / 80] HanlinMiniAppCore
+[43 / 87] HanlinScriptStore
+[44 / 87] HanlinScriptStore
+[47 / 84] HanlinScriptStore
+[50 / 84] HanlinScriptStore
+[51 / 84] HanlinScriptStoreTests-product
+[52 / 84] HanlinScriptStoreTests-product
+[53 / 84] HanlinMiniAppCore
+[56 / 84] HanlinMiniAppCore
+[57 / 84] HanlinMiniAppCore
+[58 / 84] HanlinMiniAppCore
+[59 / 84] HanlinMiniAppCore
+[60 / 84] HanlinMiniAppCore
+[60 / 84]
+[66 / 81] HanlinScriptStore
+[69 / 82] HanlinScriptStoreTests-product
+[71 / 91]
+[74 / 91] HanlinScriptStoreTests-product
+[75 / 91] HanlinScriptStoreTests-product
+[77 / 91] HanlinScriptStoreTests-product
+[82 / 91] HanlinScriptStoreTests-product
+[84 / 91] HanlinScriptStoreTests-product
+[85 / 91] HanlinScriptStoreTests-product
+[85 / 91] AllIncludingTests
+[87 / 91] AllIncludingTests
+Build complete! (37,60 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original share provider cancellation" started.
+◇ Test cancellationResumesPendingImportWithoutProviderCompletion() started.
+◇ Test synchronousCompletionBeforeProgressRegistrationKeepsOriginalItem() started.
+◇ Test cancellationBeforeContinuationRegistrationResumesWithoutStarting() started.
+◇ Test racingCancellationAndCompletionHaveOneTerminalOutcome() started.
+◇ Test duplicateProviderCompletionsResumeOnlyTheFirstItem() started.
+◇ Test realItemProviderUsesOriginalLoaderAndAtomicInboxCommit() started.
+◇ Test realProviderCancellationDoesNotWaitForMissingCompletion() started.
+◇ Test progressRegisteredAfterCancellationIsCancelledImmediately() started.
+◇ Test lateCompletionCannotResurrectCancelledImportOrAffectAnotherImport() started.
+✔ Test cancellationBeforeContinuationRegistrationResumesWithoutStarting() passed after 0.001 seconds.
+✔ Test lateCompletionCannotResurrectCancelledImportOrAffectAnotherImport() passed after 0.001 seconds.
+✔ Test cancellationResumesPendingImportWithoutProviderCompletion() passed after 0.001 seconds.
+✔ Test progressRegisteredAfterCancellationIsCancelledImmediately() passed after 0.001 seconds.
+✔ Test duplicateProviderCompletionsResumeOnlyTheFirstItem() passed after 0.001 seconds.
+✔ Test synchronousCompletionBeforeProgressRegistrationKeepsOriginalItem() passed after 0.001 seconds.
+✔ Test racingCancellationAndCompletionHaveOneTerminalOutcome() passed after 0.001 seconds.
+✔ Test realItemProviderUsesOriginalLoaderAndAtomicInboxCommit() passed after 0.012 seconds.
+✔ Test realProviderCancellationDoesNotWaitForMissingCompletion() passed after 0.014 seconds.
+✔ Suite "Original share provider cancellation" passed after 0.014 seconds.
+✔ Test run with 9 tests in 1 suite passed after 0.015 seconds.

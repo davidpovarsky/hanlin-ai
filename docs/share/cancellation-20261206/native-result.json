@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T07:22:32.481910+00:00",
+  "status": "PASS",
+  "sourceSHA": "1b5b7f000e7f6f738b635f654c9c37482acf0f58",
+  "returncode": 0,
+  "timedOut": false,
+  "elapsedSeconds": 43.207,
+  "selectedTestMethods": [
+    "cancellationBeforeContinuationRegistrationResumesWithoutStarting",
+    "cancellationResumesPendingImportWithoutProviderCompletion",
+    "progressRegisteredAfterCancellationIsCancelledImmediately",
+    "synchronousCompletionBeforeProgressRegistrationKeepsOriginalItem",
+    "duplicateProviderCompletionsResumeOnlyTheFirstItem",
+    "lateCompletionCannotResurrectCancelledImportOrAffectAnotherImport",
+    "racingCancellationAndCompletionHaveOneTerminalOutcome",
+    "realProviderCancellationDoesNotWaitForMissingCompletion",
+    "realItemProviderUsesOriginalLoaderAndAtomicInboxCommit"
+  ],
+  "executedPassed": [
+    "cancellationBeforeContinuationRegistrationResumesWithoutStarting",
+    "cancellationResumesPendingImportWithoutProviderCompletion",
+    "progressRegisteredAfterCancellationIsCancelledImmediately",
+    "synchronousCompletionBeforeProgressRegistrationKeepsOriginalItem",
+    "duplicateProviderCompletionsResumeOnlyTheFirstItem",
+    "lateCompletionCannotResurrectCancelledImportOrAffectAnotherImport",
+    "racingCancellationAndCompletionHaveOneTerminalOutcome",
+    "realProviderCancellationDoesNotWaitForMissingCompletion",
+    "realItemProviderUsesOriginalLoaderAndAtomicInboxCommit"
+  ],
+  "executedFailed": [],
+  "runtimePlatform": "native macOS",
+  "iOSUIKitAccepted": false,
+  "fullApplicationBuild": false,
+  "admissionSHA256": "8758d649a25706fee36b6cb2da916c8ef223203e530927bc312eef83a4278030",
+  "log": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt02/swift-share-cancellation.log",
+  "logSHA256": "9750023c3f4cf3b0718242296adbf193427da48caa79542fb5d2d34592d332a1",
+  "ownedProcessGroupRemaining": [],
+  "psPositiveControl": [
+    "23428 23427 23412   501 Sun Dec  6 08:21:47 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-share-attempt02.py"
+  ],
+  "availableAfterBytes": 125353619456
+}
