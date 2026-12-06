@@ -50,6 +50,8 @@ public enum ReadSkillResourceTool {
         catalog: HanlinSkillCatalog = .shared,
         store: SkillStore = .shared
     ) async -> String {
+        do { try session.requireCurrentCapabilityRestriction() }
+        catch { return "Error: The original capability selection is no longer current." }
         guard let data = argumentsJSON.data(using: .utf8),
               let args = try? JSONDecoder().decode(Arguments.self, from: data) else {
             return "Error: Invalid arguments for read_skill_resource. Expected JSON with 'skill_id' and 'relative_path'."
@@ -72,6 +74,10 @@ public enum ReadSkillResourceTool {
                 return "Error: This Skill is no longer available for model invocation."
             }
             try Task.checkCancellation()
+            try session.requireCurrentCapabilitySkill(skillID)
+            guard session.isSkillLoaded(skillID) else {
+                return "Error: The original Skill selection is no longer loaded."
+            }
         } catch {
             return "Error: Could not evaluate this Skill's current invocation policy."
         }
@@ -91,6 +97,14 @@ public enum ReadSkillResourceTool {
 
         guard let resourceURL = catalog.resolveResourceURL(skillID: skillID, relativePath: cleanPath) else {
             return "Error: Resource '\(args.relative_path)' not found in skill '\(args.skill_id)'."
+        }
+
+        // A registered source resolver can synchronously invalidate its owner.
+        // Resolve the original URL first, then revalidate before any file read.
+        do { try session.requireCurrentCapabilitySkill(skillID) }
+        catch { return "Error: The original Skill selection is no longer current." }
+        guard session.isSkillLoaded(skillID) else {
+            return "Error: The original Skill selection is no longer loaded."
         }
 
         let fileManager = FileManager.default

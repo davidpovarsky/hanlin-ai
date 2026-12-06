@@ -1,6 +1,7 @@
 import AppIntents
 import Foundation
 import HanlinPlatformContracts
+import HanlinHostContracts
 import Testing
 import UniformTypeIdentifiers
 @testable import AI_Hanlin
@@ -133,5 +134,504 @@ struct HanlinAskShortcutsTests {
         let prepared = try HanlinAskPreparedFiles.prepare([IntentFile(data: bytes, filename: "pixel.png", type: .png)])
         #expect(prepared.images == [bytes])
         #expect(prepared.documents.isEmpty && prepared.directory == nil)
+    }
+}
+
+/// Runs the original canonical publication/dispatch and request-session boundaries.
+/// Recording executors observe admission; these tests do not contact providers.
+@MainActor
+@Suite("Ask Hanlin restricted capabilities", .serialized)
+struct HanlinAskRestrictedCapabilityTests {
+    @Test func nilAndEmptySelectionsDifferAtPublicationAndDispatch() async throws {
+        let fixture = try fixture()
+        let calls = Calls()
+        let original = prepared(fixture, calls: calls)
+        let unbounded = try await original.applyingCapabilityRestriction(scope(nil))
+        let empty = try await original.applyingCapabilityRestriction(scope([]))
+        #expect(HanlinConversationRequest(text: "Default").capabilityRestriction == nil)
+        #expect(HanlinConversationRequest(text: "Empty", capabilityRestriction: []).capabilityRestriction == [])
+        #expect(unbounded.schemas.count == 2 && empty.schemas.isEmpty)
+        #expect(empty.search(query: "", limit: 20).isEmpty)
+
+        let session = AssistantCapabilitySession(isTemporaryChat: true,
+            initialExposedAliases: [fixture.selectedAlias, fixture.otherAlias], capabilityRestriction: [])
+        try await session.prepareExplicitSelections(using: empty)
+        let adapter = HanlinAISDKToolAdapter(session: session, preparedTools: empty)
+        #expect(try adapter.allToolDefinitions().isEmpty)
+        #expect(adapter.currentActiveToolAliases().isEmpty && session.exposedToolAliases.isEmpty)
+        let admitted = await unbounded.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en"))
+        #expect(admitted?.modelText == "recorded" && calls.names.count == 1)
+        let denied = await empty.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: session))
+        let detached = await empty.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en"))
+        #expect(denied?.outcome == .rejectedByAvailability && detached?.outcome == .rejectedByAvailability)
+        #expect(calls.names.count == 1)
+    }
+
+    @Test func onlyOriginalSelectedIdentityPublishesAndDispatches() async throws {
+        let fixture = try fixture()
+        let calls = Calls(), selection = [fixture.selected]
+        let preferences = NativeToolCatalog.shared.preferenceRevision
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let session = AssistantCapabilitySession(isTemporaryChat: true,
+            capabilityAttachments: selection, capabilityRestriction: selection)
+        try await session.prepareExplicitSelections(using: restricted)
+        #expect(fixture.selectedAlias != fixture.selected.reference.capabilityID)
+        #expect(schemaNames(restricted.schemas) == [fixture.selectedAlias])
+        #expect(restricted.search(query: "", limit: 20).map(\.alias) == [fixture.selectedAlias])
+        #expect(Set(restricted.schemaSizes().keys) == [fixture.selectedAlias])
+        let adapter = HanlinAISDKToolAdapter(session: session, preparedTools: restricted)
+        let names = Set(try adapter.allToolDefinitions().map(\.name))
+        #expect(names.contains(fixture.selectedAlias) && !names.contains(fixture.otherAlias))
+
+        let arguments = #"{ "query": "actual unchanged arguments" }"#
+        let allowed = await restricted.execute(alias: fixture.selectedAlias, argumentsJSON: arguments,
+            context: .init(localeIdentifier: "en", capabilitySession: session))
+        #expect(allowed?.modelText == "recorded" && calls.arguments == [arguments])
+        let denied = await restricted.execute(alias: fixture.otherAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: session))
+        let foreign = await restricted.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: AssistantCapabilitySession(isTemporaryChat: true)))
+        let absent = await restricted.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en"))
+        #expect(denied?.outcome == .rejectedByAvailability)
+        #expect(foreign?.outcome == .rejectedByAvailability && absent?.outcome == .rejectedByAvailability)
+        #expect(calls.names == [fixture.selected.reference.capabilityID])
+        #expect(NativeToolCatalog.shared.preferenceRevision == preferences)
+    }
+
+    @Test func unknownSelectionCannotFallBackToTheDefaultCatalog() async throws {
+        let fixture = try fixture(), calls = Calls()
+        var unknown = fixture.selected
+        unknown.reference.capabilityID = "unavailable-" + UUID().uuidString
+        let original = prepared(fixture, calls: calls)
+        await #expect(throws: HanlinComposerCapabilityError.self) {
+            _ = try await original.applyingCapabilityRestriction(scope([unknown]))
+        }
+        let session = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: [unknown])
+        session.exposeTools(aliases: [fixture.selectedAlias, fixture.otherAlias])
+        #expect(session.exposedToolAliases.isEmpty && !session.permitsToolAlias(fixture.selectedAlias))
+        #expect(calls.names.isEmpty)
+    }
+
+    @Test func staleSelectionRevisionFailsBeforeAnyExecution() async throws {
+        let fixture = try fixture(), calls = Calls()
+        var stale = fixture.selected
+        stale.reference.revision = "revision-that-was-not-selected"
+        await #expect(throws: HanlinComposerCapabilityError.self) {
+            _ = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope([stale]))
+        }
+        #expect(calls.names.isEmpty)
+    }
+
+    @Test func refreshCannotRemoveOrReplaceTheFrozenRestriction() async throws {
+        let fixture = try fixture(), calls = Calls()
+        let restricted = try await prepared(fixture, calls: calls)
+            .applyingCapabilityRestriction(scope([fixture.selected]))
+        await #expect(throws: HanlinHostError.self) {
+            _ = try await restricted.refreshingMCPTools(scope: scope(nil))
+        }
+        await #expect(throws: HanlinHostError.self) {
+            _ = try await restricted.refreshingMCPTools(scope: scope([fixture.selected, fixture.other]))
+        }
+        #expect(calls.names.isEmpty && schemaNames(restricted.schemas) == [fixture.selectedAlias])
+    }
+
+    @Test func refreshedAliasCannotTransferPermissionToAnotherLogicalTool() async throws {
+        let original = try fixture(selectedAlias: "old_allowed", otherAlias: "old_other")
+        let remapped = try fixture(selectedAlias: "new_allowed", otherAlias: "old_allowed")
+        let calls = Calls(), selection = [original.selected, original.other]
+        var initialScope = scope(selection)
+        initialScope.capabilityToolCeiling = [original.selectedIdentity]
+        let first = try await prepared(original, calls: calls).applyingCapabilityRestriction(initialScope)
+        let refreshed = try await prepared(remapped, calls: calls).applyingCapabilityRestriction(scope(selection),
+            previousTools: Set(try #require(first.restrictedToolRoutes).values),
+            previousSkills: first.restrictedSkillIDs)
+        #expect(schemaNames(refreshed.schemas) == [remapped.selectedAlias])
+        #expect(!refreshed.permitsAlias(remapped.otherAlias))
+        #expect(remapped.otherAlias == original.selectedAlias)
+        #expect(try #require(refreshed.restrictedToolRoutes)[remapped.selectedAlias] == original.selectedIdentity)
+        #expect(calls.names.isEmpty)
+    }
+
+    @Test func childUsesTheParentsLogicalCeilingAndLiveRevocation() async throws {
+        let original = try fixture(selectedAlias: "parent_allowed", otherAlias: "parent_other")
+        let childFixture = try fixture(selectedAlias: "child_allowed", otherAlias: "parent_allowed")
+        let calls = Calls(), selection = [original.selected, original.other]
+        let parentPrepared = try await prepared(original, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let parent = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try await parent.prepareExplicitSelections(using: parentPrepared)
+        try parent.bindCapabilityRestriction(attachments: selection,
+            routes: [original.selectedAlias: original.selectedIdentity], skills: [])
+        let childScope = try parent.restrictingChildScope(scope(selection))
+        let childPrepared = try await prepared(childFixture, calls: calls).applyingCapabilityRestriction(childScope)
+        let child = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try child.inheritCapabilityRestriction(from: parent)
+        try await child.prepareExplicitSelections(using: childPrepared)
+        #expect(child.permitsToolAlias(childFixture.selectedAlias))
+        #expect(!child.permitsToolAlias(childFixture.otherAlias))
+        let allowed = await childPrepared.execute(alias: childFixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: child))
+        let wrongIdentity = await childPrepared.execute(alias: childFixture.otherAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: child))
+        #expect(allowed?.modelText == "recorded" && wrongIdentity?.outcome == .rejectedByAvailability)
+        parent.revokeCapabilityRestriction()
+        let revoked = await childPrepared.execute(alias: childFixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: child))
+        #expect(revoked?.outcome == .rejectedByAvailability && calls.names.count == 1)
+        #expect(!child.permitsToolAlias(childFixture.selectedAlias))
+    }
+
+    @Test func inheritedRestrictionCannotOutliveItsOriginalParent() async throws {
+        let fixture = try fixture(), calls = Calls(), selection = [fixture.selected]
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        var parent: AssistantCapabilitySession? = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try await parent!.prepareExplicitSelections(using: restricted)
+        weak var observedParent = parent
+        let child = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try child.inheritCapabilityRestriction(from: parent!)
+        try await child.prepareExplicitSelections(using: restricted)
+        #expect(child.permitsToolAlias(fixture.selectedAlias))
+        parent = nil
+        #expect(observedParent == nil)
+        let result = await restricted.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: child))
+        #expect(result?.outcome == .rejectedByAvailability && calls.names.isEmpty)
+        #expect(!child.permitsToolAlias(fixture.selectedAlias))
+    }
+
+    @Test func cancelledChildInvocationCannotDispatchOrRevokeItsParent() async throws {
+        let fixture = try fixture(), calls = Calls(), selection = [fixture.selected]
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let parent = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try await parent.prepareExplicitSelections(using: restricted)
+        let child = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try child.inheritCapabilityRestriction(from: parent)
+        try await child.prepareExplicitSelections(using: restricted)
+        let invocation = Task { @MainActor in
+            await restricted.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+                context: .init(localeIdentifier: "en", capabilitySession: child))
+        }
+        invocation.cancel()
+        let result = await invocation.value
+        #expect(result?.outcome == .rejectedByAvailability && calls.names.isEmpty)
+        try parent.requireCurrentCapabilityRestriction()
+        let originalParent = await restricted.execute(alias: fixture.selectedAlias, argumentsJSON: "{}",
+            context: .init(localeIdentifier: "en", capabilitySession: parent))
+        #expect(originalParent?.modelText == "recorded" && calls.names.count == 1)
+    }
+
+    @Test func resolutionAndResetCannotReopenRemovedPermissions() async throws {
+        let fixture = try fixture(), calls = Calls(), selection = [fixture.selected, fixture.other]
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let session = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try await session.prepareExplicitSelections(using: restricted)
+        try session.bindCapabilityRestriction(attachments: selection,
+            routes: [fixture.selectedAlias: fixture.selectedIdentity], skills: [])
+        try await session.prepareExplicitSelections(using: restricted)
+        #expect(session.permitsToolAlias(fixture.selectedAlias) && !session.permitsToolAlias(fixture.otherAlias))
+        session.reset()
+        await #expect(throws: HanlinHostError.self) { try await session.prepareExplicitSelections(using: restricted) }
+        #expect(!session.permitsToolAlias(fixture.selectedAlias) && session.exposedToolAliases.isEmpty)
+        #expect(calls.names.isEmpty)
+    }
+
+    @Test func mcpManagementCannotExpandOrRestoreARestrictedRequest() async throws {
+        let fixture = try fixture(), calls = Calls(), selection = [fixture.selected]
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let chat = UUID(), first = UUID(), second = UUID()
+        let session = AssistantCapabilitySession(chatID: chat.uuidString, isTemporaryChat: true,
+            capabilityRestriction: selection)
+        try await session.prepareExplicitSelections(using: restricted)
+        session.boundToolScope = .init(chatID: chat, mcpServerIDs: [first], mcpGloballyEnabled: true,
+            isTemporaryChat: true, capabilityRestriction: selection)
+        session.reconcileManagedMCPSelection(second, from: .init(chatID: chat,
+            mcpServerIDs: [first, second], mcpGloballyEnabled: true, isTemporaryChat: true))
+        #expect(session.boundToolScope?.mcpServerIDs == [first])
+        session.reconcileManagedMCPSelection(first, from: .init(chatID: chat,
+            mcpServerIDs: [], mcpGloballyEnabled: true, isTemporaryChat: true))
+        #expect(!session.permitsToolAlias(fixture.selectedAlias))
+        session.reconcileManagedMCPSelection(first, from: .init(chatID: chat,
+            mcpServerIDs: [first], mcpGloballyEnabled: true, isTemporaryChat: true))
+        #expect(session.boundToolScope?.mcpServerIDs.isEmpty == true)
+        #expect(!session.permitsToolAlias(fixture.selectedAlias) && calls.names.isEmpty)
+    }
+
+    @Test func skillRestrictionUsesOriginalPreferredAliasesAndInvocationPolicy() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "ask-restricted-skill-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let catalog = HanlinSkillCatalog()
+        let id = try HanlinSkillID(validating: "ask-restricted-original-skill")
+        let skill = try HanlinSkillDescriptor(id: id, title: "Original instruction fixture",
+            summary: "Uses the existing Skill catalog and store", instructions: .inline("Original instructions"),
+            preferredToolIDs: ["available-original-alias", "not-admitted-by-the-provider"])
+        catalog.register(descriptor: skill)
+        let descriptor = HanlinComposerCapabilityDescriptor(reference: .init(kind: .skill,
+            sourceID: "hanlin.skills", capabilityID: id.rawValue, revision: "original-fixture-source"),
+            title: "Original instruction fixture")
+        let selected = [descriptor.makeAttachment()]
+        let resolved = try await HanlinComposerCapabilities.resolveRestriction(selected,
+            availableAliases: ["available-original-alias"], resolveAliases: { _ in
+                Issue.record("A Skill must use its original preferred aliases, not a fabricated tool route")
+                return []
+            }, catalog: catalog, store: store, capabilityCatalog: [descriptor])
+        #expect(resolved.skills == [id] && resolved.aliases == ["available-original-alias"])
+        try store.setSkillEnabledPersisting(id: id, enabled: false)
+        await #expect(throws: HanlinComposerCapabilityError.self) {
+            _ = try await HanlinComposerCapabilities.resolveRestriction(selected,
+                availableAliases: ["available-original-alias"], resolveAliases: { _ in [] },
+                catalog: catalog, store: store, capabilityCatalog: [descriptor])
+        }
+    }
+
+    @Test func unselectedSkillsCannotLoadInstructionsResourcesOrToolHints() async throws {
+        let fixture = try fixture(), calls = Calls(), selection = [fixture.selected]
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let session = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try await session.prepareExplicitSelections(using: restricted)
+        let root = FileManager.default.temporaryDirectory.appending(path: "ask-unselected-skill-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let catalog = HanlinSkillCatalog()
+        let id = try HanlinSkillID(validating: "ask-unselected-original-skill")
+        var resourceReads = 0
+        let skill = try HanlinSkillDescriptor(id: id, title: "Unselected original fixture",
+            summary: "Must stay outside this request", instructions: .inline("UNSELECTED_INSTRUCTIONS"),
+            preferredToolIDs: [fixture.otherAlias])
+        catalog.register(descriptor: skill, resourceResolver: { _ in resourceReads += 1; return nil })
+        session.recordSkillLoaded(id: id, instructionText: "UNSELECTED_INSTRUCTIONS", preferredToolIDs: [fixture.otherAlias])
+        let load = await LoadSkillTool.execute(argumentsJSON: #"{"skill_id":"ask-unselected-original-skill"}"#,
+            session: session, catalog: catalog, store: store)
+        let read = await ReadSkillResourceTool.execute(argumentsJSON:
+            #"{"skill_id":"ask-unselected-original-skill","relative_path":"guide.md"}"#,
+            session: session, catalog: catalog, store: store)
+        #expect(load.hasPrefix("Error:") && read.hasPrefix("Error:"))
+        #expect(!load.contains("UNSELECTED_INSTRUCTIONS") && resourceReads == 0)
+        #expect(session.loadedSkillIDs.isEmpty && session.loadedSkillInstructions.isEmpty)
+        #expect(!session.activeSkillToolHints.contains(fixture.otherAlias) && calls.names.isEmpty)
+    }
+
+    @Test func selectedWorkflowCannotAcquireTheProfilesRawAppleAPIPermission() async throws {
+        // The exact final-dispatch gate used after the workflow receipt lookup
+        // must distinguish legacy defaults from both explicit restrictions.
+        let unrestricted = AssistantCapabilitySession(isTemporaryChat: true)
+        try unrestricted.requireUnrestrictedAppleAPI()
+        let empty = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: [])
+        try empty.bindCapabilityRestriction(attachments: [], routes: [:], skills: [])
+        #expect(throws: HanlinHostError.self) { try empty.requireUnrestrictedAppleAPI() }
+        let fixture = try fixture(), calls = Calls(), selection = [fixture.selected]
+        let restricted = try await prepared(fixture, calls: calls).applyingCapabilityRestriction(scope(selection))
+        let parent = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try await parent.prepareExplicitSelections(using: restricted)
+        let child = AssistantCapabilitySession(isTemporaryChat: true, capabilityRestriction: selection)
+        try child.inheritCapabilityRestriction(from: parent)
+        try await child.prepareExplicitSelections(using: restricted)
+        #expect(throws: HanlinHostError.self) { try child.requireUnrestrictedAppleAPI() }
+        parent.revokeCapabilityRestriction()
+        await Task.yield()
+        #expect(throws: HanlinHostError.self) { try child.requireUnrestrictedAppleAPI() }
+        #expect(calls.names.isEmpty)
+    }
+
+    @Test func instructionLoaderCannotPublishAfterItsSelectedParentIsRevoked() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "ask-suspended-skill-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try await selectedSkillFixture(root: root), suspension = Suspension()
+        fixture.catalog.register(descriptor: fixture.skill, instructionLoader: {
+            await suspension.wait()
+            return "REVOKED_PRIVATE_INSTRUCTIONS"
+        })
+        let task = Task { @MainActor in
+            await LoadSkillTool.execute(argumentsJSON: "{\"skill_id\":\"\(fixture.skill.id.rawValue)\"}",
+                session: fixture.child, catalog: fixture.catalog, store: fixture.store)
+        }
+        await suspension.waitUntilEntered()
+        fixture.parent.revokeCapabilityRestriction()
+        suspension.resume()
+        let result = await task.value
+        #expect(result.hasPrefix("Error:") && !result.contains("REVOKED_PRIVATE_INSTRUCTIONS"))
+        #expect(fixture.child.loadedSkillIDs.isEmpty && fixture.child.loadedSkillInstructions.isEmpty)
+    }
+
+    @Test func cancelledInstructionLoadCannotPublishOrRevokeItsParent() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "ask-cancelled-skill-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try await selectedSkillFixture(root: root), suspension = Suspension()
+        fixture.catalog.register(descriptor: fixture.skill, instructionLoader: {
+            await suspension.wait()
+            return "CANCELLED_PRIVATE_INSTRUCTIONS"
+        })
+        let task = Task { @MainActor in
+            await LoadSkillTool.execute(argumentsJSON: "{\"skill_id\":\"\(fixture.skill.id.rawValue)\"}",
+                session: fixture.child, catalog: fixture.catalog, store: fixture.store)
+        }
+        await suspension.waitUntilEntered()
+        task.cancel()
+        suspension.resume()
+        let result = await task.value
+        #expect(result.hasPrefix("Error:") && !result.contains("CANCELLED_PRIVATE_INSTRUCTIONS"))
+        #expect(fixture.child.loadedSkillIDs.isEmpty && fixture.child.loadedSkillInstructions.isEmpty)
+        try fixture.parent.requireCurrentCapabilityRestriction()
+        #expect(fixture.parent.permitsSkill(fixture.skill.id))
+    }
+
+    @Test func explicitSelectionPreparationCannotPublishAfterItsParentIsRevoked() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "ask-revoked-preparation-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try await selectedSkillFixture(root: root), suspension = Suspension()
+        fixture.catalog.register(descriptor: fixture.skill, instructionLoader: {
+            await suspension.wait()
+            return "REVOKED_PREPARED_INSTRUCTIONS"
+        })
+        let task = Task { @MainActor in
+            do {
+                try await fixture.child.prepareExplicitSelections(availableAliases: [], resolveAliases: { _ in [] },
+                    catalog: fixture.catalog, store: fixture.store)
+                return false
+            } catch { return true }
+        }
+        await suspension.waitUntilEntered()
+        fixture.parent.revokeCapabilityRestriction()
+        suspension.resume()
+        #expect(await task.value)
+        #expect(fixture.child.loadedSkillIDs.isEmpty && fixture.child.loadedSkillInstructions.isEmpty)
+        #expect(fixture.child.explicitSelectionInstruction == nil)
+    }
+
+    @Test func originalResourceResolverCannotReadAfterRevokingItsSelectedOwner() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "ask-revoked-resource-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try await selectedSkillFixture(root: root)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let resource = root.appending(path: "private.txt")
+        try Data("REVOKED_PRIVATE_RESOURCE".utf8).write(to: resource)
+        var resolutions = 0
+        fixture.catalog.register(descriptor: fixture.skill, resourceResolver: { path in
+            #expect(path == "private.txt")
+            resolutions += 1
+            fixture.parent.revokeCapabilityRestriction()
+            return resource
+        })
+        fixture.child.recordSkillLoaded(id: fixture.skill.id, instructionText: "Original selected fixture", preferredToolIDs: [])
+        #expect(fixture.child.isSkillLoaded(fixture.skill.id))
+        let result = await ReadSkillResourceTool.execute(argumentsJSON:
+            "{\"skill_id\":\"\(fixture.skill.id.rawValue)\",\"relative_path\":\"private.txt\"}",
+            session: fixture.child, catalog: fixture.catalog, store: fixture.store)
+        #expect(resolutions == 1 && result.hasPrefix("Error:"))
+        #expect(!result.contains("REVOKED_PRIVATE_RESOURCE"))
+        #expect(fixture.child.loadedSkillIDs.isEmpty && fixture.child.loadedSkillInstructions.isEmpty)
+    }
+
+    private struct SelectedSkillFixture {
+        let skill: HanlinSkillDescriptor
+        let catalog: HanlinSkillCatalog
+        let store: SkillStore
+        let parent: AssistantCapabilitySession
+        let child: AssistantCapabilitySession
+    }
+
+    private func selectedSkillFixture(root: URL) async throws -> SelectedSkillFixture {
+        let descriptor = try #require(HanlinComposerCapabilities.catalog().first { $0.reference.kind == .skill })
+        let skill = try #require(HanlinSkillCatalog.shared.resolve(rawID: descriptor.reference.capabilityID))
+        let catalog = HanlinSkillCatalog(), store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        catalog.register(descriptor: skill)
+        let selections = [descriptor.makeAttachment()]
+        let resolved = try await HanlinComposerCapabilities.resolveRestriction(selections,
+            availableAliases: [], resolveAliases: { _ in [] }, catalog: catalog, store: store)
+        #expect(resolved.skills == [skill.id] && resolved.aliases.isEmpty)
+        let parent = AssistantCapabilitySession(isTemporaryChat: true,
+            capabilityAttachments: selections, capabilityRestriction: selections)
+        try parent.bindCapabilityRestriction(attachments: selections, routes: [:], skills: resolved.skills)
+        let child = AssistantCapabilitySession(isTemporaryChat: true,
+            capabilityAttachments: selections, capabilityRestriction: selections)
+        try child.inheritCapabilityRestriction(from: parent)
+        try child.bindCapabilityRestriction(attachments: selections, routes: [:], skills: resolved.skills)
+        return .init(skill: skill, catalog: catalog, store: store, parent: parent, child: child)
+    }
+
+    @MainActor private final class Suspension {
+        private var entered = false
+        private var pending: CheckedContinuation<Void, Never>?
+        private var observer: CheckedContinuation<Void, Never>?
+
+        func wait() async {
+            await withCheckedContinuation { continuation in
+                pending = continuation
+                entered = true
+                observer?.resume()
+                observer = nil
+            }
+        }
+
+        func waitUntilEntered() async {
+            if entered { return }
+            await withCheckedContinuation { observer = $0 }
+        }
+
+        func resume() {
+            pending?.resume()
+            pending = nil
+        }
+    }
+
+    @MainActor private final class Calls {
+        var names: [String] = []
+        var arguments: [String] = []
+    }
+
+    private struct Fixture {
+        let selected: HanlinCapabilityAttachment
+        let other: HanlinCapabilityAttachment
+        let selectedAlias: String
+        let otherAlias: String
+        let selectedIdentity: HanlinLogicalToolID
+        let authority: HanlinCanonicalToolAuthority
+    }
+
+    private func fixture(selectedAlias: String = "ask_selected_search", otherAlias: String = "ask_other_calculator") throws -> Fixture {
+        let catalog = NativeToolCatalog.shared
+        let descriptors = HanlinComposerCapabilities.catalog()
+        var sources: [HanlinCanonicalToolAuthority.NativeSource] = []
+        var attachments: [HanlinCapabilityAttachment] = []
+        for (name, alias) in [("sefaria_search", selectedAlias), ("quick_calculate", otherAlias)] {
+            let entry = try #require(catalog.entry(named: name))
+            let tool = try #require(catalog.tool(named: name, enabledOnly: false))
+            let provider = try NativeToolCanonicalShadowAdapter.providerInstanceID(for: entry)
+            let descriptor = try #require(descriptors.first {
+                $0.reference.kind == .tool && $0.reference.sourceID == provider.rawValue && $0.reference.capabilityID == name
+            })
+            var attachment = descriptor.makeAttachment()
+            if name == "sefaria_search" { attachment.setValue(.integer(2), forKey: "limit") }
+            try HanlinComposerCapabilities.validate([attachment], catalog: descriptors)
+            attachments.append(attachment)
+            sources.append(.init(entry: entry, canonicalSchema: tool.openAIToolSchema(),
+                modelSchema: tool.openAIToolSchema(), preferredAlias: alias))
+        }
+        let authority = try HanlinCanonicalToolAuthority.build(nativeSources: sources, mcpTools: [])
+        let selected = try #require(authority.resolution(alias: selectedAlias))
+        return Fixture(selected: attachments[0], other: attachments[1], selectedAlias: selectedAlias,
+            otherAlias: otherAlias, selectedIdentity: selected.route.logicalToolID, authority: authority)
+    }
+
+    private func prepared(_ fixture: Fixture, calls: Calls) -> AssistantToolBridge.PreparedTools {
+        .init(authority: fixture.authority, executors: .init(executeNative: { _, name, arguments, _ in
+            calls.names.append(name); calls.arguments.append(arguments)
+            return NativeToolResult(modelText: "recorded")
+        }, executeScripting: { _, _ in
+            Issue.record("No script belongs to the original selected native fixture")
+            return NativeToolResult(modelText: "unexpected", outcome: .failed)
+        }))
+    }
+
+    private func scope(_ restriction: [HanlinCapabilityAttachment]?) -> AssistantToolRequestScope {
+        .init(chatID: nil, mcpServerIDs: [], mcpGloballyEnabled: false,
+            isTemporaryChat: true, capabilityAttachments: restriction ?? [], capabilityRestriction: restriction)
+    }
+
+    private func schemaNames(_ schemas: [[String: Any]]) -> Set<String> {
+        Set(schemas.compactMap { ($0["function"] as? [String: Any])?["name"] as? String })
     }
 }

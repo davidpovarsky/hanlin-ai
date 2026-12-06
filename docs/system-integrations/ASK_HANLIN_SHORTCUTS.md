@@ -92,15 +92,13 @@ no permission, global preference or tool installation is changed by selection.
   Temporary chat is not exposed as a pretend delete-after-save option. It needs
   coordinated support through the original row owner, namespace, projection,
   attachment lifetime and cancellation boundaries.
-- Attached Capabilities use the same existing per-message selection as chat.
-  They are not a selected-only execution allowlist. That mode requires an
-  immutable restriction through original schemas, execution, refresh, Skills
-  and child requests; it cannot be implemented only in the picker.
+- The isolated selected-only continuation is implemented through the original
+  request, canonical authority and child factory. Its eighteen new focused cases
+  are authored and await native execution; it is not yet a release acceptance.
 - Knowledge, temperature, topP and maximum output tokens are now forwarded to
   the original conversation request. An omitted override preserves its existing
   saved/default policy; provider validation and provider-specific omission remain
-  in the original engine. Selected-only tools and temporary conversations remain
-  separate authority/lifetime work.
+  in the original engine. Temporary conversations remain separate lifetime work.
 - Versioned JSON preserves the actual retained native-UI and presentation
   payloads. Original citation projection is now connected in the preview; its
   system presentation and host support for every native/OpenUI/A2UI block still
@@ -175,9 +173,79 @@ transcript anchors, URL validation and Hanlin Markdown/citation presentation
 are reused directly. The versioned output contract and the two ordinary Apple
 choices remain unchanged. Full interactive rich blocks are not claimed.
 
-The localization generator projects117 original/current keys, retaining all
-previous entries and en/he/zh-Hans translations. The new selected preview test
-and all10 original Ask cases are authored; the upcoming isolated original
-native unit-host gate will execute exactly those11 previously unexecuted
-invocations. The earlier attempt03 compiler evidence applies to the foundation
-source only; this continuation does not relabel it as a fresh compile pass.
+The advanced source localization generator projected 117 keys, retaining all
+previous entries and en/he/zh-Hans translations. The earlier attempt03 compiler
+evidence applies to the foundation source only.
+
+## Original native Ask acceptance
+
+Source `84b8d5702c1f18b498ffbe981e65c2680ee52903` combines the published Ask
+foundation/advanced source with the independently accepted AGENT10/Apple source.
+The original full App unit host built successfully in 381.42 seconds. Its eight
+Ask methods / eleven invocations all passed on 6 December 2026 at 09:12 UTC;
+runtime took 70.29 seconds, all owned groups closed, and the simulator shut down.
+No previously accepted 179 invocations were replayed.
+
+The original strict verifier rejected the four enum argument URLs because
+Swift Testing emitted exact UTF-8 hex of each enum spelling instead of a fixed
+64-hex digest. The original failed receipt and verifier remain unchanged. A
+separate qualification retained the exact verifier body and checked each of the
+four declared source values against its complete URL identity; count, status,
+duplicate, method, descendants and skip/failure checks remain intact. No tests
+were executed again. Qualification SHA256:
+`a11e63e7e090f8ddad124eb68a27ed345bdd4b8d9819b8ddfb1f57cab79586e5`.
+Closed Products, descriptor, receipts and source custody SHA256:
+`457c67f269ef09cb24cf82e1b02b0cc4a9da92dca7d534166d19eb54410e3de2`,
+at Mac2 `hanlin-integration-unit-host-7d404929/closed-ask-shortcuts-custody-84b8d570/`.
+This is native unit acceptance; it does not establish real Shortcuts UI,
+AppIntent metadata/indexing, real provider execution or locked-device behavior.
+
+## Selected-only continuation under review
+
+Tool Mode offers Off, App Defaults and Selected Only. App Defaults preserves the
+original request policy and additive per-message attachments. Selected Only
+binds the exact selected references/configurations as an immutable request upper
+bound. An explicit empty selection grants no tools or Skills, including meta
+tool publication. Off passes that empty bound with tool use disabled. The public
+conversation request defaults the optional restriction to nil, preserving
+existing callers.
+
+The original canonical resolver supplies actual tool aliases and logical tool
+identities. Selected Skills use their original preferred tools and invocation
+policy. Publication, search, original canonical dispatch, Skill loading/resource
+access, refresh and MCP reconciliation all retain the same restriction. Refresh
+can remove logical identities, never add them; reusing a model-facing alias for
+another identity does not transfer permission. Selection itself runs no tool
+and changes no global preference.
+
+The original delegated factory binds each restricted child to its original
+parent and passes the parent's effective logical-tool/Skill ceiling. The child
+also remains subject to its own original agent profile and Host admission.
+Parent revocation or expiration fails closed. Existing retained-agent, current
+Host identity, cancellation and saved-profile validation remain in place.
+
+Direct workflow Apple API steps are outside the current selectable canonical
+tool schema. A restricted request therefore rejects that raw free-API route;
+selecting a workflow does not grant every Apple operation its profile permits.
+The same Apple capabilities remain available through explicitly selected native
+tool wrappers. Default nil requests keep their original profile and Host policy.
+The direct workflow path revalidates its original data owner, parent run, profile
+and request restriction after receipt lookup, immediately before Host dispatch.
+
+Skill policy and instruction loading can suspend. The same current request and
+selected Skill are checked again after each suspension, before resource access
+and before instruction publication. A source resource resolver can also revoke
+its owner synchronously; its returned URL is revalidated before file access.
+Cancelling one suspended child does not revoke the current parent.
+
+The eighteen new singleton cases in `HanlinAskRestrictedCapabilityTests` exercise
+the original canonical catalog and recording executor boundary: default versus
+empty, chosen versus unchosen dispatch, missing/foreign sessions, unknown/stale
+selections, refresh widening, logical alias reassignment, child ceilings and
+expired parent, child cancellation, reset, MCP reconciliation, original Skill resolution and denied
+Skill instructions/resources, the raw workflow Apple API ceiling, a revoked or
+cancelled asynchronous instruction loader, explicit-selection preparation after
+parent revocation and resource-resolver revocation.
+They are authored, not yet native-tested. The previous eight Ask methods / eleven
+invocations are preserved for impact qualification and
+are not scheduled for a duplicate run.

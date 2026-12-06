@@ -2646,6 +2646,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         try modelInfo.persistAgentProfileMigration()
         if frozenProfile?.tools.contains(where: { $0.exposure == .direct }) == true,
+           assistantToolScope.capabilityRestriction?.isEmpty != true,
            !modelInfo.agentCapabilities.supportsNativeToolCalling || !ifToolUse {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
@@ -2655,6 +2656,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             chatID: stableChatID,
             isTemporaryChat: assistantToolScope.isTemporaryChat,
             capabilityAttachments: assistantToolScope.capabilityAttachments,
+            capabilityRestriction: assistantToolScope.capabilityRestriction,
             agentProfile: frozenProfile,
             availableAgentProfiles: availableAgentProfiles
         )
@@ -2662,7 +2664,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             attachments: session.catalogAttachments, catalog: HanlinComposerCapabilities.catalog()
                 + HanlinAgentAssistantToolExports.descriptors(profiles: availableAgentProfiles))
         session.boundToolScope = agentToolScope
-        guard session.capabilityAttachments == assistantToolScope.capabilityAttachments else {
+        guard session.capabilityAttachments == assistantToolScope.capabilityAttachments,
+              session.capabilityRestriction == assistantToolScope.capabilityRestriction else {
             throw HanlinHostError.staleContext
         }
         let currentRunID = runID ?? session.id
@@ -2973,13 +2976,14 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         }
 
                         // Build model-visible tool schemas strictly from session + meta tools
+                        try session.requireCurrentCapabilityRestriction()
                         var visibleTools: [[String: Any]] = []
                         visibleTools.append(LoadSkillTool.schema)
                         visibleTools.append(ToolSearchTool.schema)
                         visibleTools.append(ReadToolResultTool.schema)
                         visibleTools.append(ReadSkillResourceTool.schema)
                         if let prepared = preparedAssistantTools {
-                            let exposed = prepared.schemas(for: session.exposedToolAliases)
+                            let exposed = prepared.schemas(for: Set(session.exposedToolAliases.filter(session.permitsToolAlias)))
                             visibleTools.append(contentsOf: exposed)
                         }
                         visibleTools = ToolSchemaDecorator.decorate(
@@ -2989,7 +2993,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         if modelInfo.agentCapabilities.supportsReportProgressTool {
                             visibleTools.append(ToolSchemaDecorator.reportProgressSchema())
                         }
-                        tools = visibleTools
+                        tools = session.capabilityRestriction?.isEmpty == true ? [] : visibleTools
                     }
 
                     if HanlinCoreAIProvider.isCoreAI(chatConfig)
@@ -4465,6 +4469,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             original = request; parentRunID = actualRun
             try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
             try capabilitySession.requireAgentProfile(invocation.profile, context: context)
+            try capabilitySession.requireCurrentCapabilityRestriction()
         } catch {
             throw HanlinWorkflowStepFailure(message: error.localizedDescription,
                 receipt: .init(invocationID: invocation.invocationID, effectState: .notDispatched))
@@ -4557,6 +4562,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     receipt: .init(invocationID: invocation.invocationID, effectState: .uncertain))
             }
             let result = try await HanlinAgentProfileContext.$current.withValue(invocation.profile) {
+                do {
+                    _ = try requireDataAccess(expected: access)
+                    guard parent.currentRunID == parentRunID else { throw HanlinHostError.staleContext }
+                    try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
+                    try capabilitySession.requireAgentProfile(invocation.profile, context: context)
+                    try capabilitySession.requireUnrestrictedAppleAPI()
+                } catch {
+                    throw HanlinWorkflowStepFailure(message: error.localizedDescription,
+                        receipt: .init(invocationID: invocation.invocationID, effectState: .notDispatched))
+                }
                 let callContext = HanlinHostCallContext.forAgent(session: parent.identity,
                     profileID: invocation.profile.id, temporary: original.temporary, isFreeCode: true)
                 let envelope = HanlinJSONValue.object(["operationID": .string(operationID),
@@ -5198,9 +5213,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
 
         let capabilities = AssistantCapabilitySession(id: delegation.id,
-            chatID: delegation.id.uuidString, isTemporaryChat: original.temporary, agentProfile: profile,
+            chatID: delegation.id.uuidString, isTemporaryChat: original.temporary,
+            capabilityAttachments: parentCapabilities.capabilityRestriction == nil ? [] : parentCapabilities.capabilityAttachments,
+            capabilityRestriction: parentCapabilities.capabilityRestriction, agentProfile: profile,
             availableAgentProfiles: parentCapabilities.availableAgentProfiles,
             agentAncestorIDs: parentCapabilities.agentAncestorIDs + [parentProfile.id])
+        try capabilities.inheritCapabilityRestriction(from: parentCapabilities)
         if let retainedAuthority {
             try capabilities.bindRetainedAgentAuthority(retainedAuthority, context: context)
         }
@@ -5208,9 +5226,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if supportsTools {
             let catalog = HanlinComposerCapabilities.catalog()
                 + HanlinAgentAssistantToolExports.descriptors(profiles: capabilities.availableAgentProfiles)
-            let scope = try HanlinComposerCapabilities.scope(.init(chatID: original.conversationID,
+            let parentScope = try parentCapabilities.restrictingChildScope(.init(chatID: original.conversationID,
                 mcpServerIDs: [], mcpGloballyEnabled: MCPRuntimeProvider.shared.configuration.isEnabled,
-                isTemporaryChat: original.temporary), attachments: capabilities.catalogAttachments, catalog: catalog)
+                isTemporaryChat: original.temporary))
+            let scope = try HanlinComposerCapabilities.scope(parentScope,
+                attachments: capabilities.catalogAttachments, catalog: catalog)
             capabilities.boundToolScope = scope
             let legacy = LegacyToolCanonicalAdapter.sources(
                 memoryEnabled: manager.isMemoryEnabled() && profile.memoryScope != .off,
