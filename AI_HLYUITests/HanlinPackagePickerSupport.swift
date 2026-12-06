@@ -90,7 +90,44 @@ extension XCUIApplication {
             _ = XCTWaiter.wait(for: [ready], timeout: timeout)
             return archive()
         }
+        func selectByBrowsingOriginalProvider() -> Bool {
+            for surface in surfaces {
+                let picker = surface.otherElements["Browse View (Picker)"].firstMatch
+                guard picker.exists else { continue }
+                let search = picker.searchFields.matching(NSPredicate(
+                    format: "label IN %@", ["Search", "חיפוש"])).firstMatch
+                if search.exists {
+                    let value = search.value as? String ?? ""
+                    guard value.isEmpty || value == search.placeholderValue else { continue }
+                }
+                let provider = picker.otherElements.matching(NSPredicate(
+                    format: "identifier IN %@", [
+                        "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPhone",
+                        "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPad"
+                    ])).firstMatch
+                guard provider.exists else { continue }
+                let grids = provider.collectionViews.matching(identifier: "File View")
+                    .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+                guard grids.count == 1 else { continue }
+                let grid = grids[0]
+                var previousVisibleNames: [String]?
+                // The original 23-file provider grid extends below the viewport.
+                // Browse that native collection before the existing search fallback.
+                for _ in 0..<8 {
+                    if let selected = archive() { selected.tap(); return true }
+                    let visibleNames = grid.cells.allElementsBoundByIndex
+                        .filter { $0.exists && $0.isHittable }
+                        .map(\.identifier)
+                    guard !visibleNames.isEmpty, visibleNames != previousVisibleNames else { break }
+                    previousVisibleNames = visibleNames
+                    grid.swipeUp()
+                    if let selected = waitForArchive(1) { selected.tap(); return true }
+                }
+            }
+            return false
+        }
         if let selected = waitForArchive(3) { selected.tap(); return }
+        if selectByBrowsingOriginalProvider() { return }
 
         // Provider roots differ on iPhone/iPad and on a fresh Files installation.
         // Navigate only existing system rows, then select the exact fixture name.
@@ -106,6 +143,7 @@ extension XCUIApplication {
                 if row.exists && row.isHittable { row.tap(); break }
             }
             if let selected = waitForArchive(1) { selected.tap(); return }
+            if selectByBrowsingOriginalProvider() { return }
         }
         for surface in surfaces {
             let search = surface.searchFields.matching(NSPredicate(
