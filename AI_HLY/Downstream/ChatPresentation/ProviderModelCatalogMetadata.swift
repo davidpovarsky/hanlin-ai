@@ -35,7 +35,28 @@ struct ProviderModelCatalogMetadata: Codable, Sendable {
         supportedParameters = parameters
     }
 
-    var isFresh: Bool { Date().timeIntervalSince(verifiedAt) < 24 * 60 * 60 }
+    /// Only the original catalog endpoint and exact wire identity may lend
+    /// provenance to a stored model. The legacy duplicate suffix is not an alias.
+    func applies(toModelName name: String?, providerName: String?) -> Bool {
+        guard schemaVersion == 1, provider == "OPENROUTER",
+              let providerName, providerName.uppercased() == provider,
+              !modelID.isEmpty,
+              name == modelID || name == modelID + "_repeat_" + providerName,
+              let origin = URLComponents(string: source),
+              origin.scheme?.lowercased() == "https",
+              origin.host?.lowercased() == "openrouter.ai",
+              origin.path == "/api/v1/models",
+              origin.port == nil || origin.port == 443,
+              origin.user == nil, origin.password == nil, origin.fragment == nil else { return false }
+        return true
+    }
+
+    var isFresh: Bool { isFresh(at: .now) }
+
+    func isFresh(at now: Date) -> Bool {
+        let age = now.timeIntervalSince(verifiedAt)
+        return age.isFinite && age >= 0 && age < 24 * 60 * 60
+    }
     var hasImageOutput: Bool { outputModalities?.contains("image") == true }
     var priceStatus: PriceStatus {
         guard hasUnresolvedPricing != true, pricingUSD["prompt"] != nil, pricingUSD["completion"] != nil else { return .unknown }
