@@ -538,7 +538,10 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
 
     @Test(.timeLimit(.minutes(1)))
     func failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable() async throws {
-        let container = try database(), context = container.mainContext
+        // This original drain fixture owns a local in-memory store, without account services.
+        let container = try ModelContainer(for: ChatRecords.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
         let row = ChatRecords(name: "Original failed preparation", type: "chat")
         context.insert(row); try context.save()
         let allocation = HanlinApplicationAgentTestAllocation(conversation: row, modelContext: context, storageOwner: container)
