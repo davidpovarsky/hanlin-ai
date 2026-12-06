@@ -37,6 +37,14 @@ struct MiniAppsStudioStructuredValuesView: View {
     }
 
     var body: some View {
+        if project.engine == "nativescript" {
+            MiniAppsStudioNativeValuesView(project: project)
+        } else {
+            expoBody
+        }
+    }
+
+    private var expoBody: some View {
         NavigationStack {
             Group {
                 if isLoading {
@@ -234,7 +242,7 @@ private struct MiniAppsStudioStructuredValueEditor: View {
 }
 
 @MainActor
-private struct MiniAppsStructuredDraftEditor: View {
+struct MiniAppsStructuredDraftEditor: View {
     @Binding var draft: MiniAppsStructuredValueDraft
     let label: String
     let canOmit: Bool

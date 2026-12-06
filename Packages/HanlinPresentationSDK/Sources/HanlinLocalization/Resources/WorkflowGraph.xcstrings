@@ -1,0 +1,601 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A step depends on itself": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A step depends on itself"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלב תלוי בעצמו"
+          }
+        }
+      }
+    },
+    "Add after this step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add after this step"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספה אחרי שלב זה"
+          }
+        }
+      }
+    },
+    "Add step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add step"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת שלב"
+          }
+        }
+      }
+    },
+    "After the last step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After the last step"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחרי השלב האחרון"
+          }
+        }
+      }
+    },
+    "Ambiguous dependency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambiguous dependency"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תלות שאינה חד־משמעית"
+          }
+        }
+      }
+    },
+    "Ambiguous step identity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambiguous step identity"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה השלב אינו ייחודי"
+          }
+        }
+      }
+    },
+    "Could not update workflow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not update workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לעדכן את תהליך העבודה"
+          }
+        }
+      }
+    },
+    "Failure steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failure steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלבים לטיפול בכישלון"
+          }
+        }
+      }
+    },
+    "First step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First step"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השלב הראשון"
+          }
+        }
+      }
+    },
+    "Independent step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Independent step"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלב עצמאי"
+          }
+        }
+      }
+    },
+    "Missing dependency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing dependency"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תלות חסרה"
+          }
+        }
+      }
+    },
+    "Nested steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nested steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלבים מקוננים"
+          }
+        }
+      }
+    },
+    "No preceding steps required": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No preceding steps required"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין צורך בהשלמת שלבים קודמים"
+          }
+        }
+      }
+    },
+    "No workflow steps yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No workflow steps yet"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין שלבים בתהליך"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישור"
+          }
+        }
+      }
+    },
+    "Open a step to edit its action, dependencies, branches or loop. Reordering keeps the stored dependencies.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a step to edit its action, dependencies, branches or loop. Reordering keeps the stored dependencies."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לפתוח שלב כדי לערוך את הפעולה, התלויות, ההסתעפויות או הלולאה שלו. שינוי הסדר שומר על התלויות הקיימות."
+          }
+        }
+      }
+    },
+    "Open the step to edit its nested actions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the step to edit its nested actions."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לפתוח את השלב כדי לערוך את הפעולות המקוננות בו."
+          }
+        }
+      }
+    },
+    "Otherwise steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otherwise steps"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלבים בחלופה השנייה"
+          }
+        }
+      }
+    },
+    "Reload graph": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload graph"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינה מחדש של הגרף"
+          }
+        }
+      }
+    },
+    "Reload the current group before opening or adding steps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload the current group before opening or adding steps."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לטעון מחדש את קבוצת השלבים הנוכחית לפני פתיחה או הוספה של שלבים."
+          }
+        }
+      }
+    },
+    "Review the actions, required values and dependencies before applying this workflow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the actions, required values and dependencies before applying this workflow."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את הפעולות, את ערכי החובה ואת התלויות לפני החלת תהליך העבודה."
+          }
+        }
+      }
+    },
+    "Some steps need attention": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some steps need attention"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש שלבים שדורשים בדיקה"
+          }
+        }
+      }
+    },
+    "The change could not be confirmed. Review the current workflow before continuing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The change could not be confirmed. Review the current workflow before continuing."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאשר שהשינוי נשמר. יש לבדוק את תהליך העבודה הנוכחי לפני שממשיכים."
+          }
+        }
+      }
+    },
+    "The current workflow steps could not be read. Your draft is retained.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current workflow steps could not be read. Your draft is retained."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את השלבים הנוכחיים. הטיוטה שלך נשמרת."
+          }
+        }
+      }
+    },
+    "The new step could not be added with the requested dependency.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new step could not be added with the requested dependency."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להוסיף את השלב החדש עם התלות המבוקשת."
+          }
+        }
+      }
+    },
+    "The workflow group changed. Return to the graph and reload its current steps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The workflow group changed. Return to the graph and reload its current steps."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבוצת השלבים בתהליך השתנתה. יש לחזור לגרף ולטעון מחדש את השלבים הנוכחיים."
+          }
+        }
+      }
+    },
+    "The workflow is checked again when you apply your changes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The workflow is checked again when you apply your changes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תהליך העבודה ייבדק שוב בעת החלת השינויים."
+          }
+        }
+      }
+    },
+    "This graph is from an earlier draft": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This graph is from an earlier draft"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגרף הזה שייך לטיוטה קודמת"
+          }
+        }
+      }
+    },
+    "This step no longer has a unique current identity. Review the current workflow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This step no longer has a unique current identity. Review the current workflow."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשלב הזה כבר אין מזהה נוכחי ייחודי. יש לבדוק את תהליך העבודה הנוכחי."
+          }
+        }
+      }
+    },
+    "Use Add step to create an action.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Add step to create an action."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר ליצור פעולה באמצעות הוספת שלב."
+          }
+        }
+      }
+    },
+    "Waits for": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין להשלמת"
+          }
+        }
+      }
+    },
+    "Workflow dependencies contain a cycle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow dependencies contain a cycle."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קיימת תלות מעגלית בין שלבי התהליך."
+          }
+        }
+      }
+    },
+    "Workflow graph": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow graph"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרף תהליך העבודה"
+          }
+        }
+      }
+    },
+    "Workflow graph unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow graph unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרף תהליך העבודה אינו זמין"
+          }
+        }
+      }
+    },
+    "Workflow step IDs and dependencies must be unique and valid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow step IDs and dependencies must be unique and valid."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהי השלבים והתלויות בתהליך חייבים להיות ייחודיים ותקינים."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

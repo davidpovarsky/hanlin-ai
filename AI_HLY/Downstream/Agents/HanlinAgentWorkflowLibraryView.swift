@@ -205,7 +205,7 @@ struct HanlinWorkflowDefinitionEditor: View {
             Section(text("Workflow steps")) {
                 NavigationLink {
                     HanlinWorkflowStepsEditor(steps: $draft.steps, title: text("Workflow steps"),
-                        workflowID: draft.id, library: library, capabilities: capabilities, agents: agents,
+                        workflowID: draft.id, liveWorkflowID: { draft.id }, library: library, capabilities: capabilities, agents: agents,
                         validity: validity, path: "steps")
                         .id(fieldGeneration)
                 } label: {

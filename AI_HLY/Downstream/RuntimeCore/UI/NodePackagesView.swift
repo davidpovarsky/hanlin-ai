@@ -4,44 +4,113 @@ import SwiftUI
 @MainActor
 @Observable
 private final class NodePackagesModel {
+    private typealias Presentation = NodePackageOperationPresentation
+
     var packageName = ""
     var version = ""
     var installed: [NodePackageDetails] = []
     var preview: NodePackageDetails?
     var probeOutput: String?
     var message: String?
-    var isBusy = false
+    var refreshMessage: String?
+    private var presentation = Presentation()
     private var operation: Task<Void, Never>?
 
-    func reload() async {
-        do { installed = try await AppRuntimeCore.shared.nodePackages.installed() }
-        catch { message = error.localizedDescription }
-    }
+    var isBusy: Bool { presentation.isBusy }
+    var cancellationRequested: Bool { presentation.cancellationRequested }
+    var isRefreshing: Bool { presentation.isRefreshing }
+    var hasCurrentInventory: Bool { presentation.hasCurrentInventory }
 
-    func inspect() { run { self.preview = try await AppRuntimeCore.shared.nodePackages.preview(name: self.packageName, version: self.version.nilIfEmpty) } }
-    func install() {
-        run {
-            self.preview = try await AppRuntimeCore.shared.nodePackages.install(name: self.packageName, version: self.version.nilIfEmpty)
-            await self.reload()
+    func reload() async { await reload(ownedBy: nil) }
+
+    private func reload(ownedBy owner: Presentation.Ticket?) async {
+        guard let refresh = presentation.beginRefresh(for: owner) else { return }
+        refreshMessage = nil
+        do {
+            let packages = try await AppRuntimeCore.shared.nodePackages.installed()
+            guard presentation.finishRefresh(refresh, succeeded: true) else { return }
+            installed = packages
+        } catch {
+            guard presentation.finishRefresh(refresh, succeeded: false) else { return }
+            refreshMessage = error.localizedDescription
         }
     }
-    func update(_ item: NodePackageDetails) { packageName = item.name; version = ""; install() }
-    func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); await self.reload() } }
-    func probe(_ item: NodePackageDetails) { run { let result = try await AppRuntimeCore.shared.nodePackages.probe(item); self.probeOutput = result.stdout + result.stderr } }
-    func cancel() { operation?.cancel(); operation = nil; isBusy = false; message = RuntimeL10n.string("Cancelled") }
 
-    private func run(markCompleted: Bool = true, _ body: @escaping @MainActor () async throws -> Void) {
+    func inspect() {
+        let request = Presentation.Request(action: .preview, packageName: packageName, version: version)
+        run(request) { ticket in
+            let result = try await AppRuntimeCore.shared.nodePackages.preview(
+                name: ticket.request.packageName, version: ticket.request.version)
+            guard self.presentation.isCurrent(ticket) else { return }
+            self.preview = result
+        }
+    }
+
+    func install() {
+        let request = Presentation.Request(action: .install, packageName: packageName, version: version)
+        run(request) { ticket in
+            let result = try await AppRuntimeCore.shared.nodePackages.install(
+                name: ticket.request.packageName, version: ticket.request.version)
+            guard self.presentation.isCurrent(ticket) else { return }
+            self.preview = result
+            // A failed list read is separate from the manager's returned mutation result.
+            await self.reload(ownedBy: ticket)
+        }
+    }
+
+    func update(_ item: NodePackageDetails) {
+        guard !isBusy else { return }
+        packageName = item.name
+        version = ""
+        install()
+    }
+
+    func uninstall(_ item: NodePackageDetails) {
+        let request = Presentation.Request(action: .uninstall, packageName: item.name)
+        run(request) { ticket in
+            try await AppRuntimeCore.shared.nodePackages.uninstall(name: ticket.request.packageName)
+            guard self.presentation.isCurrent(ticket) else { return }
+            await self.reload(ownedBy: ticket)
+        }
+    }
+
+    func probe(_ item: NodePackageDetails) {
+        let request = Presentation.Request(action: .probe, packageName: item.name, version: item.version)
+        run(request) { ticket in
+            let result = try await AppRuntimeCore.shared.nodePackages.probe(item)
+            guard self.presentation.isCurrent(ticket) else { return }
+            self.probeOutput = result.stdout + result.stderr
+        }
+    }
+
+    func cancel() {
+        guard presentation.requestCancellation() != nil else { return }
         operation?.cancel()
-        isBusy = true
+        message = RuntimeL10n.string("Cancellation requested; waiting for the active operation to stop.")
+    }
+
+    private func run(_ request: Presentation.Request,
+                     _ body: @escaping @MainActor (Presentation.Ticket) async throws -> Void) {
+        guard let ticket = presentation.begin(request) else { return }
         message = nil
         operation = Task {
-            defer { self.isBusy = false }
-            do {
-                try await body()
-                if markCompleted { self.message = RuntimeL10n.string("Completed") }
+            defer {
+                if self.presentation.finish(ticket) { self.operation = nil }
             }
-            catch is CancellationError { self.message = RuntimeL10n.string("Cancelled") }
-            catch { self.message = error.localizedDescription }
+            do {
+                try Task.checkCancellation()
+                try await body(ticket)
+                guard self.presentation.isCurrent(ticket) else { return }
+                // The original manager may complete before a cancellation request takes effect.
+                self.message = RuntimeL10n.string("Completed")
+            } catch is CancellationError {
+                guard self.presentation.isCurrent(ticket) else { return }
+                // This is the request outcome, not a claim that a committed package was rolled back.
+                self.message = RuntimeL10n.string("Cancelled")
+            } catch {
+                guard self.presentation.isCurrent(ticket) else { return }
+                self.message = error.localizedDescription
+            }
         }
     }
 }
@@ -55,23 +124,28 @@ struct NodePackagesView: View {
                 TextField(RuntimeL10n.string("Package name"), text: $model.packageName)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .accessibilityIdentifier("hanlin-npm-package-name-field")
+                    .disabled(model.isBusy)
                 TextField(RuntimeL10n.string("Version or tag (optional)"), text: $model.version)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .accessibilityIdentifier("hanlin-npm-version-field")
+                    .disabled(model.isBusy)
                 HStack(spacing: 16) {
                     Button(RuntimeL10n.string("Preview")) { model.inspect() }
                         .buttonStyle(.borderless)
                         .accessibilityIdentifier("hanlin-npm-preview-button")
+                        .disabled(model.isBusy || model.packageName.isEmpty)
                     Button(RuntimeL10n.string("Install")) { model.install() }
                         .buttonStyle(.borderless)
                         .accessibilityIdentifier("hanlin-npm-install-button")
+                        .disabled(model.isBusy || model.packageName.isEmpty)
                     if model.isBusy {
                         Button(RuntimeL10n.string("Cancel"), role: .cancel) { model.cancel() }
                             .buttonStyle(.borderless)
+                            .disabled(model.cancellationRequested)
+                            .accessibilityIdentifier("hanlin-npm-cancel-button")
                     }
                 }
                 .buttonStyle(.borderless)
-                .disabled(model.packageName.isEmpty && !model.isBusy)
                 if model.isBusy {
                     ProgressView(RuntimeL10n.string("Resolving and verifying package"))
                         .accessibilityIdentifier("hanlin-npm-progress")
@@ -87,7 +161,22 @@ struct NodePackagesView: View {
             if let item = model.preview { NodePackageDetailsView(item: item) }
 
             Section(RuntimeL10n.string("Installed global packages")) {
-                if model.installed.isEmpty {
+                if model.isRefreshing {
+                    ProgressView()
+                        .accessibilityLabel(RuntimeL10n.string("Installed global packages"))
+                        .accessibilityIdentifier("hanlin-npm-refresh-progress")
+                }
+                if let refreshMessage = model.refreshMessage {
+                    Text(refreshMessage)
+                        .font(HanlinTypography.caption)
+                        .textSelection(.enabled)
+                        .accessibilityIdentifier("hanlin-npm-refresh-message")
+                } else if !model.hasCurrentInventory && !model.isRefreshing {
+                    Text(RuntimeL10n.string("unknown"))
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-npm-inventory-unknown")
+                }
+                if model.installed.isEmpty && model.hasCurrentInventory {
                     ContentUnavailableView(RuntimeL10n.string("No global Node packages"), systemImage: "shippingbox")
                         .accessibilityIdentifier("hanlin-npm-empty-state")
                 }
@@ -101,11 +190,15 @@ struct NodePackagesView: View {
                         }
                         Button(RuntimeL10n.string("Import Probe")) { model.probe(item) }
                             .buttonStyle(.borderless)
+                            .disabled(model.isBusy)
                     }
                     .accessibilityIdentifier("hanlin-npm-installed-item-\(item.name)")
                     .swipeActions {
                         Button(RuntimeL10n.string("Uninstall"), role: .destructive) { model.uninstall(item) }
-                        Button(RuntimeL10n.string("Update")) { model.update(item) }.tint(.blue)
+                            .disabled(model.isBusy)
+                        Button(RuntimeL10n.string("Update")) { model.update(item) }
+                            .tint(.blue)
+                            .disabled(model.isBusy)
                     }
                 }
                 if let probeOutput = model.probeOutput { Text(probeOutput).font(HanlinTypography.caption.monospaced()).textSelection(.enabled) }

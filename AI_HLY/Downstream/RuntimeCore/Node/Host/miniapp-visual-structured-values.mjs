@@ -15,20 +15,8 @@ const goodNumber = value => typeof value === 'number' && Number.isFinite(value) 
 const uniqueNames = names => names.every(name => goodString(name) && !unsafeNames.has(name))
   && new Set(names).size === names.length && new Set(names.map(name => name.normalize('NFC'))).size === names.length;
 
-/**
- * Optional structured-literal consumer of the ORIGINAL inspector/checker.
- * It uses the original SDK declarations, TypeScript factory and diagnostic
- * transaction. Ordered member envelopes are validated before any JSON object
- * dictionary is formed. There is no source execution, catalog or file write.
- */
-export function createMiniAppVisualStructuredValues(context) {
-  const {ts, checker, sourceFile, source, engine, visual, provenance, primitiveType, validateProposal} = context;
-  // Authentication only: never enumerate binding candidates for this feature.
-  const bindings = createMiniAppVisualBindings(context);
-  const targets = new Map(), unsupportedProperties = [];
-  const printer = ts.createPrinter({newLine: ts.NewLineKind.LineFeed});
-  let collected = false, reasonCode, reason;
-  const decline = (code, message) => { reasonCode = code; reason = message; };
+/** Shared ORIGINAL literal policy. Consumers retain the same checker and program. */
+export function createMiniAppStructuredLiteralPolicy({ts, checker, sourceFile, primitiveType}) {
   const unsupported = (type, message) => ({kind: 'unsupported', type: type ? checker.typeToString(type) : 'unresolved', reason: message});
   const unresolved = type => !type || !!(type.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown | ts.TypeFlags.Never
     | ts.TypeFlags.TypeParameter | ts.TypeFlags.IndexedAccess | ts.TypeFlags.Conditional | ts.TypeFlags.Substitution));
@@ -144,6 +132,62 @@ export function createMiniAppVisualStructuredValues(context) {
     return typeof encoded === 'string' && Buffer.byteLength(encoded, 'utf8') <= structuredValueLimits.valueBytes;
   };
 
+  const inherit = (node, old) => old ? ts.setTextRange(ts.setOriginalNode(node, old), old) : node;
+  const expressionFor = (value, old) => {
+    if (value.kind === 'scalar') {
+      const scalar = value.scalar;
+      const node = typeof scalar === 'string' ? ts.factory.createStringLiteral(scalar)
+        : typeof scalar === 'boolean' ? scalar ? ts.factory.createTrue() : ts.factory.createFalse()
+        : scalar < 0 ? ts.factory.createPrefixUnaryExpression(ts.SyntaxKind.MinusToken, ts.factory.createNumericLiteral(-scalar))
+        : ts.factory.createNumericLiteral(scalar);
+      return inherit(node, old);
+    }
+    if (value.kind === 'array') {
+      const original = old && ts.isArrayLiteralExpression(old) ? old : undefined;
+      const elements = value.items.map((item, index) => expressionFor(item, original?.elements[index]));
+      return original ? ts.factory.updateArrayLiteralExpression(original, elements) : ts.factory.createArrayLiteralExpression(elements, true);
+    }
+    const original = old && ts.isObjectLiteralExpression(old) ? old : undefined;
+    const members = value.members.map(member => {
+      const previous = original?.properties.find(property => ts.isPropertyAssignment(property) && property.name.text === member.name);
+      const expression = expressionFor(member.value, previous?.initializer);
+      return previous ? ts.factory.updatePropertyAssignment(previous, previous.name, expression)
+        : ts.factory.createPropertyAssignment(ts.isIdentifierText(member.name, ts.ScriptTarget.Latest)
+          ? ts.factory.createIdentifier(member.name) : ts.factory.createStringLiteral(member.name), expression);
+    });
+    return original ? ts.factory.updateObjectLiteralExpression(original, members) : ts.factory.createObjectLiteralExpression(members, true);
+  };
+  const commentSequence = text => {
+    const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.Standard, text), comments = [];
+    for (let token = scanner.scan(); token !== ts.SyntaxKind.EndOfFileToken; token = scanner.scan())
+      if (token === ts.SyntaxKind.SingleLineCommentTrivia || token === ts.SyntaxKind.MultiLineCommentTrivia)
+        comments.push(scanner.getTokenText());
+    return comments;
+  };
+  const topology = value => value.kind === 'scalar' ? 'scalar' : value.kind === 'array'
+    ? ['array', value.items.map(topology)] : ['record', value.members.map(member => [member.name, topology(member.value)])];
+
+  return {schemaFor, unresolved, validateValue, literalValue, withinBytes, expressionFor,
+    commentSequence, topology, exactKeys};
+}
+
+/**
+ * Optional structured-literal consumer of the ORIGINAL inspector/checker.
+ * It uses the original SDK declarations, TypeScript factory and diagnostic
+ * transaction. Ordered member envelopes are validated before any JSON object
+ * dictionary is formed. There is no source execution, catalog or file write.
+ */
+export function createMiniAppVisualStructuredValues(context) {
+  const {ts, checker, sourceFile, source, engine, visual, provenance, primitiveType, validateProposal} = context;
+  // Authentication only: never enumerate binding candidates for this feature.
+  const bindings = createMiniAppVisualBindings(context);
+  const targets = new Map(), unsupportedProperties = [];
+  const printer = ts.createPrinter({newLine: ts.NewLineKind.LineFeed});
+  let collected = false, reasonCode, reason;
+  const decline = (code, message) => { reasonCode = code; reason = message; };
+  const {schemaFor, unresolved, validateValue, literalValue, withinBytes, expressionFor,
+    commentSequence, topology} = createMiniAppStructuredLiteralPolicy(context);
+
   const collect = async ({opening, propsType, counts}) => {
     if (engine !== 'expo') return;
     if (!propsType || unresolved(propsType)) return decline('UNRESOLVED_PROPERTIES', 'The original compiler did not resolve these properties.');
@@ -189,41 +233,6 @@ export function createMiniAppVisualStructuredValues(context) {
     }
     collected = true;
   };
-
-  const inherit = (node, old) => old ? ts.setTextRange(ts.setOriginalNode(node, old), old) : node;
-  const expressionFor = (value, old) => {
-    if (value.kind === 'scalar') {
-      const scalar = value.scalar;
-      const node = typeof scalar === 'string' ? ts.factory.createStringLiteral(scalar)
-        : typeof scalar === 'boolean' ? scalar ? ts.factory.createTrue() : ts.factory.createFalse()
-        : scalar < 0 ? ts.factory.createPrefixUnaryExpression(ts.SyntaxKind.MinusToken, ts.factory.createNumericLiteral(-scalar))
-        : ts.factory.createNumericLiteral(scalar);
-      return inherit(node, old);
-    }
-    if (value.kind === 'array') {
-      const original = old && ts.isArrayLiteralExpression(old) ? old : undefined;
-      const elements = value.items.map((item, index) => expressionFor(item, original?.elements[index]));
-      return original ? ts.factory.updateArrayLiteralExpression(original, elements) : ts.factory.createArrayLiteralExpression(elements, true);
-    }
-    const original = old && ts.isObjectLiteralExpression(old) ? old : undefined;
-    const members = value.members.map(member => {
-      const previous = original?.properties.find(property => ts.isPropertyAssignment(property) && property.name.text === member.name);
-      const expression = expressionFor(member.value, previous?.initializer);
-      return previous ? ts.factory.updatePropertyAssignment(previous, previous.name, expression)
-        : ts.factory.createPropertyAssignment(ts.isIdentifierText(member.name, ts.ScriptTarget.Latest)
-          ? ts.factory.createIdentifier(member.name) : ts.factory.createStringLiteral(member.name), expression);
-    });
-    return original ? ts.factory.updateObjectLiteralExpression(original, members) : ts.factory.createObjectLiteralExpression(members, true);
-  };
-  const commentSequence = text => {
-    const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.Standard, text), comments = [];
-    for (let token = scanner.scan(); token !== ts.SyntaxKind.EndOfFileToken; token = scanner.scan())
-      if (token === ts.SyntaxKind.SingleLineCommentTrivia || token === ts.SyntaxKind.MultiLineCommentTrivia)
-        comments.push(scanner.getTokenText());
-    return comments;
-  };
-  const topology = value => value.kind === 'scalar' ? 'scalar' : value.kind === 'array'
-    ? ['array', value.items.map(topology)] : ['record', value.members.map(member => [member.name, topology(member.value)])];
 
   const finish = async edit => {
     const {visualBindings: metadata} = await bindings.finish();
