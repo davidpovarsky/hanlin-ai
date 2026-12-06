@@ -125,9 +125,9 @@ final class HanlinMiniAppHost {
         }
     }
 
-    var visibleItems: [HanlinMiniAppCatalogItem] {
-        items.filter { !hiddenAppIDs.contains($0.id) }
-    }
+    // Historical visibility records are retained for transfer compatibility,
+    // but they no longer exclude an installed app from the product catalog.
+    var visibleItems: [HanlinMiniAppCatalogItem] { items }
 
     /// Use the same validated foreground launch contract as the canonical catalog.
     /// Discovery needs no host instance, global store or runtime initialization.

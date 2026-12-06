@@ -58,12 +58,17 @@ public struct HanlinMiniAppsCatalogView: View {
             refreshCatalog: refreshCatalog,
             onLaunch: { item in open { try await provider.launch(item) } },
             onLaunchPackage: { packageID in open { try await provider.launch(packageID: packageID) } },
-            presentsSourceReader: true
+            presentsSourceReader: true,
+            onSetFavorites: { ids, favorite in
+                try MiniAppBridgeStore().updatePreferences { preferences in
+                    for id in ids { preferences.setFavorite(id, favorite) }
+                }
+            }
         ) {
             if let onOpenDeveloperStudio {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(String(localized: "Developer Studio", table: "MiniAppsStudio", bundle: HanlinLocalization.bundle),
-                           systemImage: "curlybraces.square", action: onOpenDeveloperStudio)
+                    Button(String(localized: "Create with AI", table: "MiniAppsStudio", bundle: HanlinLocalization.bundle),
+                           systemImage: "sparkles", action: onOpenDeveloperStudio)
                         .accessibilityIdentifier("miniapps-open-studio")
                 }
             }
@@ -77,8 +82,13 @@ public struct HanlinMiniAppsCatalogView: View {
                 .accessibilityIdentifier("miniapps-preferences")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
-                    .accessibilityIdentifier("hanlin-miniapps-transfer")
+                Menu {
+                    Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
+                        .accessibilityIdentifier("hanlin-miniapps-transfer")
+                } label: {
+                    Label(hanlin: "Settings", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("hanlin-miniapps-advanced-settings")
             }
         }
         .refreshable { await refreshCatalog() }
