@@ -281,7 +281,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             directGeometry: drawerSettling || drawerDrag != nil) { progress in
             let geometry = drawerGeometry(at: progress)
             let totalHeight = geometry.map { $0.height + $0.gap + composerRowHeight }
-            ZStack(alignment: .top) {
+            return ZStack(alignment: .top) {
                 HanlinOrganizerDockLayers(
                     panelHeight: totalHeight ?? (isExpanded ? nil : composerRowHeight),
                     composerHeight: totalHeight ?? (isExpanded ? nil : composerRowHeight)
