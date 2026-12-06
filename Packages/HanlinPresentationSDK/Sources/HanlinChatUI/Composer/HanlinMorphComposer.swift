@@ -12,6 +12,18 @@ public enum HanlinMorphPageID<Page: Hashable>: Hashable {
     case detail(Page)
 }
 
+/// Immutable render inputs from the owner of the composer navigation state.
+/// The bindings still mutate that same owner; this value creates no local state.
+public struct HanlinMorphPresentation<Page: Hashable> {
+    public let isExpanded: Bool
+    public let activePage: Page?
+
+    public init(isExpanded: Bool, activePage: Page?) {
+        self.isExpanded = isExpanded
+        self.activePage = activePage
+    }
+}
+
 public enum HanlinMorphGeometry {
     private static func finiteHeight(_ value: CGFloat) -> CGFloat {
         value.isFinite ? max(0, value) : 0
@@ -162,10 +174,9 @@ public enum HanlinMorphGeometry {
 public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Input: View>: View {
     @Binding var isExpanded: Bool
     @Binding var activePage: Page?
-    // Read the host's projected bindings while it constructs this view. These
-    // values participate in view input updates even when a custom Binding
-    // closes over an observable coordinator. The bindings remain the only
-    // write path; no separate state or editor identity is introduced.
+    // The owner can supply its render values directly, without reading them
+    // back through a projected Binding. Bindings remain the mutation path to
+    // that same owner; no separate state or editor identity is introduced.
     private let renderedIsExpanded: Bool
     private let renderedActivePage: Page?
     let availableHeight: CGFloat
@@ -194,6 +205,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     public init(
         isExpanded: Binding<Bool>,
         activePage: Binding<Page?>,
+        presentation: HanlinMorphPresentation<Page>? = nil,
         availableHeight: CGFloat,
         accessoryHeight: CGFloat,
         inputHeight: CGFloat,
@@ -212,8 +224,10 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     ) {
         self._isExpanded = isExpanded
         self._activePage = activePage
-        self.renderedIsExpanded = isExpanded.wrappedValue
-        self.renderedActivePage = activePage.wrappedValue
+        let rendered = presentation ?? HanlinMorphPresentation(
+            isExpanded: isExpanded.wrappedValue, activePage: activePage.wrappedValue)
+        self.renderedIsExpanded = rendered.isExpanded
+        self.renderedActivePage = rendered.activePage
         self.availableHeight = availableHeight
         self.accessoryHeight = accessoryHeight
         self.inputHeight = inputHeight
