@@ -194,3 +194,201 @@ extension ProviderModelCatalogTests {
         // No driver/native model has been initialized by this metadata check.
     }
 }
+
+
+extension ProviderModelCatalogTests {
+    private static func provenanceFixture(
+        source: String = "https://openrouter.ai/api/v1/models?output_modalities=all",
+        verifiedAt: Date = .now
+    ) -> ProviderModelCatalogMetadata {
+        .init(modelID: "vendor/model:free", canonicalSlug: "vendor/canonical-slug",
+              source: source, verifiedAt: verifiedAt,
+              pricing: ["prompt": "0", "completion": "0"],
+              architecture: .init(input_modalities: ["text", "image"],
+                                  output_modalities: ["text", "image"]),
+              parameters: ["tools"])
+    }
+
+    @MainActor
+    private static func provenanceModel() -> AllModels {
+        AllModels(name: "vendor/model:free", displayName: "Original catalog fixture",
+                  position: 19, company: "OPENROUTER", price: 0,
+                  supportsImageGen: true, systemProvision: false)
+    }
+
+    private static func storedProvenance(_ metadata: ProviderModelCatalogMetadata) throws -> String {
+        String(decoding: try JSONEncoder().encode(metadata), as: UTF8.self)
+    }
+
+    @Test(arguments: ["different-model", "different-provider", "nil-model", "nil-provider",
+                      "canonical-slug", "different-duplicate-suffix"])
+    @MainActor
+    func originalCatalogReadRejectsChangedWireIdentity(_ scenario: String) throws {
+        let model = Self.provenanceModel()
+        let raw = try Self.storedProvenance(Self.provenanceFixture())
+        model.catalogMetadataJSON = raw
+        try #require(model.catalogMetadata != nil)
+        switch scenario {
+        case "different-model": model.name = "vendor/a-different-model:free"
+        case "different-provider": model.company = "A_DIFFERENT_PROVIDER"
+        case "nil-model": model.name = nil
+        case "nil-provider": model.company = nil
+        case "canonical-slug": model.name = "vendor/canonical-slug"
+        case "different-duplicate-suffix": model.name = "vendor/model:free_repeat_OTHER"
+        default: Issue.record("Unknown identity fixture")
+        }
+        #expect(model.catalogMetadata == nil)
+        #expect(model.catalogMetadataJSON == raw)
+        if model.company == "OPENROUTER" {
+            #expect(model.catalogPriceTier == -1)
+            #expect(!model.hasVerifiedImageOutput)
+        }
+    }
+
+    @Test(arguments: ["future-schema", "older-schema", "foreign-provider", "lowercase-payload-provider",
+                      "empty-model", "http-source", "foreign-source", "lookalike-host",
+                      "wrong-path", "userinfo-source", "fragment-source", "wrong-port"])
+    @MainActor
+    func originalCatalogReadRejectsUntrustedPersistedProvenance(_ scenario: String) throws {
+        let model = Self.provenanceModel()
+        let encoded = try JSONEncoder().encode(Self.provenanceFixture())
+        let decoded = try JSONSerialization.jsonObject(with: encoded)
+        var document = try #require(decoded as? [String: Any])
+        switch scenario {
+        case "future-schema": document["schemaVersion"] = 2
+        case "older-schema": document["schemaVersion"] = 0
+        case "foreign-provider": document["provider"] = "OTHER"
+        case "lowercase-payload-provider": document["provider"] = "openrouter"
+        case "empty-model": document["modelID"] = ""
+        case "http-source": document["source"] = "http://openrouter.ai/api/v1/models"
+        case "foreign-source": document["source"] = "https://catalog.invalid/api/v1/models"
+        case "lookalike-host": document["source"] = "https://openrouter.ai.invalid/api/v1/models"
+        case "wrong-path": document["source"] = "https://openrouter.ai/api/v1/chat/completions"
+        case "userinfo-source": document["source"] = "https://not-a-credential@openrouter.ai/api/v1/models"
+        case "fragment-source": document["source"] = "https://openrouter.ai/api/v1/models#not-a-catalog-response"
+        case "wrong-port": document["source"] = "https://openrouter.ai:8443/api/v1/models"
+        default: Issue.record("Unknown persisted provenance fixture")
+        }
+        let raw = String(decoding: try JSONSerialization.data(withJSONObject: document), as: UTF8.self)
+        // The actual Codable payload remains readable; the original row must
+        // reject its provenance before a price/image presentation trusts it.
+        _ = try JSONDecoder().decode(ProviderModelCatalogMetadata.self, from: Data(raw.utf8))
+        model.catalogMetadataJSON = raw
+        #expect(model.catalogMetadata == nil)
+        #expect(model.catalogPriceTier == -1)
+        #expect(!model.hasVerifiedImageOutput)
+        #expect(model.catalogMetadataJSON == raw && model.price == 0 && model.supportsImageGen)
+    }
+
+    @Test(arguments: [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/api/v1/models?output_modalities=all",
+        "https://openrouter.ai:443/api/v1/models?output_modalities=all"
+    ])
+    @MainActor
+    func originalCatalogReadKeepsAuthoritativeEndpointForms(_ source: String) throws {
+        let model = Self.provenanceModel()
+        model.catalogMetadataJSON = try Self.storedProvenance(Self.provenanceFixture(source: source))
+        let original = try #require(model.catalogMetadata)
+        #expect(original.source == source && original.modelID == "vendor/model:free")
+        #expect(model.catalogPriceTier == 0 && model.hasVerifiedImageOutput)
+    }
+
+    @Test(arguments: ["direct", "legacy-duplicate", "lowercase-row-provider", "lowercase-legacy-duplicate"])
+    @MainActor
+    func originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_ scenario: String) throws {
+        let model = Self.provenanceModel()
+        switch scenario {
+        case "legacy-duplicate": model.name = "vendor/model:free_repeat_OPENROUTER"
+        case "lowercase-row-provider": model.company = "openrouter"
+        case "lowercase-legacy-duplicate":
+            model.company = "openrouter"
+            model.name = "vendor/model:free_repeat_openrouter"
+        case "direct": break
+        default: Issue.record("Unknown original duplicate fixture")
+        }
+        model.catalogMetadataJSON = try Self.storedProvenance(Self.provenanceFixture())
+        try #require(model.catalogMetadata != nil)
+        #expect(model.catalogPriceTier == 0 && model.hasVerifiedImageOutput)
+        #expect(model.position == 19 && model.displayName == "Original catalog fixture")
+    }
+
+    @Test(arguments: ["current", "last-fresh-second", "exact-expiry", "expired", "future", "distant-future"])
+    func originalCatalogFreshnessHasFiniteNonfutureBounds(_ scenario: String) throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let ages: [String: (TimeInterval, Bool)] = [
+            "current": (0, true), "last-fresh-second": (86_399, true),
+            "exact-expiry": (86_400, false), "expired": (90_000, false),
+            "future": (-1, false), "distant-future": (-90_000, false)
+        ]
+        let fixture = try #require(ages[scenario])
+        let metadata = Self.provenanceFixture(verifiedAt: now.addingTimeInterval(-fixture.0))
+        #expect(metadata.isFresh(at: now) == fixture.1)
+    }
+
+    @Test(arguments: [3_600.0, -90_000.0])
+    @MainActor
+    func originalCatalogPresentationRejectsFutureAndExpiredVerification(_ offset: TimeInterval) throws {
+        let model = Self.provenanceModel()
+        model.catalogMetadataJSON = try Self.storedProvenance(
+            Self.provenanceFixture(verifiedAt: Date(timeIntervalSinceNow: offset)))
+        try #require(model.catalogMetadata != nil)
+        #expect(model.catalogPriceTier == -1)
+        #expect(!model.hasVerifiedImageOutput)
+        #expect(model.price == 0 && model.supportsImageGen)
+    }
+
+    @Test
+    func originalCatalogFreshnessRejectsNonfiniteClockValues() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        #expect(!Self.provenanceFixture(verifiedAt: Date(timeIntervalSince1970: .infinity)).isFresh(at: now))
+        #expect(!Self.provenanceFixture(verifiedAt: Date(timeIntervalSince1970: -.infinity)).isFresh(at: now))
+        #expect(!Self.provenanceFixture(verifiedAt: Date(timeIntervalSince1970: .nan)).isFresh(at: now))
+        #expect(!Self.provenanceFixture(verifiedAt: now).isFresh(at: Date(timeIntervalSince1970: .infinity)))
+    }
+
+    @Test @MainActor
+    func originalSavedCatalogRowStopsLendingBadgesAfterItsWireModelChanges() throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true,
+            groupContainer: .none, cloudKitDatabase: .none)
+        let container = try ModelContainer(for: AllModels.self, APIKeys.self, configurations: configuration)
+        let context = container.mainContext
+        context.autosaveEnabled = false
+        let model = Self.provenanceModel()
+        context.insert(model)
+        ModelRefreshService.applyCatalogMetadata(Self.provenanceFixture(), to: model)
+        try context.save()
+        try #require(model.catalogPriceTier == 0 && model.hasVerifiedImageOutput)
+        let originalID = model.id
+        let originalRaw = try #require(model.catalogMetadataJSON)
+        let originalPriceDescription = try #require(model.catalogPriceDescription)
+        model.name = "vendor/another-model:free"
+        try context.save()
+
+        let reader = ModelContext(container)
+        reader.autosaveEnabled = false
+        let rows = try reader.fetch(FetchDescriptor<AllModels>())
+        try #require(rows.count == 1)
+        let restored = try #require(rows.first)
+        #expect(restored.id == originalID && restored.name == "vendor/another-model:free")
+        #expect(restored.catalogMetadataJSON == originalRaw)
+        #expect(restored.catalogMetadata == nil && restored.catalogPriceTier == -1)
+        #expect(!restored.hasVerifiedImageOutput)
+        #expect(restored.catalogPriceDescription != originalPriceDescription)
+        #expect(restored.position == 19 && !restored.systemProvision)
+        #expect(restored.price == 0 && restored.supportsImageGen)
+        withExtendedLifetime((container, context, reader)) {}
+    }
+
+    @Test @MainActor
+    func originalNoncatalogModelKeepsItsManualPresentation() {
+        let model = AllModels(name: "manual-model", displayName: "Custom",
+                              position: 7, company: "CUSTOM", price: 3,
+                              supportsImageGen: true, systemProvision: false)
+        model.catalogMetadataJSON = "{}"
+        #expect(model.catalogMetadata == nil)
+        #expect(model.catalogPriceTier == 3 && model.hasVerifiedImageOutput)
+        #expect(model.catalogPriceDescription == nil)
+        #expect(model.name == "manual-model" && model.position == 7)
+    }
+}
