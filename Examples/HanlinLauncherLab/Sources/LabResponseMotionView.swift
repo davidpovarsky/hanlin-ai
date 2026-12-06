@@ -7,10 +7,30 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
+    case openUI, a2uiForm
+    case activityWebSearch, activityComputer, activityTerminal, activityParallel,
+         activityDelegation, activityApproval, activityFailure, activityCancellation, activityAll
+
+    var activityScenario: LabActivityScenario? {
+        switch self {
+        case .activityWebSearch: .webSearch
+        case .activityComputer: .computer
+        case .activityTerminal: .terminal
+        case .activityParallel: .parallelTools
+        case .activityDelegation: .delegation
+        case .activityApproval: .approval
+        case .activityFailure: .failure
+        case .activityCancellation: .cancellation
+        case .activityAll: .all
+        default: nil
+        }
+    }
 
     var id: String { rawValue }
     var title: String {
         switch self {
+        case .openUI: "OpenUI · native interactive tabs"
+        case .a2uiForm: "A2UI · native form and action"
         case .shortHebrew: "עברית · תשובה קצרה"
         case .shortEnglish: "English · short reply"
         case .mixedDirection: "עברית / English · mixed RTL"
@@ -31,10 +51,15 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .cancellation: "Cancel · halfway through"
         case .history: "History · completed, no replay"
         case .custom: "Custom · edit your own answer"
+        case .activityWebSearch, .activityComputer, .activityTerminal, .activityParallel,
+             .activityDelegation, .activityApproval, .activityFailure, .activityCancellation, .activityAll:
+            activityScenario?.title ?? "Activity"
         }
     }
     var text: String {
         switch self {
+        case .openUI: LabRichFixtures.openUIAnswer
+        case .a2uiForm: "This is the original A2UI native renderer. Edit the sample name and tap Continue; only a local event is received."
         case .shortHebrew: "שלום! הנה תשובה קצרה שמדגימה את הופעת המילים, את הטשטוש ואת המעבר מחשיבה לתשובה."
         case .shortEnglish: "Here is a short answer. Watch how the new words arrive as the response streams in."
         case .mixedDirection: "הנה בדיקה של Hanlin SDK 27.0 עם English words, מספרים 12345, וקישור [Apple](https://developer.apple.com). האם המעבר בין הכיוונים נראה טבעי?"
@@ -54,6 +79,9 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .cancellation: String(repeating: "This deliberately long answer can be stopped halfway through. ", count: 14)
         case .history: "This response was already completed before it was displayed. **No entrance animation should replay.**"
         case .custom: "Write your own response below. You can test your own Markdown, Hebrew, English, emoji, and code."
+        case .activityWebSearch, .activityComputer, .activityTerminal, .activityParallel,
+             .activityDelegation, .activityApproval, .activityFailure, .activityCancellation, .activityAll:
+            activityScenario?.answer ?? ""
         }
     }
     var includesImages: Bool { self == .images || self == .imagesOnly }
@@ -155,11 +183,11 @@ struct LabResponseControls: View {
                     Button { session.pauseOrResume() } label: {
                         Label(session.demoPaused ? (hebrew ? "המשך" : "Resume") : (hebrew ? "השהה" : "Pause"),
                               systemImage: session.demoPaused ? "play.fill" : "pause.fill")
-                    }.disabled(!session.isStreaming && !session.demoPaused)
+                    }.disabled(session.waitingForApproval || (!session.isStreaming && !session.demoPaused))
                     Button { session.stop() } label: { Label(hebrew ? "עצור" : "Stop", systemImage: "stop.fill") }
                         .disabled(!session.isResponseActive).accessibilityIdentifier("motion-stop")
                     Button { session.stepDemo() } label: { Label(hebrew ? "צעד" : "Step", systemImage: "forward.frame.fill") }
-                        .disabled(session.demoStepping).accessibilityIdentifier("motion-step")
+                        .disabled(session.demoStepping || !session.canStepResponse).accessibilityIdentifier("motion-step")
                     Button { session.resetDemo() } label: { Label(hebrew ? "איפוס" : "Reset", systemImage: "arrow.counterclockwise") }
                         .accessibilityIdentifier("motion-reset")
                     Text(session.demoStatus).font(.caption.weight(.medium)).foregroundStyle(.secondary)

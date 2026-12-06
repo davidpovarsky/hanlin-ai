@@ -381,3 +381,40 @@ installed or default file handler. Source:
 https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa
 Quick Look's close control is now a neutral native plain xmark bar button.
 Added an iconless-IPA regression alongside the existing bundled-icon test.
+
+## 1.4.10 (24) — canonical reference consumer
+
+This experiment extends the merged drawer/streaming branch without changing the
+SDK implementation or the production Hanlin app. The host only produces local
+fixture receipts and owns the conversation. The visible activity hierarchy is
+the original `HanlinAgentActivityView`, using `AgentRun`,
+`AgentActivityStep`, `AgentTranscriptItem`, the canonical tool presentation
+registry, approval presentation, and original per-message presentation store.
+The native original Thinking style now takes the canonical model-request
+presentation route rather than a stand-in spinner. The independent Dot Orb and
+ML-231 options remain available.
+
+Nine local activity fixtures cover web search and sources, computer and file
+receipts, terminal/code, parallel calls, nested agents, allow/deny approval,
+failure, cancellation, and a complete walkthrough. No actual provider, shell,
+computer, tool or plugin is executed. Copy and selected-text copy use the same
+per-message feedback deadline, with a generation token for repeated taps.
+
+Rich output uses the original `HanlinCitationProjection`, `HanlinSourcesButton`
+and `HanlinSourcesList`, the original inline OpenUI part splitter and
+`OpenUIBlock` (local-preview policy), and the official `HanlinA2UISession`
+and `HanlinA2UIResultView`. A2UI form input and button events stay local; no
+RPC listener or external service is installed. The OpenUI fixture is native
+interactive tabs. Only explicitly tapped HTTPS source destinations may leave
+the offline host.
+
+An isolated consumer build uses the canonical generator, selecting
+`HanlinChatPresentation HanlinPresentationKit HanlinChatUI HanlinAgentActivityCore
+HanlinAgentActivityUI HanlinRichUI HanlinA2UI` (seven public products). The
+temporary generated root manifest/receipt and generated Xcode project are
+not source changes. Run the focused suites
+`HanlinLauncherLabTests/ReferenceConsumerTests` and
+`HanlinResponseMotionUITests/ReferenceConsumerUITests` using the original
+XcodeGen scheme. Physical iPad acceptance, live provider execution, full SDK
+cross-host synchronization and production adapter extraction are separate
+gates. The follow-up SDK work is tracked in Asana 1221200618285012.
