@@ -8,6 +8,10 @@ import HanlinChatPresentation
 import HanlinPresentationKit
 import HanlinChatUI
 import HanlinPlatformContracts
+import HanlinAgentActivityCore
+import HanlinAgentActivityUI
+import HanlinRichUI
+import HanlinA2UI
 
 struct LabMessage: Identifiable {
     let id = UUID()
@@ -23,6 +27,12 @@ struct LabMessage: Identifiable {
     var showsResponsePhotos = false
     var photoReplay = 0
     var responseNotice: String? = nil
+    var agentRun: AgentRun? = nil
+    var activityState: MessageOpenUIStateStore? = nil
+    var a2uiSession: HanlinA2UISession? = nil
+    var isCopied = false
+    var copyFeedback = false
+    var copyGeneration = UUID()
 }
 
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
@@ -170,6 +180,90 @@ final class LabSession {
     private var isDemoResponse = false
     private var responseFixture: ResponseFixture?
     private var responsePhaseIndex = 0
+    private var activityCursor = 0
+    private var activityEvents: [LabActivityEvent] = []
+    private var conversationID = UUID()
+
+    var waitingForApproval: Bool {
+        guard let index = responseIndex else { return false }
+        return messages[index].agentRun?.approvals.contains { $0.disposition == .awaiting } == true
+    }
+    var canStepResponse: Bool {
+        !(responseFixture?.activityScenario != nil && isResponseActive) && fixture.activityScenario == nil
+    }
+
+    func copyMessage(_ id: UUID, text: String) {
+        guard let index = messages.firstIndex(where: { $0.id == id }) else { return }
+        UIPasteboard.general.string = text
+        let token = UUID()
+        messages[index].copyGeneration = token
+        messages[index].isCopied = true
+        messages[index].copyFeedback.toggle()
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            guard let self, let index = self.messages.firstIndex(where: { $0.id == id }),
+                  self.messages[index].copyGeneration == token else { return }
+            self.messages[index].isCopied = false
+        }
+    }
+
+    func deleteMessage(_ id: UUID) {
+        if isCurrent(id) { stop() }
+        messages.first(where: { $0.id == id })?.a2uiSession?.close()
+        messages.removeAll { $0.id == id }
+    }
+
+    private func installLocalForm(for index: Int) {
+        let id = messages[index].id
+        let form = HanlinA2UISession { [weak self] event in
+            guard case .action = event else { return }
+            Task { @MainActor [weak self] in
+                guard let self, let target = self.messages.firstIndex(where: { $0.id == id }),
+                      self.messages[target].a2uiSession?.isClosed == false else { return }
+                self.messages[target].responseNotice = "Local A2UI action received"
+            }
+        }
+        do {
+            for frame in LabRichFixtures.formFrames { try form.receive(frame).get() }
+            try form.validateCompleteGraphs()
+            messages[index].a2uiSession = form
+        } catch {
+            form.close()
+            messages[index].responseNotice = "Local A2UI fixture rejected: \(error)"
+        }
+    }
+
+    private func updateRun(_ index: Int, _ update: (inout AgentRun) -> Void) {
+        guard var run = messages[index].agentRun else { return }
+        update(&run)
+        messages[index].agentRun = run
+    }
+
+    private func newActivityState(for messageID: UUID) -> MessageOpenUIStateStore? {
+        // This is the original catalog, profile resolution and per-message state
+        // store. It survives Sheet/Inspector remounts with the session.
+        guard let host = try? OpenUICatalogs.host(appID: "hanlin.launcher.lab"),
+              let profile = try? ProfileResolver.resolve(host: host, conversationID: conversationID) else { return nil }
+        return MessageOpenUIStateStore(snapshot: .init(identity: .init(
+            appID: host.appID, conversationID: conversationID, messageID: messageID), profile: profile))
+    }
+
+    func approval(for id: UUID) -> ChatToolApprovalPresentation? {
+        guard isCurrent(id), let index = responseIndex,
+              let approval = messages[index].agentRun?.approvals.first(where: { $0.disposition == .awaiting }) else { return nil }
+        return .init(requestID: approval.id, callID: approval.callID, toolName: approval.toolName,
+            reviewText: approval.reviewText) { [weak self] allow in
+                self?.answerLocalApproval(messageID: id, approvalID: approval.id, allow: allow)
+            }
+    }
+
+    private func answerLocalApproval(messageID: UUID, approvalID: String, allow: Bool) {
+        guard isCurrent(messageID), let index = responseIndex,
+              var run = messages[index].agentRun,
+              LabActivityReceipts.answerApproval(approvalID, allow: allow, in: &run) else { return }
+        messages[index].agentRun = run
+        continueStream()
+    }
     private var remainingThinking = 0.0
     private var thinkingDeadline: Date?
     private var runInterval = 45.0
@@ -221,7 +315,7 @@ final class LabSession {
         begin(user: .init(isUser: true, text: value, selections: chosen,
                          selectedConfigurations: configurations, attachmentNames: names),
               answer: answer, fixture: nil, chunks: .words, interval: 45,
-              wait: responseMotion.thinking == .dotOrb ? 1.8 : 0)
+              wait: 1.8)
         continueStream()
     }
 
@@ -235,6 +329,7 @@ final class LabSession {
             if let index = responseIndex {
                 messages[index].text = selected.text
                 messages[index].responseStartedAt = nil
+                messages[index].agentRun = nil
             }
             demoCursor = demoChunks.count
             finish()
@@ -246,6 +341,8 @@ final class LabSession {
         generation = UUID()
         streamTask?.cancel()
         responseFixture = fixture
+        activityEvents = fixture?.activityScenario?.events ?? []
+        activityCursor = 0
         isDemoResponse = fixture != nil
         demoChunks = chunks.chunks(answer)
         demoCursor = 0
@@ -256,8 +353,13 @@ final class LabSession {
         remainingThinking = max(0, wait)
         thinkingDeadline = nil
         runInterval = interval
-        let response = LabMessage(isUser: false, text: "", responseStartedAt: .now,
-                                  responsePhase: demoPhase, isThinking: wait > 0 && fixture != .history)
+        let started = Date()
+        var response = LabMessage(isUser: false, text: "", responseStartedAt: started,
+                                  responsePhase: demoPhase, isThinking: (wait > 0 || !activityEvents.isEmpty) && fixture != .history)
+        if fixture != .history {
+            response.agentRun = LabActivityReceipts.begin(groupID: response.id, startedAt: started)
+            response.activityState = newActivityState(for: response.id)
+        }
         messages.append(user); messages.append(response)
         activeResponseID = response.id
         if isDemoResponse { lastDemoPair = (user.id, response.id) }
@@ -287,6 +389,34 @@ final class LabSession {
                     self.responsePhaseIndex += 1
                 }
             }
+            while self.activityCursor < self.activityEvents.count {
+                guard !Task.isCancelled, self.generation == token, let index = self.responseIndex else { return }
+                let event = self.activityEvents[self.activityCursor]
+                self.activityCursor += 1
+                self.demoStatus = "Activity"
+                switch event {
+                case .start(let tool):
+                    self.updateRun(index) { LabActivityReceipts.start(tool, in: &$0) }
+                    self.messages[index].responseTitle = tool.profile.activity.runningTitle
+                case .complete(let tool):
+                    self.updateRun(index) { LabActivityReceipts.complete(tool, in: &$0) }
+                case .fail(let tool):
+                    self.updateRun(index) { LabActivityReceipts.complete(tool, status: .failed, in: &$0) }
+                case .delegate:
+                    self.updateRun(index) { LabActivityReceipts.delegate(in: &$0) }
+                case .completeDelegate:
+                    self.updateRun(index) { LabActivityReceipts.completeDelegate(in: &$0) }
+                case .requestApproval:
+                    self.updateRun(index) { LabActivityReceipts.requestApproval(in: &$0) }
+                    self.demoStatus = "Awaiting approval"
+                    self.streamTask = nil
+                    return
+                case .cancel:
+                    self.stop()
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(1400))
+            }
             guard !Task.isCancelled, self.generation == token, let index = self.responseIndex else { return }
             self.messages[index].isThinking = false
             self.demoStatus = "Streaming"
@@ -310,12 +440,17 @@ final class LabSession {
     private func appendOne() {
         guard let index = responseIndex, demoCursor < demoChunks.count else { return }
         messages[index].text += demoChunks[demoCursor]
+        if messages[index].text.contains(where: { !$0.isWhitespace }) {
+            updateRun(index) { LabActivityReceipts.answerStarted(in: &$0) }
+        }
         demoCursor += 1
     }
 
     private func finish() {
         if let index = responseIndex {
             messages[index].isThinking = false
+            updateRun(index) { LabActivityReceipts.finish(.completed, in: &$0) }
+            if responseFixture == .a2uiForm { installLocalForm(for: index) }
             if responseFixture?.includesImages == true {
                 messages[index].showsResponsePhotos = true
                 messages[index].photoReplay += 1
@@ -330,6 +465,7 @@ final class LabSession {
     }
 
     func pauseOrResume() {
+        guard !waitingForApproval else { return }
         if demoPaused {
             if let index = responseIndex, let pause = demoPausedAt, let start = messages[index].responseStartedAt {
                 messages[index].responseStartedAt = start.addingTimeInterval(Date().timeIntervalSince(pause))
@@ -349,6 +485,7 @@ final class LabSession {
     }
 
     func stepDemo() {
+        guard canStepResponse else { return }
         if !isDemoResponse || !isResponseActive || responseIndex == nil {
             stop()
             begin(user: .init(isUser: true, text: fixture.title),
@@ -377,6 +514,9 @@ final class LabSession {
         guard let index = responseIndex, isResponseActive else { return }
         messages[index].responsePhase = phase
         messages[index].responseTitle = String(describing: phase).capitalized
+        if responseFixture == .activityPhases, messages[index].isThinking {
+            updateRun(index) { LabActivityReceipts.progress("Local fixture: " + String(describing: phase).capitalized, in: &$0) }
+        }
     }
 
     func revealDemoPhotos() {
@@ -398,10 +538,11 @@ final class LabSession {
     func resetDemo() {
         stop()
         if let (user, response) = lastDemoPair {
-            messages.removeAll { $0.id == user || $0.id == response }
+            deleteMessage(user); deleteMessage(response)
         }
         lastDemoPair = nil; activeResponseID = nil; isDemoResponse = false
         responseFixture = nil; demoChunks = []; demoCursor = 0
+        activityEvents = []; activityCursor = 0
         demoStatus = "Ready"
     }
 
@@ -410,6 +551,7 @@ final class LabSession {
         generation = UUID(); streamTask?.cancel(); streamTask = nil
         if wasActive, let index = responseIndex {
             messages[index].isThinking = false
+            updateRun(index) { LabActivityReceipts.finish(.cancelled, in: &$0) }
             messages[index].responseNotice = "Stopped"
         }
         isStreaming = false; demoPaused = false; demoPausedAt = nil; demoStepping = false
@@ -1199,18 +1341,69 @@ private struct LabMessageRow: View {
     @Environment(\.layoutDirection) private var direction
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var isCopied = false
+    @Environment(\.openURL) private var openURL
+    @State private var sourceSheet: LabSourceSheet?
+    @State private var isActivityExpanded = false
     @State private var isSelecting = false
     @State private var selectAll = false
     @State private var selectedText: String?
 
+    private var sources: [HanlinSourceReference] {
+        var seen = Set<String>()
+        return (message.agentRun?.steps.flatMap(\.sourceItems) ?? []).compactMap { item in
+            guard seen.insert(item.id).inserted else { return nil }
+            return .init(id: item.id, title: item.displayTitle, url: item.url.flatMap(URL.init(string:)))
+        }
+    }
+
+    private func citationProjection(_ text: String, namespace: String = "answer") -> HanlinCitationProjection {
+        let anchors = sources.compactMap { item -> HanlinCitationAnchor? in
+            guard let url = item.url else { return nil }
+            let range = (text as NSString).range(of: "[source](\(url.absoluteString))")
+            guard range.location != NSNotFound else { return nil }
+            return .init(sourceID: item.id, range: range.location..<(range.location + range.length))
+        }
+        return .make(text: text, messageID: message.id, sources: sources, anchors: anchors,
+            namespace: namespace, isComplete: !session.isCurrent(message.id))
+    }
+
+    @ViewBuilder private func answerMarkdown(_ text: String, namespace: String = "answer") -> some View {
+        let projection = citationProjection(text, namespace: namespace)
+        HanlinMessageMarkdownView(text: projection.markdown, citationGroups: projection.groups,
+            isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
+            isLiveResponse: session.isCurrent(message.id) && !message.isThinking)
+            .environment(\.chatMessageLongPressPreview, presentPreview)
+            .environment(\.openURL, OpenURLAction { url in
+                if let group = projection.groups.first(where: { $0.url == url }) {
+                    sourceSheet = .init(sources: group.sources)
+                    return .handled
+                }
+                return url.scheme == "https" ? .systemAction : .discarded
+            })
+    }
+
+    @ViewBuilder private var answerContent: some View {
+        if let state = message.activityState, message.text.contains("```openui-lang") {
+            let parts = OpenUIInlineParts.split(message.text, identity: state.identity,
+                catalogs: state.profile.catalogs.map(\.reference), isStreaming: session.isCurrent(message.id))
+            ForEach(parts, id: \.id) { part in
+                switch part.payload {
+                case .markdown(let text): answerMarkdown(text, namespace: part.id)
+                case .openUI:
+                    OpenUIBlock(part: part, state: state, configuration: .init(policy: .localPreview)) { _ in
+                        throw LabRichFixtureError.externalActionDisabled
+                    }
+                    .accessibilityIdentifier("lab-openui-result")
+                }
+            }
+        } else { answerMarkdown(message.text) }
+    }
+
     private var actions: HanlinMessageActions {
         .init(copy: {
-            UIPasteboard.general.string = message.text
-            isCopied = true
+            session.copyMessage(message.id, text: message.text)
         }, select: { isSelecting = true }, delete: {
-            if session.isResponseActive { session.stop() }
-            session.messages.removeAll { $0.id == message.id }
+            session.deleteMessage(message.id)
         })
     }
 
@@ -1244,7 +1437,24 @@ private struct LabMessageRow: View {
                     Label("Hanlin", systemImage: "sparkles")
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         .chatMessagePreviewSource(presentPreview)
-                    if let started = message.responseStartedAt,
+                    if let run = message.agentRun {
+                        let showsCanonical = session.responseMotion.thinking == .original
+                            || !run.steps.isEmpty || !run.approvals.isEmpty || !run.delegations.isEmpty
+                        if showsCanonical {
+                            HanlinAgentActivityView(snapshot: .init(run: run,
+                                isActive: session.isCurrent(message.id),
+                                hasAnswerText: run.finalAnswerStartedAt != nil),
+                                isExpanded: $isActivityExpanded,
+                                toolApproval: session.approval(for: message.id),
+                                messageState: message.activityState)
+                                .equatable()
+                                .environment(\.hanlinActivityBranchVisible,
+                                    !(session.isCurrent(message.id) && session.demoPaused))
+                        }
+                    }
+                    if session.responseMotion.thinking == .dotOrb,
+                       message.agentRun?.steps.isEmpty != false || session.fixture == .activityPhases,
+                       let started = message.responseStartedAt,
                        session.isCurrent(message.id) || !message.text.isEmpty || message.showsResponsePhotos {
                         HanlinThinkingIndicator(
                             title: message.responseTitle ?? (direction == .rightToLeft ? "חושב" : "Thinking"),
@@ -1256,12 +1466,21 @@ private struct LabMessageRow: View {
                         )
                     }
                     if !message.text.isEmpty {
-                        HanlinMessageMarkdownView(text: message.text,
-                            isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
-                            isLiveResponse: session.isCurrent(message.id) && !message.isThinking)
-                            .environment(\.chatMessageLongPressPreview, presentPreview)
+                        answerContent
+                    }
+                    if let form = message.a2uiSession {
+                        HanlinA2UIResultView(session: form)
+                            .accessibilityIdentifier("lab-a2ui-result")
+                    }
+                    if !sources.isEmpty && !session.isCurrent(message.id) {
+                        HanlinSourcesButton(sources: sources,
+                            title: direction == .rightToLeft ? "מקורות" : "Sources") {
+                            sourceSheet = .init(sources: sources)
+                        }
+                    }
+                    if !message.text.isEmpty {
                         HanlinMessageActionBar(actions: actions,
-                            state: .init(isCopied: isCopied, copyFeedback: isCopied))
+                            state: .init(isCopied: message.isCopied, copyFeedback: message.copyFeedback))
                     }
                     if message.showsResponsePhotos {
                         LabMotionPhotos(replay: message.photoReplay)
@@ -1272,11 +1491,17 @@ private struct LabMessageRow: View {
                 }
             }
         }
+        .sheet(item: $sourceSheet) { sheet in
+            HanlinSourcesList(sources: sheet.sources,
+                title: direction == .rightToLeft ? "מקורות לדוגמה" : "Sample sources") { source in
+                    guard let url = source.url, url.scheme == "https" else { return }
+                    openURL(url)
+                }
+        }
         .sheet(isPresented: $isSelecting) {
             HanlinMessageSelectionView(text: message.text, shouldSelectAll: $selectAll,
-                isCopied: isCopied, copy: {
-                    UIPasteboard.general.string = selectedText ?? message.text
-                    isCopied = true
+                isCopied: message.isCopied, copy: {
+                    session.copyMessage(message.id, text: selectedText ?? message.text)
                 }) {
                 HanlinMessageMarkdownView(text: message.text,
                     onSelectionChanged: { selection in
