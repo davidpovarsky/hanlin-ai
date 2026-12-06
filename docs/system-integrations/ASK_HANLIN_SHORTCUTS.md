@@ -398,21 +398,51 @@ The first attempt executed zero cases: after creating and booting its owned
 simulator, the unchanged storage guard rejected native execution because only
 6.07 GiB remained against its 7 GiB requirement. All six process groups closed
 and the owned simulator shut down. The successful build and this infrastructure
-failure remain separate preserved receipts; runtime qualification is pending.
+failure remain separate preserved receipts. A second infrastructure attempt used
+the same 9b9abdd2 source and original successful Products, with an additional
+pre-boot reserve while retaining the unchanged 7 GiB native guard. All five
+selected cases passed at 13:12 UTC; all six owned groups closed and the owned
+simulator shut down. The core has fifteen unique accepted cases: those five
+current native passes and ten prior passes qualified against unchanged product
+source, exact method bodies and shared helpers. No old passes were replayed.
 
-Eight additional front-door cases are authored for backward-compatible response
-values, original current-model policy, cross-storage/closed IDs, rejected copies,
-producer-joined input lifetime, replaced filesystem identities, stale
-pre-admission request tokens and retained returned-file aliases. These eight
-cases have source-review acceptance but have not run natively in this draft.
-They do not call an external provider endpoint; original engine cases use local
-HTTP bytes through the actual request pipeline.
+The eight additional front-door cases all passed on native source
+`572c5e0408b739797a0ea66a71c4239c69489f92` at 13:40 UTC after the original full
+App build-for-testing passed in 394.55 seconds. They cover backward-compatible
+response values, original current-model policy, cross-storage/closed IDs,
+rejected copies, producer-joined input lifetime, replaced filesystem identities,
+stale pre-admission request tokens and retained returned-file aliases. The
+unchanged strict verifier matched all eight singleton identities with no
+failure, skip or extra case. All six owned groups closed, and the original
+simulator was independently read back as Shutdown.
+
+No external provider endpoint was called; original engine cases use local HTTP
+bytes through the actual request pipeline. The fifteen core cases and preceding
+214 source-bound results were not replayed. The separate core source-impact
+record retains all fifteen exact test methods/helpers, three byte-identical
+core production files, and the two additive Context/Controller differences.
+It does not represent 237 executions on a single binary.
 
 The original AppIntent resource generator projects 125 keys in English, Hebrew
 and Simplified Chinese, including the four storage labels/description. Both
 generation and its check pass, and all previous translations remain unchanged.
-The previous actual host extraction established three original shortcuts and
-sixteen Ask parameters. This continuation's seventeenth parameter requires a
-new actual application metadata extraction; it is not inferred from source.
-Physical Shortcuts indexing, the Apple choice UI, locked/background behavior
-and real-device chained execution remain open acceptance gates.
+The actual host and package metadata produced by this same successful BFT now
+contain seventeen Ask parameters. All sixteen original parameter definitions
+remain exactly equal, and Conversation Storage exports saved/temporary with
+saved as its default. The three original shortcut definitions and both
+original providers are unchanged. Host/package Ask action and storage-enum
+metadata are identical; no extra extractor or old runtime test was executed.
+
+The compact source-bound receipt is
+[evidence/ASK_TEMPORARY_NATIVE_20261206.json](evidence/ASK_TEMPORARY_NATIVE_20261206.json).
+Products, generated descriptor, xcresult, exact outcomes, metadata copies,
+source delta and qualification scripts are preserved under the closed 572c5e04
+custody. The feature branch has the same Ask production and test postimages;
+the unit host additionally contains the separately accepted Share presentation
+source/tests and lacks one documentation-only selected proof. Therefore the
+whole native BFT is attributed to 572c5e04, not to another feature-tree hash.
+
+Successful end-to-end public Return Only execution through AskHanlinIntent,
+files-only input and public two-turn continuation receive a separate test-only
+follow-up. Physical Shortcuts indexing, the Apple choice UI, locked/background
+behavior and real-device chained execution remain open acceptance gates.
