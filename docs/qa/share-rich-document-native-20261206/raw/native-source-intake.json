@@ -1,0 +1,42 @@
+{
+  "status": "EXACT_TWO_REVIEWED_LEAVES_INTAKEN_THREE_ORIGINAL_FAILURES_NATIVE_PENDING",
+  "atUTC": "2026-12-06T20:12:17.879363+00:00",
+  "base": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "tree": "caadf269139e97ade79bcce0bf3bd9c76376a35a",
+  "branch": "hanlin/product-gap-retry3-20261206-8c41bf36",
+  "remoteReadback": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "closedCustodyPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/CUSTODY.json",
+  "closedCustodySHA256": "fff76c1356453f05b93f9bcd2600ed475bdd523c04540c98a4cd1d8c775fb72c",
+  "picked": [
+    {
+      "donor": "32fb1270cad719cb33d45198df11a2e9667a5914",
+      "localCommit": "3dc00736dba3c66eef65b7785820df521789ea89",
+      "path": "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+      "sha256": "40b1b6168cc8885f71614af51c22e800b83d596c4f64fd95c52cb91cc61139aa"
+    },
+    {
+      "donor": "ffb1e3607a9f9341cf3c4b14ab9810d7bf694c58",
+      "localCommit": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+      "sha256": "fa04cc8b029ea3e04b67ca82cef656badafdd7faec3d1ac7bdc8ca41bbdf9f9c"
+    }
+  ],
+  "changedPaths": [
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift"
+  ],
+  "changedTestSourcePaths": [
+    "AI_HLYTests/HanlinAppAgentSessionOwnerTests.swift"
+  ],
+  "nativeInvocationsExecuted": 0,
+  "preservedPrior7": 7,
+  "onlyPlannedRuntime": 3,
+  "preservedRawRuntimeSHA256": "8dc7bb342d246bbf2be4d4cb8d0a296d6356681ff7cbc602a564f4fc317cb5e6",
+  "qualifiedPrior7SHA256": "20e52e02fb6c9cc80a304940ded389e99e30d9acf47e636616b39624fa9b4875",
+  "peerPR30": "51fa93a6041f39baa69653fb7108c66fbf9454e56098b9ac41b868b6077680f9",
+  "peerShare": "5fa11e8a335de3f8abcf6cc91340ff22f2c5a8397bb5fd4d27ee8023be823ca1",
+  "canonicalMainSourceUntouched": true,
+  "pinsUnchanged": true,
+  "sourceClean": true
+}
