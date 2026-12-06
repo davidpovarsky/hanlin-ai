@@ -825,11 +825,11 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
 /// cadence. Child geometry is applied directly for the interactive surface,
 /// so native merging sees one coherent position at every animation sample.
 private struct HanlinDrawerProgressView<Content: View>: View, Animatable {
-    var progress: CGFloat
+    nonisolated var progress: CGFloat
     let directGeometry: Bool
     let content: (CGFloat) -> Content
 
-    var animatableData: CGFloat {
+    nonisolated var animatableData: CGFloat {
         get { progress }
         set { progress = newValue }
     }
