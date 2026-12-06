@@ -1,6 +1,8 @@
 import SwiftUI
 import UIKit
 import QuickLook
+import QuickLookThumbnailing
+import UniformTypeIdentifiers
 import HanlinChatUI
 import HanlinPresentationKit
 import HanlinPlatformContracts
@@ -51,7 +53,7 @@ struct LabFileAttachment: Identifiable {
         }
     }
 
-    func retire() { try? FileManager.default.removeItem(at: directory) }
+    @MainActor func retire() { LabFileThumbnailCache.shared.remove(id); try? FileManager.default.removeItem(at: directory) }
 }
 
 enum LabAttachmentPreview: Identifiable {
@@ -123,6 +125,129 @@ struct LabImageViewer: View {
     }
 }
 
+/// Cache actual system-produced representations, keyed by the immutable
+/// local attachment ID. Morphing never starts another thumbnail request.
+@MainActor
+private final class LabFileThumbnailCache {
+    static let shared = LabFileThumbnailCache()
+    @MainActor final class Entry: NSObject {
+        let image: UIImage
+        let source: String
+        init(_ image: UIImage, _ source: String) {
+            self.image = image
+            self.source = source
+        }
+    }
+    private let images = NSCache<NSUUID, Entry>()
+    private var requests: [UUID: Task<Entry?, Never>] = [:]
+    private init() { images.totalCostLimit = 20 * 1024 * 1024 }
+
+    func cached(_ id: UUID) -> Entry? { images.object(forKey: id as NSUUID) }
+
+    func remove(_ id: UUID) {
+        requests.removeValue(forKey: id)?.cancel()
+        images.removeObject(forKey: id as NSUUID)
+    }
+
+    func thumbnail(_ file: LabFileAttachment) async -> Entry? {
+        if let entry = cached(file.id) { return entry }
+        if let task = requests[file.id] { return await task.value }
+        let task = Task { @MainActor () -> Entry? in
+            let type = UTType(filenameExtension: file.url.pathExtension)
+            let preview = type?.conforms(to: .pdf) == true || type?.conforms(to: .image) == true
+            let request = QLThumbnailGenerator.Request(fileAt: file.url,
+                size: CGSize(width: 80, height: 80), scale: 3,
+                representationTypes: .all)
+            request.iconMode = !preview
+            let entry: Entry?
+            do {
+                let representation = try await QLThumbnailGenerator.shared.generateBestRepresentation(for: request)
+                entry = Entry(representation.uiImage, representation.type == .icon ? "system-icon" : "quick-look-thumbnail")
+            } catch {
+                // Apple's own document interaction icons, not drawn mimics.
+                let controller = UIDocumentInteractionController(url: file.url)
+                let icon = controller.icons.max { a,b in
+                    a.size.width * a.size.height < b.size.width * b.size.height
+                }
+                entry = icon.map { Entry($0, "system-icon") }
+            }
+            guard !Task.isCancelled, FileManager.default.fileExists(atPath: file.url.path) else { return nil }
+            if let entry {
+                let cost = (entry.image.cgImage?.bytesPerRow ?? 320) * (entry.image.cgImage?.height ?? 240)
+                images.setObject(entry, forKey: file.id as NSUUID, cost: cost)
+            }
+            return entry
+        }
+        requests[file.id] = task
+        let result = await task.value
+        requests.removeValue(forKey: file.id)
+        return result
+    }
+}
+
+/// Fixed-size tile content shared by the normal drawer and the expanded
+/// native glass surface; system thumbnail arrival does not change layout.
+private struct LabFileTile: View {
+    let file: LabFileAttachment
+    let hebrew: Bool
+    let onPreview: () -> Void
+    let onRemove: () -> Void
+    @State private var entry: LabFileThumbnailCache.Entry?
+    @State private var thumbnailFinished = false
+
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack(alignment: .topTrailing) {
+                Button(action: onPreview) {
+                    Group {
+                        if let thumbnail = entry?.image {
+                            Image(uiImage: thumbnail).resizable().scaledToFit().padding(5)
+                        } else {
+                            // Native system glyph only if the file provider
+                            // has not returned a representation yet.
+                            Image(systemName: "doc").font(.system(size: 37, weight: .light)).foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(width: 80, height: 80)
+                    .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 15))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(file.name)
+                .accessibilityValue(ProcessInfo.processInfo.arguments.contains("-LabDrawerGeometryQA")
+                    ? (entry?.source ?? (thumbnailFinished ? "system-glyph" : "pending"))
+                    : (hebrew ? "קובץ מצורף" : "Attached file"))
+                .accessibilityIdentifier("lab-preview-file-" + file.id.uuidString)
+                Button(action: onRemove) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 20))
+                        .foregroundStyle(Color(uiColor: .systemRed))
+                        .background(.background, in: Circle())
+                        .frame(width: 44, height: 44, alignment: .topTrailing)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(hebrew ? "הסר " + file.name : "Remove " + file.name)
+                .accessibilityIdentifier("lab-remove-file-" + file.id.uuidString)
+            }
+            Text(file.name)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(width: 80, height: 16)
+                .accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .contain)
+        .task(id: file.id) {
+            if let cached = LabFileThumbnailCache.shared.cached(file.id) { entry = cached; thumbnailFinished = true; return }
+            let result = await LabFileThumbnailCache.shared.thumbnail(file)
+            guard !Task.isCancelled else { return }
+            entry = result
+            thumbnailFinished = true
+        }
+    }
+}
+
 /// Images and files retain the production ChatViewBottom presentation:
 /// 80pt rounded thumbnails, red remove control, trailing add-image tile,
 /// horizontal document capsules and original SDK capability strips.
@@ -137,6 +262,7 @@ struct LabActiveDrawerContent: View {
     let removeFile: (UUID) -> Void
     let addPhoto: () -> Void
     let addCamera: () -> Void
+    let addFile: () -> Void
     let editCapability: (HanlinCapabilityAttachment) -> Void
     let editMode: (String) -> Void
 
@@ -150,8 +276,7 @@ struct LabActiveDrawerContent: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if !images.isEmpty { imageRow }
-            if !files.isEmpty { documentRow }
+            if !images.isEmpty || !files.isEmpty { attachmentRow }
             if !store.attachments.isEmpty {
                 HanlinCapabilityAttachmentChips(attachments: store.attachments,
                     capabilities: store.descriptors, onEdit: editCapability,
@@ -200,9 +325,9 @@ struct LabActiveDrawerContent: View {
         }
     }
 
-    private var imageRow: some View {
+    private var attachmentRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(alignment: .top, spacing: 8) {
                 ForEach(images) { item in
                     ZStack(alignment: .topTrailing) {
                         Button { onPreview(.image(item)) } label: {
@@ -228,7 +353,13 @@ struct LabActiveDrawerContent: View {
                     }
                     .accessibilityElement(children: .contain)
                 }
+                ForEach(files) { file in
+                    LabFileTile(file: file, hebrew: hebrew,
+                        onPreview: { onPreview(.file(file)) },
+                        onRemove: { removeFile(file.id) })
+                }
                 Menu {
+                    Button(action: addFile) { Label(hebrew ? "קבצים" : "Files", systemImage: "doc") }.disabled(files.count >= 5)
                     Button(action: addCamera) { Label(hebrew ? "מצלמה" : "Camera", systemImage: "camera") }
                     Button(action: addPhoto) { Label(hebrew ? "תמונות" : "Photos", systemImage: "photo") }
                 } label: {
@@ -244,40 +375,6 @@ struct LabActiveDrawerContent: View {
             .padding(6)
         }
         .background(Color(uiColor: .systemBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
-        .padding(.horizontal, 12)
-    }
-
-    private var documentRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(files) { file in
-                    HStack(spacing: 6) {
-                        Button { onPreview(.file(file)) } label: {
-                            HStack(spacing: 6) {
-                                Image(systemName: "doc.text").foregroundStyle(HanlinMorphStyle.azure)
-                                Text(file.name).foregroundStyle(.secondary)
-                                    .lineLimit(1).truncationMode(.middle)
-                            }
-                            .font(HanlinTypography.footnote)
-                            .frame(minHeight: 32)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("lab-preview-file-" + file.id.uuidString)
-                        Button { removeFile(file.id) } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(Color(uiColor: .systemRed))
-                                .frame(width: 32, height: 32)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(hebrew ? "הסר " + file.name : "Remove " + file.name)
-                        .accessibilityIdentifier("lab-remove-file-" + file.id.uuidString)
-                    }
-                    .padding(6)
-                    .background(Color(uiColor: .systemBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
-                }
-            }
-        }
         .padding(.horizontal, 12)
     }
 }

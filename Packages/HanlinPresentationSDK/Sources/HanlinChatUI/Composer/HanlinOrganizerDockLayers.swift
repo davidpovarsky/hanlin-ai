@@ -47,7 +47,8 @@ public struct HanlinDrawerMorphGeometry: Equatable {
     public let gap: CGFloat
     public let rearUnderlap: CGFloat
     public let nativeExtension: CGFloat
-    public let merge: CGFloat
+    public let nativeOwnsSurface: Bool
+    public let foregroundMergeDistance: CGFloat
     public let toolbarReveal: CGFloat
     public let contentInset: CGFloat
     public let gripHeight: CGFloat
@@ -89,14 +90,23 @@ public struct HanlinDrawerMorphGeometry: Equatable {
         trailingInset = 10 * (1 - p)
         cornerRadius = Self.lerp(HanlinMorphStyle.inputCornerRadius, HanlinMorphStyle.panelCornerRadius, p)
         gap = HanlinMorphStyle.panelInputSpacing * p
-        rearUnderlap = Self.lerp(min(38, max(12, inputHeight - 14)), 0, p)
-        // The native glass starts above the original merger distance, then
-        // approaches the actual plus along with the expanding leading edge.
-        // Its final extension is exactly the native plus-open panel extension.
-        let approach = Self.smooth((p - 0.12) / 0.88)
-        nativeExtension = Self.lerp(-(HanlinMorphStyle.glassMergeDistance + 14),
-                                    HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight), approach)
-        merge = Self.smooth((p - 0.08) / 0.76)
+        // Both hosts use the EXACT same rectangle at the transfer point.
+        // No alpha blend: only one material is enabled at every sample.
+        // At transfer the lower edge has cleared the input and the native
+        // container's merge distance is zero. Increase proximity smoothly
+        // afterwards to match the original plus-open glass effect.
+        let transfer: CGFloat = 0.28
+        let tuck = min(38, max(12, inputHeight - 14))
+        let approach = Self.smooth((p - transfer) / (1 - transfer))
+        let extensionHeight = p < transfer
+            ? Self.lerp(tuck, 0, Self.smooth(p / transfer))
+            : Self.lerp(0, HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight), approach)
+        rearUnderlap = extensionHeight
+        nativeExtension = extensionHeight
+        nativeOwnsSurface = p >= transfer
+        foregroundMergeDistance = p < transfer
+            ? HanlinMorphStyle.glassMergeDistance * (1 - Self.smooth(p / transfer))
+            : HanlinMorphStyle.glassMergeDistance * approach
         toolbarReveal = Self.smooth((p - 0.42) / 0.58)
         contentInset = inset * p
         gripHeight = Self.lerp(Self.handleHeight, grip, p)

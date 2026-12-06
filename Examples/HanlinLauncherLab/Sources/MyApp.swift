@@ -53,9 +53,11 @@ final class LabSession {
 
     #if targetEnvironment(simulator)
     func loadDrawerFixture() {
-        guard ProcessInfo.processInfo.arguments.contains("-LabDrawerFixture"),
+        let args = ProcessInfo.processInfo.arguments
+        let fileOnly = args.contains("-LabDrawerFileOnlyFixture")
+        guard args.contains("-LabDrawerFixture") || fileOnly,
               images.isEmpty, files.isEmpty, plugins.selected.isEmpty else { return }
-        let colors = [UIColor.systemTeal, UIColor.systemIndigo]
+        let colors: [UIColor] = fileOnly ? [] : [.systemTeal, .systemIndigo]
         for (index, color) in colors.enumerated() {
             let rendered = UIGraphicsImageRenderer(size: CGSize(width: 280, height: 220)).image { context in
                 color.setFill()
@@ -82,6 +84,17 @@ final class LabSession {
             try data.write(to: url)
             files.append(.init(id: id, url: url, name: "Report.pdf", directory: folder))
         } catch { try? FileManager.default.removeItem(at: folder) }
+        if !fileOnly {
+            let jsID = UUID()
+            let jsFolder = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinLabAttachments", isDirectory: true).appendingPathComponent(jsID.uuidString, isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(at: jsFolder, withIntermediateDirectories: true)
+                let jsURL = jsFolder.appendingPathComponent("Script.js")
+                try Data("const greeting = 'Hanlin';".utf8).write(to: jsURL)
+                files.append(.init(id: jsID, url: jsURL, name: "Script.js", directory: jsFolder))
+            } catch { try? FileManager.default.removeItem(at: jsFolder) }
+        }
+        if fileOnly { return }
         if let plugin = plugins.catalog.first(where: { $0.id == "sentinel" }),
            let skill = plugin.components.first(where: { $0.id == "cleanup" }) {
             _ = plugins.toggle(plugin, skill)
@@ -657,8 +670,8 @@ private struct LabChat: View {
     }
 
     private var naturalEstimate: CGFloat {
-        LabDrawerGeometry.handle + 6 + (session.images.isEmpty ? 0 : 92)
-        + (session.files.isEmpty ? 0 : 50)
+        LabDrawerGeometry.handle + 6
+        + (session.images.isEmpty && session.files.isEmpty ? 0 : (session.files.isEmpty ? 92 : 114))
         + (session.plugins.selected.isEmpty ? 0 : 46)
         + ([session.plugins.searchEnabled, session.plugins.thinkingEnabled, session.plugins.creationEnabled].contains(true) ? 42 : 0)
         + (session.plugins.parametersChanged ? 38 : 0)
@@ -741,7 +754,9 @@ private struct LabChat: View {
         switch page {
         case "plugins": focusedPlugin?.title ?? "Plugins"
         case "selection": editedAttachment?.title ?? "Plugins"
-        case "active-items": hebrew ? "פריטים פעילים" : "Active items"
+        case "active-items": !session.images.isEmpty || !session.files.isEmpty
+            ? (hebrew ? "קבצים שצורפו" : "Attached files")
+            : (hebrew ? "יכולות פעילות" : "Active capabilities")
         case "search": hebrew ? "חיפוש" : "Search"
         case "thinking": hebrew ? "חשיבה" : "Thinking"
         case "creation": hebrew ? "יצירה" : "Creation"
@@ -859,6 +874,7 @@ private struct LabChat: View {
             onPreview: { attachmentPreview = $0 },
             removeImage: session.removeImage, removeFile: session.removeFile,
             addPhoto: openPhotos, addCamera: openCamera,
+            addFile: { closePanel(); if session.files.count < 5 { showsFiles = true } },
             editCapability: editAttachment, editMode: openMode)
     }
 

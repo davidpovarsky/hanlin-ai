@@ -326,7 +326,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func foregroundGlass(geometry: HanlinDrawerMorphGeometry?, progress: CGFloat) -> some View {
-        GlassEffectContainer(spacing: HanlinMorphStyle.glassMergeDistance) {
+        GlassEffectContainer(spacing: geometry?.foregroundMergeDistance ?? HanlinMorphStyle.glassMergeDistance) {
             VStack(spacing: 0) {
                 if let geometry {
                     // This effect keeps the native panel's glass identity
@@ -360,22 +360,30 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         #endif
     }
 
+    // A single geometric surface, with mutually exclusive material owners.
+    // Keep both layout hosts mounted, but never render two glass effects,
+    // borders or shadows at once. Their outer rectangle and corner radius
+    // are identical at the non-merging transfer sample.
+    private func drawerOutline(_ g: HanlinDrawerMorphGeometry) -> some View {
+        RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous)
+            .strokeBorder(blue.opacity(0.26), lineWidth: 0.7)
+            .mask { Rectangle().padding(.bottom, max(0, g.nativeExtension - (g.nativeOwnsSurface ? 0 : 5))) }
+    }
+
     private func rearDrawerMaterial(_ g: HanlinDrawerMorphGeometry) -> some View {
         GlassEffectContainer(spacing: 0) {
             Color.clear
-                .frame(height: g.height + g.rearUnderlap)
+                .frame(maxWidth: .infinity)
+                .frame(height: g.height + g.nativeExtension)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                     if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaRearFrame = frame }
                 }
-                .glassEffect(g.merge >= 0.99999 ? .identity : .regular,
+                .glassEffect(g.nativeOwnsSurface ? .identity : .regular,
                     in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
                 .overlay {
-                    RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous)
-                        .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
-                        .mask { Rectangle().padding(.bottom, max(0, g.rearUnderlap - 5)) }
+                    if !g.nativeOwnsSurface { drawerOutline(g) }
                 }
-                .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
-                .opacity(1 - g.merge)
+                .shadow(color: g.nativeOwnsSurface ? .clear : blue.opacity(0.10 * (1 - HanlinDrawerMorphGeometry.smooth(g.progress / 0.28))), radius: 5, y: 1)
                 .accessibilityHidden(true)
                 .padding(.leading, g.leadingInset)
                 .padding(.trailing, g.trailingInset)
@@ -384,20 +392,16 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func nativeDrawerMaterial(_ g: HanlinDrawerMorphGeometry) -> some View {
-        let extensionHeight = max(-g.height + 1, g.nativeExtension)
-        return Color.clear
+        Color.clear
             .frame(maxWidth: .infinity)
-            .frame(height: g.height + extensionHeight)
-            .glassEffect(g.merge <= 0.00001 ? .identity : .regular,
+            .frame(height: g.height + g.nativeExtension)
+            .glassEffect(g.nativeOwnsSurface ? .regular : .identity,
                 in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
             .glassEffectID("composer-panel", in: glassNamespace)
             .overlay {
-                RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous)
-                    .strokeBorder(blue.opacity(0.26), lineWidth: 0.7)
-                    .mask { Rectangle().padding(.bottom, max(0, extensionHeight)) }
+                if g.nativeOwnsSurface { drawerOutline(g) }
             }
-            .opacity(g.merge)
-            .padding(.bottom, -extensionHeight)
+            .padding(.bottom, -g.nativeExtension)
             .padding(.leading, g.leadingInset)
             .padding(.trailing, g.trailingInset)
             .allowsHitTesting(false)
@@ -548,7 +552,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             : (layoutDirection == .rightToLeft ? "ידית מגירת פריטים פעילים" : "Active items drawer handle"))
         .accessibilityValue(drawerAccessibilityValue(drawer.height))
         .accessibilityIdentifier(activeRoute ? "hanlin-active-drawer-return-handle" : "lab-drawer-handle")
-        .accessibilityAction(named: Text(layoutDirection == .rightToLeft ? "פתח פריטים פעילים" : "Open active items")) {
+        .accessibilityAction(named: Text(title(activeDrawerPage))) {
             settleDrawer(open: true)
         }
         .accessibilityAdjustableAction { adjustment in

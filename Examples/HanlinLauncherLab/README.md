@@ -288,3 +288,21 @@ the drawer. Actual SwiftUI global frame measurements of the rear material,
 editor and launcher are included in the existing grip's accessibility value
 only for the simulator test launch argument. The original nested attachment
 rails no longer inherit the collapsed vertical scroll-disable environment.
+
+## 1.4.6 (20) — single visible drawer surface and native attachment thumbnails
+
+Build 19's physical-device screenshot showed two glass outlines mid-drag
+because independently sized rear/native material passes crossfaded.
+Both hosts now use one geometry and exclusive material ownership. At the
+transfer sample the rectangles match and the foreground merge distance is
+zero; subsequent samples use the original native plus-open material
+geometry. The inactive effect is identity, with no outline or shadow.
+The grip and contents remain mounted. No new attachment/editor UI.
+The active page is titled Attached files (Hebrew: קבצים שצורפו) whenever
+media exists and Active capabilities when only capabilities exist.
+Photos and document tiles share the original horizontal 80pt thumbnail rail.
+Document previews/icons use QLThumbnailGenerator with iconMode and native
+UIDocumentInteractionController icon fallback; fixed tile size and a bounded
+UUID-keyed cache avoid reloading during the morph. Quick Look and removal
+routes remain the same. Added mixed PDF/JavaScript fixture and file-only
+keyboard scenario. All content is local in the SDK-only lab.
