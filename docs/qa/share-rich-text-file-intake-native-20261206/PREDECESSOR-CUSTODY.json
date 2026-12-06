@@ -1,0 +1,25 @@
+{
+  "activePinsAbsent": true,
+  "atUTC": "2026-12-06T13:26:12.303386+00:00",
+  "availableBytes": 112986640384,
+  "cacheMutation": false,
+  "closedPackage": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/closed-package-custody-2f82b497-before-rich-files-20261206T1325/package",
+  "focusedManifestSHA256": "58df70aaec3e9c39776036a879a1fdcb0510264da9422b6a4cdf641bb13c34e1",
+  "method": "Original APFS cp -cRp under original workspace flock; all source rows verified before and after",
+  "nativeTestInvocations": 0,
+  "nativeWriters": [],
+  "psPositiveControl": [
+    "77996 77994 77994   501 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python -"
+  ],
+  "receipts": {
+    "evidence/intake-2f82b497-attempt02/NATIVE-RESULT.json": "8d98636c8f6b0e3fd3c6332a9a9c10626f334c09980a97465cbe6f6cfe62b2c8",
+    "evidence/intake-2f82b497-qualified/QUALIFICATION.json": "0554a539a1a5eb00093b99284a232983b3c47463ffe6bb3ad2ec87170071f09e",
+    "evidence/intake-b59ae61d-attempt01/NATIVE-RESULT.json": "26f2da4b854c1bcda04946e383a167609bee7b87b1bb7557b32fd06d117264d7"
+  },
+  "sourceManifestSHA256": "d8b48c48630315ac81e8ff7d001ac483165a1286efef4a4c36f1410e14d4ec1c",
+  "sourcePackage": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package",
+  "sourcePackageUnchanged": true,
+  "sourceSHA": "2f82b4970dc761e8ace8dd44111122c8bca228e8",
+  "status": "CLOSED_PACKAGE_CUSTODY_VERIFIED",
+  "verifiedRows": 67
+}
