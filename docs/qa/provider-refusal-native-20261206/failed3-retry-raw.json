@@ -1,0 +1,174 @@
+{
+  "status": "EXECUTED_PASS",
+  "source": "644a15a3a39c9450169109890da9268962ab661d",
+  "attempt": "attempt01",
+  "startedUTC": "2026-12-06T19:57:03.013318+00:00",
+  "nativeExecutions": 3,
+  "stages": [
+    {
+      "stage": "resolve",
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+        "--config-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+        "--skip-update",
+        "resolve"
+      ],
+      "pid": 78446,
+      "pgid": 78446,
+      "exit": 0,
+      "timeout": false,
+      "signals": [],
+      "seconds": 4.854,
+      "log": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/resolve.log",
+      "logSHA256": "8f5a27566d5c702628e39c360ac595b0388a55f569ed630dc7ec5ee61ad465a3",
+      "ownedGroupRemaining": [],
+      "groupEmpty": true
+    },
+    {
+      "stage": "test",
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/HanlinPlatform",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/2629bef21026acdbd8442fae",
+        "--config-path",
+        "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/native/config",
+        "--disable-automatic-resolution",
+        "--jobs",
+        "2",
+        "--filter",
+        "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+        "--xunit-output",
+        "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/results.xml"
+      ],
+      "pid": 78594,
+      "pgid": 78594,
+      "exit": 0,
+      "timeout": false,
+      "signals": [],
+      "seconds": 9.751,
+      "log": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/test.log",
+      "logSHA256": "91b5329919f7c907891b683fc7330132c1df83e3eefae7feb6af43222f37d8f2",
+      "ownedGroupRemaining": [],
+      "groupEmpty": true
+    }
+  ],
+  "owner": "/root/backlog_product",
+  "sourceReview": "069cdab209f79b4151abfa9024a878c66763f60f928112861bc91cf293524620",
+  "fixtureSourceReview": "ffc996118be18597816550d25039bf1c0d2c7dc4bff9aa8e662c1bffcd816c51",
+  "preservedPrior36Qualification": "0fc4042143848c18331c78f145663b35c1d6e29e955d7db9245e1649f3a40471",
+  "admissionSHA256": "70e629846d24b60b785698bf390888cad16e2a6969b517f68e4f2267ad17e3e8",
+  "postResolveResources": {
+    "atUTC": "2026-12-06T19:57:16.355163+00:00",
+    "positiveControlPID": 78348,
+    "native": [],
+    "nativeArgumentHashes": [],
+    "otherNativeGroups": [],
+    "nativeGroupCountIsNotAnAdmissionGate": true,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 65%\n",
+    "freePercentage": 65,
+    "freeBytes": 13827751936,
+    "uid501Processes": 969,
+    "uid501Means": "real UID from original ruid observation; effective UID retained separately",
+    "memorySamples": [
+      {
+        "monotonic": 1070851.12797025,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 65%\n",
+        "freePercentage": 65,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 2591754813,
+        "swapOutBytes": 832791298048,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 4096.00M  used = 2471.69M  free = 1624.31M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    12511.\nPages active:                                 319726.\nPages inactive:                               331026.\nPages speculative:                              1443.\nPages throttled:                                   0.\nPages wired down:                             221092.\nPages purgeable:                                4412.\n\"Translation faults\":                    50400618400.\nPages copy-on-write:                      1405336170.\nPages zero filled:                       21471819847.\nPages reactivated:                        3092154802.\nPages purged:                              172991121.\nFile-backed pages:                            393970.\nAnonymous pages:                              258225.\nPages stored in compressor:                   502085.\nPages occupied by compressor:                 129250.\nDecompressions:                           2827177747.\nCompressions:                             4113648119.\nPageins:                                  2418030534.\nPageouts:                                   10544843.\nSwapins:                                    42162053.\nSwapouts:                                   50829547.\n"
+      },
+      {
+        "monotonic": 1070853.203035333,
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 65%\n",
+        "freePercentage": 65,
+        "physicalBytes": 17179869184,
+        "pressureLevel": 1,
+        "swapUsedBytes": 2591754813,
+        "swapOutBytes": 832791298048,
+        "maxProcesses": 4000,
+        "maxProcessesPerRealUID": 3500,
+        "sysctl": "hw.memsize: 17179869184\nkern.maxproc: 4000\nkern.maxprocperuid: 3500\nvm.swapusage: total = 4096.00M  used = 2471.69M  free = 1624.31M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    15623.\nPages active:                                 316792.\nPages inactive:                               330956.\nPages speculative:                              1455.\nPages throttled:                                   0.\nPages wired down:                             220979.\nPages purgeable:                                4286.\n\"Translation faults\":                    50400634538.\nPages copy-on-write:                      1405337260.\nPages zero filled:                       21471822831.\nPages reactivated:                        3092154802.\nPages purged:                              172991249.\nFile-backed pages:                            393804.\nAnonymous pages:                              255399.\nPages stored in compressor:                   502050.\nPages occupied by compressor:                 129243.\nDecompressions:                           2827177782.\nCompressions:                             4113648119.\nPageins:                                  2418030549.\nPageouts:                                   10544843.\nSwapins:                                    42162053.\nSwapouts:                                   50829547.\n"
+      }
+    ],
+    "swapGrowthBytes": 0,
+    "swapOutGrowthBytes": 0,
+    "sampleSeconds": 2.075065082870424,
+    "processHeadroom": 2531,
+    "additionalProcessReserve": 16
+  },
+  "actualCases": 3,
+  "expectedInvocations": 3,
+  "expectedMethods": {
+    "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility": 3
+  },
+  "observedInvocations": [
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+      "invocations": 3,
+      "actualPassLine": "✔ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) with 3 test cases passed after 0.002 seconds.",
+      "identities": [
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "default"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "off"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "on"
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ],
+  "sourceInputsUnchanged": true,
+  "nativeCaseReadbackSHA256": "ea5117635fc52e47f57be732a5d806d7e324bb95091740d06548cd9321437223",
+  "ownedGroupRemaining": [],
+  "allOwnedGroupsEmpty": true,
+  "finishedUTC": "2026-12-06T19:57:26.154747+00:00",
+  "nativePlatform": "macOS",
+  "iOSAccepted": false,
+  "fullApplicationBuild": false
+}

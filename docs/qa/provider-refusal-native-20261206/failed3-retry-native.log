@@ -1,0 +1,22 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 10]
+[1 / 7] OpenTelemetryApi
+[1 / 5] HanlinChatCoreTests-product
+[2 / 5] HanlinChatCoreTests-product
+[4 / 7] HanlinChatCoreTests-product
+[9 / 11] HanlinChatCoreTests-product
+[11 / 11] HanlinChatCoreTests-product
+Build complete! (4,95 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original provider refusal boundaries" started.
+◇ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+◇ Test case passing 1 argument setting → "default" to privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+◇ Test case passing 1 argument setting → "off" to privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+◇ Test case passing 1 argument setting → "on" to privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+✔ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) with 3 test cases passed after 0.002 seconds.
+✔ Suite "Original provider refusal boundaries" passed after 0.002 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.002 seconds.

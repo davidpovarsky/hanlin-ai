@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PEER_PASS_ONLY_ORIGINAL_FAILED_THREE_RETRY_PENDING",
+  "reviewer": "/root/hanlin_release",
+  "atUTC": "2026-12-06T19:51:24.220193+00:00",
+  "manifestSHA256": "43da64131c48b4139b6640587e2d81216244247f1025904adf3661cc7daf5a93",
+  "diffSHA256": "78ac71a604d49535fe25a4ef14af70e32e5ed7a89101e50a41361141f94a0f3c",
+  "planSHA256": "3d8b0050a951211e4c1a0ecf8ae4122bc4b483a38bf13ba8e5967e4e29ffd99b",
+  "testAfterSHA256": "66d10fb4e614e61185aed405c30b054714eca28a3b3c20a810c82a4c84579351",
+  "base": "7c67104d9d08675906dd3e5448f20379d64110a8",
+  "sourceOnlyChangedPath": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/HanlinProviderRefusalTests.swift",
+  "wholeBeforeReconstructedByOnlyTwoReplacements": true,
+  "nativeFailureEvidence": {
+    "log": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-7c67104d-attempt01/test.log",
+    "sha256": "046fa1c0284dc9128ab2ba501be8a04cde3daa40c50c395b61e8942c94eb7819",
+    "actualIssueCount": 3,
+    "actualIssues": [
+      "\u2718 Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) recorded an issue with 1 argument setting \u2192 \"default\" at HanlinProviderRefusalTests.swift:129:9: Expectation failed: try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools)",
+      "\u2718 Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) recorded an issue with 1 argument setting \u2192 \"off\" at HanlinProviderRefusalTests.swift:129:9: Expectation failed: try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools)",
+      "\u2718 Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) recorded an issue with 1 argument setting \u2192 \"on\" at HanlinProviderRefusalTests.swift:129:9: Expectation failed: try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools)"
+    ]
+  },
+  "retained36QualificationSHA256": "0fc4042143848c18331c78f145663b35c1d6e29e955d7db9245e1649f3a40471",
+  "retainedQualificationPaths": [
+    "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-7c67104d-attempt01/QUALIFIED-PASS36.json"
+  ],
+  "assessment": [
+    "No blocking source finding. Only the existing option-preservation method changes its test serialization. Sorted object keys remove representation-order variation; complete prompt/tool values, array order, nested schema, tool count and all other option/raw-visibility assertions remain.",
+    "Both complete values are encoded with one original JSONEncoder outside the assertion and compared as named Data. Any real encoding throw still fails the native method and is not swallowed. No production/provider wire encoding changes.",
+    "Removing exactly the two replacement blocks reconstructs the entire original test file byte-for-byte; the original7 production files, other15 methods and fixture/helper bodies remain unchanged.",
+    "Actual raw39 log contains exactly three issues in the original tools encoding equality for default/off/on. The proposed original singleton-method filter retries those three only; it does not replay the36 passed invocations or rewrite the failed raw receipt."
+  ],
+  "nativeExecutionsByReviewer": 0,
+  "runtimeRetryInvocations": 3,
+  "existing36RemainPreserved": true
+}
