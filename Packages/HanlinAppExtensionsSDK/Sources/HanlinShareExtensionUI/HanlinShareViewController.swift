@@ -77,16 +77,9 @@ open class HanlinShareViewController: UIViewController {
             let store = try HanlinShareInboxStore(container: hostConfiguration.storageContainer(in: container, createIfNeeded: true))
             let batchID = try store.begin()
             staging = (store, batchID)
-            let providers = extensionContext?.inputItems
-                .compactMap { $0 as? NSExtensionItem }
-                .flatMap { $0.attachments ?? [] } ?? []
-            var items: [HanlinShareItem] = []
-            for (ordinal, provider) in providers.enumerated() {
-                try Task.checkCancellation()
-                items.append(try await HanlinShareItemLoader.load(
-                    provider, store: store, batchID: batchID, ordinal: ordinal
-                ))
-            }
+            let inputs = extensionContext?.inputItems
+                .compactMap { $0 as? NSExtensionItem } ?? []
+            let items = try await HanlinShareItemLoader.load(inputs, store: store, batchID: batchID)
             try Task.checkCancellation()
             _ = try store.commit(batchID, items: items)
             staging = nil
