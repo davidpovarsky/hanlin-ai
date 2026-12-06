@@ -22,12 +22,14 @@ struct HanlinSidebarActions: View {
                     .frame(minWidth: 44, minHeight: 44)
             }
             .accessibilityIdentifier("hanlin-vision-tab")
+            .accessibilityActivationPoint(UnitPoint.center)
             Spacer(minLength: 12)
             Button(action: onOpenSettings) {
                 Label(hanlin: "Settings", systemImage: "gearshape")
                     .frame(minWidth: 44, minHeight: 44)
             }
             .accessibilityIdentifier("hanlin-settings-tab")
+            .accessibilityActivationPoint(UnitPoint.center)
         }
         .labelStyle(.iconOnly)
         .font(.title2)
