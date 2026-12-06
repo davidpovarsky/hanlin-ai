@@ -1376,25 +1376,66 @@ struct HanlinAskTemporaryConversationTests {
 
     @Test func publicReturnOnlyUsesTheOriginalSavedDefaultAndTypedValue() async throws {
         try await withFixture { f in
-            try await withPublicEntryTransport(f, answers: ["Original saved public answer"]) { host in
+            try await withPublicEntryTransport(f, answers: [
+                "Original saved public answer",
+                #"{"title":"Original saved public metadata","icon":"doc.text"}"#
+            ]) { host in
                 var intent = AskHanlinIntent()
                 #expect(intent.conversationStorage == .saved && intent.responseMode == .returnOnly)
                 let models = try f.application.models()
                 intent.model = HanlinAskModelEntity(try #require(models.first { $0.id == f.model.id }))
                 intent.toolMode = .off
                 intent.prompt = "Original saved public question"
+                // The original optimizer preference resolver must select this
+                // owned fixture too; never dispatch to a different configured provider.
+                guard case .sdk(let metadataTarget) = try SystemOptimizer(context: f.context)
+                    .metadataTarget(fallbackModelID: f.model.id) else {
+                    Issue.record("The original metadata target must be the owned loopback fixture")
+                    return
+                }
+                try #require(metadataTarget.modelID == f.model.name)
+                try #require(metadataTarget.endpoint.absoluteString == f.provider.requestURL)
                 let performed = try await intent.perform()
                 let value = try #require(performed.value)
                 let id = try #require(UUID(uuidString: value.conversationID))
                 defer { try? f.application.deleteConversation(id) }
                 let original = try f.application.record(id)
+                // Saved conversations schedule the original second engine request.
+                // Keep its owner/transport alive until the real metadata apply completes.
+                for _ in 0..<500 {
+                    if original.name == "Original saved public metadata" && original.icon == "doc.text" { break }
+                    try await Task.sleep(for: .milliseconds(10))
+                }
+                try #require(original.name == "Original saved public metadata" && original.icon == "doc.text")
                 #expect(original.modelContext === f.context && original.selectedModelID == f.model.id)
                 #expect(value.response == "Original saved public answer" && value.status == "success")
                 #expect(value.conversationStorage == .saved && value.modelRecordID == f.model.id.uuidString)
                 let output = try JSONDecoder().decode(HanlinAskResultEnvelope.self, from: Data(value.responseJSON.utf8))
                 #expect(output.response == value.response && output.conversationID == id)
                 #expect(output.messages.map(\.text) == [value.response])
-                let bodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+                let allBodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+                try #require(allBodies.count == 2)
+                let metadataInstruction = HanlinConversationMetadataPolicy.instruction(
+                    languageTag: Locale.preferredLanguages.first ?? "en")
+                var bodies: [Data] = []
+                var metadataBodies: [Data] = []
+                for data in allBodies {
+                    let request = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+                    let messages = try #require(request["messages"] as? [[String: Any]])
+                    #expect(request["model"] as? String == f.model.name)
+                    #expect(request["stream"] as? Bool == true)
+                    #expect(messages.contains {
+                        $0["role"] as? String == "user" && $0["content"] as? String == "Original saved public question"
+                    })
+                    if messages.contains(where: {
+                        $0["role"] as? String == "system" && $0["content"] as? String == metadataInstruction
+                    }) {
+                        metadataBodies.append(data)
+                    } else {
+                        bodies.append(data)
+                    }
+                }
+                #expect(metadataBodies.count == 1)
                 #expect(bodies.count == 1)
                 #expect(try f.application.conversations().contains { $0.id == id })
                 try f.context.save()
@@ -1403,6 +1444,7 @@ struct HanlinAskTemporaryConversationTests {
                 let optionalID: UUID? = id
                 let persisted = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == optionalID }))
                 try #require(persisted.count == 1)
+                #expect(persisted[0].name == "Original saved public metadata" && persisted[0].icon == "doc.text")
                 #expect(persisted[0].messages?.filter { $0.role == "assistant" }.map(\.text) == [value.response])
                 #expect(throws: HanlinApplicationError.self) { try f.application.temporaryConversation(id) }
             }
