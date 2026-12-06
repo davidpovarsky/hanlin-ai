@@ -1,4 +1,5 @@
 import SwiftUI
+import HanlinPresentationKit
 
 /// The original HanlinOrganizerDock's bounded, bottom-aligned back/front
 /// layer host, extracted from AI_HLY/Downstream/ChatInput/OrganizerDock/
@@ -33,17 +34,99 @@ public struct HanlinOrganizerDockLayers<Drawer: View, Composer: View>: View {
     }
 }
 
-/// Optional, host-owned active accessory content. The shell supplies its
-/// material and layer geometry; this value is only an extension point.
-/// Type erasure keeps the established four-generic-parameter public
-/// HanlinMorphComposer API compatible with existing SDK consumers.
+/// A continuous, bottom-anchored geometry shared by the accessory tray and
+/// the native action-panel material. Endpoints are exact; no measured page
+/// or view identity is exchanged when the gesture commits.
+public struct HanlinDrawerMorphGeometry: Equatable {
+    public static let handleHeight: CGFloat = 32
+    public let progress: CGFloat
+    public let height: CGFloat
+    public let leadingInset: CGFloat
+    public let trailingInset: CGFloat
+    public let cornerRadius: CGFloat
+    public let gap: CGFloat
+    public let rearUnderlap: CGFloat
+    public let nativeExtension: CGFloat
+    public let merge: CGFloat
+    public let toolbarReveal: CGFloat
+    public let contentInset: CGFloat
+    public let gripHeight: CGFloat
+
+    public static func clamp(_ value: CGFloat) -> CGFloat {
+        value.isFinite ? min(1, max(0, value)) : 0
+    }
+    public static func smooth(_ value: CGFloat) -> CGFloat {
+        let t = clamp(value)
+        return t * t * (3 - 2 * t)
+    }
+    public static func lerp(_ start: CGFloat, _ end: CGFloat, _ p: CGFloat) -> CGFloat {
+        start + (end - start) * clamp(p)
+    }
+    public static func forwardProgress(upward: CGFloat, start: CGFloat, maximum: CGFloat) -> CGFloat {
+        let onset = max(80, min(160, maximum - start))
+        return clamp((upward - onset) / 140)
+    }
+    public static func reverseProgress(downward: CGFloat, start: CGFloat) -> CGFloat {
+        clamp(start - downward / 140)
+    }
+
+    public init(progress: CGFloat, drawerHeight: CGFloat, naturalHeight: CGFloat,
+                availableHeight: CGFloat, inputHeight: CGFloat, toolbarHeight: CGFloat,
+                accessoryHeight: CGFloat = 0) {
+        let p = Self.clamp(progress)
+        self.progress = p
+        let grip: CGFloat = 24
+        let inset = HanlinMorphStyle.panelInset
+        let spacing = HanlinMorphStyle.panelContentSpacing
+        let contentBudget = max(0, HanlinMorphGeometry.pageBudget(
+            availableHeight: availableHeight, accessoryHeight: accessoryHeight,
+            inputHeight: inputHeight, toolbarHeight: toolbarHeight) - grip - spacing)
+        let fullContent = min(max(0, naturalHeight - Self.handleHeight), contentBudget)
+        let panelHeight = grip + toolbarHeight + 2 * spacing + 2 * inset + fullContent
+        let base = max(0, drawerHeight)
+        height = Self.lerp(base, max(base, panelHeight), p)
+        leadingInset = (HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing + 10) * (1 - p)
+        trailingInset = 10 * (1 - p)
+        cornerRadius = Self.lerp(HanlinMorphStyle.inputCornerRadius, HanlinMorphStyle.panelCornerRadius, p)
+        gap = HanlinMorphStyle.panelInputSpacing * p
+        rearUnderlap = Self.lerp(min(38, max(12, inputHeight - 14)), 0, p)
+        // The native glass starts above the original merger distance, then
+        // approaches the actual plus along with the expanding leading edge.
+        // Its final extension is exactly the native plus-open panel extension.
+        let approach = Self.smooth((p - 0.12) / 0.88)
+        nativeExtension = Self.lerp(-(HanlinMorphStyle.glassMergeDistance + 14),
+                                    HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight), approach)
+        merge = Self.smooth((p - 0.08) / 0.76)
+        toolbarReveal = Self.smooth((p - 0.42) / 0.58)
+        contentInset = inset * p
+        gripHeight = Self.lerp(Self.handleHeight, grip, p)
+    }
+}
+
+/// Host-owned attachment data and resize state. The SDK owns the gesture,
+/// material, grip and panel geometry; the same content is mounted at both
+/// endpoints. This is an experimental API on the drawer-morph branch.
 @MainActor
 public struct HanlinOrganizerDrawer {
     public let height: CGFloat
+    public let naturalHeight: CGFloat
+    public let maximumHeight: CGFloat
+    public let automaticHeight: CGFloat
+    public let count: Int
+    let onResize: (CGFloat?) -> Void
+    let onMeasure: (CGFloat) -> Void
     let content: AnyView
 
-    public init<Content: View>(height: CGFloat, @ViewBuilder content: () -> Content) {
+    public init<Content: View>(height: CGFloat, naturalHeight: CGFloat, maximumHeight: CGFloat,
+        automaticHeight: CGFloat, count: Int, onResize: @escaping (CGFloat?) -> Void,
+        onMeasure: @escaping (CGFloat) -> Void, @ViewBuilder content: () -> Content) {
         self.height = height.isFinite ? max(0, height) : 0
+        self.naturalHeight = naturalHeight.isFinite ? max(32, naturalHeight) : 32
+        self.maximumHeight = maximumHeight.isFinite ? max(0, maximumHeight) : 0
+        self.automaticHeight = automaticHeight
+        self.count = count
+        self.onResize = onResize
+        self.onMeasure = onMeasure
         self.content = AnyView(content())
     }
 }

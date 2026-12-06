@@ -241,3 +241,50 @@ the user's unsubmitted draft. No model call is made. Reset removes only the
 most recent demo pair. The SDK indicator now accepts optional orb size and
 particle density without changing its defaults. The UI tests assert the main
 composer remains mounted and that the former modal navigation bar is absent.
+
+## 1.4.2 (16) — body-aligned drawer and reversible morph experiment
+
+Based on the already published response-motion lab revision f3679f1b.
+This independent experiment preserves the existing content components.
+The rear drawer uses the actual input-body width (excluding launcher and
+gap), symmetric body insets, tucked underlap, and a masked rear seam.
+The original foreground's glass remains independent until deliberate
+expansion. A normal drag resizes the rear drawer; substantial further
+upward travel interpolates drawer width/height and launcher rotation.
+Releasing beyond the threshold hands off to the existing native Morph
+action panel, on its Active items page using the same accessory content.
+The active-page grip supports an interactive downward return, as well
+as a tap and native close controls. No new runtime or attachment editor.
+The threshold is a provisional lab design value, not a production policy.
+
+## 1.4.3 (17) — continuous native glass morph
+
+The active accessory surface no longer swaps the rear drawer for a measured
+detail page at the end of a gesture. The SDK owns a single progress scalar,
+one grip gesture and a stable content viewport. The native panel material
+keeps its original glass ID and travels toward the plus in the original
+GlassEffectContainer; the independently tucked rear material recedes.
+The leading inset, height, native material approach, radius, grip, toolbar
+reveal and launcher rotation derive from the same progress. Both gesture
+commit endpoints preserve the surface/content identity. The gesture uses
+unanimated direct changes and a non-bouncing smooth settle. Natural height
+measurement is held during dragging and settling. Other action center pages
+continue using the native measured panel.
+
+## 1.4.4 (18) — frame-coherent native glass
+
+Build 17's actual screenshot exposed a residual line from an opacity-zero
+native glass shape. It also exposed that the content AX bounds end at
+the editor while the rear material intentionally continues underneath.
+The progress driver now animates one scalar and derives every geometry
+value from the presentation sample. Inactive glass uses Glass.identity
+rather than opacity alone. Simulator QA exposes the actual rear
+material frame, independently of its content frame, and checks both.
+
+## 1.4.5 (19) — non-interfering geometry diagnostics
+
+The frame probe no longer creates a separate accessibility element covering
+the drawer. Actual SwiftUI global frame measurements of the rear material,
+editor and launcher are included in the existing grip's accessibility value
+only for the simulator test launch argument. The original nested attachment
+rails no longer inherit the collapsed vertical scroll-disable environment.
