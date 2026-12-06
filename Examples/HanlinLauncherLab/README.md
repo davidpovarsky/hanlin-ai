@@ -241,3 +241,18 @@ the user's unsubmitted draft. No model call is made. Reset removes only the
 most recent demo pair. The SDK indicator now accepts optional orb size and
 particle density without changing its defaults. The UI tests assert the main
 composer remains mounted and that the former modal navigation bar is absent.
+
+## 1.4.2 (16) — Content-driven bidi word reveal
+
+The new ML-231 streaming choice now resolves each prose paragraph from its
+first strong Unicode bidi character, independent of the interface language.
+The original streaming/layout choice is unchanged. English, Hebrew, Arabic
+and mixed runs preserve the canonical attributed text, list geometry,
+selection and attachments. The word layer uses the actual native TextKit
+selection rectangle and, for embedded opposite-direction runs, verified
+grapheme geometry. It never mirrors the full paragraph or inherits its
+alignment/indents into an isolated word raster. Ambiguous, wrapped or
+nonmatching geometry falls back to native alpha reveal without moving
+glyphs. Three additional inline bidi fixtures exercise alternating
+paragraphs, punctuation/numbers/quotes and Arabic/Hebrew/English.
+Dependency pin: 0b35527517ac452da66a7468d86b2f5811341baa.
