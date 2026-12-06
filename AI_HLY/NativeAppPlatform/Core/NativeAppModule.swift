@@ -14,12 +14,6 @@ protocol NativeAppModule {
 
     func makeRootView(context: NativeAppContext, route: NativeAppRoute?) -> AnyView
 
-    /// Thin AI adapters. These must reuse the same Core services as the full app.
-    func assistantTools(context: NativeAppContext) -> [NativeTool]
-
-    /// Compact UI providers that can render app data inside chat.
-    func chatCards(context: NativeAppContext) -> [NativeChatCardProvider]
-
     /// Full capability projection preserving both supported requests and diagnostics.
     func capabilityProjection(context: NativeAppContext) -> NativeCapabilityProjection
 
@@ -34,9 +28,6 @@ extension NativeAppModule {
         return makeRootView(context: routedContext)
     }
 
-    func assistantTools(context: NativeAppContext) -> [NativeTool] { [] }
-    func chatCards(context: NativeAppContext) -> [NativeChatCardProvider] { [] }
-
     func capabilityProjection(context: NativeAppContext) -> NativeCapabilityProjection {
         if let canonical = canonicalRegistration {
             return NativeCapabilityProjection(declarations: canonical.descriptor.capabilities)
@@ -49,10 +40,4 @@ extension NativeAppModule {
     }
 
     var canonicalRegistration: (any HanlinStaticMiniAppRegistration)? { nil }
-}
-
-@MainActor
-protocol NativeChatCardProvider {
-    var id: String { get }
-    var title: String { get }
 }

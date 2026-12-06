@@ -22,13 +22,7 @@ struct NativeAppWikipediaAppModule: NativeAppModule {
         NativeAppWikipediaExports.rootView(context: context)
     }
 
-    func assistantTools(context: NativeAppContext) -> [NativeTool] {
-        NativeAppWikipediaExports.assistantTools(context: context)
-    }
 
-    func chatCards(context: NativeAppContext) -> [NativeChatCardProvider] {
-        [NativeAppWikipediaChatCardProvider()]
-    }
 
     var capabilityProjection: NativeCapabilityProjection {
         NativeCapabilityProjection(declarations: registration.descriptor.capabilities)

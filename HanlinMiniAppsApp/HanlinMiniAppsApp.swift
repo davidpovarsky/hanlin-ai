@@ -13,7 +13,7 @@ import HanlinMiniAppsBridge
 /// model or assistant credential adapter is configured in the MiniApps target.
 @main
 struct HanlinMiniAppsApplication: App {
-    @UIApplicationDelegateAdaptor(HanlinNotificationApplicationDelegate.self) private var notificationDelegate
+    @UIApplicationDelegateAdaptor(HanlinScriptingNotificationApplicationDelegate.self) private var notificationDelegate
     var body: some Scene {
         WindowGroup(id: "miniapps-root", for: HanlinMiniAppsRootScene.self) { $scene in
             HanlinMiniAppsWindow(requestID: Binding(

@@ -11,18 +11,26 @@ import UserNotifications
 /// The service extension handles mutable remote alerts; this delegate also
 /// handles local/nonmutable notifications delivered to or opened in the Host.
 @MainActor
-public final class HanlinNotificationApplicationDelegate: NSObject, UIApplicationDelegate {
+public class HanlinScriptingNotificationApplicationDelegate: NSObject, UIApplicationDelegate {
     private var notificationDelegate: HanlinNotificationCenterDelegate?
 
     public override init() { super.init() }
 
+    // Standalone scripting has no agent owner. The original AI subclass supplies
+    // its existing registered-context callbacks; these defaults grant no run.
+    func registerAgentTriggerBackgroundTaskFromHost() -> Bool { false }
+
+    func receiveAgentTriggerEvent(_ event: HanlinAgentTriggerEvent) async throws -> [UUID]? { nil }
+
     public func application(_ application: UIApplication,
                             didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         let center = UNUserNotificationCenter.current()
-        let delegate = HanlinNotificationCenterDelegate(previous: center.delegate)
+        let delegate = HanlinNotificationCenterDelegate(previous: center.delegate) { [weak self] event in
+            _ = try? await self?.receiveAgentTriggerEvent(event)
+        }
         notificationDelegate = delegate
         center.delegate = delegate
-        _ = HanlinApplicationContext.registerAgentTriggerBackgroundTaskFromHost()
+        _ = registerAgentTriggerBackgroundTaskFromHost()
         return true
     }
     public func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
@@ -30,11 +38,10 @@ public final class HanlinNotificationApplicationDelegate: NSObject, UIApplicatio
         // Decode before crossing a task boundary; no credential/payload is written to diagnostics.
         let event = HanlinAgentNotificationIngress.push(userInfo)
         Task { @MainActor in
-            guard let context = HanlinApplicationContextRegistry.soleContext() else {
-                completionHandler(.noData); return
-            }
             do {
-                let ids = try await context.receiveAgentTriggerEvent(event)
+                guard let ids = try await receiveAgentTriggerEvent(event) else {
+                    completionHandler(.noData); return
+                }
                 completionHandler(ids.isEmpty ? .noData : .newData)
             } catch { completionHandler(.failed) }
         }
@@ -46,16 +53,19 @@ public final class HanlinNotificationApplicationDelegate: NSObject, UIApplicatio
 private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate {
     private static let logger = Logger(subsystem: "com.hanlin.ai", category: "NotificationIngress")
     private let previous: (any UNUserNotificationCenterDelegate)?
+    private let receiveAgentEvent: @Sendable (HanlinAgentTriggerEvent) async -> Void
 
-    init(previous: (any UNUserNotificationCenterDelegate)?) {
+    init(previous: (any UNUserNotificationCenterDelegate)?,
+         receiveAgentEvent: @escaping @Sendable (HanlinAgentTriggerEvent) async -> Void) {
         self.previous = previous
+        self.receiveAgentEvent = receiveAgentEvent
         super.init()
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async -> Int {
         await receive(notification.request.content.userInfo)
-        await HanlinAgentNotificationIngress.deliver(HanlinAgentNotificationIngress.notification(notification, actionID: nil))
+        await receiveAgentEvent(HanlinAgentNotificationIngress.notification(notification, actionID: nil))
         // No original delegate meant no foreground presentation. Preserve that
         // behavior and any installed delegate's actual presentation decision.
         guard let previous,
@@ -74,7 +84,7 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
         if response.actionIdentifier != UNNotificationDismissActionIdentifier {
             await receive(response.notification.request.content.userInfo)
         }
-        await HanlinAgentNotificationIngress.deliver(HanlinAgentNotificationIngress.notification(
+        await receiveAgentEvent(HanlinAgentNotificationIngress.notification(
             response.notification, actionID: response.actionIdentifier,
             responseText: (response as? UNTextInputNotificationResponse)?.userText))
         guard let previous,
@@ -148,8 +158,4 @@ private enum HanlinAgentNotificationIngress {
         return decoded
     }
 
-    static func deliver(_ event: HanlinAgentTriggerEvent) async {
-        guard let context = await HanlinApplicationContextRegistry.soleContext() else { return }
-        _ = try? await context.receiveAgentTriggerEvent(event)
-    }
 }
