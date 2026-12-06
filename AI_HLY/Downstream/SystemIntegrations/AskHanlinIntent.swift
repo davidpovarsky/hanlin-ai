@@ -31,10 +31,18 @@ public struct AskHanlinIntent: AppIntent {
     public var capabilities: [HanlinAskCapabilityEntity]?
     @Parameter(title: LocalizedStringResource("Use Search", table: "HanlinAppIntents"), default: false)
     public var search: Bool
+    @Parameter(title: LocalizedStringResource("Use Knowledge", table: "HanlinAppIntents"), default: false)
+    public var knowledge: Bool
     @Parameter(title: LocalizedStringResource("Use Reasoning", table: "HanlinAppIntents"), default: false)
     public var reasoning: Bool
     @Parameter(title: LocalizedStringResource("Thinking Length", table: "HanlinAppIntents"), default: 0)
     public var thinkingLength: Int
+    @Parameter(title: LocalizedStringResource("Temperature", table: "HanlinAppIntents"))
+    public var temperature: Double?
+    @Parameter(title: LocalizedStringResource("Top P", table: "HanlinAppIntents"))
+    public var topP: Double?
+    @Parameter(title: LocalizedStringResource("Maximum Output Tokens", table: "HanlinAppIntents"))
+    public var maxTokens: Int?
     @Parameter(title: LocalizedStringResource("System Message", table: "HanlinAppIntents"))
     public var systemMessage: String?
 
@@ -50,8 +58,12 @@ public struct AskHanlinIntent: AppIntent {
             \.$useTools
             \.$capabilities
             \.$search
+            \.$knowledge
             \.$reasoning
             \.$thinkingLength
+            \.$temperature
+            \.$topP
+            \.$maxTokens
             \.$systemMessage
         }
     }
@@ -61,8 +73,9 @@ public struct AskHanlinIntent: AppIntent {
         var answer = try await HanlinAskConversation.run(
             prompt: prompt, files: files ?? [], urls: urls ?? [],
             conversationID: conversationID, modelID: model?.id, tools: useTools,
-            capabilities: capabilities ?? [], search: search, reasoning: reasoning,
-            thinkingLength: thinkingLength, systemMessage: systemMessage
+            capabilities: capabilities ?? [], search: search, knowledge: knowledge, reasoning: reasoning,
+            thinkingLength: thinkingLength, temperature: temperature, topP: topP,
+            maxTokens: maxTokens, systemMessage: systemMessage
         ) { approval in
             guard responseMode == .showResponse else { throw HanlinAskError.interactionRequired }
             let allow = IntentChoiceOption(title: LocalizedStringResource("Allow", table: "HanlinAppIntents"))
@@ -79,16 +92,16 @@ public struct AskHanlinIntent: AppIntent {
             // allowed to throw cancellation; never convert it into a result.
             let finish = IntentChoiceOption(title: LocalizedStringResource("Finish", table: "HanlinAppIntents"))
             let chosen = try await requestChoice(between: [askMore, finish],
-                view: HanlinAskResponseView(response: answer.response))
-            answer.status = chosen == finish ? .finish : .success
+                view: HanlinAskResponseView(messages: answer.messages))
+            answer.output.status = chosen == finish ? .finish : .success
         }
         try Task.checkCancellation()
-        return .result(value: try HanlinAskResponseEntity(answer))
+        return .result(value: try HanlinAskResponseEntity(answer.output))
     }
 }
 
 private struct HanlinAskResponseView: View {
-    let response: String
+    let messages: [HanlinConversationMessageSnapshot]
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
@@ -98,8 +111,14 @@ private struct HanlinAskResponseView: View {
                 Text(verbatim: "Hanlin").font(.headline)
             }
             ScrollView {
-                HanlinMessageMarkdownView(text: response)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(messages) { message in
+                        ChatMarkdownView(text: message.text, allowsRemoteImages: false)
+                            .environment(\.hanlinMessageCitations,
+                                         HanlinAskCompletedResponse.citations(for: message))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
             }
         }
         .padding()

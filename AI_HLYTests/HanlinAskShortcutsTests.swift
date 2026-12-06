@@ -102,6 +102,32 @@ struct HanlinAskShortcutsTests {
         #expect(try Data(contentsOf: input) == bytes)
     }
 
+
+    @Test func systemPreviewKeepsOnlyAdmittedSnapshotsAndOriginalCitationIdentity() throws {
+        let current = UUID(), group = UUID(), model = UUID()
+        let row = HanlinConversationMessageSnapshot(id: current, text: "Actual answer",
+            nativeUIBlocksJSON: #"{"original":"payload"}"#,
+            agentRunJSON: "invalid legacy value",
+            presentationSnapshot: Data([4, 5, 6]), modelName: "actual-model", groupID: group)
+        let other = HanlinConversationMessageSnapshot(id: UUID(), text: "Earlier answer",
+            modelName: "old-model")
+        let tool = HanlinConversationMessageSnapshot(id: UUID(), role: "tool",
+            text: "Private tool output", modelName: "actual-model", groupID: group)
+        let value = try HanlinAskCompletedResponse.completed(conversationID: UUID(),
+            responseRowID: current, modelRecordID: model, agentID: nil,
+            state: .completed, rows: [other, tool, row])
+        #expect(value.messages.map(\.id) == [current])
+        #expect(value.messages.first?.nativeUIBlocksJSON == row.nativeUIBlocksJSON)
+        #expect(value.messages.first?.presentationSnapshot == row.presentationSnapshot)
+        #expect(value.output.response == "Actual answer")
+        let citations = HanlinAskCompletedResponse.citations(for: row)
+        #expect(citations.messageID == current && citations.isComplete)
+        #expect(citations.sources.isEmpty)
+        let encoded = String(decoding: try value.output.jsonData(), as: UTF8.self)
+        #expect(!encoded.contains("Private tool output") && !encoded.contains("Earlier answer"))
+        #expect(!encoded.contains("invalid legacy value"))
+    }
+
     @Test func imageInputKeepsItsBytesAndDoesNotCreateDocumentStorage() throws {
         let bytes = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==")!
         let prepared = try HanlinAskPreparedFiles.prepare([IntentFile(data: bytes, filename: "pixel.png", type: .png)])

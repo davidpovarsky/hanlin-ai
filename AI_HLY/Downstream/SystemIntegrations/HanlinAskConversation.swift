@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 
 enum HanlinAskError: LocalizedError {
     case unavailableApplication, missingInput, invalidConversation, unavailableModel
-    case unsupportedImages, unsupportedSearch, unsupportedReasoning, toolsDisabled
+    case unsupportedImages, unsupportedSearch, unsupportedKnowledge, unsupportedReasoning, toolsDisabled
     case interactionRequired, invalidFile, incompleteResponse
 
     var errorDescription: String? {
@@ -23,6 +23,8 @@ enum HanlinAskError: LocalizedError {
             String(localized: "The selected model does not accept images.", bundle: HanlinLocalization.bundle)
         case .unsupportedSearch:
             String(localized: "The selected model does not support search.", bundle: HanlinLocalization.bundle)
+        case .unsupportedKnowledge:
+            String(localized: "The selected model does not support knowledge retrieval.", bundle: HanlinLocalization.bundle)
         case .unsupportedReasoning:
             String(localized: "The selected model does not support reasoning.", bundle: HanlinLocalization.bundle)
         case .toolsDisabled:
@@ -84,6 +86,34 @@ struct HanlinAskResultEnvelope: Codable, Equatable, Sendable {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         return try encoder.encode(self)
+    }
+}
+
+/// Keeps the original admitted message snapshots for the system's response view.
+/// Only the versioned public value is returned to following Shortcut actions.
+struct HanlinAskCompletedResponse: Sendable {
+    var output: HanlinAskResultEnvelope
+    let messages: [HanlinConversationMessageSnapshot]
+
+    static func completed(conversationID: UUID, responseRowID: UUID,
+                          modelRecordID: UUID, agentID: UUID?,
+                          state: HanlinConversationControllerState,
+                          rows: [HanlinConversationMessageSnapshot]) throws -> Self {
+        let output = try HanlinAskResultEnvelope.completed(conversationID: conversationID,
+            responseRowID: responseRowID, modelRecordID: modelRecordID,
+            agentID: agentID, state: state, rows: rows)
+        let admittedIDs = Set(output.messages.map(\.id))
+        let messages = rows.filter { $0.role == "assistant" && admittedIDs.contains($0.id) }
+            .sorted { $0.timestamp < $1.timestamp }
+        return .init(output: output, messages: messages)
+    }
+
+    static func citations(for message: HanlinConversationMessageSnapshot) -> HanlinMessageCitations {
+        let run = message.agentRunJSON.flatMap { $0.data(using: .utf8) }
+            .flatMap { try? JSONDecoder().decode(AgentRun.self, from: $0) }
+        return .init(messageID: message.id, evidence: run?.evidenceItems ?? [],
+                     transcript: run?.transcriptItems ?? [], resources: message.resources,
+                     isComplete: true)
     }
 }
 
@@ -179,10 +209,11 @@ enum HanlinAskConversation {
 
     static func run(prompt: String?, files: [IntentFile], urls: [URL],
                     conversationID: String?, modelID: UUID?, tools: Bool,
-                    capabilities: [HanlinAskCapabilityEntity], search: Bool,
-                    reasoning: Bool, thinkingLength: Int, systemMessage: String?,
+                    capabilities: [HanlinAskCapabilityEntity], search: Bool, knowledge: Bool,
+                    reasoning: Bool, thinkingLength: Int, temperature: Double?,
+                    topP: Double?, maxTokens: Int?, systemMessage: String?,
                     onApproval: @escaping @MainActor (HanlinConversationApproval) async throws -> Bool)
-        async throws -> HanlinAskResultEnvelope {
+        async throws -> HanlinAskCompletedResponse {
         try Task.checkCancellation()
         let text = prompt ?? ""
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !files.isEmpty || !urls.isEmpty else {
@@ -215,6 +246,7 @@ enum HanlinAskConversation {
             selected = model
         }
         if search && !selected.supportsSearch { throw HanlinAskError.unsupportedSearch }
+        if knowledge && !selected.supportsSearch { throw HanlinAskError.unsupportedKnowledge }
         if reasoning && !selected.supportsReasoning { throw HanlinAskError.unsupportedReasoning }
         let catalog = self.capabilities()
         let attachments = try capabilities.map { entity in
@@ -242,7 +274,8 @@ enum HanlinAskConversation {
         let controller = try application.conversationController(id)
         let request = HanlinConversationRequest(text: text, modelRecordID: selected.id,
             images: prepared.images, documents: prepared.documents, urls: urls,
-            search: search, tools: tools, reasoning: reasoning, thinkingLength: thinkingLength,
+            search: search, knowledge: knowledge, tools: tools, reasoning: reasoning,
+            thinkingLength: thinkingLength, temperature: temperature, topP: topP, maxTokens: maxTokens,
             systemMessage: systemMessage, capabilityAttachments: attachments)
         let stream = try controller.send(request) { admitted = $0 }
         requestAccepted = true
