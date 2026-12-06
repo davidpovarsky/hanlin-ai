@@ -21,8 +21,6 @@ struct LabMessage: Identifiable {
     var selectedConfigurations: [HanlinCapabilityAttachment] = []
     var attachmentNames: [String] = []
     var responseStartedAt: Date? = nil
-    var responsePhase: HanlinOrbPhase = .scanning
-    var responseTitle: String? = nil
     var isThinking = false
     var showsResponsePhotos = false
     var photoReplay = 0
@@ -181,6 +179,7 @@ final class LabSession {
     private var responseFixture: ResponseFixture?
     private var responsePhaseIndex = 0
     private var activityCursor = 0
+    private var activityInterval: Double = 1.4
     private var activityEvents: [LabActivityEvent] = []
     private var conversationID = UUID()
 
@@ -280,7 +279,23 @@ final class LabSession {
     var demoPausedAt: Date?
     var demoStepping = false
     var demoStatus = "Ready"
-    var demoPhase: HanlinOrbPhase = .scanning
+    // This is a readout of the SDK policy, not a second animation owner.
+    var demoPhase: HanlinOrbPhase? {
+        guard isResponseActive, !waitingForApproval, let index = responseIndex,
+              let run = messages[index].agentRun, run.finalAnswerStartedAt == nil else { return nil }
+        return HanlinOrbActivityPolicy.resolve(run: run, activities: AgentActivityComposer.compose(run).activities,
+            headerPhase: .working)
+    }
+    var canSelectDemoPhase: Bool { isResponseActive && responseFixture == .activityPhases }
+
+    #if targetEnvironment(simulator)
+    func loadOrbAcceptanceFixture(original: Bool) {
+        responseMotion.thinking = original ? .original : .dotOrb
+        selectFixture(.activityWebSearch)
+        demoWait = 6
+        activityInterval = 5
+    }
+    #endif
     var demoOrbSize = 72.0
     var demoParticles = 170.0
     var demoScheme: ColorScheme? = nil
@@ -348,14 +363,13 @@ final class LabSession {
         demoCursor = 0
         demoPaused = false; demoPausedAt = nil; demoStepping = false
         isStreaming = false
-        demoPhase = .scanning
         responsePhaseIndex = 0
         remainingThinking = max(0, wait)
         thinkingDeadline = nil
         runInterval = interval
         let started = Date()
         var response = LabMessage(isUser: false, text: "", responseStartedAt: started,
-                                  responsePhase: demoPhase, isThinking: (wait > 0 || !activityEvents.isEmpty) && fixture != .history)
+                                  isThinking: (wait > 0 || !activityEvents.isEmpty) && fixture != .history)
         if fixture != .history {
             response.agentRun = LabActivityReceipts.begin(groupID: response.id, startedAt: started)
             response.activityState = newActivityState(for: response.id)
@@ -397,7 +411,6 @@ final class LabSession {
                 switch event {
                 case .start(let tool):
                     self.updateRun(index) { LabActivityReceipts.start(tool, in: &$0) }
-                    self.messages[index].responseTitle = tool.profile.activity.runningTitle
                 case .complete(let tool):
                     self.updateRun(index) { LabActivityReceipts.complete(tool, in: &$0) }
                 case .fail(let tool):
@@ -415,7 +428,7 @@ final class LabSession {
                     self.stop()
                     return
                 }
-                try? await Task.sleep(for: .milliseconds(1400))
+                try? await Task.sleep(for: .seconds(self.activityInterval))
             }
             guard !Task.isCancelled, self.generation == token, let index = self.responseIndex else { return }
             self.messages[index].isThinking = false
@@ -510,13 +523,12 @@ final class LabSession {
     }
 
     func setDemoPhase(_ phase: HanlinOrbPhase) {
-        demoPhase = phase
-        guard let index = responseIndex, isResponseActive else { return }
-        messages[index].responsePhase = phase
-        messages[index].responseTitle = String(describing: phase).capitalized
-        if responseFixture == .activityPhases, messages[index].isThinking {
-            updateRun(index) { LabActivityReceipts.progress("Local fixture: " + String(describing: phase).capitalized, in: &$0) }
-        }
+        guard canSelectDemoPhase, let index = responseIndex, messages[index].isThinking else { return }
+        // The dedicated motion fixture emits attributed, typed current-round
+        // receipts. Normal tool scenarios derive their phase from execution.
+        updateRun(index) { LabActivityReceipts.progress(
+            "Local fixture: " + String(describing: phase).capitalized,
+            family: HanlinOrbActivityPolicy.semanticFamily(for: phase), in: &$0) }
     }
 
     func revealDemoPhotos() {
@@ -801,6 +813,9 @@ private struct LabExperimentRoot: View {
         .task {
             #if targetEnvironment(simulator)
             session.loadDrawerFixture()
+            if ProcessInfo.processInfo.arguments.contains("-LabOrbActivityFixture") {
+                session.loadOrbAcceptanceFixture(original: ProcessInfo.processInfo.arguments.contains("-LabOrbOriginal"))
+            }
             if ProcessInfo.processInfo.arguments.contains("-LabML231OriginalFixture") {
                 session.responseMotion.streaming = .wordReveal
                 session.selectFixture(ProcessInfo.processInfo.arguments.contains("-LabML231English") ? .shortEnglish : .shortHebrew)
@@ -1438,32 +1453,18 @@ private struct LabMessageRow: View {
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         .chatMessagePreviewSource(presentPreview)
                     if let run = message.agentRun {
-                        let showsCanonical = session.responseMotion.thinking == .original
-                            || !run.steps.isEmpty || !run.approvals.isEmpty || !run.delegations.isEmpty
-                        if showsCanonical {
-                            HanlinAgentActivityView(snapshot: .init(run: run,
-                                isActive: session.isCurrent(message.id),
-                                hasAnswerText: run.finalAnswerStartedAt != nil),
-                                isExpanded: $isActivityExpanded,
-                                toolApproval: session.approval(for: message.id),
-                                messageState: message.activityState)
-                                .equatable()
-                                .environment(\.hanlinActivityBranchVisible,
-                                    !(session.isCurrent(message.id) && session.demoPaused))
-                        }
-                    }
-                    if session.responseMotion.thinking == .dotOrb,
-                       message.agentRun?.steps.isEmpty != false || session.fixture == .activityPhases,
-                       let started = message.responseStartedAt,
-                       session.isCurrent(message.id) || !message.text.isEmpty || message.showsResponsePhotos {
-                        HanlinThinkingIndicator(
-                            title: message.responseTitle ?? (direction == .rightToLeft ? "חושב" : "Thinking"),
-                            startedAt: started, phase: message.responsePhase,
-                            isThinking: session.isCurrent(message.id) && message.isThinking,
-                            isResponding: session.isCurrent(message.id) && !session.demoPaused,
-                            stoppedAt: session.isCurrent(message.id) ? session.demoPausedAt : nil,
-                            orbSize: session.demoOrbSize, particles: Int(session.demoParticles)
-                        )
+                        HanlinAgentActivityView(snapshot: .init(run: run,
+                            isActive: session.isCurrent(message.id),
+                            hasAnswerText: run.finalAnswerStartedAt != nil),
+                            isExpanded: $isActivityExpanded,
+                            toolApproval: session.approval(for: message.id),
+                            messageState: message.activityState)
+                            .equatable()
+                            .hanlinOrbDisplayConfiguration(.init(size: session.demoOrbSize,
+                                particles: Int(session.demoParticles), displayStartedAt: message.responseStartedAt,
+                                stoppedAt: session.isCurrent(message.id) ? session.demoPausedAt : nil))
+                            .environment(\.hanlinActivityBranchVisible,
+                                !(session.isCurrent(message.id) && session.demoPaused))
                     }
                     if !message.text.isEmpty {
                         answerContent

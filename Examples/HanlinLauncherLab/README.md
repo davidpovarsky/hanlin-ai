@@ -418,3 +418,21 @@ not source changes. Run the focused suites
 XcodeGen scheme. Physical iPad acceptance, live provider execution, full SDK
 cross-host synchronization and production adapter extraction are separate
 gates. The follow-up SDK work is tracked in Asana 1221200618285012.
+
+
+### Build 25 — canonical semantic Dot Orb
+- Select **Dot Orb** in Thinking settings: the SDK root activity header uses
+  the original ML-231 orb/title instead of its original blue-shimmer label,
+  not a second header. The tool disclosure hierarchy, row animations, approvals
+  and history are unchanged. Original remains the default.
+- HanlinOrbActivityPolicy resolves the nine shapes from live projected tool
+  families, exact native identities, concurrent operations, child runs and
+  explicitly attributed current-round semantic receipts. No timer-driven
+  cycling or natural-language classification is used in ordinary conversations.
+- Try **Activity · Audio, writing & image creation**, **Parallel tools** or
+  **Complete local walkthrough**. The separate nine-phase fixture exercises
+  typed local progress receipts. All tool and model responses remain local
+  demonstration data. Selecting a manual phase is limited to that fixture.
+- On approval, completion, cancellation or final answer without live tools,
+  the active orb retires and canonical history remains. Pause, reduced-motion
+  and visibility settings use the same SDK motion lifecycle.

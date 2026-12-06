@@ -38,6 +38,39 @@ public extension View {
     }
 }
 
+/// Scoped visual tuning. Ordinary consumers need no override: the activity
+/// header obtains its phase and time from the actual run. An offline preview
+/// may freeze its own clock without altering the canonical receipts.
+public struct HanlinOrbDisplayConfiguration: Equatable, Sendable {
+    public var size: CGFloat
+    public var particles: Int
+    public var displayStartedAt: Date?
+    public var stoppedAt: Date?
+
+    public init(size: CGFloat = 72, particles: Int = 170,
+                displayStartedAt: Date? = nil, stoppedAt: Date? = nil) {
+        self.size = size; self.particles = particles
+        self.displayStartedAt = displayStartedAt; self.stoppedAt = stoppedAt
+    }
+}
+
+private struct HanlinOrbDisplayConfigurationKey: EnvironmentKey {
+    static let defaultValue = HanlinOrbDisplayConfiguration()
+}
+
+public extension EnvironmentValues {
+    var hanlinOrbDisplayConfiguration: HanlinOrbDisplayConfiguration {
+        get { self[HanlinOrbDisplayConfigurationKey.self] }
+        set { self[HanlinOrbDisplayConfigurationKey.self] = newValue }
+    }
+}
+
+public extension View {
+    func hanlinOrbDisplayConfiguration(_ configuration: HanlinOrbDisplayConfiguration) -> some View {
+        environment(\.hanlinOrbDisplayConfiguration, configuration)
+    }
+}
+
 /// Host-supplied semantic activity, not a fabricated sequence of verbs.
 public enum HanlinOrbPhase: Int, CaseIterable, Codable, Sendable {
     case scanning, braiding, drafting, breathing, shaping, gathering, listening, linking, solving

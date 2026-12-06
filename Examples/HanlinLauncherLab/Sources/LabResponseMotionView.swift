@@ -9,7 +9,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
          empty, cancellation, history, custom
     case openUI, a2uiForm
     case activityWebSearch, activityComputer, activityTerminal, activityParallel,
-         activityDelegation, activityApproval, activityFailure, activityCancellation, activityAll
+         activityDelegation, activityApproval, activityFailure, activityCancellation, activityCreative, activityAll
 
     var activityScenario: LabActivityScenario? {
         switch self {
@@ -21,6 +21,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .activityApproval: .approval
         case .activityFailure: .failure
         case .activityCancellation: .cancellation
+        case .activityCreative: .creative
         case .activityAll: .all
         default: nil
         }
@@ -52,7 +53,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .history: "History · completed, no replay"
         case .custom: "Custom · edit your own answer"
         case .activityWebSearch, .activityComputer, .activityTerminal, .activityParallel,
-             .activityDelegation, .activityApproval, .activityFailure, .activityCancellation, .activityAll:
+             .activityDelegation, .activityApproval, .activityFailure, .activityCancellation, .activityCreative, .activityAll:
             activityScenario?.title ?? "Activity"
         }
     }
@@ -80,7 +81,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .history: "This response was already completed before it was displayed. **No entrance animation should replay.**"
         case .custom: "Write your own response below. You can test your own Markdown, Hebrew, English, emoji, and code."
         case .activityWebSearch, .activityComputer, .activityTerminal, .activityParallel,
-             .activityDelegation, .activityApproval, .activityFailure, .activityCancellation, .activityAll:
+             .activityDelegation, .activityApproval, .activityFailure, .activityCancellation, .activityCreative, .activityAll:
             activityScenario?.answer ?? ""
         }
     }
@@ -235,8 +236,9 @@ struct LabResponseControls: View {
                                 Button(String(describing: phase).capitalized) { session.setDemoPhase(phase) }
                             }
                         } label: {
-                            Label("Orb phase: " + String(describing: session.demoPhase).capitalized, systemImage: "circle.dotted")
+                            Label("Orb phase: " + (session.demoPhase.map { String(describing: $0).capitalized } ?? "Inactive"), systemImage: "circle.dotted")
                         }
+                        .disabled(!session.canSelectDemoPhase)
                         Text("Orb size: \(Int(session.demoOrbSize)) pt").font(.caption)
                         Slider(value: $session.demoOrbSize, in: 36...155)
                         Text("Particles: \(Int(session.demoParticles))").font(.caption)

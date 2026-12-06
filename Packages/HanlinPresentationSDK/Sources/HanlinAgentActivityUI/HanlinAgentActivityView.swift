@@ -29,6 +29,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     public let hierarchyDepth: Int
     public let ownerRunID: UUID?
     @Environment(\.hanlinAgentDelegationControls) private var delegationControls
+    @Environment(\.hanlinResponseMotion) private var responseMotion
+    @State private var legacyOrbStartedAt = Date()
     @State private var cancellationRequested = false
     @State private var cancellationError: String?
     @State private var expandedActivityIDs: Set<String> = []
@@ -216,10 +218,15 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         let hasHistory = !activities.isEmpty || !legacyReasoning.isEmpty
             || (run == nil && !legacyToolContent.isEmpty) || toolApproval != nil
             || run?.delegations.isEmpty == false || delegation != nil
+        let usesOrb = responseMotion.thinking == .dotOrb && delegation == nil && hierarchyDepth == 0
+        let orbPhase = usesOrb ? HanlinOrbActivityPolicy.resolve(run: run, activities: activities,
+            headerPhase: phase, pendingApprovalCallID: toolApproval?.callID) : nil
+        // Keep the root label mounted across pending request -> first tool ->
+        // further tool receipts. Its original ML-231 morph owns phase changes.
         return Group {
-            if hasHistory {
+            if hasHistory || (usesOrb && hasLiveModelRequest) {
                 DisclosureGroup(isExpanded: Binding(
-                    get: { hierarchyIsExpanded }, set: { setHierarchyExpanded($0) }
+                    get: { hierarchyIsExpanded }, set: { if hasHistory { setHierarchyExpanded($0) } }
                 )) {
                     if let run {
                         // Model round IDs stay in the canonical transcript. They
@@ -265,15 +272,18 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 } label: {
                     HanlinActivityHierarchyHeader(title: delegation == nil ? headerTitle(for: phase, activities: activities) : activityHierarchyTitle,
                         symbol: delegation == nil ? "sparkles" : "person.crop.circle", depth: hierarchyDepth,
-                        isExpanded: hierarchyIsExpanded,
-                        isActive: shimmerOwners.contains(.root), isHistory: phase == .history)
+                        isExpanded: hasHistory && hierarchyIsExpanded,
+                        isActive: shimmerOwners.contains(.root), isHistory: phase == .history,
+                        orbPhase: orbPhase, orbStartedAt: run?.startedAt ?? legacyOrbStartedAt,
+                        orbRunID: disclosureRunID)
                         .accessibilityIdentifier(delegation.map { "hanlin-agent-title-" + $0.id.uuidString }
-                            ?? "hanlin-reasoning-toggle")
+                            ?? (hasHistory ? "hanlin-reasoning-toggle" : "hanlin-model-request-status"))
                 }
-                .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth))
+                .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth,
+                    isInteractive: hasHistory))
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(delegation.map { "hanlin-agent-delegation-" + $0.id.uuidString }
-                    ?? "hanlin-agent-activity-toggle")
+                    ?? (hasHistory ? "hanlin-agent-activity-toggle" : "hanlin-model-request-status"))
             } else if hasLiveModelRequest {
                 // The same root status covers the admitted model request before
                 // its first output. It adds no synthetic stored activity or row.

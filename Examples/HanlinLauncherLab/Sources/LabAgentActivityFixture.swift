@@ -5,7 +5,7 @@ import HanlinPlatformContracts
 /// Deterministic, local receipts for the original presentation API. This does
 /// not invoke a provider, MCP server, computer, shell or real tool.
 enum LabActivityScenario: String, CaseIterable {
-    case webSearch, computer, terminal, parallelTools, delegation, approval, failure, cancellation, all
+    case webSearch, computer, terminal, parallelTools, delegation, approval, failure, cancellation, creative, all
 
     var title: String {
         switch self {
@@ -17,6 +17,7 @@ enum LabActivityScenario: String, CaseIterable {
         case .approval: "Activity · Tool approval"
         case .failure: "Activity · Tool failure"
         case .cancellation: "Activity · Cancel active tool"
+        case .creative: "Activity · Audio, writing & image creation"
         case .all: "Activity · Complete local walkthrough"
         }
     }
@@ -43,6 +44,9 @@ enum LabActivityScenario: String, CaseIterable {
         let parallel: [LabActivityEvent] = [
             .start(.calendar), .start(.calculate), .complete(.calculate), .complete(.calendar)
         ]
+        let creative: [LabActivityEvent] = [
+            .start(.audio), .complete(.audio), .start(.draft), .complete(.draft), .start(.image), .complete(.image)
+        ]
         let child: [LabActivityEvent] = [.delegate, .completeDelegate]
         let approval: [LabActivityEvent] = [.requestApproval, .complete(.approved)]
         switch self {
@@ -54,7 +58,8 @@ enum LabActivityScenario: String, CaseIterable {
         case .approval: return approval
         case .failure: return [.start(.failure), .fail(.failure)]
         case .cancellation: return [.start(.terminal), .cancel]
-        case .all: return search + computer + terminal + parallel + child + approval + [.start(.failure), .fail(.failure)]
+        case .creative: return creative
+        case .all: return search + computer + terminal + parallel + creative + child + approval + [.start(.failure), .fail(.failure)]
         }
     }
 }
@@ -65,7 +70,7 @@ enum LabActivityEvent {
 }
 
 enum LabDemoTool: String {
-    case search, read, computer, file, terminal, code, calendar, calculate, approved, failure, delegate
+    case search, read, computer, file, terminal, code, calendar, calculate, approved, failure, delegate, audio, draft, image
 
     var name: String {
         switch self {
@@ -80,6 +85,9 @@ enum LabDemoTool: String {
         case .approved: "demo_approval"
         case .failure: "demo_unavailable"
         case .delegate: "demo_delegate"
+        case .audio: "apple_speech"
+        case .draft: "create_knowledge_document"
+        case .image: "apple_image"
         }
     }
 
@@ -96,6 +104,9 @@ enum LabDemoTool: String {
         case .approved: #"{"action":"Approve a local sample receipt only"}"#
         case .failure: #"{"request":"Simulated unavailable service"}"#
         case .delegate: #"{"task":"Summarize the local sample"}"#
+        case .audio: #"{"operation":"transcribe_file","path":"Sample.wav"}"#
+        case .draft: #"{"title":"Sample notes"}"#
+        case .image: #"{"task":"Prepare sample artwork"}"#
         }
     }
 
@@ -118,6 +129,9 @@ enum LabDemoTool: String {
             case .approved: (kind, family, symbol, running, completed) = (.generic, .generic, "checkmark.shield", "Applying local approval", "Applied local approval")
             case .failure: (kind, family, symbol, running, completed) = (.inspect, .generic, "exclamationmark.triangle", "Checking sample service", "Checked sample service")
             case .delegate: (kind, family, symbol, running, completed) = (.generic, .generic, "person.crop.circle", "Delegating sample review", "Delegated sample review")
+            case .audio: (kind, family, symbol, running, completed) = (.inspect, "audio-processing", "waveform", "Analyzing sample audio", "Analyzed sample audio")
+            case .draft: (kind, family, symbol, running, completed) = (.write, "document-writing", "square.and.pencil", "Drafting sample notes", "Drafted sample notes")
+            case .image: (kind, family, symbol, running, completed) = (.generate, .imageGeneration, "photo", "Creating sample artwork", "Created sample artwork")
             default: return ToolPresentationProfileRegistry.resolve(toolName: name, argumentsJSON: input)
             }
             return .init(identity: "lab.\(rawValue)", activity: .init(kind: kind, systemImage: symbol,
@@ -147,6 +161,9 @@ enum LabDemoTool: String {
         case .approved: "Local demonstration receipt approved."
         case .failure: "The sample service is unavailable."
         case .delegate: "Sample review completed."
+        case .audio: "Local sample transcript; no audio was recorded or analyzed."
+        case .draft: "Local sample document receipt."
+        case .image: "Local sample image receipt; no image service was invoked."
         }
     }
 
@@ -167,12 +184,14 @@ enum LabActivityReceipts {
         return run
     }
 
-    static func progress(_ title: String, in run: inout AgentRun, now: Date = .now) {
+    static func progress(_ title: String, family: HanlinExecutionPresentationFamilyID? = nil,
+                         in run: inout AgentRun, now: Date = .now) {
         guard run.status == .running, run.finalAnswerStartedAt == nil else { return }
         let round = run.pendingModelRequestID ?? "lab-round-\(run.id.uuidString)"
         let step = AgentActivityStep(sequence: run.steps.count, kind: .progress,
             title: title, userFacingSummary: title, summarySource: .applicationGenerated,
-            status: .completed, startedAt: now, completedAt: now)
+            status: .completed, startedAt: now, completedAt: now,
+            canonicalExecutionPresentation: family.map { .init(familyID: $0) })
         run.steps.append(step)
         run.transcriptItems.append(.init(sequence: run.transcriptItems.count, kind: .progress,
             roundID: round, activityStepID: step.id, startedAt: now, completedAt: now,
