@@ -83,7 +83,9 @@ final class ResponseMotionUITests: XCTestCase {
             let app = XCUIApplication()
             app.launchArguments = ["-LabML231OriginalFixture"] + (english ? ["-LabML231English"] : [])
             app.launch()
-            let run = app.buttons["motion-run"]
+            // SwiftUI's inline-controls group propagates its identifier.
+            // Query the actual visible, localized Run button.
+            let run = app.buttons.matching(NSPredicate(format: "identifier IN %@ AND label IN %@", ["motion-run", "motion-inline-controls"], ["Run", "הפעל"])).firstMatch
             XCTAssertTrue(run.waitForExistence(timeout: 12))
             XCTAssertTrue(app.buttons["lab-send"].exists)
             run.tap()
