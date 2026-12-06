@@ -2,6 +2,7 @@ import HanlinLocalization
 import HanlinChatUI
 import SwiftUI
 import SwiftData
+import UIKit
 import HanlinHostContracts
 
 struct ListView: View {
@@ -354,15 +355,21 @@ struct ListView: View {
         if UIDevice.current.userInterfaceIdiom == .phone {
             retainedWorkspaceDetail
         } else {
-            NavigationSplitView(columnVisibility: columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
-                if !useCompactWorkspace {
-                    sidebarContent
-                        .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
-                        .safeAreaInset(edge: .bottom, spacing: 0) {
-                            HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
-                                onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
-                        }
-                        .toolbar { commonToolbar }
+            HanlinNativeWorkspaceSplit(columnVisibility: columnVisibility,
+                                       preferredCompactColumn: $preferredCompactColumn,
+                                       compactPresentation: useCompactWorkspace,
+                                       showSidebarTitle: String(localized: "Show Sidebar", bundle: HanlinLocalization.bundle),
+                                       hideSidebarTitle: String(localized: "Hide Sidebar", bundle: HanlinLocalization.bundle)) {
+                NavigationStack {
+                    if !useCompactWorkspace {
+                        sidebarContent
+                            .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
+                            .safeAreaInset(edge: .bottom, spacing: 0) {
+                                HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
+                                    onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
+                            }
+                            .toolbar { commonToolbar }
+                    }
                 }
             } detail: {
                 retainedWorkspaceDetail
@@ -994,5 +1001,316 @@ struct ListView: View {
             let newChat = try createAuthorizedNewChatRecordThrowing()
             selectWorkspaceConversation(newChat)
         }
+    }
+}
+
+
+/// UIKit owns the two columns; the existing SwiftUI workspace owns its one
+/// navigation stack and persistent composer. A SwiftUI NavigationSplitView
+/// adopts the nested stack and pushes the entire workspace root offscreen.
+@MainActor
+private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewControllerRepresentable {
+    let columnVisibility: Binding<NavigationSplitViewVisibility>
+    let preferredCompactColumn: Binding<NavigationSplitViewColumn>
+    let compactPresentation: Bool
+    let showSidebarTitle: String
+    let hideSidebarTitle: String
+    let sidebar: Sidebar
+    let detail: Detail
+
+    init(columnVisibility: Binding<NavigationSplitViewVisibility>,
+         preferredCompactColumn: Binding<NavigationSplitViewColumn>,
+         compactPresentation: Bool,
+         showSidebarTitle: String,
+         hideSidebarTitle: String,
+         @ViewBuilder sidebar: () -> Sidebar,
+         @ViewBuilder detail: () -> Detail) {
+        self.columnVisibility = columnVisibility
+        self.preferredCompactColumn = preferredCompactColumn
+        self.compactPresentation = compactPresentation
+        self.showSidebarTitle = showSidebarTitle
+        self.hideSidebarTitle = hideSidebarTitle
+        self.sidebar = sidebar()
+        self.detail = detail()
+    }
+
+    struct HostedContent<Content: View>: View {
+        let content: Content
+        let environment: EnvironmentValues
+
+        var body: some View {
+            content.environment(\.self, environment)
+        }
+    }
+
+    @MainActor
+    final class WholeWorkspaceHost<Content: View>: UIHostingController<Content> {
+        var didLayout: (() -> Void)?
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            didLayout?()
+        }
+    }
+
+    @MainActor
+    final class WorkspaceSlot: UIViewController {
+        var mountWorkspace: ((WorkspaceSlot) -> Void)?
+
+        init() { super.init(nibName: nil, bundle: nil) }
+        required init?(coder: NSCoder) { return nil }
+
+        override func viewDidLoad() {
+            super.viewDidLoad()
+            view.backgroundColor = .clear
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            mountWorkspace?(self)
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UISplitViewControllerDelegate {
+        var parent: HanlinNativeWorkspaceSplit
+        var sidebarHost: UIHostingController<HostedContent<Sidebar>>?
+        var detailHost: WholeWorkspaceHost<HostedContent<Detail>>?
+        var secondarySlot: WorkspaceSlot?
+        var compactSlot: WorkspaceSlot?
+        private var hostConstraints: [NSLayoutConstraint] = []
+        weak var split: UISplitViewController?
+        private var appliedVisibility: NavigationSplitViewVisibility?
+        private var appliedCompactPresentation: Bool?
+        private var applyingPresentation = false
+        private var reconcilingChrome = false
+        private var sidebarGroup: UIBarButtonItemGroup?
+        private weak var sidebarNavigationItem: UINavigationItem?
+
+        init(_ parent: HanlinNativeWorkspaceSplit) {
+            self.parent = parent
+        }
+
+        /// UIKit adds an empty navigation wrapper around the secondary slot.
+        /// Hide only that exact wrapper; the workspace's original navigation
+        /// controller, Back item and navigation bar remain untouched.
+        func reconcileNativeChrome() {
+            guard !reconcilingChrome, let host = detailHost, let split else { return }
+            reconcilingChrome = true
+            defer { reconcilingChrome = false }
+            let canShowSidebar = !parent.compactPresentation && !split.isCollapsed &&
+                host.parent === secondarySlot
+            if !canShowSidebar { removeSidebarItem() }
+            let navigations = host.children.compactMap { $0 as? UINavigationController }
+            guard navigations.count == 1, let navigation = navigations.first else {
+                removeSidebarItem()
+                return
+            }
+            if let secondarySlot,
+               let outer = secondarySlot.parent as? UINavigationController,
+               outer !== navigation, outer.parent === split,
+               outer.viewControllers.count == 1, outer.viewControllers.first === secondarySlot,
+               !outer.isNavigationBarHidden {
+                outer.setNavigationBarHidden(true, animated: false)
+            }
+            guard canShowSidebar else { return }
+            guard let item = navigation.topViewController?.navigationItem else { return }
+            if sidebarGroup == nil {
+                // A column-style split uses the public column actions. Its
+                // classic displayModeButtonItem does not control these columns.
+                let action = UIAction(title: "", image: UIImage(systemName: "sidebar.left")) { [weak self, weak split] _ in
+                    guard let self, let split, self.split === split,
+                          split.viewIfLoaded?.window != nil, !split.isCollapsed,
+                          !self.parent.compactPresentation,
+                          self.detailHost?.parent === self.secondarySlot else { return }
+                    if split.isShowing(.primary) { split.hide(.primary) }
+                    else { split.show(.primary) }
+                }
+                let button = UIBarButtonItem(primaryAction: action)
+                button.accessibilityIdentifier = "ToggleSidebar"
+                sidebarGroup = UIBarButtonItemGroup(barButtonItems: [button], representativeItem: nil)
+            }
+            guard let sidebarGroup else { return }
+            sidebarGroup.barButtonItems.first?.accessibilityLabel =
+                split.isShowing(.primary) ? parent.hideSidebarTitle : parent.showSidebarTitle
+            if sidebarNavigationItem !== item {
+                removeSidebarItem()
+                sidebarNavigationItem = item
+            }
+            if !item.leadingItemGroups.contains(where: { $0 === sidebarGroup }) {
+                item.leadingItemGroups = [sidebarGroup] + item.leadingItemGroups
+            }
+        }
+
+        func removeSidebarItem() {
+            if let sidebarGroup, let sidebarNavigationItem {
+                sidebarNavigationItem.leadingItemGroups =
+                    sidebarNavigationItem.leadingItemGroups.filter { $0 !== sidebarGroup }
+            }
+            sidebarNavigationItem = nil
+        }
+
+        /// Both native slots are stable and distinct. Only this one complete
+        /// hosting controller moves; UIKit never extracts its navigation stack
+        /// into the primary column or creates another composer.
+        func mountWholeWorkspace(in slot: WorkspaceSlot) {
+            guard let host = detailHost, host.parent !== slot else { return }
+            if host.parent != nil {
+                host.willMove(toParent: nil)
+                NSLayoutConstraint.deactivate(hostConstraints)
+                host.view.removeFromSuperview()
+                host.removeFromParent()
+            }
+            slot.addChild(host)
+            host.view.translatesAutoresizingMaskIntoConstraints = false
+            slot.view.addSubview(host.view)
+            hostConstraints = [
+                host.view.leadingAnchor.constraint(equalTo: slot.view.leadingAnchor),
+                host.view.trailingAnchor.constraint(equalTo: slot.view.trailingAnchor),
+                host.view.topAnchor.constraint(equalTo: slot.view.topAnchor),
+                host.view.bottomAnchor.constraint(equalTo: slot.view.bottomAnchor)
+            ]
+            NSLayoutConstraint.activate(hostConstraints)
+            host.didMove(toParent: slot)
+            reconcileNativeChrome()
+        }
+
+        private var requestedVisibility: NavigationSplitViewVisibility {
+            parent.compactPresentation ? .detailOnly : parent.columnVisibility.wrappedValue
+        }
+
+        private func displayMode(for visibility: NavigationSplitViewVisibility) -> UISplitViewController.DisplayMode {
+            if visibility == .detailOnly { return .secondaryOnly }
+            if visibility == .all || visibility == .doubleColumn { return .oneBesideSecondary }
+            return .automatic
+        }
+
+        func updatePresentation(_ split: UISplitViewController) {
+            applyingPresentation = true
+            defer { applyingPresentation = false }
+
+            let visibility = requestedVisibility
+            if appliedVisibility != visibility || appliedCompactPresentation != parent.compactPresentation {
+                appliedVisibility = visibility
+                appliedCompactPresentation = parent.compactPresentation
+                split.presentsWithGesture = !parent.compactPresentation
+                split.displayModeButtonVisibility = parent.compactPresentation ? .never : .automatic
+                split.preferredDisplayMode = displayMode(for: visibility)
+            }
+
+            // The explicit compact slot contains this same original detail.
+            // Do not ask UIKit to transfer its inner stack to another column.
+            reconcileNativeChrome()
+        }
+
+        private func recordNativePresentation(_ controller: UISplitViewController) {
+            guard !applyingPresentation else { return }
+            let compact = parent.compactPresentation
+            // Delegate callbacks can arrive during a SwiftUI update. Reconcile
+            // the actual native presentation after that update, without writing
+            // the conversation path or remounting either column.
+            Task { @MainActor [weak self, weak controller] in
+                guard let self, let controller, self.split === controller,
+                      controller.viewIfLoaded?.window != nil,
+                      self.parent.compactPresentation == compact else { return }
+                if controller.isCollapsed {
+                    // With an explicit compact controller UIKit reports only
+                    // .compact as showing, even though it hosts our detail.
+                    let showsDetail = controller.isShowing(.compact) || controller.isShowing(.secondary)
+                    let column: NavigationSplitViewColumn = showsDetail ? .detail : .sidebar
+                    if self.parent.preferredCompactColumn.wrappedValue != column {
+                        self.parent.preferredCompactColumn.wrappedValue = column
+                    }
+                } else {
+                    let visibility: NavigationSplitViewVisibility = controller.isShowing(.primary) ? .all : .detailOnly
+                    if self.parent.columnVisibility.wrappedValue != visibility {
+                        self.parent.columnVisibility.wrappedValue = visibility
+                    }
+                }
+                self.reconcileNativeChrome()
+            }
+        }
+
+        func splitViewController(_ svc: UISplitViewController,
+                                 topColumnForCollapsingToProposedTopColumn proposedTopColumn: UISplitViewController.Column)
+            -> UISplitViewController.Column {
+            parent.preferredCompactColumn.wrappedValue == .sidebar ? .primary : .secondary
+        }
+
+        func splitViewController(_ svc: UISplitViewController,
+                                 displayModeForExpandingToProposedDisplayMode proposedDisplayMode: UISplitViewController.DisplayMode)
+            -> UISplitViewController.DisplayMode {
+            let requested = displayMode(for: requestedVisibility)
+            return requested == .automatic ? proposedDisplayMode : requested
+        }
+
+        func splitViewControllerDidCollapse(_ svc: UISplitViewController) {
+            recordNativePresentation(svc)
+        }
+
+        func splitViewControllerDidExpand(_ svc: UISplitViewController) {
+            recordNativePresentation(svc)
+        }
+
+        func splitViewController(_ svc: UISplitViewController, didShow column: UISplitViewController.Column) {
+            recordNativePresentation(svc)
+        }
+
+        func splitViewController(_ svc: UISplitViewController, didHide column: UISplitViewController.Column) {
+            recordNativePresentation(svc)
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIViewController(context: Context) -> UISplitViewController {
+        let controller = UISplitViewController(style: .doubleColumn)
+        let sidebarHost = UIHostingController(rootView: HostedContent(content: sidebar, environment: context.environment))
+        let detailHost = WholeWorkspaceHost(rootView: HostedContent(content: detail, environment: context.environment))
+        let secondarySlot = WorkspaceSlot()
+        let compactSlot = WorkspaceSlot()
+        let coordinator = context.coordinator
+        coordinator.sidebarHost = sidebarHost
+        coordinator.detailHost = detailHost
+        coordinator.secondarySlot = secondarySlot
+        coordinator.compactSlot = compactSlot
+        coordinator.split = controller
+        detailHost.didLayout = { [weak coordinator] in
+            coordinator?.reconcileNativeChrome()
+        }
+        secondarySlot.mountWorkspace = { [weak coordinator] slot in
+            coordinator?.mountWholeWorkspace(in: slot)
+        }
+        compactSlot.mountWorkspace = { [weak coordinator] slot in
+            coordinator?.mountWholeWorkspace(in: slot)
+        }
+        coordinator.mountWholeWorkspace(in: secondarySlot)
+        controller.delegate = coordinator
+        controller.setViewController(sidebarHost, for: .primary)
+        controller.setViewController(secondarySlot, for: .secondary)
+        controller.setViewController(compactSlot, for: .compact)
+        coordinator.updatePresentation(controller)
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UISplitViewController, context: Context) {
+        context.coordinator.parent = self
+        // Keep both hosting controllers and the entire detail subtree alive.
+        // The original model context, window authority, preferences and
+        // animation transaction travel together across this UIKit boundary.
+        withTransaction(context.transaction) {
+            context.coordinator.sidebarHost?.rootView = HostedContent(content: sidebar, environment: context.environment)
+            context.coordinator.detailHost?.rootView = HostedContent(content: detail, environment: context.environment)
+        }
+        context.coordinator.updatePresentation(controller)
+    }
+
+    static func dismantleUIViewController(_ controller: UISplitViewController, coordinator: Coordinator) {
+        controller.delegate = nil
+        coordinator.detailHost?.didLayout = nil
+        coordinator.removeSidebarItem()
+        coordinator.secondarySlot?.mountWorkspace = nil
+        coordinator.compactSlot?.mountWorkspace = nil
+        coordinator.split = nil
     }
 }

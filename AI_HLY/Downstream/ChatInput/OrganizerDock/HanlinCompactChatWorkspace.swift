@@ -287,13 +287,14 @@ struct HanlinCompactChatWorkspace: View {
                     persistentComposer(insets: insets)
                 }
             } else {
-                // Keep the dock on the same native split-column stack as its
-                // pushed Chat. That Chat deliberately has no second composer.
-                navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
-                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
-                        persistentComposer(insets: insets)
-                    }
+                // The UIKit split hosts this whole workspace without adopting
+                // its NavigationStack. Its original sibling dock stays mounted
+                // while only the navigation pane pushes a conversation.
+                VStack(spacing: 0) {
+                    navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    persistentComposer(insets: insets)
+                }
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
