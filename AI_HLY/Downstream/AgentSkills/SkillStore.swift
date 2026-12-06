@@ -673,6 +673,10 @@ public final class SkillStore {
     /// Includes hidden files, empty directories and complete original bytes.
     /// Streaming avoids loading an entire media resource into memory.
     private func sourceDigest(at root: URL) throws -> String? {
+        // A transaction can move this directory before the same run loop returns.
+        // Reusing cached URL values would describe the pre-move directory.
+        var root = root
+        root.removeAllCachedResourceValues()
         let rootValues: URLResourceValues
         do { rootValues = try root.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]) }
         catch { if Self.missing(error) { return nil }; throw error }
