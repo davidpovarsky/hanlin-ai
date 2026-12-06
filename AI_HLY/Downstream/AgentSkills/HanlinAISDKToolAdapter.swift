@@ -703,14 +703,16 @@ final class HanlinAISDKToolAdapter {
         let function = schema["function"] as? [String: Any]
         let description = function?["description"] as? String ?? schema["description"] as? String ?? ""
         let parameters = function?["parameters"] as? [String: Any] ?? schema["parameters"] as? [String: Any] ?? ["type": "object", "properties": [:]]
-        let inputSchemaData: Data
         if let original = preparedTools.authority.originalInputSchemasByAlias[alias] {
             // Host metadata is appended at the existing decorator boundary. The original
             // business schema must survive that projection exactly before it can execute.
             try HanlinHostSchemaValidation.requireSameValue(originalJSON: original,
                 projectedJSON: JSONSerialization.data(withJSONObject: (preparedTools.authority.schemasByAlias[alias]?["function"] as? [String: Any])?["parameters"] ?? parameters, options: [.sortedKeys]))
-            inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
-        } else { inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys]) }
+        }
+        // Preserve the canonical number domain before the original host decodes
+        // this schema. Foundation writes integral decimals as bare integer tokens.
+        let inputSchemaData = try HanlinFoundationJSONShadowAdapter
+            .project(parameters).canonicalJSONData()
 
         return HanlinAISDKToolDefinition(
             name: alias,
