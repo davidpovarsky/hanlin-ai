@@ -197,16 +197,27 @@ final class SentAttachmentsUITests: XCTestCase {
         let slider = app.sliders.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "motion-send-duration",
             ["משך אנימציית השליחה", "Send animation duration"])).firstMatch
         XCTAssertTrue(slider.waitForExistence(timeout: 10))
-        slider.adjust(toNormalizedSliderPosition: 1)
-        let maxValue = NSPredicate(format: "value == %@", "2000 ms")
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: maxValue, object: slider)], timeout: 5), .completed)
+        let reset = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "motion-send-duration-reset",
+            ["650 ms · ברירת מחדל", "650 ms · Default"])).firstMatch
+        XCTAssertTrue(reset.waitForExistence(timeout: 5))
+        reset.tap()
+        XCTAssertEqual(slider.value as? String, "650 ms")
+        // AX normalized-slider adjustment does not handle the custom
+        // milliseconds value and mirrored SwiftUI slider reliably.
+        // Exercise the real physical RTL thumb gesture instead.
+        let thumb = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.76, dy: 0.5))
+        let slowEnd = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5))
+        thumb.press(forDuration: 0.15, thenDragTo: slowEnd, withVelocity: .slow, thenHoldForDuration: 0.12)
+        let selected = slider.value as? String ?? ""
+        let milliseconds = Int(selected.filter { $0.isASCII && $0.isNumber }) ?? 0
+        XCTAssertGreaterThanOrEqual(milliseconds, 1900, "Actual RTL drag must select the slow end: \(selected)")
         capture("32-slider-maximum", app)
         app.terminate()
         app.launch()
         XCTAssertTrue(settings.waitForExistence(timeout: 12))
         settings.tap()
         XCTAssertTrue(slider.waitForExistence(timeout: 8))
-        XCTAssertEqual(slider.value as? String, "2000 ms")
+        XCTAssertEqual(slider.value as? String, selected)
         settings.tap()
         let editor = app.textViews["hanlin-chat-input"]
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
@@ -223,8 +234,6 @@ final class SentAttachmentsUITests: XCTestCase {
         XCTAssertLessThanOrEqual(bubble.frame.minY-scroll.frame.minY, max(95,scroll.frame.height*0.22))
         capture("32-slow-rtl-flight-settled", app)
         settings.tap()
-        let reset = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "motion-send-duration-reset",
-            ["650 ms · ברירת מחדל", "650 ms · Default"])).firstMatch
         XCTAssertTrue(reset.waitForExistence(timeout: 8))
         reset.tap()
         XCTAssertEqual(slider.value as? String, "650 ms")
