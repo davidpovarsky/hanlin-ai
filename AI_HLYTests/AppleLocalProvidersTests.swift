@@ -439,7 +439,7 @@ struct HanlinCoreAIOriginalAppTests {
         defer { context.delete(optimizationPreference) }
         try context.save()
         let optimizer = SystemOptimizer(context: context)
-        let optimization = try #require(optimizer.coreAIOptimizationConfiguration(
+        let optimization = try #require(try optimizer.coreAIOptimizationConfiguration(
             isVisual: false, temperature: 0.5))
         #expect(HanlinCoreAIProvider.isCoreAI(optimization))
         #expect(optimization.endpoint == resources && optimization.apiKey.isEmpty)
