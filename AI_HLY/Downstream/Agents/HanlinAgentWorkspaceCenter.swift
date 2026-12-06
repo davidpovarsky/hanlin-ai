@@ -465,15 +465,42 @@ struct HanlinWorkspaceImportedFile: Sendable {
 /// as a new artifact or leave a partial copy after cancellation or lost authority.
 nonisolated final class HanlinWorkspacePreviewCopy: Identifiable, Sendable {
     let url: URL
-    private init(url: URL) { self.url = url }
-    deinit { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+    private let directoryIdentity: DirectoryIdentity
+
+    private nonisolated struct DirectoryIdentity: Equatable, Sendable {
+        let fileNumber: UInt64
+        let systemNumber: UInt64
+
+        init(_ directory: URL) throws {
+            let attributes = try FileManager.default.attributesOfItem(atPath: directory.path)
+            guard attributes[.type] as? FileAttributeType == .typeDirectory,
+                  let file = attributes[.systemFileNumber] as? NSNumber,
+                  let system = attributes[.systemNumber] as? NSNumber else {
+                throw HanlinHostError.staleContext
+            }
+            fileNumber = file.uint64Value
+            systemNumber = system.uint64Value
+        }
+    }
+
+    private init(url: URL) throws {
+        self.url = url
+        directoryIdentity = try DirectoryIdentity(url.deletingLastPathComponent())
+    }
+
+    deinit {
+        let directory = url.deletingLastPathComponent()
+        // A former pathname is not ownership of a replacement directory or link.
+        guard (try? DirectoryIdentity(directory)) == directoryIdentity else { return }
+        try? FileManager.default.removeItem(at: directory)
+    }
 
     @concurrent static func write(_ stream: AsyncThrowingStream<Data, Error>, name: String) async throws -> HanlinWorkspacePreviewCopy {
         guard HanlinWorkspaceArtifactPresentation.validFileName(name) else { throw HanlinHostError.invalidArguments }
         let manager = FileManager.default
         let directory = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try manager.createDirectory(at: directory, withIntermediateDirectories: false)
-        let copy = HanlinWorkspacePreviewCopy(url: directory.appendingPathComponent(name, isDirectory: false))
+        let copy = try HanlinWorkspacePreviewCopy(url: directory.appendingPathComponent(name, isDirectory: false))
         try Data().write(to: copy.url, options: [.withoutOverwriting, .completeFileProtection])
         let file = try FileHandle(forWritingTo: copy.url)
         do {
