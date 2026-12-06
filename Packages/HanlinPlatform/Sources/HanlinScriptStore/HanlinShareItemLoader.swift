@@ -2,6 +2,29 @@ import Foundation
 import UniformTypeIdentifiers
 
 public enum HanlinShareItemLoader {
+
+    /// Waits for the same owned snapshot while making cancellation independent
+    /// of whether the item provider invokes its completion after Progress.cancel().
+    @MainActor
+    public static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,
+                            batchID: UUID, ordinal: Int) async throws -> HanlinShareItem {
+        let pending = HanlinShareItemLoadContinuation()
+        let item = try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            return try await withCheckedThrowingContinuation { continuation in
+                guard pending.begin(continuation) else { return }
+                let progress = load(provider, store: store, batchID: batchID, ordinal: ordinal) {
+                    pending.complete($0)
+                }
+                pending.install(progress)
+            }
+        } onCancel: {
+            pending.cancel()
+        }
+        try Task.checkCancellation()
+        return item
+    }
+
     /// Completion receives an owned snapshot, never an NSItemProvider URL.
     /// The copy must finish before the provider callback returns.
     @discardableResult
@@ -50,5 +73,59 @@ public enum HanlinShareItemLoader {
                              completion: @Sendable (HanlinShareItem) -> Void) {
         do { completion(try store.copyFile(url, batchID: batchID, ordinal: ordinal, typeIdentifier: type, suggestedName: name)) }
         catch { completion(.rejected(ordinal: ordinal, typeIdentifier: type, failure: .copyFailed)) }
+    }
+}
+
+
+/// NSItemProvider may finish synchronously, after cancellation, or more than
+/// once. The lock protects only ownership; resume/cancel never call out under it.
+final class HanlinShareItemLoadContinuation: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<HanlinShareItem, Error>?
+    private var outcome: Result<HanlinShareItem, Error>?
+    private var progress: Progress?
+    private var wasCancelled = false
+
+    func begin(_ continuation: CheckedContinuation<HanlinShareItem, Error>) -> Bool {
+        let terminal = lock.withLock {
+            if let outcome { return outcome }
+            self.continuation = continuation
+            return nil as Result<HanlinShareItem, Error>?
+        }
+        if let terminal {
+            continuation.resume(with: terminal)
+            return false
+        }
+        return true
+    }
+
+    func install(_ progress: Progress?) {
+        let cancel = lock.withLock {
+            if outcome == nil { self.progress = progress }
+            return wasCancelled
+        }
+        if cancel { progress?.cancel() }
+    }
+
+    func complete(_ item: HanlinShareItem) {
+        resolve(.success(item), cancelled: false)
+    }
+
+    func cancel() {
+        resolve(.failure(CancellationError()), cancelled: true)
+    }
+
+    private func resolve(_ result: Result<HanlinShareItem, Error>, cancelled: Bool) {
+        let owned = lock.withLock { () -> (CheckedContinuation<HanlinShareItem, Error>?, Progress?) in
+            guard outcome == nil else { return (nil, nil) }
+            outcome = result
+            wasCancelled = cancelled
+            let owned = (continuation, cancelled ? progress : nil)
+            continuation = nil
+            progress = nil
+            return owned
+        }
+        owned.1?.cancel()
+        owned.0?.resume(with: result)
     }
 }
