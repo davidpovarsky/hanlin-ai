@@ -46,7 +46,7 @@ public struct HanlinMarkdownView: View {
         let _ = dynamicTypeSize
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts)
-            .markdownParagraphLayout(responseMotion.streaming == .wordReveal ? .contentDirection : .interface)
+            .markdownParagraphLayout(.interface)
             .markdownWordAnimationStyle(responseMotion.streaming == .wordReveal ? .motionLab : .standard)
             // A growing sentence or a new part changes its scoped link, not
             // the source icon. Do not cancel/restart downloads for each delta.

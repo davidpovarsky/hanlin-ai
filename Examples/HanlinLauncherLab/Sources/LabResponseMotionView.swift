@@ -4,7 +4,7 @@ import HanlinChatUI
 
 /// These are local, deterministic fixtures. No request is sent to a model.
 enum ResponseFixture: String, CaseIterable, Identifiable {
-    case shortHebrew, shortEnglish, mixedDirection, bidiParagraphs, bidiPunctuation, bidiArabic, longAnswer, markdown, table, code, math,
+    case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
 
@@ -14,9 +14,6 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .shortHebrew: "עברית · תשובה קצרה"
         case .shortEnglish: "English · short reply"
         case .mixedDirection: "עברית / English · mixed RTL"
-        case .bidiParagraphs: "Bidi · alternating paragraph directions"
-        case .bidiPunctuation: "Bidi · English quotes, numbers and punctuation"
-        case .bidiArabic: "Bidi · Arabic, Hebrew and English"
         case .longAnswer: "Long · multiple paragraphs"
         case .markdown: "Markdown · headings and lists"
         case .table: "Markdown · table"
@@ -41,9 +38,6 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .shortHebrew: "שלום! הנה תשובה קצרה שמדגימה את הופעת המילים, את הטשטוש ואת המעבר מחשיבה לתשובה."
         case .shortEnglish: "Here is a short answer. Watch how the new words arrive as the response streams in."
         case .mixedDirection: "הנה בדיקה של Hanlin SDK 27.0 עם English words, מספרים 12345, וקישור [Apple](https://developer.apple.com). האם המעבר בין הכיוונים נראה טבעי?"
-        case .bidiParagraphs: "English starts on the left. Words reveal from left to right.\n\nעברית מתחילה מימין, והמילים מופיעות לפי סדר הקריאה.\n\nEnglish resumes on the left — even in a Hebrew interface.\n\nשוב עברית, גם עם ממשק באנגלית."
-        case .bidiPunctuation: "123 ✨ English begins after neutral characters. “Hello, world!” Numbers: 42, 2026.\n\nבעברית: “English words in a quotation” — המספר 123.\n\nEnglish: שלום עולם, then English again. [Example](https://example.com)."
-        case .bidiArabic: "مرحبا بالعالم! Arabic text and English words in one paragraph.\n\nEnglish first, ثم العربية, ואז עברית.\n\nשָׁלוֹם עוֹלָם, English words and 👨‍👩‍👧‍👦 emoji."
         case .longAnswer: (1...12).map { i in "## Paragraph \(i)\n\nA native chat transcript should remain readable as a response grows. The earlier paragraphs stay in place while new text arrives. Scroll upward, select text, and return to the latest paragraph. זהו משפט בעברית לבדיקת מעברים ושבירת שורות." }.joined(separator: "\n\n")
         case .markdown: "# A structured answer\n\n**Bold words**, *italic emphasis*, and `inline code`.\n\n## Three steps\n\n1. Think through the question.\n2. Stream the next words.\n3. Finish without replaying history.\n\n- A bullet\n- Another bullet\n\n> A quotation to test paragraph layout."
         case .table: "### Sample results\n\n| Item | Value | State |\n| --- | ---: | --- |\n| Alpha | 12 | Ready |\n| Beta | 39 | Waiting |\n| Gamma | 101 | Done |\n\nThe final paragraph follows the table."
@@ -70,7 +64,6 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .longThinking: return (.words, 75, 12)
         case .activityPhases: return (.words, 75, 9)
         case .unicode: return (.characters, 45, 1)
-        case .bidiParagraphs, .bidiPunctuation, .bidiArabic: return (.words, 125, 1)
         default: return (.words, 75, 2)
         }
     }
