@@ -48,7 +48,9 @@ public struct HanlinMarkdownView: View {
         let _ = dynamicTypeSize
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts)
-            .markdownParagraphLayout(.interface)
+            // ML-231 live prose follows its content. Keep the settled native
+            // paragraph in that same natural direction, not the UI locale.
+            .markdownParagraphLayout(responseMotion.streaming == .wordReveal ? .natural : .interface)
             .markdownLiveParagraphRenderer(liveParagraphRenderer)
             .transaction { if responseMotion.streaming == .wordReveal { $0.animation = nil } }
             // A growing sentence or a new part changes its scoped link, not

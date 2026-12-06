@@ -306,3 +306,10 @@ selection use the canonical continuous native Markdown document. Optional
 isLiveResponse distinguishes pause from completion; resuming keeps the
 existing words' clocks. Existing drawer code is unchanged from Build 19.
 The experimental Markdown dependency is pinned to c894bec8e31cdb71bfa1d2adadcdf218deabb3dc.
+
+### 1.4.7 (21) — preserve content direction after reveal
+
+The ML-231 original frame is unchanged. The existing native Markdown
+natural-direction option is used for ML-231, including its settled document,
+so an English answer does not jump to the right at completion in a Hebrew
+interface. Hanlin Original continues to use its original interface policy.
