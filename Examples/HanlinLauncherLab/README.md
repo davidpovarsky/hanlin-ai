@@ -306,3 +306,18 @@ UIDocumentInteractionController icon fallback; fixed tile size and a bounded
 UUID-keyed cache avoid reloading during the morph. Quick Look and removal
 routes remain the same. Added mixed PDF/JavaScript fixture and file-only
 keyboard scenario. All content is local in the SDK-only lab.
+
+## 1.4.7 (21) — native action header and full-screen file previews
+
+The drawer grip fades and contracts to zero at the native panel endpoint.
+The title region supports reverse drag without an extra visible control.
+The back arrow explicitly keeps the action center expanded and navigates
+to the original home. Files use a fullScreenCover with the native
+QLPreviewController inside UINavigationController and explicit Done.
+IPA tiles read the actual declared bundled icon from a bounded archive
+inspection using the existing pinned ZIPFoundation 0.9.19 dependency.
+Only metadata and selected image entries are decoded; no archive
+execution or full extraction. If no readable standalone icon is present,
+a native archive glyph is used. Asset-catalog-only icons are not fabricated.
+A simulator-only IPA fixture verifies extraction, native back routing,
+absence of the old handle, and full-screen Quick Look dismissal.

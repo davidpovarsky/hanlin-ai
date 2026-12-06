@@ -101,7 +101,7 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertTrue(handle.waitForExistence(timeout: 10))
         assertBodyAligned(app)
         assertSameForeground(app, baseline)
-        capture("20-single-skill-aligned", app)
+        capture("21-single-skill-aligned", app)
         let edit = button(app, prefix: "hanlin-capability-edit-")
         XCTAssertTrue(edit.waitForExistence(timeout: 8))
         XCTAssertTrue(edit.isHittable)
@@ -128,31 +128,31 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertGreaterThan(automatic, 32)
         XCTAssertLessThanOrEqual(automatic, 160)
         assertBodyAligned(app)
-        capture("20-automatic-aligned", app)
+        capture("21-automatic-aligned", app)
 
         drag(handle, by: -60)
         XCTAssertTrue(handle.exists)
-        XCTAssertFalse(app.buttons["hanlin-active-drawer-return-handle"].exists)
+        XCTAssertFalse(element(app, "hanlin-active-drawer-return-region").exists)
         XCTAssertGreaterThan(height(handle), automatic + 10)
         assertBodyAligned(app)
         assertSameForeground(app, baseline)
-        capture("20-small-drag", app)
+        capture("21-small-drag", app)
 
         // A pull beyond the resize phase, but below the commit threshold,
         // must spring back without replacing the grip or moving the input.
         drag(handle, by: -105)
         XCTAssertTrue(handle.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["hanlin-active-drawer-return-handle"].exists)
+        XCTAssertFalse(element(app, "hanlin-active-drawer-return-region").exists)
         assertSameForeground(app, baseline)
         assertBodyAligned(app)
-        capture("20-partial-pull-return", app)
+        capture("21-partial-pull-return", app)
 
         drag(handle, by: -280)
-        let returnHandle = app.buttons["hanlin-active-drawer-return-handle"]
+        let returnHandle = element(app, "hanlin-active-drawer-return-region")
         XCTAssertTrue(returnHandle.waitForExistence(timeout: 12))
         XCTAssertFalse(handle.exists)
         XCTAssertTrue(element(app, "morphing-action-panel").exists)
-        XCTAssertTrue(app.staticTexts["קבצים שצורפו"].exists || app.staticTexts["Attached files"].exists)
+        XCTAssertTrue(element(app, "hanlin-active-drawer-return-region").label.contains("קבצים שצורפו") || element(app, "hanlin-active-drawer-return-region").label.contains("Attached files"))
         XCTAssertTrue(button(app, prefix: "hanlin-capability-edit-").exists)
         XCTAssertTrue(button(app, prefix: "lab-preview-image-").exists)
         XCTAssertTrue(button(app, prefix: "lab-preview-file-").exists)
@@ -166,20 +166,20 @@ final class ContinuousDrawerUITests: XCTestCase {
             XCTAssertEqual(tile.frame.height, 80, accuracy: 2)
         }
         XCTAssertEqual(pdf.frame.minY, js.frame.minY, accuracy: 2)
-        capture("20-native-active-items", app)
+        capture("21-native-active-items", app)
 
         // An incomplete reverse drag settles back to the same active page.
         drag(returnHandle, by: 40)
         XCTAssertTrue(returnHandle.waitForExistence(timeout: 5))
         XCTAssertFalse(handle.exists)
-        capture("20-partial-reverse-return", app)
+        capture("21-partial-reverse-return", app)
         drag(returnHandle, by: 160)
         XCTAssertTrue(handle.waitForExistence(timeout: 12))
         XCTAssertFalse(returnHandle.exists)
         assertBodyAligned(app)
         assertSameForeground(app, baseline)
         XCTAssertTrue(button(app, prefix: "hanlin-capability-edit-").exists)
-        capture("20-returned-drawer", app)
+        capture("21-returned-drawer", app)
         let image = button(app, prefix: "lab-preview-image-")
         XCTAssertTrue(image.waitForExistence(timeout: 8))
         XCTAssertTrue(image.isHittable)
@@ -191,7 +191,13 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertTrue(file.waitForExistence(timeout: 8) && file.isHittable)
         file.tap()
         XCTAssertTrue(app.staticTexts["Report.pdf"].waitForExistence(timeout: 8) || app.navigationBars["Report.pdf"].exists)
-        capture("20-file-preview", app)
+        let done = app.buttons["lab-quicklook-done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(app.navigationBars.firstMatch.frame.width, app.windows.firstMatch.frame.width * 0.9)
+        XCTAssertLessThan(app.navigationBars.firstMatch.frame.minY, app.windows.firstMatch.frame.minY + 100)
+        capture("21-fullscreen-file-preview", app)
+        done.tap()
+        XCTAssertTrue(handle.waitForExistence(timeout: 10))
     }
 
     @MainActor
@@ -208,17 +214,61 @@ final class ContinuousDrawerUITests: XCTestCase {
         editor.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10), "Software keyboard did not open")
         XCTAssertTrue(handle.waitForExistence(timeout: 10))
-        capture("20-file-only-keyboard-start", app)
+        capture("21-file-only-keyboard-start", app)
         let start = handle.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         start.press(forDuration: 0.15, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -240)),
                     withVelocity: .slow, thenHoldForDuration: 0.1)
-        let back = app.buttons["hanlin-active-drawer-return-handle"]
+        let back = element(app, "hanlin-active-drawer-return-region")
         XCTAssertTrue(back.waitForExistence(timeout: 12))
-        XCTAssertTrue(app.staticTexts["קבצים שצורפו"].exists || app.staticTexts["Attached files"].exists)
-        capture("20-file-only-keyboard-open", app)
+        XCTAssertTrue(element(app, "hanlin-active-drawer-return-region").label.contains("קבצים שצורפו") || element(app, "hanlin-active-drawer-return-region").label.contains("Attached files"))
+        capture("21-file-only-keyboard-open", app)
         drag(back, by: 160)
         XCTAssertTrue(handle.waitForExistence(timeout: 12))
-        capture("20-file-only-keyboard-return", app)
+        capture("21-file-only-keyboard-return", app)
+    }
+
+
+    @MainActor
+    func testNativeHeaderBackAndIPAIcon() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabDrawerIPAFixture", "-LabDrawerGeometryQA"]
+        app.launch()
+        let grip = app.buttons["lab-drawer-handle"]
+        XCTAssertTrue(grip.waitForExistence(timeout: 25))
+        drag(grip, by: -260)
+        let title = element(app, "hanlin-active-drawer-return-region")
+        XCTAssertTrue(title.waitForExistence(timeout: 12))
+        XCTAssertFalse(grip.exists)
+        XCTAssertFalse(app.buttons["hanlin-active-drawer-return-handle"].exists)
+        let ipa = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@", "lab-preview-file-", "AppIconTest.ipa")).firstMatch
+        XCTAssertTrue(ipa.waitForExistence(timeout: 12))
+        let ready = NSPredicate(format: "value == %@", "ipa-app-icon")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: ipa)], timeout: 15), .completed)
+        XCTAssertEqual(ipa.frame.width, 80, accuracy: 2)
+        capture("21-ipa-bundled-icon-no-grip", app)
+        let back = app.buttons["lab-composer-back"]
+        XCTAssertTrue(back.exists && back.isHittable)
+        back.tap()
+        let hub = app.buttons["inline-plugins-home"]
+        XCTAssertTrue(hub.waitForExistence(timeout: 12))
+        XCTAssertTrue(hub.isHittable)
+        XCTAssertFalse(title.exists)
+        capture("21-back-to-native-home", app)
+        app.buttons["composer-toolbar-close"].tap()
+        XCTAssertTrue(grip.waitForExistence(timeout: 12))
+        drag(grip, by: -260)
+        XCTAssertTrue(title.waitForExistence(timeout: 12))
+        XCTAssertTrue(ipa.waitForExistence(timeout: 10))
+        XCTAssertEqual(ipa.value as? String, "ipa-app-icon")
+        let pdf = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@", "lab-preview-file-", "Report.pdf")).firstMatch
+        XCTAssertTrue(pdf.exists && pdf.isHittable)
+        pdf.tap()
+        let done = app.buttons["lab-quicklook-done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 12))
+        XCTAssertGreaterThan(app.navigationBars.firstMatch.frame.width, app.windows.firstMatch.frame.width * 0.9)
+        capture("21-preview-from-native-panel", app)
+        done.tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
     }
 
 }

@@ -3,6 +3,7 @@ import UIKit
 import Observation
 import UniformTypeIdentifiers
 import PhotosUI
+import ZIPFoundation
 import HanlinChatPresentation
 import HanlinPresentationKit
 import HanlinChatUI
@@ -54,7 +55,7 @@ final class LabSession {
     #if targetEnvironment(simulator)
     func loadDrawerFixture() {
         let args = ProcessInfo.processInfo.arguments
-        let fileOnly = args.contains("-LabDrawerFileOnlyFixture")
+        let fileOnly = args.contains("-LabDrawerFileOnlyFixture") || args.contains("-LabDrawerIPAFixture")
         guard args.contains("-LabDrawerFixture") || fileOnly,
               images.isEmpty, files.isEmpty, plugins.selected.isEmpty else { return }
         let colors: [UIColor] = fileOnly ? [] : [.systemTeal, .systemIndigo]
@@ -93,6 +94,34 @@ final class LabSession {
                 try Data("const greeting = 'Hanlin';".utf8).write(to: jsURL)
                 files.append(.init(id: jsID, url: jsURL, name: "Script.js", directory: jsFolder))
             } catch { try? FileManager.default.removeItem(at: jsFolder) }
+        }
+        if args.contains("-LabDrawerIPAFixture") {
+            let id = UUID()
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinLabAttachments", isDirectory: true).appendingPathComponent(id.uuidString, isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let url = folder.appendingPathComponent("AppIconTest.ipa")
+                let info: [String: Any] = [
+                    "CFBundleIdentifier": "test.hanlin.icon",
+                    "CFBundleIcons": ["CFBundlePrimaryIcon": ["CFBundleIconFiles": ["ExactIcon"]]]
+                ]
+                let plist = try PropertyListSerialization.data(fromPropertyList: info, format: .binary, options: 0)
+                let icon = UIGraphicsImageRenderer(size: CGSize(width: 120, height: 120)).image { c in
+                    UIColor.systemPurple.setFill()
+                    c.fill(CGRect(x: 0, y: 0, width: 120, height: 120))
+                    UIColor.white.setFill()
+                    c.cgContext.fillEllipse(in: CGRect(x: 20, y: 20, width: 80, height: 80))
+                }
+                guard let png = icon.pngData() else { throw CocoaError(.fileWriteUnknown) }
+                let archive = try Archive(url: url, accessMode: .create)
+                for (path, data) in [("Payload/Fixture.app/Info.plist", plist), ("Payload/Fixture.app/ExactIcon@2x.png", png)] {
+                    try archive.addEntry(with: path, type: .file, uncompressedSize: Int64(data.count), compressionMethod: .deflate) { position, size in
+                        let offset = Int(position)
+                        return data.subdata(in: offset..<min(offset + size, data.count))
+                    }
+                }
+                files.append(.init(id: id, url: url, name: url.lastPathComponent, directory: folder))
+            } catch { try? FileManager.default.removeItem(at: folder) }
         }
         if fileOnly { return }
         if let plugin = plugins.catalog.first(where: { $0.id == "sentinel" }),
@@ -652,6 +681,7 @@ private struct LabChat: View {
     @State private var photos: [PhotosPickerItem] = []
     @State private var showsPhotoPicker = false
     @State private var attachmentPreview: LabAttachmentPreview?
+    @State private var filePreview: LabFileAttachment?
     @State private var attachmentError: String?
     @State private var drawerNaturalHeight: CGFloat = 0
     @State private var drawerManualHeight: CGFloat?
@@ -871,7 +901,12 @@ private struct LabChat: View {
     private func activeItems(width: CGFloat) -> some View {
         LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
             store: session.plugins, width: max(0, width),
-            onPreview: { attachmentPreview = $0 },
+            onPreview: { item in
+                switch item {
+                case .image: attachmentPreview = item
+                case .file(let file): filePreview = file
+                }
+            },
             removeImage: session.removeImage, removeFile: session.removeFile,
             addPhoto: openPhotos, addCamera: openCamera,
             addFile: { closePanel(); if session.files.count < 5 { showsFiles = true } },
@@ -1046,8 +1081,12 @@ private struct LabChat: View {
         .sheet(item: $attachmentPreview) { preview in
             switch preview {
             case .image(let item): LabImageViewer(image: item.image, hebrew: hebrew)
-            case .file(let file): LabQuickLook(file: file.url)
+            case .file(let file): LabQuickLook(file: file.url, hebrew: hebrew)
             }
+        }
+        .fullScreenCover(item: $filePreview) { file in
+            LabQuickLook(file: file.url, hebrew: hebrew)
+                .ignoresSafeArea()
         }
         .alert(hebrew ? "לא ניתן לצרף קובץ" : "Could not attach item",
                isPresented: Binding(get: { attachmentError != nil }, set: { if !$0 { attachmentError = nil } })) {

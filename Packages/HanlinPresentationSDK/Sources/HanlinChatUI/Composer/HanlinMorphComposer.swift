@@ -409,16 +409,23 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func activeDrawerContent(_ drawer: HanlinOrganizerDrawer, geometry g: HanlinDrawerMorphGeometry) -> some View {
-        let toolbarSpace = (measuredToolbarHeight + 2 * HanlinMorphStyle.panelContentSpacing) * g.toolbarReveal
+        let toolbarSpace = (measuredToolbarHeight + HanlinMorphStyle.panelContentSpacing) * g.toolbarReveal
         let viewport = max(0, g.height - g.gripHeight - toolbarSpace - 2 * g.contentInset)
         return VStack(spacing: 0) {
+            // The grip's space and appearance vanish at the full native
+            // endpoint. Keep the forward gesture mounted until release.
             drawerGrip(drawer, geometry: g)
-            drawerToolbar
-                .opacity(g.toolbarReveal)
-                .frame(height: toolbarSpace, alignment: .center)
+                .opacity(1 - g.toolbarReveal)
                 .clipped()
-                .allowsHitTesting(activeRoute && g.progress > 0.98 && drawerDrag == nil)
+                .allowsHitTesting(!activeRoute || drawerDrag != nil)
+                .accessibilityHidden(activeRoute)
+            drawerToolbar(drawer)
+                .opacity(g.toolbarReveal)
+                .frame(height: toolbarSpace, alignment: .top)
+                .clipped()
+                .allowsHitTesting(activeRoute)
                 .accessibilityHidden(!activeRoute)
+                .zIndex(2)
             ScrollView(.vertical) {
                 drawer.content
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -450,26 +457,53 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .padding(.trailing, g.trailingInset)
     }
 
-    private var drawerToolbar: some View {
+    private func drawerToolbar(_ drawer: HanlinOrganizerDrawer) -> some View {
         HStack(spacing: 10) {
-            Button(action: goBack) {
+            Button {
+                // The attached-files route is a detail page of the SAME
+                // action center. Back returns to its ordinary native home;
+                // it must neither close the composer nor reopen the drawer.
+                withAnimation(reduceMotion ? nil : .smooth(duration: 0.30)) {
+                    activePage = nil
+                    isExpanded = true
+                    drawerProgress = 0
+                    swipeOffset = 0
+                }
+                onOpen()
+            } label: {
                 Image(systemName: "chevron.backward")
+                    .font(HanlinTypography.subheadline.weight(.semibold))
                     .frame(width: HanlinControlMetrics.minimumHitTarget, height: HanlinControlMetrics.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(azure)
             .accessibilityLabel(String(localized: "Back", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier(activeDrawerPage.map(backIdentifier) ?? "composer-toolbar-back")
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title(activeDrawerPage)).font(HanlinTypography.headline.weight(.semibold)).lineLimit(2)
-                if !subtitle(activeDrawerPage).isEmpty {
-                    Text(subtitle(activeDrawerPage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
+            // The original title region doubles as an invisible return
+            // drag target. There is NO extra grip or row in the open bubble.
+            HStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title(activeDrawerPage)).font(HanlinTypography.headline.weight(.semibold)).lineLimit(2)
+                    if !subtitle(activeDrawerPage).isEmpty {
+                        Text(subtitle(activeDrawerPage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    }
                 }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)
+            .contentShape(Rectangle())
+            .gesture(drawerGesture(drawer))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("hanlin-active-drawer-return-region")
+            .accessibilityAction(named: Text(String(localized: "Collapse organizer panel", bundle: HanlinLocalization.bundle))) {
+                settleDrawer(open: false)
+            }
             Button { settleDrawer(open: false) } label: {
                 Image(systemName: "chevron.down")
+                    .font(HanlinTypography.subheadline.weight(.medium))
                     .frame(width: HanlinControlMetrics.minimumHitTarget, height: HanlinControlMetrics.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(azure)
@@ -512,7 +546,30 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .highPriorityGesture(DragGesture(minimumDistance: 7, coordinateSpace: .global)
+        .highPriorityGesture(drawerGesture(drawer))
+        .accessibilityLabel(activeRoute
+            ? String(localized: "Collapse organizer panel", bundle: HanlinLocalization.bundle)
+            : (layoutDirection == .rightToLeft ? "ידית מגירת פריטים פעילים" : "Active items drawer handle"))
+        .accessibilityValue(drawerAccessibilityValue(drawer.height))
+        .accessibilityIdentifier(activeRoute ? "hanlin-active-drawer-return-handle" : "lab-drawer-handle")
+        .accessibilityAction(named: Text(title(activeDrawerPage))) {
+            settleDrawer(open: true)
+        }
+        .accessibilityAdjustableAction { adjustment in
+            if activeRoute {
+                if adjustment == .decrement { settleDrawer(open: false) }
+            } else {
+                switch adjustment {
+                case .increment: drawer.onResize(min(drawer.maximumHeight, drawer.height + 72))
+                case .decrement: drawer.onResize(max(HanlinDrawerMorphGeometry.handleHeight, drawer.height - 72))
+                @unknown default: break
+                }
+            }
+        }
+    }
+
+    private func drawerGesture(_ drawer: HanlinOrganizerDrawer) -> some Gesture {
+        DragGesture(minimumDistance: 7, coordinateSpace: .global)
             .updating($drawerGestureActive) { _, active, _ in active = true }
             .onChanged { value in
                 guard !drawerSettling else { return }
@@ -546,26 +603,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 }
                 drawerDrag = nil
                 settleDrawer(open: destination)
-            })
-        .accessibilityLabel(activeRoute
-            ? String(localized: "Collapse organizer panel", bundle: HanlinLocalization.bundle)
-            : (layoutDirection == .rightToLeft ? "ידית מגירת פריטים פעילים" : "Active items drawer handle"))
-        .accessibilityValue(drawerAccessibilityValue(drawer.height))
-        .accessibilityIdentifier(activeRoute ? "hanlin-active-drawer-return-handle" : "lab-drawer-handle")
-        .accessibilityAction(named: Text(title(activeDrawerPage))) {
-            settleDrawer(open: true)
-        }
-        .accessibilityAdjustableAction { adjustment in
-            if activeRoute {
-                if adjustment == .decrement { settleDrawer(open: false) }
-            } else {
-                switch adjustment {
-                case .increment: drawer.onResize(min(drawer.maximumHeight, drawer.height + 72))
-                case .decrement: drawer.onResize(max(HanlinDrawerMorphGeometry.handleHeight, drawer.height - 72))
-                @unknown default: break
-                }
             }
-        }
     }
 
     private func drawerAccessibilityValue(_ height: CGFloat) -> String {

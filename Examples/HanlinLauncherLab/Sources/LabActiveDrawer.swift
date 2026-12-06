@@ -3,6 +3,8 @@ import UIKit
 import QuickLook
 import QuickLookThumbnailing
 import UniformTypeIdentifiers
+import ZIPFoundation
+import ImageIO
 import HanlinChatUI
 import HanlinPresentationKit
 import HanlinPlatformContracts
@@ -68,21 +70,42 @@ enum LabAttachmentPreview: Identifiable {
     }
 }
 
+/// Present Apple's own preview controller in a full-screen navigation
+/// controller, including its standard preview/share controls and a Done
+/// button that dismisses the fullScreenCover.
 struct LabQuickLook: UIViewControllerRepresentable {
     let file: URL
-    func makeCoordinator() -> Coordinator { Coordinator(file: file) }
-    func makeUIViewController(context: Context) -> QLPreviewController {
-        let controller = QLPreviewController()
-        controller.dataSource = context.coordinator
+    let hebrew: Bool
+    @Environment(\.dismiss) private var dismiss
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(file: file, onDone: { dismiss() })
+    }
+    func makeUIViewController(context: Context) -> UINavigationController {
+        let preview = QLPreviewController()
+        preview.dataSource = context.coordinator
+        let done = UIBarButtonItem(title: hebrew ? "סגור" : "Done", style: .done,
+                                   target: context.coordinator, action: #selector(Coordinator.close))
+        done.accessibilityIdentifier = "lab-quicklook-done"
+        preview.navigationItem.leftBarButtonItem = done
+        let controller = UINavigationController(rootViewController: preview)
+        controller.modalPresentationStyle = .fullScreen
         return controller
     }
-    func updateUIViewController(_ controller: QLPreviewController, context: Context) {
+    func updateUIViewController(_ controller: UINavigationController, context: Context) {
+        guard context.coordinator.file != file,
+              let preview = controller.viewControllers.first as? QLPreviewController else { return }
         context.coordinator.file = file
-        controller.reloadData()
+        preview.reloadData()
     }
     final class Coordinator: NSObject, QLPreviewControllerDataSource {
         var file: URL
-        init(file: URL) { self.file = file }
+        let onDone: () -> Void
+        init(file: URL, onDone: @escaping () -> Void) {
+            self.file = file
+            self.onDone = onDone
+        }
+        @objc func close() { onDone() }
         func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
         func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem { file as NSURL }
     }
@@ -125,6 +148,101 @@ struct LabImageViewer: View {
     }
 }
 
+/// Resolve the actual bundled icon from an IPA using the repository's
+/// existing ZIPFoundation dependency. Only a bounded plist and candidate
+/// image entries are read; nothing is installed or expanded to disk.
+enum LabIPAIcon {
+    private static let maximumImageBytes = 8 * 1024 * 1024
+    private static let maximumPlistBytes = 2 * 1024 * 1024
+
+    nonisolated static func imageData(at url: URL) -> Data? {
+        guard let archive = try? Archive(url: url, accessMode: .read) else { return nil }
+        var entries: [Entry] = []
+        for entry in archive {
+            if Task.isCancelled || entries.count >= 30_000 { return nil }
+            entries.append(entry)
+        }
+        let roots = entries.filter { entry in
+            let path = entry.path.split(separator: "/", omittingEmptySubsequences: false)
+            return entry.type == .file && path.count == 3 && path[0] == "Payload"
+                && path[1].hasSuffix(".app") && path[2] == "Info.plist"
+        }
+        guard roots.count == 1, let root = roots.first,
+              let plist = read(root, from: archive, limit: maximumPlistBytes),
+              let info = (try? PropertyListSerialization.propertyList(from: plist, format: nil)) as? [String: Any] else { return nil }
+        let prefix = String(root.path.dropLast("Info.plist".count))
+        var names = Set<String>()
+        func collect(_ dictionary: [String: Any]) {
+            for name in dictionary["CFBundleIconFiles"] as? [String] ?? [] { names.insert(name) }
+            for key in ["CFBundleIconFile", "CFBundleIconName"] {
+                if let name = dictionary[key] as? String { names.insert(name) }
+            }
+        }
+        collect(info)
+        for key in ["CFBundleIcons~ipad", "CFBundleIcons"] {
+            if let icons = info[key] as? [String: Any],
+               let primary = icons["CFBundlePrimaryIcon"] as? [String: Any] { collect(primary) }
+        }
+        let bases = names.map { ($0 as NSString).lastPathComponent }
+            .map { $0.lowercased().hasSuffix(".png") ? String($0.dropLast(4)) : $0 }
+            .filter { !$0.isEmpty }
+        var candidates: [(Entry, Int)] = []
+        for entry in entries where entry.type == .file && entry.path.hasPrefix(prefix) {
+            let name = String(entry.path.dropFirst(prefix.count))
+            guard !name.contains("/"), name.lowercased().hasSuffix(".png"),
+                  entry.uncompressedSize <= UInt64(maximumImageBytes) else { continue }
+            let stem = String(name.dropLast(4)).lowercased()
+            let declared = bases.contains { base in
+                let b = base.lowercased()
+                return stem == b || stem.hasPrefix(b + "@") || stem.hasPrefix(b + "~")
+                    || (stem.hasPrefix(b) && stem.dropFirst(b.count).first?.isNumber == true)
+            }
+            let standard = stem.hasPrefix("appicon") || stem.hasPrefix("icon")
+            guard declared || standard else { continue }
+            candidates.append((entry, (declared ? 100 : 0) + (stem.contains("@3x") ? 6 : stem.contains("@2x") ? 4 : 2)))
+        }
+        for entry in entries where entry.type == .file && ["iTunesArtwork", "iTunesArtwork@2x", "iTunesArtwork.png"].contains(entry.path) {
+            candidates.append((entry, 1))
+        }
+        let sorted = candidates.sorted { $0.1 == $1.1
+            ? $0.0.uncompressedSize > $1.0.uncompressedSize : $0.1 > $1.1 }
+        for (entry, _) in sorted.prefix(12) {
+            if Task.isCancelled { return nil }
+            guard let data = read(entry, from: archive, limit: maximumImageBytes),
+                  let source = CGImageSourceCreateWithData(data as CFData, nil),
+                  let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+                  let width = properties[kCGImagePropertyPixelWidth] as? Int,
+                  let height = properties[kCGImagePropertyPixelHeight] as? Int,
+                  width > 0, height > 0, width <= 4096, height <= 4096,
+                  abs(width - height) <= max(width,height) / 10,
+                  let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                    kCGImageSourceCreateThumbnailFromImageAlways: true,
+                    kCGImageSourceThumbnailMaxPixelSize: 240,
+                    kCGImageSourceCreateThumbnailWithTransform: true
+                  ] as CFDictionary) else { continue }
+            let result = NSMutableData()
+            guard let destination = CGImageDestinationCreateWithData(result, UTType.png.identifier as CFString, 1, nil) else { continue }
+            CGImageDestinationAddImage(destination, thumbnail, nil)
+            if CGImageDestinationFinalize(destination) { return result as Data }
+        }
+        return nil
+    }
+
+    nonisolated private static func read(_ entry: Entry, from archive: Archive, limit: Int) -> Data? {
+        guard entry.type == .file, entry.uncompressedSize <= UInt64(limit) else { return nil }
+        var output = Data()
+        do {
+            let crc = try archive.extract(entry, bufferSize: 65_536, skipCRC32: false) { chunk in
+                guard !Task.isCancelled, chunk.count <= limit - output.count else {
+                    throw CocoaError(.fileReadCorruptFile)
+                }
+                output.append(chunk)
+            }
+            return crc == entry.checksum ? output : nil
+        } catch { return nil }
+    }
+}
+
 /// Cache actual system-produced representations, keyed by the immutable
 /// local attachment ID. Morphing never starts another thumbnail request.
 @MainActor
@@ -160,16 +278,31 @@ private final class LabFileThumbnailCache {
                 representationTypes: .all)
             request.iconMode = !preview
             let entry: Entry?
-            do {
-                let representation = try await QLThumbnailGenerator.shared.generateBestRepresentation(for: request)
-                entry = Entry(representation.uiImage, representation.type == .icon ? "system-icon" : "quick-look-thumbnail")
-            } catch {
-                // Apple's own document interaction icons, not drawn mimics.
-                let controller = UIDocumentInteractionController(url: file.url)
-                let icon = controller.icons.max { a,b in
-                    a.size.width * a.size.height < b.size.width * b.size.height
+            if file.url.pathExtension.lowercased() == "ipa" {
+                let url = file.url
+                let extraction = Task.detached(priority: .utility) { LabIPAIcon.imageData(at: url) }
+                let iconData = await withTaskCancellationHandler {
+                    await extraction.value
+                } onCancel: { extraction.cancel() }
+                if let iconData, let icon = UIImage(data: iconData) {
+                    entry = Entry(icon, "ipa-app-icon")
+                } else {
+                    // Do not accept the featureless grey app placeholder
+                    // as a successful app icon. A native archive glyph
+                    // clearly communicates that the icon is unavailable.
+                    entry = UIImage(systemName: "doc.zipper").map { Entry($0, "system-glyph") }
                 }
-                entry = icon.map { Entry($0, "system-icon") }
+            } else {
+                do {
+                    let representation = try await QLThumbnailGenerator.shared.generateBestRepresentation(for: request)
+                    entry = Entry(representation.uiImage, representation.type == .icon ? "system-icon" : "quick-look-thumbnail")
+                } catch {
+                    let controller = UIDocumentInteractionController(url: file.url)
+                    let icon = controller.icons.max { a,b in
+                        a.size.width * a.size.height < b.size.width * b.size.height
+                    }
+                    entry = icon.map { Entry($0, "system-icon") }
+                }
             }
             guard !Task.isCancelled, FileManager.default.fileExists(atPath: file.url.path) else { return nil }
             if let entry {
@@ -201,7 +334,8 @@ private struct LabFileTile: View {
                 Button(action: onPreview) {
                     Group {
                         if let thumbnail = entry?.image {
-                            Image(uiImage: thumbnail).resizable().scaledToFit().padding(5)
+                            Image(uiImage: thumbnail).resizable().scaledToFit()
+                                .padding(entry?.source == "system-glyph" ? 20 : 5)
                         } else {
                             // Native system glyph only if the file provider
                             // has not returned a representation yet.

@@ -76,14 +76,13 @@ public struct HanlinDrawerMorphGeometry: Equatable {
                 accessoryHeight: CGFloat = 0) {
         let p = Self.clamp(progress)
         self.progress = p
-        let grip: CGFloat = 24
         let inset = HanlinMorphStyle.panelInset
         let spacing = HanlinMorphStyle.panelContentSpacing
         let contentBudget = max(0, HanlinMorphGeometry.pageBudget(
             availableHeight: availableHeight, accessoryHeight: accessoryHeight,
-            inputHeight: inputHeight, toolbarHeight: toolbarHeight) - grip - spacing)
+            inputHeight: inputHeight, toolbarHeight: toolbarHeight) - spacing)
         let fullContent = min(max(0, naturalHeight - Self.handleHeight), contentBudget)
-        let panelHeight = grip + toolbarHeight + 2 * spacing + 2 * inset + fullContent
+        let panelHeight = toolbarHeight + spacing + 2 * inset + fullContent
         let base = max(0, drawerHeight)
         height = Self.lerp(base, max(base, panelHeight), p)
         leadingInset = (HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing + 10) * (1 - p)
@@ -109,7 +108,7 @@ public struct HanlinDrawerMorphGeometry: Equatable {
             : HanlinMorphStyle.glassMergeDistance * approach
         toolbarReveal = Self.smooth((p - 0.42) / 0.58)
         contentInset = inset * p
-        gripHeight = Self.lerp(Self.handleHeight, grip, p)
+        gripHeight = Self.handleHeight * (1 - toolbarReveal)
     }
 }
 
