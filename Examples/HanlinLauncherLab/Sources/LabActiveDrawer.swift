@@ -18,6 +18,19 @@ enum LabDrawerGeometry {
         max(0, min(available * 0.65, available - input - 62))
     }
 
+    // Require substantial deliberate upward travel even for a one-item
+    // drawer. Ordinary height adjustment stays in the rear layer.
+    static func morphProgress(upward: CGFloat, start: CGFloat, maximum: CGFloat) -> CGFloat {
+        let onset = max(90, min(160, maximum - start))
+        return min(1, max(0, (upward - onset) / 96))
+    }
+
+    static func displayedHeight(available: CGFloat, input: CGFloat, natural: CGFloat,
+                                manual: CGFloat?, progress: CGFloat) -> CGFloat {
+        let base = height(available: available, input: input, natural: natural, manual: manual)
+        return min(maximum(available, input: input), base + 48 * progress)
+    }
+
     static func height(available: CGFloat, input: CGFloat, natural: CGFloat, manual: CGFloat?) -> CGFloat {
         let maxHeight = maximum(available, input: input)
         return max(0, min(maxHeight, max(handle, min(natural, manual ?? automaticLimit(available)))))
@@ -293,12 +306,15 @@ struct LabActiveDrawerViewport<Content: View>: View {
     let estimatedNatural: CGFloat
     @Binding var naturalHeight: CGFloat
     @Binding var manualHeight: CGFloat?
+    @Binding var morphProgress: CGFloat
+    let onMorphOpen: () -> Void
     @ViewBuilder let content: () -> Content
     @State private var dragStart: CGFloat?
+    @GestureState private var dragging = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var natural: CGFloat { max(LabDrawerGeometry.handle, naturalHeight > 0 ? naturalHeight : estimatedNatural) }
-    private var height: CGFloat { LabDrawerGeometry.height(available: available, input: inputHeight, natural: natural, manual: manualHeight) }
+    private var height: CGFloat { LabDrawerGeometry.displayedHeight(available: available, input: inputHeight, natural: natural, manual: manualHeight, progress: morphProgress) }
     private var maxHeight: CGFloat { min(natural, LabDrawerGeometry.maximum(available, input: inputHeight)) }
     private var autoHeight: CGFloat { LabDrawerGeometry.height(available: available, input: inputHeight, natural: natural, manual: nil) }
     private var collapsed: Bool { height <= LabDrawerGeometry.handle + 1 }
@@ -363,16 +379,39 @@ struct LabActiveDrawerViewport<Content: View>: View {
         }
         .buttonStyle(.plain)
         .highPriorityGesture(DragGesture(minimumDistance: 7, coordinateSpace: .global)
+            .updating($dragging) { _, state, _ in state = true }
             .onChanged { value in
+                guard abs(value.translation.height) >= abs(value.translation.width) else { return }
                 let start = dragStart ?? height
                 if dragStart == nil { dragStart = start }
-                manualHeight = min(maxHeight, max(LabDrawerGeometry.handle, start - value.translation.height))
+                let upward = -value.translation.height
+                manualHeight = min(maxHeight, max(LabDrawerGeometry.handle, start + upward))
+                morphProgress = LabDrawerGeometry.morphProgress(upward: upward, start: start, maximum: maxHeight)
             }
-            .onEnded { _ in dragStart = nil })
+            .onEnded { value in
+                let start = dragStart ?? height
+                let progress = LabDrawerGeometry.morphProgress(upward: -value.translation.height, start: start, maximum: maxHeight)
+                dragStart = nil
+                withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.87)) {
+                    if progress >= 0.65 && abs(value.translation.height) >= abs(value.translation.width) {
+                        onMorphOpen()
+                    }
+                    morphProgress = 0
+                }
+            })
+        .onChange(of: dragging) { _, active in
+            if !active {
+                dragStart = nil
+                if morphProgress > 0 {
+                    withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.85)) { morphProgress = 0 }
+                }
+            }
+        }
         .accessibilityLabel(hebrew ? "ידית מגירת פריטים פעילים" : "Active items drawer handle")
         .accessibilityValue("\(Int(height.rounded())) pt")
-        .accessibilityHint(hebrew ? "החלק למעלה להרחבה, למטה לכיווץ. אפשר גם ללחוץ." : "Drag up to expand, down to collapse, or tap.")
+        .accessibilityHint(hebrew ? "גרור למעלה להרחבה, גרור משמעותית לפתיחת פריטים פעילים במרכז הפעולות." : "Drag up to resize; pull further to open active items in the action center.")
         .accessibilityIdentifier("lab-drawer-handle")
+        .accessibilityAction(named: Text(hebrew ? "פתח פריטים פעילים" : "Open active items")) { onMorphOpen() }
         .accessibilityAdjustableAction { adjustment in
             switch adjustment {
             case .increment: manualHeight = min(maxHeight, height + 72)

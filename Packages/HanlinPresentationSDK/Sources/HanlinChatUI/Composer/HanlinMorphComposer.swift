@@ -175,11 +175,17 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     var isEnabled: Bool = true
     let capabilityConfirmation: HanlinCapabilityConfirmation?
     let activeDrawer: HanlinOrganizerDrawer?
+    let activeDrawerPage: Page?
+    let drawerReturnHeight: CGFloat?
+    let onReturnToDrawer: (() -> Void)?
     @ViewBuilder let home: () -> Home
     @ViewBuilder let detail: (Page) -> Detail
     @ViewBuilder let input: () -> Input
 
     @Namespace private var glassNamespace
+    @Namespace private var drawerHandoffNamespace
+    @GestureState private var drawerReturning = false
+    @State private var drawerReturnProgress: CGFloat = 0
     @State private var swipeOffset: CGFloat = 0
     @State private var measuredToolbarHeight: CGFloat = 44
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -202,6 +208,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         isEnabled: Bool = true,
         capabilityConfirmation: HanlinCapabilityConfirmation? = nil,
         activeDrawer: HanlinOrganizerDrawer? = nil,
+        activeDrawerPage: Page? = nil,
+        drawerReturnHeight: CGFloat? = nil,
+        onReturnToDrawer: (() -> Void)? = nil,
         @ViewBuilder home: @escaping () -> Home,
         @ViewBuilder detail: @escaping (Page) -> Detail,
         @ViewBuilder input: @escaping () -> Input
@@ -221,6 +230,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         self.isEnabled = isEnabled
         self.capabilityConfirmation = capabilityConfirmation
         self.activeDrawer = activeDrawer
+        self.activeDrawerPage = activeDrawerPage
+        self.drawerReturnHeight = drawerReturnHeight
+        self.onReturnToDrawer = onReturnToDrawer
         self.home = home
         self.detail = detail
         self.input = input
@@ -254,13 +266,24 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .padding(.horizontal, HanlinMorphStyle.horizontalInset)
         .padding(.top, HanlinMorphStyle.topInset * spacingScale)
         .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
+        .onChange(of: activePage) { _, _ in drawerReturnProgress = 0 }
+        .onChange(of: isExpanded) { _, expanded in
+            if !expanded { drawerReturnProgress = 0 }
+        }
+        .onChange(of: drawerReturning) { _, dragging in
+            if !dragging && drawerReturnProgress > 0 {
+                withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.85)) {
+                    drawerReturnProgress = 0
+                }
+            }
+        }
     }
 
     private var foregroundGlass: some View {
         GlassEffectContainer(spacing: HanlinMorphStyle.glassMergeDistance) {
             VStack(spacing: HanlinMorphStyle.panelInputSpacing) {
                 if isExpanded {
-                    panel
+                    activePanel
                         .transition(.asymmetric(
                             insertion: .opacity.combined(with: .move(edge: .bottom)),
                             removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom))
@@ -279,46 +302,67 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         isExpanded ? 0 : (activeDrawer?.height ?? 0)
     }
 
-    // The historic OrganizerDock draws its drawer behind a distinct front
-    // composer, not as a peer effect that merges with the composer. Adapt
-    // the back layer to the newer two-lobed front shape: its material
-    // extends under the top of the editor but stops before the lower
-    // silhouette / plus-button neck. This is real ZStack overlap, not
-    // negative padding or a VStack with adjacent independent cards.
+    // Geometry is relative to the actual message-body HStack allocation.
+    // The launcher is at semantic leading (right in RTL). Reserve its
+    // width plus the original gap; inset both body edges by the same amount.
+    private let drawerBodyInset: CGFloat = 10
+    private var drawerLeadingInset: CGFloat {
+        HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing + drawerBodyInset
+    }
+    private var isActiveDrawerPanel: Bool {
+        isExpanded && activeDrawerPage != nil && activePage == activeDrawerPage
+    }
+    private var forwardProgress: CGFloat { isExpanded ? 0 : (activeDrawer?.morphProgress ?? 0) }
+    private var launcherRotation: Double {
+        45 * Double(isExpanded ? (isActiveDrawerPanel ? 1 - drawerReturnProgress : 1) : forwardProgress)
+    }
+
+    // The rear lower edge is buried inside the message body, never behind
+    // the separate plus lobe. Use the body height, not the taller row.
     private var drawerUnderlap: CGFloat {
-        min(HanlinMorphStyle.inputCornerRadius, composerRowHeight * 0.43)
+        let tucked = min(38, max(12, inputHeight - 14))
+        return tucked * (1 - forwardProgress) + HanlinMorphStyle.panelCornerRadius * forwardProgress
     }
 
     private func drawerLayer(_ drawer: HanlinOrganizerDrawer) -> some View {
-        GlassEffectContainer(spacing: 0) {
+        let progress = forwardProgress
+        let radius = HanlinMorphStyle.inputCornerRadius + (HanlinMorphStyle.panelCornerRadius - HanlinMorphStyle.inputCornerRadius) * progress
+        return GlassEffectContainer(spacing: 0) {
             VStack(spacing: 0) {
                 drawer.content
                     .frame(maxWidth: .infinity)
                     .frame(height: visibleDrawerHeight, alignment: .top)
                     .clipped()
-                Color.clear
-                    .frame(height: drawerUnderlap)
+                Color.clear.frame(height: drawerUnderlap)
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity)
             .frame(height: visibleDrawerHeight + drawerUnderlap, alignment: .top)
-            // Apply the native material to the CONTENT-bearing view,
-            // exactly as the original Morph panel does. A separate glass
-            // background inside this container was composited over the
-            // content and blurred thumbnails, chips and the drag handle.
-            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 27, style: .continuous))
+            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 27, style: .continuous)
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
                     .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
+                    // Hide the rear bottom seam where it slides inside the
+                    // front; preserve the visible upper outline.
+                    .mask { Rectangle().padding(.bottom, max(0, drawerUnderlap - 5)) }
                     .allowsHitTesting(false)
             }
             .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
-            // Narrow the rear lip just enough to read as an inserted layer.
-            // The foreground keeps its exact original width and location.
-            .padding(.horizontal, 5)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("hanlin-organizer-drawer")
+            .padding(.leading, drawerLeadingInset * (1 - progress))
+            .padding(.trailing, drawerBodyInset * (1 - progress))
+        }
+        .matchedGeometryEffect(id: "active-drawer-surface", in: drawerHandoffNamespace, properties: .frame)
+    }
+
+    @ViewBuilder private var activePanel: some View {
+        if isActiveDrawerPanel {
+            panel
+                .matchedGeometryEffect(id: "active-drawer-surface", in: drawerHandoffNamespace, properties: .frame)
+        } else {
+            panel
         }
     }
 
@@ -327,7 +371,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             Button(action: toggleLauncher) {
                 Image(systemName: "plus")
                     .font(HanlinTypography.fixed(size: 21, weight: .semibold))
-                    .rotationEffect(.degrees(isExpanded ? 45 : 0))
+                    .rotationEffect(.degrees(launcherRotation))
                     .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                     .contentShape(Circle())
             }
@@ -376,6 +420,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                         }
                         .allowsHitTesting(false)
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("hanlin-organizer-input-body")
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-organizer-foreground-row")
@@ -403,7 +449,17 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     private var panel: some View {
         let recovered = (1 - spacingScale) * (HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
             + HanlinMorphStyle.panelContentSpacing + HanlinMorphStyle.panelInset * 2)
+        let normalBudget = HanlinMorphGeometry.pageBudget(
+            availableHeight: availableHeight + recovered, accessoryHeight: accessoryHeight,
+            inputHeight: inputHeight, toolbarHeight: measuredToolbarHeight
+        )
+        let returnBudget = min(normalBudget, max(32, (drawerReturnHeight ?? 160) - 32))
+        let budget = isActiveDrawerPanel
+            ? normalBudget + (returnBudget - normalBudget) * drawerReturnProgress : normalBudget
         return VStack(alignment: .leading, spacing: HanlinMorphStyle.panelContentSpacing * spacingScale) {
+            if isActiveDrawerPanel, onReturnToDrawer != nil {
+                activeDrawerReturnHandle
+            }
             toolbar
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
@@ -412,12 +468,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     measuredToolbarHeight = height
                     onToolbarHeightChange(height)
                 }
-            HanlinMorphMeasuredPages(id: pageID, maxHeight: HanlinMorphGeometry.pageBudget(
-                availableHeight: availableHeight + recovered,
-                accessoryHeight: accessoryHeight,
-                inputHeight: inputHeight,
-                toolbarHeight: measuredToolbarHeight
-            )) {
+            HanlinMorphMeasuredPages(id: pageID, maxHeight: budget) {
                 VStack(alignment: .leading, spacing: 14) {
                     if dynamicTypeSize.isAccessibilitySize { toolbarText }
                     home()
@@ -450,7 +501,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         // measured page budget. No fourth glass surface or enlarged merge
         // radius is introduced, and the launcher does not move.
         .padding(.bottom, panelGlassExtension)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.panelCornerRadius, style: .continuous))
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.panelCornerRadius - 2 * drawerReturnProgress, style: .continuous))
         .glassEffectID("composer-panel", in: glassNamespace)
         .glassEffectTransition(.matchedGeometry)
         .overlay {
@@ -460,10 +511,45 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 .allowsHitTesting(false)
         }
         .padding(.bottom, -panelGlassExtension)
+        .padding(.leading, isActiveDrawerPanel ? drawerLeadingInset * drawerReturnProgress : 0)
+        .padding(.trailing, isActiveDrawerPanel ? drawerBodyInset * drawerReturnProgress : 0)
         // Keep the panel addressable without replacing the native toolbar and
         // page controls' own identifiers in the accessibility hierarchy.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("morphing-action-panel")
+    }
+
+    private var activeDrawerReturnHandle: some View {
+        Button {
+            withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)) {
+                onReturnToDrawer?()
+                drawerReturnProgress = 0
+            }
+        } label: {
+            Capsule()
+                .fill(Color.primary.opacity(0.24))
+                .frame(width: 36, height: 4)
+                .frame(maxWidth: .infinity)
+                .frame(height: 24)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .highPriorityGesture(DragGesture(minimumDistance: 7, coordinateSpace: .global)
+            .updating($drawerReturning) { _, state, _ in state = true }
+            .onChanged { value in
+                guard abs(value.translation.height) >= abs(value.translation.width) else { return }
+                drawerReturnProgress = min(1, max(0, value.translation.height / 136))
+            }
+            .onEnded { value in
+                let shouldReturn = value.translation.height >= 90
+                    && abs(value.translation.height) >= abs(value.translation.width)
+                withAnimation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.84)) {
+                    if shouldReturn { onReturnToDrawer?() }
+                    drawerReturnProgress = 0
+                }
+            })
+        .accessibilityLabel(String(localized: "Collapse organizer panel", bundle: HanlinLocalization.bundle))
+        .accessibilityIdentifier("hanlin-active-drawer-return-handle")
     }
 
     private var toolbar: some View {

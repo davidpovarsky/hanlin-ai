@@ -241,3 +241,18 @@ the user's unsubmitted draft. No model call is made. Reset removes only the
 most recent demo pair. The SDK indicator now accepts optional orb size and
 particle density without changing its defaults. The UI tests assert the main
 composer remains mounted and that the former modal navigation bar is absent.
+
+## 1.4.2 (16) — body-aligned drawer and reversible morph experiment
+
+Based on the already published response-motion lab revision f3679f1b.
+This independent experiment preserves the existing content components.
+The rear drawer uses the actual input-body width (excluding launcher and
+gap), symmetric body insets, tucked underlap, and a masked rear seam.
+The original foreground's glass remains independent until deliberate
+expansion. A normal drag resizes the rear drawer; substantial further
+upward travel interpolates drawer width/height and launcher rotation.
+Releasing beyond the threshold hands off to the existing native Morph
+action panel, on its Active items page using the same accessory content.
+The active-page grip supports an interactive downward return, as well
+as a tap and native close controls. No new runtime or attachment editor.
+The threshold is a provisional lab design value, not a production policy.

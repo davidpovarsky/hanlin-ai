@@ -40,10 +40,12 @@ public struct HanlinOrganizerDockLayers<Drawer: View, Composer: View>: View {
 @MainActor
 public struct HanlinOrganizerDrawer {
     public let height: CGFloat
+    public let morphProgress: CGFloat
     let content: AnyView
 
-    public init<Content: View>(height: CGFloat, @ViewBuilder content: () -> Content) {
+    public init<Content: View>(height: CGFloat, morphProgress: CGFloat = 0, @ViewBuilder content: () -> Content) {
         self.height = height.isFinite ? max(0, height) : 0
+        self.morphProgress = morphProgress.isFinite ? min(1, max(0, morphProgress)) : 0
         self.content = AnyView(content())
     }
 }

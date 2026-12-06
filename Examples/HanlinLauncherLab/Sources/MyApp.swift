@@ -642,6 +642,7 @@ private struct LabChat: View {
     @State private var attachmentError: String?
     @State private var drawerNaturalHeight: CGFloat = 0
     @State private var drawerManualHeight: CGFloat?
+    @State private var drawerMorphProgress: CGFloat = 0
     @State private var measuredChromeHeight: CGFloat = 0
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
@@ -741,6 +742,7 @@ private struct LabChat: View {
         switch page {
         case "plugins": focusedPlugin?.title ?? "Plugins"
         case "selection": editedAttachment?.title ?? "Plugins"
+        case "active-items": hebrew ? "פריטים פעילים" : "Active items"
         case "search": hebrew ? "חיפוש" : "Search"
         case "thinking": hebrew ? "חשיבה" : "Thinking"
         case "creation": hebrew ? "יצירה" : "Creation"
@@ -852,6 +854,21 @@ private struct LabChat: View {
         }
     }
 
+    private func activeItems(width: CGFloat) -> some View {
+        LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
+            store: session.plugins, width: max(0, width),
+            onPreview: { attachmentPreview = $0 },
+            removeImage: session.removeImage, removeFile: session.removeFile,
+            addPhoto: openPhotos, addCamera: openCamera,
+            editCapability: editAttachment, editMode: openMode)
+    }
+
+    private func openActiveItems() {
+        guard session.activeCount > 0 else { return }
+        editingAttachmentID = nil
+        openMode("active-items")
+    }
+
     var body: some View {
         VStack(spacing: 0) {
         if showsResponseControls && session.showDemoControls {
@@ -861,8 +878,11 @@ private struct LabChat: View {
         GeometryReader { geo in
             let inputHeight = max(44, editorHeight) + 16 + accessoryHeight
             let showDrawer = session.activeCount > 0 && !isExpanded && LabDrawerGeometry.maximum(geo.size.height, input: inputHeight) >= LabDrawerGeometry.handle
-            let drawerHeight = showDrawer ? LabDrawerGeometry.height(available: geo.size.height, input: inputHeight,
-                natural: drawerNaturalHeight > 0 ? drawerNaturalHeight : naturalEstimate, manual: drawerManualHeight) : 0
+            let returnHeight = LabDrawerGeometry.height(available: geo.size.height, input: inputHeight,
+                natural: drawerNaturalHeight > 0 ? drawerNaturalHeight : naturalEstimate, manual: drawerManualHeight)
+            let drawerHeight = showDrawer ? LabDrawerGeometry.displayedHeight(available: geo.size.height, input: inputHeight,
+                natural: drawerNaturalHeight > 0 ? drawerNaturalHeight : naturalEstimate, manual: drawerManualHeight,
+                progress: drawerMorphProgress) : 0
             HanlinChatView(shell: .init(id: "hanlin.standard", title: "Hanlin"),
                            showsComposerBackdrop: false) {
                 ScrollView {
@@ -896,18 +916,16 @@ private struct LabChat: View {
                             focusedPlugin = nil
                             editingAttachmentID = nil
                         }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 },
-                        activeDrawer: showDrawer ? HanlinOrganizerDrawer(height: drawerHeight) {
+                        activeDrawer: showDrawer ? HanlinOrganizerDrawer(height: drawerHeight, morphProgress: drawerMorphProgress) {
                             LabActiveDrawerViewport(hebrew: hebrew, available: geo.size.height, inputHeight: inputHeight,
                                 count: session.activeCount, estimatedNatural: naturalEstimate,
-                                naturalHeight: $drawerNaturalHeight, manualHeight: $drawerManualHeight) {
-                                LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
-                                    store: session.plugins, width: max(0, geo.size.width - 48),
-                                    onPreview: { attachmentPreview = $0 },
-                                    removeImage: session.removeImage, removeFile: session.removeFile,
-                                    addPhoto: openPhotos, addCamera: openCamera,
-                                    editCapability: editAttachment, editMode: openMode)
+                                naturalHeight: $drawerNaturalHeight, manualHeight: $drawerManualHeight,
+                                morphProgress: $drawerMorphProgress, onMorphOpen: openActiveItems) {
+                                activeItems(width: geo.size.width - 110)
                             }
-                        } : nil
+                        } : nil,
+                        activeDrawerPage: "active-items", drawerReturnHeight: returnHeight,
+                        onReturnToDrawer: closePanel
                     ) {
                         actionHome
                     } detail: { page in
@@ -918,6 +936,8 @@ private struct LabChat: View {
                                 onSelection: consumeQuery, onClose: closePanel)
                         } else if page == "selection" {
                             selectionConfiguration
+                        } else if page == "active-items" {
+                            activeItems(width: geo.size.width - 48)
                         } else {
                             LabModePanel(store: session.plugins, page: page, hebrew: hebrew)
                         }
@@ -968,11 +988,14 @@ private struct LabChat: View {
             if old == 0 || new == 0 {
                 drawerNaturalHeight = 0
                 drawerManualHeight = nil
+                drawerMorphProgress = 0
             }
+            if new == 0 && activePage == "active-items" { closePanel() }
         }
         .onChange(of: session.draftGeneration) { _, _ in
             drawerNaturalHeight = 0
             drawerManualHeight = nil
+            drawerMorphProgress = 0
             editingAttachmentID = nil
         }
         .fullScreenCover(isPresented: $showsCamera) {
