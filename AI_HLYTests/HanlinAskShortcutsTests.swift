@@ -1311,7 +1311,7 @@ struct HanlinAskTemporaryConversationTests {
                     let body = String(decoding: try #require(bodies.first), as: UTF8.self)
                     #expect(body.contains(textMarker) && body.contains(pdfMarker))
                     let user = try #require(owner.record.messages?.first { $0.role == "user" })
-                    #expect(user.text.isEmpty)
+                    #expect(user.text == "")
                     let documents = try #require(user.documentURLs)
                     try #require(documents.count == 2)
                     #expect(documents[0] != text && documents[1] != pdf)
