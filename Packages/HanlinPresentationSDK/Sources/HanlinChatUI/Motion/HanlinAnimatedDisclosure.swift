@@ -49,6 +49,11 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
     @State private var progress: CGFloat = 0
     @State private var nativeContentHidden = true
     @State private var transitionGeneration: UInt = 0
+    // The native hosting boundary retains interactive descendants across
+    // collapse. Their ideal size can change independently of this SwiftUI
+    // value (e.g. a nested tool disclosure). Publish the measured size
+    // back across that boundary so the outer transcript relays out too.
+    @State private var nativeNaturalSize: CGSize?
 
     private var allowsAnimation: Bool {
         isPresented && scenePhase == .active && branchIsVisible && motion.isAnimated
@@ -58,7 +63,7 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
 
     public var body: some View {
         ChatDisclosureLayout(progress: progress, usesAnimatedProgress: usesAnimatedProgress,
-            isExpanded: isExpanded, spacing: spacing) {
+            isExpanded: isExpanded, spacing: spacing, nativeNaturalSize: nativeNaturalSize) {
             if mounted {
                 retainedContent
                     .transition(.identity)
@@ -101,7 +106,13 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
     private var retainedContent: some View {
         #if canImport(UIKit)
         ChatDisclosureAccessibilityScope(isHidden: !isExpanded,
-            isPhysicallyHidden: nativeContentHidden, content: disclosureContent)
+            isPhysicallyHidden: nativeContentHidden, content: disclosureContent,
+            onNaturalSizeChange: { size in
+                guard size.width.isFinite, size.height.isFinite,
+                      size.width > 0, size.height >= 0,
+                      nativeNaturalSize != size else { return }
+                nativeNaturalSize = size
+            })
         #else
         disclosureContent
         #endif
@@ -207,11 +218,13 @@ private struct ChatDisclosureAccessibilityScope<Content: View>: UIViewController
     let isHidden: Bool
     let isPhysicallyHidden: Bool
     let content: Content
+    let onNaturalSizeChange: @MainActor (CGSize) -> Void
 
     struct Root: View {
         let content: Content
         let environment: EnvironmentValues
         let isHidden: Bool
+        let onNaturalSizeChange: @MainActor (CGSize) -> Void
 
         var body: some View {
             // Forward the complete environment, including custom chat values.
@@ -219,6 +232,14 @@ private struct ChatDisclosureAccessibilityScope<Content: View>: UIViewController
             // semantic visibility must receive the same logical disclosure state.
             content.environment(\.self, environment)
                 .accessibilityHidden(true, isEnabled: isHidden)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
+                    // Geometry changes include nested disclosure transitions,
+                    // even when no outer representable input has changed.
+                    // Deliver outside the current UIKit layout pass.
+                    Task { @MainActor in onNaturalSizeChange(size) }
+                }
         }
     }
 
@@ -282,14 +303,16 @@ private struct ChatDisclosureAccessibilityScope<Content: View>: UIViewController
     }
 
     func makeUIViewController(context: Context) -> ContainerController {
-        let controller = ContainerController(rootView: Root(content: content, environment: context.environment, isHidden: isHidden))
+        let controller = ContainerController(rootView: Root(content: content, environment: context.environment,
+            isHidden: isHidden, onNaturalSizeChange: onNaturalSizeChange))
         controller.updateVisibility(isHidden: isHidden, isPhysicallyHidden: isPhysicallyHidden)
         return controller
     }
 
     func updateUIViewController(_ controller: ContainerController, context: Context) {
         withTransaction(context.transaction) {
-            controller.hostingController.rootView = Root(content: content, environment: context.environment, isHidden: isHidden)
+            controller.hostingController.rootView = Root(content: content, environment: context.environment,
+                isHidden: isHidden, onNaturalSizeChange: onNaturalSizeChange)
         }
         controller.updateVisibility(isHidden: isHidden, isPhysicallyHidden: isPhysicallyHidden)
     }
@@ -344,6 +367,7 @@ private struct ChatDisclosureLayout: Layout {
     let usesAnimatedProgress: Bool
     let isExpanded: Bool
     let spacing: CGFloat
+    let nativeNaturalSize: CGSize?
     var animatableData: CGFloat {
         get { progress }
         set { progress = newValue }
@@ -353,10 +377,20 @@ private struct ChatDisclosureLayout: Layout {
         usesAnimatedProgress ? progress : (isExpanded ? 1 : 0)
     }
 
+    private func naturalSize(of subview: LayoutSubview, width: CGFloat?) -> CGSize {
+        let measured = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        if let width, let nativeNaturalSize,
+           abs(nativeNaturalSize.width - width) < 1,
+           nativeNaturalSize.height.isFinite, nativeNaturalSize.height >= 0 {
+            return CGSize(width: width, height: nativeNaturalSize.height)
+        }
+        return measured
+    }
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let subview = subviews.first else { return .zero }
         let proposedWidth = proposal.width.flatMap { $0.isFinite ? max(0, $0) : nil }
-        let natural = subview.sizeThatFits(ProposedViewSize(width: proposedWidth, height: nil))
+        let natural = naturalSize(of: subview, width: proposedWidth)
         let width = proposedWidth ?? CGFloat(ChatDisclosureGeometry.extent(Double(natural.width)))
         let height = ChatDisclosureGeometry.revealedHeight(naturalHeight: Double(natural.height),
             spacing: Double(spacing), progress: Double(revealedProgress))
@@ -366,7 +400,7 @@ private struct ChatDisclosureLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard let subview = subviews.first else { return }
         let width = CGFloat(ChatDisclosureGeometry.extent(Double(bounds.width)))
-        let natural = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let natural = naturalSize(of: subview, width: width)
         let naturalHeight = CGFloat(ChatDisclosureGeometry.extent(Double(natural.height)))
         let gap = CGFloat(ChatDisclosureGeometry.extent(Double(spacing))
             * ChatDisclosureGeometry.fraction(Double(revealedProgress)))

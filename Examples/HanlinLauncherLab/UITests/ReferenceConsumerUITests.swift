@@ -145,10 +145,30 @@ final class ReferenceConsumerUITests: XCTestCase {
         let output = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "End of local sample output.")).firstMatch
         XCTAssertTrue(output.waitForExistence(timeout: 8), app.debugDescription)
         XCTAssertGreaterThan(output.frame.height, 480, "Full text must use its natural height, not the former 280pt viewport")
+        // Measuring only the text's AX frame is insufficient. The old nested
+        // hosting scope clipped a tall text frame inside a short ancestor.
+        // Wait for the outer disclosure to report and lay out its full height.
+        let activity = app.descendants(matching: .any)["hanlin-agent-activity-toggle"].firstMatch
+        XCTAssertTrue(activity.exists)
+        let deadline = Date().addingTimeInterval(6)
+        while activity.frame.maxY < output.frame.maxY - 2 && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.15))
+        }
+        XCTAssertGreaterThanOrEqual(activity.frame.maxY + 2, output.frame.maxY,
+            "The outer activity layout must contain the complete expanded tool result")
         // The text is a direct child in the disclosure tree, not a nested scroll.
         XCTAssertEqual(tool.scrollViews.count, 0, app.debugDescription)
         let image = XCTAttachment(screenshot: app.screenshot()); image.name = "Long tool result natural height"
         image.lifetime = .keepAlways; add(image)
+        // Growing the content may scroll the chat toward its bottom. Return
+        // to the tool header through the outer transcript before collapsing.
+        let transcript = app.scrollViews.allElementsBoundByIndex.max {
+            $0.frame.height < $1.frame.height
+        }
+        for _ in 0..<5 where !button.isHittable {
+            transcript?.swipeDown()
+        }
+        XCTAssertTrue(button.isHittable, app.debugDescription)
         button.tap()
         let hidden = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: output)
         XCTAssertEqual(XCTWaiter.wait(for: [hidden], timeout: 8), .completed)
