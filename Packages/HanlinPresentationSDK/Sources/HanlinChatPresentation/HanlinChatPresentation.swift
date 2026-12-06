@@ -284,6 +284,8 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // A structural identifier must not replace the controls' own AX IDs.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
     }
 }
