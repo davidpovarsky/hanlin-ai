@@ -14,6 +14,7 @@ final class HanlinConversationStreamProjection {
     let agentCoordinator: AgentRunCoordinator
     private let lease: HanlinConversationRunLease?
     private let writeScope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    private let temporaryOwner: HanlinTemporaryConversationOwner?
     private(set) var persistenceFailure: Error?
     var messages: [ChatMessages]
     var assistantMessage: ChatMessages
@@ -32,8 +33,10 @@ final class HanlinConversationStreamProjection {
 
     init(record: ChatRecords, context: ModelContext, messages: [ChatMessages],
          assistant: ChatMessages, coordinator: AgentRunCoordinator, lease: HanlinConversationRunLease? = nil,
-         legacyWriteScope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil) {
+         legacyWriteScope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil,
+         temporaryOwner: HanlinTemporaryConversationOwner? = nil) {
         self.lease = lease
+        self.temporaryOwner = temporaryOwner
         writeScope = legacyWriteScope ?? HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
         chatRecord = record
         self.context = context
@@ -67,7 +70,7 @@ final class HanlinConversationStreamProjection {
     private func mutate(_ mutation: (_ save: () throws -> Void) throws -> Void) throws {
         try requireNoPersistenceFailure()
         do {
-            try writeScope.perform(on: chatRecord, in: context) { save in
+            func apply(_ save: () throws -> Void) throws {
                 // The mutable display array is not authority to modify a row
                 // from another conversation or ModelContext.
                 let targets = [groupBeginMessage, assistantMessage] + [searchMessage].compactMap { $0 }
@@ -80,6 +83,14 @@ final class HanlinConversationStreamProjection {
                     try mutation(scopedSave)
                 }
             }
+            if let temporaryOwner {
+                try temporaryOwner.performMutation(on: chatRecord, in: context) { save in
+                    try apply(save)
+                    try temporaryOwner.replaceProjection(messages)
+                }
+            } else {
+                try writeScope.perform(on: chatRecord, in: context, apply)
+            }
         } catch {
             persistenceFailure = error
             completionStatus = "failed"
@@ -90,7 +101,13 @@ final class HanlinConversationStreamProjection {
     }
 
     private func isOriginalRow(_ row: ChatMessages) -> Bool {
-        row.record === chatRecord && (row.modelContext == nil || row.modelContext === context)
+        if let temporaryOwner { return temporaryOwner.owns(row) }
+        return row.record === chatRecord && (row.modelContext == nil || row.modelContext === context)
+    }
+
+    private func insert(_ row: ChatMessages) throws {
+        if let temporaryOwner { try temporaryOwner.admit(row) }
+        else { context.insert(row) }
     }
 
     private func consumeRows(_ data: StreamData, hasCanonicalParts: Bool,
@@ -197,6 +214,7 @@ final class HanlinConversationStreamProjection {
                 record: chatRecord,
                 in: &messages
             )
+            if let temporaryOwner, let searchMessage { try temporaryOwner.admit(searchMessage) }
             isSearch = true
             updated = true
         }
@@ -306,7 +324,7 @@ final class HanlinConversationStreamProjection {
 
         if let split = data.splitMarkers {
             assistantMessage.reasoning = assistantMessage.reasoning?.trimmingCharacters(in: .whitespacesAndNewlines)
-            context.insert(assistantMessage)
+            try insert(assistantMessage)
             // 创建助手消息占位符，并保存引用以便后续高效更新
             let newPlaceholder = ChatMessages(
                 role: "assistant",
@@ -320,6 +338,7 @@ final class HanlinConversationStreamProjection {
                 timestamp: Date(),
                 record: chatRecord
             )
+            try temporaryOwner?.admit(newPlaceholder)
             messages.append(newPlaceholder)
             assistantMessage = newPlaceholder
         }
@@ -348,6 +367,7 @@ final class HanlinConversationStreamProjection {
                     record: chatRecord
                 )
 
+                try temporaryOwner?.admit(infoMessage)
                 messages.append(infoMessage)
             }
         }
@@ -405,7 +425,7 @@ final class HanlinConversationStreamProjection {
             assistantMessage.role = "error"
             assistantMessage.modelName = "system"
             assistantMessage.modelDisplayName = "system"
-            context.insert(groupBeginMessage)
+            try insert(groupBeginMessage)
             try save()
             return
         }
@@ -416,9 +436,9 @@ final class HanlinConversationStreamProjection {
         assistantMessage.reasoning = assistantMessage.reasoning?.trimmingCharacters(in: .whitespacesAndNewlines)
         if isSearch, let searchMessage {
             searchMessage.record = chatRecord
-            context.insert(searchMessage)
+            try insert(searchMessage)
         }
-        context.insert(assistantMessage)
+        try insert(assistantMessage)
         if let outputText = assistantMessage.text?.replacingOccurrences(of: "\n", with: " ")
             .trimmingCharacters(in: .whitespacesAndNewlines), !outputText.isEmpty {
             chatRecord.infoDescription = "\(outputText.prefix(80))"
@@ -470,7 +490,7 @@ final class HanlinConversationStreamProjection {
         }
         operationalState = ""
         operationalDescription = ""
-        context.insert(groupBeginMessage)
+        try insert(groupBeginMessage)
         // Persist the original error projection in the same save as the failed
         // run status; the old view saved before setting the visible error text.
         try save()
@@ -494,11 +514,12 @@ final class HanlinConversationStreamProjection {
         if !hasText && !hasReasoning && !hasTool && !hasImages {
             messages.removeAll { $0 === groupBeginMessage }
         } else {
-            context.insert(groupBeginMessage)
+            try insert(groupBeginMessage)
         }
         operationalState = ""
         operationalDescription = ""
-        try Self.appendCancellationRows(to: &messages, record: chatRecord, context: context, saving: save)
+        try Self.appendCancellationRows(to: &messages, record: chatRecord, context: context,
+                                        inserting: insert, saving: save)
     }
 
     static func appendCancellation(to messages: inout [ChatMessages], record: ChatRecords, context: ModelContext) {
@@ -524,12 +545,15 @@ final class HanlinConversationStreamProjection {
     }
 
     private static func appendCancellationRows(to messages: inout [ChatMessages], record: ChatRecords,
-                                               context: ModelContext, saving save: () throws -> Void) throws {
+                                               context: ModelContext,
+                                               inserting insert: ((ChatMessages) throws -> Void)? = nil,
+                                               saving save: () throws -> Void) throws {
         let information = ChatMessages(role: "information",
             text: "🛑 \(String(localized: "Response interrupted", bundle: HanlinLocalization.bundle))",
             modelName: "system", modelDisplayName: "system", timestamp: Date(), record: record)
         messages.append(information)
-        context.insert(information)
+        if let insert { try insert(information) }
+        else { context.insert(information) }
         try save()
     }
 
