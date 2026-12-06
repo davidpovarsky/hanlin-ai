@@ -38,6 +38,19 @@ struct LabFileAttachment: Identifiable {
     let url: URL
     let name: String
     let directory: URL
+    // Capture the original provider's icon before the security scope ends.
+    // It is local presentation data, not a persisted provider URL.
+    var providerIcon: UIImage? = nil
+
+    @MainActor static func importedCopy(_ source: URL) async throws -> Self {
+        let granted = source.startAccessingSecurityScopedResource()
+        defer { if granted { source.stopAccessingSecurityScopedResource() } }
+        var copy = try localCopy(source)
+        if source.pathExtension.lowercased() == "ipa" {
+            copy.providerIcon = await LabIPAFilePresentation.providerIcon(for: source)
+        }
+        return copy
+    }
 
     static func localCopy(_ source: URL) throws -> Self {
         let id = UUID()
@@ -84,8 +97,10 @@ struct LabQuickLook: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UINavigationController {
         let preview = QLPreviewController()
         preview.dataSource = context.coordinator
-        let done = UIBarButtonItem(title: hebrew ? "סגור" : "Done", style: .done,
+        let done = UIBarButtonItem(image: UIImage(systemName: "xmark"), style: .plain,
                                    target: context.coordinator, action: #selector(Coordinator.close))
+        done.tintColor = .label
+        done.accessibilityLabel = hebrew ? "סגור" : "Close"
         done.accessibilityIdentifier = "lab-quicklook-done"
         preview.navigationItem.leftBarButtonItem = done
         let controller = UINavigationController(rootViewController: preview)
@@ -243,6 +258,58 @@ enum LabIPAIcon {
     }
 }
 
+/// The Files document association and an app's embedded icon are
+/// different things. Public Quick Look APIs may return only a generic
+/// grey representation. Prefer the original provider's usable artwork,
+/// then the actual bundled icon, then this lab's chosen IPA type artwork.
+@MainActor
+private enum LabIPAFilePresentation {
+    static func providerIcon(for source: URL) async -> UIImage? {
+        let request = QLThumbnailGenerator.Request(fileAt: source,
+            size: CGSize(width: 80, height: 80), scale: 3, representationTypes: .icon)
+        request.iconMode = true
+        if let type = try? source.resourceValues(forKeys: [.contentTypeKey]).contentType {
+            request.contentType = type
+        }
+        if let representation = try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request),
+           hasArtwork(representation.uiImage) {
+            return representation.uiImage
+        }
+        let controller = UIDocumentInteractionController(url: source)
+        return controller.icons.sorted {
+            $0.size.width * $0.size.height > $1.size.width * $1.size.height
+        }.first(where: hasArtwork)
+    }
+
+    // A grey generic placeholder must not win over the real icon or
+    // the deliberate file-type fallback. This test is only for provider
+    // representations, never for an explicitly declared bundled icon.
+    private static func hasArtwork(_ image: UIImage) -> Bool {
+        guard let cg = image.cgImage else { return false }
+        var pixels = [UInt8](repeating: 0, count: 16 * 16 * 4)
+        let created = pixels.withUnsafeMutableBytes { raw -> Bool in
+            guard let context = CGContext(data: raw.baseAddress, width: 16, height: 16,
+                bitsPerComponent: 8, bytesPerRow: 16 * 4,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            context.draw(cg, in: CGRect(x: 0, y: 0, width: 16, height: 16))
+            return true
+        }
+        guard created else { return false }
+        var colored = 0
+        for i in stride(from: 0, to: pixels.count, by: 4) where pixels[i+3] > 128 {
+            let rgb = [Int(pixels[i]), Int(pixels[i+1]), Int(pixels[i+2])]
+            if (rgb.max() ?? 0) - (rgb.min() ?? 0) > 40 { colored += 1 }
+        }
+        return colored >= 15
+    }
+
+    // Explicit display-only IPA association fallback requested for the
+    // lab. Extracted from official SideStore 0.7.0-alpha (prior QA).
+    // This does not assert SideStore is installed or the system default.
+    static var handlerArtwork: UIImage? { UIImage(named: "IPAHandlerSideStore") }
+}
+
 /// Cache actual system-produced representations, keyed by the immutable
 /// local attachment ID. Morphing never starts another thumbnail request.
 @MainActor
@@ -278,7 +345,9 @@ private final class LabFileThumbnailCache {
                 representationTypes: .all)
             request.iconMode = !preview
             let entry: Entry?
-            if file.url.pathExtension.lowercased() == "ipa" {
+            if file.url.pathExtension.lowercased() == "ipa", let providerIcon = file.providerIcon {
+                entry = Entry(providerIcon, "ipa-provider-icon")
+            } else if file.url.pathExtension.lowercased() == "ipa" {
                 let url = file.url
                 let extraction = Task.detached(priority: .utility) { LabIPAIcon.imageData(at: url) }
                 let iconData = await withTaskCancellationHandler {
@@ -286,10 +355,9 @@ private final class LabFileThumbnailCache {
                 } onCancel: { extraction.cancel() }
                 if let iconData, let icon = UIImage(data: iconData) {
                     entry = Entry(icon, "ipa-app-icon")
+                } else if let handler = LabIPAFilePresentation.handlerArtwork {
+                    entry = Entry(handler, "ipa-handler-fallback")
                 } else {
-                    // Do not accept the featureless grey app placeholder
-                    // as a successful app icon. A native archive glyph
-                    // clearly communicates that the icon is unavailable.
                     entry = UIImage(systemName: "doc.zipper").map { Entry($0, "system-glyph") }
                 }
             } else {
@@ -335,6 +403,7 @@ private struct LabFileTile: View {
                     Group {
                         if let thumbnail = entry?.image {
                             Image(uiImage: thumbnail).resizable().scaledToFit()
+                                .clipShape(RoundedRectangle(cornerRadius: file.url.pathExtension.lowercased() == "ipa" ? 12 : 0))
                                 .padding(entry?.source == "system-glyph" ? 20 : 5)
                         } else {
                             // Native system glyph only if the file provider

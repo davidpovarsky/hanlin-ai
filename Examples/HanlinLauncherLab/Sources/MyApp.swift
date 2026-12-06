@@ -123,6 +123,22 @@ final class LabSession {
                 files.append(.init(id: id, url: url, name: url.lastPathComponent, directory: folder))
             } catch { try? FileManager.default.removeItem(at: folder) }
         }
+        if args.contains("-LabDrawerIPAFixture") {
+            // This reproduces the actual lab IPA's missing-icon metadata.
+            let id = UUID()
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinLabAttachments", isDirectory: true).appendingPathComponent(id.uuidString, isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let url = folder.appendingPathComponent("IconlessBuild.ipa")
+                let info = try PropertyListSerialization.data(fromPropertyList: ["CFBundleIdentifier": "test.hanlin.iconless"], format: .binary, options: 0)
+                let archive = try Archive(url: url, accessMode: .create)
+                try archive.addEntry(with: "Payload/Fixture.app/Info.plist", type: .file, uncompressedSize: Int64(info.count), compressionMethod: .deflate) { position, size in
+                    let offset = Int(position)
+                    return info.subdata(in: offset..<min(offset + size, info.count))
+                }
+                files.append(.init(id: id, url: url, name: url.lastPathComponent, directory: folder))
+            } catch { try? FileManager.default.removeItem(at: folder) }
+        }
         if fileOnly { return }
         if let plugin = plugins.catalog.first(where: { $0.id == "sentinel" }),
            let skill = plugin.components.first(where: { $0.id == "cleanup" }) {
@@ -1067,9 +1083,19 @@ private struct LabChat: View {
         .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.data], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):
-                for url in urls.prefix(max(0, 5 - session.files.count)) {
-                    do { session.files.append(try LabFileAttachment.localCopy(url)) }
-                    catch { attachmentError = error.localizedDescription }
+                let generation = session.draftGeneration
+                Task { @MainActor in
+                    for url in urls.prefix(max(0, 5 - session.files.count)) {
+                        guard session.draftGeneration == generation, session.files.count < 5 else { break }
+                        do {
+                            let file = try await LabFileAttachment.importedCopy(url)
+                            guard session.draftGeneration == generation, session.files.count < 5 else {
+                                file.retire()
+                                break
+                            }
+                            session.files.append(file)
+                        } catch { attachmentError = error.localizedDescription }
+                    }
                 }
             case .failure(let error): attachmentError = error.localizedDescription
             }

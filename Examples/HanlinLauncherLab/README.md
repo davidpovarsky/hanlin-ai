@@ -364,3 +364,20 @@ right-aligned inside an RTL host. Build 22 scopes the Markdown environment
 to the content direction for simple, single-direction prose only when
 ML-231 is selected. The original Flow and per-word effects are unchanged.
 Rich Markdown and Hanlin Original retain the interface direction.
+
+## 1.4.9 (23) — file-type icon fallback and synchronized streaming
+
+Merged the separately approved original ML-231 streaming branch at
+905844e42a145e227b4576022a479de8f146e3c6 with drawer Build 22; the Markdown
+dependency is c894bec8e31cdb71bfa1d2adadcdf218deabb3dc. Both histories are
+preserved. The lab itself previously shipped without declared application
+icons, explaining why embedded-icon extraction alone was insufficient.
+For IPA imports, request a native file icon from the original security-
+scoped provider URL. Reject featureless grey provider placeholders,
+then use the actual archive-declared icon where available. The last
+resort is an explicit lab IPA-type artwork asset extracted from the
+official SideStore 0.7.0-alpha release, not a claim to know the device's
+installed or default file handler. Source:
+https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa
+Quick Look's close control is now a neutral native plain xmark bar button.
+Added an iconless-IPA regression alongside the existing bundled-icon test.
