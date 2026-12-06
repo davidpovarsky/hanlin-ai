@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_FOUR_NEW_NATIVE_MACOS_METHODS_ONLY",
+  "source": "a6d197116e31a249807ed468df7763ae15bea0f6",
+  "atUTC": "2026-12-06T19:03:51.827776+00:00",
+  "testMethods": [
+    "cancelledCopyDoesNotCreateAnOwnedOutput",
+    "cancellationAfterARealPartialWriteStopsCopyAndRejectsItsLateCompletion",
+    "completedOriginalCopyKeepsItsSnapshotWhenCancellationArrivesLater",
+    "originalAsyncFileProviderRetainsItsCompleteOwnedSnapshot"
+  ],
+  "sourceInputs": 69,
+  "originalTargetCount": 4,
+  "compileSeconds": 9.91,
+  "nativeTestSeconds": 0.053,
+  "sourcePeerSHA256": "4625bea347d4103341b764827ef8497edab43638bc30717e2a91eb0d9d83580e",
+  "resourcePeerSHA256": "6e69f881c8a973a1e3f58f16f199a4673222f695eb8f26b7ade9439526ab3a3f",
+  "rawResultSHA256": "80a9eb6ac6c9d7f600e960df95c2abcd780c5074b3ae735eb27e8ac483ee5047",
+  "nativeLogSHA256": "87a1754fc724a1846654f52e2f9ea9bfdee8c1511198a91ec6ce97c2145b47ae",
+  "rawCopiedInputs": {
+    "NATIVE-RESULT.json": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/NATIVE-RESULT.json",
+      "sha256": "80a9eb6ac6c9d7f600e960df95c2abcd780c5074b3ae735eb27e8ac483ee5047"
+    },
+    "NATIVE-ADMISSION.json": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/NATIVE-ADMISSION.json",
+      "sha256": "c755b1389b06c35e0acef6c20de79177a12ecaeb7a9e4c199e15c33c8a1d36e9"
+    },
+    "RESOURCE-ADMISSION.json": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/RESOURCE-ADMISSION.json",
+      "sha256": "470ef60657ceec9a841e5404b80e1c4301a240e6ea493619b1756ae0a433019c"
+    },
+    "MANAGED-PLAN.json": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/MANAGED-PLAN.json",
+      "sha256": "9bded175ca39e5463ae048b1f08b7d828d7161b0986410fc15598488e6fb6ce2"
+    },
+    "SOURCE-INTAKE.json": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/SOURCE-INTAKE.json",
+      "sha256": "93d8b49d77dd9db0c776bde79590e3c94574870eca87f2f89a89605a91a32e24"
+    },
+    "swift-share-copy-cancellation.log": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/swift-share-copy-cancellation.log",
+      "sha256": "87a1754fc724a1846654f52e2f9ea9bfdee8c1511198a91ec6ce97c2145b47ae"
+    },
+    "SOURCE_MANIFEST.json": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/SOURCE_MANIFEST.json",
+      "sha256": "d66b05eef3fbf361b468fb20957396fa385ebfed84e07dd8f746768863b1be30"
+    },
+    "focused-Package.swift": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Package.swift",
+      "sha256": "58df70aaec3e9c39776036a879a1fdcb0510264da9422b6a4cdf641bb13c34e1"
+    },
+    "native-runner.py": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-copy-cancellation-a6d19711-libproc03.py",
+      "sha256": "a4ca627450d6e9798587bbc4f6e3f2d3b7ed19f6c359aa048d5914c657e9911a"
+    },
+    "measured-admission.py": {
+      "path": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/admit-original-share-copy-a6d19711-measured04.py",
+      "sha256": "99f2cade5b9bec8da8d894a6712d8c333d9dd1efcb5e0365d68f65e297086943"
+    }
+  },
+  "AsanaTask": "1221196545910356",
+  "AsanaComment": "1221202178481832",
+  "limits": [
+    "Cooperative cancellation at original file copy boundaries, not interruption of an in-flight syscall.",
+    "Native macOS four-target original closure; no iOS UIKit, full app, Share extension, account/history/permissions or device acceptance.",
+    "No previous Share9/6/8/9 methods rerun."
+  ],
+  "allOwnedGroupsClosed": true
+}

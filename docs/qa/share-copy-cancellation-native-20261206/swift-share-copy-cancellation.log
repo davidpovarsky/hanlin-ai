@@ -1,0 +1,28 @@
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[5 / 38]
+[7 / 26] HanlinScriptStore
+[9 / 29] HanlinScriptStore
+[11 / 29] HanlinScriptStore
+[19 / 28] HanlinScriptStoreTests-product
+[21 / 34] HanlinScriptStoreTests-product
+[23 / 33] HanlinScriptStoreTests-product
+[28 / 33] HanlinScriptStoreTests-product
+[29 / 33] HanlinScriptStoreTests-product
+[31 / 33] HanlinScriptStoreTests-product
+Build complete! (9,91 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original owned share file copy cancellation" started.
+◇ Test cancelledCopyDoesNotCreateAnOwnedOutput() started.
+✔ Test cancelledCopyDoesNotCreateAnOwnedOutput() passed after 0.005 seconds.
+◇ Test cancellationAfterARealPartialWriteStopsCopyAndRejectsItsLateCompletion() started.
+✔ Test cancellationAfterARealPartialWriteStopsCopyAndRejectsItsLateCompletion() passed after 0.008 seconds.
+◇ Test completedOriginalCopyKeepsItsSnapshotWhenCancellationArrivesLater() started.
+✔ Test completedOriginalCopyKeepsItsSnapshotWhenCancellationArrivesLater() passed after 0.013 seconds.
+◇ Test originalAsyncFileProviderRetainsItsCompleteOwnedSnapshot() started.
+✔ Test originalAsyncFileProviderRetainsItsCompleteOwnedSnapshot() passed after 0.025 seconds.
+✔ Suite "Original owned share file copy cancellation" passed after 0.053 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.053 seconds.
