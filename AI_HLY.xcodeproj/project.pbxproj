@@ -1399,6 +1399,10 @@
 			isa = PBXBuildFile;
 			fileRef = AC1C3D03078169028828B42A;
 		};
+		AC1CC460ABE94F709CF8D1A6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C32347AF6BD7939AA3BAB;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2984,6 +2988,12 @@
 			path = "AI_HLY/NativeAppPlatform/Support/NativeAppJSON.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		AC1C32347AF6BD7939AA3BAB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -4551,6 +4561,7 @@
 				"AC1C79E8E5A5A8F4E950516A" ,
 				"AC1C9F371D06672FE9617839" ,
 				"AC1C3D03078169028828B42A" ,
+				"AC1C32347AF6BD7939AA3BAB" ,
 			);
 			"name" = "MiniApps Shared Implementation";
 			"sourceTree" = "<group>";
@@ -5686,6 +5697,7 @@
 				"AC1C67D8268C748EC3E25385" ,
 				"AC1C1881802068E0C14FBEE3" ,
 				"AC1C0187EE2FEBC239462733" ,
+				"AC1CC460ABE94F709CF8D1A6" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
