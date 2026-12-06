@@ -17,7 +17,9 @@ second provider/tool engine.
 A prompt, multiple `IntentFile` inputs and URLs use the same original request.
 Model/agent entities come from the original model catalog. A blank conversation
 ID creates a conversation with the original readiness/selection policy; an
-existing ID must resolve to the original current conversation. The selected
+existing ID must resolve to the original current conversation in the selected
+Conversation Storage mode. Saved Conversation remains the default; Temporary
+Conversation uses the same application's detached conversation owner. The selected
 model, capability revisions and model support are checked before send; actual
 provider/tool authority and consent remain in the original execution path.
 
@@ -31,14 +33,14 @@ failed/cancelled partial response cannot become a successful output.
 
 The supported return type is `ReturnsValue<HanlinAskResponseEntity>`, a
 `TransientAppEntity` with typed properties for response, conversation ID, status,
-model ID, model record ID, schema version and versioned JSON. There is no result
-database.
+model ID, model record ID, conversation storage, schema version and versioned
+JSON. There is no result database.
 
 | Mode or choice | Result |
 | --- | --- |
 | Return Only | Returns the actual answer with status `success`, without a response choice panel. |
 | Show Response → Ask More | Returns the same answer and ID with status `success`; the Shortcut owns any next prompt/loop. |
-| Show Response → Finish | Returns the same answer and ID with status `finish`; normal successful return. |
+| Show Response → Finish | Returns the same answer and ID with status `finish`; a temporary conversation closes after its explicitly returned documents have been retained. |
 | System dismissal, cancellation or real failure | Propagates the actual cancellation/error; never converted to `success` or `finish`. |
 
 The response panel uses Apple's
@@ -65,14 +67,15 @@ application context is an actionable error.
 
 ## Input and cancellation ownership
 
-Security-scoped URLs are held during input reading. Images keep their original
+Security-scoped URLs are held during input reading. For saved conversations,
+images keep their original
 bytes and are decoded by the existing controller. Documents are copied, using
 file coordination for URL inputs, into the existing `SharedChatAttachments`
 location before the OS can release the Shortcut input. Filenames use only the
 last component and each file has its own owned directory.
 
-Before the original controller accepts a request, rejected input storage is
-removed. Once it accepts the request, documents remain available even if
+In the saved path, before the original controller accepts a request, rejected
+input storage is removed. Once it accepts the request, documents remain available even if
 generation fails before provider admission: the original pipeline can retain
 an error/history row during preparation. Cancellation cleanup never removes
 those retained attachments.
@@ -88,17 +91,18 @@ no permission, global preference or tool installation is changed by selection.
 
 ## Current limits requiring continuation
 
-- The original headless controller currently owns durable conversations only.
-  Temporary chat is not exposed as a pretend delete-after-save option. It needs
-  coordinated support through the original row owner, namespace, projection,
-  attachment lifetime and cancellation boundaries.
+- The temporary continuation uses the original detached row owner, namespace,
+  projection, attachment lifetime and cancellation boundaries described below.
+  Its source review and partial core runtime evidence do not establish the new
+  front-door cases or seventeenth AppIntent parameter; their native acceptance
+  remains pending until separately recorded.
 - The isolated selected-only continuation is implemented through the original
   request, canonical authority and child factory. Its eighteen new focused cases
   passed the focused native gate below; system/device and release acceptance remain separate.
 - Knowledge, temperature, topP and maximum output tokens are now forwarded to
   the original conversation request. An omitted override preserves its existing
   saved/default policy; provider validation and provider-specific omission remain
-  in the original engine. Temporary conversations remain separate lifetime work.
+  in the original engine. Temporary requests use the same model policy.
 - Versioned JSON preserves the actual retained native-UI and presentation
   payloads. Original citation projection is now connected in the preview; its
   system presentation and host support for every native/OpenUI/A2UI block still
@@ -288,5 +292,127 @@ The complete small receipt is
 [evidence/ASK_SELECTED_NATIVE_20261206.json](evidence/ASK_SELECTED_NATIVE_20261206.json).
 Raw xcresults, exact identity output, all prior failures, the generated
 descriptor, native Products, source delta and peer/metadata proofs are retained
-under the closed 1a92fc5b custody. The task remains open for temporary lifetime
-and the actual system/device acceptance described above.
+under the closed 1a92fc5b custody. The task remains open for complete temporary
+front-door and system/device acceptance described below.
+
+## Temporary conversation ownership and the public Ask entry
+
+Conversation Storage adds Saved Conversation and Temporary Conversation.
+Saved is the default for existing Shortcut configurations and public callers.
+The typed response reports the selected storage. Versioned JSON stays at schema
+version 1: `conversationStorage` is an additive optional field, and older JSON
+without that field retains the saved interpretation. A temporary ID is meaningful
+only while its original Hanlin application context and owner remain alive.
+
+An empty ID creates a conversation in the selected storage through the original
+model readiness/selection policy. A supplied ID must resolve in that exact
+storage and application context. An unknown, closed or cross-storage ID fails;
+it never silently creates a replacement conversation or changes storage.
+Return Only and Ask More keep the original temporary owner available for the
+Shortcut's next invocation. Finish closes it. Saved conversation behavior is
+unchanged.
+
+The SDK entry points are `createTemporaryConversation`,
+`temporaryConversation`, `temporaryConversationController`,
+`selectedModel(forTemporaryConversation:)` and the asynchronous
+`closeTemporaryConversation`. They use the original context, current model
+catalog, selected tool restriction and conversation request. Temporary storage
+does not supply a separate model, credentials, capability engine or persistence
+store.
+
+### Never-inserted rows and exact owner lifetime
+
+The original conversation record starts detached and is never inserted into
+SwiftData. Its temporary owner retains the original session owner, namespace,
+scene identity, model selection and projection. Each message admission binds
+both its exact object and UUID to that owner. A same-ID replacement object or
+reparented row cannot adopt the lease. Controller recreation keeps the same
+original history and owner rather than creating a new transient engine.
+
+The normal plain-text path retains prior turns in the detached original message
+rows. The Agent path also keeps its original temporary canonical history.
+Choosing a model without tool support therefore does not discard conversation
+history. Temporary projection still uses the original text, citations, rich
+presentation, cancellation and failure paths; an unrelated real model-context
+save must not insert those rows.
+
+Close synchronously revokes the original run lease before awaiting the actual
+engine producer, consumer and diagnostic tails, session invalidation and queued
+rich writes. Only then does it clear the original canonical history, detached
+message relationship and owned input directories. A cancellation does not make
+close return before its retained producer has drained. Initial, no-op and
+already-queued rich writes validate the captured exact owner before access;
+a closed or replaced owner cannot be revived by a late writer.
+
+This is logical lifetime cleanup, not secure memory erasure. A caller retaining
+an already-returned immutable value, a controller snapshot or an external
+document still owns that value after close.
+
+### Input copies, result identity and returned documents
+
+Temporary file inputs use fresh directories reserved by their exact original
+owner. The original security-scope and coordinated file-copy implementation
+still reads the input. The owner records the directory's actual filesystem
+identity and requires that same directory before deletion. An unrelated file,
+a replaced directory at the same path or a symlink escaping the owned root is
+not removable under that reservation. Rejected pre-admission copies are removed;
+accepted copies remain readable until the original producer has drained.
+
+The request lifetime captures the exact original controller begin token before
+the first suspension. It also checks the owner's latest token, so an older
+result cannot close a newer request even if that request has not reached
+provider admission. Failure/cancellation cleanup applies only to its current
+original request.
+
+Before Finish can close a temporary conversation, the response must still match
+the actual completed admission and response-row identity. Only files explicitly
+present in that response are retained. Owned files are identified by their
+resolved physical path after validating the original directory identity.
+An external alias to an owned file is therefore retained correctly, while an
+inside alias to an outside file does not acquire ownership.
+
+Original response order is preserved. Multiple aliases to the same owned file
+produce one retained copy, and every alias is revalidated after copying. The
+returned envelope points at those retained copies; unrelated output files are
+left untouched. Finish then awaits the original close. Failed or cancelled
+export removes only its newly copied, unreturned output. It does not delete the
+caller's input or an independently owned output.
+
+### Bounded acceptance and remaining gates
+
+The core production source was independently reviewed before native intake.
+At source `74d4037f`, the actual first fourteen native cases produced ten
+passes and four failures. The ten passes remain preserved. The failures exposed
+test assumptions about an optional SwiftData relationship representing empty
+as `[]`, and a canonical-Agent expectation while the fixture selected a normal
+plain-text model. The original failure receipts remain unchanged.
+
+The test-only correction at `729bfd5c` retains every original production byte,
+separates secret/late-output assertions from empty-relationship representation,
+explicitly selects the Agent route for its canonical-history assertion, and
+adds one real two-turn plain-text HTTP/history case. The combined native host at
+`9b9abdd2` built successfully on 6 December 2026 at 12:30 UTC. Its runtime plan
+executes only the four previously failed cases and that one new case; it does
+not replay the ten passes or any of the preceding 214 source-bound invocations.
+The first attempt executed zero cases: after creating and booting its owned
+simulator, the unchanged storage guard rejected native execution because only
+6.07 GiB remained against its 7 GiB requirement. All six process groups closed
+and the owned simulator shut down. The successful build and this infrastructure
+failure remain separate preserved receipts; runtime qualification is pending.
+
+Eight additional front-door cases are authored for backward-compatible response
+values, original current-model policy, cross-storage/closed IDs, rejected copies,
+producer-joined input lifetime, replaced filesystem identities, stale
+pre-admission request tokens and retained returned-file aliases. These eight
+cases have source-review acceptance but have not run natively in this draft.
+They do not call an external provider endpoint; original engine cases use local
+HTTP bytes through the actual request pipeline.
+
+The original AppIntent resource generator projects 125 keys in English, Hebrew
+and Simplified Chinese, including the four storage labels/description. Both
+generation and its check pass, and all previous translations remain unchanged.
+The previous actual host extraction established three original shortcuts and
+sixteen Ask parameters. This continuation's seventeenth parameter requires a
+new actual application metadata extraction; it is not inferred from source.
+Physical Shortcuts indexing, the Apple choice UI, locked/background behavior
+and real-device chained execution remain open acceptance gates.
