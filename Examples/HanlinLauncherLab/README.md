@@ -135,3 +135,24 @@ the parent accessibility identifier propagated to the search field and
 selection buttons. Keep container and child identities separate. The selected
 chip row has the same explicit containment. Library uses exactly two columns
 at regular horizontal size class and one in compact width.
+
+## 1.3.0 (10) — draggable active-item drawer
+
+The original OrganizerDock back-layer concept is adapted to the canonical
+HanlinMorphComposer foreground. The active drawer owns no second editor or
+runtime. Its automatic total height is at most min(160pt, 25% of the available
+chat viewport); a continuous handle drag or explicit tap expands it, bounded
+by 65% and the editor's reserved space. Content above the hard limit scrolls
+inside the drawer. Manual height survives keyboard changes and action-page
+navigation; clearing active items resets it. Empty drafts without active
+settings have no drawer.
+
+The action home has one Plugins hub, three original-style blue model tiles,
+and a smaller parameter row. The composer has no separate settings/Plugins
+button. The drawer uses original SDK capability and mode chips with exact
+component configuration routing. Image/file rows follow the production
+ChatViewBottom's 80pt rounded thumbnails and document capsules. Photos
+and files are real local attachments in the lab, with image preview and
+Quick Look. Tool/model settings are local demonstration state; no engines
+or external accounts are invoked. The simulator-only -LabDrawerFixture
+argument seeds sample media and active selections for automated QA.

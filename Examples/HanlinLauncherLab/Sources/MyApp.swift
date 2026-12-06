@@ -6,12 +6,15 @@ import PhotosUI
 import HanlinChatPresentation
 import HanlinPresentationKit
 import HanlinChatUI
+import HanlinPlatformContracts
 
 private struct LabMessage: Identifiable {
     let id = UUID()
     let isUser: Bool
     var text: String
     var selections: [LabPluginSelection] = []
+    var selectedConfigurations: [HanlinCapabilityAttachment] = []
+    var attachmentNames: [String] = []
 }
 
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
@@ -20,7 +23,68 @@ private struct LabMessage: Identifiable {
 private final class LabSession {
     let draft = HanlinComposerDraft()
     let plugins = LabPluginStore()
-    var attachments: [String] = []
+    var images: [LabImageAttachment] = []
+    var files: [LabFileAttachment] = []
+    private(set) var draftGeneration = UUID()
+    var activeCount: Int { images.count + files.count + plugins.selected.count + plugins.modeCount }
+
+    func removeImage(_ id: UUID) { images.removeAll { $0.id == id } }
+    func removeFile(_ id: UUID) {
+        if let file = files.first(where: { $0.id == id }) { file.retire() }
+        files.removeAll { $0.id == id }
+    }
+    func clearMedia() {
+        draftGeneration = UUID()
+        images.removeAll()
+        files.forEach { $0.retire() }
+        files.removeAll()
+    }
+    func addImage(_ image: UIImage) {
+        guard images.count < 5 else { return }
+        images.append(.init(image: image))
+    }
+
+    #if targetEnvironment(simulator)
+    func loadDrawerFixture() {
+        guard ProcessInfo.processInfo.arguments.contains("-LabDrawerFixture"),
+              images.isEmpty, files.isEmpty, plugins.selected.isEmpty else { return }
+        let colors = [UIColor.systemTeal, UIColor.systemIndigo]
+        for (index, color) in colors.enumerated() {
+            let rendered = UIGraphicsImageRenderer(size: CGSize(width: 280, height: 220)).image { context in
+                color.setFill()
+                context.fill(CGRect(x: 0, y: 0, width: 280, height: 220))
+                UIColor.white.withAlphaComponent(0.7).setFill()
+                context.cgContext.fillEllipse(in: CGRect(x: 175, y: 20, width: 58, height: 58))
+                UIColor.black.withAlphaComponent(0.17).setFill()
+                context.fill(CGRect(x: 0, y: 128, width: 280, height: 92))
+                let text = "Sample " + String(index + 1)
+                text.draw(at: CGPoint(x: 22, y: 156), withAttributes: [.font: UIFont.systemFont(ofSize: 25, weight: .semibold), .foregroundColor: UIColor.white])
+            }
+            addImage(rendered)
+        }
+        let id = UUID()
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinLabAttachments", isDirectory: true).appendingPathComponent(id.uuidString, isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let url = folder.appendingPathComponent("Report.pdf")
+            let bounds = CGRect(x: 0, y: 0, width: 400, height: 540)
+            let data = UIGraphicsPDFRenderer(bounds: bounds).pdfData { context in
+                context.beginPage()
+                "Hanlin • local preview".draw(at: CGPoint(x: 32, y: 32), withAttributes: [.font: UIFont.systemFont(ofSize: 22, weight: .semibold)])
+            }
+            try data.write(to: url)
+            files.append(.init(id: id, url: url, name: "Report.pdf", directory: folder))
+        } catch { try? FileManager.default.removeItem(at: folder) }
+        if let plugin = plugins.catalog.first(where: { $0.id == "sentinel" }),
+           let skill = plugin.components.first(where: { $0.id == "cleanup" }) {
+            _ = plugins.toggle(plugin, skill)
+        }
+        plugins.searchEnabled = true
+        plugins.thinkingEnabled = true
+        plugins.creationEnabled = true
+        plugins.temperature = 0.9
+    }
+    #endif
     var messages: [LabMessage] = [
         .init(isUser: false, text: "שלום! איך אפשר לעזור?")
     ]
@@ -32,10 +96,13 @@ private final class LabSession {
         let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty, !isStreaming else { return }
         let chosen = plugins.selected
+        let configurations = plugins.attachments
+        let names = images.indices.map { "Photo " + String($0 + 1) } + files.map { $0.name }
         draft.text = ""
         plugins.clear()
-        attachments.removeAll()
-        messages.append(.init(isUser: true, text: value, selections: chosen))
+        clearMedia()
+        messages.append(.init(isUser: true, text: value, selections: chosen,
+                              selectedConfigurations: configurations, attachmentNames: names))
         messages.append(.init(isUser: false, text: ""))
         let responseID = messages[messages.count - 1].id
         isStreaming = true
@@ -234,7 +301,8 @@ private struct LabExperimentRoot: View {
                         session.stop()
                         session.draft.text = ""
                         session.plugins.clear()
-                        session.attachments.removeAll()
+                        session.clearMedia()
+                        session.plugins.resetModes()
                         session.messages = [.init(isUser: false, text: hebrew ? "שלום! איך אפשר לעזור?" : "Hi! How can I help?")]
                     } label: { Label(hebrew ? "צ׳אט חדש" : "New chat", systemImage: "square.and.pencil") }
                     .accessibilityIdentifier("lab-new-chat")
@@ -274,6 +342,11 @@ private struct LabExperimentRoot: View {
                 }
         }
         .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
+        .task {
+            #if targetEnvironment(simulator)
+            session.loadDrawerFixture()
+            #endif
+        }
         .fullScreenCover(isPresented: $showsPluginCenter) {
             LabPluginLibrary(store: session.plugins, hebrew: hebrew)
         }
@@ -306,7 +379,14 @@ private struct LabChat: View {
     @State private var query: HanlinComposerCapabilityQuery?
     @State private var selectionRequest: NativeMultilineTextEditor.SelectionRequest?
     @State private var showsFiles = false
-    @State private var photo: PhotosPickerItem?
+    @State private var photos: [PhotosPickerItem] = []
+    @State private var showsPhotoPicker = false
+    @State private var attachmentPreview: LabAttachmentPreview?
+    @State private var attachmentError: String?
+    @State private var drawerNaturalHeight: CGFloat = 0
+    @State private var drawerManualHeight: CGFloat?
+    @State private var measuredChromeHeight: CGFloat = 0
+    @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
 
@@ -315,18 +395,23 @@ private struct LabChat: View {
         Binding(get: { session.draft.text }, set: { session.draft.text = $0 })
     }
 
-    private var hasChips: Bool {
-        !session.plugins.selected.isEmpty || !session.attachments.isEmpty
+    private var accessoryHeight: CGFloat {
+        query != nil && !isExpanded ? 46 : 0
     }
 
-    private var accessoryHeight: CGFloat {
-        (hasChips ? 34 : 0) + (query != nil && !isExpanded ? 46 : 0)
+    private var naturalEstimate: CGFloat {
+        LabDrawerGeometry.handle + 6 + (session.images.isEmpty ? 0 : 92)
+        + (session.files.isEmpty ? 0 : 50)
+        + (session.plugins.selected.isEmpty ? 0 : 46)
+        + ([session.plugins.searchEnabled, session.plugins.thinkingEnabled, session.plugins.creationEnabled].contains(true) ? 42 : 0)
+        + (session.plugins.parametersChanged ? 38 : 0)
     }
 
     private func openPlugins(_ search: String = "", kind: LabPluginKind? = nil) {
         pickerQuery = search
         pluginFilter = kind
         focusedPlugin = nil
+        editingAttachmentID = nil
         withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.84)) {
             activePage = "plugins"
             isExpanded = true
@@ -338,52 +423,54 @@ private struct LabChat: View {
             isExpanded = false
             activePage = nil
         }
+        editingAttachmentID = nil
     }
 
-    private var chips: some View {
-        HStack(spacing: 5) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    ForEach(session.plugins.selected) { item in
-                        LabSelectionChip(item: item, hebrew: hebrew) {
-                            withAnimation(reduceMotion ? nil : .snappy(duration: 0.22)) { session.plugins.remove(item.id) }
-                        }
-                    }
-                    ForEach(session.attachments, id: \.self) { item in
-                        Button {
-                            session.attachments.removeAll { $0 == item }
-                        } label: {
-                            HStack(spacing: 5) {
-                                Image(systemName: "paperclip")
-                                Text(item).lineLimit(1)
-                                Image(systemName: "xmark").font(.caption2)
-                            }
-                            .font(.caption)
-                            .padding(.horizontal, 10)
-                            .frame(minHeight: 30)
-                            .background(Color(uiColor: .secondarySystemBackground), in: Capsule())
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 2)
+    private func editAttachment(_ attachment: HanlinCapabilityAttachment) {
+        guard session.plugins.selection(for: attachment) != nil else { return }
+        editingAttachmentID = attachment.id
+        openMode("selection")
+    }
+
+    private var editedAttachment: HanlinCapabilityAttachment? {
+        session.plugins.attachments.first { $0.id == editingAttachmentID }
+    }
+
+    @ViewBuilder private var selectionConfiguration: some View {
+        if let attachment = editedAttachment, let selection = session.plugins.selection(for: attachment) {
+            HanlinCapabilityConfigurationView(capability: selection.descriptor,
+                attachment: Binding(get: { session.plugins.attachments.first { $0.id == attachment.id } ?? attachment },
+                                    set: { session.plugins.updateAttachment($0) }),
+                onDone: closePanel)
+                .id(attachment.id)
+            if selection.component?.kind == .skill, let dependencies = selection.component?.dependencies, !dependencies.isEmpty {
+                Text(hebrew ? "תלויות" : "Dependencies").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                ForEach(dependencies, id: \.self) { Label($0, systemImage: "link").font(.caption) }
             }
-            if !session.plugins.selected.isEmpty {
-                Button { openPlugins() } label: {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(HanlinMorphStyle.azure)
-                        .frame(width: 32, height: 32)
-                        .background(HanlinMorphStyle.azure.opacity(0.1), in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(hebrew ? "עריכת הפלוגינים שנבחרו" : "Edit selected plugins")
-                .accessibilityIdentifier("plugin-composer-picker")
-            }
+            Text(hebrew ? "הגדרות מקומיות להדגמה בלבד" : "Local demonstration configuration").font(.caption).foregroundStyle(.secondary)
         }
-        .frame(height: 32)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("plugin-selected-chips")
+    }
+
+    private func openPhotos() {
+        closePanel()
+        guard session.images.count < 5 else { return }
+        showsPhotoPicker = true
+    }
+
+    private func openCamera() {
+        closePanel()
+        guard session.images.count < 5 else { return }
+        if UIImagePickerController.isSourceTypeAvailable(.camera) { showsCamera = true }
+        else { cameraUnavailable = true }
+    }
+
+    private func send() {
+        if session.isStreaming { session.stop() }
+        else {
+            session.sendDraft()
+            query = nil
+            closePanel()
+        }
     }
 
     private func openMode(_ page: String) {
@@ -396,6 +483,7 @@ private struct LabChat: View {
     private func pageTitle(_ page: String?) -> String {
         switch page {
         case "plugins": focusedPlugin?.title ?? "Plugins"
+        case "selection": editedAttachment?.title ?? "Plugins"
         case "search": hebrew ? "חיפוש" : "Search"
         case "thinking": hebrew ? "חשיבה" : "Thinking"
         case "creation": hebrew ? "יצירה" : "Creation"
@@ -404,10 +492,46 @@ private struct LabChat: View {
         }
     }
 
+    private var pluginHub: some View {
+        Button { openPlugins(query?.query ?? "") } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 10) {
+                    Image(systemName: "puzzlepiece.extension.fill")
+                        .font(HanlinTypography.title2)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Plugins").font(HanlinTypography.headline)
+                        Text(hebrew ? "כלים, Skills, יישומים וסוכנים" : "Tools, skills, apps and agents")
+                            .font(HanlinTypography.caption).foregroundStyle(.white.opacity(0.88))
+                    }
+                    Spacer(minLength: 4)
+                    if !session.plugins.selected.isEmpty {
+                        Label("\(session.plugins.selected.count)", systemImage: "checkmark.circle.fill")
+                            .font(HanlinTypography.caption)
+                    }
+                    Image(systemName: "chevron.forward").font(.caption.weight(.semibold))
+                }
+                HStack(spacing: 8) {
+                    ForEach(Array(session.plugins.catalog.filter { session.plugins.isInstalled($0) }.prefix(5))) { plugin in
+                        LabPluginIcon(plugin: plugin, size: 30)
+                            .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 9))
+                    }
+                    Spacer()
+                    Text(hebrew ? "בחר יכולת" : "Choose capability").font(HanlinTypography.caption2)
+                }
+            }
+            .foregroundStyle(.white)
+            .padding(13)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(HanlinMorphStyle.blue, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius))
+            .overlay { RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius).strokeBorder(HanlinMorphStyle.azure.opacity(0.58), lineWidth: 1).allowsHitTesting(false) }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(LabSolidPressStyle())
+        .accessibilityIdentifier("inline-plugins-home")
+    }
+
     private var capabilityTiles: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: HanlinMorphStyle.cardMinimumWidth,
-                                                   maximum: HanlinMorphStyle.cardMaximumWidth),
-                                     spacing: HanlinMorphStyle.cardSpacing)],
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: HanlinMorphStyle.cardSpacing), count: 3),
                   spacing: HanlinMorphStyle.cardSpacing) {
             LabActionTile(title: hebrew ? "חיפוש" : "Search", subtitle: hebrew ? "אינטרנט וידע" : "Web and knowledge", symbol: "magnifyingglass", enabled: session.plugins.searchEnabled) { openMode("search") }
                 .accessibilityIdentifier("lab-tile-search")
@@ -415,26 +539,9 @@ private struct LabChat: View {
                 .accessibilityIdentifier("lab-tile-thinking")
             LabActionTile(title: hebrew ? "יצירה" : "Creation", subtitle: hebrew ? "תמונה ושמע" : "Image and audio", symbol: "paintbrush.fill", enabled: session.plugins.creationEnabled) { openMode("creation") }
                 .accessibilityIdentifier("lab-tile-creation")
-            LabActionTile(title: "Plugins", subtitle: hebrew ? "כל ההרחבות" : "All extensions", symbol: "puzzlepiece.extension.fill", enabled: !session.plugins.selected.isEmpty) { openPlugins(query?.query ?? "") }
-                .accessibilityIdentifier("inline-plugins-home")
-            LabActionTile(title: hebrew ? "כלים" : "Tools", subtitle: hebrew ? "פעולות ישירות" : "Direct actions", symbol: "hammer.fill", enabled: hasKind(.tool)) { openPlugins(kind: .tool) }
-                .accessibilityIdentifier("lab-tile-tools")
-            LabActionTile(title: "Skills", subtitle: hebrew ? "הוראות ושיטות" : "Instructions", symbol: "puzzlepiece.fill", enabled: hasKind(.skill)) { openPlugins(kind: .skill) }
-                .accessibilityIdentifier("lab-tile-skills")
-            LabActionTile(title: hebrew ? "יישומים קטנים" : "MiniApps", subtitle: hebrew ? "ממשקים בשיחה" : "Interactive views", symbol: "square.grid.2x2", enabled: hasKind(.app)) { openPlugins(kind: .app) }
-                .accessibilityIdentifier("lab-tile-miniapps")
-            LabActionTile(title: hebrew ? "תהליכים" : "Workflows", subtitle: hebrew ? "תהליכי עבודה" : "Saved workflows", symbol: "arrow.triangle.branch", enabled: hasKind(.workflow)) { openPlugins(kind: .workflow) }
-                .accessibilityIdentifier("lab-tile-workflows")
-            LabActionTile(title: hebrew ? "סוכנים" : "Agents", subtitle: hebrew ? "מומחים לשיחה" : "Specialists", symbol: "person.crop.circle.badge.checkmark", enabled: hasKind(.agent)) { openPlugins(kind: .agent) }
-                .accessibilityIdentifier("lab-tile-agents")
-            LabActionTile(title: hebrew ? "פרמטרים" : "Parameters", subtitle: hebrew ? "הגדרות המודל" : "Model settings", symbol: "slider.horizontal.3") { openMode("parameters") }
-                .accessibilityIdentifier("lab-tile-parameters")
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-original-style-capability-grid")
-    }
-
-    private func hasKind(_ kind: LabPluginKind) -> Bool {
-        session.plugins.selected.contains { $0.component?.kind == kind }
     }
 
     private var actionHome: some View {
@@ -442,19 +549,17 @@ private struct LabChat: View {
             Text(hebrew ? "הוספת תוכן" : "Add content")
                 .font(HanlinTypography.caption.weight(.semibold)).foregroundStyle(.secondary)
             HStack(spacing: 9) {
-                Button {
-                    closePanel()
-                    if UIImagePickerController.isSourceTypeAvailable(.camera) { showsCamera = true }
-                    else { cameraUnavailable = true }
-                } label: {
+                Button(action: openCamera) {
                     LabAttachmentTileLabel(title: hebrew ? "מצלמה" : "Camera", icon: "camera.fill")
                 }
                 .buttonStyle(LabSolidPressStyle())
+                .disabled(session.images.count >= 5)
                 .accessibilityIdentifier("lab-attach-camera")
-                PhotosPicker(selection: $photo, matching: .images) { [hebrew] in
+                Button(action: openPhotos) {
                     LabAttachmentTileLabel(title: hebrew ? "תמונות" : "Photos", icon: "photo.on.rectangle")
                 }
                 .buttonStyle(LabSolidPressStyle())
+                .disabled(session.images.count >= 5)
                 .accessibilityIdentifier("lab-attach-photos")
                 Button {
                     closePanel()
@@ -463,17 +568,39 @@ private struct LabChat: View {
                     LabAttachmentTileLabel(title: hebrew ? "קבצים" : "Files", icon: "doc.fill")
                 }
                 .buttonStyle(LabSolidPressStyle())
+                .disabled(session.files.count >= 5)
                 .accessibilityIdentifier("lab-attach-files")
             }
-            Text(hebrew ? "יכולות הסוכן" : "Agent capabilities")
+            Text(hebrew ? "הרחבות ויכולות" : "Extensions and capabilities")
+                .font(HanlinTypography.caption.weight(.semibold)).foregroundStyle(.secondary)
+            pluginHub
+            Text(hebrew ? "יכולות המודל" : "Model capabilities")
                 .font(HanlinTypography.caption.weight(.semibold)).foregroundStyle(.secondary)
             capabilityTiles
+            Button { openMode("parameters") } label: {
+                HStack {
+                    Image(systemName: "slider.horizontal.3").foregroundStyle(HanlinMorphStyle.azure)
+                    Text(hebrew ? "הגדרות המודל" : "Model parameters").font(HanlinTypography.subheadline.weight(.medium))
+                    Spacer()
+                    if session.plugins.parametersChanged { Image(systemName: "checkmark.circle.fill").foregroundStyle(HanlinMorphStyle.azure) }
+                    Image(systemName: "chevron.forward").foregroundStyle(.secondary).font(.caption)
+                }
+                .foregroundStyle(.primary)
+                .padding(12)
+                .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 13))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(LabSolidPressStyle())
+            .accessibilityIdentifier("lab-tile-parameters")
         }
     }
 
     var body: some View {
         GeometryReader { geo in
             let inputHeight = max(44, editorHeight) + 16 + accessoryHeight
+            let showDrawer = session.activeCount > 0 && !isExpanded && LabDrawerGeometry.maximum(geo.size.height, input: inputHeight) >= LabDrawerGeometry.handle
+            let drawerHeight = showDrawer ? LabDrawerGeometry.height(available: geo.size.height, input: inputHeight,
+                natural: drawerNaturalHeight > 0 ? drawerNaturalHeight : naturalEstimate, manual: drawerManualHeight) : 0
             HanlinChatView(shell: .init(id: "hanlin.standard", title: "Hanlin"),
                            showsComposerBackdrop: false) {
                 ScrollView {
@@ -490,16 +617,30 @@ private struct LabChat: View {
                         }
                     }
                     .padding(16)
-                    .padding(.bottom, inputHeight + (isExpanded ? 180 : 34))
+                    .padding(.bottom, max(inputHeight + drawerHeight + 34, measuredChromeHeight + 8))
                     .frame(maxWidth: 820)
                     .frame(maxWidth: .infinity)
                 }
                 .defaultScrollAnchor(.bottom)
             } composer: {
-                VStack(spacing: 5) {
+                VStack(spacing: 0) {
+                    if showDrawer {
+                        LabActiveDrawer(hebrew: hebrew, available: geo.size.height, inputHeight: inputHeight,
+                            count: session.activeCount, estimatedNatural: naturalEstimate,
+                            naturalHeight: $drawerNaturalHeight, manualHeight: $drawerManualHeight) {
+                            LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
+                                store: session.plugins, width: max(0, geo.size.width - 48),
+                                onPreview: { attachmentPreview = $0 },
+                                removeImage: session.removeImage, removeFile: session.removeFile,
+                                addPhoto: openPhotos, addCamera: openCamera,
+                                editCapability: editAttachment, editMode: openMode)
+                        }
+                        .padding(.horizontal, HanlinMorphStyle.horizontalInset)
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    }
                     HanlinMorphComposer(
                         isExpanded: $isExpanded, activePage: $activePage,
-                        availableHeight: geo.size.height, accessoryHeight: 0,
+                        availableHeight: geo.size.height, accessoryHeight: drawerHeight,
                         inputHeight: inputHeight,
                         title: pageTitle,
                         subtitle: { page in
@@ -511,6 +652,7 @@ private struct LabChat: View {
                             pickerQuery = ""
                             pluginFilter = nil
                             focusedPlugin = nil
+                            editingAttachmentID = nil
                         }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 }
                     ) {
                         actionHome
@@ -520,27 +662,25 @@ private struct LabChat: View {
                                 search: $pickerQuery, filter: $pluginFilter,
                                 focusedPlugin: $focusedPlugin,
                                 onSelection: consumeQuery, onClose: closePanel)
+                        } else if page == "selection" {
+                            selectionConfiguration
                         } else {
                             LabModePanel(store: session.plugins, page: page, hebrew: hebrew)
                         }
                     } input: {
                         VStack(alignment: .leading, spacing: 2) {
-                            if hasChips { chips }
                             if let query, !isExpanded { suggestions(query) }
                             HStack(alignment: .bottom, spacing: 7) {
                                 NativeMultilineTextEditor(
                                     text: draft, textHeight: $editorHeight,
                                     placeholderText: labels.placeholder, minHeight: 38,
-                                    maxHeight: 110, onSendMessage: session.sendDraft,
+                                    maxHeight: 110, onSendMessage: send,
                                     readCurrentTextState: { session.draft.snapshot },
                                     onCapabilityQueryChange: { query = $0 },
                                     selectionRequest: selectionRequest)
                                     .frame(height: max(38, editorHeight))
                                     .frame(maxWidth: .infinity)
-                                Button {
-                                    if session.isStreaming { session.stop() }
-                                    else { session.sendDraft(); query = nil; closePanel() }
-                                } label: {
+                                Button(action: send) {
                                     Image(systemName: session.isStreaming ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
                                         .foregroundStyle(.white)
@@ -563,15 +703,26 @@ private struct LabChat: View {
                 .frame(maxWidth: 820)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 6)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
+                    if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
+                }
             }
+        }
+        .onChange(of: session.activeCount) { old, new in
+            if old == 0 || new == 0 {
+                drawerNaturalHeight = 0
+                drawerManualHeight = nil
+            }
+        }
+        .onChange(of: session.draftGeneration) { _, _ in
+            drawerNaturalHeight = 0
+            drawerManualHeight = nil
+            editingAttachmentID = nil
         }
         .fullScreenCover(isPresented: $showsCamera) {
             LabCameraPicker { captured in
                 showsCamera = false
-                if captured {
-                    let name = hebrew ? "תמונה מהמצלמה" : "Camera photo"
-                    if !session.attachments.contains(name) { session.attachments.append(name) }
-                }
+                if let captured { session.addImage(captured) }
             }.ignoresSafeArea()
         }
         .alert(hebrew ? "מצלמה לא זמינה" : "Camera unavailable", isPresented: $cameraUnavailable) {
@@ -579,20 +730,44 @@ private struct LabChat: View {
         } message: {
             Text(hebrew ? "אין מצלמה זמינה בסביבת ההדגמה הזו." : "No camera is available in this environment.")
         }
-        .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
-            if case .success(let urls) = result {
-                for url in urls where !session.attachments.contains(url.lastPathComponent) {
-                    session.attachments.append(url.lastPathComponent)
+        .photosPicker(isPresented: $showsPhotoPicker, selection: $photos,
+                      maxSelectionCount: max(1, 5 - session.images.count), matching: .images)
+        .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.data], allowsMultipleSelection: true) { result in
+            switch result {
+            case .success(let urls):
+                for url in urls.prefix(max(0, 5 - session.files.count)) {
+                    do { session.files.append(try LabFileAttachment.localCopy(url)) }
+                    catch { attachmentError = error.localizedDescription }
+                }
+            case .failure(let error): attachmentError = error.localizedDescription
+            }
+        }
+        .onChange(of: photos) { _, items in
+            guard !items.isEmpty else { return }
+            let generation = session.draftGeneration
+            photos = []
+            Task { @MainActor in
+                for item in items {
+                    guard session.draftGeneration == generation, session.images.count < 5 else { break }
+                    do {
+                        if let data = try await item.loadTransferable(type: Data.self), let image = UIImage(data: data),
+                           session.draftGeneration == generation {
+                            session.addImage(image)
+                        }
+                    } catch { attachmentError = error.localizedDescription }
                 }
             }
         }
-        .onChange(of: photo) { _, item in
-            guard item != nil else { return }
-            let title = hebrew ? "תמונה" : "Photo"
-            if !session.attachments.contains(title) { session.attachments.append(title) }
-            photo = nil
-            isExpanded = false
+        .sheet(item: $attachmentPreview) { preview in
+            switch preview {
+            case .image(let item): LabImageViewer(image: item.image, hebrew: hebrew)
+            case .file(let file): LabQuickLook(file: file.url)
+            }
         }
+        .alert(hebrew ? "לא ניתן לצרף קובץ" : "Could not attach item",
+               isPresented: Binding(get: { attachmentError != nil }, set: { if !$0 { attachmentError = nil } })) {
+            Button(hebrew ? "אישור" : "OK", role: .cancel) { attachmentError = nil }
+        } message: { Text(attachmentError ?? "") }
     }
 
     private func consumeQuery() {
@@ -603,7 +778,7 @@ private struct LabChat: View {
     }
 
     private func suggestions(_ query: HanlinComposerCapabilityQuery) -> some View {
-        let plugins = session.plugins.matches(query.query, installedOnly: true)
+        let plugins = session.plugins.matches(query.query, installedOnly: true).filter { session.plugins.isAvailable($0) }
         let matches: [LabPluginSelection] = plugins.flatMap { plugin -> [LabPluginSelection] in
             if query.query.isEmpty { return [.init(plugin: plugin, component: nil)] }
             var results: [LabPluginSelection] = []
@@ -692,6 +867,10 @@ private struct LabMessageRow: View {
                                 }
                             }
                             .accessibilityIdentifier("sent-plugin-snapshot")
+                        }
+                        if !message.attachmentNames.isEmpty {
+                            Text(message.attachmentNames.joined(separator: " · "))
+                                .font(.caption).foregroundStyle(.secondary)
                         }
                         HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth) {
                             HanlinMessageActionMenu(actions: actions.userMenu)

@@ -145,9 +145,9 @@ struct LabModePanel: View {
 }
 
 /// Uses the system's real camera only when available. No camera is fabricated
-/// in the simulator, and images are not transmitted or retained by the lab.
+/// in the simulator. Captures are held locally in the current draft.
 struct LabCameraPicker: UIViewControllerRepresentable {
-    let completion: (Bool) -> Void
+    let completion: (UIImage?) -> Void
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let controller = UIImagePickerController()
         controller.sourceType = .camera
@@ -157,11 +157,11 @@ struct LabCameraPicker: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
     func makeCoordinator() -> Coordinator { Coordinator(completion: completion) }
     final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let completion: (Bool) -> Void
-        init(completion: @escaping (Bool) -> Void) { self.completion = completion }
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { completion(false) }
+        let completion: (UIImage?) -> Void
+        init(completion: @escaping (UIImage?) -> Void) { self.completion = completion }
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { completion(nil) }
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-            completion(info[.originalImage] is UIImage)
+            completion(info[.originalImage] as? UIImage)
         }
     }
 }

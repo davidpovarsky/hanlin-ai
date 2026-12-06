@@ -1,6 +1,7 @@
 import SwiftUI
 import Observation
 import HanlinPresentationKit
+import HanlinPlatformContracts
 
 // Presentation-only fixtures. These IDs are deliberately local and have no
 // relationship to runtime aliases, connected accounts or tool execution.
@@ -158,6 +159,39 @@ struct LabPluginSelection: Identifiable, Hashable {
     var title: String { component?.title ?? plugin.title }
     var icon: String { component?.kind.icon ?? plugin.icon }
     func mode(_ he: Bool) -> String { component?.kind.mode(he) ?? (he ? "אוטומטי" : "Automatic") }
+
+    // Local-only presentation descriptors; plugin grouping is not a new
+    // production capability kind or a provider execution identity.
+    var descriptor: HanlinComposerCapabilityDescriptor {
+        let kind: HanlinCapabilityKind
+        switch component?.kind {
+        case .skill: kind = .skill
+        case .app: kind = .miniApp
+        case nil: kind = .mcp
+        default: kind = .tool
+        }
+        let fields: [HanlinComposerField]
+        switch component?.kind {
+        case .tool:
+            fields = [.init(key: "query", title: "Query / context", kind: .text, defaultValue: .string("")),
+                      .init(key: "limit", title: "Maximum results", kind: .choice, defaultValue: .string("10"),
+                            options: [.init(id: "5", title: "5"), .init(id: "10", title: "10"), .init(id: "25", title: "25")])]
+        case .skill:
+            fields = [.init(key: "instructions", title: "Additional instructions", kind: .text, defaultValue: .string(""))]
+        case .app:
+            fields = [.init(key: "presentation", title: "Presentation", kind: .choice, defaultValue: .string("inline"),
+                            options: [.init(id: "inline", title: "In chat"), .init(id: "panel", title: "Panel")])]
+        case nil:
+            fields = [.init(key: "discovery", title: "Discovery", kind: .choice, defaultValue: .string("automatic"),
+                            options: [.init(id: "automatic", title: "Automatic")])]
+        default:
+            fields = [.init(key: "context", title: "Additional context", kind: .text, defaultValue: .string(""))]
+        }
+        return .init(reference: .init(kind: kind, sourceID: "lab." + plugin.id, capabilityID: component?.id ?? "plugin"),
+                     title: title, summary: component?.english ?? plugin.english,
+                     systemImage: icon,
+                     configuration: .init(panels: [.init(id: "settings", title: "Settings", fields: fields)]))
+    }
 }
 
 @MainActor @Observable
@@ -167,11 +201,32 @@ final class LabPluginStore {
     private(set) var connected: Set<String> = ["sentinel", "asana", "mail", "github", "drive"]
     private(set) var recent: [String] = []
     private(set) var selected: [LabPluginSelection] = []
-    var searchEnabled = true
+    private var configurations: [String: HanlinCapabilityAttachment] = [:]
+    var searchEnabled = false
     var thinkingEnabled = false
     var creationEnabled = false
     var temperature: Double = 0.7
     var tokenBudget = 4096
+    var parametersChanged: Bool { abs(temperature - 0.7) > 0.001 || tokenBudget != 4096 }
+    var modeCount: Int { [searchEnabled, thinkingEnabled, creationEnabled, parametersChanged].filter { $0 }.count }
+    var attachments: [HanlinCapabilityAttachment] { selected.compactMap { configurations[$0.id] } }
+    var descriptors: [HanlinComposerCapabilityDescriptor] { selected.map { $0.descriptor } }
+
+    func resetParameters() { temperature = 0.7; tokenBudget = 4096 }
+    func resetModes() { searchEnabled = false; thinkingEnabled = false; creationEnabled = false; resetParameters() }
+    func selection(for attachment: HanlinCapabilityAttachment) -> LabPluginSelection? {
+        selected.first { configurations[$0.id]?.id == attachment.id }
+    }
+    func updateAttachment(_ attachment: HanlinCapabilityAttachment) {
+        guard let item = selection(for: attachment), item.descriptor.reference == attachment.reference else { return }
+        configurations[item.id] = attachment
+    }
+    func removeAttachment(_ id: UUID) {
+        if let item = selected.first(where: { configurations[$0.id]?.id == id }) { remove(item.id) }
+    }
+    private func removePluginSelections(_ id: String) {
+        for selection in selected.filter({ $0.plugin.id == id }) { remove(selection.id) }
+    }
 
     func isInstalled(_ plugin: LabPlugin) -> Bool { installed.contains(plugin.id) }
     func isAvailable(_ plugin: LabPlugin) -> Bool {
@@ -181,7 +236,7 @@ final class LabPluginStore {
         guard isInstalled(plugin), plugin.needsConnection else { return }
         if connected.contains(plugin.id) {
             connected.remove(plugin.id)
-            selected.removeAll { $0.plugin.id == plugin.id }
+            removePluginSelections(plugin.id)
         } else {
             connected.insert(plugin.id)
         }
@@ -205,17 +260,18 @@ final class LabPluginStore {
             return false
         }
         selected.append(selection)
+        configurations[selection.id] = selection.descriptor.makeAttachment()
         recent.removeAll { $0 == plugin.id }
         recent.insert(plugin.id, at: 0)
         return true
     }
-    func remove(_ id: String) { selected.removeAll { $0.id == id } }
-    func clear() { selected.removeAll() }
+    func remove(_ id: String) { selected.removeAll { $0.id == id }; configurations.removeValue(forKey: id) }
+    func clear() { selected.removeAll(); configurations.removeAll() }
     func toggleInstallation(_ plugin: LabPlugin) {
         if isInstalled(plugin) {
             installed.remove(plugin.id)
             connected.remove(plugin.id)
-            selected.removeAll { $0.plugin.id == plugin.id }
+            removePluginSelections(plugin.id)
         } else {
             installed.insert(plugin.id)
         }
