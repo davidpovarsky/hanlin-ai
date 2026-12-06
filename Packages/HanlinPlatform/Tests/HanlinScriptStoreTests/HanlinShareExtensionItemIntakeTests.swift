@@ -12,11 +12,16 @@ struct HanlinShareExtensionItemIntakeTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let store = try HanlinShareInboxStore(container: root), id = try store.begin()
         let body = " \nשלום🙂 e\u{301}\t "
-        let items = try await HanlinShareItemLoader.load([input(body)], store: store, batchID: id)
+        let shared = input(body)
+        // Preserve the exact body supplied by the native extension boundary,
+        // after Foundation stores its attributed content.
+        let suppliedBody = try #require(shared.attributedContentText?.string)
+        #expect(suppliedBody == body)
+        let items = try await HanlinShareItemLoader.load([shared], store: store, batchID: id)
         #expect(items.count == 1)
         let item = try #require(items.first)
         #expect(item.content == .text && item.typeIdentifier == UTType.plainText.identifier)
-        #expect(item.text?.utf8.elementsEqual(body.utf8) == true)
+        #expect(item.text?.utf8.elementsEqual(suppliedBody.utf8) == true)
         #expect(item.ordinal == 0 && item.failure == nil)
         #expect(try store.scan().batches.isEmpty)
         let batch = try store.commit(id, items: items)
