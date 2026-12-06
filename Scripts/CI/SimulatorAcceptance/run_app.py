@@ -299,6 +299,67 @@ def map_attachments(folder: Path, expected):
     gate.write(folder / "case-attachments.json", result)
 
 
+def ordered_variants(plan, requested_order):
+    """Reorder the complete frozen cohort list without changing any selector."""
+    variants = plan["variants"]
+    identities = [variant["id"] for variant in variants]
+    gate.require(bool(identities) and all(isinstance(value, str) and value for value in identities)
+                 and len(identities) == len(set(identities)),
+                 "Frozen cohort identities must be nonempty and unique")
+    if requested_order is None:
+        return list(variants)
+    requested = requested_order.split(",")
+    gate.require(len(requested) == len(identities) and len(requested) == len(set(requested))
+                 and set(requested) == set(identities),
+                 "Cohort order must be an exact permutation of every frozen cohort")
+    by_identity = {variant["id"]: variant for variant in variants}
+    return [by_identity[identity] for identity in requested]
+
+
+def start_cohort_execution(evidence, plan, variants, fail_fast):
+    path = evidence / "cohort-execution.json"
+    gate.require(not path.exists(), "Refusing to overwrite existing cohort execution evidence")
+    record = {"schema_version": 1, "candidate_source_sha": plan["candidate_source_sha"],
+              "build_number": plan["build_number"], "fail_fast_cohorts": fail_fast,
+              "order": [variant["id"] for variant in variants], "stopped_after": None,
+              "variants": [{"id": variant["id"], "status": "NOT_RUN",
+                            "selectors": list(variant["selectors"])} for variant in variants]}
+    gate.write(path, record)
+    return record
+
+
+def pending_cohorts(variants, execution_record):
+    for variant in variants:
+        if execution_record["stopped_after"] is not None:
+            return
+        yield variant
+
+
+def checkpoint_cohort(evidence, plan, policy, variant, execution_record, recording_failures):
+    """Use the unchanged raw-evidence summarizer; this ledger never grants release."""
+    summary = gate.summarize(evidence, plan, policy)
+    identity = variant["id"]
+    cases = [case for case in summary["cases"] if case["variant"] == identity]
+    errors = [error for error in summary["errors"] if error.startswith(identity + ":")]
+    recording_failed = any(failure["variant"] == identity for failure in recording_failures)
+    passed = (len(cases) == len(variant["selectors"]) and bool(cases)
+              and all(case["status"] == "EXECUTED_PASS" for case in cases)
+              and not errors and not recording_failed)
+    status = ("EXECUTED_PASS" if passed else
+              "FAILED" if recording_failed or any(case["status"] == "FAILED" for case in cases)
+              else "BLOCKED")
+    row = next(row for row in execution_record["variants"] if row["id"] == identity)
+    row.update(status=status, counts={state: sum(case["status"] == state for case in cases)
+                                     for state in gate.STATUSES},
+               errors=errors, recording_failed=recording_failed)
+    if execution_record["fail_fast_cohorts"] and not passed:
+        execution_record["stopped_after"] = identity
+        for pending in execution_record["variants"]:
+            if pending["status"] == "NOT_RUN":
+                pending["reason"] = "Stopped after nonpassing cohort " + identity
+    gate.write(evidence / "cohort-execution.json", execution_record)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--derived-data", type=Path, help="Existing managed production-profile DerivedData; never a unit-host profile")
@@ -310,12 +371,15 @@ def main(argv=None):
     parser.add_argument("--managed-dependency-file", type=Path, help="Original lockfile inside the actual workspace; preserves its managed cache identity")
     parser.add_argument("--managed-need-gib", type=float, help="Measured incremental build disk need for original storage admission")
     parser.add_argument("--managed-margin-gib", type=float, help="Explicit storage margin for the same admission")
+    parser.add_argument("--cohort-order", help="Exact comma-separated permutation of all frozen cohort IDs; no case selection")
+    parser.add_argument("--fail-fast-cohorts", action="store_true", help="Stop after a nonpassing cohort; remaining obligations stay NOT_RUN")
     args = parser.parse_args(argv)
     repo = Path.cwd().resolve()
     evidence = Path(os.environ["UI_ACCEPTANCE_EVIDENCE"]).resolve()
     build_number = os.environ["BUILD_NUMBER"]
     policy = gate.read(gate.POLICY_PATH)
     plan = gate.read(evidence / "plan.json")
+    variants = ordered_variants(plan, args.cohort_order)
     gate.require(plan.get("release_eligible") is True, "Incomplete coverage is not eligible for the production release runner")
     gate.require(platform.system() == "Darwin", "Actual Mac required; no Windows simulator proof")
     gate.require(gate.git(repo, "rev-parse", "HEAD") == plan["candidate_source_sha"], "Source changed since coverage freeze")
@@ -343,6 +407,7 @@ def main(argv=None):
                "managed_wrapper": wrapper, "managed_plan": managed_plan,
                "prepared_inputs": initial_inputs,
                "prepared_identity_sha256": hashlib.sha256(json.dumps(initial_inputs, sort_keys=True).encode()).hexdigest()})
+    cohort_execution = start_cohort_execution(evidence, plan, variants, args.fail_fast_cohorts)
     try:
         capture_settings(common, evidence, policy, build_number, wrapper, managed_plan)
         status = logged([*wrapper, "xcodebuild", "build-for-testing", *common, "-destination", "generic/platform=iOS Simulator", "-only-testing:AI_HLYUITests", "-resultBundlePath", str(evidence / "Build.xcresult")], evidence / "build.log")
@@ -359,7 +424,7 @@ def main(argv=None):
         for number, path in enumerate((repo / "AI_HLY.xcodeproj").rglob("Package.resolved")):
             (locks / f"{number:02d}-Package.resolved").write_bytes(path.read_bytes())
         recording_failures = []
-        for variant in plan["variants"]:
+        for variant in pending_cohorts(variants, cohort_execution):
             folder = evidence / variant["id"]
             folder.mkdir(exist_ok=True)
             family = variant["family"]
@@ -410,6 +475,7 @@ def main(argv=None):
             finally:
                 logged(["xcrun", "simctl", "spawn", device, "log", "show", "--last", "3m", "--style", "compact", "--predicate", 'process == "AI_Hanlin"'], folder / "app.log")
                 logged(["xcrun", "simctl", "shutdown", device], folder / "shutdown.log")
+                checkpoint_cohort(evidence, plan, policy, variant, cohort_execution, recording_failures)
         gate.require(snapshot(repo) == gate.read(evidence / "prepared-inputs.json"), "Inputs changed during UI execution")
         gate.write(evidence / "recording-summary.json", {"failures": recording_failures, "visual_review": "NOT_REVIEWED"})
         gate.require(not recording_failures, "Actual cohort recording failed; see recording-summary.json")
