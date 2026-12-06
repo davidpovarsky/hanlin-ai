@@ -131,6 +131,43 @@ struct HanlinSendGeometryTests {
         }
     }
 
+    @Test func liquidSourceTracksActualComposerAfterKeyboardGeometryChanges() {
+        let previous = CGRect(x: 40, y: 600, width: 650, height: 60)
+        let current = CGRect(x: 40, y: 670, width: 650, height: 60)
+        let source = CGRect(x: 480, y: 618, width: 100, height: 24)
+        #expect(HanlinLiquidSendGeometry.rebaseSource(source, from: previous, to: current) ==
+            CGRect(x: 480, y: 688, width: 100, height: 24))
+    }
+
+    @Test func composerAndBudHaveOneExteriorContourBeforeSeparation() {
+        let composer = CGRect(x: 20, y: 600, width: 720, height: 66)
+        let source = CGRect(x: 570, y: 618, width: 130, height: 28)
+        let destination = CGRect(x: 580, y: 120, width: 150, height: 48)
+        for rtl in [true, false] {
+            for i in 0..<420 {
+                let p = CGFloat(i)/1000
+                let g = HanlinLiquidSendGeometry(source: source, destination: destination,
+                    composer: composer, rightToLeft: rtl, progress: p)
+                let outline = g.materialOutline(composer: composer)
+                var subpaths = 0
+                outline.forEach { element in
+                    if case .move = element { subpaths += 1 }
+                }
+                #expect(subpaths == 1, "one exterior at progress \(p)")
+                #expect(outline.contains(CGPoint(x: composer.midX, y: composer.midY)))
+                #expect(outline.contains(CGPoint(x: g.bubble.midX, y: g.bubble.midY)))
+            }
+            let detached = HanlinLiquidSendGeometry(source: source, destination: destination,
+                composer: composer, rightToLeft: rtl, progress: 0.6).materialOutline(composer: composer)
+            var components = 0
+            detached.forEach { if case .move = $0 { components += 1 } }
+            #expect(components == 2)
+            let finished = HanlinLiquidSendGeometry(source: source, destination: destination,
+                composer: composer, rightToLeft: rtl, progress: 1).materialOutline(composer: composer)
+            #expect(finished.boundingRect == composer)
+        }
+    }
+
     @Test func preservesPreviousTailAndReservesReplySpace() {
         let viewport: CGFloat = 640
         let height: CGFloat = 70

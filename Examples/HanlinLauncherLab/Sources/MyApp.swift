@@ -1031,6 +1031,22 @@ private struct LabChat: View {
     @State private var flightProgress: CGFloat = 0
     @State private var flightMilliseconds: Double = 800
     @State private var flightComposerFrame: CGRect?
+    @State private var flightLiveComposerFrame: CGRect?
+
+    private var liquidFrameDiagnostic: String {
+        #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-LabLiquidFrame=") }),
+           liquidFlightPart != nil, session.pendingSendUserID != nil {
+            return "liquid-sample-" + String(Int((flightProgress*100).rounded()))
+        }
+        #endif
+        return ""
+    }
+
+    private var liquidFlightPart: HanlinSendFlightPart? {
+        guard flightID != nil, flightComposerFrame != nil else { return nil }
+        return flightParts.first { if case .text = $0.visual { return true }; return false }
+    }
 
     private var hebrew: Bool { direction == .rightToLeft }
     private var draft: Binding<String> {
@@ -1147,6 +1163,7 @@ private struct LabChat: View {
         flightProgress = 0
         flightMilliseconds = session.demoSendMilliseconds
         flightComposerFrame = sendFrames.frame("source:composer")
+        flightLiveComposerFrame = flightComposerFrame
         session.sendDraft(deferResponse: true)
         guard session.messages.count >= 2, let user = session.messages.dropLast().last, user.isUser else { return }
         sendAnchorID = user.id
@@ -1165,7 +1182,7 @@ private struct LabChat: View {
         var transaction = Transaction(animation: nil)
         transaction.disablesAnimations = true
         withTransaction(transaction) {
-            if flightID == id { flightID = nil; flightParts = []; flightProgress = 0; flightComposerFrame = nil }
+            if flightID == id { flightID = nil; flightParts = []; flightProgress = 0; flightComposerFrame = nil; flightLiveComposerFrame = nil }
             // Also releases the no-motion, missing-frame and interrupted
             // paths, but only the matching still-pending response.
             session.startPendingSend(for: id)
@@ -1212,13 +1229,21 @@ private struct LabChat: View {
                          destination: target.offsetBy(dx: 0, dy: shift), visual: part.visual)
         }
         let anchor = UnitPoint(x: 0.5, y: fraction)
+        #if targetEnvironment(simulator)
+        if let arg = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("-LabLiquidFrame=") }),
+           let sample = Double(arg.split(separator: "=").last ?? ""), flightID == id, !resolved.isEmpty {
+            flightParts = resolved
+            transcriptPosition.scrollTo(id: id, anchor: anchor)
+            flightProgress = CGFloat(min(1, max(0, sample)))
+            return
+        }
+        #endif
         if reduceMotion || session.demoReduce || flightID != id || resolved.isEmpty {
             transcriptPosition.scrollTo(id: id, anchor: anchor)
             finishSendFlight(id)
             return
         }
         flightParts = resolved
-        flightComposerFrame = sendFrames.frame("source:composer") ?? flightComposerFrame
         await Task.yield()
         guard !Task.isCancelled, flightID == id, holdSendAnchor else { finishSendFlight(id); return }
         // The slider controls the shared scroll and flight timing, captured
@@ -1389,7 +1414,9 @@ private struct LabChat: View {
             Divider()
         }
         GeometryReader { geo in
-            let inputHeight = max(44, editorHeight) + 16 + accessoryHeight
+            let inputHeight = liquidFlightPart != nil
+                ? (flightComposerFrame?.height ?? max(44, editorHeight) + 16 + accessoryHeight)
+                : max(44, editorHeight) + 16 + accessoryHeight
             let hasDrawer = session.activeCount > 0 && LabDrawerGeometry.maximum(geo.size.height, input: inputHeight) >= LabDrawerGeometry.handle
             let natural = drawerNaturalHeight > 0 ? drawerNaturalHeight : naturalEstimate
             let drawerMaximum = min(natural, LabDrawerGeometry.maximum(geo.size.height, input: inputHeight))
@@ -1510,10 +1537,18 @@ private struct LabChat: View {
                             focusedPlugin = nil
                             editingAttachmentID = nil
                         }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 },
-                        onInputFrameChange: { sendFrames.record($0, for: "source:composer") },
-                        sendOverlay: flightID == nil ? nil : AnyView(
-                            HanlinMessageSendTransition(parts: flightParts, progress: flightProgress,
-                                composerFrame: flightComposerFrame).transition(.identity)),
+                        onInputFrameChange: { frame in
+                            sendFrames.record(frame, for: "source:composer")
+                            if flightID != nil, flightLiveComposerFrame != frame {
+                                flightLiveComposerFrame = frame
+                            }
+                        },
+                        sendMaterial: liquidFlightPart.flatMap { part in
+                            flightComposerFrame.map { frame in
+                                AnyView(HanlinLiquidSendMaterial(part: part, composer: frame,
+                                    progress: flightProgress).transition(.identity))
+                            }
+                        },
                         activeDrawer: hasDrawer ? HanlinOrganizerDrawer(height: drawerHeight,
                             naturalHeight: natural, maximumHeight: drawerMaximum,
                             automaticHeight: automatic, count: session.activeCount,
@@ -1565,6 +1600,7 @@ private struct LabChat: View {
                                 .opacity(!session.isResponseActive && !session.canSendDraft ? 0.38 : 1)
                                 .disabled(!session.isResponseActive && !session.canSendDraft)
                                 .accessibilityLabel(labels.send)
+                                .accessibilityValue(liquidFrameDiagnostic)
                                 .accessibilityIdentifier("lab-send")
                             }
                         }
@@ -1579,7 +1615,15 @@ private struct LabChat: View {
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
                 }
             }
-
+            .overlay {
+                if flightID != nil {
+                    HanlinMessageSendTransition(parts: flightParts, progress: flightProgress,
+                        composerFrame: flightLiveComposerFrame ?? flightComposerFrame,
+                        sharedMaterial: liquidFlightPart != nil,
+                        initialComposerFrame: flightComposerFrame)
+                        .transition(.identity)
+                }
+            }
         }
         }
         .hanlinResponseMotion(session.responseMotion)

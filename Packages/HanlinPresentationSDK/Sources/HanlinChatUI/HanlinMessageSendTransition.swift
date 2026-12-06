@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import SwiftUI
 import UIKit
+import HanlinPresentationKit
 
 /// Presentation-only measurements. This is deliberately not observable:
 /// scrolling historic rows must not invalidate the entire chat.
@@ -128,6 +129,11 @@ public struct HanlinLiquidSendGeometry {
         return (2*t3-3*t2+1)*a + (t3-2*t2+t)*m0 + (-2*t3+3*t2)*b + (t3-t2)*m1
     }
 
+    public static func rebaseSource(_ source: CGRect, from original: CGRect?, to current: CGRect?) -> CGRect {
+        guard let original, let current, current.width > 0, current.height > 0 else { return source }
+        return source.offsetBy(dx: current.midX-original.midX, dy: current.maxY-original.maxY)
+    }
+
     public init(source: CGRect, destination: CGRect, composer: CGRect?, rightToLeft: Bool, progress: CGFloat) {
         let p = Self.clamp(progress)
         let split = Self.separation
@@ -162,7 +168,12 @@ public struct HanlinLiquidSendGeometry {
         let swell = sin(.pi * Self.clamp(p/split))
         let width = max(1, ordinary.width + min(8, ordinary.width*0.08)*swell)
         let height = max(1, ordinary.height + min(8, ordinary.height*0.22)*swell)
-        let frame = CGRect(x: ordinary.midX-width/2, y: y-height/2, width: width, height: height)
+        let dx = destination.midX-source.midX
+        let releaseX = source.midX + min(16, max(-16, dx*0.08))
+        let centerX = p <= split
+            ? Self.mix(source.midX, releaseX, Self.smooth(p/split))
+            : Self.mix(releaseX, destination.midX, Self.smooth((p-split)/(1-split)))
+        let frame = CGRect(x: centerX-width/2, y: y-height/2, width: width, height: height)
         bubble = frame
         isConnected = p < split
         // The bridge overlaps both actual surfaces. Its central waist
@@ -174,7 +185,7 @@ public struct HanlinLiquidSendGeometry {
         let halfUpper = min(30, width*0.32) * strength
         let halfLower = min(36, width*0.38) * strength
         let waist = min(halfUpper, halfLower)*0.30
-        guard halfUpper > 0.05, waist > 0.01 else { bridge = nil; return }
+        guard halfUpper > 0.000001, waist > 0.000001 else { bridge = nil; return }
         let edgeInset = min(composer.width/2, 28+halfLower)
         let baseX = min(composer.maxX-edgeInset, max(composer.minX+edgeInset, source.midX))
         let cx = frame.midX, mid = (upper+lower)/2
@@ -203,12 +214,68 @@ public struct HanlinLiquidSendGeometry {
         if let bridge { return shape.union(bridge) }
         return shape
     }
+
+    /// One boolean-unioned outline for the entire composer/bud system.
+    /// Never stroke the composer and bud independently while connected.
+    public func materialOutline(composer: CGRect) -> Path {
+        let base = RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius,
+                                    style: .continuous).path(in: composer)
+        return fillProgress >= 1 ? base : base.union(silhouette)
+    }
+
 }
 
 private struct HanlinLiquidContour: Shape {
     let outline: Path
     nonisolated var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
     func path(in rect: CGRect) -> Path { outline }
+}
+
+/// Replaces, rather than overlays, the original input glass during a
+/// text flight. The composer and its emerging bud share one glass effect
+/// and one outer stroke. Controls are drawn above this material.
+public struct HanlinLiquidSendMaterial: View, Animatable {
+    public nonisolated var progress: CGFloat
+    private let part: HanlinSendFlightPart
+    private let composer: CGRect
+    @Namespace private var materialNamespace
+    @Environment(\.hanlinChatAppearance) private var appearance
+
+    public init(part: HanlinSendFlightPart, composer: CGRect, progress: CGFloat) {
+        self.part = part; self.composer = composer; self.progress = progress
+    }
+
+    public nonisolated var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    public var body: some View {
+        GeometryReader { geo in
+            if case let .text(_, _, rtl) = part.visual {
+                let actual = geo.frame(in: .global)
+                let source = HanlinLiquidSendGeometry.rebaseSource(part.source, from: composer, to: actual)
+                let liquid = HanlinLiquidSendGeometry(source: source, destination: part.destination,
+                    composer: actual, rightToLeft: rtl, progress: progress)
+                let outline = liquid.materialOutline(composer: actual)
+                let bounds = outline.boundingRect
+                let origin = actual.origin
+                let shape = HanlinLiquidContour(outline: outline.offsetBy(dx: -bounds.minX, dy: -bounds.minY))
+                Color.clear
+                    .frame(width: bounds.width, height: bounds.height)
+                    .glassEffect(.regular, in: shape)
+                    .glassEffectID("composer-liquid-send", in: materialNamespace)
+                    .glassEffectTransition(.identity)
+                    .overlay {
+                        shape.stroke((appearance.composerAccent ?? HanlinMorphStyle.blue).opacity(0.30), lineWidth: 0.8)
+                    }
+                    .position(x: bounds.midX-origin.x, y: bounds.midY-origin.y)
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
 }
 
 /// Independent implementation of a content handoff, using only Hanlin and
@@ -218,11 +285,15 @@ public struct HanlinMessageSendTransition: View, Animatable {
     public nonisolated var progress: CGFloat
     private let parts: [HanlinSendFlightPart]
     private let composerFrame: CGRect?
+    private let sharedMaterial: Bool
+    private let initialComposerFrame: CGRect?
     @Namespace private var sendGlassNamespace
     @Environment(\.hanlinChatAppearance) private var appearance
 
-    public init(parts: [HanlinSendFlightPart], progress: CGFloat, composerFrame: CGRect? = nil) {
+    public init(parts: [HanlinSendFlightPart], progress: CGFloat, composerFrame: CGRect? = nil, sharedMaterial: Bool = false, initialComposerFrame: CGRect? = nil) {
         self.parts = parts; self.progress = progress; self.composerFrame = composerFrame
+        self.sharedMaterial = sharedMaterial
+        self.initialComposerFrame = initialComposerFrame
     }
     public nonisolated var animatableData: CGFloat {
         get { progress }
@@ -241,7 +312,8 @@ public struct HanlinMessageSendTransition: View, Animatable {
             let p = min(1, max(0, progress))
             ForEach(parts) { part in
                 if case let .text(text, snapshot, rtl) = part.visual {
-                    let liquid = HanlinLiquidSendGeometry(source: part.source, destination: part.destination,
+                    let source = HanlinLiquidSendGeometry.rebaseSource(part.source, from: initialComposerFrame, to: composerFrame)
+                    let liquid = HanlinLiquidSendGeometry(source: source, destination: part.destination,
                         composer: composerFrame, rightToLeft: rtl, progress: p)
                     liquidSurface(part, text: text, snapshot: snapshot, rtl: rtl, liquid: liquid, origin: origin, p: p)
                 } else {
@@ -263,43 +335,43 @@ public struct HanlinMessageSendTransition: View, Animatable {
         let shape = HanlinLiquidContour(outline: local)
         let reveal = liquid.fillProgress
         let frame = liquid.bubble
-        return ZStack(alignment: .topLeading) {
-            // One dynamic native Liquid Glass shape (bud + neck) shares
-            // the composer's existing GlassEffectContainer. After separation,
-            // the actual message color fills this same contour.
-            Color.clear
-                .frame(width: bounds.width, height: bounds.height)
-                .glassEffect(reveal >= 1 ? .identity : .regular, in: shape)
-                .glassEffectID("hanlin-send-bud", in: sendGlassNamespace)
-                .glassEffectTransition(.identity)
-                .overlay {
-                    shape.fill((appearance.userMessageBackground ?? Color.hanlinHLBlue).opacity(Double(reveal)))
-                }
+        return ZStack {
+            if sharedMaterial {
+                liquid.contour
+                    .fill((appearance.userMessageBackground ?? Color.hanlinHLBlue).opacity(Double(reveal)))
+                    .frame(width: frame.width, height: frame.height)
+                    .position(x: frame.midX-origin.x, y: frame.midY-origin.y)
+            } else {
+                Color.clear
+                    .frame(width: bounds.width, height: bounds.height)
+                    .glassEffect(reveal >= 1 ? .identity : .regular, in: shape)
+                    .glassEffectID("hanlin-send-bud", in: sendGlassNamespace)
+                    .glassEffectTransition(.identity)
+                    .overlay {
+                        shape.fill((appearance.userMessageBackground ?? Color.hanlinHLBlue).opacity(Double(reveal)))
+                    }
+                    .position(x: bounds.midX-origin.x, y: bounds.midY-origin.y)
+            }
+            // Preserve a legible message throughout the liquid stage. Both
+            // text colors use exactly the same layout; no baked glass,
+            // cursor or blurred snapshot can obscure the moving content.
+            let padding = 2 + 8*reveal
             ZStack {
-                if let snapshot {
-                    Image(uiImage: snapshot).resizable().scaledToFit()
-                        .frame(width: part.source.width, height: part.source.height)
-                        .opacity(Double(1-reveal))
-                } else {
-                    Text(text).foregroundStyle(.primary)
-                        .frame(width: frame.width, height: frame.height)
-                        .opacity(Double(1-reveal))
-                }
                 Text(text)
-                    .font(appearance.bodyFont)
+                    .foregroundStyle(.primary)
+                    .opacity(Double(1-reveal))
+                Text(text)
                     .foregroundStyle(appearance.userMessageForeground ?? .white)
-                    .multilineTextAlignment(.leading)
-                    .padding(10)
-                    .frame(width: part.destination.width, height: part.destination.height)
                     .opacity(Double(reveal))
             }
+            .font(appearance.bodyFont)
+            .multilineTextAlignment(.leading)
+            .padding(padding)
             .frame(width: frame.width, height: frame.height)
             .clipShape(liquid.contour)
             .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
-            .position(x: frame.midX-bounds.minX, y: frame.midY-bounds.minY)
+            .position(x: frame.midX-origin.x, y: frame.midY-origin.y)
         }
-        .frame(width: bounds.width, height: bounds.height)
-        .position(x: bounds.midX-origin.x, y: bounds.midY-origin.y)
     }
 
     @ViewBuilder private func surface(_ part: HanlinSendFlightPart, frame: CGRect, p: CGFloat) -> some View {

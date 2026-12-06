@@ -174,6 +174,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     let onToolbarHeightChange: (CGFloat) -> Void
     let onInputFrameChange: ((CGRect) -> Void)?
     let sendOverlay: AnyView?
+    let sendMaterial: AnyView?
     var isEnabled: Bool = true
     let capabilityConfirmation: HanlinCapabilityConfirmation?
     let activeDrawer: HanlinOrganizerDrawer?
@@ -223,6 +224,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         onToolbarHeightChange: @escaping (CGFloat) -> Void,
         onInputFrameChange: ((CGRect) -> Void)? = nil,
         sendOverlay: AnyView? = nil,
+        sendMaterial: AnyView? = nil,
         isEnabled: Bool = true,
         capabilityConfirmation: HanlinCapabilityConfirmation? = nil,
         activeDrawer: HanlinOrganizerDrawer? = nil,
@@ -247,6 +249,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         self.onToolbarHeightChange = onToolbarHeightChange
         self.onInputFrameChange = onInputFrameChange
         self.sendOverlay = sendOverlay
+        self.sendMaterial = sendMaterial
         self.isEnabled = isEnabled
         self.capabilityConfirmation = capabilityConfirmation
         self.activeDrawer = activeDrawer
@@ -701,9 +704,16 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 .background {
                     Color.clear.contentShape(Rectangle()).onTapGesture(perform: onBackgroundTap)
                 }
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous))
+                .background {
+                    // Anchor the union to this exact editor body, not to
+                    // the foreground stack or a cached keyboard position.
+                    if let sendMaterial { sendMaterial }
+                }
+                .glassEffect(sendMaterial == nil ? .regular : .identity,
+                             in: RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous))
                 .glassEffectID("composer-input", in: glassNamespace)
                 .overlay {
+                    if sendMaterial == nil {
                     RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous)
                         .strokeBorder(blue.opacity(0.30), lineWidth: 0.8)
                         // An overlapping material must not draw a second
@@ -714,6 +724,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                                 * (presentsDrawer ? HanlinDrawerMorphGeometry.clamp(progress) : (isExpanded ? 1 : 0)))
                         }
                         .allowsHitTesting(false)
+                    }
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("hanlin-organizer-input-body")

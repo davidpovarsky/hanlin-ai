@@ -239,4 +239,26 @@ final class SentAttachmentsUITests: XCTestCase {
         XCTAssertEqual(slider.value as? String, "800 ms")
     }
 
+
+    // Exercise the actual native renderer at deterministic intermediate
+    // samples. The simulator-only launch flag holds the real send flight
+    // without substituting a mock view or starting the model.
+    func testLiquidSendIntermediateFrames() {
+        for sample in [24, 36, 64] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabScrollStabilityFixture", "-LabLiquidFrame=0." + String(sample)]
+            app.launch()
+            let editor = app.textViews["hanlin-chat-input"]
+            XCTAssertTrue(editor.waitForExistence(timeout: 15))
+            editor.tap()
+            editor.typeText("Hello, Hanlin!")
+            let send = app.buttons["lab-send"]
+            send.tap()
+            let ready = NSPredicate(format: "value == %@", "liquid-sample-" + String(sample))
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: send)], timeout: 10), .completed)
+            capture("36-native-liquid-frame-" + String(sample), app)
+            app.terminate()
+        }
+    }
+
 }
