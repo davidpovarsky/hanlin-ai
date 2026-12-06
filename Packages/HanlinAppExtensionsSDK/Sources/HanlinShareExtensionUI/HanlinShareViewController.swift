@@ -31,7 +31,8 @@ open class HanlinShareViewController: UIViewController {
     private let doneButton = UIButton(type: .system)
     private let cancelButton = UIButton(type: .system)
     private var importTask: Task<Void, Never>?
-    private var currentProgress: Progress?
+    private var didBeginImport = false
+    private var didFinishRequest = false
     private var staging: (HanlinShareInboxStore, UUID)?
 
     open override func viewDidLoad() {
@@ -59,13 +60,17 @@ open class HanlinShareViewController: UIViewController {
 
     open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        guard importTask == nil else { return }
-        importTask = Task { await importItems() }
+        guard !didBeginImport, !didFinishRequest else { return }
+        didBeginImport = true
+        importTask = Task { [weak self] in await self?.importItems() }
     }
 
     @MainActor
     private func importItems() async {
+        defer { importTask = nil }
         do {
+            try Task.checkCancellation()
+            guard !didFinishRequest else { return }
             guard let container = FileManager.default.containerURL(
                 forSecurityApplicationGroupIdentifier: try hostConfiguration.requireAppGroupIdentifier()
             ) else { throw HanlinShareInboxError.invalidPath }
@@ -78,12 +83,13 @@ open class HanlinShareViewController: UIViewController {
             var items: [HanlinShareItem] = []
             for (ordinal, provider) in providers.enumerated() {
                 try Task.checkCancellation()
-                items.append(await load(provider, store: store, batchID: batchID, ordinal: ordinal))
+                items.append(try await HanlinShareItemLoader.load(
+                    provider, store: store, batchID: batchID, ordinal: ordinal
+                ))
             }
             try Task.checkCancellation()
             _ = try store.commit(batchID, items: items)
             staging = nil
-            currentProgress = nil
             let hasErrors = items.contains { $0.content == .rejected }
             statusLabel.text = hasErrors
                 ? String(localized: "Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.", bundle: HanlinLocalization.bundle)
@@ -98,22 +104,30 @@ open class HanlinShareViewController: UIViewController {
         }
     }
 
-    private func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,
-                      batchID: UUID, ordinal: Int) async -> HanlinShareItem {
-        await withCheckedContinuation { continuation in
-            currentProgress = HanlinShareItemLoader.load(provider, store: store, batchID: batchID, ordinal: ordinal) { item in
-                continuation.resume(returning: item)
-            }
-        }
+    @objc private func finish() {
+        guard !didFinishRequest, doneButton.isEnabled else { return }
+        didFinishRequest = true
+        doneButton.isEnabled = false
+        cancelButton.isEnabled = false
+        extensionContext?.completeRequest(returningItems: nil)
     }
 
-    @objc private func finish() { extensionContext?.completeRequest(returningItems: nil) }
-
     @objc private func cancelImport() {
+        guard !didFinishRequest else { return }
+        didFinishRequest = true
+        doneButton.isEnabled = false
+        cancelButton.isEnabled = false
         importTask?.cancel()
-        currentProgress?.cancel()
         discardStaging()
         extensionContext?.cancelRequest(withError: CocoaError(.userCancelled))
+    }
+
+    open override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        // Presenting a preview must not cancel an otherwise active extension.
+        if isBeingDismissed || navigationController?.isBeingDismissed == true {
+            cancelImport()
+        }
     }
 
     private func discardStaging() {
