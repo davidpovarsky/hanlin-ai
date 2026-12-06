@@ -321,3 +321,11 @@ execution or full extraction. If no readable standalone icon is present,
 a native archive glyph is used. Asset-catalog-only icons are not fabricated.
 A simulator-only IPA fixture verifies extraction, native back routing,
 absence of the old handle, and full-screen Quick Look dismissal.
+
+## 1.4.8 (22) — remove settled grip and hidden toolbar identities
+
+Build 21 confirmed real SideStore IPA icon extraction on macOS using the
+exact parser, and the keyboard morph and skill tests passed. Two UI
+assertions found settled zero-height controls still present in the AX
+tree. Remove the grip and hidden toolbar entirely at their opposite
+endpoints while keeping the gesture and animated intermediate content.

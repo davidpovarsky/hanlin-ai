@@ -412,20 +412,26 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         let toolbarSpace = (measuredToolbarHeight + HanlinMorphStyle.panelContentSpacing) * g.toolbarReveal
         let viewport = max(0, g.height - g.gripHeight - toolbarSpace - 2 * g.contentInset)
         return VStack(spacing: 0) {
-            // The grip's space and appearance vanish at the full native
-            // endpoint. Keep the forward gesture mounted until release.
-            drawerGrip(drawer, geometry: g)
-                .opacity(1 - g.toolbarReveal)
-                .clipped()
-                .allowsHitTesting(!activeRoute || drawerDrag != nil)
-                .accessibilityHidden(activeRoute)
-            drawerToolbar(drawer)
-                .opacity(g.toolbarReveal)
-                .frame(height: toolbarSpace, alignment: .top)
-                .clipped()
-                .allowsHitTesting(activeRoute)
-                .accessibilityHidden(!activeRoute)
-                .zIndex(2)
+            // Retain the forward grip only while its gesture or visible
+            // transition is alive. A committed action-center endpoint has
+            // no grip view (including accessibility), not an invisible
+            // button with a zero-height frame.
+            if !activeRoute || drawerDrag != nil || g.gripHeight > 0.01 {
+                drawerGrip(drawer, geometry: g)
+                    .opacity(1 - g.toolbarReveal)
+                    .clipped()
+                    .allowsHitTesting(!activeRoute)
+                    .accessibilityHidden(activeRoute)
+            }
+            if activeRoute || g.toolbarReveal > 0.0001 {
+                drawerToolbar(drawer)
+                    .opacity(g.toolbarReveal)
+                    .frame(height: toolbarSpace, alignment: .top)
+                    .clipped()
+                    .allowsHitTesting(activeRoute)
+                    .accessibilityHidden(!activeRoute)
+                    .zIndex(2)
+            }
             ScrollView(.vertical) {
                 drawer.content
                     .frame(maxWidth: .infinity, alignment: .leading)
