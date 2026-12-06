@@ -225,8 +225,8 @@ struct LabResponseControls: View {
                             HStack {
                                 Text(hebrew ? "מהיר" : "Fast")
                                 Spacer()
-                                Button(hebrew ? "650 ms · ברירת מחדל" : "650 ms · Default") {
-                                    session.demoSendMilliseconds = 650
+                                Button(hebrew ? "800 ms · ברירת מחדל" : "800 ms · Default") {
+                                    session.demoSendMilliseconds = 800
                                 }
                                 .buttonStyle(.borderless)
                                 .accessibilityIdentifier("motion-send-duration-reset")

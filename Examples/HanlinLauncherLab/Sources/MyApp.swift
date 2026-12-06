@@ -335,7 +335,7 @@ final class LabSession {
     // Local lab preference only. It does not change the SDK's production
     // default until the owner chooses the desired speed.
     var demoSendMilliseconds: Double = {
-        let stored = UserDefaults.standard.object(forKey: "lab.sendDurationMilliseconds") as? Double ?? 650
+        let stored = UserDefaults.standard.object(forKey: "lab.sendDurationMilliseconds") as? Double ?? 800
         return HanlinSendGeometry.duration(milliseconds: stored) * 1000
     }() {
         didSet {
@@ -1029,7 +1029,8 @@ private struct LabChat: View {
     @State private var flightID: UUID?
     @State private var flightParts: [HanlinSendFlightPart] = []
     @State private var flightProgress: CGFloat = 0
-    @State private var flightMilliseconds: Double = 650
+    @State private var flightMilliseconds: Double = 800
+    @State private var flightComposerFrame: CGRect?
 
     private var hebrew: Bool { direction == .rightToLeft }
     private var draft: Binding<String> {
@@ -1126,7 +1127,7 @@ private struct LabChat: View {
         if !reduceMotion && !session.demoReduce {
             if !value.isEmpty {
                 let text = sendFrames.captureText(value)
-                append("text", .text(value, text?.image, rightToLeft: hebrew),
+                append("text", .text(value, text?.image, rightToLeft: HanlinMessageDirection.isRightToLeft(value, fallback: hebrew)),
                        source: text?.frame ?? sendFrames.frame("source:editor"))
             }
             for image in session.images { append(image.id.uuidString, .photo(image.image)) }
@@ -1145,6 +1146,7 @@ private struct LabChat: View {
         sendFrames.removeTargets()
         flightProgress = 0
         flightMilliseconds = session.demoSendMilliseconds
+        flightComposerFrame = sendFrames.frame("source:composer")
         session.sendDraft(deferResponse: true)
         guard session.messages.count >= 2, let user = session.messages.dropLast().last, user.isUser else { return }
         sendAnchorID = user.id
@@ -1163,7 +1165,7 @@ private struct LabChat: View {
         var transaction = Transaction(animation: nil)
         transaction.disablesAnimations = true
         withTransaction(transaction) {
-            if flightID == id { flightID = nil; flightParts = []; flightProgress = 0 }
+            if flightID == id { flightID = nil; flightParts = []; flightProgress = 0; flightComposerFrame = nil }
             // Also releases the no-motion, missing-frame and interrupted
             // paths, but only the matching still-pending response.
             session.startPendingSend(for: id)
@@ -1216,6 +1218,7 @@ private struct LabChat: View {
             return
         }
         flightParts = resolved
+        flightComposerFrame = sendFrames.frame("source:composer") ?? flightComposerFrame
         await Task.yield()
         guard !Task.isCancelled, flightID == id, holdSendAnchor else { finishSendFlight(id); return }
         // The slider controls the shared scroll and flight timing, captured
@@ -1507,6 +1510,10 @@ private struct LabChat: View {
                             focusedPlugin = nil
                             editingAttachmentID = nil
                         }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 },
+                        onInputFrameChange: { sendFrames.record($0, for: "source:composer") },
+                        sendOverlay: flightID == nil ? nil : AnyView(
+                            HanlinMessageSendTransition(parts: flightParts, progress: flightProgress,
+                                composerFrame: flightComposerFrame).transition(.identity)),
                         activeDrawer: hasDrawer ? HanlinOrganizerDrawer(height: drawerHeight,
                             naturalHeight: natural, maximumHeight: drawerMaximum,
                             automaticHeight: automatic, count: session.activeCount,
@@ -1572,12 +1579,7 @@ private struct LabChat: View {
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
                 }
             }
-            .overlay {
-                if flightID != nil {
-                    HanlinMessageSendTransition(parts: flightParts, progress: flightProgress)
-                        .transition(.identity)
-                }
-            }
+
         }
         }
         .hanlinResponseMotion(session.responseMotion)

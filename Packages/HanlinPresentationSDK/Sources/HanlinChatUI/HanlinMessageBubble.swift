@@ -1,7 +1,23 @@
 #if canImport(UIKit)
 import SwiftUI
+import Foundation
 import UIKit
 import HanlinLocalization
+
+/// Resolve the paragraph base once from the message, rather than from
+/// the surrounding application's language. Unicode first-strong direction
+/// ignores neutral punctuation, emoji and digits; neutral-only prompts
+/// inherit the host direction. Mixed-script text keeps native bidi shaping.
+public enum HanlinMessageDirection {
+    private static let strong = try? NSRegularExpression(pattern: #"[\p{Bidi_Class=L}\p{Bidi_Class=R}\p{Bidi_Class=AL}]"#)
+    private static let rtl = try? NSRegularExpression(pattern: #"[\p{Bidi_Class=R}\p{Bidi_Class=AL}]"#)
+
+    public static func isRightToLeft(_ text: String, fallback: Bool) -> Bool {
+        let full = NSRange(location: 0, length: text.utf16.count)
+        guard let first = strong?.firstMatch(in: text, range: full) else { return fallback }
+        return rtl?.firstMatch(in: text, range: first.range) != nil
+    }
+}
 
 /// Original Hanlin user-message chrome. The host supplies only its original
 /// context-menu actions and measured transcript width; layout, shape and motion
@@ -24,13 +40,18 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
         self.sendFrameKey = sendFrameKey; self.sendFrameStore = sendFrameStore
     }
 
+    private var messageRTL: Bool {
+        HanlinMessageDirection.isRightToLeft(text, fallback: direction == .rightToLeft)
+    }
     private var bubbleShape: HanlinMessageCorners {
-        HanlinMessageCorners.userMessage(rightToLeft: direction == .rightToLeft)
+        HanlinMessageCorners.userMessage(rightToLeft: messageRTL)
     }
 
     public var body: some View {
         HStack {
             Text(text)
+                .multilineTextAlignment(.leading)
+                .environment(\.layoutDirection, messageRTL ? .rightToLeft : .leftToRight)
         }
         .padding(10)
         .background(temporaryRecord
@@ -111,8 +132,8 @@ public struct HanlinMessageCorners: Shape {
         let rounded = 12 + 8 * t
         let small = 12 - 7 * t
         return Self(topLeft: rounded, topRight: rounded,
-                    bottomLeft: rightToLeft ? small : rounded,
-                    bottomRight: rightToLeft ? rounded : small,
+                    bottomLeft: rightToLeft ? rounded : small,
+                    bottomRight: rightToLeft ? small : rounded,
                     fixedDirection: true)
     }
 

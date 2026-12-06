@@ -198,19 +198,19 @@ final class SentAttachmentsUITests: XCTestCase {
             ["משך אנימציית השליחה", "Send animation duration"])).firstMatch
         XCTAssertTrue(slider.waitForExistence(timeout: 10))
         let reset = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "motion-send-duration-reset",
-            ["650 ms · ברירת מחדל", "650 ms · Default"])).firstMatch
+            ["800 ms · ברירת מחדל", "800 ms · Default"])).firstMatch
         XCTAssertTrue(reset.waitForExistence(timeout: 5))
         reset.tap()
-        XCTAssertEqual(slider.value as? String, "650 ms")
+        XCTAssertEqual(slider.value as? String, "800 ms")
         // AX normalized-slider adjustment does not handle the custom
         // milliseconds value and mirrored SwiftUI slider reliably.
         // Exercise the real physical RTL thumb gesture instead.
-        let thumb = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.76, dy: 0.5))
+        let thumb = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.5))
         let slowEnd = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5))
         thumb.press(forDuration: 0.15, thenDragTo: slowEnd, withVelocity: .slow, thenHoldForDuration: 0.12)
         let selected = slider.value as? String ?? ""
         let milliseconds = Int(selected.filter { $0.isASCII && $0.isNumber }) ?? 0
-        XCTAssertGreaterThanOrEqual(milliseconds, 1900, "Actual RTL drag must select the slow end: \(selected)")
+        XCTAssertGreaterThanOrEqual(milliseconds, 2350, "Actual RTL drag must select the slow end: \(selected)")
         capture("32-slider-maximum", app)
         app.terminate()
         app.launch()
@@ -236,7 +236,7 @@ final class SentAttachmentsUITests: XCTestCase {
         settings.tap()
         XCTAssertTrue(reset.waitForExistence(timeout: 8))
         reset.tap()
-        XCTAssertEqual(slider.value as? String, "650 ms")
+        XCTAssertEqual(slider.value as? String, "800 ms")
     }
 
 }

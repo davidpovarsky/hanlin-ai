@@ -66,7 +66,7 @@ struct HanlinSendGeometryTests {
         #expect(HanlinSendGeometry.duration(milliseconds: 100) == 0.25)
         #expect(HanlinSendGeometry.duration(milliseconds: 650) == 0.65)
         #expect(HanlinSendGeometry.duration(milliseconds: 2000) == 2)
-        #expect(HanlinSendGeometry.duration(milliseconds: 5000) == 2)
+        #expect(HanlinSendGeometry.duration(milliseconds: 5000) == 2.5)
         #expect(HanlinSendGeometry.duration(milliseconds: .nan) == HanlinSendGeometry.duration)
     }
 
@@ -75,17 +75,59 @@ struct HanlinSendGeometryTests {
         for rtl in [false, true] {
             let endpoint = HanlinMessageCorners.userMessage(rightToLeft: rtl)
             #expect(endpoint.layoutDirectionBehavior == .fixed)
-            #expect(endpoint.bottomLeft == (rtl ? 5 : 20))
-            #expect(endpoint.bottomRight == (rtl ? 20 : 5))
-            #expect(endpoint.path(in: bounds).contains(CGPoint(x: 2, y: 48)) == rtl)
-            #expect(endpoint.path(in: bounds).contains(CGPoint(x: 118, y: 48)) == !rtl)
+            #expect(endpoint.bottomLeft == (rtl ? 20 : 5))
+            #expect(endpoint.bottomRight == (rtl ? 5 : 20))
+            #expect(endpoint.path(in: bounds).contains(CGPoint(x: 2, y: 48)) == !rtl)
+            #expect(endpoint.path(in: bounds).contains(CGPoint(x: 118, y: 48)) == rtl)
             for i in 0...100 {
                 let p = CGFloat(i) / 100
                 let shape = HanlinMessageCorners.userMessage(rightToLeft: rtl, progress: p)
                 #expect(shape.layoutDirectionBehavior == .fixed)
-                #expect(rtl ? shape.bottomLeft <= shape.bottomRight : shape.bottomRight <= shape.bottomLeft)
+                #expect(rtl ? shape.bottomRight <= shape.bottomLeft : shape.bottomLeft <= shape.bottomRight)
                 #expect(shape.topLeft == shape.topRight)
             }
+        }
+    }
+
+    @Test func messageDirectionUsesFirstStrongNotAppLanguage() {
+        #expect(HanlinMessageDirection.isRightToLeft("?! 123 שלום hello", fallback: false))
+        #expect(!HanlinMessageDirection.isRightToLeft("🙂 hello שלום", fallback: true))
+        #expect(HanlinMessageDirection.isRightToLeft("مرحبا", fallback: false))
+        #expect(HanlinMessageDirection.isRightToLeft("123🙂", fallback: true))
+        #expect(!HanlinMessageDirection.isRightToLeft("123🙂", fallback: false))
+    }
+
+    @Test func liquidPinchIsContinuousAndLandsOnExactOriginalContour() {
+        let composer = CGRect(x: 20, y: 600, width: 720, height: 66)
+        let source = CGRect(x: 570, y: 618, width: 130, height: 28)
+        let destination = CGRect(x: 580, y: 120, width: 150, height: 48)
+        for rtl in [true,false] {
+            var previous = source.midY
+            var sawBridge = false
+            for i in 0...1000 {
+                let p = CGFloat(i)/1000
+                let g = HanlinLiquidSendGeometry(source: source, destination: destination,
+                    composer: composer, rightToLeft: rtl, progress: p)
+                #expect(g.bubble.midY <= previous+0.001)
+                #expect(g.bubble.width.isFinite && g.bubble.height.isFinite)
+                #expect(g.bubble.height > 0)
+                if let bridge = g.bridge {
+                    sawBridge = true
+                    #expect(p < HanlinLiquidSendGeometry.separation)
+                    #expect(bridge.boundingRect.maxY > composer.minY)
+                    #expect(bridge.boundingRect.minY < g.bubble.maxY)
+                    #expect(g.fillProgress == 0)
+                }
+                if i == 0 { #expect(g.bubble == source) }
+                if i == 1000 {
+                    #expect(g.bubble == destination)
+                    #expect(g.bridge == nil && g.fillProgress == 1)
+                    #expect(g.contour.bottomRight == (rtl ? 5 : 20))
+                    #expect(g.contour.bottomLeft == (rtl ? 20 : 5))
+                }
+                previous = g.bubble.midY
+            }
+            #expect(sawBridge)
         }
     }
 

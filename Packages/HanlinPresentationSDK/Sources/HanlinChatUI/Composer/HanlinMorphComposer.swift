@@ -172,6 +172,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     let onOpen: () -> Void
     let onBackgroundTap: () -> Void
     let onToolbarHeightChange: (CGFloat) -> Void
+    let onInputFrameChange: ((CGRect) -> Void)?
+    let sendOverlay: AnyView?
     var isEnabled: Bool = true
     let capabilityConfirmation: HanlinCapabilityConfirmation?
     let activeDrawer: HanlinOrganizerDrawer?
@@ -219,6 +221,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         onOpen: @escaping () -> Void,
         onBackgroundTap: @escaping () -> Void,
         onToolbarHeightChange: @escaping (CGFloat) -> Void,
+        onInputFrameChange: ((CGRect) -> Void)? = nil,
+        sendOverlay: AnyView? = nil,
         isEnabled: Bool = true,
         capabilityConfirmation: HanlinCapabilityConfirmation? = nil,
         activeDrawer: HanlinOrganizerDrawer? = nil,
@@ -241,6 +245,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         self.onOpen = onOpen
         self.onBackgroundTap = onBackgroundTap
         self.onToolbarHeightChange = onToolbarHeightChange
+        self.onInputFrameChange = onInputFrameChange
+        self.sendOverlay = sendOverlay
         self.isEnabled = isEnabled
         self.capabilityConfirmation = capabilityConfirmation
         self.activeDrawer = activeDrawer
@@ -343,6 +349,11 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                         ))
                 }
                 composerRow(progress: progress)
+            }
+            .overlay {
+                // This is an overlay, not another layout participant: the
+                // original input and plus keep their size and hit targets.
+                if let sendOverlay { sendOverlay }
             }
         }
     }
@@ -683,6 +694,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 .frame(minWidth: 0, maxWidth: .infinity)
                 .frame(height: inputHeight, alignment: .top)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                    onInputFrameChange?(frame)
                     if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaInputFrame = frame }
                 }
                 .layoutPriority(1)
