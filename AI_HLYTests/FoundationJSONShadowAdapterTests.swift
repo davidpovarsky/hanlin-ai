@@ -1,4 +1,5 @@
 import Foundation
+import HanlinAgentCore
 import HanlinPlatformContracts
 import Testing
 @testable import AI_Hanlin
@@ -67,6 +68,32 @@ struct FoundationJSONShadowAdapterTests {
         }
         #expect(throws: HanlinContractError.self) {
             try HanlinFoundationJSONShadowAdapter.project(Date(timeIntervalSince1970: 0))
+        }
+    }
+
+    @Test(arguments: ["0.1", "0.85", "9223372036854776000"])
+    func decimalSchemaNumbersPreserveTheirActualCanonicalAndProviderJSON(_ spelling: String) throws {
+        let decimal = try #require(Decimal(string: spelling, locale: Locale(identifier: "en_US_POSIX")))
+        let source = NSDecimalNumber(decimal: decimal)
+        let projected = try HanlinFoundationJSONShadowAdapter.project(source)
+        guard case .number = projected else {
+            Issue.record("A decimal schema value must retain its canonical number domain.")
+            return
+        }
+        let originalJSON = try JSONEncoder().encode(decimal)
+        let projectedJSON = try projected.canonicalJSONData()
+        print("Hanlin decimal shadow \(spelling) objc=\(String(cString: source.objCType)) -> \(String(decoding: projectedJSON, as: UTF8.self))")
+        try HanlinHostSchemaValidation.requireSameValue(
+            originalJSON: originalJSON, projectedJSON: projectedJSON
+        )
+        #expect(try HanlinHostSchemaValidation.providerSchema(projectedJSON) == projectedJSON)
+    }
+
+    @Test(arguments: ["9007199254740993", "18446744073709551615", "1.234567890123456789"])
+    func decimalShadowProjectionRejectsAnInexactBinary64Value(_ spelling: String) throws {
+        let decimal = try #require(Decimal(string: spelling, locale: Locale(identifier: "en_US_POSIX")))
+        #expect(throws: HanlinHostSchemaValidation.Failure.lossyProjection) {
+            try HanlinFoundationJSONShadowAdapter.project(NSDecimalNumber(decimal: decimal))
         }
     }
 }
