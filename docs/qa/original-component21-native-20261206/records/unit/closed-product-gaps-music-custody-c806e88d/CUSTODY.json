@@ -1,0 +1,141 @@
+{
+  "status": "CLOSED_PRODUCT_GAPS_AND_MUSIC_CUSTODY_VERIFIED",
+  "source": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+  "owner": "/root/backlog_product",
+  "startedUTC": "2026-12-06T20:40:52.228515+00:00",
+  "groups": [
+    {
+      "label": "APFS-products-copy",
+      "pgid": 34362,
+      "exit": 0,
+      "observations": [
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        },
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        }
+      ]
+    },
+    {
+      "label": "APFS-original-evidence-copy",
+      "pgid": 34461,
+      "exit": 0,
+      "observations": [
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        },
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        }
+      ]
+    },
+    {
+      "label": "APFS-pr30-share-failed3-native-c806e88d",
+      "pgid": 34463,
+      "exit": 0,
+      "observations": [
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        },
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        }
+      ]
+    },
+    {
+      "label": "APFS-apple-music-original11-native-c806e88d",
+      "pgid": 34465,
+      "exit": 0,
+      "observations": [
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        },
+        {
+          "positiveControl": 33962,
+          "remaining": []
+        }
+      ]
+    }
+  ],
+  "originalsRemain": true,
+  "priorE751CustodySHA256": "fff76c1356453f05b93f9bcd2600ed475bdd523c04540c98a4cd1d8c775fb72c",
+  "metadataScope": "Original accepted product manifest: bytes, SHA256, type, mode, owner, mtime, symlink target. Native cp -cRp retains extended attributes; this product manifest does not independently enumerate xattrs.",
+  "initialWriters": {
+    "observedUTC": "2026-12-06T20:40:52.613911+00:00",
+    "positiveControlPID": 33962,
+    "scopedNativeWriters": []
+  },
+  "originalGroups": [
+    2309,
+    2350,
+    2463,
+    3240,
+    5918,
+    5927,
+    28593,
+    28624,
+    28697,
+    29012,
+    29849,
+    29860,
+    98496,
+    98523
+  ],
+  "preservedRawGateStatus": "PASS",
+  "qualifiedCurrentActualPasses": 14,
+  "priorSevenRetainedWithoutReplay": true,
+  "failedCases": 0,
+  "pins": {
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/.storage-pin": "41c9d8a248d5f77eed5ce6a66da8f9b3aa298c41a5246fa891abfd709eea6129",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/.storage-pin": "408f8b8580ce754c446faf024bf8440185e28f308842d0618d59f891aa8091b0"
+  },
+  "finishedUTC": "2026-12-06T20:42:02.932785+00:00",
+  "tree": "caadf269139e97ade79bcce0bf3bd9c76376a35a",
+  "preservedRef": "hanlin/product-gaps-music-c806e88d-preserved-8c41bf36",
+  "productEntries": 25853,
+  "productBytes": 6279233382,
+  "productManifestSHA256": "3f7df59dc17816b45344c6d25bb67a5f0a55fe57698c009971dba704e8a5b9eb",
+  "evidenceEntries": 290,
+  "evidenceManifestSHA256": "9aa63ef73f5a193c1742f32d144d9941c82fb5376c1fdfcde10bd9fcd237f0c5",
+  "sourceDeltaCount": 82,
+  "sourceDeltaSHA256": "60c64b414b4f7038a4472604a176d08440dd0fc94c258580420cdfa259809d1a",
+  "sourceReceipts": {
+    "build": "14c6eacfba9dc06d5d8cb480e0d2aa733825ee3534f52bc10fae8a44c3d8c597",
+    "runtime": "dc7d673ddef148d82d3acc2c3f7166470f547e5a12ac24166a8b6d47fd7b1eef",
+    "musicRuntime": "1a7f10e47fa34671559001d9b9c47461850c8ec7cbc0f78836f2758f83c6b1ee",
+    "qualified10": "0baa77f6d69cc14c6fa464054c20f5a3f9132b08b1f68538dbdf429ff44304d3",
+    "qualified11": "b5a0de08b21585a9e6b96d831f4d5ce495896bcf72f7cac2b062461986831bd8"
+  },
+  "criticalProducts": {
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "baeef54b79b4cdd0b38aee7afff27c5b602622e75988bf06a88bffc55cb30227",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "f5374777c8ce8926ec38f3729642061c30314ea8a14ac91a0c58433dc64cbc07",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "97eadf8c0a5a82d5aa90c042e33ce4b434f4bcce8ded909114f5b5234a06be53",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+  },
+  "descriptor": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun",
+    "sha256": "df0a5eec8eda3908b94e57e3f5ed3d78e6c45e7c8c8b3042db373445b53904e9"
+  },
+  "allOriginalGroupsEmpty": true,
+  "postWriters": {
+    "observedUTC": "2026-12-06T20:42:02.932266+00:00",
+    "positiveControlPID": 33962,
+    "scopedNativeWriters": []
+  },
+  "pinsUntouched": true,
+  "sourceUnchanged": true,
+  "noTestsExecuted": true,
+  "freeBytesAfter": 8572239872
+}

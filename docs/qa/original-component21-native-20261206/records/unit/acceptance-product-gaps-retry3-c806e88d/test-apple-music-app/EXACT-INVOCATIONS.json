@@ -1,0 +1,86 @@
+{
+  "errors": [],
+  "expectedMethods": {
+    "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()": null,
+    "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()": null,
+    "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()": null,
+    "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()": null,
+    "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()": null,
+    "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()": null,
+    "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()": null,
+    "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()": null,
+    "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()": null,
+    "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()": null,
+    "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()": null
+  },
+  "observed": [
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+      "status": "Passed"
+    }
+  ],
+  "result_sha256": "05baa9d22b07a6af12cf71bc6e937a06b643adbfa7a1b72c8dcf806330b0cc4d",
+  "status": "PASS"
+}

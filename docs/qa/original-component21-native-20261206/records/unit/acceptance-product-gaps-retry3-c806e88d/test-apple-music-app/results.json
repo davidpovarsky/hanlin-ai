@@ -1,0 +1,143 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "08F65F2A-570F-4C01-8C44-DD7876BA40EC",
+      "deviceName" : "Hanlin-P0-Schemas-c806e88d-acceptance-product-gaps-retry3-c806e88d",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0,012s",
+                  "durationInSeconds" : 0.011861085891723633,
+                  "name" : "routeOnlyPresentsAndRejectsCallerAuthority()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/routeOnlyPresentsAndRejectsCallerAuthority()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0029s",
+                  "durationInSeconds" : 0.002916097640991211,
+                  "name" : "openingAndRefreshingNeverRequestAccess()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/openingAndRefreshingNeverRequestAccess()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0018s",
+                  "durationInSeconds" : 0.001779794692993164,
+                  "name" : "explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/explicitButtonUsesOneOriginalRequestAndThenReadsSubscription()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00021s",
+                  "durationInSeconds" : 0.00021219253540039062,
+                  "name" : "deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/deniedAndRestrictedAccessUsesSettingsWithoutImplicitRequest()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00025s",
+                  "durationInSeconds" : 0.000247955322265625,
+                  "name" : "inactiveNativePromptDoesNotCancelOrReplay()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/inactiveNativePromptDoesNotCancelOrReplay()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00025s",
+                  "durationInSeconds" : 0.0002460479736328125,
+                  "name" : "backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/backgroundedPromptPreservesReceiptAndRefreshesWithoutReplay()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00023s",
+                  "durationInSeconds" : 0.0002319812774658203,
+                  "name" : "closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/closedOriginalOwnerCannotStartOrPopulateAnotherSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0037s",
+                  "durationInSeconds" : 0.0036580562591552734,
+                  "name" : "invalidResultCannotClaimSuccessfulAuthorization()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/invalidResultCannotClaimSuccessfulAuthorization()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0022s",
+                  "durationInSeconds" : 0.002162933349609375,
+                  "name" : "subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/subscriptionReadFailureWithholdsSnapshotWithoutRepeatingPermission()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00024s",
+                  "durationInSeconds" : 0.00023889541625976562,
+                  "name" : "screenCaptureProjectionDoesNotInventPersistentPermission()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/screenCaptureProjectionDoesNotInventPersistentPermission()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0066s",
+                  "durationInSeconds" : 0.006642341613769531,
+                  "name" : "canonicalProviderUsesOriginalNativeAccessScreen()",
+                  "nodeIdentifier" : "HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests/canonicalProviderUsesOriginalNativeAccessScreen()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "Apple Music original native application lifecycle",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppleMusicNativeAppTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "AI_HLYTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "AI_HLY",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

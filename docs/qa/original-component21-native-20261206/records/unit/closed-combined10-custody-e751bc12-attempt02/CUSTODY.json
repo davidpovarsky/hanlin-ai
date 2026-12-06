@@ -1,0 +1,102 @@
+{
+  "status": "CLOSED_COMBINED10_CUSTODY_VERIFIED_WITH_SEVEN_PASS_THREE_FAILURES",
+  "source": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69",
+  "owner": "/root/backlog_product",
+  "startedUTC": "2026-12-06T20:09:14.872980+00:00",
+  "groups": [
+    {
+      "label": "APFS-products-copy",
+      "pgid": 96820,
+      "exit": 0,
+      "observations": [
+        {
+          "positiveControl": 96726,
+          "remaining": []
+        },
+        {
+          "positiveControl": 96726,
+          "remaining": []
+        }
+      ]
+    },
+    {
+      "label": "APFS-original-evidence-copy",
+      "pgid": 96934,
+      "exit": 0,
+      "observations": [
+        {
+          "positiveControl": 96726,
+          "remaining": []
+        },
+        {
+          "positiveControl": 96726,
+          "remaining": []
+        }
+      ]
+    }
+  ],
+  "originalsRemain": true,
+  "preservedAttempt01SHA256": "da890e6284d9ffee393d69755579b65db899178c3771f836a36ed13925ff384a",
+  "metadataScope": "Original accepted product manifest: bytes, SHA256, type, mode, owner, mtime, symlink target. Native cp -cRp retains extended attributes; this product manifest does not independently enumerate xattrs.",
+  "initialWriters": {
+    "observedUTC": "2026-12-06T20:09:15.561028+00:00",
+    "positiveControlPID": 96726,
+    "scopedNativeWriters": []
+  },
+  "originalGroups": [
+    34729,
+    34798,
+    54865,
+    54874,
+    54939,
+    55153,
+    56843,
+    56866
+  ],
+  "preservedRawGateStatus": "FAILED",
+  "qualifiedPasses": 7,
+  "failedCases": 3,
+  "pins": {
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/.storage-pin": "41c9d8a248d5f77eed5ce6a66da8f9b3aa298c41a5246fa891abfd709eea6129",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/.storage-pin": "408f8b8580ce754c446faf024bf8440185e28f308842d0618d59f891aa8091b0"
+  },
+  "finishedUTC": "2026-12-06T20:09:46.482196+00:00",
+  "tree": "155c395e9879c3b4c9a97840c9f0bbe7c84914a3",
+  "preservedRef": "hanlin/combined10-e751bc12-preserved-8c41bf36",
+  "productEntries": 25853,
+  "productBytes": 6279068182,
+  "productManifestSHA256": "6af6472117fb70706e5913df690add3fe67fe529a6696e8b1eacc230f476fac4",
+  "evidenceEntries": 1571,
+  "evidenceManifestSHA256": "915d7619db4cb9975e585c8dece2bfbaee87001ee59b75e51d9dd8b47cff6443",
+  "sourceDeltaCount": 81,
+  "sourceDeltaSHA256": "b5b3986372a279a726fd085c7d8d48a8cbedc975cad90e2228a6c11c7713607e",
+  "sourceReceipts": {
+    "build": "cae93b89c951dca5027bf167c8edadff30cc9faae520aa2b4c213170e36019de",
+    "runtime": "8dc7bb342d246bbf2be4d4cb8d0a296d6356681ff7cbc602a564f4fc317cb5e6",
+    "qualified7": "20e52e02fb6c9cc80a304940ded389e99e30d9acf47e636616b39624fa9b4875"
+  },
+  "criticalProducts": {
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "9722ee590e9ca9ca56232cf6c90f9bbdab142b9ae04c7aba32de7ecf0f664e92",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "14adb5ea6d6d05785a892408194b6ba1931004ea75aa1c362ccfb616c58d902e",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "a63ffcfcd25815c0c42e512fbe37aed3cfef121cb30e36d5389f0b7d3a68a7dc",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+  },
+  "descriptor": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun",
+    "sha256": "df0a5eec8eda3908b94e57e3f5ed3d78e6c45e7c8c8b3042db373445b53904e9"
+  },
+  "allOriginalGroupsEmpty": true,
+  "postWriters": {
+    "observedUTC": "2026-12-06T20:09:46.482054+00:00",
+    "positiveControlPID": 96726,
+    "scopedNativeWriters": []
+  },
+  "pinsUntouched": true,
+  "sourceUnchanged": true,
+  "noTestsExecuted": true,
+  "freeBytesAfter": 15062392832
+}
