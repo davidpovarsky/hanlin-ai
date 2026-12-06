@@ -15,6 +15,8 @@ struct MiniAppCardView: View {
     let descriptor: HanlinAppDescriptor
     let icon: HanlinToolIdentityIcon
     let isEditing: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var wiggle = false
 
     private var title: String {
         descriptor.name.preferredValue(forLocale: Locale.current.identifier)
@@ -79,12 +81,22 @@ struct MiniAppCardView: View {
                 .stroke(.white.opacity(0.17), lineWidth: 1)
         }
         .shadow(color: .black.opacity(0.08), radius: 12, y: 6)
-        .rotationEffect(.degrees(isEditing ? -0.45 : 0))
-        .animation(
-            isEditing
-                ? .easeInOut(duration: 0.14).repeatForever(autoreverses: true)
-                : .default,
-            value: isEditing
-        )
+        .rotationEffect(.degrees(isEditing && !reduceMotion ? (wiggle ? 0.9 : -0.9) : 0))
+        .task(id: isEditing && !reduceMotion) {
+            guard isEditing, !reduceMotion else {
+                withAnimation(.easeOut(duration: 0.16)) { wiggle = false }
+                return
+            }
+            wiggle = false
+            let phase = descriptor.id.rawValue.utf8.reduce(0) { ($0 + Int($1)) % 7 }
+            do { try await Task.sleep(for: .milliseconds(phase * 20)) }
+            catch { return }
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.15).repeatForever(autoreverses: true)) {
+                wiggle = true
+            }
+        }
+        .animation(.easeOut(duration: 0.16), value: isEditing)
+        .animation(.easeOut(duration: 0.16), value: reduceMotion)
     }
 }

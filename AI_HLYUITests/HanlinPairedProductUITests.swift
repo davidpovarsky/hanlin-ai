@@ -120,6 +120,8 @@ final class HanlinPairedProductUITests: XCTestCase {
         XCTAssertTrue(mini.wait(for: .runningForeground, timeout: 30))
         // Fresh process guarantees no prior compiled-storage/runtime use and applies test launch args.
         mini.terminate(); mini.launch()
+        tap(mini, "miniapps-preferences")
+        tap(mini, "hanlin-miniapps-transfer-options")
         tap(mini, "hanlin-miniapps-transfer")
         tap(mini, "hanlin-transfer-import")
         assertText(mini, "Transfer complete. Your mini apps are ready.")
@@ -137,6 +139,8 @@ final class HanlinPairedProductUITests: XCTestCase {
 
         // Fresh process guarantees every old runtime owner has finished before rollback.
         mini.terminate(); mini.launch()
+        tap(mini, "miniapps-preferences")
+        tap(mini, "hanlin-miniapps-transfer-options")
         tap(mini, "hanlin-miniapps-transfer")
         tap(mini, "hanlin-transfer-rollback")
         tap(mini, "Restore previous data")

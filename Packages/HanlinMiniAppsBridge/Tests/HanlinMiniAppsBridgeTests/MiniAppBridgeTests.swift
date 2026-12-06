@@ -95,13 +95,32 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     let cold = try MiniAppBridgeStore(containerURL: root)
     let preferences = try cold.preferences()
     #expect(preferences.favorites == ["b", "c", "a"])
-    #expect(preferences.hidden == ["d"])
+    #expect(preferences.hidden.isEmpty)
     #expect(!preferences.opensInNewWindow)
-    #expect(preferences.orderedItems(try cold.loadCatalog()).map(\.id) == ["b", "c", "a"])
+    #expect(preferences.orderedItems(try cold.loadCatalog()).map(\.id) == ["b", "c", "a", "d"])
     try cold.updatePreferences { $0.setFavorite("d", true) }
     #expect(try cold.preferences().hidden.isEmpty)
     try cold.updatePreferences { $0.setFavorite("b", false) }
     #expect(try cold.preferences().orderedItems(catalog).map(\.id) == ["c", "a", "d", "b"])
+}
+
+@Test func legacyHiddenPreferencesRestoreEveryInstalledAppWithoutLosingFavorites() throws {
+    let (root, store) = try fixture()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let catalog = ["a", "b", "c"].map { MiniAppCatalogItem(id: $0, title: $0) }
+    try store.publishCatalog(catalog)
+    let legacy = Data(#"{"schemaVersion":1,"value":{"favorites":["a","a"],"hidden":["b","a"],"opensInNewWindow":false}}"#.utf8)
+    try legacy.write(to: store.rootURL.appendingPathComponent("preferences.json"))
+    let preferences = try store.preferences()
+    #expect(preferences.hidden.isEmpty)
+    #expect(preferences.favorites == ["a"])
+    #expect(!preferences.opensInNewWindow)
+    #expect(preferences.orderedItems(catalog).map(\.id) == ["a", "b", "c"])
+    try store.updatePreferences { $0.setVisible("a", false) }
+    let cold = try MiniAppBridgeStore(containerURL: root)
+    #expect(try cold.preferences().favorites == ["a"])
+    #expect(try cold.preferences().hidden.isEmpty)
+    #expect(try cold.loadCatalog() == catalog)
 }
 
 @Test func filteredFavoriteReorderPreservesOtherSlotsAndConcurrentChanges() throws {

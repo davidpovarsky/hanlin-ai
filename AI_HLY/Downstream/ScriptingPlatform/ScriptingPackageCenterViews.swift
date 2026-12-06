@@ -377,6 +377,10 @@ struct ScriptingInstalledPackageDetailView: View {
     @State private var didAttemptAutoRepublish = false
     @State private var showsWidgetStatus = false
     @State private var widgetStatusText = ""
+    @Environment(\.locale) private var locale
+    @State private var confirmsUninstall = false
+    @State private var isUninstalling = false
+    @State private var uninstallFailed = false
 
     var body: some View {
         Group {
@@ -426,6 +430,25 @@ struct ScriptingInstalledPackageDetailView: View {
             Button(String(localized: "Done", bundle: HanlinLocalization.bundle), role: .cancel) {}
         } message: {
             Text(widgetStatusText)
+        }
+        .confirmationDialog(locale.language.languageCode?.identifier == "he" ? "למחוק את האפליקציה?" : "Delete this app?",
+                            isPresented: $confirmsUninstall, titleVisibility: .visible) {
+            Button(locale.language.languageCode?.identifier == "he" ? "מחיקה" : "Delete", role: .destructive) {
+                Task {
+                    guard !isUninstalling else { return }
+                    isUninstalling = true
+                    defer { isUninstalling = false }
+                    await platform.uninstall(packageID)
+                    if package == nil { dismiss() }
+                    else { uninstallFailed = true }
+                }
+            }
+            .accessibilityIdentifier("hanlin-confirm-package-uninstall")
+            Button(hanlin: "Cancel", role: .cancel) {}
+        }
+        .alert(locale.language.languageCode?.identifier == "he" ? "לא ניתן היה למחוק את האפליקציה." : "The app could not be deleted.",
+               isPresented: $uninstallFailed) {
+            Button(hanlin: "OK") {}
         }
     }
 
@@ -567,12 +590,10 @@ struct ScriptingInstalledPackageDetailView: View {
                 }
             }
             Section {
-                Button(hanlin: "Uninstall", role: .destructive) {
-                    Task {
-                        await platform.uninstall(packageID)
-                        dismiss()
-                    }
+                Button(locale.language.languageCode?.identifier == "he" ? "מחיקת אפליקציה" : "Delete App", role: .destructive) {
+                    confirmsUninstall = true
                 }
+                .disabled(isUninstalling)
                 .accessibilityIdentifier("hanlin-package-uninstall")
             }
         }
