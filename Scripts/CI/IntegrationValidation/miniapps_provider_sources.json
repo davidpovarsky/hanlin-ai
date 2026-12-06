@@ -62,6 +62,7 @@
     "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift",
     "AI_HLY/Downstream/RuntimeCore/Core/RuntimeUserOperation.swift",
     "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift",
     "AI_HLY/Downstream/RuntimeCore/Environment/RuntimeEnvironment.swift",
     "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreOutputCapture.swift",
     "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift",
@@ -283,7 +284,8 @@
     "AI_HLY/Downstream/ChatCore/HanlinDefaultChatPolicy.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationNotificationDelegate.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationWorkspaceAccess.swift",
-    "AI_HLY/NativeAppPlatform/Core/NativeAppAssistantProviding.swift"
+    "AI_HLY/NativeAppPlatform/Core/NativeAppAssistantProviding.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift"
   ],
   "application_services_cut": "6837d0aef974a3c763b4d1ef878d63715ebb47cb",
   "ui_test_target": "F9AB2938F7BF9D8F3F6C9844",

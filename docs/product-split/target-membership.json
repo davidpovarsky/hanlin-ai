@@ -64,6 +64,7 @@
     "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift",
     "AI_HLY/Downstream/RuntimeCore/Core/RuntimeUserOperation.swift",
     "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift",
     "AI_HLY/Downstream/RuntimeCore/Environment/RuntimeEnvironment.swift",
     "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreOutputCapture.swift",
     "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift",
@@ -217,7 +218,8 @@
     "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantAIService.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationNotificationDelegate.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationWorkspaceAccess.swift",
-    "AI_HLY/NativeAppPlatform/Core/NativeAppAssistantProviding.swift"
+    "AI_HLY/NativeAppPlatform/Core/NativeAppAssistantProviding.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift"
   ],
   "data_policy": "AI stores remain in place. No automatic live migration.",
   "shared_resources": [

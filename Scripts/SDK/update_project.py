@@ -603,6 +603,7 @@ def update(package=None):
         "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift",
         "AI_HLY/Downstream/RuntimeCore/Core/RuntimeBackgroundContinuation.swift",
         "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift",
         "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSupport.swift",
         "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
         "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",

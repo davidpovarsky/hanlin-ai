@@ -1403,6 +1403,10 @@
 			isa = PBXBuildFile;
 			fileRef = AC1C32347AF6BD7939AA3BAB;
 		};
+		AC1C3069113A3AE5A5980BDA = {
+			isa = PBXBuildFile;
+			fileRef = AC1C73A8BBC05B787F812305;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2994,6 +2998,12 @@
 			path = "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		AC1C73A8BBC05B787F812305 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -3460,6 +3470,7 @@
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeOpenClaw.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift" ,
+				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift" ,
 				"Downstream/RuntimeCore/Environment/RuntimeEnvironment.swift" ,
@@ -4562,6 +4573,7 @@
 				"AC1C9F371D06672FE9617839" ,
 				"AC1C3D03078169028828B42A" ,
 				"AC1C32347AF6BD7939AA3BAB" ,
+				"AC1C73A8BBC05B787F812305" ,
 			);
 			"name" = "MiniApps Shared Implementation";
 			"sourceTree" = "<group>";
@@ -5698,6 +5710,7 @@
 				"AC1C1881802068E0C14FBEE3" ,
 				"AC1C0187EE2FEBC239462733" ,
 				"AC1CC460ABE94F709CF8D1A6" ,
+				"AC1C3069113A3AE5A5980BDA" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
