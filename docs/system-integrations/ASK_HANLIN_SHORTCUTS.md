@@ -94,7 +94,7 @@ no permission, global preference or tool installation is changed by selection.
   attachment lifetime and cancellation boundaries.
 - The isolated selected-only continuation is implemented through the original
   request, canonical authority and child factory. Its eighteen new focused cases
-  are authored and await native execution; it is not yet a release acceptance.
+  passed the focused native gate below; system/device and release acceptance remain separate.
 - Knowledge, temperature, topP and maximum output tokens are now forwarded to
   the original conversation request. An omitted override preserves its existing
   saved/default policy; provider validation and provider-specific omission remain
@@ -103,8 +103,8 @@ no permission, global preference or tool installation is changed by selection.
   payloads. Original citation projection is now connected in the preview; its
   system presentation and host support for every native/OpenUI/A2UI block still
   need further acceptance.
-- Actual AppIntent metadata extraction and Shortcuts indexing, real model/tool
-  execution, chained conversation continuity, both choice branches, system
+- Actual application metadata extraction now passes as recorded below. Shortcuts
+  indexing, real model/tool execution, chained conversation continuity, both choice branches, system
   cancellation, approval, attachment-only/multi-file/PDF/image input,
   background/locked behavior and Hebrew/English accessibility need native
   system/device evidence. The task stays open until those gates pass.
@@ -200,7 +200,7 @@ at Mac2 `hanlin-integration-unit-host-7d404929/closed-ask-shortcuts-custody-84b8
 This is native unit acceptance; it does not establish real Shortcuts UI,
 AppIntent metadata/indexing, real provider execution or locked-device behavior.
 
-## Selected-only continuation under review
+## Selected-only original request restriction
 
 Tool Mode offers Off, App Defaults and Selected Only. App Defaults preserves the
 original request policy and additive per-message attachments. Selected Only
@@ -246,6 +246,47 @@ expired parent, child cancellation, reset, MCP reconciliation, original Skill re
 Skill instructions/resources, the raw workflow Apple API ceiling, a revoked or
 cancelled asynchronous instruction loader, explicit-selection preparation after
 parent revocation and resource-resolver revocation.
-They are authored, not yet native-tested. The previous eight Ask methods / eleven
-invocations are preserved for impact qualification and
-are not scheduled for a duplicate run.
+All eighteen passed the original native gate below. The previous eight Ask
+methods / eleven invocations remain preserved for impact qualification and
+were not executed again.
+
+
+## Native selected-only and real host shortcut acceptance
+
+The selected request restriction was independently reviewed and published at
+ce9db16f50c3e6eac8e64b2144da02f26ff7bea0. The complete original App unit host at
+1a92fc5b9779c5bc20b2f9fd0642a67daacb047b built successfully with Xcode 27.2 / 27B52.
+All eighteen new singleton cases then passed on the original iOS 27.0 runtime;
+the unchanged verifier matched every exact method/URL, with no skips,
+duplicates or unexpected descendants. All six owned process groups closed
+normally and the owned simulator shut down. The previous 196 accepted
+invocations were not replayed. Their historical evidence remains separately
+bound to its original sources.
+
+The first combined attempt at df19f23f preserved a real Apple metadata failure:
+an application provider returning the SDK shortcut array is rejected because
+AppShortcutsBuilder syntax is required. The correction retains
+ChavrusaChatShortcuts as the one authored definition. The existing resource
+generator now also projects its exact builder declaration into the actual
+application target and checks that the generated region remains identical.
+No intent implementation, phrase, title or action was re-authored.
+
+Actual application metadata now contains AskHanlinIntent,
+ScheduleChavrusaAlarmIntent and EnableChavrusaNotificationsIntent, with entries
+equal to the original package metadata. Ask exposes sixteen parameters,
+including Tool Mode, and the same typed HanlinAskResponseEntity return.
+openAppWhenRun remains false. This is compiler/extractor evidence; system
+indexing, physical Shortcuts UI, provider execution and locked/background
+behavior remain separate open acceptance gates.
+
+The final host source is published as the two-path leaf
+da8a35705564b9da3b962942432cb41566291eff, directly after the selected-only
+feature, without requiring the failed forwarding commit in a future intake.
+Its host and generator postimages match the accepted native source exactly.
+
+The complete small receipt is
+[evidence/ASK_SELECTED_NATIVE_20261206.json](evidence/ASK_SELECTED_NATIVE_20261206.json).
+Raw xcresults, exact identity output, all prior failures, the generated
+descriptor, native Products, source delta and peer/metadata proofs are retained
+under the closed 1a92fc5b custody. The task remains open for temporary lifetime
+and the actual system/device acceptance described above.
