@@ -34,8 +34,22 @@ extension XCUIApplication {
         let predicate = NSPredicate(format: "label IN %@ OR identifier IN %@", names, names)
         let surfaces = [self, files]
 
+        func fileItemTarget(_ cell: XCUIElement) -> XCUIElement {
+            let thumbnails = cell.images.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+            return thumbnails.count == 1 ? thumbnails[0] : cell
+        }
         func archive() -> XCUIElement? {
             for surface in surfaces {
+                // Files gives grid cells a typed identity, such as "name.scripting, scripting".
+                // Bind the exact filename inside one visible cell and activate its real thumbnail.
+                for filename in names {
+                    let cells = surface.cells.containing(.staticText, identifier: filename)
+                        .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+                    if !cells.isEmpty {
+                        guard cells.count == 1 else { return nil }
+                        return fileItemTarget(cells[0])
+                    }
+                }
                 let candidates = [
                     surface.cells.matching(predicate).firstMatch,
                     surface.buttons.matching(predicate).firstMatch,
@@ -60,7 +74,7 @@ extension XCUIApplication {
                 // Tapping a folder's text can leave the system icon cell selected
                 // without opening it. Use the original file-provider container.
                 let folder = surface.cells.matching(identifier: title + ", Container").firstMatch
-                if folder.exists && folder.isHittable { folder.tap(); break }
+                if folder.exists && folder.isHittable { fileItemTarget(folder).tap(); break }
                 let row = surface.descendants(matching: .any).matching(
                     NSPredicate(format: "label == %@", title)).firstMatch
                 if row.exists && row.isHittable { row.tap(); break }

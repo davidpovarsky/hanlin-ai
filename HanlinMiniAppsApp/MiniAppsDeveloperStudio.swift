@@ -958,6 +958,8 @@ private struct MiniAppsStudioGallery: View {
         .navigationTitle(studioText("Example Gallery"))
         .accessibilityIdentifier("miniapps-example-gallery")
         .searchable(text: $query, prompt: Text(studioText("Search examples")))
+        // Keep engine filtering and Done available while the original query stays active.
+        .searchPresentationToolbarBehavior(.avoidHidingContent)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Picker(studioText("Engine"), selection: $selectedEngine) {

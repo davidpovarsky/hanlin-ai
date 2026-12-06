@@ -288,7 +288,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let catalog = app.buttons["miniapps-studio-component-catalogue"].firstMatch
         XCTAssertTrue(catalog.waitForExistence(timeout: 15))
         catalog.tap()
-        let search = app.searchFields["hanlin-catalog-search"].firstMatch
+        let search = app.textFields["hanlin-catalog-search"].firstMatch
         if !search.isHittable { app.swipeDown() }
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         search.tap()
