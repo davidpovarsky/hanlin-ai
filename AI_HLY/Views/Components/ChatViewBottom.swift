@@ -879,6 +879,9 @@ struct ChatViewBottom: View {
     }
 
     private var morphComposer: some View {
+        let presentation = HanlinMorphPresentation(
+            isExpanded: popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools,
+            activePage: popupCoordinator.morphRoute)
         let availableHeight = morphAvailableHeight
         let layout = morphLayout
         let visibleCapabilities = detachedCapabilities
@@ -911,6 +914,7 @@ struct ChatViewBottom: View {
             HanlinMorphComposer(
                 isExpanded: morphExpanded,
                 activePage: morphPage,
+                presentation: presentation,
                 availableHeight: availableHeight,
                 accessoryHeight: layout.hostOverhead,
                 inputHeight: layout.inputHeight,
