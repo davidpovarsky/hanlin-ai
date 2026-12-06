@@ -16,30 +16,38 @@ struct HanlinSidebarActions: View {
     let onOpenVision: () -> Void
 
     var body: some View {
-        HStack {
-            Button(action: onOpenVision) {
-                Label(String(localized: "视觉", bundle: HanlinLocalization.bundle), systemImage: "eye")
-                    .frame(minWidth: 44, minHeight: 44)
+        GlassEffectContainer(spacing: 12) {
+            HStack {
+                Button(action: onOpenVision) {
+                    Label(String(localized: "视觉", bundle: HanlinLocalization.bundle), systemImage: "eye")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .padding(7)
+                        .contentShape(Circle())
+                        .glassEffect(.regular.interactive(), in: Circle())
+                }
+                .accessibilityIdentifier("hanlin-vision-tab")
+                .accessibilityActivationPoint(UnitPoint.center)
+                Spacer(minLength: 12)
+                Button(action: onOpenSettings) {
+                    Label(hanlin: "Settings", systemImage: "gearshape")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .padding(7)
+                        .contentShape(Circle())
+                        .glassEffect(.regular.interactive(), in: Circle())
+                }
+                .accessibilityIdentifier("hanlin-settings-tab")
+                .accessibilityActivationPoint(UnitPoint.center)
             }
-            .accessibilityIdentifier("hanlin-vision-tab")
-            .accessibilityActivationPoint(UnitPoint.center)
-            Spacer(minLength: 12)
-            Button(action: onOpenSettings) {
-                Label(hanlin: "Settings", systemImage: "gearshape")
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .accessibilityIdentifier("hanlin-settings-tab")
-            .accessibilityActivationPoint(UnitPoint.center)
+            .labelStyle(.iconOnly)
+            .font(.title2)
+            .foregroundStyle(.primary)
+            // Keep each native Button's accessibility target separate from its glass artwork.
+            .buttonStyle(.plain)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("hanlin-sidebar-actions")
         }
-        .labelStyle(.iconOnly)
-        .font(.title2)
-        .foregroundStyle(.primary)
-        .buttonStyle(.glass)
-        .buttonBorderShape(.circle)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-sidebar-actions")
     }
 }
 
