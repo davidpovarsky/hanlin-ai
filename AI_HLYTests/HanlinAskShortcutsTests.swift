@@ -665,7 +665,7 @@ struct HanlinAskTemporaryConversationTests {
             for try await _ in stream { }
             #expect(first?.state == .completed)
             #expect(first?.messages.contains { $0.text == "First original answer" } == true)
-            let before = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+            let before = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             #expect(!before.entries.isEmpty)
             first = nil
@@ -682,7 +682,7 @@ struct HanlinAskTemporaryConversationTests {
             #expect(continuationBody.contains("First original question") && continuationBody.contains("First original answer"))
             #expect(continuationBody.contains("Second original question"))
             #expect(second.messages.filter { $0.role == "assistant" }.map(\.text) == ["First original answer", "Second original answer"])
-            let after = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+            let after = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             #expect(after.revision > before.revision && after.entries.count > before.entries.count)
             try f.verifyNeverInserted(owner)
@@ -815,7 +815,7 @@ struct HanlinAskTemporaryConversationTests {
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true, replacementText: "Original transient revision")
             try owner.admit(replacement)
             try owner.replaceProjection([replacement])
-            let before = try #require(originalSessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+            let before = try #require(try originalSessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             first = nil
             #expect(released == nil)
@@ -889,7 +889,7 @@ struct HanlinAskTemporaryConversationTests {
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true, replacementText: "Original temporary history")
             try owner.admit(replacement)
             try owner.replaceProjection([replacement])
-            let before = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+            let before = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             let childID = UUID()
             let child = HanlinAppConversationStore(context: f.context, conversation: owner.record, namespace: owner.namespace,
@@ -899,7 +899,7 @@ struct HanlinAskTemporaryConversationTests {
             owner.record.agentTransientWorkflowSecrets["owned-test-secret"] = Data([1, 2, 3])
             #expect(owner.record.agentTransientChildSDKRecordsData != nil)
             try await f.application.closeTemporaryConversation(owner.conversationID)
-            let after = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+            let after = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             #expect(after.revision == before.revision + 1 && after.entries.isEmpty && after.draft.isEmpty)
             #expect(owner.record.messages == nil && owner.record.agentSDKRecordData == nil)
@@ -948,7 +948,7 @@ struct HanlinAskTemporaryConversationTests {
                 context: f.context, temporary: true) === state)
             rich.select("hanlin.research", conversation: owner.record, conversationID: owner.conversationID,
                 context: f.context, temporary: true)
-            #expect(try rich.profile(for: owner.record, conversationID: owner.conversationID).id == "hanlin.research")
+            #expect(try rich.profile(for: owner.record, conversationID: owner.conversationID).profile.id == "hanlin.research")
             let assignment = owner.record.presentationAssignmentData
             try await f.application.closeTemporaryConversation(owner.conversationID)
             rich.select("hanlin.standard", conversation: owner.record, conversationID: owner.conversationID,
