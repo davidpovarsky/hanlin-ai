@@ -1563,6 +1563,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     }
     
     // MARK: - 任务取消
+    /// The original producer already joins any preceding retirement before a
+    /// new request starts. A lifetime owner may retain this exact tail without
+    /// acquiring dispatch authority or constructing another producer.
+    var retainedAgentProducerTail: Task<Void, Never>? {
+        activeAgentProducerTask ?? pendingAgentProducerDrain
+    }
+
     @discardableResult
     private func retireAgentProducer() -> Task<Void, Never>? {
         guard let producer = activeAgentProducerTask else { return pendingAgentProducerDrain }
