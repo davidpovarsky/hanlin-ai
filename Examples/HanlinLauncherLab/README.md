@@ -454,3 +454,18 @@ gates. The follow-up SDK work is tracked in Asana 1221200618285012.
   filtered by the original public-channel sanitizer.
 - Try the public-summary and duration-only thinking fixtures, Terminal & code
   (40 local result lines), and the shimmer color selector in Animation settings.
+
+## 1.4.14 (28) — retained sent media and clean attachment presentation
+
+Based directly on 990ae1bfc (Build 27), including the latest transcript,
+streaming and activity corrections. The draft transfers ownership of local
+images/files to the actual sent message before clearing; it does not retire
+the file or evict the icon cache. Message deletion/new chat retires those
+files. Attachment-only sending is supported. This offline lab retains
+attachments for the in-memory transcript lifetime, not across relaunches.
+The existing SDK image/document components have opt-in clean inline
+presentation: natural image aspect, max 320pt, two-column multi-photo
+rows without cropping, no surrounding colored card; document rows use the
+same native thumbnail cache and full-screen Quick Look. Draft file tiles
+and their rail no longer have a second background. Other SDK callers
+keep their original layout by default. Added two real iPad UI scenarios.

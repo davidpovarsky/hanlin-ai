@@ -13,17 +13,21 @@ public struct HanlinMessageImageAttachments: View {
     private let onOpen: ((UIImage) -> Void)?
     private let copyImage: ((UIImage) -> Void)?
     private let saveImage: ((UIImage) -> Void)?
+    private let inlineMaxWidth: CGFloat?
 
     public init(images: [UIImage], isAssistant: Bool = false, temporaryRecord: Bool = false,
                 onOpen: ((UIImage) -> Void)? = nil, copyImage: ((UIImage) -> Void)? = nil,
-                saveImage: ((UIImage) -> Void)? = nil) {
+                saveImage: ((UIImage) -> Void)? = nil, inlineMaxWidth: CGFloat? = nil) {
         self.images = images; self.isAssistant = isAssistant
         self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
         self.copyImage = copyImage; self.saveImage = saveImage
+        self.inlineMaxWidth = inlineMaxWidth
     }
 
     public var body: some View {
-        if isAssistant { assistantBody } else { userBody }
+        if isAssistant { assistantBody }
+        else if let width = inlineMaxWidth { inlineUserBody(width: width) }
+        else { userBody }
     }
 
     private func imageActions(for image: UIImage) -> [HanlinMessageAction] {
@@ -39,6 +43,44 @@ public struct HanlinMessageImageAttachments: View {
                 symbol: "square.and.arrow.down") { saveImage(image) })
         }
         return actions
+    }
+
+    /// Natural-aspect, borderless user media. The explicit opt-in preserves
+    /// the existing attachment strip contract for other SDK consumers.
+    private func inlineUserBody(width: CGFloat) -> some View {
+        let media = images ?? []
+        let limit = max(1, min(320, width))
+        let columns = media.count > 1 ? 2 : 1
+        let tileWidth = (limit - CGFloat(columns - 1) * 6) / CGFloat(columns)
+        return VStack(alignment: .trailing, spacing: 6) {
+            ForEach(Array(stride(from: 0, to: media.count, by: columns)), id: \.self) { start in
+                HStack(alignment: .top, spacing: 6) {
+                    ForEach(start..<min(start + columns, media.count), id: \.self) { index in
+                        let image = media[index]
+                        let size = Self.inlineSize(image.size, maxWidth: tileWidth, maxHeight: 320)
+                        Button { onOpen?(image) } label: {
+                            Image(uiImage: image)
+                                .resizable().scaledToFit()
+                                .frame(width: size.width, height: size.height)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            HanlinMessageActionMenu(actions: imageActions(for: image))
+                        }
+                        .accessibilityLabel(String(localized: "Image", bundle: HanlinLocalization.bundle))
+                        .accessibilityIdentifier("hanlin-sent-image-\(index)")
+                    }
+                }
+            }
+        }
+    }
+
+    public static func inlineSize(_ original: CGSize, maxWidth: CGFloat, maxHeight: CGFloat) -> CGSize {
+        guard original.width > 0, original.height > 0,
+              original.width.isFinite, original.height.isFinite else { return CGSize(width: 1, height: 1) }
+        let scale = min(1, max(1, maxWidth) / original.width, max(1, maxHeight) / original.height)
+        return CGSize(width: original.width * scale, height: original.height * scale)
     }
 
     private var userBody: some View {

@@ -23,7 +23,8 @@ struct LabMessage: Identifiable {
     var text: String
     var selections: [LabPluginSelection] = []
     var selectedConfigurations: [HanlinCapabilityAttachment] = []
-    var attachmentNames: [String] = []
+    var imageAttachments: [LabImageAttachment] = []
+    var fileAttachments: [LabFileAttachment] = []
     var responseStartedAt: Date? = nil
     var isThinking = false
     var showsResponsePhotos = false
@@ -54,12 +55,20 @@ final class LabSession {
         if let file = files.first(where: { $0.id == id }) { file.retire() }
         files.removeAll { $0.id == id }
     }
-    func clearMedia() {
+    func clearMedia(retireFiles: Bool = true) {
         draftGeneration = UUID()
         images.removeAll()
-        files.forEach { $0.retire() }
+        if retireFiles { files.forEach { $0.retire() } }
         files.removeAll()
     }
+    var canSendDraft: Bool {
+        !draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty || !files.isEmpty
+    }
+
+    func retireTranscriptAttachments() {
+        for message in messages { message.fileAttachments.forEach { $0.retire() } }
+    }
+
     func addImage(_ image: UIImage) {
         guard images.count < 5 else { return }
         images.append(.init(image: image))
@@ -88,14 +97,16 @@ final class LabSession {
 
     func loadDrawerFixture() {
         let args = ProcessInfo.processInfo.arguments
+        let sentFixture = args.contains("-LabSentMediaFixture") || args.contains("-LabSentSinglePhotoFixture")
         let fileOnly = args.contains("-LabDrawerFileOnlyFixture") || args.contains("-LabDrawerIPAFixture")
-        guard args.contains("-LabDrawerFixture") || fileOnly,
+        guard args.contains("-LabDrawerFixture") || fileOnly || sentFixture,
               images.isEmpty, files.isEmpty, plugins.selected.isEmpty else { return }
-        let colors: [UIColor] = fileOnly ? [] : [.systemTeal, .systemIndigo]
+        let colors: [UIColor] = fileOnly ? [] : (args.contains("-LabSentSinglePhotoFixture") ? [.systemTeal] : [.systemTeal, .systemIndigo])
         for (index, color) in colors.enumerated() {
-            let rendered = UIGraphicsImageRenderer(size: CGSize(width: 280, height: 220)).image { context in
+            let size = sentFixture ? (index == 0 ? CGSize(width: 240, height: 400) : CGSize(width: 400, height: 200)) : CGSize(width: 280, height: 220)
+            let rendered = UIGraphicsImageRenderer(size: size).image { context in
                 color.setFill()
-                context.fill(CGRect(x: 0, y: 0, width: 280, height: 220))
+                context.fill(CGRect(origin: .zero, size: size))
                 UIColor.white.withAlphaComponent(0.7).setFill()
                 context.cgContext.fillEllipse(in: CGRect(x: 175, y: 20, width: 58, height: 58))
                 UIColor.black.withAlphaComponent(0.17).setFill()
@@ -105,6 +116,7 @@ final class LabSession {
             }
             addImage(rendered)
         }
+        if args.contains("-LabSentSinglePhotoFixture") { return }
         let id = UUID()
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinLabAttachments", isDirectory: true).appendingPathComponent(id.uuidString, isDirectory: true)
         do {
@@ -172,7 +184,7 @@ final class LabSession {
                 files.append(.init(id: id, url: url, name: url.lastPathComponent, directory: folder))
             } catch { try? FileManager.default.removeItem(at: folder) }
         }
-        if fileOnly { return }
+        if fileOnly || sentFixture { return }
         if let plugin = plugins.catalog.first(where: { $0.id == "sentinel" }),
            let skill = plugin.components.first(where: { $0.id == "cleanup" }) {
             _ = plugins.toggle(plugin, skill)
@@ -233,7 +245,10 @@ final class LabSession {
 
     func deleteMessage(_ id: UUID) {
         if isCurrent(id) { stop() }
-        messages.first(where: { $0.id == id })?.a2uiSession?.close()
+        if let message = messages.first(where: { $0.id == id }) {
+            message.a2uiSession?.close()
+            message.fileAttachments.forEach { $0.retire() }
+        }
         messages.removeAll { $0.id == id }
     }
 
@@ -362,19 +377,23 @@ final class LabSession {
     func sendDraft() { send(draft.text) }
     func send(_ raw: String) {
         let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !value.isEmpty, !isResponseActive else { return }
+        guard (!value.isEmpty || !images.isEmpty || !files.isEmpty), !isResponseActive else { return }
         let chosen = plugins.selected
         let configurations = plugins.attachments
-        let names = images.indices.map { "Photo " + String($0 + 1) } + files.map { $0.name }
+        let sentImages = images
+        let sentFiles = files
         let pluginNames = chosen.map { $0.title + " — " + $0.mode(true) }.joined(separator: "\n- ")
         let answer = chosen.isEmpty
             ? "זוהי תשובת הדגמה מקומית של Hanlin SDK. אפשר לבחור Plugin, Skill או כלי באמצעות הכפתור בתחתית הצ׳אט או באמצעות @."
             : "### היכולות שצירפת\n\n- " + pluginNames + "\n\nהבחירה נשמרה בהודעה. זוהי הדגמת ממשק בלבד; לא הופעלו כלים או חיבורים חיצוניים."
         draft.text = ""
         plugins.clear()
-        clearMedia()
+        // Ownership transfers to the sent message. Clearing the draft must
+        // NOT delete the local copies or evict their thumbnail cache.
+        clearMedia(retireFiles: false)
         begin(user: .init(isUser: true, text: value, selections: chosen,
-                         selectedConfigurations: configurations, attachmentNames: names),
+                         selectedConfigurations: configurations,
+                         imageAttachments: sentImages, fileAttachments: sentFiles),
               answer: answer, fixture: nil, chunks: .words, interval: 45,
               wait: 1.8)
         continueStream()
@@ -797,6 +816,7 @@ private struct LabExperimentRoot: View {
                         session.plugins.clear()
                         session.clearMedia()
                         session.plugins.resetModes()
+                        session.retireTranscriptAttachments()
                         session.messages = [.init(isUser: false, text: hebrew ? "שלום! איך אפשר לעזור?" : "Hi! How can I help?")]
                     } label: { Label(hebrew ? "צ׳אט חדש" : "New chat", systemImage: "square.and.pencil") }
                     .accessibilityIdentifier("lab-new-chat")
@@ -1144,15 +1164,17 @@ private struct LabChat: View {
         }
     }
 
+    private func openAttachment(_ item: LabAttachmentPreview) {
+        switch item {
+        case .image: attachmentPreview = item
+        case .file(let file): filePreview = file
+        }
+    }
+
     private func activeItems(width: CGFloat) -> some View {
         LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
             store: session.plugins, width: max(0, width),
-            onPreview: { item in
-                switch item {
-                case .image: attachmentPreview = item
-                case .file(let file): filePreview = file
-                }
-            },
+            onPreview: openAttachment,
             removeImage: session.removeImage, removeFile: session.removeFile,
             addPhoto: openPhotos, addCamera: openCamera,
             addFile: { closePanel(); if session.files.count < 5 { showsFiles = true } },
@@ -1180,7 +1202,8 @@ private struct LabChat: View {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         ForEach(session.messages) { message in
                             LabMessageRow(message: message, session: session,
-                                          containerWidth: max(160, geo.size.width - 32))
+                                          containerWidth: max(1, min(820, geo.size.width) - 32),
+                                          onOpenAttachment: openAttachment)
                                 .hanlinMotionInScrollViewport()
                                 .id(message.id)
                         }
@@ -1294,8 +1317,8 @@ private struct LabChat: View {
                                         .contentShape(Rectangle())
                                 }
                                 .buttonStyle(LabSolidPressStyle())
-                                .opacity(!session.isResponseActive && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.38 : 1)
-                                .disabled(!session.isResponseActive && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                .opacity(!session.isResponseActive && !session.canSendDraft ? 0.38 : 1)
+                                .disabled(!session.isResponseActive && !session.canSendDraft)
                                 .accessibilityLabel(labels.send)
                                 .accessibilityIdentifier("lab-send")
                             }
@@ -1376,7 +1399,7 @@ private struct LabChat: View {
                 }
             }
         }
-        .sheet(item: $attachmentPreview) { preview in
+        .fullScreenCover(item: $attachmentPreview) { preview in
             switch preview {
             case .image(let item): LabImageViewer(image: item.image, hebrew: hebrew)
             case .file(let file): LabQuickLook(file: file.url, hebrew: hebrew)
@@ -1455,6 +1478,7 @@ private struct LabMessageRow: View {
     let message: LabMessage
     let session: LabSession
     let containerWidth: CGFloat
+    let onOpenAttachment: (LabAttachmentPreview) -> Void
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
     @Environment(\.colorScheme) private var colorScheme
@@ -1529,28 +1553,41 @@ private struct LabMessageRow: View {
     var body: some View {
         Group {
             if message.isUser {
-                HStack {
-                    Spacer(minLength: 10)
-                    VStack(alignment: .trailing, spacing: 5) {
-                        if !message.selections.isEmpty {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 5) {
-                                    ForEach(message.selections) { item in
-                                        LabSelectionChip(item: item, hebrew: direction == .rightToLeft)
-                                    }
+                VStack(alignment: .trailing, spacing: 7) {
+                    if !message.selections.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 5) {
+                                ForEach(message.selections) { item in
+                                    LabSelectionChip(item: item, hebrew: direction == .rightToLeft)
                                 }
                             }
-                            .accessibilityIdentifier("sent-plugin-snapshot")
                         }
-                        if !message.attachmentNames.isEmpty {
-                            Text(message.attachmentNames.joined(separator: " · "))
-                                .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("sent-plugin-snapshot")
+                    }
+                    if !message.imageAttachments.isEmpty {
+                        HanlinMessageImageAttachments(images: message.imageAttachments.map(\.image),
+                            onOpen: { image in
+                                if let item = message.imageAttachments.first(where: { $0.image === image }) {
+                                    onOpenAttachment(.image(item))
+                                }
+                            }, copyImage: { UIPasteboard.general.image = $0 },
+                            inlineMaxWidth: min(320, containerWidth * 0.75))
+                    }
+                    ForEach(message.fileAttachments) { file in
+                        LabSentFileRow(file: file, width: min(270, containerWidth * 0.75)) {
+                            onOpenAttachment(.file(file))
                         }
+                    }
+                    if !message.text.isEmpty {
                         HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth) {
                             HanlinMessageActionMenu(actions: actions.userMenu)
                         }
+                        .layoutPriority(1)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("lab-sent-message")
             } else {
                 HanlinAssistantMessageBubble(isResponding: session.isCurrent(message.id)) {
                     Label("Hanlin", systemImage: "sparkles")

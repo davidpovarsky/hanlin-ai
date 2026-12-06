@@ -313,7 +313,7 @@ private enum LabIPAFilePresentation {
 /// Cache actual system-produced representations, keyed by the immutable
 /// local attachment ID. Morphing never starts another thumbnail request.
 @MainActor
-private final class LabFileThumbnailCache {
+final class LabFileThumbnailCache {
     static let shared = LabFileThumbnailCache()
     @MainActor final class Entry: NSObject {
         let image: UIImage
@@ -412,7 +412,6 @@ private struct LabFileTile: View {
                         }
                     }
                     .frame(width: 80, height: 80)
-                    .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 15))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(file.name)
@@ -577,7 +576,27 @@ struct LabActiveDrawerContent: View {
             }
             .padding(6)
         }
-        .background(Color(uiColor: .systemBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
         .padding(.horizontal, 12)
+    }
+}
+
+/// Adapter for the canonical SDK's borderless sent-document presentation.
+struct LabSentFileRow: View {
+    let file: LabFileAttachment
+    let width: CGFloat
+    let onOpen: () -> Void
+    @State private var thumbnail: UIImage?
+
+    var body: some View {
+        HanlinMessageDocumentAttachments(documents: [file.url], inlineMaxWidth: width,
+            thumbnail: thumbnail, onOpen: onOpen)
+            .task(id: file.id) {
+                if let cached = LabFileThumbnailCache.shared.cached(file.id) {
+                    thumbnail = cached.image
+                } else {
+                    let result = await LabFileThumbnailCache.shared.thumbnail(file)
+                    if !Task.isCancelled { thumbnail = result?.image }
+                }
+            }
     }
 }
