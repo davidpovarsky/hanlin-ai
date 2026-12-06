@@ -201,7 +201,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                 }
                 Button(copy("Cancel", "ביטול"), role: .cancel) { pendingDeletion = [] }
             } message: {
-                Text(copy("This removes the installed packages and their app data.", "פעולה זו מסירה את החבילות המותקנות ואת נתוני האפליקציות."))
+                Text(copy("This removes the selected installed packages.", "פעולה זו מסירה את החבילות המותקנות שנבחרו."))
             }
             .alert(copy("Apps", "אפליקציות"), isPresented: Binding(
                 get: { actionError != nil }, set: { if !$0 { actionError = nil } }
@@ -513,31 +513,51 @@ private struct MiniAppDescriptorDetailView: View {
     let package: HanlinStoredPackageSnapshot?
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    @State private var editsIcon = false
 
     var body: some View {
+        let identity = item.artwork(package: package)
+        let hebrew = locale.language.languageCode?.identifier == "he"
         NavigationStack {
             List {
-                Section(hanlin: "Mini App") {
-                    let identity = item.artwork(package: package)
-                    HanlinToolIdentityEditor(key: identity.key, symbol: identity.symbol, icons: identity.icons)
-                    LabeledContent(hanlin: "Name", value: item.descriptor.name.preferredValue(forLocale: Locale.current.identifier))
-                    LabeledContent(hanlin: "ID", value: item.id.rawValue)
-                    LabeledContent(hanlin: "Engine", value: item.engine.displayName)
+                Section {
+                    VStack(spacing: 12) {
+                        HanlinToolIdentityIcon(key: identity.key, symbol: identity.symbol, icons: identity.icons, size: 76)
+                        Text(item.descriptor.name.resolved(locale: locale))
+                            .font(.title2.weight(.semibold))
+                        Text(item.descriptor.summary.resolved(locale: locale))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                        Button(hebrew ? "עריכת אייקון" : "Edit Icon", systemImage: "paintpalette") {
+                            editsIcon = true
+                        }
+                        .accessibilityIdentifier("hanlin-app-edit-icon")
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
                     LabeledContent(hanlin: "Version", value: item.descriptor.version.rawValue)
                 }
-                Section(hanlin: "Canonical entrypoints") {
+                DisclosureGroup(hebrew ? "פרטים טכניים" : "Technical details") {
+                    LabeledContent(hanlin: "ID", value: item.id.rawValue)
+                    LabeledContent(hanlin: "Engine", value: item.engine.displayName)
                     ForEach(Array(item.descriptor.entryPoints.enumerated()), id: \.offset) { _, entrypoint in
                         LabeledContent(entrypoint.kind.rawValue, value: entrypoint.runtimeProfile?.rawValue ?? "compiled-swift")
                     }
-                }
-                Section(hanlin: "Capabilities") {
                     ForEach(item.descriptor.capabilities, id: \.id) { capability in
                         Text(capability.id.rawValue)
                     }
                 }
             }
-            .navigationTitle(Text("App Information", bundle: HanlinLocalization.bundle))
+            .navigationTitle(hebrew ? "פרטי האפליקציה" : "App Information")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(hanlin: "Done") { dismiss() } } }
+            .sheet(isPresented: $editsIcon) {
+                NavigationStack {
+                    HanlinToolIdentityEditor(key: identity.key, symbol: identity.symbol,
+                        icons: identity.icons, visualPicker: true)
+                }
+            }
         }
     }
 }
