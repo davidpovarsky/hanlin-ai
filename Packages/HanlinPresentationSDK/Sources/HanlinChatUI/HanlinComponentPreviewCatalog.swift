@@ -158,8 +158,8 @@ final class HanlinComponentPreviewSession {
 struct HanlinComponentPreviewCatalogSection: View {
     let query: String
     let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
-    @State private var catalogs: [ComponentCatalogDescriptor] = []
-    @State private var loadError: String?
+    let catalogs: [ComponentCatalogDescriptor]
+    let loadError: String?
 
     var body: some View {
         Group {
@@ -197,11 +197,6 @@ struct HanlinComponentPreviewCatalogSection: View {
                     }
                 }
             }
-        }
-        .task {
-            guard catalogs.isEmpty, loadError == nil else { return }
-            do { catalogs = [try OpenUICatalogs.original(), try OpenUICatalogs.torah()] }
-            catch { loadError = error.localizedDescription }
         }
     }
 }

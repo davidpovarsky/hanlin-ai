@@ -32,7 +32,16 @@ extension XCUIApplication {
         let names = [name, name + ".scripting", name + ".hanlinNativeScript",
                      name + ".hanlinExpo", name + ".zip"]
         let predicate = NSPredicate(format: "label IN %@ OR identifier IN %@", names, names)
-        let surfaces = [self, files]
+        // The document picker normally belongs to this app; Files may not be running.
+        // Enumerate a foreign application only while its actual process is available.
+        var surfaces: [XCUIApplication] {
+            switch files.state {
+            case .runningForeground, .runningBackground, .runningBackgroundSuspended:
+                return [self, files]
+            default:
+                return [self]
+            }
+        }
 
         func fileItemTarget(_ cell: XCUIElement) -> XCUIElement {
             let thumbnails = cell.images.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }

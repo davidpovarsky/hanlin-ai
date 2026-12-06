@@ -948,6 +948,7 @@ private struct MiniAppsStudioGallery: View {
                 }
             }
         }
+        .accessibilityIdentifier("miniapps-example-gallery")
         .overlay {
             if sdk != nil && examples.isEmpty {
                 ContentUnavailableView(studioText("No matching examples"), systemImage: "magnifyingglass",
@@ -956,7 +957,6 @@ private struct MiniAppsStudioGallery: View {
             }
         }
         .navigationTitle(studioText("Example Gallery"))
-        .accessibilityIdentifier("miniapps-example-gallery")
         .searchable(text: $query, prompt: Text(studioText("Search examples")))
         // Keep engine filtering and Done available while the original query stays active.
         .searchPresentationToolbarBehavior(.avoidHidingContent)

@@ -1274,7 +1274,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(create.waitForExistence(timeout: 15))
         create.tap()
         app.buttons["miniapps-studio-import-source-folder"].tap()
-        let cancel = app.buttons["Cancel"].firstMatch
+        let cancel = app.hanlinPackagePickerCancel()
         XCTAssertTrue(cancel.waitForExistence(timeout: 15),
                       "Source import must use the original system folder picker.")
         cancel.tap()
