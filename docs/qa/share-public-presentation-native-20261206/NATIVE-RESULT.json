@@ -1,0 +1,100 @@
+{
+  "anchors": {
+    "build-receipt.json": {
+      "bytes": 34682,
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/build/receipt.json",
+      "sha256": "003aa887a07e750378f691db917a978ce20b227bc3d3ed2b5999741820045438"
+    },
+    "dependency-compatibility.json": {
+      "bytes": 3477,
+      "originalPath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/evidence/share-public-presentation-20261206/UNIT84-FULL-DEPENDENCY-COMPATIBILITY.json",
+      "sha256": "715cdf718d1c107b15c7d4544cf89768f6587ba7c549450b0b0a74d05f24b715"
+    },
+    "exact-invocations.json": {
+      "bytes": 3155,
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/test-share-presentation/EXACT-INVOCATIONS.json",
+      "sha256": "d83810a59a16e4c825526e9bb342598cf8379e9440704bd4d2ada0656374e23f"
+    },
+    "native-receipt.json": {
+      "bytes": 24227,
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/test-share-presentation/receipt.json",
+      "sha256": "b069ad1f16b2cb421c782bbe245a7270f4375c22d9d094a351af26fd0bd6c4aa"
+    },
+    "results.json": {
+      "bytes": 5174,
+      "originalPath": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-share-presentation-89228dfc/test-share-presentation/results.json",
+      "sha256": "08b52799a71611ef2e850e42d8adc43c1b83a9fa4f91bbcf26879e51159f8927"
+    }
+  },
+  "at": "2026-12-06T09:45:54.245039+00:00",
+  "candidateInReleaseCanonical": false,
+  "commands": {
+    "boot-simulator": {
+      "closed": "CONFIRMED_EMPTY",
+      "exit": 0,
+      "ownedProcessGroup": 49344,
+      "seconds": 2.435973882675171
+    },
+    "bootstatus": {
+      "closed": "CONFIRMED_EMPTY",
+      "exit": 0,
+      "ownedProcessGroup": 49421,
+      "seconds": 41.614701986312866
+    },
+    "create-simulator": {
+      "closed": "CONFIRMED_EMPTY",
+      "exit": 0,
+      "ownedProcessGroup": 49332,
+      "seconds": 0.6240580081939697
+    },
+    "shutdown-owned-simulator": {
+      "closed": "CONFIRMED_EMPTY",
+      "exit": 0,
+      "ownedProcessGroup": 50322,
+      "seconds": 3.2587130069732666
+    },
+    "test-results": {
+      "closed": "CONFIRMED_EMPTY",
+      "exit": 0,
+      "ownedProcessGroup": 50320,
+      "seconds": 0.18813109397888184
+    },
+    "test-without-building": {
+      "closed": "CONFIRMED_EMPTY",
+      "exit": 0,
+      "ownedProcessGroup": 49765,
+      "seconds": 82.21168422698975
+    }
+  },
+  "extensionOrDeviceUIAccepted": false,
+  "failed": 0,
+  "nativeSimulationDevice": "3FCAD402-F787-4665-82B9-12DC835D8F8C",
+  "nativeSource": "89228dfce2a7591949f6a91cb40b17d36ec3fd7b",
+  "nativeSourceTree": "f7bad2007a7a200c8e0cb3c022400a4a7005d9c3",
+  "newInvocations": 6,
+  "newMethods": 6,
+  "originalAppUnitHost": "com.itorah.chavrusachat",
+  "originalVerifierErrors": [],
+  "passed": 6,
+  "prior179AndAsk11RuntimeReplayed": false,
+  "productionOwner": "/root/hanlin_release",
+  "releaseCanonicalSource": "758052ca5a11c74d6869e5c580cea27394e13ebd",
+  "runtimeOwner": "/root/backlog_product",
+  "separateShare9LoaderProofReplayed": false,
+  "simulatorShutdownExitCode": 0,
+  "sourceFilesExact": {
+    "AI_HLY/Downstream/SDK/HanlinConversationComposerView.swift": "721db790fa09c70588048c9e5032071b5cbf76afebd279b865c17e525ef270ae",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests.swift": "a06e2d1d2d83d4637fc361ea5227bc2e7f7bb79a433065c66060880e9a65e163"
+  },
+  "sourceLeaf": "14f750a104e20658b2750aa642705698b956b3e8",
+  "status": "EXACT_ORIGINAL_APP_NATIVE_SIX_PASS",
+  "testSelectors": [
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests/realBatchPreservesCurrentNativeTextAndFilesWithoutSending()",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests/replacingSameConversationMountDiscardsCopyAndAllowsExplicitRetry()",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests/capacityChangeDuringPreparationPreservesLatestDraftAndDiscardsCopy()",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests/actualTaskCancellationAfterPreparationDiscardsOnlyItsOwnedCopy()",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests/unmountedPresentationCannotPrepareOrSendARealBatch()",
+    "AI_HLYTests/HanlinConversationSharedDraftPresentationTests/sameIdentifierFromAnotherModelOwnerCannotReceiveSharedContent()"
+  ],
+  "toolchain": "Xcode 27.2\nBuild version 27B52"
+}
