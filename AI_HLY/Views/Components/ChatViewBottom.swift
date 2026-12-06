@@ -820,8 +820,11 @@ struct ChatViewBottom: View {
 
     // MARK: 输入区域与抽屉视图
     private var morphExpanded: Binding<Bool> {
-        Binding(
-            get: { popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools },
+        // Read the observable owner while composing this view, before the
+        // custom Binding moves its getter into the shared Morph child.
+        let expanded = popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools
+        return Binding(
+            get: { expanded },
             set: { expanded in
                 if expanded {
                     if popupCoordinator.activePopup != .general && popupCoordinator.activePopup != .tools {
@@ -835,8 +838,9 @@ struct ChatViewBottom: View {
     }
 
     private var morphPage: Binding<ComposerMorphRoute?> {
-        Binding(
-            get: { popupCoordinator.morphRoute },
+        let page = popupCoordinator.morphRoute
+        return Binding(
+            get: { page },
             set: { page in
                 guard page == nil else { return }
                 popupCoordinator.returnFromMorphPage()
