@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-06T12:05:26.921862+00:00",
+  "scope": "Diagnostic only: native Foundation input boundary, no original passing tests replayed",
+  "memoryFreePercent": 35,
+  "sourceSHA256": "40488cbb919d133eb63927d4da0e2f0b292848f6dd97cbc0fc6093e60997492c",
+  "nativeReceipt": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "swift",
+      "-module-cache-path",
+      "/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/share-body-boundary-module-cache",
+      "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/intake-b59ae61d-attempt01/body-boundary-diagnostic02/BodyBoundary.swift"
+    ],
+    "started_utc": "2026-12-06T12:05:24.155742+00:00",
+    "deadline_seconds": 30,
+    "timed_out": false,
+    "owned_process_group": 26182,
+    "termination": {
+      "exit_code": 0,
+      "signal_sent": false,
+      "forced_kill": false,
+      "owned_process_group": 26182,
+      "owned_group_status": "CONFIRMED_EMPTY",
+      "owned_process_group_empty": true,
+      "started_utc": "2026-12-06T12:05:26.921456+00:00",
+      "terminal_observation": {
+        "group": 26182,
+        "observedAtUTC": "2026-12-06T12:05:26.921519+00:00",
+        "method": "killpg-zero",
+        "state": "EMPTY"
+      },
+      "finished_utc": "2026-12-06T12:05:26.921526+00:00"
+    },
+    "finished_utc": "2026-12-06T12:05:26.921529+00:00",
+    "process_exit_code": 0
+  },
+  "returncode": 0,
+  "stdoutSHA256": "1b63ede6e9c95ba05e0c32581ccd043ffbf74ea2c7857752bed3fe0b94329a50"
+}
