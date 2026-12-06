@@ -138,6 +138,22 @@ enum AgentDiagnosticsRawReviewer {
             SDK error: \(result.sdkError ?? "none")
             Coverage warnings: \(result.warnings.joined(separator: "; "))
             """)
+            if result.directRefusal != nil || result.sdkRefusal != nil {
+                let sameBytes = result.directRefusal.flatMap { direct in
+                    result.sdkRefusal.map { sdk in
+                        String(direct.message.utf8.elementsEqual(sdk.message.utf8))
+                    }
+                } ?? "NOT_COMPARABLE"
+                sections.append("""
+                Explicit provider refusal comparison (response-only)
+                Direct refusal observed: \(result.directRefusal != nil). SDK refusal observed: \(result.sdkRefusal != nil).
+                Direct refusal raw finish reason: \(result.directRefusal?.providerFinishReason ?? "NOT_OBSERVED").
+                SDK refusal raw finish reason: \(result.sdkRefusal?.providerFinishReason ?? "NOT_OBSERVED").
+                Parser-vs-SDK refusal text bytes equal: \(sameBytes).
+                Direct refusal text:\n\(result.directRefusal?.message ?? "NOT_OBSERVED")
+                SDK refusal text:\n\(result.sdkRefusal?.message ?? "NOT_OBSERVED")
+                """)
+            }
         }
         // Full tool schemas/system histories can exceed the bounded UI preview
         // before even the first response is reached. Keep every request intact
