@@ -1,0 +1,59 @@
+{
+  "status": "EXECUTED_PASS_FROM_ORIGINAL_SWIFT_TESTING_LOG",
+  "source": "644a15a3a39c9450169109890da9268962ab661d",
+  "nativePlatform": "macOS",
+  "nativeMethods": 1,
+  "nativeInvocations": 3,
+  "observedInvocations": [
+    {
+      "suite": "HanlinProviderRefusalTests",
+      "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+      "invocations": 3,
+      "actualPassLine": "✔ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) with 3 test cases passed after 0.002 seconds.",
+      "identities": [
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "default"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "off"
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+          "arguments": [
+            {
+              "name": "setting",
+              "value": "on"
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ],
+  "originalLog": {
+    "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-644a15a3-attempt01/test.log",
+    "sha256": "91b5329919f7c907891b683fc7330132c1df83e3eefae7feb6af43222f37d8f2"
+  },
+  "originalPlanSHA256": "3d8b0050a951211e4c1a0ecf8ae4122bc4b483a38bf13ba8e5967e4e29ffd99b",
+  "sourceManifestSHA256": "0fefc9eff6483a7a60b5e7fb33d26639feaff428bafe0f9e99e00dd4cfcc99d1",
+  "sourceInputsUnchanged": true,
+  "acceptedPriorCasesReplayed": 0,
+  "xunitRequested": true,
+  "xunitPresent": false,
+  "format": "The original Swift Testing UTF-8 log must match every planned method, actual argument identity, per-method pass and final suite pass. The unchanged native stage must exit0 and close its owned group. No XML is invented; any produced xUnit file is retained.",
+  "atUTC": "2026-12-06T19:57:26.131456+00:00"
+}

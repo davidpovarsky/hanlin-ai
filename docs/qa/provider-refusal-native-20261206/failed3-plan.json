@@ -1,0 +1,53 @@
+{
+  "status": "ONLY_FAILED_THREE_AUTHORED_NOT_RERUN",
+  "suite": "HanlinProviderRefusalTests",
+  "methods": [
+    {
+      "method": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility",
+      "arguments": [
+        "default",
+        "off",
+        "on"
+      ],
+      "invocations": 3
+    }
+  ],
+  "methodCount": 1,
+  "invocations": 3,
+  "unchangedOriginalSupport": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/StatefulProviderEmulator.swift",
+      "sha256": "998e56953980a75281046d58ef45feabd583b76e13f4c5c6bdbac916e67c1172",
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderConformanceTypes.swift",
+      "sha256": "604ef8d64402e4fe7c6e3df9199497d5250d7616656e0570fe8f6cfee2d778dc",
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderRequestValidators.swift",
+      "sha256": "63afa58919ec493c4ac1ffe11b912d7b6f0a9d7ce586118ab94f38a7bf21d20f",
+      "unchanged": true
+    }
+  ],
+  "usesOriginalNativeTargets": true,
+  "externalProviderRequests": 0,
+  "noReplayOfAcceptedInline36OrPrior240": true,
+  "scope": [
+    "First Chat Completions choice, original direct parser/transport and existing pinned SDK raw chunks",
+    "OpenAI and OpenAICompatible only; Responses/Anthropic/Google/Apple/local wrapper default unchanged",
+    "Null/missing/empty refusal strings are placeholders, nonempty text including whitespace preserved exactly",
+    "Typed refusal is a failed terminal result, never an empty-response retry or successful finish; later tool-call dispatch blocked",
+    "Network errors and cancellation retain their original lifetime/cause",
+    "Actual provider finish reason retained without inventing one for DONE/EOF"
+  ],
+  "notClaimed": [
+    "live provider/account acceptance",
+    "iOS or main-app UI acceptance",
+    "historical NVIDIA root cause",
+    "already executed native39"
+  ],
+  "retainedPrior36SHA256": "0fc4042143848c18331c78f145663b35c1d6e29e955d7db9245e1649f3a40471",
+  "nativeFilter": "privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility"
+}

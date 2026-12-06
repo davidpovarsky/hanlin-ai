@@ -1,0 +1,78 @@
+{
+  "status": "SOURCE_PEER_PASS_NATIVE_39_NOT_RUN",
+  "atUTC": "2026-12-06T19:29:36.101626+00:00",
+  "reviewer": "/root/hanlin_release",
+  "manifestSHA256": "cfc680b03aa1d1e57f8ad220aa4998e8dce438dcf102bb4cebde3df3543f2c76",
+  "diffSHA256": "8acf18c5ebdda812b294d6f4dcfa70f95b628aa9265265400b39b29bb9dada83",
+  "incrementSHA256": "7eae75b1c0dad4c8d4346f7a3dd72abec7461661b28cacb8897864b1b7a5719f",
+  "planSHA256": "182b2365d33b73f71738f519aaa60d0f25f1719905aef17c21892e2facd2ff7c",
+  "base": "65deb34f7ded7e957a074b5eb79a7a81d5b34235",
+  "verifiedPaths": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamEvent.swift",
+      "afterSHA256": "c55b39fc981ad6856ae7152881aac153d60c78d6c1e055fab137fa6e017d59bf",
+      "beforeSHA256": "d5760c05a0c9154b8716e3f9c95be4df7dc1c42974dd21612ab43bdb235094ef"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+      "afterSHA256": "556210f86ad695b7d2d529e32d586eb7288558fbff77a43750e842fd39aa3ec5",
+      "beforeSHA256": "cca7718ee0809566ef29a2894e7248b164e2e2eec98c3e8b9b5b84c09c70ac23"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+      "afterSHA256": "dc111c4554e5390791767a1e533d528d60013fa0ae60963b2cb9841ebd263413",
+      "beforeSHA256": "f078fd9f400801704954c0eb99d4230d87ccf332a56fc7c07da47009e4ad2cee"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinNonEmptyLanguageModel.swift",
+      "afterSHA256": "0a7600f6de7c4fd3a2dd64d91e98b6f59277cd66319949bd7a9410d01b1a8bd9",
+      "beforeSHA256": "d62ad35a0e618bbfedb56dd79a9301585725589184aaaf3a26ab870d8a17716e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "afterSHA256": "ab21a19c4ce42a03fcfc8d8b454e016af882e365229cde91b7924ad0085c4b3a",
+      "beforeSHA256": "fd5d9034321634d974be622e1e058c4e531ad0984780d307e8d61bd423691bb8"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinCapturedStreamReplay.swift",
+      "afterSHA256": "d121363bcdd6f0c110b252b0c2f8a2ade5edf4fa2ac81a871d289c9ccea85282",
+      "beforeSHA256": "815907173511d57dd31cf800c46d7ce413ecb87149e1bef5e1b0cbbbe8a5a286"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinProviderRefusal.swift",
+      "afterSHA256": "0e7159a83a064572458532a3aa439b1347cd1b1330cb24a09b7306ee7bfdf0d8",
+      "beforeSHA256": null
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/HanlinProviderRefusalTests.swift",
+      "afterSHA256": "bf1fa7756ac5fb5ae86cce97f7a0534ac1ac6b702af48882da17f37b84fd51b9",
+      "beforeSHA256": null
+    }
+  ],
+  "reviewedOriginalSDKRevision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+  "reviewedSDKFiles": {
+    "Sources/AISDKProvider/LanguageModel/V3/LanguageModelV3CallOptions.swift": "8f9b8ff0124a72d9eed72d027f5a6e350189f3b642d9296d41c70079e7125807",
+    "Sources/OpenAIProvider/Chat/OpenAIChatLanguageModel.swift": "07b821dc98c58101f49c785df0d4f11f5b37d1128d2f7116b3c13ffe2405bde2",
+    "Sources/OpenAICompatibleProvider/Chat/OpenAICompatibleChatLanguageModel.swift": "5ba14177375c491891d344ac783e7d6504588c57f8a6fd3a80597370815f7e34"
+  },
+  "methods": 16,
+  "plannedNativeInvocations": 39,
+  "findings": [],
+  "reviewed": [
+    "All seven production deltas and complete new16-method fixture/helper suite.",
+    "Both original pinned Chat adapters emit requested raw chunks before typed content/tool parts.",
+    "Factory captures only OpenAI Chat and OpenAI-compatible, leaving Responses/Anthropic/Google raw policies unchanged.",
+    "All16 original CallOptions preserved, with caller raw visibility separate from private capture; review02 strengthens actual nonempty tool/required choice equality.",
+    "Nonempty first-choice refusal text preserves Unicode/whitespace and raw finish reason, typed terminal failure prevents empty retry and later tool authorization.",
+    "Original cancellation/network and SDK error-part precedence retained; partial text preserved.",
+    "Original direct transport uses the existing parser/session/capture/lifecycle and drains refusal at its normal terminal boundary.",
+    "New cases cover native/compatible same-chunk tool suppression, empty/null/wrong-type placeholders, one-byte direct transport, EOF/stop/length/content_filter/DONE and cancellation.",
+    "Fixture failure paths cancel and join owned consumers before unregistering exact local protocol state; no external provider request."
+  ],
+  "limits": [
+    "Native39 are authored and source-reviewed only; no compilation/runtime credit from reviewer.",
+    "Behavior is first Chat Completions choice refusal; no claim for unmodified Responses or other provider refusal formats.",
+    "Earlier already-published tool activity is not rolled back; the change blocks subsequent refused-response completion/dispatch.",
+    "Existing original36 and other accepted gates were not rerun."
+  ]
+}

@@ -1,0 +1,114 @@
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 539]
+[Planning deferred tasks]
+[8 / 54]
+[9 / 31] HanlinChatCore
+[12 / 39] HanlinChatCore
+[14 / 38] HanlinChatCore
+[19 / 38] HanlinChatCore
+[22 / 36] HanlinChatCore
+[22 / 36]
+[22 / 36] HanlinChatCore
+[27 / 36] HanlinChatCoreTests-product
+[30 / 42] HanlinChatCoreTests-product
+[32 / 42] HanlinChatCoreTests-product
+[38 / 42] HanlinChatCoreTests-product
+[40 / 42] HanlinChatCoreTests-product
+[42 / 42] HanlinChatCoreTests-product
+Build complete! (8,50 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original provider refusal boundaries" started.
+◇ Test parserPreservesEveryRefusalScalarAndOriginalFinishReason() started.
+✔ Test parserPreservesEveryRefusalScalarAndOriginalFinishReason() passed after 0.001 seconds.
+◇ Test placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+◇ Test case passing 1 argument representation → "null" to placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+◇ Test case passing 1 argument representation → "empty" to placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+◇ Test case passing 1 argument representation → "number" to placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+◇ Test case passing 1 argument representation → "bool" to placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+◇ Test case passing 1 argument representation → "object" to placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+◇ Test case passing 1 argument representation → "array" to placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) started.
+✔ Test placeholdersAndWrongTypedRefusalRetainTheOrdinaryAnswer(_:) with 6 test cases passed after 0.013 seconds.
+◇ Test originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+◇ Test case passing 1 argument scenario → "native/stop" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("stop"))
+◇ Test case passing 1 argument scenario → "native/length" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("length"))
+◇ Test case passing 1 argument scenario → "native/content_filter" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("content_filter"))
+◇ Test case passing 1 argument scenario → "native/done" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: nil)
+◇ Test case passing 1 argument scenario → "native/eof" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: nil)
+◇ Test case passing 1 argument scenario → "compatible/stop" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("stop"))
+◇ Test case passing 1 argument scenario → "compatible/length" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("length"))
+◇ Test case passing 1 argument scenario → "compatible/content_filter" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("content_filter"))
+◇ Test case passing 1 argument scenario → "compatible/done" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: nil)
+◇ Test case passing 1 argument scenario → "compatible/eof" to originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: nil)
+✔ Test originalSDKAdaptersPreserveRefusalAndNeverRetryAnExplicitRefusal(_:) with 10 test cases passed after 0.070 seconds.
+◇ Test refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry(_:) started.
+◇ Test case passing 1 argument native → false to refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("stop"))
+◇ Test case passing 1 argument native → true to refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("stop"))
+✔ Test refusalOnlyDoesNotBecomeBlankSuccessOrAnEmptyResponseRetry(_:) with 2 test cases passed after 0.011 seconds.
+◇ Test originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse(_:) started.
+◇ Test case passing 1 argument native → false to originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("length"))
+◇ Test case passing 1 argument native → true to originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("length"))
+✔ Test originalOfflineReplayReportsBothRefusalsWithoutReplayingTheCapturedResponse(_:) with 2 test cases passed after 0.035 seconds.
+◇ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+◇ Test case passing 1 argument setting → "default" to privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+✘ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) recorded an issue with 1 argument setting → "default" at HanlinProviderRefusalTests.swift:129:9: Expectation failed: try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools)
+↳ try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools) → <not evaluated>
+◇ Test case passing 1 argument setting → "off" to privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+✘ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) recorded an issue with 1 argument setting → "off" at HanlinProviderRefusalTests.swift:129:9: Expectation failed: try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools)
+↳ try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools) → <not evaluated>
+◇ Test case passing 1 argument setting → "on" to privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) started.
+✘ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) recorded an issue with 1 argument setting → "on" at HanlinProviderRefusalTests.swift:129:9: Expectation failed: try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools)
+↳ try JSONEncoder().encode(received.tools) == JSONEncoder().encode(options.tools) → <not evaluated>
+✘ Test privateRawCapturePreservesEveryOriginalOptionAndCallerVisibility(_:) with 3 test cases failed after 0.001 seconds with 3 issues.
+◇ Test nonChatWrapperPreservesItsOriginalRawPolicyAndMeaning() started.
+✔ Test nonChatWrapperPreservesItsOriginalRawPolicyAndMeaning() passed after 0.001 seconds.
+◇ Test privateRawChunksDoNotTurnTheOriginalEmptyRetryIntoVisibleOutput() started.
+✔ Test privateRawChunksDoNotTurnTheOriginalEmptyRetryIntoVisibleOutput() passed after 0.001 seconds.
+◇ Test priorToolActivityIsNotReplayedOrCompletedAfterRefusal() started.
+✔ Test priorToolActivityIsNotReplayedOrCompletedAfterRefusal() passed after 0.001 seconds.
+◇ Test originalSDKCannotDispatchAToolFromTheSameRefusedChunk(_:) started.
+◇ Test case passing 1 argument native → false to originalSDKCannotDispatchAToolFromTheSameRefusedChunk(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("tool_calls"))
+◇ Test case passing 1 argument native → true to originalSDKCannotDispatchAToolFromTheSameRefusedChunk(_:) started.
+streamText error: HanlinProviderRefusalError(message: "  לא אוכל🙂 العربية 漢字 é\r\n", providerFinishReason: Optional("tool_calls"))
+✔ Test originalSDKCannotDispatchAToolFromTheSameRefusedChunk(_:) with 2 test cases passed after 0.010 seconds.
+◇ Test originalSDKErrorPartIsNotReplacedByARefusal() started.
+✔ Test originalSDKErrorPartIsNotReplacedByARefusal() passed after 0.001 seconds.
+◇ Test thrownNetworkFailureIsNotReplacedByARefusal() started.
+✔ Test thrownNetworkFailureIsNotReplacedByARefusal() passed after 0.001 seconds.
+◇ Test cancelledSDKConsumerDrainsItsOriginalStreamWithoutRefusalCompletion() started.
+✔ Test cancelledSDKConsumerDrainsItsOriginalStreamWithoutRefusalCompletion() passed after 0.014 seconds.
+◇ Test originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) started.
+◇ Test case passing 1 argument ending → "stop" to originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) started.
+◇ Test case passing 1 argument ending → "length" to originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) started.
+◇ Test case passing 1 argument ending → "content_filter" to originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) started.
+◇ Test case passing 1 argument ending → "done" to originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) started.
+◇ Test case passing 1 argument ending → "eof" to originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) started.
+✔ Test originalDirectTransportCannotPublishRefusedCompletionOrToolDispatch(_:) with 5 test cases passed after 0.316 seconds.
+◇ Test directNetworkFailureKeepsItsOriginalCauseAfterRefusal() started.
+✔ Test directNetworkFailureKeepsItsOriginalCauseAfterRefusal() passed after 0.074 seconds.
+◇ Test directCancellationDoesNotPublishARefusalOrSuccessfulCompletion() started.
+✔ Test directCancellationDoesNotPublishARefusalOrSuccessfulCompletion() passed after 0.088 seconds.
+✘ Suite "Original provider refusal boundaries" failed after 0.642 seconds with 3 issues.
+↳ /// Exercises the original parser, model wrapper, provider adapters and transport.
+↳ /// All response bytes are local fixtures; no external provider endpoint is called.
+✘ Test run with 16 tests in 1 suite failed after 0.642 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - HanlinChatCoreTests (Swift Testing)
