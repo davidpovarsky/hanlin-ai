@@ -1764,10 +1764,11 @@ private final class HanlinAskPublicEntryLoopbackServer: @unchecked Sendable {
             stopped = true
             if let activeClient { Darwin.shutdown(activeClient, SHUT_RDWR) }
         }
-        let completed = completed
-        let joined = await Task.detached {
-            completed.wait(timeout: .now() + 10) == .success
-        }.value
+        let joined = await withCheckedContinuation { continuation in
+            let pending = JoinOnce(continuation)
+            completed.notify(queue: .global()) { pending.finish(true) }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 10) { pending.finish(false) }
+        }
         guard joined else { throw URLError(.timedOut) }
         if let failure = lock.withLock({ failure }) { throw failure }
     }
@@ -1882,6 +1883,22 @@ private final class HanlinAskPublicEntryLoopbackServer: @unchecked Sendable {
             return request
         }
         return nil
+    }
+
+    /// Group completion and the finite timeout race through one continuation.
+    /// No cooperative executor thread blocks while the owned worker drains.
+    private final class JoinOnce: @unchecked Sendable {
+        private let lock = NSLock()
+        private var continuation: CheckedContinuation<Bool, Never>?
+        init(_ continuation: CheckedContinuation<Bool, Never>) { self.continuation = continuation }
+        func finish(_ joined: Bool) {
+            let pending = lock.withLock {
+                let current = continuation
+                continuation = nil
+                return current
+            }
+            pending?.resume(returning: joined)
+        }
     }
 
     private final class SocketClient: NSObject, URLProtocolClient, @unchecked Sendable {
