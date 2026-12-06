@@ -1031,17 +1031,20 @@ struct HanlinAskTemporaryConversationTests {
             context = application.modelContainer.mainContext
             let company = "TEMPORARY_OWNER_TEST_" + UUID().uuidString
             model = AllModels(name: "original-temporary-model", displayName: "Original temporary model",
-                position: 99_999, company: company)
+                position: 99_999, company: company, systemProvision: false)
             provider = APIKeys(name: "Original temporary owner fixture", company: company,
                 key: "fixture-only-never-network", isHidden: false, from: .custom, autoProbeCapabilities: false)
             context.insert(model); context.insert(provider)
             try context.save()
             try #require(provider.resolvedKey == "fixture-only-never-network")
+            try #require(!model.systemProvision && !model.isDeleted && model.modelContext === context)
         }
 
         func create() throws -> HanlinTemporaryConversationOwner {
+            try #require(!model.isDeleted && model.modelContext === context)
             let id = try application.createTemporaryConversation(title: "Temporary original owner", modelID: model.id)
             let owner = try application.temporaryConversationOwner(id)
+            try #require(!model.isDeleted && owner.record.selectedModelID == model.id)
             owners.append(owner)
             return owner
         }
