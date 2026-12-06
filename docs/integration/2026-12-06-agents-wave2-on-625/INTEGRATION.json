@@ -1,0 +1,333 @@
+{
+  "application_membership": {
+    "after": 758,
+    "before": 755,
+    "dependency_or_product_changes": false,
+    "new_sources": [
+      "Downstream/Agents/HanlinWorkflowGraphProjection.swift",
+      "Downstream/Agents/HanlinWorkflowGraphView.swift",
+      "Downstream/RuntimeCore/UI/NodePackageOperationPresentation.swift"
+    ]
+  },
+  "asana": [
+    {
+      "assignee_at_read": null,
+      "contribution": "Original Node package operation presentation and standalone MiniApps NativeValues/structured-value editing.",
+      "dependencies_are": "Task-note and source requirements; formal Asana dependency edges were not returned by the bounded task reads.",
+      "gid": "1221078484607767",
+      "name": "W4 MiniApps",
+      "parent_gid": "1221078279485730",
+      "remaining": [
+        "Qualify canonical Host preparation with original locked Node24.5.0 and source/SDK/native fingerprints.",
+        "Build and exercise actual standalone MiniApps Studio: typed-value Apply/save/cancel, stale draft owner, dynamic-reference protection and original value/schema semantics.",
+        "Run actual package lifetime/isolation/catalog-return/external-modal drivers, plus original import/run and English/Hebrew/RTL/Dynamic Type acceptance.",
+        "W4's broader catalog/runtime/bridge obligations remain, including at least five generated demo classes, build/install/open/run/interact, persisted state/actions, invalid inputs, host isolation, engine matrix and native visual/performance evidence."
+      ],
+      "state_at_read": "open",
+      "whole_task_complete": false
+    },
+    {
+      "assignee_at_read": null,
+      "contribution": "Recovered graph projection/view and guarded hooks into the original workflow Library and StepEditor.",
+      "dependencies_are": "Task-note and source requirements; Core AGENT10 retained-version authority is a separately owned source dependency, not an asserted formal Asana edge.",
+      "gid": "1221038509373836",
+      "name": "AGENT04 Workflows",
+      "parent_gid": "1221038420226416",
+      "remaining": [
+        "Compile original App and run actual graph navigation/editing, nested-editor freshness, validation, save, import/export and original runtime dispatch.",
+        "Validate English/Hebrew, RTL, Dynamic Type, window resizing and retained drafts in the actual App.",
+        "Qualify original execution/journal/checkpoint/replay and cancellation/error behavior without changing Definition DTO or creating another scheduler.",
+        "Broader AGENT04 acceptance remains: saved/reused/versioned workflows, branch/parallel/loop/subflow, document→OCR→specialist→review→PDF/document→file/CloudKit flow and UI/tool/SDK invocation."
+      ],
+      "state_at_read": "open",
+      "whole_task_complete": false
+    }
+  ],
+  "baseline": "625821495e5f8180714e30aad8f48d9b353d02cc",
+  "branch": "hanlin/agents-wave2-integration-62582149-7d404929",
+  "current_preparation": {
+    "canonical_generators_and_checks": "PASS",
+    "diff_check": "PASS",
+    "host_reprepare_required": true,
+    "native_app_builds": 0,
+    "simulator_calls": 0,
+    "source_patch_sha256": "f9b54e349a295cf8c02e60231a48ce604f53ae4b9cc964b382f1ed491d1757d9",
+    "source_receipt_sha256": "3b66e67979c057cf8eaf496018625c4662ddc0c12ef5b362c02c200082f9e1cc",
+    "tests": 0
+  },
+  "excluded_future_work": [
+    {
+      "reason": "Isolated SDK UI Lab13; parent's02:57 census explicitly excludes production merging. No fetch or source intake.",
+      "source": "595530cbb8e131e58bb667418a6f4d8870968dc9",
+      "task_gid": "1221195849791631"
+    },
+    {
+      "reason": "Later ShareCompact P1 extension/SDK host work; outside the exact preserved19-path scope.",
+      "task_gid": "1221196545910356"
+    }
+  ],
+  "existing_original_ui_selectors": [
+    "MiniAppsNativeScriptPackageWindowUITests/testDifferentPackagesKeepModulesResourcesAndCallbacksWhenCompletingInReverseOrder()",
+    "MiniAppsNativeScriptPackageWindowUITests/testCancellingOnePackageKeepsOtherPackageAndItsPreparedCallbackAlive()",
+    "MiniAppsNativeScriptPackageWindowUITests/testReturningToCatalogKeepsPendingRequestInExistingRootWindow()",
+    "MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal()"
+  ],
+  "first_release_changed": false,
+  "format_version": 1,
+  "generated_paths": [
+    "Package.swift",
+    "docs/agent-sdk/unified-package-manifest.json",
+    "AI_HLY.xcodeproj/project.pbxproj"
+  ],
+  "historical_commits": [
+    {
+      "purpose": "Node package presentation ownership",
+      "sha": "05f9da9f5aa8483bc676a2b874385aac97007b3d"
+    },
+    {
+      "purpose": "Canonical visual-fixture paths; already present in release baseline",
+      "sha": "27cf3a75ebedc85957b875489e034c0b638943b5"
+    },
+    {
+      "purpose": "Node presentation component evidence",
+      "sha": "2cef1e9e592f7da458b2a89ec4893434241bed09"
+    },
+    {
+      "purpose": "Original NativeScript typed-value editor",
+      "sha": "b4c643505d84bf2b50de5786235320bd7fff924e"
+    },
+    {
+      "purpose": "Retained native draft owner and original unit documentation",
+      "sha": "69820ec1768d757c72d9582765031e94afb93b28"
+    },
+    {
+      "purpose": "Structured-value compatibility and NativeValues evidence",
+      "sha": "c4783e5ba680e671ee8a8d49e64d005b856f507e"
+    },
+    {
+      "purpose": "Recovery of original local workflow graph source",
+      "sha": "e149b309eaa4f082375573f88fe8f1fafc27f7d0"
+    },
+    {
+      "purpose": "Actual original SDK declaration qualification",
+      "sha": "b7eb8c43e21b460ad143c3b7c418b0d7502aa47b"
+    },
+    {
+      "purpose": "Workflow graph hooks through original live editor bindings",
+      "sha": "8c72d7b60f6c67fac7d40af5f816328901af1dd7"
+    },
+    {
+      "purpose": "Original Swift consumer evidence",
+      "sha": "18a8292f196c022b86c882ff480005ce7dd5ee8e"
+    },
+    {
+      "purpose": "Preserved next-wave handoff and gate mapping",
+      "sha": "07bd2a93dea42dfa4fc6593751b12d5ffb0fb9bf"
+    },
+    {
+      "purpose": "Correct existing external-modal selector",
+      "sha": "f46a2ebf1406e99036fa8121a7796d531730c91d"
+    }
+  ],
+  "historical_proof": {
+    "commit": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+    "copied_into_candidate_tree": 0,
+    "limits": [
+      "Historical passes retain their original source/toolchain binding; no current merged App or Host qualification.",
+      "Actual SDK Swift five invocations span initial/corrected focused runs, not a new all-green run.",
+      "Actual SDK Node closure is114/115 identical; current baseline's host-bootstrap diagnostic is deliberately retained."
+    ],
+    "observed_original_pass_invocations": {
+      "actual_sdk_node": 7,
+      "actual_sdk_swift": 5,
+      "native_values_swift": 64,
+      "node_presentation": 32,
+      "workflow_projection": 42
+    },
+    "preserved_documents": 68,
+    "root": "docs/integration/2026-12-05-agents-nextwave",
+    "scopes": [
+      {
+        "count": 2,
+        "historical_receipt": "docs/integration/2026-12-05-agents-nextwave/NODE-PRESENTATION-INPUT.json",
+        "historical_receipt_commit": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+        "historical_receipt_sha256": "eb031ceb154382d1b8caa84a9176b8f5f7aec6b08632dc34cb03f83876fb4ac0",
+        "matched": 2,
+        "mismatches": [],
+        "scope": "node-presentation"
+      },
+      {
+        "count": 5,
+        "historical_receipt": "docs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-INPUT.json",
+        "historical_receipt_commit": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+        "historical_receipt_sha256": "1c89ca9bd6e30489f00fec133f64178925a530d7ceb81bae93f3d31406360693",
+        "matched": 5,
+        "mismatches": [],
+        "scope": "native-values-swift"
+      },
+      {
+        "count": 55,
+        "historical_receipt": "docs/integration/2026-12-05-agents-nextwave/workflow-graph/WORKFLOW-NATIVE-INPUTS.json",
+        "historical_receipt_commit": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+        "historical_receipt_sha256": "ee5c100af6154c7a2033a7aad8b47b575fdc28d885f6d180c9d2766e9b458509",
+        "matched": 55,
+        "mismatches": [],
+        "scope": "workflow-projection"
+      },
+      {
+        "count": 115,
+        "historical_receipt": "docs/integration/2026-12-05-agents-nextwave/actual-native-sdk/SOURCE-AND-ACCEPTANCE.json",
+        "historical_receipt_commit": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+        "historical_receipt_sha256": "d796c7f8c1f2d26a0a09f01847ed82c0e2d6b2007febe0656da626ff335dc404",
+        "matched": 114,
+        "mismatches": [
+          {
+            "candidate_sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2",
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+            "recorded_matches_candidate": false,
+            "recorded_sha256": "dcefef013c3a86fba4a8419a8aa42114f415419cff88342de309d7d727f98140"
+          }
+        ],
+        "scope": "actual-sdk-node"
+      },
+      {
+        "count": 4,
+        "historical_receipt": "docs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/ACTUAL-SDK-SWIFT-CONSUMER-ACCEPTANCE.json",
+        "historical_receipt_commit": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+        "historical_receipt_sha256": "8978727e196631aeec5dd30b4c6b09d5addd05d02522ad512f8da57a6fd502e7",
+        "matched": 4,
+        "mismatches": [],
+        "scope": "actual-sdk-swift"
+      }
+    ],
+    "source_equivalence_receipt_sha256": "9c9631462220b0298ff1f241035e0b0c12594a7a562a7b9f468ce74b75fb6fe8"
+  },
+  "ownership": {
+    "asana_assignee_claim": false,
+    "final_integration_native_release": "/root",
+    "independent_visual_ui": "/root/asana_acceptance",
+    "miniapps_node_workflow_ui": "/root/mac2_source_recovery",
+    "retained_agent_authority": "/root/handoff_mail"
+  },
+  "preserved_future": "f46a2ebf1406e99036fa8121a7796d531730c91d",
+  "product_paths": [
+    {
+      "bytes": 18664,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkflowLibraryView.swift",
+      "sha256": "5f3fbf9a198995ac18b92a56f60d8c73d4f83b233353088394461c90a99c02bb"
+    },
+    {
+      "bytes": 7961,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowGraphProjection.swift",
+      "sha256": "a956031c0a65c7817a30c281c60751a3b16df6af904d005c11fcbc4769041cf2"
+    },
+    {
+      "bytes": 15729,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowGraphView.swift",
+      "sha256": "5926b313232ebdf2a81fbfc3a7e378922642a54102667400355f9bb21f6ff0fa"
+    },
+    {
+      "bytes": 22356,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowStepsEditor.swift",
+      "sha256": "abbf84f15e2f68eadb12153d5800db338ef77787d79ba9b4cf06767984ae326f"
+    },
+    {
+      "bytes": 24555,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "sha256": "b9b9b081380d1440809483c37ee2f894361de08511a818d663de51a5db824614"
+    },
+    {
+      "bytes": 95975,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "cf6485653e364df3ae26c7dac8d28aed8717ebc82022e07b6bbc24f88a4e8a5a"
+    },
+    {
+      "bytes": 15022,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+      "sha256": "827fb0167b40c8e90bf5be7c0b6f44945d6232d54287a56ad215daed430c79b8"
+    },
+    {
+      "bytes": 20761,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+      "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c"
+    },
+    {
+      "bytes": 3881,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/NodePackageOperationPresentation.swift",
+      "sha256": "bff36357b6bec193b5583dfec9bc4aa157a348beb26c20a8d6ea28c00063de0c"
+    },
+    {
+      "bytes": 11977,
+      "equals_original_f46": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/NodePackagesView.swift",
+      "sha256": "189e8d832194864bd3dae0e3c278c6f178202bd6252ead7dcb5c1c21fad8a8ce"
+    },
+    {
+      "bytes": 12766,
+      "equals_original_f46": true,
+      "path": "AI_HLYTests/HanlinWorkflowGraphProjectionTests.swift",
+      "sha256": "586fcfc84fe98a647b1da202946f9ae000ade9c005f561372858d178a2ea0496"
+    },
+    {
+      "bytes": 11476,
+      "equals_original_f46": true,
+      "path": "AI_HLYTests/NodePackagesPresentationTests.swift",
+      "sha256": "033ae4de1f01ae6e437fc8acbee05f44aee64157c58c9725809fc57f88ce2296"
+    },
+    {
+      "bytes": 88493,
+      "equals_original_f46": true,
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "sha256": "05e9f3bcec9ccaf8bcdc599f7cae08086aa44a0996f6e12982536c97fdb3efd5"
+    },
+    {
+      "bytes": 17810,
+      "equals_original_f46": true,
+      "path": "HanlinMiniAppsApp/MiniAppsStudioNativeValuesView.swift",
+      "sha256": "1329bed5fe9554fbd97ad3cce9aef8c47756febd38f94814d614a48a639add0d"
+    },
+    {
+      "bytes": 21063,
+      "equals_original_f46": true,
+      "path": "HanlinMiniAppsApp/MiniAppsStudioStructuredValuesView.swift",
+      "sha256": "37a5e7423ac8f6a2bfda91601f7763a63026b50605397cbea32f643a6b2c101c"
+    },
+    {
+      "bytes": 12173,
+      "equals_original_f46": true,
+      "path": "HanlinMiniAppsApp/MiniAppsVisualNativeValues.swift",
+      "sha256": "67ddea09a5b52221c806ab872049eb949e447e8ced3fe03338bf7598eb8d02ef"
+    },
+    {
+      "bytes": 23739,
+      "equals_original_f46": true,
+      "path": "HanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift",
+      "sha256": "6a0261e017906ad74e201492fd12b3570c6f1901f5c1644c667d32586162597d"
+    },
+    {
+      "bytes": 12302,
+      "equals_original_f46": true,
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualNativeValues.xcstrings",
+      "sha256": "42b0bee75ad8eb8c5d70084af7ed921ab4a4d74056a7a2d230e995f58cf9b54d"
+    },
+    {
+      "bytes": 16269,
+      "equals_original_f46": true,
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowGraph.xcstrings",
+      "sha256": "21ef12a403c1c2845a34530f4f8b36ae30cb162da105fc01fa80b9dc9979bc80"
+    }
+  ],
+  "source_integration_commit": "149fe081e399c7ebf3fa18d2a5733a102edffefe",
+  "source_integration_tree": "3c854f563197e151392aed3c5751a6256826020a",
+  "status": "SOURCE_PREPARED_NATIVE_ACCEPTANCE_PENDING",
+  "studio_product_boundary": "Studio remains in standalone HanlinMiniApps; no Studio added inside HanlinAI."
+}
