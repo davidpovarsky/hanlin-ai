@@ -1,0 +1,148 @@
+{
+  "allOwnedGroupsEmpty": true,
+  "atUTC": "2026-12-06T15:11:33.903611+00:00",
+  "claims": {
+    "extensionAPICompile": "PASS",
+    "fullApplicationBuild": false,
+    "fullExtensionBuild": false,
+    "nativeReplay": 0,
+    "newUIKitRuntime": "NOT_RUN",
+    "newUIKitTestSourceTypecheck": 5,
+    "originalTargetSourceFiles": 64,
+    "sourceMutations": 0,
+    "transitiveBinaryExtensionSafety": "NOT_CLAIMED",
+    "xcodeFirstLaunch": "UNRESOLVED_69"
+  },
+  "files": [
+    {
+      "bytes": 1697,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/ADMISSION.json",
+      "path": "native/ADMISSION.json",
+      "sha256": "811684fb62edbaa1fc15219f285b2c4942dc8b91ae86819e840d497639478c7f"
+    },
+    {
+      "bytes": 2463,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/RESULT.json",
+      "path": "native/RESULT.json",
+      "sha256": "7476b1c4f0911aa4f358d98fca7ffdaa6cb6963be8512da354ebda9a491be4f0"
+    },
+    {
+      "bytes": 13832,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/module.process.json",
+      "path": "native/module.process.json",
+      "sha256": "3792c1c839b2de305b976fce18bbc469a0d22af4ff7a9dbc194f6f431b51e8c3"
+    },
+    {
+      "bytes": 3082,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/module.stderr",
+      "path": "native/module.stderr",
+      "sha256": "cf96237cd9834b6c377e61da981c806b85b98507f2cb201df5ea59507cae1a0c"
+    },
+    {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/module.stdout",
+      "path": "native/module.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3747,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/tests.process.json",
+      "path": "native/tests.process.json",
+      "sha256": "8e7cd05eb8698e123cb0870659e88875345807c8fc4074a80c720401e4408928"
+    },
+    {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/tests.stderr",
+      "path": "native/tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/compile-attempt01/tests.stdout",
+      "path": "native/tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1843,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/COMPILER-BINDINGS.json",
+      "path": "binding/COMPILER-BINDINGS.json",
+      "sha256": "63c4d898681bcf3ff912e79a5f6f31618b74ae2ed4102b87571024f601df7f62"
+    },
+    {
+      "bytes": 546,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/MANAGED-PLAN.json",
+      "path": "binding/MANAGED-PLAN.json",
+      "sha256": "2bf67f0eb50df3e0c1ef7f1f67f51f692fd4046fc41c061e0ef35c638d49c72a"
+    },
+    {
+      "bytes": 808,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/SOURCE-INTAKE.json",
+      "path": "binding/SOURCE-INTAKE.json",
+      "sha256": "cecab633fe87631a605ae0007e085834bfad6ca98ddb97cd187ea174917cd2c5"
+    },
+    {
+      "bytes": 12896,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/module-argv.json",
+      "path": "binding/module-argv.json",
+      "sha256": "a92bed83757f18e501ed84e9ac8c6dfa3748f21d1c871a65e86ea8cfba5f20ea"
+    },
+    {
+      "bytes": 2928,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/evidence/tests-argv.json",
+      "path": "binding/tests-argv.json",
+      "sha256": "282ac44a184fd5cfefe1482892a7007471e3bb75e58ca981eeb19ee0ecdbb2b3"
+    },
+    {
+      "bytes": 103090,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/workspace/INPUTS.json",
+      "path": "binding/INPUTS.json",
+      "sha256": "237e1a6cb9a9e3b928a6e8ae1725980d9c1daf2797ea5375b4dc647afd92b2b5"
+    },
+    {
+      "bytes": 6514,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/run-original-sdk-extension-119e33c-attempt01.py",
+      "path": "binding/run-original-sdk-extension-119e33c-attempt01.py",
+      "sha256": "2fa4bc7b759a52aa4045e5f669b7960377a3ca57d68a3102d677acc513263885"
+    },
+    {
+      "bytes": 16944,
+      "origin": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/workspace/proof/native_helpers/execution.py",
+      "path": "binding/original-execution.py",
+      "sha256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146"
+    },
+    {
+      "bytes": 149,
+      "origin": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.abi.json",
+      "path": "module/HanlinChatUI.abi.json",
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "bytes": 60984,
+      "origin": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.swiftdoc",
+      "path": "module/HanlinChatUI.swiftdoc",
+      "sha256": "b20f10d4bfc720ddb013afc95d4375d013e2d43c63fbdba78eae402d15db30e9"
+    },
+    {
+      "bytes": 1273724,
+      "origin": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.swiftmodule",
+      "path": "module/HanlinChatUI.swiftmodule",
+      "sha256": "de49a8bc824b91c58efa606a6ed0677b6da4badb90b169fb1c18acfb8da003f4"
+    },
+    {
+      "bytes": 227648,
+      "origin": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.swiftsourceinfo",
+      "path": "module/HanlinChatUI.swiftsourceinfo",
+      "sha256": "62ad43a50460e8fb9f2268988e547bbcda8dd88ada38e6b7f367ed5a27d72024"
+    }
+  ],
+  "inputManifestSHA256": "237e1a6cb9a9e3b928a6e8ae1725980d9c1daf2797ea5375b4dc647afd92b2b5",
+  "owner": "/root/hanlin_release",
+  "parentConversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "resultSHA256": "7476b1c4f0911aa4f358d98fca7ffdaa6cb6963be8512da354ebda9a491be4f0",
+  "retainedInputTar": {
+    "path": "/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/richdocument-compiler-inputs-119e33c.tar",
+    "sha256": "dc4daf59069d9864d7aef3b8b142db560966ea369ad0a809eddb3ddc11199ed6"
+  },
+  "source": "119e33c86cdf8f9fb8850d48e91d6a36649759c8",
+  "status": "CLOSED_COMPILER_CUSTODY_VERIFIED"
+}

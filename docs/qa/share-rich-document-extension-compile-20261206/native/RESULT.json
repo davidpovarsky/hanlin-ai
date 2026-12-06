@@ -1,0 +1,60 @@
+{
+  "allOwnedGroupsEmpty": true,
+  "finishedUTC": "2026-12-06T15:06:48.871640+00:00",
+  "fullApplicationBuild": false,
+  "globalManagerModified": false,
+  "nativeCommands": 2,
+  "outputs": [
+    {
+      "bytes": 149,
+      "path": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.abi.json",
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "bytes": 60984,
+      "path": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.swiftdoc",
+      "sha256": "b20f10d4bfc720ddb013afc95d4375d013e2d43c63fbdba78eae402d15db30e9"
+    },
+    {
+      "bytes": 1273724,
+      "path": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.swiftmodule",
+      "sha256": "de49a8bc824b91c58efa606a6ed0677b6da4badb90b169fb1c18acfb8da003f4"
+    },
+    {
+      "bytes": 227648,
+      "path": "/Users/m1/caches/managed/derived/f8cb215eaa1739f3991eacc2/richdocument-119e33c/modules/HanlinChatUI.swiftsourceinfo",
+      "sha256": "62ad43a50460e8fb9f2268988e547bbcda8dd88ada38e6b7f367ed5a27d72024"
+    }
+  ],
+  "runtimeTests": "NOT_RUN",
+  "simulatorInvocations": 0,
+  "source": "119e33c86cdf8f9fb8850d48e91d6a36649759c8",
+  "sourceManifestSHA256": "237e1a6cb9a9e3b928a6e8ae1725980d9c1daf2797ea5375b4dc647afd92b2b5",
+  "stages": [
+    {
+      "elapsedSeconds": 32.251,
+      "label": "module",
+      "ownedGroupEmpty": true,
+      "ownedProcessGroup": 25323,
+      "processSHA256": "3792c1c839b2de305b976fce18bbc469a0d22af4ff7a9dbc194f6f431b51e8c3",
+      "returncode": 0,
+      "stderrSHA256": "cf96237cd9834b6c377e61da981c806b85b98507f2cb201df5ea59507cae1a0c",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timedOut": false
+    },
+    {
+      "elapsedSeconds": 8.506,
+      "label": "tests",
+      "ownedGroupEmpty": true,
+      "ownedProcessGroup": 25739,
+      "processSHA256": "8e7cd05eb8698e123cb0870659e88875345807c8fc4074a80c720401e4408928",
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timedOut": false
+    }
+  ],
+  "startedUTC": "2026-12-06T15:06:04.002568+00:00",
+  "status": "EXTENSION_MODULE_AND_FIVE_TEST_SOURCE_TYPECHECK_PASS",
+  "xcodebuildInvocations": 0
+}
