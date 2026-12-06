@@ -45,6 +45,7 @@ struct LabMessage: Identifiable {
 final class LabSession {
     let draft = HanlinComposerDraft()
     let plugins = LabPluginStore()
+    static let photoLimit = 10
     var images: [LabImageAttachment] = []
     var files: [LabFileAttachment] = []
     private(set) var draftGeneration = UUID()
@@ -70,7 +71,7 @@ final class LabSession {
     }
 
     func addImage(_ image: UIImage) {
-        guard images.count < 5 else { return }
+        guard images.count < Self.photoLimit else { return }
         images.append(.init(image: image))
     }
 
@@ -97,11 +98,17 @@ final class LabSession {
 
     func loadDrawerFixture() {
         let args = ProcessInfo.processInfo.arguments
-        let sentFixture = args.contains("-LabSentMediaFixture") || args.contains("-LabSentSinglePhotoFixture")
+        let gridFixture = args.contains("-LabSentNinePhotosFixture") || args.contains("-LabSentFivePhotosFixture")
+        let sentFixture = args.contains("-LabSentMediaFixture") || args.contains("-LabSentSinglePhotoFixture") || gridFixture
         let fileOnly = args.contains("-LabDrawerFileOnlyFixture") || args.contains("-LabDrawerIPAFixture")
         guard args.contains("-LabDrawerFixture") || fileOnly || sentFixture,
               images.isEmpty, files.isEmpty, plugins.selected.isEmpty else { return }
-        let colors: [UIColor] = fileOnly ? [] : (args.contains("-LabSentSinglePhotoFixture") ? [.systemTeal] : [.systemTeal, .systemIndigo])
+        let colors: [UIColor]
+        if fileOnly { colors = [] }
+        else if gridFixture {
+            let count = args.contains("-LabSentFivePhotosFixture") ? 5 : 9
+            colors = (0..<count).map { UIColor(hue: CGFloat($0) / 9, saturation: 0.65, brightness: 0.75, alpha: 1) }
+        } else { colors = args.contains("-LabSentSinglePhotoFixture") ? [.systemTeal] : [.systemTeal, .systemIndigo] }
         for (index, color) in colors.enumerated() {
             let size = sentFixture ? (index == 0 ? CGSize(width: 240, height: 400) : CGSize(width: 400, height: 200)) : CGSize(width: 280, height: 220)
             let rendered = UIGraphicsImageRenderer(size: size).image { context in
@@ -116,7 +123,7 @@ final class LabSession {
             }
             addImage(rendered)
         }
-        if args.contains("-LabSentSinglePhotoFixture") { return }
+        if args.contains("-LabSentSinglePhotoFixture") || gridFixture { return }
         let id = UUID()
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinLabAttachments", isDirectory: true).appendingPathComponent(id.uuidString, isDirectory: true)
         do {
@@ -139,6 +146,17 @@ final class LabSession {
                 try Data("const greeting = 'Hanlin';".utf8).write(to: jsURL)
                 files.append(.init(id: jsID, url: jsURL, name: "Script.js", directory: jsFolder))
             } catch { try? FileManager.default.removeItem(at: jsFolder) }
+        }
+        if args.contains("-LabSentMediaFixture"), let image = images.first?.image,
+           let data = image.jpegData(compressionQuality: 0.9) {
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let source = folder.appendingPathComponent("ImportedPhoto.jpg")
+                try data.write(to: source)
+                files.append(try LabFileAttachment.localCopy(source))
+            } catch {}
+            try? FileManager.default.removeItem(at: folder)
         }
         if args.contains("-LabDrawerIPAFixture") {
             let id = UUID()
@@ -883,6 +901,7 @@ private struct LabExperimentRoot: View {
         .preferredColorScheme(session.demoScheme)
         .task {
             #if targetEnvironment(simulator)
+            if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }
             session.loadDrawerFixture()
             session.loadScrollStabilityFixture()
             if ProcessInfo.processInfo.arguments.contains("-LabReasoningOnlyFixture") {
@@ -1019,13 +1038,13 @@ private struct LabChat: View {
 
     private func openPhotos() {
         closePanel()
-        guard session.images.count < 5 else { return }
+        guard session.images.count < LabSession.photoLimit else { return }
         showsPhotoPicker = true
     }
 
     private func openCamera() {
         closePanel()
-        guard session.images.count < 5 else { return }
+        guard session.images.count < LabSession.photoLimit else { return }
         if UIImagePickerController.isSourceTypeAvailable(.camera) { showsCamera = true }
         else { cameraUnavailable = true }
     }
@@ -1122,13 +1141,13 @@ private struct LabChat: View {
                     LabAttachmentTileLabel(title: hebrew ? "מצלמה" : "Camera", icon: "camera.fill")
                 }
                 .buttonStyle(LabSolidPressStyle())
-                .disabled(session.images.count >= 5)
+                .disabled(session.images.count >= LabSession.photoLimit)
                 .accessibilityIdentifier("lab-attach-camera")
                 Button(action: openPhotos) {
                     LabAttachmentTileLabel(title: hebrew ? "תמונות" : "Photos", icon: "photo.on.rectangle")
                 }
                 .buttonStyle(LabSolidPressStyle())
-                .disabled(session.images.count >= 5)
+                .disabled(session.images.count >= LabSession.photoLimit)
                 .accessibilityIdentifier("lab-attach-photos")
                 Button {
                     closePanel()
@@ -1362,7 +1381,7 @@ private struct LabChat: View {
             Text(hebrew ? "אין מצלמה זמינה בסביבת ההדגמה הזו." : "No camera is available in this environment.")
         }
         .photosPicker(isPresented: $showsPhotoPicker, selection: $photos,
-                      maxSelectionCount: max(1, 5 - session.images.count), matching: .images)
+                      maxSelectionCount: max(1, LabSession.photoLimit - session.images.count), matching: .images)
         .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.data], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):
@@ -1389,7 +1408,7 @@ private struct LabChat: View {
             photos = []
             Task { @MainActor in
                 for item in items {
-                    guard session.draftGeneration == generation, session.images.count < 5 else { break }
+                    guard session.draftGeneration == generation, session.images.count < LabSession.photoLimit else { break }
                     do {
                         if let data = try await item.loadTransferable(type: Data.self), let image = UIImage(data: data),
                            session.draftGeneration == generation {
@@ -1550,10 +1569,20 @@ private struct LabMessageRow: View {
         })
     }
 
+    private var right: HorizontalAlignment { direction == .rightToLeft ? .leading : .trailing }
+    private var rightAlignment: Alignment { Alignment(horizontal: right, vertical: .center) }
+
+    private var sentMedia: [(image: UIImage, attachment: LabAttachmentPreview)] {
+        message.imageAttachments.map { ($0.image, .image($0)) }
+        + message.fileAttachments.compactMap { file in
+            file.imagePreview.map { ($0, .file(file)) }
+        }
+    }
+
     var body: some View {
         Group {
             if message.isUser {
-                VStack(alignment: .trailing, spacing: 7) {
+                VStack(alignment: right, spacing: 7) {
                     if !message.selections.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 5) {
@@ -1564,28 +1593,28 @@ private struct LabMessageRow: View {
                         }
                         .accessibilityIdentifier("sent-plugin-snapshot")
                     }
-                    if !message.imageAttachments.isEmpty {
-                        HanlinMessageImageAttachments(images: message.imageAttachments.map(\.image),
+                    if !sentMedia.isEmpty {
+                        HanlinMessageImageAttachments(images: sentMedia.map(\.image),
                             onOpen: { image in
-                                if let item = message.imageAttachments.first(where: { $0.image === image }) {
-                                    onOpenAttachment(.image(item))
+                                if let item = sentMedia.first(where: { $0.image === image }) {
+                                    onOpenAttachment(item.attachment)
                                 }
                             }, copyImage: { UIPasteboard.general.image = $0 },
-                            inlineMaxWidth: min(320, containerWidth * 0.75))
+                            inlineMaxWidth: min(420, containerWidth * 0.72))
                     }
-                    ForEach(message.fileAttachments) { file in
-                        LabSentFileRow(file: file, width: min(270, containerWidth * 0.75)) {
+                    ForEach(message.fileAttachments.filter { $0.imagePreview == nil }) { file in
+                        LabSentFileRow(file: file, width: min(260, containerWidth * 0.72)) {
                             onOpenAttachment(.file(file))
                         }
                     }
                     if !message.text.isEmpty {
-                        HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth) {
+                        HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth, physicalRight: true) {
                             HanlinMessageActionMenu(actions: actions.userMenu)
                         }
                         .layoutPriority(1)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .trailing)
+                .frame(maxWidth: .infinity, alignment: rightAlignment)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("lab-sent-message")
             } else {

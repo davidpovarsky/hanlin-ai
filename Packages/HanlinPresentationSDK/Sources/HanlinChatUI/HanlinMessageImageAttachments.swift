@@ -14,6 +14,7 @@ public struct HanlinMessageImageAttachments: View {
     private let copyImage: ((UIImage) -> Void)?
     private let saveImage: ((UIImage) -> Void)?
     private let inlineMaxWidth: CGFloat?
+    @Environment(\.layoutDirection) private var direction
 
     public init(images: [UIImage], isAssistant: Bool = false, temporaryRecord: Bool = false,
                 onOpen: ((UIImage) -> Void)? = nil, copyImage: ((UIImage) -> Void)? = nil,
@@ -45,35 +46,52 @@ public struct HanlinMessageImageAttachments: View {
         return actions
     }
 
-    /// Natural-aspect, borderless user media. The explicit opt-in preserves
-    /// the existing attachment strip contract for other SDK consumers.
+    /// Single images retain their aspect ratio. Multiple images form a
+    /// compact, right-anchored gallery of equal square previews, with the
+    /// original uncropped image available through the existing open action.
     private func inlineUserBody(width: CGFloat) -> some View {
         let media = images ?? []
-        let limit = max(1, min(320, width))
-        let columns = media.count > 1 ? 2 : 1
-        let tileWidth = (limit - CGFloat(columns - 1) * 6) / CGFloat(columns)
-        return VStack(alignment: .trailing, spacing: 6) {
-            ForEach(Array(stride(from: 0, to: media.count, by: columns)), id: \.self) { start in
-                HStack(alignment: .top, spacing: 6) {
-                    ForEach(start..<min(start + columns, media.count), id: \.self) { index in
-                        let image = media[index]
-                        let size = Self.inlineSize(image.size, maxWidth: tileWidth, maxHeight: 320)
-                        Button { onOpen?(image) } label: {
-                            Image(uiImage: image)
-                                .resizable().scaledToFit()
-                                .frame(width: size.width, height: size.height)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
+        let right: HorizontalAlignment = direction == .rightToLeft ? .leading : .trailing
+        let columns = min(3, max(1, media.count))
+        let gap: CGFloat = 5
+        let limit = max(1, min(420, width))
+        let side = max(1, min(136, (limit - CGFloat(columns - 1) * gap) / CGFloat(columns)))
+        let galleryWidth = CGFloat(columns) * side + CGFloat(columns - 1) * gap
+        return VStack(alignment: right, spacing: gap) {
+            if media.count == 1, let image = media.first {
+                inlineImage(image, index: 0,
+                    size: Self.inlineSize(image.size, maxWidth: min(240, limit), maxHeight: 272), crop: false)
+            } else {
+                ForEach(Array(stride(from: 0, to: media.count, by: columns)), id: \.self) { start in
+                    HStack(spacing: gap) {
+                        ForEach(start..<min(start + columns, media.count), id: \.self) { index in
+                            inlineImage(media[index], index: index,
+                                size: CGSize(width: side, height: side), crop: true)
                         }
-                        .buttonStyle(.plain)
-                        .contextMenu {
-                            HanlinMessageActionMenu(actions: imageActions(for: image))
-                        }
-                        .accessibilityLabel(String(localized: "Image", bundle: HanlinLocalization.bundle))
-                        .accessibilityIdentifier("hanlin-sent-image-\(index)")
                     }
+                    .frame(width: galleryWidth, alignment: Alignment(horizontal: right, vertical: .center))
                 }
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-sent-gallery")
+    }
+
+    private func inlineImage(_ image: UIImage, index: Int, size: CGSize, crop: Bool) -> some View {
+        Button { onOpen?(image) } label: {
+            Image(uiImage: image)
+                .resizable()
+                .aspectRatio(contentMode: crop ? .fill : .fit)
+                .frame(width: size.width, height: size.height)
+                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            HanlinMessageActionMenu(actions: imageActions(for: image))
+        }
+        .accessibilityLabel(String(localized: "Image", bundle: HanlinLocalization.bundle))
+        .accessibilityIdentifier("hanlin-sent-image-\(index)")
     }
 
     public static func inlineSize(_ original: CGSize, maxWidth: CGFloat, maxHeight: CGFloat) -> CGSize {

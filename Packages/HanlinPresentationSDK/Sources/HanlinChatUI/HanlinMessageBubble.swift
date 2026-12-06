@@ -11,12 +11,14 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     public let containerWidth: CGFloat
     public let temporaryRecord: Bool
     private let menu: Menu
+    private let physicalRight: Bool
+    @Environment(\.layoutDirection) private var direction
     @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(text: String, containerWidth: CGFloat, temporaryRecord: Bool = false,
-                @ViewBuilder contextMenu: () -> Menu) {
+                physicalRight: Bool = false, @ViewBuilder contextMenu: () -> Menu) {
         self.text = text; self.containerWidth = containerWidth
-        self.temporaryRecord = temporaryRecord; menu = contextMenu()
+        self.temporaryRecord = temporaryRecord; self.physicalRight = physicalRight; menu = contextMenu()
     }
 
     private var bubbleShape: HanlinMessageCorners {
@@ -40,7 +42,7 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
         .contentShape(.contextMenuPreview, bubbleShape)
         .contextMenu { menu }
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: containerWidth * 0.75, alignment: .trailing)
+        .frame(maxWidth: containerWidth * 0.75, alignment: physicalRight && direction == .rightToLeft ? .leading : .trailing)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(text)
         .accessibilityIdentifier("hanlin-user-bubble")

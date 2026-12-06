@@ -11,6 +11,7 @@ public struct HanlinMessageDocumentAttachments: View {
     private let onOpen: (() -> Void)?
     private let inlineMaxWidth: CGFloat?
     private let thumbnail: UIImage?
+    @Environment(\.layoutDirection) private var direction
     public init(documents: [URL], temporaryRecord: Bool = false, inlineMaxWidth: CGFloat? = nil,
                 thumbnail: UIImage? = nil, onOpen: (() -> Void)? = nil) {
         self.documents = documents; self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
@@ -75,29 +76,30 @@ public struct HanlinMessageDocumentAttachments: View {
         .clipShape(HanlinMessageCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5))
     }
 
-    /// A sent document is an individually tappable, unframed attachment.
-    /// The host can inject the same native thumbnail it used in the draft.
+    /// Clean, individually tappable file rows; no surrounding card.
+    /// Anchor both file rows and filenames to the message's physical edge.
     private func inlineBody(width: CGFloat) -> some View {
-        VStack(alignment: .trailing, spacing: 6) {
+        let right: HorizontalAlignment = direction == .rightToLeft ? .leading : .trailing
+        return VStack(alignment: right, spacing: 4) {
             ForEach(documents ?? [], id: \.self) { url in
                 Button { onOpen?() } label: {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 9) {
                         Group {
                             if let thumbnail {
                                 Image(uiImage: thumbnail).resizable().scaledToFit()
                             } else {
                                 Image(systemName: fileIcon(for: url.pathExtension))
-                                    .font(.system(size: 26))
+                                    .font(.system(size: 28))
                                     .foregroundStyle(.secondary)
                             }
                         }
-                        .frame(width: 36, height: 36)
-                        .clipShape(RoundedRectangle(cornerRadius: 5))
-                        VStack(alignment: .leading, spacing: 2) {
+                        .frame(width: 42, height: 42)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        VStack(alignment: .leading, spacing: 3) {
                             Text(url.lastPathComponent)
                                 .font(HanlinTypography.footnote)
                                 .foregroundStyle(.primary)
-                                .lineLimit(2)
+                                .lineLimit(1)
                                 .truncationMode(.middle)
                             Text(url.pathExtension.uppercased())
                                 .font(HanlinTypography.caption2)
@@ -105,9 +107,12 @@ public struct HanlinMessageDocumentAttachments: View {
                         }
                         .layoutPriority(1)
                     }
-                    .padding(.vertical, 3)
+                    .padding(.vertical, 2)
                     .frame(maxWidth: max(1, width), alignment: .leading)
                     .contentShape(Rectangle())
+                    // File names and icons form a stable, physical LTR row;
+                    // bidirectional text shaping remains native.
+                    .environment(\.layoutDirection, .leftToRight)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(url.lastPathComponent)

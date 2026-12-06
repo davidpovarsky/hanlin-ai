@@ -469,3 +469,20 @@ rows without cropping, no surrounding colored card; document rows use the
 same native thumbnail cache and full-screen Quick Look. Draft file tiles
 and their rail no longer have a second background. Other SDK callers
 keep their original layout by default. Added two real iPad UI scenarios.
+
+## 1.4.15 (29) — ChatGPT-style compact sent gallery
+
+The Build 28 screenshot showed a semantic-trailing stack on the physical
+left in Hebrew, and two-column natural-aspect rows that consumed too much
+vertical space. Sent content now uses the physical right edge in both RTL
+and LTR. A single photo retains its original aspect (240×272pt bounds);
+multiple photos use up to three square 136pt previews with 5pt gutters,
+including right-aligned incomplete rows. Tapping opens the original
+uncropped content. Files remain separate, compact unframed rows. Image
+files imported through Files are decoded once into bounded previews and
+join the gallery while their original file remains retained and openable.
+The photo picker cap is 10 to support the reference's nine-photo layout;
+the existing document limit is unchanged. No drawer, streaming or
+assistant activity implementation was altered. Existing SDK clients keep
+the original strip/bubble defaults until opting in. UI acceptance tests
+cover single, mixed, nine-photo RTL and five-photo LTR layouts.

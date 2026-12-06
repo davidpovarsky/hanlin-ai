@@ -41,6 +41,8 @@ struct LabFileAttachment: Identifiable {
     // Capture the original provider's icon before the security scope ends.
     // It is local presentation data, not a persisted provider URL.
     var providerIcon: UIImage? = nil
+    // Decode a bounded image preview once at import; retain the original file.
+    var imagePreview: UIImage? = nil
 
     @MainActor static func importedCopy(_ source: URL) async throws -> Self {
         let granted = source.startAccessingSecurityScopedResource()
@@ -52,7 +54,7 @@ struct LabFileAttachment: Identifiable {
         return copy
     }
 
-    static func localCopy(_ source: URL) throws -> Self {
+    @MainActor static func localCopy(_ source: URL) throws -> Self {
         let id = UUID()
         let granted = source.startAccessingSecurityScopedResource()
         defer { if granted { source.stopAccessingSecurityScopedResource() } }
@@ -61,11 +63,23 @@ struct LabFileAttachment: Identifiable {
         let destination = folder.appendingPathComponent(source.lastPathComponent)
         do {
             try FileManager.default.copyItem(at: source, to: destination)
-            return .init(id: id, url: destination, name: source.lastPathComponent, directory: folder)
+            return .init(id: id, url: destination, name: source.lastPathComponent, directory: folder,
+                         imagePreview: imagePreview(at: destination))
         } catch {
             try? FileManager.default.removeItem(at: folder)
             throw error
         }
+    }
+
+    @MainActor static func imagePreview(at url: URL) -> UIImage? {
+        guard let type = UTType(filenameExtension: url.pathExtension), type.conforms(to: .image),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceThumbnailMaxPixelSize: 2048,
+                kCGImageSourceCreateThumbnailWithTransform: true
+              ] as CFDictionary) else { return nil }
+        return UIImage(cgImage: thumbnail)
     }
 
     @MainActor func retire() { LabFileThumbnailCache.shared.remove(id); try? FileManager.default.removeItem(at: directory) }
