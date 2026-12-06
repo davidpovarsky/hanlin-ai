@@ -746,11 +746,12 @@ struct HanlinComposerInputCommitTests {
         fixture.bridge.homeSelectedDocumentURLs = documents
         fixture.bridge.homeSelectedPrompts = [prompt]
         var created = 0
-        #expect(fixture.bridge.beginHomeFirstTurn(availableModels: fixture.models) { selectedID in
+        let begunSessionID = fixture.bridge.beginHomeFirstTurn(availableModels: fixture.models) { selectedID in
             created += 1
             #expect(selectedID == fixture.models[1].id)
             return fixture.row
-        } == fixture.sessionID)
+        }
+        #expect(begunSessionID == fixture.sessionID)
         let submission = try #require(fixture.bridge.pendingFirstTurn?.submissionID)
         fixture.register()
         try await eventually { held.waiting != nil }
