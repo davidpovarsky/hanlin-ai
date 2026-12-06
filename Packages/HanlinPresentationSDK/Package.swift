@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "HanlinAgentTestingUI", targets: ["HanlinAgentTestingUI"]),
         .library(name: "HanlinChatPresentation", targets: ["HanlinChatPresentation"]),
         .library(name: "HanlinA2UI", targets: ["HanlinA2UI"]),
+        .library(name: "HanlinA2UIAgentPresentation", targets: ["HanlinA2UIAgentPresentation"]),
         .library(name: "HanlinMiniAppsUI", targets: ["HanlinMiniAppsUI"])
     ],
     dependencies: [
@@ -80,6 +81,13 @@ let package = Package(
             .product(name: "BasicCatalog", package: "a2ui"),
             .product(name: "BasicCatalogSwiftUI", package: "a2ui"),
             .product(name: "SwiftSoup", package: "SwiftSoup")
+        ]),
+        .target(name: "HanlinA2UIAgentPresentation", dependencies: [
+            "HanlinA2UI",
+            .product(name: "A2UISwiftCore", package: "a2ui"),
+            .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
+            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
         .testTarget(name: "HanlinAgentActivityCoreTests",
                     dependencies: ["HanlinAgentActivityCore", "HanlinPresentationKit"]),

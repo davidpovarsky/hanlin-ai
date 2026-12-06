@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T06:50:03.881298+00:00",
+  "sourceHost": "Mac1",
+  "sourceRoot": "/Users/m1/caches/managed/sources/0d6d2dcd5f9c936809a8a681/checkouts",
+  "pinsMatchOriginalLockfile": true,
+  "allFilesEqualTrackedGitBlobs": true,
+  "includePaths": [
+    "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include",
+    "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include",
+    "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include"
+  ],
+  "rows": [
+    {
+      "package": "swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "path": "Sources/CAtomic/include/CAtomic.h",
+      "sha256": "a50969310bb42f61b2a76bb9ca338401b52dd674488fc7152e013a0790f06e85",
+      "bytes": 555
+    },
+    {
+      "package": "swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "path": "Sources/CAtomic/include/module.modulemap",
+      "sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+      "bytes": 51
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/buffer.h",
+      "sha256": "3686f08a83fe00e0e1038eeb7bd4b1d290f17d2d00acfc898243311213a5156f",
+      "bytes": 2758
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/chunk.h",
+      "sha256": "f9d917447677c5d260c54214cfff40e8808be31b5a6f8874dd7a04ae14a97c03",
+      "bytes": 3219
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/cmark-gfm-extension_api.h",
+      "sha256": "3a69f68d60a1e14ba003c8a4f9dd32025b53e4c5aaf7279da06f386020c0a47f",
+      "bytes": 27240
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/cmark-gfm.h",
+      "sha256": "c061df42192328cdd57a1dcd93a7495ef78f18b3a087ed8b39b5a39bfccb2711",
+      "bytes": 28954
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/cmark-gfm_config.h",
+      "sha256": "cf7855cdf55b4f073e1b42bddcd5fb20f49033ddd63bfaf27228928d583f8318",
+      "bytes": 577
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/cmark-gfm_version.h",
+      "sha256": "64d3fcaa338ce0767ee1782f5229b49906e10ef81a5c02aa6299581b3c8a550b",
+      "bytes": 181
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/cmark_ctype.h",
+      "sha256": "8e2147baf68432d63f01c9e7ad17e096254ec4de4cd660bc713ddb393859819b",
+      "bytes": 513
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/export.h",
+      "sha256": "7d4d3bd057b27f1423379d85abf9a2b3f34d86a8515d92881199dc1b1d0716be",
+      "bytes": 1157
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/footnotes.h",
+      "sha256": "cd3137246058d58b3325969f96472b8e3c39ae2de93e0b07fddfb22bad952401",
+      "bytes": 450
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/houdini.h",
+      "sha256": "b349fa2ece6692bc6c767a89d18bb0d92a2ac1739a0dcb6ed1361e6c9f29b376",
+      "bytes": 1379
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/html.h",
+      "sha256": "a08818883616ed43aff04f2b6b2cd9a5632a16056952a080ac7b62d0e0afbf06",
+      "bytes": 710
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/inlines.h",
+      "sha256": "3e0c50c30528806792d3fbbfc347291a9aa61bc17dc8c9a3c2e7d2cb28f82718",
+      "bytes": 1264
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/iterator.h",
+      "sha256": "1d5918515c8988f40d2cc36b922cf642b5fcbd6fc6ff5318fdcfab7ed3d1068b",
+      "bytes": 348
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/map.h",
+      "sha256": "5dbbada38f11efd95bf1da887b87a1e067eaf4e1bcd8df6e7f6fd1642fe46010",
+      "bytes": 850
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/module.modulemap",
+      "sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+      "bytes": 568
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/mutex.h",
+      "sha256": "0749f23b1bd3149cd72bad3b9504aa5d6947ed9dd96a578643634852f2697cbc",
+      "bytes": 1974
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/node.h",
+      "sha256": "b29753bf772fae23afd5cc13f1a09e109a87f38961a4f972ce65422e4c29ea39",
+      "bytes": 4101
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/parser.h",
+      "sha256": "32c0ce4a0de51426bfb0a29d87a6dc37caeb97d7ae0dff64e7f72b4016c21ec4",
+      "bytes": 2093
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/plugin.h",
+      "sha256": "b85a2ab01ec3901fb0f3f476f92278bf5636345c33a9d426df38e745380910ce",
+      "bytes": 511
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/references.h",
+      "sha256": "1509b3f8a9c83a04b8d154daa10be33356c99aea943e115e51e08396f26680c1",
+      "bytes": 696
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/registry.h",
+      "sha256": "11ca96b42f74da9df9df6af07948858aabb7be85e2fa1e636b47aa6fd342152f",
+      "bytes": 394
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/render.h",
+      "sha256": "7567a60ca76dac77af1dfd6ece062e63c31f80ca4c1f2675e03f9de052582f54",
+      "bytes": 1695
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/scanners.h",
+      "sha256": "c0cc707d1c3c0daaa78f79fa0ed47c625b25f6e6e9004f09be6d8979472bd630",
+      "bytes": 3504
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/syntax_extension.h",
+      "sha256": "f5af7704c60d7892857c6cbcfb8339d79c614fd8064070de2e0fb24089cbb69e",
+      "bytes": 1419
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "src/include/utf8.h",
+      "sha256": "34aa29b8756685437dd330ba8cbea4df97cce70bac9254bdbde093361dacc291",
+      "bytes": 727
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "extensions/include/cmark-gfm-core-extensions.h",
+      "sha256": "f80353e8c81df01c15eb6e3e27c7beb66763350443fb93862909680eaf12cd09",
+      "bytes": 2691
+    },
+    {
+      "package": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "path": "extensions/include/module.modulemap",
+      "sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+      "bytes": 73
+    }
+  ]
+}

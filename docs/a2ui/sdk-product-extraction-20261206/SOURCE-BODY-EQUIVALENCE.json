@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T06:43:33.032771+00:00",
+  "kind": "SOURCE_BODY_EQUIVALENCE",
+  "nativeOrRuntimePass": false,
+  "sourceBase": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "files": [
+    {
+      "name": "HanlinA2UIAgentPresentationAdapter",
+      "bodyIdentity": "EXACT_AFTER_DECLARED_MODULE_VISIBILITY_DELTA",
+      "originalSHA256": "ecb53dc4c64d62b1c12435f6adfba5059738cee2074d2272d46d33fda22073bc",
+      "normalizedSharedSHA256": "ecb53dc4c64d62b1c12435f6adfba5059738cee2074d2272d46d33fda22073bc",
+      "sharedSHA256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4"
+    },
+    {
+      "name": "HanlinA2UICompleteBatchValidator",
+      "bodyIdentity": "EXACT_AFTER_DECLARED_MODULE_VISIBILITY_DELTA",
+      "originalSHA256": "c1c45e5487768c9ecd72cb534125951afef1de5fc6494300144613463e8cff9d",
+      "normalizedSharedSHA256": "c1c45e5487768c9ecd72cb534125951afef1de5fc6494300144613463e8cff9d",
+      "sharedSHA256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e"
+    },
+    {
+      "name": "HanlinA2UIPresentationConsumer",
+      "bodyIdentity": "EXACT_AFTER_DECLARED_MODULE_VISIBILITY_DELTA",
+      "originalSHA256": "9a657852b0c346c390daf63621241d5aca249a32ba90951bc2ecf637280bd9fc",
+      "normalizedSharedSHA256": "9a657852b0c346c390daf63621241d5aca249a32ba90951bc2ecf637280bd9fc",
+      "sharedSHA256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662"
+    }
+  ],
+  "testAssertions": "unchanged; module import and type qualification only",
+  "intentionalConsumerAddition": "forward existing bindUnavailableCatalogsForReplay(runID:)",
+  "originalSharedRendererAndAgentSourcesChanged": false
+}

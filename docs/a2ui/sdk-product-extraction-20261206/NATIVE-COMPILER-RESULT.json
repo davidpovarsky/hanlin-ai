@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T06:52:50.353976+00:00",
+  "owner": "/root/hanlin_release",
+  "kind": "NATIVE_COMPILER_VISIBILITY_PROOF",
+  "status": "PASS",
+  "preparationSHA256": "6d6d06819689159883408b3b41fd42d7542bd038408e2df9c5bb1bb8af05ed50",
+  "sourceBase": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+      "sha256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4",
+      "bytes": 18388
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+      "sha256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e",
+      "bytes": 5075
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+      "sha256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662",
+      "bytes": 4889
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+      "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+      "bytes": 225
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+      "sha256": "5582046f01070bde9e2d848cbfdd2193d2049e2c4d8bfb10508ed5ecba9d56f2",
+      "bytes": 221
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+      "sha256": "d36a7887ce71a842362e858e9d268791ee3dbfc70f3d17276c9de16079502ade",
+      "bytes": 224
+    }
+  ],
+  "toolchain": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "results": [
+    {
+      "stage": "emit-shared-sdk-module",
+      "returncode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 10.555,
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-I",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-module-cache-path",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/module-cache",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/iosMath/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/iosMath",
+        "-parse-as-library",
+        "-enable-testing",
+        "-D",
+        "DEBUG",
+        "-emit-module",
+        "-module-name",
+        "HanlinA2UIAgentPresentation",
+        "-emit-module-path",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/modules/HanlinA2UIAgentPresentation.swiftmodule",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/source/Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/source/Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/source/Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift"
+      ],
+      "log": "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/emit-shared-sdk-module.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "normal-import-sdk-consumer",
+      "returncode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.507,
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-I",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-module-cache-path",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/module-cache",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/iosMath/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/iosMath",
+        "-I",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/modules",
+        "-typecheck",
+        "-module-name",
+        "IndependentA2UISDKConsumer",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/PublicSDKConsumer.swift"
+      ],
+      "log": "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/normal-import-sdk-consumer.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "original-app-aliases",
+      "returncode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 1.151,
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-I",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-module-cache-path",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/module-cache",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-markdown/Sources/CAtomic/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/src/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-header-inputs-e414/swift-cmark/extensions/include",
+        "-Xcc",
+        "-fmodule-map-file=/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/iosMath/module.modulemap",
+        "-Xcc",
+        "-I/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-iosmath-inputs-e414/iosMath",
+        "-I",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/modules",
+        "-parse-as-library",
+        "-D",
+        "HANLIN_A2UI_POC",
+        "-emit-module",
+        "-module-name",
+        "OriginalA2UIAppAliasProbe",
+        "-emit-module-path",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/modules/OriginalA2UIAppAliasProbe.swiftmodule",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/source/AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/source/AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+        "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/source/AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift"
+      ],
+      "log": "/Users/m1/builds/hanlin-a2ui-sdk-adapter-8c41bf36/native-visibility-attempt03/original-app-aliases.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "modules/OriginalA2UIAppAliasProbe.abi.json",
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "bytes": 149
+    },
+    {
+      "path": "modules/HanlinA2UIAgentPresentation.swiftdoc",
+      "sha256": "079a4fd0e4adc1a5c4e3aed59bc0c6137780c7e491cca3728efdb63066090032",
+      "bytes": 11024
+    },
+    {
+      "path": "modules/HanlinA2UIAgentPresentation.swiftsourceinfo",
+      "sha256": "9c6ea88c06e4e2df1c835254bed5c3ead8add0be0883416130e64c64deb02775",
+      "bytes": 15732
+    },
+    {
+      "path": "modules/OriginalA2UIAppAliasProbe.swiftsourceinfo",
+      "sha256": "948a658cb8a1882453fa11691b7ecea3fffff4b748edbf6115ddb8303d865a65",
+      "bytes": 1452
+    },
+    {
+      "path": "modules/HanlinA2UIAgentPresentation.swiftmodule",
+      "sha256": "f451cad60f200fae9b8f1a42e7d755460bf45b2e1ab8f9acb666316d25abe44d",
+      "bytes": 67324
+    },
+    {
+      "path": "modules/OriginalA2UIAppAliasProbe.swiftmodule",
+      "sha256": "74dd66e1515ca8517eec6eaad652c77348505d14cac85fe0cd445b880c7e325d",
+      "bytes": 19616
+    },
+    {
+      "path": "modules/OriginalA2UIAppAliasProbe.swiftdoc",
+      "sha256": "449d37b3267dbea7a406022b298347cd69f1d0d09520c0e006801863be0007e7",
+      "bytes": 420
+    },
+    {
+      "path": "modules/HanlinA2UIAgentPresentation.abi.json",
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "bytes": 149
+    }
+  ],
+  "runtimeTestsExecuted": 0,
+  "fullApplicationBuild": false,
+  "isolatedDiskBytes": 70457880
+}
