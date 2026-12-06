@@ -36,10 +36,29 @@ struct HanlinAppIntents: AppIntentsPackage {
     }
 }
 
-/// Expose the original SDK shortcuts from the actual application target.
-/// The original provider remains the sole source of intent/phrase definitions.
+// BEGIN GENERATED HANLIN APP SHORTCUTS
+// Generated from ChavrusaChatShortcuts by Scripts/SDK/generate_app_intents_resources.py.
+// Edit the original SDK provider; --check verifies this host projection.
 struct HanlinAppShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        return ChavrusaChatShortcuts.appShortcuts
+        AppShortcut(
+            intent: AskHanlinIntent(),
+            phrases: ["Ask \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Ask Hanlin", table: "HanlinAppIntents"),
+            systemImageName: "sparkles"
+        )
+        AppShortcut(
+            intent: ScheduleChavrusaAlarmIntent(),
+            phrases: ["Schedule an alarm in \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Schedule Alarm", table: "HanlinAppIntents"),
+            systemImageName: "alarm"
+        )
+        AppShortcut(
+            intent: EnableChavrusaNotificationsIntent(),
+            phrases: ["Enable notifications in \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Enable Notifications", table: "HanlinAppIntents"),
+            systemImageName: "bell.badge"
+        )
     }
 }
+// END GENERATED HANLIN APP SHORTCUTS
