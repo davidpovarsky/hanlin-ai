@@ -1,0 +1,32 @@
+/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/workspace/source/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessagePreview.swift:8:45: warning: Storing a closure in '@Entry var chatMessageLongPressPreview' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+  6 | 
+  7 | public extension EnvironmentValues {
+  8 |     @Entry var chatMessageLongPressPreview: (@MainActor (UIView, CGPoint) -> Void)? = nil
+    |                                             `- warning: Storing a closure in '@Entry var chatMessageLongPressPreview' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+  9 | }
+ 10 | 
+/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/workspace/source/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/CodeFences/ChatCodeFenceEngine.swift:161:56: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+144 |     private func prepare() async throws -> ChatCodeFenceDocument.Assets {
+145 |         if let startup { return try await startup.value }
+146 |         let work = Task {
+    |                         |- note: 'self' implicitly strongly captured here
+    |                         `- note: add 'self' as a capture list item to silence
+147 |             let prepared = try await Task.detached(priority: .utility) {
+148 |                 let assets = try ChatCodeFenceDocument.loadAssets()
+    :
+159 |                 self.navigationContinuation = continuation
+160 |                 self.navigation = view.loadHTMLString(prepared.1, baseURL: nil)
+161 |                 self.navigationDeadline = Task { [weak self] in
+    |                                                        |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                        `- note: explicitly assign the capture list item to silence
+162 |                     // A cold WebContent process can start after the JS execution
+163 |                     // budget. Bound document readiness separately; the 8-second
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+/Users/m1/builds/hanlin-share-richdocument-native-8c41bf36/workspace/source/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessagePreview.swift:8:45: warning: Storing a closure in '@Entry var chatMessageLongPressPreview' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+  6 | 
+  7 | public extension EnvironmentValues {
+  8 |     @Entry var chatMessageLongPressPreview: (@MainActor (UIView, CGPoint) -> Void)? = nil
+    |                                             `- warning: Storing a closure in '@Entry var chatMessageLongPressPreview' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+  9 | }
+ 10 | 
