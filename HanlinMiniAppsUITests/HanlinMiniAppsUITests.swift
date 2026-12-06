@@ -149,7 +149,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [installed], timeout: 60), .completed)
         app.hanlinFinishPackageImport()
         let card = app.buttons["hanlin-package-card-Widget Components Pilot"].firstMatch
-        revealCard(card)
+        revealWidgetCardAboveSearch(card)
         card.tap()
         XCTAssertTrue(app.buttons["hanlin-package-details-done"].waitForExistence(timeout: 15))
         let instanceName = app.textFields["hanlin-widget-instance-name"].firstMatch
@@ -165,7 +165,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         detail.lifetime = .keepAlways
         self.add(detail)
         app.buttons["hanlin-package-details-done"].tap()
-        revealCard(card)
+        revealWidgetCardAboveSearch(card)
         card.press(forDuration: 1)
         XCTAssertTrue(app.buttons["hanlin-package-information-menu-item"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["hanlin-configure-widget-menu-item"].exists)
@@ -1473,6 +1473,61 @@ final class HanlinMiniAppsUITests: XCTestCase {
         }
         XCTAssertTrue(card.waitForExistence(timeout: 15))
         XCTAssertTrue(card.isHittable)
+    }
+
+    private func revealWidgetCardAboveSearch(_ card: XCUIElement) {
+        revealCard(card)
+        let catalog = app.scrollViews["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 15) && catalog.isHittable)
+
+        func unobscuredCatalogFrame() -> CGRect? {
+            let bounds = catalog.frame.intersection(app.frame)
+            let navigation = app.navigationBars.firstMatch
+            let top = navigation.exists ? max(bounds.minY, navigation.frame.maxY) : bounds.minY
+            var bottom = bounds.maxY
+            let search = app.searchFields["Search Apps"].firstMatch
+            if search.exists {
+                let searchFrame = search.frame
+                guard !searchFrame.isEmpty,
+                      [searchFrame.minX, searchFrame.minY, searchFrame.width, searchFrame.height]
+                        .allSatisfy({ $0.isFinite }) else { return nil }
+                if searchFrame.intersects(bounds) {
+                    // The native search field describes its text, while its containing
+                    // glass extends above it. Measure that actual toolbar container,
+                    // even when the visible search field is not currently hittable.
+                    let chromeFrames = app.toolbars.otherElements
+                        .containing(.searchField, identifier: "Search Apps")
+                        .allElementsBoundByIndex.filter { $0.exists }
+                        .map(\.frame).filter {
+                            $0.contains(searchFrame) && $0.minY > bounds.midY
+                                && $0.maxY <= bounds.maxY
+                        }
+                    guard let chromeTop = chromeFrames.map(\.minY).min() else { return nil }
+                    bottom = min(bottom, chromeTop)
+                }
+            }
+            guard bottom > top else { return nil }
+            return CGRect(x: bounds.minX, y: top, width: bounds.width, height: bottom - top)
+        }
+
+        var previousFrame: CGRect?
+        for _ in 0..<4 {
+            guard card.exists, let clear = unobscuredCatalogFrame() else { break }
+            let frame = card.frame
+            if card.isHittable && clear.contains(frame) { return }
+            guard frame != previousFrame else { break }
+            previousFrame = frame
+            if frame.maxY > clear.maxY {
+                catalog.swipeUp()
+            } else if frame.minY < clear.minY {
+                catalog.swipeDown()
+            } else {
+                break
+            }
+        }
+        let clear = unobscuredCatalogFrame()
+        XCTAssertTrue(card.exists && card.isHittable && clear?.contains(card.frame) == true,
+                      "The original widget package card must be fully clear of native navigation and search chrome.")
     }
 
     private func openScriptUI() throws {
