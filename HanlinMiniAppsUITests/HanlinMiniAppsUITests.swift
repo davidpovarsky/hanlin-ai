@@ -557,6 +557,317 @@ final class HanlinMiniAppsUITests: XCTestCase {
         try runStudioVisualPropertyAcceptance(engine: "nativescript")
     }
 
+    func testStudioNativeValueAlternativesPersistThroughOriginalBuildAndRuntime() throws {
+        executionTimeAllowance = 900
+        let nonce = String(UUID().uuidString.prefix(10))
+        let folderName = "NativeValuesQA-" + nonce
+        let title = "StudioNativeValues-" + nonce
+        let example = "nativescript-hello-world"
+        let runtimeIdentity = "w4-native-layout-" + nonce
+        let statusIdentity = "w4-native-layout-status-" + nonce
+
+        func only(_ elements: [XCUIElement]) throws -> XCUIElement {
+            XCTAssertEqual(elements.count, 1, "The active native control must be uniquely identified.")
+            guard elements.count == 1 else { throw NSError(domain: "StudioNativeValueAcceptance", code: 4) }
+            return elements[0]
+        }
+
+        func pointAtAssignment(_ editor: XCUIElement, source: String, property: String) throws {
+            let needle = "layout." + property + " = "
+            XCTAssertEqual(source.components(separatedBy: needle).count, 2)
+            let range = (source as NSString).range(of: needle)
+            guard range.location != NSNotFound else {
+                XCTFail("The actual authored project must contain exactly one original property assignment.")
+                throw NSError(domain: "StudioNativeValueAcceptance", code: 1)
+            }
+            replaceStudioSource(editor, with: source)
+            let caret = String.Index(utf16Offset: range.location + "layout.".utf16.count + 1, in: source)
+            editor.typeText(String(repeating: XCUIKeyboardKey.leftArrow.rawValue, count: source[caret...].count))
+            XCTAssertTrue((editor.value as? String)?.utf8.elementsEqual(source.utf8) == true,
+                          "Only the real native caret moves; the authored source must remain byte-identical.")
+        }
+
+        func openNativeProperty(_ propertyName: String) throws {
+            app.buttons["miniapps-studio-editor-options"].tap()
+            let show = app.buttons["miniapps-studio-show-properties"].firstMatch
+            XCTAssertTrue(show.waitForExistence(timeout: 10))
+            show.tap()
+            let options = app.buttons["miniapps-visual-structured-values"].firstMatch
+            XCTAssertTrue(options.waitForExistence(timeout: 120))
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: options)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 120), .completed)
+            options.tap()
+            let properties = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-native-property-"))
+            XCTAssertTrue(properties.firstMatch.waitForExistence(timeout: 120),
+                          "The real Node service and original NativeScript declaration must reach the Swift DTO consumer.")
+            XCTAssertEqual(properties.count, 1)
+            let property = try only(properties.allElementsBoundByIndex)
+            XCTAssertTrue(property.label.contains(propertyName))
+            property.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["miniapps-native-value-editor"].firstMatch.waitForExistence(timeout: 15))
+            let apply = app.buttons["miniapps-native-apply"].firstMatch
+            XCTAssertTrue(apply.waitForExistence(timeout: 15))
+            XCTAssertFalse(apply.isEnabled, "Opening a property must not silently create an edit.")
+        }
+
+        func chooseFreshAlternative(_ type: String) throws {
+            let alternatives = app.buttons["miniapps-native-alternative"].firstMatch
+            XCTAssertTrue(alternatives.waitForExistence(timeout: 15))
+            alternatives.tap()
+            let branch = app.buttons.matching(NSPredicate(format: "label == %@", type))
+            XCTAssertTrue(branch.firstMatch.waitForExistence(timeout: 10))
+            XCTAssertEqual(branch.count, 1, "Use the original declared alternative, with no synthesized type or unit conversion.")
+            try only(branch.allElementsBoundByIndex).tap()
+            let setValues = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-structured-set-"))
+            XCTAssertTrue(setValues.firstMatch.waitForExistence(timeout: 10))
+            XCTAssertEqual(setValues.count, 2, "Both required fields must start unset when changing original units.")
+            XCTAssertFalse(app.buttons["miniapps-native-apply"].isEnabled)
+        }
+
+        func enterExplicitRecord(unit: String, number: String) throws {
+            let setValues = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-structured-set-"))
+            for remaining in [2, 1] {
+                XCTAssertEqual(setValues.count, remaining)
+                let set = try XCTUnwrap(setValues.allElementsBoundByIndex.first)
+                studioReveal(set)
+                set.tap()
+            }
+            XCTAssertEqual(setValues.count, 0)
+            let allowed = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Allowed value"))
+            XCTAssertTrue(allowed.firstMatch.waitForExistence(timeout: 10))
+            XCTAssertEqual(allowed.count, 1)
+            try only(allowed.allElementsBoundByIndex).tap()
+            let unitChoice = app.buttons.matching(NSPredicate(format: "label == %@", unit))
+            XCTAssertTrue(unitChoice.firstMatch.waitForExistence(timeout: 10))
+            XCTAssertEqual(unitChoice.count, 1)
+            try only(unitChoice.allElementsBoundByIndex).tap()
+            let valuePredicate = NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-structured-value-")
+            let singleLine = app.textFields.matching(valuePredicate)
+            let multiline = app.textViews.matching(valuePredicate)
+            XCTAssertTrue(singleLine.firstMatch.waitForExistence(timeout: 5) || multiline.firstMatch.waitForExistence(timeout: 5))
+            let fields = singleLine.allElementsBoundByIndex + multiline.allElementsBoundByIndex
+            XCTAssertEqual(fields.count, 1)
+            let field = try only(fields)
+            XCTAssertTrue(field.value as? String == "" || field.value as? String == "Value",
+                          "The previous numeric value must not be carried into a different unit.")
+            XCTAssertFalse(app.buttons["miniapps-native-apply"].isEnabled)
+            studioReveal(field)
+            replaceStudioField(field, with: number)
+            XCTAssertEqual(field.value as? String, number)
+            XCTAssertTrue(app.buttons["miniapps-native-apply"].isEnabled)
+        }
+
+        func closeNativeInspection(_ property: String, cancelDraft: Bool) {
+            if cancelDraft {
+                let cancel = app.navigationBars[property].buttons["Cancel"].firstMatch
+                XCTAssertTrue(cancel.waitForExistence(timeout: 10))
+                cancel.tap()
+                XCTAssertTrue(app.descendants(matching: .any)["miniapps-native-value-editor"].firstMatch.waitForNonExistence(timeout: 15))
+                let done = app.navigationBars["Data and options"].buttons["Done"].firstMatch
+                XCTAssertTrue(done.waitForExistence(timeout: 10))
+                done.tap()
+            }
+            XCTAssertTrue(app.descendants(matching: .any)["miniapps-studio-native-values"].firstMatch.waitForNonExistence(timeout: 30))
+            let done = app.buttons["miniapps-visual-done"].firstMatch
+            XCTAssertTrue(done.waitForExistence(timeout: 15))
+            done.tap()
+        }
+
+        func assertOnlyValueChanged(before: String, after: String, property: String,
+                                    opening: String, unit: String, value: Double) throws {
+            let assignment = "layout." + property + " = "
+            let original = assignment + opening + ";"
+            XCTAssertEqual(before.components(separatedBy: original).count, 2)
+            let originalRange = (before as NSString).range(of: original)
+            guard originalRange.location != NSNotFound else {
+                XCTFail("The precise original assignment is missing.")
+                throw NSError(domain: "StudioNativeValueAcceptance", code: 2)
+            }
+            let start = originalRange.location + assignment.utf16.count
+            let prefix = (before as NSString).substring(to: start)
+            let suffix = (before as NSString).substring(from: start + opening.utf16.count)
+            XCTAssertTrue(after.hasPrefix(prefix))
+            XCTAssertTrue(after.hasSuffix(suffix))
+            guard after.hasPrefix(prefix), after.hasSuffix(suffix),
+                  after.utf16.count >= prefix.utf16.count + suffix.utf16.count else {
+                throw NSError(domain: "StudioNativeValueAcceptance", code: 3)
+            }
+            let replacement = (after as NSString).substring(with: NSRange(
+                location: prefix.utf16.count,
+                length: after.utf16.count - prefix.utf16.count - suffix.utf16.count))
+            // Accept only the original printer's whitespace variation. The
+            // entire surrounding file and the two explicit scalar values stay exact.
+            let json = replacement.replacingOccurrences(
+                of: #"(?<=[{,])\s*(unit|value)\s*:"#,
+                with: #""$1":"#, options: .regularExpression)
+            let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
+            XCTAssertEqual(Set(object.keys), Set(["unit", "value"]))
+            let keys = try NSRegularExpression(pattern: #""(?:unit|value)"\s*:"#)
+            XCTAssertEqual(keys.numberOfMatches(in: json, range: NSRange(location: 0, length: json.utf16.count)), 2)
+            XCTAssertEqual(object["unit"] as? String, unit)
+            XCTAssertEqual(try XCTUnwrap(object["value"] as? NSNumber).doubleValue, value)
+            XCTAssertTrue(after.utf8.elementsEqual((prefix + replacement + suffix).utf8))
+        }
+
+        app.launch()
+        openStudioLibrary()
+        app.buttons["miniapps-studio-add"].tap()
+        app.buttons["New folder"].tap()
+        let folderPrompt = app.alerts["New folder"].firstMatch
+        XCTAssertTrue(folderPrompt.waitForExistence(timeout: 10))
+        replaceStudioField(folderPrompt.textFields.firstMatch, with: folderName)
+        folderPrompt.buttons["Save"].tap()
+        let folder = app.buttons[folderName].firstMatch
+        studioReveal(folder)
+        folder.tap()
+        app.buttons["miniapps-studio-add"].tap()
+        app.buttons["miniapps-studio-open-gallery"].tap()
+        let originalExample = app.buttons["miniapps-gallery-" + example].firstMatch
+        XCTAssertTrue(originalExample.waitForExistence(timeout: 120))
+        studioReveal(originalExample)
+        originalExample.tap()
+        let copied = app.alerts["Project copied"].firstMatch
+        XCTAssertTrue(copied.waitForExistence(timeout: 30))
+        copied.buttons["Open library"].tap()
+        let projects = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", example + "-"))
+        XCTAssertTrue(projects.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertEqual(projects.count, 1)
+        let project = try only(projects.allElementsBoundByIndex)
+        let projectName = project.label
+        project.tap()
+        let editor = selectStudioFile("index.ts")
+        let originalSource = try XCTUnwrap(editor.value as? String)
+        XCTAssertEqual(originalSource.components(separatedBy: "  return page;").count, 2)
+        XCTAssertFalse(originalSource.contains("const layout ="))
+        // Author a real project through the existing native editor. The
+        // original SDK example, callback and installed source remain in use.
+        let authored = """
+          // שלום 😀 é — original WIDTH-PX and HEIGHT-PERCENT consumer cases.
+          const layout = new StackLayout();
+          layout.width = {unit: "dip", value: 24};
+          layout.height = 0.5;
+          layout.backgroundColor = '#315ACB';
+          layout.automationText = '\(runtimeIdentity)';
+          layout.accessible = true;
+          layout.accessibilityLabel = 'Native typed geometry';
+          const nativeValueStatus = new Label();
+          nativeValueStatus.automationText = '\(statusIdentity)';
+          nativeValueStatus.textWrap = true;
+          nativeValueStatus.text = 'Awaiting original native layout';
+          content.addChild(nativeValueStatus);
+          content.addChild(layout);
+          const observeNativeLayout = () => {
+            nativeValueStatus.text = JSON.stringify({
+              width: layout.width,
+              height: layout.height,
+              measuredWidth: layout.getMeasuredWidth(),
+              measuredHeight: layout.getMeasuredHeight()
+            });
+          };
+          layout.on('layoutChanged', observeNativeLayout);
+          button.on(Button.tapEvent, observeNativeLayout);
+        """
+        let seededSource = originalSource.replacingOccurrences(of: "  return page;", with: authored + "\n  return page;")
+        try pointAtAssignment(editor, source: seededSource, property: "width")
+        try openNativeProperty("width")
+        try chooseFreshAlternative("LengthPxUnit")
+        closeNativeInspection("width", cancelDraft: true)
+        XCTAssertTrue(editor.waitForExistence(timeout: 15))
+        XCTAssertTrue((editor.value as? String)?.utf8.elementsEqual(seededSource.utf8) == true,
+                      "Canceling the fresh unit draft must not save any source edit.")
+
+        var changedSource = seededSource
+        for (property, type, unit, number, opening, numericValue) in [
+            ("width", "LengthPxUnit", "px", "48", "{unit: \"dip\", value: 24}", 48.0),
+            ("height", "LengthPercentUnit", "%", "0.25", "0.5", 0.25)
+        ] {
+            let before = changedSource
+            try pointAtAssignment(editor, source: before, property: property)
+            try openNativeProperty(property)
+            try chooseFreshAlternative(type)
+            try enterExplicitRecord(unit: unit, number: number)
+            app.buttons["miniapps-native-apply"].tap()
+            XCTAssertTrue(app.descendants(matching: .any)["miniapps-native-value-editor"].firstMatch.waitForNonExistence(timeout: 120),
+                          "The actual Swift DTO and Darwin workspace transaction must authenticate and save the original compiler proposal.")
+            closeNativeInspection(property, cancelDraft: false)
+            XCTAssertTrue(editor.waitForExistence(timeout: 15))
+            changedSource = try XCTUnwrap(editor.value as? String)
+            try assertOnlyValueChanged(before: before, after: changedSource, property: property,
+                                       opening: opening, unit: unit, value: numericValue)
+            XCTAssertFalse(app.alerts["Editor"].exists)
+        }
+
+        let manifestEditor = selectStudioFile("script.json")
+        let oldManifest = try XCTUnwrap(manifestEditor.value as? String)
+        var package = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(oldManifest.utf8)) as? [String: Any])
+        XCTAssertEqual(package["hanlinRuntime"] as? String, "hanlin-nativescript")
+        package["name"] = title
+        let manifestData = try JSONSerialization.data(withJSONObject: package, options: [.prettyPrinted, .sortedKeys])
+        replaceStudioSource(manifestEditor, with: String(decoding: manifestData, as: UTF8.self))
+        app.buttons["miniapps-studio-editor-options"].tap()
+        app.buttons["Save"].tap()
+        app.buttons["miniapps-studio-build-install"].tap()
+        let install = app.buttons["hanlin-package-install"].firstMatch
+        XCTAssertTrue(install.waitForExistence(timeout: 180))
+        XCTAssertTrue(install.isEnabled)
+        install.tap()
+        XCTAssertTrue(install.waitForNonExistence(timeout: 90))
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-import-error-message"].exists)
+        let importDone = app.buttons["hanlin-package-import-done"].firstMatch
+        XCTAssertTrue(importDone.waitForExistence(timeout: 30))
+        importDone.tap()
+
+        app.terminate()
+        app.launch()
+        let card = app.buttons["hanlin-package-card-" + title].firstMatch
+        revealCard(card)
+        card.tap()
+        let action = app.buttons["Say hello"].firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 45))
+        action.tap()
+        XCTAssertTrue(app.staticTexts["Button taps: 1"].waitForExistence(timeout: 20))
+        let probe = app.descendants(matching: .any)[runtimeIdentity].firstMatch
+        XCTAssertTrue(probe.waitForExistence(timeout: 20))
+        XCTAssertGreaterThan(probe.frame.width, 0)
+        XCTAssertGreaterThan(probe.frame.height, 0)
+        let status = app.staticTexts[statusIdentity].firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 20))
+        let actual = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(status.label.utf8)) as? [String: Any])
+        let actualWidth = try XCTUnwrap(actual["width"] as? [String: Any])
+        let actualHeight = try XCTUnwrap(actual["height"] as? [String: Any])
+        XCTAssertEqual(actualWidth["unit"] as? String, "px")
+        XCTAssertEqual(try XCTUnwrap(actualWidth["value"] as? NSNumber).doubleValue, 48)
+        XCTAssertEqual(actualHeight["unit"] as? String, "%")
+        XCTAssertEqual(try XCTUnwrap(actualHeight["value"] as? NSNumber).doubleValue, 0.25)
+        XCTAssertEqual(try XCTUnwrap(actual["measuredWidth"] as? NSNumber).doubleValue, 48,
+                       "The original NativeScript runtime must measure the explicit pixel width.")
+        XCTAssertGreaterThan(try XCTUnwrap(actual["measuredHeight"] as? NSNumber).doubleValue, 0)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Original NativeScript typed units after cold launch"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        let observation = XCTAttachment(string: status.label)
+        observation.name = "Actual original NativeScript layout properties and measured dimensions"
+        observation.lifetime = .keepAlways
+        add(observation)
+        let close = app.buttons["hanlin-script-app-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 15))
+        close.tap()
+        openStudioLibrary()
+        studioReveal(folder)
+        folder.tap()
+        let reopened = app.buttons[projectName].firstMatch
+        XCTAssertTrue(reopened.waitForExistence(timeout: 20))
+        reopened.tap()
+        let restored = selectStudioFile("index.ts")
+        XCTAssertTrue((restored.value as? String)?.utf8.elementsEqual(changedSource.utf8) == true,
+                      "Both exact original compiler edits must survive build/install and the real process relaunch.")
+        let evidence = XCTAttachment(string: "project=\(projectName)\nfolder=\(folderName)\npackage=\(title)\n" + changedSource)
+        evidence.name = "Original Studio native value consumer identities and persisted source"
+        evidence.lifetime = .keepAlways
+        add(evidence)
+    }
+
     private func runStudioVisualPropertyAcceptance(engine: String) throws {
         executionTimeAllowance = 900
         let nonce = String(UUID().uuidString.prefix(10))
