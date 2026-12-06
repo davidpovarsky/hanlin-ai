@@ -103,6 +103,22 @@ public enum HanlinShareItemLoader {
                 completion(.text(text, ordinal: ordinal, typeIdentifier: UTType.plainText.identifier))
             }
         }
+        // Preserve the existing URL and plain-text priorities. Textual documents
+        // offered only as files retain their bytes through the original copy.
+        let textFileType = provider.registeredTypeIdentifiers.first {
+            guard let type = UTType($0) else { return false }
+            return type.conforms(to: .data) && type.conforms(to: .text)
+                && !type.conforms(to: .plainText) && !type.conforms(to: .url)
+        }
+        if let textFileType {
+            let name = provider.suggestedName
+            return provider.loadFileRepresentation(forTypeIdentifier: textFileType) { url, error in
+                guard error == nil, let url else {
+                    completion(.rejected(ordinal: ordinal, typeIdentifier: textFileType, failure: .providerFailed)); return
+                }
+                copy(url, store: store, batchID: batchID, ordinal: ordinal, type: textFileType, name: name, completion: completion)
+            }
+        }
         completion(.rejected(ordinal: ordinal, typeIdentifier: provider.registeredTypeIdentifiers.first ?? "unknown", failure: .unsupportedType))
         return nil
     }
