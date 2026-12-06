@@ -47,29 +47,46 @@ extension XCUIApplication {
             let thumbnails = cell.images.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
             return thumbnails.count == 1 ? thumbnails[0] : cell
         }
+        let filenamePredicate = NSPredicate(
+            format: "elementType == %@ AND (label IN %@ OR identifier IN %@)",
+            NSNumber(value: XCUIElement.ElementType.staticText.rawValue), names, names)
+        func archiveCells(on surface: XCUIApplication) -> XCUIElementQuery {
+            surface.cells.containing(filenamePredicate)
+        }
+        func originalCandidates(on surface: XCUIApplication) -> [XCUIElement] {
+            [
+                surface.cells.matching(predicate).firstMatch,
+                surface.buttons.matching(predicate).firstMatch,
+                surface.staticTexts.matching(predicate).firstMatch
+            ]
+        }
+        func archiveIsPresent() -> Bool {
+            for surface in surfaces {
+                if archiveCells(on: surface).firstMatch.exists
+                    || originalCandidates(on: surface).contains(where: { $0.exists }) { return true }
+            }
+            return false
+        }
         func archive() -> XCUIElement? {
             for surface in surfaces {
-                // Files gives grid cells a typed identity, such as "name.scripting, scripting".
-                // Bind the exact filename inside one visible cell and activate its real thumbnail.
-                for filename in names {
-                    let cells = surface.cells.containing(.staticText, identifier: filename)
-                        .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+                // Resolve the exact filename's unique visible cell after readiness polling.
+                // Enumerating remote snapshots inside a short waiter can interrupt that query.
+                let query = archiveCells(on: surface)
+                if query.firstMatch.exists {
+                    let cells = query.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
                     if !cells.isEmpty {
                         guard cells.count == 1 else { return nil }
                         return fileItemTarget(cells[0])
                     }
                 }
-                let candidates = [
-                    surface.cells.matching(predicate).firstMatch,
-                    surface.buttons.matching(predicate).firstMatch,
-                    surface.staticTexts.matching(predicate).firstMatch
-                ]
-                if let value = candidates.first(where: { $0.exists && $0.isHittable }) { return value }
+                if let value = originalCandidates(on: surface).first(where: { $0.exists && $0.isHittable }) {
+                    return value
+                }
             }
             return nil
         }
         func waitForArchive(_ timeout: TimeInterval) -> XCUIElement? {
-            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in archive() != nil }, object: nil)
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in archiveIsPresent() }, object: nil)
             _ = XCTWaiter.wait(for: [ready], timeout: timeout)
             return archive()
         }
