@@ -240,17 +240,13 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
         waitForEditorSave(reopenedEdit)
         let removingRow = uniqueRow(secondTitle)
         attachState("Actual native favorite removal controls")
-        let deleteControls = removingRow.buttons.matching(
-            NSPredicate(format: "label BEGINSWITH[cd] %@", "Delete")
+        let removeControls = removingRow.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@",
+                        "miniapps-remove-favorite-", "Remove from Favorites: " + secondTitle)
         )
-        XCTAssertEqual(deleteControls.count, 1)
-        XCTAssertTrue(deleteControls.element(boundBy: 0).isHittable)
-        deleteControls.element(boundBy: 0).tap()
-        let confirmation = removingRow.buttons["Delete"]
-        if confirmation.waitForExistence(timeout: 3) {
-            XCTAssertTrue(confirmation.isHittable)
-            confirmation.tap()
-        }
+        XCTAssertEqual(removeControls.count, 1)
+        XCTAssertTrue(removeControls.element(boundBy: 0).isHittable)
+        removeControls.element(boundBy: 0).tap()
         let returnedSuggestion = app.buttons[addPrefix + secondTitle]
         XCTAssertTrue(returnedSuggestion.waitForExistence(timeout: 15),
                       "Removing the favorite must return the same real MiniApp to Suggestions.")
@@ -294,6 +290,94 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
                       "Restoring visibility must restore the actual suggestion.")
         app.buttons["miniapps-editor-dismiss"].tap()
         XCTAssertTrue(app.buttons["miniapps-preferences"].waitForExistence(timeout: 10))
+    }
+
+
+    func testFavoriteRemovalActionIsLocalizedAndPreservesVisibilityAfterColdRelaunch() throws {
+        let variants: [(language: String, locale: String, add: String, remove: String, isRTL: Bool)] = [
+            ("en", "en_US", "Add to Favorites: ", "Remove from Favorites: ", false),
+            ("he", "he_IL", "הוספה למועדפים: ", "הסרה ממועדפים: ", true)
+        ]
+        var removalIdentifier: String?
+        var visibilityIdentifier: String?
+        for (index, variant) in variants.enumerated() {
+            if index > 0 {
+                app.terminate()
+                app.launchArguments = ["-AppleLanguages", "(\(variant.language))", "-AppleLocale", variant.locale]
+                app.launch()
+            }
+            openPreferences()
+            let edit = app.buttons["miniapps-editor-edit"]
+            edit.tap()
+            waitForEditorSave(edit)
+            let suggestion: XCUIElement
+            if let visibilityIdentifier {
+                let rows = app.cells.containing(.switch, identifier: visibilityIdentifier)
+                XCTAssertEqual(rows.count, 1, "The same canonical app identity must survive the locale change.")
+                suggestion = rows.element(boundBy: 0)
+            } else {
+                suggestion = uniqueRow("Text Studio")
+            }
+            let addControls = suggestion.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", variant.add))
+            XCTAssertEqual(addControls.count, 1)
+            let add = addControls.element(boundBy: 0)
+            let title = String(add.label.dropFirst(variant.add.count))
+            XCTAssertFalse(title.isEmpty)
+            XCTAssertTrue(add.isHittable)
+            add.tap()
+            XCTAssertTrue(add.waitForNonExistence(timeout: 15))
+            waitForEditorSave(edit)
+            let favorite = uniqueRow(title)
+            let removals = favorite.buttons.matching(
+                NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-remove-favorite-")
+            )
+            XCTAssertEqual(removals.count, 1, "Favorites exposes one explicit removal action.")
+            let remove = removals.element(boundBy: 0)
+            XCTAssertEqual(remove.label, variant.remove + title,
+                           "The real native accessibility label must name removal from Favorites in the active locale.")
+            XCTAssertTrue(remove.isEnabled)
+            XCTAssertTrue(remove.isHittable)
+            XCTAssertEqual(favorite.buttons.matching(NSPredicate(format: "label BEGINSWITH[cd] %@", "Delete")).count, 0,
+                           "Removing a favorite must not expose the generic destructive Delete control.")
+            if let removalIdentifier {
+                XCTAssertEqual(remove.identifier, removalIdentifier)
+            } else {
+                removalIdentifier = remove.identifier
+                let itemID = String(remove.identifier.dropFirst("miniapps-remove-favorite-".count))
+                XCTAssertFalse(itemID.isEmpty)
+                visibilityIdentifier = "miniapps-visible-" + itemID
+            }
+            let titleElement = favorite.staticTexts[title]
+            XCTAssertTrue(titleElement.exists)
+            if variant.isRTL {
+                XCTAssertGreaterThan(remove.frame.midX, titleElement.frame.midX,
+                                     "The explicit native removal action must follow Hebrew leading-edge layout.")
+            } else {
+                XCTAssertLessThan(remove.frame.midX, titleElement.frame.midX,
+                                  "The explicit native removal action must follow English leading-edge layout.")
+            }
+            attachState("Explicit favorite removal \(variant.language)")
+            remove.tap()
+            XCTAssertTrue(remove.waitForNonExistence(timeout: 15))
+            waitForEditorSave(edit)
+            XCTAssertTrue(app.buttons[variant.add + title].waitForExistence(timeout: 15))
+            let visibilityID = try XCTUnwrap(visibilityIdentifier)
+            let visibility = app.switches[visibilityID]
+            XCTAssertTrue(visibility.waitForExistence(timeout: 10))
+            XCTAssertEqual(visibility.value as? String, "1", "Removing a favorite must not hide the app.")
+            leavePreferences(edit: edit)
+            coldReopenPreferences()
+            let reopenedEdit = app.buttons["miniapps-editor-edit"]
+            reopenedEdit.tap()
+            waitForEditorSave(reopenedEdit)
+            XCTAssertTrue(app.buttons[variant.add + title].waitForExistence(timeout: 15),
+                          "The exact app must remain available as a suggestion after a cold launch.")
+            XCTAssertEqual(app.switches[visibilityID].value as? String, "1",
+                           "Visibility must remain enabled independently of the persisted favorite removal.")
+            XCTAssertFalse(app.buttons[try XCTUnwrap(removalIdentifier)].exists)
+            attachState("Persisted explicit favorite removal \(variant.language)")
+            leavePreferences(edit: reopenedEdit)
+        }
     }
 
     private func uniqueRow(_ title: String) -> XCUIElement {
