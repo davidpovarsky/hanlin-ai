@@ -39,10 +39,38 @@
     "native-runner.py": {
       "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-share-attempt02.py",
       "sha256": "fa19de8196e8bb382eb4616a67f14ca11b3e2cf068a1f5760bd7548c54736479"
+    },
+    "ios-compiler-attempt01/PREPARATION.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/ios-compiler-proof-attempt01/PREPARATION.json",
+      "sha256": "823a278f7b2ed5609982849a28d2c1803038c94556e8ac4339b2fffb2148d97b"
+    },
+    "ios-compiler-attempt01/ADMISSION.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/ios-compiler-proof-attempt01/ADMISSION.json",
+      "sha256": "0a5acc1a017f428c070d3251fc05d9206dfead41186d383240e218763d666114"
+    },
+    "ios-compiler-attempt01/RESULT.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/ios-compiler-proof-attempt01/RESULT.json",
+      "sha256": "c378f364201af1185c0169712c9840e5edff85da2a42bb57b56ce7bd0040865e"
+    },
+    "ios-compiler-attempt01/run-ios-compiler-proof.py": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/ios-compiler-proof-attempt01/run-ios-compiler-proof.py",
+      "sha256": "341bfe95e24f18bf40f2b384f29e4572e0f82c8ecc579712a7b28d79f9b42a03"
+    },
+    "ios-compiler-attempt01/emit-original-updated-script-store.log": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/ios-compiler-proof-attempt01/emit-original-updated-script-store.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ios-compiler-attempt01/runner.log": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/ios-compiler-proof-attempt01/runner.log",
+      "sha256": "e07547aebd14bf8e92009911a4f0cf52b960e165f5a5463481d1ba5a32e57ca9"
+    },
+    "ios-compiler-attempt01/OWNERSHIP-TERMINAL.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-compact-8c41bf36/source/docs/share/cancellation-20261206/ios-compiler-attempt01/OWNERSHIP-TERMINAL.json",
+      "sha256": "763b6762c1e67b8799dd2da006f2d8f8bc202cb6e9dfdebcb48402a5c30aa025"
     }
   },
   "runtimeAcceptance": "9 native macOS SwiftTesting methods PASS",
   "iOSUIKitAcceptance": "NOT_RUN",
-  "iOSCompilerProof": "PENDING",
+  "iOSCompilerProof": "NOT_PASSED: original six-file module emission hit150second deadline without diagnostic or emitted module; controller stage NOT_RUN",
   "priorAttempt": "Compiler failure before any runtime tests; original record retained"
 }
