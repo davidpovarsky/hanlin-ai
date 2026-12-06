@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T19:03:51.827776+00:00",
+  "status": "PASS",
+  "sourceSHA": "a6d197116e31a249807ed468df7763ae15bea0f6",
+  "returncode": 0,
+  "timedOut": false,
+  "elapsedSeconds": 12.089,
+  "selectedTestMethods": [
+    "cancelledCopyDoesNotCreateAnOwnedOutput",
+    "cancellationAfterARealPartialWriteStopsCopyAndRejectsItsLateCompletion",
+    "completedOriginalCopyKeepsItsSnapshotWhenCancellationArrivesLater",
+    "originalAsyncFileProviderRetainsItsCompleteOwnedSnapshot"
+  ],
+  "executedPassed": [
+    "cancelledCopyDoesNotCreateAnOwnedOutput",
+    "cancellationAfterARealPartialWriteStopsCopyAndRejectsItsLateCompletion",
+    "completedOriginalCopyKeepsItsSnapshotWhenCancellationArrivesLater",
+    "originalAsyncFileProviderRetainsItsCompleteOwnedSnapshot"
+  ],
+  "executedFailed": [],
+  "runtimePlatform": "native macOS",
+  "iOSUIKitAccepted": false,
+  "fullApplicationBuild": false,
+  "admissionSHA256": "c755b1389b06c35e0acef6c20de79177a12ecaeb7a9e4c199e15c33c8a1d36e9",
+  "log": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/copy-cancellation-a6d19711-attempt01/swift-share-copy-cancellation.log",
+  "logSHA256": "87a1754fc724a1846654f52e2f9ea9bfdee8c1511198a91ec6ce97c2145b47ae",
+  "ownedProcessGroupRemaining": [],
+  "nativePositiveControl": [
+    {
+      "purpose": "positive-control-before",
+      "group": 54015,
+      "returnedBytes": 16,
+      "errno": 0,
+      "pids": [
+        54021,
+        54018,
+        54017,
+        54015
+      ]
+    },
+    {
+      "purpose": "positive-control-after",
+      "group": 54015,
+      "returnedBytes": 16,
+      "errno": 0,
+      "pids": [
+        54021,
+        54018,
+        54017,
+        54015
+      ]
+    }
+  ],
+  "nativeGroupObservation": {
+    "group": 54085,
+    "state": "EMPTY",
+    "method": "proc_listpids",
+    "selector": 2,
+    "bufferBytes": 16384,
+    "reads": [
+      {
+        "purpose": "positive-control-before",
+        "group": 54015,
+        "returnedBytes": 16,
+        "errno": 0,
+        "pids": [
+          54021,
+          54018,
+          54017,
+          54015
+        ]
+      },
+      {
+        "purpose": "target-1",
+        "group": 54085,
+        "returnedBytes": 0,
+        "errno": 0,
+        "pids": []
+      },
+      {
+        "purpose": "target-2",
+        "group": 54085,
+        "returnedBytes": 0,
+        "errno": 0,
+        "pids": []
+      },
+      {
+        "purpose": "positive-control-after",
+        "group": 54015,
+        "returnedBytes": 16,
+        "errno": 0,
+        "pids": [
+          54021,
+          54018,
+          54017,
+          54015
+        ]
+      }
+    ],
+    "matchingPIDs": [],
+    "completeEmptyReads": 2
+  },
+  "availableAfterBytes": 24559677440
+}
