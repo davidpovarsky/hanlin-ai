@@ -3,6 +3,45 @@ import UniformTypeIdentifiers
 
 public enum HanlinShareItemLoader {
 
+    /// Snapshots each extension item's body and attachment membership before
+    /// loading providers. The caller still owns atomic commit and cancellation.
+    @MainActor
+    public static func load(_ extensionItems: [NSExtensionItem], store: HanlinShareInboxStore,
+                            batchID: UUID) async throws -> [HanlinShareItem] {
+        try Task.checkCancellation()
+        let inputs = extensionItems.map {
+            (body: $0.attributedContentText?.string, providers: $0.attachments ?? [])
+        }
+        var items: [HanlinShareItem] = []
+        for input in inputs {
+            try Task.checkCancellation()
+            var attachments: [HanlinShareItem] = []
+            for provider in input.providers {
+                attachments.append(try await load(
+                    provider, store: store, batchID: batchID, ordinal: attachments.count
+                ))
+            }
+            // A body may repeat a plain-text attachment. Preserve distinct
+            // bytes, typed URLs, failures and repeated items in other inputs.
+            if let body = input.body, !body.isEmpty,
+               !attachments.contains(where: {
+                   $0.content == .text && $0.text?.utf8.elementsEqual(body.utf8) == true
+               }) {
+                items.append(.text(body, ordinal: items.count, typeIdentifier: UTType.plainText.identifier))
+            }
+            for attachment in attachments {
+                items.append(.init(
+                    id: attachment.id, ordinal: items.count, content: attachment.content,
+                    typeIdentifier: attachment.typeIdentifier, name: attachment.name,
+                    text: attachment.text, file: attachment.file, bytes: attachment.bytes,
+                    sha256: attachment.sha256, failure: attachment.failure
+                ))
+            }
+        }
+        try Task.checkCancellation()
+        return items
+    }
+
     /// Waits for the same owned snapshot while making cancellation independent
     /// of whether the item provider invokes its completion after Progress.cancel().
     @MainActor
