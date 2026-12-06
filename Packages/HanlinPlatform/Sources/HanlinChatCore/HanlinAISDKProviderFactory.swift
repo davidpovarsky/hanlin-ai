@@ -185,7 +185,10 @@ extension HanlinAISDKProviderFactory {
         }
 
         return HanlinAISDKResolvedProvider(
-            model: .v3(HanlinNonEmptyLanguageModel(base: model)),
+            model: .v3(HanlinNonEmptyLanguageModel(
+                base: model,
+                capturesChatRefusal: descriptor.kind == .openAI || descriptor.kind == .openAICompatible
+            )),
             descriptor: descriptor,
             providerOptions: try providerOptions(configuration: configuration, kind: descriptor.kind)
         )

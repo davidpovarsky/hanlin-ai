@@ -5,9 +5,11 @@ import Foundation
 /// so a completed Hanlin tool can never be executed again by this retry.
 final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
     let base: any LanguageModelV3
+    private let capturesChatRefusal: Bool
 
-    init(base: any LanguageModelV3) {
+    init(base: any LanguageModelV3, capturesChatRefusal: Bool = false) {
         self.base = base
+        self.capturesChatRefusal = capturesChatRefusal
     }
 
     var provider: String { base.provider }
@@ -21,9 +23,11 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
     }
 
     func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
-        let first = try await base.doStream(options: options)
+        let originalOptions = capturesChatRefusal ? Self.capturingRawChunks(options) : options
+        let first = try await base.doStream(options: originalOptions)
         return LanguageModelV3StreamResult(
-            stream: retryingEmptyStream(first.stream, options: options),
+            stream: retryingEmptyStream(first.stream, options: originalOptions,
+                                        emitsRawChunks: options.includeRawChunks == true),
             request: first.request,
             response: first.response
         )
@@ -31,7 +35,8 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
 
     private func retryingEmptyStream(
         _ first: AsyncThrowingStream<LanguageModelV3StreamPart, Error>,
-        options: LanguageModelV3CallOptions
+        options: LanguageModelV3CallOptions,
+        emitsRawChunks: Bool
     ) -> AsyncThrowingStream<LanguageModelV3StreamPart, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -45,13 +50,37 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
                         var hasVisibleOutputOrToolActivity = false
                         var heldFinish: LanguageModelV3StreamPart?
                         var terminalReason: String?
+                        var refusal = HanlinProviderRefusalState()
 
                         for try await part in current {
                             try Task.checkCancellation()
+                            if capturesChatRefusal, case .raw(let value) = part {
+                                refusal.observe(rawValue: value)
+                                // Raw capture is private unless the original caller opted in.
+                                if !emitsRawChunks { continue }
+                            }
                             if case .finish(let reason, _, _) = part {
+                                if capturesChatRefusal {
+                                    refusal.observe(fragment: nil, finishReason: reason.raw)
+                                }
                                 heldFinish = part
                                 terminalReason = reason.unified.rawValue
                                 continue
+                            }
+                            if refusal.hasRefusal {
+                                switch part {
+                                case .toolInputStart, .toolInputDelta, .toolInputEnd, .toolCall, .toolApprovalRequest:
+                                    // The raw refusal precedes the original SDK's typed
+                                    // chunks. Never authorize a later call from that response.
+                                    continue
+                                case .error:
+                                    for buffered in buffer { continuation.yield(buffered) }
+                                    continuation.yield(part)
+                                    continuation.finish()
+                                    return
+                                default:
+                                    break
+                                }
                             }
                             hasVisibleOutputOrToolActivity = hasVisibleOutputOrToolActivity || Self.preventsReplay(part)
                             if hasEmittedSemanticEvent {
@@ -74,6 +103,11 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
                             } else {
                                 buffer.append(part)
                             }
+                        }
+
+                        if let error = refusal.error {
+                            try Task.checkCancellation()
+                            throw error
                         }
 
                         if hasVisibleOutputOrToolActivity {
@@ -105,6 +139,29 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
             }
             continuation.onTermination = { _ in task.cancel() }
         }
+    }
+
+    /// The pinned original Chat Completions SDK exposes refusal only in raw chunks.
+    /// Copy every original option, including cancellation and provider authority.
+    private static func capturingRawChunks(_ options: LanguageModelV3CallOptions) -> LanguageModelV3CallOptions {
+        LanguageModelV3CallOptions(
+            prompt: options.prompt,
+            maxOutputTokens: options.maxOutputTokens,
+            temperature: options.temperature,
+            stopSequences: options.stopSequences,
+            topP: options.topP,
+            topK: options.topK,
+            presencePenalty: options.presencePenalty,
+            frequencyPenalty: options.frequencyPenalty,
+            responseFormat: options.responseFormat,
+            seed: options.seed,
+            tools: options.tools,
+            toolChoice: options.toolChoice,
+            includeRawChunks: true,
+            abortSignal: options.abortSignal,
+            headers: options.headers,
+            providerOptions: options.providerOptions
+        )
     }
 
     private static func isSemantic(_ part: LanguageModelV3StreamPart) -> Bool {

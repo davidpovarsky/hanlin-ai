@@ -196,6 +196,20 @@ public actor HanlinChatEngine {
                 ))
 
                 let parser = HanlinChatStreamParser(apiType: configuration.apiType)
+                var refusal = HanlinProviderRefusalState()
+                func publish(_ event: HanlinChatStreamEvent) {
+                    refusal.observe(fragment: event.refusal, finishReason: event.finishReason)
+                    var admitted = event
+                    if refusal.hasRefusal {
+                        // Keep partial answer/reasoning and diagnostics, but a refusal
+                        // must not finalize a tool call or report ordinary success.
+                        admitted.toolCalls = nil
+                        admitted.audioDelta = nil
+                        admitted.finishReason = nil
+                        admitted.isDone = false
+                    }
+                    continuation.yield(admitted)
+                }
 
                 // Frame UTF-8 only after a complete line. Capture the very same
                 // bytes once, before decoding, including a trailing fragment.
@@ -212,18 +226,22 @@ public actor HanlinChatEngine {
                     let line = String(decoding: pending, as: UTF8.self)
                     pending.removeAll(keepingCapacity: true)
                     if let event = parser.parse(line: line) {
-                        continuation.yield(event)
+                        publish(event)
                         if event.isDone { break }
                     }
                 }
                 if !pending.isEmpty {
                     if let event = parser.parse(line: String(decoding: pending, as: UTF8.self)) {
-                        continuation.yield(event)
+                        publish(event)
                     }
                 }
                 if let tail = parser.finish() {
                     try Task.checkCancellation()
-                    continuation.yield(tail)
+                    publish(tail)
+                }
+                if let error = refusal.error {
+                    try Task.checkCancellation()
+                    throw error
                 }
                 if !tracePending.isEmpty { transportObserver?(.bytes(id: traceID, data: tracePending)) }
                 transportObserver?(.end(id: traceID, error: nil))

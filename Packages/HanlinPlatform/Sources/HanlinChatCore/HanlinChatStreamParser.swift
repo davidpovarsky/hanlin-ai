@@ -126,6 +126,10 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             return event
         }
 
+        // The provider's refusal is a separate String/null wire field. Preserve
+        // its bytes; the original engine owns terminal failure and retry policy.
+        event.refusal = delta["refusal"] as? String
+
         // Dedicated reasoning content
         if let reasoning = delta["reasoning_content"] as? String ?? delta["reasoning"] as? String, !reasoning.isEmpty {
             if inThinkTag && !buffer.isEmpty {
