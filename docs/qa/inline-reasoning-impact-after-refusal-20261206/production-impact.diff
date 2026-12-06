@@ -1,0 +1,337 @@
+--- 65/HanlinAISDKProviderFactory.swift
++++ cc/HanlinAISDKProviderFactory.swift
+@@ -185,7 +185,10 @@
+         }
+ 
+         return HanlinAISDKResolvedProvider(
+-            model: .v3(HanlinNonEmptyLanguageModel(base: model)),
++            model: .v3(HanlinNonEmptyLanguageModel(
++                base: model,
++                capturesChatRefusal: descriptor.kind == .openAI || descriptor.kind == .openAICompatible
++            )),
+             descriptor: descriptor,
+             providerOptions: try providerOptions(configuration: configuration, kind: descriptor.kind)
+         )
+--- 65/HanlinCapturedStreamReplay.swift
++++ cc/HanlinCapturedStreamReplay.swift
+@@ -23,6 +23,8 @@
+     public let directFinishReason: String?
+     public let sdkFinishReason: String?
+     public let sdkError: String?
++    public let directRefusal: HanlinProviderRefusalError?
++    public let sdkRefusal: HanlinProviderRefusalError?
+     public let warnings: [String]
+     public let firstContentMismatchByteOffset: Int?
+     public let fetchCount: Int
+@@ -50,6 +52,7 @@
+         let parser = HanlinChatStreamParser(apiType: configuration.apiType)
+         var pending = Data(), directContent = "", directReasoning = ""
+         var directFinish: String?, directDone = false, warnings: [String] = []
++        var directRefusal = HanlinProviderRefusalState()
+         func parse(_ line: Data, partial: Bool) {
+             if directDone { return }
+             guard let text = String(data: line, encoding: .utf8) else {
+@@ -59,6 +62,7 @@
+             if partial { warnings.append("Source ends in an unterminated SSE line.") }
+             if text.contains("\u{FFFD}") { warnings.append("Source already contains U+FFFD; presence alone does not identify corruption.") }
+             guard let event = parser.parse(line: text) else { return }
++            directRefusal.observe(fragment: event.refusal, finishReason: event.finishReason)
+             directContent += event.content ?? ""
+             directReasoning += event.reasoning ?? ""
+             directFinish = event.finishReason ?? directFinish
+@@ -85,6 +89,7 @@
+         let engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
+         var events: [HanlinAISDKStreamEvent] = [], sdkContent = "", sdkReasoning = ""
+         var sdkFinish: String?, sdkError: String?
++        var sdkRefusal: HanlinProviderRefusalError?
+         do {
+             let stream = try await engine.stream(
+                 messages: [.init(role: .user, text: "Offline captured response replay")],
+@@ -104,6 +109,7 @@
+         catch {
+             if Task.isCancelled { throw CancellationError() }
+             sdkError = String(describing: error)
++            sdkRefusal = error as? HanlinProviderRefusalError
+         }
+         let count = await source.fetchCount
+         if count > 1 { warnings.append("SDK requested another attempt; no recorded response was replayed twice and no network fallback exists.") }
+@@ -111,6 +117,7 @@
+             directContent: directContent, directReasoning: directReasoning,
+             sdkContent: sdkContent, sdkReasoning: sdkReasoning, sdkEvents: events,
+             directFinishReason: directFinish, sdkFinishReason: sdkFinish, sdkError: sdkError,
++            directRefusal: directRefusal.error, sdkRefusal: sdkRefusal,
+             warnings: warnings, firstContentMismatchByteOffset: firstMismatch(directContent, sdkContent), fetchCount: count)
+     }
+ 
+--- 65/HanlinChatEngine.swift
++++ cc/HanlinChatEngine.swift
+@@ -196,6 +196,20 @@
+                 ))
+ 
+                 let parser = HanlinChatStreamParser(apiType: configuration.apiType)
++                var refusal = HanlinProviderRefusalState()
++                func publish(_ event: HanlinChatStreamEvent) {
++                    refusal.observe(fragment: event.refusal, finishReason: event.finishReason)
++                    var admitted = event
++                    if refusal.hasRefusal {
++                        // Keep partial answer/reasoning and diagnostics, but a refusal
++                        // must not finalize a tool call or report ordinary success.
++                        admitted.toolCalls = nil
++                        admitted.audioDelta = nil
++                        admitted.finishReason = nil
++                        admitted.isDone = false
++                    }
++                    continuation.yield(admitted)
++                }
+ 
+                 // Frame UTF-8 only after a complete line. Capture the very same
+                 // bytes once, before decoding, including a trailing fragment.
+@@ -212,18 +226,22 @@
+                     let line = String(decoding: pending, as: UTF8.self)
+                     pending.removeAll(keepingCapacity: true)
+                     if let event = parser.parse(line: line) {
+-                        continuation.yield(event)
++                        publish(event)
+                         if event.isDone { break }
+                     }
+                 }
+                 if !pending.isEmpty {
+                     if let event = parser.parse(line: String(decoding: pending, as: UTF8.self)) {
+-                        continuation.yield(event)
++                        publish(event)
+                     }
+                 }
+                 if let tail = parser.finish() {
+                     try Task.checkCancellation()
+-                    continuation.yield(tail)
++                    publish(tail)
++                }
++                if let error = refusal.error {
++                    try Task.checkCancellation()
++                    throw error
+                 }
+                 if !tracePending.isEmpty { transportObserver?(.bytes(id: traceID, data: tracePending)) }
+                 transportObserver?(.end(id: traceID, error: nil))
+--- 65/HanlinChatStreamEvent.swift
++++ cc/HanlinChatStreamEvent.swift
+@@ -24,6 +24,8 @@
+     public var finishReason: String?
+     public var isDone: Bool
+     public var responseMetadata: HanlinChatResponseMetadata?
++    /// Original Chat Completions refusal delta, distinct from answer text.
++    public var refusal: String?
+ 
+     public init(
+         content: String? = nil,
+@@ -33,7 +35,8 @@
+         tokenUsage: HanlinChatTokenUsage? = nil,
+         finishReason: String? = nil,
+         isDone: Bool = false,
+-        responseMetadata: HanlinChatResponseMetadata? = nil
++        responseMetadata: HanlinChatResponseMetadata? = nil,
++        refusal: String? = nil
+     ) {
+         self.content = content
+         self.reasoning = reasoning
+@@ -43,5 +46,6 @@
+         self.finishReason = finishReason
+         self.isDone = isDone
+         self.responseMetadata = responseMetadata
++        self.refusal = refusal
+     }
+ }
+--- 65/HanlinChatStreamParser.swift
++++ cc/HanlinChatStreamParser.swift
+@@ -125,6 +125,10 @@
+         guard let delta = firstChoice["delta"] as? [String: Any] else {
+             return event
+         }
++
++        // The provider's refusal is a separate String/null wire field. Preserve
++        // its bytes; the original engine owns terminal failure and retry policy.
++        event.refusal = delta["refusal"] as? String
+ 
+         // Dedicated reasoning content
+         if let reasoning = delta["reasoning_content"] as? String ?? delta["reasoning"] as? String, !reasoning.isEmpty {
+--- 65/HanlinNonEmptyLanguageModel.swift
++++ cc/HanlinNonEmptyLanguageModel.swift
+@@ -5,9 +5,11 @@
+ /// so a completed Hanlin tool can never be executed again by this retry.
+ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
+     let base: any LanguageModelV3
++    private let capturesChatRefusal: Bool
+ 
+-    init(base: any LanguageModelV3) {
++    init(base: any LanguageModelV3, capturesChatRefusal: Bool = false) {
+         self.base = base
++        self.capturesChatRefusal = capturesChatRefusal
+     }
+ 
+     var provider: String { base.provider }
+@@ -21,9 +23,11 @@
+     }
+ 
+     func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
+-        let first = try await base.doStream(options: options)
++        let originalOptions = capturesChatRefusal ? Self.capturingRawChunks(options) : options
++        let first = try await base.doStream(options: originalOptions)
+         return LanguageModelV3StreamResult(
+-            stream: retryingEmptyStream(first.stream, options: options),
++            stream: retryingEmptyStream(first.stream, options: originalOptions,
++                                        emitsRawChunks: options.includeRawChunks == true),
+             request: first.request,
+             response: first.response
+         )
+@@ -31,7 +35,8 @@
+ 
+     private func retryingEmptyStream(
+         _ first: AsyncThrowingStream<LanguageModelV3StreamPart, Error>,
+-        options: LanguageModelV3CallOptions
++        options: LanguageModelV3CallOptions,
++        emitsRawChunks: Bool
+     ) -> AsyncThrowingStream<LanguageModelV3StreamPart, Error> {
+         AsyncThrowingStream { continuation in
+             let task = Task {
+@@ -45,13 +50,37 @@
+                         var hasVisibleOutputOrToolActivity = false
+                         var heldFinish: LanguageModelV3StreamPart?
+                         var terminalReason: String?
++                        var refusal = HanlinProviderRefusalState()
+ 
+                         for try await part in current {
+                             try Task.checkCancellation()
++                            if capturesChatRefusal, case .raw(let value) = part {
++                                refusal.observe(rawValue: value)
++                                // Raw capture is private unless the original caller opted in.
++                                if !emitsRawChunks { continue }
++                            }
+                             if case .finish(let reason, _, _) = part {
++                                if capturesChatRefusal {
++                                    refusal.observe(fragment: nil, finishReason: reason.raw)
++                                }
+                                 heldFinish = part
+                                 terminalReason = reason.unified.rawValue
+                                 continue
++                            }
++                            if refusal.hasRefusal {
++                                switch part {
++                                case .toolInputStart, .toolInputDelta, .toolInputEnd, .toolCall, .toolApprovalRequest:
++                                    // The raw refusal precedes the original SDK's typed
++                                    // chunks. Never authorize a later call from that response.
++                                    continue
++                                case .error:
++                                    for buffered in buffer { continuation.yield(buffered) }
++                                    continuation.yield(part)
++                                    continuation.finish()
++                                    return
++                                default:
++                                    break
++                                }
+                             }
+                             hasVisibleOutputOrToolActivity = hasVisibleOutputOrToolActivity || Self.preventsReplay(part)
+                             if hasEmittedSemanticEvent {
+@@ -74,6 +103,11 @@
+                             } else {
+                                 buffer.append(part)
+                             }
++                        }
++
++                        if let error = refusal.error {
++                            try Task.checkCancellation()
++                            throw error
+                         }
+ 
+                         if hasVisibleOutputOrToolActivity {
+@@ -107,6 +141,29 @@
+         }
+     }
+ 
++    /// The pinned original Chat Completions SDK exposes refusal only in raw chunks.
++    /// Copy every original option, including cancellation and provider authority.
++    private static func capturingRawChunks(_ options: LanguageModelV3CallOptions) -> LanguageModelV3CallOptions {
++        LanguageModelV3CallOptions(
++            prompt: options.prompt,
++            maxOutputTokens: options.maxOutputTokens,
++            temperature: options.temperature,
++            stopSequences: options.stopSequences,
++            topP: options.topP,
++            topK: options.topK,
++            presencePenalty: options.presencePenalty,
++            frequencyPenalty: options.frequencyPenalty,
++            responseFormat: options.responseFormat,
++            seed: options.seed,
++            tools: options.tools,
++            toolChoice: options.toolChoice,
++            includeRawChunks: true,
++            abortSignal: options.abortSignal,
++            headers: options.headers,
++            providerOptions: options.providerOptions
++        )
++    }
++
+     private static func isSemantic(_ part: LanguageModelV3StreamPart) -> Bool {
+         switch part {
+         case .textDelta(_, let text, _), .reasoningDelta(_, let text, _):
+--- 65/HanlinProviderRefusal.swift
++++ cc/HanlinProviderRefusal.swift
+@@ -0,0 +1,60 @@
++import AISDKProvider
++import Foundation
++
++/// A provider's explicit refusal is not an empty successful answer or a retry signal.
++/// The original text and raw finish reason remain separate from normalized SDK reasons.
++public struct HanlinProviderRefusalError: LocalizedError, Sendable, Equatable {
++    public let message: String
++    public let providerFinishReason: String?
++
++    public init(message: String, providerFinishReason: String? = nil) {
++        self.message = message
++        self.providerFinishReason = providerFinishReason
++    }
++
++    public var errorDescription: String? { message }
++}
++
++/// Shared observation of the first Chat Completions choice used by the original
++/// direct parser and pinned SDK. No JSON coercion, Unicode normalization or trimming.
++struct HanlinProviderRefusalState {
++    private var fragments: [String] = []
++    private(set) var hasRefusal = false
++    private var finishReason: String?
++
++    mutating func observe(fragment: String?, finishReason: String?) {
++        // Null/missing/empty deltas can be placeholders in an otherwise normal stream.
++        // Any nonempty text, including whitespace, is preserved exactly as refusal.
++        if let fragment, !fragment.isEmpty {
++            hasRefusal = true
++            fragments.append(fragment)
++        }
++        if let finishReason { self.finishReason = finishReason }
++    }
++
++    mutating func observe(rawValue: JSONValue) {
++        guard case .object(let root) = rawValue,
++              case .array(let choices)? = root["choices"],
++              case .object(let choice)? = choices.first else { return }
++        let fragment: String?
++        if case .object(let delta)? = choice["delta"],
++           case .string(let text)? = delta["refusal"] {
++            fragment = text
++        } else {
++            fragment = nil
++        }
++        let reason: String?
++        if case .string(let value)? = choice["finish_reason"] {
++            reason = value
++        } else {
++            reason = nil
++        }
++        observe(fragment: fragment, finishReason: reason)
++    }
++
++    /// Join only at a real terminal boundary, avoiding quadratic work per delta.
++    var error: HanlinProviderRefusalError? {
++        guard hasRefusal else { return nil }
++        return HanlinProviderRefusalError(message: fragments.joined(), providerFinishReason: finishReason)
++    }
++}

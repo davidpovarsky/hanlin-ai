@@ -1,0 +1,34 @@
+{
+  "status": "EXECUTED_PASS_FROM_ORIGINAL_SWIFT_TESTING_LOG",
+  "source": "cc7075d22d60c29568d22408cf5f89b4a3dd4623",
+  "nativePlatform": "macOS",
+  "nativeMethods": 1,
+  "nativeInvocations": 1,
+  "observedInvocations": [
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion() passed after 0.009 seconds.",
+      "identities": [
+        {
+          "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ],
+  "originalLog": {
+    "path": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/evidence/native-inline-eof-cc7075d2-attempt01/test.log",
+    "sha256": "c291b3d9d85c5b9a585a63f2309a1238cd7fb329f2a9fdf65d8434055574f07a"
+  },
+  "originalPlanSHA256": "a6234d15ecbf12752e636331b94814ae573d141706651b1b5afc117fc9bf4ec2",
+  "sourceManifestSHA256": "f78102feb7d99c55b8fcd7b0b32bc708d4e30e4e952b28c5aa83f3f82247d983",
+  "sourceInputsUnchanged": true,
+  "acceptedPriorCasesReplayed": 0,
+  "xunitRequested": true,
+  "xunitPresent": false,
+  "format": "The original Swift Testing UTF-8 log must match every planned method, actual argument identity, per-method pass and final suite pass. The unchanged native stage must exit0 and close its owned group. No XML is invented; any produced xUnit file is retained.",
+  "atUTC": "2026-12-06T20:42:55.824205+00:00"
+}

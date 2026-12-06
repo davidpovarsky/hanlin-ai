@@ -1,0 +1,541 @@
+{
+  "schema": "hanlin.inline36.casewise-impact-after-refusal.v1",
+  "status": "35_QUALIFIED_SOURCE_IMPACT_REUSE_ONE_EXACT_ORIGINAL_SDK_EOF_CASE_PENDING",
+  "atUTC": "2026-12-06T20:37:22.976962+00:00",
+  "originalSource": "65deb34f7ded7e957a074b5eb79a7a81d5b34235",
+  "currentSource": "cc7075d22d60c29568d22408cf5f89b4a3dd4623",
+  "currentCodeSource": "644a15a3a39c9450169109890da9268962ab661d",
+  "originalQualificationSHA256": "6cd9521e684f11433f1f5529471cbc0e9495d79f4a317deeab6b32d875dfb20d",
+  "originalLogSHA256": "150e63318c42c3da1c1bf8248ae458d8213515a38b4029eea69a13e2f0121acd",
+  "originalTestPath": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/HanlinChatInlineThinkingBoundaryTests.swift",
+  "unchangedEntireTestSHA256": "61032689f875aa49c5e24058ae78379c08e904db8a44a24b9e650bdf05f7cad0",
+  "production": [
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+      "oldSHA256": "fd5d9034321634d974be622e1e058c4e531ad0984780d307e8d61bd423691bb8",
+      "currentSHA256": "ab21a19c4ce42a03fcfc8d8b454e016af882e365229cde91b7924ad0085c4b3a",
+      "currentProductionMatches7c": true
+    },
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinCapturedStreamReplay.swift",
+      "oldSHA256": "815907173511d57dd31cf800c46d7ce413ecb87149e1bef5e1b0cbbbe8a5a286",
+      "currentSHA256": "d121363bcdd6f0c110b252b0c2f8a2ade5edf4fa2ac81a871d289c9ccea85282",
+      "currentProductionMatches7c": true
+    },
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+      "oldSHA256": "f078fd9f400801704954c0eb99d4230d87ccf332a56fc7c07da47009e4ad2cee",
+      "currentSHA256": "dc111c4554e5390791767a1e533d528d60013fa0ae60963b2cb9841ebd263413",
+      "currentProductionMatches7c": true
+    },
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamEvent.swift",
+      "oldSHA256": "d5760c05a0c9154b8716e3f9c95be4df7dc1c42974dd21612ab43bdb235094ef",
+      "currentSHA256": "c55b39fc981ad6856ae7152881aac153d60c78d6c1e055fab137fa6e017d59bf",
+      "currentProductionMatches7c": true
+    },
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+      "oldSHA256": "cca7718ee0809566ef29a2894e7248b164e2e2eec98c3e8b9b5b84c09c70ac23",
+      "currentSHA256": "556210f86ad695b7d2d529e32d586eb7288558fbff77a43750e842fd39aa3ec5",
+      "currentProductionMatches7c": true
+    },
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinNonEmptyLanguageModel.swift",
+      "oldSHA256": "d62ad35a0e618bbfedb56dd79a9301585725589184aaaf3a26ab870d8a17716e",
+      "currentSHA256": "0a7600f6de7c4fd3a2dd64d91e98b6f59277cd66319949bd7a9410d01b1a8bd9",
+      "currentProductionMatches7c": true
+    },
+    {
+      "gitPath": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinProviderRefusal.swift",
+      "oldSHA256": null,
+      "currentSHA256": "0e7159a83a064572458532a3aa439b1347cd1b1330cb24a09b7306ee7bfdf0d8",
+      "currentProductionMatches7c": true
+    }
+  ],
+  "productionDiffSHA256": "8714ec111a627522b8bbbef00a09c9e494275f67aacef673360f08908ddef434",
+  "parserOriginalReconstructionByteIdentical": true,
+  "directEngineOriginalReconstructionByteIdentical": true,
+  "originalStreamEventFieldsReconstructionByteIdentical": true,
+  "current70InputManifestSHA256": "0fefc9eff6483a7a60b5e7fb33d26639feaff428bafe0f9e99e00dd4cfcc99d1",
+  "allCurrent70InputHashesVerified": true,
+  "pinnedSDK": [
+    {
+      "path": "Sources/OpenAIProvider/Chat/OpenAIChatLanguageModel.swift",
+      "sha256": "07b821dc98c58101f49c785df0d4f11f5b37d1128d2f7116b3c13ffe2405bde2",
+      "pin": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+    },
+    {
+      "path": "Sources/OpenAICompatibleProvider/Chat/OpenAICompatibleChatLanguageModel.swift",
+      "sha256": "5ba14177375c491891d344ac783e7d6504588c57f8a6fd3a80597370815f7e34",
+      "pin": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+    }
+  ],
+  "casewise": [
+    {
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 1
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds."
+    },
+    {
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 2
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds."
+    },
+    {
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 3
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds."
+    },
+    {
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 4
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds."
+    },
+    {
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 5
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds."
+    },
+    {
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 6
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 1
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 2
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 3
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 4
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 5
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 6
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "arguments": [
+        {
+          "name": "split",
+          "value": 7
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "everyScalarDeltaPreservesTheOriginalUnicodeBytesAndChannels",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test everyScalarDeltaPreservesTheOriginalUnicodeBytesAndChannels() passed after 0.002 seconds."
+    },
+    {
+      "method": "consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder() passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 1
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 2
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 3
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 4
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 5
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 6
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 1
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 2
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 3
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 4
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 5
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 6
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "arguments": [
+        {
+          "name": "count",
+          "value": 7
+        }
+      ],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds."
+    },
+    {
+      "method": "dedicatedReasoningKeepsItsOrderWhileAClosingDelimiterResolves",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test dedicatedReasoningKeepsItsOrderWhileAClosingDelimiterResolves() passed after 0.001 seconds."
+    },
+    {
+      "method": "dedicatedReasoningKeepsLiteralPrefixOrderWhenTheCandidateDoesNotClose",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test dedicatedReasoningKeepsLiteralPrefixOrderWhenTheCandidateDoesNotClose() passed after 0.001 seconds."
+    },
+    {
+      "method": "terminalWithoutDeltaDrainsInterleavedReasoningWithoutInventingSuccess",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test terminalWithoutDeltaDrainsInterleavedReasoningWithoutInventingSuccess() passed after 0.001 seconds."
+    },
+    {
+      "method": "aLargeDeltaAndManySegmentsKeepExactPayloadBytes",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "parser-no-refusal",
+      "basis": "Original helper constructs content/reasoning_content and terminal fields, never refusal. The only added parser assignment reads a missing field and yields nil. Removing exactly that assignment/comment reconstructs the entire original parser byte-for-byte; all delimiter, UTF8, pending-fragment, finish and ordering code is identical. Event default optional refusal is nil; all existing event fields/init remain byte-identical after removing the additive optional field.",
+      "originalActualPassLine": "\u2714 Test aLargeDeltaAndManySegmentsKeepExactPayloadBytes() passed after 0.435 seconds."
+    },
+    {
+      "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+      "arguments": [],
+      "outcome": "REQUIRES_CURRENT_NATIVE_REQUALIFICATION",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "sdk-raw-mode-affected",
+      "basis": "The original replay calls the SDK engine and OpenAI factory. Private raw capture is now enabled and suppressed before typed parts; original pinned SDK emits raw before typed. Although no refusal is present and the original test/direct result is byte-identical, this is a changed runtime path. Preserve its historical65 PASS but require exactly this original singleton on current compiled70 inputs; do not assume current acceptance from unchanged test source.",
+      "originalActualPassLine": "\u2714 Test originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion() passed after 0.016 seconds."
+    },
+    {
+      "method": "originalTransportPreservesOneByteUnicodeAndNaturalEOFTail",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "direct-transport-no-refusal",
+      "basis": "This method exercises the original HanlinChatEngine with local HTTP bytes and the unchanged original parser, not the changed SDK factory. No fixture contains the refusal wire key. The added refusal state remains false/error nil; publish forwards the exact event. Removing the new state/terminal error gate and reversing the three publication calls reconstructs the whole original engine byte-for-byte. Original cancellation/failure handling, UTF8 framing, EOF and transport observer lifetime stay identical.",
+      "originalActualPassLine": "\u2714 Test originalTransportPreservesOneByteUnicodeAndNaturalEOFTail() passed after 0.018 seconds."
+    },
+    {
+      "method": "originalTransportCancellationDoesNotPublishABufferedEOFOrManufactureCompletion",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "direct-transport-no-refusal",
+      "basis": "This method exercises the original HanlinChatEngine with local HTTP bytes and the unchanged original parser, not the changed SDK factory. No fixture contains the refusal wire key. The added refusal state remains false/error nil; publish forwards the exact event. Removing the new state/terminal error gate and reversing the three publication calls reconstructs the whole original engine byte-for-byte. Original cancellation/failure handling, UTF8 framing, EOF and transport observer lifetime stay identical.",
+      "originalActualPassLine": "\u2714 Test originalTransportCancellationDoesNotPublishABufferedEOFOrManufactureCompletion() passed after 0.080 seconds."
+    },
+    {
+      "method": "originalTransportFailureRetainsItsFailureAndDoesNotFlushALateLiteralTail",
+      "arguments": [],
+      "outcome": "QUALIFIED_REUSE_AFTER_CONTROL_PATH_REVIEW",
+      "previousOutcome": "PASS_ON_ORIGINAL65",
+      "group": "direct-transport-no-refusal",
+      "basis": "This method exercises the original HanlinChatEngine with local HTTP bytes and the unchanged original parser, not the changed SDK factory. No fixture contains the refusal wire key. The added refusal state remains false/error nil; publish forwards the exact event. Removing the new state/terminal error gate and reversing the three publication calls reconstructs the whole original engine byte-for-byte. Original cancellation/failure handling, UTF8 framing, EOF and transport observer lifetime stay identical.",
+      "originalActualPassLine": "\u2714 Test originalTransportFailureRetainsItsFailureAndDoesNotFlushALateLiteralTail() passed after 0.026 seconds."
+    }
+  ],
+  "retainedNativeInvocations": 35,
+  "pendingNativeRequalification": 1,
+  "onlyPendingSelector": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+  "aggregateUniqueCountIncrease": 0,
+  "oldRuntimeReplayed": 0,
+  "limits": [
+    "Source/control-path impact qualification is distinguished from a new native execution.",
+    "The original65 runtime proof and missing-XML raw wrapper remain unchanged.",
+    "No new test, provider request, application acceptance or historical NVIDIA incident attribution.",
+    "The pending SDK singleton must use current70 original inputs and exact closed compiled products."
+  ]
+}

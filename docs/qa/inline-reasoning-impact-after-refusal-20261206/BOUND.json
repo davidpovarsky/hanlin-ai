@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_ONLY_BOUND_SINGLE_ORIGINAL_REQUALIFICATION",
+  "source": "cc7075d22d60c29568d22408cf5f89b4a3dd4623",
+  "nativeSourceManifestSHA256": "f78102feb7d99c55b8fcd7b0b32bc708d4e30e4e952b28c5aa83f3f82247d983",
+  "originalSourceManifestSHA256": "0fefc9eff6483a7a60b5e7fb33d26639feaff428bafe0f9e99e00dd4cfcc99d1",
+  "all70InputBytesUnchanged": true,
+  "newCodeOrTests": 0,
+  "newNativeInvocations": 0,
+  "onlyOriginalSelector": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+  "original35Retained": true,
+  "aggregateUniqueCountIncrease": 0,
+  "criticalProductsUnchangedBeforeMutation": 10,
+  "closed644CustodySHA256": "1bfc5e2a2494e75ee255ef6ed987fb4238f4f12015126bc2f3a687d22cea4817",
+  "planSHA256": "a6234d15ecbf12752e636331b94814ae573d141706651b1b5afc117fc9bf4ec2",
+  "runnerPath": "/Users/m1/builds/hanlin-provider-refusal-8c41bf36/run-native-inline-eof-requalification-cc7075d2.py",
+  "runnerSHA256": "309105381748fde236287f79b2f42e2605ea9541ea5d9817a9f2704961b17721",
+  "runnerDiffSHA256": "2298e6e4273356479591d21beea9cf4507edbec380108a5ec262ceb853371e22",
+  "allSevenOriginalFunctionASTsUnchanged": true,
+  "jobs": 2,
+  "timeLimitsUnchanged": {
+    "resolve": 240,
+    "test": 1500
+  },
+  "sourcePeerRequiredForBindingOnly": true,
+  "atUTC": "2026-12-06T20:38:35.910895+00:00"
+}

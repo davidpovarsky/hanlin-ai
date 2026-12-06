@@ -1,0 +1,546 @@
+{
+  "status": "EXECUTED_PASS_36_FROM_ORIGINAL_SWIFT_TESTING_LOG",
+  "source": "65deb34f7ded7e957a074b5eb79a7a81d5b34235",
+  "nativePlatform": "macOS",
+  "developerDir": "/Users/m1/builds/hanlin-studio-native-values-recovery-8c41bf36/tools/Xcode_27.2.app/Contents/Developer",
+  "nativeMethods": 14,
+  "nativeInvocations": 36,
+  "observedInvocations": [
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+      "invocations": 6,
+      "actualPassLine": "✔ Test openingDelimiterSurvivesEveryDeltaBoundary(_:) with 6 test cases passed after 0.002 seconds.",
+      "identities": [
+        {
+          "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 1
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 2
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 3
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 4
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 5
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "openingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 6
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+      "invocations": 7,
+      "actualPassLine": "✔ Test closingDelimiterSurvivesEveryDeltaBoundary(_:) with 7 test cases passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 1
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 2
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 3
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 4
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 5
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 6
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "closingDelimiterSurvivesEveryDeltaBoundary",
+          "arguments": [
+            {
+              "name": "split",
+              "value": 7
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "everyScalarDeltaPreservesTheOriginalUnicodeBytesAndChannels",
+      "invocations": 1,
+      "actualPassLine": "✔ Test everyScalarDeltaPreservesTheOriginalUnicodeBytesAndChannels() passed after 0.002 seconds.",
+      "identities": [
+        {
+          "method": "everyScalarDeltaPreservesTheOriginalUnicodeBytesAndChannels",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder",
+      "invocations": 1,
+      "actualPassLine": "✔ Test consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+      "invocations": 6,
+      "actualPassLine": "✔ Test unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal(_:) with 6 test cases passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 1
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 2
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 3
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 4
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 5
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedOpeningPrefixDrainsOnceAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 6
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+      "invocations": 7,
+      "actualPassLine": "✔ Test unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal(_:) with 7 test cases passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 1
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 2
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 3
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 4
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 5
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 6
+            }
+          ],
+          "outcome": "PASS"
+        },
+        {
+          "method": "unfinishedClosingPrefixRemainsReasoningAtEachRealTerminal",
+          "arguments": [
+            {
+              "name": "count",
+              "value": 7
+            }
+          ],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "dedicatedReasoningKeepsItsOrderWhileAClosingDelimiterResolves",
+      "invocations": 1,
+      "actualPassLine": "✔ Test dedicatedReasoningKeepsItsOrderWhileAClosingDelimiterResolves() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "dedicatedReasoningKeepsItsOrderWhileAClosingDelimiterResolves",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "dedicatedReasoningKeepsLiteralPrefixOrderWhenTheCandidateDoesNotClose",
+      "invocations": 1,
+      "actualPassLine": "✔ Test dedicatedReasoningKeepsLiteralPrefixOrderWhenTheCandidateDoesNotClose() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "dedicatedReasoningKeepsLiteralPrefixOrderWhenTheCandidateDoesNotClose",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "terminalWithoutDeltaDrainsInterleavedReasoningWithoutInventingSuccess",
+      "invocations": 1,
+      "actualPassLine": "✔ Test terminalWithoutDeltaDrainsInterleavedReasoningWithoutInventingSuccess() passed after 0.001 seconds.",
+      "identities": [
+        {
+          "method": "terminalWithoutDeltaDrainsInterleavedReasoningWithoutInventingSuccess",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "aLargeDeltaAndManySegmentsKeepExactPayloadBytes",
+      "invocations": 1,
+      "actualPassLine": "✔ Test aLargeDeltaAndManySegmentsKeepExactPayloadBytes() passed after 0.435 seconds.",
+      "identities": [
+        {
+          "method": "aLargeDeltaAndManySegmentsKeepExactPayloadBytes",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion() passed after 0.016 seconds.",
+      "identities": [
+        {
+          "method": "originalOfflineReplayDrainsNaturalEOFWithoutClaimingAProviderCompletion",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalTransportPreservesOneByteUnicodeAndNaturalEOFTail",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalTransportPreservesOneByteUnicodeAndNaturalEOFTail() passed after 0.018 seconds.",
+      "identities": [
+        {
+          "method": "originalTransportPreservesOneByteUnicodeAndNaturalEOFTail",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalTransportCancellationDoesNotPublishABufferedEOFOrManufactureCompletion",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalTransportCancellationDoesNotPublishABufferedEOFOrManufactureCompletion() passed after 0.080 seconds.",
+      "identities": [
+        {
+          "method": "originalTransportCancellationDoesNotPublishABufferedEOFOrManufactureCompletion",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "HanlinChatInlineThinkingBoundaryTests",
+      "method": "originalTransportFailureRetainsItsFailureAndDoesNotFlushALateLiteralTail",
+      "invocations": 1,
+      "actualPassLine": "✔ Test originalTransportFailureRetainsItsFailureAndDoesNotFlushALateLiteralTail() passed after 0.026 seconds.",
+      "identities": [
+        {
+          "method": "originalTransportFailureRetainsItsFailureAndDoesNotFlushALateLiteralTail",
+          "arguments": [],
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ],
+  "nativeStages": [
+    {
+      "stage": "resolve",
+      "exit": 0,
+      "seconds": 13.686,
+      "pgid": 28710,
+      "groupEmpty": true,
+      "timeout": false,
+      "signals": [],
+      "logSHA256": "8df32890c6ca087e13d58b3f5dcfebe421036cc48d749810d155771a4c42b6f6"
+    },
+    {
+      "stage": "test",
+      "exit": 0,
+      "seconds": 100.274,
+      "pgid": 29088,
+      "groupEmpty": true,
+      "timeout": false,
+      "signals": [],
+      "logSHA256": "150e63318c42c3da1c1bf8248ae458d8213515a38b4029eea69a13e2f0121acd"
+    }
+  ],
+  "rawWrapper": {
+    "path": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/RESULT.json",
+    "sha256": "8cbae620615cbabc295c69744b8d6949b5b4076294897c5cffd851775c0bb55b",
+    "status": "FAILED_PRESERVED",
+    "error": {
+      "type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: '/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/results.xml'"
+    }
+  },
+  "originalLog": {
+    "path": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/native-65deb34f-attempt02/test.log",
+    "sha256": "150e63318c42c3da1c1bf8248ae458d8213515a38b4029eea69a13e2f0121acd",
+    "bytes": 11173
+  },
+  "originalPlan": {
+    "path": "/Users/m1/builds/hanlin-stream-inline-boundary-8c41bf36/evidence/source-review-01/PLAN.json",
+    "sha256": "c4e63b4320ada338b27728dd6dd2a652110cbf467b9ce2d109d80070c2f93137"
+  },
+  "originalSourceManifestSHA256": "d591a1effd1cca216bc1a977325165615b3eb8a587746dd0e7e755fe8a88de34",
+  "allOriginalSourceInputsReverified": 65,
+  "products": [
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCoreTests.xctest/Contents/MacOS/HanlinChatCoreTests",
+      "bytes": 55743792,
+      "sha256": "21d3b8fd151b335de97c1abc26db6a64aa7282b4752ca38ffa5258694dc64087"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/libHanlinChatCore.a",
+      "bytes": 73518360,
+      "sha256": "803b1448483acbac1a068633d0129f09c8aa4f8e4cecc06d060d78d71603278d"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo",
+      "bytes": 126740,
+      "sha256": "10d173123df2e9074cf4d247691a052363c503a440d6781b4c91965981b124fc"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCore.swiftmodule/arm64-apple-macos.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCore.swiftmodule/arm64-apple-macos.swiftdoc",
+      "bytes": 37284,
+      "sha256": "2aabc6a07b2bbd27e81b682eaf0746fe56fac29e2b6a29d5f887478806a3f1da"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCore.swiftmodule/arm64-apple-macos.swiftmodule",
+      "bytes": 615080,
+      "sha256": "9b90d6bdd88f11794f3422fe4d8f32a476777712d3823e32f5b16070767b8933"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCoreTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo",
+      "bytes": 4840,
+      "sha256": "d64865fbbebae4249a2d0b7b67be103a100c1d6b2f70e93e138b78ab172e6a22"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCoreTests.swiftmodule/arm64-apple-macos.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCoreTests.swiftmodule/arm64-apple-macos.swiftdoc",
+      "bytes": 672,
+      "sha256": "e38d5100fd0a7f3c6f0acc7c39f37f4f17fb572350fc4257c00e720576dbbefd"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/220bb900161d2b2585f54b8c/swift-inline-boundary/debug/HanlinChatCoreTests.swiftmodule/arm64-apple-macos.swiftmodule",
+      "bytes": 104404,
+      "sha256": "05ec44ca0b3561ce0eb1f3e949a40d9259146575c3e76db725cb1c3bebbd469d"
+    }
+  ],
+  "nativeGroupsFreshlyEmpty": [
+    28710,
+    29088
+  ],
+  "allOwnedActivePinsReleased": true,
+  "reconciliation": "The requested xUnit file was not emitted by this actual Swift Testing run. No XML was invented. The complete original UTF-8 log independently matches every planned method, every parameter value, per-method pass and final suite pass; native process exit=0. The raw wrapper failure is retained unchanged.",
+  "replayedTests": 0,
+  "limitations": [
+    "Not evidence that the older NVIDIA/Build98201 incident had this cause; the historical first divergence remains not established.",
+    "While a closing delimiter prefix is unresolved, dedicated reasoning is buffered until prefix resolution or a normal completion boundary. This preserves text/channel order but delays those fragments.",
+    "Four terminal modes in each unfinished-prefix parameter case are internal assertions, not separately counted native test invocations.",
+    "The large-payload case verifies exact bytes and segment behavior, not an elapsed-time performance acceptance.",
+    "Actual transport cases use the original HanlinChatEngine and URLSession with a per-configuration, exact-host local URLProtocol. No external provider endpoint or account is called.",
+    "Cancellation closure proves original protocol stopLoading plus original transport trace end; it does not claim unrelated producers, OS UI, SDK-agent parity, or full-app acceptance.",
+    "Existing UTF8 trace and offline replay cases were inspected, not executed again."
+  ],
+  "iOSAccepted": false,
+  "fullAppAccepted": false,
+  "atUTC": "2026-12-06T18:34:47.985870+00:00",
+  "reviewer": "/root/backlog_product"
+}
