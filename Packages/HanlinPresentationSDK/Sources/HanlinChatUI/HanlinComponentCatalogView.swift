@@ -1,3 +1,4 @@
+import Foundation
 import HanlinLocalization
 import SwiftUI
 import HanlinPresentationKit
