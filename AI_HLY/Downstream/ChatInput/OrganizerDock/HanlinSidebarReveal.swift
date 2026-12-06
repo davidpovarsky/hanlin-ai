@@ -106,6 +106,9 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 // Native navigation controls behind the retained workspace must
                 // share its explicit front-to-back interaction boundary.
                 .accessibilityElement(children: .contain)
+                // Hide the retained foreground container with its content
+                // while the sidebar owns accessibility.
+                .accessibilityHidden(presented)
                 .contentShape(Rectangle())
                 .clipShape(RoundedRectangle(cornerRadius: 20 * progress, style: .continuous))
                 .shadow(color: .black.opacity(reduceMotion ? 0 : 0.13 * progress),
