@@ -1145,6 +1145,14 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
       compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
       visual, provenance, isWritable, primitiveType, validateProposal: validateBindingProposal
     }) : undefined;
+  // Native values add their own response fields; retain the original structured
+  // request's explicit unsupported result for existing NativeScript consumers.
+  const originalStructuredValues = input.engine === 'nativescript' && structuredValues
+    ? createMiniAppVisualStructuredValues({
+      ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine,
+      compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
+      visual, provenance, isWritable, primitiveType, validateProposal: validateBindingProposal
+    }) : undefined;
   const append = async ({name, symbol, valueNode, spanNode, implicit = false, jsx = false, quoted = false, type}) => {
     await bindings?.append({name, symbol, type, valueNode, spanNode, implicit, jsx});
     if (!jsx) await structuredValues?.append?.({name, symbol, type, valueNode, spanNode, jsx});
@@ -1249,10 +1257,12 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
   const insertionResult = await propertyInsertion?.finish(propertyInsertionEdit);
   const compositionResult = await composition?.finish(compositionEdit);
   const structureResult = await structure?.finish(structureEdit);
+  const originalStructuredValuesResult = await originalStructuredValues?.finish(structuredValuesEdit);
   const structuredValuesResult = await structuredValues?.finish(structuredValuesEdit);
   if (bindingEdit !== undefined || propertyInsertionEdit !== undefined || compositionEdit !== undefined
     || structureEdit !== undefined || structuredValuesEdit !== undefined || edit === undefined)
-    return {visual, ...bindingResult, ...insertionResult, ...compositionResult, ...structureResult, ...structuredValuesResult};
+    return {visual, ...bindingResult, ...insertionResult, ...compositionResult, ...structureResult,
+      ...originalStructuredValuesResult, ...structuredValuesResult};
   const rejected = (code, message) => ({visual, visualEdit: {schemaVersion: 1, status: 'rejected', code, message}});
   const fields = new Set(['schemaVersion', 'version', 'sourceSHA256', 'manifestSHA256', 'appleTypesSHA256', 'propertyID', 'literalKind', 'value']);
   if (!edit || typeof edit !== 'object' || Array.isArray(edit) || Object.keys(edit).some(key => !fields.has(key))
