@@ -1407,6 +1407,26 @@
 			isa = PBXBuildFile;
 			fileRef = AC1C73A8BBC05B787F812305;
 		};
+		AC1CC29020BA1143FA25909D = {
+			isa = PBXBuildFile;
+			fileRef = AC1C315CEDECA45AF12B9A74;
+		};
+		AC1CCF83579FA679A1CB7813 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8EF0410D07AEE3D1882C;
+		};
+		AC1CEECD3C7E5ED3E5442210 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2957C29FF52B2CB16665;
+		};
+		AC1C4AD325A6A33CB89B877A = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9653972E449678F03DA7;
+		};
+		AC1C3E983F14627D6A11E488 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CAFFD704848AD295B44CB;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -3004,6 +3024,36 @@
 			path = "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		AC1C315CEDECA45AF12B9A74 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSavedSourcesView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8EF0410D07AEE3D1882C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2957C29FF52B2CB16665 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9653972E449678F03DA7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CAFFD704848AD295B44CB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/RuntimeLogsView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -4574,6 +4624,11 @@
 				"AC1C3D03078169028828B42A" ,
 				"AC1C32347AF6BD7939AA3BAB" ,
 				"AC1C73A8BBC05B787F812305" ,
+				"AC1C315CEDECA45AF12B9A74" ,
+				"AC1C8EF0410D07AEE3D1882C" ,
+				"AC1C2957C29FF52B2CB16665" ,
+				"AC1C9653972E449678F03DA7" ,
+				"AC1CAFFD704848AD295B44CB" ,
 			);
 			"name" = "MiniApps Shared Implementation";
 			"sourceTree" = "<group>";
@@ -5711,6 +5766,11 @@
 				"AC1C0187EE2FEBC239462733" ,
 				"AC1CC460ABE94F709CF8D1A6" ,
 				"AC1C3069113A3AE5A5980BDA" ,
+				"AC1CC29020BA1143FA25909D" ,
+				"AC1CCF83579FA679A1CB7813" ,
+				"AC1CEECD3C7E5ED3E5442210" ,
+				"AC1C4AD325A6A33CB89B877A" ,
+				"AC1C3E983F14627D6A11E488" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
