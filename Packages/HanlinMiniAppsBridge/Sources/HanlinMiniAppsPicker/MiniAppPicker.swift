@@ -267,13 +267,6 @@ private struct MiniAppPickerEditor: View {
                             Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
                             .accessibilityIdentifier("miniapps-launch-\(item.id)")
                         } else { row(item) }
-                        if isEditing {
-                            Toggle(MiniAppPickerText.string("Show") + " " + item.title(locale: locale),
-                                isOn: Binding(get: { !preferences.hidden.contains(item.id) },
-                                              set: { update(.visible(item.id, $0)) }))
-                                .labelsHidden()
-                                .accessibilityIdentifier("miniapps-visible-\(item.id)")
-                        }
                     }
                 }
             }
@@ -325,7 +318,7 @@ private struct MiniAppPickerEditor: View {
         preferences.orderedItems(catalog).filter { preferences.favorites.contains($0.id) }
     }
     private var others: [MiniAppCatalogItem] {
-        catalog.filter { !preferences.favorites.contains($0.id) && (isEditing || !preferences.hidden.contains($0.id)) }
+        catalog.filter { !preferences.favorites.contains($0.id) }
     }
     private func row(_ item: MiniAppCatalogItem) -> some View {
         Label {

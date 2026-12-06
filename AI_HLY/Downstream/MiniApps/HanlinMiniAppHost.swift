@@ -292,6 +292,7 @@ struct HanlinMiniAppTransferView: View {
     enum Mode: Equatable { case send, receive }
     let mode: Mode
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @State private var receipt: HanlinProductTransferReceipt?
     @State private var committed: HanlinProductTransferReceipt?
     @State private var working = false
@@ -306,17 +307,16 @@ struct HanlinMiniAppTransferView: View {
                     Text("Copy your installed mini apps and their saved data to Hanlin MiniApps.", bundle: HanlinLocalization.bundle)
                     Text("Your original mini apps and AI conversations remain available in Hanlin.", bundle: HanlinLocalization.bundle)
                         .foregroundStyle(.secondary)
-                } else {
-                    Text("Prepare a copy in Hanlin, then import it here.", bundle: HanlinLocalization.bundle)
+                } else if receipt != nil {
                     Text("Existing data is kept. Conflicting data must be resolved before a copy can be imported.", bundle: HanlinLocalization.bundle)
                         .foregroundStyle(.secondary)
+                } else if !working && committed == nil {
+                    Text("Prepare a copy in Hanlin, then import it here.", bundle: HanlinLocalization.bundle)
                 }
             }
             if let receipt {
-                Section(hanlin: "Transfer copy") {
+                Section {
                     LabeledContent(hanlin: "Installed packages", value: receipt.packageCount.formatted())
-                    LabeledContent(hanlin: "Size", value: ByteCountFormatter.string(fromByteCount: receipt.byteCount,
-                                                                            countStyle: .file))
                 }
             }
             Section {
@@ -334,10 +334,10 @@ struct HanlinMiniAppTransferView: View {
                         .accessibilityIdentifier("hanlin-transfer-open-companion")
                     }
                 } else {
-                    Button(hanlin: "Import copy") { Task { await receive() } }
-                        .disabled(receipt == nil)
-                        .accessibilityIdentifier("hanlin-transfer-import")
-                    Button(hanlin: "Refresh") { Task { await load() } }
+                    if receipt != nil {
+                        Button(hanlin: "Import copy") { Task { await receive() } }
+                            .accessibilityIdentifier("hanlin-transfer-import")
+                    }
                     if committed != nil {
                         Button(hanlin: "Restore data from before the transfer", role: .destructive) {
                             confirmsRollback = true
@@ -360,6 +360,9 @@ struct HanlinMiniAppTransferView: View {
         .navigationBarBackButtonHidden(working)
         .interactiveDismissDisabled(working)
         .task { if mode == .receive { await load() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active && mode == .receive && !working { Task { await load() } }
+        }
         .confirmationDialog(Text("Restore the data that was present before this transfer?", bundle: HanlinLocalization.bundle),
                             isPresented: $confirmsRollback, titleVisibility: .visible) {
             Button(hanlin: "Restore previous data", role: .destructive) { Task { await rollback() } }
@@ -401,7 +404,7 @@ struct HanlinMiniAppTransferView: View {
                 }
                 return (pending, try HanlinProductTransferRecovery.committedReceipt(at: transactions))
             }.value
-            receipt = result.0
+            receipt = result.0?.id == result.1?.id ? nil : result.0
             committed = result.1
         } catch {
             receipt = nil
@@ -418,6 +421,7 @@ struct HanlinMiniAppTransferView: View {
         do {
             try await HanlinScriptingPlatform.shared.receiveProductTransfer(receipt)
             committed = receipt
+            self.receipt = nil
             status = String(localized: "Transfer complete. Your mini apps are ready.", bundle: HanlinLocalization.bundle)
         } catch { failure = message(error) }
     }

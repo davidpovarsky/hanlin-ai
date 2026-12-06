@@ -212,6 +212,8 @@ struct SettingsView: View {
                     }
                 }
                 Section(header: Text(String(localized: "Developer / Diagnostics", bundle: HanlinLocalization.bundle))) {
+                    HanlinComponentCatalogExportButton()
+                    #if DEBUG || HANLIN_TESTING
                     NavigationLink {
                         HanlinComponentCatalogView()
                             .onAppear { isPushed = true }
@@ -221,6 +223,7 @@ struct SettingsView: View {
                         Label(String(localized: "Interface catalogue", bundle: HanlinLocalization.bundle), systemImage: "square.grid.2x2")
                     }
                     .accessibilityIdentifier("hanlin-interface-catalogue-link")
+                    #endif
                     NavigationLink {
                         RuntimeCenterView()
                             .onAppear { isPushed = true }
