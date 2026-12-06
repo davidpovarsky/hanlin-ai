@@ -229,7 +229,7 @@ import Testing
         changed.instructions = "Current revision only"
         changed.toolExports = [.init(id: "current", title: "Current action")]
         try row.setAgentProfile(changed); try container.mainContext.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let profiles = try HanlinAgentAssistantToolExports.profiles(in: container.mainContext)
         let beforeHistory = row.agentProfileHistoryJSON
         let selected = try HanlinAgentAssistantToolExports.resolveSavedProfile(
@@ -247,7 +247,7 @@ import Testing
         let (container, row, original) = try fixture()
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try container.mainContext.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let session = AssistantCapabilitySession(isTemporaryChat: true, agentProfile: original,
             availableAgentProfiles: [current])
         #expect(throws: HanlinHostError.staleContext) {
@@ -264,14 +264,14 @@ import Testing
             try session.requireAgentProfile(original, context: container.mainContext)
         }
         #expect(try row.agentVersionHistory().profile(revision: 1,
-            current: #require(row.agentProfileSnapshot())) == original)
+            current: #require(try row.agentProfileSnapshot())) == original)
     }
 
     @Test func retainedAuthorityCannotUseACachedRowAfterAnotherContextAdvancesIt() throws {
         let (container, row, original) = try fixture()
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try container.mainContext.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let other = ModelContext(container); other.autosaveEnabled = false
         let stored = try #require(other.fetch(FetchDescriptor<AllModels>()).first { $0.id == original.id })
         var third = current; third.name = "Third in another context"
@@ -286,7 +286,7 @@ import Testing
         let (container, row, original) = try fixture()
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try container.mainContext.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         var forged = original; forged.instructions = "Not in the original retained snapshot"
         #expect(throws: HanlinHostError.staleContext) {
             try HanlinAgentAssistantToolExports.requireSelected(forged, current: current,
@@ -303,7 +303,7 @@ import Testing
         let (container, row, original) = try fixture()
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try container.mainContext.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         container.mainContext.delete(row); try container.mainContext.save()
         #expect(throws: HanlinHostError.staleContext) {
             try HanlinAgentAssistantToolExports.resolveSavedProfile(
@@ -321,7 +321,7 @@ import Testing
             displayName: parent.name, identity: "agent", position: 2, company: "fixture")
         try row.setAgentProfile(parent, in: context)
         context.insert(row); try context.save()
-        return try #require(row.agentProfileSnapshot())
+        return try #require(try row.agentProfileSnapshot())
     }
 
     private func hostSession(conversationID: UUID = UUID()) throws -> HanlinHostSession {
@@ -337,7 +337,7 @@ import Testing
         let context = container.mainContext
         var next = original; next.instructions = "Current configuration"
         try row.setAgentProfile(next); try context.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let children: [HanlinAgentChildReference]
         switch selection {
         case "retained": children = [.init(agentID: original.id, revision: original.revision)]
@@ -383,7 +383,7 @@ import Testing
         let context = container.mainContext
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try context.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let parent = try savedParent(children: [.init(agentID: original.id,
             revision: reason == "missing" ? 99 : original.revision)], context: context)
         var available = [current]
@@ -421,7 +421,7 @@ import Testing
         let context = container.mainContext
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try context.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let capabilities = AssistantCapabilitySession(isTemporaryChat: true,
@@ -466,7 +466,7 @@ import Testing
         let context = container.mainContext
         var next = original; next.name = "Second"
         try row.setAgentProfile(next); try context.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let capabilities = AssistantCapabilitySession(isTemporaryChat: true,
