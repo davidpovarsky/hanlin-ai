@@ -1,0 +1,89 @@
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[12 / 122]
+[71 / 123]
+[74 / 171]
+[77 / 171]
+[79 / 171]
+[82 / 171] HanlinShareCancellationFocused_HanlinPlatformContracts
+[84 / 171]
+[88 / 171]
+[90 / 171]
+[93 / 171] HanlinShareCancellationFocused_HanlinPlatformContracts
+[96 / 171]
+[97 / 171]
+[99 / 171]
+[103 / 171]
+[104 / 171]
+[107 / 171]
+[109 / 171] HanlinPlatformContracts
+[110 / 171] HanlinPlatformContracts
+[112 / 171] HanlinPlatformContracts
+[113 / 171] HanlinPlatformContracts
+[115 / 171] HanlinPlatformContracts
+[122 / 171] HanlinPlatformContracts
+[123 / 171] HanlinPlatformContracts
+[124 / 171] HanlinPlatformContracts
+[126 / 171] HanlinPlatformContracts
+[127 / 171] HanlinPlatformContracts
+[128 / 171] HanlinPlatformContracts
+[128 / 171] HanlinMiniAppCore
+[131 / 172]
+[133 / 181] HanlinScriptContracts
+[135 / 181] HanlinScriptContracts
+[141 / 181] HanlinScriptContracts
+[142 / 181] HanlinScriptContracts
+[144 / 181] HanlinScriptContracts
+[146 / 181] HanlinScriptContracts
+[146 / 181] HanlinPlatformContracts
+[148 / 182]
+[150 / 224]
+[153 / 224]
+[154 / 224]
+[156 / 224]
+[158 / 224]
+[159 / 224]
+[161 / 224]
+[164 / 224]
+[165 / 224]
+[166 / 224]
+[169 / 224]
+[170 / 224]
+[171 / 224]
+[172 / 224]
+[173 / 224]
+[174 / 224]
+[176 / 224]
+[178 / 224]
+[179 / 224]
+[181 / 224] HanlinMiniAppCore
+[183 / 224] HanlinMiniAppCore
+[190 / 224] HanlinMiniAppCore
+[191 / 224] HanlinMiniAppCore
+[192 / 224] HanlinMiniAppCore
+[193 / 224] HanlinMiniAppCore
+[194 / 224] HanlinScriptStore
+[195 / 224] HanlinScriptStore
+[196 / 224]
+[200 / 225]
+[202 / 232] HanlinScriptStore
+[203 / 232] HanlinScriptStore
+[204 / 232] HanlinScriptStore
+[210 / 232] HanlinScriptStore
+error: SwiftCompile normal arm64 /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinShareItemLoader.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36
+    builtin-SwiftPerFileCompile HanlinShareItemLoader.swift
+/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinShareItemLoader.swift:93:24: [1;31merror: [1;39mvalue of optional type 'Result<HanlinShareItem, any Error>?' must be unwrapped to a value of type 'Result<HanlinShareItem, any Error>'[0;0m
+ [0;36m91 |[0;0m             if let outcome { return outcome }
+ [0;36m92 |[0;0m             self.continuation = continuation
+ [0;36m93 |[0;0m             return nil as Result<HanlinShareItem, Error>?
+    [0;36m|[0;0m                        |- [1;31merror: [1;39mvalue of optional type 'Result<HanlinShareItem, any Error>?' must be unwrapped to a value of type 'Result<HanlinShareItem, any Error>'[0;0m
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39mcoalesce using '??' to provide a default when the optional value contains 'nil'[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39mforce-unwrap using '!' to abort execution if the optional value contains 'nil'[0;0m
+ [0;36m94 |[0;0m         }
+ [0;36m95 |[0;0m         if let terminal {
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinProductTransfer.swift /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinShareInboxStore.swift -primary-file /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinShareItemLoader.swift /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift -emit-dependencies-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinShareItemLoader.d -emit-const-values-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinShareItemLoader.swiftconstvalues -emit-reference-dependencies-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinShareItemLoader.swiftdeps -serialize-diagnostics-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinShareItemLoader.dia -target arm64-apple-macos26.0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinScriptStore-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Products/Debug/PackageFrameworks -F /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36 -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/hanlin-share-cancellation-native-8c41bf36 -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Products/Debug/include -Xcc -I/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name HanlinScriptStore -package-name package -const-gather-protocols-file /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinScriptStore_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinShareItemLoader.o -debug-module-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out/Intermediates.noindex/HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinScriptStore.swiftmodule -index-unit-output-path /HanlinShareCancellationFocused.build/Debug/HanlinScriptStore-t.build/Objects-normal/arm64/HanlinShareItemLoader.o -index-store-path /Users/m1/caches/managed/derived/be9175d3720562ac6dae4317/swift-share/out -index-system-modules
+[211 / 232] HanlinScriptStoreTests-product
+error: Build failed
+error: fatalError
