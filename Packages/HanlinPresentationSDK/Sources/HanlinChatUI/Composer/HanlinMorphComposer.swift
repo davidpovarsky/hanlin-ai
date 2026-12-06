@@ -303,20 +303,17 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             }
             .frame(maxWidth: .infinity)
             .frame(height: visibleDrawerHeight + drawerUnderlap, alignment: .top)
-            .background {
-                // Rear material and its outline belong only to this layer.
-                // A subtle system-background backing preserves the rear lip
-                // on white chats without installing a gray opaque card.
+            // Apply the native material to the CONTENT-bearing view,
+            // exactly as the original Morph panel does. A separate glass
+            // background inside this container was composited over the
+            // content and blurred thumbnails, chips and the drag handle.
+            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 27, style: .continuous))
+            .overlay {
                 RoundedRectangle(cornerRadius: 27, style: .continuous)
-                    .fill(Color.primary.opacity(0.025))
-                    .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 27, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 27, style: .continuous)
-                            .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
-                    }
-                    .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
+                    .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
                     .allowsHitTesting(false)
             }
+            .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
             // Narrow the rear lip just enough to read as an inserted layer.
             // The foreground keeps its exact original width and location.
             .padding(.horizontal, 5)

@@ -187,3 +187,11 @@ does not reshape or displace the input or plus button. No new opaque card.
 The drawer height/drag and original content routes remain unchanged.
 SeparateDrawerUITests records empty/selected/collapsed/expanded screenshots
 and checks rear overlap plus foreground frame invariance across states.
+
+## 1.3.3 (13) — rear content compositing
+
+Build 12 passed frame invariance tests, but actual simulator screenshots
+exposed blurred drawer contents. The rear native glass effect is now applied
+directly to the content-bearing view instead of a separate effect-bearing
+background, while remaining isolated from the foreground GlassEffectContainer.
+Visual review is a separate acceptance gate from geometry and interaction.
