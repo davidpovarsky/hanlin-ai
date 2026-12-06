@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-06T07:25:40.563130+00:00",
+  "source": "5444d546a9861d3208fd2fd18a8d0202e08096ca",
+  "sourceCount": 64,
+  "results": [
+    {
+      "stage": "original-sdk-module",
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupEmpty": true,
+      "seconds": 58.33,
+      "logSHA256": "4bd335680271a247faff30abccb980348e69f865b5555a3cceed44d2c0e81931"
+    },
+    {
+      "stage": "public-api-consumers",
+      "returncode": 0,
+      "timedOut": false,
+      "processGroupEmpty": true,
+      "seconds": 0.96,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "PASS",
+  "runtimeTestsExecuted": 0,
+  "appBuild": false
+}
