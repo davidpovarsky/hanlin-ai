@@ -14,6 +14,7 @@ import sys
 import zipfile
 
 import gate
+import source_qualified_ui
 from run_app import snapshot
 
 
@@ -57,8 +58,8 @@ def extract_verified(raw, artifact, output):
 
 def seal(repo: Path, evidence: Path, build_number: str, ipa: Path, run_id: str):
     sha = gate.git(repo, "rev-parse", "HEAD")
-    result = gate.verify(evidence, build_number, sha)
-    state = gate.read(evidence / "prepared-inputs.json")
+    result = source_qualified_ui.verify(repo, evidence, build_number, sha)
+    state = source_qualified_ui.expected_prepared(repo, evidence, sha)
     gate.require(snapshot(repo) == state, "Signed archive inputs differ from UI-tested prepared inputs")
     gate.require(ipa.is_file(), "Actual verified signed IPA missing")
     with zipfile.ZipFile(ipa) as archive:
@@ -78,6 +79,9 @@ def seal(repo: Path, evidence: Path, build_number: str, ipa: Path, run_id: str):
               "contract_sha256": result["contract_sha256"],
               "summary_sha256": gate.digest((evidence / "summary.json").read_bytes()),
               "prepared_inputs_sha256": gate.digest((evidence / "prepared-inputs.json").read_bytes())}
+    qualification = source_qualified_ui.source_qualification(repo, evidence, sha)
+    if qualification is not None:
+        record["ui_source_qualification"] = qualification
     gate.write(evidence / "release-binding.json", record)
     return {"status": "UI_GATE_PASS", "candidate_source_sha": sha, "build_number": build_number, "counts": result["counts"]}
 
@@ -111,12 +115,20 @@ def verify_bound_payload(repo: Path, proof: Path, build_number: str, source: str
     gate.require(binding.get("summary_sha256") == gate.digest((proof / "summary.json").read_bytes()), "Original UI summary changed")
     gate.require(binding.get("prepared_inputs_sha256") == gate.digest((proof / "prepared-inputs.json").read_bytes()), "Original transitive/resource inputs changed")
     state = gate.read(proof / "prepared-inputs.json")
-    gate.require(state["source_sha"] == binding["source_sha"] and state["source_tree"] == binding["source_tree"] and state.get("prepared_sha256"), "Incomplete original source/input provenance")
-    result = gate.verify(proof, build_number, source)
+    expected_state = source_qualified_ui.expected_prepared(repo, proof, source)
+    gate.require(expected_state["source_sha"] == binding["source_sha"]
+                 and expected_state["source_tree"] == binding["source_tree"] and state.get("prepared_sha256"),
+                 "Incomplete original source/input or tooling-only release provenance")
+    gate.require(binding.get("ui_source_qualification") == source_qualified_ui.source_qualification(repo, proof, source),
+                 "Uploaded release does not preserve the tested and donor source identities")
+    result = source_qualified_ui.verify(repo, proof, build_number, source)
     if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", source + "^{commit}"], capture_output=True).returncode:
         subprocess.run(["git", "-C", str(repo), "fetch", "--no-tags", "--depth=1", "origin", source], check=True, capture_output=True)
     plan = gate.read(proof / "plan.json")
-    gate.require(gate.git(repo, "rev-parse", source + "^{tree}") == plan["candidate_tree"] == binding["source_tree"], "Original full source tree differs")
+    gate.require(gate.git(repo, "rev-parse", source + "^{tree}") == expected_state["source_tree"] == binding["source_tree"],
+                 "Original full release source tree differs")
+    gate.require(plan["candidate_source_sha"] == state["source_sha"] and plan["candidate_tree"] == state["source_tree"],
+                 "Original tested source identity differs")
     for path, expected in plan["inputs_sha256"].items():
         raw_input = subprocess.check_output(["git", "-C", str(repo), "show", f"{source}:{path}"])
         gate.require(gate.digest(raw_input) == expected, "Original committed assertion/fixture/contract bytes differ")
@@ -139,12 +151,17 @@ def existing(repository: str, build_number: str, destination: Path):
     extract_verified(raw, artifact, proof)
     result, binding, uploaded = verify_bound_payload(Path.cwd(), proof, build_number, run["head_sha"], run["id"], policy)
     counts = {status: 0 for status in gate.STATUSES}
-    counts["REUSED_VERIFIED_PASS"] = result["counts"]["EXECUTED_PASS"]
+    counts["REUSED_VERIFIED_PASS"] = (result["counts"]["EXECUTED_PASS"]
+                                      + result["counts"]["REUSED_VERIFIED_PASS"])
     receipt = {"status": "UI_GATE_PASS", "scope": result["scope"], "build_number": build_number,
                "candidate_source_sha": run["head_sha"], "counts": counts,
                "app_store_build_id": uploaded["app_store_build_id"], "app_store_app_id": uploaded["app_store_app_id"],
                "original_run_id": run["id"], "artifact_id": artifact["id"], "artifact_zip_sha256": gate.digest(raw),
                "reuse_basis": "The exact already-uploaded build and original successful release run; no cross-source, cross-build, partial-range or environment-substitution reuse."}
+    if result["counts"]["REUSED_VERIFIED_PASS"]:
+        # Preserve every original case and its distinct tested-source provenance.
+        receipt["original_verified_result"] = result
+        receipt["source_qualification"] = binding["ui_source_qualification"]
     gate.write(destination / "existing-build-ui-gate.json", receipt)
     return receipt
 
