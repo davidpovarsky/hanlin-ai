@@ -1,4 +1,5 @@
 import AppIntents
+import Darwin
 import Foundation
 import HanlinAgentCore
 import HanlinChatCore
@@ -1443,6 +1444,11 @@ struct HanlinAskTemporaryConversationTests {
                     } catch let error as URLError where error.code == .cancelled {
                     }
                     #expect(owner.isClosed)
+                    // The real producer has joined above; peer EOF is observed asynchronously.
+                    for _ in 0..<500 {
+                        if HanlinAskTemporaryURLProtocol.snapshot(host: host).stopped >= 1 { break }
+                        try await Task.sleep(for: .milliseconds(10))
+                    }
                     #expect(HanlinAskTemporaryURLProtocol.snapshot(host: host).stopped >= 1)
                     #expect(copies.allSatisfy { !manager.fileExists(atPath: $0.path) })
                     #expect(try Data(contentsOf: input) == bytes)
@@ -1467,24 +1473,23 @@ struct HanlinAskTemporaryConversationTests {
         return intent
     }
 
-    /// Use the original default controller/engine. Only the uniquely bound HTTP
-    /// host is intercepted; the existing local SSE fixture supplies its bytes.
+    /// Exercise the unchanged default controller/engine over an owned loopback
+    /// socket. The already accepted fixture still owns SSE bytes and captures.
     private func withPublicEntryTransport(_ fixture: Fixture, answers: [String], pauseFirst: Bool = false,
                                          _ body: (String) async throws -> Void) async throws {
-        let host = UUID().uuidString.lowercased() + ".public-ask.invalid"
-        try HanlinAskPublicEntryURLProtocol.bind(host: host)
+        let server = try HanlinAskPublicEntryLoopbackServer()
+        let host = "127.0.0.1"
         HanlinAskTemporaryURLProtocol.configure(host: host, answers: answers, pauseFirst: pauseFirst)
-        defer {
-            URLProtocol.unregisterClass(HanlinAskPublicEntryURLProtocol.self)
-            HanlinAskTemporaryURLProtocol.remove(host: host)
-            HanlinAskPublicEntryURLProtocol.unbind(host: host)
+        defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
+        do {
+            fixture.provider.requestURL = server.endpoint.absoluteString
+            try fixture.context.save()
+            try await body(host)
+        } catch {
+            try await server.stopAndDrain()
+            throw error
         }
-        try #require(URLProtocol.registerClass(HanlinAskPublicEntryURLProtocol.self))
-        #expect(HanlinAskPublicEntryURLProtocol.canInit(with: URLRequest(url: URL(string: "https://" + host + "/v1/chat/completions")!)))
-        #expect(!HanlinAskPublicEntryURLProtocol.canInit(with: URLRequest(url: URL(string: "https://unrelated.public-ask.invalid/v1/chat/completions")!)))
-        fixture.provider.requestURL = "https://" + host + "/v1/chat/completions"
-        try fixture.context.save()
-        try await body(host)
+        try await server.stopAndDrain()
     }
 
     private func runAsk(_ fixture: Fixture, id: UUID, storage: HanlinAskConversationStorage,
@@ -1616,7 +1621,7 @@ struct HanlinAskTemporaryConversationTests {
 
 /// Only HTTP bytes are controlled. The production HanlinChatEngine, APIManager,
 /// original Session and store still perform the real request and cancellation.
-private class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Sendable {
+private final class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Sendable {
     struct Snapshot { let bodies: [Data]; let stopped: Int }
     private struct Fixture {
         var answers: [String]
@@ -1705,26 +1710,220 @@ private class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Sendable {
     }
 }
 
-/// Scoped registration for the public Intent's unchanged default URLSession.
-/// Inherits the already accepted local HTTP bytes, capture and cancellation.
-private final class HanlinAskPublicEntryURLProtocol: HanlinAskTemporaryURLProtocol, @unchecked Sendable {
-    private static let registrationLock = NSLock()
-    private nonisolated(unsafe) static var fixtureHost: String?
+/// The original provider-redirect loopback socket/parser, with an owned worker
+/// join and the accepted URLProtocol fixture as its response/capture adapter.
+/// No global URLProtocol registration or production session injection is used.
+private final class HanlinAskPublicEntryLoopbackServer: @unchecked Sendable {
+    let port: UInt16
+    private let listenFD: Int32
+    private let lock = NSLock()
+    private let completed = DispatchGroup()
+    private var stopped = false
+    private var activeClient: Int32?
+    private var failure: Error?
 
-    static func bind(host: String) throws {
-        registrationLock.lock(); defer { registrationLock.unlock() }
-        guard fixtureHost == nil else { throw URLError(.cannotLoadFromNetwork) }
-        fixtureHost = host
+    var endpoint: URL { URL(string: "http://127.0.0.1:\(port)/v1/chat/completions")! }
+    private var isStopped: Bool { lock.withLock { stopped } }
+
+    init() throws {
+        let fd = Darwin.socket(AF_INET, SOCK_STREAM, 0)
+        guard fd >= 0 else { throw URLError(.cannotCreateFile) }
+        var ownsFD = true
+        defer { if ownsFD { Darwin.close(fd) } }
+        var address = sockaddr_in()
+        address.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        address.sin_family = sa_family_t(AF_INET)
+        address.sin_port = 0
+        address.sin_addr.s_addr = inet_addr("127.0.0.1")
+        let bound = withUnsafePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.bind(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        guard bound == 0, Darwin.listen(fd, 4) == 0 else { throw URLError(.cannotConnectToHost) }
+        var length = socklen_t(MemoryLayout<sockaddr_in>.size)
+        let named = withUnsafeMutablePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.getsockname(fd, $0, &length)
+            }
+        }
+        guard named == 0 else { throw URLError(.cannotConnectToHost) }
+        let flags = Darwin.fcntl(fd, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(fd, F_SETFL, flags | O_NONBLOCK) == 0 else {
+            throw URLError(.cannotConnectToHost)
+        }
+        listenFD = fd
+        port = UInt16(bigEndian: address.sin_port)
+        ownsFD = false
+        completed.enter()
+        Thread.detachNewThread { [self] in run() }
     }
 
-    static func unbind(host: String) {
-        registrationLock.lock(); defer { registrationLock.unlock() }
-        if fixtureHost == host { fixtureHost = nil }
+    func stopAndDrain() async throws {
+        lock.withLock {
+            stopped = true
+            if let activeClient { Darwin.shutdown(activeClient, SHUT_RDWR) }
+        }
+        let completed = completed
+        let joined = await Task.detached {
+            completed.wait(timeout: .now() + 10) == .success
+        }.value
+        guard joined else { throw URLError(.timedOut) }
+        if let failure = lock.withLock({ failure }) { throw failure }
     }
 
-    override class func canInit(with request: URLRequest) -> Bool {
-        registrationLock.lock(); defer { registrationLock.unlock() }
-        guard let fixtureHost else { return false }
-        return request.url?.scheme == "https" && request.url?.host == fixtureHost
+    private func run() {
+        defer {
+            Darwin.close(listenFD)
+            completed.leave()
+        }
+        while !isStopped {
+            // A bounded poll is the wake guarantee; shutdown on an unconnected
+            // listening socket is not required to unblock accept on Darwin.
+            var ready = pollfd(fd: listenFD, events: Int16(POLLIN), revents: 0)
+            let count = Darwin.poll(&ready, 1, 100)
+            if isStopped { break }
+            if count == 0 { continue }
+            if count < 0, errno == EINTR { continue }
+            guard count > 0, ready.revents & Int16(POLLIN) != 0 else {
+                lock.withLock { failure = URLError(.cannotConnectToHost) }
+                break
+            }
+            let client = Darwin.accept(listenFD, nil, nil)
+            if client < 0 {
+                if errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR { continue }
+                if !isStopped { lock.withLock { failure = URLError(.cannotConnectToHost) } }
+                break
+            }
+            let admitted = lock.withLock {
+                guard !stopped else { return false }
+                activeClient = client
+                return true
+            }
+            if !admitted { Darwin.close(client); break }
+            serve(client)
+            lock.withLock {
+                Darwin.shutdown(client, SHUT_RDWR)
+                Darwin.close(client)
+                activeClient = nil
+            }
+        }
+    }
+
+    private func serve(_ client: Int32) {
+        // Accepted sockets must not inherit the listener's nonblocking mode:
+        // the original bounded request reader uses receive/send timeouts.
+        let flags = Darwin.fcntl(client, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(client, F_SETFL, flags & ~O_NONBLOCK) == 0 else {
+            lock.withLock { failure = URLError(.cannotConnectToHost) }
+            return
+        }
+        var timeout = timeval(tv_sec: 5, tv_usec: 0)
+        var noSignal: Int32 = 1
+        guard Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size)) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size)) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, socklen_t(MemoryLayout<Int32>.size)) == 0 else {
+            lock.withLock { failure = URLError(.cannotConnectToHost) }
+            return
+        }
+        guard let request = Self.readRequest(client, endpoint: endpoint),
+              request.httpMethod == "POST", request.url == endpoint else {
+            if !isStopped { lock.withLock { failure = URLError(.badServerResponse) } }
+            return
+        }
+        let receiver = SocketClient(fd: client)
+        let original = HanlinAskTemporaryURLProtocol(request: request, cachedResponse: nil, client: receiver)
+        original.startLoading()
+        if receiver.finished {
+            if let error = receiver.error { lock.withLock { failure = error } }
+            return
+        }
+        // The paused original fixture emits no bytes. Observe actual peer EOF
+        // from URLSession cancellation; owner cleanup must not manufacture it.
+        let deadline = Date().addingTimeInterval(30)
+        var byte: UInt8 = 0
+        while !isStopped {
+            let count = Darwin.recv(client, &byte, 1, 0)
+            let code = errno
+            if count == 0 || (count < 0 && code == ECONNRESET) {
+                if !isStopped { original.stopLoading() }
+                return
+            }
+            if count < 0 && (code == EINTR || code == EAGAIN || code == EWOULDBLOCK),
+               Date() < deadline { continue }
+            if !isStopped { lock.withLock { failure = URLError(.timedOut) } }
+            return
+        }
+    }
+
+    private static func readRequest(_ fd: Int32, endpoint: URL) -> URLRequest? {
+        var data = Data()
+        var buffer = [UInt8](repeating: 0, count: 4096)
+        while data.count < 65_536 {
+            let count = Darwin.recv(fd, &buffer, buffer.count, 0)
+            guard count > 0 else { return nil }
+            data.append(contentsOf: buffer.prefix(count))
+            guard let boundary = data.range(of: Data("\r\n\r\n".utf8)) else { continue }
+            let lines = String(decoding: data[..<boundary.lowerBound], as: UTF8.self).components(separatedBy: "\r\n")
+            guard let first = lines.first else { return nil }
+            let components = first.split(separator: " ")
+            guard components.count == 3, let url = URL(string: String(components[1]), relativeTo: endpoint) else { return nil }
+            var request = URLRequest(url: url.absoluteURL)
+            request.httpMethod = String(components[0])
+            for line in lines.dropFirst() {
+                guard let colon = line.firstIndex(of: ":") else { continue }
+                let value = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
+                request.setValue(value, forHTTPHeaderField: String(line[..<colon]))
+            }
+            let length = Int(request.value(forHTTPHeaderField: "Content-Length") ?? "0") ?? 0
+            guard length >= 0, length <= 65_536 else { return nil }
+            if data.count < boundary.upperBound + length { continue }
+            request.httpBody = data.subdata(in: boundary.upperBound..<(boundary.upperBound + length))
+            return request
+        }
+        return nil
+    }
+
+    private final class SocketClient: NSObject, URLProtocolClient, @unchecked Sendable {
+        let fd: Int32
+        private var response: HTTPURLResponse?
+        private var bytes = Data()
+        private(set) var finished = false
+        private(set) var error: Error?
+        init(fd: Int32) { self.fd = fd }
+
+        func urlProtocol(_ task: URLProtocol, didReceive response: URLResponse,
+                         cacheStoragePolicy policy: URLCache.StoragePolicy) {
+            self.response = response as? HTTPURLResponse
+        }
+        func urlProtocol(_ task: URLProtocol, didLoad data: Data) { bytes.append(data) }
+        func urlProtocolDidFinishLoading(_ task: URLProtocol) {
+            finished = true
+            guard let response, response.statusCode == 200 else {
+                error = URLError(.badServerResponse); return
+            }
+            let header = "HTTP/1.1 200 OK\r\nContent-Type: \(response.value(forHTTPHeaderField: "Content-Type") ?? "text/event-stream")\r\nContent-Length: \(bytes.count)\r\nConnection: close\r\n\r\n"
+            let wire = Data(header.utf8) + bytes
+            wire.withUnsafeBytes { buffer in
+                guard let base = buffer.baseAddress else { return }
+                var sent = 0
+                while sent < wire.count {
+                    let count = Darwin.send(fd, base.advanced(by: sent), wire.count - sent, 0)
+                    guard count > 0 else { error = URLError(.networkConnectionLost); return }
+                    sent += count
+                }
+            }
+        }
+        func urlProtocol(_ task: URLProtocol, didFailWithError error: Error) {
+            self.error = error; finished = true
+        }
+        func urlProtocol(_ task: URLProtocol, wasRedirectedTo request: URLRequest, redirectResponse: URLResponse) {
+            error = URLError(.httpTooManyRedirects); finished = true
+        }
+        func urlProtocol(_ task: URLProtocol, cachedResponseIsValid cachedResponse: CachedURLResponse) {}
+        func urlProtocol(_ task: URLProtocol, didReceive challenge: URLAuthenticationChallenge) {
+            error = URLError(.userAuthenticationRequired); finished = true
+        }
+        func urlProtocol(_ task: URLProtocol, didCancel challenge: URLAuthenticationChallenge) {}
     }
 }
