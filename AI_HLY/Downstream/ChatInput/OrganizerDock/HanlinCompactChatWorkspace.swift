@@ -339,25 +339,48 @@ struct HanlinCompactChatWorkspace: View {
         }
     }
 
+    @ViewBuilder
     private var historySidebar: some View {
-        NavigationStack {
-            conversationLibrary(from: .sidebar, isPresented: showsHistory)
-                .navigationTitle(Text("History", bundle: HanlinLocalization.bundle))
-                .toolbar {
-                    if showsHistory {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(hanlin: "Done") { showsHistory = false }
-                                .accessibilityIdentifier("hanlin-history-done")
-                        }
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // The native list keeps its navigation and search chrome. The
+            // reveal host owns the bottom actions and their hit region across
+            // an iPad window resize, outside the list destination's inset.
+            VStack(spacing: 0) {
+                NavigationStack {
+                    historySidebarContent
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                historySidebarActions
+            }
+        } else {
+            NavigationStack {
+                historySidebarContent
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        historySidebarActions
+                    }
+            }
+        }
+    }
+
+    private var historySidebarContent: some View {
+        conversationLibrary(from: .sidebar, isPresented: showsHistory)
+            .navigationTitle(Text("History", bundle: HanlinLocalization.bundle))
+            .toolbar {
+                if showsHistory {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(hanlin: "Done") { showsHistory = false }
+                            .accessibilityIdentifier("hanlin-history-done")
                     }
                 }
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } },
-                        onOpenVision: { navigate { onOpenVision() } })
-                        .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
-                        .accessibilityHidden(true, isEnabled: !showsHistory)
-                }
-        }
+            }
+    }
+
+    private var historySidebarActions: some View {
+        HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } },
+            onOpenVision: { navigate { onOpenVision() } })
+            .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
+            .accessibilityHidden(true, isEnabled: !showsHistory)
     }
 
     private var historyButton: some View {
