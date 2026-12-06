@@ -235,9 +235,15 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     }
 
     private func correlatedEditor(in runtime: RuntimeReadback, input: XCUIElement) -> EditorReadback? {
-        let frame = input.frame
+        guard let snapshot = try? input.snapshot() else { return nil }
+        return correlatedEditor(in: runtime, snapshot: snapshot)
+    }
+
+    private func correlatedEditor(in runtime: RuntimeReadback,
+                                  snapshot: any XCUIElementSnapshot) -> EditorReadback? {
+        let frame = snapshot.frame
         let matches = runtime.editors.filter {
-            $0.identifier == input.identifier && sameFrame($0.frame.rect, frame)
+            $0.identifier == snapshot.identifier && sameFrame($0.frame.rect, frame)
         }
         return matches.count == 1 ? matches[0] : nil
     }
@@ -276,10 +282,12 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         }
         input.typeText(draft.isEmpty ? XCUIKeyboardKey.delete.rawValue : draft)
         let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            guard let runtime = self.runtime(),
-                  let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
-            return draft.isEmpty ? (editor.isPlaceholder || (input.value as? String) == "")
-                : (input.value as? String) == draft
+            // Correlate identity, geometry and value from one fresh native snapshot.
+            // Separate attribute queries can each traverse the long editor's AX tree.
+            guard let runtime = self.runtime(), let snapshot = try? input.snapshot(),
+                  let editor = self.correlatedEditor(in: runtime, snapshot: snapshot) else { return false }
+            return draft.isEmpty ? (editor.isPlaceholder || (snapshot.value as? String) == "")
+                : (snapshot.value as? String) == draft
         }, object: input)
         XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed,
                        "Native editing must produce the exact requested draft.")
