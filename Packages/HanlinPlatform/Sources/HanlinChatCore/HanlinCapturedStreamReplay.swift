@@ -73,6 +73,11 @@ public enum HanlinCapturedStreamReplay {
             }
         }
         if !pending.isEmpty { parse(pending, partial: true) }
+        try Task.checkCancellation()
+        if let tail = parser.finish() {
+            directContent += tail.content ?? ""
+            directReasoning += tail.reasoning ?? ""
+        }
         if !directDone { warnings.append("Source has no observed completion boundary.") }
 
         let source = ReplaySource(chunks: chunks, statusCode: statusCode, headers: responseHeaders, speed: playbackSpeed)
