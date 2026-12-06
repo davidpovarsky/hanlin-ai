@@ -195,3 +195,34 @@ exposed blurred drawer contents. The rear native glass effect is now applied
 directly to the content-bearing view instead of a separate effect-bearing
 background, while remaining isolated from the foreground GlassEffectContainer.
 Visual review is a separate acceptance gate from geometry and interaction.
+
+## 1.4.0 (14) — ML-231 response animation lab
+
+The sidebar exposes **two independent** response animation choices. They are
+persisted only in the local lab. SDK consumers can scope them with
+`hanlinResponseMotion(HanlinResponseMotion(thinking: .dotOrb, streaming: .wordReveal))`.
+The original defaults are unchanged. For a current response, pass the actual
+activity title, phase, start date and state to `HanlinThinkingIndicator`; pass
+`isStreaming: true` only for the live message to `HanlinMessageMarkdownView`.
+Do not mark restored history as streaming. The nine original Canvas orb shapes
+are ported from Tommy Purcell's MIT-licensed ML-231 commit
+66f36378724c093793b7534e2c01aea272f5dc22; its notice is retained in the SDK.
+
+The dedicated **Response Animation Lab** offers twenty deterministic local
+fixtures: short Hebrew/English, mixed direction, long text, Markdown lists,
+tables, code, math, Unicode, links, rapid bursts, slow deltas, long thinking,
+nine activity phases, text/photos, image-only, empty response, cancellation,
+completed history and arbitrary custom text. Controls include independent style
+selection, character/word/burst chunking, interval, thinking duration, run,
+pause/resume, stop, single-step, reset, dark/light, RTL, no-motion preset, orb
+size/particles and repeatable bundled photo entrances with actual horizontal
+scrolling. All inputs are local fixture data; the lab does not contact a model.
+
+The native Markdown dependency is pinned on this experiment branch to the
+isolated ML-231 motion branch. New appended words use the original 0.4-second
+quintic curve, 0.075-second stagger, opacity and 9-point rise, with cached
+blur-level blending. Native selection, document parsing, rich blocks and
+canonical attributes remain authoritative. Links, wrapping/uncertain geometry,
+attachments and large bursts retain safe native presentation; completed
+history does not replay. Device appearance and performance remain acceptance
+gates. The bundled photo cards are the selected upstream sample assets.

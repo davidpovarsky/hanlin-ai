@@ -1,0 +1,74 @@
+import XCTest
+
+final class ResponseMotionUITests: XCTestCase {
+    override func setUpWithError() throws { continueAfterFailure = false }
+
+    private func openLab() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launch()
+        let entry = app.buttons["lab-response-motion"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 12))
+        entry.tap()
+        XCTAssertTrue(app.navigationBars["Response Animation Lab"].waitForExistence(timeout: 8))
+        return app
+    }
+
+    private func tapVisible(_ element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<5 where !element.isHittable {
+            app.scrollViews.lastMatch.swipeUp()
+        }
+        XCTAssertTrue(element.exists && element.isHittable)
+        element.tap()
+    }
+
+    private func waitStatus(_ text: String, app: XCUIApplication, timeout: TimeInterval = 12) {
+        let status = app.staticTexts["motion-status"]
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", text), object: status)
+        XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: timeout), .completed)
+    }
+
+    func testIndependentSelectionRunStopAndReplay() {
+        let app = openLab()
+        let thinking = app.segmentedControls["motion-thinking-picker"]
+        let stream = app.segmentedControls["motion-streaming-picker"]
+        XCTAssertTrue(thinking.waitForExistence(timeout: 5))
+        thinking.buttons["Dot Orb"].tap()
+        stream.buttons["Word reveal"].tap()
+        XCTAssertTrue(thinking.buttons["Dot Orb"].isSelected)
+        XCTAssertTrue(stream.buttons["Word reveal"].isSelected)
+        tapVisible(app.buttons["motion-run"], in: app)
+        waitStatus("Thinking", app: app, timeout: 5)
+        tapVisible(app.buttons["motion-stop"], in: app)
+        waitStatus("Stopped", app: app)
+        tapVisible(app.buttons["motion-run"], in: app)
+        waitStatus("Finished", app: app, timeout: 15)
+        stream.buttons["Original"].tap()
+        XCTAssertTrue(thinking.buttons["Dot Orb"].isSelected)
+        XCTAssertTrue(stream.buttons["Original"].isSelected)
+    }
+
+    func testHistoryAndImageFixtures() {
+        let app = openLab()
+        let picker = app.buttons["motion-fixture-picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        picker.tap()
+        let history = app.buttons["History · completed, no replay"]
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        history.tap()
+        tapVisible(app.buttons["motion-run"], in: app)
+        waitStatus("Finished", app: app)
+        picker.tap()
+        let images = app.buttons["Images · image-only reply"]
+        XCTAssertTrue(images.waitForExistence(timeout: 5))
+        images.tap()
+        tapVisible(app.buttons["motion-run"], in: app)
+        waitStatus("Finished", app: app, timeout: 15)
+        let carousel = app.descendants(matching: .any)["motion-photo-carousel"].firstMatch
+        XCTAssertTrue(carousel.waitForExistence(timeout: 8))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "ML231 image fixture"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+}

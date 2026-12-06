@@ -15,6 +15,7 @@ private struct LabMessage: Identifiable {
     var selections: [LabPluginSelection] = []
     var selectedConfigurations: [HanlinCapabilityAttachment] = []
     var attachmentNames: [String] = []
+    var responseStartedAt: Date? = nil
 }
 
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
@@ -89,6 +90,15 @@ private final class LabSession {
         .init(isUser: false, text: "שלום! איך אפשר לעזור?")
     ]
     var isStreaming = false
+    var responseMotion = HanlinResponseMotion(
+        thinking: HanlinThinkingAnimation(rawValue: UserDefaults.standard.string(forKey: "lab.responseMotion.thinking") ?? "") ?? .original,
+        streaming: HanlinStreamingAnimation(rawValue: UserDefaults.standard.string(forKey: "lab.responseMotion.streaming") ?? "") ?? .original
+    ) {
+        didSet {
+            UserDefaults.standard.set(responseMotion.thinking.rawValue, forKey: "lab.responseMotion.thinking")
+            UserDefaults.standard.set(responseMotion.streaming.rawValue, forKey: "lab.responseMotion.streaming")
+        }
+    }
     private var streamTask: Task<Void, Never>?
 
     func sendDraft() { send(draft.text) }
@@ -103,7 +113,7 @@ private final class LabSession {
         clearMedia()
         messages.append(.init(isUser: true, text: value, selections: chosen,
                               selectedConfigurations: configurations, attachmentNames: names))
-        messages.append(.init(isUser: false, text: ""))
+        messages.append(.init(isUser: false, text: "", responseStartedAt: .now))
         let responseID = messages[messages.count - 1].id
         isStreaming = true
         streamTask = Task { @MainActor [weak self] in
@@ -111,6 +121,10 @@ private final class LabSession {
             let answer = chosen.isEmpty
                 ? "זוהי תשובת הדגמה מקומית של Hanlin SDK. אפשר לבחור Plugin, Skill או כלי באמצעות הכפתור בתחתית הצ׳אט או באמצעות @."
                 : "### היכולות שצירפת\n\n- " + names + "\n\nהבחירה נשמרה בהודעה. זוהי הדגמת ממשק בלבד; לא הופעלו כלים או חיבורים חיצוניים."
+            if self?.responseMotion.thinking == .dotOrb {
+                try? await Task.sleep(for: .milliseconds(1800))
+                guard !Task.isCancelled else { return }
+            }
             for part in answer.split(separator: " ", omittingEmptySubsequences: false) {
                 guard !Task.isCancelled, let self,
                       let index = self.messages.firstIndex(where: { $0.id == responseID }) else { return }
@@ -284,6 +298,7 @@ private struct LabExperimentRoot: View {
     @State private var hebrew = true
     @State private var showsLauncherLab = false
     @State private var showsPluginCenter = false
+    @State private var showsMotionLab = false
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var compactColumn: NavigationSplitViewColumn = .detail
 
@@ -317,6 +332,18 @@ private struct LabExperimentRoot: View {
                     Button { showsLauncherLab = true } label: {
                         Label(hebrew ? "מעבדת חלוניות" : "Launcher lab", systemImage: "rectangle.on.rectangle")
                     }
+                    Button { showsMotionLab = true } label: {
+                        Label(hebrew ? "מעבדת אנימציות ותשובות" : "Response animation lab", systemImage: "sparkles.rectangle.stack")
+                    }
+                    .accessibilityIdentifier("lab-response-motion")
+                    Picker(hebrew ? "חשיבה" : "Thinking", selection: Binding(get: { session.responseMotion.thinking }, set: { session.responseMotion.thinking = $0 })) {
+                        Text("Hanlin Original").tag(HanlinThinkingAnimation.original)
+                        Text("Dot Orb").tag(HanlinThinkingAnimation.dotOrb)
+                    }
+                    Picker(hebrew ? "סטרימינג" : "Streaming", selection: Binding(get: { session.responseMotion.streaming }, set: { session.responseMotion.streaming = $0 })) {
+                        Text("Hanlin Original").tag(HanlinStreamingAnimation.original)
+                        Text("Word reveal").tag(HanlinStreamingAnimation.wordReveal)
+                    }
                     Toggle(hebrew ? "עברית ו־RTL" : "Hebrew / RTL", isOn: $hebrew)
                 }
                 Section {
@@ -342,6 +369,10 @@ private struct LabExperimentRoot: View {
                 }
         }
         .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
+        .hanlinResponseMotion(session.responseMotion)
+        .sheet(isPresented: $showsMotionLab) {
+            LabResponseMotionView(selection: Binding(get: { session.responseMotion }, set: { session.responseMotion = $0 }), hebrew: hebrew)
+        }
         .task {
             #if targetEnvironment(simulator)
             session.loadDrawerFixture()
@@ -882,10 +913,19 @@ private struct LabMessageRow: View {
                     Label("Hanlin", systemImage: "sparkles")
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         .chatMessagePreviewSource(presentPreview)
-                    if message.text.isEmpty {
+                    if let started = message.responseStartedAt {
+                        HanlinThinkingIndicator(
+                            title: direction == .rightToLeft ? "חושב" : "Thinking",
+                            startedAt: started,
+                            isThinking: session.isStreaming && message.id == session.messages.last?.id && message.text.isEmpty,
+                            isResponding: session.isStreaming && message.id == session.messages.last?.id
+                        )
+                    } else if message.text.isEmpty && session.isStreaming && message.id == session.messages.last?.id {
                         ProgressView().controlSize(.small)
-                    } else {
-                        HanlinMessageMarkdownView(text: message.text)
+                    }
+                    if !message.text.isEmpty {
+                        HanlinMessageMarkdownView(text: message.text,
+                            isStreaming: session.isStreaming && message.id == session.messages.last?.id)
                             .environment(\.chatMessageLongPressPreview, presentPreview)
                         HanlinMessageActionBar(actions: actions,
                             state: .init(isCopied: isCopied, copyFeedback: isCopied))

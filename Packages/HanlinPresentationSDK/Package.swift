@@ -22,7 +22,7 @@ let package = Package(
         .package(path: "../HanlinPlatform"),
         .package(path: "../HanlinAgentSDK"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
-                 revision: "a5b5448cbc375089618cf7d465c456501c759481"),
+                 revision: "4ddb6de429bbce6903df4ff3e4338f8af49d2dcf"),
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/scinfu/SwiftSoup",

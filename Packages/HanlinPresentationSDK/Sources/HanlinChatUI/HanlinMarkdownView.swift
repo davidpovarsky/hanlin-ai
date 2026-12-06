@@ -10,6 +10,13 @@ import HanlinPresentationKit
 @MainActor
 public struct HanlinMarkdownView: View {
     public let text: String
+    private let isStreaming: Bool
+    @Environment(\.hanlinResponseMotion) private var responseMotion
+    @Environment(\.chatMotion) private var chatMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.scenePhase) private var scene
+    @Environment(\.hanlinActivityBranchVisible) private var branchVisible
     private let imageConfig: ImageConfig
     private let documentParts: [MarkdownDocumentPart]?
     private let citationGroups: [HanlinCitationGroup]
@@ -28,8 +35,8 @@ public struct HanlinMarkdownView: View {
                 contextMenuItems: [TextContextMenuItem] = [],
                 onRendered: (@MainActor @Sendable () -> Void)? = nil,
                 onSelectionAction: (@MainActor @Sendable (String, MarkdownTextSelection) -> Void)? = nil,
-                documentParts: [MarkdownDocumentPart]? = nil) {
-        self.text = text; self.imageConfig = imageConfig
+                documentParts: [MarkdownDocumentPart]? = nil, isStreaming: Bool = false) {
+        self.text = text; self.imageConfig = imageConfig; self.isStreaming = isStreaming
         self.documentParts = documentParts
         self.citationGroups = citationGroups; self.contextMenuItems = contextMenuItems
         self.onRendered = onRendered; self.onSelectionAction = onSelectionAction
@@ -40,6 +47,7 @@ public struct HanlinMarkdownView: View {
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts)
             .markdownParagraphLayout(.interface)
+            .markdownWordAnimationStyle(responseMotion.streaming == .wordReveal ? .motionLab : .standard)
             // A growing sentence or a new part changes its scoped link, not
             // the source icon. Do not cancel/restart downloads for each delta.
             .task(id: citationIconURLs) { await loadCitationIcons() }
@@ -65,7 +73,8 @@ public struct HanlinMarkdownView: View {
                 textColor: .secondary, backgroundColor: Color.secondary.opacity(0.10),
                 iconsByCitationURL: iconsByCitationURL, iconOnTrailingEdge: layoutDirection == .rightToLeft))
             .withImageConfig(imageConfig)
-            .withShouldAnimateText(value: false)
+            .withShouldAnimateText(value: isStreaming && responseMotion.streaming == .wordReveal
+                && chatMotion.isAnimated && !reduceMotion && !voiceOver && branchVisible && scene == .active)
             .withBlockSpacing(value: 12)
             .withParagraphStyle(value: body)
             .withCodeBlockConfig(value: .init(theme: codeStyle.theme, backgroundColor: codeStyle.backgroundColor,
