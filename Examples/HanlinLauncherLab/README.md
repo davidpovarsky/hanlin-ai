@@ -280,3 +280,11 @@ The progress driver now animates one scalar and derives every geometry
 value from the presentation sample. Inactive glass uses Glass.identity
 rather than opacity alone. Simulator QA exposes the actual rear
 material frame, independently of its content frame, and checks both.
+
+## 1.4.5 (19) — non-interfering geometry diagnostics
+
+The frame probe no longer creates a separate accessibility element covering
+the drawer. Actual SwiftUI global frame measurements of the rear material,
+editor and launcher are included in the existing grip's accessibility value
+only for the simulator test launch argument. The original nested attachment
+rails no longer inherit the collapsed vertical scroll-disable environment.

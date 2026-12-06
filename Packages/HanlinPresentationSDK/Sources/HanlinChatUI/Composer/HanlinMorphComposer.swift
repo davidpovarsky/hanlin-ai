@@ -187,6 +187,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     @State private var drawerDrag: DrawerDrag?
     @State private var drawerSettling = false
     @State private var lastDrawerMeasurement: CGFloat = 0
+    @State private var qaRearFrame: CGRect = .zero
+    @State private var qaInputFrame: CGRect = .zero
+    @State private var qaLauncherFrame: CGRect = .zero
     @GestureState private var drawerGestureActive = false
 
     private struct DrawerDrag {
@@ -361,6 +364,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         GlassEffectContainer(spacing: 0) {
             Color.clear
                 .frame(height: g.height + g.rearUnderlap)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                    if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaRearFrame = frame }
+                }
                 .glassEffect(g.merge >= 0.99999 ? .identity : .regular,
                     in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
                 .overlay {
@@ -370,14 +376,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 }
                 .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
                 .opacity(1 - g.merge)
-                .accessibilityRepresentation {
-                    Rectangle().fill(.primary)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: g.height + g.rearUnderlap)
-                        .accessibilityLabel("Rear drawer material")
-                        .accessibilityIdentifier("hanlin-organizer-drawer-material")
-                }
-                .accessibilityHidden(!drawerGeometryQA || activeRoute)
+                .accessibilityHidden(true)
                 .padding(.leading, g.leadingInset)
                 .padding(.trailing, g.trailingInset)
         }
@@ -429,7 +428,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     }
             }
             .scrollBounceBehavior(.basedOnSize)
-            .scrollDisabled(drawerDrag != nil || (!activeRoute && drawer.height < drawer.maximumHeight - 1))
+            .scrollDisabled(drawerDrag != nil)
             .scrollDismissesKeyboard(.interactively)
             .frame(height: viewport, alignment: .top)
             .clipped()
@@ -547,7 +546,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .accessibilityLabel(activeRoute
             ? String(localized: "Collapse organizer panel", bundle: HanlinLocalization.bundle)
             : (layoutDirection == .rightToLeft ? "ידית מגירת פריטים פעילים" : "Active items drawer handle"))
-        .accessibilityValue("\(Int(drawer.height.rounded())) pt")
+        .accessibilityValue(drawerAccessibilityValue(drawer.height))
         .accessibilityIdentifier(activeRoute ? "hanlin-active-drawer-return-handle" : "lab-drawer-handle")
         .accessibilityAction(named: Text(layoutDirection == .rightToLeft ? "פתח פריטים פעילים" : "Open active items")) {
             settleDrawer(open: true)
@@ -563,6 +562,15 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 }
             }
         }
+    }
+
+    private func drawerAccessibilityValue(_ height: CGFloat) -> String {
+        let normal = "\(Int(height.rounded())) pt"
+        guard drawerGeometryQA else { return normal }
+        func describe(_ r: CGRect) -> String {
+            [r.minX,r.minY,r.width,r.height].map { String(Double($0)) }.joined(separator: ",")
+        }
+        return normal + "|" + describe(qaRearFrame) + "|" + describe(qaInputFrame) + "|" + describe(qaLauncherFrame)
     }
 
     private func settleDrawer(open: Bool) {
@@ -603,6 +611,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             // can expose the entire composer as the launcher's frame.
             // Scope VoiceOver to this circle and the same button action.
             .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaLauncherFrame = frame }
+            }
             .accessibilityRepresentation {
                 Button(action: toggleLauncher) {
                     // AX measures the rendered label, so a padded SF
@@ -623,6 +634,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             input()
                 .frame(minWidth: 0, maxWidth: .infinity)
                 .frame(height: inputHeight, alignment: .top)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                    if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaInputFrame = frame }
+                }
                 .layoutPriority(1)
                 .background {
                     Color.clear.contentShape(Rectangle()).onTapGesture(perform: onBackgroundTap)
