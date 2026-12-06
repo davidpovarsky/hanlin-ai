@@ -649,6 +649,9 @@ struct HanlinAskRestrictedCapabilityTests {
 struct HanlinAskTemporaryConversationTests {
     @Test func twoActualControllerTurnsReuseTheSameTransientCanonicalHistory() async throws {
         try await withFixture { f in
+            // Select the original SDK route while leaving tool invocation disabled.
+            f.model.supportsToolUse = true
+            try #require(f.model.agentCapabilities.supportsNativeToolCalling)
             let owner = try f.create(), host = UUID().uuidString.lowercased() + ".temporary-owner.invalid"
             HanlinAskTemporaryURLProtocol.configure(host: host, answers: ["First original answer", "Second original answer"])
             defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
@@ -665,6 +668,7 @@ struct HanlinAskTemporaryConversationTests {
             for try await _ in stream { }
             #expect(first?.state == .completed)
             #expect(first?.messages.contains { $0.text == "First original answer" } == true)
+            try #require(owner.sessionOwner.session != nil)
             let before = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             #expect(!before.entries.isEmpty)
@@ -685,6 +689,48 @@ struct HanlinAskTemporaryConversationTests {
             let after = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             #expect(after.revision > before.revision && after.entries.count > before.entries.count)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func twoPlainTextControllerTurnsReuseTheSameDetachedHistory() async throws {
+        try await withFixture { f in
+            try #require(!f.model.supportsToolUse && !f.model.agentCapabilities.supportsNativeToolCalling)
+            let owner = try f.create(), host = UUID().uuidString.lowercased() + ".temporary-owner.invalid"
+            HanlinAskTemporaryURLProtocol.configure(host: host, answers: ["First plain answer", "Second plain answer"])
+            defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
+            f.provider.requestURL = "https://" + host + "/v1/chat/completions"
+            try f.context.save()
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.protocolClasses = [HanlinAskTemporaryURLProtocol.self]
+            var first: HanlinConversationController? = try HanlinConversationController(application: f.application,
+                conversationID: owner.conversationID, temporaryOwner: owner,
+                chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+            weak var released = first
+            let stream = try #require(first).send(.init(text: "First plain question", modelRecordID: f.model.id,
+                tools: false, systemMessage: "Original plain temporary owner acceptance", userInitiated: false))
+            for try await _ in stream { }
+            #expect(first?.state == .completed)
+            #expect(first?.messages.contains { $0.text == "First plain answer" } == true)
+            let firstRows = owner.record.messages ?? []
+            #expect(firstRows.count == 2 && firstRows.allSatisfy(owner.owns))
+            #expect(owner.sessionOwner.session == nil)
+            first = nil
+            #expect(released == nil)
+            let second = try HanlinConversationController(application: f.application,
+                conversationID: owner.conversationID, temporaryOwner: owner,
+                chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+            let followup = try second.send(.init(text: "Second plain question", modelRecordID: f.model.id,
+                tools: false, systemMessage: "Original plain temporary owner acceptance", userInitiated: false))
+            for try await _ in followup { }
+            let bodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+            #expect(second.state == .completed && bodies.count == 2)
+            let continuationBody = String(decoding: try #require(bodies.last), as: UTF8.self)
+            #expect(continuationBody.contains("First plain question") && continuationBody.contains("First plain answer"))
+            #expect(continuationBody.contains("Second plain question"))
+            #expect(second.messages.filter { $0.role == "assistant" }.map(\.text) == ["First plain answer", "Second plain answer"])
+            #expect(firstRows.allSatisfy { original in owner.record.messages?.contains { $0 === original } == true })
+            #expect(owner.sessionOwner.session == nil && owner.record.agentSDKRecordData == nil)
             try f.verifyNeverInserted(owner)
         }
     }
@@ -724,7 +770,8 @@ struct HanlinAskTemporaryConversationTests {
             if case .success = result { Issue.record("A cancelled original provider request completed successfully") }
             #expect(controller.state == .cancelled && owner.isClosed)
             #expect(row.presentationSnapshotData == originalBytes && !rich.hasPendingSnapshotWrites)
-            #expect(row.text?.contains("Late answer") != true && owner.record.messages == nil)
+            #expect(row.text?.contains("Late answer") != true)
+            #expect((owner.record.messages ?? []).isEmpty)
             #expect(!HanlinAskTemporaryURLProtocol.releasePaused(host: host))
             #expect(HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies.count == 1)
             try f.verifyNeverInserted(owner)
@@ -902,7 +949,8 @@ struct HanlinAskTemporaryConversationTests {
             let after = try #require(try owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
                 conversationID: owner.conversationID, modelContext: f.context, temporary: true))
             #expect(after.revision == before.revision + 1 && after.entries.isEmpty && after.draft.isEmpty)
-            #expect(owner.record.messages == nil && owner.record.agentSDKRecordData == nil)
+            #expect((owner.record.messages ?? []).isEmpty)
+            #expect(owner.record.agentSDKRecordData == nil)
             #expect(owner.record.agentTransientChildSDKRecordsData == nil && owner.record.agentTransientWorkflowSecrets.isEmpty)
             await #expect(throws: HanlinHostError.self) {
                 try await child.save(.init(namespace: owner.namespace, conversationID: childID,
@@ -926,7 +974,7 @@ struct HanlinAskTemporaryConversationTests {
             projection.cancel()
             projection.fail(FixtureFailure())
             #expect(row.text == "Before close" && row.role == "assistant")
-            #expect(owner.record.messages == nil)
+            #expect((owner.record.messages ?? []).isEmpty)
             #expect(throws: HanlinApplicationError.self) { try f.application.temporaryConversationController(owner.conversationID) }
             try f.verifyNeverInserted(owner)
         }
@@ -1156,7 +1204,7 @@ private final class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Senda
         pausedAnswer = nil
     }
     private func deliver(_ text: String) {
-        let payload: [String: Any] = ["choices": [["delta": ["content": text], "finish_reason": "stop"]]]
+        let payload: [String: Any] = ["choices": [["index": 0, "delta": ["role": "assistant", "content": text], "finish_reason": "stop"]]]
         do {
             let json = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
             let bytes = Data(("data: " + String(decoding: json, as: UTF8.self) + "\n\ndata: [DONE]\n\n").utf8)
