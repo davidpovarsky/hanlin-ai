@@ -37,11 +37,13 @@ final class SentAttachmentsUITests: XCTestCase {
     }
 
     private func assertGallery(_ app: XCUIApplication, count: Int, file: StaticString = #filePath, line: UInt = #line) {
-        let gallery = element(app, "hanlin-sent-gallery")
-        XCTAssertTrue(gallery.waitForExistence(timeout: 12), file: file, line: line)
+        // The single-child SwiftUI accessibility group can fold into
+        // the outer message. Measure the actual individual controls.
         let photos = (0..<count).map { app.buttons["hanlin-sent-image-\($0)"] }
+        XCTAssertTrue(photos[0].waitForExistence(timeout: 15), file: file, line: line)
         for photo in photos { XCTAssertTrue(photo.exists, file: file, line: line) }
         guard photos.allSatisfy({ $0.exists }) else { return }
+        let gallery = photos.map(\.frame).reduce(CGRect.null) { $0.union($1) }
         let side = photos[0].frame.width
         XCTAssertGreaterThan(side, 55, file: file, line: line)
         XCTAssertLessThanOrEqual(side, 137, file: file, line: line)
@@ -54,15 +56,17 @@ final class SentAttachmentsUITests: XCTestCase {
             for frame in row {
                 XCTAssertEqual(frame.minY, row[0].minY, accuracy: 1.5, file: file, line: line)
             }
-            XCTAssertEqual(row.map(\.maxX).max()!, gallery.frame.maxX, accuracy: 2,
+            XCTAssertEqual(row.map(\.maxX).max()!, gallery.maxX, accuracy: 2,
                            "Incomplete rows must also hug the right edge", file: file, line: line)
             if start > 0 {
                 XCTAssertEqual(row[0].minY - photos[start - 3].frame.minY, side + 5, accuracy: 2, file: file, line: line)
             }
         }
         let expectedHeight = CGFloat((count + 2) / 3) * side + CGFloat((count + 2) / 3 - 1) * 5
-        XCTAssertEqual(gallery.frame.height, expectedHeight, accuracy: 3, file: file, line: line)
-        assertRightEdge(gallery, in: app.scrollViews["lab-transcript-scroll"], file: file, line: line)
+        XCTAssertEqual(gallery.height, expectedHeight, accuracy: 3, file: file, line: line)
+        let scroll = app.scrollViews["lab-transcript-scroll"]
+        let right = scroll.frame.midX + min(820, scroll.frame.width) / 2 - 16
+        XCTAssertEqual(gallery.maxX, right, accuracy: 24, file: file, line: line)
     }
 
     func testSinglePortraitWithoutTextCanBeSentAndViewed() {
@@ -78,7 +82,7 @@ final class SentAttachmentsUITests: XCTestCase {
         XCTAssertLessThanOrEqual(photo.frame.height, 274)
         assertRightEdge(photo, in: app.scrollViews["lab-transcript-scroll"])
         XCTAssertGreaterThan(photo.frame.height, 140)
-        capture("29-single-portrait-sent", app)
+        capture("30-single-portrait-sent", app)
         let scroll = app.scrollViews["lab-transcript-scroll"]
         waitUntilHittable(photo, in: scroll)
         XCTAssertTrue(photo.isHittable)
@@ -86,7 +90,7 @@ final class SentAttachmentsUITests: XCTestCase {
         let done = app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Done","סגור"])).firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 10))
         XCTAssertGreaterThan(app.navigationBars.firstMatch.frame.width, app.windows.firstMatch.frame.width * 0.9)
-        capture("29-sent-photo-fullscreen", app)
+        capture("30-sent-photo-fullscreen", app)
         done.tap()
         XCTAssertTrue(photo.waitForExistence(timeout: 10))
     }
@@ -117,7 +121,7 @@ final class SentAttachmentsUITests: XCTestCase {
         let bubble = element(app, "hanlin-user-bubble")
         XCTAssertTrue(bubble.exists)
         XCTAssertGreaterThan(bubble.frame.width, 180)
-        capture("29-mixed-media-sent", app)
+        capture("30-mixed-media-sent", app)
         waitUntilHittable(pdf, in: scroll)
         XCTAssertTrue(pdf.isHittable)
         pdf.tap()
@@ -125,7 +129,7 @@ final class SentAttachmentsUITests: XCTestCase {
         XCTAssertTrue(close.waitForExistence(timeout: 10))
         // The retained PDF is a real readable copy, not just its filename.
         XCTAssertTrue(app.navigationBars["Report.pdf"].exists || app.navigationBars["Report"].exists || app.staticTexts["Report"].exists || app.staticTexts["Report.pdf"].exists)
-        capture("29-sent-pdf-quicklook", app)
+        capture("30-sent-pdf-quicklook", app)
         close.tap()
         XCTAssertTrue(pdf.waitForExistence(timeout: 10))
     }
@@ -134,14 +138,14 @@ final class SentAttachmentsUITests: XCTestCase {
         let app = launch("-LabSentNinePhotosFixture")
         app.buttons["lab-send"].tap()
         assertGallery(app, count: 9)
-        capture("29-nine-photos-rtl", app)
+        capture("30-nine-photos-rtl", app)
     }
 
     func testFivePhotosAlignIncompleteRowLTR() {
         let app = launch("-LabSentFivePhotosFixture", english: true)
         app.buttons["lab-send"].tap()
         assertGallery(app, count: 5)
-        capture("29-five-photos-ltr", app)
+        capture("30-five-photos-ltr", app)
     }
 
 }

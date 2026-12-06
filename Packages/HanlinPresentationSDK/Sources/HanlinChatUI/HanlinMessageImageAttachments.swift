@@ -73,18 +73,25 @@ public struct HanlinMessageImageAttachments: View {
                 }
             }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-sent-gallery")
     }
 
     private func inlineImage(_ image: UIImage, index: Int, size: CGSize, crop: Bool) -> some View {
         Button { onOpen?(image) } label: {
-            Image(uiImage: image)
-                .resizable()
-                .aspectRatio(contentMode: crop ? .fill : .fit)
+            // A fixed, independent layout surface owns both the clip and
+            // the touch/VoiceOver rectangle. The oversized aspect-fill
+            // image is only an overlay; it cannot enlarge the button.
+            Color.clear
                 .frame(width: size.width, height: size.height)
-                .clipped()
+                .overlay {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: crop ? .fill : .fit)
+                        .frame(width: size.width, height: size.height)
+                        .clipped()
+                        .accessibilityHidden(true)
+                }
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .contextMenu {
