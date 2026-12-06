@@ -1,5 +1,6 @@
 import XCTest
 
+@MainActor
 final class ResponseMotionUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
@@ -15,7 +16,7 @@ final class ResponseMotionUITests: XCTestCase {
 
     private func tapVisible(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<5 where !element.isHittable {
-            app.scrollViews.lastMatch.swipeUp()
+            app.scrollViews.allElementsBoundByIndex.last?.swipeUp()
         }
         XCTAssertTrue(element.exists && element.isHittable)
         element.tap()
