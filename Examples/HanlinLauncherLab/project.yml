@@ -11,7 +11,7 @@ packages:
     path: ../..
   HanlinStreamingMarkdown:
     url: https://github.com/davidpovarsky/hanlin-streaming-markdown
-    revision: 0b35527517ac452da66a7468d86b2f5811341baa
+    revision: b0aec1e2bc851aec99486f075d519754004c20bb
 targets:
   HanlinLauncherLab:
     type: application
@@ -35,8 +35,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Hanlin Plugins Lab
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_NSCameraUsageDescription: "Attach a photo to the local interface demonstration."
-        MARKETING_VERSION: "1.4.2"
-        CURRENT_PROJECT_VERSION: "16"
+        MARKETING_VERSION: "1.4.3"
+        CURRENT_PROJECT_VERSION: "17"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: ""

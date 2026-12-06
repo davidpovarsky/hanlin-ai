@@ -256,3 +256,16 @@ nonmatching geometry falls back to native alpha reveal without moving
 glyphs. Three additional inline bidi fixtures exercise alternating
 paragraphs, punctuation/numbers/quotes and Arabic/Hebrew/English.
 Dependency pin: 0b35527517ac452da66a7468d86b2f5811341baa.
+
+## 1.4.3 (17) — Cold-frame and rapid-stream regression repair
+
+Live native frame capture exposed a timing fault in build 16: the first
+CoreImage word blur preparation consumed most of the 400 ms reveal clock.
+The renderer now prepares each word on its first eligible presentation
+frame and starts its own clock only when the raster is ready. A small
+CPU convolution replaces the cold shader pipeline; the original opacity,
+rise and stagger remain, with bounded adaptive backlog for rapid deltas.
+The content-driven bidi and native geometry fixes remain. Tests exercise
+a deliberately blocked first display frame, actual Hebrew/English/Arabic
+and mixed-direction word overlays, rapid appends and restoration of native
+glyphs. Dependency pin: b0aec1e2bc851aec99486f075d519754004c20bb.
