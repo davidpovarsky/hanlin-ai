@@ -118,10 +118,29 @@ public final class HanlinRichDocumentController {
         for host in inputHosts.values {
             if let window = host.view?.window { windows[ObjectIdentifier(window)] = window }
         }
-        // Preserve the existing native responder operation before taking the
-        // input frontier. No UIApplication singleton or application-wide lookup
-        // is required in an extension. The original ACK barrier remains below.
-        for window in windows.values { window.endEditing(false) }
+        // Commit the active native composition before ending editing. UIKit
+        // can resign a responder while retaining its marked text range.
+        func firstResponder(in view: UIView) -> UIView? {
+            if view.isFirstResponder { return view }
+            for child in view.subviews {
+                if let responder = firstResponder(in: child) { return responder }
+            }
+            return nil
+        }
+        for window in windows.values {
+            // An earlier window's input callback may have detached this mount.
+            guard inputHosts.values.contains(where: { $0.view?.window === window }) else { continue }
+            if let responder = firstResponder(in: window),
+               responder.window === window,
+               let input = responder as? any UITextInput,
+               input.markedTextRange != nil {
+                input.unmarkText()
+            }
+            // Native input callbacks can detach a mount synchronously. Keep
+            // responder authority tied to an original host still in this window.
+            guard inputHosts.values.contains(where: { $0.view?.window === window }) else { continue }
+            window.endEditing(false)
+        }
     }
     #endif
 
