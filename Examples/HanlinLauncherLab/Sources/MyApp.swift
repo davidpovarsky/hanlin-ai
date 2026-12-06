@@ -229,6 +229,7 @@ final class LabSession {
     private var streamTask: Task<Void, Never>?
     private var generation = UUID()
     private var activeResponseID: UUID?
+    private(set) var pendingSendUserID: UUID?
     private var lastDemoPair: (UUID, UUID)?
     private var isDemoResponse = false
     private var responseFixture: ResponseFixture?
@@ -243,7 +244,7 @@ final class LabSession {
         return messages[index].agentRun?.approvals.contains { $0.disposition == .awaiting } == true
     }
     var canStepResponse: Bool {
-        !(responseFixture?.activityScenario != nil && isResponseActive) && fixture.activityScenario == nil
+        pendingSendUserID == nil && !(responseFixture?.activityScenario != nil && isResponseActive) && fixture.activityScenario == nil
     }
 
     func copyMessage(_ id: UUID, text: String) {
@@ -262,7 +263,7 @@ final class LabSession {
     }
 
     func deleteMessage(_ id: UUID) {
-        if isCurrent(id) { stop() }
+        if isCurrent(id) || pendingSendUserID == id || isPendingResponse(id) { stop() }
         if let message = messages.first(where: { $0.id == id }) {
             message.a2uiSession?.close()
             message.fileAttachments.forEach { $0.retire() }
@@ -389,9 +390,10 @@ final class LabSession {
         }
         return appearance
     }
-    var isResponseActive: Bool { isStreaming || demoPaused || demoStepping }
+    var isResponseActive: Bool { pendingSendUserID != nil || isStreaming || demoPaused || demoStepping }
 
-    func isCurrent(_ id: UUID) -> Bool { activeResponseID == id && isResponseActive }
+    func isPendingResponse(_ id: UUID) -> Bool { pendingSendUserID != nil && activeResponseID == id }
+    func isCurrent(_ id: UUID) -> Bool { !isPendingResponse(id) && activeResponseID == id && isResponseActive }
     private var responseIndex: Int? {
         guard let activeResponseID else { return nil }
         return messages.firstIndex(where: { $0.id == activeResponseID })
@@ -402,8 +404,8 @@ final class LabSession {
         (demoChunkStyle, demoInterval, demoWait) = value.defaults
     }
 
-    func sendDraft() { send(draft.text) }
-    func send(_ raw: String) {
+    func sendDraft(deferResponse: Bool = false) { send(draft.text, deferResponse: deferResponse) }
+    func send(_ raw: String, deferResponse: Bool = false) {
         let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard (!value.isEmpty || !images.isEmpty || !files.isEmpty), !isResponseActive else { return }
         let chosen = plugins.selected
@@ -423,11 +425,12 @@ final class LabSession {
                          selectedConfigurations: configurations,
                          imageAttachments: sentImages, fileAttachments: sentFiles),
               answer: answer, fixture: nil, chunks: .words, interval: 45,
-              wait: 1.8)
-        continueStream()
+              wait: 1.8, deferResponse: deferResponse)
+        if !deferResponse { continueStream() }
     }
 
     func runDemo() {
+        guard pendingSendUserID == nil else { return }
         stop()
         let selected = fixture
         begin(user: .init(isUser: true, text: selected.title),
@@ -445,7 +448,7 @@ final class LabSession {
     }
 
     private func begin(user: LabMessage, answer: String, fixture: ResponseFixture?,
-                       chunks: ChunkStyle, interval: Double, wait: Double) {
+                       chunks: ChunkStyle, interval: Double, wait: Double, deferResponse: Bool = false) {
         generation = UUID()
         streamTask?.cancel()
         responseFixture = fixture
@@ -460,9 +463,21 @@ final class LabSession {
         remainingThinking = max(0, wait)
         thinkingDeadline = nil
         runInterval = interval
-        let started = Date()
-        var response = LabMessage(isUser: false, text: "", responseStartedAt: started,
-                                  isThinking: (wait > 0 || !activityEvents.isEmpty) && fixture != .history)
+        // A pending response reserves its stable identity without constructing
+        // an agent run or showing an assistant header. The local demo engine
+        // starts only after the actual send-presentation completion.
+        var response = LabMessage(isUser: false, text: "")
+        if !deferResponse { prepareResponse(&response, fixture: fixture, started: Date()) }
+        messages.append(user); messages.append(response)
+        activeResponseID = response.id
+        pendingSendUserID = deferResponse ? user.id : nil
+        if isDemoResponse { lastDemoPair = (user.id, response.id) }
+        demoStatus = deferResponse ? "Sending" : (wait > 0 ? "Thinking" : "Streaming")
+    }
+
+    private func prepareResponse(_ response: inout LabMessage, fixture: ResponseFixture?, started: Date) {
+        response.responseStartedAt = started
+        response.isThinking = (remainingThinking > 0 || !activityEvents.isEmpty) && fixture != .history
         if fixture != .history {
             var run = LabActivityReceipts.begin(groupID: response.id, startedAt: started)
             if fixture == .reasoningOnly || fixture == .longThinking {
@@ -471,13 +486,23 @@ final class LabSession {
             response.agentRun = run
             response.activityState = newActivityState(for: response.id)
         }
-        messages.append(user); messages.append(response)
-        activeResponseID = response.id
-        if isDemoResponse { lastDemoPair = (user.id, response.id) }
-        demoStatus = wait > 0 ? "Thinking" : "Streaming"
+    }
+
+    /// Idempotent, identity-checked completion of the visible send. A stale
+    /// animation callback can never start a cancelled or different response.
+    func startPendingSend(for userID: UUID) {
+        guard pendingSendUserID == userID, let index = responseIndex,
+              messages.contains(where: { $0.id == userID && $0.isUser }) else { return }
+        var response = messages[index]
+        prepareResponse(&response, fixture: responseFixture, started: Date())
+        pendingSendUserID = nil
+        messages[index] = response
+        demoStatus = remainingThinking > 0 ? "Thinking" : "Streaming"
+        continueStream()
     }
 
     private func continueStream() {
+        guard pendingSendUserID == nil else { return }
         guard responseIndex != nil else { stop(); return }
         let token = UUID()
         generation = token
@@ -629,6 +654,7 @@ final class LabSession {
     }
 
     func revealDemoPhotos() {
+        guard pendingSendUserID == nil else { return }
         if responseIndex == nil {
             begin(user: .init(isUser: true, text: ResponseFixture.imagesOnly.title),
                   answer: "", fixture: .imagesOnly, chunks: .words, interval: 75, wait: 0)
@@ -658,6 +684,16 @@ final class LabSession {
     func stop() {
         let wasActive = isResponseActive
         generation = UUID(); streamTask?.cancel(); streamTask = nil
+        if pendingSendUserID != nil {
+            // No run was ever started. Remove only the empty response slot.
+            if let responseID = activeResponseID { messages.removeAll { $0.id == responseID } }
+            pendingSendUserID = nil
+            activeResponseID = nil
+            isStreaming = false; demoPaused = false; demoPausedAt = nil; demoStepping = false
+            remainingThinking = 0; thinkingDeadline = nil
+            demoStatus = "Stopped"
+            return
+        }
         if wasActive, let index = responseIndex {
             messages[index].isThinking = false
             updateRun(index) { LabActivityReceipts.finish(.cancelled, in: &$0) }
@@ -810,7 +846,7 @@ private struct LabReader: View {
 
     private var launcher: some View {
         HanlinLauncher(style: style, controller: presentation, draft: draft,
-                       labels: labels, transition: transition, onQuickSubmit: session.send)
+                       labels: labels, transition: transition, onQuickSubmit: { session.send($0) })
     }
 
     private func reconfigure() {
@@ -1070,7 +1106,11 @@ private struct LabChat: View {
     }
 
     private func send() {
-        if session.isResponseActive { session.stop(); return }
+        if session.isResponseActive {
+            session.stop()
+            if let flightID { finishSendFlight(flightID) }
+            return
+        }
         guard session.canSendDraft else { return }
         let value = session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
         // Capture immutable visual values BEFORE the authoritative draft is cleared.
@@ -1105,7 +1145,7 @@ private struct LabChat: View {
         sendFrames.removeTargets()
         flightProgress = 0
         flightMilliseconds = session.demoSendMilliseconds
-        session.sendDraft()
+        session.sendDraft(deferResponse: true)
         guard session.messages.count >= 2, let user = session.messages.dropLast().last, user.isUser else { return }
         sendAnchorID = user.id
         sendReplyID = session.messages.last?.id
@@ -1120,10 +1160,14 @@ private struct LabChat: View {
     }
 
     private func finishSendFlight(_ id: UUID) {
-        guard flightID == id else { return }
         var transaction = Transaction(animation: nil)
         transaction.disablesAnimations = true
-        withTransaction(transaction) { flightID = nil; flightParts = []; flightProgress = 0 }
+        withTransaction(transaction) {
+            if flightID == id { flightID = nil; flightParts = []; flightProgress = 0 }
+            // Also releases the no-motion, missing-frame and interrupted
+            // paths, but only the matching still-pending response.
+            session.startPendingSend(for: id)
+        }
     }
 
     private func positionSentMessage(_ id: UUID) async {
@@ -1178,7 +1222,7 @@ private struct LabChat: View {
         // once at send. Let SwiftUI report actual animation completion rather
         // than removing a view after a hard-coded 420 ms sleep.
         withAnimation(HanlinSendGeometry.animation(milliseconds: flightMilliseconds),
-                      completionCriteria: .logicallyComplete) {
+                      completionCriteria: .removed) {
             transcriptPosition.scrollTo(id: id, anchor: anchor)
             flightProgress = 1
         } completion: {
@@ -1187,7 +1231,7 @@ private struct LabChat: View {
     }
 
     private func resetSendAnchor() {
-        if let flightID { finishSendFlight(flightID) }
+        if let id = sendAnchorID ?? flightID { finishSendFlight(id) }
         sendAnchorID = nil; sendReplyID = nil; holdSendAnchor = false
         sendUserHeight = 0; sendReplyHeight = 0
     }
@@ -1360,10 +1404,16 @@ private struct LabChat: View {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         ForEach(session.messages) { message in
                             let measuresSendHeight = message.id == sendAnchorID || message.id == sendReplyID
-                            LabMessageRow(message: message, session: session,
-                                          containerWidth: max(1, min(820, geo.size.width) - 32),
-                                          onOpenAttachment: openAttachment,
-                                          sendFrameStore: message.id == sendAnchorID ? sendFrames : nil)
+                            Group {
+                                if session.isPendingResponse(message.id) {
+                                    Color.clear.frame(height: 0).accessibilityHidden(true)
+                                } else {
+                                    LabMessageRow(message: message, session: session,
+                                                  containerWidth: max(1, min(820, geo.size.width) - 32),
+                                                  onOpenAttachment: openAttachment,
+                                                  sendFrameStore: message.id == sendAnchorID ? sendFrames : nil)
+                                }
+                            }
                                 .hanlinSendFrame(message.id == sendAnchorID ? "target:row" : nil, store: sendFrames)
                                 .onGeometryChange(for: CGFloat.self) { proxy in
                                     measuresSendHeight ? proxy.size.height : 0
@@ -1413,7 +1463,7 @@ private struct LabChat: View {
                     case .tracking, .interacting, .decelerating:
                         if holdSendAnchor {
                             holdSendAnchor = false
-                            if let flightID { finishSendFlight(flightID) }
+                            if let id = sendAnchorID ?? flightID { finishSendFlight(id) }
                         }
                         if !transcriptFollow.state.isUserInteracting {
                             transcriptFollow.userInteractionBegan()
@@ -1532,6 +1582,9 @@ private struct LabChat: View {
         }
         .hanlinResponseMotion(session.responseMotion)
         .hanlinChatAppearance(session.demoAppearance)
+        .onChange(of: session.pendingSendUserID) { old, new in
+            if new == nil, let old, flightID == old { finishSendFlight(old) }
+        }
         .onChange(of: session.activeCount) { old, new in
             if old == 0 || new == 0 {
                 drawerNaturalHeight = 0

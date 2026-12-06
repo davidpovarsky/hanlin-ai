@@ -64,3 +64,83 @@ struct ReferenceConsumerTests {
         #expect(!session.messages[0].isCopied)
     }
 }
+
+@MainActor @Suite("Manual send presentation gate", .serialized)
+struct LabSendPresentationGateTests {
+    @Test func noResponseOrModelClockUntilMatchingArrival() async throws {
+        let session = LabSession()
+        defer { session.stop() }
+        session.draft.text = "A new message"
+        session.sendDraft(deferResponse: true)
+        let user = try #require(session.messages.dropLast().last)
+        let reply = try #require(session.messages.last)
+        #expect(user.isUser && !reply.isUser)
+        #expect(session.pendingSendUserID == user.id)
+        #expect(session.isPendingResponse(reply.id))
+        #expect(session.isResponseActive)
+        #expect(!session.isCurrent(reply.id))
+        #expect(!session.isStreaming)
+        #expect(session.demoStatus == "Sending")
+        #expect(reply.agentRun == nil && reply.responseStartedAt == nil)
+        #expect(!reply.isThinking && reply.text.isEmpty)
+        // An unrelated completion, step, or fixture cannot release the gate.
+        session.startPendingSend(for: UUID())
+        session.stepDemo()
+        session.runDemo()
+        session.revealDemoPhotos()
+        await Task.yield()
+        #expect(session.pendingSendUserID == user.id)
+        #expect(session.messages.last?.agentRun == nil)
+        #expect(session.demoCursor == 0)
+
+        let arrival = Date()
+        session.startPendingSend(for: user.id)
+        #expect(session.pendingSendUserID == nil)
+        #expect(session.isCurrent(reply.id))
+        #expect(session.isStreaming)
+        #expect(session.demoStatus == "Thinking")
+        let active = try #require(session.messages.last)
+        let started = try #require(active.responseStartedAt)
+        #expect(started >= arrival)
+        #expect(active.agentRun != nil && active.isThinking)
+        #expect(active.text.isEmpty)
+        #expect(active.id == reply.id)
+        session.startPendingSend(for: user.id)
+        #expect(session.messages.last?.responseStartedAt == started)
+    }
+
+    @Test func cancellationCannotBeRevivedByOldAnimationCompletion() throws {
+        let session = LabSession()
+        session.send("Cancelled send", deferResponse: true)
+        let old = try #require(session.pendingSendUserID)
+        let oldReply = try #require(session.messages.last?.id)
+        session.stop()
+        #expect(!session.isResponseActive)
+        #expect(session.pendingSendUserID == nil)
+        #expect(!session.messages.contains(where: { $0.id == oldReply }))
+        #expect(session.messages.last?.id == old)
+        session.send("Second send", deferResponse: true)
+        let current = try #require(session.pendingSendUserID)
+        session.startPendingSend(for: old)
+        #expect(session.pendingSendUserID == current)
+        #expect(session.messages.last?.agentRun == nil)
+        session.deleteMessage(current)
+        session.startPendingSend(for: current)
+        #expect(!session.isResponseActive)
+        #expect(session.pendingSendUserID == nil)
+        #expect(session.messages.last?.id == old)
+    }
+
+    @Test func explicitImmediateSendAndDemoRemainIndependent() throws {
+        let session = LabSession()
+        defer { session.stop() }
+        session.send("Immediate host send")
+        #expect(session.pendingSendUserID == nil)
+        #expect(session.isStreaming)
+        #expect(session.messages.last?.agentRun != nil)
+        session.stop()
+        session.runDemo()
+        #expect(session.pendingSendUserID == nil)
+        #expect(session.messages.last?.agentRun != nil)
+    }
+}

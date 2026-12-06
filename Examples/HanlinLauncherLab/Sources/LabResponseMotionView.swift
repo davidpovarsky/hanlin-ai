@@ -173,6 +173,7 @@ struct LabResponseControls: View {
                     Label(hebrew ? "הפעל" : "Run", systemImage: "play.fill")
                 }
                 .buttonStyle(.borderedProminent).controlSize(.small)
+                .disabled(session.pendingSendUserID != nil)
                 .accessibilityIdentifier("motion-run")
                 Button {
                     withAnimation(.snappy) { expanded.toggle() }
