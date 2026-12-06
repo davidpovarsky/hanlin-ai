@@ -943,6 +943,10 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1800000000000000000004";
 		};
+		AC1900000000000000000123 = {
+			isa = PBXBuildFile;
+			fileRef = AC1900000000000000000122;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1843,6 +1847,12 @@
 			"lastKnownFileType" = "sourcecode.swift";
 			"path" = "AI_HLYUITests/HanlinPackagePickerSupport.swift";
 			"sourceTree" = "SOURCE_ROOT";
+		};
+		AC1900000000000000000122 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift";
+			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
 
@@ -4177,6 +4187,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				"AC1900000000000000000121" ,
+				"AC1900000000000000000123" ,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
