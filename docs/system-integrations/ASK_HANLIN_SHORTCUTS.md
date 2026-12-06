@@ -47,10 +47,15 @@ with two ordinary `IntentChoiceOption` values. There is no `.cancel` option and
 no hidden request loop. Choice buttons belong to the Apple host, outside the
 SwiftUI content. Their actual layout requires device acceptance.
 
-SwiftUI response content uses Hanlin's original `applogo` asset and public
-`HanlinMessageMarkdownView` for paragraph, Markdown, code, math and links.
-Apple controls the system panel. This source has no WebView replacement or
-application modal. Tool approval, when required by the original policy, uses
+SwiftUI response content uses Hanlin's original `applogo` asset and
+`ChatMarkdownView` over the public `HanlinMessageMarkdownView`, preserving the
+original paragraph, code, math, link and citation implementation. The preview
+receives only immutable assistant snapshots from the admitted turn. Citation
+provenance comes from the original `HanlinMessageCitations` adapter; raw agent
+transcripts are not added to the public response JSON. Remote Markdown images
+are disabled in the system preview. Apple controls the primary response panel;
+original optional source/link presentation still requires actual host acceptance.
+Tool approval, when required by the original policy, uses
 the actual pending approval ID and original `answerApproval`; Return Only
 throws an actionable interaction-required error instead of granting permission.
 
@@ -91,10 +96,15 @@ no permission, global preference or tool installation is changed by selection.
   They are not a selected-only execution allowlist. That mode requires an
   immutable restriction through original schemas, execution, refresh, Skills
   and child requests; it cannot be implemented only in the picker.
-- Advanced model controls not present in this initial AppIntent remain pending.
+- Knowledge, temperature, topP and maximum output tokens are now forwarded to
+  the original conversation request. An omitted override preserves its existing
+  saved/default policy; provider validation and provider-specific omission remain
+  in the original engine. Selected-only tools and temporary conversations remain
+  separate authority/lifetime work.
 - Versioned JSON preserves the actual retained native-UI and presentation
-  payloads. Full source/citation projection and host support for every rich
-  block need further acceptance.
+  payloads. Original citation projection is now connected in the preview; its
+  system presentation and host support for every native/OpenUI/A2UI block still
+  need further acceptance.
 - Actual AppIntent metadata extraction and Shortcuts indexing, real model/tool
   execution, chained conversation continuity, both choice branches, system
   cancellation, approval, attachment-only/multi-file/PDF/image input,
@@ -103,10 +113,11 @@ no permission, global preference or tool installation is changed by selection.
 
 ## Verification and preserved evidence
 
-Seven focused Swift Testing methods / ten cases are authored in
+Eight focused Swift Testing methods / eleven cases are authored in
 `AI_HLYTests/HanlinAskShortcutsTests.swift`. They cover admitted-turn identity,
 all non-completed states, missing routing identity, Finish and versioned JSON,
-revision-bound entity IDs and actual file copying/cleanup. They are not counted
+revision-bound entity IDs, actual file copying/cleanup and retained preview
+identity without previous/tool/private-transcript leakage. They are not counted
 as runtime passes before execution.
 
 The original AppIntent resource generator, unified package generator and Xcode
@@ -148,3 +159,25 @@ PREPARATION.json SHA256:
 `c20f315a9ce14352c815ebf3cd60d0d528a93b8dde1fcccee70516ae28b248a9`.
 This evidence is a native source/typecheck pass. Runtime tests executed: zero;
 AppIntent metadata extraction and system/device acceptance remain pending.
+
+## Advanced request and citation continuation
+
+After the foundation commit `5d915aa170bed84f5c248bda60116268768bbed3`, the same
+AppIntent exposes Knowledge and optional temperature/topP/maxTokens. It passes
+these values into existing `HanlinConversationRequest` fields without a second
+provider adapter or new model preferences. Knowledge uses the original model
+support check used by the controller. No session/controller/permission source
+has changed in this continuation.
+
+The response view keeps the actual per-message snapshots instead of flattening
+every answer into one presentation identity. Existing source references,
+transcript anchors, URL validation and Hanlin Markdown/citation presentation
+are reused directly. The versioned output contract and the two ordinary Apple
+choices remain unchanged. Full interactive rich blocks are not claimed.
+
+The localization generator projects117 original/current keys, retaining all
+previous entries and en/he/zh-Hans translations. The new selected preview test
+and all10 original Ask cases are authored; the upcoming isolated original
+native unit-host gate will execute exactly those11 previously unexecuted
+invocations. The earlier attempt03 compiler evidence applies to the foundation
+source only; this continuation does not relabel it as a fresh compile pass.
