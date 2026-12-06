@@ -81,6 +81,16 @@ public enum HanlinAskResponseMode: String, AppEnum {
     ]
 }
 
+public enum HanlinAskConversationStorage: String, AppEnum, Codable, Sendable {
+    case saved, temporary
+    public static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("Conversation Storage", table: "HanlinAppIntents"))
+    public static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
+        .saved: .init(title: LocalizedStringResource("Saved Conversation", table: "HanlinAppIntents")),
+        .temporary: .init(title: LocalizedStringResource("Temporary Conversation", table: "HanlinAppIntents"))
+    ]
+}
+
 public enum HanlinAskToolMode: String, AppEnum {
     case off, appDefaults, selectedOnly
     public static let typeDisplayRepresentation = TypeDisplayRepresentation(
@@ -112,12 +122,15 @@ public struct HanlinAskResponseEntity: TransientAppEntity {
     public var schemaVersion: Int
     @Property(title: LocalizedStringResource("Response JSON", table: "HanlinAppIntents"))
     public var responseJSON: String
+    @Property(title: LocalizedStringResource("Conversation Storage", table: "HanlinAppIntents"))
+    public var conversationStorage: HanlinAskConversationStorage
 
     public var displayRepresentation: DisplayRepresentation { .init(title: "\(response)") }
 
     public init() {
         response = ""; conversationID = ""; status = ""; modelID = ""
         modelRecordID = ""; schemaVersion = 1; responseJSON = ""
+        conversationStorage = .saved
     }
 
     init(_ result: HanlinAskResultEnvelope) throws {
@@ -129,5 +142,6 @@ public struct HanlinAskResponseEntity: TransientAppEntity {
         modelRecordID = result.modelRecordID.uuidString
         schemaVersion = result.schemaVersion
         responseJSON = String(decoding: try result.jsonData(), as: UTF8.self)
+        conversationStorage = result.conversationStorage ?? .saved
     }
 }

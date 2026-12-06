@@ -140,6 +140,9 @@ KEYS += ('Use Knowledge', 'Temperature', 'Top P', 'Maximum Output Tokens', 'The 
 # Ask tool mode binds the original request policy, including an explicit empty bound.
 KEYS += ('Tool Mode', 'Off', 'App Defaults', 'Selected Only')
 
+# Temporary Ask storage uses the original canonical host-localized table.
+KEYS += ('Conversation Storage', 'Saved Conversation', 'Temporary Conversation', 'Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.')
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}

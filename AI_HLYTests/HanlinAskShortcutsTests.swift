@@ -1042,6 +1042,267 @@ struct HanlinAskTemporaryConversationTests {
         }
     }
 
+    @Test func temporaryStorageRetainsTheVersionedOriginalResponseValue() throws {
+        var value = HanlinAskResultEnvelope(schemaVersion: 1, status: .success,
+            response: "Original response with files and context", conversationID: UUID(),
+            modelID: "original-temporary-model", modelRecordID: UUID(), agentID: nil, messages: [])
+        let legacyBytes = try value.jsonData()
+        let legacy = try JSONDecoder().decode(HanlinAskResultEnvelope.self, from: legacyBytes)
+        #expect(legacy.conversationStorage == nil)
+        #expect(try HanlinAskResponseEntity(legacy).conversationStorage == .saved)
+        value.conversationStorage = .temporary
+        value.status = .finish
+        let entity = try HanlinAskResponseEntity(value)
+        let returned = try JSONDecoder().decode(HanlinAskResultEnvelope.self, from: Data(entity.responseJSON.utf8))
+        #expect(returned == value && returned.schemaVersion == 1)
+        #expect(entity.conversationStorage == .temporary && entity.status == "finish")
+        #expect(entity.response == value.response && entity.conversationID == value.conversationID.uuidString)
+    }
+
+    @Test func temporaryModelReadUsesTheOriginalCurrentSelectionPolicy() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            #expect(try f.application.selectedModel(forTemporaryConversation: owner.conversationID)?.id == f.model.id)
+            f.model.isHidden = true
+            #expect(throws: HanlinApplicationModelConfigurationError.self) {
+                try f.application.selectedModel(forTemporaryConversation: owner.conversationID)
+            }
+            f.model.isHidden = false
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            #expect(throws: HanlinApplicationError.self) {
+                try f.application.selectedModel(forTemporaryConversation: owner.conversationID)
+            }
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func publicAskRejectsCrossStorageUnknownAndClosedConversationIDs() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            let savedID = try f.application.createConversation(modelID: f.model.id)
+            let saved = try f.application.record(savedID)
+            defer { f.context.delete(saved); try? f.context.save() }
+            for (id, storage) in [(owner.conversationID, HanlinAskConversationStorage.saved),
+                                  (savedID, .temporary), (UUID(), .temporary)] {
+                do {
+                    _ = try await runAsk(f, id: id, storage: storage)
+                    Issue.record("An unknown or cross-storage conversation was admitted")
+                } catch HanlinApplicationError.conversationNotFound(let missing) { #expect(missing == id) }
+            }
+            #expect(!owner.isClosed && owner.record.messages?.isEmpty != false)
+            #expect(try f.application.conversation(savedID).id == savedID)
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            do {
+                _ = try await runAsk(f, id: owner.conversationID, storage: .temporary)
+                Issue.record("A closed temporary conversation was recreated")
+            } catch HanlinApplicationError.conversationNotFound(let missing) { #expect(missing == owner.conversationID) }
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func rejectedInputRemovesOnlyItsReservedTemporaryCopies() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            let input = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".txt")
+            let bytes = Data("Caller-owned input survives rejection".utf8)
+            try bytes.write(to: input)
+            defer { try? FileManager.default.removeItem(at: input) }
+            let prefix = "HanlinConversation-" + owner.sceneID.uuidString + "-"
+            let before = try FileManager.default.contentsOfDirectory(atPath: FileManager.default.temporaryDirectory.path)
+                .filter { $0.hasPrefix(prefix) }
+            let files = [IntentFile(fileURL: input, type: .plainText),
+                         IntentFile(data: Data([1, 2, 3]), filename: "image.png", type: .png)]
+            do {
+                _ = try await runAsk(f, id: owner.conversationID, storage: .temporary, files: files)
+                Issue.record("A model without image input accepted a supplied image")
+            } catch HanlinAskError.unsupportedImages { }
+            let after = try FileManager.default.contentsOfDirectory(atPath: FileManager.default.temporaryDirectory.path)
+                .filter { $0.hasPrefix(prefix) }
+            #expect(after == before && !owner.isClosed && owner.record.messages?.isEmpty != false)
+            #expect(try Data(contentsOf: input) == bytes)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func ownedInputCopiesRemainReadableUntilTheOriginalProducerIsJoined() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            let input = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".txt")
+            let bytes = Data("Original copied input".utf8)
+            try bytes.write(to: input)
+            defer { try? FileManager.default.removeItem(at: input) }
+            let directory = try owner.reserveAttachmentDirectory()
+            let prepared = try HanlinAskPreparedFiles.prepare([IntentFile(fileURL: input, type: .plainText)],
+                                                             ownedDirectory: directory)
+            let copied = try #require(prepared.documents.first)
+            let copiedIsOwned = try owner.ownsAttachment(copied)
+            let sourceIsOwned = try owner.ownsAttachment(input)
+            #expect(copied != input && copiedIsOwned && !sourceIsOwned)
+            let gate = TailGate()
+            let producer = Task { @MainActor in await gate.wait() }
+            owner.trackRetirement(producer)
+            defer { gate.release() }
+            while !gate.entered { await Task.yield() }
+            var returned = false
+            let closing = Task { @MainActor in
+                try await f.application.closeTemporaryConversation(owner.conversationID)
+                returned = true
+            }
+            while !owner.isClosed { await Task.yield() }
+            #expect(!returned && !gate.finished)
+            #expect(try Data(contentsOf: copied) == bytes)
+            gate.release()
+            try await closing.value
+            #expect(returned && gate.finished && !FileManager.default.fileExists(atPath: directory.path))
+            #expect(try Data(contentsOf: input) == bytes)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func replacingAnOwnedPathCannotAuthorizeDeletingAnotherDirectory() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), manager = FileManager.default
+            let directory = try owner.reserveAttachmentDirectory()
+            let moved = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            let original = directory.appendingPathComponent("original.txt")
+            try Data("Original private copy".utf8).write(to: original)
+            try manager.moveItem(at: directory, to: moved)
+            defer { try? manager.removeItem(at: directory); try? manager.removeItem(at: moved) }
+            try manager.createDirectory(at: directory, withIntermediateDirectories: false)
+            let replacement = directory.appendingPathComponent("different.txt")
+            try Data("Different directory identity".utf8).write(to: replacement)
+            #expect(throws: HanlinHostError.self) { try owner.discardUnadmittedAttachmentDirectory(directory) }
+            #expect(manager.fileExists(atPath: replacement.path))
+            #expect(manager.fileExists(atPath: moved.appendingPathComponent("original.txt").path))
+            try manager.removeItem(at: directory)
+            try manager.moveItem(at: moved, to: directory)
+            try owner.discardUnadmittedAttachmentDirectory(directory)
+            #expect(!manager.fileExists(atPath: directory.path) && !owner.isClosed)
+        }
+    }
+
+    @Test func anOlderResultCannotCloseANewerControllersPreAdmissionRequest() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            let (original, oldTicket) = try await completedFrontDoorController(f, owner: owner)
+            let host = UUID().uuidString.lowercased() + ".temporary-front.invalid"
+            HanlinAskTemporaryURLProtocol.configure(host: host, answers: ["Late newer response"], pauseFirst: true)
+            defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
+            f.provider.requestURL = "https://" + host + "/v1/chat/completions"
+            try f.context.save()
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.protocolClasses = [HanlinAskTemporaryURLProtocol.self]
+            let replacement = try HanlinConversationController(application: f.application,
+                conversationID: owner.conversationID, temporaryOwner: owner,
+                chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+            let updates = try replacement.send(.init(text: "New original turn", modelRecordID: f.model.id,
+                tools: false, systemMessage: "Original temporary front-door acceptance", userInitiated: false))
+            let current = try HanlinAskTemporaryRequestLifetime(application: f.application, controller: replacement, owner: owner)
+            #expect(replacement.state == .preparing && replacement.lastAdmission == nil)
+            #expect(original.lastRequestID != replacement.lastRequestID && owner.lastRequestID == replacement.lastRequestID)
+            #expect(throws: HanlinHostError.self) { try oldTicket.requireCurrent() }
+            try await oldTicket.closeAfterFailureIfCurrent()
+            #expect(!owner.isClosed && replacement.isRunning)
+            try await current.finish()
+            do { for try await _ in updates { }; Issue.record("Closed current request reported success") }
+            catch is CancellationError { }
+            #expect(owner.isClosed && replacement.state == .cancelled)
+            #expect(!HanlinAskTemporaryURLProtocol.releasePaused(host: host))
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func returnedOwnedDocumentsSurviveFinishWithoutAdoptingOtherFiles() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), manager = FileManager.default
+            let (controller, ticket) = try await completedFrontDoorController(f, owner: owner)
+            let input = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".txt")
+            let otherOutput = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".txt")
+            let alias = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString + "-owned-alias.txt")
+            let bytes = Data("Explicit returned owned document".utf8)
+            try bytes.write(to: input)
+            try Data("Original independently owned output".utf8).write(to: otherOutput)
+            defer {
+                try? manager.removeItem(at: input)
+                try? manager.removeItem(at: otherOutput)
+                try? manager.removeItem(at: alias)
+            }
+            let directory = try owner.reserveAttachmentDirectory()
+            let prepared = try HanlinAskPreparedFiles.prepare([IntentFile(fileURL: input, type: .plainText)],
+                                                             ownedDirectory: directory)
+            let ownedCopy = try #require(prepared.documents.first)
+            try manager.createSymbolicLink(at: alias, withDestinationURL: ownedCopy)
+            let outsideLink = directory.appendingPathComponent("unowned-output-link.txt")
+            try manager.createSymbolicLink(at: outsideLink, withDestinationURL: otherOutput)
+            let ownsAlias = try owner.ownsAttachment(alias)
+            let ownsOutside = try owner.ownsAttachment(outsideLink)
+            #expect(ownsAlias && !ownsOutside)
+            let admission = try #require(controller.lastAdmission)
+            let row = try #require(owner.record.messages?.first { $0.id == admission.responseRowID })
+            try owner.performMutation(on: owner.record, in: f.context) { save in
+                row.documentURLs = [ownedCopy, alias, otherOutput]
+                try save()
+            }
+            try controller.refreshHistory()
+            var original = try HanlinAskResultEnvelope.completed(conversationID: owner.conversationID,
+                responseRowID: admission.responseRowID, modelRecordID: f.model.id, agentID: nil,
+                state: controller.state, rows: controller.messages)
+            original.conversationStorage = .temporary
+            original.status = .finish
+            let realMessage = try #require(original.messages.first)
+            var wrongRow = original
+            wrongRow.messages = [.init(id: UUID(), text: realMessage.text, documents: realMessage.documents,
+                nativeUIBlocksJSON: realMessage.nativeUIBlocksJSON, presentationSnapshot: realMessage.presentationSnapshot)]
+            #expect(throws: HanlinHostError.self) { try ticket.prepareReturnedDocuments(wrongRow) }
+            let returned = try ticket.prepareReturnedDocuments(original)
+            defer { returned.copies?.discardUnadmitted() }
+            let documents = try #require(returned.output.messages.first).documents
+            try #require(documents.count == 3)
+            #expect(documents[0] != ownedCopy && documents[0] == documents[1])
+            #expect(documents[1] != alias && documents[2] == otherOutput)
+            #expect(returned.output.response == original.response && returned.output.status == .finish)
+            #expect(try HanlinAskResponseEntity(returned.output).conversationStorage == .temporary)
+            try await ticket.finish()
+            #expect(!manager.fileExists(atPath: directory.path))
+            #expect(try Data(contentsOf: documents[0]) == bytes)
+            #expect(try Data(contentsOf: documents[1]) == bytes)
+            #expect(try Data(contentsOf: input) == bytes)
+            #expect(manager.fileExists(atPath: otherOutput.path))
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    private func runAsk(_ fixture: Fixture, id: UUID, storage: HanlinAskConversationStorage,
+                        files: [IntentFile] = []) async throws -> HanlinAskCompletedResponse {
+        try await HanlinAskConversation.run(prompt: "Original front-door boundary", files: files, urls: [],
+            conversationID: id.uuidString, modelID: fixture.model.id, tools: false, capabilities: [],
+            search: false, knowledge: false, reasoning: false, thinkingLength: 0,
+            temperature: nil, topP: nil, maxTokens: nil, systemMessage: nil, storage: storage) { _ in
+                Issue.record("An input validation case cannot request tool approval")
+                return false
+            }
+    }
+
+    private func completedFrontDoorController(_ fixture: Fixture, owner: HanlinTemporaryConversationOwner)
+        async throws -> (HanlinConversationController, HanlinAskTemporaryRequestLifetime) {
+        let host = UUID().uuidString.lowercased() + ".temporary-front.invalid"
+        HanlinAskTemporaryURLProtocol.configure(host: host, answers: ["Original completed front-door response"])
+        defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
+        fixture.provider.requestURL = "https://" + host + "/v1/chat/completions"
+        try fixture.context.save()
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [HanlinAskTemporaryURLProtocol.self]
+        let controller = try HanlinConversationController(application: fixture.application,
+            conversationID: owner.conversationID, temporaryOwner: owner,
+            chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+        let updates = try controller.send(.init(text: "Original temporary front-door request", modelRecordID: fixture.model.id,
+            tools: false, systemMessage: "Original temporary front-door acceptance", userInitiated: false))
+        let ticket = try HanlinAskTemporaryRequestLifetime(application: fixture.application, controller: controller, owner: owner)
+        for try await _ in updates { }
+        try #require(controller.state == .completed)
+        return (controller, ticket)
+    }
+
     private func withFixture(_ body: (Fixture) async throws -> Void) async throws {
         let fixture = try Fixture()
         do { try await body(fixture) }

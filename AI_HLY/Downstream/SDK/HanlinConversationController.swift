@@ -211,6 +211,9 @@ public final class HanlinConversationController {
     #endif
     @ObservationIgnored private var conversationWasDeleted = false
     @ObservationIgnored private var activeToken: UUID?
+    /// Original begin identity survives completion. Late host cleanup can
+    /// distinguish a newer request even before that request reaches admission.
+    @ObservationIgnored private(set) var lastRequestID: UUID?
     @ObservationIgnored private var activeLease: HanlinConversationRunLease?
     @ObservationIgnored private var activeTask: Task<Void, Never>?
     @ObservationIgnored private var continuation: AsyncThrowingStream<HanlinConversationUpdate, Error>.Continuation?
@@ -300,6 +303,8 @@ public final class HanlinConversationController {
         activeLease = try .acquire(container: application.modelContainer, conversationID: conversationID)
         let token = UUID()
         activeToken = token
+        lastRequestID = token
+        temporaryOwner?.recordRequest(token)
         activeLease?.onRevoke { [weak self] in self?.stop(ifCurrent: token) }
         state = .preparing
         lastAdmission = nil; lastWorkflowResult = nil; lastTeamResult = nil

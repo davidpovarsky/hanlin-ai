@@ -22,6 +22,9 @@ public struct AskHanlinIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Conversation ID", table: "HanlinAppIntents"),
                description: LocalizedStringResource("Leave empty to start a new conversation. Use a previous response's Conversation ID to continue.", table: "HanlinAppIntents"))
     public var conversationID: String?
+    @Parameter(title: LocalizedStringResource("Conversation Storage", table: "HanlinAppIntents"),
+               description: LocalizedStringResource("Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.", table: "HanlinAppIntents"), default: .saved)
+    public var conversationStorage: HanlinAskConversationStorage
     @Parameter(title: LocalizedStringResource("Response Mode", table: "HanlinAppIntents"), default: .returnOnly)
     public var responseMode: HanlinAskResponseMode
     @Parameter(title: LocalizedStringResource("Tool Mode", table: "HanlinAppIntents"), default: .appDefaults)
@@ -58,6 +61,7 @@ public struct AskHanlinIntent: AppIntent {
             \.$urls
             \.$model
             \.$conversationID
+            \.$conversationStorage
             \.$responseMode
             \.$toolMode
             \.$capabilities
@@ -80,7 +84,7 @@ public struct AskHanlinIntent: AppIntent {
             capabilities: capabilities ?? [], search: search, knowledge: knowledge, reasoning: reasoning,
             thinkingLength: thinkingLength, temperature: temperature, topP: topP,
             maxTokens: maxTokens, systemMessage: systemMessage,
-            selectedOnly: toolMode == .selectedOnly
+            selectedOnly: toolMode == .selectedOnly, storage: conversationStorage
         ) { approval in
             guard responseMode == .showResponse else { throw HanlinAskError.interactionRequired }
             let allow = IntentChoiceOption(title: LocalizedStringResource("Allow", table: "HanlinAppIntents"))
@@ -90,18 +94,37 @@ public struct AskHanlinIntent: AppIntent {
                 view: Text(verbatim: approval.reviewText))
             return chosen == allow
         }
-        try Task.checkCancellation()
-        if responseMode == .showResponse {
-            let askMore = IntentChoiceOption(title: LocalizedStringResource("Ask More", table: "HanlinAppIntents"))
-            // Finish is a successful user choice. Apple's actual dismissal is
-            // allowed to throw cancellation; never convert it into a result.
-            let finish = IntentChoiceOption(title: LocalizedStringResource("Finish", table: "HanlinAppIntents"))
-            let chosen = try await requestChoice(between: [askMore, finish],
-                view: HanlinAskResponseView(messages: answer.messages))
-            answer.output.status = chosen == finish ? .finish : .success
+        var returnedCopies: HanlinAskPreparedFiles?
+        var returned = false
+        defer { if !returned { returnedCopies?.discardUnadmitted() } }
+        do {
+            try Task.checkCancellation()
+            if responseMode == .showResponse {
+                let askMore = IntentChoiceOption(title: LocalizedStringResource("Ask More", table: "HanlinAppIntents"))
+                // Finish is a successful user choice. Apple's actual dismissal is
+                // allowed to throw cancellation; never convert it into a result.
+                let finish = IntentChoiceOption(title: LocalizedStringResource("Finish", table: "HanlinAppIntents"))
+                let chosen = try await requestChoice(between: [askMore, finish],
+                    view: HanlinAskResponseView(messages: answer.messages))
+                answer.output.status = chosen == finish ? .finish : .success
+            }
+            try Task.checkCancellation()
+            if let lifetime = answer.temporaryLifetime {
+                let prepared = try lifetime.prepareReturnedDocuments(answer.output)
+                answer.output = prepared.output
+                returnedCopies = prepared.copies
+            }
+            let value = try HanlinAskResponseEntity(answer.output)
+            if answer.output.status == .finish { try await answer.temporaryLifetime?.finish() }
+            try Task.checkCancellation()
+            returned = true
+            return .result(value: value)
+        } catch {
+            // A system dismissal remains its original thrown cancellation.
+            // The exact request ticket cannot retire another caller's later turn.
+            try? await answer.temporaryLifetime?.closeAfterFailureIfCurrent()
+            throw error
         }
-        try Task.checkCancellation()
-        return .result(value: try HanlinAskResponseEntity(answer.output))
     }
 }
 

@@ -80,6 +80,14 @@ public final class HanlinApplicationContext {
             application: self, conversationID: id, temporaryOwner: owner)
     }
 
+    /// Reads the same original model selection without inserting the temporary
+    /// record or treating another detached object as an owned conversation.
+    public func selectedModel(forTemporaryConversation id: UUID) throws -> HanlinApplicationModel? {
+        let owner = try temporaryConversationOwner(id)
+        return try HanlinApplicationModelAccess(context: modelContainer.mainContext)
+            .selectedModel(for: owner.record, temporary: true).map(HanlinApplicationModel.init)
+    }
+
     /// Revokes the existing run synchronously, then joins the same original
     /// session and queued presentation writers before releasing its rows.
     /// This removes the owned logical history; already returned value snapshots
@@ -239,8 +247,10 @@ final class HanlinTemporaryConversationOwner {
     private var messages: [ObjectIdentifier: MessageBinding] = [:]
     private var messageIDs: [UUID: ObjectIdentifier] = [:]
     private var producerRetirements: [UUID: Task<Void, Never>] = [:]
+    private var attachmentDirectories: [URL: OwnedAttachmentDirectory] = [:]
     private var retirement: Task<Void, Error>?
     private(set) var isClosed = false
+    private(set) var lastRequestID: UUID?
 
     init(application: HanlinApplicationContext, record: ChatRecords) throws {
         guard let id = record.id, record.modelContext == nil, !record.isDeleted,
@@ -320,6 +330,85 @@ final class HanlinTemporaryConversationOwner {
         try requireCurrent()
     }
 
+    /// Called synchronously by the original controller's admitted begin path.
+    /// A replacement controller shares this ceiling over late host cleanup.
+    func recordRequest(_ id: UUID) { lastRequestID = id }
+
+    /// The original input copier writes only into this newly created directory.
+    /// The owner retains its filesystem identity, not just a caller-supplied URL.
+    func reserveAttachmentDirectory() throws -> URL {
+        try requireCurrent()
+        let manager = FileManager.default
+        let url = manager.temporaryDirectory.appendingPathComponent(
+            "HanlinConversation-" + sceneID.uuidString + "-" + UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: url, withIntermediateDirectories: false)
+        do {
+            let owned = try OwnedAttachmentDirectory(url: url)
+            try requireCurrent()
+            attachmentDirectories[url] = owned
+            return url
+        } catch {
+            try? manager.removeItem(at: url)
+            throw error
+        }
+    }
+
+    func discardUnadmittedAttachmentDirectory(_ url: URL) throws {
+        try requireCurrent()
+        guard let owned = attachmentDirectories[url] else { throw HanlinHostError.staleContext }
+        try owned.removeIfOriginal()
+        attachmentDirectories.removeValue(forKey: url)
+    }
+
+    func ownsAttachment(_ url: URL) throws -> Bool {
+        try requireCurrent()
+        guard url.isFileURL else { return false }
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        for owned in attachmentDirectories.values {
+            try owned.requireOriginal()
+            // Compare physical paths only after checking the original directory
+            // identity. External aliases may name its file; an inside symlink
+            // pointing outside still cannot authorize an unrelated file.
+            let root = owned.url.resolvingSymlinksInPath().standardizedFileURL.path
+            if path.hasPrefix(root + "/") { return true }
+        }
+        return false
+    }
+
+    private struct OwnedAttachmentDirectory {
+        let url: URL
+        let fileNumber: UInt64
+        let systemNumber: UInt64
+
+        init(url: URL) throws {
+            let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard attributes[.type] as? FileAttributeType == .typeDirectory,
+                  let file = attributes[.systemFileNumber] as? NSNumber,
+                  let system = attributes[.systemNumber] as? NSNumber else { throw HanlinHostError.staleContext }
+            self.url = url.standardizedFileURL
+            fileNumber = file.uint64Value
+            systemNumber = system.uint64Value
+        }
+
+        func requireOriginal() throws {
+            let current = try Self(url: url)
+            guard current.fileNumber == fileNumber, current.systemNumber == systemNumber else {
+                throw HanlinHostError.staleContext
+            }
+        }
+
+        func removeIfOriginal() throws {
+            do { try requireOriginal() }
+            catch {
+                let value = error as NSError
+                if value.domain == NSCocoaErrorDomain,
+                   value.code == NSFileNoSuchFileError || value.code == NSFileReadNoSuchFileError { return }
+                throw error
+            }
+            try FileManager.default.removeItem(at: url)
+        }
+    }
+
     /// Retain the actual original producer/diagnostics tail when its controller
     /// releases the visible run. Completion removes only this exact task.
     func trackRetirement(_ task: Task<Void, Never>) {
@@ -360,6 +449,10 @@ final class HanlinTemporaryConversationOwner {
             record.messages = nil
             messages.removeAll()
             messageIDs.removeAll()
+            // No original producer, child or rich snapshot writer can still
+            // read these exact owned input copies after the joins above.
+            for owned in attachmentDirectories.values { try owned.removeIfOriginal() }
+            attachmentDirectories.removeAll()
         }
         retirement = task
         try await task.value
