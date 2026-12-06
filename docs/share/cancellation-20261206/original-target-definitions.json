@@ -1,0 +1,7 @@
+{
+  "HanlinPlatformContracts": ".target(\n            name: \"HanlinPlatformContracts\",\n            resources: [\n                .process(\"Resources\")\n            ],\n            swiftSettings: [.unsafeFlags([\"-application-extension\"], .when(platforms: [.iOS]))],\n            linkerSettings: [.unsafeFlags([\"-Xlinker\", \"-application_extension\"], .when(platforms: [.iOS]))]\n        )",
+  "HanlinMiniAppCore": ".target(\n            name: \"HanlinMiniAppCore\",\n            dependencies: [\"HanlinPlatformContracts\"]\n        )",
+  "HanlinScriptContracts": ".target(\n            name: \"HanlinScriptContracts\",\n            dependencies: [\"HanlinPlatformContracts\"],\n            resources: [.process(\"Resources\")]\n        )",
+  "HanlinScriptStore": ".target(\n            name: \"HanlinScriptStore\",\n            dependencies: [\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinMiniAppCore\"\n            ]\n        )",
+  "HanlinScriptStoreTests": ".testTarget(\n            name: \"HanlinScriptStoreTests\",\n            dependencies: [\"HanlinScriptStore\", \"HanlinMiniAppCore\"]\n        )"
+}

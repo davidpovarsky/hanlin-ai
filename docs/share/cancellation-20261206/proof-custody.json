@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-06T07:24:07.736988+00:00",
+  "runtimeSourceSHA": "1b5b7f000e7f6f738b635f654c9c37482acf0f58",
+  "sourceRepository": "/Users/m1/builds/hanlin-share-compact-8c41bf36/source",
+  "owner": "/root/hanlin_release",
+  "files": {
+    "native-result.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt02/NATIVE-RESULT.json",
+      "sha256": "a89007a2efc908275fa9b96ad0cbcb5b2908c0cfef9c70dc1ff763110df9d333"
+    },
+    "native-admission.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt02/NATIVE-ADMISSION.json",
+      "sha256": "8758d649a25706fee36b6cb2da916c8ef223203e530927bc312eef83a4278030"
+    },
+    "native-swift-testing.log": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt02/swift-share-cancellation.log",
+      "sha256": "9750023c3f4cf3b0718242296adbf193427da48caa79542fb5d2d34592d332a1"
+    },
+    "source-manifest.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt02/SOURCE_MANIFEST.json",
+      "sha256": "f95549569542f7f1b1b8d4c5b46ddf1b6a642efa13a4de5f9062ea8df8f582d4"
+    },
+    "focused-Package.swift": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/package/Package.swift",
+      "sha256": "58df70aaec3e9c39776036a879a1fdcb0510264da9422b6a4cdf641bb13c34e1"
+    },
+    "original-target-definitions.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt02/ORIGINAL-TARGET-DEFINITIONS.json",
+      "sha256": "a7f8103e988d96201fca572f00bacefe204e62fea355d6d7ef9ff78b2ca73b8e"
+    },
+    "attempt01-result.json": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt01/NATIVE-RESULT.json",
+      "sha256": "fa80cc9b7a3b430b8d75177194b513f534bc76abd04c85d3d4b286539f416811"
+    },
+    "attempt01-compiler.log": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/evidence/attempt01/swift-share-cancellation.log",
+      "sha256": "c0bbab4fa5c70ae0c2cf5e7bf476927c7ffcdbc1a0e30107ff1ebff3e3dafe83"
+    },
+    "native-runner.py": {
+      "sourcePath": "/Users/m1/builds/hanlin-share-cancellation-native-8c41bf36/run-native-share-attempt02.py",
+      "sha256": "fa19de8196e8bb382eb4616a67f14ca11b3e2cf068a1f5760bd7548c54736479"
+    }
+  },
+  "runtimeAcceptance": "9 native macOS SwiftTesting methods PASS",
+  "iOSUIKitAcceptance": "NOT_RUN",
+  "iOSCompilerProof": "PENDING",
+  "priorAttempt": "Compiler failure before any runtime tests; original record retained"
+}
