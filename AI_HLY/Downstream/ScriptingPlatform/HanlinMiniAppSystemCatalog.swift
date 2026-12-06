@@ -28,6 +28,15 @@ struct HanlinMiniAppSystemRecord: Hashable, Identifiable, Sendable {
 }
 
 enum HanlinMiniAppSystemCatalog {
+    @MainActor
+    static func presentationIcons(for package: HanlinStoredPackageSnapshot) -> HanlinToolIconSet? {
+        guard let source = package.manifest?.iconImage else { return nil }
+        if let remote = HanlinToolIcon.safeURL(source) { return .declared(url: remote) }
+        let root = HanlinScriptingPlatform.shared.activeArtifactURL(for: package)
+        return .declared(url: nil, packageFile: HanlinMiniAppSystemCatalog.packageIconURL(package, root: root),
+                         packageRoot: root)
+    }
+
     static func records(packages: [HanlinStoredPackageSnapshot], productIdentifier: String,
                         artifactRoot: (HanlinStoredPackageSnapshot) -> URL?) -> [HanlinMiniAppSystemRecord] {
         packages.filter(\.enabled).flatMap { package -> [HanlinMiniAppSystemRecord] in

@@ -22,10 +22,4 @@ enum NativeAppWikipediaExports {
         )
     }
 
-    static func assistantTools(context: NativeAppContext) -> [NativeTool] {
-        [
-            WikipediaAssistantSearchTool(service: searchService()),
-            WikipediaAssistantSummaryTool(service: summaryService())
-        ]
-    }
 }

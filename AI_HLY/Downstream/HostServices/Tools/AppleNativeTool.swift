@@ -414,6 +414,10 @@ struct AppleNativeTool: NativeTool {
                 // The fixed Tool family supplies the original native wire policy.
                 try HanlinAppleMotionInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
+            if kind == .weather {
+                // Reuse the trusted native policy before parsing this fixed family.
+                try HanlinAppleWeatherInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
             if kind == .naturalLanguage {
                 // Bound the known family before allocating or parsing its envelope.
                 try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)

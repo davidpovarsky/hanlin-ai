@@ -9,6 +9,8 @@ public enum HanlinAppleJSONValueTransport {
     public enum PathComponent: Hashable, Sendable {
         case key(String)
         case elements
+        /// Preserves an explicit null for the original optional DTO field.
+        case optionalElements
     }
 
     public enum Error: Swift.Error, Equatable, Sendable {
@@ -119,7 +121,10 @@ public enum HanlinAppleJSONValueTransport {
             guard let child = fields[key] else { return value }
             fields[key] = try replacing(child, path: path.dropFirst(), leaf: leaf)
             return .object(fields)
-        case .elements:
+        case .elements, .optionalElements:
+            // Only an explicitly declared optional array may retain null.
+            // Required arrays and malformed array elements remain strict.
+            if case .optionalElements = component, case .null = value { return value }
             guard case .array(let values) = value else { throw Error.expectedArray }
             return .array(try values.map { try replacing($0, path: path.dropFirst(), leaf: leaf) })
         }

@@ -59,7 +59,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let add = app.buttons["hanlin-apps-add"].firstMatch
         XCTAssertTrue(add.waitForExistence(timeout: 30))
         add.tap()
-        let cancel = app.buttons["Cancel"].firstMatch
+        let cancel = app.hanlinPackagePickerCancel()
         XCTAssertTrue(cancel.waitForExistence(timeout: 15), "Plus must present the system Files picker immediately.")
         XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
         XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
@@ -83,8 +83,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertLessThan(add.frame.midX, app.frame.midX,
                           "The catalog's trailing import action must follow Hebrew RTL layout.")
         add.tap()
-        let cancel = app.buttons.matching(NSPredicate(
-            format: "label IN %@", ["ביטול", "Cancel"])).firstMatch
+        let cancel = app.hanlinPackagePickerCancel()
         XCTAssertTrue(cancel.waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
         XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
@@ -281,14 +280,15 @@ final class HanlinMiniAppsUITests: XCTestCase {
         prompt.tap()
         prompt.typeText(marker)
 
-        let back = app.navigationBars.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Back", "Developer Studio", "חזרה", "סטודיו לפיתוח"])).firstMatch
+        let creationNavigation = app.navigationBars[
+            hebrew ? "יצירה באמצעות בינה מלאכותית" : "Create with AI"]
+        let back = creationNavigation.buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 10))
         back.tap()
         let catalog = app.buttons["miniapps-studio-component-catalogue"].firstMatch
         XCTAssertTrue(catalog.waitForExistence(timeout: 15))
         catalog.tap()
-        let search = app.searchFields.firstMatch
+        let search = app.textFields["hanlin-catalog-search"].firstMatch
         if !search.isHittable { app.swipeDown() }
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         search.tap()
@@ -1233,7 +1233,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let native = app.buttons["miniapps-gallery-nativescript-hello-world"].firstMatch
         XCTAssertTrue(expo.waitForExistence(timeout: 120),
                       "The gallery must load the original bundled SDK's examples.")
-        let search = app.searchFields.firstMatch
+        let search = app.searchFields["Search examples"].firstMatch
         if !search.isHittable { app.swipeDown() }
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         XCTAssertTrue(search.isHittable)
@@ -1274,7 +1274,7 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(create.waitForExistence(timeout: 15))
         create.tap()
         app.buttons["miniapps-studio-import-source-folder"].tap()
-        let cancel = app.buttons["Cancel"].firstMatch
+        let cancel = app.hanlinPackagePickerCancel()
         XCTAssertTrue(cancel.waitForExistence(timeout: 15),
                       "Source import must use the original system folder picker.")
         cancel.tap()

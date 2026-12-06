@@ -4,6 +4,27 @@ import XCTest
 // on actual system UI; they never call the importer or stage a preview directly.
 @MainActor
 extension XCUIApplication {
+    /// The original Files picker can place Cancel in its native overflow menu.
+    /// Bind the visible system picker before exposing that same cancel action.
+    func hanlinPackagePickerCancel(
+        file: StaticString = #filePath, line: UInt = #line
+    ) -> XCUIElement {
+        let picker = otherElements["Browse View (Picker)"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15),
+                      "Direct import must present the original system Files picker.", file: file, line: line)
+        let cancel = buttons.matching(NSPredicate(
+            format: "label IN %@", ["Cancel", "ביטול"])).firstMatch
+        if !cancel.exists || !cancel.isHittable {
+            let overflow = picker.navigationBars.buttons["TopOverflowBarButtonItem"].firstMatch
+            XCTAssertTrue(overflow.waitForExistence(timeout: 10) && overflow.isHittable,
+                          "Use the actual Files overflow action when Cancel is not directly visible.", file: file, line: line)
+            overflow.tap()
+        }
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10) && cancel.isHittable,
+                      "The native Files Cancel action must be visible and usable.", file: file, line: line)
+        return cancel
+    }
+
     func hanlinSelectPackageArchive(
         _ name: String, file: StaticString = #filePath, line: UInt = #line
     ) {
@@ -11,10 +32,33 @@ extension XCUIApplication {
         let names = [name, name + ".scripting", name + ".hanlinNativeScript",
                      name + ".hanlinExpo", name + ".zip"]
         let predicate = NSPredicate(format: "label IN %@ OR identifier IN %@", names, names)
-        let surfaces = [self, files]
+        // The document picker normally belongs to this app; Files may not be running.
+        // Enumerate a foreign application only while its actual process is available.
+        var surfaces: [XCUIApplication] {
+            switch files.state {
+            case .runningForeground, .runningBackground, .runningBackgroundSuspended:
+                return [self, files]
+            default:
+                return [self]
+            }
+        }
 
+        func fileItemTarget(_ cell: XCUIElement) -> XCUIElement {
+            let thumbnails = cell.images.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+            return thumbnails.count == 1 ? thumbnails[0] : cell
+        }
         func archive() -> XCUIElement? {
             for surface in surfaces {
+                // Files gives grid cells a typed identity, such as "name.scripting, scripting".
+                // Bind the exact filename inside one visible cell and activate its real thumbnail.
+                for filename in names {
+                    let cells = surface.cells.containing(.staticText, identifier: filename)
+                        .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+                    if !cells.isEmpty {
+                        guard cells.count == 1 else { return nil }
+                        return fileItemTarget(cells[0])
+                    }
+                }
                 let candidates = [
                     surface.cells.matching(predicate).firstMatch,
                     surface.buttons.matching(predicate).firstMatch,
@@ -36,6 +80,10 @@ extension XCUIApplication {
         for title in ["Browse", "Browse", "On My iPad", "On My iPhone",
                       "Hanlin MiniApps", "Hanlin AI", "Hanlin"] {
             for surface in surfaces {
+                // Tapping a folder's text can leave the system icon cell selected
+                // without opening it. Use the original file-provider container.
+                let folder = surface.cells.matching(identifier: title + ", Container").firstMatch
+                if folder.exists && folder.isHittable { fileItemTarget(folder).tap(); break }
                 let row = surface.descendants(matching: .any).matching(
                     NSPredicate(format: "label == %@", title)).firstMatch
                 if row.exists && row.isHittable { row.tap(); break }
@@ -43,7 +91,8 @@ extension XCUIApplication {
             if let selected = waitForArchive(1) { selected.tap(); return }
         }
         for surface in surfaces {
-            let search = surface.searchFields.firstMatch
+            let search = surface.searchFields.matching(NSPredicate(
+                format: "label IN %@", ["Search", "חיפוש"])).firstMatch
             if search.exists && search.isHittable {
                 search.tap()
                 let current = search.value as? String ?? ""

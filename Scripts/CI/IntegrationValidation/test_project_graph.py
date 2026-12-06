@@ -87,6 +87,32 @@ class ProjectGraphTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "SDK image ownership mismatch"):
             validate_agent_sdk_linkage(self.project, ROOT)
 
+    def test_miniapps_requires_shared_host_contract_declaration(self):
+        product = next(key for key, value in self.objects.items()
+                       if value.get("isa") == "XCSwiftPackageProductDependency"
+                       and value.get("productName") == "HanlinHostContracts")
+        self.mini["packageProductDependencies"].remove(product)
+        with self.assertRaisesRegex(AssertionError, "HanlinMiniApps: unexpected SDK dependency"):
+            validate_agent_sdk_linkage(self.project, ROOT)
+
+    def test_miniapps_requires_exactly_one_shared_host_contract_image(self):
+        phase = next(self.objects[key] for key in self.mini["buildPhases"]
+                     if self.objects[key]["isa"] == "PBXFrameworksBuildPhase")
+        product = next(key for key, value in self.objects.items()
+                       if value.get("isa") == "XCSwiftPackageProductDependency"
+                       and value.get("productName") == "HanlinHostContracts")
+        link = next(key for key in phase["files"] if self.objects[key].get("productRef") == product)
+        for links in ([key for key in phase["files"] if key != link], phase["files"] + [link]):
+            with self.subTest(links=links):
+                changed = copy.deepcopy(self.project)
+                target = next(value for value in changed["objects"].values()
+                              if value.get("isa") == "PBXNativeTarget" and value.get("name") == "HanlinMiniApps")
+                changed_phase = next(changed["objects"][key] for key in target["buildPhases"]
+                                     if changed["objects"][key]["isa"] == "PBXFrameworksBuildPhase")
+                changed_phase["files"] = links
+                with self.assertRaisesRegex(AssertionError, "HanlinMiniApps: SDK image ownership mismatch"):
+                    validate_agent_sdk_linkage(changed, ROOT)
+
     def test_agent_sdk_does_not_leak_into_miniapps(self):
         core = next(key for key, value in self.objects.items()
                     if value.get("isa") == "XCSwiftPackageProductDependency" and value.get("productName") == "HanlinAgentCore")

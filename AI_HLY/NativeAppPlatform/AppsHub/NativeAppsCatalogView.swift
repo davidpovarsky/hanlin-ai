@@ -65,7 +65,9 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             .navigationTitle(String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle))
             .searchable(text: $searchText, prompt: Text("hanlin.apps.search", bundle: HanlinLocalization.bundle))
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                // Keep direct import at the semantic trailing edge even when
+                // host-supplied tools need the system overflow menu.
+                ToolbarItem(placement: .topBarPinnedTrailing) {
                     Button { showsPackagePicker = true } label: {
                         Label(hanlin: "Add App", systemImage: "plus")
                     }
@@ -356,7 +358,7 @@ private extension HanlinMiniAppCatalogItem {
     func artwork(package: HanlinStoredPackageSnapshot?) -> (key: String, symbol: String, icons: HanlinToolIconSet?) {
         let key = HanlinToolIdentityKey.miniApp(package?.record.installedPackageID.rawValue ?? id.rawValue)
         var symbol = "square.grid.2x2"
-        var icons = package.flatMap { HanlinMiniAppAssistantToolExports.presentationIcons(for: $0) }
+        var icons = package.flatMap { HanlinMiniAppSystemCatalog.presentationIcons(for: $0) }
         switch descriptor.icon {
         case .systemSymbol(let name):
             symbol = name

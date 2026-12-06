@@ -22,13 +22,7 @@ struct NativeAppTextStudioAppModule: NativeAppModule {
         NativeAppTextStudioExports.rootView(context: context)
     }
 
-    func assistantTools(context: NativeAppContext) -> [NativeTool] {
-        NativeAppTextStudioExports.assistantTools(context: context)
-    }
 
-    func chatCards(context: NativeAppContext) -> [NativeChatCardProvider] {
-        [NativeAppTextStudioChatCardProvider()]
-    }
 
     var capabilityProjection: NativeCapabilityProjection {
         NativeCapabilityProjection(declarations: registration.descriptor.capabilities)

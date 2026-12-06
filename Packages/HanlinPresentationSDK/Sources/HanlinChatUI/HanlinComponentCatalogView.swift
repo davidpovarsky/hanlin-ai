@@ -13,6 +13,10 @@ public struct HanlinComponentCatalogView: View {
     @State private var actionCount = 0
     @State private var previewPreset = ChatMotionPreset.relaxed
     @State private var previewExpanded = true
+    #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+    @State private var catalogs: [ComponentCatalogDescriptor] = []
+    @State private var catalogLoadError: String?
+    #endif
     @Environment(\.locale) private var locale
 
     private let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
@@ -103,12 +107,22 @@ public struct HanlinComponentCatalogView: View {
                 }
             }
             #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
-            HanlinComponentPreviewCatalogSection(query: query, onUseComponent: onUseComponent)
+            HanlinComponentPreviewCatalogSection(query: query, onUseComponent: onUseComponent,
+                                                 catalogs: catalogs, loadError: catalogLoadError)
             #endif
         }
         .font(HanlinTypography.body)
         .navigationTitle(Text("Interface catalogue", bundle: HanlinLocalization.bundle))
         .accessibilityIdentifier("hanlin-component-catalogue")
+        #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+        .task {
+            // The List is mounted even before its lazy preview section has rows.
+            // Loading on an empty section cannot start that section's lifecycle.
+            guard catalogs.isEmpty, catalogLoadError == nil else { return }
+            do { catalogs = [try OpenUICatalogs.original(), try OpenUICatalogs.torah()] }
+            catch { catalogLoadError = error.localizedDescription }
+        }
+        #endif
     }
 
     private func matches(_ keys: [String]) -> Bool {

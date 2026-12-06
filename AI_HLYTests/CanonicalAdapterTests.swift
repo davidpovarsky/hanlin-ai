@@ -6,6 +6,39 @@ import Testing
 
 @Suite("Canonical downstream adapters", .serialized)
 struct CanonicalAdapterTests {
+
+    @MainActor
+    @Test("Original native assistant and card adapters survive existential dispatch")
+    func nativeAssistantExistentialDispatch() {
+        let context = NativeAppContext()
+        let cases: [(module: any NativeAppModule, tools: [String], cards: [String])] = [
+            (NativeAppSefariaAppModule(),
+             NativeAppSefariaExports.assistantTools(context: context).map(\.name),
+             [NativeAppSefariaChatCardProvider().id]),
+            (NativeAppTextStudioAppModule(),
+             NativeAppTextStudioExports.assistantTools(context: context).map(\.name),
+             [NativeAppTextStudioChatCardProvider().id]),
+            (NativeAppWikipediaAppModule(),
+             NativeAppWikipediaExports.assistantTools(context: context).map(\.name),
+             [NativeAppWikipediaChatCardProvider().id])
+        ]
+        for item in cases {
+            #expect(!item.tools.isEmpty)
+            #expect(item.module.assistantTools(context: context).map(\.name) == item.tools)
+            #expect(item.module.chatCards(context: context).map(\.id) == item.cards)
+        }
+    }
+
+    @MainActor
+    @Test("UI-only and default assistant refinements retain empty adapters without recursion")
+    func nativeAssistantDefaultDispatch() {
+        let context = NativeAppContext()
+        let modules: [any NativeAppModule] = [TestCapabilityModule(), DefaultNativeAssistantFixture()]
+        for module in modules {
+            #expect(module.assistantTools(context: context).isEmpty)
+            #expect(module.chatCards(context: context).isEmpty)
+        }
+    }
     @MainActor
     @Test("Native app projection is stable and rejects invalid identity")
     func nativeApplicationProjection() throws {
@@ -605,4 +638,10 @@ struct TestCapabilityModule: NativeAppModule {
     func makeRootView(context: NativeAppContext) -> AnyView {
         AnyView(EmptyView())
     }
+}
+
+@MainActor
+private struct DefaultNativeAssistantFixture: NativeAppAssistantProviding {
+    let manifest = TestFixtures.nativeManifest(id: "test.assistant.default")
+    func makeRootView(context: NativeAppContext) -> AnyView { AnyView(EmptyView()) }
 }
