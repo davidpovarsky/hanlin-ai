@@ -14,7 +14,7 @@ packages:
     revision: 02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0
   HanlinStreamingMarkdown:
     url: https://github.com/davidpovarsky/hanlin-streaming-markdown
-    revision: 4ddb6de429bbce6903df4ff3e4338f8af49d2dcf
+    revision: c894bec8e31cdb71bfa1d2adadcdf218deabb3dc
 targets:
   HanlinLauncherLab:
     type: application
@@ -51,6 +51,7 @@ targets:
     sources:
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinMessageInteractionTests.swift
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinResponseMotionTests.swift
+      - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinML231OriginalTests.swift
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatPresentationTests/HanlinChatPresentationTests.swift
     dependencies:
       - target: HanlinLauncherLab

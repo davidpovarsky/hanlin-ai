@@ -604,7 +604,7 @@ private struct LabExperimentRoot: View {
                     }
                     Picker(hebrew ? "סטרימינג" : "Streaming", selection: Binding(get: { session.responseMotion.streaming }, set: { session.responseMotion.streaming = $0 })) {
                         Text("Hanlin Original").tag(HanlinStreamingAnimation.original)
-                        Text("Word reveal").tag(HanlinStreamingAnimation.wordReveal)
+                        Text("ML-231 Original").tag(HanlinStreamingAnimation.wordReveal)
                     }
                     Toggle(hebrew ? "עברית ו־RTL" : "Hebrew / RTL", isOn: $hebrew)
                 }
@@ -643,6 +643,18 @@ private struct LabExperimentRoot: View {
         .task {
             #if targetEnvironment(simulator)
             session.loadDrawerFixture()
+            if ProcessInfo.processInfo.arguments.contains("-LabML231OriginalFixture") {
+                session.responseMotion.streaming = .wordReveal
+                session.selectFixture(ProcessInfo.processInfo.arguments.contains("-LabML231English") ? .shortEnglish : .shortHebrew)
+                session.demoInterval = 500
+                session.demoWait = 0.5
+                // Simulator-only acceptance entry point. Normal app launches
+                // still require the user to press Run in the main transcript.
+                if ProcessInfo.processInfo.arguments.contains("-LabML231AutoRun") {
+                    try? await Task.sleep(for: .seconds(3))
+                    if !Task.isCancelled { session.runDemo() }
+                }
+            }
             #endif
         }
         .fullScreenCover(isPresented: $showsPluginCenter) {
@@ -1219,7 +1231,8 @@ private struct LabMessageRow: View {
                     }
                     if !message.text.isEmpty {
                         HanlinMessageMarkdownView(text: message.text,
-                            isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking)
+                            isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
+                            isLiveResponse: session.isCurrent(message.id) && !message.isThinking)
                             .environment(\.chatMessageLongPressPreview, presentPreview)
                         HanlinMessageActionBar(actions: actions,
                             state: .init(isCopied: isCopied, copyFeedback: isCopied))

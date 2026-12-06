@@ -179,7 +179,7 @@ struct LabResponseControls: View {
                         }.pickerStyle(.segmented).accessibilityIdentifier("motion-thinking-picker")
                         Picker("Streaming", selection: $session.responseMotion.streaming) {
                             Text("Original").tag(HanlinStreamingAnimation.original)
-                            Text("Word reveal").tag(HanlinStreamingAnimation.wordReveal)
+                            Text("ML-231 Original").tag(HanlinStreamingAnimation.wordReveal)
                         }.pickerStyle(.segmented).accessibilityIdentifier("motion-streaming-picker")
                         if session.fixture == .custom {
                             TextEditor(text: $session.demoCustom)

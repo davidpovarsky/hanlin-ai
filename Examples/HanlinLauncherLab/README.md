@@ -329,3 +329,38 @@ exact parser, and the keyboard morph and skill tests passed. Two UI
 assertions found settled zero-height controls still present in the AX
 tree. Remove the grip and hidden toolbar entirely at their opposite
 endpoints while keeping the gesture and animated intermediate content.
+
+## Parallel streaming lab — builds 20–22 (synchronized source 905844e42)
+
+## 1.4.6 (20) — original ML-231 SwiftUI word presentation
+
+The optional ML-231 Original choice uses the upstream SwiftUI Flow layout and
+direct per-word Text opacity, blur and y-offset, with its exact 0.4 s quintic
+curve and 0.075 s stagger. Unlike the earlier raster approximation, it does
+not call MotionLabWordLayer or animate native glyph foreground attributes.
+The SDK owns the SwiftUI presentation; an optional live-paragraph callback
+receives the existing parser's attributed prose. Uniform styled words use
+the host font/color. Paragraph direction is determined from its content;
+RTL uses explicit physical right-to-left placement in a single LTR coordinate
+system. Links, attachments, mixed strong directions and nonuniform inline
+styling retain the canonical native renderer rather than guessing a layout.
+The ordinary Hanlin style is unchanged. Completed messages and document
+selection use the canonical continuous native Markdown document. Optional
+isLiveResponse distinguishes pause from completion; resuming keeps the
+existing words' clocks. Existing drawer code is unchanged from Build 19.
+The experimental Markdown dependency is pinned to c894bec8e31cdb71bfa1d2adadcdf218deabb3dc.
+
+### 1.4.7 (21) — preserve content direction after reveal
+
+The ML-231 original frame is unchanged. The existing native Markdown
+natural-direction option is used for ML-231, including its settled document,
+so an English answer does not jump to the right at completion in a Hebrew
+interface. Hanlin Original continues to use its original interface policy.
+
+### 1.4.8 (22) — scoped native direction handoff
+
+Build 21 improved punctuation but the completed English row remained
+right-aligned inside an RTL host. Build 22 scopes the Markdown environment
+to the content direction for simple, single-direction prose only when
+ML-231 is selected. The original Flow and per-word effects are unchanged.
+Rich Markdown and Hanlin Original retain the interface direction.
