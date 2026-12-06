@@ -525,7 +525,7 @@ struct HanlinA2UIAppCatalogActivationTests {
         let surfaces = content.parts.compactMap { content.surface(for: $0) }
         #expect(surfaces.count == 2)
         #expect(surfaces.allSatisfy { $0.isReadOnly == readOnly })
-        #expect(surfaces.allSatisfy(\.isReceivingFinished))
+        #expect(surfaces.allSatisfy { $0.isReceivingFinished })
         let rich = try #require(surfaces.first { $0.surfaceIDs == ["rich"] }?.surface("rich")?.rootNode)
         let chart = try #require(surfaces.first { $0.surfaceIDs == ["chart"] }?.surface("chart")?.rootNode)
         #expect(rich.id == "root" && rich.string(for: "source") == "flowchart TD\n A[Source] --> B[Result]")
