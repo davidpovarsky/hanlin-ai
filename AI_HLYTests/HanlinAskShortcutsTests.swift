@@ -8,6 +8,7 @@ import HanlinRichUI
 import HanlinPresentationKit
 import SwiftData
 import Testing
+import UIKit
 import UniformTypeIdentifiers
 @testable import AI_Hanlin
 
@@ -1272,6 +1273,220 @@ struct HanlinAskTemporaryConversationTests {
         }
     }
 
+    @Test func publicTemporaryReturnOnlyAcceptsPDFAndTextWithoutPrompt() async throws {
+        try await withFixture { f in
+            try await withPublicEntryTransport(f, answers: ["Original files-only answer"]) { host in
+                let manager = FileManager.default
+                let input = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+                try manager.createDirectory(at: input, withIntermediateDirectories: false)
+                defer { try? manager.removeItem(at: input) }
+                let textMarker = "PUBLIC-TEXT-" + UUID().uuidString
+                let pdfMarker = "PUBLIC-PDF-" + UUID().uuidString
+                let text = input.appendingPathComponent("OriginalPublicInput.txt")
+                let pdf = input.appendingPathComponent("OriginalPublicInput.pdf")
+                let textBytes = Data(textMarker.utf8)
+                try textBytes.write(to: text)
+                let pdfBytes = UIGraphicsPDFRenderer(bounds: .init(x: 0, y: 0, width: 600, height: 180))
+                    .pdfData { renderer in
+                        renderer.beginPage()
+                        (pdfMarker as NSString).draw(at: .init(x: 16, y: 20),
+                            withAttributes: [.font: UIFont.systemFont(ofSize: 10)])
+                    }
+                try pdfBytes.write(to: pdf)
+                var intent = try publicEntryIntent(f, storage: .temporary)
+                intent.prompt = nil
+                intent.files = [IntentFile(fileURL: text, type: .plainText), IntentFile(fileURL: pdf, type: .pdf)]
+                let performed = try await intent.perform()
+                let value = try #require(performed.value)
+                let id = try #require(UUID(uuidString: value.conversationID))
+                let owner = try f.application.temporaryConversationOwner(id)
+                do {
+                    #expect(value.response == "Original files-only answer" && value.status == "success")
+                    #expect(value.conversationStorage == .temporary && value.modelRecordID == f.model.id.uuidString)
+                    let envelope = try JSONDecoder().decode(HanlinAskResultEnvelope.self, from: Data(value.responseJSON.utf8))
+                    #expect(envelope.schemaVersion == 1 && envelope.conversationID == id)
+                    #expect(envelope.response == value.response && envelope.conversationStorage == .temporary)
+                    let bodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+                    try #require(bodies.count == 1)
+                    let body = String(decoding: try #require(bodies.first), as: UTF8.self)
+                    #expect(body.contains(textMarker) && body.contains(pdfMarker))
+                    let user = try #require(owner.record.messages?.first { $0.role == "user" })
+                    #expect(user.text.isEmpty)
+                    let documents = try #require(user.documentURLs)
+                    try #require(documents.count == 2)
+                    #expect(documents[0] != text && documents[1] != pdf)
+                    #expect(try Data(contentsOf: documents[0]) == textBytes)
+                    #expect(try Data(contentsOf: documents[1]) == pdfBytes)
+                    try f.verifyNeverInserted(owner)
+                    try await f.application.closeTemporaryConversation(id)
+                    #expect(documents.allSatisfy { !manager.fileExists(atPath: $0.path) })
+                    #expect(try Data(contentsOf: text) == textBytes)
+                    #expect(try Data(contentsOf: pdf) == pdfBytes)
+                } catch {
+                    try? await f.application.closeTemporaryConversation(id)
+                    throw error
+                }
+            }
+        }
+    }
+
+    @Test func publicTemporaryIntentInstancesKeepTheOriginalTwoTurnHistory() async throws {
+        try await withFixture { f in
+            try await withPublicEntryTransport(f, answers: ["First public answer", "Second public answer"]) { host in
+                var first = try publicEntryIntent(f, storage: .temporary)
+                first.prompt = "First public question"
+                let performed = try await first.perform()
+                let initial = try #require(performed.value)
+                let id = try #require(UUID(uuidString: initial.conversationID))
+                let owner = try f.application.temporaryConversationOwner(id)
+                do {
+                    let firstRows = owner.record.messages ?? []
+                    try #require(firstRows.count == 2)
+                    let firstRequest = try #require(owner.lastRequestID)
+                    var second = try publicEntryIntent(f, storage: .temporary)
+                    second.model = nil // Continue through the original saved selection on this detached owner.
+                    second.conversationID = initial.conversationID
+                    second.prompt = "Second public question"
+                    let continued = try await second.perform()
+                    let final = try #require(continued.value)
+                    #expect(initial.response == "First public answer" && final.response == "Second public answer")
+                    #expect(initial.status == "success" && final.status == "success")
+                    #expect(final.conversationID == initial.conversationID && final.conversationStorage == .temporary)
+                    #expect(final.modelRecordID == initial.modelRecordID && final.modelRecordID == f.model.id.uuidString)
+                    #expect(owner.lastRequestID != firstRequest && owner.record.messages?.count == 4)
+                    #expect(firstRows.allSatisfy { original in owner.record.messages?.contains { $0 === original } == true })
+                    let bodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+                    try #require(bodies.count == 2)
+                    let secondBody = String(decoding: try #require(bodies.last), as: UTF8.self)
+                    #expect(secondBody.contains("First public question") && secondBody.contains("First public answer"))
+                    #expect(secondBody.contains("Second public question"))
+                    let output = try JSONDecoder().decode(HanlinAskResultEnvelope.self, from: Data(final.responseJSON.utf8))
+                    #expect(output.messages.map(\.text) == ["Second public answer"])
+                    try f.verifyNeverInserted(owner)
+                    try await f.application.closeTemporaryConversation(id)
+                    #expect(throws: HanlinApplicationError.self) { try f.application.temporaryConversation(id) }
+                } catch {
+                    try? await f.application.closeTemporaryConversation(id)
+                    throw error
+                }
+            }
+        }
+    }
+
+    @Test func publicReturnOnlyUsesTheOriginalSavedDefaultAndTypedValue() async throws {
+        try await withFixture { f in
+            try await withPublicEntryTransport(f, answers: ["Original saved public answer"]) { host in
+                var intent = AskHanlinIntent()
+                #expect(intent.conversationStorage == .saved && intent.responseMode == .returnOnly)
+                let models = try f.application.models()
+                intent.model = HanlinAskModelEntity(try #require(models.first { $0.id == f.model.id }))
+                intent.toolMode = .off
+                intent.prompt = "Original saved public question"
+                let performed = try await intent.perform()
+                let value = try #require(performed.value)
+                let id = try #require(UUID(uuidString: value.conversationID))
+                defer { try? f.application.deleteConversation(id) }
+                let original = try f.application.record(id)
+                #expect(original.modelContext === f.context && original.selectedModelID == f.model.id)
+                #expect(value.response == "Original saved public answer" && value.status == "success")
+                #expect(value.conversationStorage == .saved && value.modelRecordID == f.model.id.uuidString)
+                let output = try JSONDecoder().decode(HanlinAskResultEnvelope.self, from: Data(value.responseJSON.utf8))
+                #expect(output.response == value.response && output.conversationID == id)
+                #expect(output.messages.map(\.text) == [value.response])
+                let bodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+                #expect(bodies.count == 1)
+                #expect(try f.application.conversations().contains { $0.id == id })
+                try f.context.save()
+                let reader = ModelContext(f.application.modelContainer)
+                reader.autosaveEnabled = false
+                let optionalID: UUID? = id
+                let persisted = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == optionalID }))
+                try #require(persisted.count == 1)
+                #expect(persisted[0].messages?.filter { $0.role == "assistant" }.map(\.text) == [value.response])
+                #expect(throws: HanlinApplicationError.self) { try f.application.temporaryConversation(id) }
+            }
+        }
+    }
+
+    @Test func publicIntentCancellationJoinsItsDefaultProducerBeforeInputCleanup() async throws {
+        try await withFixture { f in
+            try await withPublicEntryTransport(f, answers: ["Late public answer must never publish"], pauseFirst: true) { host in
+                let owner = try f.create(), manager = FileManager.default
+                let input = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".txt")
+                let bytes = Data("Original paused public input".utf8)
+                try bytes.write(to: input)
+                defer { try? manager.removeItem(at: input) }
+                var intent = try publicEntryIntent(f, storage: .temporary)
+                intent.conversationID = owner.conversationID.uuidString
+                intent.prompt = "Pause the original public request"
+                intent.files = [IntentFile(fileURL: input, type: .plainText)]
+                let request = intent
+                let running = Task { @MainActor in try await request.perform() }
+                defer { running.cancel() }
+                do {
+                    for _ in 0..<500 {
+                        if !HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies.isEmpty { break }
+                        try await Task.sleep(for: .milliseconds(10))
+                    }
+                    try #require(HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies.count == 1)
+                    let user = try #require(owner.record.messages?.first { $0.role == "user" })
+                    let copies = try #require(user.documentURLs)
+                    try #require(copies.count == 1)
+                    let copiedBytes = try Data(contentsOf: copies[0])
+                    #expect(copies[0] != input && copiedBytes == bytes)
+                    running.cancel()
+                    do {
+                        _ = try await running.value
+                        Issue.record("A cancelled public Intent returned a successful value")
+                    } catch is CancellationError {
+                    } catch HanlinChatError.cancelled {
+                    } catch let error as URLError where error.code == .cancelled {
+                    }
+                    #expect(owner.isClosed)
+                    #expect(HanlinAskTemporaryURLProtocol.snapshot(host: host).stopped >= 1)
+                    #expect(copies.allSatisfy { !manager.fileExists(atPath: $0.path) })
+                    #expect(try Data(contentsOf: input) == bytes)
+                    #expect(owner.record.messages?.isEmpty != false)
+                    try f.verifyNeverInserted(owner)
+                } catch {
+                    running.cancel()
+                    _ = await running.result
+                    throw error
+                }
+            }
+        }
+    }
+
+    private func publicEntryIntent(_ fixture: Fixture, storage: HanlinAskConversationStorage) throws -> AskHanlinIntent {
+        var intent = AskHanlinIntent()
+        let models = try fixture.application.models()
+        intent.model = HanlinAskModelEntity(try #require(models.first { $0.id == fixture.model.id }))
+        intent.conversationStorage = storage
+        intent.responseMode = .returnOnly
+        intent.toolMode = .off
+        return intent
+    }
+
+    /// Use the original default controller/engine. Only the uniquely bound HTTP
+    /// host is intercepted; the existing local SSE fixture supplies its bytes.
+    private func withPublicEntryTransport(_ fixture: Fixture, answers: [String], pauseFirst: Bool = false,
+                                         _ body: (String) async throws -> Void) async throws {
+        let host = UUID().uuidString.lowercased() + ".public-ask.invalid"
+        try HanlinAskPublicEntryURLProtocol.bind(host: host)
+        HanlinAskTemporaryURLProtocol.configure(host: host, answers: answers, pauseFirst: pauseFirst)
+        defer {
+            URLProtocol.unregisterClass(HanlinAskPublicEntryURLProtocol.self)
+            HanlinAskTemporaryURLProtocol.remove(host: host)
+            HanlinAskPublicEntryURLProtocol.unbind(host: host)
+        }
+        try #require(URLProtocol.registerClass(HanlinAskPublicEntryURLProtocol.self))
+        #expect(HanlinAskPublicEntryURLProtocol.canInit(with: URLRequest(url: URL(string: "https://" + host + "/v1/chat/completions")!)))
+        #expect(!HanlinAskPublicEntryURLProtocol.canInit(with: URLRequest(url: URL(string: "https://unrelated.public-ask.invalid/v1/chat/completions")!)))
+        fixture.provider.requestURL = "https://" + host + "/v1/chat/completions"
+        try fixture.context.save()
+        try await body(host)
+    }
+
     private func runAsk(_ fixture: Fixture, id: UUID, storage: HanlinAskConversationStorage,
                         files: [IntentFile] = []) async throws -> HanlinAskCompletedResponse {
         try await HanlinAskConversation.run(prompt: "Original front-door boundary", files: files, urls: [],
@@ -1401,7 +1616,7 @@ struct HanlinAskTemporaryConversationTests {
 
 /// Only HTTP bytes are controlled. The production HanlinChatEngine, APIManager,
 /// original Session and store still perform the real request and cancellation.
-private final class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Sendable {
+private class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Sendable {
     struct Snapshot { let bodies: [Data]; let stopped: Int }
     private struct Fixture {
         var answers: [String]
@@ -1487,5 +1702,29 @@ private final class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Senda
             data.append(contentsOf: buffer.prefix(count))
         }
         return data
+    }
+}
+
+/// Scoped registration for the public Intent's unchanged default URLSession.
+/// Inherits the already accepted local HTTP bytes, capture and cancellation.
+private final class HanlinAskPublicEntryURLProtocol: HanlinAskTemporaryURLProtocol, @unchecked Sendable {
+    private static let registrationLock = NSLock()
+    private nonisolated(unsafe) static var fixtureHost: String?
+
+    static func bind(host: String) throws {
+        registrationLock.lock(); defer { registrationLock.unlock() }
+        guard fixtureHost == nil else { throw URLError(.cannotLoadFromNetwork) }
+        fixtureHost = host
+    }
+
+    static func unbind(host: String) {
+        registrationLock.lock(); defer { registrationLock.unlock() }
+        if fixtureHost == host { fixtureHost = nil }
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool {
+        registrationLock.lock(); defer { registrationLock.unlock() }
+        guard let fixtureHost else { return false }
+        return request.url?.scheme == "https" && request.url?.host == fixtureHost
     }
 }
