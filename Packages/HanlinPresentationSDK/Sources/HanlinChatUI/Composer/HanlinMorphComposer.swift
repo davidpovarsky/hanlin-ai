@@ -265,34 +265,35 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         activeDrawer != nil && activeDrawerPage != nil && (!isExpanded || activeRoute)
     }
 
-    private var drawerGeometry: HanlinDrawerMorphGeometry? {
+    private func drawerGeometry(at progress: CGFloat) -> HanlinDrawerMorphGeometry? {
         guard presentsDrawer, let drawer = activeDrawer else { return nil }
-        return HanlinDrawerMorphGeometry(progress: drawerProgress,
+        return HanlinDrawerMorphGeometry(progress: progress,
             drawerHeight: drawer.height, naturalHeight: drawerDrag?.natural ?? drawer.naturalHeight,
             availableHeight: availableHeight, inputHeight: inputHeight,
             toolbarHeight: measuredToolbarHeight, accessoryHeight: accessoryHeight)
     }
 
     public var body: some View {
-        let geometry = drawerGeometry
-        let totalHeight = geometry.map { $0.height + $0.gap + composerRowHeight }
-        ZStack(alignment: .top) {
-            HanlinOrganizerDockLayers(
-                panelHeight: totalHeight ?? (isExpanded ? nil : composerRowHeight),
-                composerHeight: totalHeight ?? (isExpanded ? nil : composerRowHeight)
-            ) {
-                if let geometry {
-                    rearDrawerMaterial(geometry)
+        // Animate the presentation value itself, not an assortment of
+        // independently interpolated frames. The content of this driver
+        // is identical before, during and after a committed pull.
+        HanlinDrawerProgressView(progress: drawerProgress,
+            directGeometry: drawerSettling || drawerDrag != nil) { progress in
+            let geometry = drawerGeometry(at: progress)
+            let totalHeight = geometry.map { $0.height + $0.gap + composerRowHeight }
+            ZStack(alignment: .top) {
+                HanlinOrganizerDockLayers(
+                    panelHeight: totalHeight ?? (isExpanded ? nil : composerRowHeight),
+                    composerHeight: totalHeight ?? (isExpanded ? nil : composerRowHeight)
+                ) {
+                    if let geometry { rearDrawerMaterial(geometry) }
+                } composer: {
+                    foregroundGlass(geometry: geometry, progress: progress)
                 }
-            } composer: {
-                foregroundGlass
-            }
-            // Keep actual thumbnail/chip/handle content above both material
-            // passes. It never participates in a glass capture or changes
-            // identity on the forward or reverse commit.
-            if let geometry, let drawer = activeDrawer {
-                activeDrawerContent(drawer, geometry: geometry)
-                    .zIndex(1)
+                if let geometry, let drawer = activeDrawer {
+                    activeDrawerContent(drawer, geometry: geometry)
+                        .zIndex(1)
+                }
             }
         }
         .padding(.horizontal, HanlinMorphStyle.horizontalInset)
@@ -321,10 +322,10 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         }
     }
 
-    private var foregroundGlass: some View {
+    private func foregroundGlass(geometry: HanlinDrawerMorphGeometry?, progress: CGFloat) -> some View {
         GlassEffectContainer(spacing: HanlinMorphStyle.glassMergeDistance) {
             VStack(spacing: 0) {
-                if let geometry = drawerGeometry {
+                if let geometry {
                     // This effect keeps the native panel's glass identity
                     // throughout the entire pull. It travels toward the
                     // plus in the ORIGINAL glass container.
@@ -338,21 +339,30 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                             removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom))
                         ))
                 }
-                composerRow
+                composerRow(progress: progress)
             }
         }
     }
 
     private var composerRowHeight: CGFloat { max(HanlinMorphStyle.launcherSize, inputHeight) }
-    private var launcherRotation: Double {
-        45 * Double(presentsDrawer ? drawerProgress : (isExpanded ? 1 : 0))
+    private func launcherRotation(at progress: CGFloat) -> Double {
+        45 * Double(presentsDrawer ? HanlinDrawerMorphGeometry.clamp(progress) : (isExpanded ? 1 : 0))
+    }
+
+    private var drawerGeometryQA: Bool {
+        #if targetEnvironment(simulator)
+        ProcessInfo.processInfo.arguments.contains("-LabDrawerGeometryQA")
+        #else
+        false
+        #endif
     }
 
     private func rearDrawerMaterial(_ g: HanlinDrawerMorphGeometry) -> some View {
         GlassEffectContainer(spacing: 0) {
             Color.clear
                 .frame(height: g.height + g.rearUnderlap)
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
+                .glassEffect(g.merge >= 0.99999 ? .identity : .regular,
+                    in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous)
                         .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
@@ -360,11 +370,18 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 }
                 .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
                 .opacity(1 - g.merge)
+                .accessibilityRepresentation {
+                    Rectangle().fill(.primary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: g.height + g.rearUnderlap)
+                        .accessibilityLabel("Rear drawer material")
+                        .accessibilityIdentifier("hanlin-organizer-drawer-material")
+                }
+                .accessibilityHidden(!drawerGeometryQA || activeRoute)
                 .padding(.leading, g.leadingInset)
                 .padding(.trailing, g.trailingInset)
         }
         .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 
     private func nativeDrawerMaterial(_ g: HanlinDrawerMorphGeometry) -> some View {
@@ -372,7 +389,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         return Color.clear
             .frame(maxWidth: .infinity)
             .frame(height: g.height + extensionHeight)
-            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
+            .glassEffect(g.merge <= 0.00001 ? .identity : .regular,
+                in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
             .glassEffectID("composer-panel", in: glassNamespace)
             .overlay {
                 RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous)
@@ -421,9 +439,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .padding(g.contentInset)
         .frame(height: g.height, alignment: .top)
         .frame(maxWidth: .infinity)
-        // AX geometry includes only the actual visible rear overlap, not
-        // the launcher lobe. Clear bottom space is not hittable.
-        .padding(.bottom, g.rearUnderlap)
+        // Content stops above the foreground. The material underneath
+        // has a distinct actual frame, exposed only to simulator QA.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(activeRoute ? "morphing-action-panel" : "hanlin-organizer-drawer")
         .padding(.leading, g.leadingInset)
@@ -569,12 +586,12 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         if !open { onReturnToDrawer?() }
     }
 
-    private var composerRow: some View {
+    private func composerRow(progress: CGFloat) -> some View {
         HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
             Button(action: toggleLauncher) {
                 Image(systemName: "plus")
                     .font(HanlinTypography.fixed(size: 21, weight: .semibold))
-                    .rotationEffect(.degrees(launcherRotation))
+                    .rotationEffect(.degrees(launcherRotation(at: progress)))
                     .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                     .contentShape(Circle())
             }
@@ -618,8 +635,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                         // An overlapping material must not draw a second
                         // border through the editor's text and controls.
                         .mask {
-                            Rectangle().padding(.top, isExpanded
-                                ? max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing) : 0)
+                            Rectangle().padding(.top,
+                                max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing)
+                                * (presentsDrawer ? HanlinDrawerMorphGeometry.clamp(progress) : (isExpanded ? 1 : 0)))
                         }
                         .allowsHitTesting(false)
                 }
@@ -798,6 +816,30 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.84)) {
                         swipeOffset = 0
                     }
+                }
+            }
+    }
+}
+
+/// SwiftUI interpolates this single scalar at the display's animation
+/// cadence. Child geometry is applied directly for the interactive surface,
+/// so native merging sees one coherent position at every animation sample.
+private struct HanlinDrawerProgressView<Content: View>: View, Animatable {
+    var progress: CGFloat
+    let directGeometry: Bool
+    let content: (CGFloat) -> Content
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        content(HanlinDrawerMorphGeometry.clamp(progress))
+            .transaction { transaction in
+                if directGeometry {
+                    transaction.animation = nil
+                    transaction.disablesAnimations = true
                 }
             }
     }

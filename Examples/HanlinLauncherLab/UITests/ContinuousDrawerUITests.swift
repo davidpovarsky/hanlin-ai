@@ -38,11 +38,12 @@ final class ContinuousDrawerUITests: XCTestCase {
     }
 
     private func assertBodyAligned(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
-        let drawer = element(app, "hanlin-organizer-drawer")
+        let drawer = element(app, "hanlin-organizer-drawer-material")
+        let contents = element(app, "hanlin-organizer-drawer")
         let body = element(app, "hanlin-organizer-input-body")
         let plus = app.buttons["hanlin-composer-general-menu"]
-        XCTAssertTrue(drawer.waitForExistence(timeout: 8), file: file, line: line)
-        XCTAssertTrue(body.exists, file: file, line: line)
+        XCTAssertTrue(drawer.waitForExistence(timeout: 8), "Actual rear material not exposed", file: file, line: line)
+        XCTAssertTrue(contents.exists && body.exists, file: file, line: line)
         let rear = drawer.frame
         let front = body.frame
         XCTAssertGreaterThanOrEqual(rear.minX, front.minX + 2, "Rear left edge protrudes", file: file, line: line)
@@ -51,6 +52,8 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertGreaterThan(rear.maxY, front.minY + 8, "Drawer detached", file: file, line: line)
         XCTAssertLessThan(rear.maxY, front.maxY - 8, "Rear bottom protrudes", file: file, line: line)
         XCTAssertFalse(rear.intersects(plus.frame), "Drawer must not extend behind plus", file: file, line: line)
+        XCTAssertLessThanOrEqual(contents.frame.maxY, front.minY + 2,
+            "Attachment content itself must stay above the editor", file: file, line: line)
     }
 
     private func drag(_ handle: XCUIElement, by distance: CGFloat) {
@@ -61,6 +64,7 @@ final class ContinuousDrawerUITests: XCTestCase {
     @MainActor
     func testOneSkillAndBodyAlignment() throws {
         let app = XCUIApplication()
+        app.launchArguments = ["-LabDrawerGeometryQA"]
         app.launch()
         let launcher = app.buttons["hanlin-composer-general-menu"]
         XCTAssertTrue(launcher.waitForExistence(timeout: 25))
@@ -82,7 +86,7 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertTrue(handle.waitForExistence(timeout: 10))
         assertBodyAligned(app)
         assertSameForeground(app, baseline)
-        capture("17-single-skill-aligned", app)
+        capture("18-single-skill-aligned", app)
         let edit = button(app, prefix: "hanlin-capability-edit-")
         XCTAssertTrue(edit.exists && edit.isHittable)
         edit.tap()
@@ -99,7 +103,7 @@ final class ContinuousDrawerUITests: XCTestCase {
     @MainActor
     func testSmallDragFullMorphAndReturn() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-LabDrawerFixture"]
+        app.launchArguments = ["-LabDrawerFixture", "-LabDrawerGeometryQA"]
         app.launch()
         let handle = app.buttons["lab-drawer-handle"]
         XCTAssertTrue(handle.waitForExistence(timeout: 25))
@@ -108,7 +112,7 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertGreaterThan(automatic, 32)
         XCTAssertLessThanOrEqual(automatic, 160)
         assertBodyAligned(app)
-        capture("17-automatic-aligned", app)
+        capture("18-automatic-aligned", app)
 
         drag(handle, by: -60)
         XCTAssertTrue(handle.exists)
@@ -116,7 +120,7 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertGreaterThan(height(handle), automatic + 10)
         assertBodyAligned(app)
         assertSameForeground(app, baseline)
-        capture("17-small-drag", app)
+        capture("18-small-drag", app)
 
         // A pull beyond the resize phase, but below the commit threshold,
         // must spring back without replacing the grip or moving the input.
@@ -125,7 +129,7 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertFalse(app.buttons["hanlin-active-drawer-return-handle"].exists)
         assertSameForeground(app, baseline)
         assertBodyAligned(app)
-        capture("17-partial-pull-return", app)
+        capture("18-partial-pull-return", app)
 
         drag(handle, by: -280)
         let returnHandle = app.buttons["hanlin-active-drawer-return-handle"]
@@ -136,20 +140,20 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertTrue(button(app, prefix: "hanlin-capability-edit-").exists)
         XCTAssertTrue(button(app, prefix: "lab-preview-image-").exists)
         XCTAssertTrue(button(app, prefix: "lab-preview-file-").exists)
-        capture("17-native-active-items", app)
+        capture("18-native-active-items", app)
 
         // An incomplete reverse drag settles back to the same active page.
         drag(returnHandle, by: 40)
         XCTAssertTrue(returnHandle.waitForExistence(timeout: 5))
         XCTAssertFalse(handle.exists)
-        capture("17-partial-reverse-return", app)
+        capture("18-partial-reverse-return", app)
         drag(returnHandle, by: 160)
         XCTAssertTrue(handle.waitForExistence(timeout: 12))
         XCTAssertFalse(returnHandle.exists)
         assertBodyAligned(app)
         assertSameForeground(app, baseline)
         XCTAssertTrue(button(app, prefix: "hanlin-capability-edit-").exists)
-        capture("17-returned-drawer", app)
+        capture("18-returned-drawer", app)
         let image = button(app, prefix: "lab-preview-image-")
         XCTAssertTrue(image.exists && image.isHittable)
         image.tap()
@@ -160,6 +164,6 @@ final class ContinuousDrawerUITests: XCTestCase {
         XCTAssertTrue(file.waitForExistence(timeout: 8) && file.isHittable)
         file.tap()
         XCTAssertTrue(app.staticTexts["Report.pdf"].waitForExistence(timeout: 8) || app.navigationBars["Report.pdf"].exists)
-        capture("17-file-preview", app)
+        capture("18-file-preview", app)
     }
 }

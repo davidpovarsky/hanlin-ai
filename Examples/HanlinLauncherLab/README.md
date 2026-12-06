@@ -270,3 +270,13 @@ commit endpoints preserve the surface/content identity. The gesture uses
 unanimated direct changes and a non-bouncing smooth settle. Natural height
 measurement is held during dragging and settling. Other action center pages
 continue using the native measured panel.
+
+## 1.4.4 (18) — frame-coherent native glass
+
+Build 17's actual screenshot exposed a residual line from an opacity-zero
+native glass shape. It also exposed that the content AX bounds end at
+the editor while the rear material intentionally continues underneath.
+The progress driver now animates one scalar and derives every geometry
+value from the presentation sample. Inactive glass uses Glass.identity
+rather than opacity alone. Simulator QA exposes the actual rear
+material frame, independently of its content frame, and checks both.
