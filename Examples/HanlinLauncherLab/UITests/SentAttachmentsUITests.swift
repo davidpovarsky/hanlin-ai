@@ -186,4 +186,48 @@ final class SentAttachmentsUITests: XCTestCase {
         capture("31-send-after-stream", app)
     }
 
+
+    func testSendDurationSliderPersistsAndSlowRTLFlightSettles() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabScrollStabilityFixture"]
+        app.launch()
+        let settings = app.buttons.matching(NSPredicate(format: "label == %@ OR identifier == %@", "Animation settings", "motion-settings")).firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        settings.tap()
+        let slider = app.sliders.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "motion-send-duration",
+            ["משך אנימציית השליחה", "Send animation duration"])).firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        slider.adjust(toNormalizedSliderPosition: 1)
+        let maxValue = NSPredicate(format: "value == %@", "2000 ms")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: maxValue, object: slider)], timeout: 5), .completed)
+        capture("32-slider-maximum", app)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(settings.waitForExistence(timeout: 12))
+        settings.tap()
+        XCTAssertTrue(slider.waitForExistence(timeout: 8))
+        XCTAssertEqual(slider.value as? String, "2000 ms")
+        settings.tap()
+        let editor = app.textViews["hanlin-chat-input"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        editor.tap()
+        // The native editor preserves bidirectional shaping for mixed prompts.
+        editor.typeText("RTL send 32?")
+        let sourceY = editor.frame.midY
+        app.buttons["lab-send"].tap()
+        let bubble = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier == %@ AND label == %@", "hanlin-user-bubble", "RTL send 32?")).firstMatch
+        XCTAssertTrue(bubble.waitForExistence(timeout: 12))
+        XCTAssertLessThan(bubble.frame.midY, sourceY - 50)
+        let scroll = app.scrollViews["lab-transcript-scroll"]
+        XCTAssertLessThanOrEqual(bubble.frame.minY-scroll.frame.minY, max(95,scroll.frame.height*0.22))
+        capture("32-slow-rtl-flight-settled", app)
+        settings.tap()
+        let reset = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "motion-send-duration-reset",
+            ["650 ms · ברירת מחדל", "650 ms · Default"])).firstMatch
+        XCTAssertTrue(reset.waitForExistence(timeout: 8))
+        reset.tap()
+        XCTAssertEqual(slider.value as? String, "650 ms")
+    }
+
 }

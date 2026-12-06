@@ -81,7 +81,18 @@ public struct HanlinSendFlightPart: Identifiable {
 /// A pure geometry contract shared by the host's scroll destination and the
 /// transition layer. No scroll ownership is introduced into the SDK view.
 public enum HanlinSendGeometry {
+    /// Hosts can tune the send flight without changing its geometry.
+    /// The experimental lab chooses its own default until visual approval.
     public static let duration: Double = 0.40
+    public static let durationMillisecondsRange: ClosedRange<Double> = 250...2000
+    public static func duration(milliseconds: Double) -> Double {
+        guard milliseconds.isFinite else { return duration }
+        return min(durationMillisecondsRange.upperBound,
+                   max(durationMillisecondsRange.lowerBound, milliseconds)) / 1000
+    }
+    public static func animation(milliseconds: Double) -> Animation {
+        .timingCurve(0.22, 0.60, 0.32, 1, duration: duration(milliseconds: milliseconds))
+    }
     public static func anchor(viewport: CGFloat, messageHeight: CGFloat, precedingTail: CGFloat = 56) -> CGFloat {
         guard viewport.isFinite, messageHeight.isFinite, viewport > messageHeight else { return 0 }
         return min(0.18, max(0, precedingTail / max(1, viewport - messageHeight)))
@@ -137,8 +148,7 @@ public struct HanlinMessageSendTransition: View, Animatable {
         let reveal = ramp((p-0.12)/0.76)
         switch part.visual {
         case let .text(text, snapshot, rtl):
-            let shape = HanlinMessageCorners(topLeft: mix(12,20,p), topRight: mix(12,20,p),
-                                             bottomLeft: mix(12,20,p), bottomRight: mix(12,5,p))
+            let shape = HanlinMessageCorners.userMessage(rightToLeft: rtl, progress: p)
             ZStack {
                 shape.fill((appearance.userMessageBackground ?? Color.hanlinHLBlue).opacity(Double(reveal)))
                 if let snapshot {
@@ -159,6 +169,7 @@ public struct HanlinMessageSendTransition: View, Animatable {
             }
             .frame(width: frame.width, height: frame.height)
             .clipShape(shape)
+            .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
         case let .photo(image):
             Color.clear.frame(width: frame.width, height: frame.height)
                 .overlay { Image(uiImage: image).resizable().scaledToFill() }

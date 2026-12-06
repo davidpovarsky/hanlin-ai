@@ -331,6 +331,16 @@ final class LabSession {
     var demoCustom = ResponseFixture.custom.text
     var demoInterval = 75.0
     var demoWait = 2.0
+    // Local lab preference only. It does not change the SDK's production
+    // default until the owner chooses the desired speed.
+    var demoSendMilliseconds: Double = {
+        let stored = UserDefaults.standard.object(forKey: "lab.sendDurationMilliseconds") as? Double ?? 650
+        return HanlinSendGeometry.duration(milliseconds: stored) * 1000
+    }() {
+        didSet {
+            UserDefaults.standard.set(demoSendMilliseconds, forKey: "lab.sendDurationMilliseconds")
+        }
+    }
     var demoChunks: [String] = []
     var demoCursor = 0
     var demoPaused = false
@@ -983,6 +993,7 @@ private struct LabChat: View {
     @State private var flightID: UUID?
     @State private var flightParts: [HanlinSendFlightPart] = []
     @State private var flightProgress: CGFloat = 0
+    @State private var flightMilliseconds: Double = 650
 
     private var hebrew: Bool { direction == .rightToLeft }
     private var draft: Binding<String> {
@@ -1072,7 +1083,7 @@ private struct LabChat: View {
             if key != "text", let drawer, !drawer.intersects(frame) { return }
             parts.append(.init(id: key, source: frame, destination: frame, visual: visual))
         }
-        if !reduceMotion {
+        if !reduceMotion && !session.demoReduce {
             if !value.isEmpty {
                 let text = sendFrames.captureText(value)
                 append("text", .text(value, text?.image, rightToLeft: hebrew),
@@ -1093,6 +1104,7 @@ private struct LabChat: View {
         }
         sendFrames.removeTargets()
         flightProgress = 0
+        flightMilliseconds = session.demoSendMilliseconds
         session.sendDraft()
         guard session.messages.count >= 2, let user = session.messages.dropLast().last, user.isUser else { return }
         sendAnchorID = user.id
@@ -1154,7 +1166,7 @@ private struct LabChat: View {
                          destination: target.offsetBy(dx: 0, dy: shift), visual: part.visual)
         }
         let anchor = UnitPoint(x: 0.5, y: fraction)
-        if reduceMotion || flightID != id || resolved.isEmpty {
+        if reduceMotion || session.demoReduce || flightID != id || resolved.isEmpty {
             transcriptPosition.scrollTo(id: id, anchor: anchor)
             finishSendFlight(id)
             return
@@ -1162,13 +1174,16 @@ private struct LabChat: View {
         flightParts = resolved
         await Task.yield()
         guard !Task.isCancelled, flightID == id, holdSendAnchor else { finishSendFlight(id); return }
-        // One timing curve drives the transcript and every in-flight item.
-        withAnimation(.timingCurve(0.18, 0.78, 0.20, 1, duration: HanlinSendGeometry.duration)) {
+        // The slider controls the shared scroll and flight timing, captured
+        // once at send. Let SwiftUI report actual animation completion rather
+        // than removing a view after a hard-coded 420 ms sleep.
+        withAnimation(HanlinSendGeometry.animation(milliseconds: flightMilliseconds),
+                      completionCriteria: .logicallyComplete) {
             transcriptPosition.scrollTo(id: id, anchor: anchor)
             flightProgress = 1
+        } completion: {
+            finishSendFlight(id)
         }
-        try? await Task.sleep(for: .milliseconds(420))
-        finishSendFlight(id)
     }
 
     private func resetSendAnchor() {

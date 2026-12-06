@@ -206,6 +206,36 @@ struct LabResponseControls: View {
             if expanded {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                Text(hebrew ? "אנימציית שליחת הודעה" : "Message send animation")
+                                    .font(.subheadline.weight(.semibold))
+                                Spacer()
+                                Text("\(Int(session.demoSendMilliseconds.rounded())) ms")
+                                    .font(.subheadline.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                                    .accessibilityIdentifier("motion-send-duration-value")
+                            }
+                            Slider(value: $session.demoSendMilliseconds,
+                                   in: HanlinSendGeometry.durationMillisecondsRange, step: 50)
+                                .accessibilityLabel(hebrew ? "משך אנימציית השליחה" : "Send animation duration")
+                                .accessibilityValue("\(Int(session.demoSendMilliseconds.rounded())) ms")
+                                .accessibilityIdentifier("motion-send-duration")
+                            HStack {
+                                Text(hebrew ? "מהיר" : "Fast")
+                                Spacer()
+                                Button(hebrew ? "650 ms · ברירת מחדל" : "650 ms · Default") {
+                                    session.demoSendMilliseconds = 650
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityIdentifier("motion-send-duration-reset")
+                                Spacer()
+                                Text(hebrew ? "איטי" : "Slow")
+                            }
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        }
+                        Divider()
                         Text(hebrew ? "אנימציות עצמאיות" : "Independent animation styles").font(.caption.weight(.semibold))
                         Picker("Thinking", selection: $session.responseMotion.thinking) {
                             Text("Original").tag(HanlinThinkingAnimation.original)

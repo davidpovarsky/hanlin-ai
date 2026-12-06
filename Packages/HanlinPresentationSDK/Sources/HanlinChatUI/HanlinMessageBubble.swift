@@ -25,7 +25,7 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     }
 
     private var bubbleShape: HanlinMessageCorners {
-        HanlinMessageCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5)
+        HanlinMessageCorners.userMessage(rightToLeft: direction == .rightToLeft)
     }
 
     public var body: some View {
@@ -91,11 +91,29 @@ public struct HanlinMessageCorners: Shape {
     public var topRight: CGFloat = 0
     public var bottomLeft: CGFloat = 0
     public var bottomRight: CGFloat = 0
+    private var fixedDirection: Bool
+
+    public nonisolated var layoutDirectionBehavior: LayoutDirectionBehavior {
+        fixedDirection ? .fixed : .mirrors
+    }
 
     public init(topLeft: CGFloat = 0, topRight: CGFloat = 0,
-                bottomLeft: CGFloat = 0, bottomRight: CGFloat = 0) {
+                bottomLeft: CGFloat = 0, bottomRight: CGFloat = 0, fixedDirection: Bool = false) {
         self.topLeft = topLeft; self.topRight = topRight
         self.bottomLeft = bottomLeft; self.bottomRight = bottomRight
+        self.fixedDirection = fixedDirection
+    }
+
+    /// Shared physical contour for the ordinary bubble and the send flight.
+    /// Resolve direction once; an LTR animation canvas cannot mirror it again.
+    public nonisolated static func userMessage(rightToLeft: Bool, progress: CGFloat = 1) -> Self {
+        let t = min(1, max(0, progress))
+        let rounded = 12 + 8 * t
+        let small = 12 - 7 * t
+        return Self(topLeft: rounded, topRight: rounded,
+                    bottomLeft: rightToLeft ? small : rounded,
+                    bottomRight: rightToLeft ? rounded : small,
+                    fixedDirection: true)
     }
 
     public func path(in rect: CGRect) -> Path {

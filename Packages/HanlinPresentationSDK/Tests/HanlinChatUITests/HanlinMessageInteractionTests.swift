@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 @testable import HanlinChatUI
 
@@ -61,6 +62,33 @@ struct HanlinMessageActionTests {
 
 @Suite("Sent message transition geometry")
 struct HanlinSendGeometryTests {
+    @Test func sendDurationClampsAndUsesMilliseconds() {
+        #expect(HanlinSendGeometry.duration(milliseconds: 100) == 0.25)
+        #expect(HanlinSendGeometry.duration(milliseconds: 650) == 0.65)
+        #expect(HanlinSendGeometry.duration(milliseconds: 2000) == 2)
+        #expect(HanlinSendGeometry.duration(milliseconds: 5000) == 2)
+        #expect(HanlinSendGeometry.duration(milliseconds: .nan) == HanlinSendGeometry.duration)
+    }
+
+    @Test func physicalBubbleContourMatchesThroughoutFlight() {
+        let bounds = CGRect(x: 0, y: 0, width: 120, height: 50)
+        for rtl in [false, true] {
+            let endpoint = HanlinMessageCorners.userMessage(rightToLeft: rtl)
+            #expect(endpoint.layoutDirectionBehavior == .fixed)
+            #expect(endpoint.bottomLeft == (rtl ? 5 : 20))
+            #expect(endpoint.bottomRight == (rtl ? 20 : 5))
+            #expect(endpoint.path(in: bounds).contains(CGPoint(x: 2, y: 48)) == rtl)
+            #expect(endpoint.path(in: bounds).contains(CGPoint(x: 118, y: 48)) == !rtl)
+            for i in 0...100 {
+                let p = CGFloat(i) / 100
+                let shape = HanlinMessageCorners.userMessage(rightToLeft: rtl, progress: p)
+                #expect(shape.layoutDirectionBehavior == .fixed)
+                #expect(rtl ? shape.bottomLeft <= shape.bottomRight : shape.bottomRight <= shape.bottomLeft)
+                #expect(shape.topLeft == shape.topRight)
+            }
+        }
+    }
+
     @Test func preservesPreviousTailAndReservesReplySpace() {
         let viewport: CGFloat = 640
         let height: CGFloat = 70
