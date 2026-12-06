@@ -7,12 +7,12 @@ import SwiftUI
 /// the SDK morph composer. Materials and content are supplied by the host.
 @MainActor
 public struct HanlinOrganizerDockLayers<Drawer: View, Composer: View>: View {
-    private let panelHeight: CGFloat
-    private let composerHeight: CGFloat
+    private let panelHeight: CGFloat?
+    private let composerHeight: CGFloat?
     private let drawerLayer: () -> Drawer
     private let composerLayer: () -> Composer
 
-    public init(panelHeight: CGFloat, composerHeight: CGFloat,
+    public init(panelHeight: CGFloat?, composerHeight: CGFloat?,
                 @ViewBuilder drawer: @escaping () -> Drawer,
                 @ViewBuilder composer: @escaping () -> Composer) {
         self.panelHeight = panelHeight

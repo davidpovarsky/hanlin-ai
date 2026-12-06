@@ -235,6 +235,28 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     public var body: some View {
+        // The original OrganizerDock back/front ZStack is the layer owner.
+        // Only the foreground's native action panel, launcher and editor
+        // participate in Morph glass merging. The accessory drawer must
+        // NEVER enter that GlassEffectContainer: merging erases its seam
+        // and replaces the shape of the foreground message bubble.
+        HanlinOrganizerDockLayers(
+            panelHeight: isExpanded ? nil : composerRowHeight + visibleDrawerHeight,
+            composerHeight: isExpanded ? nil : composerRowHeight
+        ) {
+            if let activeDrawer, visibleDrawerHeight > 0 {
+                drawerLayer(activeDrawer)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
+        } composer: {
+            foregroundGlass
+        }
+        .padding(.horizontal, HanlinMorphStyle.horizontalInset)
+        .padding(.top, HanlinMorphStyle.topInset * spacingScale)
+        .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
+    }
+
+    private var foregroundGlass: some View {
         GlassEffectContainer(spacing: HanlinMorphStyle.glassMergeDistance) {
             VStack(spacing: HanlinMorphStyle.panelInputSpacing) {
                 if isExpanded {
@@ -244,20 +266,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                             removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom))
                         ))
                 }
-                HanlinOrganizerDockLayers(panelHeight: composerRowHeight + visibleDrawerHeight,
-                                          composerHeight: composerRowHeight) {
-                    if let activeDrawer, visibleDrawerHeight > 0 {
-                        drawerLayer(activeDrawer)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
-                } composer: {
-                    composerRow
-                }
+                composerRow
             }
         }
-        .padding(.horizontal, HanlinMorphStyle.horizontalInset)
-        .padding(.top, HanlinMorphStyle.topInset * spacingScale)
-        .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
     }
 
     private var composerRowHeight: CGFloat {
@@ -268,29 +279,50 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         isExpanded ? 0 : (activeDrawer?.height ?? 0)
     }
 
-    // Same native glass container and namespace as the original composer.
-    // The back layer extends behind the ENTIRE front row; no separate
-    // gray card, negative padding, or coincidental overlap is involved.
+    // The historic OrganizerDock draws its drawer behind a distinct front
+    // composer, not as a peer effect that merges with the composer. Adapt
+    // the back layer to the newer two-lobed front shape: its material
+    // extends under the top of the editor but stops before the lower
+    // silhouette / plus-button neck. This is real ZStack overlap, not
+    // negative padding or a VStack with adjacent independent cards.
+    private var drawerUnderlap: CGFloat {
+        min(HanlinMorphStyle.inputCornerRadius, composerRowHeight * 0.43)
+    }
+
     private func drawerLayer(_ drawer: HanlinOrganizerDrawer) -> some View {
-        VStack(spacing: 0) {
-            drawer.content
-                .frame(maxWidth: .infinity)
-                .frame(height: visibleDrawerHeight, alignment: .top)
-                .clipped()
-            Spacer(minLength: composerRowHeight)
+        GlassEffectContainer(spacing: 0) {
+            VStack(spacing: 0) {
+                drawer.content
+                    .frame(maxWidth: .infinity)
+                    .frame(height: visibleDrawerHeight, alignment: .top)
+                    .clipped()
+                Color.clear
+                    .frame(height: drawerUnderlap)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: visibleDrawerHeight + drawerUnderlap, alignment: .top)
+            .background {
+                // Rear material and its outline belong only to this layer.
+                // A subtle system-background backing preserves the rear lip
+                // on white chats without installing a gray opaque card.
+                RoundedRectangle(cornerRadius: 27, style: .continuous)
+                    .fill(Color.primary.opacity(0.025))
+                    .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 27, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 27, style: .continuous)
+                            .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
+                    }
+                    .shadow(color: blue.opacity(0.10), radius: 5, y: 1)
+                    .allowsHitTesting(false)
+            }
+            // Narrow the rear lip just enough to read as an inserted layer.
+            // The foreground keeps its exact original width and location.
+            .padding(.horizontal, 5)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("hanlin-organizer-drawer")
         }
-        .frame(maxWidth: .infinity)
-        .frame(height: visibleDrawerHeight + composerRowHeight, alignment: .top)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous))
-        .glassEffectID("composer-active-drawer", in: glassNamespace)
-        .glassEffectTransition(.matchedGeometry)
-        .overlay {
-            RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous)
-                .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
-                .allowsHitTesting(false)
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-organizer-drawer")
     }
 
     private var composerRow: some View {
@@ -348,6 +380,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                         .allowsHitTesting(false)
                 }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-organizer-foreground-row")
     }
 
     private func toggleLauncher() {

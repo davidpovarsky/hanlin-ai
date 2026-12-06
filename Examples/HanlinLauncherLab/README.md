@@ -172,3 +172,18 @@ by the lab; the lab supplies only its handle and measured accessory content.
 Existing SDK callers have an optional default-nil drawer extension.
 The experiment preserves the 160pt/25% automatic cap, continuous resizing,
 65% maximum, attachment previews and exact capability editing.
+
+## 1.3.2 (12) — independent foreground and rear glass
+
+Build 11 shared a native GlassEffectContainer between the accessory drawer
+and the input/launcher. The actual iPad screenshots proved the material
+union erased the drawer and changed the original composer silhouette.
+Restore the native foreground glass container (action panel, input and
+launcher) as a stable subtree. The extracted original OrganizerDock
+back/front host places a separate rear glass container behind it. The rear
+material overlaps only the upper part of the original foreground, and ends
+before the lower silhouette, so attaching/removing media or capabilities
+does not reshape or displace the input or plus button. No new opaque card.
+The drawer height/drag and original content routes remain unchanged.
+SeparateDrawerUITests records empty/selected/collapsed/expanded screenshots
+and checks rear overlap plus foreground frame invariance across states.
