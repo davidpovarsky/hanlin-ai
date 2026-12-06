@@ -35,3 +35,11 @@ struct HanlinAppIntents: AppIntentsPackage {
         [HanlinApplicationIntentsPackage.self, HanlinNativePresentationIntentsPackage.self, HanlinExpoWidgetsIntentsPackage.self]
     }
 }
+
+/// Expose the original SDK shortcuts from the actual application target.
+/// The original provider remains the sole source of intent/phrase definitions.
+struct HanlinAppShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        return ChavrusaChatShortcuts.appShortcuts
+    }
+}
