@@ -14,15 +14,18 @@ public struct HanlinMessageImageAttachments: View {
     private let copyImage: ((UIImage) -> Void)?
     private let saveImage: ((UIImage) -> Void)?
     private let inlineMaxWidth: CGFloat?
+    private let sendFrameKeys: [String]
+    private let sendFrameStore: HanlinSendFrameStore?
     @Environment(\.layoutDirection) private var direction
 
     public init(images: [UIImage], isAssistant: Bool = false, temporaryRecord: Bool = false,
                 onOpen: ((UIImage) -> Void)? = nil, copyImage: ((UIImage) -> Void)? = nil,
-                saveImage: ((UIImage) -> Void)? = nil, inlineMaxWidth: CGFloat? = nil) {
+                saveImage: ((UIImage) -> Void)? = nil, inlineMaxWidth: CGFloat? = nil, sendFrameKeys: [String] = [], sendFrameStore: HanlinSendFrameStore? = nil) {
         self.images = images; self.isAssistant = isAssistant
         self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
         self.copyImage = copyImage; self.saveImage = saveImage
         self.inlineMaxWidth = inlineMaxWidth
+        self.sendFrameKeys = sendFrameKeys; self.sendFrameStore = sendFrameStore
     }
 
     public var body: some View {
@@ -94,6 +97,7 @@ public struct HanlinMessageImageAttachments: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .hanlinSendFrame(sendFrameKeys.indices.contains(index) ? sendFrameKeys[index] : nil, store: sendFrameStore)
         .contextMenu {
             HanlinMessageActionMenu(actions: imageActions(for: image))
         }

@@ -407,6 +407,7 @@ private struct LabFileTile: View {
     let hebrew: Bool
     let onPreview: () -> Void
     let onRemove: () -> Void
+    var sendFrameStore: HanlinSendFrameStore? = nil
     @State private var entry: LabFileThumbnailCache.Entry?
     @State private var thumbnailFinished = false
 
@@ -433,6 +434,7 @@ private struct LabFileTile: View {
                     ? (entry?.source ?? (thumbnailFinished ? "system-glyph" : "pending"))
                     : (hebrew ? "קובץ מצורף" : "Attached file"))
                 .accessibilityIdentifier("lab-preview-file-" + file.id.uuidString)
+                .hanlinSendFrame("source:" + file.id.uuidString, store: sendFrameStore)
                 Button(action: onRemove) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 20))
@@ -481,6 +483,7 @@ struct LabActiveDrawerContent: View {
     let addFile: () -> Void
     let editCapability: (HanlinCapabilityAttachment) -> Void
     let editMode: (String) -> Void
+    var sendFrameStore: HanlinSendFrameStore? = nil
 
     private var modeChips: [HanlinDetachedCapability] {
         var values: [HanlinDetachedCapability] = []
@@ -497,6 +500,7 @@ struct LabActiveDrawerContent: View {
                 HanlinCapabilityAttachmentChips(attachments: store.attachments,
                     capabilities: store.descriptors, onEdit: editCapability,
                     onRemove: store.removeAttachment)
+                    .hanlinSendFrame("source:capabilities", store: sendFrameStore)
             }
             if !modeChips.isEmpty {
                 HanlinDetachedCapabilityChips(capabilities: modeChips, availableWidth: width,
@@ -555,6 +559,7 @@ struct LabActiveDrawerContent: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel(hebrew ? "הצגת תמונה" : "Preview image")
                         .accessibilityIdentifier("lab-preview-image-" + item.id.uuidString)
+                        .hanlinSendFrame("source:" + item.id.uuidString, store: sendFrameStore)
                         Button { removeImage(item.id) } label: {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.system(size: 20))
@@ -572,7 +577,7 @@ struct LabActiveDrawerContent: View {
                 ForEach(files) { file in
                     LabFileTile(file: file, hebrew: hebrew,
                         onPreview: { onPreview(.file(file)) },
-                        onRemove: { removeFile(file.id) })
+                        onRemove: { removeFile(file.id) }, sendFrameStore: sendFrameStore)
                 }
                 Menu {
                     Button(action: addFile) { Label(hebrew ? "קבצים" : "Files", systemImage: "doc") }.disabled(files.count >= 5)

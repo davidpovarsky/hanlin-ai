@@ -974,6 +974,15 @@ private struct LabChat: View {
     @State private var cameraUnavailable = false
     @State private var transcriptPosition = ScrollPosition(edge: .bottom)
     @State private var transcriptFollow = ChatAutoFollowController()
+    @State private var sendFrames = HanlinSendFrameStore()
+    @State private var sendAnchorID: UUID?
+    @State private var sendReplyID: UUID?
+    @State private var holdSendAnchor = false
+    @State private var sendUserHeight: CGFloat = 0
+    @State private var sendReplyHeight: CGFloat = 0
+    @State private var flightID: UUID?
+    @State private var flightParts: [HanlinSendFlightPart] = []
+    @State private var flightProgress: CGFloat = 0
 
     private var hebrew: Bool { direction == .rightToLeft }
     private var draft: Binding<String> {
@@ -1050,12 +1059,122 @@ private struct LabChat: View {
     }
 
     private func send() {
-        if session.isResponseActive { session.stop() }
-        else {
-            session.sendDraft()
-            query = nil
-            closePanel()
+        if session.isResponseActive { session.stop(); return }
+        guard session.canSendDraft else { return }
+        let value = session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Capture immutable visual values BEFORE the authoritative draft is cleared.
+        var parts: [HanlinSendFlightPart] = []
+        let drawer = sendFrames.frame("source:drawer")
+        func append(_ key: String, _ visual: HanlinSendFlightPart.Visual, source: CGRect? = nil) {
+            guard let frame = source ?? sendFrames.frame("source:" + key) else { return }
+            // Horizontally scrolled-away draft thumbnails do not fly out of
+            // invisible space. They appear at their real destination on arrival.
+            if key != "text", let drawer, !drawer.intersects(frame) { return }
+            parts.append(.init(id: key, source: frame, destination: frame, visual: visual))
         }
+        if !reduceMotion {
+            if !value.isEmpty {
+                let text = sendFrames.captureText(value)
+                append("text", .text(value, text?.image, rightToLeft: hebrew),
+                       source: text?.frame ?? sendFrames.frame("source:editor"))
+            }
+            for image in session.images { append(image.id.uuidString, .photo(image.image)) }
+            for file in session.files {
+                if let image = file.imagePreview { append(file.id.uuidString, .photo(image)) }
+                else { append(file.id.uuidString, .file(file.url, LabFileThumbnailCache.shared.cached(file.id)?.image)) }
+            }
+            let chosen = session.plugins.selected
+            if !chosen.isEmpty {
+                let chips = AnyView(HStack(spacing: 5) {
+                    ForEach(chosen) { item in LabSelectionChip(item: item, hebrew: hebrew) }
+                })
+                append("capabilities", .content(chips, chips))
+            }
+        }
+        sendFrames.removeTargets()
+        flightProgress = 0
+        session.sendDraft()
+        guard session.messages.count >= 2, let user = session.messages.dropLast().last, user.isUser else { return }
+        sendAnchorID = user.id
+        sendReplyID = session.messages.last?.id
+        holdSendAnchor = true
+        sendUserHeight = 0
+        sendReplyHeight = 0
+        flightParts = parts
+        flightID = parts.isEmpty ? nil : user.id
+        transcriptFollow.pauseFollowing(reason: "sent-message-anchor")
+        query = nil
+        closePanel()
+    }
+
+    private func finishSendFlight(_ id: UUID) {
+        guard flightID == id else { return }
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { flightID = nil; flightParts = []; flightProgress = 0 }
+    }
+
+    private func positionSentMessage(_ id: UUID) async {
+        // Wait for the real lazy row, not an assumed offset. The extra
+        // trailing space makes the requested near-top position reachable even
+        // before the assistant has generated any text.
+        var mounted = false
+        for attempt in 0..<14 {
+            guard !Task.isCancelled, sendAnchorID == id, holdSendAnchor else { finishSendFlight(id); return }
+            if sendFrames.frame("target:row") != nil, sendFrames.frame("viewport") != nil {
+                mounted = true; break
+            }
+            if attempt == 5 {
+                // A send from a distant historical offset may not have mounted
+                // the new lazy row. Bring it into layout without animating twice.
+                transcriptPosition.scrollTo(id: id, anchor: .init(x: 0.5, y: 0.08))
+            }
+            try? await Task.sleep(for: .milliseconds(16))
+        }
+        guard !Task.isCancelled, sendAnchorID == id, holdSendAnchor else { finishSendFlight(id); return }
+        guard mounted, let row = sendFrames.frame("target:row"),
+              let viewport = sendFrames.frame("viewport") else {
+            transcriptPosition.scrollTo(id: id, anchor: .init(x: 0.5, y: 0.08))
+            finishSendFlight(id)
+            return
+        }
+        let fraction = HanlinSendGeometry.anchor(viewport: viewport.height, messageHeight: row.height)
+        let desiredTop = viewport.minY + fraction * max(0, viewport.height-row.height)
+        var shift = desiredTop-row.minY
+        // The first message and short histories clamp at the actual scroll
+        // bounds; the flight must land at that same physical endpoint.
+        if let sample = sendFrames.scrollSample, let range = sample.layout.validOffsetRange {
+            let wanted = sample.contentOffsetY - Double(shift)
+            let clamped = min(range.upperBound, max(range.lowerBound, wanted))
+            shift = CGFloat(sample.contentOffsetY-clamped)
+        }
+        let resolved = flightParts.compactMap { part -> HanlinSendFlightPart? in
+            guard let target = sendFrames.frame("target:" + part.id) else { return nil }
+            return .init(id: part.id, source: part.source,
+                         destination: target.offsetBy(dx: 0, dy: shift), visual: part.visual)
+        }
+        let anchor = UnitPoint(x: 0.5, y: fraction)
+        if reduceMotion || flightID != id || resolved.isEmpty {
+            transcriptPosition.scrollTo(id: id, anchor: anchor)
+            finishSendFlight(id)
+            return
+        }
+        flightParts = resolved
+        await Task.yield()
+        guard !Task.isCancelled, flightID == id, holdSendAnchor else { finishSendFlight(id); return }
+        // One timing curve drives the transcript and every in-flight item.
+        withAnimation(.timingCurve(0.18, 0.78, 0.20, 1, duration: HanlinSendGeometry.duration)) {
+            transcriptPosition.scrollTo(id: id, anchor: anchor)
+            flightProgress = 1
+        }
+        try? await Task.sleep(for: .milliseconds(420))
+        finishSendFlight(id)
+    }
+
+    private func resetSendAnchor() {
+        if let flightID { finishSendFlight(flightID) }
+        sendAnchorID = nil; sendReplyID = nil; holdSendAnchor = false
+        sendUserHeight = 0; sendReplyHeight = 0
     }
 
     private func openMode(_ page: String) {
@@ -1197,7 +1316,8 @@ private struct LabChat: View {
             removeImage: session.removeImage, removeFile: session.removeFile,
             addPhoto: openPhotos, addCamera: openCamera,
             addFile: { closePanel(); if session.files.count < 5 { showsFiles = true } },
-            editCapability: editAttachment, editMode: openMode)
+            editCapability: editAttachment, editMode: openMode, sendFrameStore: sendFrames)
+            .hanlinSendFrame("source:drawer", store: sendFrames)
     }
 
     var body: some View {
@@ -1215,24 +1335,42 @@ private struct LabChat: View {
                 natural: natural, manual: drawerManualHeight)
             let automatic = LabDrawerGeometry.height(available: geo.size.height, input: inputHeight,
                 natural: natural, manual: nil)
+            let composerClearance = max(inputHeight + (hasDrawer && !isExpanded ? drawerHeight : 0) + 34, measuredChromeHeight + 8)
+            let transcriptClearance = sendAnchorID == nil ? composerClearance :
+                HanlinSendGeometry.reserve(viewport: geo.size.height, userHeight: sendUserHeight,
+                                           replyHeight: sendReplyHeight, composer: composerClearance)
             HanlinChatView(shell: .init(id: "hanlin.standard", title: "Hanlin"),
                            showsComposerBackdrop: false) {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         ForEach(session.messages) { message in
+                            let measuresSendHeight = message.id == sendAnchorID || message.id == sendReplyID
                             LabMessageRow(message: message, session: session,
                                           containerWidth: max(1, min(820, geo.size.width) - 32),
-                                          onOpenAttachment: openAttachment)
+                                          onOpenAttachment: openAttachment,
+                                          sendFrameStore: message.id == sendAnchorID ? sendFrames : nil)
+                                .hanlinSendFrame(message.id == sendAnchorID ? "target:row" : nil, store: sendFrames)
+                                .onGeometryChange(for: CGFloat.self) { proxy in
+                                    measuresSendHeight ? proxy.size.height : 0
+                                } action: { height in
+                                    guard height > 0 else { return }
+                                    if message.id == sendAnchorID, abs(height-sendUserHeight) > 0.5 { sendUserHeight = height }
+                                    if message.id == sendReplyID, abs(height-sendReplyHeight) > 0.5 { sendReplyHeight = height }
+                                }
+                                .opacity(flightID == message.id ? 0 : 1)
+                                .accessibilityHidden(flightID == message.id)
                                 .hanlinMotionInScrollViewport()
                                 .id(message.id)
                         }
                     }
+                    .scrollTargetLayout()
                     .padding(16)
-                    .padding(.bottom, max(inputHeight + (hasDrawer && !isExpanded ? drawerHeight : 0) + 34, measuredChromeHeight + 8))
+                    .padding(.bottom, transcriptClearance)
                     .frame(maxWidth: 820)
                     .frame(maxWidth: .infinity)
                 }
                 .accessibilityIdentifier("lab-transcript-scroll")
+                .hanlinSendFrame("viewport", store: sendFrames)
                 .defaultScrollAnchor(.bottom, for: .initialOffset)
                 .defaultScrollAnchor(.bottom, for: .alignment)
                 .scrollPosition($transcriptPosition)
@@ -1244,10 +1382,11 @@ private struct LabChat: View {
                         bottomInset: Double(geometry.contentInsets.bottom)),
                         contentOffsetY: Double(geometry.contentOffset.y))
                 } action: { old, new in
+                    sendFrames.scrollSample = new
                     transcriptFollow.updatePosition(new)
                     // Only follow real live content changes. Historical remount
                     // and user-driven scrolling do not request a bottom jump.
-                    if session.isResponseActive,
+                    if session.isResponseActive, !holdSendAnchor,
                        old.layout != new.layout {
                         transcriptFollow.scheduleScroll(animated: false) { _ in
                             transcriptPosition.scrollTo(edge: .bottom)
@@ -1257,6 +1396,10 @@ private struct LabChat: View {
                 .onScrollPhaseChange { _, phase in
                     switch phase {
                     case .tracking, .interacting, .decelerating:
+                        if holdSendAnchor {
+                            holdSendAnchor = false
+                            if let flightID { finishSendFlight(flightID) }
+                        }
                         if !transcriptFollow.state.isUserInteracting {
                             transcriptFollow.userInteractionBegan()
                         }
@@ -1266,12 +1409,21 @@ private struct LabChat: View {
                     }
                 }
                 .onChange(of: session.messages.count) { old, new in
+                    if let id = sendAnchorID, !session.messages.contains(where: { $0.id == id }) { resetSendAnchor() }
                     if new > old {
-                        transcriptFollow.beginRun()
-                        transcriptPosition.scrollTo(edge: .bottom)
+                        if let id = sendAnchorID, session.messages.dropLast().last?.id == id {
+                            transcriptFollow.pauseFollowing(reason: "sent-message-anchor")
+                        } else {
+                            resetSendAnchor()
+                            transcriptFollow.beginRun()
+                            transcriptPosition.scrollTo(edge: .bottom)
+                        }
                     }
                 }
-                .onDisappear { transcriptFollow.invalidateLayout() }
+                .task(id: sendAnchorID) {
+                    if let id = sendAnchorID { await positionSentMessage(id) }
+                }
+                .onDisappear { resetSendAnchor(); transcriptFollow.invalidateLayout() }
             } composer: {
                 VStack(spacing: 0) {
                     HanlinMorphComposer(
@@ -1321,11 +1473,13 @@ private struct LabChat: View {
                                     text: draft, textHeight: $editorHeight,
                                     placeholderText: labels.placeholder, minHeight: 38,
                                     maxHeight: 110, onSendMessage: send,
+                                    onLifecycleEvent: { view, event in sendFrames.observeEditor(view, event: event) },
                                     readCurrentTextState: { session.draft.snapshot },
                                     onCapabilityQueryChange: { query = $0 },
                                     selectionRequest: selectionRequest)
                                     .frame(height: max(38, editorHeight))
                                     .frame(maxWidth: .infinity)
+                                    .hanlinSendFrame("source:editor", store: sendFrames)
                                 Button(action: send) {
                                     Image(systemName: session.isResponseActive ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
@@ -1351,6 +1505,12 @@ private struct LabChat: View {
                 .padding(.horizontal, 6)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
+                }
+            }
+            .overlay {
+                if flightID != nil {
+                    HanlinMessageSendTransition(parts: flightParts, progress: flightProgress)
+                        .transition(.identity)
                 }
             }
         }
@@ -1498,6 +1658,7 @@ private struct LabMessageRow: View {
     let session: LabSession
     let containerWidth: CGFloat
     let onOpenAttachment: (LabAttachmentPreview) -> Void
+    var sendFrameStore: HanlinSendFrameStore? = nil
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
     @Environment(\.colorScheme) private var colorScheme
@@ -1572,10 +1733,10 @@ private struct LabMessageRow: View {
     private var right: HorizontalAlignment { direction == .rightToLeft ? .leading : .trailing }
     private var rightAlignment: Alignment { Alignment(horizontal: right, vertical: .center) }
 
-    private var sentMedia: [(image: UIImage, attachment: LabAttachmentPreview)] {
-        message.imageAttachments.map { ($0.image, .image($0)) }
+    private var sentMedia: [(id: UUID, image: UIImage, attachment: LabAttachmentPreview)] {
+        message.imageAttachments.map { ($0.id, $0.image, .image($0)) }
         + message.fileAttachments.compactMap { file in
-            file.imagePreview.map { ($0, .file(file)) }
+            file.imagePreview.map { (file.id, $0, .file(file)) }
         }
     }
 
@@ -1592,6 +1753,7 @@ private struct LabMessageRow: View {
                             }
                         }
                         .accessibilityIdentifier("sent-plugin-snapshot")
+                        .hanlinSendFrame("target:capabilities", store: sendFrameStore)
                     }
                     if !sentMedia.isEmpty {
                         HanlinMessageImageAttachments(images: sentMedia.map(\.image),
@@ -1600,15 +1762,19 @@ private struct LabMessageRow: View {
                                     onOpenAttachment(item.attachment)
                                 }
                             }, copyImage: { UIPasteboard.general.image = $0 },
-                            inlineMaxWidth: min(420, containerWidth * 0.72))
+                            inlineMaxWidth: min(420, containerWidth * 0.72),
+                            sendFrameKeys: sentMedia.map { "target:" + $0.id.uuidString },
+                            sendFrameStore: sendFrameStore)
                     }
                     ForEach(message.fileAttachments.filter { $0.imagePreview == nil }) { file in
                         LabSentFileRow(file: file, width: min(260, containerWidth * 0.72)) {
                             onOpenAttachment(.file(file))
                         }
+                        .hanlinSendFrame("target:" + file.id.uuidString, store: sendFrameStore)
                     }
                     if !message.text.isEmpty {
-                        HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth, physicalRight: true) {
+                        HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth, physicalRight: true,
+                            sendFrameKey: sendFrameStore == nil ? nil : "target:text", sendFrameStore: sendFrameStore) {
                             HanlinMessageActionMenu(actions: actions.userMenu)
                         }
                         .layoutPriority(1)

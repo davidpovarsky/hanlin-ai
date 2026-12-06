@@ -58,4 +58,26 @@ struct HanlinMessageActionTests {
         #expect(unavailable.map(\.id) == ["translate", "save-personal"])
     }
 }
+
+@Suite("Sent message transition geometry")
+struct HanlinSendGeometryTests {
+    @Test func preservesPreviousTailAndReservesReplySpace() {
+        let viewport: CGFloat = 640
+        let height: CGFloat = 70
+        let anchor = HanlinSendGeometry.anchor(viewport: viewport, messageHeight: height)
+        #expect(abs(anchor * (viewport - height) - 56) < 0.001)
+        #expect(HanlinSendGeometry.anchor(viewport: 300, messageHeight: 400) == 0)
+        #expect(HanlinSendGeometry.reserve(viewport: 640, userHeight: 70, replyHeight: 40, composer: 100) == 458)
+        #expect(HanlinSendGeometry.reserve(viewport: 640, userHeight: 70, replyHeight: 550, composer: 100) == 100)
+    }
+
+    @Test func interpolatesAndClampsAllFourRectCoordinates() {
+        let source = CGRect(x: 40, y: 600, width: 240, height: 28)
+        let destination = CGRect(x: 180, y: 100, width: 120, height: 48)
+        #expect(HanlinSendGeometry.frame(from: source, to: destination, progress: -1) == source)
+        #expect(HanlinSendGeometry.frame(from: source, to: destination, progress: 0.5) ==
+            CGRect(x: 110, y: 350, width: 180, height: 38))
+        #expect(HanlinSendGeometry.frame(from: source, to: destination, progress: 2) == destination)
+    }
+}
 #endif

@@ -12,13 +12,16 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     public let temporaryRecord: Bool
     private let menu: Menu
     private let physicalRight: Bool
+    private let sendFrameKey: String?
+    private let sendFrameStore: HanlinSendFrameStore?
     @Environment(\.layoutDirection) private var direction
     @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(text: String, containerWidth: CGFloat, temporaryRecord: Bool = false,
-                physicalRight: Bool = false, @ViewBuilder contextMenu: () -> Menu) {
+                physicalRight: Bool = false, sendFrameKey: String? = nil, sendFrameStore: HanlinSendFrameStore? = nil, @ViewBuilder contextMenu: () -> Menu) {
         self.text = text; self.containerWidth = containerWidth
         self.temporaryRecord = temporaryRecord; self.physicalRight = physicalRight; menu = contextMenu()
+        self.sendFrameKey = sendFrameKey; self.sendFrameStore = sendFrameStore
     }
 
     private var bubbleShape: HanlinMessageCorners {
@@ -42,11 +45,12 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
         .contentShape(.contextMenuPreview, bubbleShape)
         .contextMenu { menu }
         .fixedSize(horizontal: false, vertical: true)
+        .hanlinSendFrame(sendFrameKey, store: sendFrameStore)
         .frame(maxWidth: containerWidth * 0.75, alignment: physicalRight && direction == .rightToLeft ? .leading : .trailing)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(text)
         .accessibilityIdentifier("hanlin-user-bubble")
-        .transition(.move(edge: .trailing).combined(with: .opacity))
+        .transition(sendFrameKey == nil ? .move(edge: .trailing).combined(with: .opacity) : .identity)
         .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: text.isEmpty)
     }
 

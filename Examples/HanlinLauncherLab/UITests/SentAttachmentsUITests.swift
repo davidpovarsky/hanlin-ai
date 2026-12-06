@@ -148,4 +148,42 @@ final class SentAttachmentsUITests: XCTestCase {
         capture("30-five-photos-ltr", app)
     }
 
+    func testSendAnchorsNearTopAndPreservesPositionDuringResponse() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabScrollStabilityFixture", "-LabSentLTR"]
+        app.launch()
+        let editor = app.textViews["hanlin-chat-input"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 15))
+        editor.tap()
+        let text = "A new message after reading the previous reply"
+        editor.typeText(text)
+        let scroll = app.scrollViews["lab-transcript-scroll"]
+        let send = app.buttons["lab-send"]
+        XCTAssertTrue(send.isHittable)
+        let sourceY = editor.frame.midY
+        send.tap()
+        let bubble = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == %@ AND label == %@", "hanlin-user-bubble", text)).firstMatch
+        XCTAssertTrue(bubble.waitForExistence(timeout: 12))
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard bubble.exists, bubble.isHittable else { return false }
+            let y = bubble.frame.minY - scroll.frame.minY
+            return y >= -5 && y <= max(95, scroll.frame.height * 0.22)
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 7), .completed,
+                       "New message should arrive near the top, not remain at the composer")
+        XCTAssertLessThan(bubble.frame.midY, sourceY - 50)
+        let anchoredY = bubble.frame.minY
+        capture("31-send-near-top", app)
+        // Streaming the reply must not immediately pull the sent row back down.
+        let status = app.staticTexts["motion-status"]
+        if status.exists {
+            let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "Finished"), object: status)
+            _ = XCTWaiter.wait(for: [done], timeout: 12)
+        } else { Thread.sleep(forTimeInterval: 3) }
+        XCTAssertTrue(bubble.exists)
+        XCTAssertEqual(bubble.frame.minY, anchoredY, accuracy: 28)
+        capture("31-send-after-stream", app)
+    }
+
 }
