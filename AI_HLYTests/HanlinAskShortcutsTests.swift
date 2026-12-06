@@ -1,7 +1,12 @@
 import AppIntents
 import Foundation
+import HanlinAgentCore
+import HanlinChatCore
 import HanlinPlatformContracts
 import HanlinHostContracts
+import HanlinRichUI
+import HanlinPresentationKit
+import SwiftData
 import Testing
 import UniformTypeIdentifiers
 @testable import AI_Hanlin
@@ -633,5 +638,542 @@ struct HanlinAskRestrictedCapabilityTests {
 
     private func schemaNames(_ schemas: [[String: Any]]) -> Set<String> {
         Set(schemas.compactMap { ($0["function"] as? [String: Any])?["name"] as? String })
+    }
+}
+
+/// These cases exercise the original SwiftData rows, canonical transient store,
+/// stream projection and main-queue presentation writer. No external provider
+/// endpoint is called; the original engine and request pipeline use local HTTP bytes.
+@MainActor
+@Suite("Ask Hanlin temporary conversation ownership", .serialized)
+struct HanlinAskTemporaryConversationTests {
+    @Test func twoActualControllerTurnsReuseTheSameTransientCanonicalHistory() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), host = UUID().uuidString.lowercased() + ".temporary-owner.invalid"
+            HanlinAskTemporaryURLProtocol.configure(host: host, answers: ["First original answer", "Second original answer"])
+            defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
+            f.provider.requestURL = "https://" + host + "/v1/chat/completions"
+            try f.context.save()
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.protocolClasses = [HanlinAskTemporaryURLProtocol.self]
+            var first: HanlinConversationController? = try HanlinConversationController(application: f.application,
+                conversationID: owner.conversationID, temporaryOwner: owner,
+                chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+            weak var released = first
+            let stream = try #require(first).send(.init(text: "First original question", modelRecordID: f.model.id,
+                tools: false, systemMessage: "Original temporary owner acceptance", userInitiated: false))
+            for try await _ in stream { }
+            #expect(first?.state == .completed)
+            #expect(first?.messages.contains { $0.text == "First original answer" } == true)
+            let before = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true))
+            #expect(!before.entries.isEmpty)
+            first = nil
+            #expect(released == nil)
+            let second = try HanlinConversationController(application: f.application,
+                conversationID: owner.conversationID, temporaryOwner: owner,
+                chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+            let followup = try second.send(.init(text: "Second original question", modelRecordID: f.model.id,
+                tools: false, systemMessage: "Original temporary owner acceptance", userInitiated: false))
+            for try await _ in followup { }
+            let bodies = HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies
+            #expect(second.state == .completed && bodies.count == 2)
+            let continuationBody = String(decoding: try #require(bodies.last), as: UTF8.self)
+            #expect(continuationBody.contains("First original question") && continuationBody.contains("First original answer"))
+            #expect(continuationBody.contains("Second original question"))
+            #expect(second.messages.filter { $0.role == "assistant" }.map(\.text) == ["First original answer", "Second original answer"])
+            let after = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true))
+            #expect(after.revision > before.revision && after.entries.count > before.entries.count)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func closeCancelsTheActualPausedProviderAndItsQueuedRichWrite() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), host = UUID().uuidString.lowercased() + ".temporary-owner.invalid"
+            HanlinAskTemporaryURLProtocol.configure(host: host, answers: ["Late answer must not return"], pauseFirst: true)
+            defer { HanlinAskTemporaryURLProtocol.remove(host: host) }
+            f.provider.requestURL = "https://" + host + "/v1/chat/completions"
+            try f.context.save()
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.protocolClasses = [HanlinAskTemporaryURLProtocol.self]
+            let controller = try HanlinConversationController(application: f.application,
+                conversationID: owner.conversationID, temporaryOwner: owner,
+                chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
+            let updates = try controller.send(.init(text: "Pause this original request", modelRecordID: f.model.id,
+                tools: false, systemMessage: "Original temporary owner cancellation", userInitiated: false))
+            let consumer = Task { @MainActor in for try await _ in updates { } }
+            defer { consumer.cancel(); controller.stop() }
+            let deadline = Date().addingTimeInterval(20)
+            while HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies.isEmpty && Date() < deadline {
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            #expect(controller.isRunning)
+            try #require(HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies.count == 1)
+            let admission = try #require(controller.lastAdmission)
+            let row = try #require(owner.record.messages?.first { $0.id == admission.responseRowID })
+            let rich = owner.richPresentation
+            let state = try #require(rich.state(for: row, conversation: owner.record,
+                conversationID: owner.conversationID, context: f.context, temporary: true))
+            let originalBytes = row.presentationSnapshotData
+            state.set(.string("Queued immediately before close"), for: "field")
+            #expect(rich.hasPendingSnapshotWrites)
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            let result = await consumer.result
+            if case .success = result { Issue.record("A cancelled original provider request completed successfully") }
+            #expect(controller.state == .cancelled && owner.isClosed)
+            #expect(row.presentationSnapshotData == originalBytes && !rich.hasPendingSnapshotWrites)
+            #expect(row.text?.contains("Late answer") != true && owner.record.messages == nil)
+            #expect(!HanlinAskTemporaryURLProtocol.releasePaused(host: host))
+            #expect(HanlinAskTemporaryURLProtocol.snapshot(host: host).bodies.count == 1)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func originalModelSelectionCreatesANeverInsertedConversation() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            #expect(owner.record.selectedModelID == f.model.id)
+            #expect(owner.record.name == "Temporary original owner")
+            #expect(try f.application.temporaryConversation(owner.conversationID).id == owner.conversationID)
+            #expect(throws: HanlinApplicationError.self) { try f.application.conversation(owner.conversationID) }
+            #expect(throws: HanlinApplicationError.self) { try f.application.createTemporaryConversation(modelID: UUID()) }
+            f.model.isHidden = true
+            #expect(throws: HanlinApplicationError.self) { try f.application.createTemporaryConversation(modelID: f.model.id) }
+            f.model.isHidden = false
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func originalRichSearchSplitAndCanvasProjectionRemainsDetached() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner)
+            let first = projection.assistantMessage
+            let resource = Resource(icon: "link", title: "Original temporary source", link: "https://example.org/temporary")
+            projection.consume(StreamData(content: "Original first segment", reasoning: "<think>Original reasoning</think>",
+                resources: [resource], searchEngine: "Original search", search_text: "Actual source text",
+                events: [.init(type: "calendar", title: "Original event")],
+                code_info: [.init(codeType: "python", code: "1 + 1", output: "2")],
+                canvas_info: .init(title: "Original canvas", content: "Retained in memory", type: "text")))
+            projection.consume(StreamData(splitMarkers: .init(groupID: first.groupID,
+                modelName: "temporary-model", modelDisplayName: "Temporary model")))
+            projection.consume(StreamData(content: "Original second segment", errorInfo: "length"))
+            try projection.finish()
+            #expect(projection.completionStatus == "completed")
+            #expect(first.text == "Original first segment")
+            #expect(first.reasoning?.contains("<think>") == false)
+            #expect(first.resources?.first?.link == resource.link)
+            #expect(first.events?.first?.title == "Original event")
+            #expect(first.codeBlockData?.first?.output == "2")
+            #expect(owner.record.canvas?.content == "Retained in memory")
+            #expect(owner.record.canvas?.history == ["Retained in memory"])
+            #expect(projection.messages.filter { $0.role == "assistant" }.count == 2)
+            #expect(projection.messages.contains { $0.role == "search" && $0.text == "Actual source text" })
+            #expect(projection.messages.contains { $0.role == "information" })
+            #expect(owner.record.messages?.map(\.id) == projection.messages.map(\.id))
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func originalFailureProjectionCannotInsertTemporaryRows() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner)
+            projection.fail(FixtureFailure())
+            try projection.requireNoPersistenceFailure()
+            #expect(projection.assistantMessage.role == "error")
+            #expect(projection.assistantMessage.text?.contains("Original temporary failure") == true)
+            #expect(projection.groupBeginMessage.agentRun?.status == .failed)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func originalCancellationKeepsItsNoticeWithoutSaving() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner)
+            projection.consume(StreamData(content: "Partial original answer"))
+            projection.cancel()
+            try projection.requireNoPersistenceFailure()
+            #expect(projection.completionStatus == "cancelled")
+            #expect(projection.groupBeginMessage.agentRun?.status == .cancelled)
+            #expect(projection.messages.last?.role == "information")
+            #expect(projection.messages.last?.text?.contains("🛑") == true)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func controllerRecreationKeepsTheOriginalCanonicalStoreAndScene() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            var first: HanlinConversationController? = try f.application.temporaryConversationController(owner.conversationID)
+            weak var released = first
+            let originalSessionOwner = try #require(first).sessionOwner
+            let scene = owner.sceneID
+            try await originalSessionOwner.restoreHistory(conversation: owner.record, conversationID: owner.conversationID,
+                sceneID: scene, temporary: true, modelContext: f.context)
+            let replacement = try originalSessionOwner.clearHistory(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true, replacementText: "Original transient revision")
+            try owner.admit(replacement)
+            try owner.replaceProjection([replacement])
+            let before = try #require(originalSessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true))
+            first = nil
+            #expect(released == nil)
+            let second = try f.application.temporaryConversationController(owner.conversationID)
+            #expect(second.isTemporary && second.sessionOwner === originalSessionOwner && owner.sceneID == scene)
+            try await second.sessionOwner.restoreHistory(conversation: owner.record, conversationID: owner.conversationID,
+                sceneID: scene, temporary: true, modelContext: f.context)
+            #expect(try second.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true) == before)
+            #expect(second.messages.first?.text == "Original transient revision")
+            #expect(owner.record.agentSDKRecordData == nil)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func sameIdentifiersAndReparentingCannotTransferTemporaryOwnership() async throws {
+        try await withFixture { f in
+            let first = try f.create(), second = try f.create()
+            let projection = try f.projection(first), row = projection.assistantMessage
+            let replacement = ChatMessages(role: "assistant", text: "Foreign same ID", record: first.record)
+            replacement.id = row.id
+            #expect(throws: HanlinHostError.self) { try first.admit(replacement) }
+            row.record = second.record
+            #expect(throws: HanlinHostError.self) { try second.admit(row) }
+            row.record = first.record
+            let foreignContext = ModelContext(f.application.modelContainer)
+            #expect(throws: HanlinHostError.self) {
+                try first.performMutation(on: first.record, in: foreignContext) { _ in row.text = "Wrong context" }
+            }
+            #expect(row.text == "")
+            replacement.record = nil
+            try first.replaceProjection([row])
+            try second.replaceProjection([])
+            try f.verifyNeverInserted(first)
+            try f.verifyNeverInserted(second)
+        }
+    }
+
+    @Test func closeRevokesTheLeaseAndJoinsItsActualRetainedProducer() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), gate = TailGate()
+            let lease = try HanlinConversationRunLease.acquire(container: f.application.modelContainer,
+                conversationID: owner.conversationID)
+            defer { lease.release(); gate.release() }
+            let producer = Task { @MainActor in await gate.wait() }
+            owner.trackRetirement(producer)
+            for _ in 0..<1_000 where !gate.entered { await Task.yield() }
+            try #require(gate.entered)
+            var finished = false
+            let close = Task { @MainActor in
+                try await f.application.closeTemporaryConversation(owner.conversationID)
+                finished = true
+            }
+            for _ in 0..<1_000 where !owner.isClosed { await Task.yield() }
+            #expect(owner.isClosed && lease.isRevoked && !finished)
+            #expect(throws: HanlinHostError.self) { try owner.requireCurrent() }
+            gate.release()
+            try await close.value
+            #expect(finished && gate.finished)
+            #expect(throws: HanlinApplicationError.self) { try f.application.temporaryConversation(owner.conversationID) }
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func closeClearsOriginalTransientChildrenSecretsAndCanonicalHistory() async throws {
+        try await withFixture { f in
+            let owner = try f.create()
+            try await owner.sessionOwner.restoreHistory(conversation: owner.record, conversationID: owner.conversationID,
+                sceneID: owner.sceneID, temporary: true, modelContext: f.context)
+            let replacement = try owner.sessionOwner.clearHistory(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true, replacementText: "Original temporary history")
+            try owner.admit(replacement)
+            try owner.replaceProjection([replacement])
+            let before = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true))
+            let childID = UUID()
+            let child = HanlinAppConversationStore(context: f.context, conversation: owner.record, namespace: owner.namespace,
+                conversationID: owner.conversationID, temporary: true, childConversationID: childID)
+            try await child.save(.init(namespace: owner.namespace, conversationID: childID,
+                revision: 0, draft: "Original child state"), replacing: nil)
+            owner.record.agentTransientWorkflowSecrets["owned-test-secret"] = Data([1, 2, 3])
+            #expect(owner.record.agentTransientChildSDKRecordsData != nil)
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            let after = try #require(owner.sessionOwner.canonicalPresentationSnapshot(conversation: owner.record,
+                conversationID: owner.conversationID, modelContext: f.context, temporary: true))
+            #expect(after.revision == before.revision + 1 && after.entries.isEmpty && after.draft.isEmpty)
+            #expect(owner.record.messages == nil && owner.record.agentSDKRecordData == nil)
+            #expect(owner.record.agentTransientChildSDKRecordsData == nil && owner.record.agentTransientWorkflowSecrets.isEmpty)
+            await #expect(throws: HanlinHostError.self) {
+                try await child.save(.init(namespace: owner.namespace, conversationID: childID,
+                    revision: 1, draft: "Late child must not return"), replacing: 0)
+            }
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func closedControllerAndProjectionCannotReopenOrWriteTheirRows() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner)
+            let controller = try f.application.temporaryConversationController(owner.conversationID)
+            let row = projection.assistantMessage
+            projection.consume(StreamData(content: "Before close"))
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            #expect(throws: HanlinHostError.self) { try controller.refreshHistory() }
+            #expect(throws: HanlinHostError.self) { try controller.send(.init(text: "Cannot send after close")) }
+            projection.consume(StreamData(content: " must not appear"))
+            #expect(throws: HanlinHostError.self) { try projection.finish() }
+            projection.cancel()
+            projection.fail(FixtureFailure())
+            #expect(row.text == "Before close" && row.role == "assistant")
+            #expect(owner.record.messages == nil)
+            #expect(throws: HanlinApplicationError.self) { try f.application.temporaryConversationController(owner.conversationID) }
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func originalRichWriterUsesTheBoundApplicationAndDetachedRows() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner), rich = owner.richPresentation
+            let row = projection.assistantMessage
+            let state = try #require(rich.state(for: row, conversation: owner.record,
+                conversationID: owner.conversationID, context: f.context, temporary: true))
+            state.set(.string("Actual original rich state"), for: "field")
+            try await rich.drainSnapshotWrites()
+            let bytes = try #require(row.presentationSnapshotData)
+            let snapshot = try JSONDecoder().decode(MessagePresentationSnapshot.self, from: bytes)
+            #expect(snapshot.identity.appID == f.application.configuration.appIdentifier)
+            #expect(snapshot.identity.messageID == row.id && snapshot.identity.conversationID == owner.conversationID)
+            #expect(rich.state(for: row, conversation: owner.record, conversationID: owner.conversationID,
+                context: f.context, temporary: true) === state)
+            rich.select("hanlin.research", conversation: owner.record, conversationID: owner.conversationID,
+                context: f.context, temporary: true)
+            #expect(try rich.profile(for: owner.record, conversationID: owner.conversationID).id == "hanlin.research")
+            let assignment = owner.record.presentationAssignmentData
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            rich.select("hanlin.standard", conversation: owner.record, conversationID: owner.conversationID,
+                context: f.context, temporary: true)
+            #expect(owner.record.presentationAssignmentData == assignment)
+            #expect(rich.state(for: row, conversation: owner.record, conversationID: owner.conversationID,
+                context: f.context, temporary: true) == nil)
+            #expect(row.presentationSnapshotData == bytes)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func closeCancelsTheAlreadyQueuedInitialSnapshot() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner), rich = owner.richPresentation
+            let row = projection.assistantMessage
+            let state = try #require(rich.state(for: row, conversation: owner.record,
+                conversationID: owner.conversationID, context: f.context, temporary: true))
+            #expect(rich.hasPendingSnapshotWrites && row.presentationSnapshotData == nil)
+            try await f.application.closeTemporaryConversation(owner.conversationID)
+            #expect(!rich.hasPendingSnapshotWrites && row.presentationSnapshotData == nil)
+            state.set(.string("Retired original field"), for: "field")
+            #expect(!rich.hasPendingSnapshotWrites && row.presentationSnapshotData == nil)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test func sameMessageIdentifierCannotBorrowACachedRichState() async throws {
+        try await withFixture { f in
+            let owner = try f.create(), projection = try f.projection(owner), rich = owner.richPresentation
+            let row = projection.assistantMessage
+            _ = try #require(rich.state(for: row, conversation: owner.record,
+                conversationID: owner.conversationID, context: f.context, temporary: true))
+            try await rich.drainSnapshotWrites()
+            let replacement = ChatMessages(role: "assistant", text: "Same ID, different original object", record: owner.record)
+            replacement.id = row.id
+            #expect(rich.state(for: replacement, conversation: owner.record,
+                conversationID: owner.conversationID, context: f.context, temporary: true) == nil)
+            #expect(replacement.presentationSnapshotData == nil)
+            replacement.record = nil
+            try owner.replaceProjection([row])
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    private func withFixture(_ body: (Fixture) async throws -> Void) async throws {
+        let fixture = try Fixture()
+        do { try await body(fixture) }
+        catch { try? await fixture.close(); throw error }
+        try await fixture.close()
+    }
+
+    private struct FixtureFailure: LocalizedError {
+        var errorDescription: String? { "Original temporary failure" }
+    }
+
+    @MainActor
+    private final class TailGate {
+        var entered = false
+        var finished = false
+        private var continuation: CheckedContinuation<Void, Never>?
+        func wait() async {
+            entered = true
+            await withCheckedContinuation { continuation = $0 }
+            finished = true
+        }
+        func release() { continuation?.resume(); continuation = nil }
+    }
+
+    @MainActor
+    private final class Fixture {
+        let application: HanlinApplicationContext
+        let context: ModelContext
+        let model: AllModels
+        let provider: APIKeys
+        private var owners: [HanlinTemporaryConversationOwner] = []
+
+        init() throws {
+            application = try #require(HanlinApplicationContextRegistry.soleContext())
+            context = application.modelContainer.mainContext
+            let company = "TEMPORARY_OWNER_TEST_" + UUID().uuidString
+            model = AllModels(name: "original-temporary-model", displayName: "Original temporary model",
+                position: 99_999, company: company)
+            provider = APIKeys(name: "Original temporary owner fixture", company: company,
+                key: "fixture-only-never-network", isHidden: false, from: .custom, autoProbeCapabilities: false)
+            context.insert(model); context.insert(provider)
+            try context.save()
+            try #require(provider.resolvedKey == "fixture-only-never-network")
+        }
+
+        func create() throws -> HanlinTemporaryConversationOwner {
+            let id = try application.createTemporaryConversation(title: "Temporary original owner", modelID: model.id)
+            let owner = try application.temporaryConversationOwner(id)
+            owners.append(owner)
+            return owner
+        }
+
+        func projection(_ owner: HanlinTemporaryConversationOwner) throws -> HanlinConversationStreamProjection {
+            let assistant = ChatMessages(role: "assistant", text: "", reasoning: "", record: owner.record)
+            try owner.admit(assistant)
+            let rows = (owner.record.messages ?? []).filter { $0 !== assistant } + [assistant]
+            try owner.replaceProjection(rows)
+            return HanlinConversationStreamProjection(record: owner.record, context: context,
+                messages: rows, assistant: assistant,
+                coordinator: AgentRunCoordinator(groupID: assistant.groupID, providerID: "temporary-owner-test", modelID: "original-temporary-model"),
+                temporaryOwner: owner)
+        }
+
+        func verifyNeverInserted(_ owner: HanlinTemporaryConversationOwner) throws {
+            let rows = owner.record.messages ?? []
+            #expect(owner.record.modelContext == nil && rows.allSatisfy { $0.modelContext == nil })
+            #expect(!context.insertedModelsArray.contains { $0 === owner.record })
+            // A real unrelated save catches implicit relationship insertion.
+            model.displayName = "Unrelated saved model edit"
+            try context.save()
+            let reader = ModelContext(application.modelContainer)
+            reader.autosaveEnabled = false
+            let id: UUID? = owner.conversationID
+            #expect(try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })).isEmpty)
+            let allRows = try reader.fetch(FetchDescriptor<ChatMessages>())
+            let rowIDs = Set(rows.map(\.id))
+            #expect(!allRows.contains { $0.record?.id == id || rowIDs.contains($0.id) })
+            #expect(try application.conversations().allSatisfy { $0.id != owner.conversationID })
+        }
+
+        func close() async throws {
+            var failure: (any Error)?
+            for owner in owners where !owner.isClosed {
+                do { try await application.closeTemporaryConversation(owner.conversationID) }
+                catch { if failure == nil { failure = error } }
+            }
+            context.delete(model); context.delete(provider)
+            try context.save()
+            if let failure { throw failure }
+        }
+    }
+}
+
+/// Only HTTP bytes are controlled. The production HanlinChatEngine, APIManager,
+/// original Session and store still perform the real request and cancellation.
+private final class HanlinAskTemporaryURLProtocol: URLProtocol, @unchecked Sendable {
+    struct Snapshot { let bodies: [Data]; let stopped: Int }
+    private struct Fixture {
+        var answers: [String]
+        var bodies: [Data] = []
+        var pauseFirst: Bool
+        var paused: HanlinAskTemporaryURLProtocol?
+        var stopped = 0
+    }
+    private static let lock = NSLock()
+    private nonisolated(unsafe) static var fixtures: [String: Fixture] = [:]
+    private var pausedAnswer: String?
+
+    static func configure(host: String, answers: [String], pauseFirst: Bool = false) {
+        lock.lock(); defer { lock.unlock() }
+        fixtures[host] = Fixture(answers: answers, pauseFirst: pauseFirst)
+    }
+    static func snapshot(host: String) -> Snapshot {
+        lock.lock(); defer { lock.unlock() }
+        return .init(bodies: fixtures[host]?.bodies ?? [], stopped: fixtures[host]?.stopped ?? 0)
+    }
+    static func remove(host: String) {
+        lock.lock()
+        let old = fixtures.removeValue(forKey: host)?.paused
+        lock.unlock()
+        if let old { old.client?.urlProtocol(old, didFailWithError: URLError(.cancelled)) }
+    }
+    static func releasePaused(host: String) -> Bool {
+        lock.lock()
+        let value = fixtures[host]?.paused
+        fixtures[host]?.paused = nil
+        lock.unlock()
+        guard let value, let answer = value.pausedAnswer else { return false }
+        value.deliver(answer)
+        return true
+    }
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        guard let host = request.url?.host else {
+            client?.urlProtocol(self, didFailWithError: URLError(.unsupportedURL)); return
+        }
+        let body = Self.bodyData(request)
+        Self.lock.lock()
+        guard var fixture = Self.fixtures[host], !fixture.answers.isEmpty else {
+            Self.lock.unlock()
+            client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse)); return
+        }
+        let answer = fixture.answers.removeFirst()
+        fixture.bodies.append(body)
+        let shouldPause = fixture.pauseFirst && fixture.bodies.count == 1
+        if shouldPause { fixture.paused = self; pausedAnswer = answer }
+        Self.fixtures[host] = fixture
+        Self.lock.unlock()
+        if !shouldPause { deliver(answer) }
+    }
+    override func stopLoading() {
+        guard let host = request.url?.host else { return }
+        Self.lock.lock(); defer { Self.lock.unlock() }
+        Self.fixtures[host]?.stopped += 1
+        if Self.fixtures[host]?.paused === self { Self.fixtures[host]?.paused = nil }
+        pausedAnswer = nil
+    }
+    private func deliver(_ text: String) {
+        let payload: [String: Any] = ["choices": [["delta": ["content": text], "finish_reason": "stop"]]]
+        do {
+            let json = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
+            let bytes = Data(("data: " + String(decoding: json, as: UTF8.self) + "\n\ndata: [DONE]\n\n").utf8)
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "text/event-stream", "x-request-id": "temporary-owner-test"])!
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: bytes)
+            client?.urlProtocolDidFinishLoading(self)
+        } catch { client?.urlProtocol(self, didFailWithError: error) }
+    }
+    private static func bodyData(_ request: URLRequest) -> Data {
+        if let body = request.httpBody { return body }
+        guard let stream = request.httpBodyStream else { return Data() }
+        stream.open(); defer { stream.close() }
+        var data = Data(), buffer = [UInt8](repeating: 0, count: 4_096)
+        while true {
+            let count = stream.read(&buffer, maxLength: buffer.count)
+            guard count > 0 else { break }
+            data.append(contentsOf: buffer.prefix(count))
+        }
+        return data
     }
 }

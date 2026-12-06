@@ -1,5 +1,6 @@
 import Foundation
 import HanlinAgentCore
+import HanlinChatCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 import Observation
@@ -96,7 +97,8 @@ public enum HanlinConversationControllerState: Equatable, Sendable {
     case failed(String)
 }
 
-/// Actual row and UI activity identifiers, persisted before any provider or tool dispatch.
+/// Actual row and UI activity identifiers, admitted before provider or tool dispatch.
+/// Saved conversations persist them; an explicit temporary owner retains them in memory.
 public struct HanlinConversationRunAdmission: Codable, Hashable, Sendable {
     public let conversationID: UUID
     public let responseRowID: UUID
@@ -195,14 +197,17 @@ public final class HanlinConversationController {
     public private(set) var lastWorkflowResult: HanlinJSONValue?
     public private(set) var lastTeamResult: HanlinJSONValue?
     public var isRunning: Bool { state == .preparing || state == .streaming }
+    public var isTemporary: Bool { temporaryOwner != nil }
 
     @ObservationIgnored let application: HanlinApplicationContext
-    @ObservationIgnored let sessionOwner = HanlinAppAgentSessionOwner()
-    @ObservationIgnored private let sceneID = UUID()
-    @ObservationIgnored private let runLifecycle = AgentRunLifecycleCoordinator()
-    @ObservationIgnored private let richPresentation = HanlinAppRichPresentation()
+    @ObservationIgnored fileprivate let temporaryOwner: HanlinTemporaryConversationOwner?
+    @ObservationIgnored let sessionOwner: HanlinAppAgentSessionOwner
+    @ObservationIgnored private let sceneID: UUID
+    @ObservationIgnored private let runLifecycle: AgentRunLifecycleCoordinator
+    @ObservationIgnored private let richPresentation: HanlinAppRichPresentation
+    @ObservationIgnored private let chatEngineFactory: (() -> HanlinChatEngine)?
     #if HANLIN_A2UI_POC
-    @ObservationIgnored let nativePresentation = HanlinA2UIAppPresentation()
+    @ObservationIgnored let nativePresentation: HanlinA2UIAppPresentation
     #endif
     @ObservationIgnored private var conversationWasDeleted = false
     @ObservationIgnored private var activeToken: UUID?
@@ -212,13 +217,29 @@ public final class HanlinConversationController {
     @ObservationIgnored private var apiManager: APIManager?
     @ObservationIgnored var projection: HanlinConversationStreamProjection?
 
-    init(application: HanlinApplicationContext, conversationID: UUID) throws {
+    init(application: HanlinApplicationContext, conversationID: UUID,
+         temporaryOwner: HanlinTemporaryConversationOwner? = nil,
+         chatEngineFactory: (() -> HanlinChatEngine)? = nil) throws {
         self.application = application
         self.conversationID = conversationID
-        let record = try application.record(conversationID)
+        self.temporaryOwner = temporaryOwner
+        self.chatEngineFactory = chatEngineFactory
+        let record: ChatRecords
+        if let temporaryOwner {
+            try temporaryOwner.requireCurrent(in: application)
+            guard temporaryOwner.conversationID == conversationID else { throw HanlinHostError.staleContext }
+            record = temporaryOwner.record
+        } else {
+            record = try application.record(conversationID)
+        }
+        sessionOwner = temporaryOwner?.sessionOwner ?? HanlinAppAgentSessionOwner()
+        sceneID = temporaryOwner?.sceneID ?? UUID()
+        runLifecycle = temporaryOwner?.runLifecycle ?? AgentRunLifecycleCoordinator()
+        richPresentation = temporaryOwner?.richPresentation ?? HanlinAppRichPresentation()
         messages = (record.messages ?? []).sorted { $0.timestamp < $1.timestamp }
             .map(HanlinConversationMessageSnapshot.init)
         #if HANLIN_A2UI_POC
+        nativePresentation = temporaryOwner?.nativePresentation ?? HanlinA2UIAppPresentation()
         sessionOwner.presentation = nativePresentation
         #endif
         sessionOwner.onAgentEvent = { [weak self] event in
@@ -227,6 +248,8 @@ public final class HanlinConversationController {
         sessionOwner.onApprovalEvent = { [weak self] rowID, approval in
             guard let self, let projection, activeToken != nil,
                   rowID == projection.groupBeginMessage.id else { return }
+            do { try self.temporaryOwner?.requireCurrent(in: self.application) }
+            catch { return }
             projection.agentCoordinator.consume([.toolApprovalChanged(approval)])
             projection.groupBeginMessage.agentRun = projection.agentCoordinator.run
             pendingApproval = approval.disposition == .awaiting || approval.disposition == .providerRequired
@@ -273,7 +296,7 @@ public final class HanlinConversationController {
         -> AsyncThrowingStream<HanlinConversationUpdate, Error> {
         guard !conversationWasDeleted else { throw HanlinApplicationError.conversationNotFound(conversationID) }
         guard activeToken == nil else { throw HanlinHostError.duplicateInvocation }
-        _ = try application.record(conversationID)
+        _ = try currentRecord()
         activeLease = try .acquire(container: application.modelContainer, conversationID: conversationID)
         let token = UUID()
         activeToken = token
@@ -302,6 +325,7 @@ public final class HanlinConversationController {
     /// Answers the original pending consent, preserving remembered-vs-once
     /// semantics and its original deadline/current-session checks.
     public func answerApproval(id: UUID, allowed: Bool) throws {
+        try temporaryOwner?.requireCurrent(in: application)
         guard activeToken != nil, sessionOwner.consent.pending?.id == id else {
             throw HanlinHostError.staleContext
         }
@@ -311,7 +335,7 @@ public final class HanlinConversationController {
     public func refreshHistory() throws {
         guard !conversationWasDeleted else { throw HanlinApplicationError.conversationNotFound(conversationID) }
         guard activeToken == nil else { throw HanlinHostError.duplicateInvocation }
-        let record = try application.record(conversationID)
+        let record = try currentRecord()
         messages = (record.messages ?? []).sorted { $0.timestamp < $1.timestamp }
             .map(HanlinConversationMessageSnapshot.init)
     }
@@ -328,7 +352,7 @@ public final class HanlinConversationController {
             try? refreshHistory()
         case .metadata:
             guard let messageID = change.messageID,
-                  let row = try? application.record(conversationID),
+                  let row = try? currentRecord(),
                   let announcement = row.messages?.first(where: { $0.id == messageID }) else { return }
             if let projection {
                 if !projection.messages.contains(where: { $0.id == messageID }) {
@@ -347,7 +371,9 @@ public final class HanlinConversationController {
         sessionOwner.cancel()
         let manager = apiManager
         manager?.cancelCurrentRequest()
+        retainTemporaryProducerTail(manager)
         activeTask?.cancel()
+        if let activeTask { temporaryOwner?.trackRetirement(activeTask) }
         if let projection {
             projection.cancel()
             synchronizePresentation(projection)
@@ -362,7 +388,8 @@ public final class HanlinConversationController {
         activeTask = nil
         apiManager = nil
         projection = nil
-        Task { await manager?.completeAgentDiagnostics(status: "cancelled") }
+        let diagnostics = Task { _ = await manager?.completeAgentDiagnostics(status: "cancelled") }
+        temporaryOwner?.trackRetirement(diagnostics)
     }
 
     private func perform(_ request: HanlinConversationRequest, hostOperation: HanlinStandaloneAgentHostCommand?,
@@ -384,7 +411,7 @@ public final class HanlinConversationController {
             await application.prepareApplication()
             try requireCurrent(token)
             let context = application.modelContainer.mainContext
-            let record = try application.record(conversationID)
+            let record = try currentRecord()
             let models = try context.fetch(FetchDescriptor<AllModels>(
                 sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
             let model: AllModels
@@ -417,7 +444,7 @@ public final class HanlinConversationController {
             }
             if sessionOwner.session == nil {
                 try await sessionOwner.restoreHistory(conversation: record, conversationID: conversationID,
-                    sceneID: sceneID, temporary: false, modelContext: context)
+                    sceneID: sceneID, temporary: isTemporary, modelContext: context)
             }
             try requireCurrent(token)
             var rows = (record.messages ?? []).sorted { $0.timestamp < $1.timestamp }
@@ -428,7 +455,7 @@ public final class HanlinConversationController {
                     timestamp: Date(), record: record)
                 user.promptUse = request.prompts.isEmpty ? nil : request.prompts
                 user.capabilityAttachmentsData = capabilityData
-                context.insert(user)
+                try insert(user)
                 rows.append(user)
             }
             let input = HanlinConversationStreamProjection.requestMessages(
@@ -437,26 +464,27 @@ public final class HanlinConversationController {
             let assistant = ChatMessages(role: "assistant", text: "", reasoning: "",
                 modelName: model.name, modelDisplayName: model.displayName,
                 groupID: groupID, timestamp: Date(), record: record)
-            context.insert(assistant)
+            try insert(assistant)
             rows.append(assistant)
             let coordinator = AgentRunCoordinator(groupID: groupID,
                 providerID: model.company, modelID: modelName)
             assistant.agentRun = coordinator.run
             let projection = HanlinConversationStreamProjection(record: record, context: context,
-                messages: rows, assistant: assistant, coordinator: coordinator, lease: activeLease)
+                messages: rows, assistant: assistant, coordinator: coordinator, lease: activeLease,
+                temporaryOwner: temporaryOwner)
             self.projection = projection
-            let manager = APIManager(context: context, agentSessionOwner: sessionOwner,
+            let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory, agentSessionOwner: sessionOwner,
                 runLifecycle: runLifecycle, userInitiated: request.userInitiated, expectedAgentProfile: admittedProfile)
             manager.presentationInstructions = richPresentation.instructions(
                 conversation: record, conversationID: conversationID)
             _ = richPresentation.state(for: assistant, conversation: record,
-                conversationID: conversationID, context: context, temporary: false)
+                conversationID: conversationID, context: context, temporary: isTemporary)
             apiManager = manager
             let originalRequest = HanlinAppAgentSessionOwner.Request(
                 conversation: record, conversationID: conversationID, sceneID: sceneID,
-                rowID: assistant.id, uiRunID: coordinator.runID, temporary: false,
+                rowID: assistant.id, uiRunID: coordinator.runID, temporary: isTemporary,
                 interaction: request.interaction)
-            var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: false)
+            var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: isTemporary)
             originalToolScope.capabilityRestriction = request.capabilityRestriction
             let toolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: request.capabilityAttachments)
             try requireCurrent(token)
@@ -475,7 +503,8 @@ public final class HanlinConversationController {
                     responseRowID: assistant.id, uiRunID: coordinator.runID,
                     profileID: model.identity == "agent" ? model.id : nil)
                 // A host queue can persist these real IDs atomically before dispatch.
-                try context.save()
+                if let temporaryOwner { try temporaryOwner.replaceProjection(rows) }
+                else { try context.save() }
                 try onAdmission?(admission)
                 lastAdmission = admission
                 continuation.yield(.admitted(admission))
@@ -532,7 +561,9 @@ public final class HanlinConversationController {
                 publish(projection)
                 state = .failed(error.localizedDescription)
                 continuation.yield(.state(state))
-                Task { await manager.completeAgentDiagnostics(status: projection.completionStatus) }
+                retainTemporaryProducerTail(manager)
+                let diagnostics = Task { await manager.completeAgentDiagnostics(status: projection.completionStatus) }
+                temporaryOwner?.trackRetirement(diagnostics)
                 continuation.finish(throwing: error)
                 return
             }
@@ -541,11 +572,13 @@ public final class HanlinConversationController {
             state = projection.completionStatus == "completed"
                 ? .completed : .failed(HanlinConversationControllerError.emptyResponse.localizedDescription)
             continuation.yield(.state(state))
-            Task { await manager.completeAgentDiagnostics(status: projection.completionStatus) }
+            retainTemporaryProducerTail(manager)
+            let diagnostics = Task { await manager.completeAgentDiagnostics(status: projection.completionStatus) }
+            temporaryOwner?.trackRetirement(diagnostics)
             if projection.completionStatus == "completed" {
                 activeLease?.release()
                 activeLease = nil
-                if !request.observation {
+                if !request.observation && !isTemporary {
                     HanlinConversationAutoMetadata.schedule(for: record, messages: projection.messages,
                         in: context, fallbackModelID: model.id)
                 }
@@ -566,7 +599,9 @@ public final class HanlinConversationController {
             state = .failed(error.localizedDescription)
             continuation.yield(.state(state))
             let manager = apiManager
-            Task { await manager?.completeAgentDiagnostics(status: "failed", error: error) }
+            retainTemporaryProducerTail(manager)
+            let diagnostics = Task { _ = await manager?.completeAgentDiagnostics(status: "failed", error: error) }
+            temporaryOwner?.trackRetirement(diagnostics)
             continuation.finish(throwing: error)
         }
     }
@@ -574,6 +609,26 @@ public final class HanlinConversationController {
     private func requireCurrent(_ token: UUID) throws {
         try Task.checkCancellation()
         guard activeToken == token else { throw HanlinHostError.staleContext }
+        try temporaryOwner?.requireCurrent(in: application)
+    }
+
+    private func currentRecord() throws -> ChatRecords {
+        if let temporaryOwner {
+            try temporaryOwner.requireCurrent(in: application)
+            guard temporaryOwner.conversationID == conversationID else { throw HanlinHostError.staleContext }
+            return temporaryOwner.record
+        }
+        return try application.record(conversationID)
+    }
+
+    private func insert(_ message: ChatMessages) throws {
+        if let temporaryOwner { try temporaryOwner.admit(message) }
+        else { application.modelContainer.mainContext.insert(message) }
+    }
+
+    private func retainTemporaryProducerTail(_ manager: APIManager?) {
+        guard let temporaryOwner, let original = manager?.retainedAgentProducerTail else { return }
+        temporaryOwner.trackRetirement(original)
     }
 
     private func publish(_ projection: HanlinConversationStreamProjection) {
@@ -620,7 +675,8 @@ enum HanlinConversationControllerRegistry {
     static func conversationDidChange(_ change: HanlinConversationMutation.Change, in container: ModelContainer) {
         let matching = entries.compactMap { key, conversations -> (ObjectIdentifier, HanlinConversationController)? in
             guard let value = conversations[change.conversationID]?.value,
-                  value.application.modelContainer === container else { return nil }
+                  value.application.modelContainer === container,
+                  value.temporaryOwner == nil else { return nil }
             return (key, value)
         }
         for (key, value) in matching {
@@ -629,11 +685,17 @@ enum HanlinConversationControllerRegistry {
         }
     }
 
-    static func controller(application: HanlinApplicationContext, conversationID: UUID) throws -> HanlinConversationController {
+    static func controller(application: HanlinApplicationContext, conversationID: UUID,
+                           temporaryOwner: HanlinTemporaryConversationOwner? = nil) throws -> HanlinConversationController {
         entries = entries.mapValues { $0.filter { $0.value.value != nil } }.filter { !$0.value.isEmpty }
         let key = ObjectIdentifier(application)
-        if let value = entries[key]?[conversationID]?.value { return value }
-        let value = try HanlinConversationController(application: application, conversationID: conversationID)
+        if let value = entries[key]?[conversationID]?.value {
+            guard value.temporaryOwner === temporaryOwner else { throw HanlinHostError.staleContext }
+            try temporaryOwner?.requireCurrent(in: application)
+            return value
+        }
+        let value = try HanlinConversationController(application: application, conversationID: conversationID,
+                                                     temporaryOwner: temporaryOwner)
         entries[key, default: [:]][conversationID] = Entry(value)
         return value
     }
