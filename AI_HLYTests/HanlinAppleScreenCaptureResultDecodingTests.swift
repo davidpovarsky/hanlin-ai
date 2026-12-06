@@ -9,6 +9,12 @@ import HanlinScriptDeviceServices
 @Suite("Original Screen result card decoding", .serialized)
 @MainActor
 struct HanlinAppleScreenCaptureResultDecodingTests {
+
+    /// Re-executes exactly the one failed original argument; passing cases retain their receipts.
+    @Test
+    func previouslyFailedNullHostOutputKeepsOriginalEmptyDecode() throws {
+        try optionalHostOutputFieldKeepsTheOriginalEmptyDecode(1)
+    }
     @Test(arguments: [
         HanlinScreenCapturePhase.idle, .selecting, .starting, .capturing, .stopping,
         .stopped, .cancelled, .failed, .cancellingSelection
