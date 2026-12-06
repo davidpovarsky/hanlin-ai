@@ -31,6 +31,22 @@ class MiniAppsHostedLinkOwnershipTests(unittest.TestCase):
         return next(key for key in objects[target]["buildPhases"]
                     if objects[key]["isa"] == "PBXFrameworksBuildPhase")
 
+    def test_shared_host_contracts_are_owned_once_by_the_original_miniapps_host(self):
+        # The original shared call context and notification delegate import these
+        # contracts. Their package product must be in MiniApps' declared graph
+        # and link phase, without linking the AI application or agent engine.
+        products = self.objects[self.host]["packageProductDependencies"]
+        matches = [key for key in products
+                   if self.objects[key].get("productName") == "HanlinHostContracts"]
+        self.assertEqual(matches, ["AC1500000000000000000002"])
+        self.assertEqual(self.objects[matches[0]]["package"], update_project.ROOT_PACKAGE)
+        phase = self.framework_phase(self.objects, self.host)
+        links = [key for key in self.objects[phase]["files"]
+                 if self.objects[key].get("productRef") == matches[0]]
+        self.assertEqual(links, ["AC1500000000000000000005"])
+        declared = {self.objects[key]["productName"] for key in products}
+        self.assertTrue({"HanlinAgentCore", "HanlinApplication"}.isdisjoint(declared))
+
     def original_duplicate_graph(self):
         text = self.text
         for key, field, value in [(self.unit, "packageProductDependencies", self.product),

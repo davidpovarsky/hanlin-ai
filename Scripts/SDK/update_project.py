@@ -11,6 +11,7 @@ from project_graph import parse_project
 FILE=ROOT/"AI_HLY.xcodeproj/project.pbxproj"
 ROOT_PACKAGE="AC1900000000000000000001"
 PRODUCTS={"HanlinApplication":"AC1900000000000000000002","HanlinA2UI":"AC1900000000000000000003",
+          "HanlinHostContracts":"AC1500000000000000000002",
           "HanlinLocalization":"AC1900000000000000000004",
           "HanlinAgentActivityCore":"AC1900000000000000000005",
           "HanlinExtensionContracts":"AC1900000000000000000040",
@@ -42,12 +43,13 @@ EXTRA_PRODUCT_BUILDS = {
     ("AI_HLYTests", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000053",
     ("HanlinScriptingWidgets", "HanlinExpoWidgetsExtension"): "AC1900000000000000000057",
     ("HanlinMiniApps", "HanlinWidgetUI"): "AC1900000000000000000055",
-    ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063"
+    ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063",
+    ("HanlinMiniApps", "HanlinHostContracts"): "AC1500000000000000000005"
 }
 TARGET_PRODUCTS={
     "HanlinApp": ["HanlinApplication"],
     "AI_HLYTests": ["HanlinApplication"],
-    "HanlinMiniApps": ["HanlinA2UI", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinExtensionContracts", "HanlinMiniAppsUI", "HanlinPresentationKit", "TorahLibraryKit", "HanlinTranslationUI", "HanlinExpoWidgetsOriginal", "HanlinWidgetUI", "HanlinCameraCaptureUI"],
+    "HanlinMiniApps": ["HanlinA2UI", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinExtensionContracts", "HanlinMiniAppsUI", "HanlinPresentationKit", "TorahLibraryKit", "HanlinTranslationUI", "HanlinExpoWidgetsOriginal", "HanlinWidgetUI", "HanlinCameraCaptureUI", "HanlinHostContracts"],
     "ChavrusaChatShare": ["HanlinShareExtensionUI", "HanlinExtensionContracts"],
     "ChavrusaChatNotificationService": ["HanlinNotificationExtension", "HanlinExtensionContracts"],
     "ChavrusaChatTranslationProvider": ["HanlinTranslationUI", "HanlinExtensionContracts"],
