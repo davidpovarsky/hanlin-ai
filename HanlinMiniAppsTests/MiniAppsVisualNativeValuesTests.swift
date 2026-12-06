@@ -80,7 +80,7 @@ struct MiniAppsVisualNativeValuesTests {
         try decode(fixture.metadata, as: Snapshot.self)
     }
     private func property(_ fixture: (source: String, metadata: [String: Any])) throws -> Snapshot.Property {
-        try #require(snapshot(fixture).validatedProperty(source: fixture.source, file: "index.ts", version: 23, engine: "nativescript"))
+        try #require(try snapshot(fixture).validatedProperty(source: fixture.source, file: "index.ts", version: 23, engine: "nativescript"))
     }
     private func response(_ fixture: (source: String, metadata: [String: Any]), value: Value? = nil) throws -> [String: Any] {
         let target = try property(fixture), value = value ?? length("px", 2)
