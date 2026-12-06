@@ -162,6 +162,13 @@ struct HanlinML231AnswerView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(words.map(\.s).joined(separator: " "))
         .accessibilityIdentifier("hanlin-ml231-original-answer")
+        #if targetEnvironment(simulator)
+        .onAppear {
+            if ProcessInfo.processInfo.arguments.contains("-LabML231AutoRun") {
+                print("ML231_ORIGINAL_MOUNT rtl=\(rightToLeft) words=\(words.count)")
+            }
+        }
+        #endif
         .onChange(of: words) { _, next in
             reveal.update(next, at: pausedAt ?? .now)
             settled = false

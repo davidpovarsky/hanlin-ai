@@ -606,6 +606,12 @@ private struct LabExperimentRoot: View {
                 session.selectFixture(ProcessInfo.processInfo.arguments.contains("-LabML231English") ? .shortEnglish : .shortHebrew)
                 session.demoInterval = 500
                 session.demoWait = 0.5
+                // Simulator-only acceptance entry point. Normal app launches
+                // still require the user to press Run in the main transcript.
+                if ProcessInfo.processInfo.arguments.contains("-LabML231AutoRun") {
+                    try? await Task.sleep(for: .seconds(3))
+                    if !Task.isCancelled { session.runDemo() }
+                }
             }
             #endif
         }
