@@ -117,6 +117,17 @@ extension XCUIApplication {
                     search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
                 }
                 search.typeText(name + "\n")
+                // Fresh Files history may leave Recents selected even after browsing
+                // local storage. Search the visible native provider scope explicitly.
+                let scopeQuery = surface.otherElements["Browse View (Picker)"].navigationBars.buttons.matching(
+                    NSPredicate(format: "label IN %@",
+                                ["On My iPhone", "On My iPad", "Hanlin MiniApps", "Hanlin AI", "Hanlin"]))
+                if scopeQuery.firstMatch.exists {
+                    let scopes = scopeQuery.allElementsBoundByIndex.filter {
+                        $0.exists && $0.isHittable && $0.isEnabled
+                    }
+                    if scopes.count == 1 && !scopes[0].isSelected { scopes[0].tap() }
+                }
                 if let selected = waitForArchive(10) { selected.tap(); return }
             }
         }
