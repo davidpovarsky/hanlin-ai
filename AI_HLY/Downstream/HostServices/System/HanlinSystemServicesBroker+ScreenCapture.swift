@@ -281,7 +281,7 @@ extension HanlinSystemServicesBroker {
     nonisolated static func screenCaptureHostOutputs(_ json: String) throws -> [HanlinAppleScreenCaptureHostOutput] {
         struct HostFields: Decodable { var hostOutputs: [HanlinAppleScreenCaptureHostOutput]? }
         return try HanlinAppleJSONValueTransport.decode(HostFields.self, from: Data(json.utf8),
-            valuePaths: [[.key("hostOutputs"), .elements, .key("nativeReceipt")]]).hostOutputs ?? []
+            valuePaths: [[.key("hostOutputs"), .optionalElements, .key("nativeReceipt")]]).hostOutputs ?? []
     }
 
     nonisolated static func screenCaptureJSON<Value: Encodable>(_ value: Value) throws -> String {
