@@ -65,7 +65,9 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             .navigationTitle(String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle))
             .searchable(text: $searchText, prompt: Text("hanlin.apps.search", bundle: HanlinLocalization.bundle))
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                // Keep direct import at the semantic trailing edge even when
+                // host-supplied tools need the system overflow menu.
+                ToolbarItem(placement: .topBarPinnedTrailing) {
                     Button { showsPackagePicker = true } label: {
                         Label(hanlin: "Add App", systemImage: "plus")
                     }

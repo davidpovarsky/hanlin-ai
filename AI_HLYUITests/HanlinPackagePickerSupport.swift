@@ -4,6 +4,27 @@ import XCTest
 // on actual system UI; they never call the importer or stage a preview directly.
 @MainActor
 extension XCUIApplication {
+    /// The original Files picker can place Cancel in its native overflow menu.
+    /// Bind the visible system picker before exposing that same cancel action.
+    func hanlinPackagePickerCancel(
+        file: StaticString = #filePath, line: UInt = #line
+    ) -> XCUIElement {
+        let picker = otherElements["Browse View (Picker)"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15),
+                      "Direct import must present the original system Files picker.", file: file, line: line)
+        let cancel = buttons.matching(NSPredicate(
+            format: "label IN %@", ["Cancel", "ביטול"])).firstMatch
+        if !cancel.exists || !cancel.isHittable {
+            let overflow = picker.navigationBars.buttons["TopOverflowBarButtonItem"].firstMatch
+            XCTAssertTrue(overflow.waitForExistence(timeout: 10) && overflow.isHittable,
+                          "Use the actual Files overflow action when Cancel is not directly visible.", file: file, line: line)
+            overflow.tap()
+        }
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10) && cancel.isHittable,
+                      "The native Files Cancel action must be visible and usable.", file: file, line: line)
+        return cancel
+    }
+
     func hanlinSelectPackageArchive(
         _ name: String, file: StaticString = #filePath, line: UInt = #line
     ) {
@@ -36,6 +57,10 @@ extension XCUIApplication {
         for title in ["Browse", "Browse", "On My iPad", "On My iPhone",
                       "Hanlin MiniApps", "Hanlin AI", "Hanlin"] {
             for surface in surfaces {
+                // Tapping a folder's text can leave the system icon cell selected
+                // without opening it. Use the original file-provider container.
+                let folder = surface.cells.matching(identifier: title + ", Container").firstMatch
+                if folder.exists && folder.isHittable { folder.tap(); break }
                 let row = surface.descendants(matching: .any).matching(
                     NSPredicate(format: "label == %@", title)).firstMatch
                 if row.exists && row.isHittable { row.tap(); break }
@@ -43,7 +68,8 @@ extension XCUIApplication {
             if let selected = waitForArchive(1) { selected.tap(); return }
         }
         for surface in surfaces {
-            let search = surface.searchFields.firstMatch
+            let search = surface.searchFields.matching(NSPredicate(
+                format: "label IN %@", ["Search", "חיפוש"])).firstMatch
             if search.exists && search.isHittable {
                 search.tap()
                 let current = search.value as? String ?? ""
