@@ -124,7 +124,7 @@ public struct HanlinThinkingOrb: View {
     }
 }
 
-/// Exact ML-231 narrow moving gradient, retaining the real localized Text.
+/// Original ML-231 title morph with the same Hanlin sweep as Original mode.
 public struct HanlinOrbThinkingTitle: View {
     let title: String
     let startedAt: Date
@@ -133,6 +133,7 @@ public struct HanlinOrbThinkingTitle: View {
     @State private var currentTitle: String
     @State private var previousTitle: String
     @State private var titleChangedAt = Date()
+    @Environment(\.hanlinChatAppearance) private var appearance
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
@@ -155,21 +156,12 @@ public struct HanlinOrbThinkingTitle: View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !animates)) { context in
             let progress = animates && previousTitle != currentTitle
                 ? ml231Smooth(max(0, context.date.timeIntervalSince(titleChangedAt)) / 0.4) : 1
-            let swap = swappedText(progress)
-            swap.foregroundStyle(.secondary)
-                .overlay {
-                    if animates {
-                        GeometryReader { geometry in
-                            let seconds = max(0, context.date.timeIntervalSince(startedAt))
-                            let sweep = (seconds * 0.9).truncatingRemainder(dividingBy: 1)
-                            LinearGradient(colors: [.clear, .primary, .clear], startPoint: .leading, endPoint: .trailing)
-                                .frame(width: 70)
-                                .offset(x: -70 + sweep * (geometry.size.width + 140))
-                                .frame(width: geometry.size.width, alignment: .leading)
-                        }.mask(swap).allowsHitTesting(false).accessibilityHidden(true)
-                    }
-                }
+            swappedText(progress)
+                .foregroundStyle(appearance.activeTitle ?? .gray)
         }
+        // Keep the original title-swap interpolation, but share the actual
+        // Hanlin shimmer renderer, motion clock, accessibility and colors.
+        .chatShimmer(isActive: isActive, startedAt: startedAt)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .onChange(of: title) { _, next in

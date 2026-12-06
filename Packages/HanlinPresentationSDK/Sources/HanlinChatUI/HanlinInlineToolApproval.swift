@@ -110,7 +110,7 @@ public struct HanlinInlineToolApproval: View {
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
                     .padding(.leading, 27)
-                HanlinToolDetailsText(reviewText, maximumHeight: 240,
+                HanlinToolDetailsText(reviewText,
                     accessibilityIdentifier: "hanlin-tool-consent-original-request")
                 .padding(.leading, 27).padding(.top, 3).padding(.bottom, 8)
                 .overlay(alignment: .leading) {
@@ -222,23 +222,25 @@ public struct HanlinInlineToolApproval: View {
     }
 }
 
-/// Technical payloads wrap inside a finite, single-axis viewport. Concrete
-/// positive sizing prevents unspecified biaxial viewport measurements during
-/// disclosure probes; it does not identify a particular crash's root cause.
+/// Inline activity details use their natural height and the parent chat's
+/// scrolling. A bounded viewport remains an explicit opt-in for other hosts.
+/// Natural measurement has no nested ScrollView to receive an unspecified
+/// viewport during the original animated disclosure's layout probes.
 public struct HanlinToolDetailsText: View {
     private let text: String
-    private let maximumHeight: CGFloat
+    private let maximumHeight: CGFloat?
     private let identifier: String
     @ScaledMetric(relativeTo: .caption) private var lineHeight: CGFloat = 18
 
-    public init(_ text: String, maximumHeight: CGFloat = 280,
+    public init(_ text: String, maximumHeight: CGFloat = .infinity,
                 accessibilityIdentifier: String = "hanlin-tool-content-expanded-text") {
         self.text = text
-        self.maximumHeight = maximumHeight.isFinite ? min(480, max(52, maximumHeight)) : 280
+        self.maximumHeight = maximumHeight == .infinity ? nil
+            : (maximumHeight.isFinite ? min(480, max(52, maximumHeight)) : 280)
         self.identifier = accessibilityIdentifier
     }
 
-    private var viewportHeight: CGFloat {
+    private func viewportHeight(maximumHeight: CGFloat) -> CGFloat {
         let lineCount = text.split(separator: "\n", omittingEmptySubsequences: false).count
         let estimatedLines = max(lineCount, Int(ceil(Double(text.count) / 52)))
         let safeLineHeight = lineHeight.isFinite ? min(160, max(1, lineHeight)) : 18
@@ -247,17 +249,25 @@ public struct HanlinToolDetailsText: View {
     }
 
     public var body: some View {
-        ScrollView(.vertical) {
-            Text(text)
-                .font(HanlinTypography.caption.monospaced())
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(8)
-                .accessibilityIdentifier(identifier)
+        Group {
+            if let maximumHeight {
+                ScrollView(.vertical) { fullText }
+                    .frame(height: viewportHeight(maximumHeight: maximumHeight))
+            } else {
+                fullText
+            }
         }
-        .frame(height: viewportHeight)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var fullText: some View {
+        Text(text)
+            .font(HanlinTypography.caption.monospaced())
+            .textSelection(.enabled)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(8)
+            .accessibilityIdentifier(identifier)
     }
 }
 #endif

@@ -14,7 +14,7 @@ public extension EnvironmentValues {
     }
 }
 
-/// The original Hanlin blue sweep, shared by reasoning and active tool titles.
+/// The original Hanlin sweep, shared by both thinking styles and active tool titles.
 public struct HanlinActivityTitle: View {
     private let title: String
     private let font: Font
@@ -58,6 +58,7 @@ struct ChatShimmerModifier: ViewModifier {
     @Environment(\.chatMotion) private var motion
     @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
     @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
 
     init(isActive: Bool = true, colors: [Color]? = nil,
          startedAt: Date? = nil, stoppedAt: Date? = nil) {
@@ -75,8 +76,8 @@ struct ChatShimmerModifier: ViewModifier {
                     && scenePhase == .active && motion.showsShimmer {
                     GeometryReader { geometry in
                         TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: stoppedAt != nil)) { timeline in
-                            // Preserve the original full-width blue sweep over
-                            // gray letters, with the shared bounded motion clock.
+                            // Preserve the original full-width sweep and shared
+                            // motion clock; color comes from the scoped appearance.
                             let width = geometry.size.width.isFinite ? max(0, geometry.size.width) : 0
                             let height = geometry.size.height.isFinite ? max(0, geometry.size.height) : 0
                             let beamWidth = width
@@ -86,15 +87,7 @@ struct ChatShimmerModifier: ViewModifier {
                             let progress = seconds.truncatingRemainder(dividingBy: duration) / duration
                             let position = CGFloat(progress) * (width + beamWidth) - beamWidth
                             LinearGradient(
-                                colors: colors ?? appearance.shimmerColors ?? [
-                                    Color.hanlinHLBluefont.opacity(0.0),
-                                    Color.hanlinHLBluefont.opacity(0.2),
-                                    Color.hanlinHLBluefont.opacity(0.6),
-                                    Color.hanlinHLBluefont.opacity(1.0),
-                                    Color.hanlinHLBluefont.opacity(0.6),
-                                    Color.hanlinHLBluefont.opacity(0.2),
-                                    Color.hanlinHLBluefont.opacity(0.0)
-                                ],
+                                colors: appearance.resolvedShimmerColors(explicit: colors, hostAccent: hostSurface.accent),
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )

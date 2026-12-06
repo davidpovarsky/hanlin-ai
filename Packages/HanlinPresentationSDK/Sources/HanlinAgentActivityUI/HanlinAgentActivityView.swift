@@ -112,10 +112,12 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         case .awaitingApproval:
             return String(localized: "Waiting for your confirmation", bundle: HanlinLocalization.bundle)
         case .history:
-            let duration = run.map {
-                AgentActivityDurationFormatter.string(
-                    max(0, ($0.activityCompletedAt ?? $0.startedAt).timeIntervalSince($0.startedAt)))
-            } ?? reasoningTime ?? AgentActivityDurationFormatter.string(0)
+            let duration = AgentActivityHistoryPolicy.duration(for: run)
+                .map(AgentActivityDurationFormatter.string)
+                ?? reasoningTime.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            guard let duration else {
+                return String(localized: "Reasoning", bundle: HanlinLocalization.bundle)
+            }
             return String(format: String(localized: "Worked for %@", bundle: HanlinLocalization.bundle), duration)
         }
     }
@@ -213,27 +215,43 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         }
         let shimmerOwners = AgentActivityShimmerOwner.resolve(isWorking: phase.showsShimmer,
             isHierarchyExpanded: hierarchyIsExpanded, activePaths: paths)
-        let legacyReasoning = run == nil
-            ? ProgressSummarySanitizer.sanitizeProviderReasoningDisplay(reasoning) ?? "" : ""
-        let hasHistory = !activities.isEmpty || !legacyReasoning.isEmpty
+        let legacyReasoning = AgentActivityHistoryPolicy.supplementalReasoning(
+            for: run, activities: activities, publicLegacyReasoning: reasoning)
+        let hasVisibleRows = activities.contains { activity in
+            activity.kind != .reasoning || run.map {
+                !AgentActivityComposer.reasoningDisplayText(for: activity, in: $0).isEmpty
+            } == true
+        }
+        let hasHistory = hasVisibleRows || !legacyReasoning.isEmpty
             || (run == nil && !legacyToolContent.isEmpty) || toolApproval != nil
             || run?.delegations.isEmpty == false || delegation != nil
+        let hasTimedHistory = phase == .history && (
+            AgentActivityHistoryPolicy.duration(for: run) != nil
+            || reasoningTime?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false)
+        let reasoningOnly = activities.allSatisfy { $0.kind == .reasoning || $0.kind == .narrative }
+            && run?.delegations.isEmpty != false && toolApproval == nil
         let usesOrb = responseMotion.thinking == .dotOrb && delegation == nil && hierarchyDepth == 0
         let orbPhase = usesOrb ? HanlinOrbActivityPolicy.resolve(run: run, activities: activities,
             headerPhase: phase, pendingApprovalCallID: toolApproval?.callID) : nil
         // Keep the root label mounted across pending request -> first tool ->
         // further tool receipts. Its original ML-231 morph owns phase changes.
         return Group {
-            if hasHistory || (usesOrb && hasLiveModelRequest) {
+            if hasHistory || hasTimedHistory || (usesOrb && (hasLiveModelRequest || (phase == .working && !activities.isEmpty))) {
                 DisclosureGroup(isExpanded: Binding(
                     get: { hierarchyIsExpanded }, set: { if hasHistory { setHierarchyExpanded($0) } }
                 )) {
+                    if !legacyReasoning.isEmpty { ReasoningDisplayText(text: legacyReasoning) }
                     if let run {
                         // Model round IDs stay in the canonical transcript. They
                         // are not user work, so never become empty generic nodes.
                         ForEach(activities) { activity in
                             if activity.kind == .reasoning {
-                                reasoningRow(activity, run: run)
+                                if reasoningOnly {
+                                    let display = AgentActivityComposer.reasoningDisplayText(for: activity, in: run)
+                                    if !display.isEmpty { ReasoningDisplayText(text: display) }
+                                } else {
+                                    reasoningRow(activity, run: run)
+                                }
                             } else if activity.kind == .narrative {
                                 Text(activity.title)
                                     .font(HanlinTypography.footnote)
@@ -249,9 +267,6 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                             delegationBranch(child, depth: hierarchyDepth + 1)
                         }
                     } else {
-                        if !legacyReasoning.isEmpty {
-                            ReasoningDisplayText(text: legacyReasoning)
-                        }
                         if !legacyToolContent.isEmpty {
                             DisclosureGroup(isExpanded: $legacyDetailsExpanded) {
                                 Self.technicalText(AgentActivityComposer.searchDisplayOutput(
@@ -277,14 +292,14 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         orbPhase: orbPhase, orbStartedAt: run?.startedAt ?? legacyOrbStartedAt,
                         orbRunID: disclosureRunID)
                         .accessibilityIdentifier(delegation.map { "hanlin-agent-title-" + $0.id.uuidString }
-                            ?? (hasHistory ? "hanlin-reasoning-toggle" : "hanlin-model-request-status"))
+                            ?? ((hasHistory || hasTimedHistory) ? "hanlin-reasoning-toggle" : "hanlin-model-request-status"))
                 }
                 .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth,
                     isInteractive: hasHistory))
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(delegation.map { "hanlin-agent-delegation-" + $0.id.uuidString }
-                    ?? (hasHistory ? "hanlin-agent-activity-toggle" : "hanlin-model-request-status"))
-            } else if hasLiveModelRequest {
+                    ?? ((hasHistory || hasTimedHistory) ? "hanlin-agent-activity-toggle" : "hanlin-model-request-status"))
+            } else if hasLiveModelRequest || (phase == .working && !activities.isEmpty) {
                 // The same root status covers the admitted model request before
                 // its first output. It adds no synthetic stored activity or row.
                 HanlinActivityHierarchyHeader(
@@ -396,7 +411,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 )) {
                     // Projection belongs to mounted details, not to the
                     // target expansion flag. Closing must retain the same
-                    // ScrollView subtree until the height reveal finishes.
+                    // measured subtree until the height reveal finishes.
                     AgentActivityDetailsView(activity: activity, run: run).equatable()
                     ForEach(run?.delegations(for: activity) ?? []) { child in
                         delegationBranch(child, depth: hierarchyDepth + 2)

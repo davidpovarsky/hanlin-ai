@@ -84,4 +84,73 @@ final class ReferenceConsumerUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 6), .completed)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-agent-activity-toggle"].firstMatch.exists)
     }
+
+    private func runPresentationFixture(_ argument: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = [argument]
+        app.launch()
+        let run = app.buttons.matching(NSPredicate(format: "identifier IN %@ AND label IN %@",
+            ["motion-run", "motion-inline-controls"], ["Run", "הפעל"])).firstMatch
+        XCTAssertTrue(run.waitForExistence(timeout: 15), app.debugDescription)
+        run.tap()
+        let finished = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "Finished"),
+            object: app.staticTexts["motion-status"])
+        XCTAssertEqual(XCTWaiter.wait(for: [finished], timeout: 25), .completed, app.debugDescription)
+        return app
+    }
+
+    func testToolFreePublicReasoningHistory() {
+        continueAfterFailure = false
+        let app = runPresentationFixture("-LabReasoningOnlyFixture")
+        let header = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(header.waitForExistence(timeout: 6), app.debugDescription)
+        XCTAssertTrue(header.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Worked for")).firstMatch.exists,
+            app.debugDescription)
+        XCTAssertTrue(header.isEnabled)
+        header.tap()
+        let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "The local demonstration compares the requested options")).firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 6), app.debugDescription)
+        XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "hanlin-agent-activity-lab-")).count, 0)
+        let image = XCTAttachment(screenshot: app.screenshot()); image.name = "Tool-free public reasoning history"
+        image.lifetime = .keepAlways; add(image)
+        header.tap()
+        let hidden = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: text)
+        XCTAssertEqual(XCTWaiter.wait(for: [hidden], timeout: 6), .completed)
+    }
+
+    func testDurationOnlyHistoryDoesNotInventDetails() {
+        continueAfterFailure = false
+        let app = runPresentationFixture("-LabTimingOnlyFixture")
+        let header = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(header.waitForExistence(timeout: 6), app.debugDescription)
+        XCTAssertTrue(header.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Worked for")).firstMatch.exists,
+            app.debugDescription)
+        XCTAssertFalse(header.isEnabled)
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-reasoning-expanded-text"].firstMatch.exists)
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[0-9]{1,2}:[0-9]{2}")).firstMatch.exists)
+    }
+
+    func testLongToolDetailsExpandInOuterTranscript() {
+        continueAfterFailure = false
+        let app = runPresentationFixture("-LabLongToolDetailsFixture")
+        let root = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(root.waitForExistence(timeout: 6), app.debugDescription)
+        root.tap()
+        let tool = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@ AND identifier ENDSWITH %@",
+            "hanlin-agent-activity-lab-", "-terminal")).firstMatch
+        XCTAssertTrue(tool.waitForExistence(timeout: 6), app.debugDescription)
+        let button = tool.buttons.firstMatch
+        XCTAssertTrue(button.exists, app.debugDescription)
+        button.tap()
+        let output = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "End of local sample output.")).firstMatch
+        XCTAssertTrue(output.waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertGreaterThan(output.frame.height, 480, "Full text must use its natural height, not the former 280pt viewport")
+        // The text is a direct child in the disclosure tree, not a nested scroll.
+        XCTAssertEqual(tool.scrollViews.count, 0, app.debugDescription)
+        let image = XCTAttachment(screenshot: app.screenshot()); image.name = "Long tool result natural height"
+        image.lifetime = .keepAlways; add(image)
+        button.tap()
+        let hidden = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: output)
+        XCTAssertEqual(XCTWaiter.wait(for: [hidden], timeout: 8), .completed)
+    }
 }

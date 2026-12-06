@@ -154,7 +154,8 @@ enum LabDemoTool: String {
         case .read: "Sample reference content."
         case .computer: "Sample workspace inspected. No computer was accessed."
         case .file: "Report.txt — sample document contents."
-        case .terminal: "local-demo"
+        case .terminal: (1...40).map { "Sample output line \($0): verified local fixture" }.joined(separator: "\n")
+            + "\nEnd of local sample output."
         case .code: "6"
         case .calendar: "Sample event: Reference review."
         case .calculate: "42"
@@ -182,6 +183,20 @@ enum LabActivityReceipts {
         var run = AgentRun(groupID: groupID, providerID: "lab-local", modelID: "lab-fixture", startedAt: startedAt)
         run.pendingModelRequestID = "lab-model-\(run.id.uuidString)"
         return run
+    }
+
+    // Explicit public demonstration text, not a raw model thought trace.
+    static let publicReasoningSummary = "The local demonstration compares the requested options and prepares a concise answer."
+    static func publicReasoning(in run: inout AgentRun, now: Date = .now) {
+        let step = AgentActivityStep(sequence: run.steps.count, kind: .reasoning,
+            title: "Reasoning", userFacingSummary: "Comparing the requested options",
+            summarySource: .providerReasoningSummary, status: .completed,
+            startedAt: now, completedAt: now)
+        run.steps.append(step)
+        run.transcriptItems.append(.init(sequence: run.transcriptItems.count, kind: .reasoning,
+            roundID: run.pendingModelRequestID, activityStepID: step.id,
+            startedAt: now, completedAt: now, status: .completed, text: publicReasoningSummary,
+            visibilityAfterCompletion: .collapseIntoThinking))
     }
 
     static func progress(_ title: String, family: HanlinExecutionPresentationFamilyID? = nil,

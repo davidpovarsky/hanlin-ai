@@ -13,6 +13,10 @@ import HanlinAgentActivityUI
 import HanlinRichUI
 import HanlinA2UI
 
+enum LabShimmerStyle: String, CaseIterable, Sendable {
+    case neutral, host, custom
+}
+
 struct LabMessage: Identifiable {
     let id = UUID()
     let isUser: Bool
@@ -289,6 +293,14 @@ final class LabSession {
     var canSelectDemoPhase: Bool { isResponseActive && responseFixture == .activityPhases }
 
     #if targetEnvironment(simulator)
+    func loadPresentationAcceptanceFixture(reasoningOnly: Bool, durationOnly: Bool = false) {
+        responseMotion.thinking = .dotOrb
+        selectFixture(durationOnly ? .timingOnly : reasoningOnly ? .reasoningOnly : .activityTerminal)
+        demoWait = 1
+        demoInterval = 15
+        activityInterval = 0.5
+    }
+
     func loadOrbAcceptanceFixture(original: Bool) {
         responseMotion.thinking = original ? .original : .dotOrb
         selectFixture(.activityWebSearch)
@@ -300,6 +312,19 @@ final class LabSession {
     var demoParticles = 170.0
     var demoScheme: ColorScheme? = nil
     var demoReduce = false
+    var demoShimmerStyle: LabShimmerStyle = .neutral
+    var demoShimmerColor: Color = .purple
+    var demoAppearance: HanlinChatAppearance {
+        var appearance = HanlinChatAppearance()
+        if demoShimmerStyle == .host {
+            // The lab's actual brand accent; the shared SDK also inherits the
+            // accent from its existing typed host-surface descriptor.
+            appearance.composerAccent = HanlinMorphStyle.azure
+        } else if demoShimmerStyle == .custom {
+            appearance.shimmerColor = demoShimmerColor
+        }
+        return appearance
+    }
     var isResponseActive: Bool { isStreaming || demoPaused || demoStepping }
 
     func isCurrent(_ id: UUID) -> Bool { activeResponseID == id && isResponseActive }
@@ -371,7 +396,11 @@ final class LabSession {
         var response = LabMessage(isUser: false, text: "", responseStartedAt: started,
                                   isThinking: (wait > 0 || !activityEvents.isEmpty) && fixture != .history)
         if fixture != .history {
-            response.agentRun = LabActivityReceipts.begin(groupID: response.id, startedAt: started)
+            var run = LabActivityReceipts.begin(groupID: response.id, startedAt: started)
+            if fixture == .reasoningOnly || fixture == .longThinking {
+                LabActivityReceipts.publicReasoning(in: &run, now: started)
+            }
+            response.agentRun = run
             response.activityState = newActivityState(for: response.id)
         }
         messages.append(user); messages.append(response)
@@ -808,11 +837,19 @@ private struct LabExperimentRoot: View {
         }
         .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
         .hanlinResponseMotion(session.responseMotion)
+        .hanlinChatAppearance(session.demoAppearance)
         .hanlinChatMotion(session.demoReduce ? .none : .relaxed)
         .preferredColorScheme(session.demoScheme)
         .task {
             #if targetEnvironment(simulator)
             session.loadDrawerFixture()
+            if ProcessInfo.processInfo.arguments.contains("-LabReasoningOnlyFixture") {
+                session.loadPresentationAcceptanceFixture(reasoningOnly: true)
+            } else if ProcessInfo.processInfo.arguments.contains("-LabTimingOnlyFixture") {
+                session.loadPresentationAcceptanceFixture(reasoningOnly: false, durationOnly: true)
+            } else if ProcessInfo.processInfo.arguments.contains("-LabLongToolDetailsFixture") {
+                session.loadPresentationAcceptanceFixture(reasoningOnly: false)
+            }
             if ProcessInfo.processInfo.arguments.contains("-LabOrbActivityFixture") {
                 session.loadOrbAcceptanceFixture(original: ProcessInfo.processInfo.arguments.contains("-LabOrbOriginal"))
             }
@@ -1212,6 +1249,7 @@ private struct LabChat: View {
         }
         }
         .hanlinResponseMotion(session.responseMotion)
+        .hanlinChatAppearance(session.demoAppearance)
         .onChange(of: session.activeCount) { old, new in
             if old == 0 || new == 0 {
                 drawerNaturalHeight = 0

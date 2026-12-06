@@ -436,3 +436,21 @@ gates. The follow-up SDK work is tracked in Asana 1221200618285012.
 - On approval, completion, cancellation or final answer without live tools,
   the active orb retires and canonical history remains. Pause, reduced-motion
   and visibility settings use the same SDK motion lifecycle.
+
+
+### Build 26 — shared shimmer, full tool details, tool-free history
+- Both thinking styles use the original ChatShimmerModifier. The default
+  highlight is adaptive neutral gray. The existing appearance gradient or
+  single shimmerColor override wins, then the existing typed host surface
+  accent or supplied tool/composer accent. SwiftUI's implicit system tint
+  is not treated as an explicit brand color. Hosts may use hanlinShimmerColor
+  or their existing HanlinChatAppearance/HostSurfaceDescriptor.
+- Ordinary tool output and approval review expand to the natural height of
+  selectable text, in the outer chat scroll. Explicit finite viewport height
+  remains available for other SDK consumers.
+- Measured run history persists without tool rows. Public reasoning receipts
+  and attributed summaries remain visible, including transcript-only public
+  reasoning; empty history has no enabled disclosure. Private blocks remain
+  filtered by the original public-channel sanitizer.
+- Try the public-summary and duration-only thinking fixtures, Terminal & code
+  (40 local result lines), and the shimmer color selector in Animation settings.

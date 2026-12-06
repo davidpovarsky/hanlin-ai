@@ -7,7 +7,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
-    case openUI, a2uiForm
+    case openUI, a2uiForm, reasoningOnly, timingOnly
     case activityWebSearch, activityComputer, activityTerminal, activityParallel,
          activityDelegation, activityApproval, activityFailure, activityCancellation, activityCreative, activityAll
 
@@ -32,6 +32,8 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         switch self {
         case .openUI: "OpenUI · native interactive tabs"
         case .a2uiForm: "A2UI · native form and action"
+        case .reasoningOnly: "Thinking · public summary, no tools"
+        case .timingOnly: "Thinking · duration only, no tools"
         case .shortHebrew: "עברית · תשובה קצרה"
         case .shortEnglish: "English · short reply"
         case .mixedDirection: "עברית / English · mixed RTL"
@@ -60,6 +62,8 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     var text: String {
         switch self {
         case .openUI: LabRichFixtures.openUIAnswer
+        case .reasoningOnly: "A local answer with a public activity summary and no tools. Open its elapsed-work header to read the summary."
+        case .timingOnly: "A local answer with measured work time but no public activity summary."
         case .a2uiForm: "This is the original A2UI native renderer. Edit the sample name and tap Continue; only a local event is received."
         case .shortHebrew: "שלום! הנה תשובה קצרה שמדגימה את הופעת המילים, את הטשטוש ואת המעבר מחשיבה לתשובה."
         case .shortEnglish: "Here is a short answer. Watch how the new words arrive as the response streams in."
@@ -91,6 +95,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .rapidBursts: return (.bursts, 20, 0.5)
         case .slowStream: return (.words, 450, 0.5)
         case .longThinking: return (.words, 75, 12)
+        case .reasoningOnly, .timingOnly: return (.words, 75, 3)
         case .activityPhases: return (.words, 75, 9)
         case .unicode: return (.characters, 45, 1)
         default: return (.words, 75, 2)
@@ -239,6 +244,15 @@ struct LabResponseControls: View {
                             Label("Orb phase: " + (session.demoPhase.map { String(describing: $0).capitalized } ?? "Inactive"), systemImage: "circle.dotted")
                         }
                         .disabled(!session.canSelectDemoPhase)
+                        Picker(hebrew ? "צבע הבהוב" : "Shimmer color", selection: $session.demoShimmerStyle) {
+                            Text(hebrew ? "אפור" : "Neutral").tag(LabShimmerStyle.neutral)
+                            Text(hebrew ? "צבע האפליקציה" : "Host accent").tag(LabShimmerStyle.host)
+                            Text(hebrew ? "מותאם" : "Custom").tag(LabShimmerStyle.custom)
+                        }.pickerStyle(.segmented)
+                        .accessibilityIdentifier("motion-shimmer-style")
+                        if session.demoShimmerStyle == .custom {
+                            ColorPicker(hebrew ? "צבע" : "Highlight", selection: $session.demoShimmerColor, supportsOpacity: false)
+                        }
                         Text("Orb size: \(Int(session.demoOrbSize)) pt").font(.caption)
                         Slider(value: $session.demoOrbSize, in: 36...155)
                         Text("Particles: \(Int(session.demoParticles))").font(.caption)
