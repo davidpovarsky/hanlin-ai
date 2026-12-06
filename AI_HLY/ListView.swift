@@ -57,7 +57,6 @@ struct ListView: View {
     @State private var editingColor: Color = .hanlinHLBlue
     @State private var editingTitle: String = "title"
     
-    @State private var navigationPath: [ChatRecords] = []
     @State private var compactWorkspacePath: [HanlinCompactWorkspaceRoute] = []
     @State private var sessionBridge: HanlinActiveComposerSessionBridge
     @State private var navigationEpoch = UUID()
@@ -755,15 +754,8 @@ struct ListView: View {
                 }
             }
         }
-        .onChange(of: navigationPath) { oldPath, newPath in
-            let isHidden = !newPath.isEmpty
-            NotificationCenter.default.post(name: .hideTabBar, object: isHidden)
-        }
         .refreshable {
             handleOnAppear()
-        }
-        .navigationDestination(for: ChatRecords.self) { chat in
-            ChatViewWrapper(chatRecord: chat)
         }
     }
     
