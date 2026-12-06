@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "sourceRows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+          "sha256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4",
+          "bytes": 18388
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+          "sha256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e",
+          "bytes": 5075
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+          "sha256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662",
+          "bytes": 4889
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+          "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+          "bytes": 225
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+          "sha256": "5582046f01070bde9e2d848cbfdd2193d2049e2c4d8bfb10508ed5ecba9d56f2",
+          "bytes": 221
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+          "sha256": "d36a7887ce71a842362e858e9d268791ee3dbfc70f3d17276c9de16079502ade",
+          "bytes": 224
+        }
+      ],
+      "results": [
+        {
+          "stage": "emit-shared-sdk-module",
+          "returncode": 1,
+          "elapsedSeconds": 8.61,
+          "diagnostics": "error: emit-module command failed with exit code 1 (use -v to see invocation)\n<unknown>:0: error: missing required modules: 'CAtomic', 'cmark_gfm', 'cmark_gfm_extensions'\n",
+          "logSHA256": "639d15c7574e9d3364ccece1b1145ea3b1ddeae992f088d371600d8afe89ae10"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "sourceRows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+          "sha256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4",
+          "bytes": 18388
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+          "sha256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e",
+          "bytes": 5075
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+          "sha256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662",
+          "bytes": 4889
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+          "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+          "bytes": 225
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+          "sha256": "5582046f01070bde9e2d848cbfdd2193d2049e2c4d8bfb10508ed5ecba9d56f2",
+          "bytes": 221
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+          "sha256": "d36a7887ce71a842362e858e9d268791ee3dbfc70f3d17276c9de16079502ade",
+          "bytes": 224
+        }
+      ],
+      "results": [
+        {
+          "stage": "emit-shared-sdk-module",
+          "returncode": 1,
+          "elapsedSeconds": 14.388,
+          "diagnostics": "error: emit-module command failed with exit code 1 (use -v to see invocation)\n<unknown>:0: error: missing required module 'iosMath'\n",
+          "logSHA256": "8aaf73c606addb631e2c45d6592ab01284e705e17f8fbbbfa3cfc11fa0769e4b"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "PASS",
+      "sourceRows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+          "sha256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4",
+          "bytes": 18388
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+          "sha256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e",
+          "bytes": 5075
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+          "sha256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662",
+          "bytes": 4889
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+          "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+          "bytes": 225
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+          "sha256": "5582046f01070bde9e2d848cbfdd2193d2049e2c4d8bfb10508ed5ecba9d56f2",
+          "bytes": 221
+        },
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+          "sha256": "d36a7887ce71a842362e858e9d268791ee3dbfc70f3d17276c9de16079502ade",
+          "bytes": 224
+        }
+      ],
+      "results": [
+        {
+          "stage": "emit-shared-sdk-module",
+          "returncode": 0,
+          "elapsedSeconds": 10.555,
+          "diagnostics": "",
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stage": "normal-import-sdk-consumer",
+          "returncode": 0,
+          "elapsedSeconds": 0.507,
+          "diagnostics": "",
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stage": "original-app-aliases",
+          "returncode": 0,
+          "elapsedSeconds": 1.151,
+          "diagnostics": "",
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

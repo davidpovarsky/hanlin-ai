@@ -2,18 +2,27 @@
 
 ## Product boundary and scope
 
-`HanlinA2UIPresentationConsumer` is an additive public facade in the existing
-`HanlinApplication` product, module `AI_Hanlin`. It delegates to the existing
-`HanlinA2UIAgentPresentationAdapter` and `HanlinA2UICompleteBatchValidator`.
-It creates no replacement ordering engine, transcript store, action dispatcher,
-provider, or permission system.
+`HanlinA2UIPresentationConsumer` is public in the `HanlinA2UIAgentPresentation`
+product and module, declared by `Packages/HanlinPresentationSDK` and the unified
+`HanlinSDK` manifest. Add that product to the consuming target and import
+`HanlinA2UIAgentPresentation` normally. The shared product requires no
+`HANLIN_A2UI_POC` flag and no `@testable` access.
 
-The producer target must include the new source and its existing
-`HANLIN_A2UI_POC` definition. The consumer imports `AI_Hanlin` normally; it does
-not need `@testable`. Returned presentation types belong to the existing public
-`HanlinA2UI` module. The integration owner retains the existing product graph,
-platform minimums, dependency pins, fixture resource membership and build
-settings. This source change does not modify them.
+The product owns the original `HanlinA2UIAgentPresentationAdapter`,
+`HanlinA2UIPresentationConsumer` and `HanlinA2UICompleteBatchValidator`
+implementations. It depends on the existing `HanlinA2UI`, `HanlinAgentCore`,
+`HanlinHostContracts`, `HanlinPlatformContracts` and official A2UI core products.
+It does not depend on `HanlinApplication`/`AI_Hanlin` or copy an engine,
+renderer, transcript store, action dispatcher, provider or permission system.
+Adding an agent presentation bridge does not add AgentCore to renderer-only
+`HanlinA2UI` consumers.
+
+The original application retains its names through thin typealiases and its
+existing app feature flag. In particular,
+`AI_Hanlin.HanlinA2UIPresentationConsumer` remains a public alias to this one
+shared implementation. Returned projection types still belong to `HanlinA2UI`.
+Platform minimums, external dependency revisions, fixture resources and
+runtime ownership remain unchanged.
 
 ## Public API
 
@@ -23,6 +32,8 @@ All methods and properties are isolated to the main actor.
 | --- | --- |
 | `init(session:onInteraction:)` | Bind the actual live Session and report its renderer actions. |
 | `init(readOnly:)` | Display canonical history without a live Session. |
+| `bindCatalogs(_:forRun:)` | Bind the host's immutable installed catalog snapshot before the run's first part. |
+| `bindUnavailableCatalogsForReplay(runID:)` | Keep a missing historical catalog unavailable in a read-only consumer. |
 | `identity` | Return the exact captured Host session identity. |
 | `source` | Read the original observable projection source. |
 | `receive(_:)` | Admit an original `HanlinAgentEvent` through existing ordering and limits. |
@@ -46,7 +57,7 @@ initializer does not install or overwrite any Session callback. The existing
 owner composes its completion and invalidation observers explicitly:
 
 ~~~swift
-import AI_Hanlin
+import HanlinA2UIAgentPresentation
 import HanlinA2UI
 import HanlinAgentCore
 import HanlinHostContracts
@@ -136,7 +147,7 @@ model output. It does not alter the existing tool catalog or inline grammar.
 Use the facade's static callback with the existing native structured response:
 
 ~~~swift
-import AI_Hanlin
+import HanlinA2UIAgentPresentation
 import HanlinChatCore
 import HanlinPlatformContracts
 
@@ -158,7 +169,24 @@ The actual native structured capability remains restricted by the original
 facade is not a declaration of support for arbitrary compatible providers.
 Fixture transports in tests prove the original consumer boundary only.
 
-## Preserved tests and required current acceptance
+## SDK extraction and required current acceptance
+
+The December 6 extraction changes the module boundary, access levels and public
+product graph. Its adapter and validator bodies remain the original code. The
+consumer additionally forwards the adapter's existing unavailable-catalog replay
+operation. Revalidate the shared module and an external normal-import consumer
+without the app feature flag, plus the original application aliases and affected
+A2UI suites. A manifest check or parse-only result does not establish native
+compilation, live interaction, replay or disposal success.
+
+The original app suites retain their assertions and fixture membership. The
+validator's Debug lifecycle tests import the shared bridge with `@testable` to
+reach the same internal hooks; those hooks are not public production API.
+
+### Historical facade acceptance
+
+The following records describe the earlier app-product facade and its original
+intake. They are provenance, not fresh acceptance of the shared SDK extraction.
 
 The two restored original suites are taken from
 `3637e8428fd7e37c8107d404efee23f040e1a854`. All original assertion bodies are
@@ -202,7 +230,7 @@ a pass for the new facade, current extracted modules or this combined producer
 pin. Google syntax parsing is likewise **PARSE_ONLY**; typechecking and the
 17 current Debug cases remain the integration owner's native gate.
 
-## Compatible intake
+## Historical compatible intake
 
 The five-path source unit is authored on the current isolated UI base
 `8e055d82c05bc30f7a1150776a331aea6eea565a`. The bounded compatibility topic
