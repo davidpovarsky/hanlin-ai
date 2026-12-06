@@ -23,6 +23,9 @@ public final class AssistantCapabilitySession {
     public let agentProfile: HanlinAgentProfile?
     /// Immutable projection of existing agent rows used by this request's tools.
     let availableAgentProfiles: [HanlinAgentProfile]
+    /// Bound only by the original delegated factory for an explicit retained pin.
+    /// The selected old configuration and live current authority stay distinct.
+    private(set) var retainedAgentAuthority: HanlinAgentProfile?
     let agentAncestorIDs: [UUID]
     /// Immutable authority supplied by the original Host admission, never model JSON.
     /// Each independently created child/model capability session defaults to .parent.
@@ -84,6 +87,33 @@ public final class AssistantCapabilitySession {
         self.exposedToolAliases = initialExposedAliases
     }
 
+    func bindRetainedAgentAuthority(_ current: HanlinAgentProfile, context: ModelContext) throws {
+        guard hostSession == nil, retainedAgentAuthority == nil, let profile = agentProfile,
+              profile.id == current.id, profile.revision < current.revision else {
+            throw HanlinHostError.staleContext
+        }
+        try HanlinAgentAssistantToolExports.requireSelected(profile, current: current, context: context)
+        retainedAgentAuthority = current
+    }
+
+    func requireAgentProfile(_ profile: HanlinAgentProfile, context: ModelContext?) throws {
+        if profile == agentProfile, let current = retainedAgentAuthority {
+            try HanlinAgentAssistantToolExports.requireSelected(profile, current: current, context: context)
+        } else {
+            try HanlinAgentAssistantToolExports.requireCurrent(profile, context: context)
+        }
+    }
+
+    /// A retained agent's own deterministic workflow operation inherits the live
+    /// session authority. It is not a historical child/self-reference or catalog grant.
+    func requireRetainedHostOperation(_ profile: HanlinAgentProfile, current: HanlinAgentProfile,
+                                      parent: HanlinHostSession, context: ModelContext?) throws {
+        guard agentProfile == profile, retainedAgentAuthority == current, hostSession == parent else {
+            throw HanlinHostError.staleContext
+        }
+        try HanlinAgentAssistantToolExports.requireSelected(profile, current: current, context: context)
+    }
+
     /// Installed exactly once by the original Session owner before dispatch. Catalog
     /// selection/preparation cannot turn a selected profile into filesystem authority.
     func bindHostSession(_ identity: HanlinHostSession) throws {
@@ -120,7 +150,7 @@ public final class AssistantCapabilitySession {
                 guard self.permitsToolAlias(HanlinAgentWorkspaceTool.toolName) else { throw HanlinHostError.invalidContext }
             }
             if let profile = self.agentProfile {
-                try HanlinAgentAssistantToolExports.requireCurrent(profile, context: modelContext)
+                try self.requireAgentProfile(profile, context: modelContext)
             }
             return context
         }

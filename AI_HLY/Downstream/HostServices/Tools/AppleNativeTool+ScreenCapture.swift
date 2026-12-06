@@ -115,7 +115,7 @@ extension AppleNativeTool {
                 body: try HanlinSystemServicesBroker.screenCaptureJSON(recognition), allowsExpansion: true))
         }
         let warnings = result.status.warnings + [result.status.lastError].compactMap { $0 }
-        return [.init(type: screenCaptureResultIsIncomplete(json) ? .error : .card,
+        return [.init(type: screenCaptureResultIsIncomplete(result: result, outputs: outputs) ? .error : .card,
             title: RuntimeL10n.appleNative("Screen capture"), body: warnings.isEmpty ? nil : warnings.joined(separator: "\n"),
             systemImage: "rectangle.dashed.badge.record", keyValues: fields,
             actions: [.init(type: .copyText, title: RuntimeL10n.appleNative("Copy response"), systemImage: "doc.on.doc", text: json)],
@@ -129,6 +129,11 @@ extension AppleNativeTool {
         let data = Data(json.utf8)
         guard let result = try? decoder.decode(HanlinScreenCaptureResult.self, from: data),
               let outputs = try? HanlinSystemServicesBroker.screenCaptureHostOutputs(json) else { return true }
+        return screenCaptureResultIsIncomplete(result: result, outputs: outputs)
+    }
+
+    private static func screenCaptureResultIsIncomplete(result: HanlinScreenCaptureResult,
+        outputs: [HanlinAppleScreenCaptureHostOutput]) -> Bool {
         if result.status.phase == .failed || result.status.recording == .failed ||
             result.status.buffering == .failed || result.status.lastError != nil { return true }
         if (result.recording != nil || result.frame?.artifact.fileURL != nil) && outputs.isEmpty { return true }

@@ -18,6 +18,7 @@ public struct HanlinAgentDelegationRequest: Sendable, Identifiable {
     public private(set) var teamBinding: HanlinAgentTeamRunBinding?
     private var boundTeamDefinition: HanlinAgentTeamDefinition?
     private var boundTeamOwner: HanlinAgentProfile?
+    private var boundWorkflowInvocation: HanlinWorkflowStepInvocation?
     public init(id: UUID = UUID(), profile: HanlinAgentProfile, task: String, role: String = "",
                 context: [HanlinAISDKMessage] = [], dependencies: [UUID] = [], ancestorAgentIDs: [UUID] = [],
                 parentToolCallID: String? = nil, expectedOutputSchema: HanlinJSONValue? = nil) {
@@ -55,6 +56,41 @@ public struct HanlinAgentDelegationRequest: Sendable, Identifiable {
             throw HanlinHostError.staleContext
         }
         return member
+    }
+
+    /// Internal-only: only a scheduler-created invocation can bind this request.
+    func boundToWorkflow(_ invocation: HanlinWorkflowStepInvocation) -> Self {
+        var copy = self
+        copy.boundWorkflowInvocation = invocation
+        return copy
+    }
+
+    private func configuredWorkflowReference(owner: HanlinAgentProfile) throws -> HanlinAgentChildReference? {
+        guard let invocation = boundWorkflowInvocation else { return nil }
+        func contains(_ target: HanlinWorkflowStep, in steps: [HanlinWorkflowStep]) -> Bool {
+            steps.contains { $0 == target || contains(target, in: $0.steps + $0.otherwise + $0.onFailure) }
+        }
+        guard teamBinding == nil, invocation.profile == owner, invocation.invocationID == id,
+              let definition = invocation.savedWorkflowDefinition, owner.workflows.contains(definition),
+              invocation.step.kind == .agent, let reference = invocation.step.agent,
+              reference.agentID == profile.id,
+              reference.revision.map({ $0 == profile.revision }) ?? true,
+              contains(invocation.step, in: definition.steps) else { throw HanlinHostError.staleContext }
+        return reference
+    }
+
+    fileprivate func configuredReferences(owner: HanlinAgentProfile) throws -> [HanlinAgentChildReference] {
+        let member = try configuredTeamMember(owner: owner)
+        let workflow = try configuredWorkflowReference(owner: owner)
+        return owner.children + (member?.savedAgentReferences ?? []) + (workflow.map { [$0] } ?? [])
+    }
+
+    /// A reference from this exact saved parent, team or scheduled workflow,
+    /// never model-supplied revision metadata. Original admission still owns scope.
+    public func configuredSavedReference(owner: HanlinAgentProfile) throws -> HanlinAgentChildReference? {
+        let references = try configuredReferences(owner: owner).filter { $0.agentID == profile.id }
+        return references.first { $0.revision == profile.revision }
+            ?? references.first { $0.revision == nil }
     }
 
     fileprivate func resolvingDependencies(_ values: [HanlinAgentDelegationResult]) throws -> Self {
@@ -266,8 +302,7 @@ public final class HanlinAgentDelegationCoordinator {
               !request.ancestorAgentIDs.contains(request.profile.id) else {
             throw HanlinAgentProfileError.invalid("Delegation needs a task and cannot contain an agent cycle.")
         }
-        let teamMember = try request.configuredTeamMember(owner: parentProfile)
-        let configured = (parentProfile.children + (teamMember?.savedAgentReferences ?? []))
+        let configured = try request.configuredReferences(owner: parentProfile)
             .filter { $0.agentID == request.profile.id }
         guard !configured.isEmpty || authorizedToolAgentIDs.contains(request.profile.id) || parentProfile.runtime.allowsDynamicChildren else {
             throw HanlinAgentProfileError.invalid("This child is not configured and dynamic children are disabled.")

@@ -613,4 +613,304 @@ private struct DelegationScriptModel: LanguageModelV3 {
         } catch { #expect(error as? HanlinHostError == .staleContext) }
         #expect(factories == 1)
     }
+
+    private func retainedTeamFixture(revision: Int? = 1, routing: Bool = false)
+        -> (owner: HanlinAgentProfile, original: HanlinAgentProfile,
+            current: HanlinAgentProfile, team: HanlinAgentTeamDefinition) {
+        var owner = profile("Owner"), original = profile("Retained r1")
+        original.instructions = "Exact retained instructions"
+        original.model = .init(provider: "fixture", modelID: "retained-model")
+        var current = original
+        current.revision = 2; current.name = "Current r2"
+        current.instructions = "Different current instructions"
+        current.model = .init(provider: "fixture", modelID: "current-model")
+        let reference = HanlinAgentChildReference(agentID: original.id, revision: revision)
+        let member = HanlinAgentTeamMember(title: "Pinned specialist", task: .literal(.string("Run the saved version")),
+            agent: routing ? nil : reference,
+            routing: routing ? .init(mode: .automatic, candidates: [reference]) : nil)
+        let team = HanlinAgentTeamDefinition(title: "Versioned team", goal: "Use the explicit original revision", members: [member])
+        owner.teams = [team]
+        return (owner, original, current, team)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true]) @MainActor
+    func retainedPinnedTeamRunsExactR1AfterCurrentAdvancesToR2(routing: Bool) async throws {
+        let value = retainedTeamFixture(routing: routing)
+        let history = HanlinAgentProfileHistory(snapshots: [value.original])
+        var references: [HanlinAgentChildReference] = []
+        var observed: [HanlinAgentProfile] = []
+        let invocation = try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+            availableProfiles: [value.current], resolveSavedProfile: { reference in
+                references.append(reference)
+                return try history.profile(revision: #require(reference.revision), current: value.current)
+            }, availability: { selected in
+                observed.append(selected)
+                return .init(modelFeatures: [.text], declaredCapabilities: [])
+            })
+        #expect(references.count == 1 && references[0].revision == 1)
+        #expect(observed == [value.original])
+        #expect(invocation.requests.first?.profile == value.original)
+        #expect(invocation.routingDecisions.first?.agentRevision == 1)
+        #expect(invocation.routingDecisions.first?.model == value.original.model)
+        let parent = try identity(), store = HanlinInMemoryConversationStore()
+        let source = DelegationModelSource(answer: "Actual retained revision result")
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(),
+            parentProfile: value.owner) { request in
+                #expect(request.profile == value.original)
+                do {
+                    let reference = try request.configuredSavedReference(owner: value.owner)
+                    #expect(reference?.revision == 1)
+                } catch {
+                    Issue.record(error, "The admitted retained request must preserve its exact saved reference.")
+                }
+                return self.session(parent: parent, source: source, store: store, modelID: request.profile.model.modelID)
+            }
+        let results = try await coordinator.runTeam(invocation.requests)
+        #expect(results.count == 1 && results[0].outcome == .completed)
+        #expect(results[0].profile == value.original)
+        #expect(results[0].text == "Actual retained revision result")
+        #expect(await source.modelIDs == ["retained-model"])
+        let result = try #require(results.first)
+        let child = try #require(result.session), run = try #require(result.runID)
+        let record = try #require(await store.load(child.conversationID, namespace: parent.context.namespace))
+        #expect(record.agentRunLineage?[run]?.team?.invocationID == invocation.id)
+        #expect(record.agentRunLineage?[run]?.team?.memberID == value.team.members[0].id)
+    }
+
+    @Test @MainActor
+    func unversionedAndCurrentPinsNeverInvokeTheHistoricalResolver() throws {
+        let revisions: [Int?] = [nil, 2]
+        for revision in revisions {
+            let value = retainedTeamFixture(revision: revision)
+            var resolutions = 0
+            let invocation = try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+                availableProfiles: [value.current], resolveSavedProfile: { _ in
+                    resolutions += 1; return value.original
+                }, availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+            #expect(resolutions == 0)
+            #expect(invocation.requests.first?.profile == value.current)
+        }
+    }
+
+    @Test @MainActor
+    func retainedPinsNeedAnOriginalResolverAndAnExistingCurrentIdentity() throws {
+        let value = retainedTeamFixture()
+        #expect(throws: HanlinAgentProfileError.missingRevision(1)) {
+            try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+                availableProfiles: [value.current],
+                availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        }
+        var resolutions = 0
+        #expect(throws: (any Error).self) {
+            try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+                availableProfiles: [], resolveSavedProfile: { _ in
+                    resolutions += 1; return value.original
+                }, availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        }
+        #expect(resolutions == 0)
+        #expect(throws: HanlinAgentProfileError.missingRevision(1)) {
+            try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+                availableProfiles: [value.current], resolveSavedProfile: { reference in
+                    try HanlinAgentProfileHistory().profile(revision: #require(reference.revision), current: value.current)
+                }, availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        }
+    }
+
+    @Test(arguments: [0, 1, 2]) @MainActor
+    func retainedResolverCannotSubstituteAnotherIdentityRevisionOrInvalidProfile(mode: Int) throws {
+        let value = retainedTeamFixture()
+        var result = value.original
+        switch mode {
+        case 0: result = value.original.duplicated()
+        case 1: result = value.current
+        default: result.name = ""
+        }
+        var observations = 0
+        #expect(throws: (any Error).self) {
+            try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+                availableProfiles: [value.current], resolveSavedProfile: { _ in result },
+                availability: { _ in
+                    observations += 1
+                    return .init(modelFeatures: [.text], declaredCapabilities: [])
+                })
+        }
+        #expect(observations == 0)
+    }
+
+    @Test @MainActor
+    func retainedSelectionStillRequiresLiveAvailabilityAndCannotResolveFutureRevisions() throws {
+        let value = retainedTeamFixture()
+        #expect(throws: (any Error).self) {
+            try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+                availableProfiles: [value.current], resolveSavedProfile: { _ in value.original },
+                availability: { _ in .init(modelFeatures: [], declaredCapabilities: [],
+                    unavailabilityReason: "Original model is now unavailable") })
+        }
+        let future = retainedTeamFixture(revision: 3)
+        var resolutions = 0
+        #expect(throws: HanlinAgentProfileError.missingRevision(3)) {
+            try HanlinAgentTeamInvocation(definition: future.team, parentProfile: future.owner,
+                availableProfiles: [future.current], resolveSavedProfile: { _ in
+                    resolutions += 1; return future.original
+                }, availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        }
+        #expect(resolutions == 0)
+    }
+
+    @Test @MainActor
+    func aTeamPinCannotBecomeAnUnboundAdHocHistoricalReference() throws {
+        let value = retainedTeamFixture()
+        let unbound = HanlinAgentDelegationRequest(profile: value.original, task: "Unbound")
+        #expect(try unbound.configuredSavedReference(owner: value.owner) == nil)
+        let invocation = try HanlinAgentTeamInvocation(definition: value.team, parentProfile: value.owner,
+            availableProfiles: [value.current], resolveSavedProfile: { _ in value.original },
+            availability: { _ in .init(modelFeatures: [.text], declaredCapabilities: []) })
+        let bound = try #require(invocation.requests.first)
+        #expect(try bound.configuredSavedReference(owner: value.owner)?.revision == 1)
+        var changed = value.owner
+        changed.teams[0].goal = "Different saved authority"
+        #expect(throws: HanlinHostError.staleContext) {
+            try bound.configuredSavedReference(owner: changed)
+        }
+    }
+
+
+    @Test(.timeLimit(.minutes(1)), arguments: ["direct", "branch", "loop", "reusable"]) @MainActor
+    func savedWorkflowOnlyPinsRetainTheOriginalScheduledDelegation(placement: String) async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner
+        owner.children = []; owner.teams = []; owner.runtime.allowsDynamicChildren = false
+        var reference = HanlinAgentChildReference(agentID: value.original.id, revision: 1)
+        reference.instructions = "Retained step instructions"; reference.role = "Versioned specialist"
+        let agent = HanlinWorkflowStep(id: "retained", kind: .agent, agent: reference,
+            value: .literal(.string("Run exact saved task")))
+        var definition = HanlinAgentWorkflowDefinition(title: "Original saved workflow", steps: [agent])
+        switch placement {
+        case "branch":
+            definition.steps = [.init(id: "choose", kind: .branch,
+                condition: .equals(.literal(.bool(true)), .literal(.bool(true))), steps: [agent])]
+        case "loop":
+            definition.steps = [.init(id: "repeat", kind: .forEach, variable: "item",
+                value: .literal(.array([.string("first"), .string("second")])), steps: [agent])]
+        case "reusable":
+            let nested = HanlinAgentWorkflowDefinition(title: "Original reusable workflow", steps: [agent])
+            definition.steps = [.init(id: "nested", kind: .workflow, workflowID: nested.id)]
+            owner.workflows = [nested]
+        default: break
+        }
+        owner.workflows.insert(definition, at: 0)
+        let savedOwner = owner
+        let parent = try identity(), parentRunID = UUID()
+        let store = HanlinInMemoryConversationStore()
+        let source = DelegationModelSource(answer: "Actual retained workflow child")
+        var completedChildren: [HanlinAgentDelegationResult] = []
+        let delegates = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: parentRunID,
+            parentProfile: savedOwner) { request in
+                let configured = try request.configuredSavedReference(owner: savedOwner)
+                #expect(configured == reference)
+                #expect(request.profile == value.original)
+                #expect(request.task == "Retained step instructions\n\nRun exact saved task")
+                return self.session(parent: parent, source: source, store: store,
+                    modelID: request.profile.model.modelID)
+            }
+        let workflows = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { run in #expect(run.profile == savedOwner) }, performer: { invocation in
+                let request = try invocation.agentDelegation(profile: value.original)
+                    .addingHostContext([], ancestorAgentIDs: [])
+                #expect(request.id == invocation.invocationID && request.teamBinding == nil)
+                let results = try await delegates.runTeam([request])
+                let result = try #require(results.first)
+                #expect(results.count == 1 && result.outcome == .completed)
+                completedChildren.append(result)
+                return .init(output: .string(result.text), receipt: .init(
+                    invocationID: invocation.invocationID, sessionID: result.session?.id, runID: result.runID))
+            })
+        let completed = try await workflows.start(.init(definition: definition, profile: savedOwner,
+            parentSession: parent, parentRunID: parentRunID, inputs: .object([:])))
+        let count = placement == "loop" ? 2 : 1
+        #expect(completed.state == .completed && completedChildren.count == count)
+        #expect(await source.modelIDs == Array(repeating: "retained-model", count: count))
+        #expect(Set(completedChildren.map(\.delegationID)).count == count)
+        for child in completedChildren {
+            let identity = try #require(child.session), runID = try #require(child.runID)
+            let record = try #require(await store.load(identity.conversationID, namespace: parent.context.namespace))
+            #expect(record.agentProfileSnapshots?[runID] == value.original)
+            #expect(record.agentRunLineage?[runID]?.parentRunID == parentRunID)
+            #expect(completed.checkpoints.values.contains { $0.invocationID == child.delegationID
+                && $0.receipt?.sessionID == identity.id && $0.receipt?.runID == runID })
+        }
+        #expect(value.current.revision == 2 && value.current.model.modelID == "current-model")
+    }
+
+    @Test @MainActor
+    func workflowOnlyPinCannotAuthorizeAnUnboundGenericDelegation() async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner
+        owner.children = []; owner.teams = []; owner.runtime.allowsDynamicChildren = false
+        owner.workflows = [.init(title: "Saved pin", steps: [.init(id: "child", kind: .agent,
+            agent: .init(agentID: value.original.id, revision: 1), value: .literal(.string("Run")))])]
+        let request = HanlinAgentDelegationRequest(profile: value.original, task: "Unbound request")
+        #expect(try request.configuredSavedReference(owner: owner) == nil)
+        var factories = 0
+        let coordinator = HanlinAgentDelegationCoordinator(parent: try identity(), parentRunID: UUID(),
+            parentProfile: owner) { _ in factories += 1; throw HanlinHostError.invalidContext }
+        do {
+            _ = try await coordinator.runTeam([request])
+            Issue.record("A saved workflow pin cannot authorize an unrelated ad-hoc request.")
+        } catch {}
+        #expect(factories == 0)
+    }
+
+    @Test @MainActor
+    func scheduledWorkflowBindingRejectsAnotherRevisionAndChangedOwner() async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner; owner.children = []; owner.teams = []
+        let definition = HanlinAgentWorkflowDefinition(title: "Exact original", steps: [
+            .init(id: "child", kind: .agent, agent: .init(agentID: value.original.id, revision: 1),
+                value: .literal(.string("Run")))])
+        owner.workflows = [definition]
+        let savedOwner = owner, parent = try identity()
+        var performed = 0
+        let workflow = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace,
+            store: HanlinInMemoryConversationStore(), admission: { _ in }, performer: { invocation in
+                performed += 1
+                #expect(throws: HanlinHostError.invalidArguments) {
+                    try invocation.agentDelegation(profile: value.current)
+                }
+                let request = try invocation.agentDelegation(profile: value.original)
+                var altered = savedOwner; altered.name = "Another same-ID configuration"
+                #expect(throws: HanlinHostError.staleContext) {
+                    try request.configuredSavedReference(owner: altered)
+                }
+                #expect(try request.configuredSavedReference(owner: savedOwner)?.revision == 1)
+                return .init(output: .null, receipt: .init(invocationID: invocation.invocationID))
+            })
+        let run = try await workflow.start(.init(definition: definition, profile: savedOwner,
+            parentSession: parent, parentRunID: UUID(), inputs: .object([:])))
+        #expect(run.state == .completed && performed == 1)
+    }
+
+    @Test @MainActor
+    func adHocWorkflowCannotInventRetainedSavedReferenceAuthority() async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner; owner.children = []; owner.teams = []; owner.workflows = []
+        owner.runtime.allowsDynamicChildren = true
+        let definition = HanlinAgentWorkflowDefinition(title: "Not in saved profile", steps: [
+            .init(id: "child", kind: .agent, agent: .init(agentID: value.original.id, revision: 1),
+                value: .literal(.string("Run")))])
+        let parent = try identity()
+        var rejected = 0
+        let workflow = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace,
+            store: HanlinInMemoryConversationStore(), admission: { _ in }, performer: { invocation in
+                #expect(throws: HanlinHostError.staleContext) {
+                    try invocation.agentDelegation(profile: value.original)
+                }
+                rejected += 1
+                return .init(output: .null, receipt: .init(invocationID: invocation.invocationID))
+            })
+        let run = try await workflow.start(.init(definition: definition, profile: owner,
+            parentSession: parent, parentRunID: UUID(), inputs: .object([:])))
+        #expect(run.state == .completed && rejected == 1)
+    }
+
 }

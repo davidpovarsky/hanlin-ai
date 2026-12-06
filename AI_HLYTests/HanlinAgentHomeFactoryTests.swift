@@ -61,14 +61,14 @@ private final class HomeFactoryFixture {
     let owner = HanlinAppAgentSessionOwner()
     var context: ModelContext { container.mainContext }
 
-    init(temporary: Bool = false) throws {
+    init(temporary: Bool = false, profile suppliedProfile: HanlinAgentProfile? = nil) throws {
         self.temporary = temporary
         container = try ModelContainer(for: HanlinApplicationContext.schema,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
         conversation = ChatRecords(name: "Original rowless Home factory", type: "chat")
         conversationID = try #require(conversation.id)
         if !temporary { container.mainContext.insert(conversation); try container.mainContext.save() }
-        let original = HanlinAgentProfile(name: "Actual Home profile",
+        let original = suppliedProfile ?? HanlinAgentProfile(name: "Actual Home profile",
             model: .init(provider: "fixture", modelID: "not-acquired"), defaultToolExposure: .direct)
         profile = original; selectedProfile = original
     }
@@ -687,5 +687,199 @@ struct HanlinAgentHomeFactoryTests {
             #expect(modelAcquisitions == 0 && !gate.emergencyCleanupFired)
             #expect(fixture.owner.session?.isRunning == false && (fixture.conversation.messages?.isEmpty ?? true))
         }
+    }
+}
+
+
+// Share the original provider suite's serialization because the original URLProtocol
+// fixture owns a finite response queue. Session, APIManager, workflow and memory
+// execution all remain production implementations.
+extension ProductionProviderConformanceTests {
+    @Test(.timeLimit(.minutes(1)), arguments: ["retained", "current"])
+    func originalAPIDelegationExecutesSelectedVersionsOwnWorkflow(selection: String) async throws {
+        let marker = UUID().uuidString
+        let retainedText = "Retained workflow note אבג " + marker
+        let currentText = "Current workflow note אבג " + marker
+        let workflow = HanlinAgentWorkflowDefinition(title: "Original memory workflow", steps: [
+            .init(id: "save", title: "Save original memory", kind: .tool,
+                reference: .init(kind: .tool,
+                    sourceID: LegacyToolCanonicalAdapter.providerInstanceIDString, capabilityID: "save_memory"),
+                arguments: .object([
+                    "content": .literal(.string(retainedText)),
+                    "progress_summary": .literal(.string("Saving the selected version's original memory"))
+                ]))
+        ])
+        let retained = HanlinAgentProfile(name: "Retained child", instructions: "Retained instructions " + marker,
+            model: .init(provider: "CONFORMANCE", modelID: "conformance-model"),
+            defaultToolExposure: .direct, workflows: [workflow])
+        let parent = HanlinAgentProfile(name: "Original Home parent",
+            model: retained.model, defaultToolExposure: .direct,
+            children: [.init(agentID: retained.id, revision: selection == "retained" ? 1 : nil)])
+        let fixture = try HomeFactoryFixture(profile: parent)
+        defer { ProductionConformanceURLProtocol.reset() }
+        do {
+            let base = AllModels(name: retained.model.modelID, displayName: "Original provider",
+                position: 0, company: retained.model.provider, supportsTextGen: true, supportsToolUse: true)
+            fixture.context.insert(base)
+            fixture.context.insert(APIKeys(name: "Original conformance credential", company: "CONFORMANCE",
+                key: ProductionConformanceFixtures.secretAPIKey,
+                requestURL: ProductionConformanceFixtures.endpointURL, apiType: .openAI))
+            try fixture.context.save()
+            let row = AllModels(id: retained.id, name: "conformance-model_agent_" + retained.id.uuidString,
+                displayName: retained.name, identity: "agent", position: 1, company: "CONFORMANCE")
+            try row.setAgentProfile(retained, in: fixture.context)
+            fixture.context.insert(row); try fixture.context.save()
+            var edited = retained
+            edited.instructions = "Current instructions " + marker
+            edited.workflows[0].revision = 2
+            edited.workflows[0].steps[0].arguments = .object([
+                "content": .literal(.string(currentText)),
+                "progress_summary": .literal(.string("Saving the current version's original memory"))
+            ])
+            try row.setAgentProfile(edited, in: fixture.context); try fixture.context.save()
+            let current = try #require(try row.agentProfileSnapshot())
+            try #require(current.revision == 2)
+            // Home is rowless, but its saved parent profile still owns the original
+            // durable authority. An unpersisted fixture profile must fail closed.
+            let parentRow = AllModels(id: parent.id, name: "conformance-model_agent_" + parent.id.uuidString,
+                displayName: parent.name, identity: "agent", position: 2, company: "CONFORMANCE")
+            try parentRow.setAgentProfile(parent, in: fixture.context)
+            fixture.context.insert(parentRow); try fixture.context.save()
+            try #require(try parentRow.agentProfileSnapshot() == parent)
+            try HanlinAgentAssistantToolExports.requireCurrent(parent, context: fixture.context)
+            let expected = selection == "retained" ? retained : current
+            let historyBefore = try row.agentVersionHistory()
+            try #require(historyBefore.snapshots == [retained])
+            let workflowRunID = UUID(), delegationID = UUID(), homeInvocationID = UUID()
+            let toolCallID = "selected-workflow-" + marker
+            let workflowToolName = HanlinAgentWorkflowTools.managementName
+            let expectedModelID = retained.model.modelID
+            let validateProvider: ProductionConformanceURLProtocol.RequestValidator = { round, request, bytes in
+                guard (0...1).contains(round), request.httpMethod == "POST",
+                      request.url?.absoluteString == ProductionConformanceFixtures.endpointURL,
+                      let body = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],
+                      body["model"] as? String == expectedModelID,
+                      let tools = body["tools"] as? [[String: Any]],
+                      tools.contains(where: { ($0["function"] as? [String: Any])?["name"] as? String == workflowToolName })
+                else { throw URLError(.badServerResponse) }
+                if round == 1 {
+                    guard let messages = body["messages"] as? [[String: Any]],
+                          messages.contains(where: {
+                              $0["role"] as? String == "tool" && $0["tool_call_id"] as? String == toolCallID
+                          })
+                    else { throw URLError(.badServerResponse) }
+                }
+            }
+            ProductionConformanceURLProtocol.configure(responses: [
+                ProductionConformanceFixtures.sseToolCall(id: toolCallID,
+                    name: HanlinAgentWorkflowTools.managementName, arguments: [
+                        "operation": "run", "workflowID": workflow.id.uuidString,
+                        "runID": workflowRunID.uuidString,
+                        "expectedRevision": expected.workflows[0].revision,
+                        "inputs": [:] as [String: String],
+                        "progress_summary": "Running the selected saved workflow"
+                    ]),
+                ProductionConformanceFixtures.sseFinalAnswer("Original child workflow completed")
+            ], validators: [0: validateProvider, 1: validateProvider])
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.protocolClasses = [ProductionConformanceURLProtocol.self]
+            var modelAcquisitions = 0
+            let (api, binding) = try await fixture.prepareAPI {
+                modelAcquisitions += 1
+                return HanlinChatEngine(sessionConfiguration: configuration)
+            }
+            try #require(api.agentSessionOwner === fixture.owner && modelAcquisitions == 0)
+            var createdGrants: [UUID] = []
+            fixture.owner.consent.onChange = { [weak fixture] request, choice in
+                guard let fixture, choice == nil else { return }
+                let previous = Set(HanlinToolApprovalStore.shared.grants.map(\.id))
+                fixture.owner.consent.answer(id: request.id, allowed: true)
+                if let scope = request.approvalScope {
+                    createdGrants += HanlinToolApprovalStore.shared.grants
+                        .filter { $0.scope == scope && !previous.contains($0.id) }.map(\.id)
+                }
+            }
+            defer {
+                fixture.owner.consent.onChange = nil
+                for id in createdGrants { _ = HanlinToolApprovalStore.shared.revoke(id: id) }
+            }
+            let catalog = try await fixture.owner.agentHomeCatalog(binding)
+            let delegation = try #require(catalog.tools.first {
+                $0.route.alias == HanlinAgentAssistantToolExports.delegationName
+            })
+            _ = try await fixture.owner.executeHomeAction(binding,
+                logicalToolID: delegation.route.logicalToolID, catalogRevision: catalog.revision,
+                arguments: .object([
+                    "agents": .array([.object([
+                        "id": .string(delegationID.uuidString),
+                        "agent_id": .string(retained.id.uuidString),
+                        "task": .string("Run your saved memory workflow through the original workflow tool.")
+                    ])]),
+                    "progress_summary": .string("Delegating to the configured child")
+                ]), invocationID: homeInvocationID)
+            try #require(ProductionConformanceURLProtocol.validationErrors().isEmpty)
+            let bodies = ProductionConformanceURLProtocol.allBodies()
+            try #require(bodies.count == 2)
+            #expect(modelAcquisitions == 1,
+                "Only the delegated provider engine is acquired; Home and the native workflow step acquire none.")
+            let initial = try #require(JSONSerialization.jsonObject(with: bodies[0]) as? [String: Any])
+            #expect(initial["model"] as? String == retained.model.modelID)
+            let messages = try #require(initial["messages"] as? [[String: Any]])
+            let text = String(decoding: try JSONSerialization.data(withJSONObject: messages), as: UTF8.self)
+            #expect(text.contains(expected.instructions))
+            let continuation = try #require(JSONSerialization.jsonObject(with: bodies[1]) as? [String: Any])
+            let continuationMessages = try #require(continuation["messages"] as? [[String: Any]])
+            #expect(continuationMessages.contains {
+                $0["role"] as? String == "tool" && $0["tool_call_id"] as? String == toolCallID
+            })
+            let memories = try fixture.context.fetch(FetchDescriptor<MemoryArchive>())
+            let memory = try #require(memories.count == 1 ? memories.first : nil)
+            #expect(memory.content == (selection == "retained" ? retainedText : currentText))
+            #expect(memory.agentProfileID == retained.id && memory.originConversationID == fixture.conversationID)
+            #expect(memory.agentScope == expected.memoryScope.rawValue)
+            let namespace = try JSONDecoder().decode(HanlinConversationNamespace.self,
+                from: Data(try #require(memory.originNamespaceJSON).utf8))
+            #expect(namespace == binding.session.context.namespace)
+            let store = HanlinAppConversationStore(context: fixture.context, conversation: fixture.conversation,
+                namespace: binding.session.context.namespace, conversationID: fixture.conversationID, temporary: false)
+            let children = try store.childRecordSnapshots()
+            let runRecord = try #require(children.first { $0.conversationID == workflowRunID })
+            let run = try #require(runRecord.workflowRun)
+            #expect(run.state == .completed && run.profile == expected && run.definition == expected.workflows[0])
+            let checkpoint = try #require(run.checkpoints["save"])
+            let receipt = try #require(checkpoint.receipt)
+            #expect(checkpoint.state == .completed && receipt.effectState == .confirmedCommitted)
+            #expect(receipt.invocationID == checkpoint.invocationID && receipt.sessionID != nil && receipt.runID != nil)
+            let nativeRecord = try #require(children.first {
+                $0.conversationID == checkpoint.invocationID
+            })
+            let nativeRunID = try #require(receipt.runID)
+            let nativeSessionID = try #require(receipt.sessionID)
+            #expect(nativeRecord.agentProfileSnapshots?[nativeRunID] == expected)
+            let lineage = try #require(nativeRecord.agentRunLineage?[nativeRunID])
+            #expect(lineage.parentSessionID == run.parentSession.id && lineage.parentRunID == run.parentRunID)
+            #expect(lineage.delegationID == checkpoint.invocationID)
+            let nativeCalls: [HanlinHostCallIdentity] = nativeRecord.entries.compactMap { entry in
+                guard entry.runID == nativeRunID,
+                      case .hostResultIdentity(_, let call) = entry.payload else { return nil }
+                return call
+            }
+            let nativeCall = try #require(nativeCalls.count == 1 ? nativeCalls.first : nil)
+            #expect(nativeCall.session.id == nativeSessionID && nativeCall.runID == nativeRunID)
+            #expect(nativeCall.session.conversationID == checkpoint.invocationID)
+            #expect(nativeCall.session.context.namespace == binding.session.context.namespace)
+            #expect(nativeCall.providerCallID == "workflow:" + checkpoint.invocationID.uuidString.lowercased())
+            #expect(nativeCall.logicalToolID.providerInstanceID.rawValue == LegacyToolCanonicalAdapter.providerInstanceIDString)
+            #expect(nativeCall.logicalToolID.localToolID.rawValue == "save_memory")
+            let delegatedRecord = try #require(children.first { $0.conversationID == delegationID })
+            #expect(delegatedRecord.agentProfileSnapshots?.values.contains(expected) == true)
+            #expect(try row.agentProfileSnapshot() == current && row.agentVersionHistory() == historyBefore)
+            #expect(fixture.owner.bindings.isEmpty && (fixture.conversation.messages?.isEmpty ?? true))
+            try await fixture.owner.releaseAgentHome(binding)
+        } catch {
+            try? await fixture.owner.invalidateAndDrain()
+            throw error
+        }
+        try await fixture.owner.invalidateAndDrain()
     }
 }

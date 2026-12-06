@@ -45,6 +45,7 @@ public struct HanlinAgentTeamInvocation: Sendable {
                 assignments: [UUID: UUID] = [:], assignmentSource: HanlinAgentTeamAssignmentSource = .host,
                 context: [HanlinAISDKMessage] = [],
                 parentToolCallID: String? = nil,
+                resolveSavedProfile: (@MainActor (HanlinAgentChildReference) throws -> HanlinAgentProfile)? = nil,
                 availability: @MainActor (HanlinAgentProfile) throws -> HanlinAgentRoutingAvailability) throws {
         try parentProfile.validate()
         try definition.validate(ownerAgentID: parentProfile.id)
@@ -65,7 +66,8 @@ public struct HanlinAgentTeamInvocation: Sendable {
                   let delegationID = ids[member.id] else { throw HanlinHostError.invalidArguments }
             let selection = try Self.select(member, parent: parentProfile, availableProfiles: availableProfiles,
                 environment: environment, query: definition.goal + " " + task,
-                assignment: assignments[member.id], assignmentSource: assignmentSource, availability: availability)
+                assignment: assignments[member.id], assignmentSource: assignmentSource,
+                resolveSavedProfile: resolveSavedProfile, availability: availability)
             var taskText = "Shared goal: " + definition.goal + "\n\n" + task
             if !selection.referenceInstructions.isEmpty { taskText += "\n\n" + selection.referenceInstructions }
             if let outputSchema = member.outputSchema {
@@ -108,15 +110,24 @@ public struct HanlinAgentTeamInvocation: Sendable {
     private static func select(_ member: HanlinAgentTeamMember, parent: HanlinAgentProfile,
                                availableProfiles: [HanlinAgentProfile], environment: HanlinJSONValue,
                                query: String, assignment: UUID?, assignmentSource: HanlinAgentTeamAssignmentSource,
+                               resolveSavedProfile: (@MainActor (HanlinAgentChildReference) throws -> HanlinAgentProfile)?,
                                availability: @MainActor (HanlinAgentProfile) throws -> HanlinAgentRoutingAvailability) throws -> Selection {
         func saved(_ reference: HanlinAgentChildReference) throws -> HanlinAgentProfile {
             guard let profile = availableProfiles.first(where: { $0.id == reference.agentID }) else {
                 throw HanlinAgentProfileError.invalid("A saved team candidate is no longer available.")
             }
-            if let revision = reference.revision, profile.revision != revision {
+            guard let revision = reference.revision, profile.revision != revision else { return profile }
+            // Only an explicit saved pin may resolve retained original history.
+            // Current/unversioned catalog routes never call the historical resolver.
+            guard revision > 0, revision < profile.revision, let resolveSavedProfile else {
                 throw HanlinAgentProfileError.missingRevision(revision)
             }
-            return profile
+            let retained = try resolveSavedProfile(reference)
+            guard retained.id == reference.agentID, retained.revision == revision else {
+                throw HanlinHostError.staleContext
+            }
+            try retained.validate()
+            return retained
         }
         @MainActor func requireAvailable(_ profile: HanlinAgentProfile) throws {
             if let reason = try availability(profile).unavailabilityReason {
