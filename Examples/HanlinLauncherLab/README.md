@@ -288,3 +288,21 @@ the drawer. Actual SwiftUI global frame measurements of the rear material,
 editor and launcher are included in the existing grip's accessibility value
 only for the simulator test launch argument. The original nested attachment
 rails no longer inherit the collapsed vertical scroll-disable environment.
+
+## 1.4.6 (20) — original ML-231 SwiftUI word presentation
+
+The optional ML-231 Original choice uses the upstream SwiftUI Flow layout and
+direct per-word Text opacity, blur and y-offset, with its exact 0.4 s quintic
+curve and 0.075 s stagger. Unlike the earlier raster approximation, it does
+not call MotionLabWordLayer or animate native glyph foreground attributes.
+The SDK owns the SwiftUI presentation; an optional live-paragraph callback
+receives the existing parser's attributed prose. Uniform styled words use
+the host font/color. Paragraph direction is determined from its content;
+RTL uses explicit physical right-to-left placement in a single LTR coordinate
+system. Links, attachments, mixed strong directions and nonuniform inline
+styling retain the canonical native renderer rather than guessing a layout.
+The ordinary Hanlin style is unchanged. Completed messages and document
+selection use the canonical continuous native Markdown document. Optional
+isLiveResponse distinguishes pause from completion; resuming keeps the
+existing words' clocks. Existing drawer code is unchanged from Build 19.
+The experimental Markdown dependency is pinned to c894bec8e31cdb71bfa1d2adadcdf218deabb3dc.

@@ -35,9 +35,9 @@ final class ResponseMotionUITests: XCTestCase {
         let stream = app.segmentedControls["motion-streaming-picker"]
         XCTAssertTrue(thinking.waitForExistence(timeout: 5))
         thinking.buttons["Dot Orb"].tap()
-        stream.buttons["Word reveal"].tap()
+        stream.buttons["ML-231 Original"].tap()
         XCTAssertTrue(thinking.buttons["Dot Orb"].isSelected)
-        XCTAssertTrue(stream.buttons["Word reveal"].isSelected)
+        XCTAssertTrue(stream.buttons["ML-231 Original"].isSelected)
         app.buttons["motion-settings"].tap()
         tapVisible(app.buttons["motion-run"], in: app)
         waitStatus("Thinking", app: app, timeout: 5)
@@ -75,5 +75,33 @@ final class ResponseMotionUITests: XCTestCase {
         screenshot.name = "ML231 image fixture"
         screenshot.lifetime = .keepAlways
         add(screenshot)
+    }
+
+    func testOriginalRendererInMainChatHebrewAndEnglish() {
+        for english in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabML231OriginalFixture"] + (english ? ["-LabML231English"] : [])
+            app.launch()
+            let run = app.buttons["motion-run"]
+            XCTAssertTrue(run.waitForExistence(timeout: 12))
+            XCTAssertTrue(app.buttons["lab-send"].exists)
+            run.tap()
+            let original = app.descendants(matching: .any)["hanlin-ml231-original-answer"].firstMatch
+            XCTAssertTrue(original.waitForExistence(timeout: 8), "Original SwiftUI view must be mounted in main chat")
+            XCTAssertTrue(original.label.contains(english ? "Here" : "שלום"))
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = english ? "Original-English-live" : "Original-Hebrew-live"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            waitStatus("Finished", app: app, timeout: 25)
+            XCTAssertFalse(original.exists, "Completed response returns to canonical selectable Markdown")
+            XCTAssertTrue(app.buttons["lab-send"].exists)
+            XCTAssertFalse(app.navigationBars["Response Animation Lab"].exists)
+            let final = XCTAttachment(screenshot: app.screenshot())
+            final.name = english ? "Original-English-finished" : "Original-Hebrew-finished"
+            final.lifetime = .keepAlways
+            add(final)
+            app.terminate()
+        }
     }
 }
