@@ -745,3 +745,126 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         exerciseArrowBounds(hebrew: true)
     }
 }
+
+extension HanlinPost149201NavigationUITests {
+    /// DIAGNOSTIC ONLY. Never part of the original acceptance matrix.
+    /// The retained application is unchanged; one physical tap distinguishes
+    /// a working product action from the original failed AX reachability check.
+    @objc func testDiagnosticOnlyIPadWindowedVisionPhysicalCenter() throws {
+        XCTAssertEqual(UIDevice.current.userInterfaceIdiom, .pad,
+                       "Run this selector only on the owned iPad")
+        XCTAssertNil(ProcessInfo.processInfo.environment["HANLIN_SIMULATE_CONTAINER_WIDTH"])
+        XCTAssertNil(app.launchEnvironment["HANLIN_SIMULATE_CONTAINER_WIDTH"])
+        XCUIDevice.shared.orientation = .portrait
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        settings.launch()
+        defer { settings.terminate() }
+        try tapOSSetting("Multitasking & Gestures", in: settings)
+        try tapOSSetting("Windowed Apps", in: settings)
+        attachWindowState("diagnostic-vision-settings-windowed", application: settings)
+        settings.terminate()
+
+        // Reuse the failed case's real OS resize and original seeded-chat path.
+        launch(hebrew: false)
+        let originalFrame = prepareWideWindow("diagnostic-vision-initial-wide")
+        XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
+        let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
+        XCTAssertFalse(reveal.exists)
+        resizeOSWindow(to: CGPoint(
+            x: originalFrame.minX + min(560, originalFrame.width * 0.6),
+            y: originalFrame.minY + originalFrame.height * 0.8),
+            compact: true, name: "diagnostic-vision-wide-to-narrow")
+        XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+
+        // Original exerciseDestinations(hebrew: false) prefix through History.
+        launch(hebrew: false)
+        assertWindowFilled("hanlin-root-content")
+        selectSeededChat()
+        let draft = "POST149201_UNSENT_" + UUID().uuidString
+        XCTAssertTrue(editor.isHittable)
+        editor.tap()
+        editor.typeText(draft)
+        attachWindowState("diagnostic-vision-keyboard-and-composer")
+        assertWindowFilled("hanlin-root-content")
+        tap("hanlin-history-open")
+
+        let matches = app.buttons.matching(identifier: "hanlin-vision-tab")
+        let vision = matches.firstMatch
+        XCTAssertTrue(vision.waitForExistence(timeout: 10))
+        XCTAssertEqual(matches.count, 1, "Refuse ambiguous Vision identity")
+        let close = app.buttons["hanlin-vision-close"].firstMatch
+        XCTAssertFalse(close.exists, "The original Vision destination must start unmounted")
+        let window = app.windows.firstMatch
+        let initialWindow = window.frame
+        let initialVision = vision.frame
+        let originalAXHittable = vision.isHittable
+        let originalEnabled = vision.isEnabled
+        attachWindowState("diagnostic-vision-before-physical-center")
+
+        let windowFrame = window.frame
+        let visionFrame = vision.frame
+        func finiteNonempty(_ frame: CGRect) -> Bool {
+            !frame.isNull && !frame.isInfinite && !frame.isEmpty
+                && [frame.minX, frame.minY, frame.width, frame.height].allSatisfy { $0.isFinite }
+        }
+        func sameFrame(_ lhs: CGRect, _ rhs: CGRect) -> Bool {
+            abs(lhs.minX - rhs.minX) <= 0.5 && abs(lhs.minY - rhs.minY) <= 0.5
+                && abs(lhs.width - rhs.width) <= 0.5 && abs(lhs.height - rhs.height) <= 0.5
+        }
+        func record(_ stage: String, _ details: String) {
+            let attachment = XCTAttachment(string: "DIAGNOSTIC ONLY; NO ACCEPTANCE CREDIT\n"
+                + details + "\n" + vision.debugDescription)
+            attachment.name = "diagnostic-vision-" + stage
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        record("queried-geometry",
+               "initialWindow=\(initialWindow) initialVision=\(initialVision)\n"
+               + "window=\(windowFrame) vision=\(visionFrame)\n"
+               + "AXHittable=\(originalAXHittable) enabled=\(originalEnabled) count=\(matches.count)")
+        guard abs(windowFrame.width - 375) <= 0.5, !originalAXHittable else {
+            record("not-reproduced",
+                   "NOT_REPRODUCED; no tap. Required real OS width375 +/-0.5pt and AXHittable=false; "
+                   + "actualWidth=\(windowFrame.width) AXHittable=\(originalAXHittable)")
+            XCTFail("Diagnostic did not reproduce the retained375pt AX-unreachable state")
+            return
+        }
+        guard finiteNonempty(windowFrame), finiteNonempty(visionFrame),
+              windowFrame.contains(visionFrame),
+              sameFrame(initialWindow, windowFrame), sameFrame(initialVision, visionFrame),
+              originalEnabled, matches.count == 1 else {
+            XCTFail("Diagnostic refused: ambiguous, moving, disabled, or non-global contained target")
+            return
+        }
+
+        let center = CGPoint(x: visionFrame.midX, y: visionFrame.midY)
+        let physical = window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: center.x - windowFrame.minX, dy: center.y - windowFrame.minY))
+        let resolved = physical.screenPoint
+        record("physical-coordinate",
+               "globalCenter=\(center) resolvedScreenPoint=\(resolved)\n"
+               + "windowLocalOffset=(\(center.x-windowFrame.minX),\(center.y-windowFrame.minY))")
+        guard resolved.x.isFinite, resolved.y.isFinite,
+              abs(resolved.x - center.x) <= 0.5, abs(resolved.y - center.y) <= 0.5,
+              sameFrame(window.frame, windowFrame), sameFrame(vision.frame, visionFrame) else {
+            XCTFail("Diagnostic refused: coordinate conversion or last-moment frame mismatch")
+            return
+        }
+
+        guard !vision.isHittable,
+              abs(window.frame.width - 375) <= 0.5,
+              sameFrame(window.frame, windowFrame), sameFrame(vision.frame, visionFrame) else {
+            record("not-reproduced", "NOT_REPRODUCED; last-moment AX/375pt geometry changed; no tap.")
+            XCTFail("Diagnostic state changed before the physical tap")
+            return
+        }
+
+        // Exactly ONE physical Vision tap. Do not replace any original gate.
+        physical.tap()
+        let mounted = close.waitForExistence(timeout: 10)
+        attachWindowState("diagnostic-vision-after-physical-center")
+        record("outcome", "preTapAXHittable=\(originalAXHittable) originalVisionMounted=\(mounted)")
+        XCTAssertTrue(mounted, "One tap must mount the original Vision screen")
+    }
+}
