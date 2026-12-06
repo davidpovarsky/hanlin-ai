@@ -127,7 +127,8 @@ private final class LocalAgentApplicationFixture {
         let request = try conversation.request(groupID: groupID, runID: runID)
         let stream = try await manager.sendStreamRequest(
             messages: [RequestMessage(role: "user", text: prompt,
-                modelName: selectedAgent.name, modelDisplayName: selectedAgent.displayName)],
+                modelName: try #require(selectedAgent.name),
+                modelDisplayName: try #require(selectedAgent.displayName))],
             modelName: try #require(selectedAgent.name), modelRecordID: selectedAgent.id,
             groupID: groupID, runID: runID,
             ifSearch: false, ifKnowledge: false, ifToolUse: false,
