@@ -9,7 +9,6 @@ import HanlinPlatformContracts
 // separate handle. Keep that relationship but use measured accessory content.
 enum LabDrawerGeometry {
     static let handle: CGFloat = 32
-    static let overlap: CGFloat = 22
 
     static func automaticLimit(_ available: CGFloat) -> CGFloat {
         min(160, max(0, available) * 0.25)
@@ -283,9 +282,10 @@ struct LabActiveDrawerContent: View {
     }
 }
 
-/// Natural-size content is measured even when clipped; resizing is driven only
-/// by the handle, never by ordinary horizontal attachment scrolling.
-struct LabActiveDrawer<Content: View>: View {
+/// Content/handle only. The original extracted OrganizerDock SDK host owns
+/// both the rear material and the foreground composer. No independent card.
+/// Natural-size measurement preserves the approved continuous height rules.
+struct LabActiveDrawerViewport<Content: View>: View {
     let hebrew: Bool
     let available: CGFloat
     let inputHeight: CGFloat
@@ -327,14 +327,6 @@ struct LabActiveDrawer<Content: View>: View {
             }
         }
         .frame(height: height, alignment: .top)
-        .padding(.bottom, LabDrawerGeometry.overlap)
-        .background {
-            RoundedRectangle(cornerRadius: 27, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemBackground))
-                .overlay { RoundedRectangle(cornerRadius: 27).strokeBorder(HanlinMorphStyle.blue.opacity(0.22), lineWidth: 0.8) }
-                .shadow(color: HanlinMorphStyle.blue.opacity(0.10), radius: 5, y: 1)
-        }
-        .padding(.bottom, -LabDrawerGeometry.overlap)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lab-active-drawer")
     }

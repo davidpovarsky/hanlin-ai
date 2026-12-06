@@ -624,23 +624,9 @@ private struct LabChat: View {
                 .defaultScrollAnchor(.bottom)
             } composer: {
                 VStack(spacing: 0) {
-                    if showDrawer {
-                        LabActiveDrawer(hebrew: hebrew, available: geo.size.height, inputHeight: inputHeight,
-                            count: session.activeCount, estimatedNatural: naturalEstimate,
-                            naturalHeight: $drawerNaturalHeight, manualHeight: $drawerManualHeight) {
-                            LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
-                                store: session.plugins, width: max(0, geo.size.width - 48),
-                                onPreview: { attachmentPreview = $0 },
-                                removeImage: session.removeImage, removeFile: session.removeFile,
-                                addPhoto: openPhotos, addCamera: openCamera,
-                                editCapability: editAttachment, editMode: openMode)
-                        }
-                        .padding(.horizontal, HanlinMorphStyle.horizontalInset)
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
                     HanlinMorphComposer(
                         isExpanded: $isExpanded, activePage: $activePage,
-                        availableHeight: geo.size.height, accessoryHeight: drawerHeight,
+                        availableHeight: geo.size.height, accessoryHeight: 0,
                         inputHeight: inputHeight,
                         title: pageTitle,
                         subtitle: { page in
@@ -653,7 +639,19 @@ private struct LabChat: View {
                             pluginFilter = nil
                             focusedPlugin = nil
                             editingAttachmentID = nil
-                        }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 }
+                        }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 },
+                        activeDrawer: showDrawer ? HanlinOrganizerDrawer(height: drawerHeight) {
+                            LabActiveDrawerViewport(hebrew: hebrew, available: geo.size.height, inputHeight: inputHeight,
+                                count: session.activeCount, estimatedNatural: naturalEstimate,
+                                naturalHeight: $drawerNaturalHeight, manualHeight: $drawerManualHeight) {
+                                LabActiveDrawerContent(hebrew: hebrew, images: session.images, files: session.files,
+                                    store: session.plugins, width: max(0, geo.size.width - 48),
+                                    onPreview: { attachmentPreview = $0 },
+                                    removeImage: session.removeImage, removeFile: session.removeFile,
+                                    addPhoto: openPhotos, addCamera: openCamera,
+                                    editCapability: editAttachment, editMode: openMode)
+                            }
+                        } : nil
                     ) {
                         actionHome
                     } detail: { page in

@@ -156,3 +156,19 @@ and files are real local attachments in the lab, with image preview and
 Quick Look. Tool/model settings are local demonstration state; no engines
 or external accounts are invoked. The simulator-only -LabDrawerFixture
 argument seeds sample media and active selections for automated QA.
+
+## 1.3.1 (11) — original connected OrganizerDock layer host
+
+Build 10 used a separate accessory card in a VStack and negative padding.
+This was a source-level and visual regression. The original
+`AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinOrganizerDock.swift`
+back/front ZStack and bounded frames are now extracted into
+`HanlinChatUI/Composer/HanlinOrganizerDockLayers.swift`. Both the original
+app dock and the native SDK Morph composer use that shared layer host.
+In Morph the rear drawer extends behind the complete foreground row and
+its material is in the same GlassEffectContainer and namespace as the
+native launcher/input/panel. No independent drawer material is installed
+by the lab; the lab supplies only its handle and measured accessory content.
+Existing SDK callers have an optional default-nil drawer extension.
+The experiment preserves the 160pt/25% automatic cap, continuous resizing,
+65% maximum, attachment previews and exact capability editing.

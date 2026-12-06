@@ -174,6 +174,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     let onToolbarHeightChange: (CGFloat) -> Void
     var isEnabled: Bool = true
     let capabilityConfirmation: HanlinCapabilityConfirmation?
+    let activeDrawer: HanlinOrganizerDrawer?
     @ViewBuilder let home: () -> Home
     @ViewBuilder let detail: (Page) -> Detail
     @ViewBuilder let input: () -> Input
@@ -200,6 +201,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         onToolbarHeightChange: @escaping (CGFloat) -> Void,
         isEnabled: Bool = true,
         capabilityConfirmation: HanlinCapabilityConfirmation? = nil,
+        activeDrawer: HanlinOrganizerDrawer? = nil,
         @ViewBuilder home: @escaping () -> Home,
         @ViewBuilder detail: @escaping (Page) -> Detail,
         @ViewBuilder input: @escaping () -> Input
@@ -218,6 +220,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         self.onToolbarHeightChange = onToolbarHeightChange
         self.isEnabled = isEnabled
         self.capabilityConfirmation = capabilityConfirmation
+        self.activeDrawer = activeDrawer
         self.home = home
         self.detail = detail
         self.input = input
@@ -241,65 +244,110 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                             removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom))
                         ))
                 }
-                HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
-                    Button(action: toggleLauncher) {
-                        Image(systemName: "plus")
-                            .font(HanlinTypography.fixed(size: 21, weight: .semibold))
-                            .rotationEffect(.degrees(isExpanded ? 45 : 0))
-                            .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                            .contentShape(Circle())
+                HanlinOrganizerDockLayers(panelHeight: composerRowHeight + visibleDrawerHeight,
+                                          composerHeight: composerRowHeight) {
+                    if let activeDrawer, visibleDrawerHeight > 0 {
+                        drawerLayer(activeDrawer)
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
                     }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: Circle())
-                    .glassEffectID("composer-launcher", in: glassNamespace)
-                    .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8).allowsHitTesting(false) }
-                    // After a keyboard/drawer transition, the merged glass
-                    // can expose the entire composer as the launcher's frame.
-                    // Scope VoiceOver to this circle and the same button action.
-                    .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                    .accessibilityRepresentation {
-                        Button(action: toggleLauncher) {
-                            // AX measures the rendered label, so a padded SF
-                            // Symbol exposes just its glyph. This nonvisual
-                            // representation fills the actual circular target.
-                            Circle().fill(.primary)
-                                .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(isExpanded
-                            ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
-                            : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
-                        .accessibilityIdentifier("hanlin-composer-general-menu")
-                    }
-                    .disabled(!isEnabled)
-
-                    // The host supplies the actual editor and send/stop controls.
-                    input()
-                        .frame(minWidth: 0, maxWidth: .infinity)
-                        .frame(height: inputHeight, alignment: .top)
-                        .layoutPriority(1)
-                        .background {
-                            Color.clear.contentShape(Rectangle()).onTapGesture(perform: onBackgroundTap)
-                        }
-                        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous))
-                        .glassEffectID("composer-input", in: glassNamespace)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous)
-                                .strokeBorder(blue.opacity(0.30), lineWidth: 0.8)
-                                // An overlapping material must not draw a second
-                                // border through the editor's text and controls.
-                                .mask {
-                                    Rectangle().padding(.top, isExpanded
-                                        ? max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing) : 0)
-                                }
-                                .allowsHitTesting(false)
-                        }
+                } composer: {
+                    composerRow
                 }
             }
         }
         .padding(.horizontal, HanlinMorphStyle.horizontalInset)
         .padding(.top, HanlinMorphStyle.topInset * spacingScale)
         .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
+    }
+
+    private var composerRowHeight: CGFloat {
+        max(HanlinMorphStyle.launcherSize, inputHeight)
+    }
+
+    private var visibleDrawerHeight: CGFloat {
+        isExpanded ? 0 : (activeDrawer?.height ?? 0)
+    }
+
+    // Same native glass container and namespace as the original composer.
+    // The back layer extends behind the ENTIRE front row; no separate
+    // gray card, negative padding, or coincidental overlap is involved.
+    private func drawerLayer(_ drawer: HanlinOrganizerDrawer) -> some View {
+        VStack(spacing: 0) {
+            drawer.content
+                .frame(maxWidth: .infinity)
+                .frame(height: visibleDrawerHeight, alignment: .top)
+                .clipped()
+            Spacer(minLength: composerRowHeight)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: visibleDrawerHeight + composerRowHeight, alignment: .top)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous))
+        .glassEffectID("composer-active-drawer", in: glassNamespace)
+        .glassEffectTransition(.matchedGeometry)
+        .overlay {
+            RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous)
+                .strokeBorder(blue.opacity(0.22), lineWidth: 0.8)
+                .allowsHitTesting(false)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-organizer-drawer")
+    }
+
+    private var composerRow: some View {
+        HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
+            Button(action: toggleLauncher) {
+                Image(systemName: "plus")
+                    .font(HanlinTypography.fixed(size: 21, weight: .semibold))
+                    .rotationEffect(.degrees(isExpanded ? 45 : 0))
+                    .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: Circle())
+            .glassEffectID("composer-launcher", in: glassNamespace)
+            .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8).allowsHitTesting(false) }
+            // After a keyboard/drawer transition, the merged glass
+            // can expose the entire composer as the launcher's frame.
+            // Scope VoiceOver to this circle and the same button action.
+            .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+            .accessibilityRepresentation {
+                Button(action: toggleLauncher) {
+                    // AX measures the rendered label, so a padded SF
+                    // Symbol exposes just its glyph. This nonvisual
+                    // representation fills the actual circular target.
+                    Circle().fill(.primary)
+                        .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isExpanded
+                    ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
+                    : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier("hanlin-composer-general-menu")
+            }
+            .disabled(!isEnabled)
+
+            // The host supplies the actual editor and send/stop controls.
+            input()
+                .frame(minWidth: 0, maxWidth: .infinity)
+                .frame(height: inputHeight, alignment: .top)
+                .layoutPriority(1)
+                .background {
+                    Color.clear.contentShape(Rectangle()).onTapGesture(perform: onBackgroundTap)
+                }
+                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous))
+                .glassEffectID("composer-input", in: glassNamespace)
+                .overlay {
+                    RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous)
+                        .strokeBorder(blue.opacity(0.30), lineWidth: 0.8)
+                        // An overlapping material must not draw a second
+                        // border through the editor's text and controls.
+                        .mask {
+                            Rectangle().padding(.top, isExpanded
+                                ? max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing) : 0)
+                        }
+                        .allowsHitTesting(false)
+                }
+        }
     }
 
     private func toggleLauncher() {
