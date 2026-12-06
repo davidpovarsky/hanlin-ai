@@ -737,7 +737,7 @@ extension ProductionProviderConformanceTests {
                 "progress_summary": .literal(.string("Saving the current version's original memory"))
             ])
             try row.setAgentProfile(edited, in: fixture.context); try fixture.context.save()
-            let current = try #require(row.agentProfileSnapshot())
+            let current = try #require(try row.agentProfileSnapshot())
             try #require(current.revision == 2)
             let expected = selection == "retained" ? retained : current
             let historyBefore = try row.agentVersionHistory()
