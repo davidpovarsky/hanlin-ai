@@ -1,0 +1,126 @@
+{
+  "reviewedAt": "2026-12-07T19:03:55.944173+00:00",
+  "status": "FAIL_26_OF_27_AUTHORED_CASES_PASSED",
+  "sourceCommit": "337899390e9ace31e8e254b3eac5837b85a38d92",
+  "testSHA256": "549431d26cd96f6b278f499f0323f8c8bf1e514cc7c9db41dce06d5f58bf63fd",
+  "methods": 14,
+  "casesExecuted": 27,
+  "passedCases": 26,
+  "failedCases": 1,
+  "skippedCases": 0,
+  "methodsResults": [
+    {
+      "method": "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+      "arguments": [],
+      "cases": 1,
+      "result": "FAIL"
+    },
+    {
+      "method": "originalValidatorRejectsUndeclaredShapes",
+      "arguments": [
+        "missingMode",
+        "literalMode",
+        "taskRecords",
+        "callback",
+        "numericID",
+        "longID"
+      ],
+      "cases": 6,
+      "result": "PASS"
+    },
+    {
+      "method": "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "retainedActionCannotAdoptAnotherSourceOrLeaf",
+      "arguments": [
+        "workspace",
+        "bindingPath",
+        "owner",
+        "snapshot",
+        "unmounted",
+        "disabled"
+      ],
+      "cases": 6,
+      "result": "PASS"
+    },
+    {
+      "method": "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+      "arguments": [
+        "sealed",
+        "closed",
+        "hostRevoked"
+      ],
+      "cases": 3,
+      "result": "PASS"
+    },
+    {
+      "method": "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+      "arguments": [
+        "remount",
+        "reenable"
+      ],
+      "cases": 2,
+      "result": "PASS"
+    },
+    {
+      "method": "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "actualHostFailureIsPropagatedWithoutReportingACommit",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "alreadyCancelledCallerNeverEntersTheOriginalHandler",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    }
+  ],
+  "failure": "Wire catalog functions expected runtime @index but original v1 serializer excludes reserved system functions. Original source proof required before correcting test.",
+  "runtimeLogSHA256": "0f7d8929fd1c9bbc5829c5514821fbd7728b812a621ffe3a84442833cd2b43b7",
+  "preservedFailedBundle": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/direct-xctest-execution01/FAILED_TEST_BUNDLE.xctest",
+  "preservedBinarySHA256": "041fe69da84746e7bc8be98ad8fcf2b566b7a25eb0d3844ad526ca6b9946e07c",
+  "preservedBundleAllocatedBytes": 82939904,
+  "productAcceptance": "NOT_ACCEPTED",
+  "originalXcodebuildRuntime": "Blocked at absent com.apple.testmanagerd.control before any authored test; independent failure retained.",
+  "legacyXCTestSummary": "The initial Executed0tests line is the legacy XCTest suite; actual SwiftTesting14methods/27cases follow and are individually reconciled."
+}

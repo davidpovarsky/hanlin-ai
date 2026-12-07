@@ -206,3 +206,12 @@ source manifest and actual successful result are attached. A native mounted
 consumer, production host persistence, iPhone/iPad layout, Hebrew/English,
 RTL, dark mode, accessibility and physical-device acceptance are separate
 gates. None is inferred from source-only checks or the previous Kit-only proof.
+
+
+## Native contract acceptance — 7 December 2026
+
+The optional adapter's original macOS contract gate passed 27 of 27 authored cases (14 Swift Testing methods) on the unchanged product source d7f239d81244a6fc7137066d48f479dbd9f166fd and final test source 592f2d32724d085b2a24e377f923e9a389f45d8d. The gate uses the original A2UI processor, schema, Node/data model and TaskVisualizationKit interfaces with real asynchronous handler acknowledgment and cancellation. The host-handler fixture does not claim application database persistence.
+
+The original native catalog retains only the renderer-local system function @index. Its original v1 wire serializer omits system functions and emits a rejecting empty anyFunction union. The adapter does not advertise a domain callback or task operation to model content.
+
+See [the full acceptance report and retained failures](../../Evidence/TaskWorkspaceA2UIAdapter-20261207/ACCEPTANCE.md). This result does not qualify a mounted Hanlin consumer, iOS UI, Share Extension, Snippet, or a release. Those remain separate gates; default catalogs and profiles are unchanged.

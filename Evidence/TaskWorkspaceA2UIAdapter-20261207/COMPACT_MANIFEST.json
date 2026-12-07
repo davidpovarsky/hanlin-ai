@@ -1,0 +1,716 @@
+{
+  "createdAt": "2026-12-07T19:13:09.624377+00:00",
+  "sourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+  "productSourceCommit": "d7f239d81244a6fc7137066d48f479dbd9f166fd",
+  "rootGraphCommit": "047aef7e6b2679ecf9ad089f4469479653b5481e",
+  "actualNativeCases": 27,
+  "passedCases": 27,
+  "failedCases": 0,
+  "skippedCases": 0,
+  "scope": "Original macOS A2UI TaskWorkspace adapter contract gate; no mountedUI/host/Share/Snippet claim.",
+  "caseReview": "native-contract-attempt06/direct-xctest-execution01/CASE_REVIEW.json",
+  "fullNativeRoot": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3",
+  "excludedFromCompactPacket": [
+    "native .xctest bundles",
+    "raw .xcresult directories",
+    "large original dependency checkouts and compiler caches"
+  ],
+  "fullArtifactsPolicy": "Preserved at fullNativeRoot; encrypted archive attempt and restore recorded separately.",
+  "files": [
+    {
+      "path": "native-contract-attempt01/01-init.log",
+      "bytes": 101,
+      "sha256": "3338e74402cd2f34673507bc1c21d93193c3bc8387eeeaa8fd64adf69f515011",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/01-init.log"
+    },
+    {
+      "path": "native-contract-attempt01/02-origin.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/02-origin.log"
+    },
+    {
+      "path": "native-contract-attempt01/03-promisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/03-promisor.log"
+    },
+    {
+      "path": "native-contract-attempt01/04-filter.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/04-filter.log"
+    },
+    {
+      "path": "native-contract-attempt01/05-sparse.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/05-sparse.log"
+    },
+    {
+      "path": "native-contract-attempt01/06-fetch.log",
+      "bytes": 124,
+      "sha256": "3f4951c407b8cfdc5b158ad3f6ecffcb4b61da623a4d1ca896a26f5b3badbc9d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/06-fetch.log"
+    },
+    {
+      "path": "native-contract-attempt01/07-checkout.log",
+      "bytes": 84,
+      "sha256": "c325d81db298fc7a4b763116405ede79b456d6c1ef4a174e3296cd4f966319e5",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/07-checkout.log"
+    },
+    {
+      "path": "native-contract-attempt01/08-mirror-0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/08-mirror-0.log"
+    },
+    {
+      "path": "native-contract-attempt01/08-mirror-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/08-mirror-1.log"
+    },
+    {
+      "path": "native-contract-attempt01/08-mirror-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/08-mirror-2.log"
+    },
+    {
+      "path": "native-contract-attempt01/09-resolve.log",
+      "bytes": 2712,
+      "sha256": "0d7a34e0fe8e437f4480600b4be63a9d1b828e75c98bc7cf6114a15ca284005a",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/09-resolve.log"
+    },
+    {
+      "path": "native-contract-attempt01/Harness-Package.swift",
+      "bytes": 3123,
+      "sha256": "04694f12539466aac4d1005450f523fc06390708b18fb6869596a116e727969f",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/Harness-Package.swift"
+    },
+    {
+      "path": "native-contract-attempt01/Harness-seeded-app-Package.resolved",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/Harness-seeded-app-Package.resolved"
+    },
+    {
+      "path": "native-contract-attempt01/Original-App-Package.resolved",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/Original-App-Package.resolved"
+    },
+    {
+      "path": "native-contract-attempt01/PREPARATION_RESULT.json",
+      "bytes": 188201,
+      "sha256": "b862344e06c711925805b78b3a6850d1fe5be6c1e87afb64704b537f62a7f897",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/PREPARATION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt01/RESOLUTION_RESULT.json",
+      "bytes": 3554,
+      "sha256": "bbc1af548642f3595d0f89811a65b173e9a3e8614d7939519488a99d95aa2fed",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/RESOLUTION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt01/Root-HanlinPresentationSDK-Package.swift",
+      "bytes": 6947,
+      "sha256": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt01/Root-HanlinPresentationSDK-Package.swift"
+    },
+    {
+      "path": "native-contract-attempt02/09-resolve.log",
+      "bytes": 2885,
+      "sha256": "2de997afb092a5dc598e6061eb13aad9205c8a157892449e9eb0970937ed7432",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/09-resolve.log"
+    },
+    {
+      "path": "native-contract-attempt02/Actual-Resolved-Package.resolved",
+      "bytes": 2146,
+      "sha256": "733853f79dfb1579475308b0152ac8d6ac7003c602790b8617b6b23aaa7aaace",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/Actual-Resolved-Package.resolved"
+    },
+    {
+      "path": "native-contract-attempt02/CACHE_CLEANUP_ADMISSION.json",
+      "bytes": 32604,
+      "sha256": "8ac3345719f3e2a2bc666798e016e1a8043802cd23703075234ed4211931f42f",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/CACHE_CLEANUP_ADMISSION.json"
+    },
+    {
+      "path": "native-contract-attempt02/CACHE_CLEANUP_RESULT.json",
+      "bytes": 32933,
+      "sha256": "b33bec2eef3daf399809d179470a1f42dcc107e7b2fedae71303257d2d2aec80",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/CACHE_CLEANUP_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt02/RESOLUTION_RESULT.json",
+      "bytes": 1837,
+      "sha256": "2c3e9499114c9cc00751db04ed9e5bf65cca2b9d080765e79544a818c7ee5b27",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/RESOLUTION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt02/SCHEME_DISCOVERY.json",
+      "bytes": 3255,
+      "sha256": "8b84a3705e8a54dd685fb393d93cf91d77a214a60e53c5f52c6532cfeeb6a93d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/SCHEME_DISCOVERY.json"
+    },
+    {
+      "path": "native-contract-attempt02/scheme-list.stderr.log",
+      "bytes": 146,
+      "sha256": "435f32edeca511a71d9c2a4b3398029ce02145779a96fd24f4712e6447369fc3",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/scheme-list.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt02/scheme-list.stdout.json",
+      "bytes": 124,
+      "sha256": "4381a496d182e99e0c17b6c2d9386fb297ad8763bd66889dfb52017fcceb8b09",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt02/scheme-list.stdout.json"
+    },
+    {
+      "path": "native-contract-attempt03/09-resolve.log",
+      "bytes": 2632,
+      "sha256": "dd330e4e90ae6ec53b8ee1bb7318409056e973e4b2b36599d27a41f34e245105",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/09-resolve.log"
+    },
+    {
+      "path": "native-contract-attempt03/EXPECTED_CASES.json",
+      "bytes": 2253,
+      "sha256": "d88a3085366b224716e761c8f2423dbd131c9e9ec1a2773edbac65820ef3f8a7",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/EXPECTED_CASES.json"
+    },
+    {
+      "path": "native-contract-attempt03/Frozen-Package.resolved",
+      "bytes": 2146,
+      "sha256": "4270414d04c34e26708ab52164f8b7a547816f9309f4a2e3956a9223534d7000",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/Frozen-Package.resolved"
+    },
+    {
+      "path": "native-contract-attempt03/Harness-Package.swift",
+      "bytes": 3302,
+      "sha256": "8f0d2c8e31c583fe27c2ffd42b2407ee28ce455e227d93321792c0820f0daf84",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/Harness-Package.swift"
+    },
+    {
+      "path": "native-contract-attempt03/PIN_AND_SOURCE_REVIEW.json",
+      "bytes": 126282,
+      "sha256": "680942c90626c7b26e5f39ccee6e101fd43886f7e5ff402183c16bf1ea818583",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/PIN_AND_SOURCE_REVIEW.json"
+    },
+    {
+      "path": "native-contract-attempt03/PLUGIN_REVIEW_AND_ADMISSION.json",
+      "bytes": 1980,
+      "sha256": "1f74cd036062d82f1a98c58b8c0619ec2afaaf95cd3b7072f4ad3c28706bcb8d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/PLUGIN_REVIEW_AND_ADMISSION.json"
+    },
+    {
+      "path": "native-contract-attempt03/RESOLUTION_RESULT.json",
+      "bytes": 6125,
+      "sha256": "3fe559304717abbeccafacca9a6823b869b6f470dcfa1af27bfac9eb0b380083",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/RESOLUTION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt03/SETUP_RESULT.json",
+      "bytes": 1409,
+      "sha256": "59f82cdcc22fbca939bacf4275dbe939c73adb6165b6d76febd114dfdb363220",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/SETUP_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution01/RESULT.json",
+      "bytes": 3368,
+      "sha256": "4be6944fc3593c94465b3a78232842dea313605e2c87c0972eb1be9045eceefc",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution01/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution01/build-test.log",
+      "bytes": 4104,
+      "sha256": "65b39b836dd3ff29ef0052372acc90583c4448f5476a227cc680c7c4849079b6",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution01/build-test.log"
+    },
+    {
+      "path": "native-contract-attempt03/execution01/summary.json",
+      "bytes": 482,
+      "sha256": "bccc400d347b9f8c39b978ebf2b204856b4913f08007d53bb51fdcec81664e8d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution01/summary.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution01/summary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution01/summary.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt03/execution01/tests.json",
+      "bytes": 329,
+      "sha256": "b896303d123b2522fb531e28a2eec1af6021958b65f315524f7baa8ee9c00b7a",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution01/tests.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution01/tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution01/tests.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/FAILURE_TEST_SOURCE.swift",
+      "bytes": 26404,
+      "sha256": "bf5ae31b4f07d7bde014b8489ca598d339d5bdfe632a220c58affc2cd3c4bbcc",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/FAILURE_TEST_SOURCE.swift"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/RESULT.json",
+      "bytes": 6829,
+      "sha256": "19b00e5e57baa17d77f241286b9971312698ebd298c38980bfdeb26be5fc8c69",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/build-test.log",
+      "bytes": 1752642,
+      "sha256": "f0b648675264f107a4a890c5d871dc5eca19bc23e28eda5e9d7905f14e4ffe7f",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/build-test.log"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/summary.json",
+      "bytes": 482,
+      "sha256": "6896f408a61a1d172e2d7eb7845182dbc9618d66deded8ce3833f801397e90f6",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/summary.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/summary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/summary.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/tests.json",
+      "bytes": 329,
+      "sha256": "b896303d123b2522fb531e28a2eec1af6021958b65f315524f7baa8ee9c00b7a",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/tests.json"
+    },
+    {
+      "path": "native-contract-attempt03/execution02/tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt03/execution02/tests.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt04/EXPECTED_CASES.json",
+      "bytes": 2253,
+      "sha256": "02ca9ea2452c006b834ba9ec2c1cbd0e717ee772e3127d5f228ff672a36828e4",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/EXPECTED_CASES.json"
+    },
+    {
+      "path": "native-contract-attempt04/PIN_AND_SOURCE_REVIEW.json",
+      "bytes": 126725,
+      "sha256": "2ee4ed277b0d680657411b68c54e03106a843a4c8259586dbef71b09ddd0ae22",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/PIN_AND_SOURCE_REVIEW.json"
+    },
+    {
+      "path": "native-contract-attempt04/PLUGIN_REVIEW_AND_ADMISSION.json",
+      "bytes": 1980,
+      "sha256": "1f74cd036062d82f1a98c58b8c0619ec2afaaf95cd3b7072f4ad3c28706bcb8d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/PLUGIN_REVIEW_AND_ADMISSION.json"
+    },
+    {
+      "path": "native-contract-attempt04/PREPARATION_RESULT.json",
+      "bytes": 1974,
+      "sha256": "4335f546556da8b686f879a8c6bc2b475956a6a9e26fa4f4d98ef891459eaacb",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/PREPARATION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/FAILURE_TEST_SOURCE.swift",
+      "bytes": 26408,
+      "sha256": "2db796d84e8487374603581f31ef6429c2eacd4b16c009398fc1f25e8c0812f4",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/FAILURE_TEST_SOURCE.swift"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/RESULT.json",
+      "bytes": 3779,
+      "sha256": "126b931a4bdc3805b8f69b4660b38ec03b73f9860936bab7cb09ce4b3e8de496",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/build-test.log",
+      "bytes": 79082,
+      "sha256": "2d40371f08dd9e70235029a4ae077d2a6f305bb7230628ad1ef87a3db2590e56",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/build-test.log"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/summary.json",
+      "bytes": 482,
+      "sha256": "ea0f6d899d2b42d34abcec440f07614d7888ac02c38e0d02bd10de851c4071cb",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/summary.json"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/summary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/summary.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/tests.json",
+      "bytes": 329,
+      "sha256": "b896303d123b2522fb531e28a2eec1af6021958b65f315524f7baa8ee9c00b7a",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/tests.json"
+    },
+    {
+      "path": "native-contract-attempt04/execution01/tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt04/execution01/tests.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt05/EXPECTED_CASES.json",
+      "bytes": 2253,
+      "sha256": "388e419b6201e1cd891adad48f55fa58bf47044ddd94ee1155e640253e435bc5",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/EXPECTED_CASES.json"
+    },
+    {
+      "path": "native-contract-attempt05/PIN_AND_SOURCE_REVIEW.json",
+      "bytes": 126759,
+      "sha256": "73a2fb5829a0eefb297dc082a0f2fe6e69896307df0aa134e9149b6ab0d5bd9f",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/PIN_AND_SOURCE_REVIEW.json"
+    },
+    {
+      "path": "native-contract-attempt05/PLUGIN_REVIEW_AND_ADMISSION.json",
+      "bytes": 1980,
+      "sha256": "1f74cd036062d82f1a98c58b8c0619ec2afaaf95cd3b7072f4ad3c28706bcb8d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/PLUGIN_REVIEW_AND_ADMISSION.json"
+    },
+    {
+      "path": "native-contract-attempt05/PREPARATION_RESULT.json",
+      "bytes": 5417,
+      "sha256": "9d7575a2d32907387a9f3f1e159c92867e9a4eb57d954e4dda6f59fdba376451",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/PREPARATION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt05/direct-xctest-execution01/CASE_REVIEW.json",
+      "bytes": 3802,
+      "sha256": "0991c5f6ed488e1af21215b92668e8dfcb4125b28cd522b3adde182e145cd3f6",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/direct-xctest-execution01/CASE_REVIEW.json"
+    },
+    {
+      "path": "native-contract-attempt05/direct-xctest-execution01/FAILURE_TEST_SOURCE.swift",
+      "bytes": 26654,
+      "sha256": "549431d26cd96f6b278f499f0323f8c8bf1e514cc7c9db41dce06d5f58bf63fd",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/direct-xctest-execution01/FAILURE_TEST_SOURCE.swift"
+    },
+    {
+      "path": "native-contract-attempt05/direct-xctest-execution01/RESULT.json",
+      "bytes": 1306,
+      "sha256": "d5234c933b7e189f24a8b42f226f6e133438553b53a0561d5978db42a1d93f05",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/direct-xctest-execution01/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt05/direct-xctest-execution01/runtime.log",
+      "bytes": 6442,
+      "sha256": "0f7d8929fd1c9bbc5829c5514821fbd7728b812a621ffe3a84442833cd2b43b7",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/direct-xctest-execution01/runtime.log"
+    },
+    {
+      "path": "native-contract-attempt05/execution01/RESULT.json",
+      "bytes": 3766,
+      "sha256": "078929008874359aade4a86d77e2238c4ea10e74a35274b43358d724d8d8efc1",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/execution01/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt05/execution01/build-test.log",
+      "bytes": 60189,
+      "sha256": "d0620c1af8fbb9f352d4173b9c4d168a80a09d71f1e038e7f1aadfb7436e597b",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/execution01/build-test.log"
+    },
+    {
+      "path": "native-contract-attempt05/execution01/summary.json",
+      "bytes": 1589,
+      "sha256": "d3a63d610e3d516a6b4e0fdee1ac28ac3b6ffbc61f7f6364458071513aa54975",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/execution01/summary.json"
+    },
+    {
+      "path": "native-contract-attempt05/execution01/summary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/execution01/summary.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt05/execution01/tests.json",
+      "bytes": 1841,
+      "sha256": "71250787f91a5039b1f65394a1790bd4687aae834d6a53c469dd1e4d589033d8",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/execution01/tests.json"
+    },
+    {
+      "path": "native-contract-attempt05/execution01/tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/execution01/tests.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt06/ARCHIVE_STATUS_PROBE.json",
+      "bytes": 371,
+      "sha256": "fdb6ba83b7a566bfff1cb39b353ddfe6cc84cac451dfe341f3e63c4167195a37",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/ARCHIVE_STATUS_PROBE.json"
+    },
+    {
+      "path": "native-contract-attempt06/ARTIFACT_MANIFEST.json",
+      "bytes": 59718,
+      "sha256": "2090ac0730920273de11d8468f29364ad7b372c5a95657d78f4e2df48a680678",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/ARTIFACT_MANIFEST.json"
+    },
+    {
+      "path": "native-contract-attempt06/EXPECTED_CASES.json",
+      "bytes": 2253,
+      "sha256": "f6dde3f7cd9e97820611452b81272271c7c778ffc58675599473489ccc819d08",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/EXPECTED_CASES.json"
+    },
+    {
+      "path": "native-contract-attempt06/PIN_AND_SOURCE_REVIEW.json",
+      "bytes": 126809,
+      "sha256": "6d0e2799fa3586145a53f1be7a01b224ccb9666b194a6beaf84519805ed7aa6c",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/PIN_AND_SOURCE_REVIEW.json"
+    },
+    {
+      "path": "native-contract-attempt06/PLUGIN_REVIEW_AND_ADMISSION.json",
+      "bytes": 1980,
+      "sha256": "1f74cd036062d82f1a98c58b8c0619ec2afaaf95cd3b7072f4ad3c28706bcb8d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/PLUGIN_REVIEW_AND_ADMISSION.json"
+    },
+    {
+      "path": "native-contract-attempt06/PREPARATION_RESULT.json",
+      "bytes": 3287,
+      "sha256": "6cec1141cce3d5cb6701b0e7f0b798bec9563bb199b3fa6262a55dc3b2a29c25",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/PREPARATION_RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt06/build-for-testing01/RESULT.json",
+      "bytes": 3580,
+      "sha256": "161223f08515eea6d7792fecb2aa512d626d7da9323956c185df4a188614432f",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt06/build-for-testing01/build-test.log",
+      "bytes": 57840,
+      "sha256": "d35d186d00b9a02aedb0cfc74b83dc4e168b833b215296af3f090b1f01ad35de",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/build-test.log"
+    },
+    {
+      "path": "native-contract-attempt06/build-for-testing01/summary.json",
+      "bytes": 482,
+      "sha256": "fdee8b4f6f41ddcfc25b7d50bf01e51872e127da9076b45619ebd85679e3cff5",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/summary.json"
+    },
+    {
+      "path": "native-contract-attempt06/build-for-testing01/summary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/summary.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt06/build-for-testing01/tests.json",
+      "bytes": 329,
+      "sha256": "b896303d123b2522fb531e28a2eec1af6021958b65f315524f7baa8ee9c00b7a",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/tests.json"
+    },
+    {
+      "path": "native-contract-attempt06/build-for-testing01/tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/tests.stderr.log"
+    },
+    {
+      "path": "native-contract-attempt06/direct-xctest-execution01/CASE_REVIEW.json",
+      "bytes": 4356,
+      "sha256": "cd2ad3cfd4d5d815bb041fce9f2b63c5e3a4583a6bf7827c0b61848771b0582f",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/direct-xctest-execution01/CASE_REVIEW.json"
+    },
+    {
+      "path": "native-contract-attempt06/direct-xctest-execution01/RESULT.json",
+      "bytes": 1488,
+      "sha256": "5892c626741cdfcd718262681532001186c32f27acc6112646af2eaf9810b7d5",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/direct-xctest-execution01/RESULT.json"
+    },
+    {
+      "path": "native-contract-attempt06/direct-xctest-execution01/runtime.log",
+      "bytes": 5817,
+      "sha256": "9bbeb5262bea5df027bd1d3fa6fc32e2840f90cb97ee18a155f98b9057907861",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/direct-xctest-execution01/runtime.log"
+    },
+    {
+      "path": "Controllers/build-test03-entry.py",
+      "bytes": 6535,
+      "sha256": "6e56e8e8e107b3403d636a395fc51be24c3c6924b87eff782210a4d5a94d62dd",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test03-entry.py"
+    },
+    {
+      "path": "Controllers/build-test03-execution02-entry.py",
+      "bytes": 7047,
+      "sha256": "be3f3a40efca4aa81b94d1fccf84d4a2566de33067ec791a49afa8fdde3a6824",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test03-execution02-entry.py"
+    },
+    {
+      "path": "Controllers/build-test03-execution02.py",
+      "bytes": 6843,
+      "sha256": "aae18a5499608ead80858a86da657a4c0ddc1a5a7a81a40d1357c068fe8cdafe",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test03-execution02.py"
+    },
+    {
+      "path": "Controllers/build-test03.py",
+      "bytes": 6386,
+      "sha256": "ba5f8e79619815fa913fa9512275f9d6c1457b894660d023d5d529d9269d6056",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test03.py"
+    },
+    {
+      "path": "Controllers/build-test04-entry.py",
+      "bytes": 7036,
+      "sha256": "d2b9803ee361a97cdc2b7ec04d017bc6c9196715216fde281e7eabcc196661cd",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test04-entry.py"
+    },
+    {
+      "path": "Controllers/build-test04.py",
+      "bytes": 6844,
+      "sha256": "510219c4ad3c50dc8399fc2604f67fea105743a22d9f35c6b66686e126e43e7e",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test04.py"
+    },
+    {
+      "path": "Controllers/build-test05-entry.py",
+      "bytes": 7030,
+      "sha256": "7fc3d83251c2dae97733139274dc099bbb2be171b33f94466bafdb84cec6d772",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test05-entry.py"
+    },
+    {
+      "path": "Controllers/build-test05.py",
+      "bytes": 6838,
+      "sha256": "9bf6501b39cdad368b4074e1dc09b75acd70b06446c38f09d7658af055a3f50b",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test05.py"
+    },
+    {
+      "path": "Controllers/build-test06-entry.py",
+      "bytes": 7072,
+      "sha256": "c5328f7b46d9aa5454851d219826a1c2d8d1e1d3f2e861a6b0dca7928e179c4d",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test06-entry.py"
+    },
+    {
+      "path": "Controllers/build-test06.py",
+      "bytes": 6880,
+      "sha256": "cb53af46d91769f919412ffda12bfa9172338a0969c8bb1f9f7a9b3607429368",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/build-test06.py"
+    },
+    {
+      "path": "Controllers/direct-xctest-final.py",
+      "bytes": 3798,
+      "sha256": "aaac501e2ac92ba1e98899209fed4e3f4c5d6f20ac9aae80c4c0ebb707b20664",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/direct-xctest-final.py"
+    },
+    {
+      "path": "Controllers/direct-xctest.py",
+      "bytes": 2781,
+      "sha256": "72a60c77061728be8abe1cf1fef406183269ad5990d8b0365880c34eb80b8cfe",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/direct-xctest.py"
+    },
+    {
+      "path": "Controllers/prepare-entry.py",
+      "bytes": 19372,
+      "sha256": "27911fa16f4545bbb47d6e36696486fb5556deab91270e1a739ce96b7f3fab44",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/prepare-entry.py"
+    },
+    {
+      "path": "Controllers/prepare.py",
+      "bytes": 11694,
+      "sha256": "a77621f8c790da9cef975c6ff4326473be367279e297dc272b93ff2ffa988790",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/prepare.py"
+    },
+    {
+      "path": "Controllers/prepare05.py",
+      "bytes": 4636,
+      "sha256": "5a13fbf90bd6b0053e0494a942aa84ed8f160a917c9a71f1af5a479fb4428532",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/prepare05.py"
+    },
+    {
+      "path": "Controllers/prepare06.py",
+      "bytes": 4714,
+      "sha256": "09adb78c403e9796c12415babfc9243f7f4914f53d44ec305afb83eb81b11331",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/prepare06.py"
+    },
+    {
+      "path": "Controllers/resolve-entry.py",
+      "bytes": 5446,
+      "sha256": "051ea5394f8efe14b3089b156880dd04f713d67dda0fd6ee7ead8654b1c169ef",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/resolve-entry.py"
+    },
+    {
+      "path": "Controllers/resolve.py",
+      "bytes": 5309,
+      "sha256": "48edcf4b45f47e6e95440aba9146253aeb6696b1f60d36ea1d68fc0549274b27",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/resolve.py"
+    },
+    {
+      "path": "Controllers/resolve02-entry.py",
+      "bytes": 4832,
+      "sha256": "dccaa74e17b2a8523dbe7951f7c8c9b8854a12a6f658e59856c68c1d0d84b57c",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/resolve02-entry.py"
+    },
+    {
+      "path": "Controllers/resolve02.py",
+      "bytes": 4703,
+      "sha256": "3c308ed89cf9db65f4c287fcff47036b1dc3fe08760695a32d750f780f84b9a2",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/resolve02.py"
+    },
+    {
+      "path": "Controllers/resolve03-entry.py",
+      "bytes": 4821,
+      "sha256": "1ceec65c19e30ee640e8c2082dc4843deaf383fcbafb7ae3f586b85af25c6fc5",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/resolve03-entry.py"
+    },
+    {
+      "path": "Controllers/resolve03.py",
+      "bytes": 4691,
+      "sha256": "ae59e6c16e87fbf4c8f87ec91b110d22e8207684dafbab37fd4fc0025c31b4de",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/Controllers/resolve03.py"
+    },
+    {
+      "path": "frozen-harness/Package.swift",
+      "bytes": 3302,
+      "sha256": "8f0d2c8e31c583fe27c2ffd42b2407ee28ce455e227d93321792c0820f0daf84",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/harness/Package.swift"
+    },
+    {
+      "path": "frozen-harness/Package.resolved",
+      "bytes": 2146,
+      "sha256": "4270414d04c34e26708ab52164f8b7a547816f9309f4a2e3956a9223534d7000",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/harness/Package.resolved"
+    },
+    {
+      "path": "frozen-source/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "bytes": 2271,
+      "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/source/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift"
+    },
+    {
+      "path": "frozen-source/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "bytes": 3283,
+      "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/source/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift"
+    },
+    {
+      "path": "frozen-source/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "bytes": 7787,
+      "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/source/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift"
+    },
+    {
+      "path": "frozen-source/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 27260,
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/source/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift"
+    },
+    {
+      "path": "frozen-source/docs/a2ui/prepare_exact_pin_proof.py",
+      "bytes": 21695,
+      "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606",
+      "originalPath": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/source/docs/a2ui/prepare_exact_pin_proof.py"
+    }
+  ],
+  "packet": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/delivery/compact-native-proof-592f2d32.zip",
+  "packetSHA256": "ea9fa65d4ac4df62598c67388941b8d03fcb4005be40422185c4d479f505e180",
+  "packetBytes": 448431,
+  "fileCount": 115,
+  "localZIPReadback": "PASS"
+}

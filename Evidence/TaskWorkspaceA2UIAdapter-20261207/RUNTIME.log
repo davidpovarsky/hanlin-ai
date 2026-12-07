@@ -1,0 +1,59 @@
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/ByHost/com.apple.AddressBook.225B67B3-1508-555B-9F40-808D25382398.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/com.apple.AddressBook.plist: 1 (Operation not permitted)
+Test Suite 'All tests' started at 2026-12-07 20:07:37.242.
+Test Suite 'All tests' passed at 2026-12-07 20:07:37.243.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/com.apple.AddressBook.plist: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /Users/m1/Library/Preferences/com.apple.AddressBook.plist: 1 (Operation not permitted)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original A2UI TaskWorkspace adapter" started.
+◇ Test originalSchemaAndNativeBuilderRequireExplicitInstallation() started.
+✔ Test originalSchemaAndNativeBuilderRequireExplicitInstallation() passed after 0.058 seconds.
+◇ Test originalValidatorRejectsUndeclaredShapes(_:) started.
+◇ Test case passing 1 argument invalid → .missingMode to originalValidatorRejectsUndeclaredShapes(_:) started.
+◇ Test case passing 1 argument invalid → .literalMode to originalValidatorRejectsUndeclaredShapes(_:) started.
+◇ Test case passing 1 argument invalid → .taskRecords to originalValidatorRejectsUndeclaredShapes(_:) started.
+◇ Test case passing 1 argument invalid → .callback to originalValidatorRejectsUndeclaredShapes(_:) started.
+◇ Test case passing 1 argument invalid → .numericID to originalValidatorRejectsUndeclaredShapes(_:) started.
+◇ Test case passing 1 argument invalid → .longID to originalValidatorRejectsUndeclaredShapes(_:) started.
+2026-12-07 20:07:37.332 xctest[78056:78142979] Error obtaining permanent ID: Error Domain=NSCocoaErrorDomain Code=134020 "The model configuration used to open the store is incompatible with the one that was used to create the store."
+✔ Test originalValidatorRejectsUndeclaredShapes(_:) with 6 test cases passed after 0.028 seconds.
+◇ Test originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents() started.
+✔ Test originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents() passed after 0.007 seconds.
+◇ Test invalidResolvedValuesAndUnknownWorkspacesCannotDispatch() started.
+✔ Test invalidResolvedValuesAndUnknownWorkspacesCannotDispatch() passed after 0.009 seconds.
+◇ Test retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+◇ Test case passing 1 argument change → .workspace to retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+◇ Test case passing 1 argument change → .bindingPath to retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+◇ Test case passing 1 argument change → .owner to retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+◇ Test case passing 1 argument change → .snapshot to retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+◇ Test case passing 1 argument change → .unmounted to retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+◇ Test case passing 1 argument change → .disabled to retainedActionCannotAdoptAnotherSourceOrLeaf(_:) started.
+✔ Test retainedActionCannotAdoptAnotherSourceOrLeaf(_:) with 6 test cases passed after 0.036 seconds.
+◇ Test retainedBindingCannotWriteAfterPathOrWorkspaceReplacement() started.
+✔ Test retainedBindingCannotWriteAfterPathOrWorkspaceReplacement() passed after 0.009 seconds.
+◇ Test originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_:) started.
+◇ Test case passing 1 argument retirement → .sealed to originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_:) started.
+◇ Test case passing 1 argument retirement → .closed to originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_:) started.
+◇ Test case passing 1 argument retirement → .hostRevoked to originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_:) started.
+✔ Test originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_:) with 3 test cases passed after 0.032 seconds.
+◇ Test originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh() started.
+✔ Test originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh() passed after 0.005 seconds.
+◇ Test retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_:) started.
+◇ Test case passing 1 argument cycle → .remount to retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_:) started.
+◇ Test case passing 1 argument cycle → .reenable to retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_:) started.
+✔ Test retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_:) with 2 test cases passed after 0.010 seconds.
+◇ Test nativeActionWaitsForTheOriginalHostCommitAcknowledgment() started.
+✔ Test nativeActionWaitsForTheOriginalHostCommitAcknowledgment() passed after 0.024 seconds.
+◇ Test actualHostFailureIsPropagatedWithoutReportingACommit() started.
+✔ Test actualHostFailureIsPropagatedWithoutReportingACommit() passed after 0.095 seconds.
+◇ Test cancellationPropagatesToTheWaitingHostAndPreventsFutureWork() started.
+✔ Test cancellationPropagatesToTheWaitingHostAndPreventsFutureWork() passed after 0.024 seconds.
+◇ Test acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation() started.
+✔ Test acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation() passed after 0.033 seconds.
+◇ Test alreadyCancelledCallerNeverEntersTheOriginalHandler() started.
+✔ Test alreadyCancelledCallerNeverEntersTheOriginalHandler() passed after 0.005 seconds.
+✔ Suite "Original A2UI TaskWorkspace adapter" passed after 0.382 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.382 seconds.
