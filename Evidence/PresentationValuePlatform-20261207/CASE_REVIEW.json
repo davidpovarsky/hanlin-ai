@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "candidate": "d427ff3fe8572df79c884618a88fc0c6cd0e5606",
+  "reviewedAt": "2026-12-07T19:59:11.407196+00:00",
+  "methods": 11,
+  "expandedCases": 20,
+  "failed": 0,
+  "skipped": 0,
+  "suiteSeconds": 0.002,
+  "cases": [
+    {
+      "name": "preservesNestedFormJSONAndExactText",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "preservesJavaScriptSafeIntegers",
+      "caseCount": 5,
+      "arguments": [
+        "-9007199254740991",
+        "-1",
+        "0",
+        "9007199254740991",
+        "1"
+      ]
+    },
+    {
+      "name": "rejectsUnsafeIntegersBeforeDoubleDecode",
+      "caseCount": 4,
+      "arguments": [
+        "-9223372036854775808",
+        "-9007199254740992",
+        "9007199254740992",
+        "9223372036854775807"
+      ]
+    },
+    {
+      "name": "rejectsNonfiniteNumbers",
+      "caseCount": 3,
+      "arguments": [
+        "nan",
+        "inf",
+        "-inf"
+      ]
+    },
+    {
+      "name": "rejectsDistinctUTF8KeysThatTheDestinationWouldMerge",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "rejectsNestedKeyCollisionWithOriginalPointerEscaping",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "preservesOneDecomposedKeyAndDistinctSiblingFields",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "appliesTheOriginalPlainJSONBudgets",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "plainJSONBudgetDoesNotCountASecondTaggedEnvelope",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "checksLimitsBeforeTraversingInvalidDestinationValues",
+      "caseCount": 1,
+      "arguments": []
+    },
+    {
+      "name": "preservesNegativeZeroAndFiniteFractions",
+      "caseCount": 1,
+      "arguments": []
+    }
+  ],
+  "internalBudgetAssertions": 7,
+  "sourceFilesUnchanged": true,
+  "rawLogSHA256": "f4ba14a605a74c607dd557f004357d3c24e98a18943bb8260dbe70368d086921",
+  "acceptanceBasis": "The original suffixed Swift Testing XML reconciles all 11 methods with zero errors/failures/skips. The unchanged raw log reconciles all 12 parameter values and 5/4/3 completion counts to 20 expanded cases.",
+  "retainedWarnings": [
+    "The original test target leaves two existing JSON fixtures undeclared; its unchanged manifest and fixtures are preserved."
+  ],
+  "bundles": [
+    {
+      "path": "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/spm/out/Products/Debug/HanlinPresentationKitTests.xctest",
+      "files": 9,
+      "binary": "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/spm/out/Products/Debug/HanlinPresentationKitTests.xctest/Contents/MacOS/HanlinPresentationKitTests",
+      "binarySHA256": "e480d5496461921388dee7d28e66c302311da5dde0738631a8cdf72dfeef4853"
+    }
+  ],
+  "processGroupClosed": true,
+  "requestedXunitPath": "candidate01/test-results.xml",
+  "requestedXunitPathExists": false,
+  "generatedSwiftTestingXML": {
+    "path": "candidate01/test-results-swift-testing.xml",
+    "bytes": 1909,
+    "sha256": "0a5400c7e075334d1a9b3066a02b3b347f928159cf0270b6cec65c0f76c0b2e7",
+    "methods": 11,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suiteSeconds": 0.002483958
+  },
+  "metadataCorrection": "Root identified the generated -swift-testing.xml suffix during independent review. Initial metadata checked only the exact requested path. Native source, execution, XML and raw log are unchanged; the initial metadata packet is retained."
+}

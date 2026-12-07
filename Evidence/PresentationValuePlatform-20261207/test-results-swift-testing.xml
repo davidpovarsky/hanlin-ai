@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="11" failures="0" skipped="0" time="0.002483958">
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="rejectsNonfiniteNumbers(_:)" time="0.001186584" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="checksLimitsBeforeTraversingInvalidDestinationValues()" time="0.001624625" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="appliesTheOriginalPlainJSONBudgets()" time="0.002099667" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="preservesNestedFormJSONAndExactText()" time="0.001164292" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="preservesJavaScriptSafeIntegers(_:)" time="0.001036166" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="preservesNegativeZeroAndFiniteFractions()" time="0.00112575" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="rejectsUnsafeIntegersBeforeDoubleDecode(_:)" time="0.001452958" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="rejectsDistinctUTF8KeysThatTheDestinationWouldMerge()" time="0.001553084" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="rejectsNestedKeyCollisionWithOriginalPointerEscaping()" time="0.001522875" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="plainJSONBudgetDoesNotCountASecondTaggedEnvelope()" time="0.001188" />
+    <testcase classname="HanlinPresentationKitTests.PresentationValuePlatformTests" name="preservesOneDecomposedKeyAndDistinctSiblingFields()" time="0.0010845" />
+  </testsuite>
+</testsuites>
