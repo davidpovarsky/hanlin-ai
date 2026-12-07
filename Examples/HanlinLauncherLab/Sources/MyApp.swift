@@ -990,6 +990,13 @@ private struct LabExperimentRoot: View {
             if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }
             session.loadDrawerFixture()
             session.loadScrollStabilityFixture()
+            #if targetEnvironment(simulator)
+            if ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture") {
+                session.plugins.selectModel(.reasoning)
+                session.plugins.thinkingEnabled = false
+                session.plugins.thinkingLength = 0
+            }
+            #endif
             if ProcessInfo.processInfo.arguments.contains("-LabHistoryLoadFixture") {
                 columnVisibility = .all
                 remoteHistory.request(clearCache: true)
@@ -1083,6 +1090,7 @@ private struct LabChat: View {
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
+    @State private var showsModelPicker = false
     @State private var showsMessageIndex = false
     @State private var indexSelection: UUID?
     @State private var indexAllMessages = false
@@ -1141,7 +1149,7 @@ private struct LabChat: View {
     }
 
     private var accessoryHeight: CGFloat {
-        query != nil && !isExpanded ? 46 : 0
+        38 + (query != nil && !isExpanded ? 46 : 0)
     }
 
     private var naturalEstimate: CGFloat {
@@ -1656,7 +1664,7 @@ private struct LabChat: View {
                                     .accessibilityIdentifier("lab-index-close")
                             }
                             .buttonStyle(.plain).font(.caption)
-                            HanlinMessageIndexScrubber(entries: messageIndexEntries,selection: $indexSelection,
+                            LabOriginalMessageIndex(entries: messageIndexEntries,selection: $indexSelection,
                                 hebrew: hebrew,onSelect: navigateToMessage)
                         }
                         .padding(.trailing,8)
@@ -1718,6 +1726,47 @@ private struct LabChat: View {
                     } input: {
                         VStack(alignment: .leading, spacing: 2) {
                             if let query, !isExpanded { suggestions(query) }
+                            HStack(spacing: 7) {
+                                Button { showsModelPicker = true } label: {
+                                    HStack(spacing:5) {
+                                        Image(systemName:session.plugins.selectedModel.symbol)
+                                        Text(session.plugins.selectedModel.title).lineLimit(1)
+                                        Image(systemName:"chevron.up.chevron.down").font(.caption2)
+                                    }
+                                    .font(HanlinTypography.footnote.weight(.medium))
+                                    .foregroundStyle(HanlinMorphStyle.azure)
+                                    .padding(.horizontal,10).frame(height:30)
+                                    .background(HanlinMorphStyle.azure.opacity(0.10),in:Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(hebrew ? "בחירת מודל" : "Select model")
+                                .accessibilityValue(session.plugins.selectedModel.title)
+                                .accessibilityIdentifier("lab-model-picker-button")
+                                .popover(isPresented:$showsModelPicker,attachmentAnchor:.rect(.bounds),arrowEdge:.bottom) {
+                                    LabModelPickerPopover(store:session.plugins,hebrew:hebrew,onClose:{ showsModelPicker = false })
+                                        .presentationCompactAdaptation(.popover)
+                                }
+                                if session.plugins.selectedModel.supportsThinking {
+                                    Button { openMode("thinking") } label: {
+                                        HStack(spacing:5) {
+                                            Image(systemName:"brain.head.profile")
+                                            Text(session.plugins.thinkingEnabled
+                                                ? LabThinkingDepthControl.label(session.plugins.thinkingLength,hebrew:hebrew)
+                                                : (hebrew ? "חשיבה" : "Thinking"))
+                                        }
+                                        .font(HanlinTypography.footnote.weight(.medium))
+                                        .foregroundStyle(session.plugins.thinkingEnabled ? HanlinMorphStyle.azure : Color.secondary)
+                                        .padding(.horizontal,10).frame(height:30)
+                                        .background(Color.secondary.opacity(0.08),in:Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
+                                    .accessibilityIdentifier("lab-thinking-shortcut")
+                                }
+                                Spacer(minLength:0)
+                            }
+                            .frame(height:36)
+                            .disabled(session.isResponseActive)
                             HStack(alignment: .bottom, spacing: 7) {
                                 NativeMultilineTextEditor(
                                     text: draft, textHeight: $editorHeight,

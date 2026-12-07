@@ -95,14 +95,10 @@ struct LabModePanel: View {
             case "search":
                 toggle(hebrew ? "חיפוש באינטרנט" : "Web search", hebrew ? "מידע ומקורות עדכניים" : "Current information and sources", "globe", value: Binding(get: { store.searchEnabled }, set: { store.searchEnabled = $0 }))
             case "thinking":
-                toggle(hebrew ? "חשיבה מתקדמת" : "Deep thinking", hebrew ? "ניתוח ותכנון" : "Analysis and planning", "brain.head.profile", value: Binding(get: { store.thinkingEnabled }, set: { store.thinkingEnabled = $0 }))
-                HanlinThinkingLevelPicker(selection: Binding(get: { store.thinkingLength }, set: { store.thinkingLength = $0 }),
-                    capability: .init(supportsReasoning: true,supportsThinkingLengthMenu: true),
-                    tint: HanlinMorphStyle.azure)
-                    .environment(\.locale, Locale(identifier: hebrew ? "he" : "en"))
-                    .disabled(!store.thinkingEnabled)
-                    .padding(12)
-                    .background(Color(uiColor: .secondarySystemBackground),in: RoundedRectangle(cornerRadius: 15))
+                if store.selectedModel.supportsThinking {
+                    toggle(hebrew ? "חשיבה מתקדמת" : "Deep thinking", hebrew ? "ניתוח ותכנון" : "Analysis and planning", "brain.head.profile", value: Binding(get: { store.thinkingEnabled }, set: { store.thinkingEnabled = $0 }))
+                }
+                LabThinkingDepthControl(store:store,hebrew:hebrew)
 
             case "creation":
                 toggle(hebrew ? "יצירה" : "Creation", hebrew ? "תמונה ושמע" : "Image and audio", "paintbrush.fill", value: Binding(get: { store.creationEnabled }, set: { store.creationEnabled = $0 }))

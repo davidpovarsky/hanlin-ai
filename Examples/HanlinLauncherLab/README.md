@@ -486,3 +486,17 @@ the existing document limit is unchanged. No drawer, streaming or
 assistant activity implementation was altered. Existing SDK clients keep
 the original strip/bubble defaults until opting in. UI acceptance tests
 cover single, mixed, nine-photo RTL and five-photo LTR layouts.
+
+## Build 41: correct selected component identities
+ML-005 is the original horizontal `LevelPicker` at SwiftPieces
+`6bc1c77b3a1f1b2bc23258160c7e544264bd0446`; the prior vertical
+production adapter is not compiled into this lab. ML-012 is the original
+`IndexScrubber` at that same pinned revision. Its original numbered
+rail/bead/budding animation maps ordinal labels to stable message UUIDs.
+Both embedded sources are app-internal only, with complete MIT + Commons
+Clause notices; no reusable SDK export. Build 41 removes the unused
+custom navigation view but retains the SDK identity/geometry contract.
+The composer now has a persistent model choice and a direct thinking-depth
+button. Model selection uses a native local popover adapter with the
+existing Hanlin compact/catalog design and SDK styling. Model names and
+capabilities are explicit local fixtures, not real connected providers.

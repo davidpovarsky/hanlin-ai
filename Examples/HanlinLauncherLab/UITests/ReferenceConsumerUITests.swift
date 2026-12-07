@@ -230,19 +230,22 @@ final class SelectedComponentsUITests: XCTestCase {
     func testThinkingAndInferenceControls() {
         continueAfterFailure = false
         let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture"]
         app.launch()
-        let plus = app.buttons["hanlin-composer-general-menu"]
-        XCTAssertTrue(plus.waitForExistence(timeout: 15))
-        plus.tap()
-        let thinking = app.buttons["lab-tile-thinking"]
-        XCTAssertTrue(thinking.waitForExistence(timeout: 10))
-        thinking.tap()
-        let toggle = app.switches["lab-mode-toggle-thinking"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
-        if (toggle.value as? String) == "0" { toggle.tap() }
+        let model = app.buttons["lab-model-picker-button"]
+        XCTAssertTrue(model.waitForExistence(timeout: 15))
+        let shortcut = app.buttons["lab-thinking-shortcut"]
+        XCTAssertTrue(shortcut.exists && shortcut.isHittable)
+        shortcut.tap()
         let picker = element(app,"hanlin-general-thinking-length-picker")
         XCTAssertTrue(picker.waitForExistence(timeout: 8),app.debugDescription)
-        capture("39-thinking-levels",app)
+        XCTAssertGreaterThan(picker.frame.width, picker.frame.height * 2,
+                             "ML-005 must be the horizontal slider")
+        let before = picker.value as? String
+        picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.27)).tap()
+        let changed = NSPredicate { _,_ in picker.value as? String != before }
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
+        capture("41-original-horizontal-level-picker",app)
         let back = app.buttons["lab-composer-back"]
         XCTAssertTrue(back.waitForExistence(timeout: 8))
         back.tap()
@@ -255,7 +258,45 @@ final class SelectedComponentsUITests: XCTestCase {
         let old = temperature.value as? String
         temperature.coordinate(withNormalizedOffset: CGVector(dx:0.15,dy:0.52)).tap()
         XCTAssertNotEqual(temperature.value as? String,old)
-        capture("39-inference-parameters",app)
+        capture("41-inference-parameters",app)
+    }
+
+    func testVisibleModelPickerSelectSearchCloseAndCapabilityGate() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture"]
+        app.launch()
+        let source = app.buttons["lab-model-picker-button"]
+        XCTAssertTrue(source.waitForExistence(timeout: 15))
+        XCTAssertEqual(source.value as? String,"Hanlin Reasoning")
+        source.tap()
+        let standard = app.buttons["lab-model-option-standard"]
+        XCTAssertTrue(standard.waitForExistence(timeout: 8))
+        capture("41-model-picker-compact",app)
+        standard.tap()
+        XCTAssertEqual(source.value as? String,"Hanlin Standard")
+        XCTAssertFalse(app.buttons["lab-thinking-shortcut"].exists)
+        source.tap()
+        let all = app.buttons["hanlin-model-picker-all-models-button"]
+        XCTAssertTrue(all.waitForExistence(timeout: 8))
+        all.tap()
+        let search = element(app,"hanlin-model-picker-search")
+        XCTAssertTrue(search.waitForExistence(timeout: 8))
+        capture("41-model-picker-all",app)
+        let local = app.buttons["lab-model-option-local"]
+        XCTAssertTrue(local.waitForExistence(timeout: 8))
+        local.tap()
+        XCTAssertEqual(source.value as? String,"Hanlin Local")
+        source.tap()
+        let close = app.buttons["hanlin-model-picker-close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 8))
+        close.tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:close)],timeout:5),.completed)
+        source.tap()
+        let reasoning = app.buttons["lab-model-option-reasoning"]
+        XCTAssertTrue(reasoning.waitForExistence(timeout:8))
+        reasoning.tap()
+        XCTAssertTrue(app.buttons["lab-thinking-shortcut"].waitForExistence(timeout:5))
     }
 
     func testPublicPlanCompletesAndCollapses() {
@@ -285,10 +326,10 @@ final class SelectedComponentsUITests: XCTestCase {
         let rail = element(app,"hanlin-message-index")
         XCTAssertTrue(rail.waitForExistence(timeout: 8),app.debugDescription)
         rail.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.02)).tap()
-        let expected = NSPredicate(format:"value == %@", "1 / 12")
+        let expected = NSPredicate(format:"value == %@", "1")
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:expected,object:rail)],timeout:8),.completed)
         XCTAssertTrue(app.staticTexts["Earlier message 0"].exists)
-        capture("39-message-index-first",app)
+        capture("41-original-index-first",app)
         app.buttons["lab-index-close"].tap()
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:rail)],timeout:5),.completed)
     }

@@ -6,6 +6,7 @@ import HanlinAgentActivityCore
 /// An explicit offline model contract. These values are not provider capability
 /// claims; the production host must supply its actual supported parameters.
 struct LabInferenceSnapshot: Equatable {
+    let modelID: String
     let thinkingEnabled: Bool
     let thinkingLength: Int
     let temperature: Double

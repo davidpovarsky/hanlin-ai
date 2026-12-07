@@ -148,6 +148,20 @@ struct LabSendPresentationGateTests {
 
 @MainActor @Suite("Selected chat components", .serialized)
 struct LabSelectedComponentTests {
+    @Test func selectedModelSnapshotsAndGatesThinking() {
+        let store = LabPluginStore()
+        store.selectModel(.reasoning)
+        store.thinkingEnabled = true
+        let sent = store.inferenceSnapshot
+        #expect(sent.modelID == "reasoning")
+        #expect(sent.thinkingEnabled)
+        store.selectModel(.standard)
+        #expect(store.inferenceSnapshot.modelID == "standard")
+        #expect(!store.inferenceSnapshot.thinkingEnabled)
+        #expect(sent.thinkingEnabled)
+        store.selectModel(.reasoning)
+    }
+
     @Test func parameterRangesSnapClampAndPreserveSentSettings() {
         let store = LabPluginStore()
         store.temperature = 1.13
@@ -217,6 +231,7 @@ struct LabSelectedComponentTests {
 
     @Test func manualPlanStartsOnlyAfterSendArrival() throws {
         let session = LabSession()
+        session.plugins.selectModel(.reasoning)
         session.plugins.thinkingEnabled = true
         session.plugins.temperature = 1.15
         session.plugins.topP = 0.8

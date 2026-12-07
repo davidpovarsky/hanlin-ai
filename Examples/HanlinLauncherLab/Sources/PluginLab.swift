@@ -202,6 +202,13 @@ final class LabPluginStore {
     private(set) var recent: [String] = []
     private(set) var selected: [LabPluginSelection] = []
     private var configurations: [String: HanlinCapabilityAttachment] = [:]
+    var selectedModel: LabModelChoice = LabModelChoice(rawValue: UserDefaults.standard.string(forKey: "lab.selectedModel") ?? "") ?? .reasoning {
+        didSet { UserDefaults.standard.set(selectedModel.rawValue,forKey:"lab.selectedModel") }
+    }
+    func selectModel(_ model: LabModelChoice) {
+        selectedModel = model
+        if !model.supportsThinking { thinkingEnabled = false }
+    }
     var searchEnabled = false
     var thinkingEnabled = false
     var thinkingLength: Int = min(3,max(0,UserDefaults.standard.integer(forKey: "lab.thinkingLength"))) {
@@ -212,7 +219,7 @@ final class LabPluginStore {
     var topP: Double = LabInferenceContract.topP.defaultValue
     var tokenBudget = Int(LabInferenceContract.maxTokens.defaultValue)
     var inferenceSnapshot: LabInferenceSnapshot {
-        .init(thinkingEnabled: thinkingEnabled, thinkingLength: thinkingLength,
+        .init(modelID: selectedModel.rawValue,thinkingEnabled: selectedModel.supportsThinking && thinkingEnabled, thinkingLength: thinkingLength,
             temperature: LabInferenceContract.temperature.normalized(temperature),
             topP: LabInferenceContract.topP.normalized(topP),
             maxTokens: Int(LabInferenceContract.maxTokens.normalized(Double(tokenBudget))))
