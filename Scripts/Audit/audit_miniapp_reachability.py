@@ -155,12 +155,29 @@ def build() -> dict:
     ref("miniAppsBootstrap", "HanlinMiniAppsApp/HanlinMiniAppsApp.swift", "@main")
     ref("miniAppsWidgetBundle", "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.swift", "struct HanlinMiniAppsWidgetBundle")
     ref("sharePrincipal", "ChavrusaChatShare/ShareViewController.swift", "ShareViewController: HanlinShareViewController")
-    ref("miniAppsSharePrincipal", "HanlinMiniAppsExtensions/Share/ShareViewController.swift", "ShareViewController: HanlinShareViewController")
+    ref("miniAppsSharePrincipal", "HanlinMiniAppsExtensions/Share/ShareViewController.swift", "ShareViewController: HanlinMiniAppShareViewController")
     ref("nativeRuntimeDispatch", "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift", "HanlinRuntimeWireProtocol.execute(")
     ref("expoRuntimeDispatch", "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift", "HanlinRuntimeWireProtocol.execute(")
     ref("nativePresentationExecutor", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public enum HanlinNativePresentationExecutor")
     ref("nativePresentationView", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinNativePresentationContentView")
     ref("nativeSnippet", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinShowMiniAppSnippetIntent")
+    ref("nativeConfirmedSnippet", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "public struct HanlinRunMiniAppSnippetIntent")
+    ref("nativeSnippetConfirmation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift", "return try await requestConfirmation(")
+    ref("nativeResultConfirm", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func confirm(")
+    ref("nativeResultCancel", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift", "public static func cancel(")
+    ref("nativeSharePrepare", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift", "public struct HanlinPrepareMiniAppShareIntent")
+    ref("nativeShareRequest", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift", "public static func prepare(")
+    ref("nativeShareIdentity", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift", "identity: invocation.identity, kind: .share, sessionID: command.id")
+    ref("nativeShareIngress", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift", "public static func fromCommittedBatch(")
+    ref("nativeShareAdapter", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift", "open class HanlinMiniAppShareViewController: HanlinShareViewController")
+    ref("nativeShareClaim", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift", "let receipt = try await executor.execute(shared.command)")
+    ref("nativeShareACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "revision = execution.hasOutput ? execution.revision : nil")
+    ref("nativeShareCancellation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "await finishCancellation(reporting: CancellationError())")
+    ref("nativeShareReturnItems", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift", "completeSharing(returningItems: [item])")
+    ref("nativeGetResult", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift", "public struct HanlinGetInvocationResultIntent")
+    ref("nativeExactReceipt", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift", "guard let receipt = try store.receipt(for: invocationID)")
+    ref("nativeResultFile", "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift", "public enum HanlinShortcutResultFile")
+    ref("nativeSurfaceAuthoring", "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md", "## Confirmed native Snippet and interactive Share")
     ref("nativeTranslation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift", "session.context.finish(translation:")
     ref("originalControlWidgets", "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetControlWidget.swift", "public struct ScriptWidgetButtonControlWidget: ControlWidget")
     ref("originalToggleWidget", "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetControlWidget.swift", "public struct ScriptWidgetControlWidget: ControlWidget")
@@ -264,7 +281,7 @@ def build() -> dict:
                               "exportedSignatureVerified": False}
     paths = {
         "share": {"target": "ChavrusaChatShare / HanlinMiniAppsShare", "refs": ["sharePrincipal", "miniAppsSharePrincipal", "shareWrite", "shareOwnedStore", "shareProviderCopy", "shareRead", "shareReview", "shareSelection", "shareSDKFacade", "shareComposer", "extensionQueue", "extensionReceipts", "resume", "resumeDispatch", "headless", "nativeActionDispatch", "expoActionDispatch"],
-                  "stop": "Owned share batches feed a Host chooser of installed NativeScript or Expo declared share actions, bound to installation/generation/entry/action. Resume dispatch uses the request broker; NativeScript invokes its registered action and Expo uses its foreground session action channel. An authored handler can call the canonical Host facade. Durable action receipts exist, but the original share ingress does not return a generic RuntimeExecutionResult automatically.", "owner": "INT-04"},
+                  "stop": "Owned share batches feed a Host chooser of installed NativeScript or Expo declared share actions, bound to installation/generation/entry/action. Resume dispatch uses the request broker; NativeScript invokes its registered action and Expo uses its foreground session action channel. An authored handler can call the canonical Host facade. Durable action receipts exist, but the original share ingress does not return a generic RuntimeExecutionResult automatically. Separately, marked native MiniApp requests use the optional interactive Share adapter described under originalLibrarySurfaces.nativePresentations; that local result path does not add canonical Host-runtime cells.", "owner": "INT-04"},
         "translation": {"target": "ChavrusaChatTranslationProvider / HanlinMiniAppsTranslationProvider", "refs": ["translationSnapshot", "translationContinuation", "translationAction", "extensionIntent", "extensionQueue", "resume", "resumeDispatch", "headless", "nativeActionDispatch", "expoActionDispatch", "nativeTranslation"],
                         "stop": "A declared NativeScript/Expo foreground action can carry selected text through an App Intent and the same Host action dispatch. Separately, native presentation programs render/edit/finish translation in the extension through original widget engines; that local presentation is not a canonical Host runtime passthrough. Neither route implies per-surface executed receipt coverage.", "owner": "INT-02/INT-03"},
         "widget": {"target": "HanlinScriptingWidgets / HanlinMiniAppsWidgets", "refs": ["widgetBundle", "miniAppsWidgetBundle", "widgetIntent", "widgetCallback", "originalExpoWidget", "originalExpoModule", "expoTimelineByName", "expoTimelineGeneric", "expoGenericConfiguration", "widgetHostDeclaration", "widgetHostCompiler", "widgetHostExecutor", "widgetHostIntent", "widgetHostWake", "expoWidgetHostButton", "scriptWidgetHostButton", "extensionQueue", "extensionReceipts", "resumeDispatch", "nativeActionDispatch", "expoActionDispatch"],
@@ -277,7 +294,7 @@ def build() -> dict:
         "hostAppIntent": {"target": "HanlinApp / HanlinMiniApps / HanlinScriptExtensions", "refs": ["extensionIntent", "extensionQueue", "extensionReceipts", "extensionExecutor", "resume", "resumeDispatch", "requestBroker", "headless", "nativeSession", "nativeActionDispatch", "expoActionDispatch"],
                           "stop": "Declared NativeScript and Expo actions dispatch through the installed-package broker and persist action value/status in a durable receipt. NativeScript admission preserves its one-VM ownership; Expo uses the visible foreground action channel. A handler may use its canonical Host facade, but the returned action value is not automatically the complete generic runtime receipt.", "owner": "INT-02/INT-03"},
         "shortcuts": {"target": "HanlinApp / HanlinMiniApps / HanlinWidgetUI", "refs": ["shortcutIntent", "hostShortcuts", "extensionIntent", "widgetHostWake", "extensionQueue", "extensionReceipts", "extensionExecutor", "resume", "resumeDispatch", "headless", "nativeActionDispatch", "expoActionDispatch"],
-                      "stop": "Hanlin's typed installed-package action intent enqueues foreground continuation for NativeScript or Expo and wakes the existing Host after enqueue. ChavrusaChatShortcuts advertises alarm/notification phrases; the upstream ScriptWidget AppShortcutsProvider is not registered. Native snippets and original control intents are separate native UI/action surfaces.", "owner": "INT-02/INT-03"},
+                      "stop": "Hanlin's typed installed-package action intent enqueues foreground continuation for NativeScript or Expo and wakes the existing Host after enqueue. ChavrusaChatShortcuts advertises alarm/notification phrases; the upstream ScriptWidget AppShortcutsProvider is not registered. Native Snippet confirmation, native Share preparation and exact background result lookup are recorded under originalLibrarySurfaces.nativePresentations. They do not establish a canonical Host runtime inside an extension or an OS end-to-end result; original control intents remain a separate native surface.", "owner": "INT-02/INT-03"},
         "spotlight": {"target": "HanlinMiniApps / CoreSpotlight", "refs": ["systemProductBoundary", "installedSystemCatalog", "installedEntityQuery", "spotlightIndex", "spotlightRemove", "spotlightOpen", "systemCatalogPublication", "systemEntrypointOpen", "systemEntrypointAdmission", "extensionQueue", "extensionReceipts", "resumeDispatch", "requestBroker", "headless", "nativeActionDispatch", "expoActionDispatch"],
                       "stop": "Only the standalone MiniApps product indexes declared enabled installed-package Spotlight entries, independently of widget instances, and reconciles metadata and removal on publication. The shared catalog remains reusable, while Hanlin does not publish these system entries. OpenIntent resolves the current installation/generation. An entry without an exported action opens its real prepared app; only a validated declared action queues a foreground continuation whose handler may call the five canonical Host runtimes. Spotlight search/tap and runtime receipt return to Spotlight are not established by source indexing.", "owner": "INT-02/INT-03"},
         "capture": {"target": "HanlinMiniAppsCameraCapture / HanlinMiniApps foreground Host", "refs": ["systemProductBoundary", "miniAppsCapturePrincipal", "cameraIntent", "cameraControl", "cameraPhoto", "cameraHardwareEvent", "cameraHandoff", "cameraAppContext", "cameraSystemReceive", "cameraDurableCopy", "cameraPackageCopy", "cameraActionContinuation", "installedSystemCatalog", "systemEntrypointOpen", "systemEntrypointAdmission", "extensionQueue", "extensionReceipts", "resumeDispatch", "requestBroker", "headless", "nativeActionDispatch", "expoActionDispatch"],
@@ -293,8 +310,39 @@ def build() -> dict:
             "refs": ["widgetBundle", "miniAppsWidgetBundle", "widgetCallback", "originalExpoWidget", "originalExpoModule", "originalExpoRegistry", "expoTimelineByName", "expoTimelineGeneric", "expoGenericConfiguration"],
             "sourceSupport": "Original engine widget rendering and actions exist, including the original Expo Widgets module, registration picker, timeline and configuration integration. This is separate from a canonical Host-runtime bridge."},
         "nativePresentations": {"engines": ["expo-widgets", "scriptwidget"],
-            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeSnippet", "nativeTranslation"],
-            "sourceSupport": "Declared native snippet/translation programs execute through original widget engines with invocation-owned state and actual native controls. Translation expansion/text replacement uses the native provider context; it is not a React Native or NativeScript VM inside the extension."},
+            "refs": ["nativePresentationExecutor", "nativePresentationView", "nativeSnippet", "nativeConfirmedSnippet",
+                     "nativeSnippetConfirmation", "nativeResultConfirm", "nativeResultCancel", "nativeSharePrepare",
+                     "nativeShareRequest", "nativeShareIdentity", "nativeShareIngress", "nativeShareAdapter",
+                     "nativeShareClaim", "nativeShareACK", "nativeShareCancellation", "nativeShareReturnItems",
+                     "miniAppsSharePrincipal", "nativeGetResult", "nativeExactReceipt", "nativeResultFile",
+                     "nativeSurfaceAuthoring", "nativeTranslation"],
+            "sourceSupport": "Snippet and interactive MiniApps Share resolve the same installed appIntent descriptor and registered action ID, then execute the original Expo Widgets/ScriptWidget program with invocation-owned state. Explicit JSON output is confirmed only at the acknowledged persisted revision; cancellation seals the exact session and obsolete callbacks cannot revive it. The optional Share adapter consumes the original committed inbox batch and claims the existing invocation queue before presenting UI. It does not replace ordinary sharing. Translation expansion/text replacement retains its original provider context. These local projections are not a React Native/NativeScript VM or proof that arbitrary forms, graphs, web views or full-app components are Snippet-safe.",
+            "resultRoutes": {
+                "legacyShow": {
+                    "action": "Show MiniApp Snippet", "intentRef": "nativeSnippet",
+                    "refs": ["nativeSnippet"],
+                    "resultBoundary": "Returns the original session UUID immediately. It is neither a completed result nor a Share invocation receipt.",
+                    "foregroundPolicy": "Existing background native Snippet declaration; actual OS delivery is a separate gate."},
+                "confirmedSnippet": {
+                    "action": "Run MiniApp Snippet", "intentRef": "nativeConfirmedSnippet",
+                    "refs": ["nativeConfirmedSnippet", "nativeSnippetConfirmation", "nativeResultConfirm",
+                             "nativeResultCancel", "nativeResultFile"],
+                    "resultBoundary": "The system confirmation returns the displayed revision; the original executor seals that exact session and returns its explicit output as IntentFile. String output is UTF-8 text; other supported JSON values use the original codec. No queue receipt is fabricated from a Snippet session UUID.",
+                    "foregroundPolicy": "Declared background App Intent with a native Snippet. Unsupported full-app work requires an explicit foreground action."},
+                "interactiveShare": {
+                    "action": "Prepare MiniApp Share", "intentRef": "nativeSharePrepare",
+                    "refs": ["nativeSharePrepare", "nativeShareRequest", "nativeShareIdentity", "nativeShareIngress",
+                             "miniAppsSharePrincipal", "nativeShareAdapter", "nativeShareClaim", "nativeShareACK",
+                             "nativeShareCancellation", "nativeResultConfirm", "nativeResultCancel",
+                             "nativeShareReturnItems", "nativeGetResult", "nativeResultFile"],
+                    "resultBoundary": "Prepare validates the installed native program and returns a marked request file without enqueueing. The exact committed Share Inbox batch admits one request; sessionID equals command.id. The original executor claims the command, runs the local presentation and commits the real terminal receipt before returning extension items. A confirmation that durably completed first remains completed during cancellation. Get MiniApp Result reads the same command.id; direct system Share propagation to the next Shortcut is not established by source wiring.",
+                    "foregroundPolicy": "The optional MiniApps Share extension uses the existing local renderer, with no silent app-open fallback. Ordinary Share Inbox handling remains available."},
+                "exactResultLookup": {
+                    "action": "Get MiniApp Result", "intentRef": "nativeGetResult",
+                    "refs": ["nativeGetResult", "nativeExactReceipt", "nativeResultFile", "extensionReceipts"],
+                    "resultBoundary": "Reads only the requested original invocation receipt in the current host namespace. Successful text, JSON or native data returns through the shared IntentFile conversion. Pending/cancelled/failed/expired/missing outcomes are not successful empty results. It neither selects the latest request nor reruns an action.",
+                    "foregroundPolicy": "Declared background read-only App Intent; it does not admit, resume or execute a foreground package."}
+            }},
         "liveActivities": {"engines": ["expo-widgets", "scriptwidget"],
             "refs": ["scriptWidgetLiveActivity", "scriptWidgetActivityRenderer", "originalExpoActivity", "originalExpoModule", "widgetBundle", "miniAppsWidgetBundle"],
             "sourceSupport": "Original Expo ActivityKit and original ScriptWidget component/region rendering have native lifecycle integration. Local controls refresh declared activity state with current installation/generation checks."},
@@ -313,7 +361,10 @@ def build() -> dict:
     }
     for route in [*original_surfaces.values(), *local_presentations.values()]:
         route.update({"status": "source-wired", "canonicalHostRuntimePassthroughEstablished": False,
-                      "realSurfaceE2E": False, "onDeviceProof": None})
+                       "realSurfaceE2E": False, "onDeviceProof": None})
+        for result_route in route.get("resultRoutes", {}).values():
+            result_route.update({"status": "source-wired", "canonicalHostRuntimePassthroughEstablished": False,
+                                 "realSurfaceE2E": False, "onDeviceProof": None})
     rows = []
     for surface, route in paths.items():
         for engine in ENGINES:
@@ -371,7 +422,7 @@ def build() -> dict:
             "sourceSupport": "The existing lifecycle reads accepted pending-batch metadata only when the registered host's App Group matches the original process Share Inbox. Stable share:<batch> and file:<batch>:<item> event IDs enter the original per-agent trigger queue; saved trigger filters, profile snapshots, deduplication and original-row persistence run before original conversation/workflow controller admission. The observer does not consume batches, copy file bytes, verify file contents, or grant file access from metadata. Rejected batches stay in the original inbox.",
             "runtimeBoundary": "This is a separate optional agent/workflow subscriber in the live Host. It adds no MiniApp handler, extension-hosted engine or canonical Host-runtime reachability cell. A queued event is not an executed agent, workflow, native effect or returned runtime receipt.",
             "canonicalHostRuntimePassthroughEstablished": False, "realSurfaceE2E": False, "onDeviceProof": None}},
-        "matrixScope": "Ten ingress categories by two native app engines by five canonical Host runtimes (100 conditional source routes); original library rendering and keyboard/rich-notification presentation records are separate. Plain Spotlight app-open does not itself execute a runtime.",
+        "matrixScope": "Ten ingress categories by two native app engines by five canonical Host runtimes (100 conditional source routes); original library rendering, confirmed Snippet/Share result routes and keyboard/rich-notification presentation records are separate. Plain Spotlight app-open does not itself execute a runtime.",
         "sourceReadPolicy": "Current local bytes take precedence; only missing tracked files use exact HEAD blobs, including the Swift symbol scan.",
         "systemServices": {"authority": "source-inventory.json#/systemServices",
             "publicBindingStatus": {e: "No generic HanlinSystemServicesBroker facade in the inspected Host adapter. Original native SDK APIs and ScriptWidget service providers are separate API paths; this does not classify them as absent." for e in ENGINES},
@@ -405,6 +456,18 @@ def markdown(value: dict) -> str:
             ref = value["sourceRefs"][key]
             links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
         lines += [f"- **{surface}** ({', '.join(route['engines'])}): {route['sourceSupport']} Source support only; no canonical Host-runtime passthrough or executed E2E pass is inferred. Sources: " + ", ".join(links) + "."]
+        if route.get("resultRoutes"):
+            lines += ["", "| Native action | Result and identity in source | Foreground policy | Sources |",
+                      "|---|---|---|---|"]
+            for result_route in route["resultRoutes"].values():
+                result_links = []
+                for key in result_route["refs"]:
+                    ref = value["sourceRefs"][key]
+                    result_links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
+                lines.append("| " + " | ".join([result_route["action"], result_route["resultBoundary"],
+                    result_route["foregroundPolicy"], ", ".join(result_links)]) + " |")
+            lines += ["", "These result routes are source-wired. Their realSurfaceE2E remains false; actual system Snippet confirmation, Share return propagation, next-action consumption and physical acceptance require separate executed evidence.", ""]
+
     lines += ["", "## Local keyboard and rich-notification presentations", ""]
     for surface, route in value["localPresentationSurfaces"].items():
         links = []
