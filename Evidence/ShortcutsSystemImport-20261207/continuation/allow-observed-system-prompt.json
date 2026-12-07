@@ -1,0 +1,33 @@
+{
+  "runName": "shortcuts-ui-execution10",
+  "seedCatalog": false,
+  "inspectionOnly": true,
+  "purpose": "Inspect and accept the actual observed Apple system action approval for the imported synthetic share workflow, then inspect the original installed-action picker; no private permission changes",
+  "recordVideo": true,
+  "steps": [
+    {
+      "bundle": "com.apple.shortcuts",
+      "operation": "activate"
+    },
+    {
+      "bundle": "com.apple.springboard",
+      "operation": "assertExists",
+      "kind": "staticText",
+      "label": "Allow “share” to run actions from “ActionsLab”?"
+    },
+    {
+      "bundle": "com.apple.springboard",
+      "operation": "tap",
+      "kind": "button",
+      "label": "Allow"
+    },
+    {
+      "bundle": "com.apple.shortcuts",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    }
+  ]
+}
