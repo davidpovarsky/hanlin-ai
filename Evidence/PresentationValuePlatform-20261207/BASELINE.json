@@ -1,0 +1,207 @@
+{
+  "startedAt": "2026-12-07T19:51:27.670463+00:00",
+  "sourceSHA256": "83fb832888235b1e642413be41e2512040920044398ffd7d9c31ab49d18349a4",
+  "baselineProductSource": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+  "originalAIHomeHEAD": "1bf4f04ade9d73ac7581c69ee08d9649063083c4",
+  "originalPresentationValueSHA256": "6f3965430583bc63f1df64c6d5cd0ae5c61ad6c730814adf9878bcbae3ca881a",
+  "objects": [
+    {
+      "path": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/DerivedData/Build/Products/Debug/HanlinPlatformContracts.o",
+      "sha256": "724a41c07d158664bcfbf0a1fba581edb8d0686407b056468c18ec7b9f85f92b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/DerivedData/Build/Products/Debug/HanlinPresentationKit.o",
+      "sha256": "8ecafffba212090dd31d1f729e90089b00e8e036272ec6040c48aeea4238b96d"
+    }
+  ],
+  "preflight": {
+    "freeBytes": 46349504512,
+    "ownedBytes": 4096,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 54%\n",
+    "swap": "vm.swapusage: total = 4096.00M  used = 2709.50M  free = 1386.50M  (encrypted)\n"
+  },
+  "capBytes": 536870912,
+  "steps": [
+    {
+      "name": "compile",
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-profile-generate",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-macos27.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-I",
+        "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/DerivedData/Build/Products/Debug",
+        "-module-cache-path",
+        "/Users/m1/builds/hanlin-presentation-value-3be487f3/baseline01/module-cache",
+        "/Users/m1/builds/hanlin-presentation-value-3be487f3/baseline02/main.swift",
+        "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/DerivedData/Build/Products/Debug/HanlinPlatformContracts.o",
+        "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/DerivedData/Build/Products/Debug/HanlinPresentationKit.o",
+        "-o",
+        "/Users/m1/builds/hanlin-presentation-value-3be487f3/baseline02/baseline-probe"
+      ],
+      "budgetSeconds": 60,
+      "processGroup": 15294,
+      "exitCode": 0,
+      "elapsedSeconds": 0.6540895,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime",
+      "command": [
+        "/Users/m1/builds/hanlin-presentation-value-3be487f3/baseline02/baseline-probe"
+      ],
+      "budgetSeconds": 10,
+      "processGroup": 15305,
+      "exitCode": 0,
+      "elapsedSeconds": 0.6567915830000001,
+      "logSHA256": "67ff43f8500bec369ef41b7b4e0ad67544d407b954f7bea90360e6b391f09cac"
+    }
+  ],
+  "priorFailure": "/Users/m1/builds/hanlin-presentation-value-3be487f3/baseline01/RESULT.json",
+  "repair": "Match original linked objects -profile-generate as verified from native-contract-attempt06/build-for-testing01/build-test.log line307; no undefined-symbol bypass",
+  "binarySHA256": "d1fb6d723566e495af208735973aa6a23aa5b7ed59df674898af69d7b718f1ce",
+  "status": "BASELINE_COLLAPSE_REPRODUCED",
+  "observations": [
+    {
+      "inputBase64": "eyJcdTAwZTkiOiJjb21wb3NlZCIsIlx1MDA2NVx1MDMwMSI6ImRlY29tcG9zZWQifQ==",
+      "name": "canonicalEquivalentRoot",
+      "nativeCanonicalBase64": "eyJlzIEiOiJkZWNvbXBvc2VkIiwiw6kiOiJjb21wb3NlZCJ9",
+      "nativeKeysUTF8": [
+        [
+          101,
+          204,
+          129
+        ],
+        [
+          195,
+          169
+        ]
+      ],
+      "nativeMemberCount": 2,
+      "presentationJSONBase64": "eyJlzIEiOiJkZWNvbXBvc2VkIn0=",
+      "presentationKeysUTF8": [
+        [
+          101,
+          204,
+          129
+        ]
+      ],
+      "presentationMemberCount": 1
+    },
+    {
+      "inputBase64": "eyJvdXRlciI6W3siXHUwMGU5IjoiY29tcG9zZWQiLCJcdTAwNjVcdTAzMDEiOiJkZWNvbXBvc2VkIn1dfQ==",
+      "name": "canonicalEquivalentNested",
+      "nativeCanonicalBase64": "eyJvdXRlciI6W3siZcyBIjoiZGVjb21wb3NlZCIsIsOpIjoiY29tcG9zZWQifV19",
+      "nativeKeysUTF8": [
+        [
+          101,
+          204,
+          129
+        ],
+        [
+          195,
+          169
+        ]
+      ],
+      "nativeMemberCount": 2,
+      "presentationJSONBase64": "eyJvdXRlciI6W3siZcyBIjoiZGVjb21wb3NlZCJ9XX0=",
+      "presentationKeysUTF8": [
+        [
+          101,
+          204,
+          129
+        ]
+      ],
+      "presentationMemberCount": 1
+    },
+    {
+      "inputBase64": "eyJmaXJzdCI6Im9uZSIsInNlY29uZCI6InR3byJ9",
+      "name": "distinctASCIIControl",
+      "nativeCanonicalBase64": "eyJmaXJzdCI6Im9uZSIsInNlY29uZCI6InR3byJ9",
+      "nativeKeysUTF8": [
+        [
+          102,
+          105,
+          114,
+          115,
+          116
+        ],
+        [
+          115,
+          101,
+          99,
+          111,
+          110,
+          100
+        ]
+      ],
+      "nativeMemberCount": 2,
+      "presentationJSONBase64": "eyJmaXJzdCI6Im9uZSIsInNlY29uZCI6InR3byJ9",
+      "presentationKeysUTF8": [
+        [
+          102,
+          105,
+          114,
+          115,
+          116
+        ],
+        [
+          115,
+          101,
+          99,
+          111,
+          110,
+          100
+        ]
+      ],
+      "presentationMemberCount": 2
+    },
+    {
+      "inputBase64": "eyJcdTAwNjVcdTAzMDEiOiJkZWNvbXBvc2VkIn0=",
+      "name": "singleDecomposedControl",
+      "nativeCanonicalBase64": "eyJlzIEiOiJkZWNvbXBvc2VkIn0=",
+      "nativeKeysUTF8": [
+        [
+          101,
+          204,
+          129
+        ]
+      ],
+      "nativeMemberCount": 1,
+      "presentationJSONBase64": "eyJlzIEiOiJkZWNvbXBvc2VkIn0=",
+      "presentationKeysUTF8": [
+        [
+          101,
+          204,
+          129
+        ]
+      ],
+      "presentationMemberCount": 1
+    },
+    {
+      "error": "integerNotExact(value: \"9007199254740992\", destination: \"javaScriptBinary64\", path: \"/n\")",
+      "inputBase64": "eyJuIjo5MDA3MTk5MjU0NzQwOTkyfQ==",
+      "name": "unsafeIntegerOriginalGuard",
+      "nativeCanonicalBase64": "eyJuIjo5MDA3MTk5MjU0NzQwOTkyfQ==",
+      "nativeKeysUTF8": [
+        [
+          110
+        ]
+      ],
+      "nativeMemberCount": 1
+    }
+  ],
+  "postflight": {
+    "freeBytes": 46338850816,
+    "ownedBytes": 10633216,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 54%\n",
+    "swap": "vm.swapusage: total = 4096.00M  used = 2709.50M  free = 1386.50M  (encrypted)\n"
+  },
+  "sourceAndObjectsUnchanged": true,
+  "finishedAt": "2026-12-07T19:51:29.047100+00:00"
+}

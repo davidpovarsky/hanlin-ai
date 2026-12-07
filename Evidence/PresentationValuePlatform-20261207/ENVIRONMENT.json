@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-12-07T20:03:29.641887+00:00",
+  "toolchainEnv": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+  },
+  "xcodebuild -version": "Xcode 27.0\nBuild version 27A266a\n",
+  "xcrun swift --version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcrun --sdk macosx --show-sdk-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n",
+  "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "binaryBuild": "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/spm/out/Products/Debug/HanlinPresentationKitTests.xctest/Contents/MacOS/HanlinPresentationKitTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+  "binaryFile": "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/spm/out/Products/Debug/HanlinPresentationKitTests.xctest/Contents/MacOS/HanlinPresentationKitTests: Mach-O 64-bit bundle arm64\n",
+  "resourceBundles": [
+    "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/spm/out/Products/Debug/HanlinPresentationValueProof_HanlinPlatformContracts.bundle"
+  ]
+}

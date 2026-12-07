@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-07T19:55:54.419393+00:00",
+  "candidate": "d427ff3fe8572df79c884618a88fc0c6cd0e5606",
+  "sourceManifestSHA256": "f0ef0b8117fd98f6d300caaf38c75d4d422a4126433817133d0b0f094807fb3d",
+  "preflight": {
+    "time": "2026-12-07T19:55:54.419645+00:00",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%\n",
+    "swap": "vm.swapusage: total = 4096.00M  used = 2709.50M  free = 1386.50M  (encrypted)\n",
+    "freeBytes": 45669797888,
+    "ownedBytes": 80609280
+  },
+  "budgetSeconds": 180,
+  "ownNamespaceCapBytes": 1073741824,
+  "expectedMethods": 11,
+  "expectedExpandedCases": 20,
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/harness",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/spm",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/package-cache",
+    "--jobs",
+    "1",
+    "-Xswiftc",
+    "-module-cache-path",
+    "-Xswiftc",
+    "/Users/m1/builds/hanlin-presentation-value-3be487f3/baseline01/module-cache",
+    "--filter",
+    "PresentationValuePlatformTests",
+    "--xunit-output",
+    "/Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/test-results.xml"
+  ],
+  "processGroup": 18618,
+  "exitCode": 0,
+  "elapsedSeconds": 35.098368083,
+  "childMaximumRSSBytes": 528138240,
+  "sourceUnchanged": true,
+  "logSHA256": "f4ba14a605a74c607dd557f004357d3c24e98a18943bb8260dbe70368d086921",
+  "status": "EXIT_ZERO_PENDING_NAMED_CASE_REVIEW",
+  "postflight": {
+    "time": "2026-12-07T19:56:29.546804+00:00",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 56%\n",
+    "swap": "vm.swapusage: total = 4096.00M  used = 2709.50M  free = 1386.50M  (encrypted)\n",
+    "freeBytes": 45471109120,
+    "ownedBytes": 289521664
+  },
+  "finishedAt": "2026-12-07T19:56:29.617127+00:00"
+}

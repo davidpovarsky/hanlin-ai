@@ -1,0 +1,112 @@
+warning: 'harness': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/harness/Tests/HanlinPresentationKitTests/Fixtures/rich-document-node-v1.json
+    /Users/m1/builds/hanlin-presentation-value-3be487f3/candidate01/harness/Tests/HanlinPresentationKitTests/Fixtures/rich-document-v1.json
+Building for debugging...
+[Pre-planning 1 / 153]
+[Planning deferred tasks]
+[12 / 81]
+[46 / 82] HanlinPresentationValueProof_HanlinPlatformContracts
+[49 / 130]
+[52 / 130]
+[54 / 130]
+[57 / 130]
+[61 / 130]
+[62 / 130]
+[65 / 130]
+[66 / 130]
+[69 / 130]
+[71 / 130]
+[74 / 130]
+[77 / 130]
+[78 / 130]
+[79 / 130]
+[81 / 130]
+[84 / 130] HanlinPresentationValueProof_HanlinPlatformContracts
+[85 / 130]
+[88 / 130] HanlinPlatformContracts
+[90 / 130] HanlinPlatformContracts
+[97 / 130] HanlinPlatformContracts
+[98 / 130] HanlinPresentationKit
+[99 / 130] HanlinPresentationKit
+[101 / 130] HanlinPlatformContracts
+[102 / 130] HanlinPlatformContracts
+[103 / 130] HanlinPlatformContracts
+[103 / 130]
+[106 / 131]
+[108 / 172]
+[110 / 172]
+[112 / 172]
+[115 / 172]
+[116 / 172]
+[119 / 172]
+[120 / 172]
+[122 / 172]
+[125 / 172]
+[127 / 172]
+[128 / 172]
+[131 / 172]
+[132 / 172]
+[134 / 172]
+[136 / 172]
+[138 / 172] HanlinPresentationKit
+[140 / 172] HanlinPresentationKit
+[147 / 172] HanlinPresentationKit
+[148 / 172] HanlinPresentationKit
+[149 / 172] HanlinPresentationKit
+[150 / 172] HanlinPresentationKitTests-product
+[152 / 172] HanlinPresentationKit
+[153 / 172] HanlinPresentationKit
+[153 / 172] HanlinPlatformContracts
+[161 / 173] HanlinPresentationKitTests-product
+[163 / 186]
+[166 / 186] HanlinPresentationKitTests-product
+[168 / 186] HanlinPresentationKitTests-product
+[174 / 186] HanlinPresentationKitTests-product
+[175 / 186] HanlinPresentationKitTests-product
+[177 / 186] HanlinPresentationKitTests-product
+[178 / 186] HanlinPresentationKitTests-product
+[179 / 186] HanlinPresentationKitTests-product
+[180 / 186] HanlinPresentationKitTests-product
+[180 / 186] AllIncludingTests
+[182 / 186] HanlinPresentationKit-product
+Build complete! (32,65 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PresentationValuePlatformTests started.
+◇ Test appliesTheOriginalPlainJSONBudgets() started.
+◇ Test plainJSONBudgetDoesNotCountASecondTaggedEnvelope() started.
+◇ Test rejectsNonfiniteNumbers(_:) started.
+◇ Test checksLimitsBeforeTraversingInvalidDestinationValues() started.
+◇ Test preservesJavaScriptSafeIntegers(_:) started.
+◇ Test preservesNegativeZeroAndFiniteFractions() started.
+◇ Test rejectsDistinctUTF8KeysThatTheDestinationWouldMerge() started.
+◇ Test preservesNestedFormJSONAndExactText() started.
+◇ Test rejectsNestedKeyCollisionWithOriginalPointerEscaping() started.
+◇ Test preservesOneDecomposedKeyAndDistinctSiblingFields() started.
+◇ Test case passing 1 argument value → nan to rejectsNonfiniteNumbers(_:) started.
+◇ Test case passing 1 argument value → -9007199254740991 to preservesJavaScriptSafeIntegers(_:) started.
+◇ Test case passing 1 argument value → inf to rejectsNonfiniteNumbers(_:) started.
+◇ Test rejectsUnsafeIntegersBeforeDoubleDecode(_:) started.
+◇ Test case passing 1 argument value → -inf to rejectsNonfiniteNumbers(_:) started.
+◇ Test case passing 1 argument value → -1 to preservesJavaScriptSafeIntegers(_:) started.
+◇ Test case passing 1 argument value → 0 to preservesJavaScriptSafeIntegers(_:) started.
+◇ Test case passing 1 argument value → 9007199254740991 to preservesJavaScriptSafeIntegers(_:) started.
+◇ Test case passing 1 argument value → 1 to preservesJavaScriptSafeIntegers(_:) started.
+◇ Test case passing 1 argument value → -9223372036854775808 to rejectsUnsafeIntegersBeforeDoubleDecode(_:) started.
+◇ Test case passing 1 argument value → -9007199254740992 to rejectsUnsafeIntegersBeforeDoubleDecode(_:) started.
+◇ Test case passing 1 argument value → 9007199254740992 to rejectsUnsafeIntegersBeforeDoubleDecode(_:) started.
+◇ Test case passing 1 argument value → 9223372036854775807 to rejectsUnsafeIntegersBeforeDoubleDecode(_:) started.
+✔ Test preservesJavaScriptSafeIntegers(_:) with 5 test cases passed after 0.001 seconds.
+✔ Test plainJSONBudgetDoesNotCountASecondTaggedEnvelope() passed after 0.001 seconds.
+✔ Test preservesNegativeZeroAndFiniteFractions() passed after 0.001 seconds.
+✔ Test preservesOneDecomposedKeyAndDistinctSiblingFields() passed after 0.001 seconds.
+✔ Test rejectsNonfiniteNumbers(_:) with 3 test cases passed after 0.001 seconds.
+✔ Test preservesNestedFormJSONAndExactText() passed after 0.001 seconds.
+✔ Test rejectsUnsafeIntegersBeforeDoubleDecode(_:) with 4 test cases passed after 0.001 seconds.
+✔ Test rejectsNestedKeyCollisionWithOriginalPointerEscaping() passed after 0.001 seconds.
+✔ Test rejectsDistinctUTF8KeysThatTheDestinationWouldMerge() passed after 0.001 seconds.
+✔ Test checksLimitsBeforeTraversingInvalidDestinationValues() passed after 0.001 seconds.
+✔ Test appliesTheOriginalPlainJSONBudgets() passed after 0.002 seconds.
+✔ Suite PresentationValuePlatformTests passed after 0.002 seconds.
+✔ Test run with 11 tests in 1 suite passed after 0.002 seconds.
