@@ -81,6 +81,7 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     #expect(request.callbackURL(for: .init(requestID: UUID())) == nil)
 }
 
+// Owner contract v2 (2026-12-07): every installed item stays available; hiding is retired.
 @Test func favoritesEditAndVisibilitySurviveReopen() throws {
     let (root, store) = try fixture()
     defer { try? FileManager.default.removeItem(at: root) }
@@ -95,9 +96,9 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     let cold = try MiniAppBridgeStore(containerURL: root)
     let preferences = try cold.preferences()
     #expect(preferences.favorites == ["b", "c", "a"])
-    #expect(preferences.hidden == ["d"])
+    #expect(preferences.hidden.isEmpty)
     #expect(!preferences.opensInNewWindow)
-    #expect(preferences.orderedItems(try cold.loadCatalog()).map(\.id) == ["b", "c", "a"])
+    #expect(preferences.orderedItems(try cold.loadCatalog()).map(\.id) == ["b", "c", "a", "d"])
     try cold.updatePreferences { $0.setFavorite("d", true) }
     #expect(try cold.preferences().hidden.isEmpty)
     try cold.updatePreferences { $0.setFavorite("b", false) }

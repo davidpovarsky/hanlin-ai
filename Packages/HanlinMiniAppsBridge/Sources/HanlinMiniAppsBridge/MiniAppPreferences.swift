@@ -2,6 +2,7 @@ import Foundation
 
 public struct MiniAppPreferences: Codable, Hashable, Sendable {
     public var favorites: [String]
+    /// Retained for schema-v1 and source compatibility; hidden IDs never filter the catalog.
     public var hidden: Set<String>
     public var opensInNewWindow: Bool
 
@@ -13,17 +14,22 @@ public struct MiniAppPreferences: Codable, Hashable, Sendable {
     public mutating func normalize() {
         var seen = Set<String>()
         favorites = favorites.filter { seen.insert($0).inserted }
-        hidden.subtract(favorites)
+        // The product no longer supports hiding. Existing IDs become visible without
+        // changing favorites, catalog identity, installed packages or app data.
+        hidden.removeAll()
     }
 
     public mutating func setFavorite(_ appID: String, _ favorite: Bool) {
         favorites.removeAll { $0 == appID }
-        if favorite { favorites.append(appID); hidden.remove(appID) }
+        if favorite { favorites.append(appID) }
+        hidden.removeAll()
     }
 
+    /// Compatibility for existing callers: visibility cannot remove an installed app
+    /// or alter its favorite membership.
+    @available(*, deprecated, message: "MiniApps no longer supports hiding. All installed apps remain available.")
     public mutating func setVisible(_ appID: String, _ visible: Bool) {
-        if visible { hidden.remove(appID) }
-        else { hidden.insert(appID); favorites.removeAll { $0 == appID } }
+        hidden.removeAll()
     }
 
     public mutating func moveFavorites(fromOffsets offsets: IndexSet, toOffset destination: Int) {
@@ -45,10 +51,10 @@ public struct MiniAppPreferences: Codable, Hashable, Sendable {
         }
     }
 
-    public func orderedItems(_ catalog: [MiniAppCatalogItem], includeHidden: Bool = false) -> [MiniAppCatalogItem] {
+    public func orderedItems(_ catalog: [MiniAppCatalogItem], includeHidden _: Bool = false) -> [MiniAppCatalogItem] {
         let byID = Dictionary(catalog.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let first = favorites.compactMap { byID[$0] }
-        let rest = catalog.filter { !favorites.contains($0.id) && (includeHidden || !hidden.contains($0.id)) }
+        let rest = catalog.filter { !favorites.contains($0.id) }
         return first + rest
     }
 }

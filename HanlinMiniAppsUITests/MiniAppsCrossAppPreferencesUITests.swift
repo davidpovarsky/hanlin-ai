@@ -179,6 +179,7 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
         }
     }
 
+    // Owner contract v2: preserve add/remove/reorder while every installed app stays visible.
     func testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch() {
         openPreferences()
         let edit = app.buttons["miniapps-editor-edit"]
@@ -252,44 +253,26 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
                       "Removing the favorite must return the same real MiniApp to Suggestions.")
         waitForEditorSave(reopenedEdit)
 
-        let visibilityControls = uniqueRow(secondTitle).switches.matching(
+        XCTAssertEqual(app.switches.matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-visible-")
-        )
-        XCTAssertEqual(visibilityControls.count, 1)
-        let visibility = visibilityControls.element(boundBy: 0)
-        let visibilityID = visibility.identifier
-        XCTAssertFalse(visibilityID.isEmpty)
-        XCTAssertEqual(visibility.value as? String, "1")
-        tapNativeSwitch(in: visibility)
-        expectValue("0", on: visibility)
-        waitForEditorSave(reopenedEdit)
-        attachState("Removed favorite hidden through the actual native switch")
-        reopenedEdit.tap()
-        XCTAssertTrue(app.buttons["miniapps-editor-dismiss"].waitForExistence(timeout: 10))
-        XCTAssertEqual(app.cells.containing(.staticText, identifier: secondTitle).count, 0,
-                       "The hidden suggestion must disappear from the nonediting list.")
-        app.buttons["miniapps-editor-dismiss"].tap()
+        ).count, 0, "The shared editor must not expose a Show/Hide action.")
+        XCTAssertTrue(uniqueRow(secondTitle).isHittable)
+        attachState("Removed favorite remains an available installed app")
+        leavePreferences(edit: reopenedEdit)
 
         coldReopenPreferences()
-        XCTAssertEqual(app.cells.containing(.staticText, identifier: secondTitle).count, 0)
+        XCTAssertTrue(uniqueRow(secondTitle).waitForExistence(timeout: 15),
+                      "The removed favorite must remain available outside editing after a cold launch.")
         let persistedEdit = app.buttons["miniapps-editor-edit"]
         persistedEdit.tap()
         waitForEditorSave(persistedEdit)
         XCTAssertTrue(app.buttons[addPrefix + secondTitle].waitForExistence(timeout: 15),
                       "Removal from Favorites must persist across the second cold launch.")
-        let persistedVisibility = app.switches[visibilityID]
-        XCTAssertTrue(persistedVisibility.waitForExistence(timeout: 10))
-        XCTAssertEqual(persistedVisibility.value as? String, "0",
-                       "The exact MiniApp's hidden state must persist across a cold launch.")
-        attachState("Cold reopened removal and hidden preference")
-        tapNativeSwitch(in: persistedVisibility)
-        expectValue("1", on: persistedVisibility)
-        waitForEditorSave(persistedEdit)
-        persistedEdit.tap()
-        XCTAssertTrue(uniqueRow(secondTitle).waitForExistence(timeout: 10),
-                      "Restoring visibility must restore the actual suggestion.")
-        app.buttons["miniapps-editor-dismiss"].tap()
-        XCTAssertTrue(app.buttons["miniapps-preferences"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.switches.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-visible-")
+        ).count, 0)
+        attachState("Cold reopened favorite removal with all installed apps available")
+        leavePreferences(edit: persistedEdit)
     }
 
 
@@ -299,7 +282,7 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
             ("he", "he_IL", "הוספה למועדפים: ", "הסרה ממועדפים: ", true)
         ]
         var removalIdentifier: String?
-        var visibilityIdentifier: String?
+        var additionIdentifier: String?
         for (index, variant) in variants.enumerated() {
             if index > 0 {
                 app.terminate()
@@ -311,8 +294,8 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
             edit.tap()
             waitForEditorSave(edit)
             let suggestion: XCUIElement
-            if let visibilityIdentifier {
-                let rows = app.cells.containing(.switch, identifier: visibilityIdentifier)
+            if let additionIdentifier {
+                let rows = app.cells.containing(.button, identifier: additionIdentifier)
                 XCTAssertEqual(rows.count, 1, "The same canonical app identity must survive the locale change.")
                 suggestion = rows.element(boundBy: 0)
             } else {
@@ -345,7 +328,7 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
                 removalIdentifier = remove.identifier
                 let itemID = String(remove.identifier.dropFirst("miniapps-remove-favorite-".count))
                 XCTAssertFalse(itemID.isEmpty)
-                visibilityIdentifier = "miniapps-visible-" + itemID
+                additionIdentifier = "miniapps-add-favorite-" + itemID
             }
             let titleElement = favorite.staticTexts[title]
             XCTAssertTrue(titleElement.exists)
@@ -361,10 +344,12 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
             XCTAssertTrue(remove.waitForNonExistence(timeout: 15))
             waitForEditorSave(edit)
             XCTAssertTrue(app.buttons[variant.add + title].waitForExistence(timeout: 15))
-            let visibilityID = try XCTUnwrap(visibilityIdentifier)
-            let visibility = app.switches[visibilityID]
-            XCTAssertTrue(visibility.waitForExistence(timeout: 10))
-            XCTAssertEqual(visibility.value as? String, "1", "Removing a favorite must not hide the app.")
+            let additionID = try XCTUnwrap(additionIdentifier)
+            XCTAssertTrue(app.buttons[additionID].waitForExistence(timeout: 10))
+            XCTAssertTrue(uniqueRow(title).isHittable, "Removing a favorite must keep the installed app available.")
+            XCTAssertEqual(app.switches.matching(
+                NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-visible-")
+            ).count, 0, "Neither locale exposes the retired Show/Hide toggle.")
             leavePreferences(edit: edit)
             coldReopenPreferences()
             let reopenedEdit = app.buttons["miniapps-editor-edit"]
@@ -372,8 +357,11 @@ final class MiniAppsPreferencesInteractionUITests: XCTestCase {
             waitForEditorSave(reopenedEdit)
             XCTAssertTrue(app.buttons[variant.add + title].waitForExistence(timeout: 15),
                           "The exact app must remain available as a suggestion after a cold launch.")
-            XCTAssertEqual(app.switches[visibilityID].value as? String, "1",
-                           "Visibility must remain enabled independently of the persisted favorite removal.")
+            XCTAssertTrue(app.buttons[additionID].waitForExistence(timeout: 10),
+                          "The same canonical app remains available independently of favorite membership.")
+            XCTAssertEqual(app.switches.matching(
+                NSPredicate(format: "identifier BEGINSWITH %@", "miniapps-visible-")
+            ).count, 0)
             XCTAssertFalse(app.buttons[try XCTUnwrap(removalIdentifier)].exists)
             attachState("Persisted explicit favorite removal \(variant.language)")
             leavePreferences(edit: reopenedEdit)
