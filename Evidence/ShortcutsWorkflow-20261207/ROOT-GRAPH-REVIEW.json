@@ -1,0 +1,48 @@
+{
+  "reviewedAt": "2026-12-07T17:47:58.565724+00:00",
+  "status": "STATIC_GRAPH_REVIEW_PASS",
+  "graphs": {
+    "share": {
+      "unsignedSHA256": "853d4d1ece46fc5c5dc79c95e4baebd96ce100e8af68d979ef6426a67fd5aaef",
+      "actions": 14,
+      "identifiers": [
+        "com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent",
+        "is.workflow.actions.detect.dictionary",
+        "is.workflow.actions.getvalueforkey",
+        "is.workflow.actions.detect.dictionary",
+        "is.workflow.actions.getvalueforkey",
+        "is.workflow.actions.share",
+        "com.itorah.shortcuts.kit.actionslab.HanlinGetInvocationResultIntent",
+        "is.workflow.actions.detect.dictionary",
+        "is.workflow.actions.getvalueforkey",
+        "is.workflow.actions.number",
+        "is.workflow.actions.setvariable",
+        "is.workflow.actions.math",
+        "is.workflow.actions.setvariable",
+        "is.workflow.actions.showresult"
+      ],
+      "allReferencesPriorAndResolved": true,
+      "entitySelection": "original Ask Each Time",
+      "nativeAcceptance": "NOT_RUN"
+    },
+    "snippet": {
+      "unsignedSHA256": "85500ec1709c499d4cfaa4c11540e743bec55ce581264ac90dc525a6f14dda61",
+      "actions": 8,
+      "identifiers": [
+        "com.itorah.shortcuts.kit.actionslab.HanlinRunMiniAppSnippetIntent",
+        "is.workflow.actions.detect.dictionary",
+        "is.workflow.actions.getvalueforkey",
+        "is.workflow.actions.number",
+        "is.workflow.actions.setvariable",
+        "is.workflow.actions.math",
+        "is.workflow.actions.setvariable",
+        "is.workflow.actions.showresult"
+      ],
+      "allReferencesPriorAndResolved": true,
+      "entitySelection": "original Ask Each Time",
+      "nativeAcceptance": "NOT_RUN"
+    }
+  },
+  "productChanges": false,
+  "nativeRun": "NOT_RUN"
+}

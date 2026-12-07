@@ -1,0 +1,20 @@
+#define name HanlinSnippetExactResult3be487f3
+// Authored with the original Cherri custom-action DSL.
+// App Intent identifiers and parameter keys come from the actual ActionsLab
+// extract.actionsdata SHA256 a0d997ac50b70c1235b3d62a87f673a9ea5b0cfe56460dd56b68b1640fd2a8ec.
+// The MiniApp entity is resolved by Apple's Ask Each Time picker.
+// No AppEntity serialization or team identifier is invented.
+
+action 'com.itorah.shortcuts.kit.actionslab.HanlinRunMiniAppSnippetIntent' runMiniAppSnippet(variable miniApp: 'miniApp', text inputText: 'text', text parameters: 'parametersJSON'): variable {
+  "AppIntentDescriptor": {
+    "AppIntentIdentifier": "HanlinRunMiniAppSnippetIntent",
+    "BundleIdentifier": "com.itorah.shortcuts.kit.actionslab",
+    "Name": "ActionsLab"
+  }
+}
+const resultFile = runMiniAppSnippet(Ask: "Select System Share Counter", "שלום from system Snippet", '{"seed":41}')
+const resultDictionary = getDictionary(resultFile)
+const countValue = getValue(resultDictionary, "count")
+@count = number(countValue)
+@nextResult = @count * 10
+show(@nextResult)

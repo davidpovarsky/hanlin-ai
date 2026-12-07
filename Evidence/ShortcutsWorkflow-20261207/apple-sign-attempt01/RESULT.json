@@ -1,0 +1,44 @@
+{
+  "startedAt": "2026-12-07T17:44:47.878777+00:00",
+  "signingMode": "anyone",
+  "syntheticOnly": true,
+  "nativeImport": "NOT_RUN",
+  "nativeExecution": "NOT_RUN",
+  "steps": [
+    {
+      "name": "share",
+      "command": [
+        "/usr/bin/shortcuts",
+        "sign",
+        "--mode",
+        "anyone",
+        "--input",
+        "/Users/m1/builds/shortcuts-workflow-signing-3be487f3/share.unsigned.shortcut",
+        "--output",
+        "/Users/m1/builds/shortcuts-workflow-signing-3be487f3/share.shortcut"
+      ],
+      "inputSHA256": "853d4d1ece46fc5c5dc79c95e4baebd96ce100e8af68d979ef6426a67fd5aaef",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: In order to do this, you must be signed into iCloud.\n"
+    },
+    {
+      "name": "snippet",
+      "command": [
+        "/usr/bin/shortcuts",
+        "sign",
+        "--mode",
+        "anyone",
+        "--input",
+        "/Users/m1/builds/shortcuts-workflow-signing-3be487f3/snippet.unsigned.shortcut",
+        "--output",
+        "/Users/m1/builds/shortcuts-workflow-signing-3be487f3/snippet.shortcut"
+      ],
+      "inputSHA256": "85500ec1709c499d4cfaa4c11540e743bec55ce581264ac90dc525a6f14dda61",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: In order to do this, you must be signed into iCloud.\n"
+    }
+  ],
+  "finishedAt": "2026-12-07T17:44:48.593721+00:00"
+}

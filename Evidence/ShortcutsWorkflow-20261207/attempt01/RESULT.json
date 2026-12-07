@@ -1,0 +1,111 @@
+{
+  "startedAt": "2026-12-07T17:43:18.138829+00:00",
+  "rootHead": "dd292ad392e2a43d05f96d36cd816ecb5cf0b176",
+  "compilerSource": "d19b84f7b7f26f3f35cdf3680168c58813e6d4d3",
+  "compilerSHA256": "bdfd0287df9041b6e06aa5bf77c551550743b4b7305e06c4557a59df7abd655a",
+  "nativeExecution": "NOT_RUN",
+  "signing": "NOT_RUN",
+  "diskFreeBytes": 57486696448,
+  "steps": [
+    {
+      "name": "share",
+      "command": [
+        "/mnt/development/projects/cherri-continuous-consumer717-11243ca6/evidence/compiler-build01/artifacts/cherri",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Evidence/ShortcutsWorkflow-20261207/attempt01/share/share.cherri",
+        "--legacy",
+        "--skip-sign",
+        "--derive-uuids",
+        "--no-ansi",
+        "--debug",
+        "--output=/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Evidence/ShortcutsWorkflow-20261207/attempt01/share/share.unsigned.shortcut"
+      ],
+      "exit": 0,
+      "sourceSHA256": "298f9e415ec956239c270f19f910568ff56e469f4f79189d7d16d3e55f8cc46b",
+      "stdoutTail": " {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable requestDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text command}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\nconst commandDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable commandValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\nconst resultDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable resultFile   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\nconst countValue = {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable resultDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text count}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\n\n## MENUS ##\nmap[]\n\n## IMPORT QUESTIONS ##\nmap[]\n\nDone.\n\nGenerating Shortcut data...### SHORTCUT GEN ###\n\n## UUIDS ##\nmap[Expression:cefdc7f4-74e0-5017-9133-b83396aba49e Number:49d56fc3-8be3-5294-9fdf-d5ed323c1c47 commandDictionary:fe636c46-54aa-53c7-8d20-abbcd602b3a2 commandValue:24ca29e5-c5ef-5732-a7ea-8e6b32b320ea countValue:4cadda89-ffe0-5e62-a0a0-16c69d40628d invocationID:9dbad3b4-be8f-52b6-b62b-9fc6d72c9de2 preparedRequest:33b76006-7f9e-52a6-8da8-d9cd75ddc05b requestDictionary:2ed58dbf-845c-5166-b987-ba7abfab8d65 resultDictionary:b024a30c-0f82-56a3-a5bd-5aaa40ee9906 resultFile:88298466-bc44-53ff-a84a-72c2293d103f]\n\nDone.\n\nWriting to HanlinShareExactResult3be487f3.plist...Done.\nWriting to HanlinShareExactResult3be487f3_unsigned.shortcut...Done.\n",
+      "stderr": "",
+      "files": [
+        {
+          "name": "compile.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "HanlinShareExactResult3be487f3.plist",
+          "bytes": 13216,
+          "sha256": "853d4d1ece46fc5c5dc79c95e4baebd96ce100e8af68d979ef6426a67fd5aaef"
+        },
+        {
+          "name": "share.cherri",
+          "bytes": 1734,
+          "sha256": "298f9e415ec956239c270f19f910568ff56e469f4f79189d7d16d3e55f8cc46b"
+        },
+        {
+          "name": "share.unsigned.shortcut",
+          "bytes": 13216,
+          "sha256": "853d4d1ece46fc5c5dc79c95e4baebd96ce100e8af68d979ef6426a67fd5aaef"
+        },
+        {
+          "name": "compile.stdout.log",
+          "bytes": 30066,
+          "sha256": "357f7ea5f10006abb10b5173111d94b043353b4d3f38db8d72aad2bf894cd21c"
+        },
+        {
+          "name": "share_processed.cherri",
+          "bytes": 5080,
+          "sha256": "c3d5da8407fad82c3326807ed727b77230e33015db8b1af54a606be636c927aa"
+        }
+      ]
+    },
+    {
+      "name": "snippet",
+      "command": [
+        "/mnt/development/projects/cherri-continuous-consumer717-11243ca6/evidence/compiler-build01/artifacts/cherri",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Evidence/ShortcutsWorkflow-20261207/attempt01/snippet/snippet.cherri",
+        "--legacy",
+        "--skip-sign",
+        "--derive-uuids",
+        "--no-ansi",
+        "--debug",
+        "--output=/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Evidence/ShortcutsWorkflow-20261207/attempt01/snippet/snippet.unsigned.shortcut"
+      ],
+      "exit": 0,
+      "sourceSHA256": "a455c4a3ca586e799c6505837a5a0980d8579282189ea056aee856cc082c5840",
+      "stdoutTail": "alse} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable resultDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text count}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\n@count = {number %!s(*main.actionDefinition=&{{Number Create a number value.   Numbers} number   [{number variable WFNumberActionNumber <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} number false false false 0  0  map[] false }) [{variable {Variable variable countValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\n@nextResult = {count} * 10 (expression)\nconst resultFile = {runMiniAppSnippet %!s(*main.actionDefinition=&{{    } runminiappsnippet  com.itorah.shortcuts.kit.actionslab.HanlinRunMiniAppSnippetIntent [{miniApp variable miniApp <nil>  false false false false false false} {inputText text text <nil>  false false false false false false} {parameters text parametersJSON <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinRunMiniAppSnippetIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable Ask   %!s(bool=false) %!s(bool=false) %!s(bool=false) Select System Share Counter %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text שלום from system Snippet} {rawtext {\"seed\":41}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\nconst resultDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable resultFile   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)\n\n## MENUS ##\nmap[]\n\n## IMPORT QUESTIONS ##\nmap[]\n\nDone.\n\nGenerating Shortcut data...### SHORTCUT GEN ###\n\n## UUIDS ##\nmap[Expression:567ed893-e3ef-5a96-9390-05e2b80fd24e Number:c8e68c44-5882-5055-a79a-720e59669723 countValue:a1091beb-311c-5663-ba04-29b1c2db6a8d resultDictionary:95506adb-6da5-512b-ba7b-bdaa99de95c7 resultFile:6946ecd2-445d-5ef0-ac47-4c7ecd77dbdb]\n\nDone.\n\nWriting to HanlinSnippetExactResult3be487f3.plist...Done.\nWriting to HanlinSnippetExactResult3be487f3_unsigned.shortcut...Done.\n",
+      "stderr": "",
+      "files": [
+        {
+          "name": "snippet.cherri",
+          "bytes": 1077,
+          "sha256": "a455c4a3ca586e799c6505837a5a0980d8579282189ea056aee856cc082c5840"
+        },
+        {
+          "name": "compile.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "HanlinSnippetExactResult3be487f3.plist",
+          "bytes": 8319,
+          "sha256": "85500ec1709c499d4cfaa4c11540e743bec55ce581264ac90dc525a6f14dda61"
+        },
+        {
+          "name": "compile.stdout.log",
+          "bytes": 19834,
+          "sha256": "42b1a8d3a1fa49eb8525d02a0d5e9275f93ca82fd9b740ff2436c0719e71eec3"
+        },
+        {
+          "name": "snippet.unsigned.shortcut",
+          "bytes": 8319,
+          "sha256": "85500ec1709c499d4cfaa4c11540e743bec55ce581264ac90dc525a6f14dda61"
+        },
+        {
+          "name": "snippet_processed.cherri",
+          "bytes": 3988,
+          "sha256": "96ac38c0d15a6c54f6b612e096537f3ef2795f5fb18acf26af02d0f682b7e718"
+        }
+      ]
+    }
+  ],
+  "compilerUnchanged": true,
+  "finishedAt": "2026-12-07T17:43:18.467836+00:00"
+}

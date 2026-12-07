@@ -1,0 +1,205 @@
+Parsing snippet.cherri...
+Parsing includes...
+Done.
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFNoOutputSurfaceBehavior": "Copy to Clipboard"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFNoOutputSurfaceBehavior": "Respond"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFAlertActionCancelButtonShown": false
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFAlertActionCancelButtonShown": true
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFGetDictionaryValueType": "All Keys"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFGetDictionaryValueType": "All Values"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "First Item"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Last Item"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Random Item"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Item At Index"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Items in Range"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+  "AppIntentDescriptor": {
+    "AppIntentIdentifier": "HanlinRunMiniAppSnippetIntent",
+    "BundleIdentifier": "com.itorah.shortcuts.kit.actionslab",
+    "Name": "ActionsLab"
+  }
+}
+
+Writing processed version to /mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Evidence/ShortcutsWorkflow-20261207/attempt01/snippet/snippet_processed.cherri...Done.
+### PARSING ###
+
+--- Current Line ---
+Previous Character:
+LF 226:18
+
+Current Character:
+EMPTY 227:1
+
+Next Character:
+EMPTY 227:2
+
+Current Line:
+
+## TOKENS ##
+ 1 | {comment  text Basic Actions and Global Types}
+ 2 | {comment  text [Doc]: Stop Shortcut: Stops the shortcut.}
+ 3 | {comment  text [Doc]: Nothing: Clear the current output.}
+ 4 | {comment  text [Doc]: Comment: Add an explicit comment.}
+ 5 | {comment  text [Doc]: Get Variable: Retrieves the value of a variable.}
+ 6 | {comment  text [Doc]: Get Type: Get the type of input.}
+ 7 | {comment  text [Doc]: Get File of Type: Return file content of the requested UTI from input. May return multiple items; use typeOf to inspect content types.}
+ 8 | {comment  text [Doc]: Get Object of Class: Get the object of `class` from a variable.}
+ 9 | {comment  text [Doc]: [Output] Show Result: Show `input`.}
+10 | {comment  text [Doc]: [Output] Quick Look: Preview `input` in Quick Look.}
+11 | {comment  text [Doc]: [Output] Stop and Output: Stop and output `output`. Do nothing if there is nowhere to output.}
+12 | {comment  text [Doc]: [Output] Output or Copy to Clipboard: Stop and output `output`. Copy to the clipboard if there is nowhere to output.}
+13 | {comment  text [Doc]: [Output] Must Output: Stop and output `output`. Respond with response if there is nowhere to output.}
+14 | {comment  text [Doc]: [Output] Content Graph: Display input as a content graph.}
+15 | {comment  text [Doc]: Count: Returns a count of `type` of items in `input`.}
+16 | {comment  text [Doc]: [Notifications] Alert: Shows an alert with text and optional title and an OK button to proceed.}
+17 | {comment  text [Doc]: [Notifications] Confirm: Shows an alert with text and optional title. It displays an OK button to proceed, and a cancel button that stops the Shortcut.}
+18 | {comment  text [Doc]: [Notifications] Show Notification: Shows a custom notification message.}
+19 | {comment  text [Doc]: [Numbers] Number: Create a number value.}
+20 | {comment  text [Doc]: [Numbers] Format Number: Format number based on decimal place.}
+21 | {comment  text [Doc]: [Numbers] Get Numbers: Get numbers from input.}
+22 | {comment  text [Doc]: [Numbers] Random Number: Returns a random number between `min` and `max`.}
+23 | {comment  text [Doc]: [Control Flow] Wait: Wait a specified number of seconds.}
+24 | {comment  text [Doc]: [Control Flow] Wait to Return: Wait for the user to return to Shortcuts.}
+25 | {comment  text [Doc]: [Search] Search/Spotlight: Get results from search on iOS or iPadOS, and Spotlight on macOS.}
+26 | {comment  text [Doc]: [Dictionaries] Get Dictionary: Get the dictionary from `input`.}
+27 | {comment  text [Doc]: [Dictionaries] Get Keys from Dictionary: Get only the keys from the `dictionary`.}
+28 | {comment  text [Doc]: [Dictionaries] Get Values from Dictionary: Get only the values from the `dictionary`.}
+29 | {comment  text [Doc]: [Dictionaries] Get Value from Dictionary: For constants only, otherwise `dictionary['key']` syntax should be used.}
+30 | {comment  text [Doc]: [Dictionaries] Set Value in Dictionary: Set the value of `key` to `value` in `dictionary`.}
+31 | {comment  text [Doc]: [Items] Get Name: Get the name of an item.}
+32 | {comment  text [Doc]: [Items] Set Name: Set the name of an item.}
+33 | {comment  text [Doc]: [Lists] Add to List: Add an item to a list or variable.}
+34 | {comment  text [Doc]: [Lists] Choose from List: Prompts the user to choose from a list.}
+35 | {comment  text [Doc]: [Lists] Get First Item: Get first item in a list.}
+36 | {comment  text [Doc]: [Lists] Get Last Item: Get the last item in a list.}
+37 | {comment  text [Doc]: [Lists] Get Random Item: Get random item from list.}
+38 | {comment  text [Doc]: [Lists] Get List Item: Get item from `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.}
+39 | {comment  text [Doc]: [Lists] Get List Items: Get items from a `list` between two indexes. Keep in mind Shortcuts starts counting indexes at 1.}
+40 | {comment  text Authored with the original Cherri custom-action DSL.}
+41 | {comment  text App Intent identifiers and parameter keys come from the actual ActionsLab}
+42 | {comment  text extract.actionsdata SHA256 a0d997ac50b70c1235b3d62a87f673a9ea5b0cfe56460dd56b68b1640fd2a8ec.}
+43 | {comment  text The MiniApp entity is resolved by Apple's Ask Each Time picker.}
+44 | {comment  text No AppEntity serialization or team identifier is invented.}
+45 | {variable resultFile action {runMiniAppSnippet %!s(*main.actionDefinition=&{{    } runminiappsnippet  com.itorah.shortcuts.kit.actionslab.HanlinRunMiniAppSnippetIntent [{miniApp variable miniApp <nil>  false false false false false false} {inputText text text <nil>  false false false false false false} {parameters text parametersJSON <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinRunMiniAppSnippetIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable Ask   %!s(bool=false) %!s(bool=false) %!s(bool=false) Select System Share Counter %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text שלום from system Snippet} {rawtext {"seed":41}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+46 | {variable resultDictionary action {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable resultFile   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+47 | {variable countValue action {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable resultDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text count}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+48 | {variable count action {number %!s(*main.actionDefinition=&{{Number Create a number value.   Numbers} number   [{number variable WFNumberActionNumber <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} number false false false 0  0  map[] false }) [{variable {Variable variable countValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+49 | {variable nextResult expression {count} * 10}
+50 | {action show action {show %!s(*main.actionDefinition=&{{Show Result Show `input`.   Output} showresult   [{input text Text <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false}  false false false 0  0  map[] false }) [{variable {Variable variable nextResult   %!s(bool=false) %!s(bool=false) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+
+## AUTOMATIONS ##
+
+
+## DEFINITIONS ##
+Name: HanlinSnippetExactResult3be487f3
+Color: 3031607807
+Glyph: 61440
+Inputs: []
+Outputs: []
+Workflows: []
+Quick Actions: []
+No Input: map[]
+macOS Only: false
+Client Version: 5037.0.17
+iOS Version: 27.0
+
+## ENUMERATIONS ##
+map[Acceleration:[m/s² g-force] Angle:[degrees arcminutes arcseconds radians grad revolutions] Area:[Mm² square kilometers square meters square centimeters mm² um² nm² square inches square feet square yards square miles acres a hectares] Concentration Mass:[g/L mg/dL µg/m³] Dispersion:[ppm] Duration:[milliseconds microseconds nanoseconds ps seconds minutes hours] Electric Charge:[C MAh kAh Ah mAh µAh] Electric Current:[MA kA amp mA µA] Electric Potential Difference:[MV kV volt mV µV] Electric Resistance:[MΩ kΩ ohm mΩ µΩ] Energy:[kJ joule kcal cal kWh] Frequency:[tHz GHz MHz kHz Hz mHz µHz nHz fps] Fuel Efficiency:[L/100km mpg] Illuminance:[lux] Information Storage:[B KB MB GB TB PB EB ZB YB] Length:[Mm km hm dam m dm cm mm µm nm pm in ft yd mi smi ly nmi fathom furlong au parsec] Mass:[kg gram dg cg mg µg ng pg oz lb stone t ton carat oz t slug] Power:[TW GW MW kW watt mW µW nW pw fw hp] Pressure:[N/m² GPa MPa kPa hPa " Hg bar mbar mm Hg psi] Speed:[m/s km/hr mi/hr kn] Temperature:[K ºC ºF] Volume:[ML kL liter dL cL mL km³ m³ dm³ cm³ mm³ in³ ft³ yd³ mi³ acre ft bushel tsp tbsp fl oz pt qt Imp gal mcup] abcSortOrder:[A to Z Z to A] appSplitRatio:[half thirdByTwo] appleAppIntentChangeOperation:[disable enable toggle] appleBookPageDirection:[next previous] appleBookTheme:[lightMode darkMode theme1 theme2 theme3 theme4 theme5 theme6] appleBooksCollection:[libraryAll wantToRead finished books audiobooks pdfs mySamples downloaded] appleBooksView:[home library bookStore audiobookStore search manga] appleCalculatorView:[app] appleFreeformCanvasItemType:[circle line roundedRectangle square stickyNote star textBox triangle url media] appleFreeformFavoriteOperation:[favorite unfavorite toggle] appleFreeformShapeType:[circle line roundedRectangle square star triangle] appleFreeformVisibilityOperation:[show hide toggle] appleMailFlagColor:[red orange yellow green blue purple gray defaultColor] appleMapsTransportationType:[driving walking transit cycling any] appleNotesAppendOperation:[append prepend] appleNotesAttachmentViewSize:[defaultSize small medium large] appleNotesCheckedChangeOperationType:[check uncheck toggle] appleNotesEmphasisColor:[body purple pink orange mint blue] appleNotesFavoriteOperation:[add remove] appleNotesFilterCompoundType:[0 1] appleNotesFilterSortProperty:[Creation Date Folder Last Modified Date Name Random] appleNotesFilterSource:[Library] appleNotesFolderView:[galleryView listView] appleNotesLockOperation:[add remove toggle] appleNotesParagraphStyle:[title heading subheading body fixedWidth caption listBullet listDash listNumbered listTodo] appleNotesSetting:[autoConvertToTag autoSortCheckedItems localAccount mentionNotifications resumeLastQuickNote] appleNotesTagSelectionOperatorEnum:[any all] appleNotesTopLevelFolder:[callNotes mathNotes quickNotes sharedWithYou] appleNotesView:[attachmentBrowser folderList] applePreviewDocumentType:[jpeg png tiff heic pdf] applePreviewPageSelector:[current previous next first last all specific] appleSafariView:[bookmarks history readingList sharedWithYou sidebar startPage tabOverview localTabGroup privateTabGroup] appleShortcutAttribute:[receivesInputFromSearch showInShareSheet showOnWatch pinInMenuBar onScreenContent quickActions allowWhenLocked] appleShortcutAttributeOperation:[turn toggle] appleVoiceMemoPlaybackSetting:[enhanceRecording skipSilence studioVoice] appleWatchSettingOperation:[set toggle] appleWatchSettingState:[off on] countType:[Items Characters Words Sentences Lines] dropboxFileWriteMode:[Append Prepend] evernoteWriteMode:[Append Prepend] fileLabel:[red orange yellow green blue purple gray] fileOrderBy:[Smallest First Biggest First Latest First Oldest First A to Z Z to A] fileOrderings:[Smallest First Biggest First Latest First Oldest First A to Z Z to A] filesSortBy:[File Size File Extension Creation Date File Path Last Modified Date Name Random] finderImageFormat:[JPEG PNG HEIF] finderImageSize:[Small Medium Large Original] focusModes:[Do Not Disturb Personal Work Sleep Driving] focusUntil:[Turned Off Time I Leave Event Ends] imagePlaygroundStyle:[animation illustration sketch chatgpt chatgpt_oil_painting chatgpt_watercolor chatgpt_vector chatgpt_anime chatgpt_print] imgurAlbumLayout:[Blog Grid Horizontal Vertical] imgurAlbumPrivacy:[Public Hidden Secret] inputType:[Text Number URL Date Time Date and Time] insertListPosition:[End Beginning Index] language:[ar-AE zh-CN zh-TW nl-NL en-GB en-US fr-FR de-DE id-ID it-IT jp-JP ko-KR pl-PL pt-BR ru-RU es-ES th-TH tr-TR vn-VN] lightroomPresetGroup:[B&W Color Creative Curve Grain Sharpening Vignetting] macAccessibilityOperation:[turn toggle] measurementUnitType:[Acceleration Angle Area Concentration Mass Dispersion Duration Electric Charge Electric Current Electric Potential Difference V Electric Resistance Energy Frequency Fuel Efficiency Illuminance Information Storage Length Mass Power Pressure Speed Temperature Volume] notesOrderings:[Latest First Oldest First A to Z Z to A Ascending Descending] notesSortBy:[Creation Date Folder Last Modified Date Name Random] onScreenContextScope:[All Visible Focused App Only] onScreenContextType:[Calendar Events Contacts Email Addresses Files Images Mail Messages Notes Phone Numbers Postal Addresses Reminders Text URLs Voice Memos Web Pages] openAppWindowingFormat:[Full Screen Left Right Top Bottom Top Leading Top Trailing Bottom Leading Bottom Trailing Left Third Middle Third Right Third] placeSearchOrder:[Relevance Distance] placeSearchRadiusUnit:[Mm km hm dam m dm cm mm µm nm pm in ft yd mi smi ly NM ftm fur ua pc] saveToPlaygroundBehavior:[always askWhenRun never] sortOrder:[asc desc] timeDuration:[hr min sec] trelloItemProperty:[Description URL Card Due Date Card Attachments Name] trelloItemType:[Boards Lists Cards] trelloPosition:[Top Bottom] tumblrPostState:[Post Now Add to Queue Save as Draft Post Privately] windowSorting:[Title App Name Width Height X Position Y Position Window Index Name Random]]
+
+## REFERENCES ##
+map[]
+
+## VARIABLES ##
+const countValue = {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable resultDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text count}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+@count = {number %!s(*main.actionDefinition=&{{Number Create a number value.   Numbers} number   [{number variable WFNumberActionNumber <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} number false false false 0  0  map[] false }) [{variable {Variable variable countValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+@nextResult = {count} * 10 (expression)
+const resultFile = {runMiniAppSnippet %!s(*main.actionDefinition=&{{    } runminiappsnippet  com.itorah.shortcuts.kit.actionslab.HanlinRunMiniAppSnippetIntent [{miniApp variable miniApp <nil>  false false false false false false} {inputText text text <nil>  false false false false false false} {parameters text parametersJSON <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinRunMiniAppSnippetIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable Ask   %!s(bool=false) %!s(bool=false) %!s(bool=false) Select System Share Counter %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text שלום from system Snippet} {rawtext {"seed":41}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const resultDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable resultFile   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+
+## MENUS ##
+map[]
+
+## IMPORT QUESTIONS ##
+map[]
+
+Done.
+
+Generating Shortcut data...### SHORTCUT GEN ###
+
+## UUIDS ##
+map[Expression:567ed893-e3ef-5a96-9390-05e2b80fd24e Number:c8e68c44-5882-5055-a79a-720e59669723 countValue:a1091beb-311c-5663-ba04-29b1c2db6a8d resultDictionary:95506adb-6da5-512b-ba7b-bdaa99de95c7 resultFile:6946ecd2-445d-5ef0-ac47-4c7ecd77dbdb]
+
+Done.
+
+Writing to HanlinSnippetExactResult3be487f3.plist...Done.
+Writing to HanlinSnippetExactResult3be487f3_unsigned.shortcut...Done.

@@ -1,0 +1,238 @@
+Parsing share.cherri...
+Parsing includes...
+Done.
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFNoOutputSurfaceBehavior": "Copy to Clipboard"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFNoOutputSurfaceBehavior": "Respond"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFAlertActionCancelButtonShown": false
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFAlertActionCancelButtonShown": true
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFGetDictionaryValueType": "All Keys"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFGetDictionaryValueType": "All Values"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "First Item"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Last Item"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Random Item"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Item At Index"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+	"WFItemSpecifier": "Items in Range"
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+  "AppIntentDescriptor": {
+    "AppIntentIdentifier": "HanlinPrepareMiniAppShareIntent",
+    "BundleIdentifier": "com.itorah.shortcuts.kit.actionslab",
+    "Name": "ActionsLab"
+  }
+}
+
+
+
+### COLLECTED DICTIONARY ###
+{
+  "AppIntentDescriptor": {
+    "AppIntentIdentifier": "HanlinGetInvocationResultIntent",
+    "BundleIdentifier": "com.itorah.shortcuts.kit.actionslab",
+    "Name": "ActionsLab"
+  }
+}
+
+Writing processed version to /mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Evidence/ShortcutsWorkflow-20261207/attempt01/share/share_processed.cherri...Done.
+### PARSING ###
+
+--- Current Line ---
+Previous Character:
+LF 300:18
+
+Current Character:
+EMPTY 301:1
+
+Next Character:
+EMPTY 301:2
+
+Current Line:
+
+## TOKENS ##
+ 1 | {comment  text Basic Actions and Global Types}
+ 2 | {comment  text [Doc]: Stop Shortcut: Stops the shortcut.}
+ 3 | {comment  text [Doc]: Nothing: Clear the current output.}
+ 4 | {comment  text [Doc]: Comment: Add an explicit comment.}
+ 5 | {comment  text [Doc]: Get Variable: Retrieves the value of a variable.}
+ 6 | {comment  text [Doc]: Get Type: Get the type of input.}
+ 7 | {comment  text [Doc]: Get File of Type: Return file content of the requested UTI from input. May return multiple items; use typeOf to inspect content types.}
+ 8 | {comment  text [Doc]: Get Object of Class: Get the object of `class` from a variable.}
+ 9 | {comment  text [Doc]: [Output] Show Result: Show `input`.}
+10 | {comment  text [Doc]: [Output] Quick Look: Preview `input` in Quick Look.}
+11 | {comment  text [Doc]: [Output] Stop and Output: Stop and output `output`. Do nothing if there is nowhere to output.}
+12 | {comment  text [Doc]: [Output] Output or Copy to Clipboard: Stop and output `output`. Copy to the clipboard if there is nowhere to output.}
+13 | {comment  text [Doc]: [Output] Must Output: Stop and output `output`. Respond with response if there is nowhere to output.}
+14 | {comment  text [Doc]: [Output] Content Graph: Display input as a content graph.}
+15 | {comment  text [Doc]: Count: Returns a count of `type` of items in `input`.}
+16 | {comment  text [Doc]: [Notifications] Alert: Shows an alert with text and optional title and an OK button to proceed.}
+17 | {comment  text [Doc]: [Notifications] Confirm: Shows an alert with text and optional title. It displays an OK button to proceed, and a cancel button that stops the Shortcut.}
+18 | {comment  text [Doc]: [Notifications] Show Notification: Shows a custom notification message.}
+19 | {comment  text [Doc]: [Numbers] Number: Create a number value.}
+20 | {comment  text [Doc]: [Numbers] Format Number: Format number based on decimal place.}
+21 | {comment  text [Doc]: [Numbers] Get Numbers: Get numbers from input.}
+22 | {comment  text [Doc]: [Numbers] Random Number: Returns a random number between `min` and `max`.}
+23 | {comment  text [Doc]: [Control Flow] Wait: Wait a specified number of seconds.}
+24 | {comment  text [Doc]: [Control Flow] Wait to Return: Wait for the user to return to Shortcuts.}
+25 | {comment  text [Doc]: [Search] Search/Spotlight: Get results from search on iOS or iPadOS, and Spotlight on macOS.}
+26 | {comment  text [Doc]: [Dictionaries] Get Dictionary: Get the dictionary from `input`.}
+27 | {comment  text [Doc]: [Dictionaries] Get Keys from Dictionary: Get only the keys from the `dictionary`.}
+28 | {comment  text [Doc]: [Dictionaries] Get Values from Dictionary: Get only the values from the `dictionary`.}
+29 | {comment  text [Doc]: [Dictionaries] Get Value from Dictionary: For constants only, otherwise `dictionary['key']` syntax should be used.}
+30 | {comment  text [Doc]: [Dictionaries] Set Value in Dictionary: Set the value of `key` to `value` in `dictionary`.}
+31 | {comment  text [Doc]: [Items] Get Name: Get the name of an item.}
+32 | {comment  text [Doc]: [Items] Set Name: Set the name of an item.}
+33 | {comment  text [Doc]: [Lists] Add to List: Add an item to a list or variable.}
+34 | {comment  text [Doc]: [Lists] Choose from List: Prompts the user to choose from a list.}
+35 | {comment  text [Doc]: [Lists] Get First Item: Get first item in a list.}
+36 | {comment  text [Doc]: [Lists] Get Last Item: Get the last item in a list.}
+37 | {comment  text [Doc]: [Lists] Get Random Item: Get random item from list.}
+38 | {comment  text [Doc]: [Lists] Get List Item: Get item from `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.}
+39 | {comment  text [Doc]: [Lists] Get List Items: Get items from a `list` between two indexes. Keep in mind Shortcuts starts counting indexes at 1.}
+40 | {comment  text Sharing Actions}
+41 | {comment  text [Doc]: Share: Prompt the user to share `input`.}
+42 | {comment  text [Doc]: [Clipboard] Get Clipboard: Get the contents of the clipboard.}
+43 | {comment  text [Doc]: [Clipboard] Set Clipboard: Set the contents of the clipboard.}
+44 | {comment  text [Doc]: [Email & SMS Messaging] Send Email: Send an email to a contact.}
+45 | {comment  text [Doc]: [Email & SMS Messaging] Send Message: Send an SMS/iMessage to a contact.}
+46 | {comment  text [Doc]: [Email & SMS Messaging] Find Email: Find email.}
+47 | {comment  text [Doc]: [Email & SMS Messaging] Find Message: Find SMS/iMessage message.}
+48 | {comment  text [Doc]: [Email & SMS Messaging] Find Conversation: Find SMS/iMessage conversation.}
+49 | {comment  text [Doc]: [AirDrop] AirDrop: Prompt the user to AirDrop `input`.}
+50 | {comment  text [Doc]: [AirDrop] Set AirDrop Receiving: Set the AirDrop receiving setting.}
+51 | {comment  text Authored with the original Cherri custom-action DSL.}
+52 | {comment  text App Intent identifiers and parameter keys come from the actual ActionsLab}
+53 | {comment  text extract.actionsdata SHA256 a0d997ac50b70c1235b3d62a87f673a9ea5b0cfe56460dd56b68b1640fd2a8ec.}
+54 | {comment  text The MiniApp entity is resolved by Apple's Ask Each Time picker.}
+55 | {comment  text No AppEntity serialization or team identifier is invented.}
+56 | {variable preparedRequest action {prepareMiniAppShare %!s(*main.actionDefinition=&{{    } prepareminiappshare  com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent [{miniApp variable miniApp <nil>  false false false false false false} {inputText text text <nil>  false false false false false false} {parameters text parametersJSON <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinPrepareMiniAppShareIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable Ask   %!s(bool=false) %!s(bool=false) %!s(bool=false) Select System Share Counter %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text שלום from system Share} {rawtext {"seed":41}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+57 | {variable requestDictionary action {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable preparedRequest   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+58 | {variable commandValue action {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable requestDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text command}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+59 | {variable commandDictionary action {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable commandValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+60 | {variable invocationID action {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable commandDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text id}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+61 | {action share action {share %!s(*main.actionDefinition=&{{Share Prompt the user to share `input`.   } share   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false}  false false false 0  0  map[] false }) [{variable {Variable variable preparedRequest   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+62 | {variable resultFile action {getMiniAppResult %!s(*main.actionDefinition=&{{    } getminiappresult  com.itorah.shortcuts.kit.actionslab.HanlinGetInvocationResultIntent [{invocation text invocationID <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinGetInvocationResultIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable invocationID   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+63 | {variable resultDictionary action {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable resultFile   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+64 | {variable countValue action {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable resultDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text count}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+65 | {variable count action {number %!s(*main.actionDefinition=&{{Number Create a number value.   Numbers} number   [{number variable WFNumberActionNumber <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} number false false false 0  0  map[] false }) [{variable {Variable variable countValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+66 | {variable nextResult expression {count} * 10}
+67 | {action show action {show %!s(*main.actionDefinition=&{{Show Result Show `input`.   Output} showresult   [{input text Text <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false}  false false false 0  0  map[] false }) [{variable {Variable variable nextResult   %!s(bool=false) %!s(bool=false) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)}}
+
+## AUTOMATIONS ##
+
+
+## DEFINITIONS ##
+Name: HanlinShareExactResult3be487f3
+Color: 3031607807
+Glyph: 61440
+Inputs: []
+Outputs: []
+Workflows: []
+Quick Actions: []
+No Input: map[]
+macOS Only: false
+Client Version: 5037.0.17
+iOS Version: 27.0
+
+## ENUMERATIONS ##
+map[Acceleration:[m/s² g-force] Angle:[degrees arcminutes arcseconds radians grad revolutions] Area:[Mm² square kilometers square meters square centimeters mm² um² nm² square inches square feet square yards square miles acres a hectares] Concentration Mass:[g/L mg/dL µg/m³] Dispersion:[ppm] Duration:[milliseconds microseconds nanoseconds ps seconds minutes hours] Electric Charge:[C MAh kAh Ah mAh µAh] Electric Current:[MA kA amp mA µA] Electric Potential Difference:[MV kV volt mV µV] Electric Resistance:[MΩ kΩ ohm mΩ µΩ] Energy:[kJ joule kcal cal kWh] Frequency:[tHz GHz MHz kHz Hz mHz µHz nHz fps] Fuel Efficiency:[L/100km mpg] Illuminance:[lux] Information Storage:[B KB MB GB TB PB EB ZB YB] Length:[Mm km hm dam m dm cm mm µm nm pm in ft yd mi smi ly nmi fathom furlong au parsec] Mass:[kg gram dg cg mg µg ng pg oz lb stone t ton carat oz t slug] Power:[TW GW MW kW watt mW µW nW pw fw hp] Pressure:[N/m² GPa MPa kPa hPa " Hg bar mbar mm Hg psi] Speed:[m/s km/hr mi/hr kn] Temperature:[K ºC ºF] Volume:[ML kL liter dL cL mL km³ m³ dm³ cm³ mm³ in³ ft³ yd³ mi³ acre ft bushel tsp tbsp fl oz pt qt Imp gal mcup] abcSortOrder:[A to Z Z to A] airdropReceivingStates:[No One Contacts Only Everyone] appSplitRatio:[half thirdByTwo] appleAppIntentChangeOperation:[disable enable toggle] appleBookPageDirection:[next previous] appleBookTheme:[lightMode darkMode theme1 theme2 theme3 theme4 theme5 theme6] appleBooksCollection:[libraryAll wantToRead finished books audiobooks pdfs mySamples downloaded] appleBooksView:[home library bookStore audiobookStore search manga] appleCalculatorView:[app] appleFreeformCanvasItemType:[circle line roundedRectangle square stickyNote star textBox triangle url media] appleFreeformFavoriteOperation:[favorite unfavorite toggle] appleFreeformShapeType:[circle line roundedRectangle square star triangle] appleFreeformVisibilityOperation:[show hide toggle] appleMailFlagColor:[red orange yellow green blue purple gray defaultColor] appleMapsTransportationType:[driving walking transit cycling any] appleNotesAppendOperation:[append prepend] appleNotesAttachmentViewSize:[defaultSize small medium large] appleNotesCheckedChangeOperationType:[check uncheck toggle] appleNotesEmphasisColor:[body purple pink orange mint blue] appleNotesFavoriteOperation:[add remove] appleNotesFilterCompoundType:[0 1] appleNotesFilterSortProperty:[Creation Date Folder Last Modified Date Name Random] appleNotesFilterSource:[Library] appleNotesFolderView:[galleryView listView] appleNotesLockOperation:[add remove toggle] appleNotesParagraphStyle:[title heading subheading body fixedWidth caption listBullet listDash listNumbered listTodo] appleNotesSetting:[autoConvertToTag autoSortCheckedItems localAccount mentionNotifications resumeLastQuickNote] appleNotesTagSelectionOperatorEnum:[any all] appleNotesTopLevelFolder:[callNotes mathNotes quickNotes sharedWithYou] appleNotesView:[attachmentBrowser folderList] applePreviewDocumentType:[jpeg png tiff heic pdf] applePreviewPageSelector:[current previous next first last all specific] appleSafariView:[bookmarks history readingList sharedWithYou sidebar startPage tabOverview localTabGroup privateTabGroup] appleShortcutAttribute:[receivesInputFromSearch showInShareSheet showOnWatch pinInMenuBar onScreenContent quickActions allowWhenLocked] appleShortcutAttributeOperation:[turn toggle] appleVoiceMemoPlaybackSetting:[enhanceRecording skipSilence studioVoice] appleWatchSettingOperation:[set toggle] appleWatchSettingState:[off on] countType:[Items Characters Words Sentences Lines] dropboxFileWriteMode:[Append Prepend] evernoteWriteMode:[Append Prepend] fileLabel:[red orange yellow green blue purple gray] fileOrderBy:[Smallest First Biggest First Latest First Oldest First A to Z Z to A] fileOrderings:[Smallest First Biggest First Latest First Oldest First A to Z Z to A] filesSortBy:[File Size File Extension Creation Date File Path Last Modified Date Name Random] finderImageFormat:[JPEG PNG HEIF] finderImageSize:[Small Medium Large Original] focusModes:[Do Not Disturb Personal Work Sleep Driving] focusUntil:[Turned Off Time I Leave Event Ends] imagePlaygroundStyle:[animation illustration sketch chatgpt chatgpt_oil_painting chatgpt_watercolor chatgpt_vector chatgpt_anime chatgpt_print] imgurAlbumLayout:[Blog Grid Horizontal Vertical] imgurAlbumPrivacy:[Public Hidden Secret] inputType:[Text Number URL Date Time Date and Time] insertListPosition:[End Beginning Index] language:[ar-AE zh-CN zh-TW nl-NL en-GB en-US fr-FR de-DE id-ID it-IT jp-JP ko-KR pl-PL pt-BR ru-RU es-ES th-TH tr-TR vn-VN] lightroomPresetGroup:[B&W Color Creative Curve Grain Sharpening Vignetting] macAccessibilityOperation:[turn toggle] measurementUnitType:[Acceleration Angle Area Concentration Mass Dispersion Duration Electric Charge Electric Current Electric Potential Difference V Electric Resistance Energy Frequency Fuel Efficiency Illuminance Information Storage Length Mass Power Pressure Speed Temperature Volume] notesOrderings:[Latest First Oldest First A to Z Z to A Ascending Descending] notesSortBy:[Creation Date Folder Last Modified Date Name Random] onScreenContextScope:[All Visible Focused App Only] onScreenContextType:[Calendar Events Contacts Email Addresses Files Images Mail Messages Notes Phone Numbers Postal Addresses Reminders Text URLs Voice Memos Web Pages] openAppWindowingFormat:[Full Screen Left Right Top Bottom Top Leading Top Trailing Bottom Leading Bottom Trailing Left Third Middle Third Right Third] placeSearchOrder:[Relevance Distance] placeSearchRadiusUnit:[Mm km hm dam m dm cm mm µm nm pm in ft yd mi smi ly NM ftm fur ua pc] saveToPlaygroundBehavior:[always askWhenRun never] sortOrder:[asc desc] timeDuration:[hr min sec] trelloItemProperty:[Description URL Card Due Date Card Attachments Name] trelloItemType:[Boards Lists Cards] trelloPosition:[Top Bottom] tumblrPostState:[Post Now Add to Queue Save as Draft Post Privately] windowSorting:[Title App Name Width Height X Position Y Position Window Index Name Random]]
+
+## REFERENCES ##
+map[]
+
+## VARIABLES ##
+const preparedRequest = {prepareMiniAppShare %!s(*main.actionDefinition=&{{    } prepareminiappshare  com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent [{miniApp variable miniApp <nil>  false false false false false false} {inputText text text <nil>  false false false false false false} {parameters text parametersJSON <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinPrepareMiniAppShareIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable Ask   %!s(bool=false) %!s(bool=false) %!s(bool=false) Select System Share Counter %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text שלום from system Share} {rawtext {"seed":41}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const requestDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable preparedRequest   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const invocationID = {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable commandDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text id}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const resultFile = {getMiniAppResult %!s(*main.actionDefinition=&{{    } getminiappresult  com.itorah.shortcuts.kit.actionslab.HanlinGetInvocationResultIntent [{invocation text invocationID <nil>  false false false false false false}] <nil> <nil> map[AppIntentDescriptor:map[AppIntentIdentifier:HanlinGetInvocationResultIntent BundleIdentifier:com.itorah.shortcuts.kit.actionslab Name:ActionsLab]] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable invocationID   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+@count = {number %!s(*main.actionDefinition=&{{Number Create a number value.   Numbers} number   [{number variable WFNumberActionNumber <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} number false false false 0  0  map[] false }) [{variable {Variable variable countValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+@nextResult = {count} * 10 (expression)
+const commandValue = {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable requestDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text command}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const commandDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable commandValue   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const resultDictionary = {getDictionary %!s(*main.actionDefinition=&{{Get Dictionary Get the dictionary from `input`.   Dictionaries} detect.dictionary   [{input variable WFInput <nil>  false false false false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} dictionary false false false 0  0  map[] false }) [{variable {Variable variable resultFile   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+const countValue = {getValue %!s(*main.actionDefinition=&{{Get Value from Dictionary For constants only, otherwise `dictionary['key']` syntax should be used.   Dictionaries} getvalueforkey   [{dictionary dictionary WFInput <nil>  false false false false false false} {key text WFDictionaryKey <nil>  false false false false false false} {get text WFGetDictionaryValueType <nil>  false false true false false false}] <nil> <nil> map[] <nil> [] <nil> {false     <nil> false} variable false false false 0  0  map[] false }) [{variable {Variable variable resultDictionary   %!s(bool=false) %!s(bool=true) %!s(bool=false)  %!s(*main.ReferenceDescriptor=<nil>) %!s(*main.legacySelectedValue=<nil>)}} {text count}] %!s(*main.legacyScopedBlock=<nil>) %!s(*main.legacySelectedOperation=<nil>) %!s(*main.legacySelectedValue=<nil>) %!s(*assets.Snapshot=<nil>) %!s(*main.legacyPreviewCallOrigin=<nil>)} (action)
+
+## MENUS ##
+map[]
+
+## IMPORT QUESTIONS ##
+map[]
+
+Done.
+
+Generating Shortcut data...### SHORTCUT GEN ###
+
+## UUIDS ##
+map[Expression:cefdc7f4-74e0-5017-9133-b83396aba49e Number:49d56fc3-8be3-5294-9fdf-d5ed323c1c47 commandDictionary:fe636c46-54aa-53c7-8d20-abbcd602b3a2 commandValue:24ca29e5-c5ef-5732-a7ea-8e6b32b320ea countValue:4cadda89-ffe0-5e62-a0a0-16c69d40628d invocationID:9dbad3b4-be8f-52b6-b62b-9fc6d72c9de2 preparedRequest:33b76006-7f9e-52a6-8da8-d9cd75ddc05b requestDictionary:2ed58dbf-845c-5166-b987-ba7abfab8d65 resultDictionary:b024a30c-0f82-56a3-a5bd-5aaa40ee9906 resultFile:88298466-bc44-53ff-a84a-72c2293d103f]
+
+Done.
+
+Writing to HanlinShareExactResult3be487f3.plist...Done.
+Writing to HanlinShareExactResult3be487f3_unsigned.shortcut...Done.

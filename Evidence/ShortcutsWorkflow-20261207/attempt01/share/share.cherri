@@ -1,0 +1,34 @@
+#define name HanlinShareExactResult3be487f3
+#include 'actions/sharing'
+// Authored with the original Cherri custom-action DSL.
+// App Intent identifiers and parameter keys come from the actual ActionsLab
+// extract.actionsdata SHA256 a0d997ac50b70c1235b3d62a87f673a9ea5b0cfe56460dd56b68b1640fd2a8ec.
+// The MiniApp entity is resolved by Apple's Ask Each Time picker.
+// No AppEntity serialization or team identifier is invented.
+
+action 'com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent' prepareMiniAppShare(variable miniApp: 'miniApp', text inputText: 'text', text parameters: 'parametersJSON'): variable {
+  "AppIntentDescriptor": {
+    "AppIntentIdentifier": "HanlinPrepareMiniAppShareIntent",
+    "BundleIdentifier": "com.itorah.shortcuts.kit.actionslab",
+    "Name": "ActionsLab"
+  }
+}
+action 'com.itorah.shortcuts.kit.actionslab.HanlinGetInvocationResultIntent' getMiniAppResult(text invocation: 'invocationID'): variable {
+  "AppIntentDescriptor": {
+    "AppIntentIdentifier": "HanlinGetInvocationResultIntent",
+    "BundleIdentifier": "com.itorah.shortcuts.kit.actionslab",
+    "Name": "ActionsLab"
+  }
+}
+const preparedRequest = prepareMiniAppShare(Ask: "Select System Share Counter", "שלום from system Share", '{"seed":41}')
+const requestDictionary = getDictionary(preparedRequest)
+const commandValue = getValue(requestDictionary, "command")
+const commandDictionary = getDictionary(commandValue)
+const invocationID = getValue(commandDictionary, "id")
+share(preparedRequest)
+const resultFile = getMiniAppResult(invocationID)
+const resultDictionary = getDictionary(resultFile)
+const countValue = getValue(resultDictionary, "count")
+@count = number(countValue)
+@nextResult = @count * 10
+show(@nextResult)

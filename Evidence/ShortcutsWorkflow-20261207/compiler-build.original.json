@@ -1,0 +1,50 @@
+{
+  "activeGoProducersAfter": [],
+  "arm64OpenMinisClaim": false,
+  "capabilitiesSHA256": "db1364c4ef7d20e7949d272bb930a917e870fc914c33e1b9350c06cace313e68",
+  "catalogActions": 717,
+  "catalogSHA256": "281c01c2046f544c8604381110cdd4e3e03fe09026e20a78965942176641ebb2",
+  "compilerBuilds": 1,
+  "compilerIdentity": {
+    "compilerCommit": "d19b84f7b7f26f3f35cdf3680168c58813e6d4d3",
+    "goarch": "amd64",
+    "goos": "linux",
+    "modulePath": "github.com/electrikmilk/cherri",
+    "sha256": "bdfd0287df9041b6e06aa5bf77c551550743b4b7305e06c4557a59df7abd655a",
+    "vcsModified": false
+  },
+  "conversation": "conv-11243ca6bb2d485eacb9f4d7ca21e6a5",
+  "elapsedSeconds": 95.3531629020581,
+  "finalSkillAcceptance": false,
+  "finishedAt": "2026-12-07T17:35:45.209439+00:00",
+  "goSHA256": "84a0e87421e4cc48036b48ee32374de17479b7f8592822dcc57c93aa3ff337a7",
+  "nativeAppAcceptance": false,
+  "nativeArchitecture": "linux/amd64",
+  "owner": "agent-815013fd6bfc4e76a642fad9ef66aa49",
+  "peakChildRSSKiB": 563976,
+  "processOwnerSHA256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+  "remoteDeployment": false,
+  "resourcesAfter": {
+    "MemAvailable": 9283129344,
+    "MemTotal": 16762093568,
+    "diskFreeBytes": 58461851648
+  },
+  "runtimeMigratorBuilds": 1,
+  "runtimeMigratorIdentity": {
+    "compilerCommit": "d19b84f7b7f26f3f35cdf3680168c58813e6d4d3",
+    "goarch": "amd64",
+    "goos": "linux",
+    "modulePath": "github.com/electrikmilk/cherri/cmd/cherri-migrate",
+    "sha256": "a2bc3409613a720e09c03dfc0de412ebe91e9b6088ad3f9624efda153480bc12",
+    "vcsModified": false
+  },
+  "schema": "cherri-native-consumer-source-build/1",
+  "schemaFingerprint": "a4ce32df657cc5e885444c89146923e828757f99ec389d99b076284c411c54f4",
+  "source": "d19b84f7b7f26f3f35cdf3680168c58813e6d4d3",
+  "sourceAfterSHA256": "7098ce0d0580f60a743f6ae7d2d676c42357a92ad57e049a86bca63160ea3cb9",
+  "sourceBeforeSHA256": "7098ce0d0580f60a743f6ae7d2d676c42357a92ad57e049a86bca63160ea3cb9",
+  "sourcePath": "/mnt/development/projects/cherri-continuous-consumer717-11243ca6/compiler-source",
+  "sourceUnchanged": true,
+  "status": "PASS_NATIVE_SOURCE_BUILD",
+  "testRuns": 0
+}
