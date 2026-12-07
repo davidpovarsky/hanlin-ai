@@ -27,6 +27,7 @@ import zipfile
 
 import gate
 import release_gate
+import source_qualified_ui
 from run_app import snapshot
 from execution import finish_owned
 
@@ -197,15 +198,18 @@ def committed_hash(repo, source, relative):
 
 def committed_ui(repo, proof, build, source):
     before = inventory(proof)
-    result = gate.verify(proof, build, source)
+    result = source_qualified_ui.verify(repo, proof, build, source)
     gate.require(inventory(proof) == before, "Transferred UI summary was not canonical or checks changed proof")
     plan = gate.read(proof / "plan.json")
-    gate.require(gate.git(repo, "rev-parse", source + "^{tree}") == plan["candidate_tree"], "Full UI source tree differs")
+    expected_state = source_qualified_ui.expected_prepared(repo, proof, source)
+    gate.require(gate.git(repo, "rev-parse", source + "^{tree}") == expected_state["source_tree"], "Full release source tree differs")
     for relative, expected in plan["inputs_sha256"].items():
         gate.require(committed_hash(repo, source, relative) == expected, "Original assertion/fixture/source bytes differ")
     state = gate.read(proof / "prepared-inputs.json")
-    gate.require(state.get("source_sha") == source and state.get("source_tree") == plan["candidate_tree"] and state.get("prepared_sha256"),
-                 "Complete original prepared source/input identity missing")
+    gate.require(state.get("source_sha") == plan["candidate_source_sha"]
+                 and state.get("source_tree") == plan["candidate_tree"] and state.get("prepared_sha256")
+                 and expected_state.get("source_sha") == source,
+                 "Complete original prepared source/input and release identity missing")
     return result
 
 
@@ -452,7 +456,8 @@ def capture_process(argv, output, label, env=None, timeout=RELEASE_WINDOW_SECOND
 def require_native(repo, source):
     gate.require(platform.system() == "Darwin", "Actual native execution requires the Mac")
     validated_source_sha(repo, source)
-    for relative in (HELPER, "Scripts/CI/SimulatorAcceptance/scaleway_release.py", "Scripts/CI/verify_testflight_build.py"):
+    for relative in (HELPER, "Scripts/CI/SimulatorAcceptance/scaleway_release.py", "Scripts/CI/SimulatorAcceptance/release_gate.py",
+                     "Scripts/CI/SimulatorAcceptance/source_qualified_ui.py", "Scripts/CI/verify_testflight_build.py"):
         gate.require(file_hash(repo / relative) == committed_hash(repo, source, relative), "Native release implementation is not frozen in source")
     xcode = subprocess.check_output(["xcodebuild", "-version"], text=True).strip()
     gate.require(xcode.startswith("Xcode 27."), "Original stable Xcode 27 required")
@@ -461,14 +466,14 @@ def require_native(repo, source):
 
 def native_verify(repo, source, build, ipa, ui, output, build_dir, verify_dir, team_id, runtime_run_id=""):
     xcode = require_native(repo, source)
-    gate.require(snapshot(repo) == gate.read(ui / "prepared-inputs.json"), "Native verification source differs from UI inputs")
+    gate.require(snapshot(repo) == source_qualified_ui.expected_prepared(repo, ui, source), "Native verification source differs from UI inputs")
     committed_ui(repo, ui, build, source)
     output.mkdir(parents=True, exist_ok=False)
     before = file_hash(ipa)
     process = capture_process(["bash", repo / HELPER, "--source-sha", source, "--ipa", ipa,
         "--build-number", build, "--build-dir", build_dir, "--verify-dir", verify_dir,
         "--team-id", team_id, "--runtime-artifact-run-id", runtime_run_id], output, "signed")
-    gate.require(file_hash(ipa) == before and snapshot(repo) == gate.read(ui / "prepared-inputs.json"), "IPA or prepared inputs changed during native verification")
+    gate.require(file_hash(ipa) == before and snapshot(repo) == source_qualified_ui.expected_prepared(repo, ui, source), "IPA or prepared inputs changed during native verification")
     actual = ipa_facts(ipa, build)
     roles = {}
     logs = build_dir / "logs"
@@ -536,7 +541,7 @@ def native_upload(repo, source, ipa, ui, signed, output, artifact_id, admission_
     readiness = output / "asc-readback/logs/testflight-readiness.json"
     release_gate.bind_uploaded(ui, readiness)
     shutil.copyfile(readiness, output / "readiness.json")
-    gate.require(file_hash(ipa) == admission["ipa_sha256"] and snapshot(repo) == gate.read(ui / "prepared-inputs.json"), "Uploaded IPA/source changed")
+    gate.require(file_hash(ipa) == admission["ipa_sha256"] and snapshot(repo) == source_qualified_ui.expected_prepared(repo, ui, source), "Uploaded IPA/source changed")
     receipt = {"schema_version": 1, "kind": "original-native-upload", "source_sha": source,
                "source_tree": admission["source_tree"], "build_number": build, "run_id": run_id, "run_attempt": attempt,
                "admission_sha256": file_hash(output / "admission/admission.json"), "ipa_sha256": file_hash(ipa),
