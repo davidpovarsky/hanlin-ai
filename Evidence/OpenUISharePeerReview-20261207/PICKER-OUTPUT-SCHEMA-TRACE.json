@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "read-only-picker-and-output-schema-trace",
+  "reviewer": "/root/miniapps_share",
+  "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+  "observed_at_utc": "2026-12-07T22:23:02Z",
+  "source_commit": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+  "status": "SOURCE_TRACE_COMPLETE_IMPLEMENTATION_PROPOSAL_ONLY",
+  "production_edits": false,
+  "compiler_or_runtime_launched": false,
+  "picker": {
+    "prepare_path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+    "prepare_sha256": "44bab0790bbb5d5e048d9cb4664f03dca8741215aa73293dd6f9eff81fcc2e31",
+    "entity_path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "entity_sha256": "b8ce14c90ce50290e89dd3657dd15f48962060f7edc787027c1741d373fc1a0d",
+    "envelope_path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+    "envelope_sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753",
+    "facts": [
+      "Prepare uses a Share-specific query over the same HanlinNativeSnippetEntity, its existing identity hash and the original installed intent records.",
+      "The ninth query filters inactive installations and uses contentDescriptor for kind share. Its allowedExecutionTargets guard matches the earlier eight declarations.",
+      "The default Snippet query remains widget-native. OpenUI-only records are not advertised as Snippet support.",
+      "The envelope retains the exact action and installed identity, text and typed parameters, original appID, command.id/sessionID, source share, requiresConfirmation, no foreground continuation and a verified immutable program.",
+      "Preparation never enqueues execution. Actual original Share admission and result receipt identity remain unchanged."
+    ],
+    "native_query_status": "NOT_RUN: the ninth query is outside the immutable 1900 eight-declaration native metadata proof."
+  },
+  "discriminator_and_legacy": {
+    "facts": [
+      "Missing contentType or explicit widget decodes through the original HanlinNativePresentationMetadata; openUI selects the additive declaration; unknown or non-string discriminators fail.",
+      "Widget encoding still calls the original encoder without adding a discriminator.",
+      "Only the new union reader is used for mixed manifests in the updated compiler/publisher. The unchanged widget-only declarations API is not a promise that old consumers can read new OpenUI declarations.",
+      "The original snapshot adds an optional richPresentation field and keeps the widget descriptor API. Shared lookup rejects an ambiguous record containing both descriptors.",
+      "OpenUI admits Share only. Its content binding fences program, profile, selected result key and surface; widget states retain the nil binding."
+    ]
+  },
+  "observed_schema_gaps": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "lines": "245-289",
+      "finding": "Package action construction currently uses an empty input schema and nil output schema; authored schema fields are not preserved there."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "lines": "239-270",
+      "finding": "The original installed intent record has no outputSchema field, and the publication path copies no semantic output contract."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "lines": "425-452",
+      "finding": "Confirmation checks bound identity, artifact, revision, result existence and rich JSON representability, then persists completed. It does not evaluate outputSchema."
+    }
+  ],
+  "original_validator": {
+    "package": "Packages/HanlinAgentSDK",
+    "module": "HanlinExactJSONSchema",
+    "direct_target_dependencies": [
+      "JSON",
+      "JSONRegexRuntime"
+    ],
+    "resource": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12",
+    "upstream": "https://github.com/ThorFuchs/Swift-JSON",
+    "upstream_revision": "f2a0d12da7028edfbcb0cb307f19a921a3a12d03",
+    "public_product_currently_exported": false,
+    "api": [
+      "JSONParser(options:).parse(Data)",
+      "JSONSchemaCompiler(options:).compileWithReport(_:registry:).result",
+      "CompiledJSONSchema.validate(_:options:)"
+    ],
+    "existing_adapter": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+    "existing_adapter_policy": "1 MiB input/schema, conservative finite limits, empty offline registry, complete diagnostics, isValid and diagnosticsComplete, cancellation checks.",
+    "package_boundary": "AgentSDK already depends on Platform. Platform -> AgentSDK would be cyclic. AgentCore includes HostContracts, ChatCore, AISDKProvider and SwiftAISDK; importing its existing adapter is not a minimal target closure.",
+    "reuse_choice": "Expose the existing exact-schema target as a product consumed at the AppExtensionsSDK boundary; use a thin adapter over its original APIs. If one shared policy facade is required, extract the existing Data validation plan from HanlinHostSchemaValidation under its original owner and retain the original AgentCore facade. Do not copy or replace the validator engine.",
+    "cautions": [
+      "Keep the unique HanlinExactJSONSchema module name: the vendoring provenance records a collision with the separate A2UI JSONSchema module.",
+      "Preserve original resource names, hashes, first-present-bundle authority and cancellation/limit policies. Resource-copy presence alone does not qualify runtime lookup.",
+      "A minimal target/link closure does not prove minimal package resolution or download footprint; the original package DAG must be evaluated.",
+      "formatAssertion is false in the current adapter. Optional format is an annotation unless enabled or required by vocabulary; do not advertise email/date form validation from the current default."
+    ]
+  },
+  "narrow_proposed_change": {
+    "authority": [
+      "Reuse the existing actions[].outputSchema and HanlinJSONSchemaDocument; do not introduce a second form-schema namespace or infer constraints from renderer controls.",
+      "Preserve absent schemas as absent. A present malformed or unsupported schema must fail, rather than being silently dropped. Use original canonical JSON/schema decoding; do not project through Foundation dictionaries or provider Double DTOs.",
+      "Project only the exact uniquely matched installed action's output contract into its existing record. Do not inherit a schema from another entrypoint/action.",
+      "Bind the actual canonical schema bytes or a computed digest into the rich content binding. Do not trust the optional caller-supplied contentHash as proof."
+    ],
+    "draft_boundary": "Keep stageRich and original typing/ACK structural checks unchanged. Incomplete or temporarily invalid drafts must remain editable and persistable; a successful ACK is not schema acceptance.",
+    "terminal_boundary": "After the original revision/content checks and before the first completed write, synchronously validate the actual persisted output against the bound schema under the existing transaction. A host callback can supply the original engine without a reverse package dependency; a declared schema without a validator must fail closed.",
+    "failure_boundary": "A rejected output leaves the presentation active with its durable draft and an actionable error. No successful invocation receipt or extension completion is produced. Get remains a read-only exact receipt lookup.",
+    "replay_boundary": "Preserve the already completed winner under its identical binding. Schema changes under the same program/generation invalidate an uncommitted prepared session.",
+    "compatibility": "Start with rich OpenUI Share only; do not silently change legacy widget/Snippet confirmation semantics or old schema-free records.",
+    "possible_original_paths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "Packages/HanlinAgentSDK/Package.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift"
+    ]
+  },
+  "required_future_acceptance": [
+    "Actual declared-schema publication and absent/malformed schema controls, with exact action identity and legacy schema-free wire compatibility.",
+    "Original engine accepts a valid output and rejects required/type/bounds failures; unsupported dialect, unresolved external reference, corrupt resource, quota exhaustion and cancellation cannot become PASS.",
+    "An invalid draft is retained; invalid Done yields no terminal success; corrected input with a genuine original ACK then succeeds.",
+    "Schema change with unchanged program/generation, stale revision and concurrent cancellation preserve the actual durable winner.",
+    "Minimal original package/product closure and real resource loading qualify independently; existing 47 source cases are not counted as schema or forms acceptance.",
+    "Actual Shortcuts next-step, system UI and physical-device gates remain separate."
+  ],
+  "ownership": {
+    "canonical_package_tasks": [
+      "https://app.asana.com/0/0/1219613181643838",
+      "https://app.asana.com/0/0/1220542174541844"
+    ],
+    "observed": "Both task assignees are null; SDK-01 is a completed historical audit, while the parent is open. These records do not establish a current active worker lease.",
+    "current_scope": "Root owns integrated publication/State/Session and graph coordination; presentation child owns its upper adapter paths. This reviewer has read-only scope for schema changes. Coordinate the canonical AgentSDK owner before moving its facade or altering product ownership.",
+    "historical_pause_notes": "Historical November pause text was read as history; current authorized project work supersedes it. No new permission blocker is inferred.",
+    "task_read_session_date": "2026-12-07"
+  },
+  "resources": {
+    "last_mac2_disk_at_utc": "2026-12-07T22:18:42.374863Z",
+    "available_bytes": 7530233856,
+    "original_direct_editor_floor_bytes": 11811160064,
+    "ui_started": false,
+    "pin_changed": false,
+    "cache_deleted": false
+  },
+  "sources": [
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "git_blob_sha": "6d2262bd483772180516f033e8f461ab7ec690cc",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+      "git_blob_sha": "bb1db7e1a2dc1463cb7c8ed94c210c408381a826",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "git_blob_sha": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "git_blob_sha": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "git_blob_sha": "c5407276e053c4ccc1cb628c35258318cb51389b",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "git_blob_sha": "135358a864fcfdb9e2be88476e6d6e012aa6e603",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "git_blob_sha": "c1f5f3d1769b83fa681713445143b94605aec961",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "git_blob_sha": "e3ed79b8794c1de9e2e9b299f04d9a1181327bd5",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "git_blob_sha": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "git_blob_sha": "5e788e7b4ab1519d2ddd52d6b31253a4be436fa6",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift",
+      "git_blob_sha": "7b1419dd8cdf21acfa202a800dcfdf5558f59814",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "git_blob_sha": "b9487d83eb368d78cdfb96ce83b049da18316126",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "git_blob_sha": "01dee00b8bdabe9727b6b0ed585b009ab6c0382a",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/PROVENANCE.json",
+      "git_blob_sha": "1d1dd13944b23f750a6d9b00a5f31ceefc9fa0ab",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "git_blob_sha": "93d1054912ed24cd8a3e88ff78543c3859e63f1a",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    },
+    {
+      "path": "docs/agent-sdk/SDK_01_CURRENT_AUDIT_20261119.md",
+      "git_blob_sha": "238412de65cabb7c4442ad9ea203d07f18ff71ec",
+      "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c"
+    }
+  ],
+  "recorded_at_utc": "2026-12-07T22:25:29.870960+00:00"
+}
