@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "6dec3121b941383ef9680d99b4cb9995ac011397",
+  "branch": "fix/shortcuts-share-json-bounds-20261207-3be487f3",
+  "base": "eb540223bd32aa56838462f04043d565c819df49",
+  "files": {
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": "be5460363c80ea395595b0928bed3898b3bd0764ecae6e1078a91a27183f9584",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c",
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinShortcutValueCodecTests.swift": "4e66759242a9d0a5946385a5ca9b0f100dfc9ccc4189d28f0c3025135e4eb2cb"
+  },
+  "commitOutput": "[fix/shortcuts-share-json-bounds-20261207-3be487f3 6dec3121b94] Bound MiniApp Share JSON before request preparation\n 3 files changed, 164 insertions(+), 2 deletions(-)\n",
+  "nativeJob": "job_c15895d4475c",
+  "nativeResult": "EXECUTED_PASS29functions39expandedcases",
+  "atUTC": "2026-12-07T16:34:59.280079+00:00"
+}

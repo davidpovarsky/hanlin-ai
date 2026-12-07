@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="29" failures="0" skipped="0" time="0.077604291">
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary()" time="0.003387333" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys()" time="0.003480917" />
+    <testcase classname="HanlinPlatformContractsTests" name="jsonObjectsSortByUnmodifiedUTF8KeyBytes()" time="0.003877375" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutExplicitJSONLimitsDoNotReinterpretLiteralText()" time="0.003815875" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy()" time="0.077162083" />
+    <testcase classname="HanlinPlatformContractsTests" name="richValuesUseExactTaggedIntegerNumberAndDataRepresentations()" time="0.003433083" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutNativeNumberListRejectsNonfiniteItems()" time="0.003832709" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONRejectsOversizedMultibytePayload(_:)" time="0.011092958" />
+    <testcase classname="HanlinPlatformContractsTests" name="valueSchemasValidateAndRoundTrip()" time="0.0038435" />
+    <testcase classname="HanlinPlatformContractsTests" name="jsonPrimitivesUseCanonicalLexicalForms()" time="0.003739166" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutNativeTextListPreservesOrderAndExactUnicodeBytes()" time="0.003352667" />
+    <testcase classname="HanlinPlatformContractsTests" name="binary64ExtremesRoundTripBitIdentically()" time="0.003310541" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits()" time="0.003861125" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutNativeIntegerListRetainsValuesBeyondBinary64Precision()" time="0.003179208" />
+    <testcase classname="HanlinPlatformContractsTests" name="canonicalLimitsRejectExcessiveDepthAndSize()" time="0.003782292" />
+    <testcase classname="HanlinPlatformContractsTests" name="jsonDecoderRejectsDuplicateKeysAndOutOfRangeIntegers()" time="0.003981834" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)" time="0.0038075" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONRetainsStrictParserAndContainerErrors()" time="0.003948875" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent()" time="0.004058209" />
+    <testcase classname="HanlinPlatformContractsTests" name="jsonSchemaDocumentsPreserveUnknownAndNarrowingKeywords()" time="0.003190625" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutNativeNumberListRetainsFiniteBinary64TypesAndBits()" time="0.003808292" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutNativeEmptyListsRemainArrays()" time="0.003822042" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutNativeBooleanListDoesNotCoerceToNumbersOrText()" time="0.003657334" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:)" time="0.003795416" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary()" time="0.003871417" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutTextRemainsTextAndBinaryOutputRequiresAFile()" time="0.003965417" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutJSONRejectsMalformedOrLossyInput(_:)" time="0.00372875" />
+    <testcase classname="HanlinPlatformContractsTests" name="conversionsRejectLossAndNonFiniteNumbers()" time="0.003827042" />
+    <testcase classname="HanlinPlatformContractsTests" name="shortcutDictionaryAndListRetainStructureAndExactNumbers()" time="0.00377375" />
+  </testsuite>
+</testsuites>

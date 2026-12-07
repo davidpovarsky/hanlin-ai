@@ -1,0 +1,191 @@
+{
+  "atUTC": "2026-12-07T16:32:45.121923+00:00",
+  "classification": "DERIVED_FROM_AUTHENTIC_COMPLETED_SWIFT_TESTING_LOG",
+  "rawLog": "attempt02/native-tests.log",
+  "logSHA256": "016aceb4a49504d2c8697a271e21dbdc56df798d418fa4e99a8e18a4cf92956b",
+  "testFunctionsPassed": 29,
+  "parameterExpandedCasesPassed": 39,
+  "functions": [
+    {
+      "name": "shortcutNativeIntegerListRetainsValuesBeyondBinary64Precision()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "jsonSchemaDocumentsPreserveUnknownAndNarrowingKeywords()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutNativeBooleanListDoesNotCoerceToNumbersOrText()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "binary64ExtremesRoundTripBitIdentically()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutNativeTextListPreservesOrderAndExactUnicodeBytes()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "richValuesUseExactTaggedIntegerNumberAndDataRepresentations()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "jsonDecoderRejectsDuplicateKeysAndOutOfRangeIntegers()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:)",
+      "caseCount": 2,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutTextRemainsTextAndBinaryOutputRequiresAFile()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent()",
+      "caseCount": 1,
+      "seconds": 0.004,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "canonicalLimitsRejectExcessiveDepthAndSize()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutNativeNumberListRejectsNonfiniteItems()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "caseCount": 5,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "jsonPrimitivesUseCanonicalLexicalForms()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutNativeEmptyListsRemainArrays()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONRetainsStrictParserAndContainerErrors()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutExplicitJSONLimitsDoNotReinterpretLiteralText()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutDictionaryAndListRetainStructureAndExactNumbers()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "conversionsRejectLossAndNonFiniteNumbers()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "jsonObjectsSortByUnmodifiedUTF8KeyBytes()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "caseCount": 5,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "valueSchemasValidateAndRoundTrip()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutNativeNumberListRetainsFiniteBinary64TypesAndBits()",
+      "caseCount": 1,
+      "seconds": 0.003,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutBoundedJSONRejectsOversizedMultibytePayload(_:)",
+      "caseCount": 2,
+      "seconds": 0.011,
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy()",
+      "caseCount": 1,
+      "seconds": 0.077,
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "failedFunctions": 0,
+  "swiftTestExit": 0,
+  "allOriginalAndNewSourceFunctionsMatched": true,
+  "xunitOutput": "NATIVE_XML_VERIFIED: attempt02/test-results-swift-testing.xml",
+  "noAdditionalRunForXML": true,
+  "xmlVerification": "xml-verification-followup.json",
+  "initialLookupNote": "Corrected from initial literal filename lookup; original derived receipt retained in parsed-test-summary-initial.json and immutable archive."
+}

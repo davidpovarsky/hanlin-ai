@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-07T16:39:00.681258+00:00",
+  "checks": [
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "exit": 0,
+      "stdout": "27.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "exit": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n",
+      "stderr": ""
+    }
+  ],
+  "distinction": "Installed SDK identity and emitted Mach-O load command are recorded separately; neither changes the successful raw test outcome."
+}

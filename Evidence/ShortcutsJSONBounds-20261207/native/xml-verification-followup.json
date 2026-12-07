@@ -1,0 +1,160 @@
+{
+  "atUTC": "2026-12-07T16:45:23.549051+00:00",
+  "classification": "NATIVE_SWIFT_TESTING_XML_VERIFIED",
+  "path": "native/attempt02/test-results-swift-testing.xml",
+  "sha256": "d6706c90757c13acf62b12a249eab042b23ae54aac4c2cf6c9439d8b240a4dfd",
+  "bytes": 4159,
+  "testcases": 29,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "testcaseAttributes": [
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary()",
+      "time": "0.003387333"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys()",
+      "time": "0.003480917"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "jsonObjectsSortByUnmodifiedUTF8KeyBytes()",
+      "time": "0.003877375"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutExplicitJSONLimitsDoNotReinterpretLiteralText()",
+      "time": "0.003815875"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy()",
+      "time": "0.077162083"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "richValuesUseExactTaggedIntegerNumberAndDataRepresentations()",
+      "time": "0.003433083"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutNativeNumberListRejectsNonfiniteItems()",
+      "time": "0.003832709"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONRejectsOversizedMultibytePayload(_:)",
+      "time": "0.011092958"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "valueSchemasValidateAndRoundTrip()",
+      "time": "0.0038435"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "jsonPrimitivesUseCanonicalLexicalForms()",
+      "time": "0.003739166"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutNativeTextListPreservesOrderAndExactUnicodeBytes()",
+      "time": "0.003352667"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "binary64ExtremesRoundTripBitIdentically()",
+      "time": "0.003310541"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits()",
+      "time": "0.003861125"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutNativeIntegerListRetainsValuesBeyondBinary64Precision()",
+      "time": "0.003179208"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "canonicalLimitsRejectExcessiveDepthAndSize()",
+      "time": "0.003782292"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "jsonDecoderRejectsDuplicateKeysAndOutOfRangeIntegers()",
+      "time": "0.003981834"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "time": "0.0038075"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONRetainsStrictParserAndContainerErrors()",
+      "time": "0.003948875"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent()",
+      "time": "0.004058209"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "jsonSchemaDocumentsPreserveUnknownAndNarrowingKeywords()",
+      "time": "0.003190625"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutNativeNumberListRetainsFiniteBinary64TypesAndBits()",
+      "time": "0.003808292"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutNativeEmptyListsRemainArrays()",
+      "time": "0.003822042"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutNativeBooleanListDoesNotCoerceToNumbersOrText()",
+      "time": "0.003657334"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:)",
+      "time": "0.003795416"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary()",
+      "time": "0.003871417"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutTextRemainsTextAndBinaryOutputRequiresAFile()",
+      "time": "0.003965417"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "time": "0.00372875"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "conversionsRejectLossAndNonFiniteNumbers()",
+      "time": "0.003827042"
+    },
+    {
+      "classname": "HanlinPlatformContractsTests",
+      "name": "shortcutDictionaryAndListRetainStructureAndExactNumbers()",
+      "time": "0.00377375"
+    }
+  ],
+  "correction": "Initial direct-path lookup missed SwiftPM automatic -swift-testing filename suffix. This authentic XML was already in the immutable verified native archive. No rerun or fabrication.",
+  "initialDerivedReceiptSHA256": "c1baff7ece4200a08a1d4200dcf6d930b7164a6cf9d3ca678e551769cc2bb14f"
+}

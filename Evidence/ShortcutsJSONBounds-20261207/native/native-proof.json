@@ -1,0 +1,30 @@
+{
+  "atUTC": "2026-12-07T16:33:37.089495+00:00",
+  "path": "/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3/jsonbounds-native-proof.tar.gz",
+  "bytes": 6285181,
+  "sha256": "42980c0de3518f9a938b5bb9aa41257d9dd6147d68ab8a90ca0f3a9a2b588b35",
+  "manifestFiles": 82,
+  "manifestSHA256": "356ac4d1b4cffd83c1fbd4a972e10803f3fcbfc34e72ad85d694ae84501000e1",
+  "uncompressedFileBytes": 29128719,
+  "packSeconds": 0.7259047031402588,
+  "freeAfter": 50243772416,
+  "tarCommand": [
+    "/usr/bin/tar",
+    "--format=pax",
+    "--acls",
+    "--xattrs",
+    "-czf",
+    "/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3/jsonbounds-native-proof.tar.gz",
+    "-C",
+    "/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3",
+    "NATIVE-PROOF-MANIFEST.json",
+    "source",
+    "source-bundle.json.zlib",
+    "run-native-tests.py",
+    "run-native-tests-attempt02.py",
+    "evidence",
+    "native/spm/out/Products/Debug"
+  ],
+  "tarStderr": "",
+  "remoteTarget": "dev_archive_crypt:evidence/iTorahShortcutsKit/json-bounds-20261207-3be487f3/jsonbounds-native-proof.tar.gz"
+}
