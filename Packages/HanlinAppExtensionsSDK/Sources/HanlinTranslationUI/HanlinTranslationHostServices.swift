@@ -51,9 +51,13 @@ public struct HanlinTranslationHostServices: Sendable {
         self.loadStore = { try HanlinScriptExtensionStore(hostConfiguration: configuration) }
         // Explicit product allowlist, never inferred from a package or URL.
         // Other SDK consumers retain their original host-only policy.
-        self.companionStore = configuration == .hanlin ? {
-            try HanlinScriptExtensionStore(hostConfiguration: .miniapps)
-        } : nil
+        if configuration == .hanlin {
+            self.companionStore = { @Sendable in
+                try HanlinScriptExtensionStore(hostConfiguration: .miniapps)
+            }
+        } else {
+            self.companionStore = nil
+        }
     }
 
     public func store(for source: HanlinTranslationCatalogSource) throws -> HanlinScriptExtensionStore {
