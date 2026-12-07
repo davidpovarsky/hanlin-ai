@@ -4,7 +4,7 @@ import HanlinPlatformContracts
 import HanlinScriptContracts
 
 public enum HanlinNativePresentationKind: String, Codable, Hashable, Sendable {
-    case snippet, translationUI, keyboard, notificationUI
+    case snippet, share, translationUI, keyboard, notificationUI
 }
 
 public struct HanlinNativePresentationDescriptor: Codable, Hashable, Sendable {
@@ -83,7 +83,7 @@ public struct HanlinNativePresentationRequest: Codable, Hashable, Sendable {
     public let allowsReplacement: Bool
     public let keyboard: HanlinKeyboardContext?
     /// Nil preserves the original Show action and its persisted request hash.
-    /// Confirmed snippets fence actions by the revision actually displayed.
+    /// Confirmed native presentations fence actions by the revision actually displayed.
     public let requiresConfirmation: Bool?
 
     public init(identity: HanlinScriptExtensionIdentity, kind: HanlinNativePresentationKind,
@@ -145,7 +145,7 @@ public struct HanlinNativePresentationEffect: Codable, Hashable, Sendable {
     public func validate(for request: HanlinNativePresentationRequest) throws {
         guard keyboardEdits.isEmpty || request.kind == .keyboard,
               notificationAction == nil || request.kind == .notificationUI,
-              output == nil || request.kind == .snippet else {
+              output == nil || request.kind == .snippet || request.kind == .share else {
             throw HanlinNativePresentationError.invalidRequest
         }
         for edit in keyboardEdits { try edit.validate() }
@@ -164,6 +164,7 @@ public struct HanlinNativePresentationExecution: Sendable {
     public let prepared: HanlinPreparedWidget
     public let effect: HanlinNativePresentationEffect
     public let revision: UInt64
+    public let hasOutput: Bool
 }
 
 public enum HanlinNativePresentationError: Error, LocalizedError, Sendable {
@@ -208,7 +209,7 @@ public enum HanlinNativePresentationExecutor {
         }
         let descriptor: HanlinNativePresentationDescriptor?
         switch request.kind {
-        case .snippet:
+        case .snippet, .share:
             descriptor = snapshot.intentEntities.first {
                 $0.identity == request.identity && $0.id == request.actionName
             }?.nativePresentation
@@ -327,14 +328,14 @@ public enum HanlinNativePresentationExecutor {
         _ = try HanlinPackageID(validating: request.identity.packageID.rawValue)
         guard request.identity.generation > 0,
               request.kind != .keyboard || request.keyboard != nil,
-              request.requiresConfirmation != true || request.kind == .snippet else {
+              request.requiresConfirmation != true || request.kind == .snippet || request.kind == .share else {
             throw HanlinNativePresentationError.invalidRequest
         }
     }
 
     private static func validateConfirmed(_ request: HanlinNativePresentationRequest) throws {
         try validate(request)
-        guard request.kind == .snippet, request.requiresConfirmation == true else {
+        guard request.kind == .snippet || request.kind == .share, request.requiresConfirmation == true else {
             throw HanlinNativePresentationError.invalidRequest
         }
     }
@@ -509,7 +510,7 @@ public enum HanlinNativePresentationExecutor {
             artifactSHA256: descriptor.programSHA256, family: "systemLarge", environment: environment,
             actions: program.actions, resources: resources, presentation: request,
             presentationRevision: request.requiresConfirmation == true ? state.revision : nil)
-        return .init(prepared: prepareView(context), effect: effect, revision: state.revision)
+        return .init(prepared: prepareView(context), effect: effect, revision: state.revision, hasOutput: state.output != nil)
     }
 
     private static func digest(_ data: Data) -> String {

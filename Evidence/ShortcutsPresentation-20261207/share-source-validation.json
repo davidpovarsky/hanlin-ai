@@ -1,0 +1,49 @@
+{
+  "sourceParent": "d15b4b9544c4e14d030fc6ff45443b59f5b4f5d3",
+  "results": [
+    {
+      "stage": "scriptwidget-services",
+      "command": [
+        "node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "returncode": 0,
+      "seconds": 6.421041011810303,
+      "log_sha256": "1dba74962c8ab7c6fad2f69f0d47f1e7b0d3b31ca025283cbcad0e303bf40403"
+    },
+    {
+      "stage": "scriptwidget-generator",
+      "command": [
+        "node",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "--check"
+      ],
+      "returncode": 0,
+      "seconds": 0.15107321739196777,
+      "log_sha256": "0c178829613ff979f14b0927b9f6422f04d05efc5b2151fbd3450d75a62d8374"
+    },
+    {
+      "stage": "app-intents-localization",
+      "command": [
+        "python3",
+        "Scripts/SDK/generate_app_intents_resources.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "seconds": 0.09260058403015137,
+      "log_sha256": "2343504c4212bb9b7f884dc0d200fd598e13519b39220ef2554b270cecf31010"
+    },
+    {
+      "stage": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "seconds": 1.6241919994354248,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

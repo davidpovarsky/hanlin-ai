@@ -82,6 +82,15 @@ KEYS += (
     "This MiniApp action has not finished yet. Get its result after it finishes.",
 )
 
+# Confirmed native snippets reuse the same original host table.
+KEYS += (
+    "Run MiniApp Snippet",
+    "Runs an interactive MiniApp snippet and returns its result after you confirm.",
+    "The MiniApp changed after this control was displayed. Try the current control again.",
+    "This MiniApp has not supplied a result to confirm.",
+    "This MiniApp presentation has already ended.",
+)
+
 # Optional native List parameters use the same canonical translations.
 KEYS += (
     "Text List",

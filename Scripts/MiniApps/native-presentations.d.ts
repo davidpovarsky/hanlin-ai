@@ -1,7 +1,7 @@
 /** Hanlin system-surface metadata. Runtime APIs/types come from the original engine SDK. */
 export type NativePresentationEngine = 'expo' | 'scriptwidget';
 export type NativePresentationSourceFormat = 'jsx' | 'tsx' | 'javascript' | 'expo-layout';
-export type NativePresentationKind = 'snippet' | 'translationUI' | 'keyboard' | 'notificationUI';
+export type NativePresentationKind = 'snippet' | 'share' | 'translationUI' | 'keyboard' | 'notificationUI';
 /** Widget-local and native-panel actions execute in their original renderer. */
 export type NativePresentationAction =
   | { id: string; kind: 'function'; handler: string }
@@ -85,7 +85,7 @@ export interface NativePresentationEffect {
   keyboardEdits?: KeyboardPresentationEdit[];
   /** openApp persists the notification's exact event, then performs its system default action. */
   notificationAction?: 'openApp' | 'dismiss';
-  /** Snippet-only explicit result. Null is a result; omission leaves the prior result unchanged. */
+  /** Snippet/Share explicit result. Null is a result; omission leaves the prior result unchanged. */
   output?: WidgetActionJSON;
 }
 /** Return this field from an original Expo Widgets callback to affect its current surface. */
