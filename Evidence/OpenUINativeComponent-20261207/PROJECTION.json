@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "status": "PREPARATION_ONLY_NOT_RUN",
+  "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "baselineWrapperSHA256": "89e7989aedddf9acb8ed6e9a2d92208cf18e0521390808383c1ec5c24f166eb2",
+  "packageGroups": {
+    "HanlinPlatform": [
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinScriptExtensions"
+    ],
+    "HanlinPresentationSDK": [
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinLocalization"
+    ],
+    "HanlinExpoRuntime": [
+      "HanlinExpoWidgetNative"
+    ],
+    "HanlinAppExtensionsSDK": [
+      "HanlinShareExtensionUI",
+      "HanlinTranslationUI",
+      "HanlinMiniAppShareUI"
+    ]
+  },
+  "projections": [
+    {
+      "packageName": "HanlinPlatform",
+      "module": "HanlinPlatformContracts",
+      "originalTargetDefinition": ".target(\n            name: \"HanlinPlatformContracts\",\n            resources: [\n                .process(\"Resources\")\n            ],\n            swiftSettings: [.unsafeFlags([\"-application-extension\"], .when(platforms: [.iOS]))],\n            linkerSettings: [.unsafeFlags([\"-Xlinker\", \"-application_extension\"], .when(platforms: [.iOS]))]\n        )",
+      "freshDependencies": [],
+      "projectionPath": "packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "sourcePrefix": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/"
+    },
+    {
+      "packageName": "HanlinPlatform",
+      "module": "HanlinScriptContracts",
+      "originalTargetDefinition": ".target(\n            name: \"HanlinScriptContracts\",\n            dependencies: [\"HanlinPlatformContracts\"],\n            resources: [.process(\"Resources\")]\n        )",
+      "freshDependencies": [
+        "HanlinPlatformContracts"
+      ],
+      "projectionPath": "packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "sourcePrefix": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/"
+    },
+    {
+      "packageName": "HanlinPlatform",
+      "module": "HanlinScriptCompiler",
+      "originalTargetDefinition": ".target(\n            name: \"HanlinScriptCompiler\",\n            dependencies: [\n                \"HanlinWidgetCompiler\",\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                .product(name: \"ZIPFoundation\", package: \"ZIPFoundation\")\n            ],\n            resources: [.process(\"Resources\")]\n        )",
+      "freshDependencies": [
+        "HanlinPlatformContracts",
+        "HanlinScriptContracts"
+      ],
+      "projectionPath": "packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+      "sourcePrefix": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/"
+    },
+    {
+      "packageName": "HanlinPlatform",
+      "module": "HanlinScriptStore",
+      "originalTargetDefinition": ".target(\n            name: \"HanlinScriptStore\",\n            dependencies: [\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinMiniAppCore\"\n            ]\n        )",
+      "freshDependencies": [
+        "HanlinPlatformContracts",
+        "HanlinScriptContracts"
+      ],
+      "projectionPath": "packages/HanlinPlatform/Sources/HanlinScriptStore",
+      "sourcePrefix": "Packages/HanlinPlatform/Sources/HanlinScriptStore/"
+    },
+    {
+      "packageName": "HanlinPlatform",
+      "module": "HanlinScriptExtensions",
+      "originalTargetDefinition": ".target(\n            name: \"HanlinScriptExtensions\",\n            dependencies: [\n                \"HanlinScriptWidgetOriginal\",\n                \"HanlinExtensionContracts\",\n                .product(name: \"SwiftyJSON\", package: \"SwiftyJSON\"),\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinScriptStore\",\n                \"HanlinScriptUI\",\n                \"HanlinChatCore\"\n            ],\n            exclude: [\"ScriptWidget/Original/MIT-previous.txt\", \"ScriptWidget/Original/LICENSE.txt\", \"ScriptWidget/Original/NOTICE.txt\", \"ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt\"],\n            resources: [\n                .copy(\"Resources/support.bundle\"),\n                .copy(\"Resources/ExpoWidgets.bundle\")\n            ],\n            linkerSettings: [\n                .linkedFramework(\"JavaScriptCore\")\n            ]\n        )",
+      "freshDependencies": [
+        "HanlinPlatformContracts",
+        "HanlinScriptContracts",
+        "HanlinScriptStore"
+      ],
+      "projectionPath": "packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "sourcePrefix": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/"
+    },
+    {
+      "packageName": "HanlinPresentationSDK",
+      "module": "HanlinPresentationKit",
+      "originalTargetDefinition": ".target(name: \"HanlinPresentationKit\", dependencies: [\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\")\n        ])",
+      "freshDependencies": [
+        "HanlinPlatformContracts"
+      ],
+      "projectionPath": "packages/HanlinPresentationSDK/Sources/HanlinPresentationKit",
+      "sourcePrefix": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/"
+    },
+    {
+      "packageName": "HanlinPresentationSDK",
+      "module": "HanlinRichUI",
+      "originalTargetDefinition": ".target(name: \"HanlinRichUI\", dependencies: [\"HanlinPresentationKit\", \"HanlinLocalization\"],\n                resources: [.copy(\"Resources/OpenUI\")])",
+      "freshDependencies": [
+        "HanlinPresentationKit",
+        "HanlinLocalization"
+      ],
+      "projectionPath": "packages/HanlinPresentationSDK/Sources/HanlinRichUI",
+      "sourcePrefix": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/"
+    },
+    {
+      "packageName": "HanlinPresentationSDK",
+      "module": "HanlinLocalization",
+      "originalTargetDefinition": ".target(name: \"HanlinLocalization\", resources: [.process(\"Resources\")])",
+      "freshDependencies": [],
+      "projectionPath": "packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+      "sourcePrefix": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/"
+    },
+    {
+      "packageName": "HanlinExpoRuntime",
+      "module": "HanlinExpoWidgetNative",
+      "originalTargetDefinition": ".target(\n            name: \"HanlinExpoWidgetNative\",\n            dependencies: [.product(name: \"HanlinExpoWidgetSubset\", package: \"HanlinExpoWidgetSubset\")],\n            exclude: [\"LICENSE-EXPO.txt\"],\n            swiftSettings: [.unsafeFlags([\"-application-extension\"])],\n            linkerSettings: [.linkedFramework(\"SwiftUI\"), .linkedFramework(\"WidgetKit\")]\n        )",
+      "freshDependencies": [],
+      "projectionPath": "packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative",
+      "sourcePrefix": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/"
+    },
+    {
+      "packageName": "HanlinAppExtensionsSDK",
+      "module": "HanlinShareExtensionUI",
+      "originalTargetDefinition": ".target(name: \"HanlinShareExtensionUI\", dependencies: [\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\")\n        ])",
+      "freshDependencies": [
+        "HanlinScriptStore",
+        "HanlinLocalization"
+      ],
+      "projectionPath": "packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+      "sourcePrefix": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/"
+    },
+    {
+      "packageName": "HanlinAppExtensionsSDK",
+      "module": "HanlinTranslationUI",
+      "originalTargetDefinition": ".target(name: \"HanlinTranslationUI\", dependencies: [\n            .product(name: \"HanlinExpoWidgetNative\", package: \"HanlinExpoRuntime\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptUI\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinChatCore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinChatUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\")\n        ])",
+      "freshDependencies": [
+        "HanlinExpoWidgetNative",
+        "HanlinScriptContracts",
+        "HanlinPlatformContracts",
+        "HanlinScriptExtensions",
+        "HanlinPresentationKit",
+        "HanlinLocalization"
+      ],
+      "projectionPath": "packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+      "sourcePrefix": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/",
+      "buildOrderDependencies": [
+        {
+          "dependency": "HanlinRichUI",
+          "originalPath": [
+            "HanlinTranslationUI",
+            "HanlinChatUI",
+            "HanlinRichUI"
+          ],
+          "reason": "Retained HanlinChatUI imports fresh HanlinRichUI; preserve original transitive build order after excluding cached fresh modules."
+        }
+      ]
+    },
+    {
+      "packageName": "HanlinAppExtensionsSDK",
+      "module": "HanlinMiniAppShareUI",
+      "originalTargetDefinition": ".target(name: \"HanlinMiniAppShareUI\", dependencies: [\n            \"HanlinShareExtensionUI\",\n            \"HanlinTranslationUI\",\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ])",
+      "freshDependencies": [
+        "HanlinShareExtensionUI",
+        "HanlinTranslationUI",
+        "HanlinScriptStore",
+        "HanlinScriptExtensions",
+        "HanlinPlatformContracts",
+        "HanlinLocalization",
+        "HanlinRichUI",
+        "HanlinPresentationKit"
+      ],
+      "projectionPath": "packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI",
+      "sourcePrefix": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/"
+    }
+  ],
+  "retainedArchive": {
+    "originalSHA256": "c4de7f32ffc1a134660f619ec159930a61ef5c621abc9621b881f122f8217e79",
+    "originalMembers": 117,
+    "retainedMembers": 113,
+    "remove": [
+      "HanlinScriptContracts.o",
+      "HanlinScriptCompiler.o",
+      "HanlinPresentationKit.o",
+      "HanlinRichUI.o"
+    ],
+    "freshModulesExcludedFromRetainedModules": [
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinScriptExtensions",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinLocalization",
+      "HanlinExpoWidgetNative",
+      "HanlinShareExtensionUI",
+      "HanlinTranslationUI",
+      "HanlinMiniAppShareUI"
+    ],
+    "linkedOnlyBy": "HanlinNativeShareHost"
+  },
+  "nativeCases": {
+    "lowerState": 10,
+    "upper": 37,
+    "executed": 0
+  },
+  "warnings": [
+    "Private focused projections are not the complete shipping package graph.",
+    "Retained original binary dependencies remain source-qualified only by their own provenance; no current-source rebuild is claimed for them.",
+    "No package-name compiler flag is authored. SwiftPM must establish four original package identities, checked in actual compiler invocations.",
+    "Fresh module directories must not exist in RetainedModules; original cache remains read-only.",
+    "No build, simulator, hosted test or system Share acceptance has occurred for this fixture."
+  ],
+  "originalDefaultLocalizations": {
+    "HanlinPlatform": null,
+    "HanlinPresentationSDK": "zh-Hans",
+    "HanlinExpoRuntime": null,
+    "HanlinAppExtensionsSDK": null
+  },
+  "originalSwiftLanguageMode": "6",
+  "removedInheritedSwiftSemanticFlags": [
+    [
+      "-enable-upcoming-feature",
+      "NonisolatedNonsendingByDefault"
+    ],
+    [
+      "-enable-experimental-feature",
+      "DebugDescriptionMacro"
+    ],
+    [
+      "-DSWIFT_PACKAGE"
+    ],
+    [
+      "-DDEBUG"
+    ],
+    [
+      "-DXcode"
+    ],
+    [
+      "-DHANLIN_A2UI_POC"
+    ],
+    [
+      "-DHANLIN_SKILL_ANALYSIS_POC"
+    ],
+    [
+      "-DHANLIN_TESTING"
+    ]
+  ],
+  "originalApplicationExtensionFlagsFreshTargets": [
+    "HanlinPlatformContracts (iOS only)",
+    "HanlinExpoWidgetNative"
+  ],
+  "cachedDependencySemantics": "Retained original113 object provenance remains scoped; these are not current fully rebuilt shipping packages.",
+  "driverPlanningOnly": "Installed Swift6.4.2 planning confirms j2=2 batches,j10=6,per-invocation determinism=1 gives1; native effective concurrency not yet observed.",
+  "removedAbsentLookup": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ModularFrameworks",
+    "evidence": "Source peer ba9a0fe8b98cf81576e9ada6683d967ca04fc84c read actual Mac2 at 2026-12-07T22:28:29Z; path absent, no fresh framework found in the retained F roots.",
+    "scope": "Remove only two redundant Clang -F pairs and one Swift -F pair in private manifests and host flags. No dependency, source, framework or foreign path is removed or created.",
+    "originalRawFlagsRetained": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/frozen-c3e137f6-semantics-v4",
+    "noForeignMutation": true
+  },
+  "finiteLookupPreflight": {
+    "actualReadUTC": "2026-12-07T23:18:35.279736+00:00",
+    "removedHistoricalMissingIncludePairs": 8,
+    "removedActualDependencyFiles": 0,
+    "ownFuturePathsExpected": true,
+    "review": "preparation/V5_TO_V6_LOOKUP_REVIEW.json"
+  }
+}

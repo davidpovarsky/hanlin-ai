@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "utc": "2026-12-07T23:23:37.348618+00:00",
+  "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "status": "FINITE_READ_ONLY_LOOKUP_NORMALIZATION_NO_NATIVE_LAUNCH",
+  "actualMac2ReadUTC": "2026-12-07T23:18:35.279736+00:00",
+  "actualFreeBytes": 63595311104,
+  "missingLookupRows": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources",
+      "flag": "-I",
+      "exists": false,
+      "ownedFuture": false
+    }
+  ],
+  "changes": [
+    {
+      "path": "packages/HanlinAppExtensionsSDK/Package.swift",
+      "beforeSHA256": "eb80c6c5b1d2b2f42500cbc461a7cdddff5b5ae2462dd879270a7fe38dac2eda",
+      "afterSHA256": "667f4182a0946fef8dfe556aeaec229086355c9d39d5fdb3d91257a6e2ff603f",
+      "beforeFlagCount": 151,
+      "afterFlagCount": 135,
+      "removed": [
+        {
+          "index": 30,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 34,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 115,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 119,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 127,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 137,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64"
+          ]
+        },
+        {
+          "index": 139,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64"
+          ]
+        },
+        {
+          "index": 141,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/HanlinExpoRuntime/Package.swift",
+      "beforeSHA256": "4832524efb0dc53e8cbac92934600515e6539a4b815bcba1f0103d0ae868ad1d",
+      "afterSHA256": "a6aab7ae9c4254a3677014b72f60fb2982fc50f0f05981c8616b49487f724a5b",
+      "beforeFlagCount": 151,
+      "afterFlagCount": 135,
+      "removed": [
+        {
+          "index": 30,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 34,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 115,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 119,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 127,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 137,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64"
+          ]
+        },
+        {
+          "index": 139,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64"
+          ]
+        },
+        {
+          "index": 141,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/HanlinNativeShareHost/Package.swift",
+      "beforeSHA256": "0cfeb97261b382add79c3e1f8a4793b319dfd8db761fa57dfedcd17a2cd5f8d9",
+      "afterSHA256": "ef3bb7cc64ae8793284cf94f8c33157a71929ff1d0b6d4c7f12d7bcebe817e64",
+      "beforeFlagCount": 151,
+      "afterFlagCount": 135,
+      "removed": [
+        {
+          "index": 30,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 34,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 115,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 119,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 127,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 137,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64"
+          ]
+        },
+        {
+          "index": 139,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64"
+          ]
+        },
+        {
+          "index": 141,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/HanlinPlatform/Package.swift",
+      "beforeSHA256": "b7b026047f0f27cd76e8b5430eaa9541631d44bac990b4f889b475c101275479",
+      "afterSHA256": "553f8ea7f35e6eeff5bfc2e294576928afb1cf150f19b77e958935b875b919ca",
+      "beforeFlagCount": 151,
+      "afterFlagCount": 135,
+      "removed": [
+        {
+          "index": 30,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 34,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 115,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 119,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 127,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 137,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64"
+          ]
+        },
+        {
+          "index": 139,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64"
+          ]
+        },
+        {
+          "index": 141,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/HanlinPresentationSDK/Package.swift",
+      "beforeSHA256": "aa139c9da2c66ecbfc63ccdba2c048c3f5bfea425068c0a9fec2501f8a4ba22c",
+      "afterSHA256": "da797a521ce857b32079db4c8265e424afac6dae95a5c1fd267530dc1696bf76",
+      "beforeFlagCount": 151,
+      "afterFlagCount": 135,
+      "removed": [
+        {
+          "index": 30,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 34,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 115,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 119,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 127,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 137,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64"
+          ]
+        },
+        {
+          "index": 139,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64"
+          ]
+        },
+        {
+          "index": 141,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "host/project.yml",
+      "beforeSHA256": "4a4ad578eee5a27510c65933e1ef90ab3bdcacbae15cb6fcd3c7ea859ae08be7",
+      "afterSHA256": "1858dc8a673855a4dc2f96fd57138654fed3fde393844b582d9c1c96db6a2888",
+      "removed": [
+        {
+          "index": 31,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 35,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 116,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 120,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ]
+        },
+        {
+          "index": 128,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ReactModularHeaders"
+          ]
+        },
+        {
+          "index": 138,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources-normal/arm64"
+          ]
+        },
+        {
+          "index": 140,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources/arm64"
+          ]
+        },
+        {
+          "index": 142,
+          "pair": [
+            "-Xcc",
+            "-I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/AI_Hanlin-t.build/DerivedSources"
+          ]
+        }
+      ]
+    }
+  ],
+  "productOrTestEdits": 0,
+  "foreignMutations": 0,
+  "ownFuturePathsAreExpected": true,
+  "originalSourceManifestSHA256": "fecf7928b1d48924722260a640e742843df114efa893b12a2449b408b186dcda"
+}

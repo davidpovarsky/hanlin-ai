@@ -1,0 +1,27 @@
+{
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "fixtureManifestSHA256": "740f3787ea4a1064cd0144807b6e5b267221b8ecf3e8bc6b0c9ddb80337d68ba",
+  "controllerFiles": [
+    {
+      "path": "phase_guard.py",
+      "sha256": "dab4e11832d1f93c4f0768667204a84940a205ad2ebe6de31f9c3f4004819ebe",
+      "bytes": 5519
+    },
+    {
+      "path": "resource_probe.py",
+      "sha256": "cd49110e43d2c98b9b4b324266e9d07bd1dba3a3beb11d47fe7801b56fdfac49",
+      "bytes": 1330
+    },
+    {
+      "path": "prepare_native.py",
+      "sha256": "8d3a1e0c3077b6b720e60c5d80464e6dc778c62f08546e726cb946527f096824",
+      "bytes": 4188
+    },
+    {
+      "path": "run_native.py",
+      "sha256": "435b119d1b556e6bbd6e4e1d664ebc7393ddc7c02f38e1cc6a8b386693f536dc",
+      "bytes": 9281
+    }
+  ]
+}
