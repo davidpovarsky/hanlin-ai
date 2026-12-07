@@ -94,12 +94,6 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                         .disabled(presented)
                         .allowsHitTesting(!presented)
                         .accessibilityHidden(presented)
-                    if presented {
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .onTapGesture { settle(presented: false) }
-                            .accessibilityHidden(true)
-                    }
                 }
                 .frame(width: width, height: geometry.size.height)
                 .background(Color(uiColor: .systemBackground))
@@ -115,6 +109,20 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                         radius: 18, x: -4 * direction)
                 .offset(x: direction * sidebarWidth * progress)
                 .zIndex(1)
+                // History owns interaction while the retained chat is shifted.
+                // Disable its complete native hosting surface, not only its
+                // SwiftUI content; dismiss through the exposed strip below.
+                .allowsHitTesting(!presented)
+
+                if presented {
+                    Color.clear
+                        .frame(width: max(0, width - sidebarWidth * progress), height: geometry.size.height)
+                        .contentShape(Rectangle())
+                        .onTapGesture { settle(presented: false) }
+                        .offset(x: direction * sidebarWidth * progress)
+                        .zIndex(2)
+                        .accessibilityHidden(true)
+                }
             }
             .frame(width: width, height: geometry.size.height, alignment: physicalLeading)
             .contentShape(Rectangle())
