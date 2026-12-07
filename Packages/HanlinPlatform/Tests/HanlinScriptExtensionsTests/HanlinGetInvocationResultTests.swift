@@ -120,10 +120,24 @@ struct HanlinGetInvocationResultTests {
         let cancelled = try command()
         try store.enqueue(cancelled)
         let cancelledReceipt = try store.requestCancellation(cancelled.id)
+        #expect(cancelledReceipt.invocationID == cancelled.id)
+        #expect(cancelledReceipt.status == .cancelled && cancelledReceipt.cancellationRequested)
+        #expect(cancelledReceipt.value == nil && cancelledReceipt.failure == nil)
+        #expect(cancelledReceipt.attempt == 0 && cancelledReceipt.leaseID == nil)
+        let persistedCancellation = try #require(try store.receipt(for: cancelled.id))
+        // The original milliseconds-since-1970 codec can normalize a Date's
+        // binary precision. Compare its complete canonical receipt, then prove
+        // the lookup leaves both the decoded receipt and exact record bytes unchanged.
+        let canonicalCancellation = try HanlinScriptExtensionStore.decoded(
+            HanlinInvocationReceipt.self, from: HanlinScriptExtensionStore.encoded(cancelledReceipt))
+        #expect(persistedCancellation == canonicalCancellation)
+        let cancelledBytes = try recordBytes(in: store)
+        #expect(!cancelledBytes.isEmpty)
         #expect(throws: CancellationError.self) {
             try HanlinInvocationResultFile.read(cancelled.id, from: store)
         }
-        #expect(try store.receipt(for: cancelled.id) == cancelledReceipt)
+        #expect(try store.receipt(for: cancelled.id) == persistedCancellation)
+        #expect(try recordBytes(in: store) == cancelledBytes)
 
         let completed = try command()
         let claim = try #require(try store.enqueueAndClaim(completed))
@@ -131,8 +145,10 @@ struct HanlinGetInvocationResultTests {
         try store.complete(claim, status: .succeeded, value: .string("ACTUAL_COMPLETED_RESULT"))
         let before = try #require(try store.receipt(for: completed.id))
         #expect(before.status == .succeeded && before.cancellationRequested)
+        let completedBytes = try recordBytes(in: store)
         #expect(try HanlinInvocationResultFile.read(completed.id, from: store).data == Data("ACTUAL_COMPLETED_RESULT".utf8))
         #expect(try store.receipt(for: completed.id) == before)
+        #expect(try recordBytes(in: store) == completedBytes)
     }
 
     @Test func parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() async throws {
@@ -169,6 +185,18 @@ struct HanlinGetInvocationResultTests {
         #expect(throws: HanlinGetInvocationResultError.missing) {
             try HanlinInvocationResultFile.read(first.id, from: HanlinScriptExtensionStore(root: otherRoot))
         }
+    }
+
+    private func recordBytes(in store: HanlinScriptExtensionStore) throws -> [String: Data] {
+        let files = try #require(FileManager.default.enumerator(
+            at: store.commandRoot, includingPropertiesForKeys: [.isRegularFileKey]))
+        var result: [String: Data] = [:]
+        for case let file as URL in files {
+            if try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true {
+                result[file.path] = try Data(contentsOf: file)
+            }
+        }
+        return result
     }
 
     private func temporaryRoot() -> URL {
