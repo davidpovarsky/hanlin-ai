@@ -1,3 +1,5 @@
+import HanlinLocalization
+import HanlinPresentationKit
 import SwiftUI
 
 struct RuntimeLogsView: View {

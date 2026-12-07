@@ -351,15 +351,16 @@ def validate_agent_sdk_linkage(project, repository):
     targets = {objects[key]["name"]: (key, objects[key]) for key in root["targets"]}
     assert {"HanlinApp", "AI_HLYTests", "HanlinMiniApps"} <= targets.keys()
     for name, (_, target) in targets.items():
-        required = {"HanlinApplication"} if name in {"HanlinApp", "AI_HLYTests"} else set()
+        required = ({"HanlinApplication"} if name in {"HanlinApp", "AI_HLYTests"}
+                    else {"HanlinHostContracts"} if name == "HanlinMiniApps" else set())
         declared = [products[key] for key in target.get("packageProductDependencies", []) if key in products]
         linked = [products[objects[file]["productRef"]]
                   for phase in target["buildPhases"] if objects[phase]["isa"] == "PBXFrameworksBuildPhase"
                   for file in objects[phase]["files"] if objects[file].get("productRef") in products]
         assert len(declared) == len(required) and set(declared) == required, name + ": unexpected SDK dependency"
-        required_linked = {"HanlinApplication"} if name in {"HanlinApp", "AI_HLYTests"} else set()
+        required_linked = required
         assert len(linked) == len(required_linked) and set(linked) == required_linked, name + ": SDK image ownership mismatch"
-        if required_linked:
+        if name in {"HanlinApp", "AI_HLYTests"}:
             all_declared = [objects[key]["productName"] for key in target.get("packageProductDependencies", [])]
             assert all_declared == ["HanlinApplication"], name + ": duplicate Application product dependency"
             all_linked = [objects[objects[file]["productRef"]]["productName"]

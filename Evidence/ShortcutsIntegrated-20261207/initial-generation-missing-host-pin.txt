@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_af5720edabfb432a892c4482482b6b11/script.py", line 21, in <module>
+    text,receipt=gm.generate()
+                 ^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/SDK/generate_manifest.py", line 320, in generate
+    if not pin: raise ValueError("No original lock pin for "+identity)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: No original lock pin for itorahshortcutskit

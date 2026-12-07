@@ -1,10 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "7021b6dddfe73544c276a130d08fde07d7fa9621",
+  "sourceCommit": "cd40f1b0e64f289d4d32816a0eeb5a69391abca4",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [
-    "Scripts/Audit/audit_miniapp_reachability.py"
-  ],
+  "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -30,7 +28,7 @@
     },
     {
       "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
-      "sha256": "9b7afbd5712a698aaa62caf59e937fce87c1193eb284afcbabbb05e2c4f1007f"
+      "sha256": "4a9ba7d6b062bcdd710beb621c375d230baeeeb414c45df94c728b298ff4106f"
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
@@ -78,7 +76,7 @@
     },
     {
       "path": "Package.swift",
-      "sha256": "e2c56df76e34fce45d703a39067a779efaf240bcf03fcf401eea62f837df0e7d"
+      "sha256": "9f22b4bd487359c21af664900333647a3790582bf86490e091e3a909bb81a19e"
     },
     {
       "path": "Packages/HanlinExpoNativeAPI/Package.swift",
@@ -675,9 +673,9 @@
   "sourceRefs": {
     "shareWrite": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
-      "line": 84,
+      "line": 91,
       "anchor": "store.commit(batchID, items: items)",
-      "sha256": "9d11058991adbd1259f3ebd4245aef9469516b76682f9951af196ff3f124db4b"
+      "sha256": "09fce653c6a104c3738a8857cf7cb15ce61f061ef9ad07decc0dec33ec497ab8"
     },
     "shareOwnedStore": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
@@ -687,9 +685,9 @@
     },
     "shareProviderCopy": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
-      "line": 17,
+      "line": 40,
       "anchor": "return provider.loadFileRepresentation(",
-      "sha256": "6d7869a438638e5b3208ab9b82c140716680c21213652e289bde4fa984f0e100"
+      "sha256": "f270654544248759009fc75946bc95441feda16386fad08ada88200708358466"
     },
     "shareRead": {
       "file": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
@@ -952,8 +950,14 @@
     "notificationHostDelegate": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
       "line": 14,
-      "anchor": "public final class HanlinNotificationApplicationDelegate",
-      "sha256": "c35de120b19cf611ae68dbf2422485fe9d6b1daa5a7284385535c767921f56cd"
+      "anchor": "public class HanlinScriptingNotificationApplicationDelegate",
+      "sha256": "54d52a5f1b2ea243ced8235124e17d3d0180ce3bf01312850e43f2575913d518"
+    },
+    "notificationAIHostDelegate": {
+      "file": "AI_HLY/Downstream/SDK/HanlinApplicationNotificationDelegate.swift",
+      "line": 7,
+      "anchor": "public final class HanlinNotificationApplicationDelegate: HanlinScriptingNotificationApplicationDelegate",
+      "sha256": "eeaddd1d5a603765b95df931315b9c628815162336bad97811f786453f7643ac"
     },
     "notificationForeground": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -1031,7 +1035,7 @@
       "file": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
       "line": 17,
       "anchor": "public actor HanlinSystemServicesBroker",
-      "sha256": "9b7afbd5712a698aaa62caf59e937fce87c1193eb284afcbabbb05e2c4f1007f"
+      "sha256": "4a9ba7d6b062bcdd710beb621c375d230baeeeb414c45df94c728b298ff4106f"
     },
     "appBootstrap": {
       "file": "AI_HLY/AI_HLY.swift",
@@ -1041,21 +1045,21 @@
     },
     "projectTargets": {
       "file": "AI_HLY.xcodeproj/project.pbxproj",
-      "line": 3302,
+      "line": 4700,
       "anchor": "/* Begin PBXNativeTarget section */",
-      "sha256": "a65c3e40dcfbd547d4349946256fbda56bc013103f24288cb5f8d535d1c6f73c"
+      "sha256": "ffd06e8e61bae0e884977391c01c655575fafd95c33a13b280d5e24529b257dd"
     },
     "audit": {
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "352a7cef7f48662a068e7e5be1e973b976f010f6dd1eadaf9a41d82030ae6450"
+      "sha256": "2879ebd4bb805d868f42d54e19eaf95a51a149fd0ac1d45faa145ce824fd929d"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
       "line": 14,
       "anchor": "@main",
-      "sha256": "47b1fbf72f15adc749110f86fc227cda6b6bdcba7912e5c0cf002d8b08b4ce8d"
+      "sha256": "0c111114d4648528f315783a24df48c2752dc67f17947695379af3c50a6a597a"
     },
     "miniAppsWidgetBundle": {
       "file": "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.swift",
@@ -1223,7 +1227,7 @@
       "file": "AI_HLY/Views/Components/ChatViewBottom.swift",
       "line": 506,
       "anchor": "ChavrusaShareInboxView(platform: .shared, useInChat:",
-      "sha256": "5dbfad1dfc5ddc26d6ec413cadc81e6795d32a52187e2aa35aba01e5e1773073"
+      "sha256": "3c743376757855e2df123cdcccdcdba6163098d979bc9c68253dc974b21936b0"
     },
     "hostControlButtonRegistration": {
       "file": "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
@@ -1259,7 +1263,7 @@
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemCatalog.swift",
       "line": 30,
       "anchor": "enum HanlinMiniAppSystemCatalog",
-      "sha256": "4fce3a5b750238a587b30c5a3291c73345b32d6b25be20521fbea42735bb6b77"
+      "sha256": "9b28c4dd9a9a4a30fcda89a31c067c6f9a9903769268de9382843f6d4e2ab82e"
     },
     "installedEntityQuery": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
@@ -1586,6 +1590,7 @@
         "notificationQueue",
         "notificationTarget",
         "notificationHostDelegate",
+        "notificationAIHostDelegate",
         "notificationForeground",
         "extensionQueue",
         "extensionReceipts",

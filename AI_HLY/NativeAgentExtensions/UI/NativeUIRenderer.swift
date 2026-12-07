@@ -1,3 +1,4 @@
+import HanlinPresentationKit
 import HanlinAgentActivityCore
 import HanlinChatUI
 import HanlinLocalization
@@ -69,7 +70,7 @@ struct NativeUIToolResultContainer: View {
                             .font(HanlinTypography.fixed(size: 16, weight: .medium))
                             .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
                             .padding(8)
-                            .background(BlurView(style: .systemUltraThinMaterial))
+                            .background(HanlinChatUI.HanlinVisualEffectBlur(style: .systemUltraThinMaterial))
                             .clipShape(Circle())
                             .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
                     }
@@ -80,7 +81,7 @@ struct NativeUIToolResultContainer: View {
         .padding(12)
         .cornerRadius(20)
         .background(
-            BlurView(style: .systemThinMaterial)
+            HanlinChatUI.HanlinVisualEffectBlur(style: .systemThinMaterial)
                 .cornerRadius(20)
                 .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
         )

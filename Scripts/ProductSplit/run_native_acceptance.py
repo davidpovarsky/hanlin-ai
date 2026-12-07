@@ -31,9 +31,9 @@ UI_PLANS = {
                   'HanlinMiniAppsTests/NativeScriptWindowOwnershipTests',
                   'HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests',
                   'HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests',
-                  'HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests'], 23),
+                  'HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests'], 26),
     'baseline': (['HanlinMiniAppsUITests/HanlinMiniAppsUITests',
-                  'HanlinMiniAppsUITests/MiniAppsProviderUITests'], 7),
+                  'HanlinMiniAppsUITests/MiniAppsProviderUITests'], 24),
     # The complete affected scope includes the original producer cases plus
     # actual per-window NativeScript UI/lifetime. Authenticate and retain the
     # unchanged individual native passes before selecting only remaining cases.
@@ -47,12 +47,12 @@ UI_PLANS = {
         'HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests',
         'HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch',
         'HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents',
-        'HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests'], 25),
+        'HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests'], 28),
     'notification_os': ([
         'HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testOriginalNotificationAuthorizationAndOSDeliveryToBothEngines'], 1),
 }
 
-# The original 24 cases plus the existing explicit preferences interaction follow-up.
+# The complete original runtime plan includes the explicit preferences follow-up.
 # Only this explicit scope admits live image observation.
 UI_PLANS['production_runtimes_with_origin'] = UI_PLANS['production_runtimes']
 

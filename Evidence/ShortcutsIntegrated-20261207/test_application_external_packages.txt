@@ -1,0 +1,12 @@
+test_actual_shortcuts_package_has_exclusive_standalone_owner (test_application_external_packages.ApplicationExternalPackageTests.test_actual_shortcuts_package_has_exclusive_standalone_owner) ... ok
+test_duplicate_package_identity_and_unpinned_entries_are_rejected (test_application_external_packages.ApplicationExternalPackageTests.test_duplicate_package_identity_and_unpinned_entries_are_rejected) ... ok
+test_framework_only_consumer_preserves_original_lock_requirement (test_application_external_packages.ApplicationExternalPackageTests.test_framework_only_consumer_preserves_original_lock_requirement) ... ok
+test_missing_optional_app_dependencies_preserve_old_graph (test_application_external_packages.ApplicationExternalPackageTests.test_missing_optional_app_dependencies_preserve_old_graph) ... ok
+test_original_lru_library_is_exactly_owned_by_application (test_application_external_packages.ApplicationExternalPackageTests.test_original_lru_library_is_exactly_owned_by_application) ... ok
+test_orphaned_unknown_or_extension_consumers_keep_strict_pins (test_application_external_packages.ApplicationExternalPackageTests.test_orphaned_unknown_or_extension_consumers_keep_strict_pins) ... ok
+test_standalone_library_stays_outside_shared_sdk_fallback (test_application_external_packages.ApplicationExternalPackageTests.test_standalone_library_stays_outside_shared_sdk_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.121s
+
+OK

@@ -1,3 +1,4 @@
+import HanlinLocalization
 import Foundation
 import SwiftUI
 import UniformTypeIdentifiers

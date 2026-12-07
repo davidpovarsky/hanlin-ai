@@ -4,6 +4,7 @@ import ast
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import struct
 import tempfile
@@ -277,10 +278,46 @@ class RuntimeImageOriginTests(unittest.TestCase):
         exec(compile(ast.Module(body=plan_nodes, type_ignores=[]), str(path), "exec"), namespace)
         plans = namespace["UI_PLANS"]
         self.assertIs(plans["production_runtimes_with_origin"], plans["production_runtimes"])
-        self.assertEqual(plans["production_runtimes"][1], 25)
-        self.assertEqual(plans["baseline"][1], 7)
-        self.assertEqual(plans["cross_app"][1], 23)
-        self.assertEqual(plans["notification_os"][1], 1)
+        root = MODULE.parents[2]
+        inventories = {}
+        source_files = [
+            *root.glob("HanlinMiniAppsUITests/*.swift"),
+            *root.glob("HanlinMiniAppsTests/*.swift"),
+            root / "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift",
+        ]
+        # Read the original XCTest declarations selected by each class-wide plan.
+        # An added case must increase the expected native execution count; the
+        # reader controls must not keep an obsolete count green by repeating it.
+        for source_file in source_files:
+            source = source_file.read_text()
+            classes = list(re.finditer(
+                r"(?m)^(?:final )?class (\w+)\s*:\s*XCTestCase\s*\{", source))
+            bundle = ("HanlinMiniAppsTests" if source_file.parent.name == "HanlinMiniAppsTests"
+                      else "HanlinMiniAppsUITests")
+            for index, declaration in enumerate(classes):
+                end = classes[index + 1].start() if index + 1 < len(classes) else len(source)
+                methods = re.findall(r"(?m)^    func (test\w+)\(",
+                                     source[declaration.end():end])
+                self.assertTrue(methods, source_file)
+                self.assertEqual(len(methods), len(set(methods)), source_file)
+                key = bundle + "/" + declaration.group(1)
+                self.assertNotIn(key, inventories)
+                inventories[key] = {key + "/" + method for method in methods}
+        for scope, (selectors, expected_count) in plans.items():
+            with self.subTest(scope=scope):
+                selected_cases = set()
+                for selector in selectors:
+                    parts = selector.split("/")
+                    class_key = "/".join(parts[:2])
+                    self.assertIn(class_key, inventories, selector)
+                    if len(parts) == 2:
+                        selected_cases.update(inventories[class_key])
+                    else:
+                        self.assertEqual(len(parts), 3, selector)
+                        self.assertIn(selector, inventories[class_key])
+                        selected_cases.add(selector)
+                self.assertEqual(expected_count, len(selected_cases),
+                                 "Expected count must cover every selected original XCTest method")
         main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
         verification = [node for node in ast.walk(main) if isinstance(node, ast.If)
                         and "production_runtimes_with_origin" in ast.unparse(node.test)

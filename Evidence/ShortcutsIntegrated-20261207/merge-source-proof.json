@@ -1,0 +1,27 @@
+{
+  "parents": [
+    "eb540223bd32aa56838462f04043d565c819df49",
+    "e19155df9f18c94fdbeab7767b7e86ca33856478"
+  ],
+  "shareSourceSupersetOfHost": [
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift"
+  ],
+  "equivalentOriginalShareCommit": "0ccf207be30",
+  "resolvedWithReviewedShare": [
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+    "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+    "Scripts/SDK/generate_app_intents_resources.py"
+  ],
+  "xcodeSeed": "e19155df9f18c94fdbeab7767b7e86ca33856478",
+  "productIDCollision": {
+    "old": "AC1900000000000000000064",
+    "hostUse": "PBXBuildFile for original host product",
+    "new": "AC1FFA1F42462B3BE19E1A6A"
+  },
+  "generatedProjectPending": false,
+  "nativeProjectProof": "project-proof.json"
+}

@@ -271,6 +271,58 @@ def application_external_packages():
     return result
 
 
+
+def standalone_miniapps_package_references(objects, canonical_packages=()):
+    """Keep proven exclusive standalone libraries outside the shared SDK graph.
+
+    Declared Swift and application dependencies remain authoritative. Unknown,
+    orphaned or shared Xcode products retain the original lock-pin requirement.
+    """
+    consumers = collections.defaultdict(set)
+    claimed_products = set()
+    for target in objects.values():
+        if target.get("isa") != "PBXNativeTarget":
+            continue
+        products = set(target.get("packageProductDependencies", []))
+        for phase_key in target.get("buildPhases", []):
+            if phase_key not in objects:
+                return set()
+            phase = objects[phase_key]
+            # A second host can consume a package through an embed/copy phase
+            # without a duplicate target declaration or framework link.
+            for build_key in phase.get("files", []):
+                if build_key not in objects:
+                    return set()
+                product = objects[build_key].get("productRef")
+                if product:
+                    products.add(product)
+        for product_key in products:
+            product = objects.get(product_key, {})
+            if product.get("isa") != "XCSwiftPackageProductDependency":
+                return set()
+            claimed_products.add(product_key)
+            reference = product.get("package")
+            if reference:
+                consumers[reference].add((target.get("name"), target.get("productType")))
+    for product_key, product in objects.items():
+        reference = product.get("package")
+        if (product.get("isa") == "XCSwiftPackageProductDependency"
+                and reference and product_key not in claimed_products):
+            consumers[reference].add((None, None))
+    canonical = {name.lower() for name in canonical_packages}
+    exclusive = set()
+    for reference, owners in consumers.items():
+        package = objects.get(reference, {})
+        if package.get("isa") != "XCRemoteSwiftPackageReference":
+            continue
+        url = package.get("repositoryURL", "")
+        identity = url.rstrip("/").removesuffix(".git").split("/")[-1].lower()
+        if (identity and identity not in canonical
+                and owners == {("HanlinMiniApps", "com.apple.product-type.application")}):
+            exclusive.add(reference)
+    return exclusive
+
+
 def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
     validate_profile(profile, selected_products)
     manifests=get_manifests(profile)
@@ -311,8 +363,16 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
     # by its original full application implementation.
     locks=json.loads((ROOT/"AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_text())
     pins={p["identity"].lower():p for p in locks["pins"]}
-    for obj in objects.values():
+    canonical_application_packages = {
+        item["package"].lower()
+        for item in json.loads(APPLICATION_PRODUCTS.read_text()).get("products", [])
+        if isinstance(item, dict) and isinstance(item.get("package"), str)
+    }
+    standalone_references = standalone_miniapps_package_references(
+        objects, canonical_application_packages)
+    for reference, obj in objects.items():
         if obj.get("isa")!="XCRemoteSwiftPackageReference": continue
+        if reference in standalone_references: continue
         url=obj["repositoryURL"]
         identity=url.rstrip("/").removesuffix(".git").split("/")[-1].lower()
         pin=pins.get(identity)

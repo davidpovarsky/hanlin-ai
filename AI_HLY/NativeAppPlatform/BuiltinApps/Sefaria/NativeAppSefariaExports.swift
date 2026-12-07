@@ -20,10 +20,4 @@ enum NativeAppSefariaExports {
         )
     }
 
-    static func assistantTools(context: NativeAppContext) -> [NativeTool] {
-        [
-            SefariaAssistantSearchTool(service: searchService()),
-            SefariaAssistantSourceTool(service: sourceService())
-        ]
-    }
 }

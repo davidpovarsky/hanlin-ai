@@ -11,11 +11,12 @@ from project_graph import parse_project
 FILE=ROOT/"AI_HLY.xcodeproj/project.pbxproj"
 ROOT_PACKAGE="AC1900000000000000000001"
 PRODUCTS={"HanlinApplication":"AC1900000000000000000002","HanlinA2UI":"AC1900000000000000000003",
+          "HanlinHostContracts":"AC1500000000000000000002",
           "HanlinLocalization":"AC1900000000000000000004",
           "HanlinAgentActivityCore":"AC1900000000000000000005",
           "HanlinExtensionContracts":"AC1900000000000000000040",
           "HanlinShareExtensionUI":"AC1900000000000000000041",
-          "HanlinMiniAppShareUI":"AC1900000000000000000064",
+          "HanlinMiniAppShareUI":"AC1FFA1F42462B3BE19E1A6A",
           "HanlinNotificationExtension":"AC1900000000000000000042",
           "HanlinTranslationUI":"AC1900000000000000000043",
           "HanlinWidgetUI":"AC1900000000000000000044",
@@ -26,6 +27,7 @@ PRODUCTS={"HanlinApplication":"AC1900000000000000000002","HanlinA2UI":"AC1900000
           "HanlinCameraCaptureUI":"AC1900000000000000000062",
            "HanlinMiniAppsUI":"AC1900000000000000000045",
            "HanlinPresentationKit":"AC1800000000000000000002",
+           "HanlinRichUI":"AC1800000000000000000003",
            "TorahLibraryKit":"F70000000000000000000051"}
 
 # Preserve existing target/build IDs. Four slots per target remain disjoint
@@ -43,12 +45,14 @@ EXTRA_PRODUCT_BUILDS = {
     ("AI_HLYTests", "HanlinExpoWidgetsOriginal"): "AC1900000000000000000053",
     ("HanlinScriptingWidgets", "HanlinExpoWidgetsExtension"): "AC1900000000000000000057",
     ("HanlinMiniApps", "HanlinWidgetUI"): "AC1900000000000000000055",
-    ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063"
+    ("HanlinMiniApps", "HanlinCameraCaptureUI"): "AC1900000000000000000063",
+    ("HanlinMiniApps", "HanlinRichUI"): "AC1900000000000000000064",
+    ("HanlinMiniApps", "HanlinHostContracts"): "AC1500000000000000000005"
 }
 TARGET_PRODUCTS={
     "HanlinApp": ["HanlinApplication"],
     "AI_HLYTests": ["HanlinApplication"],
-    "HanlinMiniApps": ["HanlinA2UI", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinExtensionContracts", "HanlinMiniAppsUI", "HanlinPresentationKit", "TorahLibraryKit", "HanlinTranslationUI", "HanlinExpoWidgetsOriginal", "HanlinWidgetUI", "HanlinCameraCaptureUI"],
+    "HanlinMiniApps": ["HanlinA2UI", "HanlinLocalization", "HanlinAgentActivityCore", "HanlinExtensionContracts", "HanlinMiniAppsUI", "HanlinPresentationKit", "TorahLibraryKit", "HanlinTranslationUI", "HanlinExpoWidgetsOriginal", "HanlinWidgetUI", "HanlinCameraCaptureUI", "HanlinHostContracts", "HanlinRichUI"],
     "ChavrusaChatShare": ["HanlinShareExtensionUI", "HanlinExtensionContracts"],
     "ChavrusaChatNotificationService": ["HanlinNotificationExtension", "HanlinExtensionContracts"],
     "ChavrusaChatTranslationProvider": ["HanlinTranslationUI", "HanlinExtensionContracts"],
@@ -440,6 +444,80 @@ def wire_original_source_fixtures(text):
     return edit_object(text, unit_id, lambda block: replace_list(block, "buildPhases", phases))
 
 
+def wire_miniapps_shortcuts(text):
+    """Link the standalone Shortcuts SDK only into its opted-in executable."""
+    manifest = json.loads((ROOT / "Scripts/SDK/miniapps_shortcuts.json").read_text())
+    if manifest.get("schemaVersion") != 1:
+        raise ValueError("Unsupported MiniApps Shortcuts dependency manifest")
+    revision = manifest["revision"]
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Shortcuts SDK requires an immutable source revision")
+    repository = manifest["repositoryURL"]
+    if repository != "https://github.com/davidpovarsky/iTorahShortcutsKit":
+        raise ValueError("Unexpected Shortcuts SDK source")
+    products = ("iTorahShortcutsKit", "iTorahShortcutsActions")
+    flag = "HANLIN_MINIAPPS_SHORTCUTS"
+
+    def stable_id(kind, name):
+        return "AC1E" + hashlib.sha256(("shortcuts:" + kind + ":" + name).encode()).hexdigest()[:20].upper()
+
+    project = parse_project(text)
+    objects = project["objects"]
+    matches = [key for key, value in objects.items()
+               if value.get("isa") == "XCRemoteSwiftPackageReference"
+               and value.get("repositoryURL", "").removesuffix(".git") == repository]
+    if len(matches) > 1:
+        raise ValueError("Duplicate Shortcuts SDK package reference")
+    package_id = matches[0] if matches else stable_id("package", repository)
+    text = insert_object(text, "XCRemoteSwiftPackageReference", package_id,
+        "\t\t\tisa = XCRemoteSwiftPackageReference;\n"
+        "\t\t\trepositoryURL = " + json.dumps(repository) + ";\n"
+        "\t\t\trequirement = { kind = revision; revision = " + revision + "; };\n")
+    def pin(block):
+        return re.sub(r'("?(?:requirement)"? = )\{[\s\S]*?\};',
+                      lambda match: match[1] + "{ kind = revision; revision = " + revision + "; };",
+                      block, count=1)
+    text = edit_object(text, package_id, pin)
+    refs = list(objects[project["rootObject"]]["packageReferences"])
+    if package_id not in refs:
+        refs.append(package_id)
+    text = edit_object(text, project["rootObject"],
+                       lambda block: replace_list(block, "packageReferences", refs))
+    target_id, target = next((key, value) for key, value in objects.items()
+                            if value.get("isa") == "PBXNativeTarget" and value.get("name") == "HanlinMiniApps")
+    declared = list(target["packageProductDependencies"])
+    phase = next(key for key in target["buildPhases"] if objects[key]["isa"] == "PBXFrameworksBuildPhase")
+    linked = list(objects[phase]["files"])
+    for product in products:
+        product_id = stable_id("product", product)
+        build_id = stable_id("build", product)
+        text = insert_object(text, "XCSwiftPackageProductDependency", product_id,
+            "\t\t\tisa = XCSwiftPackageProductDependency;\n"
+            "\t\t\tpackage = " + package_id + ";\n\t\t\tproductName = " + product + ";\n")
+        text = insert_object(text, "PBXBuildFile", build_id,
+            "\t\t\tisa = PBXBuildFile;\n\t\t\tproductRef = " + product_id + ";\n")
+        if product_id not in declared:
+            declared.append(product_id)
+        if build_id not in linked:
+            linked.append(build_id)
+    text = edit_object(text, target_id, lambda block: replace_list(block, "packageProductDependencies", declared))
+    text = edit_object(text, phase, lambda block: replace_list(block, "files", linked))
+    for config_id in objects[target["buildConfigurationList"]]["buildConfigurations"]:
+        previous = objects[config_id]["buildSettings"].get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "$(inherited)")
+        values = list(previous) if isinstance(previous, list) else shlex.split(previous)
+        if flag not in values:
+            values.append(flag)
+        setting = "SWIFT_ACTIVE_COMPILATION_CONDITIONS = " + json.dumps(" ".join(values)) + ";"
+        def set_flag(block):
+            pattern = r'"?SWIFT_ACTIVE_COMPILATION_CONDITIONS"? = (?:\([\s\S]*?\)|[^;]+);'
+            if re.search(pattern, block):
+                return re.sub(pattern, lambda _: setting, block, count=1)
+            return re.sub(r'("?buildSettings"? = \{)', lambda match: match[1] + "\n\t\t\t\t" + setting,
+                          block, count=1)
+        text = edit_object(text, config_id, set_flag)
+    return text
+
+
 def update(package=None):
     if package is None:
         package = json.loads(subprocess.check_output(
@@ -458,6 +536,10 @@ def update(package=None):
     for key in old:
         m=object_span(text,key);text=text[:m.start()]+text[m.end():]
     for name,key in PRODUCTS.items():
+        existing = objects.get(key)
+        if existing and (existing.get("isa") != "XCSwiftPackageProductDependency"
+                         or existing.get("productName") != name):
+            raise ValueError("SDK product identifier is occupied: " + name + " / " + key)
         text=insert_object(text,"XCSwiftPackageProductDependency",key,
             "\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tpackage = "+ROOT_PACKAGE+";\n\t\t\tproductName = "+name+";\n")
     objects=parse_project(text)["objects"]
@@ -576,12 +658,144 @@ def update(package=None):
         "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
     )
     shared.extend(system_sources)
+    # The original Apple native screens and sealed workspace services are shared
+    # by both executables. AI adapter and context-owner extensions remain in the
+    # Application target; these are the same original implementation files.
+    shared_runtime_sources = (
+        "AI_HLY/Downstream/AgentSkills/ToolResultStore.swift",
+        "AI_HLY/Downstream/Agents/HanlinAgentArtifactDescriptor.swift",
+        "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift",
+        "AI_HLY/Downstream/HostServices/Adapters/SwiftMiniAppHostServicesAdapter.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+AccessorySetup.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Bluetooth.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Cloud.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+ContactsPresentation.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Health.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Media.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MediaAudioConversion.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MediaVideoCodec.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MessageCompose.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+NFC.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+RoomPlan.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+ScreenCapture.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+SpeechSynthesis.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+VisionKit.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeBackgroundContinuation.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSupport.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSavedSourcesView.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/RuntimeLogsView.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+        "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIBlock.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift",
+        "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift",
+        "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift",
+        "AI_HLY/NativeAppPlatform/Actions/NativeAppAction.swift",
+        "AI_HLY/NativeAppPlatform/Actions/NativeAppActionBus.swift",
+        "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute+AccessorySetup.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeViews.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeViews.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicAccessState.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationDraft.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitController.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeViews.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute+RoomPlan.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitView.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/BuiltinAppsIndex.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaExports.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaImports.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaIndex.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioExports.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioImports.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioIndex.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaAppModule.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaExports.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaImports.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaIndex.swift",
+        "AI_HLY/NativeAppPlatform/Capabilities/NativeCapabilityRegistry.swift",
+        "AI_HLY/NativeAppPlatform/Capabilities/NativeCapabilityRequest.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppAppearance.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppCategory.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppContext.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppEntryPointKind.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppManifest.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppModule.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppPresentation.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppRegistry.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "AI_HLY/NativeAppPlatform/Core/NativeAppSessionEnvironment.swift",
+        "AI_HLY/NativeAppPlatform/Routing/NativeAppRoute.swift",
+        "AI_HLY/NativeAppPlatform/Routing/NativeAppRouter.swift",
+        "AI_HLY/NativeAppPlatform/Services/NativeAppNetworkBroker.swift",
+        "AI_HLY/NativeAppPlatform/Services/NativeAppOpenURLBroker.swift",
+        "AI_HLY/NativeAppPlatform/Services/NativeAppPasteboardBroker.swift",
+        "AI_HLY/NativeAppPlatform/Services/NativeAppPlatformServices.swift",
+        "AI_HLY/NativeAppPlatform/Services/NativeAppStorageBroker.swift",
+        "AI_HLY/NativeAppPlatform/Support/NativeAppJSON.swift",
+    )
+    shared.extend(shared_runtime_sources)
     shared_group="F9F4C452EBF2FA6B1274B4D7"
     shared_children=list(objects[shared_group]["children"])
     for index,path in enumerate(shared):
         file_id="AC19"+f"{256+index*2:020X}"
         build_id="AC19"+f"{257+index*2:020X}"
-        if path in system_sources:
+        if path in system_sources or path in shared_runtime_sources:
             file_id = "AC1C" + hashlib.sha256(("file:" + path).encode()).hexdigest()[:20].upper()
             build_id = "AC1C" + hashlib.sha256(("build:" + path).encode()).hexdigest()[:20].upper()
         text=insert_object(text,"PBXFileReference",file_id,
@@ -666,6 +880,7 @@ def update(package=None):
     text = wire_miniapps_ios_system_resources(text)
     text = wire_original_source_fixtures(text)
     text = wire_miniapps_hosted_test_link_ownership(text)
+    text = wire_miniapps_shortcuts(text)
     parse_project(text)
     return text
 

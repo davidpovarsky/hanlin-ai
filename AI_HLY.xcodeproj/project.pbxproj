@@ -714,7 +714,7 @@
 		};
 		AC1A2FD9C72C61B8DF6EAB53 = {
 			"isa" = "PBXBuildFile";
-			"productRef" = "AC1900000000000000000064";
+			"productRef" = "AC1FFA1F42462B3BE19E1A6A";
 		};
 		AC1A2EDEB75BFF977C66EBE8 = {
 			"isa" = "PBXBuildFile";
@@ -942,6 +942,522 @@
 		E4321B9DAF591928E3F6E4F1 /* MiniApps original component catalogue */ = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1800000000000000000004";
+		};
+		AC1C8DBB853D9FDF8AF70170 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C01E8F51DABB7596CE05C;
+		};
+		AC1CC8CDEE6CEF5135401657 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CF77B1440CC968C850064;
+		};
+		AC1C24444AF045A485D27120 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8134F9699E341E92863B;
+		};
+		AC1C9CC3DD6E3BF1A102F6BB = {
+			isa = PBXBuildFile;
+			fileRef = AC1C0C66A8DB00072156FD80;
+		};
+		AC1C44E64BF4EE67CB6FC6B6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CCABE11AA75D5037D5FF6;
+		};
+		AC1C9939A5F1BE191F2E9952 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C086CAEEA571C0C12F290;
+		};
+		AC1C6D43E526DDD9767A1829 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CE521D4380880EC93524C;
+		};
+		AC1C67AA7005C799AD49CE68 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C6B87770CB923115A543F;
+		};
+		AC1CF3E05ECC659B5357BB8A = {
+			isa = PBXBuildFile;
+			fileRef = AC1C649175A3D52EE726041A;
+		};
+		AC1C9985C25F0D155FDF149F = {
+			isa = PBXBuildFile;
+			fileRef = AC1CAAB2E91D2EFA5F345FA2;
+		};
+		AC1C0EF51B41CA5079CB335B = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD91C11504B9A3141EF52;
+		};
+		AC1C736C2435A6B0D153BB63 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C16EC0D62A80148CA2810;
+		};
+		AC1C69445CE3EB141B0EC6D6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CFB890B061698F8A2B113;
+		};
+		AC1C06060928C5FA04C5397E = {
+			isa = PBXBuildFile;
+			fileRef = AC1C14BC3DDB2B9B3F22D42E;
+		};
+		AC1C933CC07C56F30815286D = {
+			isa = PBXBuildFile;
+			fileRef = AC1C25CC9C40E40EF33787F1;
+		};
+		AC1C886E9BCD504D7EA4E126 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C269B56C1A619717B6787;
+		};
+		AC1C4DA11CA6B75FBF19613C = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD1FD0C173E2CE5FF175E;
+		};
+		AC1CF73F6F24A904B2829297 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9AA0B65A442E9F3616D0;
+		};
+		AC1C9D1F38F413B482EBE7C2 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C931C594D98F7EBDEDFA6;
+		};
+		AC1C6AD5521CFE3049F08852 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C87CE6A5CFACC7823A0C3;
+		};
+		AC1C39F4E429C29BCC8A58B8 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C662605AEFCA56C2F1E78;
+		};
+		AC1C8A332ED4E21319C8DF38 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD3B0416281DBD38F238A;
+		};
+		AC1C7EB82D65562D59976D8C = {
+			isa = PBXBuildFile;
+			fileRef = AC1C4991AB7907C84E4FC541;
+		};
+		AC1CBCE8BF7239E87B694123 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C6D38EFB90DAF3BF6250C;
+		};
+		AC1CCFC9B80C6CD2A0BF75F4 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8783855F08F48146B206;
+		};
+		AC1C1D57346BA321D449E42B = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2A34A0CFE351781D2767;
+		};
+		AC1C55B2B00567488595B0DE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C07F3D829BFFE8F9D8F77;
+		};
+		AC1CB06A92B2D311143FAB05 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2DAE46D1A9E9BE01768E;
+		};
+		AC1CA7A80E0EB5F9F18AFE3E = {
+			isa = PBXBuildFile;
+			fileRef = AC1C764E8A1F9B6883D16B6D;
+		};
+		AC1CF755D654571348082010 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CE77171EBD93A6C57132B;
+		};
+		AC1C4F84D335F4C8B626634C = {
+			isa = PBXBuildFile;
+			fileRef = AC1CECE76DB00BA32DF893D4;
+		};
+		AC1C04A0D18C48769E66A206 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C1F19B4B0BEFDA4E51BC4;
+		};
+		AC1CA56DF80F31E65BEFF797 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9D8CE913D89C05D96D87;
+		};
+		AC1C1224576E583BD8B55FB9 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C04157C2984086BDB9481;
+		};
+		AC1CCC3606D30D11EFAF98E9 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD02BB2ABE520A9D59956;
+		};
+		AC1C98E5621524E9644CE394 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CB9C3F041DCFC22749133;
+		};
+		AC1CEFA715787C08CB47B0CD = {
+			isa = PBXBuildFile;
+			fileRef = AC1CCDCC78F896319A4544EE;
+		};
+		AC1C428896A5D925C5D16C5E = {
+			isa = PBXBuildFile;
+			fileRef = AC1C859128ED6DA4B4906C57;
+		};
+		AC1CC5B850BDB7708635C766 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C3252DE9AA7D7985AE514;
+		};
+		AC1CA96571A0C05C9623A062 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C67DFA840A3FAF812EB5A;
+		};
+		AC1C4DDA4EE4BA6962C38F9F = {
+			isa = PBXBuildFile;
+			fileRef = AC1CFE9CE63AA6894FFCA456;
+		};
+		AC1C5277B2E7AD75BAB520BA = {
+			isa = PBXBuildFile;
+			fileRef = AC1C83322D0B3BD74DFF9203;
+		};
+		AC1C5097D1FB9CAE809C124E = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2908F4404CA454B4981F;
+		};
+		AC1C4CC64C88C84E65E4D4A2 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CF657BE052BE7BEF5F376;
+		};
+		AC1CF5F0E9016814BFBF3C4F = {
+			isa = PBXBuildFile;
+			fileRef = AC1C715744C5BB258723DF42;
+		};
+		AC1C71EC7471A2EBDE45BB24 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C27D677018E865301F340;
+		};
+		AC1CAE4CA7415E547A55665C = {
+			isa = PBXBuildFile;
+			fileRef = AC1C975B6BE31406FE62A3C1;
+		};
+		AC1CE37B45D5EDD8B453BCD2 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2A7EF0B7E261329CAD42;
+		};
+		AC1CA4EFE3E97A1F8EA1464B = {
+			isa = PBXBuildFile;
+			fileRef = AC1C4279A28A7D6031F0D77C;
+		};
+		AC1C99CE109F9F0A650152B6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C4C7771B3780274E93DB4;
+		};
+		AC1C0F90ABCA4207AEA4AF1E = {
+			isa = PBXBuildFile;
+			fileRef = AC1CE43E01E4CEEBDF13BBE6;
+		};
+		AC1C5BA76919430F473BD5B1 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CB0998F313F8F5AA61D3E;
+		};
+		AC1CB83E3B65827D25BDF929 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CB10456AF808B32973FD5;
+		};
+		AC1CCDD9A114343131F893C4 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CF4088EFB3C2DC8B9C95E;
+		};
+		AC1CC7A09227C873503E89DD = {
+			isa = PBXBuildFile;
+			fileRef = AC1CF1FDCE7AF959F917E83F;
+		};
+		AC1C00F19303398C86421478 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C7775F222624E7CBA4600;
+		};
+		AC1C3DD0C4C72AABC85138FE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C3493AEA431769AA635EE;
+		};
+		AC1C6491FB85942F420EF86C = {
+			isa = PBXBuildFile;
+			fileRef = AC1C77E5932520A93EDD5F81;
+		};
+		AC1CA3C7C2C1385CBB1878B0 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C0DEABA55BDAA8FD77558;
+		};
+		AC1C81989139D4D4F2F66C3D = {
+			isa = PBXBuildFile;
+			fileRef = AC1CC6169F2D0285E119FACA;
+		};
+		AC1CACFEDA04B1FC2C48F69C = {
+			isa = PBXBuildFile;
+			fileRef = AC1CC573CB746885FBA089EF;
+		};
+		AC1C67E585541F2DD602A7CA = {
+			isa = PBXBuildFile;
+			fileRef = AC1C5669D888B1F88B8A837A;
+		};
+		AC1C9040155CDC8B16172B6E = {
+			isa = PBXBuildFile;
+			fileRef = AC1CBE6D65912F02C73D4F0F;
+		};
+		AC1CA411227612EBF6AFADF6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8F2D0C055C13A706ECCA;
+		};
+		AC1CB35A9D42512BCB061745 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C861906D81112563D375E;
+		};
+		AC1C91BC0392BFA760774831 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CA5A64D1E3AFEB27EBB4A;
+		};
+		AC1C7E470A2407671EA22CEB = {
+			isa = PBXBuildFile;
+			fileRef = AC1C17F8B6BAA7FC650E8E2E;
+		};
+		AC1C8E971AD70F7F9CEAB886 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C122707855BD20A74D30B;
+		};
+		AC1C309A74FFB97C1BDFC4E6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CA33212824E525B294E57;
+		};
+		AC1C3E3E959B6F2FE82FCBB1 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD9F60C198C740A609C9E;
+		};
+		AC1C2A7239C05BDAC6F65910 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C53468500D8AE1992E0B0;
+		};
+		AC1C082274A473750D2B96D7 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C433D61EF78A00F773890;
+		};
+		AC1C7FB66D0D7309CECC37F7 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8D702A95AB2175D4401C;
+		};
+		AC1CB43DF6FFB9462CB1CA30 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD345E3932AA16A168BDE;
+		};
+		AC1C5057F371D521EB6F6EF6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C86A85C9414BF90447E34;
+		};
+		AC1C5C5389B14A2C5797366A = {
+			isa = PBXBuildFile;
+			fileRef = AC1C1DDEBC4CBAA30A1AE2E3;
+		};
+		AC1C6ED143A381DBE89A0E5E = {
+			isa = PBXBuildFile;
+			fileRef = AC1C02CE63254DA1A71C44E1;
+		};
+		AC1CA929E43BF2B5CCE09439 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9C6EB2737639F1B93EBC;
+		};
+		AC1CF543FCBD3CE03D0F4C8F = {
+			isa = PBXBuildFile;
+			fileRef = AC1C0C5BA32981518E888C7B;
+		};
+		AC1CF230159CFCE7E30ADFA1 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C81216469148F3B6FAA6D;
+		};
+		AC1C7DA7D381BFC86EE16868 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CAD4004A29814FFAF88C7;
+		};
+		AC1CB1EB2E47216F059E7B6A = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8A9CB5B009BC3358E267;
+		};
+		AC1CE6F3FDC7E116B9BAD89E = {
+			isa = PBXBuildFile;
+			fileRef = AC1C83FF23D1FF81E397CF5B;
+		};
+		AC1C82C4ED720D3C9D161393 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C6AE39CD16B5C0B857E9C;
+		};
+		AC1C4E782544BF1CFA7C00A7 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C864AB818A2C25D5A7551;
+		};
+		AC1C81BEEC827B403342B306 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CC68E258789C40B2719CD;
+		};
+		AC1C0B8BF2C7FAEA66EECADE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9030AA46CD4C88E77578;
+		};
+		AC1C2BADA6186D3BB5686BFE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C152E7DEEE3B4ADB90D89;
+		};
+		AC1CDED7B84AA08B67BEA337 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8AAA8D71B8BE62B8872A;
+		};
+		AC1C2079F1081F1B944FC8AD = {
+			isa = PBXBuildFile;
+			fileRef = AC1CA5227B04559FD8C67104;
+		};
+		AC1C67B58FD2F51481439311 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8258DA76A351EE5D0CC5;
+		};
+		AC1CCA5BB6D7E37773E3B8C2 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C3B5D652C56A8B419C9F1;
+		};
+		AC1C24F63C43851681B8238F = {
+			isa = PBXBuildFile;
+			fileRef = AC1CFF8314855BB17A7C95F8;
+		};
+		AC1C0C390C373F573D21A902 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C7BC8889EA9FEA51EADFA;
+		};
+		AC1CF3181B0518971BA5E999 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C33C31DBA1C7F04D3AF38;
+		};
+		AC1C72BE101D36DF1AE9513C = {
+			isa = PBXBuildFile;
+			fileRef = AC1CBED383EDD49AA4E70ED3;
+		};
+		AC1C0D69B36F7BB5CC6AA905 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C3DAE68DCBB2EC47299E8;
+		};
+		AC1C386E4DD455CB3DD465EF = {
+			isa = PBXBuildFile;
+			fileRef = AC1C81674438567263F42975;
+		};
+		AC1C521AA74EB0E1AE0859AB = {
+			isa = PBXBuildFile;
+			fileRef = AC1CEBAB62B226C53E4C078E;
+		};
+		AC1C423CBDAB1561353B70AE = {
+			isa = PBXBuildFile;
+			fileRef = AC1CDE2D2923A8E54C90479B;
+		};
+		AC1C8C2C5F2013A2831FB5DD = {
+			isa = PBXBuildFile;
+			fileRef = AC1C4CDA723C71368FBBBF9D;
+		};
+		AC1C186E65DCCE29B6F2815B = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8E009D00EC79B1BA202E;
+		};
+		AC1C03A5A5F00BABF1853B91 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CFB5E250BD012BA0B9B62;
+		};
+		AC1CD568C4E9CDA5539264B8 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C47E57C8022042DAC28BF;
+		};
+		AC1C538BC0250F3445B2C2A1 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C738A9E8AF865F6A7103C;
+		};
+		AC1C05095A6E581A64D2209D = {
+			isa = PBXBuildFile;
+			fileRef = AC1CD4FCAA0CB44004A5BE44;
+		};
+		AC1CD59DB6ADE692480E5641 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C545A00CF2BAA015B1EFE;
+		};
+		AC1C9D4CD5DE4B386593298F = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2DD1A4343940FFA468BF;
+		};
+		AC1CD16959583335D0718648 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CDE78A2095D69B17F15C1;
+		};
+		AC1C69CA6AAC2FED67FDDF6F = {
+			isa = PBXBuildFile;
+			fileRef = AC1CE110ACDFD08C342F164C;
+		};
+		AC1CB8707987DF3E5C68D886 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CAD1E6B563F1F93492440;
+		};
+		AC1C67D8268C748EC3E25385 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C79E8E5A5A8F4E950516A;
+		};
+		AC1C1881802068E0C14FBEE3 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9F371D06672FE9617839;
+		};
+		AC1C0187EE2FEBC239462733 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C3D03078169028828B42A;
+		};
+		AC1CC460ABE94F709CF8D1A6 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C32347AF6BD7939AA3BAB;
+		};
+		AC1C3069113A3AE5A5980BDA = {
+			isa = PBXBuildFile;
+			fileRef = AC1C73A8BBC05B787F812305;
+		};
+		AC1CC29020BA1143FA25909D = {
+			isa = PBXBuildFile;
+			fileRef = AC1C315CEDECA45AF12B9A74;
+		};
+		AC1CCF83579FA679A1CB7813 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C8EF0410D07AEE3D1882C;
+		};
+		AC1CEECD3C7E5ED3E5442210 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2957C29FF52B2CB16665;
+		};
+		AC1C4AD325A6A33CB89B877A = {
+			isa = PBXBuildFile;
+			fileRef = AC1C9653972E449678F03DA7;
+		};
+		AC1C3E983F14627D6A11E488 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CAFFD704848AD295B44CB;
+		};
+		AC1900000000000000000064 = {
+			isa = PBXBuildFile;
+			productRef = AC1800000000000000000003;
+		};
+		AC1C1DFA35EAE398E57121F4 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C08CF27FF81DEEB2B914B;
+		};
+		AC1C0AAD3E5D874EB9C691CE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C0D2D67DB8649C2098B8C;
+		};
+		AC1CB76B9919A89284452354 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CEA792F9F108829625F22;
+		};
+		AC1CFE77C51286FE6F4116BF = {
+			isa = PBXBuildFile;
+			fileRef = AC1CF3A97EE3DB81F077098A;
+		};
+		AC1C25AA6AD1CC80D3C657EE = {
+			isa = PBXBuildFile;
+			fileRef = AC1CC8520129D14C9DC1A89A;
+		};
+		AC1E409F632DB8126D7CB1E2 = {
+			isa = PBXBuildFile;
+			productRef = AC1E15CE77C5FBAFFC47AC67;
+		};
+		AC1E8B7AA81067C4C11EC8B2 = {
+			isa = PBXBuildFile;
+			productRef = AC1EF364AE7DD5C87D78E58F;
 		};
 		AC1900000000000000000123 = {
 			isa = PBXBuildFile;
@@ -1848,6 +2364,762 @@
 			"path" = "AI_HLYUITests/HanlinPackagePickerSupport.swift";
 			"sourceTree" = "SOURCE_ROOT";
 		};
+		AC1C01E8F51DABB7596CE05C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/AgentSkills/ToolResultStore.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CF77B1440CC968C850064 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/Agents/HanlinAgentArtifactDescriptor.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8134F9699E341E92863B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C0C66A8DB00072156FD80 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/Adapters/SwiftMiniAppHostServicesAdapter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CCABE11AA75D5037D5FF6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+AccessorySetup.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C086CAEEA571C0C12F290 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Bluetooth.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CE521D4380880EC93524C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Cloud.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C6B87770CB923115A543F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+ContactsPresentation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C649175A3D52EE726041A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Health.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CAAB2E91D2EFA5F345FA2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Media.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD91C11504B9A3141EF52 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MediaAudioConversion.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C16EC0D62A80148CA2810 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MediaVideoCodec.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CFB890B061698F8A2B113 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MessageCompose.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C14BC3DDB2B9B3F22D42E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+NFC.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C25CC9C40E40EF33787F1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+RoomPlan.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C269B56C1A619717B6787 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+ScreenCapture.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD1FD0C173E2CE5FF175E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+SpeechSynthesis.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9AA0B65A442E9F3616D0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+VisionKit.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C931C594D98F7EBDEDFA6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C87CE6A5CFACC7823A0C3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C662605AEFCA56C2F1E78 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/Core/RuntimeBackgroundContinuation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD3B0416281DBD38F238A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSupport.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C4991AB7907C84E4FC541 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C6D38EFB90DAF3BF6250C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8783855F08F48146B206 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2A34A0CFE351781D2767 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIBlock.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C07F3D829BFFE8F9D8F77 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2DAE46D1A9E9BE01768E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Actions/NativeAppAction.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C764E8A1F9B6883D16B6D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Actions/NativeAppActionBus.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CE77171EBD93A6C57132B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CECE76DB00BA32DF893D4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C1F19B4B0BEFDA4E51BC4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9D8CE913D89C05D96D87 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C04157C2984086BDB9481 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD02BB2ABE520A9D59956 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CB9C3F041DCFC22749133 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CCDCC78F896319A4544EE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C859128ED6DA4B4906C57 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C3252DE9AA7D7985AE514 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C67DFA840A3FAF812EB5A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute+AccessorySetup.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CFE9CE63AA6894FFCA456 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C83322D0B3BD74DFF9203 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2908F4404CA454B4981F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CF657BE052BE7BEF5F376 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeViews.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C715744C5BB258723DF42 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C27D677018E865301F340 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C975B6BE31406FE62A3C1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2A7EF0B7E261329CAD42 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C4279A28A7D6031F0D77C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeViews.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C4C7771B3780274E93DB4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CE43E01E4CEEBDF13BBE6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CB0998F313F8F5AA61D3E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicAccessState.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CB10456AF808B32973FD5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CF4088EFB3C2DC8B9C95E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CF1FDCE7AF959F917E83F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C7775F222624E7CBA4600 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C3493AEA431769AA635EE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C77E5932520A93EDD5F81 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C0DEABA55BDAA8FD77558 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CC6169F2D0285E119FACA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CC573CB746885FBA089EF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C5669D888B1F88B8A837A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CBE6D65912F02C73D4F0F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8F2D0C055C13A706ECCA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C861906D81112563D375E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CA5A64D1E3AFEB27EBB4A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C17F8B6BAA7FC650E8E2E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C122707855BD20A74D30B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CA33212824E525B294E57 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD9F60C198C740A609C9E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationDraft.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C53468500D8AE1992E0B0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C433D61EF78A00F773890 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8D702A95AB2175D4401C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD345E3932AA16A168BDE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C86A85C9414BF90447E34 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C1DDEBC4CBAA30A1AE2E3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C02CE63254DA1A71C44E1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9C6EB2737639F1B93EBC = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeViews.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C0C5BA32981518E888C7B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute+RoomPlan.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C81216469148F3B6FAA6D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CAD4004A29814FFAF88C7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8A9CB5B009BC3358E267 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/BuiltinAppsIndex.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C83FF23D1FF81E397CF5B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C6AE39CD16B5C0B857E9C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaExports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C864AB818A2C25D5A7551 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaImports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CC68E258789C40B2719CD = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaIndex.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9030AA46CD4C88E77578 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C152E7DEEE3B4ADB90D89 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioExports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8AAA8D71B8BE62B8872A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioImports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CA5227B04559FD8C67104 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioIndex.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8258DA76A351EE5D0CC5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C3B5D652C56A8B419C9F1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaExports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CFF8314855BB17A7C95F8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaImports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C7BC8889EA9FEA51EADFA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaIndex.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C33C31DBA1C7F04D3AF38 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Capabilities/NativeCapabilityRegistry.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CBED383EDD49AA4E70ED3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Capabilities/NativeCapabilityRequest.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C3DAE68DCBB2EC47299E8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppAppearance.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C81674438567263F42975 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppCategory.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CEBAB62B226C53E4C078E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppContext.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CDE2D2923A8E54C90479B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppEntryPointKind.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C4CDA723C71368FBBBF9D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppManifest.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8E009D00EC79B1BA202E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppModule.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CFB5E250BD012BA0B9B62 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppPresentation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C47E57C8022042DAC28BF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppRegistry.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C738A9E8AF865F6A7103C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CD4FCAA0CB44004A5BE44 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Core/NativeAppSessionEnvironment.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C545A00CF2BAA015B1EFE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Routing/NativeAppRoute.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2DD1A4343940FFA468BF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Routing/NativeAppRouter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CDE78A2095D69B17F15C1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Services/NativeAppNetworkBroker.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CE110ACDFD08C342F164C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Services/NativeAppOpenURLBroker.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CAD1E6B563F1F93492440 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Services/NativeAppPasteboardBroker.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C79E8E5A5A8F4E950516A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Services/NativeAppPlatformServices.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9F371D06672FE9617839 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Services/NativeAppStorageBroker.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C3D03078169028828B42A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Support/NativeAppJSON.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C32347AF6BD7939AA3BAB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C73A8BBC05B787F812305 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C315CEDECA45AF12B9A74 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSavedSourcesView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C8EF0410D07AEE3D1882C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2957C29FF52B2CB16665 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C9653972E449678F03DA7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CAFFD704848AD295B44CB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/RuntimeLogsView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C08CF27FF81DEEB2B914B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C0D2D67DB8649C2098B8C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CEA792F9F108829625F22 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CF3A97EE3DB81F077098A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CC8520129D14C9DC1A89A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 		AC1900000000000000000122 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -2320,6 +3592,7 @@
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeOpenClaw.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift" ,
+				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements+SkillSource.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift" ,
 				"Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift" ,
 				"Downstream/RuntimeCore/Environment/RuntimeEnvironment.swift" ,
@@ -2477,8 +3750,10 @@
 				"Downstream/SDK/HanlinApplicationLifecycle.swift" ,
 				"Downstream/SDK/HanlinApplicationMCP.swift" ,
 				"Downstream/SDK/HanlinApplicationModelConfiguration.swift" ,
+				"Downstream/SDK/HanlinApplicationNotificationDelegate.swift" ,
 				"Downstream/SDK/HanlinApplicationResources.swift" ,
 				"Downstream/SDK/HanlinApplicationScene.swift" ,
+				"Downstream/SDK/HanlinApplicationWorkspaceAccess.swift" ,
 				"Downstream/SDK/HanlinAssistantConversationHost.swift" ,
 				"Downstream/SDK/HanlinAssistantServices.swift" ,
 				"Downstream/SDK/HanlinConversationComposerView.swift" ,
@@ -2579,6 +3854,7 @@
 				"NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift" ,
 				"NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift" ,
 				"NativeAgentExtensions/UI/NativeUIRenderer.swift" ,
+				"NativeAgentExtensions/UI/NativeUIRetainedFileAccess+OriginalConversation.swift" ,
 				"NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift" ,
 				"NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift" ,
 				"NativeAppPlatform/Actions/NativeAppAction.swift" ,
@@ -2665,6 +3941,7 @@
 				"NativeAppPlatform/Capabilities/NativeCapabilityRegistry.swift" ,
 				"NativeAppPlatform/Capabilities/NativeCapabilityRequest.swift" ,
 				"NativeAppPlatform/Core/NativeAppAppearance.swift" ,
+				"NativeAppPlatform/Core/NativeAppAssistantProviding.swift" ,
 				"NativeAppPlatform/Core/NativeAppCategory.swift" ,
 				"NativeAppPlatform/Core/NativeAppContext.swift" ,
 				"NativeAppPlatform/Core/NativeAppEntryPointKind.swift" ,
@@ -2682,6 +3959,7 @@
 				"NativeAppPlatform/Services/NativeAppPasteboardBroker.swift" ,
 				"NativeAppPlatform/Services/NativeAppPlatformServices.swift" ,
 				"NativeAppPlatform/Services/NativeAppStorageBroker.swift" ,
+				"NativeAppPlatform/Support/ActivityViewController.swift" ,
 				"NativeAppPlatform/Support/NativeAppColor.swift" ,
 				"NativeAppPlatform/Support/NativeAppJSON.swift" ,
 				"Resource" ,
@@ -3031,6 +4309,10 @@
 				"AC1900000000000000000052" ,
 				"AC1900000000000000000055" ,
 				"AC1900000000000000000063" ,
+				"AC1500000000000000000005" ,
+				"AC1900000000000000000064" ,
+				"AC1E409F632DB8126D7CB1E2" ,
+				"AC1E8B7AA81067C4C11EC8B2" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -3303,6 +4585,132 @@
 				"AC1C66E1108C1E670D216E7A" ,
 				"AC1C730C079EA94BD6887991" ,
 				"AC1CDE04D87A479237C05C8E" ,
+				"AC1C01E8F51DABB7596CE05C" ,
+				"AC1CF77B1440CC968C850064" ,
+				"AC1C8134F9699E341E92863B" ,
+				"AC1C0C66A8DB00072156FD80" ,
+				"AC1CCABE11AA75D5037D5FF6" ,
+				"AC1C086CAEEA571C0C12F290" ,
+				"AC1CE521D4380880EC93524C" ,
+				"AC1C6B87770CB923115A543F" ,
+				"AC1C649175A3D52EE726041A" ,
+				"AC1CAAB2E91D2EFA5F345FA2" ,
+				"AC1CD91C11504B9A3141EF52" ,
+				"AC1C16EC0D62A80148CA2810" ,
+				"AC1CFB890B061698F8A2B113" ,
+				"AC1C14BC3DDB2B9B3F22D42E" ,
+				"AC1C25CC9C40E40EF33787F1" ,
+				"AC1C269B56C1A619717B6787" ,
+				"AC1CD1FD0C173E2CE5FF175E" ,
+				"AC1C9AA0B65A442E9F3616D0" ,
+				"AC1C931C594D98F7EBDEDFA6" ,
+				"AC1C87CE6A5CFACC7823A0C3" ,
+				"AC1C662605AEFCA56C2F1E78" ,
+				"AC1CD3B0416281DBD38F238A" ,
+				"AC1C4991AB7907C84E4FC541" ,
+				"AC1C6D38EFB90DAF3BF6250C" ,
+				"AC1C8783855F08F48146B206" ,
+				"AC1C2A34A0CFE351781D2767" ,
+				"AC1C07F3D829BFFE8F9D8F77" ,
+				"AC1C2DAE46D1A9E9BE01768E" ,
+				"AC1C764E8A1F9B6883D16B6D" ,
+				"AC1CE77171EBD93A6C57132B" ,
+				"AC1CECE76DB00BA32DF893D4" ,
+				"AC1C1F19B4B0BEFDA4E51BC4" ,
+				"AC1C9D8CE913D89C05D96D87" ,
+				"AC1C04157C2984086BDB9481" ,
+				"AC1CD02BB2ABE520A9D59956" ,
+				"AC1CB9C3F041DCFC22749133" ,
+				"AC1CCDCC78F896319A4544EE" ,
+				"AC1C859128ED6DA4B4906C57" ,
+				"AC1C3252DE9AA7D7985AE514" ,
+				"AC1C67DFA840A3FAF812EB5A" ,
+				"AC1CFE9CE63AA6894FFCA456" ,
+				"AC1C83322D0B3BD74DFF9203" ,
+				"AC1C2908F4404CA454B4981F" ,
+				"AC1CF657BE052BE7BEF5F376" ,
+				"AC1C715744C5BB258723DF42" ,
+				"AC1C27D677018E865301F340" ,
+				"AC1C975B6BE31406FE62A3C1" ,
+				"AC1C2A7EF0B7E261329CAD42" ,
+				"AC1C4279A28A7D6031F0D77C" ,
+				"AC1C4C7771B3780274E93DB4" ,
+				"AC1CE43E01E4CEEBDF13BBE6" ,
+				"AC1CB0998F313F8F5AA61D3E" ,
+				"AC1CB10456AF808B32973FD5" ,
+				"AC1CF4088EFB3C2DC8B9C95E" ,
+				"AC1CF1FDCE7AF959F917E83F" ,
+				"AC1C7775F222624E7CBA4600" ,
+				"AC1C3493AEA431769AA635EE" ,
+				"AC1C77E5932520A93EDD5F81" ,
+				"AC1C0DEABA55BDAA8FD77558" ,
+				"AC1CC6169F2D0285E119FACA" ,
+				"AC1CC573CB746885FBA089EF" ,
+				"AC1C5669D888B1F88B8A837A" ,
+				"AC1CBE6D65912F02C73D4F0F" ,
+				"AC1C8F2D0C055C13A706ECCA" ,
+				"AC1C861906D81112563D375E" ,
+				"AC1CA5A64D1E3AFEB27EBB4A" ,
+				"AC1C17F8B6BAA7FC650E8E2E" ,
+				"AC1C122707855BD20A74D30B" ,
+				"AC1CA33212824E525B294E57" ,
+				"AC1CD9F60C198C740A609C9E" ,
+				"AC1C53468500D8AE1992E0B0" ,
+				"AC1C433D61EF78A00F773890" ,
+				"AC1C8D702A95AB2175D4401C" ,
+				"AC1CD345E3932AA16A168BDE" ,
+				"AC1C86A85C9414BF90447E34" ,
+				"AC1C1DDEBC4CBAA30A1AE2E3" ,
+				"AC1C02CE63254DA1A71C44E1" ,
+				"AC1C9C6EB2737639F1B93EBC" ,
+				"AC1C0C5BA32981518E888C7B" ,
+				"AC1C81216469148F3B6FAA6D" ,
+				"AC1CAD4004A29814FFAF88C7" ,
+				"AC1C8A9CB5B009BC3358E267" ,
+				"AC1C83FF23D1FF81E397CF5B" ,
+				"AC1C6AE39CD16B5C0B857E9C" ,
+				"AC1C864AB818A2C25D5A7551" ,
+				"AC1CC68E258789C40B2719CD" ,
+				"AC1C9030AA46CD4C88E77578" ,
+				"AC1C152E7DEEE3B4ADB90D89" ,
+				"AC1C8AAA8D71B8BE62B8872A" ,
+				"AC1CA5227B04559FD8C67104" ,
+				"AC1C8258DA76A351EE5D0CC5" ,
+				"AC1C3B5D652C56A8B419C9F1" ,
+				"AC1CFF8314855BB17A7C95F8" ,
+				"AC1C7BC8889EA9FEA51EADFA" ,
+				"AC1C33C31DBA1C7F04D3AF38" ,
+				"AC1CBED383EDD49AA4E70ED3" ,
+				"AC1C3DAE68DCBB2EC47299E8" ,
+				"AC1C81674438567263F42975" ,
+				"AC1CEBAB62B226C53E4C078E" ,
+				"AC1CDE2D2923A8E54C90479B" ,
+				"AC1C4CDA723C71368FBBBF9D" ,
+				"AC1C8E009D00EC79B1BA202E" ,
+				"AC1CFB5E250BD012BA0B9B62" ,
+				"AC1C47E57C8022042DAC28BF" ,
+				"AC1C738A9E8AF865F6A7103C" ,
+				"AC1CD4FCAA0CB44004A5BE44" ,
+				"AC1C545A00CF2BAA015B1EFE" ,
+				"AC1C2DD1A4343940FFA468BF" ,
+				"AC1CDE78A2095D69B17F15C1" ,
+				"AC1CE110ACDFD08C342F164C" ,
+				"AC1CAD1E6B563F1F93492440" ,
+				"AC1C79E8E5A5A8F4E950516A" ,
+				"AC1C9F371D06672FE9617839" ,
+				"AC1C3D03078169028828B42A" ,
+				"AC1C32347AF6BD7939AA3BAB" ,
+				"AC1C73A8BBC05B787F812305" ,
+				"AC1C315CEDECA45AF12B9A74" ,
+				"AC1C8EF0410D07AEE3D1882C" ,
+				"AC1C2957C29FF52B2CB16665" ,
+				"AC1C9653972E449678F03DA7" ,
+				"AC1CAFFD704848AD295B44CB" ,
+				"AC1C08CF27FF81DEEB2B914B" ,
+				"AC1C0D2D67DB8649C2098B8C" ,
+				"AC1CEA792F9F108829625F22" ,
+				"AC1CF3A97EE3DB81F077098A" ,
+				"AC1CC8520129D14C9DC1A89A" ,
 			);
 			"name" = "MiniApps Shared Implementation";
 			"sourceTree" = "<group>";
@@ -3534,6 +4942,10 @@
 				"AC1900000000000000000050" ,
 				"AC1900000000000000000044" ,
 				"AC1900000000000000000062" ,
+				"AC1500000000000000000002" ,
+				"AC1800000000000000000003" ,
+				"AC1E15CE77C5FBAFFC47AC67" ,
+				"AC1EF364AE7DD5C87D78E58F" ,
 			);
 			"productName" = "HanlinMiniApps";
 			"productReference" = "F80000000000000000000002";
@@ -3611,7 +5023,7 @@
 			"name" = "HanlinMiniAppsShare";
 			"packageProductDependencies" = (
 				"C10000000000000000000019",
-				"AC1900000000000000000064",
+				"AC1FFA1F42462B3BE19E1A6A",
 				"AC1900000000000000000040",
 			);
 			"productName" = "HanlinMiniAppsShare";
@@ -3802,6 +5214,7 @@
 				"D7D5EE4C2DD590C500B89AAD" ,
 				"D786F6AE2E63DE70004DAC20" ,
 				"AC1900000000000000000001" ,
+				"AC1E55973218BB779E3F09F3" ,
 			);
 			"preferredProjectObjectVersion" = "77";
 			"productRefGroup" = "D7B6C3C22D50A55D004E3AD6";
@@ -4324,6 +5737,132 @@
 				"AC1CB6208C586041AF6D4ABF" ,
 				"AC1CF7732DE6B950FC597415" ,
 				"AC1C77737A671B2C338F1C07" ,
+				"AC1C8DBB853D9FDF8AF70170" ,
+				"AC1CC8CDEE6CEF5135401657" ,
+				"AC1C24444AF045A485D27120" ,
+				"AC1C9CC3DD6E3BF1A102F6BB" ,
+				"AC1C44E64BF4EE67CB6FC6B6" ,
+				"AC1C9939A5F1BE191F2E9952" ,
+				"AC1C6D43E526DDD9767A1829" ,
+				"AC1C67AA7005C799AD49CE68" ,
+				"AC1CF3E05ECC659B5357BB8A" ,
+				"AC1C9985C25F0D155FDF149F" ,
+				"AC1C0EF51B41CA5079CB335B" ,
+				"AC1C736C2435A6B0D153BB63" ,
+				"AC1C69445CE3EB141B0EC6D6" ,
+				"AC1C06060928C5FA04C5397E" ,
+				"AC1C933CC07C56F30815286D" ,
+				"AC1C886E9BCD504D7EA4E126" ,
+				"AC1C4DA11CA6B75FBF19613C" ,
+				"AC1CF73F6F24A904B2829297" ,
+				"AC1C9D1F38F413B482EBE7C2" ,
+				"AC1C6AD5521CFE3049F08852" ,
+				"AC1C39F4E429C29BCC8A58B8" ,
+				"AC1C8A332ED4E21319C8DF38" ,
+				"AC1C7EB82D65562D59976D8C" ,
+				"AC1CBCE8BF7239E87B694123" ,
+				"AC1CCFC9B80C6CD2A0BF75F4" ,
+				"AC1C1D57346BA321D449E42B" ,
+				"AC1C55B2B00567488595B0DE" ,
+				"AC1CB06A92B2D311143FAB05" ,
+				"AC1CA7A80E0EB5F9F18AFE3E" ,
+				"AC1CF755D654571348082010" ,
+				"AC1C4F84D335F4C8B626634C" ,
+				"AC1C04A0D18C48769E66A206" ,
+				"AC1CA56DF80F31E65BEFF797" ,
+				"AC1C1224576E583BD8B55FB9" ,
+				"AC1CCC3606D30D11EFAF98E9" ,
+				"AC1C98E5621524E9644CE394" ,
+				"AC1CEFA715787C08CB47B0CD" ,
+				"AC1C428896A5D925C5D16C5E" ,
+				"AC1CC5B850BDB7708635C766" ,
+				"AC1CA96571A0C05C9623A062" ,
+				"AC1C4DDA4EE4BA6962C38F9F" ,
+				"AC1C5277B2E7AD75BAB520BA" ,
+				"AC1C5097D1FB9CAE809C124E" ,
+				"AC1C4CC64C88C84E65E4D4A2" ,
+				"AC1CF5F0E9016814BFBF3C4F" ,
+				"AC1C71EC7471A2EBDE45BB24" ,
+				"AC1CAE4CA7415E547A55665C" ,
+				"AC1CE37B45D5EDD8B453BCD2" ,
+				"AC1CA4EFE3E97A1F8EA1464B" ,
+				"AC1C99CE109F9F0A650152B6" ,
+				"AC1C0F90ABCA4207AEA4AF1E" ,
+				"AC1C5BA76919430F473BD5B1" ,
+				"AC1CB83E3B65827D25BDF929" ,
+				"AC1CCDD9A114343131F893C4" ,
+				"AC1CC7A09227C873503E89DD" ,
+				"AC1C00F19303398C86421478" ,
+				"AC1C3DD0C4C72AABC85138FE" ,
+				"AC1C6491FB85942F420EF86C" ,
+				"AC1CA3C7C2C1385CBB1878B0" ,
+				"AC1C81989139D4D4F2F66C3D" ,
+				"AC1CACFEDA04B1FC2C48F69C" ,
+				"AC1C67E585541F2DD602A7CA" ,
+				"AC1C9040155CDC8B16172B6E" ,
+				"AC1CA411227612EBF6AFADF6" ,
+				"AC1CB35A9D42512BCB061745" ,
+				"AC1C91BC0392BFA760774831" ,
+				"AC1C7E470A2407671EA22CEB" ,
+				"AC1C8E971AD70F7F9CEAB886" ,
+				"AC1C309A74FFB97C1BDFC4E6" ,
+				"AC1C3E3E959B6F2FE82FCBB1" ,
+				"AC1C2A7239C05BDAC6F65910" ,
+				"AC1C082274A473750D2B96D7" ,
+				"AC1C7FB66D0D7309CECC37F7" ,
+				"AC1CB43DF6FFB9462CB1CA30" ,
+				"AC1C5057F371D521EB6F6EF6" ,
+				"AC1C5C5389B14A2C5797366A" ,
+				"AC1C6ED143A381DBE89A0E5E" ,
+				"AC1CA929E43BF2B5CCE09439" ,
+				"AC1CF543FCBD3CE03D0F4C8F" ,
+				"AC1CF230159CFCE7E30ADFA1" ,
+				"AC1C7DA7D381BFC86EE16868" ,
+				"AC1CB1EB2E47216F059E7B6A" ,
+				"AC1CE6F3FDC7E116B9BAD89E" ,
+				"AC1C82C4ED720D3C9D161393" ,
+				"AC1C4E782544BF1CFA7C00A7" ,
+				"AC1C81BEEC827B403342B306" ,
+				"AC1C0B8BF2C7FAEA66EECADE" ,
+				"AC1C2BADA6186D3BB5686BFE" ,
+				"AC1CDED7B84AA08B67BEA337" ,
+				"AC1C2079F1081F1B944FC8AD" ,
+				"AC1C67B58FD2F51481439311" ,
+				"AC1CCA5BB6D7E37773E3B8C2" ,
+				"AC1C24F63C43851681B8238F" ,
+				"AC1C0C390C373F573D21A902" ,
+				"AC1CF3181B0518971BA5E999" ,
+				"AC1C72BE101D36DF1AE9513C" ,
+				"AC1C0D69B36F7BB5CC6AA905" ,
+				"AC1C386E4DD455CB3DD465EF" ,
+				"AC1C521AA74EB0E1AE0859AB" ,
+				"AC1C423CBDAB1561353B70AE" ,
+				"AC1C8C2C5F2013A2831FB5DD" ,
+				"AC1C186E65DCCE29B6F2815B" ,
+				"AC1C03A5A5F00BABF1853B91" ,
+				"AC1CD568C4E9CDA5539264B8" ,
+				"AC1C538BC0250F3445B2C2A1" ,
+				"AC1C05095A6E581A64D2209D" ,
+				"AC1CD59DB6ADE692480E5641" ,
+				"AC1C9D4CD5DE4B386593298F" ,
+				"AC1CD16959583335D0718648" ,
+				"AC1C69CA6AAC2FED67FDDF6F" ,
+				"AC1CB8707987DF3E5C68D886" ,
+				"AC1C67D8268C748EC3E25385" ,
+				"AC1C1881802068E0C14FBEE3" ,
+				"AC1C0187EE2FEBC239462733" ,
+				"AC1CC460ABE94F709CF8D1A6" ,
+				"AC1C3069113A3AE5A5980BDA" ,
+				"AC1CC29020BA1143FA25909D" ,
+				"AC1CCF83579FA679A1CB7813" ,
+				"AC1CEECD3C7E5ED3E5442210" ,
+				"AC1C4AD325A6A33CB89B877A" ,
+				"AC1C3E983F14627D6A11E488" ,
+				"AC1C1DFA35EAE398E57121F4" ,
+				"AC1C0AAD3E5D874EB9C691CE" ,
+				"AC1CB76B9919A89284452354" ,
+				"AC1CFE77C51286FE6F4116BF" ,
+				"AC1C25AA6AD1CC80D3C657EE" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -5039,6 +6578,7 @@
 		F80000000000000000000015 = {
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HANLIN_MINIAPPS_SHORTCUTS";
 				OTHER_SWIFT_FLAGS = ("$(inherited)", "-Xcc", "-std=gnu++20", "-Xcc", "-DREACT_NATIVE_PRODUCTION=1", "-Xcc", "-DRN_DEBUG_STRING_CONVERTIBLE=0", "-Xcc", "-Wno-quoted-include-in-framework-header", "-Xcc", "-Wno-non-modular-include-in-framework-module", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge", "-Xcc", "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-FArtifacts/ModularFrameworks", "-Xcc", "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-IArtifacts/ReactModularHeaders", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IArtifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",);
 				SWIFT_ENABLE_EXPLICIT_MODULES = YES;
 				APS_ENVIRONMENT = "development";
@@ -5096,6 +6636,7 @@
 		F80000000000000000000016 = {
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HANLIN_MINIAPPS_SHORTCUTS";
 				OTHER_SWIFT_FLAGS = ("$(inherited)", "-Xcc", "-std=gnu++20", "-Xcc", "-DREACT_NATIVE_PRODUCTION=1", "-Xcc", "-DRN_DEBUG_STRING_CONVERTIBLE=0", "-Xcc", "-Wno-quoted-include-in-framework-header", "-Xcc", "-Wno-non-modular-include-in-framework-module", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge", "-Xcc", "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-FArtifacts/ModularFrameworks", "-Xcc", "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-IArtifacts/ReactModularHeaders", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IArtifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",);
 				SWIFT_ENABLE_EXPLICIT_MODULES = YES;
 				APS_ENVIRONMENT = "production";
@@ -5869,6 +7410,11 @@
 		AC170000000000000000000E = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/tree-sitter/swift-tree-sitter"; requirement = {kind = revision; revision = 08ef81eb8620617b55b08868126707ad72bf754f; }; };
 		AC1700000000000000000012 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/tree-sitter/tree-sitter"; requirement = {kind = revision; revision = da6fe9beb4f7f67beb75914ca8e0d48ae48d6406; }; };
 		AC1700000000000000000016 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/tree-sitter/tree-sitter-bash"; requirement = {kind = revision; revision = a06c2e4415e9bc0346c6b86d401879ffb44058f7; }; };
+		AC1E55973218BB779E3F09F3 = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit";
+			requirement = { kind = revision; revision = 2f4d762e0270e3b8766777cceb8ced527080e0d0; };
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -6141,7 +7687,17 @@
 			package = AC1900000000000000000001;
 			productName = HanlinExpoWidgetsExtension;
 		};
-		AC1900000000000000000064 = {
+		AC1E15CE77C5FBAFFC47AC67 = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1E55973218BB779E3F09F3;
+			productName = iTorahShortcutsKit;
+		};
+		AC1EF364AE7DD5C87D78E58F = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1E55973218BB779E3F09F3;
+			productName = iTorahShortcutsActions;
+		};
+		AC1FFA1F42462B3BE19E1A6A = {
 			isa = XCSwiftPackageProductDependency;
 			package = AC1900000000000000000001;
 			productName = HanlinMiniAppShareUI;

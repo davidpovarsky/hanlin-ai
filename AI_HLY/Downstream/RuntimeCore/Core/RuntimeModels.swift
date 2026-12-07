@@ -263,3 +263,17 @@ struct RuntimeManifest: Codable, Sendable {
     let runtimeBundle: BundleRecord
     let runtimes: [RuntimeRecord]
 }
+
+extension RuntimeOperationalState {
+    var localizationKey: String {
+        switch self {
+        case .unavailable: "Unavailable"
+        case .stopped: "Not prepared"
+        case .preparing: "Preparing"
+        case .ready: "Ready"
+        case .executing: "Executing"
+        case .failed: "Failed"
+        case .appRestartRequired: "App restart required"
+        }
+    }
+}

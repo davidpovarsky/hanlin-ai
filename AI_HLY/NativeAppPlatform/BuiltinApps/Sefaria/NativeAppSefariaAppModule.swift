@@ -22,13 +22,7 @@ struct NativeAppSefariaAppModule: NativeAppModule {
         NativeAppSefariaExports.rootView(context: context)
     }
 
-    func assistantTools(context: NativeAppContext) -> [NativeTool] {
-        NativeAppSefariaExports.assistantTools(context: context)
-    }
 
-    func chatCards(context: NativeAppContext) -> [NativeChatCardProvider] {
-        [NativeAppSefariaChatCardProvider()]
-    }
 
     var capabilityProjection: NativeCapabilityProjection {
         NativeCapabilityProjection(declarations: registration.descriptor.capabilities)

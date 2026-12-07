@@ -1,0 +1,64 @@
+{
+  "nativeRootManifestSHA256": "3acb57ed42af18db96ffcc1bd98266376bf2c061510458b65ddaae8ae1ab223b",
+  "nativeDumpSHA256": "209d867346c9820b562fa0077200680f2e8355417115a8b73107744d369db2ac",
+  "sourceRootRelocationOnly": true,
+  "targets": 129,
+  "products": 58,
+  "dependencies": 27,
+  "idempotent": true,
+  "originalOccupiedBuildIDPreserved": true,
+  "newShareProductID": "AC1FFA1F42462B3BE19E1A6A",
+  "nativeTargetChangesAllowed": [
+    "AI_HLYTests",
+    "HanlinMiniAppsShare"
+  ],
+  "inventory": {
+    "applications": 2,
+    "extensions": 11,
+    "shippingTargets": 13
+  },
+  "changedObjects": [
+    {
+      "id": "AC1900000000000000000122",
+      "beforeKind": null,
+      "afterKind": "PBXFileReference",
+      "name": null
+    },
+    {
+      "id": "AC1900000000000000000123",
+      "beforeKind": null,
+      "afterKind": "PBXBuildFile",
+      "name": null
+    },
+    {
+      "id": "AC1A2FD9C72C61B8DF6EAB53",
+      "beforeKind": "PBXBuildFile",
+      "afterKind": "PBXBuildFile",
+      "name": null
+    },
+    {
+      "id": "AC1AF61019ACF70564084A0F",
+      "beforeKind": "PBXNativeTarget",
+      "afterKind": "PBXNativeTarget",
+      "name": "HanlinMiniAppsShare"
+    },
+    {
+      "id": "AC1E55973218BB779E3F09F3",
+      "beforeKind": "XCRemoteSwiftPackageReference",
+      "afterKind": "XCRemoteSwiftPackageReference",
+      "name": null
+    },
+    {
+      "id": "AC1FFA1F42462B3BE19E1A6A",
+      "beforeKind": null,
+      "afterKind": "XCSwiftPackageProductDependency",
+      "name": "HanlinMiniAppShareUI"
+    },
+    {
+      "id": "B10000000000000000000005",
+      "beforeKind": "PBXSourcesBuildPhase",
+      "afterKind": "PBXSourcesBuildPhase",
+      "name": null
+    }
+  ]
+}

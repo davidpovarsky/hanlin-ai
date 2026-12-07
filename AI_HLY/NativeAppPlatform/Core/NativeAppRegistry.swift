@@ -37,21 +37,8 @@ final class NativeAppRegistry {
         return modulesByID[id]
     }
 
-    func allAssistantTools() -> [NativeTool] {
-        let context = NativeAppContext()
-        return allAssistantTools(context: context)
-    }
 
-    func allAssistantTools(context: NativeAppContext) -> [NativeTool] {
-        allAssistantToolsWithOwners(context: context).map { $0.tool }
-    }
 
-    func allAssistantToolsWithOwners(context: NativeAppContext) -> [(tool: NativeTool, sourceApp: NativeAppManifest)] {
-        ensureBuiltinsRegistered()
-        return allModules().flatMap { module in
-            module.assistantTools(context: context).map { (tool: $0, sourceApp: module.manifest) }
-        }
-    }
 
     func allCapabilityProjections(context: NativeAppContext = NativeAppContext()) -> [String: NativeCapabilityProjection] {
         ensureBuiltinsRegistered()

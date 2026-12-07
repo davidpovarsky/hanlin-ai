@@ -23,12 +23,6 @@ enum NativeAppTextStudioExports {
         )
     }
 
-    static func assistantTools(context: NativeAppContext) -> [NativeTool] {
-        [
-            NativeAppTextStudioAnalyzeTool(service: service()),
-            NativeAppTextStudioTransformTool(service: service())
-        ]
-    }
 }
 
 extension NativeAppStorageBroker: TextStudioStorage {

@@ -1,0 +1,10 @@
+test_malformed_receipt_rejects_without_rewriting_it (test_manifest_receipt.ManifestReceiptTests.test_malformed_receipt_rejects_without_rewriting_it) ... ok
+test_missing_receipt_rejects_without_creating_it (test_manifest_receipt.ManifestReceiptTests.test_missing_receipt_rejects_without_creating_it) ... ok
+test_original_stale_package_gate_remains_read_only (test_manifest_receipt.ManifestReceiptTests.test_original_stale_package_gate_remains_read_only) ... ok
+test_semantically_equal_receipt_accepts_different_json_format_without_writes (test_manifest_receipt.ManifestReceiptTests.test_semantically_equal_receipt_accepts_different_json_format_without_writes) ... ok
+test_unchanged_package_does_not_hide_changed_source_hash (test_manifest_receipt.ManifestReceiptTests.test_unchanged_package_does_not_hide_changed_source_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.025s
+
+OK

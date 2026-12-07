@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "against": "eb540223bd32aa56838462f04043d565c819df49",
+      "exit": 2,
+      "stdout": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift:400: new blank line at EOF.\n",
+      "inheritedExactFiles": [
+        {
+          "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+          "blob": "25025c00e20403f24e8d0545288a55b9f120735d",
+          "identicalParents": [
+            "e19155df9f18c94fdbeab7767b7e86ca33856478"
+          ]
+        }
+      ]
+    },
+    {
+      "against": "e19155df9f18c94fdbeab7767b7e86ca33856478",
+      "exit": 2,
+      "stdout": "docs/qa/share-rich-document-extension-compile-20261206/native/module.stderr:2: trailing whitespace.\n+  6 | \ndocs/qa/share-rich-document-extension-compile-20261206/native/module.stderr:7: trailing whitespace.\n+ 10 | \ndocs/qa/share-rich-document-extension-compile-20261206/native/module.stderr:27: trailing whitespace.\n+  6 | \ndocs/qa/share-rich-document-extension-compile-20261206/native/module.stderr:32: trailing whitespace.\n+ 10 | \n",
+      "inheritedExactFiles": [
+        {
+          "path": "docs/qa/share-rich-document-extension-compile-20261206/native/module.stderr",
+          "blob": "d553ad529389f3e6d0ea30eac9408c4a0d26e27f",
+          "identicalParents": [
+            "eb540223bd32aa56838462f04043d565c819df49"
+          ]
+        }
+      ]
+    }
+  ],
+  "newWhitespaceDefect": false,
+  "decision": "Preserve exact upstream generated binding and original compiler stderr. Both warnings map to unchanged parent blobs; no evidence or generated source rewritten to silence diagnostics."
+}
