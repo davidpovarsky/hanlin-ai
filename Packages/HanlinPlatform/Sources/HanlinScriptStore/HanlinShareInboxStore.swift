@@ -60,7 +60,10 @@ public struct HanlinShareInboxStore: Sendable {
         let id = UUID()
         let staging = try stagingDirectory(id)
         try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: false, attributes: Self.protection)
+        let descriptor = try Self.openStagingDirectory(staging)
+        defer { close(descriptor) }
         try Self.createDirectory(staging.appending(path: "Files", directoryHint: .isDirectory))
+        try Self.writeStagingOwnership(id, at: staging, descriptor: descriptor)
         return id
     }
 
@@ -135,9 +138,20 @@ public struct HanlinShareInboxStore: Sendable {
         return batch
     }
 
+    /// A reopened store may abort the original staging directory. Legacy or
+    /// unbound staging is preserved; the current path is never adopted as proof.
     public func abort(_ id: UUID) throws {
         let staging = try stagingDirectory(id)
         try Self.requireDirectory(staging)
+        let descriptor = try Self.openStagingDirectory(staging)
+        defer { close(descriptor) }
+        let receipt = try Self.readStagingOwnership(id, at: staging, descriptor: descriptor)
+        let current = try Self.requireCurrentStagingDirectory(staging, descriptor: descriptor)
+        guard receipt == StagingOwnershipReceipt(batchID: id, identity: current) else {
+            throw HanlinShareInboxError.invalidPath
+        }
+        // This action-time check cannot lock the pathname against substitution
+        // after the check. Keep the original directory FD alive through removal.
         try FileManager.default.removeItem(at: staging)
     }
 
@@ -256,6 +270,138 @@ public struct HanlinShareInboxStore: Sendable {
         let next = try commit(nextID, items: items)
         try Self.writeRecord(RetryRecord(originalID: id, batchID: next.id), to: recordURL)
         return next
+    }
+
+    private static let stagingOwnershipName = ".hanlin-staging-ownership-v1.json"
+    private static let maximumStagingOwnershipBytes = 4096
+
+    private struct StagingOwnershipReceipt: Codable, Equatable {
+        let schemaVersion: Int
+        let batchID: UUID
+        let device: Int64
+        let inode: UInt64
+        let birthSeconds: Int64
+        let birthNanoseconds: Int64
+
+        init(batchID: UUID, identity: stat) {
+            schemaVersion = 1
+            self.batchID = batchID
+            device = Int64(identity.st_dev)
+            inode = UInt64(identity.st_ino)
+            birthSeconds = Int64(identity.st_birthtimespec.tv_sec)
+            birthNanoseconds = Int64(identity.st_birthtimespec.tv_nsec)
+        }
+    }
+
+    private static func openStagingDirectory(_ url: URL) throws -> Int32 {
+        let descriptor = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard descriptor >= 0 else { throw HanlinShareInboxError.invalidPath }
+        do {
+            _ = try requireCurrentStagingDirectory(url, descriptor: descriptor)
+            return descriptor
+        } catch {
+            close(descriptor)
+            throw error
+        }
+    }
+
+    private static func requireCurrentStagingDirectory(_ url: URL, descriptor: Int32) throws -> stat {
+        var retained = stat(), current = stat()
+        guard url.isFileURL, fstat(descriptor, &retained) == 0,
+              lstat(url.path, &current) == 0,
+              retained.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+              current.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+              retained.st_dev == current.st_dev, retained.st_ino == current.st_ino,
+              retained.st_birthtimespec.tv_sec == current.st_birthtimespec.tv_sec,
+              retained.st_birthtimespec.tv_nsec == current.st_birthtimespec.tv_nsec else {
+            throw HanlinShareInboxError.invalidPath
+        }
+        return retained
+    }
+
+    private static func stagingOwnershipData(_ receipt: StagingOwnershipReceipt) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(receipt)
+    }
+
+    private static func requireCurrentStagingReceipt(_ url: URL, descriptor: Int32) throws -> stat {
+        var retained = stat(), current = stat()
+        guard fstat(descriptor, &retained) == 0, lstat(url.path, &current) == 0,
+              retained.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+              current.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+              retained.st_nlink == 1, current.st_nlink == 1,
+              retained.st_dev == current.st_dev, retained.st_ino == current.st_ino else {
+            throw HanlinShareInboxError.invalidFile
+        }
+        return retained
+    }
+
+    private static func writeStagingOwnership(_ id: UUID, at staging: URL, descriptor: Int32) throws {
+        let identity = try requireCurrentStagingDirectory(staging, descriptor: descriptor)
+        let receipt = StagingOwnershipReceipt(batchID: id, identity: identity)
+        let data = try stagingOwnershipData(receipt)
+        guard data.count <= maximumStagingOwnershipBytes else { throw HanlinShareInboxError.invalidFile }
+        let receiptURL = staging.appending(path: stagingOwnershipName)
+        let receiptFD = openat(descriptor, stagingOwnershipName,
+            O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0o600)
+        guard receiptFD >= 0 else { throw HanlinShareInboxError.invalidFile }
+        let handle = FileHandle(fileDescriptor: receiptFD, closeOnDealloc: true)
+        defer { try? handle.close() }
+        _ = try requireCurrentStagingReceipt(receiptURL, descriptor: receiptFD)
+        try handle.write(contentsOf: data)
+        if !protection.isEmpty {
+            _ = try requireCurrentStagingDirectory(staging, descriptor: descriptor)
+            _ = try requireCurrentStagingReceipt(receiptURL, descriptor: receiptFD)
+            try FileManager.default.setAttributes(protection, ofItemAtPath: receiptURL.path)
+        }
+        try handle.synchronize()
+        let written = try requireCurrentStagingReceipt(receiptURL, descriptor: receiptFD)
+        let current = try requireCurrentStagingDirectory(staging, descriptor: descriptor)
+        guard written.st_size == Int64(data.count),
+              receipt == StagingOwnershipReceipt(batchID: id, identity: current) else {
+            throw HanlinShareInboxError.invalidPath
+        }
+    }
+
+    private static func readStagingOwnership(_ id: UUID, at staging: URL,
+                                             descriptor: Int32) throws -> StagingOwnershipReceipt {
+        let identity = try requireCurrentStagingDirectory(staging, descriptor: descriptor)
+        let receiptURL = staging.appending(path: stagingOwnershipName)
+        // Nonblocking open prevents a substituted FIFO from waiting before the
+        // regular-file check. A symlink or a shared hard link is never a receipt.
+        let receiptFD = openat(descriptor, stagingOwnershipName, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC)
+        guard receiptFD >= 0 else { throw HanlinShareInboxError.invalidFile }
+        let handle = FileHandle(fileDescriptor: receiptFD, closeOnDealloc: true)
+        defer { try? handle.close() }
+        let before = try requireCurrentStagingReceipt(receiptURL, descriptor: receiptFD)
+        guard before.st_size > 0, before.st_size <= Int64(maximumStagingOwnershipBytes),
+              let data = try handle.read(upToCount: maximumStagingOwnershipBytes + 1),
+              Int64(data.count) == before.st_size,
+              (try handle.read(upToCount: 1) ?? Data()).isEmpty else {
+            throw HanlinShareInboxError.invalidFile
+        }
+        let after = try requireCurrentStagingReceipt(receiptURL, descriptor: receiptFD)
+        guard before.st_size == after.st_size,
+              before.st_mtimespec.tv_sec == after.st_mtimespec.tv_sec,
+              before.st_mtimespec.tv_nsec == after.st_mtimespec.tv_nsec,
+              before.st_ctimespec.tv_sec == after.st_ctimespec.tv_sec,
+              before.st_ctimespec.tv_nsec == after.st_ctimespec.tv_nsec else {
+            throw HanlinShareInboxError.invalidFile
+        }
+        let receipt: StagingOwnershipReceipt
+        do { receipt = try JSONDecoder().decode(StagingOwnershipReceipt.self, from: data) }
+        catch { throw HanlinShareInboxError.invalidBatch }
+        // This private schema has one canonical encoding. Reject extra or
+        // duplicate keys, alternate types/spellings and unsupported versions.
+        guard receipt.schemaVersion == 1, receipt.batchID == id,
+              data == (try stagingOwnershipData(receipt)) else {
+            throw HanlinShareInboxError.invalidBatch
+        }
+        guard receipt == StagingOwnershipReceipt(batchID: id, identity: identity) else {
+            throw HanlinShareInboxError.invalidPath
+        }
+        return receipt
     }
 
     private struct RetryRecord: Codable {
