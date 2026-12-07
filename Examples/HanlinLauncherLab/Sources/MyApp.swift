@@ -1214,15 +1214,19 @@ private struct LabChat: View {
         // trailing space makes the requested near-top position reachable even
         // before the assistant has generated any text.
         var mounted = false
+        var lastFrames: [CGRect] = []
         for attempt in 0..<14 {
             guard !Task.isCancelled, sendAnchorID == id, holdSendAnchor else { finishSendFlight(id); return }
             if sendFrames.frame("target:row") != nil, sendFrames.frame("viewport") != nil {
                 mounted = true
                 // The lazy row may be measured before its individual chips
                 // or text. Allow their real target geometry to arrive too.
-                if flightParts.allSatisfy({ sendFrames.frame("target:" + $0.id) != nil }) || attempt >= 12 { break }
+                let measured = flightParts.compactMap { sendFrames.frame("target:" + $0.id) }
+                if measured.count == flightParts.count, measured == lastFrames { break }
+                lastFrames = measured
+                if attempt >= 12 { break }
             }
-            if attempt == 5 {
+            if attempt == 5 && !mounted {
                 // A send from a distant historical offset may not have mounted
                 // the new lazy row. Bring it into layout without animating twice.
                 transcriptPosition.scrollTo(id: id, anchor: .init(x: 0.5, y: 0.08))
@@ -1257,6 +1261,10 @@ private struct LabChat: View {
            let sample = Double(arg.split(separator: "=").last ?? ""), flightID == id, !resolved.isEmpty {
             flightParts = resolved
             transcriptPosition.scrollTo(id: id, anchor: anchor)
+            // Freeze a frame of the real presentation only after the
+            // target has had a chance to settle in the actual transcript.
+            try? await Task.sleep(for: .milliseconds(100))
+            guard !Task.isCancelled, flightID == id else { return }
             flightProgress = CGFloat(min(1, max(0, sample)))
             return
         }
@@ -1277,7 +1285,23 @@ private struct LabChat: View {
             transcriptPosition.scrollTo(id: id, anchor: anchor)
             flightProgress = 1
         } completion: {
-            finishSendFlight(id)
+            // A final non-animated layout pass uses the actual destination
+            // center. Only then swap in the already mounted real row.
+            guard flightID == id else { finishSendFlight(id); return }
+            var transaction = Transaction(animation: nil)
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                flightParts = flightParts.map { part in
+                    .init(id: part.id, source: part.source,
+                          destination: HanlinSendGeometry.arrivalFrame(predicted: part.destination,
+                              actual: sendFrames.frame("target:" + part.id), progress: 1),
+                          visual: part.visual)
+                }
+            }
+            Task { @MainActor in
+                await Task.yield()
+                finishSendFlight(id)
+            }
         }
     }
 
@@ -1569,7 +1593,7 @@ private struct LabChat: View {
                         sendMaterial: liquidFlightPart.flatMap { part in
                             flightComposerFrame.map { frame in
                                 AnyView(HanlinLiquidSendMaterial(part: part, composer: frame,
-                                    progress: flightProgress).transition(.identity))
+                                    progress: flightProgress, liveTargets: sendFrames).transition(.identity))
                             }
                         },
                         activeDrawer: hasDrawer ? HanlinOrganizerDrawer(height: drawerHeight,
@@ -1643,7 +1667,7 @@ private struct LabChat: View {
                     HanlinMessageSendTransition(parts: flightParts, progress: flightProgress,
                         composerFrame: flightLiveComposerFrame ?? flightComposerFrame,
                         sharedMaterial: liquidFlightPart != nil,
-                        initialComposerFrame: flightComposerFrame)
+                        initialComposerFrame: flightComposerFrame, liveTargets: sendFrames)
                         .transition(.identity)
                 }
             }

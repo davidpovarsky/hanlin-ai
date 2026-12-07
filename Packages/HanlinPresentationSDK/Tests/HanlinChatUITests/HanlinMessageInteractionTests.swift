@@ -168,6 +168,19 @@ struct HanlinSendGeometryTests {
         }
     }
 
+    @Test func arrivalUsesRealTargetCenterWithoutRelayout() {
+        let predicted = CGRect(x: 680, y: 150, width: 70, height: 42)
+        let live = CGRect(x: 664, y: 142, width: 70, height: 42)
+        #expect(HanlinSendGeometry.arrivalFrame(predicted: predicted, actual: live, progress: 0.5) == predicted)
+        #expect(HanlinSendGeometry.arrivalFrame(predicted: predicted, actual: live, progress: 1) == live)
+        for i in 0...100 {
+            let p = CGFloat(i)/100
+            let corrected = HanlinSendGeometry.arrivalFrame(predicted: predicted, actual: live, progress: p)
+            #expect(corrected.size == predicted.size)
+            #expect(corrected.minX >= live.minX && corrected.minX <= predicted.minX)
+        }
+    }
+
     @Test func textLayoutFitsWithoutChangingItsMeasuredLineWidth() {
         let final = CGSize(width: 75, height: 42)
         #expect(HanlinSendGeometry.textScale(destination: final, current: final) == 1)
