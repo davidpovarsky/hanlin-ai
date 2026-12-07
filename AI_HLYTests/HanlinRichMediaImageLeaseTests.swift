@@ -250,7 +250,8 @@ struct HanlinRichMediaImageLeaseTests {
         let recorder = ImageLeaseGalleryRecorder()
         do {
             try await withImageLeaseGallery(control, store: store, recorder: recorder) { host in
-                let load = try await leaseGalleryButton(hanlinRichMediaString("Load images"), in: host.view)
+                let load = try await leaseGalleryButton(hanlinRichMediaString("Load images"), in: host.view,
+                    recorder: recorder)
                 try #require(load.accessibilityActivate(), "The shipping Gallery consent button must actually activate")
                 _ = try await leaseGalleryButton(fixed.description, in: host.view)
                 let retiredButton = try await leaseGalleryButton(first.description, in: host.view)
@@ -580,6 +581,7 @@ private func withImageLeaseGallery(_ control: ImageLeaseGalleryControl, store: H
 @MainActor
 private func leaseGalleryWait(_ phase: String,
     evidence: @MainActor () -> [String: String] = { [:] },
+    failureEvidence: @MainActor () -> Void = {},
     _ condition: @MainActor () -> Bool) async throws {
     let clock = ContinuousClock(), deadline = clock.now.advanced(by: .seconds(3))
     let started = ProcessInfo.processInfo.systemUptime
@@ -601,6 +603,7 @@ private func leaseGalleryWait(_ phase: String,
                 Attachment.record(try JSONSerialization.data(withJSONObject: report,
                     options: [.prettyPrinted, .sortedKeys]), named: "image-lease-native-wait-failure.json")
             } catch { Issue.record("Could not preserve original Gallery wait evidence: \(error)") }
+            failureEvidence()
         }
     }
     while !condition(), clock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
@@ -609,7 +612,8 @@ private func leaseGalleryWait(_ phase: String,
 }
 
 @MainActor
-private func leaseGalleryButton(_ label: String, in view: UIView) async throws -> NSObject {
+private func leaseGalleryButton(_ label: String, in view: UIView,
+    recorder: ImageLeaseGalleryRecorder? = nil) async throws -> NSObject {
     try await leaseGalleryWait("enabled original button: " + label, evidence: {
         let button = leaseGalleryElement(label: label, in: view)
         let window = view.window
@@ -622,12 +626,98 @@ private func leaseGalleryButton(_ label: String, in view: UIView) async throws -
                 "sceneState": String(describing: window?.windowScene?.activationState),
                 "viewFrame": NSCoder.string(for: view.frame),
                 "nativeAccessibilityOutline": leaseGalleryAccessibilityOutline(in: view)]
+    }, failureEvidence: {
+        leaseGalleryRecordFailedNativeState(label: label, in: view, recorder: recorder)
     }) {
         view.layoutIfNeeded()
         guard let button = leaseGalleryElement(label: label, in: view) else { return false }
         return !button.accessibilityTraits.contains(.notEnabled)
     }
     return try #require(leaseGalleryElement(label: label, in: view))
+}
+
+
+/// Observe the original failed wait before its existing host cleanup. This runs
+/// only after the original predicate has failed; it does not supply AX elements,
+/// activate controls, request screen updates, or extend the original deadline.
+@MainActor
+private func leaseGalleryRecordFailedNativeState(label: String, in view: UIView,
+    recorder: ImageLeaseGalleryRecorder?) {
+    let window = view.window
+    var rows: [[String: String]] = []
+    func visit(_ current: UIView, depth: Int) {
+        guard depth < 32, rows.count < 128 else { return }
+        rows.append([
+            "depth": String(depth), "class": String(describing: type(of: current)),
+            "frame": NSCoder.string(for: current.frame),
+            "bounds": NSCoder.string(for: current.bounds),
+            "alpha": String(describing: current.alpha), "hidden": String(current.isHidden),
+            "interactionEnabled": String(current.isUserInteractionEnabled),
+            "isAccessibilityElement": String(current.isAccessibilityElement),
+            "accessibilityElementsHidden": String(current.accessibilityElementsHidden),
+            "accessibilityViewIsModal": String(current.accessibilityViewIsModal),
+            "sameWindow": String(current.window === window)
+        ])
+        for child in current.subviews { visit(child, depth: depth + 1) }
+    }
+    visit(view, depth: 0)
+    var report: [String: Any] = [
+        "scope": "Observed native state after the original failed Gallery wait; no causal result inferred",
+        "expectedLabel": label, "viewAttached": window != nil,
+        "voiceOverRunning": UIAccessibility.isVoiceOverRunning,
+        "galleryAppearances": recorder.map { String($0.appearances) } ?? "not supplied",
+        "galleryDisappearances": recorder.map { String($0.disappearances) } ?? "not supplied",
+        "editorAttached": recorder.map { window != nil && $0.editor?.window === window } ?? false,
+        "nativeViews": rows,
+        "nativeViewTraversalBound": ["depth": 32, "rows": 128],
+        "captureRequestedScreenUpdates": false
+    ]
+    if let window {
+        report["window"] = [
+            "frame": NSCoder.string(for: window.frame),
+            "bounds": NSCoder.string(for: window.bounds),
+            "hidden": String(window.isHidden), "key": String(window.isKeyWindow),
+            "alpha": String(describing: window.alpha),
+            "level": String(describing: window.windowLevel.rawValue),
+            "rootController": window.rootViewController.map { String(describing: type(of: $0)) } ?? "nil",
+            "sceneActivationState": window.windowScene.map { String($0.activationState.rawValue) } ?? "nil"
+        ]
+        report["sceneWindows"] = (window.windowScene?.windows ?? []).map { candidate in
+            [
+                "sameWindow": String(candidate === window),
+                "key": String(candidate.isKeyWindow), "hidden": String(candidate.isHidden),
+                "frame": NSCoder.string(for: candidate.frame),
+                "alpha": String(describing: candidate.alpha)
+            ]
+        }
+        let size = window.bounds.size
+        if size.width.isFinite, size.height.isFinite,
+           size.width > 0, size.height > 0, size.width <= 2048, size.height <= 2048 {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            format.opaque = false
+            format.preferredRange = .standard
+            var complete = false
+            let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+                complete = window.drawHierarchy(in: CGRect(origin: .zero, size: size),
+                                                afterScreenUpdates: false)
+            }
+            report["captureComplete"] = complete
+            report["captureScale"] = image.scale
+            if let data = image.pngData() {
+                report["captureBytes"] = data.count
+                Attachment.record(data, named: "image-lease-failed-native-window.png")
+            } else {
+                report["captureUnavailable"] = "The observed native image has no PNG representation"
+            }
+        } else {
+            report["captureUnavailable"] = "Window size is outside the bounded diagnostic capture"
+        }
+    }
+    do {
+        Attachment.record(try JSONSerialization.data(withJSONObject: report,
+            options: [.prettyPrinted, .sortedKeys]), named: "image-lease-failed-native-state.json")
+    } catch { Issue.record("Could not preserve failed Gallery native state: \(error)") }
 }
 
 /// Retain bounded failure evidence from the same public native AX graph.
