@@ -1,0 +1,17 @@
+{
+  "at": 1796675887.3457968,
+  "pid": 2255449,
+  "pgid": 2255449,
+  "exitCode": -15,
+  "observerDrained": true,
+  "monitorErrors": [
+    {
+      "at": 1796675887.3445332,
+      "type": "IsADirectoryError",
+      "message": "[Errno 21] Is a directory: '/mnt/development/projects/worktrees/hanlin-shortcuts-routing-3be487f3/Evidence/ShortcutsExecutionTargets-20261207/continuation/controller-probes01/receipt_write_failure/RUNNING.json'",
+      "phase": "controller"
+    }
+  ],
+  "producerStoppedAtOrBefore": 1796675887.3458235,
+  "elapsed": 0.003889799118041992
+}

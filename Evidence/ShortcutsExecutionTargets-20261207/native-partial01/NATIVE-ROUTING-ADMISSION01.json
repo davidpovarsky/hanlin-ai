@@ -1,0 +1,112 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "phase": "original modular host build + generated metadata",
+  "before": {
+    "at": 1796675013.953898,
+    "pageBytes": 16384,
+    "vm": {
+      "Pages free": 5986,
+      "Pages active": 164955,
+      "Pages inactive": 158661,
+      "Pages speculative": 5802,
+      "Pages throttled": 0,
+      "Pages wired down": 451755,
+      "Pages purgeable": 1031,
+      "Translation faults": 22852752715,
+      "Pages copy-on-write": 490874415,
+      "Pages zero filled": 14300422519,
+      "Pages reactivated": 852933331,
+      "Pages purged": 52416351,
+      "File-backed pages": 132009,
+      "Anonymous pages": 197409,
+      "Pages stored in compressor": 663522,
+      "Pages occupied by compressor": 227889,
+      "Decompressions": 887384037,
+      "Compressions": 1239080831,
+      "Pageins": 651137918,
+      "Pageouts": 2652436,
+      "Swapins": 17719913,
+      "Swapouts": 21561688
+    },
+    "pressureLevel": 1,
+    "swapUsedBytes": 6970807418.88,
+    "reclaimableBytesConservative": 2355970048,
+    "freeBytes": 20006637568,
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+  },
+  "current": {
+    "at": 1796675017.145395,
+    "pageBytes": 16384,
+    "vm": {
+      "Pages free": 4065,
+      "Pages active": 163588,
+      "Pages inactive": 159294,
+      "Pages speculative": 3397,
+      "Pages throttled": 0,
+      "Pages wired down": 458066,
+      "Pages purgeable": 667,
+      "Translation faults": 22852826827,
+      "Pages copy-on-write": 490876551,
+      "Pages zero filled": 14300439606,
+      "Pages reactivated": 852933359,
+      "Pages purged": 52416367,
+      "File-backed pages": 122248,
+      "Anonymous pages": 204031,
+      "Pages stored in compressor": 658302,
+      "Pages occupied by compressor": 226638,
+      "Decompressions": 887390373,
+      "Compressions": 1239080831,
+      "Pageins": 651143230,
+      "Pageouts": 2652436,
+      "Swapins": 17720265,
+      "Swapouts": 21561688
+    },
+    "pressureLevel": 1,
+    "swapUsedBytes": 6962418810.88,
+    "reclaimableBytesConservative": 2125168640,
+    "freeBytes": 20000395264,
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n"
+  },
+  "growth": {
+    "swapUsedBytes": -8388608.0,
+    "Swapouts": 0
+  },
+  "pageoutDeltaDiagnosticOnly": 0,
+  "budgets": {
+    "incrementalRSSBytes": 1342177280,
+    "concurrentRSSGrowthBytes": 805306368,
+    "OSMemoryMarginBytes": 402653184,
+    "incrementalDiskBytes": 4294967296,
+    "concurrentDiskGrowthBytes": 2147483648,
+    "OSDiskMarginBytes": 4294967296
+  },
+  "requiredMemoryBytes": 2550136832,
+  "requiredDiskBytes": 10737418240,
+  "admitted": false,
+  "scopeCollision": [],
+  "activeProcesses": [
+    {
+      "pid": 69063,
+      "ppid": 68829,
+      "pgid": 69063,
+      "rssBytes": 15024128,
+      "cpuPercent": 0.0,
+      "elapsed": "15:08",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-single-core-runtime-bb3-c301f032/.native-runtime/lorvex-bb3-native-runtime/Products/final-c301f032-ipad-flow-overlay-bb3bc722-mac2-en-r1.xctestrun -destination platform=iOS Simulator,id=DC2E0061-6ADC-4563-BD77-8FE5D03B660E -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/lorvex-single-core-runtime-bb3-c301f032/.native-validation/final-c301f032/ipad-flow-overlay-bb3bc722-mac2-en-r1/acceptance.xcresult -only-testing:LorvexMobileUITests/TaskWorkspaceInteractionIntegrationTests/testOriginalFlowOverlaysRespectHanlinLauncherBounds test-without-building"
+    },
+    {
+      "pid": 77688,
+      "ppid": 77608,
+      "pgid": 77688,
+      "rssBytes": 271466496,
+      "cpuPercent": 11.9,
+      "elapsed": "01:30",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/caches/managed/derived/b496776e3d6261b7aacb0b2d/Build/Products/GSDScreenshots-matrix-events-repro2-1ad7ec7f-mac2-r1.xctestrun -destination platform=iOS Simulator,id=9A412016-80FA-4BA2-A47F-98D283A0CA51 -destination-timeout 90 -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/gsd-matrix-runtime-1ad-c301f032/.native-validation/native-events-repro2-ipad-en-1ad7ec7f-mac2-r1/native.xcresult -testLanguage en -testRegion US -test-iterations 2 -test-repetition-relaunch-enabled YES -only-testing:GSDScreenshotTests/GSDCloudReleaseUITests/testMatrixCardCenterOpensEditorWithOriginalLauncherStyles"
+    }
+  ],
+  "jobs": 1,
+  "capSeconds": 240,
+  "policy": "Measured incremental demand, concurrent growth, OS margin, pressure and actual swap; no fixed foreign job count or CPU-idle gate.",
+  "basis": "Owned full original fixture build took190.664s at jobs2 previously; relocated modules invalidate paths, allow up to1.25GiB compiler/driver RSS and4GiB disk. Existing APFS clone reused only exact dependency/cached sources."
+}

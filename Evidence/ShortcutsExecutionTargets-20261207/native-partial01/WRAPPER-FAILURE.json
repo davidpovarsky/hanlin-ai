@@ -1,0 +1,24 @@
+{
+  "id": "job_aca81a1b2365",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796675279.027933,
+  "started_at": "2026-12-07T20:27:59.082690+00:00",
+  "finished_at": "2026-12-07T20:31:59.722240+00:00",
+  "duration_s": 240.64,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 300,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f7b28d7c82ff474e9e97e2f0ef23fde8/script.py\", line 68, in <module>\n    try:code=p.wait(timeout=10);break\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1189, in wait\n    return self._wait(timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1909, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['xcodebuild', 'build-for-testing', '-project', '/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/itorah-source/Examples/ActionsLab/iTorahActionsLab.xcodeproj', '-scheme', 'HanlinShareSystemLab', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', '/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/xcode-derived', '-resultBundlePath', '/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/native-routing-build01/Build.xcresult', '-parallelizeTargets', '-jobs', '1', '-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute', 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'CODE_SIGNING_REQUIRED=NO', 'DEVELOPMENT_TEAM=', 'ONLY_ACTIVE_ARCH=YES', 'ARCHS=arm64']' timed out after 10 seconds\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f7b28d7c82ff474e9e97e2f0ef23fde8/script.py\", line 71, in <module>\n    rows=command([\"ps\",\"-axo\",\"pid=,ppid=,pgid=,rss=\"])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f7b28d7c82ff474e9e97e2f0ef23fde8/script.py\", line 6, in command\n    r=subprocess.run(args,capture_output=True,text=True,timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['ps', '-axo', 'pid=,ppid=,pgid=,rss=']' timed out after 10 seconds"
+}

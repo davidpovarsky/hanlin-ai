@@ -1,0 +1,24 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "fixtureSHA256": "036ddf0522328fbb24c812a27b2aab2c17e21e428041f8162e8da5607e7cd097",
+  "fixtureBytes": 2774,
+  "scope": "Public API availability with SDK27 on macOS26 target, 4 real protocol conformers; not original Hanlin closure or older SDK build",
+  "sources": {
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift": {
+      "sha256": "b8ce14c90ce50290e89dd3657dd15f48962060f7edc787027c1741d373fc1a0d",
+      "bytes": 20550
+    },
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift": {
+      "sha256": "c3aba6b743fe21640f6f48fe740042e30ea5b62c50ccc7ed3c16cb18c9568d5b",
+      "bytes": 2004
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift": {
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "bytes": 1461
+    }
+  },
+  "compilerLimitSeconds": 60,
+  "runtime": "NOT_RUN (typecheck only)",
+  "allocatedGrowthLimitBytes": 134217728
+}

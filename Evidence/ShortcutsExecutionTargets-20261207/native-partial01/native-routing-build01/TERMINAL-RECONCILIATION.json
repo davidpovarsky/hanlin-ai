@@ -1,0 +1,32 @@
+{
+  "atUTC": "2026-12-07T20:34:19.214263+00:00",
+  "processChecks": {
+    "pid": {
+      "code": 1,
+      "out": "",
+      "err": ""
+    },
+    "group": {
+      "code": 1,
+      "out": "",
+      "err": ""
+    },
+    "scope": {
+      "code": 1,
+      "out": "",
+      "err": ""
+    }
+  },
+  "buildInterrupted": true,
+  "buildSucceeded": false,
+  "sourceCompileCount": 329,
+  "explicitModuleCount": 609,
+  "source535Match": true,
+  "logSHA256": "fb42032b2a7eee64c5036b0399e2c11867f499f13877401cc467ce060b634979",
+  "result": "NOT_PASS; original producer interrupted after monitoring exception",
+  "actualMainMetadataSHA256": "1407cb105f817adeb946af0b0ab052a4ae79f48454663661cbf7acbd3de3cd10",
+  "xcresult": {
+    "code": 64,
+    "text": "Error: File or directory doesn't exist at path: /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/native-routing-build01/Build.xcresult.\nUsage: xcresulttool get build-results [--schema] [--schema-version <schema-version>] --path <path> [--compact]\n  See 'xcresulttool get build-results --help' for more information.\n"
+  }
+}

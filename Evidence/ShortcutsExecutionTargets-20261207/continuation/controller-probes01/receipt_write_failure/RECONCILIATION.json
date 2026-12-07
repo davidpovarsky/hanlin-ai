@@ -1,0 +1,22 @@
+{
+  "mode": "receipt_write_failure",
+  "status": "PASS",
+  "elapsedSeconds": 0.009014048031531274,
+  "realProducerPID": 2255449,
+  "producerExitCode": -15,
+  "ownedGroupAbsent": true,
+  "observerDrained": true,
+  "stopReason": "controller exception",
+  "monitorErrors": [
+    {
+      "at": 1796675887.3445332,
+      "type": "IsADirectoryError",
+      "message": "[Errno 21] Is a directory: '/mnt/development/projects/worktrees/hanlin-shortcuts-routing-3be487f3/Evidence/ShortcutsExecutionTargets-20261207/continuation/controller-probes01/receipt_write_failure/RUNNING.json'",
+      "phase": "controller"
+    }
+  ],
+  "productionControllerSHA256": "85e3df44728749b9f1d652dbe5c6687fc05a28ce11f07aa5e7949ab71e31692c",
+  "probeCapSeconds": 2,
+  "productionCapSeconds": 240,
+  "faultInjection": "real timed diagnostic process / real sleeping producer / real RUNNING.json directory obstruction; no product or native assertions involved"
+}

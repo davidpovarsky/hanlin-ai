@@ -1,0 +1,70 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "files": [
+    {
+      "path": "CLONE-PREPARATION.json",
+      "bytes": 3486,
+      "sha256": "72cee4d384b2c938c0c87813007b2166985c617a99d6aab7e23d835c757a865a"
+    },
+    {
+      "path": "PREPARATION.json",
+      "bytes": 303472,
+      "sha256": "3ad64b00465fdca65b6bd5899ba0f0fc295f5f64de4b2ce24053ee5e30ec5ad1"
+    },
+    {
+      "path": "NATIVE-ROUTING-ADMISSION01.json",
+      "bytes": 5087,
+      "sha256": "eccc0f6ac61c4f46a5b5188d6a0390904ec5064655f6b990e609e0b5cf8254ee"
+    },
+    {
+      "path": "NATIVE-ROUTING-ADMISSION02.json",
+      "bytes": 4171,
+      "sha256": "1bbab2a0fa3ef2c0318a7dbb6cf2beab5ef90765d2e4ec22b607bb851aeabf2a"
+    },
+    {
+      "path": "native-routing-build01/RUNNING.json",
+      "bytes": 1046,
+      "sha256": "e86db0cfccd4633f2ecf537fe49ca8330ff819b1d84cd35b56af7dc7f5a913fc"
+    },
+    {
+      "path": "native-routing-build01/RESOURCE-SAMPLES.json",
+      "bytes": 16118,
+      "sha256": "410baebaaa62183d7e309be088d33876c113bb0d9b69002d25b7b5180d9403f7"
+    },
+    {
+      "path": "native-routing-build01/VALIDATION-PLAN.json",
+      "bytes": 1954,
+      "sha256": "3f82dd722e01ce010c5be9983021020d78aafa32a81ee1d50ec60767f9bc629f"
+    },
+    {
+      "path": "native-routing-build01/runner.py",
+      "bytes": 8337,
+      "sha256": "0873efdec5e93ee842df7d77407b392ee07b2fe47b7c62bce9e4016b33a56094"
+    },
+    {
+      "path": "native-routing-build01/build.log",
+      "bytes": 2480727,
+      "sha256": "fb42032b2a7eee64c5036b0399e2c11867f499f13877401cc467ce060b634979"
+    },
+    {
+      "path": "native-routing-build01/CONTROLLER-FAILURE-RECOVERY01.json",
+      "bytes": 6006,
+      "sha256": "4ab9b670cc1f151f480dc69099bb8357b51bc2d05d9cc4f0eec5dd6ba4f9a435"
+    },
+    {
+      "path": "native-routing-build01/TERMINAL-RECONCILIATION.json",
+      "bytes": 1109,
+      "sha256": "d74048d234101b5eac23e36293c158795642e30df79fe062d949eb0c46f4c981"
+    },
+    {
+      "path": "native-routing-build01/XCRESULT-BUILD-RESULTS.json",
+      "bytes": 363,
+      "sha256": "3f3b2cc881850980c492781a595637f6ae8e74a8f3c15de5f8474fc993b27680"
+    }
+  ],
+  "status": "NOT_PASS / interrupted producer after controller ps timeout",
+  "ownNativeProcessesClosed": true,
+  "job": "job_aca81a1b2365",
+  "resourceObservationFailure": "whole-host ps timed out; controller missed intended native240s boundary; explicit targeted cleanup at284.46s retained",
+  "scope": "Original535source+native producer partial proof; no new runtime"
+}
