@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-07T21:48:08.587887+00:00",
+  "parent": "12c2a9a595d4d35a072b85821baafec7345421ca",
+  "compiler": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+  "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+  "executions": [
+    {
+      "label": "generate",
+      "argv": [
+        "node",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.19020206097047776,
+      "stdoutSHA256": "9828e44f8f79dcccf808468ce4f3460ee2df418a0fa0a2dd16af5f30f83329e9",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "freshness",
+      "argv": [
+        "node",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.13275227800477296,
+      "stdoutSHA256": "9828e44f8f79dcccf808468ce4f3460ee2df418a0fa0a2dd16af5f30f83329e9",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "targeted-types",
+      "argv": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "OpenUI|generated API inventory",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "exit": 0,
+      "seconds": 4.361602000077255,
+      "stdoutSHA256": "c60a1c1116c499c7cb2940523cbbf338e482e180f61a574058c1bdf0cac2b410",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Original strict TypeScript/public metadata/source fingerprint only; no native/UI/runtime acceptance."
+}

@@ -263,3 +263,50 @@ test('published ScriptWidget native selection example passes the original strict
   assert.ok(end >= 0);
   assert.deepEqual(await diagnostics(guide.slice(start + marker.length, end)), []);
 });
+
+test('OpenUI declarations preserve legacy widget typing and narrow the original shared manifest', async () => {
+  const module = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  const errors = await diagnostics([
+    'import type {NativePresentationDefinition, OpenUIPresentationDefinition, NativePresentationDeclaration, NativePresentationManifest} from ' + module + ';',
+    'const legacy: NativePresentationDefinition = {engine: "scriptwidget", sourcePath: "native/panel.tsx", sourceFormat: "tsx"};',
+    'const explicitWidget: NativePresentationDefinition = {...legacy, contentType: "widget"};',
+    'const rich: OpenUIPresentationDefinition = {contentType: "openUI", sourcePath: "native/form.openui", profileID: "hanlin.standard", profileVersion: 1, resultStateKey: "$result"};',
+    'const plainFormKey: OpenUIPresentationDefinition = {...rich, resultStateKey: "contact"};',
+    'const manifest: NativePresentationManifest = {entrypoints: [{id: "form", kind: "appIntent", sourcePath: "bundle.js", exportedSymbol: "EditContact"}], nativePresentations: {form: rich, legacy: explicitWidget}};',
+    'function inspect(value: NativePresentationDeclaration) { if (value.contentType === "openUI") { const profile: string = value.profileID; const key: string = value.resultStateKey; void [profile, key]; } else { const engine: "expo" | "scriptwidget" = value.engine; void engine; } }',
+    'inspect(legacy); inspect(rich); void [manifest, plainFormKey];'
+  ].join('\n'));
+  assert.deepEqual(errors, []);
+});
+
+test('OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations', async () => {
+  const module = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  const cases = [
+    '{contentType: "openUI", sourcePath: "form.openui", profileID: "hanlin.standard", profileVersion: 1}',
+    '{contentType: "openUI", sourcePath: "form.openui", profileID: "hanlin.standard", profileVersion: "1", resultStateKey: "$result"}',
+    '{contentType: "openUI", sourcePath: "form.openui", profileID: "hanlin.standard", profileVersion: 1, resultStateKey: "$result", engine: "scriptwidget"}',
+    '{contentType: null, sourcePath: "panel.tsx", engine: "scriptwidget", sourceFormat: "tsx"}',
+    '{contentType: "futureRenderer", sourcePath: "panel.tsx", engine: "scriptwidget", sourceFormat: "tsx"}'
+  ];
+  for (const value of cases) {
+    const errors = await diagnostics('import type {NativePresentationDeclaration} from ' + module + ';\nconst declaration: NativePresentationDeclaration = ' + value + ';\nvoid declaration;');
+    assert.ok(errors.length > 0, 'Invalid authored declaration must be rejected: ' + value);
+    assert.ok(errors.every(error => [2322, 2353, 2741].includes(error.code)), JSON.stringify(errors));
+  }
+});
+
+test('OpenUI documentation metadata is accepted by the original strict TypeScript compiler', async () => {
+  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md'), 'utf8');
+  const marker = '<!-- miniapp-snippet: native.openui.declaration -->\n' + String.fromCharCode(96).repeat(3) + 'json\n';
+  const start = guide.indexOf(marker);
+  assert.ok(start >= 0);
+  assert.equal(guide.indexOf(marker, start + marker.length), -1);
+  const end = guide.indexOf('\n' + String.fromCharCode(96).repeat(3), start + marker.length);
+  assert.ok(end >= 0);
+  const literal = guide.slice(start + marker.length, end);
+  const declaration = JSON.parse(literal);
+  assert.equal(declaration.contentType, 'openUI');
+  assert.equal(declaration.resultStateKey, '$result');
+  const module = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  assert.deepEqual(await diagnostics('import type {OpenUIPresentationDefinition} from ' + module + ';\nconst declaration: OpenUIPresentationDefinition = ' + literal + ';\nvoid declaration;'), []);
+});

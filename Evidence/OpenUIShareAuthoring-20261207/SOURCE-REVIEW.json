@@ -1,0 +1,78 @@
+{
+  "reviewedUTC": "2026-12-07T22:03:28.915629+00:00",
+  "parent": "43765c9e3e5b1ef3243327f1480d00a0d036bba4",
+  "executionParent": "12c2a9a595d4d35a072b85821baafec7345421ca",
+  "executionReceiptSHA256": "cea0d6b7e25551617aa7c2b55f4e6474ef2e96f9a5d78891c73c62745cfd0338",
+  "sourceInputsAtReview": [
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "bytes": 20394,
+      "sha256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "bytes": 74124,
+      "sha256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd"
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    {
+      "path": "Scripts/MiniApps/system-surfaces/package.json",
+      "bytes": 247,
+      "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+    },
+    {
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "bytes": 29975,
+      "sha256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "bytes": 16532,
+      "sha256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "bytes": 21535,
+      "sha256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "bytes": 4572,
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+    }
+  ],
+  "peerReviewer": "/root/presentation_sdk",
+  "peerOutcome": "Six-file public contract review found no blocking mismatch with the original native metadata; one action-title correction applied.",
+  "postExecutionChange": {
+    "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+    "old": "Get MiniApp Invocation Result",
+    "new": "Get MiniApp Result",
+    "scope": "Prose only; exact tested JSON example unchanged."
+  },
+  "strictTypeScriptCasesPassed": 4,
+  "failures": 0,
+  "skipped": 0,
+  "generatorAPISurface": {
+    "globals": 41,
+    "objects": 24,
+    "methods": 118
+  },
+  "unchangedOriginalServiceDeclarationsSHA256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358",
+  "scope": "Source review binds the files after the original targeted run. Initial execution retained raw logs and command/compiler identity; this review did not rerun valid tests or stage a new shipping SDK archive.",
+  "notRun": [
+    "Full native host compiler",
+    "Editable OpenUI component tests",
+    "System Share and Snippet round trips",
+    "Physical device acceptance",
+    "Staged SDK distribution artifact"
+  ]
+}

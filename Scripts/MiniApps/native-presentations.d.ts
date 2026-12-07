@@ -29,6 +29,8 @@ export interface WidgetProgramDefinition {
   families: ('systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'systemExtraLargePortrait' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline')[];
 }
 export interface NativePresentationDefinition {
+  /** Omission retains the original widget metadata wire format. */
+  contentType?: 'widget';
   engine: NativePresentationEngine;
   sourcePath: string;
   sourceFormat: NativePresentationSourceFormat;
@@ -37,6 +39,35 @@ export interface NativePresentationDefinition {
   /** Host-provided input metadata; it does not make arbitrary text fields available in Snippet. */
   input?: { title: string; placeholder?: string; submitTitle: string };
 }
+/**
+ * Original OpenUI program presented only in the interactive Share surface.
+ * The host resolves this exact original profile; declaring it grants no capability.
+ */
+export interface OpenUIPresentationDefinition {
+  contentType: 'openUI';
+  /** Package-relative original OpenUI source, retained verbatim rather than compiled as TSX. */
+  sourcePath: string;
+  /** Nonempty, at most 256 UTF-8 bytes, with no control characters; checked natively. */
+  profileID: string;
+  /** Positive integer. TypeScript's number type does not enforce this native check. */
+  profileVersion: number;
+  /**
+   * Exact raw top-level state key, including any dollar sign; not a JSON path.
+   * Nonempty, at most 256 UTF-8 bytes, no control characters. Missing prevents Done;
+   * a present null/false/empty string is a result. No implicit export of all state.
+   */
+  resultStateKey: string;
+  /** OpenUI uses its original interpreter and local actions, without a widget engine. */
+  engine?: never;
+  sourceFormat?: never;
+  actions?: never;
+  input?: never;
+}
+/** Legacy widgets and explicit OpenUI share the existing installed entrypoint map. */
+export type NativePresentationDeclaration =
+  | NativePresentationDefinition
+  | OpenUIPresentationDefinition;
+
 /** An explicit exposure of an installed Expo or NativeScript package. */
 interface PreparedMiniAppEntrypointBase {
   id: string;
@@ -59,8 +90,9 @@ export interface NativePresentationManifest {
    * Keys are declared appIntent, translationUI, keyboard or notificationUI entrypoint IDs.
    * Snippet and interactive Share use the same appIntent descriptor and registered action ID;
    * do not create a separate Share catalog or a second entrypoint just to select the surface.
+   * Explicit openUI declarations currently require appIntent and support Share only.
    */
-  nativePresentations?: Record<string, NativePresentationDefinition>;
+  nativePresentations?: Record<string, NativePresentationDeclaration>;
 }
 export interface KeyboardPresentationContext {
   documentContextBeforeInput?: string;

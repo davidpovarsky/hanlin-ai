@@ -356,3 +356,73 @@ The handoff retains its invocation identity for retries, and its durable receipt
 `PreparedMiniAppEntrypoint` makes `exportedSymbol` mandatory for `kind: "capture"`. The authoring validator and native analyzer also validate the actual manifest relationship. Missing or conflicting capture/Spotlight actions produce `MINIAPP_SYSTEM_ACTION_INVALID`; missing keyboard/notification native presentations produce `MINIAPP_SYSTEM_PRESENTATION_REQUIRED`. Both identify `script.json` and actionable remediation before packaging. The same diagnostics use the existing import Sheet and agent repair workflow.
 
 The original compiler checks source against the staged declarations. Validation and build require the prepared SDK and Host from the same source inputs; the three new MiniApps extension targets also require a fresh native build. A portable TypeScript or manifest check does not establish that iOS launched a keyboard, displayed rich notification content, opened a Spotlight result or captured a photo. Those are separate native and device acceptance results.
+
+## Original OpenUI forms in interactive Share
+
+The installed `@hanlin/system-surfaces` declarations preserve the existing
+`NativePresentationDefinition` widget interface. `NativePresentationDeclaration`
+adds the explicit `OpenUIPresentationDefinition` alternative to the same
+`nativePresentations` entrypoint map. Existing declarations can omit
+`contentType`; an explicit widget uses `"widget"`. An OpenUI declaration must
+use `"openUI"` and the fields below. Null and unknown discriminators are rejected.
+
+This is the new original OpenUI Share source contract. Its native metadata tests
+have separate evidence; editable UI, actual Shortcuts/Share round trips and
+physical-device acceptance remain separate gates. It does not add OpenUI
+support to Snippet or run a full Expo/NativeScript app inside an extension.
+
+<!-- miniapp-snippet: native.openui.declaration -->
+```json
+{
+  "contentType": "openUI",
+  "sourcePath": "native/contact.openui",
+  "profileID": "hanlin.standard",
+  "profileVersion": 1,
+  "resultStateKey": "$result"
+}
+```
+
+Place this declaration under the existing `appIntent` entrypoint ID. Keep that
+entrypoint's existing registered action ID and normal foreground bundle;
+`sourcePath` above selects a separate original OpenUI program within the same
+package. Package preparation validates its envelope and preserves the UTF-8
+source verbatim. It does not feed this program into the widget TSX compiler.
+The original OpenUI interpreter parses and evaluates it when the surface mounts.
+
+The host resolves the exact profile through its original `OpenUICatalogs.host`
+and `ProfileResolver` with native SwiftUI availability. The example names the
+existing standard profile; publication alone cannot install a profile or grant
+a capability. Use the original catalog's native coverage and component metadata.
+A React catalog component, generated SwiftUI component, or native-rich opt-in is
+not automatically supported by this Share profile. This adapter rejects
+assistant/tool, URL, Query and Mutation callbacks; original local Set/Reset
+expressions retain their existing behavior.
+
+For a new invocation only, `$input` contains the action's JSON parameters and
+`$inputText` contains its text. Reopening the same invocation preserves the
+accepted draft. OpenUI variables use their exact raw top-level state keys,
+including a dollar sign when present. `resultStateKey` is not a path: a literal
+form key such as `contact` is also valid. A missing key prevents Done; an
+explicit null, false or empty string is a result. Assign an explicit JSON object
+when several fields should be returned. No entire state object is exported
+implicitly. Dates retain the original JSON wire form; no native AppEntity,
+binary, file or Date conversion is promised by this JSON surface.
+
+The native boundary requires a nonempty profile ID and result key of at most
+256 UTF-8 bytes without control characters, and a positive integer profile
+version. TypeScript validates their types, while the original native validators
+enforce these value constraints, canonical JSON limits and lossless number/key
+projection.
+
+Accepted edits pass through the existing durable revision/CAS store before the
+original renderer acknowledges them. Done ends input in the extension's own
+view and waits for its actual commit acknowledgment before the original
+confirmation writes the terminal result. Cancellation retains the original
+terminal-winner rules and retires stale callbacks. An input acknowledgment is
+not an automatic Form-submit validation or output-schema validation promise.
+Form required/minimum rules and schema acceptance must be qualified separately.
+
+The Shortcuts sequence remains Prepare MiniApp Share → system Share → Get
+MiniApp Result using the exact invocation ID returned by Prepare →
+the next action. Do not select the latest request or treat a displayed UUID as
+the result. A full MiniApp launch remains an explicit foreground action.
