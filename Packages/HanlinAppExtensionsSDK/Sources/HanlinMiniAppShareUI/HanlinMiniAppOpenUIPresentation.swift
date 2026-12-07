@@ -20,6 +20,7 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
     @Published private(set) var renderer: PresentationRendererGeneration?
     @Published private(set) var isAcknowledging = false
     private var mountLease: UUID?
+    private var isRetired = false
     private var latestRenderer: PresentationRendererGeneration?
 
     init(prepared: HanlinPreparedRichPresentation,
@@ -80,6 +81,8 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
     /// even when the same presentation object and invocation are displayed again.
     func beginMount() -> UUID {
         let lease = UUID()
+        // A discarded host cannot acquire a fresh lease through a late onAppear.
+        guard !isRetired else { return lease }
         mountLease = lease
         renderer = nil
         latestRenderer = nil
@@ -88,6 +91,18 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
 
     func endMount(_ lease: UUID) {
         guard mountLease == lease else { return }
+        invalidateMount()
+    }
+
+    /// The original Share session retires this owner synchronously before a
+    /// refresh, cancellation or terminal finish. No durable outcome is written.
+    /// Unlike ordinary disappearance, a discarded owner can never mount again.
+    func retireMount() {
+        isRetired = true
+        invalidateMount()
+    }
+
+    private func invalidateMount() {
         mountLease = nil
         renderer = nil
         latestRenderer = nil

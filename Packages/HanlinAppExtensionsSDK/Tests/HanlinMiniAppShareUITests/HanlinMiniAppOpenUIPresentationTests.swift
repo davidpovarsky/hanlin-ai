@@ -195,6 +195,32 @@ struct HanlinMiniAppOpenUIPresentationTests {
         #expect(owner.state.snapshot == snapshot)
     }
 
+    @Test func explicitRetirementRejectsRetainedCallbacksAndALateRemountWithoutWritingAnOutcome() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let owner = try fixture.presentation(), lease = owner.beginMount()
+        let snapshot = owner.state.snapshot
+        let prepared = owner.prepared
+        let originalRenderer = renderer(for: owner)
+        owner.receiveLifecycle(.mounted(originalRenderer), lease: lease)
+        owner.retireMount()
+        owner.receiveLifecycle(.mounted(originalRenderer), lease: lease)
+        #expect(owner.renderer == nil && !owner.canAcknowledge)
+        #expect(throws: OpenUICommitError.closed) {
+            try owner.validateRendererState(snapshot, lease: lease)
+        }
+        let lateLease = owner.beginMount()
+        owner.receiveLifecycle(.mounted(renderer(for: owner)), lease: lateLease)
+        #expect(owner.renderer == nil && !owner.canAcknowledge)
+        #expect(throws: OpenUICommitError.closed) {
+            try owner.validateRendererState(snapshot, lease: lateLease)
+        }
+        #expect(owner.state.snapshot == snapshot)
+        let stillActive = try fixture.prepare()
+        #expect(stillActive.revision == prepared.revision && stillActive.values == prepared.values,
+                "Retiring the UI witness must not replace original confirm/cancel ownership")
+    }
+
     @Test func invalidationBeforeMountCannotReviveARetiredRenderer() throws {
         let fixture = try Fixture()
         defer { fixture.remove() }
