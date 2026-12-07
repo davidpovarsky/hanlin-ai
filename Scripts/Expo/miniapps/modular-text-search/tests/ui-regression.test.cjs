@@ -5,7 +5,9 @@ for(const [name,digests] of Object.entries(proof.files)){
  if(name==='originalApp')continue;
  const adapted=read(name);
  assert.equal(hash(adapted),digests.adaptedSHA256,name);
- assert.equal(hash(adapted.replace('from "../compat"','from "scripting"')),digests.originalSHA256,name+' must preserve original UI');
+ let original=adapted.replace('from "../compat"','from "scripting"');
+ for(const [before,after] of digests.typingReplacements||[])original=original.replace(after,before);
+ assert.equal(hash(original),digests.originalSHA256,name+' must preserve original UI');
 }
 for(const token of ['<Searchable value={query} onValueChange={setQuery}','void search(submitted);','<IOSCard','<SearchOptionsPopover','<SearchResultCard','<EmptyState','<Toolbar.Content>','<Menu','onAppear={()=>{void loadMore()}}','hostServices.actions.register','expandedVersions','setQuery(item.label)'])assert.ok(app.includes(token),token);
 for(const token of ['Popover.Trigger','Popover.Content','NativeButton','NativePicker','NativeTextField','M.buttonBorderShape','M.presentationDetents','PlatformColor'])assert.ok(compat.includes(token),token);

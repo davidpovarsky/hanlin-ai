@@ -34,12 +34,12 @@ export function SearchOptionsPopover(props: {
   const [tab, setTab] = useState("search")
   const t = props.t
   const metadata = props.engine?.optionMetadata || {}
-  const searchTypes = metadata.searchTypes || []
-  const searchFields = metadata.searchFields || []
-  const sortMethods = metadata.sortMethods || []
-  const sortFields = metadata.sortFields || []
-  const aggregationFields = metadata.aggregationFields || []
-  const returnFormats = metadata.returnFormats || []
+  const searchTypes: string[] = metadata.searchTypes || []
+  const searchFields: string[] = metadata.searchFields || []
+  const sortMethods: string[] = metadata.sortMethods || []
+  const sortFields: string[] = metadata.sortFields || []
+  const aggregationFields: string[] = metadata.aggregationFields || []
+  const returnFormats: string[] = metadata.returnFormats || []
   const fieldByType = metadata.fieldByType || {}
   const updateSearch = (patch: any) => props.setSearchOptions((current: any) => ({ ...current, ...patch }))
   const updateText = (patch: any) => props.setTextOptions((current: any) => ({ ...current, ...patch }))

@@ -19,7 +19,33 @@
     },
     "src/ui/components/SearchOptionsPopover.tsx": {
       "originalSHA256": "b73288544df702ef033559a212995fdae832b1154b5033a57c70c4a4d172fdc6",
-      "adaptedSHA256": "a39dfd155bee253e8d5653021d37aa0c245a026a4cd575116af71cf56056b5ea"
+      "adaptedSHA256": "ad593cd5e7c94ca5292d5cb618597e5d1d9481ced1e227fc93bb59d504753b1a",
+      "typingReplacements": [
+        [
+          "const searchTypes = metadata.",
+          "const searchTypes: string[] = metadata."
+        ],
+        [
+          "const searchFields = metadata.",
+          "const searchFields: string[] = metadata."
+        ],
+        [
+          "const sortMethods = metadata.",
+          "const sortMethods: string[] = metadata."
+        ],
+        [
+          "const sortFields = metadata.",
+          "const sortFields: string[] = metadata."
+        ],
+        [
+          "const aggregationFields = metadata.",
+          "const aggregationFields: string[] = metadata."
+        ],
+        [
+          "const returnFormats = metadata.",
+          "const returnFormats: string[] = metadata."
+        ]
+      ]
     },
     "src/ui/components/EmptyState.tsx": {
       "originalSHA256": "ee88dab73ddf639f70d1419f02d1e38f6d425a55de2ae7cc910e540c7992eb5b",
