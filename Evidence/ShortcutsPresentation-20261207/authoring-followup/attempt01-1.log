@@ -1,0 +1,36 @@
+✔ original ScriptWidget compiler bundles typed local modules and action parameters (95.876783ms)
+✔ module closure does not resolve framework imports into the frozen Scripting engine (13.65203ms)
+✔ original Expo layout compiler uses a declared JSON-suffixed entry expression (9.135904ms)
+✔ ordinary original ScriptWidget top-level async source remains executable (11.593199ms)
+✖ ported attachment executes grouped search, version expansion, full text, pagination and replacement (0.904262ms)
+✔ original action-only source and exported control handlers do not require a rendered root (23.659356ms)
+✔ Expo original compiler accepts source graphs beyond the former borrowed byte quotas (160.160479ms)
+✔ documented ScriptWidget selection compiles and emits explicit results for both native surfaces (34.620507ms)
+✔ documented Expo native projection uses the original widget callback result effect (27.213787ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 719.170116
+
+✖ failing tests:
+
+test at Scripts/MiniApps/test-native-presentations.mjs:87:1
+✖ ported attachment executes grouped search, version expansion, full text, pagination and replacement (0.904262ms)
+  Error: ENOENT: no such file or directory, open '/mnt/development/projects/worktrees/hanlin-shortcuts-presentation-3be487f3/Scripts/Expo/miniapps/modular-text-search/script.json'
+      at Object.readFileSync (node:fs:483:20)
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-presentation-3be487f3/Scripts/MiniApps/test-native-presentations.mjs:89:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/mnt/development/projects/worktrees/hanlin-shortcuts-presentation-3be487f3/Scripts/Expo/miniapps/modular-text-search/script.json'
+  }
