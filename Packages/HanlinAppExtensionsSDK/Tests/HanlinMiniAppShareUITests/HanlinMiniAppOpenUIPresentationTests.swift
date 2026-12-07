@@ -317,6 +317,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let fixture = try Fixture()
         defer { fixture.remove() }
         let owner = try fixture.presentation()
+        let initial = owner.prepared
         let draft = "Latest Hebrew שלום and English draft"
         try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
             let web = try await readyWebView(in: controller.view)
@@ -349,8 +350,15 @@ struct HanlinMiniAppOpenUIPresentationTests {
             #expect(owner.state.values["$result"] == .string(draft))
             let beforeReply = try fixture.prepare()
             #expect(beforeReply.revision == owner.prepared.revision)
-            #expect(beforeReply.values == owner.prepared.values,
-                    "A rendered edit and real-but-held ACK cannot persist or confirm an invocation")
+            #expect(beforeReply.values == owner.prepared.values)
+            #expect(beforeReply.revision > initial.revision)
+            #expect(beforeReply.values["$result"] == .string(draft),
+                    "Accepted renderer input must be durable before explicit Done")
+            let reopenedOwner = try fixture.presentation()
+            #expect(reopenedOwner.state.values["$result"] == .string(draft))
+            #expect(reopenedOwner.prepared.revision == beforeReply.revision,
+                    "Recreating the original owner must not replace the accepted draft")
+            #expect(reopenedOwner.state.values["$input"] == .object(["privateInput": .string("Kept")]))
 
             switch disposition {
             case .confirmed:
@@ -376,7 +384,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
                 #expect(values["$result"] == .string(draft))
                 let afterACK = try fixture.prepare()
                 #expect(afterACK.values == owner.prepared.values,
-                        "Acknowledged values still require the original explicit durable transaction")
+                        "Input ACK leaves the draft active until the explicit original confirmation")
                 let staged = try HanlinNativePresentationExecutor.stageRich(
                     owner.prepared, values: values, store: fixture.store
                 )
@@ -396,7 +404,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
                 await #expect(throws: HanlinNativePresentationError.staleAction) { try await save.value }
                 let current = try fixture.prepare()
                 #expect(current.values["$remote"] == .bool(true))
-                #expect(current.values["$result"] == nil)
+                #expect(current.values["$result"] == .string(draft))
             case .failedReply:
                 await #expect(throws: (any Error).self) { try await save.value }
                 let current = try fixture.prepare()
@@ -409,6 +417,131 @@ struct HanlinMiniAppOpenUIPresentationTests {
                     "A rejection preserves the original editable draft")
         }
         try await eventually { owner.renderer == nil }
+    }
+
+    @Test func rejectedCandidateConversionCannotReplaceTheAcceptedStateOrRevision() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let owner = try fixture.presentation(), lease = owner.beginMount()
+        let previous = owner.state.snapshot
+        let prepared = owner.prepared
+        var invalid = previous
+        invalid.values["$result"] = .number(.infinity)
+        #expect(throws: EncodingError.self) {
+            try owner.validateRendererState(invalid, lease: lease)
+        }
+        #expect(owner.state.snapshot == previous)
+        #expect(owner.prepared.revision == prepared.revision)
+        #expect(owner.prepared.values == prepared.values)
+        let persisted = try fixture.prepare()
+        #expect(persisted.revision == prepared.revision)
+        #expect(persisted.values == prepared.values)
+    }
+
+    @Test func missingDeclaredResultAtDonePreservesTheAlreadyAcceptedOriginalDraft() async throws {
+        let fixture = try Fixture(resultStateKey: "$notProduced")
+        defer { fixture.remove() }
+        let owner = try fixture.presentation()
+        let draft = "Saved field without a declared result"
+        try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
+            _ = try await readyWebView(in: controller.view)
+            try await eventually { owner.canAcknowledge && findTextField(in: controller.view) != nil }
+            let field = try #require(findTextField(in: controller.view))
+            #expect(field.becomeFirstResponder())
+            field.selectAll(nil)
+            field.insertText(draft)
+            await #expect(throws: HanlinNativePresentationError.outputUnavailable) {
+                try await owner.acknowledgedValues {
+                    field.unmarkText()
+                    controller.view.endEditing(false)
+                }
+            }
+            let accepted = try fixture.prepare()
+            #expect(accepted.values["$result"] == .string(draft))
+            #expect(accepted.values["$notProduced"] == nil)
+            #expect(owner.state.values["$result"] == .string(draft))
+            let recreated = try fixture.presentation()
+            #expect(recreated.state.values["$result"] == .string(draft))
+            #expect(recreated.prepared.revision == accepted.revision)
+            #expect(throws: HanlinNativePresentationError.outputUnavailable) {
+                try HanlinNativePresentationExecutor.confirm(
+                    fixture.request, revision: accepted.revision, store: fixture.store
+                )
+            }
+        }
+    }
+
+    @Test(arguments: AdmissionRejection.allCases)
+    func originalRendererRejectionKeepsPriorAcceptedStateAndPendingText(
+        _ reason: AdmissionRejection
+    ) async throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let owner = try fixture.presentation()
+        let acceptedText = "Accepted original draft"
+        let pendingText = "Rejected newer draft טיוטה"
+        try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
+            _ = try await readyWebView(in: controller.view)
+            try await eventually { owner.canAcknowledge && findTextField(in: controller.view) != nil }
+            let field = try #require(findTextField(in: controller.view))
+            #expect(field.becomeFirstResponder())
+            field.selectAll(nil)
+            field.insertText(acceptedText)
+            // Use the real input transport to establish an accepted baseline.
+            // This operation stages a draft and does not confirm the invocation.
+            _ = try await owner.acknowledgedValues {
+                field.unmarkText()
+                controller.view.endEditing(false)
+            }
+            let previous = owner.state.snapshot
+            let prepared = owner.prepared
+            #expect(previous.values["$result"] == .string(acceptedText))
+            #expect(try fixture.prepare().values["$result"] == .string(acceptedText))
+
+            switch reason {
+            case .cancelled:
+                try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
+            case .superseded:
+                var values = prepared.values
+                values["$remote"] = .bool(true)
+                _ = try HanlinNativePresentationExecutor.stageRich(
+                    prepared, values: values, store: fixture.store
+                )
+            case .profileChanged:
+                try fixture.republish(profileVersion: prepared.descriptor.profileVersion + 1)
+            }
+            #expect(field.becomeFirstResponder())
+            field.selectAll(nil)
+            field.insertText(pendingText)
+            field.unmarkText()
+            controller.view.endEditing(false)
+            #expect(field.text == pendingText)
+            // Deliberately enter the original scope directly: this forces a
+            // real renderer state candidate through its THROWING validation
+            // callback, rather than stopping at the owner's earlier Done fence.
+            await #expect(throws: (any Error).self) {
+                try await owner.inputScope.commitPendingChanges(for: [owner.part])
+            }
+            #expect(owner.state.snapshot == previous)
+            #expect(owner.prepared.revision == prepared.revision)
+            #expect(owner.prepared.values == prepared.values)
+            #expect(field.text == pendingText,
+                    "Rejection must not replace unacknowledged native typing with its old prefix")
+            switch reason {
+            case .cancelled:
+                #expect(throws: HanlinNativePresentationError.sessionEnded) { try fixture.prepare() }
+            case .profileChanged:
+                #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare() }
+            case .superseded:
+                let current = try fixture.prepare()
+                #expect(current.values["$remote"] == .bool(true))
+                #expect(current.values["$result"] == .string(acceptedText))
+            }
+        }
+    }
+
+    enum AdmissionRejection: String, CaseIterable, Sendable {
+        case cancelled, superseded, profileChanged
     }
 
     enum ACKDisposition: String, CaseIterable, Sendable {
@@ -424,8 +557,9 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let root: URL
         let store: HanlinScriptExtensionStore
         let request: HanlinNativePresentationRequest
+        let descriptor: HanlinRichPresentationDescriptor
 
-        init() throws {
+        init(resultStateKey: String = "$result") throws {
             root = FileManager.default.temporaryDirectory
                 .appending(path: "hanlin-openui-share-" + UUID().uuidString)
                 .resolvingSymlinksInPath()
@@ -444,9 +578,9 @@ struct HanlinMiniAppOpenUIPresentationTests {
             """
             let artifact = try store.storeArtifact(data: Data(source.utf8),
                 installedPackageID: identity.installedPackageID, generation: identity.generation)
-            let descriptor = HanlinRichPresentationDescriptor(
+            descriptor = HanlinRichPresentationDescriptor(
                 programRef: artifact.ref, programSHA256: artifact.sha256,
-                profileID: "hanlin.standard", profileVersion: 1, resultStateKey: "$result"
+                profileID: "hanlin.standard", profileVersion: 1, resultStateKey: resultStateKey
             )
             try store.save(.init(schemaVersion: 2, generatedAt: .now,
                 intentEntities: [.init(identity: identity, id: "present", displayName: "Original OpenUI Share",
@@ -459,6 +593,17 @@ struct HanlinMiniAppOpenUIPresentationTests {
 
         @MainActor func presentation() throws -> HanlinMiniAppOpenUIPresentation {
             try .init(prepared: prepare(), store: store, appID: "test.original.openui.share")
+        }
+
+        func republish(profileVersion: Int) throws {
+            let changed = HanlinRichPresentationDescriptor(
+                programRef: descriptor.programRef, programSHA256: descriptor.programSHA256,
+                profileID: descriptor.profileID, profileVersion: profileVersion,
+                resultStateKey: descriptor.resultStateKey
+            )
+            try store.save(.init(schemaVersion: 2, generatedAt: .now,
+                intentEntities: [.init(identity: request.identity, id: "present",
+                    displayName: "Original OpenUI Share", richPresentation: changed)]))
         }
 
         func remove() { try? FileManager.default.removeItem(at: root) }
