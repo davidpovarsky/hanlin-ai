@@ -40,6 +40,9 @@ struct HanlinModelPickerPopover: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var searchText: String = ""
+    #if HANLIN_UI_LAB && targetEnvironment(simulator)
+    @State private var measuredQAPopoverSize: CGSize = .zero
+    #endif
     @State private var appleOnDeviceAvailable = false
     @Environment(\.scenePhase) private var scenePhase
 
@@ -208,6 +211,17 @@ struct HanlinModelPickerPopover: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-model-picker-popover")
+        #if HANLIN_UI_LAB && targetEnvironment(simulator)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+            if ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture"),
+               measuredQAPopoverSize != size {
+                measuredQAPopoverSize = size
+            }
+        }
+        .accessibilityValue(ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture")
+            ? "layout-\(Int(measuredQAPopoverSize.width.rounded()))x\(Int(measuredQAPopoverSize.height.rounded()))"
+            : "")
+        #endif
         .accessibilityAction(.escape) { coordinator.close(.model) }
         .onAppear { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
         .onChange(of: coordinator.isModelPresented) { _, isPresented in

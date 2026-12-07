@@ -301,12 +301,20 @@ final class SelectedComponentsUITests: XCTestCase {
         source.tap()
         let all = app.buttons["hanlin-model-picker-all-models-button"]
         XCTAssertTrue(all.waitForExistence(timeout:8),app.debugDescription)
-        let compactFrame = popover.frame
+        // AX container frames enclose visible children, not the hosting
+        // layout bounds. Read the actual SwiftUI root's measured size.
+        let validLayout = NSPredicate { _,_ in
+            guard let v = popover.value as? String else { return false }
+            return v.hasPrefix("layout-") && v != "layout-0x0"
+        }
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:validLayout,object:popover)],timeout:5),.completed)
+        let compactLayout = popover.value as? String
         all.tap()
         let search = element(app,"hanlin-model-picker-search")
         XCTAssertTrue(search.waitForExistence(timeout:8),app.debugDescription)
-        XCTAssertEqual(popover.frame.width,compactFrame.width,accuracy:3)
-        XCTAssertEqual(popover.frame.height,compactFrame.height,accuracy:3)
+        XCTAssertNotNil(compactLayout)
+        XCTAssertEqual(popover.value as? String,compactLayout,
+            "Actual host layout must not resize when catalog replaces compact content")
         XCTAssertFalse(app.buttons["hanlin-model-picker-close"].exists)
         capture("44-original-native-model-catalog",app)
         let local = app.buttons["hanlin-model-picker-option-4"]
