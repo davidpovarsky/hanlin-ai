@@ -19,7 +19,8 @@ public struct HanlinPrepareMiniAppShareIntent: AppIntent {
 
     public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         try Task.checkCancellation()
-        let parameters = try HanlinShortcutValueCodec.decode(parametersJSON, as: .json)
+        let parameters = try HanlinShortcutValueCodec.decode(
+            parametersJSON, as: .json, limits: .canonical)
         let now = Date.now
         let request = try HanlinSharedMiniAppRequest.prepare(
             identity: miniApp.identity, actionID: miniApp.actionName,
