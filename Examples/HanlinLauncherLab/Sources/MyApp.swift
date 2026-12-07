@@ -384,6 +384,12 @@ final class LabSession {
     var demoShimmerColor: Color = .purple
     var demoAppearance: HanlinChatAppearance {
         var appearance = HanlinChatAppearance()
+        #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-LabParentAccentFixture") {
+            appearance.composerAccent = .purple
+            return appearance
+        }
+        #endif
         if demoShimmerStyle == .host {
             // The lab's actual brand accent; the shared SDK also inherits the
             // accent from its existing typed host-surface descriptor.
@@ -1086,12 +1092,8 @@ private struct LabChat: View {
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
-    @State private var modelPopup = HanlinComposerPopupCoordinator(fixedModelPopoverSize: CGSize(width:286,height:324))
-    @State private var showsThinkingPanel = false
-    @State private var thinkingSourceFrame: CGRect = .zero
-    @State private var thinkingViewport: CGRect = .zero
-    @State private var thinkingBackdropCapture = LabThinkingBackdropCapture()
-    @State private var thinkingBackdrop: LabThinkingBackdrop?
+    @State private var modelPopup = HanlinComposerPopupCoordinator(fixedModelPopoverSize: HanlinNativeModelPopoverGeometry.preferredSize)
+    @State private var thinkingOverlay = HanlinThinkingOverlayController()
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var showsMessageIndex = false
     @State private var indexSelection: UUID?
@@ -1398,23 +1400,12 @@ private struct LabChat: View {
 
     private func toggleThinkingPanel() {
         guard session.plugins.selectedModel.supportsThinking, !session.isResponseActive else { return }
-        if showsThinkingPanel { closeThinkingPanel(); return }
         modelPopup.close(.model)
-        // Thinking is independent of the action-center route and drawer.
-        // Capture the actual current surface, including an open tool page.
-        let canCapture = !reduceTransparency
-        let frame = LabThinkingOverlayGeometry.frame(anchor:thinkingSourceFrame,viewport:thinkingViewport)
-        // Capture before mounting any overlay. Never sample the slider
-        // itself or recurse through a previously captured backdrop.
-        thinkingBackdrop = canCapture ? thinkingBackdropCapture.capture(control:frame,viewport:thinkingViewport,
-            anchor:thinkingSourceFrame) : nil
-        withAnimation(reduceMotion ? nil : .smooth(duration:0.24)) { showsThinkingPanel = true }
+        thinkingOverlay.toggle(reduceMotion:reduceMotion,reduceTransparency:reduceTransparency)
     }
 
     private func closeThinkingPanel() {
-        guard showsThinkingPanel else { return }
-        withAnimation(reduceMotion ? nil : .smooth(duration:0.22)) { showsThinkingPanel = false }
-        thinkingBackdrop = nil
+        thinkingOverlay.dismiss(reduceMotion:reduceMotion)
     }
 
     private func openMode(_ page: String) {
@@ -1767,24 +1758,13 @@ private struct LabChat: View {
                                 LabOriginalModelControl(store:session.plugins,coordinator:modelPopup,hebrew:hebrew)
                                     .disabled(session.isResponseActive)
                                 if session.plugins.selectedModel.supportsThinking {
-                                    Button(action:toggleThinkingPanel) {
-                                        HanlinThinkingDepthGlyph(fraction:LabThinkingDepthControl.fraction(
-                                            enabled:session.plugins.thinkingEnabled,length:session.plugins.thinkingLength))
-                                            .frame(width:44,height:44)
-                                            .contentShape(Rectangle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
-                                    .accessibilityValue(LabThinkingDepthControl.label(session.plugins.thinkingEnabled ? session.plugins.thinkingLength : -1,hebrew:hebrew))
-                                    .accessibilityIdentifier("lab-thinking-shortcut")
-                                    .disabled(session.isResponseActive)
-                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                                        if thinkingSourceFrame != frame {
-                                            let moved = abs(thinkingSourceFrame.midX-frame.midX)>2 || abs(thinkingSourceFrame.midY-frame.midY)>2
-                                            thinkingSourceFrame = frame
-                                            if moved && showsThinkingPanel { closeThinkingPanel() }
-                                        }
-                                    }
+                                    HanlinThinkingDepthButton(fraction:LabThinkingDepthControl.fraction(
+                                        enabled:session.plugins.thinkingEnabled,length:session.plugins.thinkingLength),
+                                        label:hebrew ? "עומק החשיבה" : "Thinking depth",
+                                        value:LabThinkingDepthControl.label(session.plugins.thinkingEnabled ? session.plugins.thinkingLength : -1,hebrew:hebrew),
+                                        controller:thinkingOverlay,onTap:toggleThinkingPanel)
+                                        .accessibilityIdentifier("lab-thinking-shortcut")
+                                        .disabled(session.isResponseActive)
                                 }
                                 Spacer(minLength: 0)
                                 Button(action: send) {
@@ -1816,43 +1796,13 @@ private struct LabChat: View {
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
                 }
             }
-            .background { LabThinkingBackdropProbe(capture:thinkingBackdropCapture) }
-            .onGeometryChange(for: CGRect.self) { $0.frame(in:.global) } action: { frame in
-                if thinkingViewport != frame {
-                    thinkingViewport = frame
-                    if showsThinkingPanel { closeThinkingPanel() }
-                }
-            }
-            .overlay {
-                if showsThinkingPanel && session.plugins.selectedModel.supportsThinking && flightID == nil {
-                    GeometryReader { overlay in
-                        let viewport = overlay.frame(in:.global)
-                        let frame = LabThinkingOverlayGeometry.frame(anchor:thinkingSourceFrame,viewport:viewport)
-                        ZStack(alignment:.topLeading) {
-                            Color.clear.contentShape(Rectangle())
-                                .onTapGesture(perform:closeThinkingPanel)
-                                .accessibilityHidden(true)
-                            if let backdrop = thinkingBackdrop {
-                                Image(uiImage:backdrop.image)
-                                    .resizable()
-                                    .frame(width:backdrop.frame.width,height:backdrop.frame.height)
-                                    .position(x:backdrop.frame.midX-viewport.minX,y:backdrop.frame.midY-viewport.minY)
-                                    .allowsHitTesting(false)
-                                    .accessibilityHidden(true)
-                            }
-                            LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel)
-                                #if targetEnvironment(simulator)
-                                .accessibilityValue(ProcessInfo.processInfo.arguments.contains("-LabThinkingOverlayFixture")
-                                    ? (thinkingBackdrop == nil ? "backdrop-unavailable" : "backdrop-ready") : "")
-                                #endif
-                                .environment(\.layoutDirection, direction)
-                                .frame(width:frame.width,height:frame.height)
-                                .position(x:frame.midX-viewport.minX,y:frame.midY-viewport.minY)
-                        }
-                        .environment(\.layoutDirection,.leftToRight)
-                    }
-                    .transition(.opacity.combined(with:.scale(scale:0.97,anchor:.bottom)))
-                }
+            .hanlinThinkingOverlay(thinkingOverlay,
+                enabled:session.plugins.selectedModel.supportsThinking && flightID == nil && !session.isResponseActive) {
+                LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,controller:thinkingOverlay)
+                    #if targetEnvironment(simulator)
+                    .accessibilityValue(ProcessInfo.processInfo.arguments.contains("-LabThinkingOverlayFixture")
+                        ? (thinkingOverlay.hasBackdrop ? "backdrop-ready" : "backdrop-unavailable") : "")
+                    #endif
             }
             .overlay {
                 if flightID != nil {
@@ -1883,9 +1833,6 @@ private struct LabChat: View {
                     .disabled(flightID != nil)
                 }
             }
-        }
-        .onChange(of: reduceTransparency) { _, reduced in
-            if reduced { thinkingBackdrop = nil }
         }
         .onChange(of: session.isResponseActive) { _, active in
             if active { closeThinkingPanel() }

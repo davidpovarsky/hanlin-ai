@@ -101,6 +101,14 @@ public struct HanlinChatAppearance: Sendable {
         return [0.0, 0.2, 0.6, 1.0, 0.6, 0.2, 0.0].map { highlight.opacity($0) }
     }
 
+    /// One scoped accent for inference controls and their glow. Explicit
+    /// per-component overrides win; otherwise the parent owns the color.
+    public func resolvedComposerControlAccent(explicit: Color? = nil,
+                                             hostAccent: Color? = nil,
+                                             fallback: Color = .accentColor) -> Color {
+        explicit ?? composerHighlight ?? composerAccent ?? hostAccent ?? fallback
+    }
+
     public static let original = Self()
 }
 

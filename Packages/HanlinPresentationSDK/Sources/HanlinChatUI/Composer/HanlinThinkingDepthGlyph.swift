@@ -80,7 +80,13 @@ public struct HanlinThinkingDepthTransition: Equatable, Sendable {
 /// the visible fill and discards the old glow, including during a downgrade.
 public struct HanlinThinkingDepthGlyph: View {
     public let fraction: Double
-    public let accent: Color
+    private let explicitAccent: Color?
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    public var accent: Color {
+        appearance.resolvedComposerControlAccent(explicit: explicitAccent,
+            hostAccent: hostSurface.accent, fallback: HanlinMorphStyle.azure)
+    }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var settled: Double
     @State private var flight: Flight?
@@ -94,10 +100,10 @@ public struct HanlinThinkingDepthGlyph: View {
         }
     }
 
-    public init(fraction: Double, accent: Color = HanlinMorphStyle.azure) {
+    public init(fraction: Double, accent: Color? = nil) {
         let value = HanlinThinkingDepthTransition.normalized(fraction)
         self.fraction = value
-        self.accent = accent
+        self.explicitAccent = accent
         _settled = State(initialValue: value)
     }
 
@@ -147,15 +153,15 @@ public struct HanlinThinkingDepthGlyph: View {
     private func tipGradient(_ sample: HanlinThinkingDepthTransition.Sample) -> LinearGradient {
         LinearGradient(stops: [
             .init(color: accent.opacity(0), location: 0),
-            .init(color: Color(red: 0.15, green: 0.74, blue: 0.96), location: 0.55),
-            .init(color: Color(red: 0.91, green: 0.99, blue: 1), location: 1)
+            .init(color: accent.mix(with: .white, by: 0.32), location: 0.55),
+            .init(color: accent.mix(with: .white, by: 0.92), location: 1)
         ], startPoint: point(at: sample.edgeStart), endPoint: point(at: sample.fraction))
     }
 
     private func fullGradient(_ rotation: Double) -> AngularGradient {
-        AngularGradient(colors: [accent, Color(red: 0.22, green: 0.74, blue: 0.92),
-            Color(red: 0.71, green: 0.94, blue: 1), .white,
-            Color(red: 0.42, green: 0.86, blue: 1), accent],
+        AngularGradient(colors: [accent, accent.mix(with: .white, by: 0.32),
+            accent.mix(with: .white, by: 0.72), .white,
+            accent.mix(with: .white, by: 0.48), accent],
             center: .center, angle: .degrees(rotation - 90))
     }
 

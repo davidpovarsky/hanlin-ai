@@ -1,3 +1,4 @@
+#if canImport(SwiftUI) && canImport(UIKit)
 import SwiftUI
 import UIKit
 import CoreImage
@@ -6,21 +7,21 @@ import CoreImage.CIFilterBuiltins
 /// A bounded, transient snapshot of the *actual* local UI, captured before
 /// presenting the slider. No material, added background tint or private API.
 /// It is discarded on dismissal, never saved, uploaded or used as chat data.
-struct LabThinkingBackdrop {
+struct HanlinThinkingBackdrop {
     let image: UIImage
     let frame: CGRect
 }
 
 /// Elliptical smooth falloff: no hard edge or rounded-card silhouette.
 /// The blur mask and compositing opacity both reach zero at the boundary.
-enum LabThinkingBlurProfile {
-    static func strength(x: Double,y: Double) -> Double {
+public enum HanlinThinkingBlurProfile {
+    public static func strength(x: Double,y: Double) -> Double {
         let distance = hypot(x,y)
         let t = min(1,max(0,(distance-0.28)/0.72))
         return 1-t*t*(3-2*t)
     }
 
-    static func region(around control: CGRect,viewport: CGRect,anchor: CGRect) -> CGRect {
+    public static func region(around control: CGRect,viewport: CGRect,anchor: CGRect) -> CGRect {
         var area = control.insetBy(dx:-42,dy:-32).intersection(viewport)
         guard !area.isNull,!area.isEmpty else { return .zero }
         // Never freeze/cover the animated source icon or other footer
@@ -35,7 +36,7 @@ enum LabThinkingBlurProfile {
         return area.integral
     }
 
-    static func mask(width: Int,height: Int,center: CGPoint,radii: CGSize) -> CGImage? {
+    public static func mask(width: Int,height: Int,center: CGPoint,radii: CGSize) -> CGImage? {
         guard width>0,height>0,radii.width>0,radii.height>0 else { return nil }
         var bytes = [UInt8](repeating:0,count:width*height)
         for y in 0..<height {
@@ -54,14 +55,14 @@ enum LabThinkingBlurProfile {
 }
 
 @MainActor
-final class LabThinkingBackdropCapture {
+final class HanlinThinkingBackdropCapture {
     weak var probe: UIView?
     private lazy var context = CIContext(options:[.cacheIntermediates:false])
 
-    func capture(control: CGRect,viewport: CGRect,anchor: CGRect) -> LabThinkingBackdrop? {
+    func capture(control: CGRect,viewport: CGRect,anchor: CGRect) -> HanlinThinkingBackdrop? {
         guard let probe,let window = probe.window,!probe.bounds.isEmpty,
               viewport.width>0,viewport.height>0 else { return nil }
-        let region = LabThinkingBlurProfile.region(around:control,viewport:viewport,anchor:anchor)
+        let region = HanlinThinkingBlurProfile.region(around:control,viewport:viewport,anchor:anchor)
         guard region.width>0,region.height>0 else { return nil }
         let local = region.offsetBy(dx:-viewport.minX,dy:-viewport.minY)
         let windowRect = probe.convert(local,to:window)
@@ -83,7 +84,7 @@ final class LabThinkingBackdropCapture {
         // A centered ellipse touches no rectangular edge. In a cropped
         // area (near the footer or screen edge), shorten the falloff.
         let center = CGPoint(x:extent.midX,y:extent.midY)
-        guard let gradient = LabThinkingBlurProfile.mask(width:pixels.width,height:pixels.height,
+        guard let gradient = HanlinThinkingBlurProfile.mask(width:pixels.width,height:pixels.height,
             center:center,radii:CGSize(width:extent.width/2-1,height:extent.height/2-1)) else { return nil }
         let mask = CIImage(cgImage:gradient)
         let source = CIImage(cgImage:pixels)
@@ -100,14 +101,14 @@ final class LabThinkingBackdropCapture {
         blend.maskImage = mask
         guard let result = blend.outputImage,
               let cg = context.createCGImage(result,from:extent) else { return nil }
-        return LabThinkingBackdrop(image:UIImage(cgImage:cg,scale:format.scale,orientation:.up),frame:region)
+        return HanlinThinkingBackdrop(image:UIImage(cgImage:cg,scale:format.scale,orientation:.up),frame:region)
     }
 }
 
 /// Noninteractive coordinate probe in the real chat's layout. Draws no
 /// pixels and is never a visual container for the slider.
-struct LabThinkingBackdropProbe: UIViewRepresentable {
-    let capture: LabThinkingBackdropCapture
+struct HanlinThinkingBackdropProbe: UIViewRepresentable {
+    let capture: HanlinThinkingBackdropCapture
     func makeUIView(context: Context) -> UIView {
         let view = UIView()
         view.isUserInteractionEnabled = false
@@ -120,3 +121,5 @@ struct LabThinkingBackdropProbe: UIViewRepresentable {
         capture.probe = uiView
     }
 }
+
+#endif

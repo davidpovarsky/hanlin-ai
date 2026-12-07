@@ -328,6 +328,35 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(editor.value as? String == "Sample text stays in the composer while selecting thinking depth.")
     }
 
+    func testSDKThinkingAndModelControlsInheritParentAccent() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture","-LabThinkingOverlayFixture","-LabParentAccentFixture","-LabSentLTR"]
+        app.launch()
+        let model = app.buttons["lab-model-picker-button"]
+        XCTAssertTrue(model.waitForExistence(timeout:15))
+        capture("49-purple-parent-model-capsule",app)
+        model.tap()
+        let popup = element(app,"hanlin-model-picker-popover")
+        XCTAssertTrue(popup.waitForExistence(timeout:10))
+        capture("49-purple-parent-native-model-picker",app)
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.35,dy:0.25)).tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:popup)],timeout:10),.completed)
+        let icon = app.buttons["lab-thinking-shortcut"]
+        icon.tap()
+        let rail = element(app,"hanlin-general-thinking-length-picker")
+        XCTAssertTrue(rail.waitForExistence(timeout:10))
+        rail.coordinate(withNormalizedOffset:CGVector(dx:0.50,dy:0.50)).tap()
+        let selected = NSPredicate(format:"value == %@","Brief")
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:selected,object:icon)],timeout:15),.completed)
+        capture("49-purple-parent-slider-ring",app)
+        rail.coordinate(withNormalizedOffset:CGVector(dx:0.90,dy:0.50)).tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","Deep"),object:icon)],timeout:15),.completed)
+        capture("49-purple-parent-deep-ring",app)
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.35,dy:0.25)).tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:rail)],timeout:10),.completed)
+    }
+
     func testThinkingOverlayPreservesExpandedToolPage() {
         continueAfterFailure = false
         let app = XCUIApplication()

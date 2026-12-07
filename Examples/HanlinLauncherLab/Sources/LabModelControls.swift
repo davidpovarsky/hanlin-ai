@@ -38,36 +38,13 @@ enum LabModelChoice: String, CaseIterable, Identifiable {
     var supportsTools: Bool { self != .local }
 }
 
-/// Geometry only: the original slider floats above its source control.
-/// The host does not create a presentation, card, or second glass track.
-enum LabThinkingOverlayGeometry {
-    static let preferredWidth: CGFloat = 320
-    static let contentHeight: CGFloat = 68
-    static let clearance: CGFloat = 10
-
-    static func frame(anchor: CGRect, viewport: CGRect) -> CGRect {
-        let margin: CGFloat = 12
-        let width = min(preferredWidth,max(1,viewport.width-2*margin))
-        let height = min(contentHeight,max(1,viewport.height-2*margin))
-        let minX = viewport.minX+margin
-        let maxX = max(minX,viewport.maxX-margin-width)
-        let x = min(maxX,max(minX,anchor.midX-width/2))
-        let above = anchor.minY-clearance-height
-        let below = anchor.maxY+clearance
-        let proposed = above >= viewport.minY+margin ? above : below
-        let minY = viewport.minY+margin
-        let maxY = max(minY,viewport.maxY-margin-height)
-        return CGRect(x:x,y:min(maxY,max(minY,proposed)),width:width,height:height)
-    }
-}
-
 /// Bare original LevelPicker, with its own original glass track. The
 /// caption is a lightweight live value, not a panel header. Actual backdrop
 /// blurring is composed separately by the chat host.
 struct LabThinkingDepthControl: View {
     let store: LabPluginStore
     let hebrew: Bool
-    let onClose: () -> Void
+    let controller: HanlinThinkingOverlayController
 
     static func label(_ level: Int, hebrew: Bool) -> String {
         if level < 0 { return hebrew ? "כבויה" : "Off" }
@@ -80,32 +57,23 @@ struct LabThinkingDepthControl: View {
     private var selectedLevel: Int { store.thinkingEnabled ? store.thinkingLength : -1 }
 
     var body: some View {
-        VStack(spacing: 8) {
-            Text(store.selectedModel.title + " · " + Self.label(selectedLevel,hebrew:hebrew))
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-                .accessibilityIdentifier("lab-thinking-level-title")
+        HanlinThinkingDepthContent(
+            title: store.selectedModel.title + " · " + Self.label(selectedLevel,hebrew:hebrew),
+            closeLabel: hebrew ? "סגור" : "Close", controller: controller,
+            accessibilityID:"lab-thinking-overlay",titleID:"lab-thinking-level-title"
+        ) { accent in
             LevelPicker(options: Array(-1...3), selection: Binding(
                 get: { selectedLevel },
                 set: { level in
                     store.thinkingEnabled = level >= 0
                     if level >= 0 { store.thinkingLength = level }
                 }),
-                showsLabels: false, style: .init(accent:HanlinMorphStyle.azure)) {
+                showsLabels: false, style: .init(accent:accent)) {
                     Self.label($0,hebrew:hebrew)
                 }
-                // The catalog component owns its geometry, native glass,
-                // direction, motion, gesture and haptic implementation.
                 .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
                 .accessibilityIdentifier("hanlin-general-thinking-length-picker")
         }
-        .padding(.horizontal,8)
-        .frame(maxWidth:.infinity,maxHeight:.infinity)
-        .accessibilityElement(children:.contain)
-        .accessibilityIdentifier("lab-thinking-overlay")
-        .accessibilityAction(.escape,onClose)
-        .accessibilityAction(named:hebrew ? "סגור" : "Close",onClose)
     }
 }
 
@@ -116,6 +84,11 @@ struct LabOriginalModelControl: View {
     let coordinator: HanlinComposerPopupCoordinator
     let hebrew: Bool
     @State private var feedback = false
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    private var accent: Color {
+        appearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,fallback:.hanlinHLBluefont)
+    }
     private let rows = LabOriginalModelCatalog.rows
     private var index: Int { rows.firstIndex(where: { $0.choice == store.selectedModel }) ?? 0 }
     private var selection: Binding<Int> {
@@ -135,7 +108,7 @@ struct LabOriginalModelControl: View {
                 coordinator.toggle(.model)
             } label: {
                 HanlinModelCapsuleLabel(model: rows[index], modelsEmpty: rows.isEmpty,
-                    temporaryRecord:false,isOpen:coordinator.isModelPresented,accent:.hanlinHLBluefont)
+                    temporaryRecord:false,isOpen:coordinator.isModelPresented,accent:accent)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(hebrew ? "בחירת מודל" : "Select model")

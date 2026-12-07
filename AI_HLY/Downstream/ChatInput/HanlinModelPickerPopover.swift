@@ -48,8 +48,11 @@ struct HanlinModelPickerPopover: View {
 
     private var reduceModelMotion: Bool { reduceMotion || !nativePopoverPresentation }
 
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
     private var accentColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBluefont
+        appearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,
+            fallback:temporaryRecord ? .primary : .hanlinHLBluefont)
     }
 
     // SDK owns registration and identity; this view only projects visibility.
@@ -333,11 +336,13 @@ struct HanlinModelPickerPopover: View {
 private struct HanlinModelProviderGlyph: View {
     let model: AllModels
     let size: CGFloat
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
     var body: some View {
         #if HANLIN_UI_LAB
         Image(systemName: model.icon ?? "cpu")
             .resizable().scaledToFit().frame(width: size,height: size)
-            .foregroundStyle(Color.hanlinHLBluefont)
+            .foregroundStyle(appearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,fallback:.hanlinHLBluefont))
         #else
         Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
             .renderingMode(.original).resizable().scaledToFit()

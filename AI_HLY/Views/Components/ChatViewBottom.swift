@@ -327,6 +327,7 @@ struct ChatViewBottom: View {
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
 
     @Environment(\.hanlinHostSurface) private var hostSurface
+    @Environment(\.hanlinChatAppearance) private var composerAppearance
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -1645,7 +1646,8 @@ struct ChatViewBottom: View {
     }
 
     private var composerToolsControl: some View {
-        let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
+        let accent = composerAppearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,
+            fallback:TemporaryRecord ? .primary : .hanlinHLBluefont)
         let isToolsOpen = popupCoordinator.dockState.mode == .tools
         let isToolsActive = ifToolUse && currentModelSnapshot.supportsToolUse
         let toolsActiveBadgeCount = HanlinComposerActionBridge.activeToolsShortcutCount(

@@ -26,7 +26,12 @@ public struct HanlinModelPickerContent<Row: View>: View {
     private let groups: [HanlinModelPickerSection]
     @Binding private var searchText: String
     private let showsCloseButton: Bool
-    private let accentColor: Color
+    private let explicitAccentColor: Color?
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    private var accentColor: Color {
+        appearance.resolvedComposerControlAccent(explicit:explicitAccentColor,hostAccent:hostSurface.accent)
+    }
     private let onShowAll: () -> Void
     private let onBack: () -> Void
     private let onClose: () -> Void
@@ -34,8 +39,8 @@ public struct HanlinModelPickerContent<Row: View>: View {
 
     public init(isCatalogOpen: Bool, selectedProviderTitle: String?, visibleCount: Int,
                 compactFeaturedIndices: [Int], groups: [HanlinModelPickerSection],
-                searchText: Binding<String>, showsCloseButton: Bool = true,
-                accentColor: Color = .accentColor,
+                searchText: Binding<String>, showsCloseButton: Bool = false,
+                accentColor: Color? = nil,
                 onShowAll: @escaping () -> Void, onBack: @escaping () -> Void,
                 onClose: @escaping () -> Void, @ViewBuilder row: @escaping (Int, Bool) -> Row) {
         self.isCatalogOpen = isCatalogOpen
@@ -45,7 +50,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
         self.groups = groups
         self._searchText = searchText
         self.showsCloseButton = showsCloseButton
-        self.accentColor = accentColor
+        self.explicitAccentColor = accentColor
         self.onShowAll = onShowAll
         self.onBack = onBack
         self.onClose = onClose
@@ -246,7 +251,12 @@ public struct HanlinModelPickerRow<Icon: View, Badges: View>: View {
     private let isSelected: Bool
     private let compact: Bool
     private let isEnabled: Bool
-    private let accentColor: Color
+    private let explicitAccentColor: Color?
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    private var accentColor: Color {
+        appearance.resolvedComposerControlAccent(explicit:explicitAccentColor,hostAccent:hostSurface.accent)
+    }
     private let accessibilityHint: String
     private let accessibilityID: String
     private let onSelect: () -> Void
@@ -254,14 +264,14 @@ public struct HanlinModelPickerRow<Icon: View, Badges: View>: View {
     private let badges: Badges
 
     public init(title: String, isSelected: Bool, compact: Bool, isEnabled: Bool = true,
-                accentColor: Color = .accentColor, accessibilityHint: String = "",
+                accentColor: Color? = nil, accessibilityHint: String = "",
                 accessibilityID: String, onSelect: @escaping () -> Void,
                 @ViewBuilder icon: () -> Icon, @ViewBuilder badges: () -> Badges) {
         self.title = title
         self.isSelected = isSelected
         self.compact = compact
         self.isEnabled = isEnabled
-        self.accentColor = accentColor
+        self.explicitAccentColor = accentColor
         self.accessibilityHint = accessibilityHint
         self.accessibilityID = accessibilityID
         self.onSelect = onSelect
@@ -370,16 +380,22 @@ public struct HanlinModelCapsuleLabel<Icon: View>: View {
     private let modelsEmpty: Bool
     private let temporaryRecord: Bool
     private let isOpen: Bool
-    private let accent: Color
+    private let explicitAccent: Color?
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    private var accent: Color {
+        appearance.resolvedComposerControlAccent(explicit:explicitAccent,hostAccent:hostSurface.accent,
+            fallback:temporaryRecord ? .primary : .hanlinHLBluefont)
+    }
     private let icon: Icon
 
     public init(modelTitle: String?, modelsEmpty: Bool, temporaryRecord: Bool,
-                isOpen: Bool, accent: Color, @ViewBuilder icon: () -> Icon) {
+                isOpen: Bool, accent: Color? = nil, @ViewBuilder icon: () -> Icon) {
         self.modelTitle = modelTitle
         self.modelsEmpty = modelsEmpty
         self.temporaryRecord = temporaryRecord
         self.isOpen = isOpen
-        self.accent = accent
+        self.explicitAccent = accent
         self.icon = icon()
     }
 
@@ -415,7 +431,7 @@ public struct HanlinModelCapsuleLabel<Icon: View>: View {
         .padding(.vertical, 5)
         .frame(minHeight: 28)
         .background(
-            (temporaryRecord ? Color.primary : Color.hanlinHLBlue).opacity(isOpen ? 0.2 : 0.11),
+            accent.opacity(isOpen ? 0.2 : 0.11),
             in: Capsule()
         )
         .overlay(
