@@ -1,0 +1,37 @@
+{
+  "command": [
+    "xcrun",
+    "swift",
+    "package",
+    "--package-path",
+    "/Users/m1/builds/shortcuts-host-policy-2f4-3be487f3/root-manifest",
+    "--scratch-path",
+    "/Users/m1/builds/shortcuts-host-policy-2f4-3be487f3/manifest-native/scratch",
+    "--cache-path",
+    "/Users/m1/builds/shortcuts-host-policy-2f4-3be487f3/manifest-native/cache",
+    "--manifest-cache",
+    "none",
+    "dump-package"
+  ],
+  "inputSHA256": "3acb57ed42af18db96ffcc1bd98266376bf2c061510458b65ddaae8ae1ab223b",
+  "sdk": "2f4d762e0270e3b8766777cceb8ced527080e0d0",
+  "startedUTC": "2026-12-07T16:06:58.507018+00:00",
+  "dependencyResolution": false,
+  "sourceModified": false,
+  "exit": 0,
+  "seconds": 1.3111639022827148,
+  "stdoutBytes": 190283,
+  "stdoutSHA256": "209d867346c9820b562fa0077200680f2e8355417115a8b73107744d369db2ac",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "finishedUTC": "2026-12-07T16:06:59.818467+00:00",
+  "status": "PASS",
+  "name": "HanlinSDK",
+  "targets": 129,
+  "products": 58,
+  "dependencies": 27,
+  "compressed": {
+    "path": "/Users/m1/builds/shortcuts-host-policy-2f4-3be487f3/evidence/root-manifest-dump.json.zlib",
+    "bytes": 15274,
+    "sha256": "d053091f5e091e3fd2224d116efcbfd7b3e04d6a2388729ca5c0b3c92d7afa4e"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "owner": "/root/shortcuts_source",
+  "run": "chat-68001d29027445fdabfb6d110a8641a0",
+  "sdkSHA": "2f4d762e0270e3b8766777cceb8ced527080e0d0",
+  "rootHEAD": "eb540223bd32aa56838462f04043d565c819df49",
+  "sourceManifestSHA256": "36a434b099bd8c411fcdeec57d21ac2072e58faaa0ad0a58517c858aa4a001d0",
+  "scope": "Original package 2 targets/18Swift source files. Actual6 generated host bindings and primitive-only adapter. Full Hanlin delegate/app NOT_RUN.",
+  "sdkLanguageMode": "Original Package.swift swiftLanguageVersions [.v5], unchanged",
+  "consumerSwiftVersion": "6",
+  "interop": "default C++ gnu++20",
+  "target": "arm64-apple-ios27.0",
+  "jobs": 1,
+  "maximumAdditionalBytes": 1073741824,
+  "nativeOutputDirectory": "/Users/m1/builds/shortcuts-host-policy-2f4-3be487f3/native",
+  "sharedCacheReuse": {
+    "path": "/Users/m1/builds/shortcuts-compose-e74078ec-3be487f3/native/ios-module-cache",
+    "owner": "same internal worker previous compose/host qualification",
+    "bytesBefore": 169065054
+  },
+  "freeBefore": 27360759808,
+  "memoryFreePercentage": 45,
+  "otherNativeProcesses": [
+    "88639 88635       05:21  43.1  0.8 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/gsd-original-hanlin-ui-20261206/.native-validation/DerivedData/Build/Products/GSDScreenshots-host-layout-ipad-en-73b24e2.xctestrun -destination platform=iOS Simulator,id=D4A92649-E04D-417E-8933-CC237A5AB92E -destination-timeout 90 -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/gsd-original-hanlin-ui-20261206/.native-validation/host-layout-ipad-en-73b24e2.xcresult -testLanguage en -testRegion US -only-testing:GSDScreenshotTests/GSDTaskWorkspaceUITests/testWorkspaceCompletionPropagatesAcrossViewsAndOpensCanonicalEditor -only-testing:GSDScreenshotTests/GSDCloudReleaseUITests/testMatrixCardCenterOpensEditorWithOriginalLauncherStyles"
+  ],
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "atUTC": "2026-12-07T16:09:11.233562+00:00"
+}

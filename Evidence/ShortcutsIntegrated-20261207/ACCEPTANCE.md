@@ -66,3 +66,9 @@ The original AI SDK inventory/reachability producer is being extended on this co
 Mac2 is executing the real system Share fixture with the eb540 adapter. The genuine Shortcuts app is present and launches; full interactive Share/Shortcuts output forwarding, cancellation and next-action acceptance remain open until actual terminal receipts.
 
 Standalone SDK PR2 is merged into the existing feature branch atd78ee2. PR3 collects5e3f/4d47/2f4 for review. The original cold notification28-case gate remains20PASS/8FAIL; warm and instrumented successful runs do not erase that failure. Physical iPhone/iPad acceptance, full consumer build/locks, signing, archive/export, Apple validation and TestFlight remain open under their existing owners.
+
+## Native compiler qualification received 2026-12-07 16:26 UTC
+
+The scoped native gate that was pending at source publication is now verified. Original SDK revision 2f4d762e built its two products for arm64 iOS27 in 20.426 seconds. The actual six generated Hanlin bindings plus the primitive-only notification policy adapter typechecked under Swift6/C++20 in 6.051 seconds with zero diagnostics. Root independently matched all nine frozen source hashes, including the root manifest and uncompiled shared-delegate source, to consumer 825a6e and the integrated audit descendant. No valid native test was repeated.
+
+The original commands, logs, product hashes, source freeze and precise boundaries are retained in [NativeHost-2f4/README.md](NativeHost-2f4/README.md). Full shared-delegate compilation, full application compilation, native Xcode dependency resolution, real system roundtrip, physical and release gates remain open. The source-audit delivery c28b160d extends only the original producer/records and preserves all100 canonical runtime rows; it is not OS execution evidence.

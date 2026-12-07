@@ -1,0 +1,168 @@
+{
+  "status": "BOUNDED_GATE_ADMITTED_FULL_DELEGATE_NOT_ADMITTED",
+  "atUTC": "2026-12-07T16:10:56.361092+00:00",
+  "delegateSHA256": "7a5d6bd2392e96a3f69fc195befb4d42dfb21d4109009bec358611a18673ba58",
+  "platformSHA256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51",
+  "platformLineCount": 3760,
+  "platformImports": [
+    "SwiftUI",
+    "HanlinLocalization",
+    "CryptoKit",
+    "CoreFoundation",
+    "Foundation",
+    "HanlinPlatformContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptContracts",
+    "HanlinScriptExtensions",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptStore",
+    "HanlinScriptUI",
+    "HanlinScriptingApplicationRuntime",
+    "HanlinScriptingSDK",
+    "HanlinNativeScriptRuntime",
+    "HanlinExpoRuntime",
+    "ExpoWidgets",
+    "HanlinExpoNativeAPI",
+    "HanlinMiniAppCore",
+    "HanlinProductSplit",
+    "Observation",
+    "OSLog",
+    "UIKit",
+    "UserNotifications",
+    "WidgetKit"
+  ],
+  "actualManifestSHA256": "3acb57ed42af18db96ffcc1bd98266376bf2c061510458b65ddaae8ae1ab223b",
+  "actualNativeDumpSHA256": "209d867346c9820b562fa0077200680f2e8355417115a8b73107744d369db2ac",
+  "targetSummary": [
+    {
+      "name": "HanlinHostContracts",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+      "explicitSourceCount": 0,
+      "dependencyCount": 1,
+      "directDependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinPlatformContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "explicitSourceCount": 0,
+      "dependencyCount": 0,
+      "directDependencies": []
+    },
+    {
+      "name": "HanlinScriptExtensions",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "explicitSourceCount": 0,
+      "dependencyCount": 8,
+      "directDependencies": [
+        {
+          "target": [
+            "HanlinScriptWidgetOriginal",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinExtensionContracts",
+            null
+          ]
+        },
+        {
+          "product": [
+            "SwiftyJSON",
+            "SwiftyJSON",
+            null,
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptStore",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptUI",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinChatCore",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptingApplicationRuntime",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime",
+      "explicitSourceCount": 0,
+      "dependencyCount": 3,
+      "directDependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptUI",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinMiniAppCore",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AI_Hanlin",
+      "path": "AI_HLY",
+      "explicitSourceCount": 761,
+      "dependencyCount": 66,
+      "directDependencies": null
+    }
+  ],
+  "directApplicationDependency": "HanlinScriptingPlatform.shared.receiveNotificationEvent, actual3760line class and original engine/UI/application closure",
+  "exactCombinedDependencyModulesAvailableAndVerified": false,
+  "reason": "No exact combined iOS Swift6/C++ module closure/source provenance verified for the imported Hanlin modules and original app class. Replacing it with declarations/mocks would not qualify the actual delegate. Full native app is a separate owner-controlled gate.",
+  "narrowReview": {
+    "primitiveInputs": "String and Bool captured before additional Bridge actor crossing",
+    "returnedType": "Int? explicitly converted from original UNNotificationPresentationOptions.rawValue for host C++ imported callback",
+    "unownedNotifications": "nil preserves existing previous-delegate route",
+    "newUnsafeConformance": false,
+    "bridgeStorageSchemaChanges": false
+  },
+  "allowedCompileScope": "Original2SDKmodules +actual6generatedbindings +actualthinadapter",
+  "notRun": [
+    "whole shared delegate",
+    "full Hanlin app",
+    "physical device",
+    "Shortcuts UI",
+    "release"
+  ]
+}

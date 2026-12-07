@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "owner": "/root/shortcuts_source",
+  "run": "chat-68001d29027445fdabfb6d110a8641a0",
+  "sdk": "2f4d762e0270e3b8766777cceb8ced527080e0d0",
+  "rootHEAD": "eb540223bd32aa56838462f04043d565c819df49",
+  "rootSnapshot": "authorized staged working tree; exact file hashes, not an assertion of clean root HEAD",
+  "sourceFiles": [
+    {
+      "path": "root-manifest/Package.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Package.swift",
+      "bytes": 103884,
+      "sha256": "3acb57ed42af18db96ffcc1bd98266376bf2c061510458b65ddaae8ae1ab223b"
+    },
+    {
+      "path": "source/Host/MiniAppsShortcutsNotificationPolicy.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/MiniAppsShortcutsNotificationPolicy.swift",
+      "bytes": 545,
+      "sha256": "48a1e88e3dbfff6bd32c3d908fa2f0184c47ae8269db35ff3c5bcb8d482a06ef"
+    },
+    {
+      "path": "review-only/HanlinNotificationApplicationDelegate.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "bytes": 9523,
+      "sha256": "7a5d6bd2392e96a3f69fc195befb4d42dfb21d4109009bec358611a18673ba58"
+    },
+    {
+      "path": "source/Host/HostBindings.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "bytes": 28571,
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7"
+    },
+    {
+      "path": "source/Host/Pickers.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "bytes": 9534,
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b"
+    },
+    {
+      "path": "source/Host/NativeData.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "bytes": 5026,
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b"
+    },
+    {
+      "path": "source/Host/Devices.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "bytes": 4801,
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c"
+    },
+    {
+      "path": "source/Host/Spotlight.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+      "bytes": 1185,
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712"
+    },
+    {
+      "path": "source/Host/Diagnostics.swift",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "bytes": 1101,
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1"
+    },
+    {
+      "path": "source/SDK/Package.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Package.swift",
+      "bytes": 539,
+      "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+      "bytes": 12053,
+      "sha256": "98aa7c1f645c45aeb6f7a032b19b67a6ee6c3fae5b91b582f918041c0bf7a014"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+      "bytes": 2300,
+      "sha256": "94ea559f1e7f444dfb8d68e93d6a431b9b647e576e6dec2561f6ac1fb575937b"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/ActionStorage.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/ActionStorage.swift",
+      "bytes": 8427,
+      "sha256": "0029ec60b049ff42fdd6561025b9ea8db798004fc7219a3c4266c5aa15545f22"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+      "bytes": 11682,
+      "sha256": "f6cefb7dd203e7204ff93f41be13deb35a7be869da0ff2c1f6760cd67c552b41"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+      "bytes": 1929,
+      "sha256": "0c6ff050071cb6b7c608aaf4bbcb22ae73809a11c01df18e4fe34b97249eec6c"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+      "bytes": 2910,
+      "sha256": "aa2562ef16c14a2499098b5dcabb901dc761dc6c444ca00f70d4598fd30c1e76"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+      "bytes": 7687,
+      "sha256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "bytes": 1998,
+      "sha256": "ae336f8a327ed93f4b0b2dc13e8880b7abc549d2ba78267cef16f3d213636fdc"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/NativeData.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/NativeData.swift",
+      "bytes": 7613,
+      "sha256": "92d595ffecc279a0439baeef14672d5c79caacfc2755a1b0778ccdb3573e44dd"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/PickerEngine.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/PickerEngine.swift",
+      "bytes": 8546,
+      "sha256": "d7f70411acf717361eb789f6873da8656a3bf6f0715142bcee47f78e7384e7e0"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/Presentation.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/Presentation.swift",
+      "bytes": 4437,
+      "sha256": "2fa51b5cee1e77af902d1c419c356dd398418a988ab42cd8fd05644435f171c4"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+      "bytes": 9493,
+      "sha256": "8ce2a165e71fa69d37ad8d1cf4a729fd746ddaac0e385454c626c79e74b7e556"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/Spotlight.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/Spotlight.swift",
+      "bytes": 4237,
+      "sha256": "28dda9aa4cfd9e969f6fde2726d5da1ea1269276b826da9d7cee4f16e400c795"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+      "bytes": 10689,
+      "sha256": "631b3e4746d64d90f47522a41a09ccc02e6843871187d9fcd21cadb5923ed6a1"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsKit/Bridge.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsKit/Bridge.swift",
+      "bytes": 16568,
+      "sha256": "e88a87345474c3e818b4c851abf62d8f8716d03c3d83c80b8062b48f92a4865d"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+      "bytes": 3733,
+      "sha256": "3359713db2c906590d0477ca8a886b6db8c0534404a48143edcfd732e16bf607"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsKit/Models.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsKit/Models.swift",
+      "bytes": 14332,
+      "sha256": "958d31e2b1ad5fa1b8d7254c23aebaf55856f984921a99b7276f59c490222dd0"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+      "bytes": 8276,
+      "sha256": "458e26532b27739d9a26a6f0b8f35d2322710eb38f37d792fdf976a786691575"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+      "bytes": 9629,
+      "sha256": "2d13185d1032969608f17865806f0e5a8879190f5b7912f96e4e6a1bae1e2982"
+    },
+    {
+      "path": "source/SDK/Sources/iTorahShortcutsKit/Storage.swift",
+      "source": "git:2f4d762e0270e3b8766777cceb8ced527080e0d0:Sources/iTorahShortcutsKit/Storage.swift",
+      "bytes": 9580,
+      "sha256": "9a5d4f31a67fc2ded7f7094c0ea751b4dad0b5bd2280d558272bebf07c5e4610"
+    },
+    {
+      "path": "review-only/miniapps_shortcuts.json",
+      "source": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "dc25bcfcef93db93a4083fb16177f036f4bee9ecc88f22daa43a1523fd2d45b2"
+    }
+  ],
+  "bytes": 321275,
+  "atUTC": "2026-12-07T16:04:56.557954+00:00",
+  "compileScope": "Original2SDK modules +actual6hostbindings+primitive adapter, device target Swift6C++20. Shareddelegate review-only; no mock."
+}
