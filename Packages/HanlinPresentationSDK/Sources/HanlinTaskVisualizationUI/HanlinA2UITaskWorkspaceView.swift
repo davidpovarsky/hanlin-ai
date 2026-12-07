@@ -1,6 +1,7 @@
 import A2UICore
 import HanlinLocalization
 import HanlinPresentationKit
+import Observation
 import OrderedJSON
 import SwiftUI
 import TaskVisualizationKit
@@ -53,6 +54,29 @@ struct HanlinA2UITaskWorkspaceContent {
             })
     }
 
+    func presentationStateBinding(
+        node: Node,
+        source: HanlinTaskWorkspaceSource,
+        resolveWorkspace: @escaping HanlinTaskWorkspaceCatalog.WorkspaceResolver,
+        canInteract: @escaping @MainActor () -> Bool
+    ) -> Binding<TaskWorkspacePresentationState>? {
+        guard let original = source.presentationState else { return nil }
+        let displayedState = original.wrappedValue
+        return Binding(
+            get: {
+                guard canInteract(),
+                      let current = currentSource(in: node, source: source, resolveWorkspace: resolveWorkspace),
+                      let binding = current.presentationState else { return displayedState }
+                return binding.wrappedValue
+            },
+            set: { value in
+                guard canInteract(),
+                      let current = currentSource(in: node, source: source, resolveWorkspace: resolveWorkspace),
+                      let binding = current.presentationState else { return }
+                binding.wrappedValue = value
+            })
+    }
+
     func perform(
         _ action: TaskWorkspaceAction,
         node: Node,
@@ -84,11 +108,37 @@ struct HanlinA2UITaskWorkspaceContent {
     }
 }
 
-@MainActor
-private final class HanlinTaskWorkspaceMount {
-    var isMounted = false
-    var isEnabled = false
-    var canInteract: Bool { isMounted && isEnabled }
+/// A lease is local to one mounted/enabled interval. Retaining a callback cannot
+/// revive it when SwiftUI later reuses this same view and mount object.
+@MainActor @Observable
+final class HanlinTaskWorkspaceMount {
+    @MainActor final class Lease { }
+
+    private(set) var lease: Lease?
+    private var isMounted = false
+    private var isEnabled = false
+
+    func appear(enabled: Bool) {
+        isMounted = true
+        isEnabled = enabled
+        lease = enabled ? Lease() : nil
+    }
+
+    func setEnabled(_ enabled: Bool) {
+        guard isEnabled != enabled else { return }
+        isEnabled = enabled
+        lease = isMounted && enabled ? Lease() : nil
+    }
+
+    func disappear() {
+        isMounted = false
+        lease = nil
+    }
+
+    func canInteract(_ captured: Lease?) -> Bool {
+        guard isMounted, isEnabled, let captured else { return false }
+        return lease === captured
+    }
 }
 
 @MainActor
@@ -104,6 +154,7 @@ struct HanlinA2UITaskWorkspaceView: View {
     }
 
     var body: some View {
+        let lease = mount.lease
         Group {
             if let content = HanlinA2UITaskWorkspaceContent(node: node),
                let source = resolveWorkspace(content.workspaceID) {
@@ -111,13 +162,15 @@ struct HanlinA2UITaskWorkspaceView: View {
                     snapshot: source.snapshot,
                     presentation: content.presentationBinding(
                         node: node, source: source, resolveWorkspace: resolveWorkspace,
-                        canInteract: { mount.canInteract }),
-                    presentationState: source.presentationState,
+                        canInteract: { mount.canInteract(lease) }),
+                    presentationState: content.presentationStateBinding(
+                        node: node, source: source, resolveWorkspace: resolveWorkspace,
+                        canInteract: { mount.canInteract(lease) }),
                     graphBottomOverlayExclusionFrame: source.graphBottomOverlayExclusionFrame
                 ) { action in
                     try await content.perform(
                         action, node: node, source: source, resolveWorkspace: resolveWorkspace,
-                        canInteract: { mount.canInteract })
+                        canInteract: { mount.canInteract(lease) })
                 }
                 .id(WorkspaceIdentity(owner: source.identity, workspaceID: content.workspaceID))
                 .disabled(!source.isActive)
@@ -128,11 +181,8 @@ struct HanlinA2UITaskWorkspaceView: View {
                     .accessibilityIdentifier("hanlin-a2ui-task-workspace-unavailable")
             }
         }
-        .onAppear {
-            mount.isMounted = true
-            mount.isEnabled = isEnabled
-        }
-        .onChange(of: isEnabled) { _, enabled in mount.isEnabled = enabled }
-        .onDisappear { mount.isMounted = false }
+        .onAppear { mount.appear(enabled: isEnabled) }
+        .onChange(of: isEnabled) { _, enabled in mount.setEnabled(enabled) }
+        .onDisappear { mount.disappear() }
     }
 }

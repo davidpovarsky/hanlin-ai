@@ -144,7 +144,11 @@ only affect the original display binding.
 
 A retained binding cannot adopt another node, workspace or data path. A retained
 action cannot start work after the original session is retired or after its
-view is unmounted/disabled. Identically named nodes in separate sessions retain
+view is unmounted/disabled. Each mounted/enabled interval has a local lease;
+remounting or re-enabling the same view cannot revive older callbacks. The
+optional original display-state binding uses the same live authority and lease
+checks, so retired callbacks cannot write current host preferences. No display
+state is copied into a new store. Identically named nodes in separate sessions retain
 their original identities and cannot substitute for each other.
 
 An already-cancelled caller does not enter the host handler. Cancellation while
@@ -181,13 +185,16 @@ Node, data model and native implementation lookup. The async host closure is
 an explicit test boundary: it verifies waiting, cancellation, failure and
 ordering, not any application's real database persistence.
 
-The authored suite has 12 test methods / 24 expanded cases covering:
+The authored suite has 14 test methods / 27 expanded cases covering:
 
 - Explicit catalog installation, original capability serialization and native
   builder lookup.
 - Rejection of undeclared data/action fields and invalid component inputs.
 - Original mode binding in both directions, all five modes, snapshot refresh,
   retained binding isolation and zero domain/event dispatch for mode changes.
+- Real production mount leases across unmount/remount and disable/re-enable;
+  retired mode, display-state and domain callbacks stay invalid while fresh
+  callbacks work. Original display-state changes survive snapshot refresh.
 - Unknown sources, stale node/workspace/path/message/snapshot, disabled or
   unmounted content, and original sealed/closed session isolation.
 - A held original async handler that must acknowledge before completion.
