@@ -83,7 +83,15 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
                                 }
                             }
                             hasVisibleOutputOrToolActivity = hasVisibleOutputOrToolActivity || Self.preventsReplay(part)
-                            if hasEmittedSemanticEvent {
+                            if case .error = part {
+                                for buffered in buffer {
+                                    continuation.yield(buffered)
+                                }
+                                buffer.removeAll()
+                                continuation.yield(part)
+                                continuation.finish()
+                                return
+                            } else if hasEmittedSemanticEvent {
                                 continuation.yield(part)
                             } else if Self.isSemantic(part) {
                                 hasEmittedSemanticEvent = true
@@ -92,14 +100,6 @@ final class HanlinNonEmptyLanguageModel: LanguageModelV3, @unchecked Sendable {
                                 }
                                 buffer.removeAll()
                                 continuation.yield(part)
-                            } else if case .error = part {
-                                for buffered in buffer {
-                                    continuation.yield(buffered)
-                                }
-                                buffer.removeAll()
-                                continuation.yield(part)
-                                continuation.finish()
-                                return
                             } else {
                                 buffer.append(part)
                             }
