@@ -2,11 +2,30 @@
 
 Date: 7 December 2026. Branch: hanlin/shortcuts-integrated-20261207-3be487f3.
 
-## Composition
+## Current combined source and evidence — 7 December 2026, 21:26 UTC
+
+The standalone host now pins iTorahShortcutsKit5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed. Root reviewed and integrated the original OpenUI Share metadata/compiler/publication/state path, the optional existing renderer adapter, synchronous durable draft validation, input acknowledgment and permanent mount retirement. These new source files are pending their own native gates; the older acceptance rows below remain historical and cannot be assigned to this new combined candidate.
+
+| Current gate | Actual result and scope |
+| --- | --- |
+| SDK5361 original products + seven unchanged Hanlin host files | Native compiler PASS18.238s +5.442s;50 compact payloads and28 original Git inputs verified. Original two loadItem deprecation warnings remain. No complete app/runtime claim. |
+| Current immutable SDK pin | Original two focused pin/graph tests PASS; exactly one existing Xcode object changes revision; original44-pin lock unchanged. |
+| Original Platform JSON → PresentationValue boundary d427 | Native baseline confirmed two-to-one Unicode key loss;11 methods/20 expanded candidate cases PASS;90 payloads/64 source inputs independently verified. |
+| Original execution-target source1900 | Actual incremental build-for-testing PASS83.624s;535 source inputs and429 app/runner files bound;0 errors,1000 retained cloned-path warnings. Interrupted first build and its deadline overrun remain documented. |
+| Actual system Shortcuts on1900 | New Prepare/Share/Get/next-action execution NOT_RUN. Cold UI window inspected the retained14-action workflow but the play action was stopped before event synthesis. Current Mac2 resource admission is blocked. Older95 routing1100 failure remains valid evidence for that older cut. |
+| New OpenUI combined source | Root10 state cases +10 expanded metadata cases +37 upper expanded cases authored; NOT_RUN at this cut. Rich mounted Input requires a real app-hosted scene. |
+| Original unified graph producer |27 source-verified native manifest inputs, only one new native evaluation; idempotent output retains131 targets/59 products/761 app sources. New exact root native evaluation and full project comparison pending. |
+| Original notification cold gate | Existing20PASS/8FAIL remains OPEN.5361 has compiler proof and an independent macOS copy-back causal probe; no new iOS cold/runtime pass is claimed. |
+| Complete app, physical-device acceptance, Apple validation, TestFlight | Not qualified by this source cut; remain separate owner-coordinated gates. |
+
+Source evidence: Evidence/OpenUIShare-20261207, Evidence/PresentationValuePlatform-20261207, Evidence/ShortcutsExecutionTargets-20261207 and SDK5361/ROOT-INTAKE.json. Source-only synchronous transaction review is separate from runtime acceptance. Ordinary sharing keeps its original lazy classifier and queue; no competing catalog, storage engine or hidden foreground fallback is added.
+
+## Historical initial integration
+
 
 This merge combines the published Share source eb540223bd32aa56838462f04043d565c819df49 with the published host source e19155df9f18c94fdbeab7767b7e86ca33856478, which includes latest Studio15b2857a. It preserves the newer original Share51db and Studio source rather than selecting one whole historical tree.
 
-The integration keeps iTorahShortcutsKit independent. Its immutable host revision is now2f4d762e0270e3b8766777cceb8ced527080e0d0. Six original generated host bindings remain unchanged. The thin notification policy adapter sends String/Bool values into the original Bridge actor; the shared delegate snapshots those values before suspension. The prior notification routing and previous delegate remain intact.
+The integration keeps iTorahShortcutsKit independent. At this initial integration milestone its immutable host revision was2f4d762e0270e3b8766777cceb8ced527080e0d0. Six original generated host bindings remain unchanged. The thin notification policy adapter sends String/Bool values into the original Bridge actor; the shared delegate snapshots those values before suspension. The prior notification routing and previous delegate remain intact.
 
 This is an integrated source milestone. It does not claim a full current app build, physical acceptance or distribution.
 

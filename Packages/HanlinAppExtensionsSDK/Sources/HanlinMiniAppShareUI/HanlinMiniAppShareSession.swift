@@ -107,6 +107,7 @@ final class HanlinMiniAppShareSession: ObservableObject {
         revision = nil
         errorMessage = nil
         isLoading = true
+        richPresentation?.retireMount()
         richPresentation = nil
         generation = UUID()
     }
@@ -166,6 +167,7 @@ final class HanlinMiniAppShareSession: ObservableObject {
         }
         guard outcome == nil, !cancellationStarted else { return }
         cancellationStarted = true
+        richPresentation?.retireMount()
         isClosing = true
         let pending = Task { await performCancellation(reporting: error) }
         cancellation = pending
@@ -206,6 +208,7 @@ final class HanlinMiniAppShareSession: ObservableObject {
     private func finish(_ result: Result<HanlinValue, any Error>) {
         guard outcome == nil else { return }
         outcome = result
+        richPresentation?.retireMount()
         isClosing = true
         revision = nil
         confirmation = nil

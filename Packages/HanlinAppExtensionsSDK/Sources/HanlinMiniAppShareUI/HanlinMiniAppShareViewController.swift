@@ -108,7 +108,7 @@ open class HanlinMiniAppShareViewController: HanlinShareViewController {
             return false
         }
         _ = unmark(in: view)
-        view.endEditing(true)
+        view.endEditing(false)
     }
 }
 

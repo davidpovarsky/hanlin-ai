@@ -181,7 +181,7 @@ let package = Package(
         ),
         .testTarget(
             name: "HanlinMiniAppShareUITests",
-            dependencies: [.target(name: "HanlinMiniAppShareUI"), .target(name: "HanlinShareExtensionUI"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinPlatformContracts")],
+            dependencies: [.target(name: "HanlinMiniAppShareUI"), .target(name: "HanlinShareExtensionUI"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinRichUI"), .target(name: "HanlinPresentationKit")],
             path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests"
         ),
         .target(
@@ -195,7 +195,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinMiniAppShareUI",
-            dependencies: [.target(name: "HanlinShareExtensionUI"), .target(name: "HanlinTranslationUI"), .target(name: "HanlinExtensionContracts"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinLocalization")],
+            dependencies: [.target(name: "HanlinShareExtensionUI"), .target(name: "HanlinTranslationUI"), .target(name: "HanlinExtensionContracts"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinLocalization"), .target(name: "HanlinRichUI"), .target(name: "HanlinPresentationKit")],
             path: "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI"
         ),
         .target(

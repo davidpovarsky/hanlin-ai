@@ -1,0 +1,6 @@
+{
+  "status": "REJECTED_BEFORE_GENERATION",
+  "reason": "Older Share native receipt matched 25 unchanged manifests but retained a pre-TaskWorkspace PresentationSDK manifest. Its hash check rejected that stale input before graph output mutation. Corrected replay reuses the separately source-verified original TaskWorkspace native evaluation; no repeated native execution.",
+  "staleSourceSHA256": "630f2c7598429480ea3a598900d71a038345cde718b513d3c99e7704e6a2b6b5",
+  "currentSourceSHA256": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4"
+}

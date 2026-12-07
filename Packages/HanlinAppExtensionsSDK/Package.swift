@@ -26,7 +26,9 @@ let package = Package(
             .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
             .product(name: "HanlinScriptContracts", package: "HanlinPlatform"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
+            .product(name: "HanlinRichUI", package: "HanlinPresentationSDK"),
+            .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK")
         ]),
         .target(name: "HanlinCameraCaptureUI"),
         .target(name: "HanlinShareExtensionUI", dependencies: [
