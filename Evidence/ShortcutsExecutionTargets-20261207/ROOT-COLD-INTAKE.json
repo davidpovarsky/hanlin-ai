@@ -1,0 +1,65 @@
+{
+  "atUTC": "2026-12-07T21:30:46.682898+00:00",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "proofCommit": "3a70e0708659f78c32c4b476d52c1373827d12f4",
+  "rootVerifiedPayloadCount": 50,
+  "rootVerifiedBytes": 2626637,
+  "rootVerifiedModes": 50,
+  "manifestSHA256": "612ef79707bfc3b903f807b7d77d8f64202e474ddb0f4801f60eded917b73724",
+  "status": "COLD_WORKFLOW_INSPECTED_PRODUCT_ROUNDTRIP_NOT_RUN",
+  "lastProducerStoppedUTC": "2026-12-07T21:05:00.942566+00:00",
+  "all12OwnedPIDsAbsentUTC": "2026-12-07T21:06:07.686203+00:00",
+  "remaining": "Original next direct-editor attempt requires fresh capacity; no play synthesis/Prepare/Share/Get/nextaction result was observed.",
+  "peerReviewExactCurrentSources": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "reviewed": "c97ec243ae3ace15ea4c682d92f13e0d17c67541981d9e7393e936252f845ccb",
+      "current": "c97ec243ae3ace15ea4c682d92f13e0d17c67541981d9e7393e936252f845ccb"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "reviewed": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+      "current": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "reviewed": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874",
+      "current": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "reviewed": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee",
+      "current": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "reviewed": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+      "current": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "reviewed": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b",
+      "current": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "reviewed": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46",
+      "current": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "reviewed": "44bab0790bbb5d5e048d9cb4664f03dca8741215aa73293dd6f9eff81fcc2e31",
+      "current": "44bab0790bbb5d5e048d9cb4664f03dca8741215aa73293dd6f9eff81fcc2e31"
+    }
+  ],
+  "peerReviewKnownSuccessor": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "reviewed": "e990958c443bdad28cf856d1fa3f98d1093f0c9cfada5614a8e8863b6ed8d017",
+      "current": "fa2e0494640273b4cce954844e2ea2aee936e3015529b327009ee7f5375c3578"
+    }
+  ],
+  "knownSuccessorReason": "Reviewed b2a permanent mount retirement is now integrated; source review is not compilation/runtime evidence.",
+  "upperTestOnlySuccessor": "57ba4409cfeb3bd3e301d8ff1a0e0e8bc92b4ba4",
+  "upperTestChanges": "Rename actual ACK test and defer retireMount in3mountedmethods; no assertion weakening;26methods/37expanded (29nonmounted +8mounted)."
+}
