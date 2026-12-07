@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "project": "iTorahShortcutsKit / Hanlin MiniApps",
+  "parentConversation": "conv-3be487f363704f81bcec61339386b15f",
+  "worker": "/root/miniapps_share",
+  "qualification": "Actual iOS system Share extension terminal outcome",
+  "platform": {
+    "xcode": "27.2",
+    "swift": "6.4.2",
+    "runtime": "iOS Simulator 27.2",
+    "device": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "physical": "NOT_RUN"
+  },
+  "sourceCuts": {
+    "original": "eb540223bd32aa56838462f04043d565c819df49",
+    "baseControllerFix": "7ef4ae521325b79c49d901130b193d42a26d413e",
+    "executorAndCombinedSource": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+    "fixtureSDK": "4d47d0b76e799155680adabc4b7d537f32ddcaeb"
+  },
+  "comparison": [
+    {
+      "cut": "Original",
+      "fixture": "system-share-terminal-winner-baseline01/execution01",
+      "actualPassed": 1,
+      "actualFailed": 2,
+      "code": 65,
+      "status": "FAIL"
+    },
+    {
+      "cut": "Base controller only",
+      "fixture": "system-share-terminal-winner-fixed01/execution01",
+      "actualPassed": 2,
+      "actualFailed": 1,
+      "code": 65,
+      "status": "FAIL"
+    },
+    {
+      "cut": "Base controller only, receipt-aware chooser helper",
+      "fixture": "system-share-terminal-winner-fixed01/execution02",
+      "actualPassed": 0,
+      "actualFailed": 1,
+      "code": 65,
+      "status": "FAIL",
+      "scope": "Only the existing persistence-failure assertion; original outcome assertions unchanged"
+    },
+    {
+      "cut": "Combined 95dfb600",
+      "fixture": "system-share-current-95dfb600-attempt01/execution01",
+      "actualPassed": 3,
+      "actualFailed": 0,
+      "code": 0,
+      "status": "PASS",
+      "candidateFilesUnchanged": true
+    }
+  ],
+  "combinedObservedOutcomes": [
+    {
+      "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+      "mode": "successWins",
+      "receiptStatus": "succeeded",
+      "completed": true,
+      "returnedItemCount": 0,
+      "statusLabel": "COMPLETE count=1 next=10 receipt=succeeded returned=0",
+      "receiptSHA256": "68e235264bea7a23efee8391440457b8a4181209facb4506292a888e2df082c9",
+      "receiptObservedSecondsBeforeCallback": 0.584071159362793,
+      "get": {
+        "count": 1,
+        "inputText": "\u05e9\u05dc\u05d5\u05dd from system Share",
+        "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+        "seed": 41
+      },
+      "nextStepValue": 10,
+      "nativeErrorDomain": null,
+      "nativeErrorCode": null
+    },
+    {
+      "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+      "mode": "persistFailure",
+      "receiptStatus": "failed",
+      "completed": false,
+      "returnedItemCount": 0,
+      "statusLabel": "PERSISTENCE FAILURE receipt=failed",
+      "receiptSHA256": "89c0923666be17197dc8c8b0d24e37e7d2f43f6be082d35e79106ee56e971cd2",
+      "receiptObservedSecondsBeforeCallback": 4.95004415512085,
+      "nativeErrorDomain": "NSCocoaErrorDomain",
+      "nativeErrorCode": 512
+    },
+    {
+      "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+      "mode": "cancelWins",
+      "receiptStatus": "cancelled",
+      "completed": false,
+      "returnedItemCount": 0,
+      "statusLabel": "CANCELLED receipt=cancelled",
+      "receiptSHA256": "acb44ca644be8b5111e13280dab0b95ef4164a36ede9ce627314457f165e3071",
+      "receiptObservedSecondsBeforeCallback": 16.057810306549072,
+      "nativeErrorDomain": null,
+      "nativeErrorCode": null
+    }
+  ],
+  "combinedBuild": {
+    "code": 0,
+    "timeout": false,
+    "seconds": 190.6643409729004,
+    "freeBytes": 61558476800,
+    "errorLines": [],
+    "tail": [
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinTranslationUI' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinShareExtensionUI' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptStore' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensions' from project 'HanlinNativeShareValidation')",
+      "note: Run script build phase 'Copy original cached resources' will be run during every build because the option to run the script phase \"Based on dependency analysis\" is unchecked. (in target 'HanlinMiniAppsQA' from project 'iTorahActionsLab')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinMiniAppShareUI' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinLocalization' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinExpoWidgetNative' from project 'HanlinNativeShareValidation')",
+      "note: Run script build phase 'Copy original cached resources' will be run during every build because the option to run the script phase \"Based on dependency analysis\" is unchecked. (in target 'ActionsLab' from project 'iTorahActionsLab')",
+      "",
+      "Result bundle written to path:",
+      "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/Build.xcresult",
+      "",
+      "** TEST BUILD SUCCEEDED **",
+      ""
+    ],
+    "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+    "scheme": "HanlinShareSystemLab"
+  },
+  "combinedSystemRun": {
+    "code": 0,
+    "cap": false,
+    "seconds": 97.56241297721863,
+    "freeBytes": 60795138048,
+    "events": [
+      "2026-12-07 18:44:07.644 xcodebuild[92164:27752543] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+      "SYSTEM_SHARE_ROUTE",
+      "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testDurableConfirmationWinsOverLateSystemCancellation]' passed (18.706 seconds).",
+      "2026-12-07 18:44:27.129 xcodebuild[92164:27752543] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+      "SYSTEM_SHARE_ROUTE",
+      "                  StaticText, 0x108664280, {{16.0, 197.0}, {370.0, 61.0}}, identifier: 'qa.share.receiptObservation', label: 'RECEIPT failed beforeActivityCompletion=true id=F185DDF8-F902-4FA6-A343-8762308E1A7C'",
+      "    t =    19.54s Checking `Expect predicate `label == \"PERSISTENCE FAILURE receipt=failed\"` for object \"qa.share.status\" StaticText`",
+      "    t =    19.66s Added attachment named 'Actual system host receives failure after original failed receipt'",
+      "    t =    19.71s Added attachment named 'Actual system host receives failure after original failed receipt hierarchy'",
+      "SYSTEM_TERMINAL_PERSISTENCE_FAILURE PERSISTENCE FAILURE receipt=failed",
+      "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOriginalTombstonePersistenceFailureDoesNotBecomeCancellationSuccess]' passed (19.966 seconds).",
+      "2026-12-07 18:44:47.110 xcodebuild[92164:27752543] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+      "SYSTEM_SHARE_ROUTE",
+      "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemCancellationWinsBeforeNativeConfirmation]' passed (43.421 seconds).",
+      "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 18:45:29.407.",
+      "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 18:45:29.409.",
+      "Test Suite 'Selected tests' passed at 2026-12-07 18:45:29.410."
+    ],
+    "tail": [
+      "    t =    42.19s Find the \"qa.share.status\" StaticText",
+      "SYSTEM_TERMINAL_CANCEL_WINNER CANCELLED receipt=cancelled",
+      "    t =    43.17s Tear Down",
+      "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemCancellationWinsBeforeNativeConfirmation]' passed (43.421 seconds).",
+      "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 18:45:29.407.",
+      "\t Executed 3 tests, with 0 failures (0 unexpected) in 82.093 (82.106) seconds",
+      "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 18:45:29.409.",
+      "\t Executed 3 tests, with 0 failures (0 unexpected) in 82.093 (82.108) seconds",
+      "Test Suite 'Selected tests' passed at 2026-12-07 18:45:29.410.",
+      "\t Executed 3 tests, with 0 failures (0 unexpected) in 82.093 (82.110) seconds",
+      "2026-12-07 18:45:32.276 xcodebuild[92164:27752543] [MT] IDETestOperationsObserverDebug: 93.884 elapsed -- Testing started completed.",
+      "2026-12-07 18:45:32.276 xcodebuild[92164:27752543] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+      "2026-12-07 18:45:32.276 xcodebuild[92164:27752543] [MT] IDETestOperationsObserverDebug: 93.884 sec, +93.884 sec -- end",
+      "",
+      "Test session results, code coverage, and logs:",
+      "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/execution01/Tests.xcresult",
+      "",
+      "** TEST EXECUTE SUCCEEDED **",
+      "",
+      "Testing started"
+    ],
+    "candidateUnchanged": true
+  },
+  "metadata": {
+    "contractVerification": "PASS; exact keys/types/entities/flags preserved; only resolvableInputTypes ordering differs",
+    "currentMetadataSHA256": "b14ebf88c66dc6e85293aaf0ae969809a8e4ab174aeae74d39126652aced8789",
+    "actions": [
+      "HanlinPrepareMiniAppShareIntent",
+      "HanlinGetInvocationResultIntent",
+      "HanlinRunMiniAppSnippetIntent"
+    ]
+  },
+  "outstanding": {
+    "nativeOutcome11": "NOT_RUN at preparation",
+    "actualShortcutsChain": "NOT_RUN",
+    "actualOSSnippet": "NOT_RUN",
+    "physicalDevices": "NOT_RUN",
+    "shippingHostArchive": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "limitations": [
+    "Real UIActivityViewController and original Share UI/queue/store/executor were used. Test host's actual Get.perform call is in-process, not Apple Shortcuts.",
+    "System activity callback returned zero items even on success. Exact invocation ID read by the original Get intent supplied the verified output.",
+    "Cancellation closes the extension but can leave Apple's chooser open; explicit chooser dismissal is recorded separately.",
+    "Current signed Shortcut metadata has identical intent contracts; only resolvableInputTypes array ordering differs in extraction.",
+    "Prior 104 native cases and prior 3 ordinary/confirm/cancel system UI gates are separate source cuts and are not counted as current95 runtime results."
+  ],
+  "compactEvidence": {
+    "path": "proof-compact.tar.gz",
+    "bytes": 1053341,
+    "sha256": "d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549",
+    "verifiedManifestEntries": 131,
+    "closedSystemEvidenceOnly": true
+  }
+}
