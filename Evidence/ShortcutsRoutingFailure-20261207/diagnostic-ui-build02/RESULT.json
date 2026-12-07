@@ -1,0 +1,33 @@
+{
+  "code": 0,
+  "timeout": false,
+  "stopReason": null,
+  "seconds": 9.91420578956604,
+  "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "testSHA256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+  "sourceUnchanged": true,
+  "priorProductsFrozen": true,
+  "productionAppUnchanged": true,
+  "sourceCompileLines": [
+    "SwiftCompile normal arm64 (in target 'HanlinShareSystemTests' from project 'iTorahActionsLab')",
+    "SwiftCompile normal arm64 Compiling\\ HanlinShareSystemTests.swift /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift (in target 'HanlinShareSystemTests' from project 'iTorahActionsLab')",
+    "SwiftCompile normal arm64 /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift (in target 'HanlinShareSystemTests' from project 'iTorahActionsLab')"
+  ],
+  "errors": [],
+  "tail": [
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinShareExtensionUI' from project 'HanlinNativeShareValidation')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinExpoWidgetNative' from project 'HanlinNativeShareValidation')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinPlatformContracts' from project 'HanlinNativeShareValidation')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensions' from project 'HanlinNativeShareValidation')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinMiniAppShareUI' from project 'HanlinNativeShareValidation')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinTranslationUI' from project 'HanlinNativeShareValidation')",
+    "",
+    "Result bundle written to path:",
+    "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/diagnostic-ui-build02/Build.xcresult",
+    "",
+    "** TEST BUILD SUCCEEDED **",
+    ""
+  ],
+  "resourceSamples": 1,
+  "maxObservedOwnedGroupRSSBytesLowerBound": 226803712
+}

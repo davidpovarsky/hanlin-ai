@@ -1,0 +1,24 @@
+{
+  "startedAt": 1796673516.28478,
+  "finishedAt": 1796673518.2991302,
+  "args": [
+    "xcrun",
+    "simctl",
+    "spawn",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "log",
+    "show",
+    "--last",
+    "6m",
+    "--style",
+    "compact",
+    "--info",
+    "--predicate",
+    "process == \"Shortcuts\" OR process == \"ActionsLab\" OR eventMessage CONTAINS[c] \"com.itorah.shortcuts.kit.actionslab\" OR subsystem BEGINSWITH \"com.apple.AppIntents\""
+  ],
+  "code": 0,
+  "stderr": "getpwuid_r did not find a match for uid 501\n",
+  "bytes": 2096512,
+  "sha256": "9c5a87f3556d4fe52fd0f146c35039fb18cbdb3a3dec3af078780261a3b38c35",
+  "selectedCount": 1269
+}

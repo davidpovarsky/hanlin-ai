@@ -1,0 +1,52 @@
+{
+  "at": 1796673455.9482062,
+  "owner": "/root/miniapps_share",
+  "coordination": "Root actual19:51:04UTC routing: Lorvexmsg805d,VReadermsg4eef,Cherrimsg1152,Keyboardmsgc322; one<=360s ownUUID officialAllow/picker burst; no exclusive host lease",
+  "before": {
+    "at": 1796673452.579268,
+    "pressureLevel": 1,
+    "swapUsedBytes": 4894490624.0,
+    "swapouts": 21409872,
+    "pageouts": 2638773,
+    "reclaimableBytesConservative": 4734156800,
+    "freeBytes": 29061197824
+  },
+  "current": {
+    "at": 1796673455.692096,
+    "pressureLevel": 1,
+    "swapUsedBytes": 4894490624.0,
+    "swapouts": 21409872,
+    "pageouts": 2638773,
+    "reclaimableBytesConservative": 4663148544,
+    "freeBytes": 29060112384
+  },
+  "growth": {
+    "swapUsedBytes": 0.0,
+    "swapouts": 0,
+    "pageouts": 0
+  },
+  "requiredMemoryBytes": 1879048192,
+  "requiredDiskBytes": 11811160064,
+  "pageoutsDiagnosticOnly": "11 prior pages with normalpressure/stableswap did not indicate material risk; actual swapping and headroom remain gates",
+  "scopeCollision": false,
+  "ownDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+    "dataPathSize": 3594338304,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "lastUsedAt": "2026-12-07T15:48:24Z",
+    "isAvailable": true,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Shortcuts-3be487f3-native"
+  },
+  "processes": {
+    "code": 1,
+    "out": "",
+    "err": ""
+  },
+  "admitted": true,
+  "maximumBurstSeconds": 360,
+  "controllerStart": 1796673455.948208,
+  "controllerDeadline": 1796673617.804935
+}

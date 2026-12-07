@@ -1,0 +1,51 @@
+{
+  "at": 1796673172.641182,
+  "owner": "/root/miniapps_share",
+  "coordination": "Root actual19:51:04UTC routing: Lorvexmsg805d,VReadermsg4eef,Cherrimsg1152,Keyboardmsgc322; one<=360s ownUUID officialAllow/picker burst; no exclusive host lease",
+  "before": {
+    "at": 1796673169.192443,
+    "pressureLevel": 1,
+    "swapUsedBytes": 4864868352.0,
+    "swapouts": 21371200,
+    "pageouts": 2632768,
+    "reclaimableBytesConservative": 2897526784,
+    "freeBytes": 31393501184
+  },
+  "current": {
+    "at": 1796673172.327858,
+    "pressureLevel": 1,
+    "swapUsedBytes": 4864868352.0,
+    "swapouts": 21371200,
+    "pageouts": 2632779,
+    "reclaimableBytesConservative": 2883321856,
+    "freeBytes": 31392620544
+  },
+  "growth": {
+    "swapUsedBytes": 0.0,
+    "swapouts": 0,
+    "pageouts": 11
+  },
+  "requiredMemoryBytes": 1879048192,
+  "requiredDiskBytes": 11811160064,
+  "scopeCollision": false,
+  "ownDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+    "dataPathSize": 3614642176,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "lastUsedAt": "2026-12-07T15:48:24Z",
+    "isAvailable": true,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Shortcuts-3be487f3-native"
+  },
+  "processes": {
+    "code": 0,
+    "out": "61085 61083 61083   1.3 210400 00:23 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project AI_HLY.xcodeproj -scheme HanlinMiniApps -configuration Debug -destination platform=iOS Simulator,id=913D4C06-1F2D-43F6-BC52-AB7D418C59A4,arch=arm64 -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_IDENTITY=- -resolvePackageDependencies -derivedDataPath /Users/m1/caches/managed/derived/2161a5230c399ca602d47aa6 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/2161a5230c399ca602d47aa6 -packageCachePath /Users/m1/caches/managed/packages/d6eba091ae585431d74813f1\n",
+    "err": ""
+  },
+  "admitted": false,
+  "maximumBurstSeconds": 360,
+  "controllerStart": 1796673172.641183,
+  "controllerDeadline": 1796673532.641183
+}

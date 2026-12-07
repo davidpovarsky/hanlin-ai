@@ -1,0 +1,26 @@
+{
+  "owner": "/root/miniapps_share",
+  "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "args": [
+    "xcrun",
+    "simctl",
+    "io",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "recordVideo",
+    "--codec=h264",
+    "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution11/ObservedWorkflow.mov"
+  ],
+  "startedAt": 1796673456.359946,
+  "purpose": "Dismiss the observed stale-invocation communication error and retry original Play once after normal Apple approval, without seeding or launching the main host; same coordinated window",
+  "pid": 63865,
+  "pgid": 63865,
+  "firstFrameObserved": true,
+  "stopRequestedAt": 1796673481.251316,
+  "stopSignal": "SIGINT",
+  "finalizationTimeout": false,
+  "code": 0,
+  "finishedAt": 1796673481.301277,
+  "bytes": 8980024,
+  "sha256": "5cf30d36226d0c9ba6fefaedd1eaed80d44ca4ba738f141d032a8c33ccb0761b",
+  "log": "Note: No display specified. Defaulting to display: 67A37747-48AB-4DDF-BCF5-E9CB04BA012C (screenID: 1, name: LCD)\nRecording started\nRecording completed. Writing to disk.\n\nWrote video to: /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution11/ObservedWorkflow.mov\n"
+}
