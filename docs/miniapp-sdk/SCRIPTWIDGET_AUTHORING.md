@@ -115,3 +115,60 @@ HANLIN_AUTHORING_TYPESCRIPT=/absolute/path/to/original/typescript/lib/typescript
 SDK staging invokes service generation against the actual host source before recording the output digest inventory. Source updates and generated declarations therefore share one build identity. The catalog generator remains separate and preserves the original component catalog.
 
 The focused original TypeScript tests verify every generated native method reference, valid native option/result use and JSX, sixteen independently expected consumer errors across native services and presentation bindings, and refusal to fabricate a result schema for a newly introduced native method. Portable compiler evidence is separate from the combined Apple runtime/UI acceptance.
+
+## Confirmed Shortcuts snippet results
+
+The existing installed MiniApp entrypoint and its nativePresentations definition
+can be selected by **Run MiniApp Snippet**. The action uses Apple's native
+confirmation snippet and remains in the background. It returns only after the user
+confirms the currently displayed revision and that session's explicit result has
+been committed. **Show MiniApp Snippet** keeps its original immediate session-ID
+return contract.
+
+In ScriptWidget, supply a JSON value through the original presentation binding:
+
+~~~ts
+$presentation.setResult({ selected: ["א", "ב"], accepted: true });
+~~~
+
+Call this from the declared local action or when preparing the current UI state.
+A plain result object, list, Boolean, number, string, or explicit null is accepted.
+Undefined, nonfinite numbers, functions, cycles and other values that cannot be
+encoded as JSON fail the operation. The call does not dismiss the snippet or bypass
+the system confirmation. The existing $presentation.finish() retains its
+translation-only meaning.
+
+The corresponding original Expo Widgets callback returns its existing effects
+field:
+
+~~~ts
+return {
+  ...props,
+  selected: value,
+  __hanlinPresentationEffect: { output: { selected: value } }
+};
+~~~
+
+Omitting output retains the previous explicit result; output: null supplies an
+intentional null result. Internal widget storage is never used as an implicit
+result. Strings return as UTF-8 text; other JSON values use the original
+HanlinShortcutValueCodec canonical JSON representation. The host's shared
+HanlinShortcutResultFile conversion also preserves native binary values for
+other entrypoints; these JavaScript presentation result APIs accept JSON.
+
+Each confirmed request owns an immutable UUID, input and installed-program
+identity. Native controls carry the displayed state revision. A new action from
+an old revision is rejected; an acknowledged nonce is not executed twice.
+Confirmation seals the exact displayed revision. Cancellation writes a terminal
+record even before the first render, so delayed callbacks cannot reopen the
+session. The atomic state write and file synchronization complete before success
+is returned. Existing session files without the additive result/terminal fields
+remain readable.
+
+This surface uses the existing prepared ScriptWidget and Expo Widgets trees with
+App Intent buttons and toggles. It does not execute a full Expo/NativeScript app or
+a web renderer inside the remote SwiftUI snippet. Arbitrary text fields, WebViews
+and unsupported controls must use another explicitly selected presentation
+surface. Actual system confirmation, cancellation and next-Shortcut consumption
+remain separate Apple UI acceptance gates; source and compiler tests do not
+substitute for them.

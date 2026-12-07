@@ -211,20 +211,72 @@ public struct HanlinShowMiniAppSnippetIntent: AppIntent {
     }
 }
 
+/// The system owns the confirmation UI. The snippet's displayed revision is
+/// returned through Apple's confirmation contract and sealed in its original
+/// session store before the next Shortcut receives the value.
+public struct HanlinRunMiniAppSnippetIntent: AppIntent {
+    public static let title = LocalizedStringResource("Run MiniApp Snippet", table: "HanlinAppIntents")
+    public static let description = IntentDescription(LocalizedStringResource(
+        "Runs an interactive MiniApp snippet and returns its result after you confirm.", table: "HanlinAppIntents"))
+    public static let supportedModes: IntentModes = .background
+
+    @Parameter(title: "MiniApp") public var miniApp: HanlinNativeSnippetEntity
+    @Parameter(title: "Text", default: "") public var text: String
+    @Parameter(title: "Parameters JSON", default: "{}") public var parametersJSON: String
+
+    public init() {}
+
+    public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
+        let parameters = try HanlinShortcutValueCodec.decode(parametersJSON, as: .json)
+        let request = HanlinNativePresentationRequest(identity: miniApp.identity, kind: .snippet,
+            actionName: miniApp.actionName, inputText: text, parameters: parameters, requiresConfirmation: true)
+        let store = try HanlinScriptExtensionStore()
+        guard let snapshot = try store.load() else { throw HanlinNativePresentationError.unavailable }
+        _ = try HanlinNativePresentationExecutor.descriptor(for: request, in: snapshot)
+        do {
+            let displayedRevision: String = try await withTaskCancellationHandler {
+                try Task.checkCancellation()
+                return try await requestConfirmation(
+                    snippetIntent: HanlinNativePresentationSnippetIntent(request: request))
+            } onCancel: {
+                // Synchronous cleanup shares the same lock as native actions.
+                // The catch path retries and reports a failed persistence ACK.
+                try? HanlinNativePresentationExecutor.cancel(request, store: store)
+            }
+            guard let revision = UInt64(displayedRevision) else { throw HanlinNativePresentationError.invalidState }
+            let output = try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
+            return .result(value: try HanlinShortcutResultFile.make(output))
+        } catch {
+            try HanlinNativePresentationExecutor.cancel(request, store: store)
+            throw error
+        }
+    }
+}
+
 public struct HanlinNativePresentationSnippetIntent: SnippetIntent {
     public static let title: LocalizedStringResource = "MiniApp Native Result"
+    public static let isDiscoverable = false
+    public static let supportedModes: IntentModes = .background
     @Parameter(title: "Native presentation") public var requestJSON: String
     public init() { requestJSON = "{}" }
     public init(request: HanlinNativePresentationRequest) throws {
         requestJSON = String(decoding: try JSONEncoder().encode(request), as: UTF8.self)
     }
 
-    @MainActor public func perform() async throws -> some IntentResult & ShowsSnippetView {
+    @MainActor public func perform() async throws -> some IntentResult & ReturnsValue<String> & ShowsSnippetView {
         let request = try JSONDecoder().decode(HanlinNativePresentationRequest.self, from: Data(requestJSON.utf8))
-        let result = try await Task.detached(priority: .userInitiated) {
+        guard request.kind == .snippet else { throw HanlinNativePresentationError.invalidRequest }
+        let worker = Task.detached(priority: .userInitiated) {
             try HanlinNativePresentationExecutor.prepare(request, store: .init())
-        }.value
-        return .result(view: ScrollView {
+        }
+        let result = try await withTaskCancellationHandler {
+            let result = try await worker.value
+            try Task.checkCancellation()
+            return result
+        } onCancel: {
+            worker.cancel()
+        }
+        return .result(value: String(result.revision), view: ScrollView {
             HanlinNativePresentationView(prepared: result.prepared) { command, role, label in
                 if let desired = command.desiredValue,
                    let intent = try? HanlinNativePresentationToggleIntent(command: command, value: desired) {

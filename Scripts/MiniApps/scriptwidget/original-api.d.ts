@@ -327,6 +327,8 @@ declare function $dynamic_island(regions: ScriptWidgetDynamicIslandRegions): voi
 declare const $presentation: {
   expandSheet(): void;
   finish(replacementText?: string | null): void;
+  /** Explicit snippet output, committed before system confirmation completes. */
+  setResult(value: ScriptWidgetJSON): void;
   keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};
   notification: {openApp(): void; dismiss(): void};
 };

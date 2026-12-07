@@ -150,6 +150,7 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
       throw new Error('Native presentation command binding changed.');
     hostGlobalsInstalled.push('$presentation');
     for (const [binding, name, signature] of [
+      ['setResult', '__hanlinPresentationResult', '(String)->Void'],
       ['keyboardEdit', '__hanlinKeyboardEdit', '(NSDictionary)->Void'],
       ['notificationAction', '__hanlinNotificationAction', '(String)->Void'],
     ]) {
@@ -167,6 +168,8 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
       'declare const $presentation: {',
       '  expandSheet(): void;',
       '  finish(replacementText?: string | null): void;',
+      '  /** Explicit snippet output, committed before system confirmation completes. */',
+      '  setResult(value: ScriptWidgetJSON): void;',
       '  keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};',
       '  notification: {openApp(): void; dismiss(): void};',
       '};', '');

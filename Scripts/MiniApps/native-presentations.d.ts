@@ -85,6 +85,8 @@ export interface NativePresentationEffect {
   keyboardEdits?: KeyboardPresentationEdit[];
   /** openApp persists the notification's exact event, then performs its system default action. */
   notificationAction?: 'openApp' | 'dismiss';
+  /** Snippet-only explicit result. Null is a result; omission leaves the prior result unchanged. */
+  output?: WidgetActionJSON;
 }
 /** Return this field from an original Expo Widgets callback to affect its current surface. */
 export interface NativePresentationPropsEffect {

@@ -15,11 +15,13 @@ public struct HanlinWidgetActionContext: Codable, Hashable, Sendable {
     public let actions: [HanlinWidgetActionDeclaration]
     public let resources: [String: URL]
     public let presentation: HanlinNativePresentationRequest?
+    /// Optional for old persisted commands and ordinary widgets.
+    public let presentationRevision: UInt64?
 
     public init(identity: HanlinScriptExtensionIdentity, engine: HanlinWidgetEngine,
                 artifactSHA256: String, family: String, environment: [String: HanlinValue] = [:],
                 actions: [HanlinWidgetActionDeclaration] = [], resources: [String: URL] = [:],
-                presentation: HanlinNativePresentationRequest? = nil) {
+                presentation: HanlinNativePresentationRequest? = nil, presentationRevision: UInt64? = nil) {
         self.identity = identity
         self.engine = engine
         self.artifactSHA256 = artifactSHA256
@@ -28,6 +30,7 @@ public struct HanlinWidgetActionContext: Codable, Hashable, Sendable {
         self.actions = actions
         self.resources = resources
         self.presentation = presentation
+        self.presentationRevision = presentationRevision
     }
 }
 
