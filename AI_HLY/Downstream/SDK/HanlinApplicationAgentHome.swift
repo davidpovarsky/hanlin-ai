@@ -184,8 +184,7 @@ final class HanlinApplicationAgentHome {
         let result = try await performToolInvocation(action)
         let text = result.output.modelText
         guard let json = try? HanlinJSONValue.decodeCanonicalJSON(Data(text.utf8)) else { return .string(text) }
-        let value = try HanlinValue(jsonValue: json).jsonValue(destination: .javaScriptBinary64)
-        return try JSONDecoder().decode(PresentationValue.self, from: value.canonicalJSONData())
+        return try PresentationValue(platformJSONValue: json)
     }
 
     /// Consumes an actual original owner result; it cannot dispatch another

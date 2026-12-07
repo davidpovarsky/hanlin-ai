@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 
 /// JSON transported by the original OpenUI runtime. This is display/form state,
 /// never a permission grant, an executable script, or a substitute for Host context.
@@ -9,6 +10,40 @@ public enum PresentationValue: Codable, Hashable, Sendable {
     case string(String)
     case array([PresentationValue])
     case object([String: PresentationValue])
+
+    /// Converts JSON through the original Platform contracts before it enters
+    /// the binary64 OpenUI runtime. No Host operation or permission is granted.
+    /// Distinct UTF-8 keys which Swift Dictionary would merge are rejected.
+    public init(platformJSONValue value: HanlinJSONValue,
+                limits: HanlinValueLimits = .canonical) throws {
+        // Validate the existing plain-JSON limits before recursive conversion.
+        let data = try value.canonicalJSONData(limits: limits)
+        _ = try HanlinValue(jsonValue: value).jsonValue(destination: .javaScriptBinary64)
+        try Self.validatePlatformObjectKeys(value, path: "")
+        self = try JSONDecoder().decode(Self.self, from: data)
+    }
+
+    private static func validatePlatformObjectKeys(_ value: HanlinJSONValue, path: String) throws {
+        switch value {
+        case .object(let members):
+            var keys = Set<String>()
+            for (key, child) in members {
+                let childPath = path + "/" + key
+                    .replacingOccurrences(of: "~", with: "~0")
+                    .replacingOccurrences(of: "/", with: "~1")
+                guard keys.insert(key).inserted else {
+                    throw PresentationValueConversionError.objectKeyCollision(path: childPath)
+                }
+                try validatePlatformObjectKeys(child, path: childPath)
+            }
+        case .array(let values):
+            for (index, child) in values.enumerated() {
+                try validatePlatformObjectKeys(child, path: path + "/" + String(index))
+            }
+        case .null, .bool, .integer, .number, .string:
+            break
+        }
+    }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.singleValueContainer()
@@ -47,4 +82,10 @@ public enum PresentationValue: Codable, Hashable, Sendable {
         case .array, .object: (try? String(decoding: JSONEncoder().encode(self), as: UTF8.self)) ?? ""
         }
     }
+}
+
+/// A valid Platform object can contain Unicode-equivalent, byte-distinct keys.
+/// The original OpenUI state uses Swift Dictionary and cannot preserve both.
+public enum PresentationValueConversionError: Error, Equatable, Sendable {
+    case objectKeyCollision(path: String)
 }
