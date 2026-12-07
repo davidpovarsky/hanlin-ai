@@ -4,6 +4,8 @@ import Foundation
 import CryptoKit
 import Darwin
 import UniformTypeIdentifiers
+import ZIPFoundation
+import Observation
 import HanlinScriptStore
 import HanlinScriptExtensions
 import HanlinPlatformContracts
@@ -236,5 +238,224 @@ actor ChavrusaShareInbox {
             forSecurityApplicationGroupIdentifier: groupID
         ) else { throw HanlinShareInboxError.invalidPath }
         return try HanlinShareInboxStore(container: HanlinExtensionHostConfiguration.load().storageContainer(in: container, createIfNeeded: true)).ownedFile(batchID: batchID, itemID: itemID)
+    }
+}
+
+
+/// Open In and the Share extension use the same owned ingress batch store.
+/// The archive's original filename extension is reconstructed from metadata,
+/// never from the opaque UUID used as the stored file's name.
+struct HanlinOwnedPackageImport: Identifiable, Sendable {
+    let id: UUID
+    let batchID: UUID
+    let archive: URL
+    let stagingDirectory: URL
+}
+
+enum HanlinSharedPackageAdmission {
+    static let packageType = "com.hanlin.scripting-package"
+    static let extensions: Set<String> = ["scripting", "hanlinnativescript", "hanlinexpo", "zip"]
+
+    static func suffix(name: String?, type: String) -> String? {
+        let ext = ((name ?? "") as NSString).pathExtension.lowercased()
+        if extensions.contains(ext) { return ext }
+        // Some providers omit the filename extension. Do not guess a runtime
+        // from MIME alone: script.json remains the canonical authority.
+        if type == packageType { return "scripting" }
+        if UTType(type)?.conforms(to: .zip) == true { return "zip" }
+        return nil
+    }
+
+    static func isCandidate(_ item: HanlinShareItem) -> Bool {
+        item.content == .file && suffix(name: item.name, type: item.typeIdentifier) != nil
+    }
+
+    static func isPackageArchive(_ url: URL) -> Bool {
+        guard let archive = try? Archive(url: url, accessMode: .read) else { return false }
+        // This is discovery only, not validation or extraction. The original
+        // package center checks the complete archive, paths, hashes and manifest.
+        return archive.contains { entry in
+            let parts = entry.path.split(separator: "/", omittingEmptySubsequences: false)
+            return entry.type == .file && (parts.count == 1 || parts.count == 2)
+                && parts.last == "script.json"
+                && !parts.contains(".") && !parts.contains("..")
+                && !parts.contains("")
+        }
+    }
+}
+
+extension ChavrusaShareInbox {
+    /// The source scope is held by the caller from the OS callback through this
+    /// coordinated read. The resulting batch is durable before we return.
+    func stageOpenedPackage(_ source: URL, configuration: HanlinExtensionHostConfiguration) throws -> UUID {
+        guard source.isFileURL,
+              HanlinSharedPackageAdmission.extensions.contains(source.pathExtension.lowercased()),
+              let group = FileManager.default.containerURL(
+                forSecurityApplicationGroupIdentifier: try configuration.requireAppGroupIdentifier())
+        else { throw HanlinShareInboxError.invalidFile }
+        let store = try HanlinShareInboxStore(container: configuration.storageContainer(in: group, createIfNeeded: true))
+        let batchID = try store.begin()
+        var committed = false
+        defer { if !committed { try? store.abort(batchID) } }
+        let coordinator = NSFileCoordinator()
+        var coordinationError: NSError?
+        var copied: Result<HanlinShareItem, Error>?
+        coordinator.coordinate(readingItemAt: source, options: .withoutChanges, error: &coordinationError) { url in
+            copied = Result {
+                try store.copyFile(url, batchID: batchID, ordinal: 0,
+                    typeIdentifier: HanlinSharedPackageAdmission.packageType,
+                    suggestedName: source.lastPathComponent)
+            }
+        }
+        if let coordinationError { throw coordinationError }
+        guard let copied else { throw HanlinShareInboxError.invalidFile }
+        let item = try copied.get()
+        _ = try store.commit(batchID, items: [item])
+        committed = true
+        return item.id
+    }
+
+    func preparePackageImport(batchID: UUID, itemID: UUID) throws -> HanlinOwnedPackageImport? {
+        let store = try ownedStore()
+        let batch = try store.batch(batchID)
+        guard let item = batch.items.first(where: { $0.id == itemID }),
+              HanlinSharedPackageAdmission.isCandidate(item),
+              let suffix = HanlinSharedPackageAdmission.suffix(name: item.name, type: item.typeIdentifier)
+        else { return nil }
+        let source = try store.ownedFile(batchID: batchID, itemID: itemID)
+        if suffix == "zip", item.typeIdentifier != HanlinSharedPackageAdmission.packageType,
+           !HanlinSharedPackageAdmission.isPackageArchive(source) {
+            return nil
+        }
+        try Task.checkCancellation()
+        let support = try FileManager.default.url(for: .applicationSupportDirectory,
+            in: .userDomainMask, appropriateFor: nil, create: true)
+        let parent = support.appending(path: "OwnedMiniAppImports", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700])
+        let properties = try parent.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard properties.isDirectory == true, properties.isSymbolicLink != true else {
+            throw HanlinShareInboxError.invalidPath
+        }
+        let directory = parent.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
+            attributes: [.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+        var complete = false
+        defer { if !complete { try? FileManager.default.removeItem(at: directory) } }
+        var name = (item.name ?? "").replacingOccurrences(of: "\\", with: "/")
+            .components(separatedBy: "/").last ?? ""
+        name = String(name.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }
+            .map(String.init).joined().prefix(160))
+        if name.isEmpty || name == "." || name == ".." { name = "MiniApp" }
+        if (name as NSString).pathExtension.lowercased() != suffix { name += "." + suffix }
+        let destination = directory.appending(path: name)
+        // Same secure byte-copy implementation used for original chat drafts.
+        try copyVerifiedFile(source, item: item, to: destination)
+        try Task.checkCancellation()
+        complete = true
+        return .init(id: item.id, batchID: batchID, archive: destination, stagingDirectory: directory)
+    }
+
+    func nextPackageImport(excluding handled: Set<UUID>) throws -> HanlinOwnedPackageImport? {
+        for batch in try ownedStore().scan().batches {
+            for item in batch.items where !handled.contains(item.id) && HanlinSharedPackageAdmission.isCandidate(item) {
+                if let candidate = try preparePackageImport(batchID: batch.id, itemID: item.id) {
+                    return candidate
+                }
+            }
+        }
+        return nil
+    }
+
+    func discardPackageImport(_ selection: HanlinOwnedPackageImport) {
+        // Only the operation's own named copy is disposable, never the batch.
+        try? FileManager.default.removeItem(at: selection.stagingDirectory)
+    }
+}
+
+/// One in-process reservation across all windows. Persistent reviewed markers
+/// are per immutable item; ordinary shared documents and original bytes stay
+/// available. Dismissed/failed packages can be retried explicitly from Inbox.
+@MainActor
+@Observable
+final class HanlinPackageIngressCoordinator {
+    static let shared = HanlinPackageIngressCoordinator()
+    private(set) var revision = 0
+    private(set) var active = false
+    private var openingURLs = Set<URL>()
+    private let reviewedKey = "HanlinPackageIngress.reviewed.v1"
+
+    func stage(_ url: URL, configuration: HanlinExtensionHostConfiguration,
+               completion: @escaping @MainActor (Error?) -> Void) {
+        guard openingURLs.insert(url).inserted else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        Task {
+            defer {
+                if scoped { url.stopAccessingSecurityScopedResource() }
+                openingURLs.remove(url)
+            }
+            do {
+                _ = try await ChavrusaShareInbox.shared.stageOpenedPackage(url, configuration: configuration)
+                revision += 1
+                completion(nil)
+            } catch { completion(error) }
+        }
+    }
+
+    private var reviewed: Set<UUID> {
+        Set((UserDefaults.standard.stringArray(forKey: reviewedKey) ?? []).compactMap(UUID.init(uuidString:)))
+    }
+
+    func claimNext(platform: HanlinScriptingPlatform) async throws -> HanlinOwnedPackageImport? {
+        guard !active, !platform.hasImportPresentation, !platform.isTransferringProductData,
+              platform.activity != .installing, platform.activity != .importing else { return nil }
+        active = true
+        do {
+            guard let selection = try await ChavrusaShareInbox.shared.nextPackageImport(excluding: reviewed) else {
+                active = false
+                return nil
+            }
+            guard !Task.isCancelled, !platform.hasImportPresentation else {
+                await ChavrusaShareInbox.shared.discardPackageImport(selection)
+                active = false
+                return nil
+            }
+            return selection
+        } catch {
+            active = false
+            throw error
+        }
+    }
+
+    func claim(batchID: UUID, itemID: UUID, platform: HanlinScriptingPlatform) async throws -> HanlinOwnedPackageImport? {
+        guard !active, !platform.hasImportPresentation, !platform.isTransferringProductData,
+              platform.activity != .installing, platform.activity != .importing else { return nil }
+        active = true
+        do {
+            guard let selection = try await ChavrusaShareInbox.shared.preparePackageImport(batchID: batchID, itemID: itemID) else {
+                active = false
+                return nil
+            }
+            guard !Task.isCancelled, !platform.hasImportPresentation else {
+                await ChavrusaShareInbox.shared.discardPackageImport(selection)
+                active = false
+                return nil
+            }
+            return selection
+        } catch {
+            active = false
+            throw error
+        }
+    }
+
+    func finish(_ selection: HanlinOwnedPackageImport) {
+        var completed = reviewed
+        completed.insert(selection.id)
+        UserDefaults.standard.set(completed.map(\.uuidString).sorted(), forKey: reviewedKey)
+        Task {
+            await ChavrusaShareInbox.shared.discardPackageImport(selection)
+            active = false
+            revision += 1
+        }
     }
 }

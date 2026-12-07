@@ -2,6 +2,7 @@ import Foundation
 import HanlinScriptStore
 import Testing
 import UniformTypeIdentifiers
+import ZIPFoundation
 @testable import AI_Hanlin
 
 @Suite("Actual App Group Share ingress reader", .serialized)
@@ -111,5 +112,32 @@ struct ShareInboxHostIntegrationTests {
         let owned = try await ChavrusaShareInbox.shared.ownedFile(batchID: id, itemID: item.id)
         #expect(try Data(contentsOf: owned) == bytes)
         #expect(owned.path.hasPrefix(batchRoot.path + "/Files/"))
+    }
+}
+
+
+@Suite("External package ingress")
+struct HanlinExternalPackageIngressTests {
+    @Test func packageFilenameAndProviderTypeKeepCanonicalSuffix() {
+        #expect(HanlinSharedPackageAdmission.suffix(name: "חיפוש.hanlinExpo", type: "public.data") == "hanlinexpo")
+        #expect(HanlinSharedPackageAdmission.suffix(name: "demo", type: HanlinSharedPackageAdmission.packageType) == "scripting")
+        #expect(HanlinSharedPackageAdmission.suffix(name: "demo", type: UTType.zip.identifier) == "zip")
+        #expect(HanlinSharedPackageAdmission.suffix(name: "document.pdf", type: UTType.pdf.identifier) == nil)
+    }
+
+    @Test func genericZipDiscoveryRequiresManifestAtSupportedRoot() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appending(path: "source")
+        try FileManager.default.createDirectory(at: source, withIntermediateDirectories: false)
+        try Data("ordinary document".utf8).write(to: source.appending(path: "document.txt"))
+        let ordinary = directory.appending(path: "ordinary.zip")
+        try FileManager.default.zipItem(at: source, to: ordinary, shouldKeepParent: false)
+        #expect(!HanlinSharedPackageAdmission.isPackageArchive(ordinary))
+        try Data(#"{"name":"Fixture","version":"1.0.0"}"#.utf8).write(to: source.appending(path: "script.json"))
+        let candidate = directory.appending(path: "candidate.zip")
+        try FileManager.default.zipItem(at: source, to: candidate, shouldKeepParent: false)
+        #expect(HanlinSharedPackageAdmission.isPackageArchive(candidate))
     }
 }
