@@ -267,12 +267,21 @@ enum HanlinSharedPackageAdmission {
         return nil
     }
 
+    /// Keep ordinary ZIP imports typed as ZIP. A file-open event is not
+    /// proof that the sender supplied a MiniApp, even if the OS chose us.
+    static func typeIdentifier(forOpenedURL url: URL) -> String? {
+        guard url.isFileURL, extensions.contains(url.pathExtension.lowercased()) else { return nil }
+        return url.pathExtension.lowercased() == "zip" ? UTType.zip.identifier : packageType
+    }
+
     static func isCandidate(_ item: HanlinShareItem) -> Bool {
         item.content == .file && suffix(name: item.name, type: item.typeIdentifier) != nil
     }
 
     static func isPackageArchive(_ url: URL) -> Bool {
-        guard let archive = try? Archive(url: url, accessMode: .read) else { return false }
+        let archive: Archive
+        do { archive = try Archive(url: url, accessMode: .read) }
+        catch { return false }
         // This is discovery only, not validation or extraction. The original
         // package center checks the complete archive, paths, hashes and manifest.
         return archive.contains { entry in
@@ -289,8 +298,7 @@ extension ChavrusaShareInbox {
     /// The source scope is held by the caller from the OS callback through this
     /// coordinated read. The resulting batch is durable before we return.
     func stageOpenedPackage(_ source: URL, configuration: HanlinExtensionHostConfiguration) throws -> UUID {
-        guard source.isFileURL,
-              HanlinSharedPackageAdmission.extensions.contains(source.pathExtension.lowercased()),
+        guard let typeIdentifier = HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: source),
               let group = FileManager.default.containerURL(
                 forSecurityApplicationGroupIdentifier: try configuration.requireAppGroupIdentifier())
         else { throw HanlinShareInboxError.invalidFile }
@@ -304,7 +312,7 @@ extension ChavrusaShareInbox {
         coordinator.coordinate(readingItemAt: source, options: .withoutChanges, error: &coordinationError) { url in
             copied = Result {
                 try store.copyFile(url, batchID: batchID, ordinal: 0,
-                    typeIdentifier: HanlinSharedPackageAdmission.packageType,
+                    typeIdentifier: typeIdentifier,
                     suggestedName: source.lastPathComponent)
             }
         }
