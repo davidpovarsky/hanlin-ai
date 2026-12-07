@@ -1,0 +1,31 @@
+2026/12/07 22:39:17 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+2026/12/07 22:39:19 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+2026/12/07 22:39:20 CRITICAL: Failed to create file system for destination "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05/": failed to make remote "dev_archive_drive:Development Archive" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.
+Details:
+[
+  {
+    "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+    "domain": "googleapis.com",
+    "metadata": {
+      "consumer": "projects/202264815644",
+      "quota_limit": "defaultPerMinutePerProject",
+      "quota_limit_value": "840000",
+      "quota_location": "global",
+      "quota_metric": "drive.googleapis.com/default",
+      "quota_unit": "1/min/{project}",
+      "service": "drive.googleapis.com"
+    },
+    "reason": "RATE_LIMIT_EXCEEDED"
+  },
+  {
+    "@type": "type.googleapis.com/google.rpc.Help",
+    "links": [
+      {
+        "description": "Request a higher quota limit.",
+        "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+      }
+    ]
+  }
+]
+, rateLimitExceeded
+archive-object: CalledProcessError Command '['/Users/m1/.local/bin/rclone', 'copyto', '/Users/m1/builds/hanlin-openui-metadata-3be487f3/openui-metadata-b05-custody.zip', 'dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05/openui-metadata-b05-custody.zip', '--immutable', '--no-traverse', '--transfers', '1', '--checkers', '2', '--retries', '2', '--low-level-retries', '3']' returned non-zero exit status 1.
