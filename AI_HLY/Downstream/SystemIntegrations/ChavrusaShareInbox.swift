@@ -3,6 +3,7 @@ import HanlinLocalization
 import Foundation
 import CryptoKit
 import Darwin
+import Synchronization
 import UniformTypeIdentifiers
 import HanlinScriptStore
 import HanlinScriptExtensions
@@ -22,9 +23,64 @@ public struct HanlinSharedDraft: Sendable {
     public let text: String
     public let files: [URL]
     let stagingDirectory: URL?
+    fileprivate let directoryOwner: HanlinSharedDraftDirectory?
+
+    fileprivate init(text: String, files: [URL], directoryOwner: HanlinSharedDraftDirectory?) {
+        self.text = text
+        self.files = files
+        self.directoryOwner = directoryOwner
+        stagingDirectory = directoryOwner?.directory
+    }
 }
 
 typealias ChavrusaSharedDraft = HanlinSharedDraft
+
+/// One cleanup lifetime shared by a prepared draft and all of its copies.
+/// Releasing an accepted draft closes the descriptor without removing attachments.
+fileprivate nonisolated final class HanlinSharedDraftDirectory: Sendable {
+    let directory: URL
+    private let descriptor: Mutex<Int32?>
+
+    init(directory: URL) throws {
+        var named = stat()
+        guard lstat(directory.path, &named) == 0,
+              named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) else {
+            throw CocoaError(.fileReadNoPermission)
+        }
+        let opened = open(directory.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard opened >= 0 else { throw CocoaError(.fileReadNoPermission) }
+        var original = stat()
+        guard fstat(opened, &original) == 0,
+              original.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+              original.st_dev == named.st_dev, original.st_ino == named.st_ino else {
+            close(opened)
+            throw CocoaError(.fileReadNoPermission)
+        }
+        self.directory = directory
+        descriptor = Mutex(opened)
+    }
+
+    func discard() {
+        descriptor.withLock { current in
+            guard let opened = current else { return }
+            // A failed identity check also consumes this lifetime. Restoring
+            // a path later cannot make a delayed dismissal own it again.
+            defer { current = nil; close(opened) }
+            var original = stat(), named = stat()
+            guard fstat(opened, &original) == 0,
+                  lstat(directory.path, &named) == 0,
+                  named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+                  original.st_dev == named.st_dev, original.st_ino == named.st_ino else { return }
+            try? FileManager.default.removeItem(at: directory)
+        }
+    }
+
+    deinit {
+        descriptor.withLock { current in
+            if let opened = current { close(opened); current = nil }
+        }
+    }
+}
 
 enum ChavrusaShareDraftError: LocalizedError, Sendable {
     case fileLimit, incompleteBatch
@@ -70,11 +126,11 @@ actor ChavrusaShareInbox {
         let text = batch.items.compactMap { item in
             item.content == .text || item.content == .url ? item.text : nil
         }.joined(separator: "\n\n")
-        var staging: URL?
+        var stagingOwner: HanlinSharedDraftDirectory?
         var files: [URL] = []
         var complete = false
         defer {
-            if !complete, let staging { try? FileManager.default.removeItem(at: staging) }
+            if !complete { stagingOwner?.discard() }
         }
         if !attachments.isEmpty {
             // Original ChatMessages stores attachment URLs; keep accepted copies
@@ -91,7 +147,7 @@ actor ChavrusaShareInbox {
             let directory = parent.appending(path: UUID().uuidString, directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
                 attributes: [.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
-            staging = directory
+            stagingOwner = try HanlinSharedDraftDirectory(directory: directory)
             for item in attachments {
                 try Task.checkCancellation()
                 let source = try store.ownedFile(batchID: batchID, itemID: item.id)
@@ -114,13 +170,11 @@ actor ChavrusaShareInbox {
         }
         try Task.checkCancellation()
         complete = true
-        return ChavrusaSharedDraft(text: text, files: files, stagingDirectory: staging)
+        return ChavrusaSharedDraft(text: text, files: files, directoryOwner: stagingOwner)
     }
 
     func discardPreparedDraft(_ draft: ChavrusaSharedDraft) {
-        if let directory = draft.stagingDirectory {
-            try? FileManager.default.removeItem(at: directory)
-        }
+        draft.directoryOwner?.discard()
     }
 
     private func copyVerifiedFile(_ source: URL, item: HanlinShareItem, to destination: URL) throws {
