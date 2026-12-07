@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "HanlinAgentTestingUI", targets: ["HanlinAgentTestingUI"]),
         .library(name: "HanlinChatPresentation", targets: ["HanlinChatPresentation"]),
         .library(name: "HanlinA2UI", targets: ["HanlinA2UI"]),
+        .library(name: "HanlinTaskVisualizationUI", targets: ["HanlinTaskVisualizationUI"]),
         .library(name: "HanlinMiniAppsUI", targets: ["HanlinMiniAppsUI"])
     ],
     dependencies: [
@@ -25,6 +26,8 @@ let package = Package(
                  revision: "a5b5448cbc375089618cf7d465c456501c759481"),
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
+        .package(url: "https://github.com/davidpovarsky/task-visualization-kit",
+                 revision: "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
                  revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
         .package(url: "https://github.com/e-suiss/uim-swift",
@@ -80,6 +83,18 @@ let package = Package(
             .product(name: "BasicCatalog", package: "a2ui"),
             .product(name: "BasicCatalogSwiftUI", package: "a2ui"),
             .product(name: "SwiftSoup", package: "SwiftSoup")
+        ]),
+        .target(name: "HanlinTaskVisualizationUI", dependencies: [
+            "HanlinA2UI", "HanlinPresentationKit", "HanlinLocalization",
+            .product(name: "A2UISwiftCore", package: "a2ui"),
+            .product(name: "A2UISwiftUI", package: "a2ui"),
+            .product(name: "TaskVisualizationKit", package: "task-visualization-kit")
+        ]),
+        .testTarget(name: "HanlinTaskVisualizationUITests", dependencies: [
+            "HanlinTaskVisualizationUI", "HanlinA2UI", "HanlinPresentationKit",
+            .product(name: "A2UISwiftCore", package: "a2ui"),
+            .product(name: "A2UISwiftUI", package: "a2ui"),
+            .product(name: "TaskVisualizationKit", package: "task-visualization-kit")
         ]),
         .testTarget(name: "HanlinAgentActivityCoreTests",
                     dependencies: ["HanlinAgentActivityCore", "HanlinPresentationKit"]),

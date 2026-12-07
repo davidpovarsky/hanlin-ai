@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "source": "d7f239d81244a6fc7137066d48f479dbd9f166fd",
+  "baseline": "a0db859a6c2c1200b2bf615761f73ffdba9d68f9",
+  "integratedSource": "369a5f4c24a",
+  "findings": [
+    {
+      "issue": "Retained callback could revive after same mount remount or re-enable",
+      "resolution": "Each enabled mounted interval has an identity-captured local lease; actual production lease exercised in new tests."
+    },
+    {
+      "issue": "Optional original display-state Binding bypassed live source/mount checks",
+      "resolution": "Original binding is wrapped in the same currentSource and captured-lease authority; active same-workspace snapshot refresh remains supported."
+    }
+  ],
+  "sourceHashes": {
+    "view": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+    "tests": "bf5ae31b4f07d7bde014b8489ca598d339d5bdfe632a220c58affc2cd3c4bbcc"
+  },
+  "nativeTests": "NOT_RUN at source review",
+  "authoredMethods": 14,
+  "authoredExpandedCases": 27,
+  "scope": "Original A2UI opt-in catalog + original TaskVisualizationKit; no default profile/JS/Snippet/Share capability claim",
+  "commitOrdering": "Original awaited handler acknowledges durable outcome; no late post-success cancellation relabeling",
+  "originalKitProof": "Separate Kit6492 4-case proof does not qualify adapter"
+}

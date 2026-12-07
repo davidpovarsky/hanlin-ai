@@ -17,11 +17,11 @@ The initial source cut is based on Hanlin
 TaskVisualizationKit binding API at
 `6492b3bc8c72f1cd8d83f1443df73f0d98b839a0`.
 
-Native adapter execution is **NOT_RUN** at this source milestone. Authored
-tests and successful TaskVisualizationKit-only tests are not adapter acceptance.
-The integration owner controls the optional package product, dependency graph,
-exact Kit pin and original generated manifest. This document does not claim
-that the module is already exposed through a consuming application.
+Native adapter runtime execution is **NOT_RUN** at this publication. The original product/dependency sources compiled, but the first focused native cut stopped at a test-only @Observable Host visibility error before executing cases. The one-token private-to-fileprivate test correction is frozen separately for the next actual run; all 27 assertions/arguments and production sources are unchanged.
+
+The optional `HanlinTaskVisualizationUI` package product and its test target are now exposed with the exact Kit pin above. The original generated root graph has been evaluated by native Swift: 131 targets, 59 products and 28 dependencies. All previous graph entries are unchanged, and the original Xcode project producer remains byte-idempotent. See `Evidence/TaskWorkspaceA2UI-20261207/Graph/README.md` for exact source and raw evidence.
+
+This is explicit host opt-in. It adds no default catalog/profile and no application linkage; the original full application resolver/build and a mounted consumer remain separate acceptance gates. Authored tests and successful TaskVisualizationKit-only tests are not adapter acceptance.
 
 Owner handoff:
 https://app.asana.com/0/0/1221269337137494
@@ -201,8 +201,8 @@ The authored suite has 14 test methods / 27 expanded cases covering:
 - Exact host failure, task cancellation and prevention of later work.
 - Successful committed outcome retained after retirement or late cancellation.
 
-Native compiler execution and these adapter tests remain **NOT_RUN** until an
-immutable source manifest and actual result are attached. A native mounted
+The 27 adapter runtime cases remain **NOT_RUN** until their immutable corrected
+source manifest and actual successful result are attached. A native mounted
 consumer, production host persistence, iPhone/iPad layout, Hebrew/English,
 RTL, dark mode, accessibility and physical-device acceptance are separate
 gates. None is inferred from source-only checks or the previous Kit-only proof.

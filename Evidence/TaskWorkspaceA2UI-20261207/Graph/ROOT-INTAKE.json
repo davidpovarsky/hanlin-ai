@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-07T18:39:57.924103+00:00",
+  "status": "NATIVE_GENERATION_AND_ROOT_MANIFEST_PASS",
+  "moduleEvaluations": 26,
+  "additionalRootEvaluation": 1,
+  "targets": 131,
+  "products": 59,
+  "dependencies": 28,
+  "appSourcePaths": 761,
+  "originalAppImportsOptionalAdapter": false,
+  "bundleSHA256": "5f1090fd879c1d9ec57a97f375ca9d6d2684c820af252a9d31a2b73138ba4416",
+  "bundleFiles": 94,
+  "inputFilesVerifiedAgainstCurrentSource": 850,
+  "additionalOriginalHelperSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+  "generatorResult": {
+    "startedAt": "2026-12-07T18:33:55.235446+00:00",
+    "endedAt": "2026-12-07T18:34:06.231343+00:00",
+    "python": "/opt/homebrew/bin/python3.12",
+    "exit": 0,
+    "cap60Seconds": false,
+    "seconds": 10.996133667,
+    "pid": 62334,
+    "nativeManifestReceipts": 26,
+    "nativeTimeouts": 0,
+    "freeBytes": 56427003904,
+    "stderr": "",
+    "targets": 131,
+    "products": 59,
+    "appSources": 761,
+    "rootManifestSHA256": "a55008422c61b51ab107bfb36ae8a2709e52f326112679077c7aa368d1c18ffb",
+    "provenanceSHA256": "f84c4603a586ff5a9b3dca7c5e72a04c82157486c16fbde14d5b8efeb6c1324c",
+    "originalInputsUnchanged": true
+  },
+  "rootDump": {
+    "at": "2026-12-07T18:37:00.410328+00:00",
+    "command": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source",
+      "dump-package"
+    ],
+    "exit": 0,
+    "seconds": 1.3252575000000002,
+    "sourceSHA256": "a55008422c61b51ab107bfb36ae8a2709e52f326112679077c7aa368d1c18ffb",
+    "stdoutSHA256": "158686d1f541199a0a4a7ec1268068f22af2ef46fa6428609aef97b855a8321e",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "initialAttempt": "Preserved failure before Swift: omitted original extension_inventory import helper; setup02 adds original helper and selects installed Python3.12.16. Original generator/source unchanged.",
+  "compilation": "NOT_RUN by this graph gate",
+  "appFullLock": "Original44-pin app lock unchanged; focused native resolver and combined-owner lock acceptance separate"
+}

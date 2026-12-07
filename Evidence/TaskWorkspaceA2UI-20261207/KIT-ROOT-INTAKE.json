@@ -1,0 +1,291 @@
+{
+  "source": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+  "evidenceHead": "4a8ae8317605143953587bccc6a8749029edc699",
+  "at": "2026-12-07T17:51:38.403110+00:00",
+  "verifiedFiles": [
+    {
+      "path": "native-ui-attempt01/PREPARATION_RESULT.json",
+      "bytes": 16381,
+      "sha256": "17ba3198db6bcb45933e7995741cdde8149491af2be26a3dc164035cb8768dcf"
+    },
+    {
+      "path": "native-ui-attempt01/clone-SwiftFlow.log",
+      "bytes": 122,
+      "sha256": "e98551385a56b5933229eb292b219dfdeb95f5f8e13acca99eb4239fcc35819b"
+    },
+    {
+      "path": "native-ui-attempt01/clone-AdvancedKanban.log",
+      "bytes": 127,
+      "sha256": "ff3f14cdb87d5c9b72d5e979cde2c6ffd99af8b41dfe72cdaca077be09020b03"
+    },
+    {
+      "path": "native-ui-attempt01/clone-ForceGraph.log",
+      "bytes": 123,
+      "sha256": "ba10b411f0ebb550adc6c3330195bbc01f475265df49f13264170e509cf1bb1c"
+    },
+    {
+      "path": "native-ui-attempt01/xcodegen.log",
+      "bytes": 188,
+      "sha256": "a89a801240b559623c0faff841a35fd4c329723e9670c36bba6c89851aaf4bed"
+    },
+    {
+      "path": "native-ui-attempt01/resolve.log",
+      "bytes": 1387,
+      "sha256": "9e72794c9f0a25f06547d6d81b0855bd14c1090c6c2236ac1b686a89bfa5d033"
+    },
+    {
+      "path": "native-ui-attempt02/BUILD_RESULT.json",
+      "bytes": 22750,
+      "sha256": "e4c1355e587f7070e493a0e8b3c1fe55f5ee545327fa17c1448437de49cf1867"
+    },
+    {
+      "path": "native-ui-attempt02/build.log",
+      "bytes": 365770,
+      "sha256": "ace4d5a2ff1a06bb1d57218d22bdc82f25043e1ce82dec4b23b5c4a180c69b3e"
+    },
+    {
+      "path": "native-ui-attempt02/execution01/RESULT.json",
+      "bytes": 11510,
+      "sha256": "be0abe23c1b88e9855fe6d7595a85bbd49e5fb513b9326577a8f2ec23d140cb3"
+    },
+    {
+      "path": "native-ui-attempt02/execution01/SUMMARY.json",
+      "bytes": 1584,
+      "sha256": "84b4d89ea6e36f8fc2e6aab1baa074625accc6eb75f1252b07573bb839da8fc4"
+    },
+    {
+      "path": "native-ui-attempt02/execution01/boot.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-ui-attempt02/execution01/boot-status.log",
+      "bytes": 135,
+      "sha256": "c4f6e8769fbd4a9dbe5659d29264a677253c826470c587445e6cd73685f899ef"
+    },
+    {
+      "path": "native-ui-attempt02/execution01/tests.log",
+      "bytes": 35052,
+      "sha256": "709ba2e9cb07abbda04a9858395b59637e22fcdc116cf946e780ee926e75cdf4"
+    },
+    {
+      "path": "Controllers/prepare.py",
+      "bytes": 5633,
+      "sha256": "42fca0f31c380e736400fca0645c537ed3047a77e631f7de1eb79b040c843797"
+    },
+    {
+      "path": "Controllers/build.py",
+      "bytes": 5030,
+      "sha256": "a2d86776bb61fb5d0b1735fafbbc2ebd5c5bde1326d2d03b0ba6001d5e7afb11"
+    },
+    {
+      "path": "Controllers/run-ui.py",
+      "bytes": 5718,
+      "sha256": "1c54bdf427b129b359be90638d9c6cd3dbde87eeba4afb901644b8f77bc545ff"
+    },
+    {
+      "path": "ROOT_REVIEW.json",
+      "bytes": 566,
+      "sha256": "d860df9268cedb106372d3939bfcccdc187d275a4d25ba32382da95b361499dc"
+    },
+    {
+      "path": "DEVICE_HANDOFF.json",
+      "bytes": 315,
+      "sha256": "11cb8a1525dbeaf840c7d4a0cd3bcd395182aea5f8552b0524c95951f4db920c"
+    },
+    {
+      "path": "ARCHIVE_STATUS_ATTEMPT.json",
+      "bytes": 1865,
+      "sha256": "acf6c8076f72fe5e7183cd6b4a9065e374a4e5b955fbffd7ebec7df6caf34798"
+    },
+    {
+      "path": "TOOLCHAIN.json",
+      "bytes": 174,
+      "sha256": "8dcfe2c2ac4effedbf1af548779ab4ab079edff4b912d6368eba323ba225637b"
+    },
+    {
+      "path": "closed-evidence/ARCHIVE_RESULT.json",
+      "bytes": 2785,
+      "sha256": "c04358f61e1079bfa483a46deeb9f2743196197a09299e8106c154179c60c961"
+    },
+    {
+      "path": "closed-evidence-attempt02/ARCHIVE_RESULT.json",
+      "bytes": 6864,
+      "sha256": "29c7795d704bfde1d4fc5a96ed2a1261a18fc078c4e131e8118f8d74b754c6d7"
+    },
+    {
+      "path": "closed-evidence-attempt02/payload/PAYLOAD_MANIFEST.json",
+      "bytes": 49754,
+      "sha256": "ec4df1dea455b0111f07d9c7b5ff6ba570556cea503cb52ffbc670330643288c"
+    },
+    {
+      "path": "Controllers/archive-attempt02.py",
+      "bytes": 5689,
+      "sha256": "379487c5f181e12e9623f55803b4a787403cd4010bf3be9f87e05b1414310ce7"
+    },
+    {
+      "path": "closed-evidence-attempt02/copy-BuildProducts.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "closed-evidence-attempt02/copy-Controllers.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "closed-evidence-attempt02/copy-NativeAttempt02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "closed-evidence-attempt02/copy-PreparationAttempt01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "closed-evidence-attempt02/get.log",
+      "bytes": 772,
+      "sha256": "3ae36167bf461b385109edc3d460a15c251875eff7deb81922e9c2b5d10dd076"
+    },
+    {
+      "path": "closed-evidence-attempt02/local-restore.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "closed-evidence-attempt02/pack.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "closed-evidence-attempt02/put.log",
+      "bytes": 1037,
+      "sha256": "2d0c25437918144465170b1e6b4438f5660085ba8e52dc739fc494717ab70b15"
+    },
+    {
+      "path": "closed-evidence-attempt02/readback-restore.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verifiedFileCount": 33,
+  "verifiedByteCount": 541331,
+  "productUnchanged": true,
+  "changedPaths": [
+    "docs/evidence/workspace-presentation-binding-20261207/ACCEPTANCE.md",
+    "docs/evidence/workspace-presentation-binding-20261207/EVIDENCE_CHECKS.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/ARCHIVE_STATUS_ATTEMPT.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/ARCHIVE_TRANSFER_MANIFEST.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/archive-attempt02.py",
+    "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/build.py",
+    "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/prepare.py",
+    "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/run-ui.py",
+    "docs/evidence/workspace-presentation-binding-20261207/native/DEVICE_HANDOFF.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/ROOT_REVIEW.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/TOOLCHAIN.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/TRANSFER_MANIFEST.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/ARCHIVE_RESULT.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-BuildProducts.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-Controllers.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-NativeAttempt02.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-PreparationAttempt01.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/get.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/local-restore.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/pack.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/payload/PAYLOAD_MANIFEST.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/put.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/readback-restore.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence/ARCHIVE_RESULT.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/PREPARATION_RESULT.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/clone-AdvancedKanban.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/clone-ForceGraph.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/clone-SwiftFlow.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/resolve.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/xcodegen.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/BUILD_RESULT.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/build.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/RESULT.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/SUMMARY.json",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/boot-status.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/boot.log",
+    "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/tests.log",
+    "docs/workspace-presentation-binding-20261207.md"
+  ],
+  "scopeReviewCorrection": "Initial root assertion expected only docs/evidence; actual additional docs/workspace-presentation-binding-20261207.md reviewed in full, only explanatory lifecycle correction and exact native evidence links. No product or test delta.",
+  "nativeSummary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "12C71BF4-371A-4C14-BEFF-36ABA893D492",
+          "deviceName": "iTorah-Actions-4d47-3be487f3",
+          "modelName": "iPad Air 11-inch (M4)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 4,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "TaskWorkspaceBinding · Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796663815.486,
+    "passedTests": 4,
+    "result": "Passed",
+    "runtimeWarnings": [
+      {
+        "issueType": "Runtime Warning",
+        "message": "Update the Info.plist: Support for all orientations will soon be required."
+      },
+      {
+        "issueType": "Runtime Warning",
+        "message": "Update the Info.plist: Support for all orientations will soon be required."
+      },
+      {
+        "issueType": "Runtime Warning",
+        "message": "Update the Info.plist: Support for all orientations will soon be required."
+      },
+      {
+        "issueType": "Runtime Warning",
+        "message": "Update the Info.plist: Support for all orientations will soon be required."
+      }
+    ],
+    "skippedTests": 0,
+    "startTime": 1796663687.765,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - TaskWorkspaceBinding",
+    "topInsights": [],
+    "totalTestCount": 4
+  },
+  "rawTestFooter": [
+    "Test Case '-[TaskWorkspaceBindingUITests.TaskWorkspacePresentationBindingTests testHostBindingChangesSameWorkspaceAndRetainsSearch]' passed (31.069 seconds).",
+    "Test Case '-[TaskWorkspaceBindingUITests.TaskWorkspacePresentationBindingTests testLegacyDefaultInitializerKeepsLocalSelectionAcrossSnapshotRefresh]' passed (19.783 seconds).",
+    "Test Case '-[TaskWorkspaceBindingUITests.TaskWorkspacePresentationBindingTests testLegacyInitialPresentationRemainsLocalAfterHostRefresh]' passed (18.627 seconds).",
+    "Test Case '-[TaskWorkspaceBindingUITests.TaskWorkspacePresentationBindingTests testOriginalModePickerWritesBindingAcrossAllModesAndSnapshotRefresh]' passed (33.016 seconds).",
+    "\t Executed 4 tests, with 0 failures (0 unexpected) in 102.495 (102.972) seconds",
+    "\t Executed 4 tests, with 0 failures (0 unexpected) in 102.495 (102.973) seconds",
+    "\t Executed 4 tests, with 0 failures (0 unexpected) in 102.495 (102.990) seconds",
+    "** TEST EXECUTE SUCCEEDED **"
+  ],
+  "archive": {
+    "archiveSHA256": "202f80effc420480f0e626e1a3d448716827d467e471a40111f68b6caf898d98",
+    "archiveBytes": 8037940,
+    "payloadEntries": 217,
+    "payloadFileBytes": 32401805,
+    "remoteLogicalPath": "dev_archive_crypt:evidence/TaskVisualizationKit/20261207-binding-3be487f3-6492b3b/taskworkspace-binding-6492b3b.zip",
+    "readbackRestoreVerified": true
+  },
+  "archiveRerun": false,
+  "putLog": "2026/12/07 18:29:08 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 18:29:50 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T17:29:54.100451+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/taskvisualization-binding-3be487f3/closed-evidence-attempt02/taskworkspace-binding-6492b3b.zip\", \"remote\": \"dev_archive_crypt:evidence/TaskVisualizationKit/20261207-binding-3be487f3-6492b3b/taskworkspace-binding-6492b3b.zip\", \"bytes\": 8037940, \"sha256\": \"202f80effc420480f0e626e1a3d448716827d467e471a40111f68b6caf898d98\", \"local_deleted\": false}\n",
+  "getLog": "2026/12/07 18:29:54 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T17:29:57.933351+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/TaskVisualizationKit/20261207-binding-3be487f3-6492b3b/taskworkspace-binding-6492b3b.zip\", \"destination\": \"/Users/m1/builds/taskvisualization-binding-3be487f3/closed-evidence-attempt02/archive-readback/taskworkspace-binding-6492b3b.zip\", \"bytes\": 8037940, \"sha256\": \"202f80effc420480f0e626e1a3d448716827d467e471a40111f68b6caf898d98\"}\n"
+}

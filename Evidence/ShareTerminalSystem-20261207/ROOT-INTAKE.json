@@ -1,0 +1,547 @@
+{
+  "at": "2026-12-07T18:35:08.384723+00:00",
+  "reviewer": "/root",
+  "originalEvidenceCommit": "e359638d3971729cc4ac44700197e5b76f5d2e35",
+  "archiveReceiptCommit": "17bf863401f9b0da127548516fbcfa1e02e01af6",
+  "compactSHA256": "d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549",
+  "verifiedPayloadFiles": 131,
+  "totalTarFilesIncludingManifest": 132,
+  "rawNativeReadback": {
+    "summary.json": {
+      "bytes": 1041,
+      "sha256": "5a5d4abf6026e53cf5ec0b06279da1bfe33178e710c528f8acfc940c58e434e3",
+      "json": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+              "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+              "modelName": "iPhone 18 Pro",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 3,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "HanlinShareSystemLab · Built with macOS 27.0",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1796665532.289,
+        "passedTests": 3,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796665438.306,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - HanlinShareSystemLab",
+        "topInsights": [],
+        "totalTestCount": 3
+      }
+    },
+    "PROBE-F185DDF8-F902-4FA6-A343-8762308E1A7C.json": {
+      "bytes": 1631,
+      "sha256": "ac128063095933dc4f437a0cf4c098c8ad1fea1712ae846c846e4d32d4214bad",
+      "json": {
+        "beforeLateCancelAndComplete": false,
+        "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+        "mode": "persistFailure",
+        "observedAt": 1796665479.525878,
+        "originalError": "The file “presentations” couldn’t be saved in the folder “1”.",
+        "originalErrorCode": 512,
+        "originalErrorDomain": "NSCocoaErrorDomain",
+        "originalRecordUTF8": "{\"createdAt\":1796665472444.336,\"deliverySchemaVersion\":1,\"id\":\"F185DDF8-F902-4FA6-A343-8762308E1A7C\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666072444.335,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.f185ddf8-f902-4fa6-a343-8762308e1a7c\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"persistFailure\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"failure\":\"actionFailed\",\"invocationID\":\"F185DDF8-F902-4FA6-A343-8762308E1A7C\",\"status\":\"failed\",\"updatedAt\":1796665479523.403}}",
+        "receiptStatus": "failed"
+      }
+    },
+    "RESULT.json": {
+      "bytes": 3505,
+      "sha256": "1af3c0f6b3ecc942adb90614d2d5242e0ad2315df2085addc75529b9ef5d7a3e",
+      "json": {
+        "code": 0,
+        "cap": false,
+        "seconds": 97.56241297721863,
+        "freeBytes": 60795138048,
+        "events": [
+          "2026-12-07 18:44:07.644 xcodebuild[92164:27752543] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+          "SYSTEM_SHARE_ROUTE",
+          "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testDurableConfirmationWinsOverLateSystemCancellation]' passed (18.706 seconds).",
+          "2026-12-07 18:44:27.129 xcodebuild[92164:27752543] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+          "SYSTEM_SHARE_ROUTE",
+          "                  StaticText, 0x108664280, {{16.0, 197.0}, {370.0, 61.0}}, identifier: 'qa.share.receiptObservation', label: 'RECEIPT failed beforeActivityCompletion=true id=F185DDF8-F902-4FA6-A343-8762308E1A7C'",
+          "    t =    19.54s Checking `Expect predicate `label == \"PERSISTENCE FAILURE receipt=failed\"` for object \"qa.share.status\" StaticText`",
+          "    t =    19.66s Added attachment named 'Actual system host receives failure after original failed receipt'",
+          "    t =    19.71s Added attachment named 'Actual system host receives failure after original failed receipt hierarchy'",
+          "SYSTEM_TERMINAL_PERSISTENCE_FAILURE PERSISTENCE FAILURE receipt=failed",
+          "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOriginalTombstonePersistenceFailureDoesNotBecomeCancellationSuccess]' passed (19.966 seconds).",
+          "2026-12-07 18:44:47.110 xcodebuild[92164:27752543] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+          "SYSTEM_SHARE_ROUTE",
+          "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemCancellationWinsBeforeNativeConfirmation]' passed (43.421 seconds).",
+          "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 18:45:29.407.",
+          "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 18:45:29.409.",
+          "Test Suite 'Selected tests' passed at 2026-12-07 18:45:29.410."
+        ],
+        "tail": [
+          "    t =    42.19s Find the \"qa.share.status\" StaticText",
+          "SYSTEM_TERMINAL_CANCEL_WINNER CANCELLED receipt=cancelled",
+          "    t =    43.17s Tear Down",
+          "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemCancellationWinsBeforeNativeConfirmation]' passed (43.421 seconds).",
+          "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 18:45:29.407.",
+          "\t Executed 3 tests, with 0 failures (0 unexpected) in 82.093 (82.106) seconds",
+          "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 18:45:29.409.",
+          "\t Executed 3 tests, with 0 failures (0 unexpected) in 82.093 (82.108) seconds",
+          "Test Suite 'Selected tests' passed at 2026-12-07 18:45:29.410.",
+          "\t Executed 3 tests, with 0 failures (0 unexpected) in 82.093 (82.110) seconds",
+          "2026-12-07 18:45:32.276 xcodebuild[92164:27752543] [MT] IDETestOperationsObserverDebug: 93.884 elapsed -- Testing started completed.",
+          "2026-12-07 18:45:32.276 xcodebuild[92164:27752543] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+          "2026-12-07 18:45:32.276 xcodebuild[92164:27752543] [MT] IDETestOperationsObserverDebug: 93.884 sec, +93.884 sec -- end",
+          "",
+          "Test session results, code coverage, and logs:",
+          "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/execution01/Tests.xcresult",
+          "",
+          "** TEST EXECUTE SUCCEEDED **",
+          "",
+          "Testing started"
+        ],
+        "candidateUnchanged": true
+      }
+    },
+    "PROBE-3BF403FE-8023-4A4F-82DA-FA0FE692CB68.json": {
+      "bytes": 1817,
+      "sha256": "6f69526717c3ba272f3f6f90dc38d0d685782de1b6f5f226f4a5a1ae401f3160",
+      "json": {
+        "beforeLateCancelAndComplete": true,
+        "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+        "mode": "successWins",
+        "observedAt": 1796665463.523525,
+        "originalRecordUTF8": "{\"createdAt\":1796665455515.05,\"deliverySchemaVersion\":1,\"id\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666055515.048,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.3bf403fe-8023-4a4f-82da-fa0fe692cb68\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"successWins\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"status\":\"succeeded\",\"updatedAt\":1796665463521.369,\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"count\",\"value\":{\"type\":\"integer\",\"value\":\"1\"}},{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"invocationID\",\"value\":{\"type\":\"string\",\"value\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}}",
+        "receiptStatus": "succeeded"
+      }
+    },
+    "HOST-COMPLETIONS.json": {
+      "bytes": 7432,
+      "sha256": "e01d62cd6151ecc924a0d0d114e0974523ad5c1186aa046085ae077ff662913d",
+      "json": [
+        {
+          "activityType": "com.itorah.shortcuts.kit.actionslab.hanlinshare",
+          "completed": true,
+          "getFilename": "MiniApp Result.json",
+          "getIntentDispatch": "in-process actual perform; not Shortcuts",
+          "getUTF8": "{\"count\":1,\"inputText\":\"שלום from system Share\",\"invocationID\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"seed\":41}",
+          "inputFile": "MiniApp Request.hanlin-share.json",
+          "inputSHA256": "56a3be8aab88717ef7a0463bfebcf1cd7bbf3b937b2be9989493b90830edfbf7",
+          "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+          "nextStepValue": 10,
+          "observedAt": 1796665464.122755,
+          "ordinary": false,
+          "probe": "successWins",
+          "receiptID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+          "receiptObservationBeforeCallback": {
+            "beforeActivityCompletion": true,
+            "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+            "observedAt": 1796665463.538684,
+            "originalRecordSHA256": "68e235264bea7a23efee8391440457b8a4181209facb4506292a888e2df082c9",
+            "originalRecordUTF8": "{\"createdAt\":1796665455515.05,\"deliverySchemaVersion\":1,\"id\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666055515.048,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.3bf403fe-8023-4a4f-82da-fa0fe692cb68\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"successWins\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"status\":\"succeeded\",\"updatedAt\":1796665463521.369,\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"count\",\"value\":{\"type\":\"integer\",\"value\":\"1\"}},{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"invocationID\",\"value\":{\"type\":\"string\",\"value\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}}",
+            "receiptID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+            "receiptStatus": "succeeded"
+          },
+          "receiptStatus": "succeeded",
+          "returnedItemCount": 0,
+          "returnedItems": [],
+          "statusLabel": "COMPLETE count=1 next=10 receipt=succeeded returned=0"
+        },
+        {
+          "completed": false,
+          "failedGetError": "unsuccessful(HanlinScriptExtensions.HanlinInvocationReceipt.Status.failed)",
+          "inputFile": "MiniApp Request.hanlin-share.json",
+          "inputSHA256": "ede797bc3be1048b5164aaf3d1267747c4c8a5a022f309c61313c28844753588",
+          "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+          "observedAt": 1796665484.539277,
+          "ordinary": false,
+          "probe": "persistFailure",
+          "receiptID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+          "receiptObservationBeforeCallback": {
+            "beforeActivityCompletion": true,
+            "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+            "observedAt": 1796665479.589233,
+            "originalRecordSHA256": "89c0923666be17197dc8c8b0d24e37e7d2f43f6be082d35e79106ee56e971cd2",
+            "originalRecordUTF8": "{\"createdAt\":1796665472444.336,\"deliverySchemaVersion\":1,\"id\":\"F185DDF8-F902-4FA6-A343-8762308E1A7C\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666072444.335,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.f185ddf8-f902-4fa6-a343-8762308e1a7c\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"persistFailure\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"failure\":\"actionFailed\",\"invocationID\":\"F185DDF8-F902-4FA6-A343-8762308E1A7C\",\"status\":\"failed\",\"updatedAt\":1796665479523.403}}",
+            "receiptID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+            "receiptStatus": "failed"
+          },
+          "receiptStatus": "failed",
+          "returnedItemCount": 0,
+          "returnedItems": [],
+          "statusLabel": "PERSISTENCE FAILURE receipt=failed"
+        },
+        {
+          "cancelledGetError": "CancellationError()",
+          "completed": false,
+          "inputFile": "MiniApp Request.hanlin-share.json",
+          "inputSHA256": "f64937ff6234193bfafb9da86c24a94007fb0d8a426c3c0f8be78e8bc38c9999",
+          "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+          "observedAt": 1796665522.8923202,
+          "ordinary": false,
+          "probe": "cancelWins",
+          "receiptID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+          "receiptObservationBeforeCallback": {
+            "beforeActivityCompletion": true,
+            "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+            "observedAt": 1796665506.8345098,
+            "originalRecordSHA256": "acb44ca644be8b5111e13280dab0b95ef4164a36ede9ce627314457f165e3071",
+            "originalRecordUTF8": "{\"createdAt\":1796665494961.3792,\"deliverySchemaVersion\":1,\"id\":\"0E213FFF-3F20-40DB-9DF4-2446B67C2544\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666094961.3782,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.0e213fff-3f20-40db-9df4-2446b67c2544\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"cancelWins\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"0E213FFF-3F20-40DB-9DF4-2446B67C2544\",\"status\":\"cancelled\",\"updatedAt\":1796665506773.9702}}",
+            "receiptID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+            "receiptStatus": "cancelled"
+          },
+          "receiptStatus": "cancelled",
+          "returnedItemCount": 0,
+          "returnedItems": [],
+          "statusLabel": "CANCELLED receipt=cancelled"
+        }
+      ]
+    },
+    "PROBE-0E213FFF-3F20-40DB-9DF4-2446B67C2544.json": {
+      "bytes": 1431,
+      "sha256": "46e97b51d5c3354e18b8ddb16b7e679c2500f30225ed7b9dd5e3fe979c7c637f",
+      "json": {
+        "beforeLateCancelAndComplete": false,
+        "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+        "mode": "cancelWins",
+        "observedAt": 1796665506.776242,
+        "originalRecordUTF8": "{\"createdAt\":1796665494961.3792,\"deliverySchemaVersion\":1,\"id\":\"0E213FFF-3F20-40DB-9DF4-2446B67C2544\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666094961.3782,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.0e213fff-3f20-40db-9df4-2446b67c2544\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"cancelWins\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"0E213FFF-3F20-40DB-9DF4-2446B67C2544\",\"status\":\"cancelled\",\"updatedAt\":1796665506773.9702}}",
+        "receiptStatus": "cancelled"
+      }
+    },
+    "RECEIPT-0E213FFF-3F20-40DB-9DF4-2446B67C2544.json": {
+      "bytes": 1066,
+      "sha256": "acb44ca644be8b5111e13280dab0b95ef4164a36ede9ce627314457f165e3071",
+      "json": {
+        "createdAt": 1796665494961.3792,
+        "deliverySchemaVersion": 1,
+        "id": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+        "invocation": {
+          "continueInForeground": false,
+          "delivery": {
+            "appID": "app.system.share.qa",
+            "canPresentUI": true,
+            "expectedResult": "value",
+            "expiresAt": 1796666094961.3782,
+            "idempotent": false,
+            "maximumAttempts": 1,
+            "schemaVersion": 1,
+            "source": "share",
+            "userGesturePresent": true
+          },
+          "entityID": "action.systemShare",
+          "identity": {
+            "entrypointID": "intents.systemShare",
+            "generation": 1,
+            "installedPackageID": "installed.system.probe.0e213fff-3f20-40db-9df4-2446b67c2544",
+            "packageID": "package.system.share.qa",
+            "variantID": "default"
+          },
+          "parameters": {
+            "type": "object",
+            "value": [
+              {
+                "key": "inputText",
+                "value": {
+                  "type": "string",
+                  "value": "שלום from system Share"
+                }
+              },
+              {
+                "key": "parameters",
+                "value": {
+                  "type": "object",
+                  "value": [
+                    {
+                      "key": "qaProbe",
+                      "value": {
+                        "type": "string",
+                        "value": "cancelWins"
+                      }
+                    },
+                    {
+                      "key": "seed",
+                      "value": {
+                        "type": "integer",
+                        "value": "41"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "receipt": {
+          "attempt": 1,
+          "cancellationRequested": false,
+          "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+          "status": "cancelled",
+          "updatedAt": 1796665506773.9702
+        }
+      }
+    },
+    "RECEIPT-3BF403FE-8023-4A4F-82DA-FA0FE692CB68.json": {
+      "bytes": 1388,
+      "sha256": "68e235264bea7a23efee8391440457b8a4181209facb4506292a888e2df082c9",
+      "json": {
+        "createdAt": 1796665455515.05,
+        "deliverySchemaVersion": 1,
+        "id": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+        "invocation": {
+          "continueInForeground": false,
+          "delivery": {
+            "appID": "app.system.share.qa",
+            "canPresentUI": true,
+            "expectedResult": "value",
+            "expiresAt": 1796666055515.048,
+            "idempotent": false,
+            "maximumAttempts": 1,
+            "schemaVersion": 1,
+            "source": "share",
+            "userGesturePresent": true
+          },
+          "entityID": "action.systemShare",
+          "identity": {
+            "entrypointID": "intents.systemShare",
+            "generation": 1,
+            "installedPackageID": "installed.system.probe.3bf403fe-8023-4a4f-82da-fa0fe692cb68",
+            "packageID": "package.system.share.qa",
+            "variantID": "default"
+          },
+          "parameters": {
+            "type": "object",
+            "value": [
+              {
+                "key": "inputText",
+                "value": {
+                  "type": "string",
+                  "value": "שלום from system Share"
+                }
+              },
+              {
+                "key": "parameters",
+                "value": {
+                  "type": "object",
+                  "value": [
+                    {
+                      "key": "qaProbe",
+                      "value": {
+                        "type": "string",
+                        "value": "successWins"
+                      }
+                    },
+                    {
+                      "key": "seed",
+                      "value": {
+                        "type": "integer",
+                        "value": "41"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "receipt": {
+          "attempt": 1,
+          "cancellationRequested": false,
+          "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+          "status": "succeeded",
+          "updatedAt": 1796665463521.369,
+          "value": {
+            "type": "object",
+            "value": [
+              {
+                "key": "count",
+                "value": {
+                  "type": "integer",
+                  "value": "1"
+                }
+              },
+              {
+                "key": "inputText",
+                "value": {
+                  "type": "string",
+                  "value": "שלום from system Share"
+                }
+              },
+              {
+                "key": "invocationID",
+                "value": {
+                  "type": "string",
+                  "value": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68"
+                }
+              },
+              {
+                "key": "seed",
+                "value": {
+                  "type": "integer",
+                  "value": "41"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "CURRENT-OBSERVED-OUTCOMES.json": {
+      "bytes": 6482,
+      "sha256": "cc778ad11474a8cafa12da99ee93e1935cbb7e227f1d765ef55be9369e8fab1f",
+      "json": [
+        {
+          "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+          "mode": "successWins",
+          "receiptStatus": "succeeded",
+          "completed": true,
+          "returnedItemCount": 0,
+          "statusLabel": "COMPLETE count=1 next=10 receipt=succeeded returned=0",
+          "receiptSHA256": "68e235264bea7a23efee8391440457b8a4181209facb4506292a888e2df082c9",
+          "receiptObservedSecondsBeforeCallback": 0.584071159362793,
+          "diagnostic": {
+            "beforeLateCancelAndComplete": true,
+            "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+            "mode": "successWins",
+            "observedAt": 1796665463.523525,
+            "originalRecordUTF8": "{\"createdAt\":1796665455515.05,\"deliverySchemaVersion\":1,\"id\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666055515.048,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.3bf403fe-8023-4a4f-82da-fa0fe692cb68\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"successWins\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\",\"status\":\"succeeded\",\"updatedAt\":1796665463521.369,\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"count\",\"value\":{\"type\":\"integer\",\"value\":\"1\"}},{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"invocationID\",\"value\":{\"type\":\"string\",\"value\":\"3BF403FE-8023-4A4F-82DA-FA0FE692CB68\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}}",
+            "receiptStatus": "succeeded"
+          },
+          "get": {
+            "count": 1,
+            "inputText": "שלום from system Share",
+            "invocationID": "3BF403FE-8023-4A4F-82DA-FA0FE692CB68",
+            "seed": 41
+          },
+          "nextStepValue": 10
+        },
+        {
+          "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+          "mode": "persistFailure",
+          "receiptStatus": "failed",
+          "completed": false,
+          "returnedItemCount": 0,
+          "statusLabel": "PERSISTENCE FAILURE receipt=failed",
+          "receiptSHA256": "89c0923666be17197dc8c8b0d24e37e7d2f43f6be082d35e79106ee56e971cd2",
+          "receiptObservedSecondsBeforeCallback": 4.95004415512085,
+          "diagnostic": {
+            "beforeLateCancelAndComplete": false,
+            "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+            "mode": "persistFailure",
+            "observedAt": 1796665479.525878,
+            "originalError": "The file “presentations” couldn’t be saved in the folder “1”.",
+            "originalErrorCode": 512,
+            "originalErrorDomain": "NSCocoaErrorDomain",
+            "originalRecordUTF8": "{\"createdAt\":1796665472444.336,\"deliverySchemaVersion\":1,\"id\":\"F185DDF8-F902-4FA6-A343-8762308E1A7C\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666072444.335,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.f185ddf8-f902-4fa6-a343-8762308e1a7c\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"persistFailure\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"failure\":\"actionFailed\",\"invocationID\":\"F185DDF8-F902-4FA6-A343-8762308E1A7C\",\"status\":\"failed\",\"updatedAt\":1796665479523.403}}",
+            "receiptStatus": "failed"
+          }
+        },
+        {
+          "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+          "mode": "cancelWins",
+          "receiptStatus": "cancelled",
+          "completed": false,
+          "returnedItemCount": 0,
+          "statusLabel": "CANCELLED receipt=cancelled",
+          "receiptSHA256": "acb44ca644be8b5111e13280dab0b95ef4164a36ede9ce627314457f165e3071",
+          "receiptObservedSecondsBeforeCallback": 16.057810306549072,
+          "diagnostic": {
+            "beforeLateCancelAndComplete": false,
+            "invocationID": "0E213FFF-3F20-40DB-9DF4-2446B67C2544",
+            "mode": "cancelWins",
+            "observedAt": 1796665506.776242,
+            "originalRecordUTF8": "{\"createdAt\":1796665494961.3792,\"deliverySchemaVersion\":1,\"id\":\"0E213FFF-3F20-40DB-9DF4-2446B67C2544\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796666094961.3782,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.probe.0e213fff-3f20-40db-9df4-2446b67c2544\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"qaProbe\",\"value\":{\"type\":\"string\",\"value\":\"cancelWins\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"0E213FFF-3F20-40DB-9DF4-2446B67C2544\",\"status\":\"cancelled\",\"updatedAt\":1796665506773.9702}}",
+            "receiptStatus": "cancelled"
+          }
+        }
+      ]
+    },
+    "RECEIPT-F185DDF8-F902-4FA6-A343-8762308E1A7C.json": {
+      "bytes": 1089,
+      "sha256": "89c0923666be17197dc8c8b0d24e37e7d2f43f6be082d35e79106ee56e971cd2",
+      "json": {
+        "createdAt": 1796665472444.336,
+        "deliverySchemaVersion": 1,
+        "id": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+        "invocation": {
+          "continueInForeground": false,
+          "delivery": {
+            "appID": "app.system.share.qa",
+            "canPresentUI": true,
+            "expectedResult": "value",
+            "expiresAt": 1796666072444.335,
+            "idempotent": false,
+            "maximumAttempts": 1,
+            "schemaVersion": 1,
+            "source": "share",
+            "userGesturePresent": true
+          },
+          "entityID": "action.systemShare",
+          "identity": {
+            "entrypointID": "intents.systemShare",
+            "generation": 1,
+            "installedPackageID": "installed.system.probe.f185ddf8-f902-4fa6-a343-8762308e1a7c",
+            "packageID": "package.system.share.qa",
+            "variantID": "default"
+          },
+          "parameters": {
+            "type": "object",
+            "value": [
+              {
+                "key": "inputText",
+                "value": {
+                  "type": "string",
+                  "value": "שלום from system Share"
+                }
+              },
+              {
+                "key": "parameters",
+                "value": {
+                  "type": "object",
+                  "value": [
+                    {
+                      "key": "qaProbe",
+                      "value": {
+                        "type": "string",
+                        "value": "persistFailure"
+                      }
+                    },
+                    {
+                      "key": "seed",
+                      "value": {
+                        "type": "integer",
+                        "value": "41"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "receipt": {
+          "attempt": 1,
+          "cancellationRequested": false,
+          "failure": "actionFailed",
+          "invocationID": "F185DDF8-F902-4FA6-A343-8762308E1A7C",
+          "status": "failed",
+          "updatedAt": 1796665479523.403
+        }
+      }
+    }
+  },
+  "systemScope": "Original system UIActivity+Share extension; Get.perform and following calculation inside QA host, actual Shortcuts NOT_RUN",
+  "wholeArchiveRestore": "Worker original helper verified4317 nodes; root read put/get hashes and raw restore receipt; no repeat archive upload/restore"
+}

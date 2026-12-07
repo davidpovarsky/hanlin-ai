@@ -1,0 +1,539 @@
+{
+  "recordedAtUTC": "2026-12-07T18:53:39.316984+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "source": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "compactSHA256": "7b0f7b24a78be0bacb7483af3d06ed5a1c9faa92ab4ff80582b908d2455a817b",
+  "payloadCount": 31,
+  "manifestCount": 1,
+  "verifiedFiles": {
+    "COMBINED-NATIVE-ADMISSION06.json": {
+      "bytes": 546,
+      "sha256": "19f80a6e27675137e347f79c39fe8d716654ca4a9097c2d98e3137342a4aeb52"
+    },
+    "COMBINED-NATIVE-BUILD-RESULT01.json": {
+      "bytes": 2918,
+      "sha256": "5b76d177733013ef7f06c075412c1059db4bde33e15f959a5a2a795b9b59909f"
+    },
+    "PREPARATION.json": {
+      "bytes": 292194,
+      "sha256": "64610641ec849a360c02df2c2017cdaa7b2f680602faa0d4321afa3dada5ced2"
+    },
+    "UI-HARNESS-AMENDMENT01.json": {
+      "bytes": 545,
+      "sha256": "b93726599f730940504802d5d5402ca05f749556dc8d273dc9b108f73b2ead97"
+    },
+    "UI-HARNESS-AMENDMENT02.json": {
+      "bytes": 359,
+      "sha256": "2aa603e7efadc9909e72a9bac3b5b4145a67bdddd414ee41054e13292bf2bbd4"
+    },
+    "accessibility-ui-execution01/RESULT.json": {
+      "bytes": 2268,
+      "sha256": "3367ed3f8813a899396e77baae91e0bbc4bed7dfed68fa59458c3df05ac00e7e"
+    },
+    "accessibility-ui-execution01/RUNNING.json": {
+      "bytes": 887,
+      "sha256": "03617dcb35ea1630792f6b57fa273b95bef35d917dd559667566bdbce52ffa71"
+    },
+    "accessibility-ui-execution01/SYSTEM-CANDIDATE.json": {
+      "bytes": 80774,
+      "sha256": "59ae046f837f3d9704034c3667b1d38dd57cc89be353d184fda84975b63e8066"
+    },
+    "accessibility-ui-execution01/runner.py": {
+      "bytes": 3311,
+      "sha256": "7752ddb8c3635c657112f5a642269a081a72b5c528a41d9162973c18ad0aaf14"
+    },
+    "accessibility-ui-execution01/summary.json": {
+      "bytes": 1041,
+      "sha256": "8b5d67efe3bf853d6cad41defd67784ad2c12c7f6f334ceac7c001820e65463a"
+    },
+    "accessibility-ui-execution01/test.log": {
+      "bytes": 28028,
+      "sha256": "7113c35dc384ed05a3cd5c8c55a0b05ff3f71be477aaf4d2ccae44948e716a46"
+    },
+    "accessibility-ui-execution01/tests.json": {
+      "bytes": 1855,
+      "sha256": "9ba6083590f9cf2d6651ebb107d191d95c6e92f0e1b0bd9fe704e41f05b78474"
+    },
+    "diagnostic-ui-build01/RESULT.json": {
+      "bytes": 1055,
+      "sha256": "a9a7ae60789354578789fd6ed4fc6906707ecb7c82156a6ddf3e53c09f4e690e"
+    },
+    "diagnostic-ui-build01/RUNNING.json": {
+      "bytes": 855,
+      "sha256": "c65c73d2297be87186272267634f1650b676208f148baa528208cb56baf6397b"
+    },
+    "diagnostic-ui-build01/build.log": {
+      "bytes": 1069950,
+      "sha256": "f463670c84b6de2ae49435d2e5c2b31a0dcb6fc4c56e72085af099b6d5cb9f7e"
+    },
+    "diagnostic-ui-build01/runner.py": {
+      "bytes": 6549,
+      "sha256": "d02337e576481516fe3cc56db4782dc165ab8bf8b218041d881b8bfd701f3a36"
+    },
+    "hanlin-source/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift": {
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730"
+    },
+    "itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift": {
+      "bytes": 19972,
+      "sha256": "d5336055fe9f6f6959e6027b8f5cc358bfa8aca9211ed8ac2f0d9b6e7abbb94e"
+    },
+    "native-outcomes-build02/RESULT.json": {
+      "bytes": 1055,
+      "sha256": "93c89039f5b7674eeea53847cf89eef6ead5f0c87eb202a02647845dd81c398b"
+    },
+    "native-outcomes-build02/RUNNING.json": {
+      "bytes": 694,
+      "sha256": "e26ff8a77720a3d9daff810abbb6051b0b2135de097a56ccd524f7b0a4e73d62"
+    },
+    "native-outcomes-build02/build.log": {
+      "bytes": 906953,
+      "sha256": "d54c14fb527cd0ee82c07dea1f2702dff8eda18ef42951b567bc13b1aff98c98"
+    },
+    "native-outcomes-build02/runner.py": {
+      "bytes": 6549,
+      "sha256": "d02337e576481516fe3cc56db4782dc165ab8bf8b218041d881b8bfd701f3a36"
+    },
+    "native-outcomes-execution01/ORIGINAL-RESOURCE-CLOSURE.json": {
+      "bytes": 25457,
+      "sha256": "92fc3c98db945772bcfc0c1013110e2567eb550640743c982010b88caa02bbf3"
+    },
+    "native-outcomes-execution01/PREPARATION.json": {
+      "bytes": 86806,
+      "sha256": "babff89280f3862c6d5f91c4eb42c84db151fa9396cf0c00943dca45fbd219a6"
+    },
+    "native-outcomes-execution01/RESULT.json": {
+      "bytes": 5142,
+      "sha256": "4851b0c554d63b15cf8ffcc16bcb2e9bcf8ff5d5f2688aae5f3314d1838c186d"
+    },
+    "native-outcomes-execution01/RUNNING.json": {
+      "bytes": 871,
+      "sha256": "c253a658be754cb704af850e9235095630d6b2499911fb4cfbf2168893d8280e"
+    },
+    "native-outcomes-execution01/TERMINAL-RECONCILIATION.json": {
+      "bytes": 11310,
+      "sha256": "1d3f6a8b5796eeb06b89f6a39f41d6880d9685727b5cbf99751890b52730d5dc"
+    },
+    "native-outcomes-execution01/runner.py": {
+      "bytes": 4458,
+      "sha256": "93307722f34b8230592d19d02c0e0530ba0834431b08e1453309dc9c64d74649"
+    },
+    "native-outcomes-execution01/summary.json": {
+      "bytes": 1346,
+      "sha256": "29a828363cde96c016ffb2256fbaeb543e34e32bcbabccfbf9f6a1fbac3a3811"
+    },
+    "native-outcomes-execution01/test.log": {
+      "bytes": 4743,
+      "sha256": "7db71b6d8347cf976c335ba1a65944b3356a33aa3e2663deafea23bc8ed1f664"
+    },
+    "native-outcomes-execution01/tests.json": {
+      "bytes": 9416,
+      "sha256": "301ffee5391246497ae533298966d148e454f2b2768d8e5a875f15a56435c19f"
+    }
+  },
+  "nativeOutcomeCases": 11,
+  "nativeOutcomeMethods": 3,
+  "nativeOutcomeSuites": 1,
+  "systemShareAccessibilityTests": 1,
+  "actualSummaries": {
+    "native-outcomes-execution01/summary.json": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+            "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+            "modelName": "iPhone 18 Pro",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 11,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "HanlinNativeShareValidation · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796668677.757,
+      "passedTests": 3,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796668655.735,
+      "statistics": [
+        {
+          "subtitle": "10 test runs",
+          "title": "2 tests ran with dynamic parameters"
+        }
+      ],
+      "testFailures": [],
+      "title": "Test - HanlinNativeShareValidation",
+      "topInsights": [
+        {
+          "category": "Longest Test Runs",
+          "impact": "16% of duration",
+          "text": "1 longest test run with outlier durations exceeding 1.98s (three standard deviations)"
+        }
+      ],
+      "totalTestCount": 3
+    },
+    "native-outcomes-execution01/RESULT.json": {
+      "code": 0,
+      "timeout": false,
+      "seconds": 23.123560905456543,
+      "freeBytes": 41399103488,
+      "events": [
+        "    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived/Build/Products/HanlinNativeShareValidation_HanlinNativeShareValidation_iphonesimulator27.2-undefined_arch.xctestrun -destination \"platform=iOS Simulator,id=1BD85C21-37D8-42FB-85A8-369C6D01FE63\" -resultBundlePath /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/native-outcomes-execution01/Tests.xcresult -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -maximum-test-execution-time-allowance 90 \"-only-testing:HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests\"",
+        "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/native-outcomes-execution01/Tests.xcresult",
+        "Test Suite 'HanlinScriptExtensionsTests.xctest' passed at 2026-12-07 19:37:45.004.",
+        "Test Suite 'Selected tests' passed at 2026-12-07 19:37:45.006.",
+        "◇ Suite \"Original invocation outcome after cancellation\" started.",
+        "​✔ Test actualSuccessfulHandlerResultSurvivesCancellationRequest(ownedAdmission:) with 2 test cases passed after 2.049 seconds.",
+        "◇ Test actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "◇ Test case passing 2 arguments ownedAdmission → false, outcome → \"cleanup\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → false, outcome → \"dispatch\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → false, outcome → \"cancelled\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → false, outcome → \"notStarted\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → true, outcome → \"cleanup\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → true, outcome → \"dispatch\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → true, outcome → \"cancelled\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​◇ Test case passing 2 arguments ownedAdmission → true, outcome → \"notStarted\" to actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) started.",
+        "​✔ Test actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) with 8 test cases passed after 8.202 seconds.",
+        "✔ Test deadlineRemainsExpiredAfterTheActualHandlerDrains() passed after 2.026 seconds.",
+        "✔ Suite \"Original invocation outcome after cancellation\" passed after 12.281 seconds.",
+        "✔ Test run with 3 tests in 1 suite passed after 12.284 seconds.",
+        "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/native-outcomes-execution01/Tests.xcresult"
+      ],
+      "tail": [
+        "​✔ Test actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:) with 8 test cases passed after 8.202 seconds.",
+        "◇ Test deadlineRemainsExpiredAfterTheActualHandlerDrains() started.",
+        "✔ Test deadlineRemainsExpiredAfterTheActualHandlerDrains() passed after 2.026 seconds.",
+        "✔ Suite \"Original invocation outcome after cancellation\" passed after 12.281 seconds.",
+        "✔ Test run with 3 tests in 1 suite passed after 12.284 seconds.",
+        "2026-12-07 19:37:57.756 xcodebuild[18279:27987117] [MT] IDETestOperationsObserverDebug: 21.788 elapsed -- Testing started completed.",
+        "2026-12-07 19:37:57.756 xcodebuild[18279:27987117] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+        "2026-12-07 19:37:57.756 xcodebuild[18279:27987117] [MT] IDETestOperationsObserverDebug: 21.788 sec, +21.788 sec -- end",
+        "",
+        "Test session results, code coverage, and logs:",
+        "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/native-outcomes-execution01/Tests.xcresult",
+        "",
+        "** TEST EXECUTE SUCCEEDED **",
+        "",
+        "Testing started"
+      ],
+      "sourceUnchanged": true,
+      "binariesUnchanged": true,
+      "descriptorUnchanged": true,
+      "expectedCases": 11,
+      "summaryExtractionReturncode": 0,
+      "testsExtractionReturncode": 0
+    },
+    "native-outcomes-execution01/TERMINAL-RECONCILIATION.json": {
+      "time": 1796668714.692395,
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+              "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+              "modelName": "iPhone 18 Pro",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 11,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "HanlinNativeShareValidation · Built with macOS 27.0",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1796668677.757,
+        "passedTests": 3,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796668655.735,
+        "statistics": [
+          {
+            "subtitle": "10 test runs",
+            "title": "2 tests ran with dynamic parameters"
+          }
+        ],
+        "testFailures": [],
+        "title": "Test - HanlinNativeShareValidation",
+        "topInsights": [
+          {
+            "category": "Longest Test Runs",
+            "impact": "16% of duration",
+            "text": "1 longest test run with outlier durations exceeding 1.98s (three standard deviations)"
+          }
+        ],
+        "totalTestCount": 3
+      },
+      "tests": {
+        "devices": [
+          {
+            "architecture": "arm64",
+            "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+            "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+            "modelName": "iPhone 18 Pro",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          }
+        ],
+        "testNodes": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0301580429077148,
+                            "name": "false",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualSuccessfulHandlerResultSurvivesCancellationRequest(ownedAdmission:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0188419818878174,
+                            "name": "true",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualSuccessfulHandlerResultSurvivesCancellationRequest(ownedAdmission:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          }
+                        ],
+                        "duration": "1s",
+                        "durationInSeconds": 1.0245000123977661,
+                        "name": "actualSuccessfulHandlerResultSurvivesCancellationRequest(ownedAdmission:)",
+                        "nodeIdentifier": "HanlinInvocationOutcomeTests/actualSuccessfulHandlerResultSurvivesCancellationRequest(ownedAdmission:)",
+                        "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualSuccessfulHandlerResultSurvivesCancellationRequest(ownedAdmission:)",
+                        "nodeType": "Test Case",
+                        "result": "Passed"
+                      },
+                      {
+                        "children": [
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0247271060943604,
+                            "name": "false, \"cancelled\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=df984c3e6ff76d1770a73818131318b57a0026bd45f3778e89e06466de68c3dc",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0388178825378418,
+                            "name": "false, \"cleanup\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=99dc7270ada67e78937f02d69617144f186e1ed70c34c7836bc66cadf004abb9",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0194809436798096,
+                            "name": "false, \"dispatch\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=813e3b2f0c8faec2722c5a638cd9dbd77d42bd0d0db76ac85fc23da178a9f825",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0288488864898682,
+                            "name": "false, \"notStarted\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=651d8665bcb50a0f5f28dbf9d764821b59be26270775fbef04485311c99682a4",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0257036685943604,
+                            "name": "true, \"cancelled\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=a5e9780f74c9a6b918b271ba59eb886fc9e8244c02ee22011da71b1be84fc9df",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0242300033569336,
+                            "name": "true, \"cleanup\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=948888db6f872796a961d6e3fbf1a20b3898cf4f15103b910a944ea5b39ce322",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0191981792449951,
+                            "name": "true, \"dispatch\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=a262b64e65969c867f779094635e0503e873029988b042479e97595db86293db",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          },
+                          {
+                            "duration": "1s",
+                            "durationInSeconds": 1.0200309753417969,
+                            "name": "true, \"notStarted\"",
+                            "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)?args=0821743071e8751e42a7ac8759a7411c69d0effc17a7034ea9b5b11984c8e594",
+                            "nodeType": "Arguments",
+                            "result": "Passed"
+                          }
+                        ],
+                        "duration": "1s",
+                        "durationInSeconds": 1.0251297056674957,
+                        "name": "actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)",
+                        "nodeIdentifier": "HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)",
+                        "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/actualHandlerFailureAfterCancellationKeepsItsOriginalMapping(ownedAdmission:outcome:)",
+                        "nodeType": "Test Case",
+                        "result": "Passed"
+                      },
+                      {
+                        "duration": "2s",
+                        "durationInSeconds": 2.0260629653930664,
+                        "name": "deadlineRemainsExpiredAfterTheActualHandlerDrains()",
+                        "nodeIdentifier": "HanlinInvocationOutcomeTests/deadlineRemainsExpiredAfterTheActualHandlerDrains()",
+                        "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests/deadlineRemainsExpiredAfterTheActualHandlerDrains()",
+                        "nodeType": "Test Case",
+                        "result": "Passed"
+                      }
+                    ],
+                    "name": "Original invocation outcome after cancellation",
+                    "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests",
+                    "nodeType": "Test Suite",
+                    "result": "Passed"
+                  }
+                ],
+                "name": "HanlinScriptExtensionsTests",
+                "nodeIdentifierURL": "test://com.apple.xcode/HanlinNativeShareValidation/HanlinScriptExtensionsTests",
+                "nodeType": "Unit test bundle",
+                "result": "Passed"
+              }
+            ],
+            "name": "HanlinNativeShareValidation",
+            "nodeType": "Test Plan",
+            "result": "Passed"
+          }
+        ],
+        "testPlanConfigurations": [
+          {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        ]
+      },
+      "terminalProcessObservation": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      },
+      "memory": [
+        "Pageins: 638278453 ",
+        "Pageouts: 2581826 ",
+        "",
+        "System-wide memory free percentage: 60%"
+      ],
+      "freeBytes": 41394561024
+    },
+    "accessibility-ui-execution01/summary.json": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+            "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+            "modelName": "iPhone 18 Pro",
+            "osBuildNumber": "24B8117",
+            "osVersion": "27.2",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "HanlinShareSystemLab · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796668769.853,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796668739.469,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - HanlinShareSystemLab",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    "accessibility-ui-execution01/RESULT.json": {
+      "code": 0,
+      "cap": false,
+      "seconds": 31.534986972808838,
+      "freeBytes": 41382322176,
+      "events": [
+        "2026-12-07 19:39:06.294 xcodebuild[18533:27990539] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+        "SYSTEM_SHARE_ROUTE",
+        "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testCurrentOriginalNativeActionKeepsItsAccessibilityIdentityAndResult]' passed (23.491 seconds).",
+        "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 19:39:29.382.",
+        "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 19:39:29.382.",
+        "Test Suite 'Selected tests' passed at 2026-12-07 19:39:29.382."
+      ],
+      "tail": [
+        "    t =    23.21s Find the \"qa.share.status\" StaticText",
+        "SYSTEM_CURRENT_ACCESSIBILITY COMPLETE count=1 next=10 receipt=succeeded returned=0",
+        "    t =    23.22s Tear Down",
+        "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testCurrentOriginalNativeActionKeepsItsAccessibilityIdentityAndResult]' passed (23.491 seconds).",
+        "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 19:39:29.382.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 23.491 (23.498) seconds",
+        "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 19:39:29.382.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 23.491 (23.499) seconds",
+        "Test Suite 'Selected tests' passed at 2026-12-07 19:39:29.382.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 23.491 (23.500) seconds",
+        "2026-12-07 19:39:29.852 xcodebuild[18533:27990539] [MT] IDETestOperationsObserverDebug: 30.269 elapsed -- Testing started completed.",
+        "2026-12-07 19:39:29.852 xcodebuild[18533:27990539] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+        "2026-12-07 19:39:29.852 xcodebuild[18533:27990539] [MT] IDETestOperationsObserverDebug: 30.269 sec, +30.269 sec -- end",
+        "",
+        "Test session results, code coverage, and logs:",
+        "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/accessibility-ui-execution01/Tests.xcresult",
+        "",
+        "** TEST EXECUTE SUCCEEDED **",
+        "",
+        "Testing started"
+      ],
+      "candidateUnchanged": true,
+      "sourceUnchanged": true
+    }
+  },
+  "originalReadOnlyIntakeFailure": "Previous root intake expected COMPACT-FILES.json. The actual manifest is manifest.json; that assertion failed before any source mutation. This intake validates the original manifest schema and every member without weakening payload checks.",
+  "limits": [
+    "No actual Shortcuts execution result",
+    "No actual Snippet container result",
+    "No physical-device or release acceptance",
+    "No editable form qualification"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "status": "PASS_ORIGINAL_PROJECT_BYTE_IDEMPOTENT",
+  "at": "2026-12-07T18:43:49.757881+00:00",
+  "nativeInputSHA256": "158686d1f541199a0a4a7ec1268068f22af2ef46fa6428609aef97b855a8321e",
+  "nativePackageDirectory": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source",
+  "localPackageDirectory": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3",
+  "pathRelocations": [
+    {
+      "jsonPath": "/dependencies/25/fileSystem/0/path",
+      "native": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoNativeAPI/Sources",
+      "local": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoNativeAPI/Sources"
+    },
+    {
+      "jsonPath": "/dependencies/26/fileSystem/0/path",
+      "native": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
+      "local": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport"
+    },
+    {
+      "jsonPath": "/dependencies/27/fileSystem/0/path",
+      "native": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/AI_HLY/Downstream/RuntimeCore/Node",
+      "local": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/AI_HLY/Downstream/RuntimeCore/Node"
+    },
+    {
+      "jsonPath": "/packageKind/root/0",
+      "native": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source",
+      "local": "/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3"
+    },
+    {
+      "jsonPath": "/targets/24/settings/0/kind/unsafeFlags/_0/0",
+      "native": "-F/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "local": "-F/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/11",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/13",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/15",
+      "native": "-F/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "local": "-F/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/23",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/31",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/39",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react"
+    },
+    {
+      "jsonPath": "/targets/26/settings/1/kind/unsafeFlags/_0/47",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/11",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/13",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/15",
+      "native": "-F/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "local": "-F/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/23",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/31",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/39",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react"
+    },
+    {
+      "jsonPath": "/targets/28/settings/2/kind/unsafeFlags/_0/47",
+      "native": "-I/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "local": "-I/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+    }
+  ],
+  "pathRelocationCount": 19,
+  "originalGeneratorSHA256": "fa820fbd441cc35fcdac5638ac1d6345d8ba6289e33619b4dea55fc0708456b8",
+  "projectSHA256": "3e00515a8d933c7f64a13d4e3ea538515367e270ca20c85d9b913a38debe258b",
+  "seconds": 2.832284085918218,
+  "originalProjectWritten": false,
+  "firstCheck": "ORIGINAL-PROJECT-CHECK.json retains raw cross-host-location mismatch; no product/project mutation occurred. Only recorded source-directory prefix is relocated for the original generator; dependency/types/flags/requirements unchanged."
+}

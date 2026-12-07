@@ -1,0 +1,44 @@
+{
+  "status": "PASS_ADDITIVE_ORIGINAL_NATIVE_GRAPH",
+  "at": "2026-12-07T18:40:34.472050+00:00",
+  "baselineNativeDumpSHA256": "209d867346c9820b562fa0077200680f2e8355417115a8b73107744d369db2ac",
+  "candidateNativeDumpSHA256": "158686d1f541199a0a4a7ec1268068f22af2ef46fa6428609aef97b855a8321e",
+  "originalTargetsUnchanged": 129,
+  "originalProductsUnchanged": 58,
+  "originalDependenciesUnchanged": 27,
+  "addedTargets": [
+    "HanlinTaskVisualizationUI",
+    "HanlinTaskVisualizationUITests"
+  ],
+  "addedProduct": "HanlinTaskVisualizationUI",
+  "addedDependency": [
+    {
+      "sourceControl": [
+        {
+          "identity": "task-visualization-kit",
+          "location": {
+            "remote": [
+              {
+                "urlString": "https://github.com/davidpovarsky/task-visualization-kit"
+              }
+            ]
+          },
+          "productFilter": null,
+          "requirement": {
+            "revision": [
+              "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0"
+            ]
+          },
+          "traits": [
+            {
+              "name": "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "appDoesNotLinkOptionalAdapter": true,
+  "normalization": "Only actual package directory prefix replaced to compare different native source locations; original raw JSON retained.",
+  "nativeCodeCompilation": "NOT_RUN by this graph comparison"
+}
