@@ -263,12 +263,22 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertFalse(app.buttons["lab-composer-back"].exists)
         XCTAssertFalse(app.buttons["lab-tile-thinking"].exists)
         XCTAssertFalse(app.buttons["lab-drawer-handle"].exists)
-        let before = picker.value as? String
-        picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.50)).tap()
-        let changed = NSPredicate { _,_ in picker.value as? String != before }
-        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
-        XCTAssertNotEqual(shortcut.value as? String,"כבויה")
-        capture("46-blue-slider-and-thinking-ring",app)
+        XCTAssertEqual(picker.value as? String,"כבויה")
+        // Verify exact public values, not merely inequality against a stale
+        // accessibility snapshot. The direction-specific glow can keep the
+        // simulator busy while its AX snapshot is regenerated.
+        func selectDepth(at x: CGFloat, expected: String) {
+            picker.coordinate(withNormalizedOffset:CGVector(dx:x,dy:0.50)).tap()
+            let chosen = NSPredicate(format:"value == %@",expected)
+            XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:chosen,object:shortcut)],timeout:15),.completed)
+            XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:chosen,object:picker)],timeout:15),.completed)
+        }
+        selectDepth(at:0.50,expected:"קצרה")
+        capture("48-increase-to-brief",app)
+        selectDepth(at:0.08,expected:"עמוקה")
+        capture("48-deep-full-ring",app)
+        selectDepth(at:0.50,expected:"קצרה")
+        capture("48-decrease-to-brief",app)
         XCTAssertFalse(app.buttons["lab-thinking-panel-close"].exists)
         app.coordinate(withNormalizedOffset:CGVector(dx:0.40,dy:0.35)).tap()
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:panel)],timeout:5),.completed)
@@ -276,7 +286,7 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(shortcut.exists)
         shortcut.tap()
         XCTAssertTrue(picker.waitForExistence(timeout:8))
-        XCTAssertNotEqual(picker.value as? String,before,"Thinking choice must survive reopening")
+        XCTAssertEqual(picker.value as? String,"קצרה","Thinking choice must survive reopening")
         XCTAssertFalse(app.buttons["lab-thinking-panel-close"].exists)
         app.coordinate(withNormalizedOffset:CGVector(dx:0.40,dy:0.35)).tap()
         let plus = app.buttons["hanlin-composer-general-menu"]
