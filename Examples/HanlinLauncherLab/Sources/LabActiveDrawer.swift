@@ -499,8 +499,9 @@ struct LabActiveDrawerContent: View {
             if !store.attachments.isEmpty {
                 HanlinCapabilityAttachmentChips(attachments: store.attachments,
                     capabilities: store.descriptors, onEdit: editCapability,
-                    onRemove: store.removeAttachment)
-                    .hanlinSendFrame("source:capabilities", store: sendFrameStore)
+                    onRemove: store.removeAttachment, onChipFrame: { id, frame in
+                        sendFrameStore?.record(frame, for: "source:capability:" + id.uuidString)
+                    })
             }
             if !modeChips.isEmpty {
                 HanlinDetachedCapabilityChips(capabilities: modeChips, availableWidth: width,

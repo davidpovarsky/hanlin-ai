@@ -261,4 +261,42 @@ final class SentAttachmentsUITests: XCTestCase {
         }
     }
 
+
+    func testSendPolishFrozenNativeFrames() {
+        // Prefill the real native editor; avoid unrelated keyboard typing
+        // animation/AX stalls while capturing the actual mid-flight view.
+        for (kind, sample) in [("short", 36), ("short", 96), ("long", 96), ("english", 96)] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabSendPolishFixture=" + kind, "-LabLiquidFrame=0." + String(sample)]
+            app.launch()
+            let grip = app.buttons["lab-drawer-handle"]
+            XCTAssertTrue(grip.waitForExistence(timeout: 20))
+            let send = app.buttons["lab-send"]
+            XCTAssertTrue(send.waitForExistence(timeout: 10) && send.isEnabled)
+            send.tap()
+            let ready = NSPredicate(format: "value == %@", "liquid-sample-" + String(sample) + "-chips-2")
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: send)], timeout: 12), .completed,
+                "Both actual chip frames must be retained in the flight")
+            capture("37-" + kind + "-sample-" + String(sample), app)
+            app.terminate()
+        }
+    }
+
+    func testSendPolishSettledShortWithTools() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabSendPolishFixture=short"]
+        app.launch()
+        let grip = app.buttons["lab-drawer-handle"]
+        XCTAssertTrue(grip.waitForExistence(timeout: 20))
+        app.buttons["lab-send"].tap()
+        let bubble = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier == %@ AND label == %@", "hanlin-user-bubble", "מדוע?")).firstMatch
+        XCTAssertTrue(bubble.waitForExistence(timeout: 15))
+        let chipRow = element(app, "sent-plugin-snapshot")
+        XCTAssertTrue(chipRow.waitForExistence(timeout: 8))
+        XCTAssertLessThan(chipRow.frame.maxY, bubble.frame.minY + 1)
+        XCTAssertFalse(grip.exists)
+        capture("37-short-settled", app)
+    }
+
 }

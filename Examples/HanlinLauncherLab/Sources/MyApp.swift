@@ -98,6 +98,16 @@ final class LabSession {
 
     func loadDrawerFixture() {
         let args = ProcessInfo.processInfo.arguments
+        if let arg = args.first(where: { $0.hasPrefix("-LabSendPolishFixture=") }) {
+            guard draft.text.isEmpty, plugins.selected.isEmpty else { return }
+            let kind = arg.split(separator: "=").last ?? ""
+            draft.text = kind == "short" ? "מדוע?" : kind == "english" ? "Why?" :
+                "שלום, זו הודעה ארוכה עם כמה שורות כדי לבדוק את היציבות של הטקסט בזמן השליחה, בלי שינוי של הפריסה או קפיצה של השורות ברגע שבו הבועה מגיעה ליעד שלה. כל הטקסט צריך להישאר קריא."
+            for id in ["sentinel", "asana"] {
+                if let plugin = plugins.catalog.first(where: { $0.id == id }) { _ = plugins.toggle(plugin) }
+            }
+            return
+        }
         let gridFixture = args.contains("-LabSentNinePhotosFixture") || args.contains("-LabSentFivePhotosFixture")
         let sentFixture = args.contains("-LabSentMediaFixture") || args.contains("-LabSentSinglePhotoFixture") || gridFixture
         let fileOnly = args.contains("-LabDrawerFileOnlyFixture") || args.contains("-LabDrawerIPAFixture")
@@ -1037,7 +1047,11 @@ private struct LabChat: View {
         #if targetEnvironment(simulator)
         if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-LabLiquidFrame=") }),
            liquidFlightPart != nil, session.pendingSendUserID != nil {
-            return "liquid-sample-" + String(Int((flightProgress*100).rounded()))
+            let sample = "liquid-sample-" + String(Int((flightProgress*100).rounded()))
+            if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-LabSendPolishFixture=") }) {
+                return sample + "-chips-" + String(flightParts.filter { if case .capability = $0.visual { return true }; return false }.count)
+            }
+            return sample
         }
         #endif
         return ""
@@ -1152,11 +1166,17 @@ private struct LabChat: View {
                 else { append(file.id.uuidString, .file(file.url, LabFileThumbnailCache.shared.cached(file.id)?.image)) }
             }
             let chosen = session.plugins.selected
-            if !chosen.isEmpty {
-                let chips = AnyView(HStack(spacing: 5) {
-                    ForEach(chosen) { item in LabSelectionChip(item: item, hebrew: hebrew) }
-                })
-                append("capabilities", .content(chips, chips))
+            let configurations = session.plugins.attachments
+            let descriptors = session.plugins.descriptors
+            let draftChips = HanlinCapabilityAttachmentChips(attachments: configurations,
+                capabilities: descriptors, onEdit: { _ in }, onRemove: { _ in })
+            let chipDirection = direction
+            for attachment in configurations {
+                guard let item = chosen.first(where: { $0.descriptor.reference == attachment.reference }) else { continue }
+                let source = AnyView(draftChips.chip(attachment).environment(\.layoutDirection, chipDirection))
+                let destination = AnyView(LabSelectionChip(item: item, hebrew: hebrew)
+                    .environment(\.layoutDirection, chipDirection))
+                append("capability:" + attachment.id.uuidString, .capability(source, destination))
             }
         }
         sendFrames.removeTargets()
@@ -1197,7 +1217,10 @@ private struct LabChat: View {
         for attempt in 0..<14 {
             guard !Task.isCancelled, sendAnchorID == id, holdSendAnchor else { finishSendFlight(id); return }
             if sendFrames.frame("target:row") != nil, sendFrames.frame("viewport") != nil {
-                mounted = true; break
+                mounted = true
+                // The lazy row may be measured before its individual chips
+                // or text. Allow their real target geometry to arrive too.
+                if flightParts.allSatisfy({ sendFrames.frame("target:" + $0.id) != nil }) || attempt >= 12 { break }
             }
             if attempt == 5 {
                 // A send from a distant historical offset may not have mounted
@@ -1862,12 +1885,15 @@ private struct LabMessageRow: View {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 5) {
                                 ForEach(message.selections) { item in
+                                    let config = message.selectedConfigurations.first { $0.reference == item.descriptor.reference }
                                     LabSelectionChip(item: item, hebrew: direction == .rightToLeft)
+                                        .hanlinSendFrame(config.map { "target:capability:" + $0.id.uuidString },
+                                            store: sendFrameStore)
                                 }
                             }
+                            .frame(minWidth: containerWidth, alignment: rightAlignment)
                         }
                         .accessibilityIdentifier("sent-plugin-snapshot")
-                        .hanlinSendFrame("target:capabilities", store: sendFrameStore)
                     }
                     if !sentMedia.isEmpty {
                         HanlinMessageImageAttachments(images: sentMedia.map(\.image),

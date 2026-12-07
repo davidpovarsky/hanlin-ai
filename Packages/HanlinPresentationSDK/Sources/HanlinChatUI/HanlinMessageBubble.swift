@@ -19,6 +19,24 @@ public enum HanlinMessageDirection {
     }
 }
 
+/// The exact text layout shared by the sent message and the moving
+/// content. The flight scales the already-laid-out text rather than
+/// proposing a different wrapping width on every animation sample.
+struct HanlinUserMessageText: View {
+    let text: String
+    let rightToLeft: Bool
+    @Environment(\.hanlinChatAppearance) private var appearance
+
+    var body: some View {
+        Text(text)
+            .font(appearance.bodyFont ?? .body)
+            .lineLimit(nil)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .environment(\.layoutDirection, rightToLeft ? .rightToLeft : .leftToRight)
+    }
+}
+
 /// Original Hanlin user-message chrome. The host supplies only its original
 /// context-menu actions and measured transcript width; layout, shape and motion
 /// are owned here by the same component used in Hanlin's ChatBubbleView.
@@ -49,9 +67,7 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
 
     public var body: some View {
         HStack {
-            Text(text)
-                .multilineTextAlignment(.leading)
-                .environment(\.layoutDirection, messageRTL ? .rightToLeft : .leftToRight)
+            HanlinUserMessageText(text: text, rightToLeft: messageRTL)
         }
         .padding(10)
         .background(temporaryRecord

@@ -168,6 +168,40 @@ struct HanlinSendGeometryTests {
         }
     }
 
+    @Test func textLayoutFitsWithoutChangingItsMeasuredLineWidth() {
+        let final = CGSize(width: 75, height: 42)
+        #expect(HanlinSendGeometry.textScale(destination: final, current: final) == 1)
+        #expect(HanlinSendGeometry.textScale(destination: final, current: CGSize(width: 60, height: 42)) == 0.8)
+        #expect(HanlinSendGeometry.textScale(destination: final, current: CGSize(width: 75, height: 21)) == 0.5)
+        for i in 0...100 {
+            let p = CGFloat(i)/100
+            let current = CGSize(width: 55+20*p, height: 28+14*p)
+            let scale = HanlinSendGeometry.textScale(destination: final, current: current)
+            #expect(final.width*scale <= current.width+0.001)
+            #expect(final.height*scale <= current.height+0.001)
+        }
+    }
+
+    @Test func eachCapabilityUsesPrimaryFlightAndExactEndpoint() {
+        let primarySource = CGRect(x: 570, y: 618, width: 130, height: 28)
+        let primaryDestination = CGRect(x: 580, y: 120, width: 150, height: 48)
+        let source = CGRect(x: 590, y: 550, width: 130, height: 44)
+        let destination = CGRect(x: 610, y: 81, width: 120, height: 32)
+        let composer = CGRect(x: 20, y: 600, width: 720, height: 66)
+        for i in 0...1000 {
+            let p = CGFloat(i)/1000
+            let g = HanlinLiquidSendGeometry(source: primarySource, destination: primaryDestination,
+                composer: composer, rightToLeft: true, progress: p)
+            let chip = HanlinSendGeometry.companionFrame(from: source, to: destination,
+                primarySource: primarySource, primaryDestination: primaryDestination,
+                primaryFrame: g.bubble, progress: p)
+            #expect(chip.midY < g.bubble.midY)
+            #expect(chip.width > 0 && chip.height > 0)
+            if i == 0 { #expect(chip == source) }
+            if i == 1000 { #expect(chip == destination) }
+        }
+    }
+
     @Test func preservesPreviousTailAndReservesReplySpace() {
         let viewport: CGFloat = 640
         let height: CGFloat = 70

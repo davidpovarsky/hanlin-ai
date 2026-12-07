@@ -73,6 +73,7 @@ public struct HanlinSendFlightPart: Identifiable {
         case photo(UIImage)
         case file(URL, UIImage?)
         case content(AnyView, AnyView)
+        case capability(AnyView, AnyView)
     }
     public init(id: String, source: CGRect, destination: CGRect, visual: Visual) {
         self.id = id; self.source = source; self.destination = destination; self.visual = visual
@@ -101,6 +102,29 @@ public enum HanlinSendGeometry {
     public static func reserve(viewport: CGFloat, userHeight: CGFloat, replyHeight: CGFloat, composer: CGFloat) -> CGFloat {
         max(composer, viewport - max(0, userHeight) - max(0, replyHeight) - 72)
     }
+    /// The measured destination layout is immutable. Scale it uniformly
+    /// inside a smaller moving bubble; at arrival scale is exactly one.
+    public static func textScale(destination: CGSize, current: CGSize) -> CGFloat {
+        guard destination.width > 0, destination.height > 0,
+              current.width.isFinite, current.height.isFinite else { return 1 }
+        return min(1, max(0.01, min(current.width/destination.width, current.height/destination.height)))
+    }
+
+    /// Preserve each chip's actual relation to the moving message, rather
+    /// than sending it on an independent straight line. Both endpoint
+    /// positions are exact, including mixed-direction messages.
+    public static func companionFrame(from source: CGRect, to destination: CGRect,
+        primarySource: CGRect, primaryDestination: CGRect, primaryFrame: CGRect,
+        progress: CGFloat) -> CGRect {
+        let p = min(1, max(0, progress))
+        let t = p*p*(3-2*p)
+        let dx = (source.midX-primarySource.midX)*(1-t) + (destination.midX-primaryDestination.midX)*t
+        let dy = (source.midY-primarySource.midY)*(1-t) + (destination.midY-primaryDestination.midY)*t
+        let size = frame(from: source, to: destination, progress: t).size
+        return CGRect(x: primaryFrame.midX+dx-size.width/2, y: primaryFrame.midY+dy-size.height/2,
+                      width: size.width, height: size.height)
+    }
+
     public static func frame(from a: CGRect, to b: CGRect, progress: CGFloat) -> CGRect {
         let t = min(1, max(0, progress))
         return CGRect(x: a.minX + (b.minX-a.minX)*t, y: a.minY + (b.minY-a.minY)*t,
@@ -310,12 +334,25 @@ public struct HanlinMessageSendTransition: View, Animatable {
         GeometryReader { geo in
             let origin = geo.frame(in: .global).origin
             let p = min(1, max(0, progress))
+            let primary = parts.first { if case .text = $0.visual { return true }; return false }
+            let primaryLiquid = primary.flatMap { part -> HanlinLiquidSendGeometry? in
+                guard case let .text(_, _, rtl) = part.visual else { return nil }
+                return HanlinLiquidSendGeometry(
+                    source: HanlinLiquidSendGeometry.rebaseSource(part.source, from: initialComposerFrame, to: composerFrame),
+                    destination: part.destination, composer: composerFrame, rightToLeft: rtl, progress: p)
+            }
             ForEach(parts) { part in
                 if case let .text(text, snapshot, rtl) = part.visual {
                     let source = HanlinLiquidSendGeometry.rebaseSource(part.source, from: initialComposerFrame, to: composerFrame)
                     let liquid = HanlinLiquidSendGeometry(source: source, destination: part.destination,
                         composer: composerFrame, rightToLeft: rtl, progress: p)
                     liquidSurface(part, text: text, snapshot: snapshot, rtl: rtl, liquid: liquid, origin: origin, p: p)
+                } else if case .capability = part.visual, let primary, let liquid = primaryLiquid {
+                    let frame = HanlinSendGeometry.companionFrame(from: part.source, to: part.destination,
+                        primarySource: primary.source, primaryDestination: primary.destination,
+                        primaryFrame: liquid.bubble, progress: p)
+                    surface(part, frame: frame, p: p)
+                        .position(x: frame.midX-origin.x, y: frame.midY-origin.y)
                 } else {
                     let frame = HanlinSendGeometry.frame(from: part.source, to: part.destination, progress: p)
                     surface(part, frame: frame, p: p)
@@ -352,24 +389,23 @@ public struct HanlinMessageSendTransition: View, Animatable {
                     }
                     .position(x: bounds.midX-origin.x, y: bounds.midY-origin.y)
             }
-            // Preserve a legible message throughout the liquid stage. Both
-            // text colors use exactly the same layout; no baked glass,
-            // cursor or blurred snapshot can obscure the moving content.
-            let padding = 2 + 8*reveal
+            // Both foreground colors share the exact final line breaks,
+            // font, padding and baseline. Never ask Text to re-wrap inside
+            // the interpolated rectangle; it would truncate or jump.
+            let finalSize = part.destination.size
+            let scale = HanlinSendGeometry.textScale(destination: finalSize, current: frame.size)
             ZStack {
-                Text(text)
+                HanlinUserMessageText(text: text, rightToLeft: rtl)
                     .foregroundStyle(.primary)
                     .opacity(Double(1-reveal))
-                Text(text)
+                HanlinUserMessageText(text: text, rightToLeft: rtl)
                     .foregroundStyle(appearance.userMessageForeground ?? .white)
                     .opacity(Double(reveal))
             }
-            .font(appearance.bodyFont)
-            .multilineTextAlignment(.leading)
-            .padding(padding)
+            .padding(10)
+            .frame(width: finalSize.width, height: finalSize.height)
+            .scaleEffect(scale)
             .frame(width: frame.width, height: frame.height)
-            .clipShape(liquid.contour)
-            .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
             .position(x: frame.midX-origin.x, y: frame.midY-origin.y)
         }
     }
@@ -397,6 +433,20 @@ public struct HanlinMessageSendTransition: View, Animatable {
             }
             .frame(width: frame.width, height: frame.height)
             .clipped()
+        case let .capability(source, destination):
+            // Preserve both native chip layouts, resizing the already
+            // laid out surfaces instead of clipping an unbounded HStack.
+            ZStack {
+                source
+                    .frame(width: part.source.width, height: part.source.height)
+                    .scaleEffect(HanlinSendGeometry.textScale(destination: part.source.size, current: frame.size))
+                    .opacity(Double(1-reveal))
+                destination
+                    .frame(width: part.destination.width, height: part.destination.height)
+                    .scaleEffect(HanlinSendGeometry.textScale(destination: part.destination.size, current: frame.size))
+                    .opacity(Double(reveal))
+            }
+            .frame(width: frame.width, height: frame.height)
         case let .content(source, destination):
             ZStack {
                 source.frame(width: part.source.width, height: part.source.height).opacity(Double(1-reveal))
