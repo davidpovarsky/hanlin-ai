@@ -324,7 +324,8 @@ struct HanlinConversationLiveInterventionTests {
                 try await f.owner.submitIntervention(.init(scope: scope, expectedSequence: 0, instruction: "Stale sequence"),
                     request: f.request, modelContext: f.context)
             }
-            await #expect(throws: HanlinHostError.staleContext) {
+            // The original SDK rejects a foreign active run as cancelled before its stale-context guard.
+            await #expect(throws: HanlinHostError.cancelled) {
                 try await f.owner.submitIntervention(.init(scope: .init(session: root.identity, runID: UUID()),
                     expectedSequence: 0, instruction: "Foreign run"), request: f.request, modelContext: f.context)
             }
@@ -512,10 +513,18 @@ struct HanlinConversationLiveInterventionTests {
         try await withHTTP { f in
             let (owner, controller) = try f.create(agent: true)
             #expect(throws: HanlinHostError.staleContext) { try controller.interventionScope() }
+            // The fixture's unknown-tool repair requires the original tool adapter to reach step two.
             let stream = try controller.send(.init(text: "Original first user question", modelRecordID: f.model.id,
-                tools: false, systemMessage: "Original live intervention acceptance", userInitiated: false))
+                tools: true, systemMessage: "Original live intervention acceptance", userInitiated: false))
             let consumer = f.collect(stream)
             try await f.waitForFirstRequest()
+            let firstBody = try #require(InterventionFrontdoorURLProtocol.snapshot(host: f.host).bodies.first)
+            let firstRequest = try #require(try JSONSerialization.jsonObject(with: firstBody) as? [String: Any])
+            let advertisedTools = try #require(firstRequest["tools"] as? [[String: Any]])
+            #expect(!advertisedTools.isEmpty)
+            #expect(advertisedTools.allSatisfy {
+                ($0["function"] as? [String: Any])?["name"] as? String != "not_in_the_original_host_catalog"
+            })
             let admission = try #require(controller.lastAdmission)
             let beginToken = try #require(controller.lastRequestID)
             #expect(beginToken != admission.uiRunID)
