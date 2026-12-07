@@ -450,5 +450,106 @@ class ProofBoundaryTests(unittest.TestCase):
         self.assertFalse((f.root / "request.json").exists())
 
 
+class CaptureArtifactOwnershipTests(unittest.TestCase):
+    def test_any_existing_capture_artifact_blocks_before_launch_without_writes(self):
+        suffixes = (".stdout.log", ".stderr.log", ".process.json")
+        for mask in range(1, 8):
+            with self.subTest(existing=mask), tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp)
+                for index, suffix in enumerate(suffixes):
+                    if mask & (1 << index):
+                        (folder / ("retained" + suffix)).write_bytes(
+                            b"original retained evidence: " + suffix.encode())
+                before = {p.name: p.read_bytes() for p in folder.iterdir()}
+                with mock.patch.object(native.subprocess, "Popen") as child:
+                    with self.assertRaises(gate.GateError):
+                        native.capture_process(["must-not-launch"], folder, "retained", timeout=5)
+                child.assert_not_called()
+                self.assertEqual({p.name: p.read_bytes() for p in folder.iterdir()}, before)
+
+    def test_real_failed_capture_survives_repeated_label_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            with self.assertRaises(gate.GateError):
+                native.capture_process(
+                    ["/usr/bin/python3", "-c", "import sys; print('original child'); sys.exit(7)"],
+                    folder, "retained", timeout=5)
+            first = gate.read(folder / "retained.process.json")
+            self.assertEqual(first["exit_code"], 7)
+            self.assertTrue(first["termination"]["owned_process_group_empty"])
+            before = {p.name: p.read_bytes() for p in folder.iterdir()}
+            with mock.patch.object(native.subprocess, "Popen") as child:
+                with self.assertRaises(gate.GateError):
+                    native.capture_process(["must-not-launch"], folder, "retained", timeout=5)
+            child.assert_not_called()
+            self.assertEqual({p.name: p.read_bytes() for p in folder.iterdir()}, before)
+
+    def test_same_label_during_real_child_keeps_the_first_capture_owner(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            ready, release, forbidden = (folder / x for x in ("ready", "release", "second-child"))
+            first_script = (
+                "import pathlib,time; print('original running child',flush=True); "
+                "pathlib.Path(" + repr(str(ready)) + ").write_text('ready')\n"
+                "while not pathlib.Path(" + repr(str(release)) + ").exists(): time.sleep(0.01)\n")
+            second_script = "import pathlib; pathlib.Path(" + repr(str(forbidden)) + ").write_text('launched')"
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(native.capture_process,
+                    ["/usr/bin/python3", "-c", first_script], folder, "retained", timeout=8)
+                try:
+                    deadline = time.monotonic() + 5
+                    while not ready.exists() and not future.done() and time.monotonic() < deadline:
+                        time.sleep(0.01)
+                    self.assertTrue(ready.exists(), "First actual child did not become ready")
+                    artifacts = [folder / ("retained" + suffix)
+                                 for suffix in (".stdout.log", ".stderr.log", ".process.json")]
+                    before = {p.name: p.read_bytes() for p in artifacts}
+                    with self.assertRaises((gate.GateError, FileExistsError)):
+                        native.capture_process(
+                            ["/usr/bin/python3", "-c", second_script], folder, "retained", timeout=5)
+                    self.assertFalse(forbidden.exists())
+                    self.assertEqual({p.name: p.read_bytes() for p in artifacts}, before)
+                finally:
+                    release.write_text("release")
+                record = future.result(timeout=10)
+            self.assertEqual(record["exit_code"], 0)
+            self.assertTrue(record["termination"]["owned_process_group_empty"])
+            self.assertEqual(gate.read(folder / "retained.process.json"), record)
+            self.assertEqual((folder / "retained.stdout.log").read_text(), "original running child\n")
+            self.assertFalse(forbidden.exists())
+
+    def test_dangling_capture_link_is_preserved_without_launch_or_target_creation(self):
+        for suffix in (".stdout.log", ".stderr.log", ".process.json"):
+            with self.subTest(artifact=suffix), tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp)
+                artifact, target = folder / ("retained" + suffix), folder / "absent-target"
+                artifact.symlink_to(target)
+                with mock.patch.object(native.subprocess, "Popen") as child:
+                    with self.assertRaises(gate.GateError):
+                        native.capture_process(["must-not-launch"], folder, "retained", timeout=5)
+                child.assert_not_called()
+                self.assertTrue(artifact.is_symlink())
+                self.assertEqual(os.readlink(artifact), str(target))
+                self.assertFalse(target.exists())
+                self.assertEqual(list(folder.iterdir()), [artifact])
+
+    def test_failure_before_child_start_keeps_its_own_failure_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            with mock.patch.object(native.subprocess, "Popen", side_effect=OSError("synthetic launch refused")):
+                with self.assertRaisesRegex(OSError, "synthetic launch refused"):
+                    native.capture_process(["synthetic-refused-launch"], folder, "refused", timeout=5)
+            record = gate.read(folder / "refused.process.json")
+            self.assertIsNone(record["exit_code"])
+            self.assertNotIn("owned_process_group", record)
+            self.assertNotIn("termination", record)
+            self.assertFalse(record["timed_out"])
+            for stream in ("stdout", "stderr"):
+                path = folder / record[stream]
+                self.assertEqual(path.read_bytes(), b"")
+                self.assertEqual(record[stream + "_sha256"], native.file_hash(path))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -412,6 +412,12 @@ def capture_process(argv, output, label, env=None, timeout=RELEASE_WINDOW_SECOND
     """Record an actual child result, including failures; never accept a result argument."""
     started = now()
     stdout, stderr = output / (label + ".stdout.log"), output / (label + ".stderr.log")
+    receipt_path = output / (label + ".process.json")
+    # Existing evidence belongs to the earlier invocation, including partial
+    # captures and dangling links. Claim the receipt exclusively before launch
+    # so concurrent callers cannot both own the same label.
+    for artifact in (stdout, stderr, receipt_path):
+        gate.require(not os.path.lexists(artifact), "Original capture artifact already exists: " + str(artifact))
     redacted = [str(x) for x in argv]
     for flag in ("--apiKey", "--apiIssuer"):
         if flag in redacted:
@@ -419,35 +425,36 @@ def capture_process(argv, output, label, env=None, timeout=RELEASE_WINDOW_SECOND
     record = {"argv": redacted, "started_at": started, "timeout_seconds": timeout,
               "timed_out": False, "interrupted": False, "stdout": stdout.name, "stderr": stderr.name}
     process = None
-    try:
-        with stdout.open("xb") as out, stderr.open("xb") as err:
-            process = subprocess.Popen([str(x) for x in argv], stdout=out, stderr=err, env=env, start_new_session=True)
-            record["owned_process_group"] = process.pid
-            try:
-                process.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                record["timed_out"] = True
-            except BaseException:
-                record["interrupted"] = True
-                raise
-    finally:
+    with receipt_path.open("x", encoding="utf-8", newline="\n") as receipt_stream:
         try:
-            if process is not None:
-                # Transporter descendants can outlive a successful leader too.
-                # Keep the original timeout/interruption signal and close the group.
+            with stdout.open("xb") as out, stderr.open("xb") as err:
+                process = subprocess.Popen([str(x) for x in argv], stdout=out, stderr=err, env=env, start_new_session=True)
+                record["owned_process_group"] = process.pid
                 try:
-                    record["termination"] = finish_owned(process, signal.SIGKILL
-                        if record["timed_out"] or record["interrupted"] else signal.SIGTERM)
-                except BaseException as error:
-                    record["termination"] = getattr(error, "termination", {
-                        "owned_process_group": process.pid, "owned_group_status": "UNRESOLVED",
-                        "owned_process_group_empty": False, "error": repr(error)})
+                    process.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    record["timed_out"] = True
+                except BaseException:
+                    record["interrupted"] = True
                     raise
         finally:
-            record.update(exit_code=process.returncode if process is not None else None, finished_at=now())
-            for name, path in (("stdout", stdout), ("stderr", stderr)):
-                if path.is_file(): record[name + "_sha256"] = file_hash(path)
-            gate.write(output / (label + ".process.json"), record)
+            try:
+                if process is not None:
+                    # Transporter descendants can outlive a successful leader too.
+                    # Keep the original timeout/interruption signal and close the group.
+                    try:
+                        record["termination"] = finish_owned(process, signal.SIGKILL
+                            if record["timed_out"] or record["interrupted"] else signal.SIGTERM)
+                    except BaseException as error:
+                        record["termination"] = getattr(error, "termination", {
+                            "owned_process_group": process.pid, "owned_group_status": "UNRESOLVED",
+                            "owned_process_group_empty": False, "error": repr(error)})
+                        raise
+            finally:
+                record.update(exit_code=process.returncode if process is not None else None, finished_at=now())
+                for name, path in (("stdout", stdout), ("stderr", stderr)):
+                    if path.is_file(): record[name + "_sha256"] = file_hash(path)
+                receipt_stream.write(json.dumps(record, indent=2) + "\n")
     gate.require(not record["timed_out"], "Original native command timed out: " + label)
     gate.require(record["exit_code"] == 0, "Original native command failed: " + label)
     return record
