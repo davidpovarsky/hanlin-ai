@@ -1,0 +1,106 @@
+{
+  "atUTC": "2026-12-07T16:47:20.523522+00:00",
+  "rawLog": "native/attempt02/native-tests.log",
+  "rawLogSHA256": "016aceb4a49504d2c8697a271e21dbdc56df798d418fa4e99a8e18a4cf92956b",
+  "xml": "native/attempt02/test-results-swift-testing.xml",
+  "xmlSHA256": "d6706c90757c13acf62b12a249eab042b23ae54aac4c2cf6c9439d8b240a4dfd",
+  "nativeFunctionStartAndPassRecords": 29,
+  "nativeXMLTestcases": 29,
+  "actualParameterCaseStartRecords": 14,
+  "actualParameterCaseStartLines": [
+    {
+      "function": "shortcutBoundedJSONRejectsOversizedMultibytePayload(_:)",
+      "argumentRecord": "passing 1 argument format \u2192 .json"
+    },
+    {
+      "function": "shortcutBoundedJSONRejectsOversizedMultibytePayload(_:)",
+      "argumentRecord": "passing 1 argument format \u2192 .dictionaryOrList"
+    },
+    {
+      "function": "shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:)",
+      "argumentRecord": "passing 1 argument depth \u2192 65"
+    },
+    {
+      "function": "shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:)",
+      "argumentRecord": "passing 1 argument depth \u2192 4096"
+    },
+    {
+      "function": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"\""
+    },
+    {
+      "function": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"[\""
+    },
+    {
+      "function": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"{\"duplicate\":1,\"duplicate\":2}\""
+    },
+    {
+      "function": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"9223372036854775808\""
+    },
+    {
+      "function": "shortcutJSONRejectsMalformedOrLossyInput(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"NaN\""
+    },
+    {
+      "function": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"null\""
+    },
+    {
+      "function": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"true\""
+    },
+    {
+      "function": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"1.5\""
+    },
+    {
+      "function": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"42\""
+    },
+    {
+      "function": "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)",
+      "argumentRecord": "passing 1 argument input \u2192 \"\"hello\"\""
+    }
+  ],
+  "nativeParameterizedGroupPassCounts": {
+    "shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:)": 2,
+    "shortcutJSONRejectsMalformedOrLossyInput(_:)": 5,
+    "shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:)": 5,
+    "shortcutBoundedJSONRejectsOversizedMultibytePayload(_:)": 2
+  },
+  "observedStartCountsEqualCompletedGroupCounts": true,
+  "nonParameterizedFunctionsStartedAndPassed": [
+    "shortcutNativeIntegerListRetainsValuesBeyondBinary64Precision()",
+    "shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary()",
+    "shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys()",
+    "jsonSchemaDocumentsPreserveUnknownAndNarrowingKeywords()",
+    "shortcutNativeBooleanListDoesNotCoerceToNumbersOrText()",
+    "binary64ExtremesRoundTripBitIdentically()",
+    "shortcutNativeTextListPreservesOrderAndExactUnicodeBytes()",
+    "richValuesUseExactTaggedIntegerNumberAndDataRepresentations()",
+    "jsonDecoderRejectsDuplicateKeysAndOutOfRangeIntegers()",
+    "shortcutTextRemainsTextAndBinaryOutputRequiresAFile()",
+    "shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent()",
+    "canonicalLimitsRejectExcessiveDepthAndSize()",
+    "shortcutNativeNumberListRejectsNonfiniteItems()",
+    "jsonPrimitivesUseCanonicalLexicalForms()",
+    "shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary()",
+    "shortcutNativeEmptyListsRemainArrays()",
+    "shortcutBoundedJSONRetainsStrictParserAndContainerErrors()",
+    "shortcutExplicitJSONLimitsDoNotReinterpretLiteralText()",
+    "shortcutDictionaryAndListRetainStructureAndExactNumbers()",
+    "shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits()",
+    "conversionsRejectLossAndNonFiniteNumbers()",
+    "jsonObjectsSortByUnmodifiedUTF8KeyBytes()",
+    "valueSchemasValidateAndRoundTrip()",
+    "shortcutNativeNumberListRetainsFiniteBinary64TypesAndBits()",
+    "shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy()"
+  ],
+  "nonParameterizedExecutionCount": 25,
+  "totalActualExecutions": 39,
+  "sourceArgumentMultiplicationUsed": false,
+  "derivation": "25 named nonparameterized functions each have an actual started and passed record;14 explicit parameter invocations have started records and their four completed PASS groups confirm2+2+5+5 cases. Complete run exit0,29 functions, no failures/skips. XML itself counts functions, not39 rows."
+}
