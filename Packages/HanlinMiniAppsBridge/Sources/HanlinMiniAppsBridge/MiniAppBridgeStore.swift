@@ -71,6 +71,11 @@ public struct MiniAppBridgeStore: Sendable {
         guard stored.schemaVersion == 1 else { throw MiniAppBridgeError.unsupportedSchema }
         var result = stored.value
         result.normalize()
+        if result != stored.value {
+            // Called only inside the original interprocess transaction. Persist the
+            // non-destructive schema-v1 migration before any peer reads preferences.
+            try write(Preferences(value: result), to: rootURL.appendingPathComponent("preferences.json"))
+        }
         return result
     }
 
