@@ -1,0 +1,111 @@
+{
+  "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "installedContainer": {
+    "code": 0,
+    "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data/Containers/Bundle/Application/99B9996C-0D9A-46DF-8ED9-F56E8EBA6275/ActionsLab.app",
+    "err": ""
+  },
+  "bundles": [
+    {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/ActionsLab.app",
+      "id": "com.itorah.shortcuts.kit.actionslab",
+      "executable": "ActionsLab",
+      "extension": null,
+      "bundleName": "ActionsLab"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/ActionsLab.app/PlugIns/ComposeAction.appex",
+      "id": "com.itorah.shortcuts.kit.actionslab.ComposeAction",
+      "executable": "ComposeAction",
+      "extension": {
+        "NSExtensionAttributes": {
+          "NSExtensionActivationRule": {
+            "NSExtensionActivationSupportsAttachmentsWithMaxCount": 20,
+            "NSExtensionActivationSupportsFileWithMaxCount": 20,
+            "NSExtensionActivationSupportsImageWithMaxCount": 20,
+            "NSExtensionActivationSupportsMovieWithMaxCount": 20,
+            "NSExtensionActivationSupportsText": true,
+            "NSExtensionActivationSupportsWebPageWithMaxCount": 20,
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 20
+          }
+        },
+        "NSExtensionPointIdentifier": "com.apple.ui-services",
+        "NSExtensionPrincipalClass": "ComposeAction.AIComposeActionViewController"
+      },
+      "bundleName": "ComposeAction"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/ActionsLab.app/PlugIns/HanlinMiniAppsQA.appex",
+      "id": "com.itorah.shortcuts.kit.actionslab.hanlinshare",
+      "executable": "HanlinMiniAppsQA",
+      "extension": {
+        "NSExtensionAttributes": {
+          "NSExtensionActivationRule": {
+            "NSExtensionActivationSupportsFileWithMaxCount": 20,
+            "NSExtensionActivationSupportsText": true,
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 10
+          }
+        },
+        "NSExtensionPointIdentifier": "com.apple.share-services",
+        "NSExtensionPrincipalClass": "HanlinSystemShareViewController"
+      },
+      "bundleName": "MiniApps QA"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/ActionsLab.app/PlugIns/SpotlightPreview.appex",
+      "id": "com.itorah.shortcuts.kit.actionslab.SpotlightPreview",
+      "executable": "SpotlightPreview",
+      "extension": {
+        "NSExtensionAttributes": {
+          "QLSupportedContentTypes": [
+            "public.text",
+            "public.content"
+          ],
+          "QLSupportsSearchableItems": true
+        },
+        "NSExtensionPointIdentifier": "com.apple.quicklook.preview",
+        "NSExtensionPrincipalClass": "SpotlightPreview.SpotlightPreviewViewController"
+      },
+      "bundleName": "SpotlightPreview"
+    }
+  ],
+  "files": [
+    {
+      "relativePath": "Metadata.appintents/version.json",
+      "bytes": 51,
+      "sha256": "b63d0f4e634b566140765350e2f4f27c80d481175e3e395f0f7bcd5b9c04f45c"
+    },
+    {
+      "relativePath": "Metadata.appintents/extract.actionsdata",
+      "bytes": 145098,
+      "sha256": "1407cb105f817adeb946af0b0ab052a4ae79f48454663661cbf7acbd3de3cd10",
+      "intentOccurrences": {
+        "HanlinPrepareMiniAppShareIntent": 3,
+        "HanlinGetInvocationResultIntent": 3,
+        "HanlinRunMiniAppSnippetIntent": 3
+      },
+      "prepareExcerpt": "otocol.SetValue\",{\"empty\":{}}],\"systemProtocols\":[\"com.apple.link.systemProtocol.SetValue\"],\"title\":{\"alternatives\":[],\"key\":\"Set MiniApp Snippet Value\"},\"typeSpecificMetadata\":[],\"visibilityMetadata\":{\"assistantOnly\":false,\"isDiscoverable\":false}},\"HanlinPrepareMiniAppShareIntent\":{\"assistantDefinedSchemaTraits\":[],\"assistantDefinedSchemas\":[],\"authenticationPolicy\":0,\"availabilityAnnotations\":{\"LNPlatformNameWildcard\":{\"introducedVersion\":\"*\"}},\"descriptionMetadata\":{\"descriptionText\":{\"alternatives\":[],\"key\":\"Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.\",\"table\":\"HanlinAppIntents\"},\"searchKeywords\":[]},\"effectiveBundleIdentifiers\":[],\"fullyQualifiedTypeName\":\"HanlinTranslationUI.HanlinPrepareMiniAppShareIntent\",\"identifier\":\"HanlinPrepareMiniAppShareIntent\",\"isAuthPolExplicit\":false,\"isDiscoverable\":true,\"mangledTypeName\":\"19HanlinTranslationUI0A25PrepareMiniAppShareIntentV\",\"mangledTypeNameByBundleIdentifier\":{},\"mangledTypeNameByBundleIdentifierV2\":{},\"mangledTypeNameV2\":\"19HanlinTranslationUI0A25PrepareMiniAppShareIntentV\",\"openAppWhenRun\":false,\"outputFlags\":0,\"outputType\":{\"intents\":{\"wrapper\":{\"typeIdentifier\":12}}},\"parameters\":[{\"capabilities\":0,\"dynamicOptionsSupport\":2,\"inputConnectionBehavior\":0,\"isInput\":false,\"isOptional\":false,\"name\":\"miniApp\",\"resolvableInputTypes\":[],\"title\":{\"alternatives\":[],\"key\":\"MiniApp\"},\"typeSpecificMetadata\":[],\"valueType\":{\"entity\":{\"wrapper\":{\"typeName\":\"HanlinNativeSnippetEntity\"}}}},{\"capabilities\":1,\"dynamicOptionsSupport\":0,\"inputConnectionBehavior\":0,\"isInput\":false,\"isOptional\":false,\"name\":\"text\",\"resolvableInputTypes\":[{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":2}}}},{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":0}}}},{\"kindValue\":0,\"valueType\":{\"array\":{\"wrapper\":{\"capabilities\":3,\"memberValueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":2}}}}}}}],\"title\":{\"alternatives\":[],\"key\":\"Text\"},\"typeSpecificMetadata\":[\"LNValueTypeSpecificMetadataKeyDefaultValue\",{\"string\":{\"wrapper\":\"\"}}],\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":0}}}},{\"capabilities\":1,\"dynamicOptionsSupport\":0,\"inputConnectionBehavior\":0,\"isInput\":false,\"isOptional\":false,\"name\":\"parametersJSON\",\"resolvableInputTypes\":[{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":2}}}},{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":0}}}},{\"kindValue\":0,\"valueType\":{\"array\":{\"wrapper\":{\"capabilities\":3,\"memb"
+    },
+    {
+      "relativePath": "Metadata.appintents/extract.packagedata",
+      "bytes": 143,
+      "sha256": "0f064c2d0da726ef28f544721589e20b5bb00b120fc507f4990bb48e2bfe2574"
+    },
+    {
+      "relativePath": "PlugIns/HanlinMiniAppsQA.appex/Metadata.appintents/version.json",
+      "bytes": 51,
+      "sha256": "b63d0f4e634b566140765350e2f4f27c80d481175e3e395f0f7bcd5b9c04f45c"
+    },
+    {
+      "relativePath": "PlugIns/HanlinMiniAppsQA.appex/Metadata.appintents/extract.actionsdata",
+      "bytes": 39255,
+      "sha256": "7f9a31cfb4d0903814067d188d85f3aa81a32ad644354aca31908099ccebbb21",
+      "intentOccurrences": {
+        "HanlinPrepareMiniAppShareIntent": 3,
+        "HanlinGetInvocationResultIntent": 3,
+        "HanlinRunMiniAppSnippetIntent": 3
+      },
+      "prepareExcerpt": "otocol.SetValue\",{\"empty\":{}}],\"systemProtocols\":[\"com.apple.link.systemProtocol.SetValue\"],\"title\":{\"alternatives\":[],\"key\":\"Set MiniApp Snippet Value\"},\"typeSpecificMetadata\":[],\"visibilityMetadata\":{\"assistantOnly\":false,\"isDiscoverable\":false}},\"HanlinPrepareMiniAppShareIntent\":{\"assistantDefinedSchemaTraits\":[],\"assistantDefinedSchemas\":[],\"authenticationPolicy\":0,\"availabilityAnnotations\":{\"LNPlatformNameWildcard\":{\"introducedVersion\":\"*\"}},\"descriptionMetadata\":{\"descriptionText\":{\"alternatives\":[],\"key\":\"Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.\",\"table\":\"HanlinAppIntents\"},\"searchKeywords\":[]},\"effectiveBundleIdentifiers\":[],\"fullyQualifiedTypeName\":\"HanlinTranslationUI.HanlinPrepareMiniAppShareIntent\",\"identifier\":\"HanlinPrepareMiniAppShareIntent\",\"isAuthPolExplicit\":false,\"isDiscoverable\":true,\"mangledTypeName\":\"19HanlinTranslationUI0A25PrepareMiniAppShareIntentV\",\"mangledTypeNameByBundleIdentifier\":{},\"mangledTypeNameByBundleIdentifierV2\":{},\"mangledTypeNameV2\":\"19HanlinTranslationUI0A25PrepareMiniAppShareIntentV\",\"openAppWhenRun\":false,\"outputFlags\":0,\"outputType\":{\"intents\":{\"wrapper\":{\"typeIdentifier\":12}}},\"parameters\":[{\"capabilities\":0,\"dynamicOptionsSupport\":2,\"inputConnectionBehavior\":0,\"isInput\":false,\"isOptional\":false,\"name\":\"miniApp\",\"resolvableInputTypes\":[],\"title\":{\"alternatives\":[],\"key\":\"MiniApp\"},\"typeSpecificMetadata\":[],\"valueType\":{\"entity\":{\"wrapper\":{\"typeName\":\"HanlinNativeSnippetEntity\"}}}},{\"capabilities\":1,\"dynamicOptionsSupport\":0,\"inputConnectionBehavior\":0,\"isInput\":false,\"isOptional\":false,\"name\":\"text\",\"resolvableInputTypes\":[{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":2}}}},{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":0}}}},{\"kindValue\":0,\"valueType\":{\"array\":{\"wrapper\":{\"capabilities\":3,\"memberValueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":2}}}}}}}],\"title\":{\"alternatives\":[],\"key\":\"Text\"},\"typeSpecificMetadata\":[\"LNValueTypeSpecificMetadataKeyDefaultValue\",{\"string\":{\"wrapper\":\"\"}}],\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":0}}}},{\"capabilities\":1,\"dynamicOptionsSupport\":0,\"inputConnectionBehavior\":0,\"isInput\":false,\"isOptional\":false,\"name\":\"parametersJSON\",\"resolvableInputTypes\":[{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":2}}}},{\"kindValue\":0,\"valueType\":{\"primitive\":{\"wrapper\":{\"typeIdentifier\":0}}}},{\"kindValue\":0,\"valueType\":{\"array\":{\"wrapper\":{\"capabilities\":3,\"memb"
+    }
+  ]
+}

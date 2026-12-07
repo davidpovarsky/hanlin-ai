@@ -1,0 +1,26 @@
+{
+  "owner": "/root/miniapps_share",
+  "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "args": [
+    "xcrun",
+    "simctl",
+    "io",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "recordVideo",
+    "--codec=h264",
+    "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution10/ObservedWorkflow.mov"
+  ],
+  "startedAt": 1796673264.147004,
+  "purpose": "Inspect and accept the actual observed Apple system action approval for the imported synthetic share workflow, then inspect the original installed-action picker; no private permission changes",
+  "pid": 62222,
+  "pgid": 62222,
+  "firstFrameObserved": true,
+  "stopRequestedAt": 1796673351.562701,
+  "stopSignal": "SIGINT",
+  "finalizationTimeout": false,
+  "code": 0,
+  "finishedAt": 1796673352.01551,
+  "bytes": 9661493,
+  "sha256": "3a62df7f88a2b57cc27f113efc6a3853ab06f67eb321687f865b390aa230ecba",
+  "log": "Note: No display specified. Defaulting to display: 67A37747-48AB-4DDF-BCF5-E9CB04BA012C (screenID: 1, name: LCD)\nRecording started\nRecording completed. Writing to disk.\n\nWrote video to: /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution10/ObservedWorkflow.mov\n"
+}

@@ -1,0 +1,1008 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived/Build/Products/HanlinShareSystemLab-shortcuts-ui-execution10.xctestrun -destination "platform=iOS Simulator,id=1BD85C21-37D8-42FB-85A8-369C6D01FE63" -resultBundlePath /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution10/Tests.xcresult -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 "-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute"
+
+Writing result bundle at path:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution10/Tests.xcresult
+
+2026-12-07 20:55:37.114296+0100 HanlinShareSystemTests-Runner[62620:28315352] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-07 20:55:40.876.
+Test Suite 'HanlinShareSystemTests.xctest' started at 2026-12-07 20:55:40.877.
+Test Suite 'HanlinShareSystemTests' started at 2026-12-07 20:55:40.877.
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' started.
+    t =     0.00s Start Test at 2026-12-07 20:55:40.882
+    t =     0.08s Set Up
+SYSTEM_SHORTCUT_UI_STEP 0 com.apple.shortcuts activate
+    t =     0.10s Open com.apple.shortcuts
+    t =     0.10s     Activate com.apple.shortcuts
+    t =     0.19s         Wait for com.apple.shortcuts to idle
+    t =     0.24s Wait for com.apple.shortcuts to become Running Foreground
+    t =     0.24s Find the Application 'com.apple.shortcuts'
+objc[62620]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105b38310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105b6c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.63s Added attachment named 'Signed Shortcut observed UI step 0: activate'
+    t =     0.63s Requesting snapshot of accessibility hierarchy for app with pid 36696
+    t =     1.64s Requesting snapshot of accessibility hierarchy for app with pid 36696
+    t =     1.74s Added attachment named 'Signed Shortcut observed UI step 0: activate hierarchy'
+    t =     1.74s Requesting snapshot of accessibility hierarchy for app with pid 36696
+    t =     2.29s Requesting snapshot of accessibility hierarchy for app with pid 36696
+SYSTEM_SHORTCUT_UI_HIERARCHY 0
+Attributes: Application, 0x102dbabc0, pid: 36696, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x102dbabc0, pid: 36696, label: 'Shortcuts'
+    Window (Main), 0x106452bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106452d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1064530c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106453200, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106453340, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106453480, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1064535c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x106453700, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106453840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106453980, {{0.0, 0.0}, {402.0, 874.0}}
+                    NavigationBar, 0x106453e80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '‌        ‌share'
+                      Button, 0x106453d40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                      Button, 0x106453c00, {{149.7, 72.0}, {24.0, 24.0}}
+                      Button, 0x106453ac0, {{151.7, 73.7}, {72.7, 20.7}}, label: '‌        ‌share, Actions Menu'
+                      Button, 0x106452e40, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Describe a shortcut'
+                    Other, 0x106452f80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1102b0000, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1102b0140, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'editor'
+                          Other, 0x1102b0280, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x1102b03c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1102b0500, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1102b0640, {{0.0, 0.0}, {402.0, 156.0}}
+                              Other, 0x1102b0780, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1102b08c0, {{0.0, 122.0}, {402.0, 202.3}}
+                                Other, 0x1102b0a00, {{16.0, 132.0}, {370.0, 192.3}}
+                                  Other, 0x1102b0b40, {{16.0, 132.0}, {370.0, 192.3}}
+                                    Other, 0x1102b0c80, {{16.0, 132.0}, {370.0, 192.3}}
+                                      Other, 0x1102b0dc0, {{16.0, 132.0}, {370.0, 55.7}}
+                                        Other, 0x1102b0f00, {{16.0, 143.3}, {370.0, 33.3}}
+                                          Other, 0x1102b1040, {{16.0, 143.3}, {370.0, 33.3}}, label: 'Prepare MiniApp Share', Disabled
+                                            StaticText, 0x1102b1180, {{65.3, 145.8}, {206.2, 27.2}}, label: 'Prepare MiniApp Share'
+                                        Button, 0x1102b12c0, {{32.0, 148.0}, {23.0, 23.0}}, label: 'Action Options'
+                                      Other, 0x1102b1400, {{16.2, 132.2}, {369.7, 192.0}}
+                                      Other, 0x1102b1540, {{16.0, 187.7}, {370.0, 136.7}}
+                                        Other, 0x1102b1680, {{16.0, 187.7}, {370.0, 136.7}}
+                                          Other, 0x1102b17c0, {{16.0, 187.7}, {370.0, 2.0}}
+                                            Other, 0x1102b1900, {{16.0, 187.7}, {370.0, 2.0}}
+                                          Other, 0x1102b1a40, {{16.0, 189.7}, {370.0, 44.0}}
+                                            Other, 0x1102b1b80, {{16.0, 189.7}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent.miniApp'
+                                              Other, 0x1102b1cc0, {{16.0, 189.7}, {370.0, 44.0}}
+                                                Other, 0x1102b1e00, {{16.0, 189.7}, {370.0, 44.0}}, Disabled
+                                                  StaticText, 0x1102b1f40, {{32.0, 201.5}, {62.7, 20.3}}, label: 'MiniApp', Disabled
+                                                  Button, 0x1102b2080, {{225.7, 201.5}, {144.3, 20.3}}, label: 'Ask Each Time', Disabled
+                                                    Image, 0x1102b21c0, {{231.7, 206.3}, {12.3, 11.7}}, identifier: 'text.bubble', label: 'Comment Lines', Disabled
+                                                    StaticText, 0x1102b2300, {{249.8, 201.5}, {116.3, 20.3}}, label: 'Ask Each Time', Disabled
+                                          Other, 0x1102b2440, {{16.0, 233.7}, {370.0, 0.3}}
+                                          Other, 0x1102b2580, {{16.0, 234.0}, {370.0, 44.0}}
+                                            Other, 0x1102b26c0, {{16.0, 234.0}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent.text'
+                                              Other, 0x1102b2800, {{16.0, 234.0}, {370.0, 44.0}}
+                                                Other, 0x1102b2940, {{16.0, 234.0}, {370.0, 44.0}}, Disabled
+                                                  StaticText, 0x1102b2a80, {{32.0, 245.8}, {32.0, 20.3}}, label: 'Text', Disabled
+                                                  TextField, 0x1102b2bc0, {{205.0, 245.0}, {165.0, 22.0}}, placeholderValue: 'Text', value: שלום from system S..., Disabled
+                                          Other, 0x1102b2d00, {{16.0, 278.0}, {370.0, 0.3}}
+                                          Other, 0x1102b2e40, {{16.0, 278.3}, {370.0, 44.0}}
+                                            Other, 0x1102b2f80, {{16.0, 278.3}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent.parametersJSON'
+                                              Other, 0x1102b30c0, {{16.0, 278.3}, {370.0, 44.0}}
+                                                Other, 0x1102b3200, {{16.0, 278.3}, {370.0, 44.0}}, Disabled
+                                                  StaticText, 0x1102b3340, {{32.0, 290.2}, {135.3, 20.3}}, label: 'Parameters JSON', Disabled
+                                                  TextField, 0x1102b3480, {{205.0, 289.3}, {165.0, 22.0}}, placeholderValue: 'Parameters JSON', value: {"seed":41}, Disabled
+                              Other, 0x1102b35c0, {{0.0, 324.3}, {402.0, 97.7}}
+                                Other, 0x1102b3700, {{16.0, 334.3}, {370.0, 87.7}}
+                                  Other, 0x1102b3840, {{16.0, 334.3}, {370.0, 87.7}}
+                                    Other, 0x1102b3980, {{16.0, 334.3}, {370.0, 87.7}}
+                                      Other, 0x1102b3ac0, {{16.0, 334.3}, {370.0, 87.7}}
+                                        Other, 0x1102b3c00, {{16.0, 345.7}, {370.0, 65.3}}
+                                          Other, 0x1102b3d40, {{16.0, 345.7}, {370.0, 65.3}}, label: 'Get dictionary from , preparedRequest', Disabled
+                                            StaticText, 0x1102b3e80, {{65.3, 348.2}, {178.3, 27.2}}, label: 'Get dictionary from'
+                                            Button, 0x1102b4000, {{32.0, 380.4}, {191.9, 27.2}}, identifier: 'enum', label: 'Input', value: ￼, Disabled
+                                        Button, 0x1102b4140, {{32.0, 350.3}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102b4280, {{200.0, 322.3}, {2.0, 14.0}}
+                              Other, 0x1102b43c0, {{0.0, 422.0}, {402.0, 97.7}}
+                                Other, 0x1102b4500, {{16.0, 432.0}, {370.0, 87.7}}
+                                  Other, 0x1102b4640, {{16.0, 432.0}, {370.0, 87.7}}
+                                    Other, 0x1102b4780, {{16.0, 432.0}, {370.0, 87.7}}
+                                      Other, 0x1102b48c0, {{16.0, 432.0}, {370.0, 87.7}}
+                                        Other, 0x1102b4a00, {{16.0, 443.3}, {370.0, 65.3}}
+                                          Other, 0x1102b4b40, {{16.0, 443.3}, {370.0, 65.3}}, label: 'Get , Value,  for , command,  in , requestDictionary', Disabled
+                                            StaticText, 0x1102b4c80, {{65.3, 445.8}, {36.9, 27.2}}, label: 'Get'
+                                            Button, 0x1102b4dc0, {{105.2, 445.8}, {62.6, 27.2}}, identifier: 'enum', label: 'Get', value: Value, Disabled
+                                            StaticText, 0x1102b4f00, {{170.8, 445.8}, {34.2, 27.2}}, label: 'for'
+                                            Button, 0x1102b5040, {{208.0, 445.8}, {102.9, 27.2}}, identifier: 'textInput', label: 'Key', value: command, Disabled
+                                            StaticText, 0x1102b5180, {{313.9, 445.8}, {13.1, 27.2}}, label: 'in'
+                                            Button, 0x1102b52c0, {{55.5, 478.1}, {196.8, 27.2}}, identifier: 'enum', label: 'Dictionary', value: ￼, Disabled
+                                        Button, 0x1102b5400, {{32.0, 448.0}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102b5540, {{200.0, 420.0}, {2.0, 14.0}}
+                              Other, 0x1102b5680, {{0.0, 519.7}, {402.0, 97.7}}
+                                Other, 0x1102b57c0, {{16.0, 529.7}, {370.0, 87.7}}
+                                  Other, 0x1102b5900, {{16.0, 529.7}, {370.0, 87.7}}
+                                    Other, 0x1102b5a40, {{16.0, 529.7}, {370.0, 87.7}}
+                                      Other, 0x1102b5b80, {{16.0, 529.7}, {370.0, 87.7}}
+                                        Other, 0x1102b5cc0, {{16.0, 541.0}, {370.0, 65.3}}
+                                          Other, 0x1102b5e00, {{16.0, 541.0}, {370.0, 65.3}}, label: 'Get dictionary from , commandValue', Disabled
+                                            StaticText, 0x1102b5f40, {{65.3, 543.5}, {178.3, 27.2}}, label: 'Get dictionary from'
+                                            Button, 0x1102b6080, {{32.0, 575.7}, {175.5, 27.2}}, identifier: 'enum', label: 'Input', value: ￼, Disabled
+                                        Button, 0x1102b61c0, {{32.0, 545.7}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102b6300, {{200.0, 517.7}, {2.0, 14.0}}
+                              Other, 0x1102b6440, {{0.0, 617.3}, {402.0, 107.7}}
+                                Other, 0x1102b6580, {{16.0, 627.3}, {370.0, 87.7}}
+                                  Other, 0x1102b66c0, {{16.0, 627.3}, {370.0, 87.7}}
+                                    Other, 0x1102b6800, {{16.0, 627.3}, {370.0, 87.7}}
+                                      Other, 0x1102b6940, {{16.0, 627.3}, {370.0, 87.7}}
+                                        Other, 0x1102b6a80, {{16.0, 638.7}, {370.0, 65.3}}
+                                          Other, 0x1102b6bc0, {{16.0, 638.7}, {370.0, 65.3}}, label: 'Get , Value,  for , id,  in , commandDictionary', Disabled
+                                            StaticText, 0x1102b6d00, {{65.3, 641.2}, {36.9, 27.2}}, label: 'Get'
+                                            Button, 0x1102b6e40, {{105.2, 641.2}, {62.6, 27.2}}, identifier: 'enum', label: 'Get', value: Value, Disabled
+                                            StaticText, 0x1102b6f80, {{170.8, 641.2}, {34.2, 27.2}}, label: 'for'
+                                            Button, 0x1102b70c0, {{208.0, 641.2}, {29.4, 27.2}}, identifier: 'textInput', label: 'Key', value: id, Disabled
+                                            StaticText, 0x1102b7200, {{240.4, 641.2}, {25.2, 27.2}}, label: 'in'
+                                            Button, 0x1102b7340, {{32.0, 673.4}, {218.0, 27.2}}, identifier: 'enum', label: 'Dictionary', value: ￼, Disabled
+                                        Button, 0x1102b7480, {{32.0, 643.3}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102b75c0, {{200.0, 615.3}, {2.0, 14.0}}
+                              Other, 0x1102b7700, {{0.0, 725.0}, {402.0, 75.7}}
+                                Other, 0x1102b7840, {{16.0, 735.0}, {370.0, 55.7}}
+                                  Other, 0x1102b7980, {{16.0, 735.0}, {370.0, 55.7}}
+                                    Other, 0x1102b7ac0, {{16.0, 735.0}, {370.0, 55.7}}
+                                      Other, 0x1102b7c00, {{16.0, 735.0}, {370.0, 55.7}}
+                                        Other, 0x1102b7d40, {{16.0, 746.3}, {370.0, 33.3}}
+                                          Other, 0x1102b7e80, {{16.0, 746.3}, {370.0, 33.3}}, label: 'Share , preparedRequest', Disabled
+                                            StaticText, 0x1102b8000, {{65.3, 748.8}, {56.9, 27.2}}, label: 'Share'
+                                            Button, 0x1102b8140, {{125.2, 748.8}, {191.9, 27.2}}, identifier: 'enum', label: 'Content', value: ￼, Disabled
+                                        Button, 0x1102b8280, {{32.0, 751.0}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102b83c0, {{0.0, 734.0}, {402.0, 150.0}}
+                              Other, 0x1102b8500, {{0.0, 800.7}, {402.0, 113.7}}
+                                Other, 0x1102b8640, {{16.0, 810.7}, {370.0, 103.7}}
+                                  Other, 0x1102b8780, {{16.0, 810.7}, {370.0, 103.7}}
+                                    Other, 0x1102b88c0, {{16.0, 810.7}, {370.0, 103.7}}
+                                      Other, 0x1102b8a00, {{16.0, 810.7}, {370.0, 55.7}}
+                                        Other, 0x1102b8b40, {{16.0, 822.0}, {370.0, 33.3}}
+                                          Other, 0x1102b8c80, {{16.0, 822.0}, {370.0, 33.3}}, label: 'Get MiniApp Result', Disabled
+                                            StaticText, 0x1102b8dc0, {{65.3, 824.5}, {172.1, 27.2}}, label: 'Get MiniApp Result'
+                                        Button, 0x1102b8f00, {{32.0, 826.7}, {23.0, 23.0}}, label: 'Action Options'
+                                      Other, 0x1102b9040, {{16.0, 866.3}, {370.0, 48.0}}
+                                        Other, 0x1102b9180, {{16.0, 866.3}, {370.0, 48.0}}
+                                          Other, 0x1102b92c0, {{16.0, 866.3}, {370.0, 2.0}}
+                                            Other, 0x1102b9400, {{16.0, 866.3}, {370.0, 2.0}}
+                                          Other, 0x1102b9540, {{16.0, 868.3}, {370.0, 44.0}}
+                                            Other, 0x1102b9680, {{16.0, 868.3}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinGetInvocationResultIntent.invocationID'
+                                              Other, 0x1102b97c0, {{16.0, 868.3}, {370.0, 44.0}}
+                                                Other, 0x1102b9900, {{16.0, 868.3}, {370.0, 44.0}}, Disabled
+                                                  ScrollView, 0x1102b9a40, {{205.0, 869.7}, {165.0, 41.3}}, Disabled
+                                                    TextView, 0x1102b9b80, {{205.0, 869.7}, {165.0, 42.0}}, value: ￼
+                                                      TextView, 0x1102b9cc0, {{264.6, 879.7}, {104.4, 22.0}}
+                                                      Other, 0x1102b9e00, {{337.0, 869.7}, {30.0, 37.7}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                                        Other, 0x1102b9f40, {{364.0, 830.7}, {3.0, 36.0}}
+                                                      Other, 0x1102ba080, {{205.0, 887.7}, {160.7, 21.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                                        Other, 0x1102ba1c0, {{166.0, 905.7}, {36.0, 3.0}}
+                                                    Other, 0x1102ba300, {{337.0, 869.7}, {30.0, 37.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102ba440, {{364.0, 896.7}, {3.0, 7.0}}
+                                                    Other, 0x1102ba580, {{205.0, 887.3}, {160.7, 20.7}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102ba6c0, {{355.7, 905.0}, {7.0, 3.0}}
+                                                    Other, 0x1102ba800, {{337.0, 869.7}, {30.0, 37.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102ba940, {{364.0, 896.7}, {3.0, 7.0}}
+                                                    Other, 0x1102baa80, {{205.0, 887.3}, {160.7, 20.7}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102babc0, {{355.7, 905.0}, {7.0, 3.0}}
+                                                  StaticText, 0x1102bad00, {{32.0, 880.2}, {78.0, 20.3}}, label: 'Invocation', Disabled
+                              Other, 0x1102bae40, {{0.0, 914.3}, {402.0, 97.7}}
+                                Other, 0x1102baf80, {{16.0, 924.3}, {370.0, 87.7}}
+                                  Other, 0x1102bb0c0, {{16.0, 924.3}, {370.0, 87.7}}
+                                    Other, 0x1102bb200, {{16.0, 924.3}, {370.0, 87.7}}
+                                      Other, 0x1102bb340, {{16.0, 924.3}, {370.0, 87.7}}
+                                        Other, 0x1102bb480, {{16.0, 935.7}, {370.0, 65.3}}
+                                          Other, 0x1102bb5c0, {{16.0, 935.7}, {370.0, 65.3}}, label: 'Get dictionary from , resultFile', Disabled
+                                            StaticText, 0x1102bb700, {{65.3, 938.2}, {178.3, 27.2}}, label: 'Get dictionary from'
+                                            Button, 0x1102bb840, {{32.0, 970.4}, {117.9, 27.2}}, identifier: 'enum', label: 'Input', value: ￼, Disabled
+                                        Button, 0x1102bb980, {{32.0, 940.3}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102bbac0, {{200.0, 912.3}, {2.0, 14.0}}
+                              Other, 0x1102bbc00, {{0.0, 1012.0}, {402.0, 97.7}}
+                                Other, 0x1102bbd40, {{16.0, 1022.0}, {370.0, 87.7}}
+                                  Other, 0x1102bbe80, {{16.0, 1022.0}, {370.0, 87.7}}
+                                    Other, 0x1102c0000, {{16.0, 1022.0}, {370.0, 87.7}}
+                                      Other, 0x1102c0140, {{16.0, 1022.0}, {370.0, 87.7}}
+                                        Other, 0x1102c0280, {{16.0, 1033.3}, {370.0, 65.3}}
+                                          Other, 0x1102c03c0, {{16.0, 1033.3}, {370.0, 65.3}}, label: 'Get , Value,  for , count,  in , resultDictionary', Disabled
+                                            StaticText, 0x1102c0500, {{65.3, 1035.8}, {36.9, 27.2}}, label: 'Get'
+                                            Button, 0x1102c0640, {{105.2, 1035.8}, {62.6, 27.2}}, identifier: 'enum', label: 'Get', value: Value, Disabled
+                                            StaticText, 0x1102c0780, {{170.8, 1035.8}, {34.2, 27.2}}, label: 'for'
+                                            Button, 0x1102c08c0, {{208.0, 1035.8}, {64.5, 27.2}}, identifier: 'textInput', label: 'Key', value: count, Disabled
+                                            StaticText, 0x1102c0a00, {{275.5, 1035.8}, {25.2, 27.2}}, label: 'in'
+                                            Button, 0x1102c0b40, {{32.0, 1068.1}, {178.8, 27.2}}, identifier: 'enum', label: 'Dictionary', value: ￼, Disabled
+                                        Button, 0x1102c0c80, {{32.0, 1038.0}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102c0dc0, {{200.0, 1010.0}, {2.0, 14.0}}
+                              Other, 0x1102c0f00, {{0.0, 1109.7}, {402.0, 66.7}}
+                                Other, 0x1102c1040, {{16.0, 1119.7}, {370.0, 56.7}}
+                                  Other, 0x1102c1180, {{16.0, 1119.7}, {370.0, 56.7}}
+                                    Other, 0x1102c12c0, {{16.0, 1119.7}, {370.0, 56.7}}
+                                      Other, 0x1102c1400, {{16.0, 1119.7}, {370.0, 56.7}}
+                                        Other, 0x1102c1540, {{16.0, 1130.0}, {370.0, 35.3}}
+                                          Other, 0x1102c1680, {{16.0, 1130.0}, {370.0, 35.3}}, label: 'countValue', Disabled
+                                            Button, 0x1102c17c0, {{65.3, 1132.5}, {136.8, 29.2}}, identifier: 'numberField', label: 'Number', value: ￼, Disabled
+                                        Button, 0x1102c1900, {{32.0, 1135.7}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102c1a40, {{200.0, 1107.7}, {2.0, 14.0}}
+                              Other, 0x1102c1b80, {{0.0, 1176.3}, {402.0, 107.7}}
+                                Other, 0x1102c1cc0, {{16.0, 1186.3}, {370.0, 87.7}}
+                                  Other, 0x1102c1e00, {{16.0, 1186.3}, {370.0, 87.7}}
+                                    Other, 0x1102c1f40, {{16.0, 1186.3}, {370.0, 87.7}}
+                                      Other, 0x1102c2080, {{16.0, 1186.3}, {370.0, 87.7}}
+                                        Other, 0x1102c21c0, {{16.0, 1197.7}, {370.0, 65.3}}
+                                          Other, 0x1102c2300, {{16.0, 1197.7}, {370.0, 65.3}}, label: 'Set variable , count,  to , Number', Disabled
+                                            StaticText, 0x1102c2440, {{65.3, 1200.2}, {110.2, 27.2}}, label: 'Set variable'
+                                            Button, 0x1102c2580, {{178.5, 1200.2}, {64.5, 27.2}}, identifier: 'variableField', label: 'Variable', value: count, Disabled
+                                            StaticText, 0x1102c26c0, {{245.9, 1200.2}, {27.4, 27.2}}, label: 'to'
+                                            Button, 0x1102c2800, {{32.0, 1232.4}, {108.7, 27.2}}, identifier: 'enum', label: 'Input', value: ￼, Disabled
+                                        Button, 0x1102c2940, {{32.0, 1202.3}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102c2a80, {{200.0, 1174.3}, {2.0, 14.0}}
+                              Other, 0x1102c2bc0, {{0.0, 1284.0}, {402.0, 66.7}}
+                                Other, 0x1102c2d00, {{16.0, 1294.0}, {370.0, 56.7}}
+                                  Other, 0x1102c2e40, {{16.0, 1294.0}, {370.0, 56.7}}
+                                    Other, 0x1102c2f80, {{16.0, 1294.0}, {370.0, 56.7}}
+                                      Other, 0x1102c30c0, {{16.0, 1294.0}, {370.0, 56.7}}
+                                        Other, 0x1102c3200, {{16.0, 1304.3}, {370.0, 35.3}}
+                                          Other, 0x1102c3340, {{16.0, 1304.3}, {370.0, 35.3}}, label: 'count,  , ×,  , 10', Disabled
+                                            Button, 0x1102c3480, {{65.3, 1306.8}, {87.5, 29.2}}, identifier: 'numberField', label: 'Number', value: ￼, Disabled
+                                            Button, 0x1102c35c0, {{163.4, 1306.8}, {25.3, 29.2}}, identifier: 'enum', label: 'Operation', value: ×, Disabled
+                                            Button, 0x1102c3700, {{199.5, 1306.8}, {34.5, 29.2}}, identifier: 'numberField', label: 'Operand', value: 10, Disabled
+                                        Button, 0x1102c3840, {{32.0, 1310.0}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102c3980, {{0.0, 1350.7}, {402.0, 107.7}}
+                                Other, 0x1102c3ac0, {{16.0, 1360.7}, {370.0, 87.7}}
+                                  Other, 0x1102c3c00, {{16.0, 1360.7}, {370.0, 87.7}}
+                                    Other, 0x1102c3d40, {{16.0, 1360.7}, {370.0, 87.7}}
+                                      Other, 0x1102c3e80, {{16.0, 1360.7}, {370.0, 87.7}}
+                                        Other, 0x1102c4000, {{16.0, 1372.0}, {370.0, 65.3}}
+                                          Other, 0x1102c4140, {{16.0, 1372.0}, {370.0, 65.3}}, label: 'Set variable , nextResult,  to , Expression', Disabled
+                                            StaticText, 0x1102c4280, {{65.3, 1374.5}, {110.2, 27.2}}, label: 'Set variable'
+                                            Button, 0x1102c43c0, {{178.5, 1374.5}, {108.2, 27.2}}, identifier: 'variableField', label: 'Variable', value: nextResult, Disabled
+                                            StaticText, 0x1102c4500, {{289.7, 1374.5}, {27.4, 27.2}}, label: 'to'
+                                            Button, 0x1102c4640, {{32.0, 1406.7}, {134.4, 27.2}}, identifier: 'enum', label: 'Input', value: ￼, Disabled
+                                        Button, 0x1102c4780, {{32.0, 1376.7}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102c48c0, {{200.0, 1348.7}, {2.0, 14.0}}
+                              Other, 0x1102c4a00, {{0.0, 1458.3}, {402.0, 75.7}}
+                                Other, 0x1102c4b40, {{16.0, 1468.3}, {370.0, 55.7}}
+                                  Other, 0x1102c4c80, {{16.0, 1468.3}, {370.0, 55.7}}
+                                    Other, 0x1102c4dc0, {{16.0, 1468.3}, {370.0, 55.7}}
+                                      Other, 0x1102c4f00, {{16.0, 1468.3}, {370.0, 55.7}}
+                                        Other, 0x1102c5040, {{16.0, 1479.7}, {370.0, 33.3}}
+                                          Other, 0x1102c5180, {{16.0, 1479.7}, {370.0, 33.3}}, label: 'Show , nextResult', Disabled
+                                            StaticText, 0x1102c52c0, {{65.3, 1482.2}, {54.7, 27.2}}, label: 'Show'
+                                            Button, 0x1102c5400, {{123.0, 1482.2}, {131.7, 27.2}}, identifier: 'textInput', label: 'Content', value: ￼, Disabled
+                                        Button, 0x1102c5540, {{32.0, 1484.3}, {23.0, 23.0}}, label: 'Action Options'
+                              Other, 0x1102c5680, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0 %
+                                Other, 0x1102c57c0, {{396.0, 119.0}, {3.0, 350.7}}
+                              Other, 0x1102c5900, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x1102c5a40, {{330.0, 868.0}, {7.0, 3.0}}
+                              Other, 0x1102c5b80, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0 %
+                                Other, 0x1102c5cc0, {{396.0, 119.0}, {3.0, 350.7}}
+                              Other, 0x1102c5e00, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x1102c5f40, {{330.0, 868.0}, {7.0, 3.0}}
+                    Toolbar, 0x1102c6080, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x1102c61c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Toolbar, 0x1102c6300, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x1102c6440, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1102c6580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1102c66c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1102c6800, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1102c6940, {{20.0, 729.0}, {362.0, 125.0}}
+              Other, 0x1102c6a80, {{20.0, 729.0}, {362.0, 125.0}}
+                Other, 0x1102c6bc0, {{20.0, 729.0}, {362.0, 125.0}}
+                  Other, 0x1102c6d00, {{20.0, 729.0}, {362.0, 787.0}}
+                    Other, 0x1102c6e40, {{20.0, 729.0}, {362.0, 787.0}}
+                  Other, 0x1102c6f80, {{20.0, 729.0}, {362.0, 874.0}}
+                    Other, 0x1102c70c0, {{20.0, 729.0}, {362.0, 63.0}}
+                      Other, 0x1102c7200, {{32.0, 746.0}, {338.0, 46.0}}
+                        Other, 0x1102c7340, {{32.0, 746.0}, {338.0, 46.0}}
+                          Other, 0x1102c7480, {{32.0, 746.0}, {338.0, 46.0}}
+                          SearchField, 0x1102c75c0, {{40.0, 747.0}, {322.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                            Button, 0x1102c7700, {{328.7, 758.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                            Image, 0x1102c7840, {{52.0, 759.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                            Button, 0x1102c7980, {{328.7, 758.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                    Other, 0x1102c7ac0, {{20.0, 794.0}, {362.0, 50.0}}
+                      Button, 0x1102c7c00, {{39.0, 792.7}, {50.0, 50.0}}, label: 'undo', Disabled
+                      Button, 0x1102c7d40, {{107.7, 792.7}, {50.0, 50.0}}, label: 'redo', Disabled
+                      Button, 0x1102c7e80, {{176.3, 794.0}, {50.0, 50.0}}, label: 'info', Disabled
+                      Button, 0x1102c8000, {{245.0, 791.3}, {50.0, 50.0}}, label: 'Share', Disabled
+                      Button, 0x1102c8140, {{313.7, 794.0}, {50.0, 50.0}}, label: 'play'
+                      Button, 0x1102c8280, {{313.7, 794.0}, {50.0, 50.0}}, label: 'Stop'
+                  Other, 0x1102c83c0, {{171.0, 735.3}, {60.0, 4.0}}
+                Other, 0x1102c8500, {{20.0, 729.0}, {362.0, 125.0}}
+                  Other, 0x1102c8640, {{20.0, 729.0}, {362.0, 125.0}}
+                    Other, 0x1102c8780, {{20.0, 729.0}, {362.0, 125.0}}
+                      Other, 0x1102c88c0, {{20.0, 729.0}, {362.0, 125.0}}
+                        Other, 0x1102c8a00, {{20.0, 729.0}, {362.0, 125.0}}
+                          Other, 0x1102c8b40, {{20.0, 729.0}, {362.0, 125.0}}
+                      Other, 0x1102c8c80, {{20.0, 729.0}, {362.0, 125.0}}
+                        Other, 0x1102c8dc0, {{20.0, 729.0}, {362.0, 125.0}}
+    Window, 0x1102c8f00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1102c9040, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1102c9180, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x102dbabc0, pid: 36696, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x1102c92c0, pid: 36696, label: 'Shortcuts'
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 0 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 1 com.apple.springboard assertExists
+    t =     2.40s Waiting 12.0s for StaticText (First Match) to exist
+    t =     3.42s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     3.42s         Checking existence of `StaticText (First Match)`
+    t =     4.26s Get number of matches for: Elements matching predicate 'label == "Allow “share” to run actions from “ActionsLab”?"'
+    t =     4.33s Find the Application 'com.apple.springboard'
+    t =     4.50s Added attachment named 'Signed Shortcut observed UI step 1: assertExists'
+    t =     4.50s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     4.73s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     4.77s Added attachment named 'Signed Shortcut observed UI step 1: assertExists hierarchy'
+    t =     4.77s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     5.00s Requesting snapshot of accessibility hierarchy for app with pid 6788
+SYSTEM_SHORTCUT_UI_HIERARCHY 1
+Attributes: Application, 0x106450000, pid: 6788, label: ' '
+Element subtree:
+ →Application, 0x106450000, pid: 6788, label: ' '
+    Window, 0x1064517c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106451680, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106451f40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064503c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106451540, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106453980, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1064535c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106450280, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x106451180, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x106450780, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106450640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106451040, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106450500, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1064512c0, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106450140, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106453340, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x106453700, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106453c00, {{154.7, 15.0}, {92.7, 34.7}}
+          Other, 0x106453e80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106452e40, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106450f00, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x106453ac0, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106451400, {{154.3, 14.7}, {93.3, 35.3}}
+          Other, 0x106452bc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106453200, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106452f80, {{143.7, 10.0}, {114.7, 52.0}}
+              Other, 0x106453840, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x106453480, {{153.7, 14.0}, {94.7, 36.7}}
+                  Other, 0x106450c80, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x106453d40, {{153.7, 14.0}, {94.7, 36.7}}
+          Other, 0x1064530c0, {{202.7, 28.0}, {9.0, 9.0}}
+    Window, 0x106450a00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106450b40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1064508c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106452d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10641e080, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10641ed00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10641ee40, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10641ef80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SBSwitcherWindow:Main'
+      Other, 0x10641fe80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10641f840, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10641fc00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10641fd40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x10641f980, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10641fac0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'AppSwitcherContentView'
+                Other, 0x10641f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10641f200, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10641f700, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10641f480, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'card:com.apple.shortcuts:sceneID:com.apple.shortcuts-B6FEB4AE-0E34-4B1C-98F4-6AD0C6BA564E', label: 'Shortcuts'
+                  Other, 0x10641f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10641f340, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10641e440, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10641e580, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10641e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x10641ea80, {{0.0, -437.0}, {402.0, 1311.0}}
+                              Other, 0x10641ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10641e940, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10641e800, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10641e1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10641e300, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106420000, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x106420140, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x106420280, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x1064203c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                StatusBar, 0x106420500, {{0.0, 0.0}, {402.0, 54.0}}
+                                                  Other, 0x106420640, {{0.0, 0.0}, {402.0, 54.0}}
+                                                    Other, 0x106420780, {{0.0, 0.0}, {402.0, 54.0}}
+                                                      StaticText, 0x1064208c0, {{56.7, 14.0}, {50.3, 21.7}}, label: '20:55'
+                                                      Other, 0x106420a00, {{63.3, 6.7}, {36.7, 36.7}}
+                                                      Other, 0x106420b40, {{301.3, 14.3}, {36.7, 36.7}}
+                                                      Other, 0x106420c80, {{277.0, 25.0}, {20.7, 13.7}}, label: 'Mobile Service', value: No signal
+                                                      Button, 0x106420dc0, {{12.0, 33.0}, {37.0, 13.3}}, identifier: 'breadcrumb', label: 'Return to Files'
+                                                      Other, 0x106420f00, {{306.7, 26.0}, {17.3, 12.7}}, identifier: '3 of 3 Wi-Fi bars', value: SSID, 3 of 3 Wi-Fi...
+                                                        Image, 0x106421040, {{304.0, 23.7}, {23.0, 17.3}}, identifier: 'wifi', label: 'Wi-Fi'
+                                                      Other, 0x106421180, {{333.0, 25.3}, {29.3, 13.7}}, label: '100 % battery power', value: Not charging
+                                          Other, 0x1064212c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x106421400, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x106421540, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x106421680, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1064217c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106421900, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106421a40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x106421b80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106421cc0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106421e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106421f40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106422080, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1064221c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106422300, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106422440, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106422580, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x1064226c0, {{0.0, 0.0}, {134.0, 291.3}}
+        Other, 0x106422800, {{0.0, 0.0}, {134.0, 291.3}}
+    Window, 0x106422940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106422a80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106422bc0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106422d00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106422e40, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x106422f80, {{0.0, 0.0}, {402.0, 874.0}}
+    Window (Main), 0x1064230c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106423200, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106423340, {{0.0, 0.0}, {402.0, 874.0}}
+        BannerNotification, 0x106423480, {{0.0, 0.0}, {402.0, 876.0}}
+          Other, 0x1064235c0, {{0.0, 0.0}, {402.0, 876.0}}
+            Other, 0x106423700, {{0.0, 0.0}, {402.0, 876.0}}
+              Other, 0x106423840, {{0.0, 0.0}, {402.0, 876.0}}
+                Other, 0x106423980, {{0.0, 0.0}, {402.0, 876.0}}
+                  Other, 0x106423ac0, {{0.0, 0.0}, {402.0, 876.0}}
+                    Other, 0x106423c00, {{0.0, 0.0}, {402.0, 876.0}}
+                      Other, 0x106423d40, {{8.0, 58.7}, {386.0, 1.0}}
+                        Other, 0x106423e80, {{8.0, 63.7}, {386.0, 154.0}}
+                          Other, 0x106438000, {{8.0, 63.7}, {386.0, 154.0}}
+                            Other, 0x106438140, {{8.0, 63.7}, {386.0, 154.0}}
+                              Other, 0x106438280, {{8.0, 78.7}, {386.0, 139.0}}, identifier: 'junior_attribution: Privacy'
+                                ScrollView, 0x1064383c0, {{8.0, 78.7}, {386.0, 139.0}}
+                                  Other, 0x106438500, {{8.0, 78.7}, {386.0, 139.0}}, identifier: 'junior_platter_view'
+                                    Other, 0x106438640, {{8.0, 78.7}, {386.0, 139.0}}
+                                    Other, 0x106438780, {{8.0, 78.7}, {386.0, 139.0}}
+                                      Other, 0x1064388c0, {{8.0, 78.7}, {386.0, 139.0}}
+                                      Other, 0x106438a00, {{8.0, 78.7}, {386.0, 139.0}}
+                                      Other, 0x106438b40, {{8.0, 78.7}, {386.0, 139.0}}
+                                        StaticText, 0x106438c80, {{35.0, 84.7}, {332.0, 49.0}}, label: 'Allow “share” to run actions from “ActionsLab”?'
+                                        Other, 0x106438dc0, {{8.0, 133.7}, {386.0, 84.0}}
+                                          Button, 0x106438f00, {{23.0, 148.7}, {172.0, 54.0}}, label: 'Don’t Allow'
+                                            StaticText, 0x106439040, {{59.7, 164.3}, {99.0, 23.0}}, label: 'Don’t Allow'
+                                          Button, 0x106439180, {{207.0, 148.7}, {172.0, 54.0}}, label: 'Allow'
+                                            StaticText, 0x1064392c0, {{268.7, 164.3}, {49.0, 23.0}}, label: 'Allow'
+                            Other, 0x106439400, {{8.0, 63.7}, {386.0, 154.0}}
+                              Other, 0x106439540, {{8.0, 63.7}, {386.0, 154.0}}
+                                Other, 0x106439680, {{8.0, 63.7}, {386.0, 154.0}}
+                                  Other, 0x1064397c0, {{8.0, 63.7}, {386.0, 154.0}}
+                                    Other, 0x106439900, {{8.0, 63.7}, {386.0, 154.0}}
+                                      Other, 0x106439a40, {{8.0, 63.7}, {386.0, 154.0}}
+                                  Other, 0x106439b80, {{8.0, 63.7}, {386.0, 154.0}}
+                                    Other, 0x106439cc0, {{8.0, 63.7}, {386.0, 154.0}}
+    Window, 0x106439e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106439f40, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10643a080, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10643a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x106450000, pid: 6788, label: ' '
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x10643a300, pid: 6788, label: ' '
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 1 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 2 com.apple.springboard tap
+    t =     5.07s Waiting 12.0s for Button (First Match) to exist
+    t =     6.12s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     6.13s         Checking existence of `Button (First Match)`
+    t =     6.17s Get number of matches for: Elements matching predicate 'label == "Allow"'
+    t =     6.19s Find the Button (First Match)
+    t =     6.28s Tap "Allow" Button
+    t =     6.28s     Wait for com.apple.springboard to idle
+    t =     6.28s     Find the "Allow" Button
+    t =     6.31s     Check for interrupting elements affecting "Allow" Button
+    t =     6.33s         Wait for com.apple.shortcuts to idle
+    t =     6.41s     Synthesize event
+    t =     6.83s     Wait for com.apple.springboard to idle
+    t =     6.83s Find the Application 'com.apple.springboard'
+    t =     7.03s Added attachment named 'Signed Shortcut observed UI step 2: tap'
+    t =     7.03s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     7.39s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     7.47s Added attachment named 'Signed Shortcut observed UI step 2: tap hierarchy'
+    t =     7.47s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     7.70s Requesting snapshot of accessibility hierarchy for app with pid 6788
+SYSTEM_SHORTCUT_UI_HIERARCHY 2
+Attributes: Application, 0x106450f00, pid: 6788, label: ' '
+Element subtree:
+ →Application, 0x106450f00, pid: 6788, label: ' '
+    Window, 0x106451400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106451040, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1064530c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106450500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106452080, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106450280, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106451680, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106452d00, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x1064508c0, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x106450dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064535c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106451180, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106451540, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106452440, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106452580, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106452300, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x106451e00, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106451900, {{154.7, 15.0}, {92.7, 34.7}}
+          Other, 0x1064521c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106453200, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106453840, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x106450640, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x106450780, {{154.3, 14.7}, {93.3, 35.3}}
+          Other, 0x106451a40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106451b80, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102dbb840, {{143.7, 10.0}, {114.7, 52.0}}
+              Other, 0x102dbad00, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x102dbb0c0, {{153.7, 14.0}, {94.7, 36.7}}
+                  Other, 0x102dbb5c0, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x102dbaf80, {{153.7, 14.0}, {94.7, 36.7}}
+          Other, 0x102dbb340, {{202.7, 28.0}, {9.0, 9.0}}
+    Window, 0x102dbb980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102dbb480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102db8780, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102db8f00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10641e300, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10641ef80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10641f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10641f200, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SBSwitcherWindow:Main'
+      Other, 0x10641fac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10641fe80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10641fc00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10641fd40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x10641f340, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10641f480, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'AppSwitcherContentView'
+                Other, 0x10641f980, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10641f700, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10641f840, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10641f5c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'card:com.apple.shortcuts:sceneID:com.apple.shortcuts-B6FEB4AE-0E34-4B1C-98F4-6AD0C6BA564E', label: 'Shortcuts'
+                  Other, 0x10641e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10641e800, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10641e940, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10641ed00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10641ee40, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x10641ebc0, {{0.0, -437.0}, {402.0, 1311.0}}
+                              Other, 0x10641ea80, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10641e440, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10641e580, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x106420000, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x106420140, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106420280, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x1064203c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x106420500, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x106420640, {{0.0, 0.0}, {402.0, 874.0}}
+                                                StatusBar, 0x106420780, {{0.0, 0.0}, {402.0, 54.0}}
+                                                  Other, 0x1064208c0, {{0.0, 0.0}, {402.0, 54.0}}
+                                                    Other, 0x106420a00, {{0.0, 0.0}, {402.0, 54.0}}
+                                                      StaticText, 0x106420b40, {{56.7, 14.0}, {50.3, 21.7}}, label: '20:55'
+                                                      Other, 0x106420c80, {{63.3, 6.7}, {36.7, 36.7}}
+                                                      Other, 0x106420dc0, {{301.3, 14.3}, {36.7, 36.7}}
+                                                      Other, 0x106420f00, {{277.0, 25.0}, {20.7, 13.7}}, label: 'Mobile Service', value: No signal
+                                                      Button, 0x106421040, {{12.0, 33.0}, {37.0, 13.3}}, identifier: 'breadcrumb', label: 'Return to Files'
+                                                      Other, 0x106421180, {{306.7, 26.0}, {17.3, 12.7}}, identifier: '3 of 3 Wi-Fi bars', value: SSID, 3 of 3 Wi-Fi...
+                                                        Image, 0x1064212c0, {{304.0, 23.7}, {23.0, 17.3}}, identifier: 'wifi', label: 'Wi-Fi'
+                                                      Other, 0x106421400, {{333.0, 25.3}, {29.3, 13.7}}, label: '100 % battery power', value: Not charging
+                                          Other, 0x106421540, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x106421680, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x1064217c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x106421900, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x106421a40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106421b80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106421cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x106421e00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106421f40, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106422080, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064221c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106422300, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106422440, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106422580, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1064226c0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106422800, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x106422940, {{0.0, 0.0}, {134.0, 291.3}}
+        Other, 0x106422a80, {{0.0, 0.0}, {134.0, 291.3}}
+    Window, 0x106422bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106422d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106422e40, {{0.0, 0.0}, {402.0, 874.0}}
+    Window (Main), 0x106422f80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064230c0, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x106423200, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106423340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106423480, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1064235c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106423700, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x106450f00, pid: 6788, label: ' '
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x106423840, pid: 6788, label: ' '
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 2 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 3 com.apple.shortcuts inspect
+    t =     7.76s Find the Application 'com.apple.shortcuts'
+    t =     8.20s Added attachment named 'Signed Shortcut observed UI step 3: inspect'
+    t =     8.21s Requesting snapshot of accessibility hierarchy for app with pid 36696
+    t =     8.95s Requesting snapshot of accessibility hierarchy for app with pid 36696
+    t =     9.08s Added attachment named 'Signed Shortcut observed UI step 3: inspect hierarchy'
+    t =     9.08s Requesting snapshot of accessibility hierarchy for app with pid 36696
+    t =     9.63s Requesting snapshot of accessibility hierarchy for app with pid 36696
+SYSTEM_SHORTCUT_UI_HIERARCHY 3
+Attributes: Application, 0x106450f00, pid: 36696, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x106450f00, pid: 36696, label: 'Shortcuts'
+    Window (Main), 0x1102b3480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1102b35c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1102b3980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1102b3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1102b3c00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1102b3d40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1102b3e80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1102b3700, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1102b3840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1102b4000, {{0.0, 0.0}, {402.0, 874.0}}
+                    NavigationBar, 0x1102b4140, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '‌        ‌share'
+                      Button, 0x1102b4280, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                      Button, 0x1102b43c0, {{149.7, 72.0}, {24.0, 24.0}}
+                      Button, 0x1102b4500, {{151.7, 73.7}, {72.7, 20.7}}, label: '‌        ‌share, Actions Menu'
+                      Button, 0x1102b4640, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Describe a shortcut'
+                    Other, 0x1102b4780, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1102b48c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1102b4a00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'editor'
+                          Other, 0x1102b4b40, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x1102b4c80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1102b4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1102b4f00, {{0.0, 0.0}, {402.0, 156.0}}
+                              Other, 0x1102b5040, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1102b5180, {{0.0, 122.0}, {402.0, 280.0}}
+                                Other, 0x1102b52c0, {{16.0, 132.0}, {370.0, 270.0}}
+                                  Other, 0x1102b5400, {{16.0, 132.0}, {370.0, 270.0}}
+                                    Other, 0x1102b5540, {{16.0, 132.0}, {370.0, 270.0}}
+                                      Other, 0x1102b5680, {{16.0, 132.0}, {370.0, 77.7}}
+                                        Other, 0x1102b57c0, {{16.0, 132.0}, {370.0, 77.7}}
+                                          StaticText, 0x1102b5900, {{61.7, 150.0}, {282.3, 51.7}}, label: 'The action “Prepare MiniApp Share” could not run because Shortcuts couldn’t communicate with the app.'
+                                          Image, 0x1102b5a40, {{37.3, 167.3}, {17.0, 17.0}}, identifier: 'exclamationmark.circle', label: 'Error'
+                                      Other, 0x1102b5b80, {{16.0, 209.7}, {370.0, 55.7}}
+                                        Other, 0x1102b5cc0, {{16.0, 221.0}, {370.0, 33.3}}
+                                          Other, 0x1102b5e00, {{16.0, 221.0}, {370.0, 33.3}}, label: 'Prepare MiniApp Share'
+                                            StaticText, 0x1102b5f40, {{65.3, 223.5}, {206.2, 27.2}}, label: 'Prepare MiniApp Share'
+                                        Button, 0x1102b6080, {{32.0, 225.7}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102b61c0, {{333.7, 220.0}, {49.7, 34.3}}, label: 'Remove Action'
+                                      Other, 0x1102b6300, {{16.0, 265.3}, {370.0, 136.7}}
+                                        Other, 0x1102b6440, {{16.0, 265.3}, {370.0, 136.7}}
+                                          Other, 0x1102b6580, {{16.0, 265.3}, {370.0, 2.0}}
+                                            Other, 0x1102b66c0, {{16.0, 265.3}, {370.0, 2.0}}
+                                          Other, 0x1102b6800, {{16.0, 267.3}, {370.0, 44.0}}
+                                            Other, 0x1102b6940, {{16.0, 267.3}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent.miniApp'
+                                              Other, 0x1102b6a80, {{16.0, 267.3}, {370.0, 44.0}}
+                                                Other, 0x1102b6bc0, {{16.0, 267.3}, {370.0, 44.0}}
+                                                  StaticText, 0x1102b6d00, {{32.0, 279.2}, {62.7, 20.3}}, label: 'MiniApp'
+                                                  Button, 0x1102b6e40, {{225.7, 279.2}, {144.3, 20.3}}, label: 'Ask Each Time'
+                                                    Image, 0x1102b6f80, {{231.7, 284.0}, {12.3, 11.7}}, identifier: 'text.bubble', label: 'Comment Lines'
+                                                    StaticText, 0x1102b70c0, {{249.8, 279.2}, {116.3, 20.3}}, label: 'Ask Each Time'
+                                          Other, 0x1102b7200, {{16.0, 311.3}, {370.0, 0.3}}
+                                          Other, 0x1102b7340, {{16.0, 311.7}, {370.0, 44.0}}
+                                            Other, 0x1102b7480, {{16.0, 311.7}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent.text'
+                                              Other, 0x1102b75c0, {{16.0, 311.7}, {370.0, 44.0}}
+                                                Other, 0x1102b7700, {{16.0, 311.7}, {370.0, 44.0}}
+                                                  StaticText, 0x1102b7840, {{32.0, 323.5}, {32.0, 20.3}}, label: 'Text'
+                                                  TextField, 0x1102b7980, {{205.0, 322.7}, {165.0, 22.0}}, placeholderValue: 'Text', value: שלום from system S...
+                                          Other, 0x1102b7ac0, {{16.0, 355.7}, {370.0, 0.3}}
+                                          Other, 0x1102b7c00, {{16.0, 356.0}, {370.0, 44.0}}
+                                            Other, 0x1102b7d40, {{16.0, 356.0}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinPrepareMiniAppShareIntent.parametersJSON'
+                                              Other, 0x1102b7e80, {{16.0, 356.0}, {370.0, 44.0}}
+                                                Other, 0x1102b8000, {{16.0, 356.0}, {370.0, 44.0}}
+                                                  StaticText, 0x1102b8140, {{32.0, 367.8}, {135.3, 20.3}}, label: 'Parameters JSON'
+                                                  TextField, 0x1102b8280, {{205.0, 367.0}, {165.0, 22.0}}, placeholderValue: 'Parameters JSON', value: {"seed":41}
+                              Other, 0x1102b83c0, {{0.0, 402.0}, {402.0, 97.7}}
+                                Other, 0x1102b8500, {{16.0, 412.0}, {370.0, 87.7}}
+                                  Other, 0x1102b8640, {{16.0, 412.0}, {370.0, 87.7}}
+                                    Other, 0x1102b8780, {{16.0, 412.0}, {370.0, 87.7}}
+                                      Other, 0x1102b88c0, {{16.0, 412.0}, {370.0, 87.7}}
+                                        Other, 0x1102b8a00, {{16.0, 423.3}, {370.0, 65.3}}
+                                          Other, 0x1102b8b40, {{16.0, 423.3}, {370.0, 65.3}}, label: 'Get dictionary from , preparedRequest'
+                                            StaticText, 0x1102b8c80, {{65.3, 425.8}, {178.3, 27.2}}, label: 'Get dictionary from'
+                                            Button, 0x1102b8dc0, {{32.0, 458.1}, {191.9, 27.2}}, identifier: 'enum', label: 'Input', value: ￼
+                                        Button, 0x1102b8f00, {{32.0, 428.0}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102b9040, {{333.7, 422.3}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102b9180, {{200.0, 400.0}, {2.0, 14.0}}
+                              Other, 0x1102b92c0, {{0.0, 499.7}, {402.0, 97.7}}
+                                Other, 0x1102b9400, {{16.0, 509.7}, {370.0, 87.7}}
+                                  Other, 0x1102b9540, {{16.0, 509.7}, {370.0, 87.7}}
+                                    Other, 0x1102b9680, {{16.0, 509.7}, {370.0, 87.7}}
+                                      Other, 0x1102b97c0, {{16.0, 509.7}, {370.0, 87.7}}
+                                        Other, 0x1102b9900, {{16.0, 521.0}, {370.0, 65.3}}
+                                          Other, 0x1102b9a40, {{16.0, 521.0}, {370.0, 65.3}}, label: 'Get , Value,  for , command,  in , requestDictionary'
+                                            StaticText, 0x1102b9b80, {{65.3, 523.5}, {36.9, 27.2}}, label: 'Get'
+                                            Button, 0x1102b9cc0, {{105.2, 523.5}, {62.6, 27.2}}, identifier: 'enum', label: 'Get', value: Value
+                                            StaticText, 0x1102b9e00, {{170.8, 523.5}, {34.2, 27.2}}, label: 'for'
+                                            Button, 0x1102b9f40, {{208.0, 523.5}, {102.9, 27.2}}, identifier: 'textInput', label: 'Key', value: command
+                                            StaticText, 0x1102ba080, {{313.9, 523.5}, {13.1, 27.2}}, label: 'in'
+                                            Button, 0x1102ba1c0, {{55.5, 555.7}, {196.8, 27.2}}, identifier: 'enum', label: 'Dictionary', value: ￼
+                                        Button, 0x1102ba300, {{32.0, 525.7}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102ba440, {{333.7, 520.0}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102ba580, {{200.0, 497.7}, {2.0, 14.0}}
+                              Other, 0x1102ba6c0, {{0.0, 597.3}, {402.0, 97.7}}
+                                Other, 0x1102ba800, {{16.0, 607.3}, {370.0, 87.7}}
+                                  Other, 0x1102ba940, {{16.0, 607.3}, {370.0, 87.7}}
+                                    Other, 0x1102baa80, {{16.0, 607.3}, {370.0, 87.7}}
+                                      Other, 0x1102babc0, {{16.0, 607.3}, {370.0, 87.7}}
+                                        Other, 0x1102bad00, {{16.0, 618.7}, {370.0, 65.3}}
+                                          Other, 0x1102bae40, {{16.0, 618.7}, {370.0, 65.3}}, label: 'Get dictionary from , commandValue'
+                                            StaticText, 0x1102baf80, {{65.3, 621.2}, {178.3, 27.2}}, label: 'Get dictionary from'
+                                            Button, 0x1102bb0c0, {{32.0, 653.4}, {175.5, 27.2}}, identifier: 'enum', label: 'Input', value: ￼
+                                        Button, 0x1102bb200, {{32.0, 623.3}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102bb340, {{333.7, 617.7}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102bb480, {{200.0, 595.3}, {2.0, 14.0}}
+                              Other, 0x1102bb5c0, {{0.0, 695.0}, {402.0, 107.7}}
+                                Other, 0x1102bb700, {{16.0, 705.0}, {370.0, 87.7}}
+                                  Other, 0x1102bb840, {{16.0, 705.0}, {370.0, 87.7}}
+                                    Other, 0x1102bb980, {{16.0, 705.0}, {370.0, 87.7}}
+                                      Other, 0x1102bbac0, {{16.0, 705.0}, {370.0, 87.7}}
+                                        Other, 0x1102bbc00, {{16.0, 716.3}, {370.0, 65.3}}
+                                          Other, 0x1102bbd40, {{16.0, 716.3}, {370.0, 65.3}}, label: 'Get , Value,  for , id,  in , commandDictionary'
+                                            StaticText, 0x1102bbe80, {{65.3, 718.8}, {36.9, 27.2}}, label: 'Get'
+                                            Button, 0x1102c0000, {{105.2, 718.8}, {62.6, 27.2}}, identifier: 'enum', label: 'Get', value: Value
+                                            StaticText, 0x1102c0140, {{170.8, 718.8}, {34.2, 27.2}}, label: 'for'
+                                            Button, 0x1102c0280, {{208.0, 718.8}, {29.4, 27.2}}, identifier: 'textInput', label: 'Key', value: id
+                                            StaticText, 0x1102c03c0, {{240.4, 718.8}, {25.2, 27.2}}, label: 'in'
+                                            Button, 0x1102c0500, {{32.0, 751.1}, {218.0, 27.2}}, identifier: 'enum', label: 'Dictionary', value: ￼
+                                        Button, 0x1102c0640, {{32.0, 721.0}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102c0780, {{333.7, 715.3}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102c08c0, {{200.0, 693.0}, {2.0, 14.0}}
+                              Other, 0x1102c0a00, {{0.0, 734.0}, {402.0, 150.0}}
+                              Other, 0x1102c0b40, {{0.0, 802.7}, {402.0, 75.7}}
+                                Other, 0x1102c0c80, {{16.0, 812.7}, {370.0, 55.7}}
+                                  Other, 0x1102c0dc0, {{16.0, 812.7}, {370.0, 55.7}}
+                                    Other, 0x1102c0f00, {{16.0, 812.7}, {370.0, 55.7}}
+                                      Other, 0x1102c1040, {{16.0, 812.7}, {370.0, 55.7}}
+                                        Other, 0x1102c1180, {{16.0, 824.0}, {370.0, 33.3}}
+                                          Other, 0x1102c12c0, {{16.0, 824.0}, {370.0, 33.3}}, label: 'Share , preparedRequest'
+                                            StaticText, 0x1102c1400, {{65.3, 826.5}, {56.9, 27.2}}, label: 'Share'
+                                            Button, 0x1102c1540, {{125.2, 826.5}, {191.9, 27.2}}, identifier: 'enum', label: 'Content', value: ￼
+                                        Button, 0x1102c1680, {{32.0, 828.7}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102c17c0, {{333.7, 823.0}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102c1900, {{0.0, 878.3}, {402.0, 113.7}}
+                                Other, 0x1102c1a40, {{16.0, 888.3}, {370.0, 103.7}}
+                                  Other, 0x1102c1b80, {{16.0, 888.3}, {370.0, 103.7}}
+                                    Other, 0x1102c1cc0, {{16.0, 888.3}, {370.0, 103.7}}
+                                      Other, 0x1102c1e00, {{16.0, 888.3}, {370.0, 55.7}}
+                                        Other, 0x1102c1f40, {{16.0, 899.7}, {370.0, 33.3}}
+                                          Other, 0x1102c2080, {{16.0, 899.7}, {370.0, 33.3}}, label: 'Get MiniApp Result'
+                                            StaticText, 0x1102c21c0, {{65.3, 902.2}, {172.1, 27.2}}, label: 'Get MiniApp Result'
+                                        Button, 0x1102c2300, {{32.0, 904.3}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102c2440, {{333.7, 898.7}, {49.7, 34.3}}, label: 'Remove Action'
+                                      Other, 0x1102c2580, {{16.0, 944.0}, {370.0, 48.0}}
+                                        Other, 0x1102c26c0, {{16.0, 944.0}, {370.0, 48.0}}
+                                          Other, 0x1102c2800, {{16.0, 944.0}, {370.0, 2.0}}
+                                            Other, 0x1102c2940, {{16.0, 944.0}, {370.0, 2.0}}
+                                          Other, 0x1102c2a80, {{16.0, 946.0}, {370.0, 44.0}}
+                                            Other, 0x1102c2bc0, {{16.0, 946.0}, {370.0, 44.0}}, identifier: 'editor.action.com.itorah.shortcuts.kit.actionslab.HanlinGetInvocationResultIntent.invocationID'
+                                              Other, 0x1102c2d00, {{16.0, 946.0}, {370.0, 44.0}}
+                                                Other, 0x1102c2e40, {{16.0, 946.0}, {370.0, 44.0}}
+                                                  ScrollView, 0x1102c2f80, {{205.0, 947.3}, {165.0, 41.3}}
+                                                    TextView, 0x1102c30c0, {{205.0, 947.3}, {165.0, 42.0}}, value: ￼
+                                                      Other, 0x1102c3200, {{337.0, 947.3}, {30.0, 42.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                                        Other, 0x1102c3340, {{364.0, 908.3}, {3.0, 36.0}}
+                                                      Other, 0x1102c3480, {{205.0, 965.3}, {165.0, 21.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                                        Other, 0x1102c35c0, {{166.0, 983.3}, {36.0, 3.0}}
+                                                    Other, 0x1102c3700, {{337.0, 947.3}, {30.0, 41.3}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102c3840, {{364.0, 974.3}, {3.0, 7.0}}
+                                                    Other, 0x1102c3980, {{205.0, 965.0}, {165.0, 20.7}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102c3ac0, {{355.7, 982.7}, {7.0, 3.0}}
+                                                    Other, 0x1102c3c00, {{337.0, 947.3}, {30.0, 41.3}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102c3d40, {{364.0, 974.3}, {3.0, 7.0}}
+                                                    Other, 0x1102c3e80, {{205.0, 965.0}, {165.0, 20.7}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                                      Other, 0x1102c4000, {{355.7, 982.7}, {7.0, 3.0}}
+                                                  StaticText, 0x1102c4140, {{32.0, 957.8}, {78.0, 20.3}}, label: 'Invocation'
+                              Other, 0x1102c4280, {{0.0, 992.0}, {402.0, 97.7}}
+                                Other, 0x1102c43c0, {{16.0, 1002.0}, {370.0, 87.7}}
+                                  Other, 0x1102c4500, {{16.0, 1002.0}, {370.0, 87.7}}
+                                    Other, 0x1102c4640, {{16.0, 1002.0}, {370.0, 87.7}}
+                                      Other, 0x1102c4780, {{16.0, 1002.0}, {370.0, 87.7}}
+                                        Other, 0x1102c48c0, {{16.0, 1013.3}, {370.0, 65.3}}
+                                          Other, 0x1102c4a00, {{16.0, 1013.3}, {370.0, 65.3}}, label: 'Get dictionary from , resultFile'
+                                            StaticText, 0x1102c4b40, {{65.3, 1015.8}, {178.3, 27.2}}, label: 'Get dictionary from'
+                                            Button, 0x1102c4c80, {{32.0, 1048.1}, {117.9, 27.2}}, identifier: 'enum', label: 'Input', value: ￼
+                                        Button, 0x1102c4dc0, {{32.0, 1018.0}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102c4f00, {{333.7, 1012.3}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102c5040, {{200.0, 990.0}, {2.0, 14.0}}
+                              Other, 0x1102c5180, {{0.0, 1089.7}, {402.0, 97.7}}
+                                Other, 0x1102c52c0, {{16.0, 1099.7}, {370.0, 87.7}}
+                                  Other, 0x1102c5400, {{16.0, 1099.7}, {370.0, 87.7}}
+                                    Other, 0x1102c5540, {{16.0, 1099.7}, {370.0, 87.7}}
+                                      Other, 0x1102c5680, {{16.0, 1099.7}, {370.0, 87.7}}
+                                        Other, 0x1102c57c0, {{16.0, 1111.0}, {370.0, 65.3}}
+                                          Other, 0x1102c5900, {{16.0, 1111.0}, {370.0, 65.3}}, label: 'Get , Value,  for , count,  in , resultDictionary'
+                                            StaticText, 0x1102c5a40, {{65.3, 1113.5}, {36.9, 27.2}}, label: 'Get'
+                                            Button, 0x1102c5b80, {{105.2, 1113.5}, {62.6, 27.2}}, identifier: 'enum', label: 'Get', value: Value
+                                            StaticText, 0x1102c5cc0, {{170.8, 1113.5}, {34.2, 27.2}}, label: 'for'
+                                            Button, 0x1102c5e00, {{208.0, 1113.5}, {64.5, 27.2}}, identifier: 'textInput', label: 'Key', value: count
+                                            StaticText, 0x1102c5f40, {{275.5, 1113.5}, {25.2, 27.2}}, label: 'in'
+                                            Button, 0x1102c6080, {{32.0, 1145.7}, {178.8, 27.2}}, identifier: 'enum', label: 'Dictionary', value: ￼
+                                        Button, 0x1102c61c0, {{32.0, 1115.7}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102c6300, {{333.7, 1110.0}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102c6440, {{200.0, 1087.7}, {2.0, 14.0}}
+                              Other, 0x1102c6580, {{0.0, 1187.3}, {402.0, 66.7}}
+                                Other, 0x1102c66c0, {{16.0, 1197.3}, {370.0, 56.7}}
+                                  Other, 0x1102c6800, {{16.0, 1197.3}, {370.0, 56.7}}
+                                    Other, 0x1102c6940, {{16.0, 1197.3}, {370.0, 56.7}}
+                                      Other, 0x1102c6a80, {{16.0, 1197.3}, {370.0, 56.7}}
+                                        Other, 0x1102c6bc0, {{16.0, 1207.7}, {370.0, 35.3}}
+                                          Other, 0x1102c6d00, {{16.0, 1207.7}, {370.0, 35.3}}, label: 'countValue'
+                                            Button, 0x1102c6e40, {{65.3, 1210.2}, {136.8, 29.2}}, identifier: 'numberField', label: 'Number', value: ￼
+                                        Button, 0x1102c6f80, {{32.0, 1213.3}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x1102c70c0, {{333.7, 1207.7}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x1102c7200, {{200.0, 1185.3}, {2.0, 14.0}}
+                              Other, 0x1102c7340, {{0.0, 1254.0}, {402.0, 107.7}}
+                                Other, 0x1102c7480, {{16.0, 1264.0}, {370.0, 87.7}}
+                                  Other, 0x1102c75c0, {{16.0, 1264.0}, {370.0, 87.7}}
+                                    Other, 0x1102c7700, {{16.0, 1264.0}, {370.0, 87.7}}
+                                      Other, 0x1102c7840, {{16.0, 1264.0}, {370.0, 87.7}}
+                                        Other, 0x1102c7980, {{16.0, 1275.3}, {370.0, 65.3}}
+                                          Other, 0x1102c7ac0, {{16.0, 1275.3}, {370.0, 65.3}}, label: 'Set variable , count,  to , Number'
+                                            StaticText, 0x1102c7c00, {{65.3, 1277.8}, {110.2, 27.2}}, label: 'Set variable'
+                                            Button, 0x1102c7d40, {{178.5, 1277.8}, {64.5, 27.2}}, identifier: 'variableField', label: 'Variable', value: count
+                                            StaticText, 0x1102c7e80, {{245.9, 1277.8}, {27.4, 27.2}}, label: 'to'
+                                            Button, 0x10643c000, {{32.0, 1310.1}, {108.7, 27.2}}, identifier: 'enum', label: 'Input', value: ￼
+                                        Button, 0x10643c140, {{32.0, 1280.0}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x10643c280, {{333.7, 1274.3}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x10643c3c0, {{200.0, 1252.0}, {2.0, 14.0}}
+                              Other, 0x10643c500, {{0.0, 1361.7}, {402.0, 66.7}}
+                                Other, 0x10643c640, {{16.0, 1371.7}, {370.0, 56.7}}
+                                  Other, 0x10643c780, {{16.0, 1371.7}, {370.0, 56.7}}
+                                    Other, 0x10643c8c0, {{16.0, 1371.7}, {370.0, 56.7}}
+                                      Other, 0x10643ca00, {{16.0, 1371.7}, {370.0, 56.7}}
+                                        Other, 0x10643cb40, {{16.0, 1382.0}, {370.0, 35.3}}
+                                          Other, 0x10643cc80, {{16.0, 1382.0}, {370.0, 35.3}}, label: 'count,  , ×,  , 10'
+                                            Button, 0x10643cdc0, {{65.3, 1384.5}, {87.5, 29.2}}, identifier: 'numberField', label: 'Number', value: ￼
+                                            Button, 0x10643cf00, {{163.4, 1384.5}, {25.3, 29.2}}, identifier: 'enum', label: 'Operation', value: ×
+                                            Button, 0x10643d040, {{199.5, 1384.5}, {34.5, 29.2}}, identifier: 'numberField', label: 'Operand', value: 10
+                                        Button, 0x10643d180, {{32.0, 1387.7}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x10643d2c0, {{333.7, 1382.0}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x10643d400, {{0.0, 1428.3}, {402.0, 107.7}}
+                                Other, 0x10643d540, {{16.0, 1438.3}, {370.0, 87.7}}
+                                  Other, 0x10643d680, {{16.0, 1438.3}, {370.0, 87.7}}
+                                    Other, 0x10643d7c0, {{16.0, 1438.3}, {370.0, 87.7}}
+                                      Other, 0x10643d900, {{16.0, 1438.3}, {370.0, 87.7}}
+                                        Other, 0x10643da40, {{16.0, 1449.7}, {370.0, 65.3}}
+                                          Other, 0x10643db80, {{16.0, 1449.7}, {370.0, 65.3}}, label: 'Set variable , nextResult,  to , Expression'
+                                            StaticText, 0x10643dcc0, {{65.3, 1452.2}, {110.2, 27.2}}, label: 'Set variable'
+                                            Button, 0x10643de00, {{178.5, 1452.2}, {108.2, 27.2}}, identifier: 'variableField', label: 'Variable', value: nextResult
+                                            StaticText, 0x10643df40, {{289.7, 1452.2}, {27.4, 27.2}}, label: 'to'
+                                            Button, 0x10643e080, {{32.0, 1484.4}, {134.4, 27.2}}, identifier: 'enum', label: 'Input', value: ￼
+                                        Button, 0x10643e1c0, {{32.0, 1454.3}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x10643e300, {{333.7, 1448.7}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x10643e440, {{200.0, 1426.3}, {2.0, 14.0}}
+                              Other, 0x10643e580, {{0.0, 1536.0}, {402.0, 75.7}}
+                                Other, 0x10643e6c0, {{16.0, 1546.0}, {370.0, 55.7}}
+                                  Other, 0x10643e800, {{16.0, 1546.0}, {370.0, 55.7}}
+                                    Other, 0x10643e940, {{16.0, 1546.0}, {370.0, 55.7}}
+                                      Other, 0x10643ea80, {{16.0, 1546.0}, {370.0, 55.7}}
+                                        Other, 0x10643ebc0, {{16.0, 1557.3}, {370.0, 33.3}}
+                                          Other, 0x10643ed00, {{16.0, 1557.3}, {370.0, 33.3}}, label: 'Show , nextResult'
+                                            StaticText, 0x10643ee40, {{65.3, 1559.8}, {54.7, 27.2}}, label: 'Show'
+                                            Button, 0x10643ef80, {{123.0, 1559.8}, {131.7, 27.2}}, identifier: 'textInput', label: 'Content', value: ￼
+                                        Button, 0x10643f0c0, {{32.0, 1562.0}, {23.0, 23.0}}, label: 'Action Options'
+                                        Button, 0x10643f200, {{333.7, 1556.3}, {49.7, 34.3}}, label: 'Remove Action'
+                              Other, 0x10643f340, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0 %
+                                Other, 0x10643f480, {{396.0, 119.0}, {3.0, 350.7}}
+                              Other, 0x10643f5c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x10643f700, {{330.0, 868.0}, {7.0, 3.0}}
+                              Other, 0x10643f840, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0 %
+                                Other, 0x10643f980, {{396.0, 119.0}, {3.0, 350.7}}
+                              Other, 0x10643fac0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x10643fc00, {{330.0, 868.0}, {7.0, 3.0}}
+                    Toolbar, 0x10643fd40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x10643fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                Toolbar, 0x1109e4000, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x1109e4140, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1109e4280, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1109e43c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1109e4500, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1109e4640, {{20.0, 729.0}, {362.0, 125.0}}
+              Other, 0x1109e4780, {{20.0, 729.0}, {362.0, 125.0}}
+                Other, 0x1109e48c0, {{20.0, 729.0}, {362.0, 125.0}}
+                  Other, 0x1109e4a00, {{20.0, 729.0}, {362.0, 787.0}}
+                    Other, 0x1109e4b40, {{20.0, 729.0}, {362.0, 787.0}}
+                  Other, 0x1109e4c80, {{20.0, 729.0}, {362.0, 874.0}}
+                    Other, 0x1109e4dc0, {{20.0, 729.0}, {362.0, 63.0}}
+                      Other, 0x1109e4f00, {{32.0, 746.0}, {338.0, 46.0}}
+                        Other, 0x1109e5040, {{32.0, 746.0}, {338.0, 46.0}}
+                          Other, 0x1109e5180, {{32.0, 746.0}, {338.0, 46.0}}
+                          SearchField, 0x1109e52c0, {{40.0, 747.0}, {322.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                            Button, 0x1109e5400, {{328.7, 758.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                            Image, 0x1109e5540, {{52.0, 759.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                            Button, 0x1109e5680, {{328.7, 758.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                    Other, 0x1109e57c0, {{20.0, 794.0}, {362.0, 50.0}}
+                      Button, 0x1109e5900, {{39.0, 792.7}, {50.0, 50.0}}, label: 'undo', Disabled
+                      Button, 0x1109e5a40, {{107.7, 792.7}, {50.0, 50.0}}, label: 'redo', Disabled
+                      Button, 0x1109e5b80, {{176.3, 794.0}, {50.0, 50.0}}, label: 'info'
+                      Button, 0x1109e5cc0, {{245.0, 791.3}, {50.0, 50.0}}, label: 'Share'
+                      Button, 0x1109e5e00, {{313.7, 794.0}, {50.0, 50.0}}, label: 'play'
+                  Other, 0x1109e5f40, {{171.0, 735.3}, {60.0, 4.0}}
+                Other, 0x1109e6080, {{20.0, 729.0}, {362.0, 125.0}}
+                  Other, 0x1109e61c0, {{20.0, 729.0}, {362.0, 125.0}}
+                    Other, 0x1109e6300, {{20.0, 729.0}, {362.0, 125.0}}
+                      Other, 0x1109e6440, {{20.0, 729.0}, {362.0, 125.0}}
+                        Other, 0x1109e6580, {{20.0, 729.0}, {362.0, 125.0}}
+                          Other, 0x1109e66c0, {{20.0, 729.0}, {362.0, 125.0}}
+                      Other, 0x1109e6800, {{20.0, 729.0}, {362.0, 125.0}}
+                        Other, 0x1109e6940, {{20.0, 729.0}, {362.0, 125.0}}
+      Other, 0x1109e6a80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1109e6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1109e6d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Alert, 0x1109e6e40, {{41.0, 355.0}, {320.0, 192.0}}
+          Other, 0x1109e6f80, {{41.0, 355.0}, {320.0, 192.0}}
+            Other, 0x1109e70c0, {{41.0, 355.0}, {320.0, 192.0}}
+              Other, 0x1109e7200, {{41.0, 355.0}, {320.0, 192.0}}
+              Other, 0x1109e7340, {{41.0, 355.0}, {320.0, 192.0}}
+                ScrollView, 0x1109e7480, {{41.0, 355.0}, {320.0, 112.0}}
+                  Other, 0x1109e75c0, {{41.0, 355.0}, {320.0, 112.0}}
+                    StaticText, 0x1109e7700, {{71.0, 376.7}, {260.0, 86.3}}, label: 'The action “Prepare MiniApp Share” could not run because Shortcuts couldn’t communicate with the app.'
+                  Other, 0x1109e7840, {{41.0, 465.0}, {320.0, 2.0}}
+                  Other, 0x1109e7980, {{328.0, 355.0}, {30.0, 112.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e7ac0, {{355.0, 316.0}, {3.0, 36.0}}
+                  Other, 0x1109e7c00, {{41.0, 434.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e7d40, {{2.0, 461.0}, {36.0, 3.0}}
+                  Other, 0x1109e7e80, {{328.0, 355.0}, {30.0, 112.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e8000, {{355.0, 316.0}, {3.0, 36.0}}
+                  Other, 0x1109e8140, {{41.0, 434.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e8280, {{2.0, 461.0}, {36.0, 3.0}}
+                ScrollView, 0x1109e83c0, {{41.0, 467.0}, {320.0, 80.0}}
+                  Other, 0x1109e8500, {{41.0, 467.0}, {320.0, 80.0}}
+                    Other, 0x1109e8640, {{57.0, 483.0}, {288.0, 48.0}}
+                      Button, 0x1109e8780, {{57.0, 483.0}, {288.0, 48.0}}, label: 'OK'
+                  Other, 0x1109e88c0, {{328.0, 467.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e8a00, {{355.0, 557.0}, {3.0, 7.0}}
+                  Other, 0x1109e8b40, {{41.0, 514.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e8c80, {{131.0, 541.0}, {7.0, 3.0}}
+                  Other, 0x1109e8dc0, {{328.0, 467.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e8f00, {{355.0, 557.0}, {3.0, 7.0}}
+                  Other, 0x1109e9040, {{41.0, 514.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                    Other, 0x1109e9180, {{131.0, 541.0}, {7.0, 3.0}}
+          Other, 0x1109e92c0, {{41.0, 355.0}, {320.0, 192.0}}
+            Other, 0x1109e9400, {{41.0, 355.0}, {320.0, 192.0}}
+              Other, 0x1109e9540, {{41.0, 355.0}, {320.0, 192.0}}
+                Other, 0x1109e9680, {{41.0, 355.0}, {320.0, 192.0}}
+                  Other, 0x1109e97c0, {{41.0, 355.0}, {320.0, 192.0}}
+                    Other, 0x1109e9900, {{41.0, 355.0}, {402.0, 874.0}}
+                Other, 0x1109e9a40, {{41.0, 355.0}, {320.0, 192.0}}
+                  Other, 0x1109e9b80, {{41.0, 355.0}, {402.0, 874.0}}
+    Window, 0x1109e9cc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1109e9e00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1109e9f40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x106450f00, pid: 36696, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x1109ea080, pid: 36696, label: 'Shortcuts'
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 3 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 4 com.itorah.shortcuts.kit.actionslab assertNotForeground
+SYSTEM_SHORTCUT_UI_STATES 4 host=1 shortcuts=4
+    t =     9.80s Tear Down
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' passed (9.890 seconds).
+Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 20:55:50.772.
+	 Executed 1 test, with 0 failures (0 unexpected) in 9.890 (9.895) seconds
+Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 20:55:50.774.
+	 Executed 1 test, with 0 failures (0 unexpected) in 9.890 (9.898) seconds
+Test Suite 'Selected tests' passed at 2026-12-07 20:55:50.775.
+	 Executed 1 test, with 0 failures (0 unexpected) in 9.890 (9.899) seconds
+2026-12-07 20:55:51.324 xcodebuild[62234:28309639] [MT] IDETestOperationsObserverDebug: 38.836 elapsed -- Testing started completed.
+2026-12-07 20:55:51.324 xcodebuild[62234:28309639] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-07 20:55:51.324 xcodebuild[62234:28309639] [MT] IDETestOperationsObserverDebug: 38.836 sec, +38.836 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution10/Tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

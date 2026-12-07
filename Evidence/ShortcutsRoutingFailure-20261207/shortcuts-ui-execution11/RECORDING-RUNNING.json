@@ -1,0 +1,17 @@
+{
+  "owner": "/root/miniapps_share",
+  "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "args": [
+    "xcrun",
+    "simctl",
+    "io",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "recordVideo",
+    "--codec=h264",
+    "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/shortcuts-ui-execution11/ObservedWorkflow.mov"
+  ],
+  "startedAt": 1796673456.359946,
+  "purpose": "Dismiss the observed stale-invocation communication error and retry original Play once after normal Apple approval, without seeding or launching the main host; same coordinated window",
+  "pid": 63865,
+  "pgid": 63865
+}
