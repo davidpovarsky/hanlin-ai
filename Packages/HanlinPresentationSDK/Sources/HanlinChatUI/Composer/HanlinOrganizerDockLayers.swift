@@ -86,7 +86,7 @@ public struct HanlinDrawerMorphGeometry: Equatable {
         let base = max(0, drawerHeight)
         height = Self.lerp(base, max(base, panelHeight), p)
         leadingInset = (HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing + 10) * (1 - p)
-        trailingInset = 10 * (1 - p)
+        trailingInset = HanlinMorphGeometry.panelTrailingInset
         cornerRadius = Self.lerp(HanlinMorphStyle.inputCornerRadius, HanlinMorphStyle.panelCornerRadius, p)
         gap = HanlinMorphStyle.panelInputSpacing * p
         // Both hosts use the EXACT same rectangle at the transfer point.

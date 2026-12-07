@@ -2,6 +2,55 @@ import XCTest
 
 @MainActor
 final class ReferenceConsumerUITests: XCTestCase {
+    /// Run on an iPhone simulator and on iPad (compact window separately).
+    /// The same physical send target must stay in the input before and after
+    /// opening the tall parameter page, with keyboard and without keyboard.
+    func testComposerSendContainedWithTallParametersRTLAndLTR() {
+        continueAfterFailure = false
+        for ltr in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabModelControlFixture", "-LabThinkingOverlayFixture"]
+            if ltr { app.launchArguments.append("-LabSentLTR") }
+            app.launch()
+            let body = element(app, "hanlin-organizer-input-body")
+            let send = app.buttons["lab-send"]
+            let model = app.buttons["lab-model-picker-button"]
+            let thinking = app.buttons["lab-thinking-shortcut"]
+            XCTAssertTrue(send.waitForExistence(timeout: 15))
+            func contained() {
+                XCTAssertTrue(body.exists && send.exists)
+                let b = body.frame, s = send.frame
+                XCTAssertGreaterThanOrEqual(s.minX, b.minX - 1)
+                XCTAssertLessThanOrEqual(s.maxX, b.maxX + 1)
+                XCTAssertGreaterThanOrEqual(s.minY, b.minY - 1)
+                XCTAssertLessThanOrEqual(s.maxY, b.maxY + 1)
+                XCTAssertTrue(model.exists && thinking.exists)
+                XCTAssertFalse(s.intersects(model.frame))
+                XCTAssertFalse(s.intersects(thinking.frame))
+                if ltr { XCTAssertGreaterThan(s.midX, b.midX) }
+                else { XCTAssertLessThan(s.midX, b.midX) }
+            }
+            contained()
+            let plus = app.buttons["hanlin-composer-general-menu"]
+            plus.tap()
+            let parameters = app.buttons["lab-tile-parameters"]
+            XCTAssertTrue(parameters.waitForExistence(timeout: 10))
+            if !parameters.isHittable { app.scrollViews["hanlin-composer-page-scroll"].swipeUp() }
+            parameters.tap()
+            XCTAssertTrue(element(app, "lab-temperature").waitForExistence(timeout: 10))
+            contained()
+            capture(ltr ? "compact-parameters-ltr" : "compact-parameters-rtl", app)
+            app.buttons["composer-toolbar-close"].tap()
+            let editor = app.textViews["hanlin-chat-input"]
+            XCTAssertTrue(editor.waitForExistence(timeout: 8))
+            editor.tap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+            contained()
+            capture(ltr ? "compact-keyboard-ltr" : "compact-keyboard-rtl", app)
+            app.terminate()
+        }
+    }
+
     func testNativeApprovalAndSources() {
         continueAfterFailure = false
         let app = XCUIApplication()

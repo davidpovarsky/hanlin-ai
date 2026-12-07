@@ -25,6 +25,32 @@ public struct HanlinMorphPresentation<Page: Hashable> {
 }
 
 public enum HanlinMorphGeometry {
+    /// Keep the original rear drawer's rounded shoulder on the send side
+    /// even when the action panel reaches the bottom-aligned launcher.
+    /// Logical trailing is the physical left edge in RTL.
+    public static let panelTrailingInset: CGFloat = 10
+
+    /// Reserve native action targets before asking the model label to fit.
+    /// The parent width is the actual local row, after all shell insets.
+    public struct ControlRowBudget: Equatable {
+        public let modelMaximumWidth: CGFloat
+        public let controlWidth: CGFloat
+        public let spacing: CGFloat
+    }
+
+    public static func controlRowBudget(width: CGFloat, fixedControlCount: Int,
+                                        spacing: CGFloat) -> ControlRowBudget {
+        let width = finiteHeight(width)
+        let count = CGFloat(max(0, fixedControlCount))
+        guard count > 0 else {
+            return .init(modelMaximumWidth: width, controlWidth: 0, spacing: 0)
+        }
+        let control = min(HanlinMorphStyle.inputControlHitSize, width / count)
+        let gap = min(finiteHeight(spacing), max(0, width - control * count) / count)
+        return .init(modelMaximumWidth: max(0, width - count * (control + gap)),
+                     controlWidth: control, spacing: gap)
+    }
+
     private static func finiteHeight(_ value: CGFloat) -> CGFloat {
         value.isFinite ? max(0, value) : 0
     }
@@ -165,6 +191,65 @@ public enum HanlinMorphGeometry {
                                    layoutDirection: LayoutDirection) -> Bool {
         isBackSwipe(horizontal: layoutDirection == .rightToLeft ? horizontal : -horizontal,
                     vertical: vertical)
+    }
+}
+
+/// One bounded row for both the app and the Lab. First child is the
+/// compressible model source, last child is the anchored send/stop action.
+/// Optional intermediate controls can sit next to the model (Lab thinking)
+/// or in the trailing action group (app tools/microphone).
+public struct HanlinComposerControlLayout: Layout {
+    public let spacing: CGFloat
+    public let adjacentToModel: Int
+
+    public init(spacing: CGFloat = HanlinMorphStyle.inputControlsSpacing,
+                adjacentToModel: Int = 0) {
+        self.spacing = spacing
+        self.adjacentToModel = max(0, adjacentToModel)
+    }
+
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews,
+                             cache: inout ()) -> CGSize {
+        let height = HanlinMorphStyle.inputControlHitSize
+        guard let model = subviews.first else { return .zero }
+        if let width = proposal.width, width.isFinite {
+            return CGSize(width: max(0, width), height: height)
+        }
+        let ideal = model.sizeThatFits(.init(width: nil, height: height)).width
+        let natural = max(0, ideal.isFinite ? ideal : 0)
+            + CGFloat(max(0, subviews.count - 1)) * (height + spacing)
+        return CGSize(width: natural, height: height)
+    }
+
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize,
+                              subviews: Subviews, cache: inout ()) {
+        guard let model = subviews.first else { return }
+        let height = HanlinMorphStyle.inputControlHitSize
+        let fixedCount = max(0, subviews.count - 1)
+        let budget = HanlinMorphGeometry.controlRowBudget(width: bounds.width,
+            fixedControlCount: fixedCount, spacing: spacing)
+        let maxWidth = budget.modelMaximumWidth
+        let modelSize = model.sizeThatFits(.init(width: maxWidth, height: height))
+        let modelWidth = min(maxWidth, max(0, modelSize.width.isFinite ? modelSize.width : 0))
+        model.place(at: CGPoint(x: bounds.minX + modelWidth / 2, y: bounds.midY),
+                    anchor: .center, proposal: .init(width: modelWidth, height: height))
+        let adjacent = min(adjacentToModel, max(0, fixedCount - 1))
+        let trailingCount = fixedCount - adjacent
+        for (index, child) in subviews.dropFirst().enumerated() {
+            let x: CGFloat
+            if index < adjacent {
+                x = bounds.minX + modelWidth + budget.spacing
+                    + CGFloat(index) * (budget.controlWidth + budget.spacing)
+            } else {
+                x = bounds.maxX - CGFloat(trailingCount - (index - adjacent)) * budget.controlWidth
+                    - CGFloat(trailingCount - (index - adjacent) - 1) * budget.spacing
+            }
+            // SwiftUI mirrors custom Layout placements in RTL. Use the
+            // center anchor so native hit targets share the same frame.
+            child.place(at: CGPoint(x: x + budget.controlWidth / 2, y: bounds.midY),
+                        anchor: .center,
+                        proposal: .init(width: budget.controlWidth, height: height))
+        }
     }
 }
 
@@ -741,9 +826,15 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                         // An overlapping material must not draw a second
                         // border through the editor's text and controls.
                         .mask {
-                            Rectangle().padding(.top,
-                                max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing)
-                                * (presentsDrawer ? HanlinDrawerMorphGeometry.clamp(progress) : (renderedIsExpanded ? 1 : 0)))
+                            ZStack(alignment: .trailing) {
+                                Rectangle().padding(.top,
+                                    max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing)
+                                    * (presentsDrawer ? HanlinDrawerMorphGeometry.clamp(progress) : (renderedIsExpanded ? 1 : 0)))
+                                // Preserve the exposed rounded shoulder on
+                                // the send side rather than masking the
+                                // entire upper edge into one vertical wall.
+                                Rectangle().frame(width: HanlinMorphGeometry.panelTrailingInset)
+                            }
                         }
                         .allowsHitTesting(false)
                     }
@@ -838,6 +929,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 .allowsHitTesting(false)
         }
         .padding(.bottom, -panelGlassExtension)
+        .padding(.trailing, HanlinMorphGeometry.panelTrailingInset)
         // Keep the panel addressable without replacing the native toolbar and
         // page controls' own identifiers in the accessibility hierarchy.
         .accessibilityElement(children: .contain)

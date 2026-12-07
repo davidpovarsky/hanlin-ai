@@ -368,7 +368,7 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
 
     func sourceSize(in proposal: CGSize) -> CGSize {
         if proposal.width.isFinite && proposal.width <= 0 {
-            return CGSize(width: 44, height: 44)
+            return CGSize(width: 0, height: HanlinMorphStyle.inputControlHitSize)
         }
         let horizontalInset = HanlinMorphStyle.modelSourceHorizontalInset
         let width = proposal.width.isFinite && proposal.width > 0 ? proposal.width : 10_000
