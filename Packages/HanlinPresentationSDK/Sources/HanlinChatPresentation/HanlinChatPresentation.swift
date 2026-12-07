@@ -240,8 +240,11 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                 get: { controller.detent }, set: { controller.detent = $0 }))
             .presentationDragIndicator(.visible)
             .presentationContentInteraction(.scrolls)
-            .presentationBackgroundInteraction(config.backgroundInteraction)
-            .presentationPlacement(config.placement.systemValue)
+            // Compact sheets are modal: background interaction and an explicit
+            // leading placement can overlap the host's navigation controls,
+            // especially in RTL when the keyboard expands the sheet.
+            .presentationBackgroundInteraction(hostAllowsInspector ? config.backgroundInteraction : .disabled)
+            .presentationPlacement(hostAllowsInspector ? config.placement.systemValue : .automatic)
         let decorated = base.modifier(HanlinSheetSurface(appearance: config.sheetAppearance))
         if let transition {
             decorated.navigationTransition(.zoom(sourceID: transition.sourceID, in: transition.namespace))
@@ -270,13 +273,8 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                     .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
                     .accessibilityIdentifier("hanlin-presentation-switch")
                 }
-                Button(action: controller.dismiss) {
-                    Image(systemName: "xmark")
-                        .frame(minWidth: 28, minHeight: 28)
-                }
-                .buttonStyle(.glass)
-                .accessibilityLabel(labels.close)
-                .accessibilityIdentifier("hanlin-presentation-close")
+                HanlinPanelCloseButton(controller: controller, mode: mode,
+                                       compact: !hostAllowsInspector, label: labels.close)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
@@ -287,6 +285,30 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
         // A structural identifier must not replace the controls' own AX IDs.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
+    }
+}
+
+/// Resolve native dismissal inside the presented environment, rather than the
+/// presenting host. The controller still owns the handoff state and onDismiss.
+@MainActor
+private struct HanlinPanelCloseButton: View {
+    @Environment(\.dismiss) private var nativeDismiss
+    let controller: HanlinChatPresentationController
+    let mode: HanlinChatPresentationMode
+    let compact: Bool
+    let label: String
+
+    var body: some View {
+        Button {
+            controller.dismiss()
+            if compact && mode == .sheet { nativeDismiss() }
+        } label: {
+            Image(systemName: "xmark")
+                .frame(minWidth: 28, minHeight: 28)
+        }
+        .buttonStyle(.glass)
+        .accessibilityLabel(label)
+        .accessibilityIdentifier("hanlin-presentation-close")
     }
 }
 
