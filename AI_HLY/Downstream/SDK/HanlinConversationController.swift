@@ -337,6 +337,61 @@ public final class HanlinConversationController {
         sessionOwner.consent.answer(id: id, allowed: allowed)
     }
 
+
+    /// Captures an existing canonical run. An optional target must be this
+    /// owner's original root or one of its already admitted child Sessions.
+    public func interventionScope(for session: HanlinHostSession? = nil) throws -> HanlinAgentInterventionScope {
+        let captured = try interventionRequest()
+        return try sessionOwner.interventionScope(target: session, request: captured.request,
+                                                   modelContext: application.modelContainer.mainContext)
+    }
+
+    /// Forwards the original UUID, payload and sequence unchanged. The returned
+    /// receipt records original queue admission, not provider output or a tool effect.
+    /// Cancelling this caller does not withdraw an already submitted request.
+    public func submitIntervention(_ intervention: HanlinAgentInterventionRequest) async throws
+        -> HanlinAgentInterventionEvent {
+        let captured = try interventionRequest()
+        let receipt = try await sessionOwner.submitIntervention(intervention, request: captured.request,
+                                                                modelContext: application.modelContainer.mainContext)
+        try requireInterventionRequest(captured)
+        return receipt
+    }
+
+    /// Reads the original ordered receipts without resuming or recreating a run.
+    public func interventionEvents(in scope: HanlinAgentInterventionScope) async throws
+        -> [HanlinAgentInterventionEvent] {
+        let captured = try interventionRequest()
+        let events = try await sessionOwner.interventionEvents(in: scope, request: captured.request,
+                                                               modelContext: application.modelContainer.mainContext)
+        try requireInterventionRequest(captured)
+        return events
+    }
+
+    private func interventionRequest() throws
+        -> (request: HanlinAppAgentSessionOwner.Request, beginToken: UUID) {
+        try Task.checkCancellation()
+        guard !conversationWasDeleted, let admission = lastAdmission, let beginToken = lastRequestID,
+              admission.conversationID == conversationID else { throw HanlinHostError.staleContext }
+        let record = try currentRecord()
+        // The controller's begin token and the coordinator's UI run are distinct
+        // original identities. Capture both; neither can stand in for the other.
+        return (.init(conversation: record, conversationID: conversationID, sceneID: sceneID,
+                      rowID: admission.responseRowID, uiRunID: admission.uiRunID,
+                      temporary: isTemporary, interaction: nil), beginToken)
+    }
+
+    private func requireInterventionRequest(
+        _ captured: (request: HanlinAppAgentSessionOwner.Request, beginToken: UUID)) throws {
+        let current = try interventionRequest(), request = captured.request
+        guard current.beginToken == captured.beginToken,
+              current.request.conversation === request.conversation,
+              current.request.uiRunID == request.uiRunID, current.request.rowID == request.rowID,
+              current.request.sceneID == request.sceneID, current.request.temporary == request.temporary else {
+            throw HanlinHostError.staleContext
+        }
+    }
+
     public func refreshHistory() throws {
         guard !conversationWasDeleted else { throw HanlinApplicationError.conversationNotFound(conversationID) }
         guard activeToken == nil else { throw HanlinHostError.duplicateInvocation }

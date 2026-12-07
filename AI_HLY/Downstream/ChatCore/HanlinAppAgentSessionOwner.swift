@@ -452,6 +452,83 @@ final class HanlinAppAgentSessionOwner {
         }
     }
 
+
+    /// A local fence over the existing request and original Session. Capturing
+    /// it does not admit an intervention or create a new execution identity.
+    private struct InterventionAccess {
+        let generation: UUID
+        let binding: DataAccessBinding
+        let parent: HanlinAgentSession
+        let target: HanlinAgentSession
+    }
+
+    /// Exposes only an already running root or an actually registered child.
+    /// The original Session remains responsible for step/sequence admission.
+    func interventionScope(target identity: HanlinHostSession? = nil, request: Request,
+                           modelContext: ModelContext) throws -> HanlinAgentInterventionScope {
+        let access = try captureInterventionAccess(target: identity, request: request, modelContext: modelContext)
+        guard activeUIRunID == request.uiRunID, let runID = access.target.currentRunID,
+              access.target !== access.parent || activeCanonicalRunID == runID else {
+            throw HanlinHostError.staleContext
+        }
+        return .init(session: access.target.identity, runID: runID)
+    }
+
+    func submitIntervention(_ intervention: HanlinAgentInterventionRequest, request: Request,
+                            modelContext: ModelContext) async throws -> HanlinAgentInterventionEvent {
+        let access = try captureInterventionAccess(target: intervention.scope.session,
+            request: request, modelContext: modelContext)
+        let receipt = try await access.target.submitIntervention(intervention)
+        try requireInterventionAccess(access)
+        return receipt
+    }
+
+    func interventionEvents(in scope: HanlinAgentInterventionScope, request: Request,
+                            modelContext: ModelContext) async throws -> [HanlinAgentInterventionEvent] {
+        let access = try captureInterventionAccess(target: scope.session, request: request, modelContext: modelContext)
+        let events = try await access.target.interventionEvents(runID: scope.runID)
+        try requireInterventionAccess(access)
+        return events
+    }
+
+    private func captureInterventionAccess(target identity: HanlinHostSession?, request: Request,
+                                          modelContext: ModelContext) throws -> InterventionAccess {
+        guard let binding = dataAccessBinding, let parent = session else { throw HanlinHostError.staleContext }
+        try requireDataAccess(binding.access, request: request, modelContext: modelContext)
+        let target: HanlinAgentSession
+        if let identity, identity != parent.identity {
+            guard let child = childSessions[identity.id], child.identity == identity else {
+                throw HanlinHostError.staleContext
+            }
+            target = child
+        } else { target = parent }
+        let access = InterventionAccess(generation: revocationGeneration, binding: binding,
+                                        parent: parent, target: target)
+        try requireInterventionAccess(access)
+        return access
+    }
+
+    private func requireInterventionAccess(_ access: InterventionAccess) throws {
+        try requireDataAccess(access.binding.access, request: access.binding.request,
+                              modelContext: access.binding.context)
+        guard revocationGeneration == access.generation, session === access.parent,
+              !access.parent.isInvalidated, !access.target.isInvalidated,
+              contextGeneration == access.parent.identity.context.generation,
+              access.parent.identity.conversationID == access.binding.request.conversationID,
+              access.parent.identity.context.sceneID == access.binding.request.sceneID,
+              access.target.identity.context.namespace == access.binding.access.namespace,
+              access.target.identity.context.sceneID == access.binding.request.sceneID else {
+            throw HanlinHostError.staleContext
+        }
+        if access.target !== access.parent {
+            guard childSessions[access.target.identity.id] === access.target else { throw HanlinHostError.staleContext }
+            try requireDelegationParent(access.parent, request: access.binding.request,
+                                        modelContext: access.binding.context, access: access.binding.access)
+        }
+        // Normal root EOF keeps this exact owner available for original receipt
+        // reads/retries. Stop, replacement and a lost child's parent stay revoked.
+    }
+
     private func requireAttachmentDataAccess(_ access: DataAccess, uiRunID: UUID) throws {
         guard let binding = dataAccessBinding, binding.access == access, binding.attachmentsOpen,
               binding.request.uiRunID == uiRunID else { throw HanlinHostError.staleContext }
