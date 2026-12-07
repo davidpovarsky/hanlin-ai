@@ -7,7 +7,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
-    case openUI, a2uiForm, reasoningOnly, timingOnly
+    case openUI, a2uiForm, reasoningOnly, timingOnly, workPlan
     case activityWebSearch, activityComputer, activityTerminal, activityParallel,
          activityDelegation, activityApproval, activityFailure, activityCancellation, activityCreative, activityAll
 
@@ -30,6 +30,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
+        case .workPlan: "תוכנית עבודה · Work plan"
         case .openUI: "OpenUI · native interactive tabs"
         case .a2uiForm: "A2UI · native form and action"
         case .reasoningOnly: "Thinking · public summary, no tools"
@@ -61,6 +62,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     }
     var text: String {
         switch self {
+        case .workPlan: "This local demonstration shows a public work plan. Each status changes only when the corresponding presentation phase actually happens. No external model or tool is connected."
         case .openUI: LabRichFixtures.openUIAnswer
         case .reasoningOnly: "A local answer with a public activity summary and no tools. Open its elapsed-work header to read the summary."
         case .timingOnly: "A local answer with measured work time but no public activity summary."
@@ -96,6 +98,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         case .slowStream: return (.words, 450, 0.5)
         case .longThinking: return (.words, 75, 12)
         case .reasoningOnly, .timingOnly: return (.words, 75, 3)
+        case .workPlan: return (.words, 180, 2.5)
         case .activityPhases: return (.words, 75, 9)
         case .unicode: return (.characters, 45, 1)
         default: return (.words, 75, 2)

@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import HanlinPresentationKit
+import HanlinChatUI
 
 /// The production Hanlin morph cards' exact typography, spacing, dimensions,
 /// ordering conventions and colors, using the public SDK design tokens.
@@ -95,26 +96,38 @@ struct LabModePanel: View {
                 toggle(hebrew ? "חיפוש באינטרנט" : "Web search", hebrew ? "מידע ומקורות עדכניים" : "Current information and sources", "globe", value: Binding(get: { store.searchEnabled }, set: { store.searchEnabled = $0 }))
             case "thinking":
                 toggle(hebrew ? "חשיבה מתקדמת" : "Deep thinking", hebrew ? "ניתוח ותכנון" : "Analysis and planning", "brain.head.profile", value: Binding(get: { store.thinkingEnabled }, set: { store.thinkingEnabled = $0 }))
+                HanlinThinkingLevelPicker(selection: Binding(get: { store.thinkingLength }, set: { store.thinkingLength = $0 }),
+                    capability: .init(supportsReasoning: true,supportsThinkingLengthMenu: true),
+                    tint: HanlinMorphStyle.azure)
+                    .environment(\.locale, Locale(identifier: hebrew ? "he" : "en"))
+                    .disabled(!store.thinkingEnabled)
+                    .padding(12)
+                    .background(Color(uiColor: .secondarySystemBackground),in: RoundedRectangle(cornerRadius: 15))
+
             case "creation":
                 toggle(hebrew ? "יצירה" : "Creation", hebrew ? "תמונה ושמע" : "Image and audio", "paintbrush.fill", value: Binding(get: { store.creationEnabled }, set: { store.creationEnabled = $0 }))
             default:
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text(hebrew ? "טמפרטורה" : "Temperature")
-                        Spacer()
-                        Text(store.temperature, format: .number.precision(.fractionLength(1))).monospacedDigit().foregroundStyle(.secondary)
-                    }
-                    Slider(value: Binding(get: { store.temperature }, set: { store.temperature = $0 }), in: 0...2, step: 0.1)
-                        .tint(HanlinMorphStyle.azure)
+                VStack(alignment: .leading, spacing: 10) {
+                    HanlinInferenceValueControl(hebrew ? "טמפרטורה" : "Temperature",
+                        value: Binding(get: { store.temperature },set: { store.temperature = $0 }),
+                        spec: LabInferenceContract.temperature,
+                        format: { $0.formatted(.number.precision(.fractionLength(2))) })
                         .accessibilityIdentifier("lab-temperature")
-                    HStack {
-                        Text(hebrew ? "תקציב תשובה" : "Response budget")
-                        Spacer()
-                        Text("\(store.tokenBudget)").monospacedDigit().foregroundStyle(.secondary)
-                    }
-                    Stepper(value: Binding(get: { store.tokenBudget }, set: { store.tokenBudget = $0 }), in: 512...8192, step: 512) {
-                        Text(hebrew ? "טוקנים" : "Tokens").font(.subheadline)
-                    }
+                    Divider()
+                    HanlinInferenceValueControl("Top P",
+                        value: Binding(get: { store.topP },set: { store.topP = $0 }),
+                        spec: LabInferenceContract.topP,
+                        format: { $0.formatted(.number.precision(.fractionLength(2))) })
+                        .accessibilityIdentifier("lab-top-p")
+                    Divider()
+                    HanlinInferenceValueControl(hebrew ? "מגבלת טוקני פלט" : "Output token limit",
+                        value: Binding(get: { Double(store.tokenBudget) },set: { store.tokenBudget = Int($0) }),
+                        spec: LabInferenceContract.maxTokens,
+                        format: { Int($0).formatted() })
+                        .accessibilityIdentifier("lab-token-budget")
+                    Button(hebrew ? "איפוס פרמטרים" : "Reset parameters") { store.resetParameters() }
+                        .font(.footnote)
+                        .accessibilityIdentifier("lab-reset-inference")
                 }
                 .padding(13)
                 .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 15))

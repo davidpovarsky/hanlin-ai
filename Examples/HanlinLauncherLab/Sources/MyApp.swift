@@ -23,6 +23,7 @@ struct LabMessage: Identifiable {
     var text: String
     var selections: [LabPluginSelection] = []
     var selectedConfigurations: [HanlinCapabilityAttachment] = []
+    var inferenceSettings: LabInferenceSnapshot? = nil
     var imageAttachments: [LabImageAttachment] = []
     var fileAttachments: [LabFileAttachment] = []
     var responseStartedAt: Date? = nil
@@ -420,6 +421,7 @@ final class LabSession {
         guard (!value.isEmpty || !images.isEmpty || !files.isEmpty), !isResponseActive else { return }
         let chosen = plugins.selected
         let configurations = plugins.attachments
+        let inference = plugins.inferenceSnapshot
         let sentImages = images
         let sentFiles = files
         let pluginNames = chosen.map { $0.title + " — " + $0.mode(true) }.joined(separator: "\n- ")
@@ -432,7 +434,7 @@ final class LabSession {
         // NOT delete the local copies or evict their thumbnail cache.
         clearMedia(retireFiles: false)
         begin(user: .init(isUser: true, text: value, selections: chosen,
-                         selectedConfigurations: configurations,
+                         selectedConfigurations: configurations, inferenceSettings: inference,
                          imageAttachments: sentImages, fileAttachments: sentFiles),
               answer: answer, fixture: nil, chunks: .words, interval: 45,
               wait: 1.8, deferResponse: deferResponse)
@@ -457,11 +459,16 @@ final class LabSession {
         } else { continueStream() }
     }
 
+    private var currentPlanRequested = false
+    private var currentPlanHebrew = true
+
     private func begin(user: LabMessage, answer: String, fixture: ResponseFixture?,
                        chunks: ChunkStyle, interval: Double, wait: Double, deferResponse: Bool = false) {
         generation = UUID()
         streamTask?.cancel()
         responseFixture = fixture
+        currentPlanRequested = fixture == .workPlan || (fixture == nil && user.inferenceSettings?.thinkingEnabled == true)
+        currentPlanHebrew = HanlinMessageDirection.isRightToLeft(user.text,fallback: true)
         activityEvents = fixture?.activityScenario?.events ?? []
         activityCursor = 0
         isDemoResponse = fixture != nil
@@ -493,6 +500,7 @@ final class LabSession {
             if fixture == .reasoningOnly || fixture == .longThinking {
                 LabActivityReceipts.publicReasoning(in: &run, now: started)
             }
+            if currentPlanRequested { LabActivityReceipts.publishSamplePlan(in: &run,hebrew: currentPlanHebrew,now: started) }
             response.agentRun = run
             response.activityState = newActivityState(for: response.id)
         }
@@ -586,15 +594,22 @@ final class LabSession {
         guard let index = responseIndex, demoCursor < demoChunks.count else { return }
         messages[index].text += demoChunks[demoCursor]
         if messages[index].text.contains(where: { !$0.isWhitespace }) {
-            updateRun(index) { LabActivityReceipts.answerStarted(in: &$0) }
+            updateRun(index) {
+                LabActivityReceipts.advanceSamplePlan(to: 1,in: &$0)
+                LabActivityReceipts.answerStarted(in: &$0)
+            }
         }
         demoCursor += 1
+        if demoCursor == demoChunks.count { updateRun(index) { LabActivityReceipts.advanceSamplePlan(to: 2,in: &$0) } }
     }
 
     private func finish() {
         if let index = responseIndex {
             messages[index].isThinking = false
-            updateRun(index) { LabActivityReceipts.finish(.completed, in: &$0) }
+            updateRun(index) {
+                LabActivityReceipts.advanceSamplePlan(to: 3,in: &$0)
+                LabActivityReceipts.finish(.completed, in: &$0)
+            }
             if responseFixture == .a2uiForm { installLocalForm(for: index) }
             if responseFixture?.includesImages == true {
                 messages[index].showsResponsePhotos = true
@@ -868,6 +883,8 @@ private struct LabReader: View {
 @MainActor
 private struct LabExperimentRoot: View {
     @State private var session = LabSession()
+    @State private var remoteHistory = LabRemoteHistory()
+    @State private var remotePreview: LabRemoteConversation?
     @State private var hebrew = true
     @State private var showsLauncherLab = false
     @State private var showsPluginCenter = false
@@ -897,7 +914,20 @@ private struct LabExperimentRoot: View {
                     Label(hebrew ? "השיחה הנוכחית" : "Current chat", systemImage: "bubble.left")
                         .foregroundStyle(.secondary)
                 }
+                LabRemoteHistorySection(history: remoteHistory,hebrew: hebrew) { remotePreview = $0 }
                 Section {
+                    Button {
+                        guard !session.isResponseActive else { return }
+                        for i in 1...8 {
+                            session.messages.append(.init(isUser: true,text: hebrew ? "הודעת ניווט לדוגמה \(i)" : "Navigation sample \(i)"))
+                            session.messages.append(.init(isUser: false,text: hebrew ? "תשובת הדגמה מקומית. בחר בסרגל הניווט כדי לחזור להודעה." : "Local sample response. Use the index rail to return to this message."))
+                        }
+                        compactColumn = .detail
+                    } label: {
+                        Label(hebrew ? "הוסף הודעות לבדיקת ניווט" : "Add messages for navigation",systemImage: "list.bullet")
+                    }
+                    .disabled(session.isResponseActive)
+                    .accessibilityIdentifier("lab-navigation-fixture")
                     Button { showsPluginCenter = true } label: {
                         Label("Plugin Center", systemImage: "square.grid.2x2")
                     }
@@ -960,6 +990,14 @@ private struct LabExperimentRoot: View {
             if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }
             session.loadDrawerFixture()
             session.loadScrollStabilityFixture()
+            if ProcessInfo.processInfo.arguments.contains("-LabHistoryLoadFixture") {
+                columnVisibility = .all
+                remoteHistory.request(clearCache: true)
+            }
+            if ProcessInfo.processInfo.arguments.contains("-LabWorkPlanFixture") {
+                session.selectFixture(.workPlan)
+                session.runDemo()
+            }
             if ProcessInfo.processInfo.arguments.contains("-LabReasoningOnlyFixture") {
                 session.loadPresentationAcceptanceFixture(reasoningOnly: true)
             } else if ProcessInfo.processInfo.arguments.contains("-LabTimingOnlyFixture") {
@@ -983,6 +1021,23 @@ private struct LabExperimentRoot: View {
                 }
             }
             #endif
+        }
+        .task(id: remoteHistory.requestID) {
+            if let id = remoteHistory.requestID { await remoteHistory.load(id,hebrew: hebrew) }
+        }
+        .sheet(item: $remotePreview) { record in
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading,spacing: 16) {
+                        Text(record.snippet).font(.caption).foregroundStyle(.secondary)
+                        HanlinAssistantMessageBubble(isResponding: false) { Text(record.answer) }
+                    }.padding(20)
+                }
+                .navigationTitle(record.title)
+                .toolbar { ToolbarItem(placement: .confirmationAction) {
+                    Button(hebrew ? "סגור" : "Done") { remotePreview = nil }
+                } }
+            }
         }
         .fullScreenCover(isPresented: $showsPluginCenter) {
             LabPluginLibrary(store: session.plugins, hebrew: hebrew)
@@ -1028,6 +1083,9 @@ private struct LabChat: View {
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
+    @State private var showsMessageIndex = false
+    @State private var indexSelection: UUID?
+    @State private var indexAllMessages = false
     @State private var transcriptPosition = ScrollPosition(edge: .bottom)
     @State private var transcriptFollow = ChatAutoFollowController()
     @State private var sendFrames = HanlinSendFrameStore()
@@ -1042,6 +1100,21 @@ private struct LabChat: View {
     @State private var flightMilliseconds: Double = 800
     @State private var flightComposerFrame: CGRect?
     @State private var flightLiveComposerFrame: CGRect?
+
+    private var messageIndexEntries: [HanlinMessageIndexEntry] {
+        session.messages.compactMap { message in
+            guard (indexAllMessages || message.isUser), !session.isPendingResponse(message.id) else { return nil }
+            let text = message.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return .init(id: message.id,preview: text.isEmpty ? (hebrew ? "קבצים מצורפים" : "Attachments") : String(text.prefix(140)))
+        }
+    }
+
+    private func navigateToMessage(_ id: UUID) {
+        guard flightID == nil,session.messages.contains(where: { $0.id == id }) else { return }
+        holdSendAnchor = false
+        transcriptFollow.pauseFollowing(reason: "message-index")
+        transcriptPosition.scrollTo(id: id,anchor: .top)
+    }
 
     private var liquidFrameDiagnostic: String {
         #if targetEnvironment(simulator)
@@ -1566,6 +1639,28 @@ private struct LabChat: View {
                     if let id = sendAnchorID { await positionSentMessage(id) }
                 }
                 .onDisappear { resetSendAnchor(); transcriptFollow.invalidateLayout() }
+                .overlay(alignment: .trailing) {
+                    if showsMessageIndex && !isExpanded && flightID == nil && !messageIndexEntries.isEmpty {
+                        VStack(alignment: .trailing,spacing: 8) {
+                            HStack(spacing: 6) {
+                                Button {
+                                    indexAllMessages.toggle()
+                                    indexSelection = nil
+                                } label: {
+                                    Image(systemName: indexAllMessages ? "text.bubble" : "person.crop.circle")
+                                }
+                                .accessibilityLabel(hebrew ? "שנה סינון הודעות" : "Change message filter")
+                                .accessibilityIdentifier("lab-index-filter")
+                                Button { showsMessageIndex = false } label: { Image(systemName: "xmark") }
+                                    .accessibilityIdentifier("lab-index-close")
+                            }
+                            .buttonStyle(.borderless).font(.caption)
+                            HanlinMessageIndexScrubber(entries: messageIndexEntries,selection: $indexSelection,
+                                hebrew: hebrew,onSelect: navigateToMessage)
+                        }
+                        .padding(.trailing,8)
+                    }
+                }
             } composer: {
                 VStack(spacing: 0) {
                     HanlinMorphComposer(
@@ -1675,6 +1770,23 @@ private struct LabChat: View {
         }
         .hanlinResponseMotion(session.responseMotion)
         .hanlinChatAppearance(session.demoAppearance)
+        .toolbar {
+            if showsResponseControls && session.messages.count >= 3 {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showsMessageIndex.toggle()
+                        if showsMessageIndex {
+                            indexSelection = transcriptPosition.viewID(type: UUID.self)
+                        }
+                    } label: {
+                        Image(systemName: "list.bullet.rectangle")
+                    }
+                    .accessibilityLabel(hebrew ? "ניווט בין הודעות" : "Message navigation")
+                    .accessibilityIdentifier("lab-message-index-toggle")
+                    .disabled(flightID != nil)
+                }
+            }
+        }
         .onChange(of: session.pendingSendUserID) { old, new in
             if new == nil, let old, flightID == old { finishSendFlight(old) }
         }
@@ -1965,6 +2077,9 @@ private struct LabMessageRow: View {
                                 stoppedAt: session.isCurrent(message.id) ? session.demoPausedAt : nil))
                             .environment(\.hanlinActivityBranchVisible,
                                 !(session.isCurrent(message.id) && session.demoPaused))
+                    }
+                    if let run = message.agentRun {
+                        HanlinWorkPlanTimeline(plan: HanlinPublicWorkPlan(run: run),hebrew: direction == .rightToLeft)
                     }
                     if !message.text.isEmpty {
                         answerContent

@@ -29,8 +29,20 @@
 // SOFTWARE.
 
 import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import SwiftUI
+
+// Both app hosts compile this same app-internal source. The offline lab
+// cannot import the production persistence/provider bridge.
+#if HANLIN_UI_LAB
+struct HanlinThinkingPickerCapability: Equatable, Sendable {
+    let supportsReasoning: Bool
+    let supportsThinkingLengthMenu: Bool
+}
+#else
+typealias HanlinThinkingPickerCapability = HanlinComposerActionBridge.ModelCapabilitySnapshot
+#endif
 
 /// The original Composer's four existing effort values, presented vertically.
 /// The supplied binding is the only selected-value owner. This app-internal
@@ -38,7 +50,7 @@ import SwiftUI
 @MainActor
 struct HanlinThinkingLevelPicker: View {
     @Binding var selection: Int
-    let capability: HanlinComposerActionBridge.ModelCapabilitySnapshot
+    let capability: HanlinThinkingPickerCapability
     var tint: Color = .hanlinHLPurple
 
     @Environment(\.isEnabled) private var isEnabled
@@ -58,7 +70,7 @@ struct HanlinThinkingLevelPicker: View {
     private let railWidth: CGFloat = 44
 
     private struct InteractionContext: Equatable {
-        let capability: HanlinComposerActionBridge.ModelCapabilitySnapshot
+        let capability: HanlinThinkingPickerCapability
         let enabled: Bool
         let active: Bool
 

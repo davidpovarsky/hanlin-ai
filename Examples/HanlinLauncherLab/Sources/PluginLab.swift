@@ -204,15 +204,27 @@ final class LabPluginStore {
     private var configurations: [String: HanlinCapabilityAttachment] = [:]
     var searchEnabled = false
     var thinkingEnabled = false
+    var thinkingLength: Int = min(3,max(0,UserDefaults.standard.integer(forKey: "lab.thinkingLength"))) {
+        didSet { UserDefaults.standard.set(thinkingLength,forKey: "lab.thinkingLength") }
+    }
     var creationEnabled = false
-    var temperature: Double = 0.7
-    var tokenBudget = 4096
-    var parametersChanged: Bool { abs(temperature - 0.7) > 0.001 || tokenBudget != 4096 }
+    var temperature: Double = LabInferenceContract.temperature.defaultValue
+    var topP: Double = LabInferenceContract.topP.defaultValue
+    var tokenBudget = Int(LabInferenceContract.maxTokens.defaultValue)
+    var inferenceSnapshot: LabInferenceSnapshot {
+        .init(thinkingEnabled: thinkingEnabled, thinkingLength: thinkingLength,
+            temperature: LabInferenceContract.temperature.normalized(temperature),
+            topP: LabInferenceContract.topP.normalized(topP),
+            maxTokens: Int(LabInferenceContract.maxTokens.normalized(Double(tokenBudget))))
+    }
+    var parametersChanged: Bool { abs(temperature - LabInferenceContract.temperature.defaultValue) > 0.001
+        || abs(topP - LabInferenceContract.topP.defaultValue) > 0.001
+        || tokenBudget != Int(LabInferenceContract.maxTokens.defaultValue) }
     var modeCount: Int { [searchEnabled, thinkingEnabled, creationEnabled, parametersChanged].filter { $0 }.count }
     var attachments: [HanlinCapabilityAttachment] { selected.compactMap { configurations[$0.id] } }
     var descriptors: [HanlinComposerCapabilityDescriptor] { selected.map { $0.descriptor } }
 
-    func resetParameters() { temperature = 0.7; tokenBudget = 4096 }
+    func resetParameters() { temperature = LabInferenceContract.temperature.defaultValue; topP = LabInferenceContract.topP.defaultValue; tokenBudget = Int(LabInferenceContract.maxTokens.defaultValue) }
     func resetModes() { searchEnabled = false; thinkingEnabled = false; creationEnabled = false; resetParameters() }
     func selection(for attachment: HanlinCapabilityAttachment) -> LabPluginSelection? {
         selected.first { configurations[$0.id]?.id == attachment.id }

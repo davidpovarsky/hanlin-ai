@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 import HanlinAgentActivityCore
+import HanlinChatUI
 @testable import HanlinLauncherLab
 
 @MainActor @Suite("Lab reference consumer", .serialized)
@@ -142,5 +143,91 @@ struct LabSendPresentationGateTests {
         session.runDemo()
         #expect(session.pendingSendUserID == nil)
         #expect(session.messages.last?.agentRun != nil)
+    }
+}
+
+@MainActor @Suite("Selected chat components", .serialized)
+struct LabSelectedComponentTests {
+    @Test func parameterRangesSnapClampAndPreserveSentSettings() {
+        let store = LabPluginStore()
+        store.temperature = 1.13
+        store.topP = 0.81
+        store.tokenBudget = 16_384
+        let sent = store.inferenceSnapshot
+        #expect(sent.temperature == 1.15)
+        #expect(sent.topP == 0.8)
+        #expect(sent.maxTokens == 16_384)
+        #expect(LabInferenceContract.temperature.normalized(-100) == 0)
+        #expect(LabInferenceContract.temperature.normalized(.infinity) == 0.7)
+        #expect(LabInferenceContract.maxTokens.normalized(99_999) == 32_768)
+        #expect(store.parametersChanged)
+        store.resetParameters()
+        #expect(!store.parametersChanged)
+        #expect(sent.maxTokens == 16_384)
+    }
+
+    @Test func indexClampsAndUsesStableIdentity() {
+        let ids = (0..<12).map { _ in UUID() }
+        #expect(HanlinMessageIndex.index(at: -0.5,count: ids.count) == 0)
+        #expect(HanlinMessageIndex.index(at: 1.1,count: ids.count) == 11)
+        #expect(HanlinMessageIndex.index(at: 0.5,count: ids.count) == 6)
+        #expect(HanlinMessageIndex.index(at: .nan,count: ids.count) == nil)
+        #expect(HanlinMessageIndex.index(at: 0.4,count: 0) == nil)
+        let entries = ids.map { HanlinMessageIndexEntry(id: $0,preview: "Repeated text") }
+        #expect(Set(entries.map(\.id)).count == 12)
+    }
+
+    @Test func planFollowsActualPhaseAndNeverLeaksPrivateReasoning() {
+        var run = LabActivityReceipts.begin(groupID: UUID(),startedAt: .now)
+        LabActivityReceipts.publicReasoning(in: &run)
+        LabActivityReceipts.publishSamplePlan(in: &run,hebrew: true,now: .now)
+        let before = HanlinPublicWorkPlan(run: run)
+        #expect(before.steps.count == 3)
+        #expect(before.steps.map(\.status) == [.running,.pending,.pending])
+        LabActivityReceipts.advanceSamplePlan(to: 1,in: &run)
+        let during = HanlinPublicWorkPlan(run: run)
+        #expect(during.steps.map(\.id) == before.steps.map(\.id))
+        #expect(during.steps.map(\.status) == [.completed,.running,.pending])
+        LabActivityReceipts.finish(.cancelled,in: &run)
+        #expect(HanlinPublicWorkPlan(run: run).steps.map(\.status) == [.completed,.cancelled,.cancelled])
+    }
+
+    @Test func historyShowsSkeletonOnlyWithoutCacheAndIgnoresStaleRequests() async throws {
+        let history = LabRemoteHistory()
+        history.request(clearCache: true)
+        #expect(history.showsSkeleton)
+        let first = try #require(history.requestID)
+        await history.load(first,hebrew: true,delay: .milliseconds(1))
+        #expect(history.phase == .loaded)
+        #expect(!history.showsSkeleton)
+        let ids = history.records.map(\.id)
+        #expect(ids.count == 5)
+        history.request(clearCache: false,outcome: .failure)
+        #expect(!history.showsSkeleton)
+        let failed = try #require(history.requestID)
+        await history.load(first,hebrew: true,delay: .zero)
+        #expect(history.phase == .loading)
+        await history.load(failed,hebrew: true,delay: .zero)
+        #expect(history.phase == .failed)
+        #expect(history.records.map(\.id) == ids)
+        history.request(clearCache: true,outcome: .empty)
+        await history.load(try #require(history.requestID),hebrew: true,delay: .zero)
+        #expect(history.phase == .loaded && history.records.isEmpty && !history.showsSkeleton)
+    }
+
+    @Test func manualPlanStartsOnlyAfterSendArrival() throws {
+        let session = LabSession()
+        session.plugins.thinkingEnabled = true
+        session.plugins.temperature = 1.15
+        session.plugins.topP = 0.8
+        session.plugins.tokenBudget = 16384
+        session.send("שלום",deferResponse: true)
+        let id = try #require(session.pendingSendUserID)
+        #expect(session.messages.last?.agentRun == nil)
+        #expect(session.messages.dropLast().last?.inferenceSettings?.maxTokens == 16_384)
+        session.startPendingSend(for: id)
+        let run = try #require(session.messages.last?.agentRun)
+        #expect(HanlinPublicWorkPlan(run: run).steps.count == 3)
+        session.stop()
     }
 }

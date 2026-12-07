@@ -217,3 +217,101 @@ final class ReferenceConsumerUITests: XCTestCase {
         returned.name = "Completed rich row on return"; returned.lifetime = .keepAlways; add(returned)
     }
 }
+
+@MainActor
+final class SelectedComponentsUITests: XCTestCase {
+    private func element(_ app: XCUIApplication,_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+    private func capture(_ name: String,_ app: XCUIApplication) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name; shot.lifetime = .keepAlways; add(shot)
+    }
+    func testThinkingAndInferenceControls() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        let plus = app.buttons["hanlin-composer-general-menu"]
+        XCTAssertTrue(plus.waitForExistence(timeout: 15))
+        plus.tap()
+        let thinking = app.buttons["lab-tile-thinking"]
+        XCTAssertTrue(thinking.waitForExistence(timeout: 10))
+        thinking.tap()
+        let toggle = app.switches["lab-mode-toggle-thinking"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
+        if (toggle.value as? String) == "0" { toggle.tap() }
+        let picker = element(app,"hanlin-general-thinking-length-picker")
+        XCTAssertTrue(picker.waitForExistence(timeout: 8),app.debugDescription)
+        capture("39-thinking-levels",app)
+        let back = app.buttons["lab-composer-back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 8))
+        back.tap()
+        app.buttons["lab-tile-parameters"].tap()
+        let temperature = element(app,"lab-temperature")
+        let topP = element(app,"lab-top-p")
+        let tokens = element(app,"lab-token-budget")
+        XCTAssertTrue(temperature.waitForExistence(timeout: 8))
+        XCTAssertTrue(topP.exists && tokens.exists,app.debugDescription)
+        let old = temperature.value as? String
+        temperature.coordinate(withNormalizedOffset: CGVector(dx:0.15,dy:0.52)).tap()
+        XCTAssertNotEqual(temperature.value as? String,old)
+        capture("39-inference-parameters",app)
+    }
+
+    func testPublicPlanCompletesAndCollapses() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabWorkPlanFixture"]
+        app.launch()
+        let plan = app.buttons["hanlin-work-plan-toggle"]
+        XCTAssertTrue(plan.waitForExistence(timeout: 15),app.debugDescription)
+        capture("39-plan-visible",app)
+        let complete = NSPredicate(format:"value == %@", "3/3")
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:complete,object:plan)],timeout:20),.completed)
+        plan.tap()
+        capture("39-plan-collapsed",app)
+        plan.tap()
+        XCTAssertTrue(element(app,"hanlin-work-plan-toggle").exists)
+    }
+
+    func testMessageIndexJumpsToActualMessage() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabScrollStabilityFixture"]
+        app.launch()
+        let toggle = app.buttons["lab-message-index-toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 15))
+        toggle.tap()
+        let rail = element(app,"hanlin-message-index")
+        XCTAssertTrue(rail.waitForExistence(timeout: 8),app.debugDescription)
+        rail.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.02)).tap()
+        let expected = NSPredicate(format:"value == %@", "1 / 12")
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:expected,object:rail)],timeout:8),.completed)
+        XCTAssertTrue(app.staticTexts["Earlier message 0"].exists)
+        capture("39-message-index-first",app)
+        app.buttons["lab-index-close"].tap()
+        XCTAssertFalse(rail.exists)
+    }
+
+    func testRemoteHistoryLoadsAndRetainsRows() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabHistoryLoadFixture"]
+        app.launch()
+        let menu = app.buttons["lab-remote-history-menu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 15),app.debugDescription)
+        menu.tap()
+        let cold = app.buttons["lab-history-cold-load"]
+        XCTAssertTrue(cold.waitForExistence(timeout: 8))
+        cold.tap()
+        let loading = element(app,"hanlin-sidebar-loading")
+        XCTAssertTrue(loading.waitForExistence(timeout: 3))
+        capture("39-history-skeleton",app)
+        let loaded = app.buttons.matching(identifier:"lab-remote-conversation").firstMatch
+        XCTAssertTrue(loaded.waitForExistence(timeout: 10),app.debugDescription)
+        XCTAssertFalse(loading.exists)
+        capture("39-history-loaded",app)
+        loaded.tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format:"label CONTAINS %@", "שיחת דוגמה בלבד")).firstMatch.waitForExistence(timeout: 8))
+    }
+}
