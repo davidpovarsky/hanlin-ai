@@ -224,8 +224,7 @@ public struct HanlinShowMiniAppSnippetIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> & ShowsSnippetIntent {
-        let json = try HanlinJSONValue.decodeCanonicalJSON(Data(parametersJSON.utf8), limits: .unbounded)
-        let parameters = try HanlinValue(jsonValue: json)
+        let parameters = try HanlinShortcutValueCodec.decode(parametersJSON, as: .json, limits: .canonical)
         let request = HanlinNativePresentationRequest(identity: miniApp.identity, kind: .snippet,
             actionName: miniApp.actionName, inputText: text, parameters: parameters)
         guard let snapshot = try HanlinScriptExtensionStore().load() else { throw HanlinNativePresentationError.unavailable }
@@ -250,7 +249,7 @@ public struct HanlinRunMiniAppSnippetIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
-        let parameters = try HanlinShortcutValueCodec.decode(parametersJSON, as: .json)
+        let parameters = try HanlinShortcutValueCodec.decode(parametersJSON, as: .json, limits: .canonical)
         let request = HanlinNativePresentationRequest(identity: miniApp.identity, kind: .snippet,
             actionName: miniApp.actionName, inputText: text, parameters: parameters, requiresConfirmation: true)
         let store = try HanlinScriptExtensionStore()
