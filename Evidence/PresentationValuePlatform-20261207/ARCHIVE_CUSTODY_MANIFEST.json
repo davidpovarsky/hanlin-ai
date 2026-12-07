@@ -1,0 +1,47 @@
+{
+  "createdAt": "2026-12-07T20:27:20.763531+00:00",
+  "sourceEvidenceCommit": "a05a8d32f1b93ce066a733ec7dfb70a8f79a26a9",
+  "status": "BLOCKED_SINGLE_ATTEMPT_NO_RETRY",
+  "files": [
+    {
+      "path": "delivery/ARCHIVE_CONTENT_MANIFEST.json",
+      "bytes": 42641,
+      "sha256": "08fd54c62e7232b0387e68d57e8ada03ace1f73bdcb828def7165b3a839a7413"
+    },
+    {
+      "path": "delivery/ARCHIVE_PACK_RESULT.json",
+      "bytes": 2145,
+      "sha256": "07042a5a1ebfbe741956477bd9d04370bcd791f4fa7c6e14436d397a18b9ed80"
+    },
+    {
+      "path": "delivery/archive-pack.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "delivery/SOURCE_PUBLICATION.json",
+      "bytes": 249,
+      "sha256": "0e30b5d548f37d3cf7edad1948ea144d9bbc9379af34693d7f70e006046808d1"
+    },
+    {
+      "path": "delivery/archive-custody-01/PUT_RESULT.json",
+      "bytes": 3250,
+      "sha256": "b47228022819910f036b6caab0b61b397232084c70c8437ddf6673dc968d4d3f"
+    },
+    {
+      "path": "delivery/archive-custody-01/put.log",
+      "bytes": 2174,
+      "sha256": "391d545214c98f0acc4de718db4f66373ac88919fb5a1155d014840ce4d2fbf8"
+    },
+    {
+      "path": "Controllers/archive-pack.py",
+      "bytes": 5408,
+      "sha256": "ec1472f73f10dd51606897f5b5f56ceef3180336ca15ecc23bc300d01ed1788d"
+    },
+    {
+      "path": "Controllers/archive-put.py",
+      "bytes": 2289,
+      "sha256": "b34349173f367efc5aa8e715fbc3216c0411323fef720802208d461dca9df992"
+    }
+  ]
+}

@@ -91,3 +91,12 @@ The compact proof contains original source files, original and private manifests
 Encrypted archive status is recorded separately. No upload or restoration is claimed until the original immutable helper and actual content/metadata readback finish. Local original artifacts remain retained.
 
 Next consumer work must use the original shared renderer, state/commit acknowledgment and ownership contracts. This gate does not certify OpenUI Share forms, AI operation dispatch, a mounted TaskWorkspace consumer, or an OS Shortcuts workflow.
+
+
+## Archive custody update — 2026-12-07 20:24 UTC
+
+A closed metadata-preserving archive was prepared successfully: 136 entries, 24,020,118 logical bytes, TAR 5,871,188 bytes, SHA-256 `b7d025129728fac52287145f0a2839fcb208a960b8afe251da0c5cee5934d8c9`. It contains the actual linked baseline probe and final test bundle, complete original source/test target closure, raw logs, original manifests, XML, controllers, and the preserved metadata correction. Source content and filesystem metadata were checked unchanged while packing.
+
+The single ordinary `archive-object.py put` attempt failed at 20:24:22 UTC with Google Drive HTTP 403 `RATE_LIMIT_EXCEEDED` while resolving the existing encrypted archive root. Exit code 2, elapsed 3.921 seconds; no retry, authentication/configuration change, or alternate destination was attempted. No remote-copy or restore success is claimed. The complete archive and original native outputs remain on Mac1 at `/Users/m1/builds/hanlin-presentation-value-3be487f3/delivery/presentation-value-d427ff3f.tar.gz`; the compact source and test evidence are already published in Git at a05a8d32.
+
+`archive-custody.zip` preserves eight raw custody payloads plus its manifest; SHA-256 `d31ab66378c5f72016808f5de1d812e14ca42f8f74879d02d3b912835d7b9b8a`, 17,346 bytes. This archive blocker does not change the measured native result: 11 methods / 20 expanded cases passed on the original candidate source; it does not qualify Share UI, AI application execution, or a full application build.
