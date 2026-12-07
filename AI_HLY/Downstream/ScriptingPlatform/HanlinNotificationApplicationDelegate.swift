@@ -66,6 +66,13 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
                                 willPresent notification: UNNotification) async -> Int {
         await receive(notification.request.content.userInfo)
         await receiveAgentEvent(HanlinAgentNotificationIngress.notification(notification, actionID: nil))
+        #if HANLIN_MINIAPPS_SHORTCUTS
+        // The original SDK recognizes only its own request identifiers.
+        // Unrelated notifications retain the existing Hanlin/delegate decision.
+        if let options = await MiniAppsShortcutsNotificationPolicy.presentationOptions(for: notification) {
+            return options
+        }
+        #endif
         // No original delegate meant no foreground presentation. Preserve that
         // behavior and any installed delegate's actual presentation decision.
         guard let previous,

@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>MiniApps uses Bluetooth to read details from accessible connected devices when you run the connected devices action.</string>
+    <key>iTorahShortcutsActionsNamespace</key>
+    <string>com.itorah.hanlinminiapps.shortcuts.v1</string>
+    <key>iTorahShortcutsAppGroup</key>
+    <string>group.com.itorah.chavrusachat</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UISupportedInterfaceOrientations~ipad</key>

@@ -443,6 +443,80 @@ def wire_original_source_fixtures(text):
     return edit_object(text, unit_id, lambda block: replace_list(block, "buildPhases", phases))
 
 
+def wire_miniapps_shortcuts(text):
+    """Link the standalone Shortcuts SDK only into its opted-in executable."""
+    manifest = json.loads((ROOT / "Scripts/SDK/miniapps_shortcuts.json").read_text())
+    if manifest.get("schemaVersion") != 1:
+        raise ValueError("Unsupported MiniApps Shortcuts dependency manifest")
+    revision = manifest["revision"]
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Shortcuts SDK requires an immutable source revision")
+    repository = manifest["repositoryURL"]
+    if repository != "https://github.com/davidpovarsky/iTorahShortcutsKit":
+        raise ValueError("Unexpected Shortcuts SDK source")
+    products = ("iTorahShortcutsKit", "iTorahShortcutsActions")
+    flag = "HANLIN_MINIAPPS_SHORTCUTS"
+
+    def stable_id(kind, name):
+        return "AC1E" + hashlib.sha256(("shortcuts:" + kind + ":" + name).encode()).hexdigest()[:20].upper()
+
+    project = parse_project(text)
+    objects = project["objects"]
+    matches = [key for key, value in objects.items()
+               if value.get("isa") == "XCRemoteSwiftPackageReference"
+               and value.get("repositoryURL", "").removesuffix(".git") == repository]
+    if len(matches) > 1:
+        raise ValueError("Duplicate Shortcuts SDK package reference")
+    package_id = matches[0] if matches else stable_id("package", repository)
+    text = insert_object(text, "XCRemoteSwiftPackageReference", package_id,
+        "\t\t\tisa = XCRemoteSwiftPackageReference;\n"
+        "\t\t\trepositoryURL = " + json.dumps(repository) + ";\n"
+        "\t\t\trequirement = { kind = revision; revision = " + revision + "; };\n")
+    def pin(block):
+        return re.sub(r'("?(?:requirement)"? = )\{[\s\S]*?\};',
+                      lambda match: match[1] + "{ kind = revision; revision = " + revision + "; };",
+                      block, count=1)
+    text = edit_object(text, package_id, pin)
+    refs = list(objects[project["rootObject"]]["packageReferences"])
+    if package_id not in refs:
+        refs.append(package_id)
+    text = edit_object(text, project["rootObject"],
+                       lambda block: replace_list(block, "packageReferences", refs))
+    target_id, target = next((key, value) for key, value in objects.items()
+                            if value.get("isa") == "PBXNativeTarget" and value.get("name") == "HanlinMiniApps")
+    declared = list(target["packageProductDependencies"])
+    phase = next(key for key in target["buildPhases"] if objects[key]["isa"] == "PBXFrameworksBuildPhase")
+    linked = list(objects[phase]["files"])
+    for product in products:
+        product_id = stable_id("product", product)
+        build_id = stable_id("build", product)
+        text = insert_object(text, "XCSwiftPackageProductDependency", product_id,
+            "\t\t\tisa = XCSwiftPackageProductDependency;\n"
+            "\t\t\tpackage = " + package_id + ";\n\t\t\tproductName = " + product + ";\n")
+        text = insert_object(text, "PBXBuildFile", build_id,
+            "\t\t\tisa = PBXBuildFile;\n\t\t\tproductRef = " + product_id + ";\n")
+        if product_id not in declared:
+            declared.append(product_id)
+        if build_id not in linked:
+            linked.append(build_id)
+    text = edit_object(text, target_id, lambda block: replace_list(block, "packageProductDependencies", declared))
+    text = edit_object(text, phase, lambda block: replace_list(block, "files", linked))
+    for config_id in objects[target["buildConfigurationList"]]["buildConfigurations"]:
+        previous = objects[config_id]["buildSettings"].get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "$(inherited)")
+        values = list(previous) if isinstance(previous, list) else shlex.split(previous)
+        if flag not in values:
+            values.append(flag)
+        setting = "SWIFT_ACTIVE_COMPILATION_CONDITIONS = " + json.dumps(" ".join(values)) + ";"
+        def set_flag(block):
+            pattern = r'"?SWIFT_ACTIVE_COMPILATION_CONDITIONS"? = (?:\([\s\S]*?\)|[^;]+);'
+            if re.search(pattern, block):
+                return re.sub(pattern, lambda _: setting, block, count=1)
+            return re.sub(r'("?buildSettings"? = \{)', lambda match: match[1] + "\n\t\t\t\t" + setting,
+                          block, count=1)
+        text = edit_object(text, config_id, set_flag)
+    return text
+
+
 def update(package=None):
     if package is None:
         package = json.loads(subprocess.check_output(
@@ -792,6 +866,7 @@ def update(package=None):
     text = wire_miniapps_ios_system_resources(text)
     text = wire_original_source_fixtures(text)
     text = wire_miniapps_hosted_test_link_ownership(text)
+    text = wire_miniapps_shortcuts(text)
     parse_project(text)
     return text
 

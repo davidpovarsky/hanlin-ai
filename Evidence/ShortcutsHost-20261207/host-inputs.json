@@ -1,0 +1,36 @@
+{
+  "sdkRevision": "4d47d0b76e799155680adabc4b7d537f32ddcaeb",
+  "bindings": [
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "upstream": "HostIntegration/Devices.swift.template",
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c"
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "upstream": "HostIntegration/Diagnostics.swift.template",
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1"
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "upstream": "HostIntegration/HostBindings.swift.template",
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7"
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "upstream": "HostIntegration/NativeData.swift.template",
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b"
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "upstream": "HostIntegration/Pickers.swift.template",
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b"
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+      "upstream": "HostIntegration/Spotlight.swift.template",
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712"
+    }
+  ],
+  "adapterSHA256": "fcc701acaac8f9307c4a71f886975fc3045e6a7070fbd82e42ec81f39416e785"
+}

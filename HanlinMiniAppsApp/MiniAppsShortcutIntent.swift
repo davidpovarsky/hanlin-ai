@@ -161,16 +161,7 @@ struct HanlinRunMiniAppShortcutIntent: LongRunningIntent, CancellableIntent {
             throw error
         }
 
-        let file: IntentFile
-        switch value {
-        case .data(let data):
-            file = IntentFile(data: data, filename: "MiniApp Result", type: .data)
-        case .string(let text):
-            file = IntentFile(data: Data(text.utf8), filename: "MiniApp Result.txt", type: .plainText)
-        default:
-            file = IntentFile(data: try HanlinShortcutValueCodec.encodeJSON(value),
-                              filename: "MiniApp Result.json", type: .json)
-        }
+        let file = try HanlinShortcutResultFile.make(value)
         return .result(value: file, snippetIntent: HanlinInvocationSnippetIntent(invocationID: invocationID))
     }
 }

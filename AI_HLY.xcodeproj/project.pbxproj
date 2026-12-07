@@ -1451,6 +1451,14 @@
 			isa = PBXBuildFile;
 			fileRef = AC1CC8520129D14C9DC1A89A;
 		};
+		AC1E409F632DB8126D7CB1E2 = {
+			isa = PBXBuildFile;
+			productRef = AC1E15CE77C5FBAFFC47AC67;
+		};
+		AC1E8B7AA81067C4C11EC8B2 = {
+			isa = PBXBuildFile;
+			productRef = AC1EF364AE7DD5C87D78E58F;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4293,6 +4301,8 @@
 				"AC1900000000000000000063" ,
 				"AC1500000000000000000005" ,
 				"AC1900000000000000000064" ,
+				"AC1E409F632DB8126D7CB1E2" ,
+				"AC1E8B7AA81067C4C11EC8B2" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -4924,6 +4934,8 @@
 				"AC1900000000000000000062" ,
 				"AC1500000000000000000002" ,
 				"AC1800000000000000000003" ,
+				"AC1E15CE77C5FBAFFC47AC67" ,
+				"AC1EF364AE7DD5C87D78E58F" ,
 			);
 			"productName" = "HanlinMiniApps";
 			"productReference" = "F80000000000000000000002";
@@ -5192,6 +5204,7 @@
 				"D7D5EE4C2DD590C500B89AAD" ,
 				"D786F6AE2E63DE70004DAC20" ,
 				"AC1900000000000000000001" ,
+				"AC1E55973218BB779E3F09F3" ,
 			);
 			"preferredProjectObjectVersion" = "77";
 			"productRefGroup" = "D7B6C3C22D50A55D004E3AD6";
@@ -6554,6 +6567,7 @@
 		F80000000000000000000015 = {
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HANLIN_MINIAPPS_SHORTCUTS";
 				OTHER_SWIFT_FLAGS = ("$(inherited)", "-Xcc", "-std=gnu++20", "-Xcc", "-DREACT_NATIVE_PRODUCTION=1", "-Xcc", "-DRN_DEBUG_STRING_CONVERTIBLE=0", "-Xcc", "-Wno-quoted-include-in-framework-header", "-Xcc", "-Wno-non-modular-include-in-framework-module", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge", "-Xcc", "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-FArtifacts/ModularFrameworks", "-Xcc", "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-IArtifacts/ReactModularHeaders", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IArtifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",);
 				SWIFT_ENABLE_EXPLICIT_MODULES = YES;
 				APS_ENVIRONMENT = "development";
@@ -6611,6 +6625,7 @@
 		F80000000000000000000016 = {
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HANLIN_MINIAPPS_SHORTCUTS";
 				OTHER_SWIFT_FLAGS = ("$(inherited)", "-Xcc", "-std=gnu++20", "-Xcc", "-DREACT_NATIVE_PRODUCTION=1", "-Xcc", "-DRN_DEBUG_STRING_CONVERTIBLE=0", "-Xcc", "-Wno-quoted-include-in-framework-header", "-Xcc", "-Wno-non-modular-include-in-framework-module", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge", "-Xcc", "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-FArtifacts/ModularFrameworks", "-Xcc", "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-IArtifacts/ReactModularHeaders", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IArtifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react", "-Xcc", "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IArtifacts/ReactNativeDependencies.xcframework/Headers", "-Xcc", "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",);
 				SWIFT_ENABLE_EXPLICIT_MODULES = YES;
 				APS_ENVIRONMENT = "production";
@@ -7384,6 +7399,11 @@
 		AC170000000000000000000E = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/tree-sitter/swift-tree-sitter"; requirement = {kind = revision; revision = 08ef81eb8620617b55b08868126707ad72bf754f; }; };
 		AC1700000000000000000012 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/tree-sitter/tree-sitter"; requirement = {kind = revision; revision = da6fe9beb4f7f67beb75914ca8e0d48ae48d6406; }; };
 		AC1700000000000000000016 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/tree-sitter/tree-sitter-bash"; requirement = {kind = revision; revision = a06c2e4415e9bc0346c6b86d401879ffb44058f7; }; };
+		AC1E55973218BB779E3F09F3 = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit";
+			requirement = { kind = revision; revision = 4d47d0b76e799155680adabc4b7d537f32ddcaeb; };
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -7655,6 +7675,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AC1900000000000000000001;
 			productName = HanlinExpoWidgetsExtension;
+		};
+		AC1E15CE77C5FBAFFC47AC67 = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1E55973218BB779E3F09F3;
+			productName = iTorahShortcutsKit;
+		};
+		AC1EF364AE7DD5C87D78E58F = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1E55973218BB779E3F09F3;
+			productName = iTorahShortcutsActions;
 		};
 /* End XCSwiftPackageProductDependency section */
 
