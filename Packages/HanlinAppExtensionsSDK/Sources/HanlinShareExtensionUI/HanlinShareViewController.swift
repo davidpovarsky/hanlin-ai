@@ -33,6 +33,7 @@ open class HanlinShareViewController: UIViewController {
     private var importTask: Task<Void, Never>?
     private var didBeginImport = false
     private var didFinishRequest = false
+    private var isCancellingRequest = false
     private var staging: (HanlinShareInboxStore, UUID)?
     private let importStack = UIStackView()
     private var interactiveController: UIViewController?
@@ -41,8 +42,9 @@ open class HanlinShareViewController: UIViewController {
     private var committedBatchFailure: (any Error)?
 
     /// Called only after the existing inbox has durably committed this exact batch.
-    /// Return false to preserve ordinary sharing. An override returning true owns
-    /// the UI until it calls completeSharing or cancellation drains its work.
+    /// Return false to preserve ordinary sharing. An interactive override must
+    /// await its durable terminal outcome before returning or throwing, and call
+    /// completeSharing only after success has committed.
     open func handleCommittedBatch(
         _ batch: HanlinShareBatch, store: HanlinShareInboxStore
     ) async throws -> Bool {
@@ -52,7 +54,7 @@ open class HanlinShareViewController: UIViewController {
     /// Installs an optional interactive consumer without changing inbox ingestion.
     public final func presentInteractiveContent(_ controller: UIViewController) throws {
         try Task.checkCancellation()
-        guard !didFinishRequest else { throw CancellationError() }
+        guard !didFinishRequest, !isCancellingRequest else { throw CancellationError() }
         removeInteractiveContent()
         importStack.isHidden = true
         interactiveController = controller
@@ -107,7 +109,7 @@ open class HanlinShareViewController: UIViewController {
 
     open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        guard !didBeginImport, !didFinishRequest else { return }
+        guard !didBeginImport, !didFinishRequest, !isCancellingRequest else { return }
         didBeginImport = true
         importTask = Task { [weak self] in await self?.importItems() }
     }
@@ -118,7 +120,7 @@ open class HanlinShareViewController: UIViewController {
         var didCommitBatch = false
         do {
             try Task.checkCancellation()
-            guard !didFinishRequest else { return }
+            guard !didFinishRequest, !isCancellingRequest else { return }
             guard let container = FileManager.default.containerURL(
                 forSecurityApplicationGroupIdentifier: try hostConfiguration.requireAppGroupIdentifier()
             ) else { throw HanlinShareInboxError.invalidPath }
@@ -159,7 +161,7 @@ open class HanlinShareViewController: UIViewController {
             // A cancellation whose durable outcome failed must reach the host
             // as that failure, even if the user has already dismissed the UI.
             if didCommitBatch { committedBatchFailure = error }
-            guard !didFinishRequest else { return }
+            guard !didFinishRequest, !isCancellingRequest else { return }
             removeInteractiveContent()
             statusLabel.text = didCommitBatch
                 ? String(localized: "The shared action could not finish. Cancel and try again.", bundle: HanlinLocalization.bundle)
@@ -173,8 +175,8 @@ open class HanlinShareViewController: UIViewController {
     }
 
     @objc private func cancelImport() {
-        guard !didFinishRequest else { return }
-        didFinishRequest = true
+        guard !didFinishRequest, !isCancellingRequest else { return }
+        isCancellingRequest = true
         doneButton.isEnabled = false
         cancelButton.isEnabled = false
         let pending = importTask
@@ -182,17 +184,24 @@ open class HanlinShareViewController: UIViewController {
         pending?.cancel()
         discardStaging()
         if mustDrain, let pending {
-            // Interactive consumers must finish their cancellation/receipt commit
-            // before the extension process is released by its host.
+            // Cancellation is a request, not yet the durable terminal outcome.
+            // A confirmation that already committed may still completeSharing.
+            // Await the handler, then close only if it has not completed first.
             cancellationTask = Task { [weak self] in
-                await pending.value
                 guard let self else { return }
-                extensionContext?.cancelRequest(withError: committedBatchFailure ?? CocoaError(.userCancelled))
-                cancellationTask = nil
+                defer { cancellationTask = nil }
+                await pending.value
+                finishCancellation()
             }
         } else {
-            extensionContext?.cancelRequest(withError: committedBatchFailure ?? CocoaError(.userCancelled))
+            finishCancellation()
         }
+    }
+
+    private func finishCancellation() {
+        guard !didFinishRequest else { return }
+        didFinishRequest = true
+        extensionContext?.cancelRequest(withError: committedBatchFailure ?? CocoaError(.userCancelled))
     }
 
     private func removeInteractiveContent() {
