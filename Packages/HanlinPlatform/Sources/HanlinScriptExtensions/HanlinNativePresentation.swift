@@ -126,7 +126,7 @@ public struct HanlinNativePresentationEffect: Codable, Hashable, Sendable {
         // The original Expo props bridge uses ordinary JSON. Explicit null is
         // a result, whereas an absent output means no result has been supplied.
         if values.contains(.output) {
-            output = try HanlinValue(jsonValue: values.decode(HanlinJSONValue.self, forKey: .output))
+            output = try HanlinValue(jsonValue: HanlinJSONValue(fromPlainJSON: values.superDecoder(forKey: .output)))
         } else {
             output = nil
         }
@@ -139,7 +139,9 @@ public struct HanlinNativePresentationEffect: Codable, Hashable, Sendable {
         try values.encodeIfPresent(replacementText, forKey: .replacementText)
         try values.encode(keyboardEdits, forKey: .keyboardEdits)
         try values.encodeIfPresent(notificationAction, forKey: .notificationAction)
-        if let output { try values.encode(output.jsonValue(), forKey: .output) }
+        if let output {
+            try output.jsonValue().encodePlainJSON(to: values.superEncoder(forKey: .output))
+        }
     }
 
     public func validate(for request: HanlinNativePresentationRequest) throws {

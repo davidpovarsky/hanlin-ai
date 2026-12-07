@@ -86,3 +86,16 @@ extension KeyedDecodingContainer {
         contains(key) ? try decode(type, forKey: key) : nil
     }
 }
+
+extension HanlinJSONValue {
+    /// Ordinary JSON at a Codable boundary, using the original manifest adapter.
+    /// Byte ingress retains its separate strict canonical-parser admission.
+    public init(fromPlainJSON decoder: Decoder) throws {
+        self = try HanlinManifestJSONValue(from: decoder).value
+    }
+
+    /// Emits ordinary JSON without changing the tagged persistence format.
+    public func encodePlainJSON(to encoder: Encoder) throws {
+        try HanlinManifestJSONValue(self).encode(to: encoder)
+    }
+}
