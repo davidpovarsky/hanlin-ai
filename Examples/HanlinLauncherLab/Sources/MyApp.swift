@@ -1097,6 +1097,10 @@ private struct LabChat: View {
     @State private var modelPopup = HanlinComposerPopupCoordinator(fixedModelPopoverSize: CGSize(width:286,height:324))
     @State private var showsThinkingPanel = false
     @State private var thinkingSourceFrame: CGRect = .zero
+    @State private var thinkingViewport: CGRect = .zero
+    @State private var thinkingBackdropCapture = LabThinkingBackdropCapture()
+    @State private var thinkingBackdrop: LabThinkingBackdrop?
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var showsMessageIndex = false
     @State private var indexSelection: UUID?
     @State private var indexAllMessages = false
@@ -1402,13 +1406,22 @@ private struct LabChat: View {
 
     private func toggleThinkingPanel() {
         guard session.plugins.selectedModel.supportsThinking, !session.isResponseActive else { return }
+        if showsThinkingPanel { closeThinkingPanel(); return }
         modelPopup.close(.model)
+        let canCapture = !isExpanded && !reduceTransparency
         closePanel()
-        withAnimation(reduceMotion ? nil : .smooth(duration:0.24)) { showsThinkingPanel.toggle() }
+        let frame = LabThinkingOverlayGeometry.frame(anchor:thinkingSourceFrame,viewport:thinkingViewport)
+        // Capture before mounting any overlay. Never sample the slider
+        // itself or recurse through a previously captured backdrop.
+        thinkingBackdrop = canCapture ? thinkingBackdropCapture.capture(control:frame,viewport:thinkingViewport,
+            anchor:thinkingSourceFrame) : nil
+        withAnimation(reduceMotion ? nil : .smooth(duration:0.24)) { showsThinkingPanel = true }
     }
 
     private func closeThinkingPanel() {
+        guard showsThinkingPanel else { return }
         withAnimation(reduceMotion ? nil : .smooth(duration:0.22)) { showsThinkingPanel = false }
+        thinkingBackdrop = nil
     }
 
     private func openMode(_ page: String) {
@@ -1761,9 +1774,8 @@ private struct LabChat: View {
                                     .disabled(session.isResponseActive)
                                 if session.plugins.selectedModel.supportsThinking {
                                     Button(action:toggleThinkingPanel) {
-                                        Image(systemName:session.plugins.thinkingEnabled ? "brain.head.profile.fill" : "brain.head.profile")
-                                            .font(.system(size:19,weight:.medium))
-                                            .foregroundStyle(session.plugins.thinkingEnabled ? HanlinMorphStyle.azure : Color.secondary)
+                                        HanlinThinkingDepthGlyph(fraction:LabThinkingDepthControl.fraction(
+                                            enabled:session.plugins.thinkingEnabled,length:session.plugins.thinkingLength))
                                             .frame(width:44,height:44)
                                             .contentShape(Rectangle())
                                     }
@@ -1773,7 +1785,11 @@ private struct LabChat: View {
                                     .accessibilityIdentifier("lab-thinking-shortcut")
                                     .disabled(session.isResponseActive)
                                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                                        if thinkingSourceFrame != frame { thinkingSourceFrame = frame }
+                                        if thinkingSourceFrame != frame {
+                                            let moved = abs(thinkingSourceFrame.midX-frame.midX)>2 || abs(thinkingSourceFrame.midY-frame.midY)>2
+                                            thinkingSourceFrame = frame
+                                            if moved && showsThinkingPanel { closeThinkingPanel() }
+                                        }
                                     }
                                 }
                                 Spacer(minLength: 0)
@@ -1806,6 +1822,13 @@ private struct LabChat: View {
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
                 }
             }
+            .background { LabThinkingBackdropProbe(capture:thinkingBackdropCapture) }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in:.global) } action: { frame in
+                if thinkingViewport != frame {
+                    thinkingViewport = frame
+                    if showsThinkingPanel { closeThinkingPanel() }
+                }
+            }
             .overlay {
                 if showsThinkingPanel && session.plugins.selectedModel.supportsThinking && flightID == nil {
                     GeometryReader { overlay in
@@ -1815,7 +1838,19 @@ private struct LabChat: View {
                             Color.clear.contentShape(Rectangle())
                                 .onTapGesture(perform:closeThinkingPanel)
                                 .accessibilityHidden(true)
+                            if let backdrop = thinkingBackdrop {
+                                Image(uiImage:backdrop.image)
+                                    .resizable()
+                                    .frame(width:backdrop.frame.width,height:backdrop.frame.height)
+                                    .position(x:backdrop.frame.midX-viewport.minX,y:backdrop.frame.midY-viewport.minY)
+                                    .allowsHitTesting(false)
+                                    .accessibilityHidden(true)
+                            }
                             LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel)
+                                #if targetEnvironment(simulator)
+                                .accessibilityValue(ProcessInfo.processInfo.arguments.contains("-LabThinkingOverlayFixture")
+                                    ? (thinkingBackdrop == nil ? "backdrop-unavailable" : "backdrop-ready") : "")
+                                #endif
                                 .environment(\.layoutDirection, direction)
                                 .frame(width:frame.width,height:frame.height)
                                 .position(x:frame.midX-viewport.minX,y:frame.midY-viewport.minY)
@@ -1854,6 +1889,12 @@ private struct LabChat: View {
                     .disabled(flightID != nil)
                 }
             }
+        }
+        .onChange(of: reduceTransparency) { _, reduced in
+            if reduced { thinkingBackdrop = nil }
+        }
+        .onChange(of: session.isResponseActive) { _, active in
+            if active { closeThinkingPanel() }
         }
         .onChange(of: session.plugins.selectedModel) { _, model in
             if !model.supportsThinking { closeThinkingPanel() }

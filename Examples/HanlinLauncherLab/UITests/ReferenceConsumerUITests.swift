@@ -247,10 +247,11 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertLessThanOrEqual(gap,16)
         let editorBefore = editor.frame
         let modelBefore = model.frame
-        capture("45-adjacent-bottom-controls",app)
+        capture("46-adjacent-bottom-controls",app)
         shortcut.tap()
         let panel = element(app,"lab-thinking-overlay")
         XCTAssertTrue(panel.waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertEqual(panel.value as? String,"backdrop-ready","Actual UIKit backdrop must be captured, not a material substitute")
         let picker = element(app,"hanlin-general-thinking-length-picker")
         XCTAssertTrue(picker.waitForExistence(timeout:8),app.debugDescription)
         XCTAssertGreaterThan(picker.frame.width,picker.frame.height*4)
@@ -266,7 +267,8 @@ final class SelectedComponentsUITests: XCTestCase {
         picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.50)).tap()
         let changed = NSPredicate { _,_ in picker.value as? String != before }
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
-        capture("45-original-uncontained-thinking-overlay",app)
+        XCTAssertNotEqual(shortcut.value as? String,"כבויה")
+        capture("46-blue-slider-and-thinking-ring",app)
         XCTAssertFalse(app.buttons["lab-thinking-panel-close"].exists)
         app.coordinate(withNormalizedOffset:CGVector(dx:0.40,dy:0.35)).tap()
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:panel)],timeout:5),.completed)
@@ -286,7 +288,7 @@ final class SelectedComponentsUITests: XCTestCase {
         let temperature = element(app,"lab-temperature")
         XCTAssertTrue(temperature.waitForExistence(timeout:8))
         XCTAssertTrue(element(app,"lab-top-p").exists && element(app,"lab-token-budget").exists)
-        capture("45-inference-separate-from-thinking",app)
+        capture("46-inference-separate-from-thinking",app)
     }
 
     func testOriginalThinkingOverlayEnglishAndDismissal() {
@@ -308,10 +310,11 @@ final class SelectedComponentsUITests: XCTestCase {
         picker.coordinate(withNormalizedOffset:CGVector(dx:0.90,dy:0.50)).tap()
         let changed = NSPredicate { _,_ in picker.value as? String != before }
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
-        capture("45-original-slider-english",app)
+        capture("46-original-slider-english",app)
         app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.35)).tap()
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:picker)],timeout:5),.completed)
         XCTAssertEqual(editor.frame,originalFrame)
+        XCTAssertEqual(icon.value as? String,"Deep")
         XCTAssertTrue(editor.value as? String == "Sample text stays in the composer while selecting thinking depth.")
     }
 

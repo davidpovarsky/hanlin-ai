@@ -148,6 +148,33 @@ struct LabSendPresentationGateTests {
 
 @MainActor @Suite("Selected chat components", .serialized)
 struct LabSelectedComponentTests {
+    @Test func thinkingRingTracksEveryDepthAndClamps() {
+        #expect(LabThinkingDepthControl.fraction(enabled:false,length:3) == 0)
+        #expect((0...3).map { LabThinkingDepthControl.fraction(enabled:true,length:$0) } == [0.25,0.5,0.75,1])
+        #expect(LabThinkingDepthControl.fraction(enabled:true,length:-99) == 0.25)
+        #expect(LabThinkingDepthControl.fraction(enabled:true,length:99) == 1)
+    }
+
+    @Test func variableBlurFadesWithoutCoveringTheThinkingIcon() throws {
+        #expect(LabThinkingBlurProfile.strength(x:0,y:0) == 1)
+        #expect(LabThinkingBlurProfile.strength(x:0.5,y:0) > LabThinkingBlurProfile.strength(x:0.8,y:0))
+        #expect(LabThinkingBlurProfile.strength(x:1,y:0) == 0)
+        #expect(LabThinkingBlurProfile.strength(x:1,y:1) == 0)
+        let viewport = CGRect(x:0,y:0,width:768,height:1024)
+        let anchor = CGRect(x:600,y:920,width:44,height:44)
+        let frame = LabThinkingOverlayGeometry.frame(anchor:anchor,viewport:viewport)
+        let area = LabThinkingBlurProfile.region(around:frame,viewport:viewport,anchor:anchor)
+        #expect(viewport.contains(area))
+        #expect(area.contains(frame))
+        #expect(!area.intersects(anchor))
+        let image = try #require(LabThinkingBlurProfile.mask(width:101,height:101,center:CGPoint(x:50.5,y:50.5),radii:CGSize(width:49,height:49)))
+        let data = try #require(image.dataProvider?.data)
+        let bytes = try #require(CFDataGetBytePtr(data))
+        #expect(bytes[50*101+50] == 255)
+        #expect(bytes[50*101] == 0)
+        #expect(bytes[0] == 0)
+    }
+
     @Test func floatingThinkingOverlayStaysWithinViewportAndAboveSource() {
         let view = CGRect(x:25,y:100,width:700,height:780)
         for x in [40.0,350.0,690.0] {

@@ -62,18 +62,20 @@ enum LabThinkingOverlayGeometry {
 }
 
 /// Bare original LevelPicker, with its own original glass track. The
-/// caption is a lightweight live value, not a panel header. The localized
-/// material halo has no visible boundary and never intercepts touches.
+/// caption is a lightweight live value, not a panel header. Actual backdrop
+/// blurring is composed separately by the chat host.
 struct LabThinkingDepthControl: View {
     let store: LabPluginStore
     let hebrew: Bool
     let onClose: () -> Void
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     static func label(_ level: Int, hebrew: Bool) -> String {
         if level < 0 { return hebrew ? "כבויה" : "Off" }
         let labels = hebrew ? ["ברירת מחדל", "קצרה", "בינונית", "עמוקה"] : ["Default", "Brief", "Medium", "Deep"]
         return labels.indices.contains(level) ? labels[level] : labels[0]
+    }
+    static func fraction(enabled: Bool,length: Int) -> Double {
+        enabled ? Double(min(3,max(0,length))+1)/4 : 0
     }
     private var selectedLevel: Int { store.thinkingEnabled ? store.thinkingLength : -1 }
 
@@ -90,34 +92,16 @@ struct LabThinkingDepthControl: View {
                     store.thinkingEnabled = level >= 0
                     if level >= 0 { store.thinkingLength = level }
                 }),
-                showsLabels: false) {
+                showsLabels: false, style: .init(accent:HanlinMorphStyle.azure)) {
                     Self.label($0,hebrew:hebrew)
                 }
-                // The catalog component owns its color, size, native glass,
+                // The catalog component owns its geometry, native glass,
                 // direction, motion, gesture and haptic implementation.
                 .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
                 .accessibilityIdentifier("hanlin-general-thinking-length-picker")
         }
         .padding(.horizontal,8)
         .frame(maxWidth:.infinity,maxHeight:.infinity)
-        .background {
-            // A feathered sampling region, not a material card.
-            // Only the area around the control is blurred; no fill with
-            // a visible contour, stroke, shadow or full-composer blur.
-            if !reduceTransparency {
-                Rectangle().fill(.regularMaterial)
-                    .padding(-28)
-                    .mask {
-                        RoundedRectangle(cornerRadius:24)
-                            .fill(.black)
-                            .padding(12)
-                            .blur(radius:22)
-                            .padding(-28)
-                    }
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-        }
         .accessibilityElement(children:.contain)
         .accessibilityIdentifier("lab-thinking-overlay")
         .accessibilityAction(.escape,onClose)
