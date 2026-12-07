@@ -54,10 +54,15 @@ public actor HanlinInvocationExecutor {
                 do {
                     value = try await withThrowingTaskGroup(of: HanlinValue.self) { group in
                         group.addTask {
-                            try Task.checkCancellation()
-                            let result = try await handler(claim.command)
-                            await handlerResult.record(result)
-                            return result
+                            do {
+                                try Task.checkCancellation()
+                                let result = try await handler(claim.command)
+                                await handlerResult.record(.success(result))
+                                return result
+                            } catch {
+                                await handlerResult.record(.failure(error))
+                                throw error
+                            }
                         }
                         group.addTask {
                             while true {
@@ -78,9 +83,10 @@ public actor HanlinInvocationExecutor {
                     }
                 } catch is CancellationError {
                     // The group has drained the actual handler before this catch.
-                    // A cancellation request must not erase its successful result.
-                    guard let result = await handlerResult.value else { throw CancellationError() }
-                    value = result
+                    // Preserve its actual outcome: cancellation must not erase
+                    // a committed success or hide a failed cancellation/cleanup.
+                    guard let result = await handlerResult.result else { throw CancellationError() }
+                    value = try result.get()
                 }
                 try store.complete(claim, status: .succeeded, value: value)
             } catch is CancellationError {
@@ -109,7 +115,7 @@ public actor HanlinInvocationExecutor {
 }
 
 private actor HanlinInvocationHandlerResult {
-    var value: HanlinValue?
+    var result: Result<HanlinValue, any Error>?
 
-    func record(_ value: HanlinValue) { self.value = value }
+    func record(_ result: Result<HanlinValue, any Error>) { self.result = result }
 }

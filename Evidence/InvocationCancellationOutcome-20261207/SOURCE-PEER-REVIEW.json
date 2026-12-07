@@ -1,0 +1,83 @@
+{
+  "status": "SOURCE_REVIEW_ACCEPTED_NATIVE_PENDING",
+  "reviewer": "/root/shortcuts_source",
+  "parentRun": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "baseCommit": "3ff4e34fb58f793208b4fefe6806e80d2db4b024",
+  "source": {
+    "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+    "beforeSHA256": "131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0",
+    "afterSHA256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+  },
+  "test": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+    "beforeSHA256": "e635f515b66d3b2acb21eae1ade2b94247d966c2c5c50fb345ffc95d176a5a51",
+    "afterSHA256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+    "originalAssertionsRetainedByteForByte": true,
+    "proposedNewFunctions": 1,
+    "proposedNewParameterCases": 8,
+    "existingSuccessCases": 2,
+    "existingDeadlineCases": 1,
+    "executedByReviewer": false
+  },
+  "closure": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e"
+    }
+  ],
+  "blockingFindings": [],
+  "findings": [
+    {
+      "invariant": "Handler outcome wins only over CancellationError after draining",
+      "evidence": "Executor inner catch remains typed CancellationError; Result.get restores success or throws the actual handler error. The handler records exactly once before returning or throwing.",
+      "status": "SOURCE_REVIEW_PASS"
+    },
+    {
+      "invariant": "Stale/deadline priority is unchanged",
+      "evidence": "Non-CancellationError monitor failures do not recover Result; existing deadline test retained. Queue completion/release still requires running status and matching lease ID even when expiry is tolerated for draining.",
+      "status": "SOURCE_REVIEW_PASS"
+    },
+    {
+      "invariant": "Queued NotStarted cancellation does not become a replayable action",
+      "evidence": "releaseUnstarted line112 preserves cancellationRequested as cancelled, decrements attempt and clears lease; owned-record check fences stale owners. Owned live intent maps to needsForeground/unavailableHost without release.",
+      "status": "SOURCE_REVIEW_PASS"
+    },
+    {
+      "invariant": "Arbitrary Error never enters durable receipt",
+      "evidence": "Result exists only in private task-local actor. Existing terminal mapper persists failed/actionFailed for generic errors and typed enum pairs for dispatch errors. No new logging, encoding or schema field.",
+      "status": "SOURCE_REVIEW_PASS"
+    },
+    {
+      "invariant": "Tests force the real cancellation monitor to win before handler outcome",
+      "evidence": "Handler blocks on original continuation signal. Test requests cancellation, waits for onCancel signal, confirms running/no value/failure, then releases handler into actual file error or original typed mapping. No inserted product sleep/hook.",
+      "status": "SOURCE_REVIEW_PASS"
+    },
+    {
+      "invariant": "Cold-read, no replay and private-marker assertions are substantive",
+      "evidence": "Every proposed case reopens the original store, checks terminal receipt, empty queue, one handler call, identical persisted bytes on retry and absence of private path marker; real original file remains unchanged.",
+      "status": "SOURCE_REVIEW_PASS"
+    }
+  ],
+  "acceptanceLimits": [
+    "Reviewer performed source/contract review only; new8 cases and preserved3 cases have not been executed by reviewer.",
+    "This does not repair a filesystem write failure itself; it makes the actual failure observable through existing terminal mapping.",
+    "Cancellation remains cooperative; a handler that never returns still prevents group drain, unchanged from baseline.",
+    "First-observed non-cancellation errors keep existing task-group ordering; no broader priority policy added.",
+    "No root source edits, native build, simulator operation, release or archive retry performed by peer reviewer."
+  ],
+  "officialContract": {
+    "url": "https://developer.apple.com/documentation/swift/taskgroup",
+    "checkedAtDate": "2026-12-07",
+    "paraphrase": "Structured task-group calls wait for their child tasks to finish, including cancelled children; cancellation is cooperative."
+  },
+  "atUTC": "2026-12-07T17:10:53.280295+00:00"
+}
