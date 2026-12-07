@@ -38,8 +38,32 @@ enum LabModelChoice: String, CaseIterable, Identifiable {
     var supportsTools: Bool { self != .local }
 }
 
-/// An independent bottom overlay, not an action-center route or attachment.
-/// Five stops include Off; the existing four inference settings are retained.
+/// Geometry only: the original slider floats above its source control.
+/// The host does not create a presentation, card, or second glass track.
+enum LabThinkingOverlayGeometry {
+    static let preferredWidth: CGFloat = 320
+    static let contentHeight: CGFloat = 68
+    static let clearance: CGFloat = 10
+
+    static func frame(anchor: CGRect, viewport: CGRect) -> CGRect {
+        let margin: CGFloat = 12
+        let width = min(preferredWidth,max(1,viewport.width-2*margin))
+        let height = min(contentHeight,max(1,viewport.height-2*margin))
+        let minX = viewport.minX+margin
+        let maxX = max(minX,viewport.maxX-margin-width)
+        let x = min(maxX,max(minX,anchor.midX-width/2))
+        let above = anchor.minY-clearance-height
+        let below = anchor.maxY+clearance
+        let proposed = above >= viewport.minY+margin ? above : below
+        let minY = viewport.minY+margin
+        let maxY = max(minY,viewport.maxY-margin-height)
+        return CGRect(x:x,y:min(maxY,max(minY,proposed)),width:width,height:height)
+    }
+}
+
+/// Bare original LevelPicker, with its own original glass track. The
+/// caption is a lightweight live value, not a panel header. The localized
+/// material halo has no visible boundary and never intercepts touches.
 struct LabThinkingDepthControl: View {
     let store: LabPluginStore
     let hebrew: Bool
@@ -53,14 +77,12 @@ struct LabThinkingDepthControl: View {
     }
     private var selectedLevel: Int { store.thinkingEnabled ? store.thinkingLength : -1 }
 
-    let height: CGFloat
-
     var body: some View {
-        VStack(spacing: 18) {
-            Spacer(minLength: 0)
+        VStack(spacing: 8) {
             Text(store.selectedModel.title + " · " + Self.label(selectedLevel,hebrew:hebrew))
-                .font(.system(size:23,weight:.semibold))
-                .multilineTextAlignment(.center)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
                 .accessibilityIdentifier("lab-thinking-level-title")
             LevelPicker(options: Array(-1...3), selection: Binding(
                 get: { selectedLevel },
@@ -68,38 +90,36 @@ struct LabThinkingDepthControl: View {
                     store.thinkingEnabled = level >= 0
                     if level >= 0 { store.thinkingLength = level }
                 }),
-                showsLabels: false,
-                style: .init(accent: LevelPickerStyle.adaptive(light:0x000000,dark:0xFFFFFF),
-                    detent: LevelPickerStyle.adaptive(light:0xC6C6C6,dark:0x6C6C6C),
-                    trackHeight:78,thumbWidth:54,fillsFromStart:true,trackInset:12,
-                    thumbColor:LevelPickerStyle.adaptive(light:0xFFFFFF,dark:0x000000),
-                    filledDetent:LevelPickerStyle.adaptive(light:0x393939,dark:0xBDBDBD),
-                    detentSize:12)) {
-                        Self.label($0,hebrew:hebrew)
-                    }
-                // The reference is a low-to-high numeric scale, left to
-                // right even in the Hebrew chat. Labels keep native bidi.
-                .environment(\.layoutDirection,.leftToRight)
-                .frame(maxWidth:370)
+                showsLabels: false) {
+                    Self.label($0,hebrew:hebrew)
+                }
+                // The catalog component owns its color, size, native glass,
+                // direction, motion, gesture and haptic implementation.
                 .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
                 .accessibilityIdentifier("hanlin-general-thinking-length-picker")
         }
-        .padding(.horizontal,20)
-        .padding(.bottom,16)
-        .padding(.top,12)
-        .frame(maxWidth:.infinity)
-        .frame(height:height)
+        .padding(.horizontal,8)
+        .frame(maxWidth:.infinity,maxHeight:.infinity)
         .background {
-            if reduceTransparency {
-                RoundedRectangle(cornerRadius:32,style:.continuous).fill(Color(uiColor:.systemBackground))
-            } else {
-                RoundedRectangle(cornerRadius:32,style:.continuous).fill(.ultraThinMaterial)
+            // A feathered sampling region, not a material card.
+            // Only the area around the control is blurred; no fill with
+            // a visible contour, stroke, shadow or full-composer blur.
+            if !reduceTransparency {
+                Rectangle().fill(.regularMaterial)
+                    .padding(-28)
+                    .mask {
+                        RoundedRectangle(cornerRadius:24)
+                            .fill(.black)
+                            .padding(12)
+                            .blur(radius:22)
+                            .padding(-28)
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
         }
-        .overlay { RoundedRectangle(cornerRadius:32,style:.continuous)
-            .strokeBorder(Color.primary.opacity(0.08),lineWidth:0.7).allowsHitTesting(false) }
         .accessibilityElement(children:.contain)
-        .accessibilityIdentifier("lab-thinking-panel")
+        .accessibilityIdentifier("lab-thinking-overlay")
         .accessibilityAction(.escape,onClose)
         .accessibilityAction(named:hebrew ? "סגור" : "Close",onClose)
     }

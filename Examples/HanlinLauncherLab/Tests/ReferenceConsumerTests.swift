@@ -148,6 +148,23 @@ struct LabSendPresentationGateTests {
 
 @MainActor @Suite("Selected chat components", .serialized)
 struct LabSelectedComponentTests {
+    @Test func floatingThinkingOverlayStaysWithinViewportAndAboveSource() {
+        let view = CGRect(x:25,y:100,width:700,height:780)
+        for x in [40.0,350.0,690.0] {
+            let source = CGRect(x:x,y:820,width:44,height:44)
+            let result = LabThinkingOverlayGeometry.frame(anchor:source,viewport:view)
+            #expect(view.contains(result))
+            #expect(result.width == 320)
+            #expect(result.maxY == source.minY-10)
+        }
+        let narrow = CGRect(x:0,y:0,width:230,height:320)
+        let source = CGRect(x:190,y:20,width:40,height:40)
+        let result = LabThinkingOverlayGeometry.frame(anchor:source,viewport:narrow)
+        #expect(narrow.contains(result))
+        #expect(result.width == 206)
+        #expect(result.minY == source.maxY+10)
+    }
+
     @Test func fixedNativePopoverSizeSurvivesCatalogNavigation() {
         let coordinator = HanlinComposerPopupCoordinator(fixedModelPopoverSize: CGSize(width:286,height:324))
         coordinator.measuredContainerSize = CGSize(width:700,height:900)

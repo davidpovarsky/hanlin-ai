@@ -995,6 +995,10 @@ private struct LabExperimentRoot: View {
                 session.plugins.selectModel(.reasoning)
                 session.plugins.thinkingEnabled = false
                 session.plugins.thinkingLength = 0
+                if ProcessInfo.processInfo.arguments.contains("-LabThinkingOverlayFixture") {
+                    session.draft.text = hebrew ? "טקסט לדוגמה נשאר בשדה ההקלדה גם בזמן בחירת עומק החשיבה." :
+                        "Sample text stays in the composer while selecting thinking depth."
+                }
             }
             #endif
             if ProcessInfo.processInfo.arguments.contains("-LabHistoryLoadFixture") {
@@ -1092,6 +1096,7 @@ private struct LabChat: View {
     @State private var cameraUnavailable = false
     @State private var modelPopup = HanlinComposerPopupCoordinator(fixedModelPopoverSize: CGSize(width:286,height:324))
     @State private var showsThinkingPanel = false
+    @State private var thinkingSourceFrame: CGRect = .zero
     @State private var showsMessageIndex = false
     @State private var indexSelection: UUID?
     @State private var indexAllMessages = false
@@ -1754,7 +1759,6 @@ private struct LabChat: View {
                             HStack(alignment: .center, spacing: 7) {
                                 LabOriginalModelControl(store:session.plugins,coordinator:modelPopup,hebrew:hebrew)
                                     .disabled(session.isResponseActive)
-                                Spacer(minLength: 0)
                                 if session.plugins.selectedModel.supportsThinking {
                                     Button(action:toggleThinkingPanel) {
                                         Image(systemName:session.plugins.thinkingEnabled ? "brain.head.profile.fill" : "brain.head.profile")
@@ -1768,7 +1772,11 @@ private struct LabChat: View {
                                     .accessibilityValue(LabThinkingDepthControl.label(session.plugins.thinkingEnabled ? session.plugins.thinkingLength : -1,hebrew:hebrew))
                                     .accessibilityIdentifier("lab-thinking-shortcut")
                                     .disabled(session.isResponseActive)
+                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                                        if thinkingSourceFrame != frame { thinkingSourceFrame = frame }
+                                    }
                                 }
+                                Spacer(minLength: 0)
                                 Button(action: send) {
                                     Image(systemName: session.isResponseActive ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
@@ -1794,26 +1802,27 @@ private struct LabChat: View {
                 .frame(maxWidth: 820)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 6)
-                .blur(radius: showsThinkingPanel ? 5 : 0)
-                .allowsHitTesting(!showsThinkingPanel)
-                .accessibilityHidden(showsThinkingPanel)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
                 }
             }
-            .overlay(alignment:.bottom) {
+            .overlay {
                 if showsThinkingPanel && session.plugins.selectedModel.supportsThinking && flightID == nil {
-                    ZStack(alignment:.bottom) {
-                        Color.clear.contentShape(Rectangle())
-                            .onTapGesture(perform:closeThinkingPanel)
-                            .accessibilityHidden(true)
-                        LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel,
-                            height:min(max(164,measuredChromeHeight),max(164,geo.size.height-12)))
-                            .frame(maxWidth:820)
-                            .padding(.horizontal,16)
-                            .padding(.bottom,6)
+                    GeometryReader { overlay in
+                        let viewport = overlay.frame(in:.global)
+                        let frame = LabThinkingOverlayGeometry.frame(anchor:thinkingSourceFrame,viewport:viewport)
+                        ZStack(alignment:.topLeading) {
+                            Color.clear.contentShape(Rectangle())
+                                .onTapGesture(perform:closeThinkingPanel)
+                                .accessibilityHidden(true)
+                            LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel)
+                                .environment(\.layoutDirection, direction)
+                                .frame(width:frame.width,height:frame.height)
+                                .position(x:frame.midX-viewport.minX,y:frame.midY-viewport.minY)
+                        }
+                        .environment(\.layoutDirection,.leftToRight)
                     }
-                    .transition(.opacity.combined(with:.offset(y:12)))
+                    .transition(.opacity.combined(with:.scale(scale:0.97,anchor:.bottom)))
                 }
             }
             .overlay {

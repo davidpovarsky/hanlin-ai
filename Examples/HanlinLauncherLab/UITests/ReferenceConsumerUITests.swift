@@ -230,7 +230,7 @@ final class SelectedComponentsUITests: XCTestCase {
     func testThinkingAndInferenceControls() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-LabModelControlFixture"]
+        app.launchArguments = ["-LabModelControlFixture","-LabThinkingOverlayFixture"]
         app.launch()
         let model = app.buttons["lab-model-picker-button"]
         XCTAssertTrue(model.waitForExistence(timeout: 15),app.debugDescription)
@@ -241,21 +241,32 @@ final class SelectedComponentsUITests: XCTestCase {
         let shortcut = app.buttons["lab-thinking-shortcut"]
         XCTAssertTrue(shortcut.exists && shortcut.isHittable)
         XCTAssertGreaterThanOrEqual(shortcut.frame.midY, editor.frame.maxY)
-        capture("44-bottom-controls",app)
+        // The model and thinking icon must be adjacent, not separated
+        // by the flexible composer spacer.
+        let gap = max(0,max(model.frame.minX-shortcut.frame.maxX,shortcut.frame.minX-model.frame.maxX))
+        XCTAssertLessThanOrEqual(gap,16)
+        let editorBefore = editor.frame
+        let modelBefore = model.frame
+        capture("45-adjacent-bottom-controls",app)
         shortcut.tap()
-        let panel = element(app,"lab-thinking-panel")
+        let panel = element(app,"lab-thinking-overlay")
         XCTAssertTrue(panel.waitForExistence(timeout:8),app.debugDescription)
         let picker = element(app,"hanlin-general-thinking-length-picker")
         XCTAssertTrue(picker.waitForExistence(timeout:8),app.debugDescription)
-        XCTAssertGreaterThan(picker.frame.width,picker.frame.height*2)
+        XCTAssertGreaterThan(picker.frame.width,picker.frame.height*4)
+        XCTAssertLessThanOrEqual(picker.frame.height,44,"Original 36pt rail, no oversized variant")
+        XCTAssertLessThan(panel.frame.maxY,shortcut.frame.maxY+1)
+        XCTAssertLessThan(panel.frame.width,app.frame.width*0.85)
+        XCTAssertEqual(editor.frame,editorBefore,"Overlay must not resize the composer")
+        XCTAssertEqual(model.frame,modelBefore,"Model control must not shift")
         XCTAssertFalse(app.buttons["lab-composer-back"].exists)
         XCTAssertFalse(app.buttons["lab-tile-thinking"].exists)
         XCTAssertFalse(app.buttons["lab-drawer-handle"].exists)
         let before = picker.value as? String
-        picker.coordinate(withNormalizedOffset:CGVector(dx:0.75,dy:0.50)).tap()
+        picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.50)).tap()
         let changed = NSPredicate { _,_ in picker.value as? String != before }
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
-        capture("44-filled-thinking-overlay",app)
+        capture("45-original-uncontained-thinking-overlay",app)
         XCTAssertFalse(app.buttons["lab-thinking-panel-close"].exists)
         app.coordinate(withNormalizedOffset:CGVector(dx:0.40,dy:0.35)).tap()
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:panel)],timeout:5),.completed)
@@ -275,7 +286,33 @@ final class SelectedComponentsUITests: XCTestCase {
         let temperature = element(app,"lab-temperature")
         XCTAssertTrue(temperature.waitForExistence(timeout:8))
         XCTAssertTrue(element(app,"lab-top-p").exists && element(app,"lab-token-budget").exists)
-        capture("44-inference-separate-from-thinking",app)
+        capture("45-inference-separate-from-thinking",app)
+    }
+
+    func testOriginalThinkingOverlayEnglishAndDismissal() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture","-LabThinkingOverlayFixture","-LabSentLTR"]
+        app.launch()
+        let model = app.buttons["lab-model-picker-button"]
+        XCTAssertTrue(model.waitForExistence(timeout:15))
+        let icon = app.buttons["lab-thinking-shortcut"]
+        XCTAssertTrue(icon.waitForExistence(timeout:8))
+        XCTAssertLessThanOrEqual(max(0,icon.frame.minX-model.frame.maxX),16)
+        let editor = app.textViews["hanlin-chat-input"]
+        let originalFrame = editor.frame
+        icon.tap()
+        let picker = element(app,"hanlin-general-thinking-length-picker")
+        XCTAssertTrue(picker.waitForExistence(timeout:8))
+        let before = picker.value as? String
+        picker.coordinate(withNormalizedOffset:CGVector(dx:0.90,dy:0.50)).tap()
+        let changed = NSPredicate { _,_ in picker.value as? String != before }
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
+        capture("45-original-slider-english",app)
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.35)).tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:picker)],timeout:5),.completed)
+        XCTAssertEqual(editor.frame,originalFrame)
+        XCTAssertTrue(editor.value as? String == "Sample text stays in the composer while selecting thinking depth.")
     }
 
     func testVisibleModelPickerSelectSearchCloseAndCapabilityGate() {
