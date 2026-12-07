@@ -1,0 +1,101 @@
+{
+  "frozenCombinedSource": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "productTree": "5b3a6a82437325b07b60ab14c509a29ba84dcfb0",
+  "startedAt": "2026-12-07T17:21:34.041603+00:00",
+  "hydratedMissingTrackedInputs": [
+    "Fixtures/ExpoNativeAPIProbe/tsconfig.json",
+    "Fixtures/ExpoSwiftUIProbe/tsconfig.json",
+    "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+    "Generated/SwiftUIBridge/bridge-manifest.ts",
+    "Scripts/Expo/build-probe.mjs",
+    "Scripts/Expo/check-ui-type-contract.mjs",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/package.json",
+    "Scripts/Expo/prepare-types.mjs",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+    "Scripts/MiniApps/resolve-upstreams.mjs",
+    "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+    "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+    "Scripts/NativeScript/Fixtures/HostServices/invalid.ts",
+    "Scripts/NativeScript/Fixtures/HostServices/valid.ts",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "Scripts/NativeScript/build-metadata-tool.py",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+    "Scripts/NativeScript/dependency-lock.json",
+    "Scripts/NativeScript/host-service-actions.test.mjs",
+    "Scripts/NativeScript/host-services.ts",
+    "Scripts/NativeScript/metadata_public_headers.py",
+    "Scripts/NativeScript/package.json",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+    "Tools/SwiftUIBridge/configuration.json",
+    "Tools/SwiftUIBridge/expo-reviewed-capabilities.json"
+  ],
+  "all104InputHashesMatchFrozenInventory": true,
+  "freeBytesBefore": 59368505344,
+  "commands": [
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.027,
+      "log": "01.log",
+      "logSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221"
+    },
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.731,
+      "log": "02.log",
+      "logSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 11.885,
+      "log": "03.log",
+      "logSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 10.026,
+      "log": "04.log",
+      "logSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "realSurfaceE2E": false,
+  "physicalAcceptance": "NOT_RUN",
+  "existingFourAuditTests": "Previously passed on unchanged generator; not replayed for this hash-only refresh",
+  "previousAttempt": "attempt04 failed on missing sparse-checkout input; retained unchanged",
+  "status": "PASS",
+  "canonicalRows": 100,
+  "canonicalRowsUnchanged": true,
+  "sourceRefs": 156,
+  "uniqueSourceFiles": 103,
+  "allSourceRefsMatchFrozenGit": true,
+  "finishedAt": "2026-12-07T17:22:02.546031+00:00",
+  "workingChanges": " M docs/miniapp-sdk/extension-reachability.json\n M docs/miniapp-sdk/extension-reachability.md\n M docs/miniapp-sdk/source-inventory.json\n?? Evidence/ShortcutsReachability-20261207/attempt04/\n?? Evidence/ShortcutsReachability-20261207/attempt05/\n"
+}

@@ -1,0 +1,28 @@
+{
+  "frozenCombinedSource": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "productTree": "5b3a6a82437325b07b60ab14c509a29ba84dcfb0",
+  "startedAt": "2026-12-07T17:17:57.464547+00:00",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 0.659,
+      "log": "01.log",
+      "logSHA256": "3687aaf77eb566073c637fb7d6a6e0730b0bb8c1decd0ed64a6c16c215e90282"
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "realSurfaceE2E": false,
+  "physicalAcceptance": "NOT_RUN",
+  "existingFourAuditTests": "Previously passed on unchanged generator; not replayed for this hash-only refresh",
+  "status": "FAIL",
+  "error": "RuntimeError(\"command1 failed: node:internal/fs/promises:1345\\n  return new FileHandle(await PromisePrototypeThen(\\n                        ^\\n\\nError: ENOENT: no such file or directory, open '/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/NativeScript/host-services.ts'\\n    at async open (node:internal/fs/promises:1345:25)\\n    at async readFile (node:internal/fs/promises:2003:14)\\n    at async source (file:///mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:31:19)\\n    at async inspectTS (file:///mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:49:18)\\n    at async file:///mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:93:1 {\\n  errno: -2,\\n  code: 'ENOENT',\\n  syscall: 'open',\\n  path: '/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/NativeScript/host-services.ts'\\n}\\n\\nNode.js v24.22.0\\n\")",
+  "finishedAt": "2026-12-07T17:17:58.124206+00:00",
+  "workingChanges": "?? Evidence/ShortcutsReachability-20261207/attempt04/\n"
+}
