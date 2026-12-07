@@ -1,0 +1,2712 @@
+{
+  "utc": "2026-12-07T22:39:11.205737+00:00",
+  "sourceCommit": "b05f13500f2ffe42e5523ab79457ae8664605041",
+  "archiveSHA256": "bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50",
+  "archiveBytes": 7853842,
+  "putReceiptSHA256": "6e7de0e26e4bf15fc7e2047c0e213882690ff2770d535371bccbbb78848ad1a8",
+  "getReceiptSHA256": "9d8a82262d7cc2ec1ad4ad3129c8bb5d060b71694b0ec3e8bbc9339a3f9d33a7",
+  "custodyManifestSHA256": "0e51007ae2f1439ba16155c8822e9e8432cd8ed1502c7b177385e688606cc8b3",
+  "payloadFiles": 156,
+  "allPayloadBytesHashesModesSymlinksMatch": true,
+  "restoredFileSetMatches": true,
+  "metadataEntries": 206,
+  "modeOwnerFlagsSymlinkXattrACLMatch": true,
+  "fullMetadataIncludingTimestampsMatch": false,
+  "metadataDifferences": [
+    {
+      "path": ".",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679517855990943,
+          "restored": 1796683080202089323
+        },
+        "mtimeWholeSeconds": {
+          "source": 1796679517,
+          "restored": 1796683080
+        },
+        "birthtime": {
+          "source": 1796679517.7291698,
+          "restored": 1796679517.0
+        }
+      }
+    },
+    {
+      "path": "ARTIFACT_MANIFEST.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679380944694115,
+          "restored": 1796679380000000000
+        },
+        "birthtime": {
+          "source": 1796679380.944537,
+          "restored": 1796679380.0
+        }
+      }
+    },
+    {
+      "path": "COMPACT_RECEIPT.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679381001832335,
+          "restored": 1796679381000000000
+        },
+        "birthtime": {
+          "source": 1796679381.0017586,
+          "restored": 1796679381.0
+        }
+      }
+    },
+    {
+      "path": "CUSTODY_MANIFEST.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679517856105485,
+          "restored": 1796679517000000000
+        },
+        "birthtime": {
+          "source": 1796679517.8559847,
+          "restored": 1796679517.0
+        }
+      }
+    },
+    {
+      "path": "PREPARATION.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114804016574,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.803971,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "PREPARATION_FAILURE01.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679380812818637,
+          "restored": 1796679380000000000
+        },
+        "birthtime": {
+          "source": 1796679380.812768,
+          "restored": 1796679380.0
+        }
+      }
+    },
+    {
+      "path": "Products",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182137781243,
+          "restored": 1796683080179073344
+        },
+        "mtimeWholeSeconds": {
+          "source": 1796679182,
+          "restored": 1796683080
+        },
+        "birthtime": {
+          "source": 1796679182.1377811,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180931618000,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.931618,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180922229438,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9222295,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/Info.plist",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679178193902837,
+          "restored": 1796679178000000000
+        },
+        "birthtime": {
+          "source": 1796679178.1938603,
+          "restored": 1796679178.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679178195214250,
+          "restored": 1796679178000000000
+        },
+        "birthtime": {
+          "source": 1796679178.1952143,
+          "restored": 1796679178.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/Resources/HanlinAppManifest.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679178195292708,
+          "restored": 1796679178000000000
+        },
+        "birthtime": {
+          "source": 1796679178.1952085,
+          "restored": 1796679178.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180923046894,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9230468,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeDirectory",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180923004936,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9229772,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeRequirements",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180922900936,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9227183,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeResources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180922630729,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9224188,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180923044602,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9230447,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180914962000,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.914962,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180895629510,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.8956294,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Info.plist",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679166687489408,
+          "restored": 1796679166000000000
+        },
+        "birthtime": {
+          "source": 1796679166.687439,
+          "restored": 1796679166.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679167563043880,
+          "restored": 1796679167000000000
+        },
+        "birthtime": {
+          "source": 1796679167.5630438,
+          "restored": 1796679167.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Resources/HanlinExpoWidgetInteractions.js",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679167563113380,
+          "restored": 1796679167000000000
+        },
+        "birthtime": {
+          "source": 1796679167.5630398,
+          "restored": 1796679167.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Resources/HanlinScriptingPackage.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679167280769017,
+          "restored": 1796679167000000000
+        },
+        "birthtime": {
+          "source": 1796679167.2806876,
+          "restored": 1796679167.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180896166508,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.8961666,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeDirectory",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180896118508,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.8960865,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeRequirements",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180896023884,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.8959908,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeResources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180895897551,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.895858,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180896160717,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.8961606,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.o",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180961976497,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.960164,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.swiftmodule",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679172403395202,
+          "restored": 1796679172000000000
+        },
+        "birthtime": {
+          "source": 1796679172.4033952,
+          "restored": 1796679172.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.swiftmodule/Project",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679172404177658,
+          "restored": 1796679172000000000
+        },
+        "birthtime": {
+          "source": 1796679172.4041777,
+          "restored": 1796679172.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679172404298491,
+          "restored": 1796679172000000000
+        },
+        "birthtime": {
+          "source": 1796679172.4041758,
+          "restored": 1796679172.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.swiftmodule/arm64-apple-macos.abi.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679172403314702,
+          "restored": 1796679172000000000
+        },
+        "birthtime": {
+          "source": 1796679172.403257,
+          "restored": 1796679172.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.swiftmodule/arm64-apple-macos.swiftdoc",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679172402386913,
+          "restored": 1796679172000000000
+        },
+        "birthtime": {
+          "source": 1796679172.4020615,
+          "restored": 1796679172.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinPlatformContracts.swiftmodule/arm64-apple-macos.swiftmodule",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679172399772087,
+          "restored": 1796679172000000000
+        },
+        "birthtime": {
+          "source": 1796679172.3992028,
+          "restored": 1796679172.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.o",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679180985414809,
+          "restored": 1796679180000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9851904,
+          "restored": 1796679180.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.swiftmodule",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679179207357396,
+          "restored": 1796679179000000000
+        },
+        "birthtime": {
+          "source": 1796679179.2073574,
+          "restored": 1796679179.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.swiftmodule/Project",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679179208239185,
+          "restored": 1796679179000000000
+        },
+        "birthtime": {
+          "source": 1796679179.208239,
+          "restored": 1796679179.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679179208308476,
+          "restored": 1796679179000000000
+        },
+        "birthtime": {
+          "source": 1796679179.2082324,
+          "restored": 1796679179.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.swiftmodule/arm64-apple-macos.abi.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679179207272313,
+          "restored": 1796679179000000000
+        },
+        "birthtime": {
+          "source": 1796679179.2072186,
+          "restored": 1796679179.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.swiftmodule/arm64-apple-macos.swiftdoc",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679179206259440,
+          "restored": 1796679179000000000
+        },
+        "birthtime": {
+          "source": 1796679179.2061408,
+          "restored": 1796679179.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContracts.swiftmodule/arm64-apple-macos.swiftmodule",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679179204634111,
+          "restored": 1796679179000000000
+        },
+        "birthtime": {
+          "source": 1796679179.2044837,
+          "restored": 1796679179.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.swiftmodule",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182141828149,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.141828,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.swiftmodule/Project",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182142958479,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.1429584,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182143065729,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.1429546,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.swiftmodule/arm64-apple-macos.abi.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182141722191,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.141654,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.swiftmodule/arm64-apple-macos.swiftdoc",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182140680735,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.1406257,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.swiftmodule/arm64-apple-macos.swiftmodule",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182139618488,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.139544,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182796418000,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.796418,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182768979166,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.768979,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Info.plist",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181507780733,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.5077338,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/MacOS",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182785714496,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.7857144,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/MacOS/HanlinScriptContractsTests",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182785623496,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.7161958,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181271596829,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.271597,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181271758745,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.2717588,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181273710656,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.2737107,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/Info.plist",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181273757823,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.2737076,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181273446199,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.273446,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/Resources/HanlinAppManifest.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181273499990,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.273437,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181273059742,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.2730598,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeDirectory",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181272594034,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.2725513,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeRequirements",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181273099158,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.2730582,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeResources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181272316327,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.272264,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181272814034,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.272814,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181008333539,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0083334,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181010934240,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0109344,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Info.plist",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181010979949,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0109324,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181010653199,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0106533,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Resources/HanlinExpoWidgetInteractions.js",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181010358450,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0100794,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/Resources/HanlinScriptingPackage.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181010702449,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0106514,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181009694785,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0096948,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeDirectory",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181009234162,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0091813,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeRequirements",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181009739952,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0096898,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeResources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181008919787,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0088663,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/Resources/HanlinOpenUIMetadataProof_HanlinScriptContracts.bundle/Contents/_CodeSignature/CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181009453453,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679181.0094535,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/_CodeSignature",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182769186457,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.7691865,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/HanlinScriptContractsTests.xctest/Contents/_CodeSignature/CodeResources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679182769269915,
+          "restored": 1796679182000000000
+        },
+        "birthtime": {
+          "source": 1796679182.769184,
+          "restored": 1796679182.0
+        }
+      }
+    },
+    {
+      "path": "Products/PackageFrameworks",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679163477244357,
+          "restored": 1796679163000000000
+        },
+        "birthtime": {
+          "source": 1796679163.4772444,
+          "restored": 1796679163.0
+        }
+      }
+    },
+    {
+      "path": "Products/libHanlinScriptContracts.a",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679181003647885,
+          "restored": 1796679181000000000
+        },
+        "birthtime": {
+          "source": 1796679180.9998488,
+          "restored": 1796679181.0
+        }
+      }
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114803550784,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8034127,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "compact-proof.zip",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679381001331920,
+          "restored": 1796679381000000000
+        },
+        "birthtime": {
+          "source": 1796679380.9752626,
+          "restored": 1796679381.0
+        }
+      }
+    },
+    {
+      "path": "execution01",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679380886570646,
+          "restored": 1796679380000000000
+        },
+        "birthtime": {
+          "source": 1796679380.8865707,
+          "restored": 1796679380.0
+        }
+      }
+    },
+    {
+      "path": "execution01/BUILD_COMMANDS.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161465571698,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.465532,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "execution01/CASE_REVIEW.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679380886664021,
+          "restored": 1796679380000000000
+        },
+        "birthtime": {
+          "source": 1796679380.8865595,
+          "restored": 1796679380.0
+        }
+      }
+    },
+    {
+      "path": "execution01/ENVIRONMENT_AFTER.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679184158065378,
+          "restored": 1796679184000000000
+        },
+        "birthtime": {
+          "source": 1796679184.157889,
+          "restored": 1796679184.0
+        }
+      }
+    },
+    {
+      "path": "execution01/ENVIRONMENT_BEFORE.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161465270366,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.4652092,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "execution01/RESULT.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679184227720940,
+          "restored": 1796679184000000000
+        },
+        "birthtime": {
+          "source": 1796679184.2276163,
+          "restored": 1796679184.0
+        }
+      }
+    },
+    {
+      "path": "execution01/RUNNING.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161468720315,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.468642,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "execution01/build-test.log",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679183915506991,
+          "restored": 1796679183000000000
+        },
+        "birthtime": {
+          "source": 1796679161.4663908,
+          "restored": 1796679183.0
+        }
+      }
+    },
+    {
+      "path": "execution01/test-results-swift-testing.xml",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679183908597884,
+          "restored": 1796679183000000000
+        },
+        "birthtime": {
+          "source": 1796679183.901048,
+          "restored": 1796679183.0
+        }
+      }
+    },
+    {
+      "path": "harness",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161457323679,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.4573238,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "harness/Package.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161457358429,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.4573221,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161454904352,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.4549043,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801131499,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8011315,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796472345,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7964723,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796645219,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7966452,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796795594,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7967956,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797017218,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7970173,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797127676,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7971277,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797283593,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7972836,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797419384,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7974193,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797550383,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7975504,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797771675,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7977717,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797932258,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7979321,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798086132,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7980862,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798213423,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7982135,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798308465,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7983084,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798400631,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7984006,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798538006,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.798538,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798669464,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7986696,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798764547,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7987645,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798853630,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7988536,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799052546,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7990525,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799148171,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.799148,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799283087,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.799283,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799408837,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.799409,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799592795,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7995927,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799720669,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7997208,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799808586,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7998085,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799904461,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7999043,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799997460,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7999976,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800090418,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8000903,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800183001,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.800183,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800306793,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8003068,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800498792,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8004987,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800737667,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8007376,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800887791,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8008878,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801013374,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8010135,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801175915,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8011758,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801211082,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.801211,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802536828,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8025367,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801329623,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8013296,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801463623,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8014636,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801550498,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8015504,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801673664,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8016737,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802014871,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8020148,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802221454,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8022215,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinScriptingPerformanceBudgets.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802336121,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8023362,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802471537,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8024716,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802673120,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.802673,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802608370,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8026083,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802706370,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8027065,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Tests",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679161456757680,
+          "restored": 1796679161000000000
+        },
+        "birthtime": {
+          "source": 1796679161.4567578,
+          "restored": 1796679161.0
+        }
+      }
+    },
+    {
+      "path": "harness/Tests/HanlinScriptContractsTests",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802960077,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8029602,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802888077,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8028882,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "harness/Tests/HanlinScriptContractsTests/HanlinScriptContractsTests.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114803015827,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8030157,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "native-runner.py",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679380812704679,
+          "restored": 1796679380000000000
+        },
+        "birthtime": {
+          "source": 1796679380.8126006,
+          "restored": 1796679380.0
+        }
+      }
+    },
+    {
+      "path": "source",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796265262,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7962654,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796307137,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.796307,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114803096785,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8030968,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Package.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114803213368,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8030944,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801260082,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.80126,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801131499,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8011315,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796472345,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7964242,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796645219,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7965662,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114796795594,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7967265,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797017218,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7968812,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797127676,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7970862,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797283593,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7972295,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797419384,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7973566,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797550383,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.79749,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797771675,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.797727,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114797932258,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7978907,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798086132,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.798033,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798213423,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7981522,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798308465,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.798276,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798400631,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7983646,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798538006,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.798473,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798669464,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.798611,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798764547,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7987313,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114798853630,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7988217,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799052546,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7989311,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799148171,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.79911,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799283087,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.799232,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799408837,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7993488,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799592795,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7995515,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799720669,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.799663,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799808586,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7997754,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799904461,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7998717,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114799997460,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7999644,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800090418,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8000531,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800183001,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8001485,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800306793,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8002534,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800498792,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8003798,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800737667,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8006926,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114800887791,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8008347,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801013374,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8009574,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801175915,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8011758,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801211082,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8011742,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802536828,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8025367,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801329623,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.801298,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801463623,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8014266,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801550498,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8015218,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114801673664,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8016152,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802014871,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8017645,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802221454,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.802149,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptingPerformanceBudgets.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802336121,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.802296,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802471537,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8024108,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802673120,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.802673,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802608370,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8025768,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802706370,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8026702,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802816328,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8028164,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptContractsTests",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802960077,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8029602,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinOpenUIPresentationMetadataTests.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114802888077,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8028562,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinScriptContractsTests.swift",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114803015827,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.8029585,
+          "restored": 1796679114.0
+        }
+      }
+    },
+    {
+      "path": "source-transfer.json.gz",
+      "differences": {
+        "mtimeNS": {
+          "source": 1796679114794131601,
+          "restored": 1796679114000000000
+        },
+        "birthtime": {
+          "source": 1796679114.7940772,
+          "restored": 1796679114.0
+        }
+      }
+    }
+  ],
+  "restoredBinarySHA256": "869cb0a9fb2cc58b4ca8405722785eeed674ed3db670c4506e3afaeaae430297",
+  "codesign": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "observer": "Original macOS xattr reads; Python os.listxattr unavailable failure retained",
+  "originalsRetained": true,
+  "nativeTestsRerun": false
+}

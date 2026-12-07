@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05/openui-metadata-b05-custody.zip",
+    "--sha256",
+    "bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50",
+    "--dest",
+    "/Users/m1/builds/hanlin-openui-metadata-3be487f3/archive-attempt02/restored-download.zip"
+  ],
+  "startedUTC": "2026-12-07T22:36:34.862341+00:00",
+  "timeoutSeconds": 90,
+  "oneGetAttempt": true,
+  "sourceCommit": "b05f13500f2ffe42e5523ab79457ae8664605041",
+  "priorPutReceiptSHA256": "6e7de0e26e4bf15fc7e2047c0e213882690ff2770d535371bccbbb78848ad1a8",
+  "pid": 51551,
+  "pgid": 51551,
+  "exitCode": 0,
+  "timedOut": false,
+  "groupClosed": true,
+  "groupState": "ABSENT",
+  "signalErrors": [],
+  "elapsedSeconds": 4.033930875,
+  "finishedUTC": "2026-12-07T22:36:38.896503+00:00",
+  "output": "2026/12/07 23:36:35 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T22:36:38.870930+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05/openui-metadata-b05-custody.zip\", \"destination\": \"/Users/m1/builds/hanlin-openui-metadata-3be487f3/archive-attempt02/restored-download.zip\", \"bytes\": 7853842, \"sha256\": \"bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50\"}\n",
+  "downloadBytes": 7853842,
+  "downloadSHA256": "bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50",
+  "verified": true
+}

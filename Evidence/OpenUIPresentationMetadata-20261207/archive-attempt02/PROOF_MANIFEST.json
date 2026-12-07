@@ -1,0 +1,74 @@
+{
+  "sourceCommit": "b05f13500f2ffe42e5523ab79457ae8664605041",
+  "archiveSHA256": "bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50",
+  "status": "ENCRYPTED_PUT_GET_PAYLOAD_AND_SUPPORTED_METADATA_VERIFIED_TIMESTAMP_FIDELITY_FALSE",
+  "files": [
+    {
+      "path": "STATUS.json",
+      "bytes": 307,
+      "sha256": "2fad5bf054baefd47032c233c7df47617ad8ac8cf7f0515c2d30c13d9a7717ee"
+    },
+    {
+      "path": "RUNNING.json",
+      "bytes": 3367,
+      "sha256": "98f00cc4b78505bd89355847e3e22a6009ab646ca2567b3645fe818dce609557"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 4684,
+      "sha256": "6e7de0e26e4bf15fc7e2047c0e213882690ff2770d535371bccbbb78848ad1a8"
+    },
+    {
+      "path": "put.log",
+      "bytes": 1026,
+      "sha256": "66822958379d377c431c2702caac4fd605750557aade871aba8850afecd9fc84"
+    },
+    {
+      "path": "GET_RUNNING.json",
+      "bytes": 724,
+      "sha256": "97d294173a64eb5fb394b93bff03db36f8ae414b2dfba24744a08d0cddb724bd"
+    },
+    {
+      "path": "GET_RESULT.json",
+      "bytes": 1853,
+      "sha256": "9d8a82262d7cc2ec1ad4ad3129c8bb5d060b71694b0ec3e8bbc9339a3f9d33a7"
+    },
+    {
+      "path": "get.log",
+      "bytes": 752,
+      "sha256": "ec7be37442a0bfc8e62a6c5d6ff1c11ad8cad7909802024906e66da4f30ed1a0"
+    },
+    {
+      "path": "EXTRACTION.json",
+      "bytes": 436,
+      "sha256": "fde0125a8834d4f3727c467b4ed1a7db632fbf6ceccebea629a73496be8f395c"
+    },
+    {
+      "path": "METADATA_OBSERVER_FAILURE01.json",
+      "bytes": 971,
+      "sha256": "4082792388d83845d65c567bc27fa86b1967a7087814e87f1c001f5cee945014"
+    },
+    {
+      "path": "RESTORE_PAYLOAD_VERIFICATION.json",
+      "bytes": 31726,
+      "sha256": "9969a1152eb71bf8215260564a2489971e6aaecced41781cbef9454232067d89"
+    },
+    {
+      "path": "RESTORE_METADATA_COMPARISON.json",
+      "bytes": 193439,
+      "sha256": "207a0b24b83db28c984db68ac4a32e566ee61a3add82452d312368efec5f404f"
+    },
+    {
+      "path": "RESTORE_RESULT.json",
+      "bytes": 75630,
+      "sha256": "2d125018b0f47cb134dc55a7ccb53d9a173d89a810b043ef49658cedc39901f6"
+    },
+    {
+      "path": "CUSTODY_MANIFEST.json",
+      "bytes": 41332,
+      "sha256": "0e51007ae2f1439ba16155c8822e9e8432cd8ed1502c7b177385e688606cc8b3"
+    }
+  ],
+  "nativeTestsRerun": false,
+  "originalsRetained": true
+}
