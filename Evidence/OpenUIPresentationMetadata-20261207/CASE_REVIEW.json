@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "sourceCommit": "b05f13500f2ffe42e5523ab79457ae8664605041",
+  "sourceTree": "a66268e53c4f5c63d4ea6584f9a4a82e91f60a5b",
+  "methods": 7,
+  "expandedCases": 10,
+  "failures": 0,
+  "skipped": 0,
+  "xunitMethodRows": 7,
+  "xunitFile": "test-results-swift-testing.xml",
+  "xunitRequestedPathProduced": false,
+  "xunitActualFileProduced": true,
+  "actualExpandedCountFrom": "individual original SwiftTesting method pass records including parameterized counts; XML counts methods",
+  "rows": [
+    {
+      "method": "originalWidgetDeclarationKeepsItsWireContract()",
+      "expandedCases": 1,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    },
+    {
+      "method": "openUIDeclarationRetainsExplicitProfileAndResult()",
+      "expandedCases": 1,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    },
+    {
+      "method": "unsupportedContentTypeDoesNotBecomeAWidget()",
+      "expandedCases": 1,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    },
+    {
+      "method": "invalidResultVariableIsRejected(_:)",
+      "expandedCases": 3,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    },
+    {
+      "method": "ordinaryFormResultKeyIsAcceptedButNullDiscriminatorIsRejected()",
+      "expandedCases": 1,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    },
+    {
+      "method": "unpinnedProfileIsRejected()",
+      "expandedCases": 1,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    },
+    {
+      "method": "invalidUTF8AndEmptyProgramsAreRejected(_:)",
+      "expandedCases": 2,
+      "status": "PASS",
+      "swiftTestingLogVerified": true,
+      "xunitMethodVerified": true
+    }
+  ],
+  "rawLogSHA256": "f805db425f0ed64f556987cad937e9c4358381664fa4fde2704bcfc5cf35dfe0",
+  "xunitSHA256": "b7d76cf7c7fc5285eb57a7cadfde9678a0e5f05b15b14394c257430e4fd69f57",
+  "executedTestBinary": {
+    "path": "/Users/m1/builds/hanlin-openui-metadata-3be487f3/spm/out/Products/Debug/HanlinScriptContractsTests.xctest/Contents/MacOS/HanlinScriptContractsTests",
+    "bytes": 8730560,
+    "sha256": "869cb0a9fb2cc58b4ca8405722785eeed674ed3db670c4506e3afaeaae430297"
+  },
+  "sourceAndHarnessCopiesUnchanged": true,
+  "ownedGroupClosedVerified": true,
+  "scope": "Original full PlatformContracts and ScriptContracts sources; only HanlinOpenUIPresentationMetadataTests executed.",
+  "notRun": [
+    "HanlinRichPresentationStateTests",
+    "HanlinMiniAppOpenUIPresentationTests",
+    "UIKit/WK mounted components",
+    "Share extension/Shortcuts/Snippet end-to-end",
+    "full publisher host build"
+  ],
+  "priorFailurePreserved": "PREPARATION_FAILURE01.json: incorrect path rejected before source staging/native launch"
+}
