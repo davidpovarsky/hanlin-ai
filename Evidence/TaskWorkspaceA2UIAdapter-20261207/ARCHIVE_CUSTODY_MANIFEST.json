@@ -1,0 +1,76 @@
+{
+  "createdAt": "2026-12-07T19:56:36.557680+00:00",
+  "scope": "Raw single-object upload and fresh restore with actual metadata/content verification; no product changes",
+  "files": [
+    {
+      "path": "delivery/ARCHIVE_CONTENT_MANIFEST-02.json",
+      "bytes": 502773,
+      "sha256": "6a852148fff37d1e5f96d085f54331ce749b5632743140d63b7c752b8d13cb2b"
+    },
+    {
+      "path": "delivery/ARCHIVE_PACK_RESULT.json",
+      "bytes": 673,
+      "sha256": "e63f14ce8c8f98be3b7c9a5a97c0fdb28cfa9b94f413dddfd8c9526682051b4b"
+    },
+    {
+      "path": "delivery/ARCHIVE_PACK_RESULT-02.json",
+      "bytes": 1967,
+      "sha256": "f7a6b3bb6fe532f04fd2e77fa1a7be75b04826ac9f40fc7567b9028e4c5f4b7b"
+    },
+    {
+      "path": "delivery/archive-pack.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-contract-attempt06/ARCHIVE_STATUS_PROBE.json",
+      "bytes": 371,
+      "sha256": "fdb6ba83b7a566bfff1cb39b353ddfe6cc84cac451dfe341f3e63c4167195a37"
+    },
+    {
+      "path": "Controllers/pack-full-proof-02.py",
+      "bytes": 5341,
+      "sha256": "b927b3ff9c1bf4d21bb84de9da28ff205288813a8f4c1513412a2baa39cbd3fa"
+    },
+    {
+      "path": "delivery/archive-custody-01/PUT_RUNNING.json",
+      "bytes": 708,
+      "sha256": "4a0875d281461986dd20280563557317719c49e81e8d015e365b729fe84294a5"
+    },
+    {
+      "path": "delivery/archive-custody-01/PUT_RESULT.json",
+      "bytes": 2067,
+      "sha256": "82b8a2caeee6e5111f38da80ed8ea418f2d6289f9e832723b96c6e9b6e6be613"
+    },
+    {
+      "path": "delivery/archive-custody-01/put.log",
+      "bytes": 1035,
+      "sha256": "98cab6bb4e033b7574fe943db3e25c017ae5f16e6f37a9ba57b8d9a2c4ae6a28"
+    },
+    {
+      "path": "delivery/archive-custody-01/RESTORE_RESULT.json",
+      "bytes": 2220,
+      "sha256": "a7db10f32bb5f658dc1c63147e1456ecdcfc2ad579ebc68b7b93f8c0d5a56c4c"
+    },
+    {
+      "path": "delivery/archive-custody-01/get.log",
+      "bytes": 746,
+      "sha256": "33678181e78197160f45b35b08350706e15506b3549a9d685998a5a23137a3ee"
+    },
+    {
+      "path": "delivery/archive-custody-01/extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "delivery/archive-custody-01/put-controller.py",
+      "bytes": 2286,
+      "sha256": "8394f3ce8123953b43e8854b99ff13fb0bac9cd1352a76e8e6e2843965936d2c"
+    },
+    {
+      "path": "delivery/archive-custody-01/restore-controller.py",
+      "bytes": 5540,
+      "sha256": "56834669fd267793767653ad882276f2b2d6ecfe56f0aa3622db55a8fbbb6c36"
+    }
+  ]
+}
