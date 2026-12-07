@@ -1,58 +1,18 @@
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-
-const root = path.resolve(__dirname, '..');
-const app = fs.readFileSync(path.join(root, 'App.tsx'), 'utf8');
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'script.json'), 'utf8'));
-const client = fs.readFileSync(path.join(root, 'src/engines/sefaria/client.js'), 'utf8');
-const transport = fs.readFileSync(path.join(root, 'src/engines/sefaria/nativeTransport.js'), 'utf8');
-
-for (const component of [
-  'Searchable', 'List', 'Section', 'NavigationStack', 'NavigationLink',
-  'NavigationDestination', 'Form', 'DisclosureGroup', 'LabeledContent',
-  'ContentUnavailableView', 'Link'
-]) {
-  assert(new RegExp('\\b' + component + '\\b').test(app),
-    component + ' native SwiftUI component is missing');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+const app=read('App.tsx'),compat=read('src/ui/compat.tsx'),manifest=JSON.parse(read('script.json')),proof=JSON.parse(read('original-ui-source-proof.json'));
+for(const [name,digests] of Object.entries(proof.files)){
+ if(name==='originalApp')continue;
+ const adapted=read(name);
+ assert.equal(hash(adapted),digests.adaptedSHA256,name);
+ assert.equal(hash(adapted.replace('from "../compat"','from "scripting"')),digests.originalSHA256,name+' must preserve original UI');
 }
-
-assert(app.includes('<Searchable value={query} onValueChange={setQuery}'),
-  'SwiftUI Searchable must be restored after bridge repair');
-assert(app.includes('void search(submitted);'),
-  'Native keyboard Search action must trigger the query');
-assert(app.includes('</List>\n        </Searchable>'),
-  'List must remain directly nested in the native Searchable wrapper');
-assert(app.includes('Hanlin Native Searchable 1.2.0'), 'Visible version label must confirm package update');
-assert(app.includes('<NavigationLink value={'),
-  'Search results must be native navigable list rows');
-assert(app.includes('<NavigationDestination value="settings">'),
-  'Settings must navigate to native Form');
-assert(app.includes('<NativeResultDetail group={group}'),
-  'Result links must open native detail views');
-assert(app.includes('<NativeSettings locale={locale}'),
-  'Settings must use native Form');
-assert(app.includes('setQuery(value);void search(value);'),
-  'Quick examples must search, not only fill the native search field');
-assert(!/\b(HStack|VStack|NativeCard|Chip|PillButton)\b/.test(app),
-  'Hand-built HStack/VStack cards/chips must not be in the UI');
-assert(!app.includes('textFieldStyle('),
-  'A manually styled TextField cannot replace the native Searchable bar');
-assert(client.includes('from "./nativeTransport.js"'),
-  'Native iOS NSURLSession search transport must be preserved');
-assert(!client.includes('executeRuntime('),
-  'Search engine must not fall back to broken embedded Node fetch');
-assert(transport.includes('NSURLSession.sharedSession.dataTaskWithRequestCompletionHandler('),
-  'Native iOS URLSession must remain wired');
-assert(manifest.version === '1.2.0');
-assert.deepEqual(manifest.capabilities, ['ios-native-api', 'network']);
-
-assert(!app.includes('<Toolbar') && !app.includes('<Menu'), 'Nested toolbar/menu wrapper must not be present');
-assert(app.includes("import { View } from 'react-native';"), 'Restore working 1.0.3 React Native View host wrapper');
-assert(app.includes('<Section title={locale===\'he\'?\'חיפוש\':\'Search\'}>'), 'Direct native List controls missing');
-assert(app.includes("setActionStatus(locale==='he'?'לחיצה על בדיקת חיבור התקבלה."), 'Connection button must expose synchronous event acknowledgement');
-assert(!app.includes('Alternative search field'), 'Redundant fallback must be removed');
-assert(app.includes('void checkConnection();'), 'Connection button must run diagnostic request');
-assert(app.includes('void search(query);'), 'Direct native List button must perform search');
-console.log('PASS: native Searchable wraps direct List with preserved actions and navigation');
-console.log('PASS: no HStack/VStack/custom cards; iOS URLSession preserved');
+for(const token of ['<Searchable value={query} onValueChange={setQuery}','void search(submitted);','<IOSCard','<SearchOptionsPopover','<SearchResultCard','<EmptyState','<Toolbar.Content>','<Menu','onAppear={()=>{void loadMore()}}','hostServices.actions.register','expandedVersions','setQuery(item.label)'])assert.ok(app.includes(token),token);
+for(const token of ['Popover.Trigger','Popover.Content','NativeButton','NativePicker','NativeTextField','M.buttonBorderShape','M.presentationDetents','PlatformColor'])assert.ok(compat.includes(token),token);
+assert.ok(!app.includes('Check connection')&&!app.includes('Hanlin Native Searchable')&&!app.includes('NativeResultDetail'));
+assert.ok(read('src/ui/components/SearchOptionsPopover.tsx').includes('["engine", "search", "sort", "filters", "text", "debug"]'));
+assert.ok(read('src/engines/sefaria/client.js').includes('from "./nativeTransport.js"'));
+assert.ok(read('src/engines/sefaria/nativeTransport.js').includes('NSURLSession.sharedSession.dataTaskWithRequestCompletionHandler('));
+assert.equal(manifest.version,'1.5.0');assert.deepEqual(manifest.capabilities,['ios-native-api','network','inter-app.share']);
+assert.deepEqual(manifest.entrypoints.map(x=>x.kind),['appIntent','share','translationUI','assistantTool']);
+console.log('PASS original UI source hashes, native control bindings, original search transport and all four entrypoints');
