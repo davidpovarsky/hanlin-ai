@@ -1,0 +1,20 @@
+{
+  "phase": "exact archive receipts git add",
+  "reason": "raw .log is ignored; git-advised exact-path -f correction; no product change",
+  "result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cec33c969684338848441bb7d10739a/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cec33c969684338848441bb7d10739a/script.py\", line 17, in <module>\n    run([\"git\",\"add\",\"--sparse\",\"--\",*paths])\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cec33c969684338848441bb7d10739a/script.py\", line 6, in run\n    if p.returncode: raise RuntimeError(json.dumps({\"args\":args,\"exit\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr}))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: {\"args\": [\"git\", \"add\", \"--sparse\", \"--\", \"Evidence/OpenUIPresentationMetadata-20261207/archive/ARCHIVE_CUSTODY_MANIFEST.json\", \"Evidence/OpenUIPresentationMetadata-20261207/archive/ARCHIVE_PUT_ATTEMPT01.json\", \"Evidence/OpenUIPresentationMetadata-20261207/archive/ARCHIVE_STATUS.json\", \"Evidence/OpenUIPresentationMetadata-20261207/archive/archive-put-attempt01.log\", \"Evidence/OpenUIPresentationMetadata-20261207/archive/STATUS.md\"], \"exit\": 1, \"stdout\": \"\", \"stderr\": \"The following paths are ignored by one of your .gitignore files:\\nEvidence/OpenUIPresentationMetadata-20261207/archive/archive-put-attempt01.log\\nhint: Use -f if you really want to add them.\\nhint: Turn this message off by running\\nhint: \\\"git config advice.addIgnoredFile false\\\"\\n\"}",
+    "duration": 0.41,
+    "returncode": 1,
+    "hub_request_id": "hreq_c257d6e486fb462d"
+  }
+}

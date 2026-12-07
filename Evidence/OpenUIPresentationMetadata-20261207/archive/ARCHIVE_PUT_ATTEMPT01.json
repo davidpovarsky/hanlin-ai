@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "evidence",
+    "--subpath",
+    "iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05",
+    "--source",
+    "/Users/m1/builds/hanlin-openui-metadata-3be487f3/openui-metadata-b05-custody.zip"
+  ],
+  "startedUTC": "2026-12-07T21:39:17.136876+00:00",
+  "sourceCommit": "b05f13500f2ffe42e5523ab79457ae8664605041",
+  "archiveSHA256": "bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50",
+  "archiveBytes": 7853842,
+  "timeoutSeconds": 90,
+  "pid": 6183,
+  "pgid": 6183,
+  "groupClosed": true,
+  "exitCode": 2,
+  "finishedUTC": "2026-12-07T21:39:20.733090+00:00",
+  "output": "2026/12/07 22:39:17 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 22:39:19 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 22:39:20 CRITICAL: Failed to create file system for destination \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05/\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\narchive-object: CalledProcessError Command '['/Users/m1/.local/bin/rclone', 'copyto', '/Users/m1/builds/hanlin-openui-metadata-3be487f3/openui-metadata-b05-custody.zip', 'dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/openui-metadata-b05/openui-metadata-b05-custody.zip', '--immutable', '--no-traverse', '--transfers', '1', '--checkers', '2', '--retries', '2', '--low-level-retries', '3']' returned non-zero exit status 1.\n"
+}
