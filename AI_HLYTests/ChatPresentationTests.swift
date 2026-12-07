@@ -406,6 +406,261 @@ struct ChatPresentationTests {
     }
 
 
+
+    @Test(arguments: [false, true])
+    func savedSourceActionPreservesCurrentIdentityAndOriginalUnicodeSnapshot(editSource: Bool) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let snapshot = excerpt.sourceMarkdown
+            let savedQuote = excerpt.quote
+            if editSource {
+                message.text = "Edited source: " + snapshot
+                try context.save()
+            }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { originalRecord, originalDestination in
+                callbacks += 1
+                #expect(originalRecord === record)
+                #expect(originalDestination == destination)
+                #expect(Array(originalDestination.quote.utf8) == Array(savedQuote.utf8))
+                #expect(originalDestination.selection == destination.selection)
+            }
+            #expect(opened && callbacks == 1)
+            #expect(Array(excerpt.sourceMarkdown.utf8) == Array(snapshot.utf8))
+            #expect(Array(excerpt.quote.utf8) == Array(savedQuote.utf8))
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    @Test(arguments: [false, true], [false, true])
+    func savedSourceActionRejectsDeletedSourceAtTheOriginalClick(
+        deleteConversation: Bool, saveDeletion: Bool
+    ) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let snapshot = excerpt.sourceMarkdown
+            let quote = excerpt.quote
+            let savedID = excerpt.persistentModelID
+            if deleteConversation { context.delete(record) } else { context.delete(message) }
+            if saveDeletion { try context.save() }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            let retainedRows = try context.fetch(FetchDescriptor<ChatSavedExcerpt>())
+            let retained = try #require(retainedRows.first)
+            #expect(retainedRows.count == 1 && retained.persistentModelID == savedID)
+            #expect(Array(retained.sourceMarkdown.utf8) == Array(snapshot.utf8))
+            #expect(Array(retained.quote.utf8) == Array(quote.utf8))
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func savedSourceActionRejectsDeletedBookmarkAtTheOriginalClick(saveDeletion: Bool) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            context.delete(excerpt)
+            if saveDeletion { try context.save() }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(try context.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+            #expect(try context.fetchCount(FetchDescriptor<ChatMessages>()) == 1)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func savedSourceActionRejectsTheOriginalMessageAfterReparenting(saveChange: Bool) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let other = ChatRecords(name: "Different source owner", type: "chat", messages: [])
+            context.insert(other)
+            message.record = other
+            if saveChange { try context.save() }
+            try #require(message.record === other)
+            try #require(record.messages?.contains(where: { $0 === message }) != true)
+            #expect(message.id == destination.messageID && record.id == destination.chatRecordID)
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(excerpt.chatRecordID == destination.chatRecordID)
+            #expect(excerpt.messageID == destination.messageID)
+        }
+    }
+
+    @Test(arguments: ["message", "conversation", "bookmark"])
+    func savedSourceActionCannotAdoptADifferentObjectWithTheSameID(replaced: String) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            let chatID = destination.chatRecordID
+            let messageID = destination.messageID
+            let excerptID = excerpt.id
+            let source = ChatExcerptSource(chatRecordID: chatID, messageID: messageID,
+                groupID: excerpt.groupID, runID: excerpt.runID, title: excerpt.sourceTitle)
+            let markdown = excerpt.sourceMarkdown
+            let quote = excerpt.quote
+            switch replaced {
+            case "message":
+                context.delete(message)
+                try context.save()
+                let replacement = ChatMessages(id: messageID, role: "assistant", text: markdown, record: record)
+                context.insert(replacement)
+                try context.save()
+                let rows = try context.fetch(FetchDescriptor<ChatMessages>())
+                try #require(rows.count == 1 && rows.first === replacement && replacement !== message)
+            case "conversation":
+                context.delete(record)
+                try context.save()
+                let replacementMessage = ChatMessages(id: messageID, role: "assistant", text: markdown)
+                let replacement = ChatRecords(id: chatID, name: "Replacement owner", type: "chat",
+                    messages: [replacementMessage])
+                context.insert(replacement)
+                try context.save()
+                let rows = try context.fetch(FetchDescriptor<ChatRecords>())
+                try #require(rows.count == 1 && rows.first === replacement && replacement !== record)
+            case "bookmark":
+                context.delete(excerpt)
+                try context.save()
+                let replacement = ChatSavedExcerpt(source: source, markdown: markdown, quote: quote)
+                replacement.id = excerptID
+                context.insert(replacement)
+                try context.save()
+                let rows = try context.fetch(FetchDescriptor<ChatSavedExcerpt>())
+                try #require(rows.count == 1 && rows.first === replacement && replacement !== excerpt)
+            default:
+                Issue.record("Unexpected replacement fixture")
+                return
+            }
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(try context.fetchCount(FetchDescriptor<ChatSavedExcerpt>()) == 1)
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    @Test func savedSourceActionRejectsObjectsFromAnotherActualContext() throws {
+        try withSavedSourceActionStore { container, context, record, message, excerpt, destination in
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let otherRecords = try reader.fetch(FetchDescriptor<ChatRecords>())
+            let otherMessages = try reader.fetch(FetchDescriptor<ChatMessages>())
+            let otherExcerpts = try reader.fetch(FetchDescriptor<ChatSavedExcerpt>())
+            let otherRecord = try #require(otherRecords.first)
+            let otherMessage = try #require(otherMessages.first)
+            let otherExcerpt = try #require(otherExcerpts.first)
+            try #require(otherRecord !== record && otherMessage !== message && otherExcerpt !== excerpt)
+            try #require(otherRecord.persistentModelID == record.persistentModelID
+                && otherMessage.persistentModelID == message.persistentModelID
+                && otherExcerpt.persistentModelID == excerpt.persistentModelID)
+            var callbacks = 0
+            let wrongContext = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: reader
+            ) { _, _ in callbacks += 1 }
+            let wrongMessage = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: otherMessage, in: context
+            ) { _, _ in callbacks += 1 }
+            let wrongBookmark = try destination.openOriginalSource(
+                excerpt: otherExcerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!wrongContext && !wrongMessage && !wrongBookmark && callbacks == 0)
+        }
+    }
+
+    @Test(arguments: ["message", "conversation", "bookmark"])
+    func savedSourceActionRejectsAmbiguousCurrentIDs(duplicate: String) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            switch duplicate {
+            case "message":
+                context.insert(ChatMessages(id: message.id, role: "assistant", text: "Duplicate", record: record))
+            case "conversation":
+                context.insert(ChatRecords(id: record.id, name: "Duplicate", type: "chat", messages: []))
+            case "bookmark":
+                let source = ChatExcerptSource(chatRecordID: excerpt.chatRecordID, messageID: message.id,
+                    groupID: excerpt.groupID, runID: excerpt.runID, title: excerpt.sourceTitle)
+                let replacement = ChatSavedExcerpt(source: source, markdown: excerpt.sourceMarkdown, quote: excerpt.quote)
+                replacement.id = excerpt.id
+                context.insert(replacement)
+            default:
+                Issue.record("Unexpected duplicate fixture")
+                return
+            }
+            try context.save()
+            let count: Int
+            switch duplicate {
+            case "message": count = try context.fetchCount(FetchDescriptor<ChatMessages>())
+            case "conversation": count = try context.fetchCount(FetchDescriptor<ChatRecords>())
+            default: count = try context.fetchCount(FetchDescriptor<ChatSavedExcerpt>())
+            }
+            try #require(count == 2)
+            try #require(message.record === record && record.messages?.contains(where: { $0 === message }) == true)
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+        }
+    }
+
+    @Test(arguments: ["message", "conversation", "bookmark"])
+    func savedSourceActionRejectsChangedCapturedSourceIDs(changed: String) throws {
+        try withSavedSourceActionStore { _, context, record, message, excerpt, destination in
+            switch changed {
+            case "message": message.id = UUID()
+            case "conversation": record.id = UUID()
+            case "bookmark": excerpt.messageID = UUID()
+            default:
+                Issue.record("Unexpected identity fixture")
+                return
+            }
+            try context.save()
+            var callbacks = 0
+            let opened = try destination.openOriginalSource(
+                excerpt: excerpt, record: record, message: message, in: context
+            ) { _, _ in callbacks += 1 }
+            #expect(!opened && callbacks == 0)
+            #expect(try context.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+        }
+    }
+
+    private func withSavedSourceActionStore(
+        _ operation: @MainActor (ModelContainer, ModelContext, ChatRecords, ChatMessages,
+            ChatSavedExcerpt, ChatSourceDestination) throws -> Void
+    ) throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "hanlin-saved-source-action-" + UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let container = try ModelContainer(for: ChatRecords.self, ChatSavedExcerpt.self, KnowledgeRecords.self,
+            configurations: ModelConfiguration(url: directory.appending(path: "OriginalSavedAction.store"),
+                cloudKitDatabase: .none))
+        let context = container.mainContext
+        context.autosaveEnabled = false
+        let chatID = UUID(), messageID = UUID()
+        let quote = "שלום 👨‍👩‍👧‍👦 e\u{301} 👋🏽"
+        let markdown = "Before \(quote) after"
+        let message = ChatMessages(id: messageID, role: "assistant", text: markdown)
+        let record = ChatRecords(id: chatID, name: "Original Saved action", type: "chat", messages: [message])
+        context.insert(record)
+        try context.save()
+        let source = ChatExcerptSource(chatRecordID: chatID, messageID: messageID,
+            groupID: message.groupID, runID: nil, title: "Original Saved action")
+        let selection = ChatTextQuote(text: quote, renderedText: markdown,
+            range: (markdown as NSString).range(of: quote), sourceBlockID: "original-saved-action")
+        let excerpt = try ChatSavedExcerpt.save(source: source, markdown: markdown, quote: quote,
+            selection: selection, in: context)
+        let destination = try #require(ChatSourceDestination(excerpt: excerpt))
+        try #require(record.modelContext === context && message.modelContext === context
+            && excerpt.modelContext === context && message.record === record
+            && record.messages?.contains(where: { $0 === message }) == true)
+        try operation(container, context, record, message, excerpt, destination)
+    }
+
     @Test(arguments: [false, true])
     func mountedSavedDetailKeepsItsSnapshotAfterActualSourceDeletion(deleteConversation: Bool) async throws {
         let directory = FileManager.default.temporaryDirectory
