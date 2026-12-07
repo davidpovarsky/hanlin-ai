@@ -337,12 +337,13 @@ struct HanlinMiniAppOpenUIPresentationTests {
     /// The test delays the actual ACK's reply; it never fabricates its contents.
     /// This proves the component boundary, not system Share or Shortcuts routing.
     @Test(arguments: ACKDisposition.allCases)
-    func originalInputACKPrecedesDurabilityAndRechecksCurrentAuthority(
+    func originalCommitACKPrecedesConfirmationAndRechecksCurrentAuthority(
         _ disposition: ACKDisposition
     ) async throws {
         let fixture = try Fixture()
         defer { fixture.remove() }
         let owner = try fixture.presentation()
+        defer { owner.retireMount() }
         let initial = owner.prepared
         let draft = "Latest Hebrew שלום and English draft"
         try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
@@ -468,6 +469,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let fixture = try Fixture(resultStateKey: "$notProduced")
         defer { fixture.remove() }
         let owner = try fixture.presentation()
+        defer { owner.retireMount() }
         let draft = "Saved field without a declared result"
         try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
             _ = try await readyWebView(in: controller.view)
@@ -504,6 +506,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let fixture = try Fixture()
         defer { fixture.remove() }
         let owner = try fixture.presentation()
+        defer { owner.retireMount() }
         let acceptedText = "Accepted original draft"
         let pendingText = "Rejected newer draft טיוטה"
         try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
