@@ -188,8 +188,12 @@ struct HanlinMiniAppOpenUIPresentationTests {
         owner.endMount(oldLease)
         #expect(owner.renderer == currentRenderer)
         #expect(owner.canAcknowledge)
-        #expect(throws: OpenUICommitError.closed) {
+        #expect {
             try owner.validateRendererState(snapshot, lease: oldLease)
+        } throws: { error in
+            guard let error = error as? HanlinNativePresentationError else { return false }
+            if case .staleAction = error { return true }
+            return false
         }
         try owner.validateRendererState(snapshot, lease: newLease)
         #expect(owner.state.snapshot == snapshot)
@@ -206,14 +210,22 @@ struct HanlinMiniAppOpenUIPresentationTests {
         owner.retireMount()
         owner.receiveLifecycle(.mounted(originalRenderer), lease: lease)
         #expect(owner.renderer == nil && !owner.canAcknowledge)
-        #expect(throws: OpenUICommitError.closed) {
+        #expect {
             try owner.validateRendererState(snapshot, lease: lease)
+        } throws: { error in
+            guard let error = error as? HanlinNativePresentationError else { return false }
+            if case .staleAction = error { return true }
+            return false
         }
         let lateLease = owner.beginMount()
         owner.receiveLifecycle(.mounted(renderer(for: owner)), lease: lateLease)
         #expect(owner.renderer == nil && !owner.canAcknowledge)
-        #expect(throws: OpenUICommitError.closed) {
+        #expect {
             try owner.validateRendererState(snapshot, lease: lateLease)
+        } throws: { error in
+            guard let error = error as? HanlinNativePresentationError else { return false }
+            if case .staleAction = error { return true }
+            return false
         }
         #expect(owner.state.snapshot == snapshot)
         let stillActive = try fixture.prepare()
@@ -286,8 +298,12 @@ struct HanlinMiniAppOpenUIPresentationTests {
         defer { fixture.remove() }
         let owner = try fixture.presentation()
         var endedInput = false
-        await #expect(throws: OpenUICommitError.closed) {
+        await #expect {
             try await owner.acknowledgedValues { endedInput = true }
+        } throws: { error in
+            guard let error = error as? HanlinNativePresentationError else { return false }
+            if case .staleAction = error { return true }
+            return false
         }
         #expect(!endedInput)
         #expect(!owner.isAcknowledging)
@@ -304,16 +320,24 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let foreign = MessagePresentationSnapshot(identity: .init(
             appID: current.identity.appID, conversationID: UUID(), messageID: UUID()
         ), profile: current.profile, values: ["$result": .string("Wrong invocation")])
-        #expect(throws: OpenUICommitError.replaced) {
+        #expect {
             try owner.validateRendererState(foreign, lease: lease)
+        } throws: { error in
+            guard let error = error as? HanlinNativePresentationError else { return false }
+            if case .staleAction = error { return true }
+            return false
         }
         var otherProfile = current
         otherProfile.profile = try HanlinMiniAppOpenUIPresentation.resolveProfile(
             .init("hanlin.research", version: 1), appID: current.identity.appID,
             sessionID: current.identity.conversationID
         )
-        #expect(throws: OpenUICommitError.replaced) {
+        #expect {
             try owner.validateRendererState(otherProfile, lease: lease)
+        } throws: { error in
+            guard let error = error as? HanlinNativePresentationError else { return false }
+            if case .staleAction = error { return true }
+            return false
         }
         #expect(owner.state.snapshot == current)
     }
@@ -433,7 +457,11 @@ struct HanlinMiniAppOpenUIPresentationTests {
                 #expect(current.values["$remote"] == .bool(true))
                 #expect(current.values["$result"] == .string(draft))
             case .failedReply:
-                await #expect(throws: (any Error).self) { try await save.value }
+                await #expect {
+                    try await save.value
+                } throws: { error in
+                    commitDiagnostic(error).contains("Original ACK reply delivery failed")
+                }
                 let current = try fixture.prepare()
                 #expect(current.values == owner.prepared.values)
                 #expect(current.revision == owner.prepared.revision)
@@ -548,8 +576,17 @@ struct HanlinMiniAppOpenUIPresentationTests {
             // Deliberately enter the original scope directly: this forces a
             // real renderer state candidate through its THROWING validation
             // callback, rather than stopping at the owner's earlier Done fence.
-            await #expect(throws: (any Error).self) {
-                try await owner.inputScope.commitPendingChanges(for: [owner.part])
+            let expectedError: HanlinNativePresentationError
+            switch reason {
+            case .cancelled: expectedError = .sessionEnded
+            case .superseded: expectedError = .staleAction
+            case .profileChanged: expectedError = .staleProgram
+            }
+            let expectedReason = try #require(expectedError.errorDescription)
+            await #expect {
+                try await owner.inputScope.commitPendingChanges(for: [owner.part], validating: {})
+            } throws: { error in
+                commitDiagnostic(error).contains(expectedReason)
             }
             #expect(owner.state.snapshot == previous)
             #expect(owner.prepared.revision == prepared.revision)
@@ -575,6 +612,18 @@ struct HanlinMiniAppOpenUIPresentationTests {
 
     enum ACKDisposition: String, CaseIterable, Sendable {
         case confirmed, cancelled, superseded, failedReply
+    }
+
+    /// The original WK bridge retains a thrown validator's localized reason in
+    /// its JavaScript exception message. A timeout or readiness error must not
+    /// count as the intentional validation/reply failure under test.
+    private nonisolated func commitDiagnostic(_ error: any Error) -> String {
+        let value = error as NSError
+        return [
+            value.localizedDescription,
+            value.localizedFailureReason ?? "",
+            value.userInfo["WKJavaScriptExceptionMessage"] as? String ?? ""
+        ].joined(separator: "\n")
     }
 
     private func renderer(for owner: HanlinMiniAppOpenUIPresentation,

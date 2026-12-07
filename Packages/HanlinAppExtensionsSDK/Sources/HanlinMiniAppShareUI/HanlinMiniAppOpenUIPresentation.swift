@@ -138,7 +138,7 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
     func validateRendererState(_ snapshot: MessagePresentationSnapshot, lease: UUID) throws {
         try requireCurrent(lease)
         guard snapshot.identity == state.identity, snapshot.profile == state.profile else {
-            throw OpenUICommitError.replaced
+            throw HanlinNativePresentationError.staleAction
         }
         let values = try HanlinMiniAppOpenUIValues.platformState(snapshot.values)
         // The original state store calls this synchronously before replacing its
@@ -150,7 +150,7 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
     func rejectHostAction(_ action: PresentationAction, lease: UUID) throws -> PresentationValue {
         try requireCurrent(lease)
         guard action.identity == state.identity, action.partID == part.id else {
-            throw OpenUICommitError.replaced
+            throw HanlinNativePresentationError.staleAction
         }
         // In v1, ToAssistant (including default buttons), URLs and tools have no
         // host route. Original local Set/Reset never enters this callback.
@@ -167,9 +167,9 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
     func acknowledgedValues(
         endingInput: @MainActor () throws -> Void
     ) async throws -> [String: HanlinValue] {
-        guard !isAcknowledging else { throw OpenUICommitError.alreadyCommitting }
+        guard !isAcknowledging else { throw HanlinNativePresentationError.staleAction }
         guard let lease = mountLease, let expectedRenderer = renderer else {
-            throw OpenUICommitError.closed
+            throw HanlinNativePresentationError.staleAction
         }
         isAcknowledging = true
         defer { isAcknowledging = false }
@@ -177,7 +177,7 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
         try requireCurrent(lease, renderer: expectedRenderer)
         try endingInput()
         try await inputScope.commitPendingChanges(for: [part]) { [weak self] in
-            guard let self else { throw OpenUICommitError.closed }
+            guard let self else { throw HanlinNativePresentationError.staleAction }
             try self.requireCurrent(lease, renderer: expectedRenderer)
         }
         try Task.checkCancellation()
@@ -191,8 +191,8 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
 
     private func requireCurrent(_ lease: UUID,
                                 renderer expected: PresentationRendererGeneration? = nil) throws {
-        guard mountLease == lease else { throw OpenUICommitError.closed }
-        if let expected, renderer != expected { throw OpenUICommitError.replaced }
+        guard mountLease == lease else { throw HanlinNativePresentationError.staleAction }
+        if let expected, renderer != expected { throw HanlinNativePresentationError.staleAction }
         try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
     }
 }
