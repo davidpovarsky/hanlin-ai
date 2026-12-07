@@ -1,0 +1,59 @@
+{
+  "reviewedAtUTC": "2026-12-07T21:20:18Z",
+  "rootHead": "5b96aed3b6fdd811d3c83c0ba4a1aba3806a93b9",
+  "scope": "Read-only peer review of changing root OpenUI integration. These file hashes define the reviewed bytes; this is not a frozen combined build or native test result.",
+  "sources": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "sha256": "c97ec243ae3ace15ea4c682d92f13e0d17c67541981d9e7393e936252f845ccb"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "sha256": "e990958c443bdad28cf856d1fa3f98d1093f0c9cfada5614a8e8863b6ed8d017"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "sha256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "sha256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "sha256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "sha256": "44bab0790bbb5d5e048d9cb4664f03dca8741215aa73293dd6f9eff81fcc2e31"
+    }
+  ],
+  "checks": [
+    "Ordinary sharing still exits the original lazy fromCommittedBatch classifier before constructing an execution store; new OpenUI work is only inside the claimed marked-request handler.",
+    "prepareRich resumes the existing durable values, validates exact artifact/profile/result selection binding, and preserves terminal tombstones; it does not reseed an existing presentation.",
+    "stageRich validates the binary64 and canonical JSON boundary and performs original-store locked CAS. validateRendererState runs before MessageOpenUIStateStore replaces accepted values and before native input acknowledgment.",
+    "Original OpenUIBlock checks WK owner, document readiness, renderer generation, edit sequence and event sequence before accepting state. Original commit scope freezes membership/generations and revalidates before and after input ACK.",
+    "Original OpenUICommitScope and OpenUIBridgeModel use cancellation handlers for readiness and held input ACK. The Share session joins preparation/confirmation and retains a durable-success winner before attempting a cancellation tombstone.",
+    "Refresh, cancellation start and terminal finish call synchronous retireMount to close stale callbacks; the implementation was pending in the reviewed upper file and must be included before the combined build.",
+    "The root's later Prepare query uses a filtered view over the same records and HanlinNativeSnippetEntity IDs. The default Snippet query remains separate; no second catalog is created.",
+    "The later filtered Share query adds a ninth allowedExecutionTargets declaration. The previously qualified1900 source has eight and cannot qualify the new combined source."
+  ],
+  "installedSDK": {
+    "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/AppIntents.framework/Modules/AppIntents.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+    "sha256": "373c3c78d301e5a4a5cafb4a54c0d2f45125c43d46ccb90e0ce59505c9b6a2aa",
+    "finding": "Actual IntentParameter convenience initializer with title and custom EntityQuery exists at line6427, matching root's @Parameter(title:query:) use. Interface inspection only; no consumer compile is credited."
+  },
+  "conclusion": "No new blocking transaction or ordinary-sharing regression identified in the reviewed source. Known pending retireMount dependency must land. Combined compilation, actual editable-input/held-ACK UI tests, system Share close and physical behavior remain NOT_RUN."
+}
