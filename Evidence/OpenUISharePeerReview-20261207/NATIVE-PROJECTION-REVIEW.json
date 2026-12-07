@@ -1,0 +1,146 @@
+{
+  "schema": "hanlin.openui.native-projection-peer-review.v1",
+  "recordedAtUTC": "2026-12-07T22:39:22.612931+00:00",
+  "reviewer": "/root/miniapps_share",
+  "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "scope": "Read-only review of package-identities-v3; no native launch, source edit, flags alteration or linked-image claim.",
+  "projection": {
+    "root": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/package-identities-v3",
+    "planSHA256": "bad40a0e3842b5f258968439105e5724cffa6ae5af2f7d36060345e8d03dd4c2",
+    "projectionSHA256": "5def35c03b5ec669f168086c229238d2ec620b7a676dbbdd36907b69a630ac7f",
+    "fixtureManifestSHA256": "c3b4731169b4259a697ae92c0cbf75d77db740eadab374f3cb3b33b9f396a4aa"
+  },
+  "freshTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinLocalization",
+    "HanlinExpoWidgetNative",
+    "HanlinShareExtensionUI",
+    "HanlinTranslationUI",
+    "HanlinMiniAppShareUI"
+  ],
+  "frameworkSearchObservation": {
+    "utc": "2026-12-07T22:28:29.788891+00:00",
+    "readOnly": true,
+    "paths": [
+      {
+        "root": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+        "exists": true,
+        "matchingFreshFrameworkModules": []
+      },
+      {
+        "root": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+        "exists": true,
+        "matchingFreshFrameworkModules": []
+      },
+      {
+        "root": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+        "exists": true,
+        "matchingFreshFrameworkModules": []
+      },
+      {
+        "root": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Artifacts/ModularFrameworks",
+        "exists": false,
+        "matchingFreshFrameworkModules": []
+      }
+    ],
+    "finding": "No duplicate framework module of any fresh target was observed in these four -F roots. The absent fourth fallback conflicts with PLAN's all-foreign-paths-exist precondition; classify/remove that unused search path in preparation, without touching foreign files. No native compiler failure is inferred."
+  },
+  "compilerFlags": {
+    "inherited": [
+      "-enable-upcoming-feature NonisolatedNonsendingByDefault",
+      "-enable-experimental-feature DebugDescriptionMacro",
+      "-DHANLIN_A2UI_POC",
+      "-DHANLIN_SKILL_ANALYSIS_POC",
+      "-DHANLIN_TESTING"
+    ],
+    "macroSourceScan": "git grep over the twelve exact fresh source prefixes at c3e137 found no conditional references to the three HANLIN macros.",
+    "actualIsolationReview": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "anchors": [
+          13,
+          168,
+          200,
+          209
+        ],
+        "observation": "Presenter, typed callback and content boundaries are explicitly MainActor."
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+        "anchors": [
+          14,
+          391,
+          702,
+          709,
+          728
+        ],
+        "observation": "Upper fixture/test async and UIKit mounting helpers inherit or declare MainActor."
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+        "anchors": [
+          32,
+          47,
+          90,
+          140,
+          197
+        ],
+        "observation": "Original ACK owner, endpoint protocol and async methods are MainActor."
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+        "anchors": [
+          142,
+          243,
+          317,
+          363,
+          417
+        ],
+        "observation": "Controller, coordinator and actual queued JavaScript/commit/lifecycle paths are MainActor."
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+        "anchors": [
+          31,
+          143
+        ],
+        "observation": "Original state and action host boundaries are MainActor."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+        "anchors": [
+          20,
+          27,
+          37,
+          46
+        ],
+        "observation": "Actual executor is actor-isolated. It is not an unisolated async implementation."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+        "observation": "All ten lower cases and state methods exercised by them are synchronous."
+      }
+    ],
+    "conclusion": "No concrete changed branch or actor-placement behavior was found in the planned 47-case paths from these inherited flags. This is not proof that every fresh module's unrelated async API has identical generated semantics. Do not assert a hypothetical production regression or native PASS from this source inspection."
+  },
+  "packageAndResources": {
+    "observedDesign": "Four original package names, twelve fresh targets and original resource rules; fifth private dynamic import anchor links retained113 once, both original-named hosted test bundles reference the shared image. Private RetainedModules excludes fresh names.",
+    "rootAlreadyIdentified": "Projected Presentation defaultLocalization en differs from original zh-Hans; upper owner is correcting this independently.",
+    "pendingNative": [
+      "Actual SwiftPM compiler package identity per fresh target",
+      "No fresh-module cache lookup/shadowing in actual compile commands",
+      "Retained113 archive member/hash closure and exclusion of every fresh target",
+      "Original processed resource bundle identities and output/source distinctions",
+      "App, shared image and both hosted test bundle link maps; retained objects only in shared image",
+      "Actual dyld/type metadata ownership without duplicate fresh/retained implementations",
+      "All47 authored cases, including8 mounted UIKit/WK cases"
+    ],
+    "status": "NOT_RUN"
+  }
+}
