@@ -186,6 +186,7 @@ public struct HanlinSharedMiniAppRequest: Encodable, Hashable, Sendable {
 
 public enum HanlinSharedMiniAppRequestError: Error, Equatable, Sendable {
     case notARequest
+    case multipleRequests
     case unsupportedSchema(UInt32)
     case invalidRequest
     case expired
