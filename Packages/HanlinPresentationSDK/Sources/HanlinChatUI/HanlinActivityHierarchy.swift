@@ -12,28 +12,50 @@ public struct HanlinActivityHierarchyHeader: View {
     public let isExpanded: Bool
     public let isActive: Bool
     public let isHistory: Bool
+    public let orbPhase: HanlinOrbPhase?
+    public let orbStartedAt: Date?
+    public let orbRunID: UUID?
+    @Environment(\.hanlinResponseMotion) private var responseMotion
+    @Environment(\.hanlinOrbDisplayConfiguration) private var orbConfiguration
 
     public init(title: String, symbol: String, depth: Int = 0,
-                isExpanded: Bool, isActive: Bool, isHistory: Bool = false) {
+                isExpanded: Bool, isActive: Bool, isHistory: Bool = false,
+                orbPhase: HanlinOrbPhase? = nil, orbStartedAt: Date? = nil,
+                orbRunID: UUID? = nil) {
         self.title = title; self.symbol = symbol; self.depth = depth
         self.isExpanded = isExpanded; self.isActive = isActive; self.isHistory = isHistory
+        self.orbPhase = orbPhase; self.orbStartedAt = orbStartedAt; self.orbRunID = orbRunID
     }
 
     public var body: some View {
         HStack(spacing: 9) {
-            Image(systemName: symbol)
-                .font(isHistory ? HanlinTypography.caption : HanlinTypography.body.weight(.medium))
-                .foregroundStyle(isHistory ? Color.secondary.opacity(0.8) : .gray)
-                .frame(width: 22, height: 22)
-                .accessibilityHidden(true)
-            HanlinActivityTitle(title,
-                font: isHistory ? HanlinTypography.caption
-                    : depth == 0 ? HanlinTypography.body.weight(.medium) : HanlinTypography.callout,
-                baseColor: isHistory ? Color.secondary.opacity(0.8)
-                    : Color.primary.opacity(depth == 0 ? 0.88 : 0.73),
-                isActive: isActive)
-                .fixedSize(horizontal: false, vertical: true)
-                .layoutPriority(1)
+            if responseMotion.thinking == .dotOrb, isActive, !isHistory,
+               let phase = orbPhase, let startedAt = orbStartedAt {
+                // The original orb replaces the symbol/title pair within the
+                // SAME disclosure label. Tool rows and its arrow are unchanged.
+                HanlinThinkingIndicator(title: title,
+                    startedAt: orbConfiguration.displayStartedAt ?? startedAt, phase: phase,
+                    isThinking: true, isResponding: orbConfiguration.stoppedAt == nil,
+                    stoppedAt: orbConfiguration.stoppedAt,
+                    orbSize: orbConfiguration.size, particles: orbConfiguration.particles)
+                    .id(orbRunID)
+                    .layoutPriority(1)
+                    .accessibilityIdentifier("hanlin-activity-orb-\(phase.rawValue)")
+            } else {
+                Image(systemName: symbol)
+                    .font(isHistory ? HanlinTypography.caption : HanlinTypography.body.weight(.medium))
+                    .foregroundStyle(isHistory ? Color.secondary.opacity(0.8) : .gray)
+                    .frame(width: 22, height: 22)
+                    .accessibilityHidden(true)
+                HanlinActivityTitle(title,
+                    font: isHistory ? HanlinTypography.caption
+                        : depth == 0 ? HanlinTypography.body.weight(.medium) : HanlinTypography.callout,
+                    baseColor: isHistory ? Color.secondary.opacity(0.8)
+                        : Color.primary.opacity(depth == 0 ? 0.88 : 0.73),
+                    isActive: isActive, revealsOnCompletion: false)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
+            }
             HanlinActivityDisclosureArrow(isExpanded: isExpanded)
             Spacer(minLength: 0)
         }
@@ -68,26 +90,28 @@ public struct HanlinActivityDisclosureArrow: View {
 public struct HanlinActivityDisclosureStyle: DisclosureGroupStyle {
     private let depth: Int
     private let isTool: Bool
+    private let isInteractive: Bool
     @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
 
-    public init(depth: Int = 1, isTool: Bool = false) {
-        self.depth = depth; self.isTool = isTool
+    public init(depth: Int = 1, isTool: Bool = false, isInteractive: Bool = true) {
+        self.depth = depth; self.isTool = isTool; self.isInteractive = isInteractive
     }
 
     public func makeBody(configuration: Configuration) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Button {
-                configuration.isExpanded.toggle()
+                if isInteractive { configuration.isExpanded.toggle() }
             } label: {
                 configuration.label.contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .disabled(!isInteractive)
             .padding(.vertical, isTool ? 5 : 0)
-            .accessibilityValue(configuration.isExpanded ? Text("Expanded", bundle: HanlinLocalization.bundle) : Text("Collapsed", bundle: HanlinLocalization.bundle))
+            .accessibilityValue(isInteractive && configuration.isExpanded ? Text("Expanded", bundle: HanlinLocalization.bundle) : Text("Collapsed", bundle: HanlinLocalization.bundle))
 
-            HanlinAnimatedDisclosure(isExpanded: configuration.isExpanded, spacing: 0) {
+            HanlinAnimatedDisclosure(isExpanded: isInteractive && configuration.isExpanded, spacing: 0) {
                 configuration.content
-                    .environment(\.hanlinActivityBranchVisible, branchIsVisible && configuration.isExpanded)
+                    .environment(\.hanlinActivityBranchVisible, branchIsVisible && isInteractive && configuration.isExpanded)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.leading, 27)
                     .padding(.top, isTool ? 3 : 2)

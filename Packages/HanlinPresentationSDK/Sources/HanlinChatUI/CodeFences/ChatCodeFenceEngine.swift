@@ -32,6 +32,7 @@ public final class ChatCodeFenceEngine: NSObject, WKNavigationDelegate {
     private var retainedBytes = 0
     private var webView: WKWebView?
     private var startup: Task<ChatCodeFenceDocument.Assets, Error>?
+    private var preparedAssetIdentity: String?
     private var navigation: WKNavigation?
     private var navigationContinuation: CheckedContinuation<Void, Error>?
     private var navigationDeadline: Task<Void, Never>?
@@ -46,9 +47,20 @@ public final class ChatCodeFenceEngine: NSObject, WKNavigationDelegate {
         cache.totalCostLimit = 8 * 1024 * 1024
     }
 
+    /// The existing bounded payload cache is also available synchronously to
+    /// remounting views. No second cache or new WebKit instance is created.
+    public func cachedResult(kind: String, source: String, dark: Bool, fontSize: Double, split: Bool) -> ChatCodeFencePayload? {
+        guard let assetIdentity = preparedAssetIdentity,
+              ["mermaid", "diff"].contains(kind), source.utf8.count <= 1_048_576, fontSize.isFinite else { return nil }
+        let normalizedSize = min(28, max(12, fontSize))
+        let key = ChatCodeFenceDocument.digest(Data(("\(assetIdentity)|\(kind)|\(dark)|\(normalizedSize)|\(split)|" + source).utf8))
+        return cache.object(forKey: key as NSString)?.payload
+    }
+
     public func render(kind: String, source: String, dark: Bool, fontSize: Double, split: Bool) async throws -> ChatCodeFencePayload {
-        guard pending < 8 else { throw Failure.busy }
         guard ["mermaid", "diff"].contains(kind), source.utf8.count <= 1_048_576, fontSize.isFinite else { throw Failure.unavailable }
+        if let cached = cachedResult(kind: kind, source: source, dark: dark, fontSize: fontSize, split: split) { return cached }
+        guard pending < 8 else { throw Failure.busy }
         pending += 1
         defer { pending -= 1 }
         let previous = tail, id = UUID()
@@ -69,6 +81,7 @@ public final class ChatCodeFenceEngine: NSObject, WKNavigationDelegate {
         guard !disabledAfterTimeout else { throw Failure.unavailable }
         let assets = try await prepare()
         try Task.checkCancellation()
+        preparedAssetIdentity = assets.identity
         let identity = await Task.detached(priority: .utility) {
             ChatCodeFenceDocument.digest(Data(("\(assets.identity)|\(kind)|\(dark)|\(fontSize)|\(split)|" + source).utf8))
         }.value as NSString

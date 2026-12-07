@@ -29,8 +29,20 @@
 // SOFTWARE.
 
 import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import SwiftUI
+
+// Both app hosts compile this same app-internal source. The offline lab
+// cannot import the production persistence/provider bridge.
+#if HANLIN_UI_LAB
+struct HanlinThinkingPickerCapability: Equatable, Sendable {
+    let supportsReasoning: Bool
+    let supportsThinkingLengthMenu: Bool
+}
+#else
+typealias HanlinThinkingPickerCapability = HanlinComposerActionBridge.ModelCapabilitySnapshot
+#endif
 
 /// The original Composer's four existing effort values, presented vertically.
 /// The supplied binding is the only selected-value owner. This app-internal
@@ -38,7 +50,7 @@ import SwiftUI
 @MainActor
 struct HanlinThinkingLevelPicker: View {
     @Binding var selection: Int
-    let capability: HanlinComposerActionBridge.ModelCapabilitySnapshot
+    let capability: HanlinThinkingPickerCapability
     var tint: Color = .hanlinHLPurple
 
     @Environment(\.isEnabled) private var isEnabled
@@ -58,7 +70,7 @@ struct HanlinThinkingLevelPicker: View {
     private let railWidth: CGFloat = 44
 
     private struct InteractionContext: Equatable {
-        let capability: HanlinComposerActionBridge.ModelCapabilitySnapshot
+        let capability: HanlinThinkingPickerCapability
         let enabled: Bool
         let active: Bool
 
@@ -86,7 +98,7 @@ struct HanlinThinkingLevelPicker: View {
         Group {
             if available {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(localized("Thinking Depth"))
+                    Text(thinkingDepthTitle)
                         .font(HanlinTypography.footnote.weight(.semibold))
                         .accessibilityHidden(true)
 
@@ -139,7 +151,7 @@ struct HanlinThinkingLevelPicker: View {
                     adjust(by: 1, generation: generation) ? .handled : .ignored
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(localized("Thinking Depth"))
+                .accessibilityLabel(thinkingDepthTitle)
                 .accessibilityValue(levels.contains(selection) ? label(selection) : String(selection))
                 .accessibilityAdjustableAction { direction in
                     switch direction {
@@ -167,7 +179,11 @@ struct HanlinThinkingLevelPicker: View {
         let first = stops[0].center
         let last = stops[stops.count - 1].center
         let height = max(32, last - first + 32)
+        #if HANLIN_UI_LAB
+        let centerX = railWidth / 2
+        #else
         let centerX = layoutDirection == .rightToLeft ? size.width - railWidth / 2 : railWidth / 2
+        #endif
         return ZStack(alignment: .topLeading) {
             track
                 .frame(width: 32, height: height)
@@ -251,7 +267,19 @@ struct HanlinThinkingLevelPicker: View {
         return true
     }
 
+    private var thinkingDepthTitle: String {
+        #if HANLIN_UI_LAB
+        if layoutDirection == .rightToLeft { return "עומק החשיבה" }
+        #endif
+        return localized("Thinking Depth")
+    }
+
     private func label(_ level: Int) -> String {
+        #if HANLIN_UI_LAB
+        if layoutDirection == .rightToLeft, levels.contains(level) {
+            return ["ברירת מחדל", "קצרה", "בינונית", "עמוקה"][level]
+        }
+        #endif
         switch level {
         case 0: return localized("Default")
         case 1: return localized("Brief")

@@ -9,10 +9,20 @@ public struct HanlinMessageDocumentAttachments: View {
     private let documents: [URL]?
     private let temporaryRecord: Bool
     private let onOpen: (() -> Void)?
-    public init(documents: [URL], temporaryRecord: Bool = false, onOpen: (() -> Void)? = nil) {
+    private let inlineMaxWidth: CGFloat?
+    private let thumbnail: UIImage?
+    @Environment(\.layoutDirection) private var direction
+    public init(documents: [URL], temporaryRecord: Bool = false, inlineMaxWidth: CGFloat? = nil,
+                thumbnail: UIImage? = nil, onOpen: (() -> Void)? = nil) {
         self.documents = documents; self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
+        self.inlineMaxWidth = inlineMaxWidth; self.thumbnail = thumbnail
     }
     public var body: some View {
+        if let width = inlineMaxWidth { inlineBody(width: width) }
+        else { originalBody }
+    }
+
+    private var originalBody: some View {
         VStack(alignment: .leading, spacing: 6) {
             if let documents = documents, !documents.isEmpty {
                 VStack(spacing: 6) {
@@ -64,6 +74,59 @@ public struct HanlinMessageDocumentAttachments: View {
         .padding(6)
         .background(temporaryRecord ? .primary.opacity(0.8) : Color.hanlinHLBlue.opacity(0.8))
         .clipShape(HanlinMessageCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5))
+    }
+
+    /// Clean, individually tappable file rows; no surrounding card.
+    /// Anchor both file rows and filenames to the message's physical edge.
+    private func inlineBody(width: CGFloat) -> some View {
+        let right: HorizontalAlignment = direction == .rightToLeft ? .leading : .trailing
+        return VStack(alignment: right, spacing: 4) {
+            ForEach(documents ?? [], id: \.self) { url in
+                Button { onOpen?() } label: {
+                    HStack(spacing: 9) {
+                        Group {
+                            if let thumbnail {
+                                Image(uiImage: thumbnail).resizable().scaledToFit()
+                            } else {
+                                Image(systemName: fileIcon(for: url.pathExtension))
+                                    .font(.system(size: 28))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(width: 42, height: 42)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(url.lastPathComponent)
+                                .font(HanlinTypography.footnote)
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                            Text(url.pathExtension.uppercased())
+                                .font(HanlinTypography.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        .layoutPriority(1)
+                    }
+                    .padding(.vertical, 2)
+                    .frame(maxWidth: max(1, width), alignment: .leading)
+                    .contentShape(Rectangle())
+                    // File names and icons form a stable, physical LTR row;
+                    // bidirectional text shaping remains native.
+                    .environment(\.layoutDirection, .leftToRight)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(url.lastPathComponent)
+                .accessibilityIdentifier("hanlin-sent-file")
+                .contextMenu {
+                    if let onOpen {
+                        Button(action: onOpen) {
+                            Label(hanlin: "文件文本", systemImage: "text.document")
+                        }
+                    }
+                    ShareLink(item: url)
+                }
+            }
+        }
     }
 
     private func fileColor(for fileExtension: String) -> Color {

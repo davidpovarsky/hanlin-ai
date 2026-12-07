@@ -9,9 +9,12 @@ settings:
 packages:
   HanlinSDK:
     path: ../..
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    revision: 02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0
   HanlinStreamingMarkdown:
     url: https://github.com/davidpovarsky/hanlin-streaming-markdown
-    revision: 5cbb4b6c950051f98f02a0b0ae56756f5174a9b8
+    revision: 104aebfa14f30c6e516fff446e39d4e9d5ebd04b
 targets:
   HanlinLauncherLab:
     type: application
@@ -19,6 +22,10 @@ targets:
     deploymentTarget: "27.0"
     sources:
       - Sources
+      - path: ../../AI_HLY/Downstream/ChatInput/HanlinModelPickerPopover.swift
+      - path: ../../AI_HLY/Downstream/ChatInput/HanlinModelZoomPopover.swift
+      - path: ../../AI_HLY/Downstream/ChatInput/HanlinComposerPopupCoordinator.swift
+      - path: ../../AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinOrganizerDockState.swift
     dependencies:
       - package: HanlinSDK
         product: HanlinChatPresentation
@@ -26,26 +33,48 @@ targets:
         product: HanlinPresentationKit
       - package: HanlinStreamingMarkdown
         product: SwiftStreamingMarkdown
+      - package: ZIPFoundation
+        product: ZIPFoundation
       - package: HanlinSDK
         product: HanlinChatUI
+      - package: HanlinSDK
+        product: HanlinAgentActivityCore
+      - package: HanlinSDK
+        product: HanlinAgentActivityUI
+      - package: HanlinSDK
+        product: HanlinRichUI
+      - package: HanlinSDK
+        product: HanlinA2UI
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.davidpovarsky.HanlinLauncherLab
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HANLIN_UI_LAB"
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Hanlin Launcher Lab
+        INFOPLIST_KEY_CFBundleDisplayName: Hanlin Plugins Lab
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        MARKETING_VERSION: "1.0.3"
-        CURRENT_PROJECT_VERSION: "4"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Attach a photo to the local interface demonstration."
+        MARKETING_VERSION: "1.4.33"
+        CURRENT_PROJECT_VERSION: "47"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
   HanlinLauncherLabTests:
     type: bundle.unit-test
     platform: iOS
     sources:
+      - path: Tests/ReferenceConsumerTests.swift
+      - path: Tests/OrbActivityPolicyTests.swift
+      - path: Tests/PresentationParityTests.swift
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinMessageInteractionTests.swift
+      - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinResponseMotionTests.swift
+      - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinML231OriginalTests.swift
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatPresentationTests/HanlinChatPresentationTests.swift
     dependencies:
       - target: HanlinLauncherLab
+      - package: HanlinSDK
+        product: HanlinAgentActivityCore
+      - package: HanlinSDK
+        product: HanlinAgentActivityUI
       - package: HanlinSDK
         product: HanlinChatUI
       - package: HanlinSDK
@@ -59,13 +88,31 @@ targets:
         BUNDLE_LOADER: "$(TEST_HOST)"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
+  HanlinResponseMotionUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests/ResponseMotionUITests.swift
+      - path: UITests/ReferenceConsumerUITests.swift
+      - path: UITests/SentAttachmentsUITests.swift
+    dependencies:
+      - target: HanlinLauncherLab
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.davidpovarsky.HanlinResponseMotionUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: HanlinLauncherLab
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
 schemes:
   HanlinLauncherLab:
     build:
       targets:
         HanlinLauncherLab: all
         HanlinLauncherLabTests: [test]
+        HanlinResponseMotionUITests: [test]
     test:
       targets:
         - HanlinLauncherLabTests
+        - HanlinResponseMotionUITests
       gatherCoverageData: false
