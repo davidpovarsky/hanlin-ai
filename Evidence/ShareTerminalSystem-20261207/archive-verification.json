@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sourceCuts": [
+    "eb540223bd32aa56838462f04043d565c819df49",
+    "7ef4ae521325b79c49d901130b193d42a26d413e",
+    "95dfb60041f3e8ea913c2dfa39a5515104068cce"
+  ],
+  "archive": {
+    "createdAt": 1796667040.442223,
+    "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/terminal-winner-three-cuts-proof-preserved.tar.gz",
+    "bytes": 175640625,
+    "sha256": "f0d1d805430c462ce47713813cd8512fc73fbcf2e1179cb4d03abe28fa82a5a6",
+    "container": "bsdtar pax gzip with ACL/xattrs",
+    "filesystemNodes": 4317,
+    "filesystemManifest": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/terminal-winner-three-cuts-filesystem-manifest.json",
+    "sourceCuts": [
+      "eb540223",
+      "7ef4ae52-base-only",
+      "95dfb600"
+    ],
+    "systemResults": [
+      "1PASS2FAIL",
+      "2PASS1FAIL",
+      "3PASS0FAIL"
+    ],
+    "originalsRetained": true,
+    "native11NotIncluded": true,
+    "actualShortcutsNotIncluded": true
+  },
+  "offload": {
+    "code": 0,
+    "cap": false,
+    "seconds": 23.342108726501465,
+    "sourceBytes": 175640625,
+    "sourceSHA256": "f0d1d805430c462ce47713813cd8512fc73fbcf2e1179cb4d03abe28fa82a5a6",
+    "output": "2026/12/07 19:13:28 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 19:13:30 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 19:13:44 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T18:13:51.207771+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/terminal-winner-three-cuts-proof-preserved.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/terminal-winner-three-cuts-proof-preserved.tar.gz\", \"bytes\": 175640625, \"sha256\": \"f0d1d805430c462ce47713813cd8512fc73fbcf2e1179cb4d03abe28fa82a5a6\", \"local_deleted\": false}\n"
+  },
+  "restore": {
+    "getCode": 0,
+    "cap": false,
+    "getOutput": "2026/12/07 19:16:11 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T18:16:53.470260+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/terminal-winner-three-cuts-proof-preserved.tar.gz\", \"destination\": \"/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/archive-terminal-restore01/restored.tar.gz\", \"bytes\": 175640625, \"sha256\": \"f0d1d805430c462ce47713813cd8512fc73fbcf2e1179cb4d03abe28fa82a5a6\"}\n",
+    "seconds": 42.689359188079834,
+    "bytes": 175640625,
+    "sha256": "f0d1d805430c462ce47713813cd8512fc73fbcf2e1179cb4d03abe28fa82a5a6",
+    "nodesChecked": 4317,
+    "mismatch": [],
+    "mismatchCount": 0,
+    "xattrsByteInventorySame": true,
+    "xattrsSourceChars": 0,
+    "xattrsRestoredChars": 0,
+    "metadataPreserved": true,
+    "extractWarnings": "",
+    "restoredDirectory": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/archive-terminal-restore01/files",
+    "totalSeconds": 45.9123752117157
+  },
+  "originalsRetained": true
+}

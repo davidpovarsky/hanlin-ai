@@ -33,4 +33,6 @@ A separately recorded bounded diagnostic method was appended to the existing XCT
 
 ## Compact proof integrity
 
-[proof-compact.tar.gz](proof-compact.tar.gz) contains 131 closed evidence/source files. All contents were independently rehashed after authenticated transfer. Archive size: 1,053,341 bytes; SHA-256: `d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549`. The original full result bundles remain preserved on the owned Mac and have a separate metadata-preserving archive in preparation; encrypted offload and restore verification remain pending.
+[proof-compact.tar.gz](proof-compact.tar.gz) contains 131 closed evidence/source files. All contents were independently rehashed after authenticated transfer. Archive size: 1,053,341 bytes; SHA-256: `d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549`. The complete original result bundles were also offloaded and restored through the existing encrypted Development Archive. All 4,317 filesystem nodes passed byte, mode, owner, timestamp, link and extended-attribute comparison with zero mismatches. Originals remain retained.
+
+The full archive is 175,640,625 bytes, SHA-256 `f0d1d805430c462ce47713813cd8512fc73fbcf2e1179cb4d03abe28fa82a5a6`. [archive-verification.json](archive-verification.json) contains the actual verified offload and restore receipts.
