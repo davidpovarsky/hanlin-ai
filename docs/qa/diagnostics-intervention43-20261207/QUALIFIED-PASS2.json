@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "hanlin.failed-only2.original-native.qualification.v1",
+  "status": "ORIGINAL_NATIVE_FAILED2_QUALIFIED_PASS",
+  "source": "6eb62b84293d676f8cb4fb8a3840a73cd080ac1b",
+  "tree": "00d1af97b580e597f2a0401d414a5140676e3f4a",
+  "qualifiedAtUTC": "2026-12-07T03:35:25.646852+00:00",
+  "actualMethods": 2,
+  "actualInvocations": 2,
+  "passedInvocations": 2,
+  "failedInvocations": 0,
+  "overallNativeGate": "PASS",
+  "bindings": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/build/receipt.json",
+      "sha256": "e40006f0841e6473229aaab65c8acbda00d6f32d625319e138e1b35219c6d94d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/receipt.json",
+      "sha256": "7f74be74ca3beb6f3941c230ce3994cec7d727268cdea4dbb5d8ec0f161da6bc"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/test-results.log",
+      "sha256": "2d8ac4f7dd5b5e80f9922c552ac824975a52330b14617a4a63dcdad0bd7577a0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/test-without-building.log",
+      "sha256": "5fe173d6e46ea8074f43ed6d9a6d8c9e342c3d7be1319b0acee509a7bc890f2b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/MANIFEST.json",
+      "sha256": "22e6d7cfc907e2fa38c4c195cc22ce26fb3a2c73f30594506a72d6105be85b8c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/BOUND.json",
+      "sha256": "de2bbbb9777e089603d0d2b22652c7843b04aa1d97414a919c25a315f098e3f1"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/NATIVE-PLAN-6eb62b84.json",
+      "sha256": "2076b5b68c3ed78641f7c86c437f1359ad0eeb64c16755e43bca94fb4c669111"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/ROOT-REVIEW.json",
+      "sha256": "98b3a0df0fdabac4747a6b8cd1ad2b5ac6b700ae0e3379938647a46a83263c91"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/PRIOR41-SOURCE-IMPACT.json",
+      "sha256": "1c9bb7bb20ab2d9a3d5c7cb9af3405dca99cb0f7ec78240459251c6624ea185c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/SOURCE-PREREQUISITES.json",
+      "sha256": "62ef0da041abbad190eb22cc5cd42b096de05432b4be783345053c950ca15f91"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/live-intervention-failed2-native-6eb62b84/SOURCE-ENUMERATION.json",
+      "sha256": "68e8cb5ad71a3d9d0c219f14805a54c974a0737d2811f8c6e084ef77301c38d8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/diagnostics-intervention41-qualified-65554f1d/QUALIFIED-PASS41-FINAL.json",
+      "sha256": "28ec3e97c2a0a590ee10a6044f64ba591332634fdb0c95ca1bae2156e7cccc35"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-diagnostics-intervention43-partial-custody-65554f1d/CUSTODY.json",
+      "sha256": "0d39ecd0d46a27c13f5be939d0931e5894b9cc0ddaf3af50e142854ce8298f79"
+    }
+  ],
+  "observed": [
+    {
+      "arguments": null,
+      "method": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "status": "Passed"
+    }
+  ],
+  "rawTestCaseNodes": [
+    {
+      "duration": "0,24s",
+      "durationInSeconds": 0.24486708641052246,
+      "name": "originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "nodeIdentifier": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "nodeType": "Test Case",
+      "result": "Passed"
+    },
+    {
+      "duration": "5s",
+      "durationInSeconds": 5.176685094833374,
+      "name": "publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "nodeIdentifier": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "nodeType": "Test Case",
+      "result": "Passed"
+    }
+  ],
+  "originalMethodPassLines": [
+    {
+      "method": "HanlinConversationLiveInterventionTests/originalUUIDPayloadAndSequenceRulesRemainUnchanged()",
+      "line": "✔ Test originalUUIDPayloadAndSequenceRulesRemainUnchanged() passed after 0.245 seconds."
+    },
+    {
+      "method": "HanlinConversationLiveInterventionTests/publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody()",
+      "line": "✔ Test publicControllerAdmitsTheOriginalInstructionIntoTheNextHTTPBody() passed after 5.176 seconds."
+    }
+  ],
+  "closedGroups": [
+    {
+      "name": "a2ui-schemas",
+      "group": 6271,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:18:17.508337+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 6271,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:18:17.506943+00:00",
+        "terminal_observation": {
+          "group": 6271,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:18:17.508288+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/build/a2ui-schemas.log",
+      "logSHA256": "a477b0e6925a38d8ef1864cbee81d29a16d1452c74ddcca7d4e7f8812e082b48"
+    },
+    {
+      "name": "build-for-testing",
+      "group": 6295,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:20:02.839901+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 6295,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:20:02.839820+00:00",
+        "terminal_observation": {
+          "group": 6295,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:20:02.839890+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/build/build-for-testing.log",
+      "logSHA256": "fa88c510c8ad0247012fe52ecc9e326071325dfad7e53c51bfe237af070b9528"
+    },
+    {
+      "name": "create-simulator",
+      "group": 8413,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:22:09.459864+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 8413,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:22:09.458792+00:00",
+        "terminal_observation": {
+          "group": 8413,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:22:09.459824+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/create-simulator.log",
+      "logSHA256": "347ee2b96751827eea88f8f0dae07ad6e7d72c1945495cfee1fe48eeabac8a9e"
+    },
+    {
+      "name": "boot-simulator",
+      "group": 8423,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:22:10.154765+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 8423,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:22:10.154081+00:00",
+        "terminal_observation": {
+          "group": 8423,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:22:10.154717+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/boot-simulator.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "bootstatus",
+      "group": 8484,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:22:40.715936+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 8484,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:22:40.715595+00:00",
+        "terminal_observation": {
+          "group": 8484,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:22:40.715911+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/bootstatus.log",
+      "logSHA256": "412447961f0be9f5050170611560ce54dc71d4b9373ee60bb3ea0c250c3de681"
+    },
+    {
+      "name": "test-without-building",
+      "group": 8742,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:24:05.090863+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 8742,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:24:05.090369+00:00",
+        "terminal_observation": {
+          "group": 8742,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:24:05.090800+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/test-without-building.log",
+      "logSHA256": "5fe173d6e46ea8074f43ed6d9a6d8c9e342c3d7be1319b0acee509a7bc890f2b"
+    },
+    {
+      "name": "test-results",
+      "group": 9107,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:24:05.313206+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 9107,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:24:05.313148+00:00",
+        "terminal_observation": {
+          "group": 9107,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:24:05.313196+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/test-results.log",
+      "logSHA256": "2d8ac4f7dd5b5e80f9922c552ac824975a52330b14617a4a63dcdad0bd7577a0"
+    },
+    {
+      "name": "shutdown-owned-simulator",
+      "group": 9118,
+      "exit": 0,
+      "termination": {
+        "exit_code": 0,
+        "finished_utc": "2026-12-07T03:24:09.384042+00:00",
+        "forced_kill": false,
+        "owned_group_status": "CONFIRMED_EMPTY",
+        "owned_process_group": 9118,
+        "owned_process_group_empty": true,
+        "signal_sent": false,
+        "started_utc": "2026-12-07T03:24:09.381515+00:00",
+        "terminal_observation": {
+          "group": 9118,
+          "method": "killpg-zero",
+          "observedAtUTC": "2026-12-07T03:24:09.384015+00:00",
+          "state": "EMPTY"
+        }
+      },
+      "log": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-live-intervention-failed2-6eb62b84/test-diagnostics-intervention/shutdown-owned-simulator.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ownedSimulator": "04194573-B8B0-49AE-9669-16C6D4EFAE7F",
+  "ownedSimulatorShutdownExitCode": 0,
+  "criticalProducts": {
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "99b54867dd9cb4655e3f59422fa4006b57c67b6e9fabe223f9026edd12fd1cc2",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "c070d81cfe5e8991c89e21a6b19bf971ce11ce4c7dd5864c8f15244c9cb98765",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "cad4e557f798826db0e7786a1ca756714234f20f5051fe59afe5c4a3dc95b654",
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+  },
+  "generatedXctestrun": {
+    "path": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun",
+    "sha256": "df0a5eec8eda3908b94e57e3f5ed3d78e6c45e7c8c8b3042db373445b53904e9"
+  },
+  "priorAcceptedInvocationsReplayed": false,
+  "prior41RetainedSeparately": true,
+  "historicalNative43FailureRetained": true,
+  "scope": "Only the two original failed app-host selectors executed on the exact test-fixture successor. No prior41 replay, no original raw receipt change, no full43 simultaneous run, no UI/provider/account/whole-Next acceptance. Full current Products custody follows this raw qualification."
+}
