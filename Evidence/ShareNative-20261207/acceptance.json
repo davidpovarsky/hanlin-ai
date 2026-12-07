@@ -1,0 +1,113 @@
+{
+  "status": "PASS_FOR_FOCUSED_NATIVE_GATE",
+  "casesPassed": 104,
+  "testMethodsPassed": 60,
+  "suitesPassed": 7,
+  "failures": 0,
+  "skipped": 0,
+  "expectedFailures": 0,
+  "suites": [
+    {
+      "suite": "Original Expo toggles in native presentations",
+      "result": "Passed",
+      "methods": 2,
+      "cases": 8
+    },
+    {
+      "suite": "Exact background MiniApp result",
+      "result": "Passed",
+      "methods": 7,
+      "cases": 14
+    },
+    {
+      "suite": "Confirmed native MiniApp snippet lifecycle",
+      "result": "Passed",
+      "methods": 14,
+      "cases": 19
+    },
+    {
+      "suite": "Original Share Inbox MiniApp request ingress",
+      "result": "Passed",
+      "methods": 13,
+      "cases": 26
+    },
+    {
+      "suite": "Original MiniApp Share request admission",
+      "result": "Passed",
+      "methods": 13,
+      "cases": 24
+    },
+    {
+      "suite": "Original Share provider file URL request names",
+      "result": "Passed",
+      "methods": 2,
+      "cases": 3
+    },
+    {
+      "suite": "Native Share session confirmation and cancellation",
+      "result": "Passed",
+      "methods": 9,
+      "cases": 10
+    }
+  ],
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+    "modelName": "iPhone 18 Pro",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "freshProductionSwiftFiles": 153,
+  "freshTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions",
+    "HanlinLocalization",
+    "HanlinExpoWidgetNative",
+    "HanlinShareExtensionUI",
+    "HanlinTranslationUI",
+    "HanlinMiniAppShareUI"
+  ],
+  "cachedOriginalDependencyObjects": 117,
+  "sourceUnchanged": true,
+  "binariesUnchanged": true,
+  "descriptorUnchanged": true,
+  "ownedProcessGroupEmpty": true,
+  "buildSeconds": 126.82,
+  "testCommandSeconds": 81.59,
+  "sourceCommits": [
+    "90aafc8482cb5f5f55cf0f901afd6f49257c505b",
+    "3690f4f18b3b68dcb0195ce3a13cfa48f3613e53",
+    "689de0a14cd48ac41b8064b42b92e9d001102923"
+  ],
+  "rootSnapshotCommit": "b2e7b497e8e625cd617d87eaee4cb787e8b450e8",
+  "rootWorkingSourceManifest": "native/ROOT-SOURCE-MANIFEST.json",
+  "completeSourceManifest": "native/PREPARATION.json",
+  "testXcresult": "native/execution01/Tests.xcresult",
+  "priorGate": {
+    "status": "FAIL",
+    "passedCases": 90,
+    "failedCases": 1,
+    "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt03/execution01",
+    "gitEvidenceCommit": "90aafc8482cb5f5f55cf0f901afd6f49257c505b",
+    "preserved": true
+  },
+  "diagnosis": {
+    "observedOriginalCodecDateDeltaSeconds": -1.1920928955078125e-7,
+    "fullCodecRoundTripMatchesPersistedReceipt": true,
+    "GetDidNotMutatePersistedReceipt": true,
+    "fixCommit": "689de0a14cd48ac41b8064b42b92e9d001102923",
+    "fix": "Stronger exact canonical receipt, persisted before/after equality, and byte-identical records. No timestamp tolerance or production store change."
+  },
+  "notRun": [
+    "Actual Apple Shortcuts Share extension UI and next-action value forwarding",
+    "Interactive SnippetIntent in the Shortcuts host",
+    "Actual NSExtensionContext completion/cancellation behavior under extension dismissal",
+    "Physical iPhone/iPad, entitlements and shared App Group in installed app/extension",
+    "Full app build, signing, archive/export, Apple validation and TestFlight",
+    "Native UI visual/accessibility/RTL/dark-mode user interaction and performance acceptance"
+  ],
+  "sourceQualification": "Full actual targets compiled against original hashed cached dependencies. Session/runtime/provider tests execute real engines/stores/NSItemProvider; no mock runtime or store. Root source was a frozen working-tree cut identified by complete hashes; map to final integration commit before release."
+}
