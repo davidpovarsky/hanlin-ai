@@ -1,0 +1,17 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/NativeScript/host-services.ts'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async source (file:///mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:31:19)
+    at async inspectTS (file:///mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:49:18)
+    at async file:///mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:93:1 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/NativeScript/host-services.ts'
+}
+
+Node.js v24.22.0

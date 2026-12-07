@@ -1,0 +1,30 @@
+{
+  "atUTC": "2026-12-07T17:27:24.383055+00:00",
+  "rootReviewer": "/root",
+  "integratedSource": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "shareEvidenceSource": "eb540223bd32aa56838462f04043d565c819df49",
+  "compactSHA256": "921a8faffa635c3f8fb90d758b14e5a34e563561a27d4421713476eed01c545f",
+  "compactMembers": 78,
+  "successReceiptSHA256": "9fbb24a7cf72d65d43a352c986eb03039f739d69caea0fb9f7de09ba05b6cb8f",
+  "exactIDMatchesHostAndReceipt": true,
+  "originalReceiptCount": 2,
+  "actualGetOutputCount": 2,
+  "nextHostComputation": 20,
+  "systemReturnedItems": 0,
+  "cancellationReceiptSHA256": "bf8e6244480c0fdb3bdf31cc9d0eed3c2fabc1304f33e2646d0df0e9bbd88cef",
+  "beforeAfterReceiptBytesIdentical": true,
+  "cancellationObservedSecondsBeforeHostCallback": 2.3783340454101562,
+  "cancelledGetThrows": true,
+  "realSystemNormalCases": 3,
+  "rootReexecutedNativeTests": 0,
+  "fullShortcutsWorkflow": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "archiveVerification": "Worker original helper put and fresh restore receipts read; no redundant root restore",
+  "forcedRawAuditLogs": [
+    "Evidence/ShortcutsReachability-20261207/attempt04/01.log",
+    "Evidence/ShortcutsReachability-20261207/attempt05/01.log",
+    "Evidence/ShortcutsReachability-20261207/attempt05/02.log",
+    "Evidence/ShortcutsReachability-20261207/attempt05/03.log",
+    "Evidence/ShortcutsReachability-20261207/attempt05/04.log"
+  ]
+}
