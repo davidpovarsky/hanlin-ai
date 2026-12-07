@@ -234,14 +234,23 @@ private struct MiniAppPickerEditor: View {
         List {
             Section(MiniAppPickerText.string("Favorites")) {
                 ForEach(favorites) { item in
-                    if let onLaunch, !isEditing {
-                        Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
-                            .accessibilityIdentifier("miniapps-launch-\(item.id)")
-                    } else { row(item) }
-                }
-                .onDelete { offsets in
-                    let ids = offsets.map { favorites[$0].id }
-                    update(.removeFavorites(ids))
+                    HStack {
+                        if isEditing {
+                            Button {
+                                update(.removeFavorites([item.id]))
+                            } label: {
+                                Label(MiniAppPickerText.string("Remove from Favorites"), systemImage: "minus.circle")
+                                    .labelStyle(.iconOnly)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel(MiniAppPickerText.string("Remove from Favorites") + ": " + item.title(locale: locale))
+                            .accessibilityIdentifier("miniapps-remove-favorite-\(item.id)")
+                        }
+                        if let onLaunch, !isEditing {
+                            Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
+                                .accessibilityIdentifier("miniapps-launch-\(item.id)")
+                        } else { row(item) }
+                    }
                 }
                 .onMove { offsets, destination in
                     var draft = preferences
@@ -262,18 +271,12 @@ private struct MiniAppPickerEditor: View {
                             }
                             .buttonStyle(.borderless)
                             .accessibilityLabel(MiniAppPickerText.string("Add to Favorites") + ": " + item.title(locale: locale))
+                            .accessibilityIdentifier("miniapps-add-favorite-\(item.id)")
                         }
                         if let onLaunch, !isEditing {
                             Button { onLaunch(item) } label: { row(item) }.buttonStyle(.plain)
                             .accessibilityIdentifier("miniapps-launch-\(item.id)")
                         } else { row(item) }
-                        if isEditing {
-                            Toggle(MiniAppPickerText.string("Show") + " " + item.title(locale: locale),
-                                isOn: Binding(get: { !preferences.hidden.contains(item.id) },
-                                              set: { update(.visible(item.id, $0)) }))
-                                .labelsHidden()
-                                .accessibilityIdentifier("miniapps-visible-\(item.id)")
-                        }
                     }
                 }
             }
@@ -325,7 +328,7 @@ private struct MiniAppPickerEditor: View {
         preferences.orderedItems(catalog).filter { preferences.favorites.contains($0.id) }
     }
     private var others: [MiniAppCatalogItem] {
-        catalog.filter { !preferences.favorites.contains($0.id) && (isEditing || !preferences.hidden.contains($0.id)) }
+        catalog.filter { !preferences.favorites.contains($0.id) }
     }
     private func row(_ item: MiniAppCatalogItem) -> some View {
         Label {

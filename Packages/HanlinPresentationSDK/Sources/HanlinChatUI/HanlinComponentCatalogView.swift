@@ -1,7 +1,9 @@
+import Foundation
 import HanlinLocalization
 import SwiftUI
 import HanlinPresentationKit
 import HanlinRichUI
+import UniformTypeIdentifiers
 
 /// A native, live catalogue of the exact tokens used by the app and chat SDK.
 /// Sample controls own local state and never call tools or modify preferences.
@@ -136,5 +138,86 @@ public struct HanlinComponentCatalogView: View {
     private func select(_ value: Int) {
         selected = value
         actionCount += 1
+    }
+}
+
+
+/// Versioned documentation only; it cannot register renderers, grant
+/// capabilities, or contain the user's conversation or runtime records.
+public struct HanlinComponentCatalogExportButton: View {
+    @Environment(\.locale) private var locale
+    @State private var document: CatalogDocument?
+    @State private var exports = false
+    @State private var isPreparing = false
+    @State private var failure: String?
+
+    public init() {}
+
+    private func local(_ english: String, _ hebrew: String) -> String {
+        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    }
+
+    public var body: some View {
+        Button {
+            guard !isPreparing else { return }
+            isPreparing = true
+            Task {
+                defer { isPreparing = false }
+                do {
+                    let original = try OpenUICatalogs.original()
+                    let torah = try OpenUICatalogs.torah()
+                    var entries: [CatalogDocumentation.Entry] = []
+                    for catalog in [original, torah] {
+                        let metadata = try await OpenUICatalogs.componentMetadata(for: catalog.reference)
+                        entries.append(.init(catalog: catalog, metadata: metadata,
+                            metadataStatus: metadata == nil ? "unavailable" : "verified-bundled"))
+                    }
+                    let encoder = JSONEncoder()
+                    encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+                    document = CatalogDocument(data: try encoder.encode(CatalogDocumentation(catalogs: entries)))
+                    exports = true
+                } catch { failure = local("The interface documentation could not be prepared.", "לא ניתן להכין את תיעוד הממשק.") }
+            }
+        } label: {
+            if isPreparing { ProgressView() }
+            else { Label(local("Export interface documentation", "ייצוא תיעוד הממשק"), systemImage: "doc.badge.arrow.up") }
+        }
+        .disabled(isPreparing)
+        .accessibilityIdentifier("hanlin-interface-documentation-export")
+        .fileExporter(isPresented: $exports, document: document, contentType: .json,
+                      defaultFilename: "Hanlin-Interface-Catalog-v1.json") { result in
+            if case .failure = result {
+                failure = local("The documentation could not be exported.", "לא ניתן לייצא את התיעוד.")
+            }
+        }
+        .alert(local("Interface documentation", "תיעוד ממשק"), isPresented: Binding(
+            get: { failure != nil }, set: { if !$0 { failure = nil } }
+        )) {
+            Button(hanlin: "OK") { failure = nil }
+        } message: { Text(failure ?? "") }
+    }
+
+    private struct CatalogDocumentation: Encodable {
+        struct Entry: Encodable {
+            let catalog: ComponentCatalogDescriptor
+            let metadata: OpenUIComponentMetadata?
+            let metadataStatus: String
+        }
+        let schemaVersion = 1
+        let purpose = "Model-facing documentation. Use only the actual supported catalog and host capabilities."
+        let catalogs: [Entry]
+    }
+
+    private struct CatalogDocument: FileDocument {
+        static var readableContentTypes: [UTType] { [.json] }
+        let data: Data
+        init(data: Data) { self.data = data }
+        init(configuration: ReadConfiguration) throws {
+            guard let data = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
+            self.data = data
+        }
+        func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+            FileWrapper(regularFileWithContents: data)
+        }
     }
 }

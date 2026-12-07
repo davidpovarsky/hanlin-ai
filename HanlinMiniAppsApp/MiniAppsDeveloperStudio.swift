@@ -123,25 +123,48 @@ struct MiniAppsDeveloperStudio: View {
     @Environment(\.dismiss) private var dismiss
     @State private var creationReference: MiniAppsStudioDesignReference?
     @State private var referenceError: String?
+    @Environment(\.locale) private var locale
+    @State private var showsCreationFiles = false
+    @State private var showsDocumentation = false
+
+    private func local(_ english: String, _ hebrew: String) -> String {
+        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    }
 
     var body: some View {
         NavigationStack {
             List {
-                Section(studioText("Projects")) {
+                Section {
                     NavigationLink {
                         MiniAppsStudioCreationView(onShowCatalog: { dismiss() })
                     } label: { Label(studioText("Create with AI"), systemImage: "sparkles") }
                     .accessibilityIdentifier("miniapps-studio-create-ai")
-                    NavigationLink {
-                        MiniAppsStudioLibrary(isCloud: false)
-                    } label: { Label(studioText("On this device"), systemImage: "iphone") }
-                    .accessibilityIdentifier("miniapps-studio-local-projects")
-                    NavigationLink {
-                        MiniAppsStudioLibrary(isCloud: true)
-                    } label: { Label(studioText("iCloud Drive"), systemImage: "icloud") }
-                    .accessibilityIdentifier("miniapps-studio-icloud-projects")
                 }
-                Section(studioText("Tools")) {
+                Section {
+                    DisclosureGroup(local("Creation files", "קובצי יצירה"), isExpanded: $showsCreationFiles) {
+                        NavigationLink {
+                            MiniAppsStudioLibrary(isCloud: false)
+                        } label: { Label(studioText("On this device"), systemImage: "iphone") }
+                        .accessibilityIdentifier("miniapps-studio-local-projects")
+                        NavigationLink {
+                            MiniAppsStudioLibrary(isCloud: true)
+                        } label: { Label(studioText("iCloud Drive"), systemImage: "icloud") }
+                        .accessibilityIdentifier("miniapps-studio-icloud-projects")
+                        NavigationLink {
+                            MiniAppsStudioRecoveredDrafts()
+                        } label: { Label(studioText("Recovered drafts"), systemImage: "doc.badge.clock") }
+                    }
+                    .accessibilityIdentifier("miniapps-studio-creation-files")
+                    DisclosureGroup(local("Documentation for AI", "תיעוד עבור AI"), isExpanded: $showsDocumentation) {
+                        HanlinComponentCatalogExportButton()
+                    }
+                    .accessibilityIdentifier("miniapps-studio-documentation")
+                }
+                #if DEBUG || HANLIN_TESTING
+                // Internal native verification still exercises the original
+                // gallery, source adapters and diagnostics. Shipping product
+                // users receive the model-facing file, not the developer UI.
+                Section(local("Internal diagnostics", "אבחון פנימי")) {
                     NavigationLink {
                         componentCatalog
                     } label: { Label(hanlin: "Interface catalogue", systemImage: "square.grid.2x2") }
@@ -149,22 +172,13 @@ struct MiniAppsDeveloperStudio: View {
                     NavigationLink {
                         HanlinAppleDeveloperPlaygroundView()
                     } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
-
                     NavigationLink {
                         MiniAppsStudioLogs()
                     } label: { Label(studioText("Live logs"), systemImage: "terminal") }
-                    NavigationLink {
-                        MiniAppsStudioRecoveredDrafts()
-                    } label: { Label(studioText("Recovered drafts"), systemImage: "doc.badge.clock") }
-                    Link(destination: URL(string: "https://docs.expo.dev/")!) {
-                        Label(studioText("Expo reference"), systemImage: "book")
-                    }
-                    Link(destination: URL(string: "https://docs.nativescript.org/")!) {
-                        Label(studioText("NativeScript reference"), systemImage: "book")
-                    }
                 }
+                #endif
             }
-            .navigationTitle(studioText("Developer Studio"))
+            .navigationTitle(local("Create apps", "יצירת אפליקציות"))
             .accessibilityIdentifier("miniapps-studio")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -481,10 +495,12 @@ private struct MiniAppsStudioCreationView: View {
                 Button(studioText("Open catalog"), systemImage: "square.grid.2x2", action: onShowCatalog)
                     .accessibilityIdentifier("miniapps-creation-open-catalog")
             }
-            NavigationLink {
-                MiniAppsStudioLibrary(isCloud: false)
-            } label: {
-                Label(studioText("My Projects"), systemImage: "folder")
+            if isInstalled {
+                NavigationLink {
+                    MiniAppsStudioLibrary(isCloud: false)
+                } label: {
+                    Label(studioText("On this device"), systemImage: "folder")
+                }
             }
             DisclosureGroup(studioText("Request information")) {
                 LabeledContent(studioText("Created"), value: request.createdAt.formatted())
@@ -723,12 +739,16 @@ private enum MiniAppsStudioCreationSource {
 
 private struct MiniAppsStudioLibrary: View {
     let isCloud: Bool
+    @Environment(\.locale) private var locale
     @State private var load = MiniAppsStudioLibraryLoadState()
 
     var body: some View {
         Group {
             if let workspace = load.workspace {
-                MiniAppsStudioBrowser(workspace: workspace, directory: "", title: studioText(isCloud ? "iCloud Projects" : "My Projects"))
+                MiniAppsStudioBrowser(workspace: workspace, directory: "", title:
+                    locale.language.languageCode?.identifier == "he"
+                        ? (isCloud ? "קובצי יצירה ב-iCloud" : "קובצי יצירה")
+                        : (isCloud ? "iCloud creation files" : "Creation files"))
             } else if let error = load.error {
                 ContentUnavailableView(studioText("Library unavailable"), systemImage: "folder.badge.questionmark",
                     description: Text(error))
@@ -1795,6 +1815,7 @@ private struct MiniAppsStudioLogs: View {
             ScrollView {
                 Text(visible.isEmpty ? studioText("No matching log messages") : visible)
                     .font(.caption.monospaced()).frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, .leftToRight)
                     .textSelection(.enabled).padding()
             }
         }

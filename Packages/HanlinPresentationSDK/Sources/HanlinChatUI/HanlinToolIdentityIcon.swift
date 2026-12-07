@@ -99,6 +99,7 @@ public struct HanlinToolIdentityIcon: View {
     private let size: CGFloat
     private let bundle: Bundle
     private let fallback: AnyView?
+    private let previewPreferences: HanlinIconPreferences?
     @Environment(\.colorScheme) private var scheme
     @AppStorage private var stored: Data?
     @AppStorage private var server: Data?
@@ -121,13 +122,15 @@ public struct HanlinToolIdentityIcon: View {
     }
 
     fileprivate init(key: String, symbol: String, icons: HanlinToolIconSet?,
-                     size: CGFloat, bundle: Bundle, fallback: AnyView?) {
+                     size: CGFloat, bundle: Bundle, fallback: AnyView?,
+                     previewPreferences: HanlinIconPreferences? = nil) {
         self.key = key
         self.symbol = symbol
         self.icons = icons
         self.size = size
         self.bundle = bundle
         self.fallback = fallback
+        self.previewPreferences = previewPreferences
         _stored = AppStorage(HanlinIconPreferences.storageKey(key))
         _server = AppStorage(HanlinIconPreferences.storageKey(HanlinToolIdentityKey.serverFallback(for: key) ?? key))
     }
@@ -137,10 +140,21 @@ public struct HanlinToolIdentityIcon: View {
                   icons: capability.presentationIcons, size: size, bundle: bundle)
     }
 
+    init(previewKey: String, symbol: String, icons: HanlinToolIconSet?,
+         size: CGFloat, bundle: Bundle, preferences: HanlinIconPreferences) {
+        self.init(key: previewKey, symbol: symbol, icons: icons, size: size,
+                  bundle: bundle, fallback: nil, previewPreferences: preferences)
+    }
+
     private var request: Request {
-        Request(style: HanlinIconPreferences.read(stored).style(scheme)
-                ?? HanlinIconPreferences.read(server).style(scheme),
-                icons: icons, scheme: scheme, bundleURL: bundle.bundleURL)
+        let style: HanlinIconStyle?
+        if let previewPreferences {
+            style = previewPreferences.style(scheme)
+        } else {
+            style = HanlinIconPreferences.read(stored).style(scheme)
+                ?? HanlinIconPreferences.read(server).style(scheme)
+        }
+        return Request(style: style, icons: icons, scheme: scheme, bundleURL: bundle.bundleURL)
     }
 
     public var body: some View {

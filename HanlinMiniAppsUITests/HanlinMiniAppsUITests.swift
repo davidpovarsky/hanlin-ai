@@ -181,24 +181,36 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(actions.waitForExistence(timeout: 10))
         actions.tap()
         XCTAssertTrue(app.buttons["Open"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["Hide App"].exists)
+        XCTAssertFalse(app.buttons["Hide App"].exists)
+        XCTAssertFalse(app.buttons["Delete App"].exists, "Built-in apps cannot be uninstalled.")
         app.buttons["App Information"].tap()
         XCTAssertTrue(app.navigationBars["App Information"].waitForExistence(timeout: 10))
+        app.buttons["hanlin-app-edit-icon"].tap()
+        XCTAssertTrue(app.navigationBars["Edit Icon"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.textFields["hanlin-icon-search"].waitForExistence(timeout: 10))
+        app.navigationBars["Edit Icon"].buttons["Cancel"].tap()
         app.navigationBars["App Information"].buttons["Done"].tap()
 
-        app.buttons["Edit"].tap()
-        let hide = app.buttons["Hide Swift Parity"].firstMatch
-        XCTAssertTrue(hide.waitForExistence(timeout: 10))
-        hide.tap()
-        XCTAssertTrue(card.waitForNonExistence(timeout: 10))
-        app.buttons["Done"].tap()
+        let edit = app.buttons["hanlin-apps-edit"]
+        edit.tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["hanlin-apps-select-all"].waitForExistence(timeout: 10))
+        card.tap()
+        XCTAssertTrue(app.staticTexts["hanlin-apps-selected-count"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["hanlin-apps-selected-count"].label, "Selected: 1")
+        XCTAssertFalse(app.buttons["hanlin-apps-delete-selected"].isEnabled)
+        card.tap()
+        XCTAssertEqual(app.staticTexts["hanlin-apps-selected-count"].label, "Selected: 0")
+        app.buttons["hanlin-apps-select-all"].tap()
+        XCTAssertNotEqual(app.staticTexts["hanlin-apps-selected-count"].label, "Selected: 0")
+        app.buttons["hanlin-apps-select-all"].tap()
+        XCTAssertEqual(app.staticTexts["hanlin-apps-selected-count"].label, "Selected: 0")
+        edit.tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
 
         app.buttons["hanlin-apps-more"].tap()
-        app.buttons["hanlin-hidden-apps"].tap()
-        XCTAssertTrue(app.navigationBars["Hidden Apps"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.staticTexts["Bundled Swift Apps"].exists)
-        app.buttons["hanlin-unhide-app-hanlin.demo.swift-parity"].tap()
-        app.buttons["hanlin-hidden-apps-done"].tap()
+        XCTAssertFalse(app.buttons["hanlin-hidden-apps"].exists)
+        app.terminate(); app.launch()
         revealCard(card)
 
         let search = app.searchFields["Search Apps"].firstMatch
@@ -1054,6 +1066,9 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let studio = app.buttons["miniapps-open-studio"].firstMatch
         XCTAssertTrue(studio.waitForExistence(timeout: 30))
         studio.tap()
+        let files = app.buttons["miniapps-studio-creation-files"].firstMatch
+        if files.exists { files.tap() }
+        else { app.buttons["Creation files"].firstMatch.tap() }
         let local = app.buttons["miniapps-studio-local-projects"].firstMatch
         XCTAssertTrue(local.waitForExistence(timeout: 15))
         local.tap()
@@ -1532,6 +1547,9 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let studio = app.buttons["miniapps-open-studio"].firstMatch
         XCTAssertTrue(studio.waitForExistence(timeout: 30))
         studio.tap()
+        let files = app.buttons["miniapps-studio-creation-files"].firstMatch
+        if files.exists { files.tap() }
+        else { app.buttons["Creation files"].firstMatch.tap() }
         let local = app.buttons["miniapps-studio-local-projects"].firstMatch
         XCTAssertTrue(local.waitForExistence(timeout: 15))
         local.tap()

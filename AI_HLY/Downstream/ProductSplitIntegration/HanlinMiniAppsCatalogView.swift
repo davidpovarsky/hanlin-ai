@@ -1,6 +1,7 @@
 import HanlinLocalization
 import HanlinMiniAppsBridge
 import HanlinMiniAppsPicker
+import HanlinScriptStore
 import SwiftUI
 
 /// Presents companion-owned launches separately from requests arriving from Hanlin AI.
@@ -22,6 +23,7 @@ public struct HanlinMiniAppsCatalogView: View {
     @State private var presentation: PresentedApp?
     @State private var isLaunching = false
     @State private var showsTransfer = false
+    @State private var transferAvailable = false
     @State private var preferencesStore: MiniAppBridgeStore?
     @State private var catalogReady = false
     @State private var catalogError: String?
@@ -58,12 +60,17 @@ public struct HanlinMiniAppsCatalogView: View {
             refreshCatalog: refreshCatalog,
             onLaunch: { item in open { try await provider.launch(item) } },
             onLaunchPackage: { packageID in open { try await provider.launch(packageID: packageID) } },
-            presentsSourceReader: true
+            presentsSourceReader: true,
+            onSetFavorites: { ids, favorite in
+                try MiniAppBridgeStore().updatePreferences { preferences in
+                    for id in ids { preferences.setFavorite(id, favorite) }
+                }
+            }
         ) {
             if let onOpenDeveloperStudio {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(String(localized: "Developer Studio", table: "MiniAppsStudio", bundle: HanlinLocalization.bundle),
-                           systemImage: "curlybraces.square", action: onOpenDeveloperStudio)
+                    Button(String(localized: "Create with AI", table: "MiniAppsStudio", bundle: HanlinLocalization.bundle),
+                           systemImage: "sparkles", action: onOpenDeveloperStudio)
                         .accessibilityIdentifier("miniapps-open-studio")
                 }
             }
@@ -76,10 +83,6 @@ public struct HanlinMiniAppsCatalogView: View {
                     ? "עריכת המיני אפליקציות וחלונות" : "Edit MiniApps and windows")
                 .accessibilityIdentifier("miniapps-preferences")
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
-                    .accessibilityIdentifier("hanlin-miniapps-transfer")
-            }
         }
         .refreshable { await refreshCatalog() }
         .sheet(isPresented: Binding(get: { preferencesStore != nil },
@@ -87,20 +90,34 @@ public struct HanlinMiniAppsCatalogView: View {
             if let preferencesStore {
                 NavigationStack {
                     MiniAppPreferencesView(store: preferencesStore)
-                }
-            }
-        }
-        .sheet(isPresented: $showsTransfer, onDismiss: {
-            Task { await refreshCatalog() }
-        }) {
-            NavigationStack {
-                HanlinMiniAppTransferView(mode: .receive)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(hanlin: "Done") { showsTransfer = false }
-                                .disabled(provider.platform.isTransferringProductData)
+                        .toolbar {
+                            if transferAvailable {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    Menu {
+                                        Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
+                                            .accessibilityIdentifier("hanlin-miniapps-transfer")
+                                    } label: {
+                                        Image(systemName: "ellipsis.circle")
+                                    }
+                                    .accessibilityIdentifier("hanlin-miniapps-transfer-options")
+                                }
+                            }
                         }
-                    }
+                        .task { refreshTransferAvailability() }
+                        .sheet(isPresented: $showsTransfer, onDismiss: {
+                            Task { await refreshCatalog() }
+                        }) {
+                            NavigationStack {
+                                HanlinMiniAppTransferView(mode: .receive)
+                                    .toolbar {
+                                        ToolbarItem(placement: .confirmationAction) {
+                                            Button(hanlin: "Done") { showsTransfer = false }
+                                                .disabled(provider.platform.isTransferringProductData)
+                                        }
+                                    }
+                            }
+                        }
+                }
             }
         }
         .fullScreenCover(item: $presentation, onDismiss: {
@@ -131,7 +148,16 @@ public struct HanlinMiniAppsCatalogView: View {
         }
     }
 
+    private func refreshTransferAvailability() {
+        let pending = (try? HanlinScriptingPlatform.productTransferOutbox())
+            .map { FileManager.default.fileExists(atPath: $0.appending(path: "latest.json").path) } ?? false
+        let committed = (try? HanlinScriptingPlatform.productTransferTransactionRoot())
+            .flatMap { try? HanlinProductTransferRecovery.committedReceipt(at: $0) } != nil
+        transferAvailable = pending || committed
+    }
+
     private func refreshCatalog() async {
+        refreshTransferAvailability()
         do {
             try await provider.refreshCatalog()
             catalogError = nil
