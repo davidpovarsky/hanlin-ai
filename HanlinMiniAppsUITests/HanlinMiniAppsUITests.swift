@@ -221,6 +221,104 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 10))
     }
 
+    // Exercise the actual shipping editor and the durable preference store,
+    // never a fixture write or a separate preview implementation.
+    func testVisualIconPickerCancelCommitAndColdRelaunch() {
+        executionTimeAllowance = 240
+        app.launch()
+        func openEditor() {
+            let card = app.buttons["hanlin-package-card-Swift Parity"].firstMatch
+            revealCard(card)
+            let actions = app.buttons["hanlin-app-actions-hanlin.demo.swift-parity"].firstMatch
+            XCTAssertTrue(actions.waitForExistence(timeout: 15))
+            actions.tap()
+            app.buttons["App Information"].tap()
+            let edit = app.buttons["hanlin-app-edit-icon"]
+            XCTAssertTrue(edit.waitForExistence(timeout: 15))
+            edit.tap()
+            XCTAssertTrue(app.buttons["hanlin-icon-done"].waitForExistence(timeout: 15))
+        }
+        func reveal(_ element: XCUIElement) {
+            for _ in 0..<8 {
+                if element.exists && element.isHittable { return }
+                app.swipeUp()
+            }
+            XCTAssertTrue(element.exists && element.isHittable)
+        }
+        func findSymbol(_ name: String) -> XCUIElement {
+            let search = app.textFields["hanlin-icon-search"]
+            reveal(search)
+            search.tap()
+            let previous = search.value as? String ?? ""
+            if previous != search.placeholderValue {
+                search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: previous.count))
+            }
+            search.typeText(name)
+            let result = app.buttons["hanlin-icon-symbol-" + name]
+            XCTAssertTrue(result.waitForExistence(timeout: 15))
+            reveal(result)
+            return result
+        }
+        func closeInformation() {
+            XCTAssertTrue(app.navigationBars["App Information"].waitForExistence(timeout: 15))
+            app.navigationBars["App Information"].buttons["Done"].tap()
+        }
+        func record(_ name: String) {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+
+        openEditor()
+        let original = findSymbol("star.fill")
+        let wasSelected = original.isSelected
+        // Choose a distinct valid glyph so Cancel cannot accidentally pass
+        // merely because the existing stored icon already matched the choice.
+        let changedName = wasSelected ? "heart.fill" : "star.fill"
+        let changed = wasSelected ? findSymbol(changedName) : original
+        XCTAssertFalse(changed.isSelected)
+        changed.tap()
+        XCTAssertTrue(changed.isSelected)
+        record("Icon draft before cancel")
+        app.buttons["hanlin-icon-cancel"].tap()
+        closeInformation()
+
+        openEditor()
+        let afterCancel = findSymbol(changedName)
+        XCTAssertFalse(afterCancel.isSelected, "Cancel must not persist the draft glyph.")
+        afterCancel.tap()
+        XCTAssertTrue(afterCancel.isSelected)
+        // Scroll up to the original color palette without changing the draft.
+        let red = app.buttons["hanlin-icon-color-ff3b30"]
+        for _ in 0..<8 {
+            if red.exists && red.isHittable { break }
+            app.swipeDown()
+        }
+        XCTAssertTrue(red.exists && red.isHittable)
+        red.tap()
+        XCTAssertTrue(red.isSelected)
+        record("Icon draft with selected color")
+        app.buttons["hanlin-icon-done"].tap()
+        closeInformation()
+
+        app.terminate()
+        app.launch()
+        openEditor()
+        let persistedRed = app.buttons["hanlin-icon-color-ff3b30"]
+        reveal(persistedRed)
+        XCTAssertTrue(persistedRed.isSelected, "Confirmed color must survive a process relaunch.")
+        XCTAssertTrue(findSymbol(changedName).isSelected, "Confirmed glyph must survive a process relaunch.")
+        record("Cold-reopened confirmed icon")
+
+        // Restore this acceptance fixture through the shipping reset action.
+        let reset = app.buttons["hanlin-icon-reset"]
+        reveal(reset)
+        reset.tap()
+        app.buttons["hanlin-icon-done"].tap()
+        closeInformation()
+    }
+
     func testStudioComponentReferencePreservesDraftWithoutSubmitting() throws {
         try runStudioComponentReferenceAcceptance(hebrew: false)
     }
