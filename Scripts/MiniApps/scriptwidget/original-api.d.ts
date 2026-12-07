@@ -324,10 +324,13 @@ declare function $component<P>(name: string, builder: (props: P) => JSX.Element)
 /** Captures the actual original native element for each supplied Dynamic Island region. */
 declare function $dynamic_island(regions: ScriptWidgetDynamicIslandRegions): void;
 
+/** Surface kinds projected from Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift. */
+type ScriptWidgetPresentationKind = "snippet" | "share" | "translationUI" | "keyboard" | "notificationUI";
+
 declare const $presentation: {
   expandSheet(): void;
   finish(replacementText?: string | null): void;
-  /** Explicit snippet output, committed before system confirmation completes. */
+  /** Explicit JSON output for Snippet/Share; host confirmation commits the acknowledged result. */
   setResult(value: ScriptWidgetJSON): void;
   keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};
   notification: {openApp(): void; dismiss(): void};

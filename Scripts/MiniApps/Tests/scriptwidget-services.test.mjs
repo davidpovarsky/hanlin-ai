@@ -97,6 +97,8 @@ test('a new original native method cannot silently receive a fabricated result s
   try {
     for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
       'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
       'Scripts/MiniApps/scriptwidget']) {
       await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
     }
@@ -111,8 +113,8 @@ test('a new original native method cannot silently receive a fabricated result s
 test('actual presentation bindings preserve native context, regions, action values and diagnostics', async () => {
   const source = `
 const context = $getenv("presentation");
-if (context) { const text: string = context.inputText; const kind: "snippet" | "translationUI" | "keyboard" | "notificationUI" = context.kind; }
-const supportedKinds: ScriptWidgetPresentationContext["kind"][] = ["snippet", "translationUI", "keyboard", "notificationUI"];
+if (context) { const text: string = context.inputText; const kind: "snippet" | "share" | "translationUI" | "keyboard" | "notificationUI" = context.kind; }
+const supportedKinds: ScriptWidgetPresentationContext["kind"][] = ["snippet", "share", "translationUI", "keyboard", "notificationUI"];
 void supportedKinds;
 if ($widget.presentation) { const replacementAllowed: boolean = $widget.presentation.allowsReplacement; }
 $presentation.expandSheet();
@@ -163,6 +165,8 @@ test('native action parameter bindings reject conversion, payload and registrati
   try {
     for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
       'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
       'Scripts/MiniApps/scriptwidget']) {
       await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
     }
@@ -203,4 +207,59 @@ test('the original compiler checks explicit snippet results in both original eng
   ].join('\n'));
   assert.equal(invalid.length, 3);
   assert.ok(invalid.every(item => item.code === 2345 || item.code === 2322));
+});
+
+test('generated original context and public native context agree for Share without widening to arbitrary surfaces', async () => {
+  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  assert.deepEqual(await diagnostics([
+    'import type {NativePresentationContext, NativePresentationKind} from ' + effectModule + ';',
+    'declare const original: ScriptWidgetPresentationContext;',
+    'declare const publicContext: NativePresentationContext;',
+    'const publicFromOriginal: NativePresentationContext = original;',
+    'const originalFromPublic: ScriptWidgetPresentationContext = publicContext;',
+    'const nativeKind: NativePresentationKind = original.kind;',
+    'const originalKind: ScriptWidgetPresentationKind = publicContext.kind;',
+    'const context = $getenv("presentation");',
+    'if (context && context.kind === "share") { const share: "share" = context.kind; $presentation.setResult({session: context.sessionID}); }',
+    'if ($widget.presentation?.kind === "share") { const share: "share" = $widget.presentation.kind; }',
+    'void [publicFromOriginal, originalFromPublic, nativeKind, originalKind];'
+  ].join('\n')), []);
+  const errors = await diagnostics([
+    'const foreground: ScriptWidgetPresentationKind = "foreground";',
+    '$presentation.setResult(new Date());',
+    '$presentation.setResult(1n);'
+  ].join('\n'));
+  assert.equal(errors.length, 3);
+  assert.ok(errors.some(item => item.code === 2322 && item.line === 1));
+  assert.ok(errors.filter(item => item.code === 2345).length === 2);
+});
+
+test('new native surface kinds cannot silently leave exported authoring declarations stale', async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-surface-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
+      'Scripts/MiniApps/scriptwidget']) {
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    }
+    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift');
+    const source = await readFile(file, 'utf8');
+    assert.ok(source.includes('case snippet, share, translationUI, keyboard, notificationUI'));
+    await writeFile(file, source.replace('case snippet, share, translationUI, keyboard, notificationUI',
+      'case snippet, share, translationUI, keyboard, notificationUI, futureSurface'));
+    await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+      /Public NativePresentationKind differs from the original native surface kinds/);
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('published ScriptWidget native selection example passes the original strict TypeScript compiler', async () => {
+  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md'), 'utf8');
+  const marker = '<!-- miniapp-snippet: native.selection.scriptwidget -->\n' + String.fromCharCode(96).repeat(3) + 'tsx\n';
+  const start = guide.indexOf(marker);
+  assert.ok(start >= 0);
+  const end = guide.indexOf('\n' + String.fromCharCode(96).repeat(3), start + marker.length);
+  assert.ok(end >= 0);
+  assert.deepEqual(await diagnostics(guide.slice(start + marker.length, end)), []);
 });

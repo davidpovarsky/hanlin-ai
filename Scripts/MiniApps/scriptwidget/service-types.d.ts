@@ -93,7 +93,7 @@ type ScriptWidgetKeyboardContext = {
   hasFullAccess: boolean;
 };
 type ScriptWidgetPresentationContext = {
-  kind: "snippet" | "translationUI" | "keyboard" | "notificationUI";
+  kind: ScriptWidgetPresentationKind;
   sessionID: string; inputText: string;
   parameters: ScriptWidgetJSON; allowsReplacement: boolean;
   keyboard?: ScriptWidgetKeyboardContext;
