@@ -69,7 +69,9 @@ struct HanlinModelHostedView<Content: View>: View {
 
     var body: some View {
         content
+            #if !HANLIN_UI_LAB
             .modelContext(environment.modelContext)
+            #endif
             .environment(\.locale, environment.locale)
             .environment(\.layoutDirection, environment.layoutDirection)
             .environment(\.dynamicTypeSize, environment.dynamicTypeSize)

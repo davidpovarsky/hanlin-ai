@@ -1090,7 +1090,8 @@ private struct LabChat: View {
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
-    @State private var showsModelPicker = false
+    @State private var modelPopup = HanlinComposerPopupCoordinator()
+    @State private var showsThinkingPanel = false
     @State private var showsMessageIndex = false
     @State private var indexSelection: UUID?
     @State private var indexAllMessages = false
@@ -1149,14 +1150,14 @@ private struct LabChat: View {
     }
 
     private var accessoryHeight: CGFloat {
-        38 + (query != nil && !isExpanded ? 46 : 0)
+        46 + (query != nil && !isExpanded ? 46 : 0)
     }
 
     private var naturalEstimate: CGFloat {
         LabDrawerGeometry.handle + 6
         + (session.images.isEmpty && session.files.isEmpty ? 0 : (session.files.isEmpty ? 92 : 114))
         + (session.plugins.selected.isEmpty ? 0 : 46)
-        + ([session.plugins.searchEnabled, session.plugins.thinkingEnabled, session.plugins.creationEnabled].contains(true) ? 42 : 0)
+        + ([session.plugins.searchEnabled, session.plugins.creationEnabled].contains(true) ? 42 : 0)
         + (session.plugins.parametersChanged ? 38 : 0)
     }
 
@@ -1224,6 +1225,8 @@ private struct LabChat: View {
             return
         }
         guard session.canSendDraft else { return }
+        closeThinkingPanel()
+        modelPopup.close(.model)
         let value = session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
         // Capture immutable visual values BEFORE the authoritative draft is cleared.
         var parts: [HanlinSendFlightPart] = []
@@ -1392,7 +1395,20 @@ private struct LabChat: View {
         sendUserHeight = 0; sendReplyHeight = 0
     }
 
+    private func toggleThinkingPanel() {
+        guard session.plugins.selectedModel.supportsThinking, !session.isResponseActive else { return }
+        modelPopup.close(.model)
+        closePanel()
+        withAnimation(reduceMotion ? nil : .smooth(duration:0.24)) { showsThinkingPanel.toggle() }
+    }
+
+    private func closeThinkingPanel() {
+        withAnimation(reduceMotion ? nil : .smooth(duration:0.22)) { showsThinkingPanel = false }
+    }
+
     private func openMode(_ page: String) {
+        if page == "thinking" { toggleThinkingPanel(); return }
+        closeThinkingPanel()
         withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.84)) {
             activePage = page
             isExpanded = true
@@ -1453,12 +1469,10 @@ private struct LabChat: View {
     }
 
     private var capabilityTiles: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: HanlinMorphStyle.cardSpacing), count: 3),
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: HanlinMorphStyle.cardSpacing), count: 2),
                   spacing: HanlinMorphStyle.cardSpacing) {
             LabActionTile(title: hebrew ? "חיפוש" : "Search", subtitle: hebrew ? "אינטרנט וידע" : "Web and knowledge", symbol: "magnifyingglass", enabled: session.plugins.searchEnabled) { openMode("search") }
                 .accessibilityIdentifier("lab-tile-search")
-            LabActionTile(title: hebrew ? "חשיבה" : "Thinking", subtitle: hebrew ? "חשיבה ותכנון" : "Reason and plan", symbol: "brain.head.profile", enabled: session.plugins.thinkingEnabled) { openMode("thinking") }
-                .accessibilityIdentifier("lab-tile-thinking")
             LabActionTile(title: hebrew ? "יצירה" : "Creation", subtitle: hebrew ? "תמונה ושמע" : "Image and audio", symbol: "paintbrush.fill", enabled: session.plugins.creationEnabled) { openMode("creation") }
                 .accessibilityIdentifier("lab-tile-creation")
         }
@@ -1726,48 +1740,6 @@ private struct LabChat: View {
                     } input: {
                         VStack(alignment: .leading, spacing: 2) {
                             if let query, !isExpanded { suggestions(query) }
-                            HStack(spacing: 7) {
-                                Button { showsModelPicker = true } label: {
-                                    HStack(spacing:5) {
-                                        Image(systemName:session.plugins.selectedModel.symbol)
-                                        Text(session.plugins.selectedModel.title).lineLimit(1)
-                                        Image(systemName:"chevron.up.chevron.down").font(.caption2)
-                                    }
-                                    .font(HanlinTypography.footnote.weight(.medium))
-                                    .foregroundStyle(HanlinMorphStyle.azure)
-                                    .padding(.horizontal,10).frame(height:30)
-                                    .background(HanlinMorphStyle.azure.opacity(0.10),in:Capsule())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(hebrew ? "בחירת מודל" : "Select model")
-                                .accessibilityValue(session.plugins.selectedModel.title)
-                                .accessibilityIdentifier("lab-model-picker-button")
-                                .popover(isPresented:$showsModelPicker,attachmentAnchor:.rect(.bounds),arrowEdge:.bottom) {
-                                    LabModelPickerPopover(store:session.plugins,hebrew:hebrew,onClose:{ showsModelPicker = false })
-                                        .presentationCompactAdaptation(.popover)
-                                }
-                                if session.plugins.selectedModel.supportsThinking {
-                                    Button { openMode("thinking") } label: {
-                                        HStack(spacing:5) {
-                                            Image(systemName:"brain.head.profile")
-                                            Text(session.plugins.thinkingEnabled
-                                                ? LabThinkingDepthControl.label(session.plugins.thinkingLength,hebrew:hebrew)
-                                                : (hebrew ? "חשיבה" : "Thinking"))
-                                        }
-                                        .font(HanlinTypography.footnote.weight(.medium))
-                                        .foregroundStyle(session.plugins.thinkingEnabled ? HanlinMorphStyle.azure : Color.secondary)
-                                        .padding(.horizontal,10).frame(height:30)
-                                        .background(Color.secondary.opacity(0.08),in:Capsule())
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
-                                    .accessibilityIdentifier("lab-thinking-shortcut")
-                                }
-                                Spacer(minLength:0)
-                            }
-                            .frame(height:36)
-                            .disabled(session.isResponseActive)
-                            HStack(alignment: .bottom, spacing: 7) {
                                 NativeMultilineTextEditor(
                                     text: draft, textHeight: $editorHeight,
                                     placeholderText: labels.placeholder, minHeight: 38,
@@ -1779,6 +1751,24 @@ private struct LabChat: View {
                                     .frame(height: max(38, editorHeight))
                                     .frame(maxWidth: .infinity)
                                     .hanlinSendFrame("source:editor", store: sendFrames)
+                            HStack(alignment: .center, spacing: 7) {
+                                LabOriginalModelControl(store:session.plugins,coordinator:modelPopup,hebrew:hebrew)
+                                    .disabled(session.isResponseActive)
+                                Spacer(minLength: 0)
+                                if session.plugins.selectedModel.supportsThinking {
+                                    Button(action:toggleThinkingPanel) {
+                                        Image(systemName:session.plugins.thinkingEnabled ? "brain.head.profile.fill" : "brain.head.profile")
+                                            .font(.system(size:19,weight:.medium))
+                                            .foregroundStyle(session.plugins.thinkingEnabled ? HanlinMorphStyle.azure : Color.secondary)
+                                            .frame(width:44,height:44)
+                                            .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
+                                    .accessibilityValue(LabThinkingDepthControl.label(session.plugins.thinkingEnabled ? session.plugins.thinkingLength : -1,hebrew:hebrew))
+                                    .accessibilityIdentifier("lab-thinking-shortcut")
+                                    .disabled(session.isResponseActive)
+                                }
                                 Button(action: send) {
                                     Image(systemName: session.isResponseActive ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
@@ -1795,6 +1785,7 @@ private struct LabChat: View {
                                 .accessibilityValue(liquidFrameDiagnostic)
                                 .accessibilityIdentifier("lab-send")
                             }
+                            .frame(height:44)
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -1805,6 +1796,20 @@ private struct LabChat: View {
                 .padding(.horizontal, 6)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
+                }
+            }
+            .overlay(alignment:.bottom) {
+                if showsThinkingPanel && session.plugins.selectedModel.supportsThinking && flightID == nil {
+                    ZStack(alignment:.bottom) {
+                        Color.clear.contentShape(Rectangle())
+                            .onTapGesture(perform:closeThinkingPanel)
+                            .accessibilityHidden(true)
+                        LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel)
+                            .frame(maxWidth:820)
+                            .padding(.horizontal,16)
+                            .padding(.bottom,6)
+                    }
+                    .transition(.opacity.combined(with:.offset(y:12)))
                 }
             }
             .overlay {
@@ -1836,6 +1841,9 @@ private struct LabChat: View {
                     .disabled(flightID != nil)
                 }
             }
+        }
+        .onChange(of: session.plugins.selectedModel) { _, model in
+            if !model.supportsThinking { closeThinkingPanel() }
         }
         .onChange(of: session.pendingSendUserID) { old, new in
             if new == nil, let old, flightID == old { finishSendFlight(old) }

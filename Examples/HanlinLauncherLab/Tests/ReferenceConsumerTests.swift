@@ -153,6 +153,7 @@ struct LabSelectedComponentTests {
         store.selectModel(.reasoning)
         store.thinkingEnabled = true
         let sent = store.inferenceSnapshot
+        #expect(store.modeCount == 0, "Thinking is a model setting, not a drawer attachment")
         #expect(sent.modelID == "reasoning")
         #expect(sent.thinkingEnabled)
         store.selectModel(.standard)

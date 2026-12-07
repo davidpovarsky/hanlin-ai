@@ -22,6 +22,10 @@ targets:
     deploymentTarget: "27.0"
     sources:
       - Sources
+      - path: ../../AI_HLY/Downstream/ChatInput/HanlinModelPickerPopover.swift
+      - path: ../../AI_HLY/Downstream/ChatInput/HanlinModelZoomPopover.swift
+      - path: ../../AI_HLY/Downstream/ChatInput/HanlinComposerPopupCoordinator.swift
+      - path: ../../AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinOrganizerDockState.swift
     dependencies:
       - package: HanlinSDK
         product: HanlinChatPresentation
@@ -44,12 +48,13 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.davidpovarsky.HanlinLauncherLab
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) HANLIN_UI_LAB"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Hanlin Plugins Lab
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_NSCameraUsageDescription: "Attach a photo to the local interface demonstration."
-        MARKETING_VERSION: "1.4.28"
-        CURRENT_PROJECT_VERSION: "42"
+        MARKETING_VERSION: "1.4.29"
+        CURRENT_PROJECT_VERSION: "43"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: ""

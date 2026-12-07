@@ -94,12 +94,6 @@ struct LabModePanel: View {
             switch page {
             case "search":
                 toggle(hebrew ? "חיפוש באינטרנט" : "Web search", hebrew ? "מידע ומקורות עדכניים" : "Current information and sources", "globe", value: Binding(get: { store.searchEnabled }, set: { store.searchEnabled = $0 }))
-            case "thinking":
-                if store.selectedModel.supportsThinking {
-                    toggle(hebrew ? "חשיבה מתקדמת" : "Deep thinking", hebrew ? "ניתוח ותכנון" : "Analysis and planning", "brain.head.profile", value: Binding(get: { store.thinkingEnabled }, set: { store.thinkingEnabled = $0 }))
-                }
-                LabThinkingDepthControl(store:store,hebrew:hebrew)
-
             case "creation":
                 toggle(hebrew ? "יצירה" : "Creation", hebrew ? "תמונה ושמע" : "Image and audio", "paintbrush.fill", value: Binding(get: { store.creationEnabled }, set: { store.creationEnabled = $0 }))
             default:

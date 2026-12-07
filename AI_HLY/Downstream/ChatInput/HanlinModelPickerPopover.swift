@@ -18,8 +18,14 @@ import HanlinAgentCore
 
 @MainActor
 struct HanlinModelPickerPopover: View {
+    #if HANLIN_UI_LAB
+    // Only the data source is substituted in the offline UI consumer.
+    // The entire original picker and its native presentation are shared.
+    let providers: [APIKeys]
+    #else
     @Environment(\.modelContext) private var modelContext
     @Query private var providers: [APIKeys]
+    #endif
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let models: [AllModels]
     @Binding var selectedModelIndex: Int
@@ -123,7 +129,11 @@ struct HanlinModelPickerPopover: View {
             let rawName = (m.name ?? "").lowercased()
             let company = (m.company ?? "").lowercased()
             let provider = providerTitle(for: m.company).lowercased()
+            #if HANLIN_UI_LAB
+            let pinyin = ((m.displayName ?? "").applyingTransform(.toLatin, reverse: false) ?? "").lowercased()
+            #else
             let pinyin = (m.displayName ?? "").toPinyin().lowercased()
+            #endif
             return display.contains(lower) || rawName.contains(lower) || company.contains(lower)
                 || provider.contains(lower) || pinyin.contains(lower)
         }
@@ -204,7 +214,9 @@ struct HanlinModelPickerPopover: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
         }
+        #if !HANLIN_UI_LAB
         .task { await ModelRefreshService.refreshOpenRouterMetadata(in: modelContext) }
+        #endif
     }
 
     @ViewBuilder
@@ -446,10 +458,7 @@ struct HanlinModelPickerPopover: View {
                     .font(HanlinTypography.title3)
                     .foregroundStyle(accentColor)
             } else {
-                Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 22, height: 22)
+                HanlinModelProviderGlyph(model: model, size: 22)
             }
         } else {
             HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
@@ -539,3 +548,87 @@ private struct ModelBadgeRows: Layout {
         return CGSize(width: usedWidth, height: y + rowHeight)
     }
 }
+
+/// Shared original provider glyph: the lab supplies only a local catalog icon.
+private struct HanlinModelProviderGlyph: View {
+    let model: AllModels
+    let size: CGFloat
+    var body: some View {
+        #if HANLIN_UI_LAB
+        Image(systemName: model.icon ?? "cpu")
+            .resizable().scaledToFit().frame(width: size,height: size)
+            .foregroundStyle(Color.hanlinHLBluefont)
+        #else
+        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+            .renderingMode(.original).resizable().scaledToFit()
+            .frame(width: size,height: size)
+        #endif
+    }
+}
+
+/// The existing production composer's capsule label, shared with the lab.
+/// No alternate model-button appearance.
+struct HanlinModelCapsuleLabel: View {
+    let model: AllModels?
+    let modelsEmpty: Bool
+    let temporaryRecord: Bool
+    let isOpen: Bool
+    let accent: Color
+    var body: some View {
+        HStack(spacing: 5) {
+            if let model {
+                if model.identity == "model" {
+                    if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+                        Image(systemName: "cpu")
+                            .font(HanlinTypography.fixed(size: 13, weight: .semibold))
+                            .foregroundStyle(accent)
+                            .frame(width: 16, height: 16)
+                    } else {
+                        HanlinModelProviderGlyph(model: model, size: 16)
+                    }
+                } else {
+                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                           symbol: model.icon ?? "circle.dotted.circle", size: 16)
+                }
+                Text(model.presentationName)
+                    .font(HanlinTypography.caption.weight(.medium))
+                    .foregroundStyle(accent)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: 132, alignment: .leading)
+            } else {
+                Image(systemName: "cpu")
+                    .font(HanlinTypography.fixed(size: 12, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                Text(modelsEmpty
+                     ? String(localized: "Loading models…", table: "ToolIdentity", bundle: HanlinLocalization.bundle)
+                     : String(localized: "Choose model", table: "ToolIdentity", bundle: HanlinLocalization.bundle))
+                    .font(HanlinTypography.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .minimumScaleFactor(0.8)
+            }
+            Image(systemName: "chevron.up.chevron.down")
+                .font(HanlinTypography.fixed(size: 9, weight: .bold))
+                .foregroundStyle(accent.opacity(0.75))
+        }
+        .padding(.horizontal, 7)
+        .padding(.vertical, 5)
+        .frame(minHeight: 28)
+        .background(
+            (temporaryRecord ? Color.primary : Color.hanlinHLBlue).opacity(isOpen ? 0.2 : 0.11),
+            in: Capsule()
+        )
+        .overlay(
+            Capsule()
+                .stroke(accent.opacity(isOpen ? 0.45 : 0.22), lineWidth: 0.7)
+        )
+    }
+}
+#if HANLIN_UI_LAB
+private extension Array {
+    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+#endif

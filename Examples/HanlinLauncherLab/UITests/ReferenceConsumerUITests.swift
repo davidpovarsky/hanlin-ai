@@ -233,33 +233,47 @@ final class SelectedComponentsUITests: XCTestCase {
         app.launchArguments = ["-LabModelControlFixture"]
         app.launch()
         let model = app.buttons["lab-model-picker-button"]
-        XCTAssertTrue(model.waitForExistence(timeout: 15))
+        XCTAssertTrue(model.waitForExistence(timeout: 15),app.debugDescription)
+        let editor = app.textViews["hanlin-chat-input"]
+        XCTAssertTrue(editor.exists)
+        XCTAssertGreaterThanOrEqual(model.frame.midY, editor.frame.maxY,
+                                    "Original model capsule must be below the editor")
         let shortcut = app.buttons["lab-thinking-shortcut"]
         XCTAssertTrue(shortcut.exists && shortcut.isHittable)
+        XCTAssertGreaterThanOrEqual(shortcut.frame.midY, editor.frame.maxY)
+        capture("43-bottom-controls",app)
         shortcut.tap()
+        let panel = element(app,"lab-thinking-panel")
+        XCTAssertTrue(panel.waitForExistence(timeout:8),app.debugDescription)
         let picker = element(app,"hanlin-general-thinking-length-picker")
-        XCTAssertTrue(picker.waitForExistence(timeout: 8),app.debugDescription)
-        XCTAssertGreaterThan(picker.frame.width, picker.frame.height * 2,
-                             "ML-005 must be the horizontal slider")
-        capture("42-original-level-before",app)
+        XCTAssertTrue(picker.waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertGreaterThan(picker.frame.width,picker.frame.height*2)
+        XCTAssertFalse(app.buttons["lab-composer-back"].exists)
+        XCTAssertFalse(app.buttons["lab-tile-thinking"].exists)
+        XCTAssertFalse(app.buttons["lab-drawer-handle"].exists)
         let before = picker.value as? String
-        picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.27)).tap()
+        picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.50)).tap()
         let changed = NSPredicate { _,_ in picker.value as? String != before }
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
-        capture("42-original-horizontal-level-picker",app)
-        let back = app.buttons["lab-composer-back"]
-        XCTAssertTrue(back.waitForExistence(timeout: 8))
-        back.tap()
+        capture("43-separate-thinking-overlay",app)
+        app.buttons["lab-thinking-panel-close"].tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:panel)],timeout:5),.completed)
+        XCTAssertFalse(app.buttons["lab-drawer-handle"].exists,"Thinking must not become an attachment")
+        XCTAssertTrue(shortcut.exists)
+        shortcut.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout:8))
+        XCTAssertNotEqual(picker.value as? String,before,"Thinking choice must survive reopening")
+        app.buttons["lab-thinking-panel-close"].tap()
+        let plus = app.buttons["hanlin-composer-general-menu"]
+        XCTAssertTrue(plus.waitForExistence(timeout:8))
+        plus.tap()
+        XCTAssertTrue(app.buttons["lab-tile-parameters"].waitForExistence(timeout:8))
+        XCTAssertFalse(app.buttons["lab-tile-thinking"].exists)
         app.buttons["lab-tile-parameters"].tap()
         let temperature = element(app,"lab-temperature")
-        let topP = element(app,"lab-top-p")
-        let tokens = element(app,"lab-token-budget")
-        XCTAssertTrue(temperature.waitForExistence(timeout: 8))
-        XCTAssertTrue(topP.exists && tokens.exists,app.debugDescription)
-        let old = temperature.value as? String
-        temperature.coordinate(withNormalizedOffset: CGVector(dx:0.15,dy:0.52)).tap()
-        XCTAssertNotEqual(temperature.value as? String,old)
-        capture("41-inference-parameters",app)
+        XCTAssertTrue(temperature.waitForExistence(timeout:8))
+        XCTAssertTrue(element(app,"lab-top-p").exists && element(app,"lab-token-budget").exists)
+        capture("43-inference-separate-from-thinking",app)
     }
 
     func testVisibleModelPickerSelectSearchCloseAndCapabilityGate() {
@@ -268,36 +282,43 @@ final class SelectedComponentsUITests: XCTestCase {
         app.launchArguments = ["-LabModelControlFixture"]
         app.launch()
         let source = app.buttons["lab-model-picker-button"]
-        XCTAssertTrue(source.waitForExistence(timeout: 15))
+        XCTAssertTrue(source.waitForExistence(timeout:15),app.debugDescription)
         XCTAssertEqual(source.value as? String,"Hanlin Reasoning")
         source.tap()
-        let standard = app.buttons["lab-model-option-standard"]
-        XCTAssertTrue(standard.waitForExistence(timeout: 8))
-        capture("42-model-picker-compact",app)
+        let standard = app.buttons["hanlin-model-picker-option-1"]
+        XCTAssertTrue(standard.waitForExistence(timeout:8),app.debugDescription)
+        capture("43-original-native-model-compact",app)
         standard.tap()
+        let dismissed = NSPredicate(format:"exists == false")
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:dismissed,object:standard)],timeout:6),.completed)
         XCTAssertEqual(source.value as? String,"Hanlin Standard")
         XCTAssertFalse(app.buttons["lab-thinking-shortcut"].exists)
         source.tap()
         let all = app.buttons["hanlin-model-picker-all-models-button"]
-        XCTAssertTrue(all.waitForExistence(timeout: 8))
+        XCTAssertTrue(all.waitForExistence(timeout:8),app.debugDescription)
         all.tap()
         let search = element(app,"hanlin-model-picker-search")
-        XCTAssertTrue(search.waitForExistence(timeout: 8))
-        capture("42-model-picker-all",app)
-        let local = app.buttons["lab-model-option-local"]
-        XCTAssertTrue(local.waitForExistence(timeout: 8))
+        XCTAssertTrue(search.waitForExistence(timeout:8),app.debugDescription)
+        capture("43-original-native-model-catalog",app)
+        let local = app.buttons["hanlin-model-picker-option-4"]
+        if !local.isHittable {
+            let list = app.scrollViews.firstMatch
+            list.swipeUp()
+        }
+        XCTAssertTrue(local.waitForExistence(timeout:8),app.debugDescription)
         local.tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:dismissed,object:local)],timeout:6),.completed)
         XCTAssertEqual(source.value as? String,"Hanlin Local")
         source.tap()
         let close = app.buttons["hanlin-model-picker-close"]
-        XCTAssertTrue(close.waitForExistence(timeout: 8))
+        XCTAssertTrue(close.waitForExistence(timeout:8))
         close.tap()
-        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:close)],timeout:5),.completed)
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:dismissed,object:close)],timeout:6),.completed)
         source.tap()
-        let reasoning = app.buttons["lab-model-option-reasoning"]
+        let reasoning = app.buttons["hanlin-model-picker-option-0"]
         XCTAssertTrue(reasoning.waitForExistence(timeout:8))
         reasoning.tap()
-        XCTAssertTrue(app.buttons["lab-thinking-shortcut"].waitForExistence(timeout:5))
+        XCTAssertTrue(app.buttons["lab-thinking-shortcut"].waitForExistence(timeout:8))
     }
 
     func testPublicPlanCompletesAndCollapses() {

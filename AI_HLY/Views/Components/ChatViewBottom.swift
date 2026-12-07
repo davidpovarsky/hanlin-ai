@@ -1799,60 +1799,10 @@ struct ChatViewBottom: View {
 
     @ViewBuilder
     private func composerModelCapsuleLabel(isOpen: Bool, accent: Color) -> some View {
-        let model = modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil
-        HStack(spacing: 5) {
-            if let model {
-                if model.identity == "model" {
-                    if HanlinCoreAIModelCatalogAdapter.isNative(model) {
-                        Image(systemName: "cpu")
-                            .font(HanlinTypography.fixed(size: 13, weight: .semibold))
-                            .foregroundStyle(accent)
-                            .frame(width: 16, height: 16)
-                    } else {
-                        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                            .renderingMode(.original)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
-                    }
-                } else {
-                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
-                                           symbol: model.icon ?? "circle.dotted.circle", size: 16)
-                }
-                Text(model.presentationName)
-                    .font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(accent)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
-                    .frame(maxWidth: 132, alignment: .leading)
-            } else {
-                Image(systemName: "cpu")
-                    .font(HanlinTypography.fixed(size: 12, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                Text(modelTemp.isEmpty
-                     ? String(localized: "Loading models…", table: "ToolIdentity", bundle: HanlinLocalization.bundle)
-                     : String(localized: "Choose model", table: "ToolIdentity", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
-            }
-            Image(systemName: "chevron.up.chevron.down")
-                .font(HanlinTypography.fixed(size: 9, weight: .bold))
-                .foregroundStyle(accent.opacity(0.75))
-        }
-        .padding(.horizontal, 7)
-        .padding(.vertical, 5)
-        .frame(minHeight: 28)
-        .background(
-            (TemporaryRecord ? Color.primary : Color.hanlinHLBlue).opacity(isOpen ? 0.2 : 0.11),
-            in: Capsule()
-        )
-        .overlay(
-            Capsule()
-                .stroke(accent.opacity(isOpen ? 0.45 : 0.22), lineWidth: 0.7)
+        HanlinModelCapsuleLabel(
+            model: modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil,
+            modelsEmpty: modelTemp.isEmpty, temporaryRecord: TemporaryRecord,
+            isOpen: isOpen, accent: accent
         )
     }
 

@@ -1,6 +1,7 @@
 import SwiftUI
 import HanlinChatUI
 import HanlinPresentationKit
+import HanlinLocalization
 
 /// Explicitly local capability fixtures for a native UI experiment, not a
 /// provider catalog, entitlement, or claim about installed model availability.
@@ -37,170 +38,121 @@ enum LabModelChoice: String, CaseIterable, Identifiable {
     var supportsTools: Bool { self != .local }
 }
 
+/// An independent bottom overlay, not an action-center route or attachment.
+/// Five stops include Off; the existing four inference settings are retained.
 struct LabThinkingDepthControl: View {
     let store: LabPluginStore
     let hebrew: Bool
+    let onClose: () -> Void
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
     static func label(_ level: Int, hebrew: Bool) -> String {
+        if level < 0 { return hebrew ? "כבויה" : "Off" }
         let labels = hebrew ? ["ברירת מחדל", "קצרה", "בינונית", "עמוקה"] : ["Default", "Brief", "Medium", "Deep"]
         return labels.indices.contains(level) ? labels[level] : labels[0]
     }
-    var body: some View {
-        if store.selectedModel.supportsThinking {
-            VStack(alignment: .leading, spacing: 10) {
-                Text(hebrew ? "עומק החשיבה" : "Thinking depth")
-                    .font(HanlinTypography.subheadline.weight(.semibold))
-                // The pinned, original horizontal ML-005, not the vertical
-                // production adaptation and not the index rail.
-                LevelPicker(options: Array(0...3), selection: Binding(
-                    get: { store.thinkingLength },
-                    set: { store.thinkingLength = $0; store.thinkingEnabled = true }),
-                    style: .init(accent: HanlinMorphStyle.azure)) {
-                        Self.label($0,hebrew: hebrew)
-                    }
-                    .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
-                    .accessibilityIdentifier("hanlin-general-thinking-length-picker")
-            }
-            .padding(12)
-            .background(Color(uiColor: .secondarySystemBackground),in: RoundedRectangle(cornerRadius: 15))
-        } else {
-            Text(hebrew ? "המודל הנבחר אינו תומך בבחירת עומק חשיבה." : "This sample model does not offer thinking depth.")
-                .font(.caption).foregroundStyle(.secondary)
-        }
-    }
-}
+    private var selectedLevel: Int { store.thinkingEnabled ? store.thinkingLength : -1 }
 
-/// App-only presentation adapter for the original Hanlin model picker's
-/// featured/searchable provider-grouped flow. Uses canonical SDK typography,
-/// search field, spacing and selected-row treatment; no SwiftData/API keys.
-struct LabModelPickerPopover: View {
-    let store: LabPluginStore
-    let hebrew: Bool
-    let onClose: () -> Void
-    @State private var all = false
-    @State private var search = ""
-    private var visible: [LabModelChoice] {
-        let choices = LabModelChoice.allCases.filter {
-            search.isEmpty || $0.title.localizedCaseInsensitiveContains(search)
-                || $0.provider.localizedCaseInsensitiveContains(search)
-        }
-        guard !all else { return choices }
-        let ordered = [store.selectedModel] + choices.filter { $0 != store.selectedModel }
-        return Array(ordered.prefix(4))
-    }
-    private var providers: [String] {
-        var seen = Set<String>()
-        return visible.map(\.provider).filter { seen.insert($0).inserted }
-    }
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(spacing: 18) {
             HStack {
-                if all {
-                    Button {
-                        all = false; search = ""
-                    } label: {
-                        Image(systemName:"chevron.backward").frame(width:44,height:44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("hanlin-model-picker-back-button")
-                }
-                Label(hebrew ? "בחירת מודל" : "Select model", systemImage:"cpu")
-                    .font(HanlinTypography.subheadline.weight(.semibold))
-                    .foregroundStyle(HanlinMorphStyle.azure)
-                Spacer(minLength: 6)
+                Spacer()
                 Button(action: onClose) {
-                    Image(systemName:"xmark").frame(width:44,height:44).contentShape(Rectangle())
+                    Image(systemName:"xmark")
+                        .font(.system(size:13,weight:.semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width:36,height:36)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(hebrew ? "סגור" : "Close")
-                .accessibilityIdentifier("hanlin-model-picker-close")
+                .accessibilityIdentifier("lab-thinking-panel-close")
             }
-            Text(hebrew ? "קטלוג הדגמה מקומי · לא מחובר ספק מודלים" : "Local demo catalog · no provider connected")
-                .font(.caption2).foregroundStyle(.secondary)
-            if all {
-                HanlinSearchField(text: $search,prompt: hebrew ? "חיפוש מודלים" : "Search models",
-                    accessibilityIdentifier: "hanlin-model-picker-search",tint: HanlinMorphStyle.azure)
+            .frame(height: 28)
+            VStack(spacing: 4) {
+                Text(store.selectedModel.title + " · " + Self.label(selectedLevel,hebrew:hebrew))
+                    .font(.title3.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("lab-thinking-level-title")
+                Text(hebrew ? "עומק החשיבה" : "Thinking depth")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
-            ScrollView {
-                VStack(alignment:.leading,spacing:4) {
-                    if all {
-                        ForEach(providers,id: \.self) { provider in
-                            Text(provider).font(HanlinTypography.caption2.weight(.semibold))
-                                .foregroundStyle(.secondary).padding(.top,8).padding(.horizontal,10)
-                            ForEach(visible.filter { $0.provider == provider }) { row($0) }
-                        }
-                        if visible.isEmpty {
-                            Text(hebrew ? "לא נמצאו מודלים" : "No models found")
-                                .font(.caption).foregroundStyle(.secondary).padding(12)
-                        }
-                    } else {
-                        ForEach(visible) { row($0) }
-                    }
+            LevelPicker(options: Array(-1...3), selection: Binding(
+                get: { selectedLevel },
+                set: { level in
+                    store.thinkingEnabled = level >= 0
+                    if level >= 0 { store.thinkingLength = level }
+                }),
+                showsLabels: false,
+                style: .init(accent: .primary, detent: .secondary.opacity(0.45),
+                             trackHeight: 60,thumbWidth: 56)) {
+                    Self.label($0,hebrew:hebrew)
                 }
-            }
-            .scrollBounceBehavior(.basedOnSize)
-            if !all {
-                Divider()
-                Button {
-                    search = ""; all = true
-                } label: {
-                    HStack {
-                        Image(systemName:"square.grid.2x2")
-                        Text(hebrew ? "כל המודלים (\(LabModelChoice.allCases.count))" : "All models (\(LabModelChoice.allCases.count))")
-                        Spacer()
-                        Image(systemName:"chevron.forward")
-                    }
-                    .font(HanlinTypography.subheadline.weight(.medium))
-                    .padding(10)
-                    .background(HanlinMorphStyle.azure.opacity(0.08),in: RoundedRectangle(cornerRadius:12))
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("hanlin-model-picker-all-models-button")
+                .frame(maxWidth: 370)
+                .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
+                .accessibilityIdentifier("hanlin-general-thinking-length-picker")
+        }
+        .padding(.horizontal,20)
+        .padding(.bottom,24)
+        .padding(.top,10)
+        .frame(maxWidth:.infinity)
+        .background {
+            if reduceTransparency {
+                RoundedRectangle(cornerRadius:32,style:.continuous).fill(Color(uiColor:.systemBackground))
+            } else {
+                RoundedRectangle(cornerRadius:32,style:.continuous).fill(.regularMaterial)
             }
         }
-        .padding(12)
-        .frame(idealWidth:340,idealHeight:all ? 430 : 360)
-        .frame(minWidth: 280,maxWidth: 380,maxHeight: all ? 470 : 380)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-model-picker-popover")
+        .overlay { RoundedRectangle(cornerRadius:32,style:.continuous)
+            .strokeBorder(Color.primary.opacity(0.08),lineWidth:0.7).allowsHitTesting(false) }
+        .accessibilityElement(children:.contain)
+        .accessibilityIdentifier("lab-thinking-panel")
     }
+}
 
-    private func row(_ model: LabModelChoice) -> some View {
-        let selected = model == store.selectedModel
-        return Button {
-            store.selectModel(model)
-            onClose()
-        } label: {
-            HStack(spacing:10) {
-                Image(systemName:model.symbol)
-                    .foregroundStyle(HanlinMorphStyle.azure)
-                    .frame(width:28,height:28)
-                VStack(alignment:.leading,spacing:3) {
-                    Text(model.title).font(HanlinTypography.subheadline.weight(selected ? .semibold : .regular))
-                        .foregroundStyle(selected ? HanlinMorphStyle.azure : .primary)
-                    HStack(spacing:4) {
-                        if model.supportsThinking { badge(hebrew ? "חשיבה" : "Thinking") }
-                        if model.supportsTools { badge(hebrew ? "כלים" : "Tools") }
-                        if model.supportsVision { badge(hebrew ? "תמונות" : "Vision") }
-                        if model == .local { badge(hebrew ? "מקומי" : "Local") }
-                    }
-                }
-                Spacer(minLength:4)
-                if selected { Image(systemName:"checkmark.circle.fill").foregroundStyle(HanlinMorphStyle.azure) }
-            }
-            .padding(.horizontal,10).padding(.vertical,7)
-            .frame(minHeight:44)
-            .background(selected ? HanlinMorphStyle.azure.opacity(0.12) : Color.clear,
-                in: RoundedRectangle(cornerRadius:HanlinControlMetrics.rowCornerRadius))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("lab-model-option-" + model.rawValue)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+/// The actual production picker, original UIKit source-item popover and
+/// original capsule label. Only the catalog is offline fixture data.
+struct LabOriginalModelControl: View {
+    let store: LabPluginStore
+    let coordinator: HanlinComposerPopupCoordinator
+    let hebrew: Bool
+    @State private var feedback = false
+    private let rows = LabOriginalModelCatalog.rows
+    private var index: Int { rows.firstIndex(where: { $0.choice == store.selectedModel }) ?? 0 }
+    private var selection: Binding<Int> {
+        Binding(get: { index },set: { if rows.indices.contains($0) { store.selectModel(rows[$0].choice) } })
     }
-    private func badge(_ text: String) -> some View {
-        Text(text).font(HanlinTypography.caption2)
-            .foregroundStyle(.secondary).padding(.horizontal,5).padding(.vertical,2)
-            .background(Color.secondary.opacity(0.10),in: Capsule())
+    var body: some View {
+        HanlinModelZoomPopover(
+            presentation: coordinator,
+            presentationID: coordinator.modelPresentationGeneration,
+            contentSize: coordinator.modelPopoverSize,
+            onResizeCompleted: { generation,size in
+                coordinator.modelFrameResizeDidComplete(presentationID:generation,size:size)
+            }
+        ) {
+            Button {
+                feedback.toggle()
+                coordinator.toggle(.model)
+            } label: {
+                HanlinModelCapsuleLabel(model: rows[index], modelsEmpty: rows.isEmpty,
+                    temporaryRecord:false,isOpen:coordinator.isModelPresented,accent:.hanlinHLBluefont)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(hebrew ? "בחירת מודל" : "Select model")
+            .accessibilityValue(store.selectedModel.title)
+            .accessibilityIdentifier("lab-model-picker-button")
+            .sensoryFeedback(.selection,trigger:feedback)
+        } content: {
+            HanlinModelPickerPopover(providers:LabOriginalModelCatalog.providers,
+                coordinator:coordinator, models:rows, selectedModelIndex:selection,
+                onSelectModel: { value in selection.wrappedValue = value },
+                temporaryRecord:false, ifToolUse:!store.selected.isEmpty,
+                ifThink:store.thinkingEnabled, ifAudio:false)
+        }
+        .fixedSize(horizontal:true,vertical:false)
+        .frame(height:HanlinMorphStyle.inputControlHitSize)
     }
 }
 

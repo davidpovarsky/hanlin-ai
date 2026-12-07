@@ -488,7 +488,6 @@ struct LabActiveDrawerContent: View {
     private var modeChips: [HanlinDetachedCapability] {
         var values: [HanlinDetachedCapability] = []
         if store.searchEnabled { values.append(.search) }
-        if store.thinkingEnabled { values.append(.thinking) }
         if store.creationEnabled { values.append(.creative) }
         return values
     }

@@ -227,7 +227,7 @@ final class LabPluginStore {
     var parametersChanged: Bool { abs(temperature - LabInferenceContract.temperature.defaultValue) > 0.001
         || abs(topP - LabInferenceContract.topP.defaultValue) > 0.001
         || tokenBudget != Int(LabInferenceContract.maxTokens.defaultValue) }
-    var modeCount: Int { [searchEnabled, thinkingEnabled, creationEnabled, parametersChanged].filter { $0 }.count }
+    var modeCount: Int { [searchEnabled, creationEnabled, parametersChanged].filter { $0 }.count }
     var attachments: [HanlinCapabilityAttachment] { selected.compactMap { configurations[$0.id] } }
     var descriptors: [HanlinComposerCapabilityDescriptor] { selected.map { $0.descriptor } }
 
