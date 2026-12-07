@@ -161,6 +161,7 @@ actor AgentDiagnosticsRecorder {
             return UUID()
         }
         let requestObject = (try? JSONSerialization.jsonObject(with: requestData)) ?? [:]
+        knownCredentials.formUnion(AgentDiagnosticsRedactor.credentials(in: requestObject))
         let sanitizedJSON = AgentDiagnosticsRedactor.sanitizedJSONString(from: requestObject, pretty: true)
         let metadataOnly = session.level != .fullLocalDebug
         let requestText = metadataOnly ? nil : sanitizedJSON
@@ -229,6 +230,10 @@ actor AgentDiagnosticsRecorder {
         }
 
         let requestObject = (try? JSONSerialization.jsonObject(with: requestData)) ?? [:]
+        knownCredentials.formUnion(AgentDiagnosticsRedactor.credentials(in: [
+            "headers": httpHeaders ?? [:],
+            "body": requestObject
+        ]))
         let sanitizedJSON = AgentDiagnosticsRedactor.sanitizedJSONString(from: requestObject, pretty: true)
         let metadataOnly = session.level != .fullLocalDebug
         let requestText = metadataOnly ? nil : sanitizedJSON
