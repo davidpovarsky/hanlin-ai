@@ -2,7 +2,31 @@
 
 Date: 7 December 2026. Branch: hanlin/shortcuts-integrated-20261207-3be487f3.
 
-## Current combined source and evidence — 7 December 2026, 21:26 UTC
+## Current integrated acceptance — 7 December 2026, 22:17 UTC
+
+The product source cut is cc5c80c75e437b2275dd36e96d562e32a9212d80, built on916819b78b7 with the reviewed public-boundary successor8fc470. The earlier rows below retain their original source and runtime scope. No main merge, full new application build, physical acceptance or release is inferred from these receipts.
+
+| Gate | Observed result for the exact source |
+| --- | --- |
+| Original OpenUI metadata | Native7 methods /10 expanded cases PASS,0 failure/skip on b05f135. All48 source/manifest inputs still match this integration. Root verified71 compact payloads, raw method/parameter records and7 XML rows.22.69181675s;402882560B maximum RSS;138514432B maximum allocation; original group closed. |
+| Original TypeScript authoring |4 targeted cases PASS with original TypeScript6.0.3; original generator and freshness check PASS. Existing widget type is preserved, explicit OpenUI union shares the original map. Source version1.1.0;41 globals/24 objects/118 methods unchanged. Source67656e, raw logs8b4a7. No new staged distribution or native surface claim. |
+| Original root manifest / Xcode producer | Actual native dump PASS in1.558s,131 targets/59 products/28 dependencies,29 source/manifest inputs verified. Original full project producer is byte-idempotent;2 apps/11 extensions, existing44-pin lock retained. This is graph qualification, not compilation of the new source. |
+| Rich state and upper presentation |10 lower state cases plus26 upper methods/37 expanded cases remain NOT_RUN. Exact binary rejection and durable-state invariants are now required. Upper cross-package references are replaced with the original public error; validation calls and actual WK rejection oracles are corrected. |
+| Original second SDK host conversion probe | Actual attempt02 compiler FAIL exit65 after23.7729s: stale example HostBindings missing checked Sendable. Original installer regenerated it at SDK QA1796757; successor build is a separate pending gate. Driver resource mismatch-j10 is retained; no runtime or physical result. Shipping SDK5361 remains separately qualified by its original compiler receipt. |
+| Actual system Shortcuts / Snippet | New combined Prepare→Share→Get→next-action and actual Snippet remain NOT_RUN. Prior system Share host results and1900 native build do not qualify the new query or OpenUI adapter. |
+| Archive custody | Metadata compact proof is verified. Root read the retained7,853,842-byte full local container and matched SHA256bee5113e…bf50. Original single encrypted put failed403 RATE_LIMIT_EXCEEDED. No remote checksum/restore succeeded. |
+| Native UI resources | Mac2 free7,854,972,928B at22:06 was below the existing11,811,160,064B admission budget. No additional editor/UI window launched; original pins, device and evidence preserved. |
+
+The actual authoring source, original native metadata receipts, corrected source review and current UI limits are retained respectively in:
+- [OpenUI authoring](../OpenUIShareAuthoring-20261207/README.md)
+- [Metadata root intake](../OpenUIPresentationMetadata-20261207/ROOT-INTAKE.json)
+- [Public-boundary root intake](../OpenUIShare-20261207/ROOT-PUBLIC-BOUNDARY-INTAKE.json)
+- [Independent review correction](../OpenUISharePeerReview-20261207/CORRECTION-AND-SUCCESSOR-REVIEW.json)
+- [Archive custody](../OpenUIPresentationMetadata-20261207/archive/STATUS.md)
+
+The iOS mounted fixture must preserve the four original package identities and original resource closure, and link one shared dynamic image. A flat single-package wrapper would hide access errors; duplicated static module globals would invalidate host/test coordination. Form rules, output-schema acceptance, full publisher/application compilation, physical iPhone/iPad, signing, Apple Validation and TestFlight remain separate open gates. The original notification20PASS/8FAIL result remains open.
+
+## Earlier combined source and evidence — 7 December 2026, 21:26 UTC
 
 The standalone host now pins iTorahShortcutsKit5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed. Root reviewed and integrated the original OpenUI Share metadata/compiler/publication/state path, the optional existing renderer adapter, synchronous durable draft validation, input acknowledgment and permanent mount retirement. These new source files are pending their own native gates; the older acceptance rows below remain historical and cannot be assigned to this new combined candidate.
 

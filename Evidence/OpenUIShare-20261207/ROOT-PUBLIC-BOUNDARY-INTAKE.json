@@ -1,0 +1,43 @@
+{
+  "reviewedUTC": "2026-12-07T22:17:11.976712+00:00",
+  "sourceParent": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+  "integratedSourceHead": "cc5c80c75e437b2275dd36e96d562e32a9212d80",
+  "upperSourceCommit": "8fc470aa6370c5624de3d7305000d683ca0fc0ad",
+  "peerReviewCommit": "4a7d2e55293cd9d62804efd33fc861d171e8c66b",
+  "reviewedUpperFiles": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+      "sha256": "1444668632682c2ef36ee723b10aa1c12f4c8e05972c6cfc082433d179d72645"
+    },
+    {
+      "path": "Docs/SDK/MiniAppOpenUIShare.md",
+      "sha256": "585980304649738fec5c86b31ebbea6990421f919151dd0d7abd3dd5cb76c74d"
+    }
+  ],
+  "lowerTestFile": {
+    "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+    "sha256": "cdbd6ce2af36a905f38b7e9341c2d7a8d08ee81da2519ebd09fc374c345b01ff",
+    "source_review": "The binary-draft oracle requires the exact original contract error, destination and path. Prepared state is validated and reopened revision/values are unchanged before the separate empty-installation test. The removal outcome is narrowed to unavailable.",
+    "methods": 10,
+    "compiler_status": "NOT_RUN",
+    "runtime_status": "NOT_RUN"
+  },
+  "originalCommitScopeSHA256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+  "originalRendererVisibilityChanged": false,
+  "sourceReview": [
+    "Seven local authority guards reuse public staleAction; errors from the original commit scope pass through.",
+    "Six former private-error test matchers use exact public enum patterns.",
+    "Original validating callback is supplied; actual WK reply failures require their original expected marker/reason.",
+    "Plain no-associated-value native error has automatic Equatable; earlier review overreach is explicitly corrected and retained in history."
+  ],
+  "authoredUpperMethods": 26,
+  "authoredUpperExpandedCases": 37,
+  "authoredLowerCases": 10,
+  "nativeCompileAndRuntime": "NOT_RUN",
+  "fixtureRequirement": "Preserve original four package identities and one dynamic image; original engine/resources and actual hosted window for mounted cases."
+}

@@ -1,0 +1,17 @@
+{
+  "reviewedUTC": "2026-12-07T22:17:11.977555+00:00",
+  "sourceEvidenceCommit": "0b4d72b89045e27aa37778cb92251ff4da547b1a",
+  "localReadback": {
+    "host": "host_4b47bdb65d00e49d",
+    "path": "/Users/m1/builds/hanlin-openui-metadata-3be487f3/openui-metadata-b05-custody.zip",
+    "bytes": 7853842,
+    "sha256": "bee5113ed1c85cda6461ec12c73ebfee4549b215fb3e0d3d0508c198c20bbf50",
+    "scope": "Root directly read the retained local container and verified size/SHA256; no remote operation."
+  },
+  "originalPutAttempts": 1,
+  "putExitCode": 2,
+  "blocker": "403 RATE_LIMIT_EXCEEDED during encrypted Drive root resolution",
+  "remoteChecksumOrRestore": "NOT_RUN",
+  "newNativeTests": "NOT_RUN",
+  "retainedCompactNativeAcceptance": "7 methods / 10 expanded cases PASS with separate ROOT-INTAKE"
+}
