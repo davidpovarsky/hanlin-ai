@@ -66,7 +66,12 @@ extension HanlinSharedMiniAppRequest {
                 }
                 continue
             }
-            guard marked else { continue }
+            guard marked else {
+                // The SDK filename explicitly declares a request. A file using
+                // that name cannot silently downgrade to ordinary sharing.
+                if declaredRequest { throw HanlinSharedMiniAppRequestError.invalidRequest }
+                continue
+            }
             guard selected == nil else { throw HanlinSharedMiniAppRequestError.multipleRequests }
             selected = bytes
         }

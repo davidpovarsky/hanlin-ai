@@ -38,8 +38,7 @@ struct HanlinSharedMiniAppIngressTests {
         let fixture = try Fixture()
         defer { fixture.remove() }
         let bytes = Data(json.utf8)
-        // The format field, rather than a filename alone, defines a valid request.
-        let batch = try fixture.commit([.file(bytes, name: HanlinSharedMiniAppRequest.filename)])
+        let batch = try fixture.commit([.file(bytes, name: "ordinary.json")])
         let item = try #require(batch.items.first)
         let ownedURL = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
         let result = try HanlinSharedMiniAppRequest.fromCommittedBatch(
@@ -47,6 +46,29 @@ struct HanlinSharedMiniAppIngressTests {
         #expect(result == nil)
         #expect(try fixture.inbox.batch(batch.id) == batch)
         #expect(try Data(contentsOf: ownedURL) == bytes)
+        #expect(try fixture.execution.store.pendingCommands().isEmpty)
+    }
+
+    @Test(arguments: [
+        #"{"name":"ordinary JSON"}"#,
+        #"[1,true,null]"#,
+        #"{"format":"some-other-document"}"#,
+        #"{"document":{"format":"hanlin-miniapp-share"}}"#,
+        #""hanlin-miniapp-share""#,
+    ])
+    func anExplicitRequestFilenameCannotDowngradeToOrdinarySharing(json: String) throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let bytes = Data(json.utf8)
+        let batch = try fixture.commit([.file(bytes, name: HanlinSharedMiniAppRequest.filename)])
+        #expect(throws: HanlinSharedMiniAppRequestError.invalidRequest) {
+            try HanlinSharedMiniAppRequest.fromCommittedBatch(
+                batch, inbox: fixture.inbox, store: unavailableStore(), now: fixture.execution.now)
+        }
+        #expect(try fixture.inbox.batch(batch.id) == batch)
+        let item = try #require(batch.items.first)
+        let url = try fixture.inbox.ownedFile(batchID: batch.id, itemID: item.id)
+        #expect(try Data(contentsOf: url) == bytes)
         #expect(try fixture.execution.store.pendingCommands().isEmpty)
     }
 
