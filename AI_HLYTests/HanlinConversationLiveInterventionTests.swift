@@ -799,7 +799,8 @@ private final class InterventionFrontdoorURLProtocol: URLProtocol, @unchecked Se
                     options: [.sortedKeys]), as: UTF8.self) + "\n\n"
             }
             let bytes = Data((strings.joined() + "data: [DONE]\n\n").utf8)
-            let response = try #require(HTTPURLResponse(url: try #require(request.url), statusCode: 200,
+            let responseURL = try #require(request.url)
+            let response = try #require(HTTPURLResponse(url: responseURL, statusCode: 200,
                 httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "text/event-stream",
                     "x-request-id": "original-live-intervention-fixture"]))
             client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
