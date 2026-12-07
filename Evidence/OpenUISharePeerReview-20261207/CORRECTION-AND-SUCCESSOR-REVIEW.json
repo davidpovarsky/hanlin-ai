@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "read-only-successor-review-and-correction",
+  "reviewer": "/root/miniapps_share",
+  "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+  "reviewed_at_utc": "2026-12-07T22:06:14Z",
+  "previous_review_commit": "4e39f9cd177b5f4f4c2acc095c5f7af6077c49f1",
+  "correction": {
+    "finding": "UPPER-ERROR-MATCHER",
+    "previous_implication": "The previous finding incorrectly extended the Equatable problem to HanlinNativePresentationError solely because its declaration omits explicit adoption.",
+    "corrected_scope": "HanlinNativePresentationError has no associated values and therefore implicitly conforms to Equatable. Its existing value-form Swift Testing assertions are valid. OpenUICommitError has invalidState(String) and no declared Equatable conformance; the original value-form assertion issue applies to that type only.",
+    "production_changes_required": false,
+    "official_sources": [
+      {
+        "url": "https://developer.apple.com/documentation/swift/adopting-common-protocols",
+        "support": "Enumerations without associated values receive Equatable and Hashable conformance without declaring adoption."
+      },
+      {
+        "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0185-synthesize-equatable-hashable.md",
+        "support": "SE-0185 preserves implicit conformance for enum cases without associated values; requesting synthesis is otherwise opt-in."
+      }
+    ],
+    "official_sources_observed_at_utc": "2026-12-07T22:04:38Z"
+  },
+  "upper": {
+    "worktree_parent": "d8b945f86a24577e9fa8522bf964ca93055a7a85",
+    "reviewed_working_files": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+        "sha256": "1444668632682c2ef36ee723b10aa1c12f4c8e05972c6cfc082433d179d72645"
+      },
+      {
+        "path": "Docs/SDK/MiniAppOpenUIShare.md",
+        "sha256": "585980304649738fec5c86b31ebbea6990421f919151dd0d7abd3dd5cb76c74d"
+      }
+    ],
+    "git_diff_check_exit": 0,
+    "source_review": "No remaining blocker found in the narrowly corrected package/API/error-oracle diff.",
+    "confirmed": [
+      "All seven adapter-local guard failures use the existing public HanlinNativePresentationError.staleAction. Original OpenUI scope errors continue to propagate.",
+      "The six former OpenUICommitError assertions use exact typed enum patterns; existing native-error value assertions need no Equatable change.",
+      "The original commitPendingChanges call explicitly supplies validating: {}.",
+      "The failed-reply assertion requires the unique actual WK reply-delivery marker.",
+      "The three admission-rejection assertions require the expected public validator reason from the actual WK error, excluding unrelated timeout/readiness failures."
+    ],
+    "methods": 26,
+    "expanded_cases": 37,
+    "mounted_expanded_cases": 8,
+    "compiler_status": "NOT_RUN",
+    "runtime_status": "NOT_RUN",
+    "published_commit": "8fc470aa6370c5624de3d7305000d683ca0fc0ad",
+    "published_source_bytes_match_reviewed_worktree": true
+  },
+  "lower": {
+    "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+    "sha256": "cdbd6ce2af36a905f38b7e9341c2d7a8d08ee81da2519ebd09fc374c345b01ff",
+    "source_review": "The binary-draft oracle requires the exact original contract error, destination and path. Prepared state is validated and reopened revision/values are unchanged before the separate empty-installation test. The removal outcome is narrowed to unavailable.",
+    "methods": 10,
+    "compiler_status": "NOT_RUN",
+    "runtime_status": "NOT_RUN"
+  },
+  "limits": [
+    "This is a source review only; no compiler, test bundle or simulator was launched.",
+    "All 47 cases remain NOT_RUN for these corrected bytes.",
+    "Native qualification must preserve the four original package identities and original dependency/resource closure.",
+    "Mounted component tests cannot qualify actual system Share, Shortcuts next-action execution or physical devices.",
+    "The immutable 1900 routing cut and its existing native/cold-window evidence were not modified."
+  ]
+}

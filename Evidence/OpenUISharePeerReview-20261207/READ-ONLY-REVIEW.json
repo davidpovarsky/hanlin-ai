@@ -107,8 +107,8 @@
     {
       "id": "UPPER-ERROR-MATCHER",
       "type": "source-compile-blocker",
-      "observed": "Error-value expect macros require Equatable; OpenUICommitError and HanlinNativePresentationError do not declare that conformance.",
-      "required": "Use exact typed enum pattern matchers, with unexpected errors failing the case.",
+      "observed": "Error-value expect macros require Equatable. OpenUICommitError has an associated String case and lacks declared Equatable conformance. HanlinNativePresentationError has no associated values and is implicitly Equatable, so its value-form assertions are valid.",
+      "required": "Use exact public error values or typed enum patterns for the inaccessible OpenUICommitError assertions. No Equatable change is required for existing HanlinNativePresentationError assertions.",
       "owner": "/root/presentation_sdk",
       "owner_accepted": true
     },
@@ -157,5 +157,13 @@
     "This review does not qualify actual rendering, resource closure, older SDK compilation, system Share, Shortcuts next-action execution or physical devices.",
     "Owner corrections are subsequent source cuts and require their own exact source review and original native validation.",
     "Cold-window1900 evidence and all earlier accepted counts remain separate."
+  ],
+  "corrections": [
+    {
+      "at_utc": "2026-12-07T22:06:14Z",
+      "finding": "UPPER-ERROR-MATCHER",
+      "previous_commit": "4e39f9cd177b5f4f4c2acc095c5f7af6077c49f1",
+      "detail": "Retracted the implication that the simple HanlinNativePresentationError enum lacks Equatable. See CORRECTION-AND-SUCCESSOR-REVIEW.json for primary sources and corrected successor hashes."
+    }
   ]
 }
