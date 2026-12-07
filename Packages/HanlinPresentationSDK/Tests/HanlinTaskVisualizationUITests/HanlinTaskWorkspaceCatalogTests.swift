@@ -121,7 +121,13 @@ struct HanlinTaskWorkspaceCatalogTests {
         let node = try fixture.node()
         let content = try #require(HanlinA2UITaskWorkspaceContent(node: node))
         let source = try #require(fixture.host.resolve("tasks"))
-        let context = LeafContext()
+        let context = HanlinTaskWorkspaceMount()
+        context.appear(enabled: true)
+        let lease = context.lease
+        let display = try #require(content.presentationStateBinding(
+            node: node, source: source, resolveWorkspace: fixture.host.resolve,
+            canInteract: { context.canInteract(lease) }))
+        let originalDisplay = fixture.host.displayState
         var component = Fixture.component()
         switch change {
         case .workspace:
@@ -132,12 +138,20 @@ struct HanlinTaskWorkspaceCatalogTests {
             fixture.host.identity = .init(appID: "test.host", conversationID: UUID(), messageID: UUID())
         case .snapshot:
             fixture.host.snapshot.tasks[0].title = "Changed canonical task"
-        case .unmounted: context.mounted = false
-        case .disabled: context.enabled = false
+        case .unmounted: context.disappear()
+        case .disabled: context.setEnabled(false)
+        }
+        var attemptedDisplay = originalDisplay
+        attemptedDisplay.collapsedLaneIDs = ["todo"]
+        display.wrappedValue = attemptedDisplay
+        if change == .snapshot {
+            #expect(fixture.host.displayState == attemptedDisplay)
+        } else {
+            #expect(fixture.host.displayState == originalDisplay)
         }
         await expectUnavailable {
             try await content.perform(.setCompleted(taskID: "one", completed: true), node: node,
-                source: source, resolveWorkspace: fixture.host.resolve, canInteract: { context.canInteract })
+                source: source, resolveWorkspace: fixture.host.resolve, canInteract: { context.canInteract(lease) })
         }
         #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
     }
@@ -178,12 +192,20 @@ struct HanlinTaskWorkspaceCatalogTests {
         let model = try #require(first.session.surface("workspace")).dataModel
         let binding = content.presentationBinding(
             node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true })
+        let display = try #require(content.presentationStateBinding(
+            node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true }))
+        let originalDisplay = first.host.displayState
         switch retirement {
         case .sealed: first.session.seal()
         case .closed: first.session.close()
         case .hostRevoked: first.host.authorized = false
         }
         binding.wrappedValue = .network
+        var attemptedDisplay = originalDisplay
+        attemptedDisplay.collapsedLaneIDs = ["stale-callback"]
+        display.wrappedValue = attemptedDisplay
+        #expect(first.host.displayState == originalDisplay)
+        #expect(second.host.displayState.collapsedLaneIDs.isEmpty)
         #expect(model.get("/mode")?.stringValue == "board")
         await expectUnavailable {
             try await content.perform(.createTask, node: node, source: source,
@@ -197,6 +219,83 @@ struct HanlinTaskWorkspaceCatalogTests {
         #expect(replacement.id == node.id && replacement.identity != node.identity)
         #expect(second.session.surface("workspace")?.dataModel.get("/mode")?.stringValue == "board")
         #expect(first.host.actionCount == 0 && second.host.actionCount == 0)
+    }
+
+    @Test func originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh() throws {
+        let fixture = try Fixture()
+        defer { fixture.session.close() }
+        let node = try fixture.node(), content = try #require(HanlinA2UITaskWorkspaceContent(node: node))
+        let source = try #require(fixture.host.resolve("tasks"))
+        let mount = HanlinTaskWorkspaceMount()
+        mount.appear(enabled: true)
+        let lease = mount.lease
+        let binding = try #require(content.presentationStateBinding(
+            node: node, source: source, resolveWorkspace: fixture.host.resolve,
+            canInteract: { mount.canInteract(lease) }))
+        fixture.host.displayState.collapsedLaneIDs = ["absent-lane"]
+        #expect(binding.wrappedValue.collapsedLaneIDs == ["absent-lane"])
+        fixture.host.snapshot.title = "Fresh canonical snapshot"
+        var changed = binding.wrappedValue
+        changed.collapsedLaneIDs.insert("todo")
+        binding.wrappedValue = changed
+        #expect(fixture.host.displayState == changed)
+        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
+    }
+
+    enum MountCycle: CaseIterable { case remount, reenable }
+
+    @Test(arguments: MountCycle.allCases)
+    func retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_ cycle: MountCycle) async throws {
+        let fixture = try Fixture()
+        defer { fixture.session.close() }
+        let node = try fixture.node(), content = try #require(HanlinA2UITaskWorkspaceContent(node: node))
+        let source = try #require(fixture.host.resolve("tasks"))
+        let mount = HanlinTaskWorkspaceMount()
+        mount.appear(enabled: true)
+        let retired = mount.lease
+        let oldMode = content.presentationBinding(
+            node: node, source: source, resolveWorkspace: fixture.host.resolve,
+            canInteract: { mount.canInteract(retired) })
+        let oldDisplay = try #require(content.presentationStateBinding(
+            node: node, source: source, resolveWorkspace: fixture.host.resolve,
+            canInteract: { mount.canInteract(retired) }))
+        let originalState = fixture.host.displayState
+        switch cycle {
+        case .remount:
+            mount.disappear()
+            mount.appear(enabled: true)
+        case .reenable:
+            mount.setEnabled(false)
+            mount.setEnabled(true)
+        }
+        oldMode.wrappedValue = .network
+        var staleState = oldDisplay.wrappedValue
+        staleState.collapsedLaneIDs = ["stale-callback"]
+        oldDisplay.wrappedValue = staleState
+        await expectUnavailable {
+            try await content.perform(.createTask, node: node, source: source,
+                resolveWorkspace: fixture.host.resolve, canInteract: { mount.canInteract(retired) })
+        }
+        #expect(fixture.session.surface("workspace")?.dataModel.get("/mode")?.stringValue == "board")
+        #expect(fixture.host.displayState == originalState && fixture.host.actionCount == 0)
+
+        let current = mount.lease
+        let freshMode = content.presentationBinding(
+            node: node, source: source, resolveWorkspace: fixture.host.resolve,
+            canInteract: { mount.canInteract(current) })
+        let freshDisplay = try #require(content.presentationStateBinding(
+            node: node, source: source, resolveWorkspace: fixture.host.resolve,
+            canInteract: { mount.canInteract(current) }))
+        freshMode.wrappedValue = .table
+        var currentState = freshDisplay.wrappedValue
+        currentState.collapsedLaneIDs = ["todo"]
+        freshDisplay.wrappedValue = currentState
+        try await content.perform(.createTask, node: node, source: source,
+            resolveWorkspace: fixture.host.resolve, canInteract: { mount.canInteract(current) })
+        #expect(fixture.session.surface("workspace")?.dataModel.get("/mode")?.stringValue == "table")
+        #expect(fixture.host.displayState == currentState && fixture.host.actionCount == 1)
+        #expect(fixture.host.returned && fixture.eventCount == 0)
+        #expect(oldDisplay.wrappedValue == originalState)
     }
 
     @Test func nativeActionWaitsForTheOriginalHostCommitAcknowledgment() async throws {
@@ -283,13 +382,6 @@ struct HanlinTaskWorkspaceCatalogTests {
         let deadline = ContinuousClock.now.advanced(by: .seconds(2))
         while !predicate(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
         guard predicate() else { throw HostFailure.deadline }
-    }
-
-    @MainActor
-    private final class LeafContext {
-        var mounted = true
-        var enabled = true
-        var canInteract: Bool { mounted && enabled }
     }
 
     @MainActor
