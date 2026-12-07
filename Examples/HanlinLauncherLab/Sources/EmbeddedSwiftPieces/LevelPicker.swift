@@ -178,7 +178,9 @@ public struct LevelPicker<Option: Hashable>: View {
                     }
                 }
             }
-            .frame(maxHeight: .infinity)
+            // Hanlin host integration: the gesture must span the full
+            // measured track, rather than the intrinsic capsule width.
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .contentShape(.rect)
             .gesture(drag(step: step), including: isEnabled ? .all : .none)
             .onChange(of: inGesture) { _, active in

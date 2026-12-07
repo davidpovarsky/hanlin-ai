@@ -158,8 +158,9 @@ struct LabModelPickerPopover: View {
             }
         }
         .padding(12)
-        .frame(idealWidth:340,idealHeight:all ? 430 : 330)
+        .frame(idealWidth:340,idealHeight:all ? 430 : 360)
         .frame(minWidth: 280,maxWidth: 380,maxHeight: all ? 470 : 380)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-model-picker-popover")
     }
 

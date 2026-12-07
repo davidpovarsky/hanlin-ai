@@ -241,11 +241,12 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(picker.waitForExistence(timeout: 8),app.debugDescription)
         XCTAssertGreaterThan(picker.frame.width, picker.frame.height * 2,
                              "ML-005 must be the horizontal slider")
+        capture("42-original-level-before",app)
         let before = picker.value as? String
         picker.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.27)).tap()
         let changed = NSPredicate { _,_ in picker.value as? String != before }
         XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:changed,object:picker)],timeout:5),.completed)
-        capture("41-original-horizontal-level-picker",app)
+        capture("42-original-horizontal-level-picker",app)
         let back = app.buttons["lab-composer-back"]
         XCTAssertTrue(back.waitForExistence(timeout: 8))
         back.tap()
@@ -272,7 +273,7 @@ final class SelectedComponentsUITests: XCTestCase {
         source.tap()
         let standard = app.buttons["lab-model-option-standard"]
         XCTAssertTrue(standard.waitForExistence(timeout: 8))
-        capture("41-model-picker-compact",app)
+        capture("42-model-picker-compact",app)
         standard.tap()
         XCTAssertEqual(source.value as? String,"Hanlin Standard")
         XCTAssertFalse(app.buttons["lab-thinking-shortcut"].exists)
@@ -282,7 +283,7 @@ final class SelectedComponentsUITests: XCTestCase {
         all.tap()
         let search = element(app,"hanlin-model-picker-search")
         XCTAssertTrue(search.waitForExistence(timeout: 8))
-        capture("41-model-picker-all",app)
+        capture("42-model-picker-all",app)
         let local = app.buttons["lab-model-option-local"]
         XCTAssertTrue(local.waitForExistence(timeout: 8))
         local.tap()
