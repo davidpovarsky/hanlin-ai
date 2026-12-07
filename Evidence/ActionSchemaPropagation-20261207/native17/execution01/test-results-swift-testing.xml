@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="5" failures="0" skipped="0" time="0.005801667">
+    <testcase classname="HanlinScriptStoreTests.HanlinScriptMiniAppRegistrationTests" name="preparedActionExportsShareCanonicalBridge()" time="0.002627875" />
+    <testcase classname="HanlinScriptStoreTests.HanlinScriptMiniAppRegistrationTests" name="malformedPreparedActionSchemasAreRejected(field:json:)" time="0.00215825" />
+    <testcase classname="HanlinScriptStoreTests.HanlinScriptMiniAppRegistrationTests" name="absentPreparedActionSchemasRetainLegacyDefaults()" time="0.0023205" />
+    <testcase classname="HanlinScriptStoreTests.HanlinScriptMiniAppRegistrationTests" name="preparedActionSchemasRemainExact(runtime:)" time="0.005397459" />
+    <testcase classname="HanlinScriptStoreTests.HanlinScriptMiniAppRegistrationTests" name="preparedActionSchemasPreserveDeclaredDialect()" time="0.002295167" />
+  </testsuite>
+</testsuites>

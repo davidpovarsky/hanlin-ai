@@ -1,0 +1,131 @@
+Building for debugging...
+[Provisioning 5 / 12]
+[Planning 319 / 327]
+[Planning deferred tasks]
+[12 / 130]
+[75 / 131] HanlinPlatformContracts
+[77 / 179]
+[80 / 179]
+[84 / 179]
+[86 / 179] HanlinPlatform_HanlinPlatformContracts
+[88 / 179]
+[92 / 179] HanlinPlatform_HanlinPlatformContracts
+[95 / 179]
+[98 / 179] HanlinPlatform_HanlinPlatformContracts
+[100 / 179]
+[102 / 179]
+[104 / 179] HanlinPlatformContracts
+[107 / 179]
+[110 / 179]
+[112 / 179]
+[113 / 179]
+[114 / 179]
+[117 / 179] HanlinPlatformContracts
+[119 / 179] HanlinPlatformContracts
+[125 / 179] HanlinPlatformContracts
+[126 / 179] HanlinScriptContracts
+[127 / 179] HanlinScriptContracts
+[129 / 179] HanlinPlatformContracts
+[130 / 179] HanlinPlatformContracts
+[131 / 179] HanlinPlatformContracts
+[132 / 179] HanlinPlatformContracts
+[132 / 179] HanlinMiniAppCore
+[135 / 180]
+[136 / 190] HanlinScriptContracts
+[137 / 190] HanlinScriptContracts
+[145 / 190] HanlinScriptContracts
+[146 / 190] HanlinScriptContracts-product
+[147 / 190] HanlinScriptContracts-product
+[148 / 190] HanlinScriptContracts
+[150 / 190] HanlinScriptContracts
+[151 / 190] HanlinScriptContracts
+[151 / 190]
+[153 / 191]
+[154 / 233]
+[155 / 233]
+[158 / 233]
+[160 / 233]
+[161 / 233]
+[163 / 233]
+[164 / 233]
+[165 / 233]
+[168 / 233]
+[171 / 233]
+[172 / 233]
+[174 / 233]
+[175 / 233]
+[178 / 233]
+[179 / 233]
+[182 / 233]
+[183 / 233]
+[186 / 233] HanlinMiniAppCore
+[188 / 233] HanlinMiniAppCore
+[194 / 233] HanlinMiniAppCore
+[195 / 233] HanlinScriptStore
+[196 / 233] HanlinScriptStore
+[198 / 233] HanlinMiniAppCore
+[199 / 233] HanlinMiniAppCore
+[200 / 233] HanlinMiniAppCore
+[201 / 233]
+[206 / 234]
+[208 / 241] HanlinScriptStore
+[210 / 241] HanlinScriptStore
+[216 / 241] HanlinScriptStore
+[217 / 241] HanlinScriptStoreTests-product
+[218 / 241] HanlinScriptStoreTests-product
+[219 / 241]
+[229 / 242] HanlinScriptStoreTests-product
+[231 / 247]
+[235 / 247] HanlinScriptStoreTests-product
+[236 / 247] HanlinScriptStoreTests-product
+[237 / 247] HanlinScriptStoreTests-product
+[243 / 247] AllIncludingTests
+Build complete! (32,40 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Script Mini App registration and discovery" started.
+◇ Test "Absent action schemas preserve the original input default and absent output" started.
+◇ Test "Declared action schemas preserve exact values through registration and the original catalog" started.
+◇ Test "Declared schema dialects are preserved as metadata without asserting engine support" started.
+◇ Test "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test "Prepared action exports retain their identities behind one canonical App Intent bridge" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "null" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "true" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "[]" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → ""schema"" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 1 argument runtime → .hanlinExpo to "Declared action schemas preserve exact values through registration and the original catalog" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "{"$schema":1}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 1 argument runtime → .hanlinNativeScript to "Declared action schemas preserve exact values through registration and the original catalog" started.
+◇ Test case passing 2 arguments field → "inputSchema", json → "{"$schema":"relative"}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "null" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → ""schema"" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "true" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "{"$schema":1}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "{"$schema":"relative"}" to "Malformed declared action schemas fail registration instead of being discarded" started.
+◇ Test case passing 2 arguments field → "outputSchema", json → "[]" to "Malformed declared action schemas fail registration instead of being discarded" started.
+✔ Test "Malformed declared action schemas fail registration instead of being discarded" with 12 test cases passed after 0.002 seconds.
+✔ Test "Declared schema dialects are preserved as metadata without asserting engine support" passed after 0.002 seconds.
+✔ Test "Absent action schemas preserve the original input default and absent output" passed after 0.002 seconds.
+✔ Test "Prepared action exports retain their identities behind one canonical App Intent bridge" passed after 0.002 seconds.
+✔ Test "Declared action schemas preserve exact values through registration and the original catalog" with 2 test cases passed after 0.005 seconds.
+✔ Suite "Script Mini App registration and discovery" passed after 0.005 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.005 seconds.
+       34.74 real        29.41 user         6.53 sys
+           508936192  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1095947  page reclaims
+               27686  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               11315  voluntary context switches
+               49591  involuntary context switches
+         48098848514  instructions retired
+         18727223527  cycles elapsed
+           211715104  peak memory footprint

@@ -1,0 +1,76 @@
+{
+  "zipSHA256": "18856af1d03235754e08a915ba8599889053a84494a2d9fb0bcd840444e33e90",
+  "files": [
+    {
+      "path": "OWNER.json",
+      "bytes": 335,
+      "sha256": "b7339a21d03df0f6d0786b78192a440fb941ecc38e7c3288bfc27bb0eeb46ff7"
+    },
+    {
+      "path": "PREPARATION.json",
+      "bytes": 888,
+      "sha256": "c79d637120798d336751f5b7cf57e5b92c8d4a76ce09f1b175874dc8034fde4c"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 15620,
+      "sha256": "6fea93db6940a3f1476cc8296cf62031fee6f549b4886af2f70b66253419bf8a"
+    },
+    {
+      "path": "execution01/BUILD_COMMANDS.json",
+      "bytes": 2587,
+      "sha256": "1e3c2438e197459914c099b00a9005d64c1ca63a9ffd03a118a2bb5d7764d085"
+    },
+    {
+      "path": "execution01/CASE_REVIEW.json",
+      "bytes": 2078,
+      "sha256": "4583c19daf63dc376edb952e89643b915a767784bc153000f966faa43e92e0a3"
+    },
+    {
+      "path": "execution01/ENVIRONMENT_AFTER.json",
+      "bytes": 2857,
+      "sha256": "54cac20f1f87389604a4598edab85a279825b1c50e77fbc9f73eb45f41d485a9"
+    },
+    {
+      "path": "execution01/ENVIRONMENT_BEFORE.json",
+      "bytes": 5921,
+      "sha256": "a2280e7b2d3bd27b1dbce2af528f8516504059c90dfb69b6c3c0fed34082e9e1"
+    },
+    {
+      "path": "execution01/PRODUCT.json",
+      "bytes": 4588,
+      "sha256": "9575fb02c102e531ff01a04e77055b3adb11411bdad0ea2ccc18dedb033ed0dc"
+    },
+    {
+      "path": "execution01/RESULT.json",
+      "bytes": 3175,
+      "sha256": "126dba32c2885f523a6e91104c05c5ca349b64f23eeae58efc7d0b0f58f53c12"
+    },
+    {
+      "path": "execution01/RUNNING.json",
+      "bytes": 2765,
+      "sha256": "7661de49fbe15887ac2a27d406a433f7c576b251d254793f356f38381b0780ff"
+    },
+    {
+      "path": "execution01/build-test.log",
+      "bytes": 7030,
+      "sha256": "c4558c07b1aa4160a1c93ea158109b980c85b95e65447f3cf334b7f22e2da745"
+    },
+    {
+      "path": "execution01/test-results-swift-testing.xml",
+      "bytes": 990,
+      "sha256": "bf7c8e55c0fe77838f0e5b75d7daad7489e25a581cf8fbd58ec203dfd449c949"
+    },
+    {
+      "path": "harness/HanlinPlatform/Package.swift",
+      "bytes": 1487,
+      "sha256": "e3a274545e1318831a4a63b235e1d15a6e2778f9b6b4cc81b0bb4f312365682e"
+    },
+    {
+      "path": "native-runner.py",
+      "bytes": 7905,
+      "sha256": "dbe5ff05c1d14166c5aaeb9114aeba4cf2d6391240126cb0dbcb037584f85dd5"
+    }
+  ],
+  "verifiedScope": "Original five test methods / seventeen expanded cases; source f3d9e159; macOS four-module registration/catalog only."
+}

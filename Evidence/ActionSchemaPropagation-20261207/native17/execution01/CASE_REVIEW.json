@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-07T23:20:41.334013+00:00",
+  "status": "EXECUTED_PASS",
+  "sourceCommit": "f3d9e159caf131310a0e3a0e10831e8b6dc15986",
+  "actualMethods": 5,
+  "actualExpandedCases": 17,
+  "failures": 0,
+  "skipped": 0,
+  "casesByOriginalReportedTitle": {
+    "Malformed declared action schemas fail registration instead of being discarded": 12,
+    "Declared schema dialects are preserved as metadata without asserting engine support": 1,
+    "Absent action schemas preserve the original input default and absent output": 1,
+    "Prepared action exports retain their identities behind one canonical App Intent bridge": 1,
+    "Declared action schemas preserve exact values through registration and the original catalog": 2
+  },
+  "xmlMethods": [
+    "absentPreparedActionSchemasRetainLegacyDefaults",
+    "malformedPreparedActionSchemasAreRejected",
+    "preparedActionExportsShareCanonicalBridge",
+    "preparedActionSchemasPreserveDeclaredDialect",
+    "preparedActionSchemasRemainExact"
+  ],
+  "logSHA256": "c4558c07b1aa4160a1c93ea158109b980c85b95e65447f3cf334b7f22e2da745",
+  "xmlSHA256": "bf7c8e55c0fe77838f0e5b75d7daad7489e25a581cf8fbd58ec203dfd449c949",
+  "resultSHA256": "126dba32c2885f523a6e91104c05c5ca349b64f23eeae58efc7d0b0f58f53c12",
+  "productSHA256": "edebe59d01d8a6bc56746e37730ab95fe706f32224efa82d4d2aca9ee0c5c03b",
+  "sourceInputs": 63,
+  "originalSwiftInputFilesExcludingManifest": 59,
+  "numericScope": "Original Int64 and finite binary64 canonical values; no arbitrary decimal lexeme claim.",
+  "nativeScope": "macOS unit tests of the original four-module registration/catalog closure only. No iOS/Share/Snippet/Shortcuts or physical acceptance.",
+  "controllerReview": "Independent SDK agent source review identified future reuse limits: timer armed after receipt write uses a fresh delay, completed-parent residual groups only fail closure instead of draining, and cancel does not join a running callback. Observed run completed35.145852s without signals or guard events and actualgroupESRCH; no rerun or retrospective correction of rawcontroller."
+}

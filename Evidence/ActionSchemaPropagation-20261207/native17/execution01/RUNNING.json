@@ -1,0 +1,79 @@
+{
+  "sourceCommit": "f3d9e159caf131310a0e3a0e10831e8b6dc15986",
+  "sourceTree": "1a5d58a147c079c4714ba9ea04434282c3c788a5",
+  "sourceManifestSHA256": "6fea93db6940a3f1476cc8296cf62031fee6f549b4886af2f70b66253419bf8a",
+  "sourceFiles": 63,
+  "compiledSwiftFiles": 59,
+  "focusedPackageSHA256": "e3a274545e1318831a4a63b235e1d15a6e2778f9b6b4cc81b0bb4f312365682e",
+  "controllerSHA256": "dbe5ff05c1d14166c5aaeb9114aeba4cf2d6391240126cb0dbcb037584f85dd5",
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-action-schema-3be487f3/harness/HanlinPlatform",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-action-schema-3be487f3/spm",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-action-schema-3be487f3/package-cache",
+    "--jobs",
+    "1",
+    "-Xswiftc",
+    "-module-cache-path",
+    "-Xswiftc",
+    "/Users/m1/builds/hanlin-action-schema-3be487f3/module-cache",
+    "--filter",
+    "preparedActionSchemasRemainExact|absentPreparedActionSchemasRetainLegacyDefaults|preparedActionSchemasPreserveDeclaredDialect|malformedPreparedActionSchemasAreRejected|preparedActionExportsShareCanonicalBridge",
+    "--xunit-output",
+    "/Users/m1/builds/hanlin-action-schema-3be487f3/execution01/test-results.xml"
+  ],
+  "expectedMethods": 5,
+  "expectedExpandedCases": 17,
+  "selectedMethods": [
+    "preparedActionSchemasRemainExact",
+    "absentPreparedActionSchemasRetainLegacyDefaults",
+    "preparedActionSchemasPreserveDeclaredDialect",
+    "malformedPreparedActionSchemasAreRejected",
+    "preparedActionExportsShareCanonicalBridge"
+  ],
+  "secondsLimit": 120,
+  "allocatedGrowthLimitBytes": 536870912,
+  "minimumOSPeerDiskMarginBytes": 4294967296,
+  "owner": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "uid": 501,
+  "euid": 501,
+  "simulatorJobs": 0,
+  "oldMetadata10TestsSelected": false,
+  "startedUTC": "2026-12-07T23:10:47.768585+00:00",
+  "status": "PREPARING",
+  "testAcceptance": "Actual case reconciliation required; command success is not test acceptance.",
+  "toolchain": {
+    "xcode": {
+      "args": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    "swift": {
+      "args": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    }
+  },
+  "pid": 63126,
+  "pgid": 63126,
+  "nativeStartedUTC": "2026-12-07T23:10:51.086167+00:00",
+  "startCLOCK_MONOTONIC": 1168859.920425,
+  "deadlineCLOCK_MONOTONIC": 1168979.920425
+}

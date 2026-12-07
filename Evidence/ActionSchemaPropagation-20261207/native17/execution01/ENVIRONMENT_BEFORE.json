@@ -1,0 +1,92 @@
+{
+  "first": {
+    "utc": "2026-12-07T23:10:47.803383+00:00",
+    "pressure": 1,
+    "memoryFreePercentage": 57,
+    "swapUsedBytes": 2698510336.0,
+    "swapouts": 51057665,
+    "diskFreeBytes": 76868407296,
+    "raw": {
+      "memory": {
+        "args": [
+          "memory_pressure"
+        ],
+        "exit": 0,
+        "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 22998 \nPages purgeable: 1360 \nPages purged: 179337861 \n\nSwap I/O:\nSwapins: 42349797 \nSwapouts: 51057665 \n\nPage Q counts:\nPages active: 278610 \nPages inactive: 272376 \nPages speculative: 5629 \nPages throttled: 0 \nPages wired down: 251180 \n\nCompressor Stats:\nPages used by compressor: 184255 \nPages decompressed: 2877610849 \nPages compressed: 4195158692 \n\nFile I/O:\nPageins: 2534321837 \nPageouts: 10838880 \n\nSystem-wide memory free percentage: 57%\n",
+        "stderr": ""
+      },
+      "swap": {
+        "args": [
+          "sysctl",
+          "vm.swapusage"
+        ],
+        "exit": 0,
+        "stdout": "vm.swapusage: total = 4096.00M  used = 2573.50M  free = 1522.50M  (encrypted)\n",
+        "stderr": ""
+      },
+      "disk": {
+        "args": [
+          "df",
+          "-k",
+          "/System/Volumes/Data"
+        ],
+        "exit": 0,
+        "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 360698088  75066804    83% 6504018 750668040    1%   /System/Volumes/Data\n",
+        "stderr": ""
+      },
+      "vm": {
+        "args": [
+          "vm_stat"
+        ],
+        "exit": 0,
+        "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    23008.\nPages active:                                 278686.\nPages inactive:                               272291.\nPages speculative:                              5628.\nPages throttled:                                   0.\nPages wired down:                             251180.\nPages purgeable:                                1360.\n\"Translation faults\":                    52513153994.\nPages copy-on-write:                      1510611987.\nPages zero filled:                       22209030583.\nPages reactivated:                        3152483330.\nPages purged:                              179337861.\nFile-backed pages:                            305183.\nAnonymous pages:                              251422.\nPages stored in compressor:                   589736.\nPages occupied by compressor:                 184255.\nDecompressions:                           2877610849.\nCompressions:                             4195158692.\nPageins:                                  2534321835.\nPageouts:                                   10838880.\nSwapins:                                    42349797.\nSwapouts:                                   51057665.\n",
+        "stderr": ""
+      }
+    }
+  },
+  "admission": {
+    "utc": "2026-12-07T23:10:50.828987+00:00",
+    "pressure": 1,
+    "memoryFreePercentage": 57,
+    "swapUsedBytes": 2698510336.0,
+    "swapouts": 51057665,
+    "diskFreeBytes": 76867985408,
+    "raw": {
+      "memory": {
+        "args": [
+          "memory_pressure"
+        ],
+        "exit": 0,
+        "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 19278 \nPages purgeable: 1419 \nPages purged: 179337861 \n\nSwap I/O:\nSwapins: 42349797 \nSwapouts: 51057665 \n\nPage Q counts:\nPages active: 280864 \nPages inactive: 274392 \nPages speculative: 5648 \nPages throttled: 0 \nPages wired down: 251278 \n\nCompressor Stats:\nPages used by compressor: 183588 \nPages decompressed: 2877613019 \nPages compressed: 4195158692 \n\nFile I/O:\nPageins: 2534321885 \nPageouts: 10838880 \n\nSystem-wide memory free percentage: 57%\n",
+        "stderr": ""
+      },
+      "swap": {
+        "args": [
+          "sysctl",
+          "vm.swapusage"
+        ],
+        "exit": 0,
+        "stdout": "vm.swapusage: total = 4096.00M  used = 2573.50M  free = 1522.50M  (encrypted)\n",
+        "stderr": ""
+      },
+      "disk": {
+        "args": [
+          "df",
+          "-k",
+          "/System/Volumes/Data"
+        ],
+        "exit": 0,
+        "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 360698500  75066392    83% 6504019 750663920    1%   /System/Volumes/Data\n",
+        "stderr": ""
+      },
+      "vm": {
+        "args": [
+          "vm_stat"
+        ],
+        "exit": 0,
+        "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    19279.\nPages active:                                 280955.\nPages inactive:                               274300.\nPages speculative:                              5648.\nPages throttled:                                   0.\nPages wired down:                             251278.\nPages purgeable:                                1419.\n\"Translation faults\":                    52513201572.\nPages copy-on-write:                      1510614059.\nPages zero filled:                       22209037359.\nPages reactivated:                        3152483330.\nPages purged:                              179337861.\nFile-backed pages:                            305342.\nAnonymous pages:                              255561.\nPages stored in compressor:                   587579.\nPages occupied by compressor:                 183588.\nDecompressions:                           2877613019.\nCompressions:                             4195158692.\nPageins:                                  2534321883.\nPageouts:                                   10838880.\nSwapins:                                    42349797.\nSwapouts:                                   51057665.\n",
+        "stderr": ""
+      }
+    }
+  }
+}
