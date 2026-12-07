@@ -189,8 +189,8 @@ public struct HanlinScriptWidgetRuntime: Sendable {
             }
             let setResult: @convention(block) (String) -> Void = { json in
                 guard case let .object(presentation)? = environment["presentation"],
-                      presentation["kind"] == .string("snippet") else {
-                    completion.finish(.failure(HanlinScriptWidgetError("setResult requires a snippet presentation")))
+                      presentation["kind"] == .string("snippet") || presentation["kind"] == .string("share") else {
+                    completion.finish(.failure(HanlinScriptWidgetError("setResult requires a snippet or share presentation")))
                     return
                 }
                 do {

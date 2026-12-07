@@ -172,3 +172,29 @@ and unsupported controls must use another explicitly selected presentation
 surface. Actual system confirmation, cancellation and next-Shortcut consumption
 remain separate Apple UI acceptance gates; source and compiler tests do not
 substitute for them.
+
+### The existing Share extension host
+
+The same native descriptor is also admitted as the explicit share surface. The
+Share host keeps the original invocation UUID as the presentation session ID and
+sets requiresConfirmation to true. It uses the original intentEntities action
+selection and does not publish a second MiniApp catalog.
+
+HanlinNativePresentationContentView exposes onLoadingChanged and onExecution.
+The host must clear its confirmation candidate when loading starts and retain only
+the exact revision received by onExecution. That callback occurs after state
+persistence and synchronization. Execution.hasOutput reflects the persisted
+explicit result, including a result supplied by a prior action. An effect that
+omits output does not make an existing result disappear.
+
+Enable confirmation only when the current candidate hasOutput and loading is
+false. Confirm through the same executor using that exact request and revision,
+then finish the already claimed original invocation with its actual value. Cancel
+through the same executor and original invocation lifecycle. These hooks do not
+enqueue actions, manufacture receipts or open the foreground application.
+
+The original initializer and its onEffect trailing closure remain unchanged.
+The host initializer requires both onExecution and onLoadingChanged explicitly,
+so legacy translation, keyboard and notification callers cannot silently bind to
+a new callback. The Share host still owns its extension completion, result receipt
+and system acceptance.

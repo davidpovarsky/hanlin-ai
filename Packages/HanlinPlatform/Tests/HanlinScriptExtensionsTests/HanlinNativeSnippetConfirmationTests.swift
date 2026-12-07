@@ -201,6 +201,42 @@ struct HanlinNativeSnippetConfirmationTests {
         #expect(throws: (any Error).self) { _ = try fixture.prepare() }
     }
 
+    @Test("Share uses the same installed action, durable output and cancellation", arguments: [false, true])
+    func shareUsesOriginalSession(scriptWidget: Bool) throws {
+        let fixture = try Fixture(script: scriptWidget ? "$presentation.setResult({selected: true});" : nil, kind: .share)
+        defer { fixture.remove() }
+        let initial = try fixture.prepare()
+        #expect(initial.hasOutput == scriptWidget)
+        let result = scriptWidget ? initial : try fixture.prepare(action: command(initial, nonce: "share-select"))
+        #expect(result.hasOutput)
+        let reopened = try fixture.prepare()
+        #expect(reopened.hasOutput)
+        #expect(reopened.revision == result.revision)
+        let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
+            revision: reopened.revision, store: fixture.store)
+        #expect(output == (scriptWidget
+            ? .object(["selected": .bool(true)])
+            : .object(["count": .integer(1), "label": .string("שלום")])))
+        let sibling = fixture.sibling()
+        try HanlinNativePresentationExecutor.cancel(sibling, store: fixture.store)
+        #expect(throws: HanlinNativePresentationError.self) {
+            _ = try HanlinNativePresentationExecutor.prepare(sibling, store: fixture.store)
+        }
+    }
+
+    @Test("Share output does not alter the translation, keyboard or notification effect contract")
+    func shareOutputAdmission() throws {
+        let fixture = try Fixture(kind: .share)
+        defer { fixture.remove() }
+        var effect = HanlinNativePresentationEffect()
+        effect.output = .null
+        try effect.validate(for: fixture.request)
+        for kind in [HanlinNativePresentationKind.translationUI, .keyboard, .notificationUI] {
+            let request = HanlinNativePresentationRequest(identity: fixture.request.identity, kind: kind)
+            #expect(throws: HanlinNativePresentationError.self) { try effect.validate(for: request) }
+        }
+    }
+
     private func command(_ execution: HanlinNativePresentationExecution,
                          nonce: String) throws -> HanlinWidgetActionCommand {
         guard case let .expo(_, context) = execution.prepared else { throw HanlinNativePresentationError.invalidState }
@@ -214,7 +250,7 @@ struct HanlinNativeSnippetConfirmationTests {
         let request: HanlinNativePresentationRequest
 
         init(output: String? = #"{count: count, label: "שלום"}"#,
-             confirmed: Bool = true, script: String? = nil) throws {
+             confirmed: Bool = true, script: String? = nil, kind: HanlinNativePresentationKind = .snippet) throws {
             root = FileManager.default.temporaryDirectory.appending(path: "hanlin-snippet-confirmation-" + UUID().uuidString)
                 .resolvingSymlinksInPath()
             store = .init(root: root)
@@ -222,7 +258,7 @@ struct HanlinNativeSnippetConfirmationTests {
                 installedPackageID: try .init(validating: "installed.snippet.confirmation"),
                 packageID: try .init(validating: "package.snippet.confirmation"),
                 generation: 1, entrypointID: "panel")
-            request = .init(identity: identity, kind: .snippet, actionName: "present",
+            request = .init(identity: identity, kind: kind, actionName: "present",
                 requiresConfirmation: confirmed ? true : nil)
             let engine: HanlinWidgetEngine = script == nil ? .expo : .scriptwidget
             let effect = output.map { ", __hanlinPresentationEffect: { output: " + $0 + " }" } ?? ""
@@ -254,7 +290,7 @@ struct HanlinNativeSnippetConfirmationTests {
         }
 
         func sibling() -> HanlinNativePresentationRequest {
-            .init(identity: request.identity, kind: .snippet, actionName: request.actionName, requiresConfirmation: true)
+            .init(identity: request.identity, kind: request.kind, actionName: request.actionName, requiresConfirmation: true)
         }
 
         func remove() { try? FileManager.default.removeItem(at: root) }

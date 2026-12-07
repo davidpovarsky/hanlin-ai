@@ -55,19 +55,38 @@ public struct HanlinNativePresentationContentView: View {
     public let store: HanlinScriptExtensionStore
     public let storage: HanlinNativePresentationStorage
     public let onEffect: (HanlinNativePresentationEffect) -> Void
+    /// Called after the original executor acknowledges the persisted revision.
+    public let onExecution: (HanlinNativePresentationExecution) -> Void
+    /// Clear any prior confirmation candidate when true; only onExecution
+    /// supplies a new acknowledged candidate. Failures do not publish one.
+    public let onLoadingChanged: (Bool) -> Void
     @State private var prepared: HanlinPreparedWidget?
     @State private var isLoading = false
     @State private var executingRequest: HanlinNativePresentationRequest?
     @State private var executionID: UUID?
     @State private var error: String?
 
+    /// Preserves the original trailing-closure API for all existing surfaces.
     public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,
                 storage: HanlinNativePresentationStorage = .shared,
+                onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {
+        self.init(request: request, store: store, storage: storage,
+                  onExecution: { _ in }, onLoadingChanged: { _ in }, onEffect: onEffect)
+    }
+
+    /// Hosts that commit results must explicitly observe both acknowledgement
+    /// and loading transitions; optional closures would change legacy binding.
+    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,
+                storage: HanlinNativePresentationStorage = .shared,
+                onExecution: @escaping (HanlinNativePresentationExecution) -> Void,
+                onLoadingChanged: @escaping (Bool) -> Void,
                 onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {
         self.request = request
         self.store = store
         self.storage = storage
         self.onEffect = onEffect
+        self.onExecution = onExecution
+        self.onLoadingChanged = onLoadingChanged
     }
 
     public var body: some View {
@@ -113,6 +132,7 @@ public struct HanlinNativePresentationContentView: View {
         executionID = currentExecution
         executingRequest = currentRequest
         isLoading = true
+        onLoadingChanged(true)
         error = nil
         if command == nil { prepared = nil }
         defer {
@@ -120,6 +140,7 @@ public struct HanlinNativePresentationContentView: View {
                 executionID = nil
                 executingRequest = nil
                 isLoading = false
+                onLoadingChanged(false)
             }
         }
         let currentStore = store
@@ -137,6 +158,7 @@ public struct HanlinNativePresentationContentView: View {
             try Task.checkCancellation()
             guard executionID == currentExecution else { return }
             prepared = result.prepared
+            onExecution(result)
             onEffect(result.effect)
         } catch is CancellationError {
             return

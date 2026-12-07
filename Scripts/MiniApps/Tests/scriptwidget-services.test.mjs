@@ -185,7 +185,9 @@ test('native action parameter bindings reject conversion, payload and registrati
 test('the original compiler checks explicit snippet results in both original engine surfaces', async () => {
   const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
   const valid = await diagnostics([
-    'import type {NativePresentationEffect} from ' + effectModule + ';',
+    'import type {NativePresentationEffect, NativePresentationContext} from ' + effectModule + ';',
+    'const context: NativePresentationContext = {kind: "share", sessionID: "exact-id", inputText: "", parameters: null, allowsReplacement: false};',
+    'void context;',
     '$presentation.setResult({label: "שלום", selected: [true, null, 3]});',
     '$presentation.setResult(null);',
     'const effect: NativePresentationEffect = {output: {confirmed: true, items: []}};',
