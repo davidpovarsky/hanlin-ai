@@ -3747,7 +3747,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             try tap(studio, "Open Developer Studio from the standalone MiniApps catalog.")
             try require(mini.descendants(matching: .any)["miniapps-studio"].firstMatch.waitForExistence(timeout: bounded(20)),
                         "The shipping Developer Studio screen did not open.")
-            try tap(mini.buttons["On this device"].firstMatch, "Open the actual local project library.")
+            try tap(mini.buttons["miniapps-studio-creation-files"].firstMatch, "Expand the actual creation-file navigation.")
+            try tap(mini.buttons["miniapps-studio-local-projects"].firstMatch, "Open the actual local project library.")
             try openStudioGallery(example)
             record["galleryLoaded"] = true
             capture(mini, "studio-gallery")
@@ -3776,7 +3777,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["projectNames"] = projectNames
             capture(mini, "studio-two-project-copies")
             let row = mini.descendants(matching: .any).matching(NSPredicate(format: "label == %@", projectName)).firstMatch
-            try reveal(row, in: mini.collectionViews.firstMatch, message: "The first actual gallery copy is not visible in My Projects.")
+            try reveal(row, in: mini.collectionViews.firstMatch, message: "The first actual gallery copy is not visible in Creation files.")
             try tap(row, "Open the first independently copied project in the original editor.")
             try selectStudioFile(example.sourceFile)
             let editor = mini.textViews["miniapps-studio-editor"].firstMatch
@@ -3828,9 +3829,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             try require(!importError.exists, "The real Studio package installation failed.")
             try tap(mini.buttons["hanlin-package-import-done"].firstMatch,
                     "Close the original Studio import preview and return to its editor.")
-            try tap(mini.navigationBars.buttons["My Projects"].firstMatch, "Return from the editor to the actual local project library.")
-            try tap(mini.navigationBars["My Projects"].buttons["BackButton"].firstMatch, "Return to the shipping Studio root.")
-            try tap(mini.navigationBars["Developer Studio"].buttons["Done"].firstMatch, "Close Studio and return to the standalone catalog.")
+            try tap(mini.navigationBars.buttons["Creation files"].firstMatch, "Return from the editor to the actual local project library.")
+            try tap(mini.navigationBars["Creation files"].buttons["BackButton"].firstMatch, "Return to the shipping Studio root.")
+            try tap(mini.navigationBars["Create apps"].buttons["Done"].firstMatch, "Close Studio and return to the standalone catalog.")
             let card = mini.buttons["hanlin-package-card-" + packageTitle].firstMatch
             try require(card.waitForExistence(timeout: bounded(30)), "The newly named Studio package is absent from the real catalog.")
             record["catalogCardObserved"] = true
@@ -3864,8 +3865,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 "Copy the selected example through the real gallery action.")
         let copied = mini.alerts["Project copied"].firstMatch
         try require(copied.waitForExistence(timeout: bounded(30)), "The original project-copy operation did not succeed.")
-        try tap(copied.buttons["Open library"].firstMatch, "Return to My Projects after the actual copy.")
-        try require(mini.navigationBars["My Projects"].waitForExistence(timeout: bounded(20)),
+        try tap(copied.buttons["Open library"].firstMatch, "Return to Creation files after the actual copy.")
+        try require(mini.navigationBars["Creation files"].waitForExistence(timeout: bounded(20)),
                     "The actual local library did not reopen after copying.")
     }
 
@@ -4069,8 +4070,9 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let entry = container.buttons["miniapps-open-studio"].firstMatch
         try require(entry.waitForExistence(timeout: bounded(60)), "The actual app window has no Developer Studio entry.")
         try tap(entry, "Open Studio in this actual app window.")
-        try tap(container.buttons["On this device"].firstMatch, "Open this window's local project library.")
-        try require(container.navigationBars["My Projects"].waitForExistence(timeout: bounded(30)),
+        try tap(container.buttons["miniapps-studio-creation-files"].firstMatch, "Expand this window's actual creation-file navigation.")
+        try tap(container.buttons["miniapps-studio-local-projects"].firstMatch, "Open this window's local project library.")
+        try require(container.navigationBars["Creation files"].waitForExistence(timeout: bounded(30)),
                     "The actual local library did not open in this window.")
     }
 
@@ -4171,7 +4173,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try studioSave(in: mini)
         record["movedPath"] = moved; record["fileMoveObserved"] = true
         _ = try studioEditorCheckpoint("file-moved")
-        try tap(mini.navigationBars.buttons["My Projects"].firstMatch, "Return to the actual source library.")
+        try tap(mini.navigationBars.buttons["Creation files"].firstMatch, "Return to the actual source library.")
         try tap(mini.buttons["miniapps-studio-add"].firstMatch, "Open the original library menu.")
         try tap(mini.buttons["New folder"].firstMatch, "Create nested folders through the real library action.")
         try studioPathAlert("New folder", field: "Path in this library", value: folder)
@@ -4291,8 +4293,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         record["fontPickerObserved"] = true; record["fontFamilySelected"] = "Courier New"
         record["fontFaceSelected"] = "Regular"; record["fontSizeSelected"] = 22; record["themeSelected"] = "dark"
         _ = try studioEditorCheckpoint("preferences-saved")
-        try tap(mini.navigationBars.buttons["My Projects"].firstMatch, "Return to the original local library.")
-        try tap(mini.navigationBars.buttons["Developer Studio"].firstMatch, "Return to the real Studio tools.")
+        try tap(mini.navigationBars.buttons["Creation files"].firstMatch, "Return to the original local library.")
+        try tap(mini.navigationBars.buttons["Create apps"].firstMatch, "Return to the real Studio tools.")
         try tap(mini.buttons["Live logs"].firstMatch, "Open the actual runtime log reader.")
         try tap(mini.buttons["Choose log"].firstMatch, "Choose the real Node runtime log.")
         try tap(mini.buttons["node-runtime.log"].firstMatch, "Read the original Node log file.")
@@ -4406,7 +4408,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try studioTapFilesControl([folder], in: provider, "Open this run's actual SDK source input folder.")
         try studioTapFilesControl([project], in: provider, "Select the original source project's folder.")
         try studioTapFilesControl(["Open", "Done"], in: provider, buttons: true, "Confirm the actual folder import.")
-        try require(mini.navigationBars["My Projects"].waitForExistence(timeout: bounded(30)) &&
+        try require(mini.navigationBars["Creation files"].waitForExistence(timeout: bounded(30)) &&
                     !mini.alerts["Project unavailable"].exists, "The real source-folder import failed.")
         capture(mini, "studio-editor-import-selected")
     }
@@ -4587,6 +4589,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let recoveryRoot = mini.windows.allElementsBoundByAccessibilityElement.first { $0.buttons["miniapps-open-studio"].firstMatch.exists }
         let root = try XCTUnwrap(recoveryRoot, "The relaunched actual MiniApps scene did not expose its catalog.")
         try tap(root.buttons["miniapps-open-studio"].firstMatch, "Open the real relaunched Studio recovery tools.")
+        try tap(root.buttons["miniapps-studio-creation-files"].firstMatch, "Expand the real relaunched Studio recovery navigation.")
         try tap(root.buttons["Recovered drafts"].firstMatch, "Use the actual persisted draft recovery list.")
         let draftRow = root.descendants(matching: .any).matching(NSPredicate(format: "label == %@", String(path))).firstMatch
         try require(draftRow.waitForExistence(timeout: bounded(30)), "The actual conflicting draft did not survive application termination.")
