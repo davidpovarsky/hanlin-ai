@@ -177,6 +177,7 @@ enum HanlinAppleResourceAccess {
 
 #if canImport(Darwin)
 import Darwin
+import Synchronization
 
 /// Call-owned staging for a newly authorized output. The host still owns the
 /// destination grant and artifact registration. This primitive never replaces
@@ -184,8 +185,7 @@ import Darwin
 struct HanlinAppleResourceOutput {
     let directory: URL
     let destinationURL: URL?
-    private let scopeURL: URL?
-    private let scopeStarted: Bool
+    private let lifetime: HanlinAppleResourceOutputLifetime
 
     init(newFileURL: URL?) throws {
         if let newFileURL {
@@ -197,6 +197,7 @@ struct HanlinAppleResourceOutput {
         let scoped = newFileURL?.startAccessingSecurityScopedResource() ?? false
         let parent = newFileURL?.deletingLastPathComponent() ?? FileManager.default.temporaryDirectory
         let staging = parent.appendingPathComponent(".hanlin-apple-output-" + UUID().uuidString, isDirectory: true)
+        let lifetime: HanlinAppleResourceOutputLifetime
         do {
             if let newFileURL { try Self.requireAbsent(newFileURL) }
             guard try parent.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
@@ -204,12 +205,14 @@ struct HanlinAppleResourceOutput {
             }
             try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: false,
                                                    attributes: [.posixPermissions: 0o700])
+            lifetime = try HanlinAppleResourceOutputLifetime(directory: staging,
+                scopeURL: scoped ? newFileURL : nil)
         } catch {
             if scoped { newFileURL?.stopAccessingSecurityScopedResource() }
             throw error
         }
         directory = staging; destinationURL = newFileURL
-        scopeURL = newFileURL; scopeStarted = scoped
+        self.lifetime = lifetime
     }
 
     func fileURL(extension suffix: String?) -> URL {
@@ -254,10 +257,7 @@ struct HanlinAppleResourceOutput {
         throw HanlinAppleDeviceServiceError.invalidRequest("apple_output_coordination_unavailable")
     }
 
-    func cleanup() {
-        try? FileManager.default.removeItem(at: directory)
-        if scopeStarted { scopeURL?.stopAccessingSecurityScopedResource() }
-    }
+    func cleanup() { lifetime.cleanup() }
 
     private static func requireAbsent(_ url: URL) throws {
         // attributesOfItem observes dangling symlinks, which fileExists alone
@@ -266,6 +266,66 @@ struct HanlinAppleResourceOutput {
             (try? FileManager.default.attributesOfItem(atPath: url.path)) != nil {
             throw CocoaError(.fileWriteFileExists)
         }
+    }
+}
+
+/// One cleanup and security-scope lifetime shared by all output value copies.
+/// The retained descriptor keeps the captured inode alive until this lifetime
+/// is consumed. Cleanup checks the current path; it is not a rename lock.
+private nonisolated final class HanlinAppleResourceOutputLifetime: Sendable {
+    let directory: URL
+    private let descriptor: Mutex<Int32?>
+    private let scopeURL: URL?
+
+    init(directory: URL, scopeURL: URL?) throws {
+        var named = stat()
+        guard lstat(directory.path, &named) == 0,
+              named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR) else {
+            throw CocoaError(.fileReadNoPermission)
+        }
+        let opened = open(directory.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard opened >= 0 else { throw CocoaError(.fileReadNoPermission) }
+        var original = stat()
+        guard fstat(opened, &original) == 0,
+              original.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+              original.st_dev == named.st_dev, original.st_ino == named.st_ino else {
+            close(opened)
+            throw CocoaError(.fileReadNoPermission)
+        }
+        self.directory = directory
+        descriptor = Mutex(opened)
+        self.scopeURL = scopeURL
+    }
+
+    func cleanup() {
+        descriptor.withLock { current in
+            guard let opened = current else { return }
+            // A missing or replaced path also consumes this cleanup. Returning
+            // the original later must not revive an already finished output.
+            defer {
+                current = nil
+                close(opened)
+                scopeURL?.stopAccessingSecurityScopedResource()
+            }
+            var original = stat(), named = stat()
+            guard fstat(opened, &original) == 0,
+                  lstat(directory.path, &named) == 0,
+                  named.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
+                  original.st_dev == named.st_dev, original.st_ino == named.st_ino else { return }
+            try? FileManager.default.removeItem(at: directory)
+        }
+    }
+
+    deinit {
+        descriptor.withLock { current in
+            if let opened = current {
+                close(opened)
+                current = nil
+                scopeURL?.stopAccessingSecurityScopedResource()
+            }
+        }
+        // Keep the original explicit-cleanup policy: releasing a value never
+        // deletes files. Only the retained descriptor and scope are released.
     }
 }
 #endif
