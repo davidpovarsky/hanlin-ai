@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "fixtureSourceCommit": "252e209ee71c9860515ac72735674c1f37a85279",
+  "owner": "/root/miniapps_share",
+  "signedShare": {
+    "sha256": "6c1dd9d311155fc9efa26d86d237000f1f0fef0992b856555e67efc65a074ae9",
+    "bytes": 23434,
+    "actualImportedName": "share",
+    "actualActionCount": 14
+  },
+  "actualGates": {
+    "officialSafariDownloadFilesOpen": "PASS",
+    "officialAddShortcut": "PASS",
+    "nativeEditorOriginalActionGraph": "PASS",
+    "fullShareGetNextActionRoundtrip": "WAITING_OBSERVED_SYSTEM_ALLOW",
+    "actualFinalOutput": "NOT_RUN",
+    "noMainAppForegroundAcrossCompleteRoundtrip": "NOT_PROVEN",
+    "observedImportAndFirstActionHostStates": "Host not foreground at recorded checkpoints; main host state1 at Play and waiting checks",
+    "physicalDevice": "NOT_RUN",
+    "actualOSSnippet": "NOT_RUN"
+  },
+  "systemApproval": {
+    "visibleText": "Allow \u201cshare\u201d to run actions from \u201cActionsLab\u201d?",
+    "observedButtons": [
+      "Don\u2019t Allow",
+      "Allow"
+    ],
+    "pngSHA256": "6a304697f514dce38abf854eeb38091463e40d5144657eecdc7bb90a2c63aaaa",
+    "nativeJPEGSHA256": "fe9571e1b896146e0f64ec13358b82bf7eac711c9bedbd9c72de0bf49c892977",
+    "productDefectInferred": false,
+    "rootAuthorizedNormalAllow": true
+  },
+  "diagnostics": {
+    "runs": 9,
+    "kind": "Observed UI inspection through existing nonshipping XCTest driver; not nine product acceptance tests",
+    "harnessSHA256": "d5336055fe9f6f6959e6027b8f5cc358bfa8aca9211ed8ac2f0d9b6e7abbb94e",
+    "proposedSpringBoardHarnessSHA256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+    "proposedHarnessApplied": false,
+    "proposedHarnessBuilt": false,
+    "source535AndCandidateHashesUnchangedDuringEachRun": true
+  },
+  "terminalRelease": {
+    "time": 1796669591.4863942,
+    "ownPIDs": "16844,18279,18533,18777,19049,19251,19535,19784,20414,20773,21007,21242",
+    "psCode": 1,
+    "psOut": "",
+    "psErr": "",
+    "memory": [
+      "Pageins: 639466041 ",
+      "Pageouts: 2584524 ",
+      "",
+      "System-wide memory free percentage: 41%"
+    ],
+    "freeBytes": 41263386624,
+    "screen": {
+      "bytes": 997022,
+      "base64Chars": 1329364,
+      "sha256": "6a304697f514dce38abf854eeb38091463e40d5144657eecdc7bb90a2c63aaaa"
+    },
+    "lastOwnedTestTerminal": "2026-12-07T18:50:01.212214Z",
+    "noNewUITestDuringCoordinatedForeignWindow": true
+  },
+  "archive": {
+    "createdAt": 1796670059.2641559,
+    "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/additional-native-import-proof-preserved.tar.gz",
+    "bytes": 14240882,
+    "sha256": "ab4346f3d89c0d4ed86211803f99cd1228280f172ad234aafddbe84cce54f351",
+    "filesystemNodes": 624,
+    "container": "bsdtar pax gzip with ACL/xattrs",
+    "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+    "originalsRetained": true,
+    "fullXCResultsIncluded": true,
+    "compiledProductsIncluded": false,
+    "gates": {
+      "nativeOutcomeCases": "11PASS0FAIL",
+      "systemShareAccessibility": "1PASS0FAIL",
+      "signedShortcutImport": "PASS",
+      "actualWorkflow": "WAITING_OBSERVED_SYSTEM_ALLOW",
+      "physical": "NOT_RUN"
+    },
+    "compact": {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/additional-native-import-proof01/import-proof-compact.tar.gz",
+      "files": 73,
+      "bytes": 839235,
+      "sha256": "fe7329162b02222e0121e05f997ad3df007e2cb1002ccda72c7aa0907aad9874",
+      "base64Chars": 1118980
+    },
+    "status": "BLOCKED_GOOGLE_DRIVE_RATE_LIMIT",
+    "offloadVerified": false,
+    "restoreVerified": false,
+    "attempts": [
+      {
+        "jobID": "job_db8e21295d59",
+        "startedAtUTC": "2026-12-07T19:02:20.975251+00:00",
+        "finishedAtUTC": "2026-12-07T19:02:25.490862+00:00",
+        "result": {
+          "code": 2,
+          "timeout": false,
+          "seconds": 4.397948980331421,
+          "stdout": "",
+          "stderr": "2026/12/07 20:02:21 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 20:02:23 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 20:02:25 CRITICAL: Failed to create file system for destination \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\narchive-object: CalledProcessError Command '['/Users/m1/.local/bin/rclone', 'copyto', '/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/additional-native-import-proof-preserved.tar.gz', 'dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/additional-native-import-proof-preserved.tar.gz', '--immutable', '--no-traverse', '--transfers', '1', '--checkers', '2', '--retries', '2', '--low-level-retries', '3']' returned non-zero exit status 1.\n",
+          "sourceSHA256": "ab4346f3d89c0d4ed86211803f99cd1228280f172ad234aafddbe84cce54f351",
+          "expectedSHA256": "ab4346f3d89c0d4ed86211803f99cd1228280f172ad234aafddbe84cce54f351"
+        }
+      },
+      {
+        "jobID": "job_aea978499b0c",
+        "startedAtUTC": "2026-12-07T19:06:00.735638+00:00",
+        "finishedAtUTC": "2026-12-07T19:06:05.453983+00:00",
+        "result": {
+          "code": 2,
+          "timeout": false,
+          "seconds": 4.62818717956543,
+          "stdout": "",
+          "stderr": "2026/12/07 20:06:01 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 20:06:03 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 20:06:05 CRITICAL: Failed to create file system for destination \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\narchive-object: CalledProcessError Command '['/Users/m1/.local/bin/rclone', 'copyto', '/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/additional-native-import-proof-preserved.tar.gz', 'dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/additional-native-import-proof-preserved.tar.gz', '--immutable', '--no-traverse', '--transfers', '1', '--checkers', '2', '--retries', '2', '--low-level-retries', '3']' returned non-zero exit status 1.\n",
+          "sourceSHA256": "ab4346f3d89c0d4ed86211803f99cd1228280f172ad234aafddbe84cce54f351",
+          "expectedSHA256": "ab4346f3d89c0d4ed86211803f99cd1228280f172ad234aafddbe84cce54f351"
+        }
+      }
+    ],
+    "attemptsStoppedAfterTwo": true,
+    "compiledProductsRetainedLocally": true
+  },
+  "compactProof": {
+    "files": 73,
+    "bytes": 839235,
+    "sha256": "fe7329162b02222e0121e05f997ad3df007e2cb1002ccda72c7aa0907aad9874"
+  },
+  "continuation": {
+    "basePath": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01",
+    "simulator": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "step": "After verified Lorvex/VReader terminal handoff and fresh capacity, build only authorized changed existing UI harness, handle observed system approval, then continue same actual imported workflow",
+    "foreignWindow": "VReader actual job_ea379e088e02 admitted19:06:05UTC onDF786565; wait for real terminal, not assumed timeout"
+  }
+}
