@@ -1,0 +1,37 @@
+[
+  {
+    "operation": "official-install",
+    "result": {
+      "code": 0,
+      "out": "",
+      "err": ""
+    }
+  },
+  {
+    "operation": "official-terminate",
+    "bundle": "com.itorah.shortcuts.kit.actionslab",
+    "result": {
+      "code": 3,
+      "out": "",
+      "err": "An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):\nSimulator device failed to terminate com.itorah.shortcuts.kit.actionslab.\nfound nothing to terminate\nUnderlying error (domain=NSPOSIXErrorDomain, code=3):\n\tThe request to terminate \"com.itorah.shortcuts.kit.actionslab\" failed. found nothing to terminate\n\tfound nothing to terminate\n"
+    }
+  },
+  {
+    "operation": "official-terminate",
+    "bundle": "com.apple.shortcuts",
+    "result": {
+      "code": 0,
+      "out": "",
+      "err": ""
+    }
+  },
+  {
+    "operation": "installed-byte-qualification",
+    "matches": {
+      "ActionsLab": true,
+      "Metadata.appintents/extract.actionsdata": true,
+      "PlugIns/HanlinMiniAppsQA.appex/Metadata.appintents/extract.actionsdata": true
+    },
+    "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data/Containers/Bundle/Application/3C967C8E-8337-44AD-9FB2-B281B6C7C5AE/ActionsLab.app"
+  }
+]

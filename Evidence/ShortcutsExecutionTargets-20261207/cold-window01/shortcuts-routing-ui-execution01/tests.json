@@ -1,0 +1,53 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "deviceName" : "Hanlin-Shortcuts-3be487f3-native",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.925421953201294,
+                  "name" : "testOperateObservedSignedShortcutRoute()",
+                  "nodeIdentifier" : "HanlinShareSystemTests/testOperateObservedSignedShortcutRoute()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/iTorahActionsLab/HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HanlinShareSystemTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/iTorahActionsLab/HanlinShareSystemTests/HanlinShareSystemTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "HanlinShareSystemTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/iTorahActionsLab/HanlinShareSystemTests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "HanlinShareSystemLab",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

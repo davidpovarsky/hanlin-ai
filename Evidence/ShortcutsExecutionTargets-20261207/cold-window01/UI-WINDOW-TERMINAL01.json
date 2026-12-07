@@ -1,0 +1,65 @@
+{
+  "atUTC": "2026-12-07T21:06:07.686203+00:00",
+  "knownOwnedPIDs": [
+    27997,
+    28014,
+    27847,
+    28483,
+    28620,
+    28467,
+    32991,
+    33765,
+    32770,
+    35036,
+    35089,
+    35021
+  ],
+  "pidCheck": {
+    "code": 1,
+    "out": "",
+    "err": ""
+  },
+  "scopeCheck": {
+    "code": 1,
+    "out": "",
+    "err": ""
+  },
+  "runs": [
+    {
+      "run": 1,
+      "code": 0,
+      "timeout": false,
+      "sourceUnchanged": true,
+      "candidateUnchanged": true,
+      "ownTestPGIDAbsent": true,
+      "ownRecorderPGIDAbsent": true
+    },
+    {
+      "run": 2,
+      "code": 0,
+      "timeout": false,
+      "sourceUnchanged": true,
+      "candidateUnchanged": true,
+      "ownTestPGIDAbsent": true,
+      "ownRecorderPGIDAbsent": true
+    },
+    {
+      "run": 3,
+      "code": 0,
+      "timeout": false,
+      "sourceUnchanged": true,
+      "candidateUnchanged": true,
+      "ownTestPGIDAbsent": true,
+      "ownRecorderPGIDAbsent": true
+    },
+    {
+      "run": 4,
+      "code": -15,
+      "timeout": true,
+      "sourceUnchanged": true,
+      "candidateUnchanged": true,
+      "ownTestPGIDAbsent": true,
+      "ownRecorderPGIDAbsent": true
+    }
+  ]
+}

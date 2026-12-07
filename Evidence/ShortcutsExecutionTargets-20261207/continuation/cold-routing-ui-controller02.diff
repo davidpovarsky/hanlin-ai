@@ -1,0 +1,39 @@
+--- cold-routing-ui-controller01.py
++++ cold-routing-ui-controller02.py
+@@ -24,9 +24,11 @@
+ assert all(sha(products/p)==h for p,h in qualification["candidateFiles"].items())
+ test=base/"itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+ assert sha(test)=="0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+-admission=base/"COLD-ROUTING-UI-ADMISSION01.json"
++admission=base/"COLD-ROUTING-UI-ADMISSION02.json"
+ if not admission.exists():
+- assert a.get("coldInstall") is True
++ assert a.get("coldInstall") is False and a.get("resumeRetainedEditor") is True
++ terminal=json.loads((base/"UI-WINDOW-TERMINAL01.json").read_text());assert terminal["pidCheck"]["code"]==1 and terminal["scopeCheck"]["code"]==1
++ assert all(t["ownTestPGIDAbsent"] and t["ownRecorderPGIDAbsent"] for t in terminal["runs"])
+  before=sample();time.sleep(3);current=sample()
+  ids=cmd(["pgrep","-x","xcodebuild"])["out"].split()
+  processes=cmd(["ps","-p",",".join(ids),"-o","pid=,ppid=,pgid=,%cpu=,rss=,etime=,args="]) if ids else {"code":1,"out":"","err":""}
+@@ -51,7 +53,7 @@
+ target.setdefault("EnvironmentVariables",{})["QA_SIGNED_SHORTCUT_UI_STEPS"]=json.dumps(steps)
+ target["EnvironmentVariables"]["QA_SEED_ORIGINAL_CATALOG"]="0"
+ descriptor=products.parent/("HanlinShareSystemLab-"+name+".xctestrun");assert not descriptor.exists();descriptor.write_bytes(plistlib.dumps(data,sort_keys=True))
+-record={"sourceCut":qualification["sourceCut"],"steps":steps,"purpose":a["purpose"],"inspectionOnly":a.get("inspectionOnly",True),"sourceInputs":535,"sourceHashes":qualification["sourceHashes"],"candidateFiles":qualification["candidateFiles"],"candidateFileCount":429,"originalDescriptorSHA256":sha(original),"diagnosticDescriptorSHA256":sha(descriptor),"diagnosticDescriptor":str(descriptor),"diagnosticTestSHA256":sha(test),"udid":udid,"admissionSHA256":sha(admission),"burstDeadline":deadline,"coldInstall":a.get("coldInstall",False),"seedCatalog":False}
++record={"resumeRetainedEditor":True,"priorWindowTerminalSHA256":sha(base/"UI-WINDOW-TERMINAL01.json"),"sourceCut":qualification["sourceCut"],"steps":steps,"purpose":a["purpose"],"inspectionOnly":a.get("inspectionOnly",True),"sourceInputs":535,"sourceHashes":qualification["sourceHashes"],"candidateFiles":qualification["candidateFiles"],"candidateFileCount":429,"originalDescriptorSHA256":sha(original),"diagnosticDescriptorSHA256":sha(descriptor),"diagnosticDescriptor":str(descriptor),"diagnosticTestSHA256":sha(test),"udid":udid,"admissionSHA256":sha(admission),"burstDeadline":deadline,"coldInstall":a.get("coldInstall",False),"seedCatalog":False}
+ (run/"PREPARATION.json").write_text(json.dumps(record,indent=2)+"\n")
+ owned=[];lock=threading.Lock();deadlineFired=threading.Event()
+ def group_exists(p):
+@@ -87,6 +89,13 @@
+    installed=pathlib.Path(container["out"].strip())
+    match={rel:sha(installed/rel)==qualification["candidateFiles"]["ActionsLab.app/"+rel] for rel in ["ActionsLab","Metadata.appintents/extract.actionsdata","PlugIns/HanlinMiniAppsQA.appex/Metadata.appintents/extract.actionsdata"] if "ActionsLab.app/"+rel in qualification["candidateFiles"]}
+    assert len(match)==3 and all(match.values()),match;operationReceipts.append({"operation":"installed-byte-qualification","matches":match,"path":str(installed)})
++  if not a.get("coldInstall"):
++   container=cmd(["xcrun","simctl","get_app_container",udid,"com.itorah.shortcuts.kit.actionslab","app"])
++   assert container["code"]==0,container
++   installed=pathlib.Path(container["out"].strip())
++   match={rel:sha(installed/rel)==qualification["candidateFiles"]["ActionsLab.app/"+rel] for rel in ["ActionsLab","Metadata.appintents/extract.actionsdata","PlugIns/HanlinMiniAppsQA.appex/Metadata.appintents/extract.actionsdata"]}
++   assert len(match)==3 and all(match.values()),match
++   operationReceipts.append({"operation":"retained-installed-byte-qualification","matches":match,"path":str(installed)})
+   (run/"SYSTEM-OPERATIONS.json").write_text(json.dumps(operationReceipts,indent=2)+"\n")
+   args=["xcodebuild","test-without-building","-xctestrun",str(descriptor),"-destination","platform=iOS Simulator,id="+udid,"-resultBundlePath",str(run/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1","-test-timeouts-enabled","YES","-maximum-test-execution-time-allowance","180","-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute"]
+   with (run/"test.log").open("w") as log:
