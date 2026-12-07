@@ -1,0 +1,512 @@
+{
+  "status": "ORIGINAL_NATIVE_CATALOG39_QUALIFIED_PASS",
+  "atUTC": "2026-12-07T01:07:29.714531+00:00",
+  "unitSource": "7e120ec0c6cf4f7fdca51081ed086ad3fdc55396",
+  "sourceLeaf": "3817bf6650e2537457a2df06df10ac76c8f59163",
+  "sourcePaths": [
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/ProviderModelCatalogMetadata.swift",
+      "beforeSHA256": "02065b6948ae5cb639d6a1ba8ab921fbc8a9c558a2047a913273a7586e8be0c7",
+      "afterSHA256": "06a89221f5fe51f0b4a929761726a4e4572cbf845ed4e417e1a33719046cca72"
+    },
+    {
+      "path": "AI_HLY/Model/AllModels.swift",
+      "beforeSHA256": "cf195a852ee622aacf309c0f55241c5df90fa74179bb984cbfd0d9854418414d",
+      "afterSHA256": "b77c996e18d68ece9120929adcf244bd8d08c6d798b06c252d732d2d598c3adb"
+    },
+    {
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "beforeSHA256": "3043d87a677a8fba729695402028ff3d60170fe0dfaf29a907f7d6357da096a6",
+      "afterSHA256": "2f23bc26e2a345ef1fec558af5f80c73f7db24ee1f3ab491ae23ac082ee91cbc"
+    }
+  ],
+  "originalHost": {
+    "appBundleIdentifier": "com.itorah.chavrusachat",
+    "configuration": "Debug",
+    "isUITestBundle": false,
+    "module": "AI_HLYTests",
+    "originalApplicationPackage": {
+      "bundleIdentifier": "source.HanlinApplication",
+      "bytes": 304155856,
+      "executable": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct",
+      "framework": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework",
+      "product": "HanlinApplication",
+      "sourceTarget": "AI_Hanlin"
+    },
+    "originalSDKResourceBundles": [
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "PlugIns/AI_HLYTests.xctest/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle"
+      },
+      {
+        "entries": 49,
+        "files": 45,
+        "inventorySHA256": "b611d32082e312007b967605eca87c935e83a5bf7899b3fd830bbd582568006a",
+        "path": "PlugIns/AI_HLYTests.xctest/HanlinSDK_AI_Hanlin.bundle"
+      }
+    ],
+    "productSHA256": {
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "988ed2e5afc14549bfe7a39f861c83f884c93e458531854bc8d9b9fee2ac3122",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "667863467b355e8c8ac93d4839a36e3cb55062e4fa70bc8c91b268cb34932b61",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "24b93dbbddc145353a0e3d9e557cd94d8adf3f9131614ccd5c62e8c646d5f9d5",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+    },
+    "target": "AI_HLYTests",
+    "testBundle": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest",
+    "testBundleIdentifier": "com.itorah.chavrusachat.tests",
+    "testHost": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app",
+    "unitHostEnvironment": "1"
+  },
+  "actualMethods": 12,
+  "actualInvocations": 39,
+  "newInvocations": 36,
+  "previouslyUnqualifiedOriginalInvocations": 3,
+  "failures": 0,
+  "observed": [
+    {
+      "arguments": null,
+      "method": "ProviderModelCatalogTests/conditionalPricingPreservesCatalogAndNeverClaimsFree()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/conditionalPricingPreservesCatalogAndNeverClaimsFree()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "ProviderModelCatalogTests/freePaidUnknownAndMalformedPricesNeverUseTheModelName()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/freePaidUnknownAndMalformedPricesNeverUseTheModelName()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "ProviderModelCatalogTests/imageInputDoesNotClaimImageOutputAndExpiredDataIsNotFresh()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/imageInputDoesNotClaimImageOutputAndExpiredDataIsNotFresh()",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "canonical-slug"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)?args=36cb1a0576e1c0d75cc88eb921dd33c90434aff9ca7625516df13c29f4745bd0",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "different-duplicate-suffix"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)?args=06e2b47c7e308f0bf592e2989e6510c675b1b0c2e3836f049c1ca44f12c5a255",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "different-model"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)?args=fa37f9dd808085a4c55b064583e9eba2dc3c75aa8a7620f19faaed0d8a892575",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "different-provider"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)?args=1c34f7d0264921121cd65510e6d3a5af347af8bf6df5dbad2bf6dc47929f9e5a",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "nil-model"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)?args=f55ccc515196147f9d25565abddd064e7f9d4f70f30744e41bb0e8f5df2fb877",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "nil-provider"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsChangedWireIdentity(_:)?args=d23538b370662cfcb82edbae74168cdb656a6ba6fe2ac25a2b90c28f6f0e35a4",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "empty-model"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=ed727bf5b6e17fb942fcc242a100c39d6c96c6fb6c2bcae7f91d8a9ae83112cf",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "foreign-provider"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=7e354d38e4fbe11e7480fba4c57845eb91f73056edbfbe642ca6797bfd69fc57",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "foreign-source"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=4d41152435a5735bd006fa51eca324962f9f180ee87d5ed87560eb4caaf6aa40",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "fragment-source"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=e4c0a3cc268e70184962833859533287e70bff0c0e8d5a18f3e6cda4a11a8e7c",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "future-schema"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=b0eaed3c4ce24ea4e1b05a86cb82b1f42abec76a10c794942c2f9246bafca6a7",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "http-source"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=4c2c992e9e476748cecdb8ccf875601b82fc2ad889e42026b6b34c6386e990d1",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "lookalike-host"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=cc344de9409e234b4f5bb7b5618712c001460482a4413d434a22afb574444e90",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "lowercase-payload-provider"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=6a8c2be632c12090ab290037d66f55264bb66121c20864473b67223e030e8a79",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "older-schema"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=f94f55e2017158ea9d3c6a5a0e72fbad694186656379ba52e45da713ac6446fb",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "userinfo-source"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=b2e9fae88d823d360dc6a50a4cfae4ba2646f6089419737aa610d0205878bc3b",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "wrong-path"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=5d8043d6eb34cb34943045fbc6cfb8331f96492ae8d41d3e4bd082fab2df89c4",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "wrong-port"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadRejectsUntrustedPersistedProvenance(_:)?args=95ceebed54373548bc06af0c1bd6053eb6f65228dc1168b1f6f11a113a354d15",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "https://openrouter.ai:443/api/v1/models?output_modalities=all"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)?args=5207b520ef696f0d61239cbfbbba8365ad50a46f8ef14d16037b2c166e021ff4",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "https://openrouter.ai/api/v1/models?output_modalities=all"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)?args=36b07bab8b33585c117f41d29a8283158cdab3b83094eb6a91e29129fd9ebd8b",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "https://openrouter.ai/api/v1/models"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsAuthoritativeEndpointForms(_:)?args=1e10ec442a4e15a6e516a361c11c22379c08e1ff675d7635e13693b728077484",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "direct"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)?args=e095a134d1ac99d543b61895fe3aa0281367b29099ec19c390697397830b729a",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "legacy-duplicate"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)?args=dbdb1681602168ee93130d2f91f2dc87c00c834858c75a2fe37abba0cceafff2",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "lowercase-legacy-duplicate"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)?args=db06cd775ce3462d40fb269eacaba6641cf8fb8ac6f8730a2301392d9d28b74a",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "lowercase-row-provider"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule(_:)?args=e6ef9446f7cae56737015b21c8ac1d19a12091874e081af5568fa46a5f3c2676",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "current"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)?args=694df57a7909d9f9edbd3acb4ccfce5fbee156fab749383121f17fef16bbab57",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "distant-future"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)?args=aa15957d3643365024bd54be01a8bc15b668cb7790b589ff8ca64d3c4d66215c",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "exact-expiry"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)?args=99b53c5d507be642090e078d15ce3f4457645211d15e3d4422c8cde31b166914",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "expired"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)?args=1dabed06d716e646e62a51ab3836212a80a7b7bfa023ef2be12b59468bb51a16",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "future"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)?args=0ac050bc47b922c00d1fcb4f87fce1b6ce42cc5676c4f7e9c31bb57a96098d96",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "last-fresh-second"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessHasFiniteNonfutureBounds(_:)?args=e9db3ab47ba51c7f0c0f6c9a39a0f9c49d8064b231a5f540d730afd6013d74b8",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "-90000.0"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogPresentationRejectsFutureAndExpiredVerification(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogPresentationRejectsFutureAndExpiredVerification(_:)?args=5d92400d2d55f845e4508078dfaa30fb11268f47ea9fb0023ee976d4d8556d6b",
+      "status": "Passed"
+    },
+    {
+      "arguments": [
+        "3600.0"
+      ],
+      "method": "ProviderModelCatalogTests/originalCatalogPresentationRejectsFutureAndExpiredVerification(_:)",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogPresentationRejectsFutureAndExpiredVerification(_:)?args=8b34042b7a96b3ba94b27ad723ca8f57787eefbab2083b3098173c444aefbfdf",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "ProviderModelCatalogTests/originalCatalogFreshnessRejectsNonfiniteClockValues()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalCatalogFreshnessRejectsNonfiniteClockValues()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "ProviderModelCatalogTests/originalSavedCatalogRowStopsLendingBadgesAfterItsWireModelChanges()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalSavedCatalogRowStopsLendingBadgesAfterItsWireModelChanges()",
+      "status": "Passed"
+    },
+    {
+      "arguments": null,
+      "method": "ProviderModelCatalogTests/originalNoncatalogModelKeepsItsManualPresentation()",
+      "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/ProviderModelCatalogTests/originalNoncatalogModelKeepsItsManualPresentation()",
+      "status": "Passed"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/receipt.json",
+      "sha256": "64980e3cbb4f693e340d5c9c252f628e5653f21a1ade5eb709b44d81be56ce4b",
+      "bytes": 42227
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/results.json",
+      "sha256": "6590153e6c616ec040d9cad0daa21b98cb31776f9543f7f53f3853621c4e2440",
+      "bytes": 26779
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/EXACT-INVOCATIONS.json",
+      "sha256": "499f295300c507acf702fd572f13ed5339581edde9b049a10ad68f36bbf310d7",
+      "bytes": 18689
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/test-without-building.log",
+      "sha256": "d318b97afedc79aa78b0743489ccfb722cb94c7b40f05b2b0331decf3e7791a8",
+      "bytes": 16662
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/test-results.log",
+      "sha256": "6590153e6c616ec040d9cad0daa21b98cb31776f9543f7f53f3853621c4e2440",
+      "bytes": 26779
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/before-sources.json",
+      "sha256": "b452191a3b0b03cb1cf8d6a988ad36c4024474f080efd7d2283240365f762e07",
+      "bytes": 4116463
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/after-sources.json",
+      "sha256": "b452191a3b0b03cb1cf8d6a988ad36c4024474f080efd7d2283240365f762e07",
+      "bytes": 4116463
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/ORIGINAL-UNIT-HOST.json",
+      "sha256": "6f000d7d93367d7a7051072a2eb174b21fc6f117b869a5f5d8b5ed15924a6093",
+      "bytes": 4030
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/build/receipt.json",
+      "sha256": "e1584389fc34688df4edb884e3e786d5932d5ebec4cfba4d2995cc28a6ed4cb5",
+      "bytes": 53718
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/BOUND.json",
+      "sha256": "971558a1fd666fadcc187df4b1bce7b83fb1ab3d9779b7a39c09910569c8852b",
+      "bytes": 4049
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/NATIVE-PLAN-7e120ec0.json",
+      "sha256": "0622f10b23d6a2414c6b69558a5f382fad0594de65e9d1fd620c8d8eb3f43ce9",
+      "bytes": 14365
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/ROOT-REVIEW.json",
+      "sha256": "d532685bc825e497c4fea2c32a0b67ba8fb7dae897323369a46f9564651c0b76",
+      "bytes": 1979
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/SOURCE-INTAKE.json",
+      "sha256": "540bcb598e405e2066487e5be2d5531ce7fdaafc0982e8a68b45dd352ffa43e2",
+      "bytes": 2790
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/ORIGINAL-THREE-LEDGER-LOOKUP.json",
+      "sha256": "402ea72bdd3295780a9cc84e18d3916692b2bd4710982981081a7a388e284c9c",
+      "bytes": 47213
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/ORIGINAL-THREE-IMPACT.json",
+      "sha256": "b3968f30ecc8da733e7a4568c8b244b40b0b092cca584664ff48556216a99d57",
+      "bytes": 42995
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/RUNTIME-NOT-ADMITTED-01.json",
+      "sha256": "c3abe49a4174474d2ecf4ab0fdb366c7eda1fede31eeb96bcdc7a1c95540880f",
+      "bytes": 1804
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0/BEFORE-MODEL-CATALOG-PROVENANCE.json",
+      "sha256": "19b4b5fc0cc4995e0d18351073073a47679a55192cd4dabd567ff2d2f8abde3f",
+      "bytes": 1377
+    }
+  ],
+  "closedNativeGroups": [
+    73490,
+    73499,
+    73556,
+    73750,
+    74200,
+    74202
+  ],
+  "freshGroupRead": {
+    "positiveControlPID": 77220,
+    "remaining": []
+  },
+  "ownedSimulator": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/602BAAD7-6E7A-4022-83C7-40CFBE604C8D/data",
+    "dataPathSize": 4816904192,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/602BAAD7-6E7A-4022-83C7-40CFBE604C8D",
+    "udid": "602BAAD7-6E7A-4022-83C7-40CFBE604C8D",
+    "lastUsedAt": "2026-12-07T00:57:23Z",
+    "isAvailable": true,
+    "logPathSize": 229376,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Shutdown",
+    "name": "Hanlin-P0-Schemas-7e120ec0-acceptance-model-catalog39-7e120ec0"
+  },
+  "originalRuntimeSeconds": 99.275887966156,
+  "sourceAndLocksChanged": [],
+  "prior340Replayed": false,
+  "originalBuildReusedWithoutRebuild": true,
+  "priorNotAdmittedPreserved": true,
+  "limits": [
+    "Exact original application-host model metadata/provenance/freshness and persisted SwiftData behavior only.",
+    "No live OpenRouter request, provider billing verification or visual UI claim.",
+    "Earlier 340 source-bound results are not executed or counted by this qualification."
+  ],
+  "productsCustody": "PENDING_BEFORE_NEXT_INTAKE",
+  "priorQualification": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0/test-model-catalog-provenance/NATIVE39-QUALIFICATION.json",
+    "sha256": "2735ef860fb802dd571a9f016743ba1083494653628f7b98beb09707d270fa33",
+    "note": "Preserved preliminary receipt; this final read rechecks the pinned raw result hash explicitly as well as all original command-log hashes."
+  }
+}

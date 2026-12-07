@@ -1,0 +1,156 @@
+{
+  "status": "CLOSED_MODEL_CATALOG39_CUSTODY_VERIFIED",
+  "source": "7e120ec0c6cf4f7fdca51081ed086ad3fdc55396",
+  "owner": "/root/backlog_product",
+  "startedUTC": "2026-12-07T01:14:36.349973+00:00",
+  "groups": [],
+  "cloneOperations": [
+    {
+      "label": "APFS-products-strict-clone",
+      "source": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products",
+      "destination": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products",
+      "result": {
+        "started": "2026-12-07T01:14:45.541852+00:00",
+        "return_code": 0,
+        "errno": 0,
+        "copy_state_read": 0,
+        "data_bytes_copied": 0,
+        "events": {
+          "callbacks": 59810,
+          "data_fallback_attempts": 0,
+          "callback_errors": 0,
+          "deadline_abort": false
+        },
+        "finished": "2026-12-07T01:14:49.828560+00:00"
+      },
+      "scopedWritersBefore": {
+        "observedUTC": "2026-12-07T01:14:45.540365+00:00",
+        "positiveControlPID": 78345,
+        "scopedNativeWriters": []
+      },
+      "executedInCustodianPID": 78345
+    },
+    {
+      "label": "APFS-original-evidence-strict-clone",
+      "source": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-model-catalog39-7e120ec0",
+      "destination": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/acceptance-model-catalog39-7e120ec0",
+      "result": {
+        "started": "2026-12-07T01:15:05.354240+00:00",
+        "return_code": 0,
+        "errno": 0,
+        "copy_state_read": 0,
+        "data_bytes_copied": 0,
+        "events": {
+          "callbacks": 634,
+          "data_fallback_attempts": 0,
+          "callback_errors": 0,
+          "deadline_abort": false
+        },
+        "finished": "2026-12-07T01:15:05.400130+00:00"
+      },
+      "scopedWritersBefore": {
+        "observedUTC": "2026-12-07T01:15:05.353967+00:00",
+        "positiveControlPID": 78345,
+        "scopedNativeWriters": []
+      },
+      "executedInCustodianPID": 78345
+    },
+    {
+      "label": "APFS-catalog39-qualification-strict-clone",
+      "source": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/model-catalog39-native-7e120ec0",
+      "destination": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/qualification/model-catalog39-native-7e120ec0",
+      "result": {
+        "started": "2026-12-07T01:15:05.501898+00:00",
+        "return_code": 0,
+        "errno": 0,
+        "copy_state_read": 0,
+        "data_bytes_copied": 0,
+        "events": {
+          "callbacks": 52,
+          "data_fallback_attempts": 0,
+          "callback_errors": 0,
+          "deadline_abort": false
+        },
+        "finished": "2026-12-07T01:15:05.504256+00:00"
+      },
+      "scopedWritersBefore": {
+        "observedUTC": "2026-12-07T01:15:05.501628+00:00",
+        "positiveControlPID": 78345,
+        "scopedNativeWriters": []
+      },
+      "executedInCustodianPID": 78345
+    }
+  ],
+  "originalsRemain": true,
+  "priorCustodies": {
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-combined10-custody-e751bc12-attempt02/CUSTODY.json": "fff76c1356453f05b93f9bcd2600ed475bdd523c04540c98a4cd1d8c775fb72c",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-product-gaps-music-custody-c806e88d/CUSTODY.json": "3e5ff4811ed0947c744f1f4c852ace8775e734c44a227155715aa43ccb6ec3bb"
+  },
+  "metadataScope": "Original accepted product manifest: bytes, SHA256, type, mode, owner, mtime, symlink target. Original strict native clone retains extended attributes; this product manifest does not independently enumerate xattrs. Every clone aborts data-copy fallback and requires zero copied data bytes.",
+  "initialWriters": {
+    "observedUTC": "2026-12-07T01:14:36.870562+00:00",
+    "positiveControlPID": 78345,
+    "scopedNativeWriters": []
+  },
+  "originalGroups": [
+    73490,
+    73499,
+    73556,
+    73750,
+    74200,
+    74202,
+    80093,
+    80133
+  ],
+  "preservedRawGateStatus": "PASS",
+  "qualifiedCurrentActualPasses": 39,
+  "priorAcceptedInvocationsReplayed": false,
+  "failedCases": 0,
+  "pins": {
+    "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/.storage-pin": "41c9d8a248d5f77eed5ce6a66da8f9b3aa298c41a5246fa891abfd709eea6129",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/.storage-pin": "408f8b8580ce754c446faf024bf8440185e28f308842d0618d59f891aa8091b0"
+  },
+  "finishedUTC": "2026-12-07T01:15:06.485498+00:00",
+  "tree": "cdec7dd846f50b0fccf357081156d8fdfdcf684d",
+  "preservedRef": "hanlin/model-catalog39-7e120ec0-preserved-8c41bf36",
+  "productEntries": 25831,
+  "productBytes": 6279003610,
+  "productManifestSHA256": "ef2ef3797f0921fc653b6234cd99d90865fcb05d3faff425b6c597227fa9950c",
+  "evidenceEntries": 248,
+  "evidenceManifestSHA256": "05a73910914cbf797829531955100a0d7ccdbc68c6255d5fedc16c69818cfa95",
+  "qualificationEntries": 25,
+  "qualificationManifestSHA256": "aa3eccdfca804754936269bff8a6aae57acc74dd26ffd3c8c0e923aac1259d25",
+  "sourceDeltaCount": 85,
+  "sourceDeltaSHA256": "a95672abaeaa1f488dd0fc5fcb98dbb2b657552306310fd5a74764daa87b4579",
+  "sourceReceipts": {
+    "build": "e1584389fc34688df4edb884e3e786d5932d5ebec4cfba4d2995cc28a6ed4cb5",
+    "runtime": "64980e3cbb4f693e340d5c9c252f628e5653f21a1ade5eb709b44d81be56ce4b",
+    "qualified39": "bf8445d39376caeaa03d8a7b7e65929b0c3bf4a5280dd359cf045729e48dc313"
+  },
+  "criticalProducts": {
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin": "988ed2e5afc14549bfe7a39f861c83f884c93e458531854bc8d9b9fee2ac3122",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib": "c653c17dfffd63fe60344b815b9878ee81033b8221d8b7271b42e78f58e501df",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct": "667863467b355e8c8ac93d4839a36e3cb55062e4fa70bc8c91b268cb34932b61",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/RuntimeHostResources.zip": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests": "24b93dbbddc145353a0e3d9e557cd94d8adf3f9131614ccd5c62e8c646d5f9d5",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/Info.plist": "6adbbd97f5f10830323e9948d7539e04a9fee754e66e0946c60fff1d7f9edf28"
+  },
+  "descriptor": {
+    "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-model-catalog39-custody-7e120ec0/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun",
+    "sha256": "df0a5eec8eda3908b94e57e3f5ed3d78e6c45e7c8c8b3042db373445b53904e9"
+  },
+  "allOriginalGroupsEmpty": true,
+  "postWriters": {
+    "observedUTC": "2026-12-07T01:15:06.485337+00:00",
+    "positiveControlPID": 78345,
+    "scopedNativeWriters": []
+  },
+  "pinsUntouched": true,
+  "sourceUnchanged": true,
+  "noTestsExecuted": true,
+  "noNativeCompilerExecuted": true,
+  "noPayloadDataCopyFallback": true,
+  "freeBytesAfter": 19931254784
+}

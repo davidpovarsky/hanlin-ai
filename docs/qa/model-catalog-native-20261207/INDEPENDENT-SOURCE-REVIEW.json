@@ -1,0 +1,62 @@
+{
+  "atUTC": "2026-12-06T21:23:32.320010+00:00",
+  "diffSHA256": "eb345c9e3646cd0caad48ccf3a7cefa72f13b59a47f8447ddea14e4e41d00fab",
+  "findings": [
+    "Persisted metadata now verifies exact schema1/OpenRouter provider, original wire ID or the unchanged existing duplicate suffix, and canonical HTTPS catalog endpoint before existing original row getters consume it.",
+    "Canonical slug is never treated as wire identity. The existing writer duplicate rule was independently read from the full Git tree, not inferred from sparse worktree absence.",
+    "Canonical endpoint identity permits existing query filters and HTTPS explicit443, rejects foreign/lookalike hosts, wrong path/port, userinfo and fragments. No provider request or transport behavior was changed.",
+    "Freshness has explicit finite nonfuture [0,86400) bounds; expired/future metadata remains stored but cannot lend current price/image badges. Original numeric price parsing and manual non-OpenRouter projection are unchanged.",
+    "The real original SwiftData saved-row test applies metadata through ModelRefreshService, saves a changed wire model, fetches through a distinct ModelContext and verifies retained raw proof plus withdrawn badges without replacing IDs/order/manual fields.",
+    "Exactly two production paths changed; nine additive methods yield36 cases, and all original test bytes are prefix-identical. No ModelsView/UI/W4 or real catalog mutation."
+  ],
+  "limitations": [
+    "Source review only; native compiler/runtime and36 original new cases are pending owner execution.",
+    "Persisted URL/provider/schema fields are checked provenance inputs, not cryptographic proof of an actual live catalog response.",
+    "No provider network, live catalog or UI acceptance is claimed."
+  ],
+  "newInvocations": 36,
+  "newMethodsAndInvocationCounts": {
+    "originalCatalogFreshnessHasFiniteNonfutureBounds": 6,
+    "originalCatalogFreshnessRejectsNonfiniteClockValues": 1,
+    "originalCatalogPresentationRejectsFutureAndExpiredVerification": 2,
+    "originalCatalogReadKeepsAuthoritativeEndpointForms": 3,
+    "originalCatalogReadKeepsOnlyTheExistingDuplicateNameRule": 4,
+    "originalCatalogReadRejectsChangedWireIdentity": 6,
+    "originalCatalogReadRejectsUntrustedPersistedProvenance": 12,
+    "originalNoncatalogModelKeepsItsManualPresentation": 1,
+    "originalSavedCatalogRowStopsLendingBadgesAfterItsWireModelChanges": 1
+  },
+  "originalTestsPrefixIdentical": true,
+  "originalWriter": {
+    "gitBlobSHA256": "937b46aaa5dfa5fc927d36fb93d1fbafd2221bf0a3d669d9982d3892c4536a24",
+    "path": "AI_HLY/Services/APIServices/ModelRefreshService.swift"
+  },
+  "owner": "/root/backlog_product",
+  "reviewer": "/root/miniapps_release",
+  "sourceBase": "24ec1dc9784678677a668b410c99f044f123f415",
+  "sourceManifest": {
+    "path": "/Users/m1/builds/hanlin-model-catalog-provenance-8c41bf36/evidence/source-review-02/MANIFEST.json",
+    "sha256": "124283ca2fada6882d0c61ba9b293dd1c3caae803f3c78d0b9bfe14befae52de"
+  },
+  "sourceMutationsByReviewer": 0,
+  "status": "BOUNDED_SOURCE_PEER_PASS",
+  "task": "1220470738889001",
+  "testsExecutedByReviewer": 0,
+  "verifiedFiles": [
+    {
+      "afterSHA256": "06a89221f5fe51f0b4a929761726a4e4572cbf845ed4e417e1a33719046cca72",
+      "beforeSHA256": "02065b6948ae5cb639d6a1ba8ab921fbc8a9c558a2047a913273a7586e8be0c7",
+      "path": "AI_HLY/Downstream/ChatPresentation/ProviderModelCatalogMetadata.swift"
+    },
+    {
+      "afterSHA256": "b77c996e18d68ece9120929adcf244bd8d08c6d798b06c252d732d2d598c3adb",
+      "beforeSHA256": "cf195a852ee622aacf309c0f55241c5df90fa74179bb984cbfd0d9854418414d",
+      "path": "AI_HLY/Model/AllModels.swift"
+    },
+    {
+      "afterSHA256": "2f23bc26e2a345ef1fec558af5f80c73f7db24ee1f3ab491ae23ac082ee91cbc",
+      "beforeSHA256": "3043d87a677a8fba729695402028ff3d60170fe0dfaf29a907f7d6357da096a6",
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift"
+    }
+  ]
+}
