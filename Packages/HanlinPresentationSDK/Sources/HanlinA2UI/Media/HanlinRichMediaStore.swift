@@ -67,6 +67,9 @@ public actor HanlinRichMediaStore {
         var leases: Set<UUID>
     }
     private var pending: [Request: Pending] = [:]
+    // A cancelled last consumer retires Pending before uncooperative work can
+    // drain. Keep that exact task charged to the same four-request capacity.
+    private var loadingRequests: Set<UUID> = []
     // One physical-file ledger and its current source-URL index. Expired or
     // superseded files stay in this same budget while a consumer retains them.
     private var images: [URL: URL] = [:]
@@ -142,6 +145,7 @@ public actor HanlinRichMediaStore {
 
     private func payload(for url: URL, kind: Kind,
                          retainImageForPresentation: Bool = false) async throws -> ReceivedPayload {
+        try Task.checkCancellation()
         guard HanlinRemoteMediaURL(url.absoluteString) != nil else { throw Failure.invalidSource }
         let key = Request(url: url, kind: kind)
         let consumer = UUID()
@@ -151,10 +155,14 @@ public actor HanlinRichMediaStore {
             pending[key] = existing
             request = existing
         } else {
-            guard pending.count < 4 else { throw Failure.busy }
+            let admitted = Set(pending.values.map(\.id)).union(loadingRequests)
+            guard admitted.count < 4 else { throw Failure.busy }
             let requestID = UUID()
+            loadingRequests.insert(requestID)
             request = Pending(id: requestID, task: Task {
-                try await self.load(url, kind: kind, requestID: requestID)
+                defer { self.loadingRequests.remove(requestID) }
+                try Task.checkCancellation()
+                return try await self.load(url, kind: kind, requestID: requestID)
             },
                               consumers: [consumer])
             pending[key] = request
