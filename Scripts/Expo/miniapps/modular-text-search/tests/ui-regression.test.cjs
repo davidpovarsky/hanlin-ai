@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'App.tsx'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'script.json'), 'utf8'));
+const packageManifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const client = fs.readFileSync(path.join(root, 'src/engines/sefaria/client.js'), 'utf8');
 const transport = fs.readFileSync(path.join(root, 'src/engines/sefaria/nativeTransport.js'), 'utf8');
 
@@ -23,7 +24,7 @@ assert(app.includes('void search(submitted);'),
   'Native keyboard Search action must trigger the query');
 assert(app.includes('</List>\n        </Searchable>'),
   'List must remain directly nested in the native Searchable wrapper');
-assert(app.includes('Hanlin Native Searchable 1.2.0'), 'Visible version label must confirm package update');
+assert(app.includes('Hanlin Native Searchable ' + manifest.version), 'Visible version label must confirm package update');
 assert(app.includes('<NavigationLink value={'),
   'Search results must be native navigable list rows');
 assert(app.includes('<NavigationDestination value="settings">'),
@@ -44,8 +45,17 @@ assert(!client.includes('executeRuntime('),
   'Search engine must not fall back to broken embedded Node fetch');
 assert(transport.includes('NSURLSession.sharedSession.dataTaskWithRequestCompletionHandler('),
   'Native iOS URLSession must remain wired');
-assert(manifest.version === '1.2.0');
-assert.deepEqual(manifest.capabilities, ['ios-native-api', 'network']);
+assert.equal(manifest.version, '1.4.0');
+assert.equal(packageManifest.version, manifest.version);
+assert.deepEqual(manifest.capabilities, ['ios-native-api', 'network', 'inter-app.share']);
+assert.deepEqual(manifest.entrypoints.map(entry => entry.kind), ['appIntent', 'share', 'translationUI', 'assistantTool']);
+for (const kind of ['appIntents', 'translation']) {
+  assert.equal(manifest.nativePresentations[kind].engine, 'scriptwidget');
+  assert.equal(manifest.nativePresentations[kind].sourcePath, 'native/search.tsx');
+  assert(fs.existsSync(path.join(root, manifest.nativePresentations[kind].sourcePath)));
+}
+assert.deepEqual(manifest.intentInputTypes, ['Text', 'URLs']);
+
 
 assert(!app.includes('<Toolbar') && !app.includes('<Menu'), 'Nested toolbar/menu wrapper must not be present');
 assert(app.includes("import { View } from 'react-native';"), 'Restore working 1.0.3 React Native View host wrapper');

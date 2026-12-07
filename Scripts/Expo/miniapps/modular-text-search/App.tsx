@@ -496,7 +496,7 @@ export default function App() {
           prompt={t('searchPrompt')}>
           <List modifiers={[listStyle('insetGrouped')]}>
               <Section title={locale==='he'?'חיפוש':'Search'}>
-                <Text modifiers={[foregroundStyle(secondary)]}>Hanlin Native Searchable 1.2.0</Text>
+                <Text modifiers={[foregroundStyle(secondary)]}>Hanlin Native Searchable 1.4.0</Text>
                 <Button label={t('searchNow')} systemImage="magnifyingglass"
                   onPress={()=>{
                     setActionStatus(locale==='he'?'לחיצה על חיפוש התקבלה.':'Search button pressed.');
