@@ -281,7 +281,7 @@ struct HanlinSharedMiniAppRequestTests {
         }
     }
 
-    private struct Fixture {
+    struct Fixture {
         static let actionID = "action.present"
         let root: URL
         let store: HanlinScriptExtensionStore
