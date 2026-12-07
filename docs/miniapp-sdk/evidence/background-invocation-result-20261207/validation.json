@@ -1,0 +1,142 @@
+{
+  "sourceCommit": "88da2df7c6a8393fb104af079ac2f79cfa24f59f",
+  "baseCommit": "7de4b7fd086e8278bfb1cd3de73205c2c20f019e",
+  "proofKind": "Native compiler boundary; imports-only projection against existing original modules",
+  "runtimeTestsExecuted": 0,
+  "authoredNativeTestInvocations": 14,
+  "fullApplicationBuild": false,
+  "appIntentsMetadataExtraction": false,
+  "systemShortcutsExecution": "NOT_RUN",
+  "shareExtensionRoundtrip": "NOT_RUN",
+  "physicalDevice": "NOT_RUN",
+  "toolchain": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "allOwnedGroupsEmpty": true,
+      "stages": [
+        {
+          "stage": "emit-result-boundary",
+          "returncode": 1,
+          "elapsedSeconds": 72.29,
+          "logSHA256": "b7e0978eae3806c52027d5158671cc2d110d75b45d9a24fa269a0e6242b27547"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "allOwnedGroupsEmpty": true,
+      "stages": [
+        {
+          "stage": "emit-result-boundary",
+          "returncode": 0,
+          "elapsedSeconds": 5.174,
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stage": "typecheck-authored-result-tests",
+          "returncode": 1,
+          "elapsedSeconds": 3.466,
+          "logSHA256": "455f01da321f55ddcb06fdc1a03d7ecefee3c93e4d840eae1c79fbdbdfcd25ab"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "PASS",
+      "allOwnedGroupsEmpty": true,
+      "stages": [
+        {
+          "stage": "emit-result-boundary",
+          "returncode": 0,
+          "elapsedSeconds": 4.332,
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stage": "typecheck-authored-result-tests",
+          "returncode": 0,
+          "elapsedSeconds": 1.577,
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "nativeArtifactRoot": "/Users/m1/builds/hanlin-shortcuts-result-3be487f3",
+  "archiveSHA256": "99db1b210b738e12dee468c5614cc90a7b6bcac789517be4e35bf69aeb9b2e66",
+  "archiveBytes": 14679,
+  "files": [
+    {
+      "path": "native-boundary-attempt01/PREPARATION.json",
+      "bytes": 15705,
+      "sha256": "a3923c30f634e37b32fa8a5210dab05cf88293e2b4d88ed6b8eb459bb83cb03f"
+    },
+    {
+      "path": "native-boundary-attempt01/RESULT.json",
+      "bytes": 16274,
+      "sha256": "dfdfd149527c9a4917d0ccc9189e767f505a306bff0418c0f85334b589b5ec3e"
+    },
+    {
+      "path": "native-boundary-attempt01/emit-result-boundary.log",
+      "bytes": 1015,
+      "sha256": "b7e0978eae3806c52027d5158671cc2d110d75b45d9a24fa269a0e6242b27547"
+    },
+    {
+      "path": "native-boundary-attempt01/run-native-boundary.py",
+      "bytes": 4064,
+      "sha256": "ebeb722015fe9326a673d296e048714c1d6da238447f140e6e87651b479b4bf4"
+    },
+    {
+      "path": "native-boundary-attempt02/PREPARATION.json",
+      "bytes": 16146,
+      "sha256": "5b8bc73889d6628ae97869342b22c922c9ba699cc871c5d68a89fb88f06e8be4"
+    },
+    {
+      "path": "native-boundary-attempt02/RESULT.json",
+      "bytes": 27740,
+      "sha256": "7b0809ce070383d217ffcbfe49e6b3b927f6deed0a33b9cad31f9c68f8296c9e"
+    },
+    {
+      "path": "native-boundary-attempt02/emit-result-boundary.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-boundary-attempt02/run-native-boundary.py",
+      "bytes": 4099,
+      "sha256": "639ecf9992450f630331b4db15680f7bdc89a325453f5d567fd9cc8c64a189e0"
+    },
+    {
+      "path": "native-boundary-attempt02/typecheck-authored-result-tests.log",
+      "bytes": 1195,
+      "sha256": "455f01da321f55ddcb06fdc1a03d7ecefee3c93e4d840eae1c79fbdbdfcd25ab"
+    },
+    {
+      "path": "native-boundary-attempt03/PREPARATION.json",
+      "bytes": 16208,
+      "sha256": "6d01042ad8ec1ef3109fbc50c5f2c09618028295389f6176793a3d3089ac2dd7"
+    },
+    {
+      "path": "native-boundary-attempt03/RESULT.json",
+      "bytes": 27738,
+      "sha256": "3b81e441b374309f08802542b67615330c67f09871063bd76eaed3aaa38821d7"
+    },
+    {
+      "path": "native-boundary-attempt03/emit-result-boundary.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-boundary-attempt03/run-native-boundary.py",
+      "bytes": 4099,
+      "sha256": "639ecf9992450f630331b4db15680f7bdc89a325453f5d567fd9cc8c64a189e0"
+    },
+    {
+      "path": "native-boundary-attempt03/typecheck-authored-result-tests.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
