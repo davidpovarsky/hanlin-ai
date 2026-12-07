@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "Original UI harness incremental build; separate from workflow runtime",
+  "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "job": {
+    "id": "job_eedd4973c06e",
+    "startedAt": "2026-12-07T19:49:06.796787+00:00",
+    "finishedAt": "2026-12-07T19:49:21.191170+00:00",
+    "exitCode": 0
+  },
+  "result": {
+    "code": 0,
+    "timeout": false,
+    "stopReason": null,
+    "seconds": 9.91420578956604,
+    "sourceCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+    "testSHA256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+    "sourceUnchanged": true,
+    "priorProductsFrozen": true,
+    "productionAppUnchanged": true,
+    "sourceCompileLines": [
+      "SwiftCompile normal arm64 (in target 'HanlinShareSystemTests' from project 'iTorahActionsLab')",
+      "SwiftCompile normal arm64 Compiling\\ HanlinShareSystemTests.swift /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift (in target 'HanlinShareSystemTests' from project 'iTorahActionsLab')",
+      "SwiftCompile normal arm64 /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift (in target 'HanlinShareSystemTests' from project 'iTorahActionsLab')"
+    ],
+    "errors": [],
+    "tail": [
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinShareExtensionUI' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinExpoWidgetNative' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinPlatformContracts' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensions' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinMiniAppShareUI' from project 'HanlinNativeShareValidation')",
+      "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinTranslationUI' from project 'HanlinNativeShareValidation')",
+      "",
+      "Result bundle written to path:",
+      "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/diagnostic-ui-build02/Build.xcresult",
+      "",
+      "** TEST BUILD SUCCEEDED **",
+      ""
+    ],
+    "resourceSamples": 1,
+    "maxObservedOwnedGroupRSSBytesLowerBound": 226803712
+  },
+  "admission": {
+    "at": 1796672950.175667,
+    "admitted": true,
+    "scopeCollision": false,
+    "current": {
+      "at": 1796672950.170445,
+      "pageBytes": 16384,
+      "vm": {
+        "Pages free": 8394,
+        "Pages active": 268145,
+        "Pages inactive": 189123,
+        "Pages speculative": 170,
+        "Pages throttled": 0,
+        "Pages wired down": 334620,
+        "Pages purgeable": 7695,
+        "Translation faults": 22739653399,
+        "Pages copy-on-write": 487625426,
+        "Pages zero filled": 14256423219,
+        "Pages reactivated": 845953588,
+        "Pages purged": 51574005,
+        "File-backed pages": 132060,
+        "Anonymous pages": 325378,
+        "Pages stored in compressor": 681245,
+        "Pages occupied by compressor": 214596,
+        "Decompressions": 879930956,
+        "Compressions": 1228415425,
+        "Pageins": 645812446,
+        "Pageouts": 2631622,
+        "Swapins": 17654778,
+        "Swapouts": 21371200
+      },
+      "pressureLevel": 1,
+      "swapUsedBytes": 4923588608,
+      "reclaimableBytesConservative": 2303983616,
+      "freeBytes": 31688982528,
+      "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%\n"
+    },
+    "growth": {
+      "swapUsedBytes": 0,
+      "swapoutPages": 0,
+      "pageoutPages": 0
+    },
+    "budgets": {
+      "incrementalRSSBytes": 805306368,
+      "concurrentRSSGrowthBytes": 402653184,
+      "OSMemoryMarginBytes": 402653184,
+      "incrementalDiskBytes": 1073741824,
+      "concurrentDiskGrowthBytes": 2147483648,
+      "OSDiskMarginBytes": 8589934592,
+      "basis": "Estimate, not historical own-RSS measurement: one changed19,972-byte XCTest file against warm actual final UI cache. Previous whole UI build83.701s/296 compile entries; no product source changes. APFS preserves258,218,458 logical product bytes without full copy. Record actual RSS/compiles now."
+    },
+    "requiredMemoryBytes": 1610612736,
+    "requiredDiskBytes": 11811160064
+  },
+  "runningReceipt": {
+    "owner": "/root/miniapps_share",
+    "pid": 55562,
+    "pgid": 55562,
+    "args": [
+      "xcodebuild",
+      "build-for-testing",
+      "-project",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/iTorahActionsLab.xcodeproj",
+      "-scheme",
+      "HanlinShareSystemLab",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/xcode-derived",
+      "-resultBundlePath",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/diagnostic-ui-build02/Build.xcresult",
+      "-parallelizeTargets",
+      "-jobs",
+      "1",
+      "-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_REQUIRED=NO",
+      "DEVELOPMENT_TEAM=",
+      "ONLY_ACTIVE_ARCH=YES",
+      "ARCHS=arm64"
+    ],
+    "startedAt": 1796672950.8191261,
+    "capSeconds": 180
+  },
+  "previousAdmissionPreserved": {
+    "path": "UI-ALLOW-ADMISSION01.json",
+    "sha256": "a4795ff650d8fa01d5dabfd70cfc055997b0bef550e3392d9b46b69f1b359959",
+    "outcome": "Failed before source/product mutation; blanket process-count policy replaced by authoritative measured policy"
+  },
+  "runtime": {
+    "job": "job_5a467ca492fd",
+    "state": "IN_PROGRESS at publication preparation",
+    "deadlineUTC": "2026-12-07T20:00:17.805Z",
+    "officialSystemAllow": "PENDING observed result",
+    "fullShortcutsRoundtrip": "PENDING",
+    "physical": "NOT_RUN"
+  }
+}
