@@ -1,0 +1,94 @@
+{
+  "frozenCombinedSource": "c704b563a1be33184056575121390e0da4995e4f",
+  "auditSourceCommit": "c704b563a1be33184056575121390e0da4995e4f",
+  "productTree": "fdd293b6b2bd8d6c6e757c9f9a96a0158a280a91",
+  "startedAt": "2026-12-07T16:43:25.784885+00:00",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.019,
+      "log": "attempt03/01.log"
+    },
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.818,
+      "log": "attempt03/02.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 16.622,
+      "log": "attempt03/03.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 15.167,
+      "log": "attempt03/04.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Scripts/Audit/Tests",
+        "-p",
+        "test_native_presentation_reachability.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 19.983,
+      "log": "attempt03/05.log"
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "realSurfaceE2E": false,
+  "physicalAcceptance": "NOT_RUN",
+  "canonicalRows": 100,
+  "canonicalRowsUnchanged": true,
+  "canonicalRowsSHA256": "5fdec99dd31dc2f7c3c02cf52f470106e3936fc3e239ca775ddd084e682dcb9f",
+  "resultRouteCount": 4,
+  "routesRemainSourceOnly": true,
+  "status": "PASS",
+  "finishedAt": "2026-12-07T16:44:19.442164+00:00",
+  "toolchain": {
+    "node": "v24.22.0",
+    "python": "3.12.3",
+    "compilerWrapperSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5"
+  },
+  "sourceHashes": {
+    "Scripts/Audit/audit_miniapp_reachability.py": "a1b992638ab8bf85ea1fd84aeafdd9cae72cb2389c8aaa1f77ad9b419bd7788e",
+    "Scripts/Audit/Tests/test_native_presentation_reachability.py": "a0888658a56bf61c0b7773b535106c90239b139967ceee21ae7c9b0810770000",
+    "docs/miniapp-sdk/source-inventory.json": "fea1779dd37faeaea508047dc70a37468a9ba02e3489c1ef744704630671bb9f",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "99902400ffd0205d95024d81841a6b17797f8c8fd3e748ef55eca8436fe1b566",
+    "docs/miniapp-sdk/extension-reachability.json": "3eabe21e7691404e1ce90753d703b6f79fde9bbfa1c616a5eaa301b063eadbae",
+    "docs/miniapp-sdk/extension-reachability.md": "74c0cde716bda62ef688d78ea891b9b0d95c9737f7e43eae884f8f86177480a2",
+    "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md": "67e5e42c9b52b9905c0a0a84c41a8fd92bc1d474cc4b345eade2a88046512696"
+  }
+}

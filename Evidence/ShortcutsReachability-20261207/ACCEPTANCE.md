@@ -1,5 +1,41 @@
 # Native Shortcuts result reachability — source acceptance
 
+## Combined product refresh — 7 December 2026
+
+The original producers were rerun on exact product commit
+`c704b563a1be33184056575121390e0da4995e4f`, tree
+`fdd293b6b2bd8d6c6e757c9f9a96a0158a280a91`. This cut contains the
+terminal-winner cancellation repair, the two accessibility containers and
+canonical JSON admission at all three public preparation/Snippet entrypoints.
+
+Validation finished **2026-12-07 16:44:19 UTC / 18:44:19 Asia/Hebron**.
+The five original commands all exited zero: SDK inventory write/check
+(104 sources, 223 local public exports), reachability write/check
+(100 canonical cells), and the four original source regression tests
+(4 passed, 0 failed or skipped). The 100 runtime rows retain the same semantic
+SHA-256 recorded below. All four native routes remain source-wired with
+`realSurfaceE2E=false` and no device proof.
+
+The regenerated references bind the current Share controller
+(`8e1ddb07`), native presentation view (`d5a9cf38`) and Prepare intent
+(`89267a8a`). The existing authoring document now states the original
+canonical admission policy: 1 MiB UTF-8 before JSON data/parser allocation,
+nesting depth 64 and the original validation errors. The existing two-argument
+codec API keeps its original unbounded resource policy. That documentation
+addition is truthfully listed in the generated record's
+`uncommittedSourcePaths` at validation time and has its exact content hash;
+all product code came from the frozen commit.
+
+Commands, exit codes, durations, toolchain and source/output hashes are in
+[attempt03/RESULT.json](attempt03/RESULT.json). The exact pinned compiler
+wrapper remains `d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5`.
+Earlier attempts and their evidence are unchanged, including the first
+sparse-checkout failure (RESULT SHA-256
+`6d6816f1afc0265eaf8447646c710e165eb9a81fedbac2224c9ee2992041b5cb`).
+This refresh executed no native, OS, physical, signing or distribution test.
+
+## Original source-audit delivery
+
 ## Candidate and ownership
 
 - Frozen combined source: `825a6e4532e41de296a2c872706809f760d7aa2f` (Share `eb540223` + host/Studio `e19155df`).

@@ -81,6 +81,21 @@ a Snippet session has its own identity and does not create a Share queue receipt
 Keep the request file unchanged, including its marker and expiry. Ordinary shares
 continue through the existing Share Inbox route.
 
+### Parameters JSON admission
+
+The public **Parameters JSON** fields on Show MiniApp Snippet, Run MiniApp
+Snippet and Prepare MiniApp Share use the original codec with
+`HanlinValueLimits.canonical`. They reject input larger than 1 MiB
+(1,048,576 UTF-8 bytes) before allocating the JSON data or parser buffer.
+The original parser then enforces its canonical structure limits, including a
+maximum nesting depth of 64. Oversized input reports the existing
+`HanlinContractError.sizeLimitExceeded`; syntax, duplicate-key and value
+validation retain their original errors.
+
+These entrypoints call `decode(_:as:limits:)` explicitly. The existing
+two-argument `HanlinShortcutValueCodec.decode(_:as:)` API retains its
+original unbounded resource policy for existing engine-owned callers.
+
 Do not depend on the system Share action returning the extension's output items
 directly into the next Shortcuts action. The explicit Get action is the supported
 receipt read path in this implementation; it neither runs the action again nor

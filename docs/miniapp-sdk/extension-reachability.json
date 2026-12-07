@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "160a8371f1405cb7deff40a010032ac2353b1220",
+  "sourceCommit": "c704b563a1be33184056575121390e0da4995e4f",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -673,9 +675,9 @@
   "sourceRefs": {
     "shareWrite": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
-      "line": 132,
+      "line": 134,
       "anchor": "store.commit(batchID, items: items)",
-      "sha256": "50784d918130188e1ca8e0ab940f708ddca6526b82869cdf9c671e6c4fcc5906"
+      "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56"
     },
     "shareOwnedStore": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
@@ -1101,25 +1103,25 @@
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
       "line": 53,
       "anchor": "public struct HanlinNativePresentationContentView",
-      "sha256": "0f2826313bb167435e8cce406f1ae9a1ac9c694bcef6864e02c92feef823cccd"
+      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
     },
     "nativeSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 214,
+      "line": 215,
       "anchor": "public struct HanlinShowMiniAppSnippetIntent",
-      "sha256": "0f2826313bb167435e8cce406f1ae9a1ac9c694bcef6864e02c92feef823cccd"
+      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
     },
     "nativeConfirmedSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
       "line": 239,
       "anchor": "public struct HanlinRunMiniAppSnippetIntent",
-      "sha256": "0f2826313bb167435e8cce406f1ae9a1ac9c694bcef6864e02c92feef823cccd"
+      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
     },
     "nativeSnippetConfirmation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
       "line": 261,
       "anchor": "return try await requestConfirmation(",
-      "sha256": "0f2826313bb167435e8cce406f1ae9a1ac9c694bcef6864e02c92feef823cccd"
+      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
     },
     "nativeResultConfirm": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
@@ -1137,7 +1139,7 @@
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
       "line": 9,
       "anchor": "public struct HanlinPrepareMiniAppShareIntent",
-      "sha256": "47c883f7582fff46129f4494ac0db2117cc5c6dc33f41d3852f27e7cb04fb28c"
+      "sha256": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c"
     },
     "nativeShareRequest": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
@@ -1209,7 +1211,7 @@
       "file": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
       "line": 60,
       "anchor": "## Confirmed native Snippet and interactive Share",
-      "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951"
+      "sha256": "67e5e42c9b52b9905c0a0a84c41a8fd92bc1d474cc4b345eade2a88046512696"
     },
     "nativeTranslation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
