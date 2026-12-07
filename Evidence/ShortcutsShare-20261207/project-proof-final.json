@@ -1,0 +1,29 @@
+{
+  "nativeRootManifestSHA256": "14998bf83e4daa3b41dd8234a51bbd276f22a19a6352cb5bfa5dabb968041c20",
+  "nativeRootDumpSHA256": "0badb5f0e89aadbf77e138f5acfdab7855da5f247ee9083372d4e6bec8d95845",
+  "targets": 129,
+  "products": 58,
+  "sourceRootRelocationOnly": true,
+  "projectIdempotent": true,
+  "existingNativeTargetsPreservedExcept": "HanlinMiniAppsShare",
+  "changedObjects": [
+    {
+      "id": "AC1900000000000000000064",
+      "beforeKind": null,
+      "afterKind": "XCSwiftPackageProductDependency",
+      "name": "HanlinMiniAppShareUI"
+    },
+    {
+      "id": "AC1A2FD9C72C61B8DF6EAB53",
+      "beforeKind": "PBXBuildFile",
+      "afterKind": "PBXBuildFile",
+      "name": null
+    },
+    {
+      "id": "AC1AF61019ACF70564084A0F",
+      "beforeKind": "PBXNativeTarget",
+      "afterKind": "PBXNativeTarget",
+      "name": "HanlinMiniAppsShare"
+    }
+  ]
+}

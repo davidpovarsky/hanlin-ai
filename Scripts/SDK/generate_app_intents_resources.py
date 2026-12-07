@@ -91,6 +91,12 @@ KEYS += (
     "This MiniApp presentation has already ended.",
 )
 
+# Share preparation belongs to the existing native-presentation catalog.
+KEYS += (
+    "Prepare MiniApp Share",
+    "Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.",
+)
+
 # Optional native List parameters use the same canonical translations.
 KEYS += (
     "Text List",

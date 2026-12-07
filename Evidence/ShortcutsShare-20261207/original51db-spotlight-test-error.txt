@@ -1,0 +1,15 @@
+test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps (baseline_original_system_test.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps) ... ERROR
+
+======================================================================
+ERROR: test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps (baseline_original_system_test.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-share-3be487f3/Scripts/SDK/tests/test_system_extension_targets.py", line 112, in test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps
+    self.assertLess(reconcile.index("guard Self.isAvailableForCurrentProduct else { return }"),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.065s
+
+FAILED (errors=1)

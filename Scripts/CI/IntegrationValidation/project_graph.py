@@ -82,10 +82,11 @@ def validate_miniapps_extension_targets(project):
         products = target["packageProductDependencies"]
         product_names = [objects[key]["productName"] for key in products]
         if new_surface:
-            expected_names = [spec.sdk_product] + ([] if spec.key == "camera-capture"
+            expected_names = [spec.mini_product] + ([] if spec.key == "camera-capture"
                                                   else ["HanlinExtensionContracts"])
         else:
             expected_names = [objects[key]["productName"] for key in original["packageProductDependencies"]]
+            expected_names = [spec.mini_product if name == spec.sdk_product else name for name in expected_names]
             if spec.key == "widgets":
                 expected_names.append("HanlinCameraCaptureUI")
         assert product_names == expected_names, "MiniApps extensions must link the original SDK closure"
@@ -99,7 +100,13 @@ def validate_miniapps_extension_targets(project):
         for phase_id, original_phase_id in zip(target["buildPhases"], original["buildPhases"], strict=True):
             phase, original_phase = objects[phase_id], objects[original_phase_id]
             assert phase["isa"] == original_phase["isa"]
-            expected_files = [] if new_surface else [objects[k] for k in original_phase["files"]]
+            expected_files = [] if new_surface else [dict(objects[k]) for k in original_phase["files"]]
+            if spec.mini_product != spec.sdk_product:
+                replacement = next(key for key in products if objects[key]["productName"] == spec.mini_product)
+                for build in expected_files:
+                    ref = build.get("productRef")
+                    if ref and objects[ref]["productName"] == spec.sdk_product:
+                        build["productRef"] = replacement
             if phase["isa"] == "PBXFrameworksBuildPhase":
                 if new_surface:
                     expected_files = [{"isa": "PBXBuildFile", "productRef": key} for key in products]
@@ -216,6 +223,19 @@ def validate_shipping_extension_inventory(project):
     assert "HanlinCameraCaptureUI" not in {
         objects[key]["productName"] for key in legacy_widgets["packageProductDependencies"]
     }, "New camera controls must remain in MiniApps Widgets"
+    # Optional MiniApps adapters must not become a requirement of legacy hosts.
+    for spec in EXTENSIONS:
+        if spec.mini_product == spec.sdk_product:
+            continue
+        for owner in SIGNING_TARGETS:
+            products = [objects[key]["productName"] for key in
+                        targets[owner.target][1].get("packageProductDependencies", [])]
+            expected = 1 if owner.target == spec.mini_target else 0
+            assert products.count(spec.mini_product) == expected,                 "Optional MiniApps adapter must remain in its owned extension"
+        if spec.ai_target is not None:
+            legacy = [objects[key]["productName"] for key in
+                      targets[spec.ai_target][1]["packageProductDependencies"]]
+            assert legacy.count(spec.sdk_product) == 1,                 "Legacy extension must retain its original lightweight SDK product"
     return {"applications": 2, "extensions": 11, "shippingTargets": 13}
 
 

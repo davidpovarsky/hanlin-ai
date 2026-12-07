@@ -28861,6 +28861,94 @@
           }
         }
       }
+    },
+    "Prepare MiniApp Share": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare MiniApp Share"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנת שיתוף MiniApp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备 MiniApp 共享"
+          }
+        }
+      }
+    },
+    "Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מכינה בקשה להפעלת MiniApp מותקנת באמצעות פעולת השיתוף. שתפו את הקובץ עם MiniApps, ולאחר מכן השתמשו בערך command.id בפעולה ״קבלת תוצאת MiniApp״."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为已安装的 MiniApp 准备共享请求。将文件共享到 MiniApps，然后在“获取 MiniApp 结果”中使用其 command.id。"
+          }
+        }
+      }
+    },
+    "The shared action could not finish. Cancel and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shared action could not finish. Cancel and try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה להשלים את הפעולה. בטלו ונסו שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享操作未能完成。请取消后重试。"
+          }
+        }
+      }
+    },
+    "Waiting for a MiniApp result…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for a MiniApp result…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתינים לתוצאה מה־MiniApp…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待 MiniApp 结果…"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

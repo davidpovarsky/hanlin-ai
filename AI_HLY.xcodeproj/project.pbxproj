@@ -714,7 +714,7 @@
 		};
 		AC1A2FD9C72C61B8DF6EAB53 = {
 			"isa" = "PBXBuildFile";
-			"productRef" = "AC1900000000000000000041";
+			"productRef" = "AC1900000000000000000064";
 		};
 		AC1A2EDEB75BFF977C66EBE8 = {
 			"isa" = "PBXBuildFile";
@@ -3611,7 +3611,7 @@
 			"name" = "HanlinMiniAppsShare";
 			"packageProductDependencies" = (
 				"C10000000000000000000019",
-				"AC1900000000000000000041",
+				"AC1900000000000000000064",
 				"AC1900000000000000000040",
 			);
 			"productName" = "HanlinMiniAppsShare";
@@ -6140,6 +6140,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AC1900000000000000000001;
 			productName = HanlinExpoWidgetsExtension;
+		};
+		AC1900000000000000000064 = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1900000000000000000001;
+			productName = HanlinMiniAppShareUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 

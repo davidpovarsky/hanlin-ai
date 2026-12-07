@@ -1,0 +1,18 @@
+test_adding_adapter_to_legacy_share_or_main_app_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected) ... ok
+test_duplicate_adapter_declaration_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected) ... ok
+test_optional_adapter_has_one_shipping_owner (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner) ... ok
+test_original_extension_generator_is_idempotent (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent) ... FAIL
+test_stale_plain_share_dependency_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected) ... ok
+
+======================================================================
+FAIL: test_original_extension_generator_is_idempotent (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-share-3be487f3/Scripts/SDK/tests/test_miniapp_share_adapter.py", line 44, in test_original_extension_generator_is_idempotent
+    self.assertEqual(rendered, self.text)
+AssertionError: '// ![265037 chars]t\t\t"OTHER_SWIFT_FLAGS" = (\n\t\t\t\t\t"$(inh[52850 chars]n}\n' != '// ![265037 chars]t\t\tOTHER_SWIFT_FLAGS = ("$(inherited)",);\n\[52802 chars]n}\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.724s
+
+FAILED (failures=1)

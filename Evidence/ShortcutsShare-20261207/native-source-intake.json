@@ -1,0 +1,15 @@
+{
+  "evidenceCommit": "3783fb8100deb66f53c49d6b8727369b267308f4",
+  "evidenceArchiveSHA256": "7cbaa1032f05d25efcafce9eeb581f16f4754274490e95aca35c3ebae1230068",
+  "mappedFiles": 409,
+  "equalFiles": 408,
+  "differences": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "nativeSHA256": "b28b48ad20cf62a99712005e1a9bbbe553fab637ebfdbe948386e000efbf9168",
+      "currentSHA256": "223b43e095c5efc157c581f8b0c81a82d5f83417d9a34d7e1849119dcf5b9f47"
+    }
+  ],
+  "testedCases": 104,
+  "classification": "Original native source mapping, not full app/system Shortcuts acceptance"
+}

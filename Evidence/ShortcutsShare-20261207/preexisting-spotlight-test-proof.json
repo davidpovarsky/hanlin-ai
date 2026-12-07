@@ -1,0 +1,11 @@
+{
+  "baseline": "51db01e0dec0b41efe585e3e3a68bc3b11a9c1a6",
+  "sourcePath": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+  "sourceSHA256": "f2ca8b3b2452d1791fc407b21edb300a529f601f75be2401351d3bd2aed0b1a9",
+  "sourceUnchanged": true,
+  "originalTestSHA256": "959f0d685856fb2a52987f1ab2efeb03541a4dfb5d9ed5475a4e4f6fee9cf0f8",
+  "case": "test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps",
+  "result": "ERROR: original assertion searches obsolete global guard; baseline source uses explicit supportsProduct(publicationProductIdentifier) plus transfer guard.",
+  "scope": "Exact first failure reproduced against original51db file with unchanged original test. This is not a whole-baseline suite or source behavioral proof.",
+  "action": "Keep original failure visible; hand off source-inspection test update to existing MiniApps catalog owner. No source guard or assertion weakened."
+}

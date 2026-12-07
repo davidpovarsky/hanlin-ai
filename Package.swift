@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
         .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
         .library(name: "HanlinShareExtensionUI", targets: ["HanlinShareExtensionUI"]),
+        .library(name: "HanlinMiniAppShareUI", targets: ["HanlinMiniAppShareUI"]),
         .library(name: "HanlinNotificationExtension", targets: ["HanlinNotificationExtension"]),
         .library(name: "HanlinTranslationUI", targets: ["HanlinTranslationUI"]),
         .library(name: "HanlinKeyboardUI", targets: ["HanlinKeyboardUI"]),
@@ -176,6 +177,11 @@ let package = Package(
             dependencies: [.target(name: "HanlinNotificationExtension")],
             path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests"
         ),
+        .testTarget(
+            name: "HanlinMiniAppShareUITests",
+            dependencies: [.target(name: "HanlinMiniAppShareUI"), .target(name: "HanlinShareExtensionUI"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinPlatformContracts")],
+            path: "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests"
+        ),
         .target(
             name: "HanlinCameraCaptureUI",
             path: "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI"
@@ -184,6 +190,11 @@ let package = Package(
             name: "HanlinShareExtensionUI",
             dependencies: [.target(name: "HanlinExtensionContracts"), .target(name: "HanlinScriptStore"), .target(name: "HanlinLocalization")],
             path: "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI"
+        ),
+        .target(
+            name: "HanlinMiniAppShareUI",
+            dependencies: [.target(name: "HanlinShareExtensionUI"), .target(name: "HanlinTranslationUI"), .target(name: "HanlinExtensionContracts"), .target(name: "HanlinScriptStore"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinLocalization")],
+            path: "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI"
         ),
         .target(
             name: "HanlinNotificationExtension",

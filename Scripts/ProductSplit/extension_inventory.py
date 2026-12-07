@@ -14,6 +14,11 @@ class ExtensionSpec:
     mini_folder: str
     suffix: str
     sdk_product: str
+    mini_sdk_product: str | None = None
+
+    @property
+    def mini_product(self):
+        return self.mini_sdk_product or self.sdk_product
 
     @property
     def template_target(self):
@@ -25,7 +30,7 @@ class ExtensionSpec:
 
 EXTENSIONS = (
     ExtensionSpec("widgets", "HanlinScriptingWidgets", "HanlinMiniAppsWidgets", "Widgets", "widgets", "HanlinWidgetUI"),
-    ExtensionSpec("share", "ChavrusaChatShare", "HanlinMiniAppsShare", "Share", "share", "HanlinShareExtensionUI"),
+    ExtensionSpec("share", "ChavrusaChatShare", "HanlinMiniAppsShare", "Share", "share", "HanlinShareExtensionUI", "HanlinMiniAppShareUI"),
     ExtensionSpec("translation", "ChavrusaChatTranslationProvider", "HanlinMiniAppsTranslationProvider", "Translation", "translation-provider", "HanlinTranslationUI"),
     ExtensionSpec("notification", "ChavrusaChatNotificationService", "HanlinMiniAppsNotificationService", "Notification", "notification-service", "HanlinNotificationExtension"),
     ExtensionSpec("keyboard", None, "HanlinMiniAppsKeyboard", "Keyboard", "keyboard", "HanlinKeyboardUI"),

@@ -1,0 +1,25 @@
+test_capture_cannot_be_embedded_in_plugins (original_system_extension_tests.SystemExtensionTargetsTests.test_capture_cannot_be_embedded_in_plugins) ... ok
+test_complete_actual_shipping_graph_and_source_metadata (original_system_extension_tests.SystemExtensionTargetsTests.test_complete_actual_shipping_graph_and_source_metadata) ... ok
+test_each_export_selects_exactly_its_five_or_eight_owned_bundles (original_system_extension_tests.SystemExtensionTargetsTests.test_each_export_selects_exactly_its_five_or_eight_owned_bundles) ... ok
+test_missing_target_or_capture_intent_link_is_rejected (original_system_extension_tests.SystemExtensionTargetsTests.test_missing_target_or_capture_intent_link_is_rejected) ... ok
+test_new_system_surfaces_do_not_acquire_hanlin_shipping_or_registration (original_system_extension_tests.SystemExtensionTargetsTests.test_new_system_surfaces_do_not_acquire_hanlin_shipping_or_registration) ... ok
+test_original_ten_signing_roles_and_profile_names_are_unchanged (original_system_extension_tests.SystemExtensionTargetsTests.test_original_ten_signing_roles_and_profile_names_are_unchanged) ... ok
+test_registration_scope_and_capture_entitlements_are_exact (original_system_extension_tests.SystemExtensionTargetsTests.test_registration_scope_and_capture_entitlements_are_exact) ... ok
+test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps (original_system_extension_tests.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps) ... ERROR
+test_wrong_owner_or_duplicate_embedding_is_rejected (original_system_extension_tests.SystemExtensionTargetsTests.test_wrong_owner_or_duplicate_embedding_is_rejected) ... ok
+
+======================================================================
+ERROR: test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps (original_system_extension_tests.SystemExtensionTargetsTests.test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-share-3be487f3/Scripts/SDK/tests/test_system_extension_targets.py", line 112, in test_shared_publication_and_camera_ui_are_gated_to_standalone_miniapps
+    self.assertLess(reconcile.index("guard Self.isAvailableForCurrentProduct else { return }"),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.307s
+
+FAILED (errors=1)
+
+Original native Swift generation method not invoked on Linux; actual native manifest/root generator proof recorded separately.

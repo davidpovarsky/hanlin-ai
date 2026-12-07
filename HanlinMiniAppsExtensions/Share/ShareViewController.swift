@@ -1,6 +1,6 @@
 import HanlinExtensionContracts
-import HanlinShareExtensionUI
+import HanlinMiniAppShareUI
 
-final class ShareViewController: HanlinShareViewController {
+final class ShareViewController: HanlinMiniAppShareViewController {
     override var hostConfiguration: HanlinExtensionHostConfiguration { .miniapps }
 }

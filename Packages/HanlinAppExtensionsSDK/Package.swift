@@ -6,6 +6,7 @@ let package = Package(
     platforms: [.iOS("27.0"), .macOS(.v26)],
     products: [
         .library(name: "HanlinShareExtensionUI", targets: ["HanlinShareExtensionUI"]),
+        .library(name: "HanlinMiniAppShareUI", targets: ["HanlinMiniAppShareUI"]),
         .library(name: "HanlinNotificationExtension", targets: ["HanlinNotificationExtension"]),
         .library(name: "HanlinTranslationUI", targets: ["HanlinTranslationUI"]),
         .library(name: "HanlinKeyboardUI", targets: ["HanlinKeyboardUI"]),
@@ -19,10 +20,27 @@ let package = Package(
     ],
     targets: [
         .testTarget(name: "HanlinNotificationExtensionTests", dependencies: ["HanlinNotificationExtension"]),
+        .testTarget(name: "HanlinMiniAppShareUITests", dependencies: [
+            "HanlinMiniAppShareUI",
+            "HanlinShareExtensionUI",
+            .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
+            .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
+            .product(name: "HanlinScriptContracts", package: "HanlinPlatform"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ]),
         .target(name: "HanlinCameraCaptureUI"),
         .target(name: "HanlinShareExtensionUI", dependencies: [
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
             .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
+            .product(name: "HanlinLocalization", package: "HanlinPresentationSDK")
+        ]),
+        .target(name: "HanlinMiniAppShareUI", dependencies: [
+            "HanlinShareExtensionUI",
+            "HanlinTranslationUI",
+            .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
+            .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
+            .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
             .product(name: "HanlinLocalization", package: "HanlinPresentationSDK")
         ]),
         .target(name: "HanlinNotificationExtension", dependencies: [
