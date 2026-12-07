@@ -1,0 +1,102 @@
+{
+  "schema": "hanlin.action-schema-registration-peer-review.v1",
+  "reviewer": "/root/miniapps_share",
+  "sourceCommit": "f3d9e159caf131310a0e3a0e10831e8b6dc15986",
+  "scope": "Independent read-only review of the original registration preservation patch and its test oracles. No source modification or test rerun.",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "sha256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536"
+    }
+  ],
+  "conclusion": "SOURCE_REVIEW_CLEAR_FOR_DECLARED_TYPED_CONTRACT_PRESERVATION",
+  "findings": [
+    {
+      "id": "reuse-and-compatibility",
+      "result": "CLEAR",
+      "detail": "One private actionSchema helper serializes the original HanlinJSONValue through its canonical codec and decodes the original HanlinJSONSchemaDocument. Both inputSchema/outputSchema use it. Omitted input retains the original empty-object draft2020-12 contract; omitted output remains nil. Present malformed structural schemas propagate errors. Existing action IDs, handlers, capabilities, ordering, descriptor.validate and package graph remain unchanged."
+    },
+    {
+      "id": "precision-oracle",
+      "result": "CLEAR",
+      "detail": "The corrected fixture uses binary64-exact0.125 and Int64 9007199254740993. Independent literal expected input canonical bytes avoid parsing both sides into the same rounded oracle. The same checks cover direct registration, original canonical catalog and descriptor encode/decode validation. This proves original typed canonical values, not arbitrary lexical decimal precision."
+    },
+    {
+      "id": "error-oracles-and-controls",
+      "result": "CLEAR",
+      "detail": "Four added methods expand to16 cases: two runtime-profile registration cases, legacy default, declared dialect metadata and twelve malformed field/value combinations. Malformed cases require original invalidSchema, not any error; positive legacy and declared-schema controls exercise the same registration path. Existing tests/assertions remain unchanged, with only optional helper actions input retaining its old default."
+    },
+    {
+      "id": "limits-and-final-validation",
+      "result": "CLEAR_WITH_SCOPE",
+      "detail": "Original canonical limits apply in value.canonicalJSONData and HanlinJSONSchemaDocument.decodeCanonicalJSON. Final HanlinAppDescriptor.validate rechecks both schemas through canonicalJSONData (HanlinDescriptors.swift1065–1084,1120–1133), including growth from inserted default $schema. Limits are depth64, objectmembers4096, arrayitems65536, string/payload1048576bytes, key16384bytes and100000nodes. No new validator, store or quota implementation."
+    }
+  ],
+  "originalBoundaryNotes": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "anchors": [
+        3,
+        33,
+        712,
+        728,
+        747
+      ],
+      "detail": "HanlinJSONValue is Int64 plus finite Double. Canonical encoding validates nodes/depth/member/string bounds before encoding, but aggregate payload bytes are checked after text/Data construction. The patch does not prove a new pre-allocation aggregate-memory bound."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "anchors": [
+        231,
+        265,
+        315,
+        322,
+        328,
+        330,
+        337
+      ],
+      "detail": "Original raw manifest decoding uses ManifestJSONValue via Codable: Int64 first, then finite Double, recursive arrays and HanlinObject. This peer review does not claim arbitrary exact-decimal/raw lexical or duplicate-key preservation from JSONDecoder."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+      "anchors": [
+        108,
+        113,
+        134,
+        135,
+        138
+      ],
+      "detail": "Original archive policy precedes script.json Data and JSONDecoder. This two-file patch is not a new raw-manifest ingress parser."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "anchors": [
+        6,
+        73,
+        89,
+        110,
+        139
+      ],
+      "detail": "Original contract requires an object root, preserves valid declared absolute-URI dialect metadata and inserts default dialect when absent. Accepting custom dialect metadata does not establish engine support or terminal semantic validation."
+    }
+  ],
+  "testing": {
+    "peerExecuted": false,
+    "ownerReportedNativeScope": "Root separately reported5 selected methods/17 expanded cases PASS on Mac1 Xcode27.0 Swift6.4.0 macOS27, with63 inputs unchanged and PGID63126 closed. This review neither repeats nor broadens that evidence.",
+    "notEstablished": [
+      "Actual Expo/NativeScript engine execution",
+      "iOS Share/Snippet roundtrip",
+      "Terminal output evaluated against outputSchema",
+      "Form-rule acceptance",
+      "Arbitrary lexical decimal fidelity",
+      "Raw manifest duplicate-key policy",
+      "Physical device behavior"
+    ]
+  },
+  "recommendation": "Intake the focused source preservation change and its separately verified native evidence. Keep terminal semantic-validation integration, binding and authority work as the next distinct source gate; no rerun of the already accepted17 is requested by this review.",
+  "recordedAtUTC": "2026-12-07T23:34:44.400814+00:00"
+}
