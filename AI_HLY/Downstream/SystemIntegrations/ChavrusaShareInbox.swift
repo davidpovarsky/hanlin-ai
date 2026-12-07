@@ -1,6 +1,7 @@
 import HanlinExtensionContracts
 import HanlinLocalization
 import Foundation
+import CoreFoundation
 import CryptoKit
 import Darwin
 import UniformTypeIdentifiers
@@ -356,15 +357,19 @@ extension ChavrusaShareInbox {
         return .init(id: item.id, batchID: batchID, archive: destination, stagingDirectory: directory)
     }
 
-    func nextPackageImport(excluding handled: Set<UUID>) throws -> HanlinOwnedPackageImport? {
+    func nextPackageImport(excluding handled: Set<UUID>) throws -> (selection: HanlinOwnedPackageImport?, failed: Set<UUID>) {
+        var failed = Set<UUID>()
         for batch in try ownedStore().scan().batches {
             for item in batch.items where !handled.contains(item.id) && HanlinSharedPackageAdmission.isCandidate(item) {
-                if let candidate = try preparePackageImport(batchID: batch.id, itemID: item.id) {
-                    return candidate
-                }
+                do {
+                    if let candidate = try preparePackageImport(batchID: batch.id, itemID: item.id) {
+                        return (candidate, failed)
+                    }
+                } catch is CancellationError { throw CancellationError() }
+                catch { failed.insert(item.id) }
             }
         }
-        return nil
+        return (nil, failed)
     }
 
     func discardPackageImport(_ selection: HanlinOwnedPackageImport) {
@@ -382,8 +387,21 @@ final class HanlinPackageIngressCoordinator {
     static let shared = HanlinPackageIngressCoordinator()
     private(set) var revision = 0
     private(set) var active = false
+    private(set) var failedItemCount = 0
+    private var failedItems = Set<UUID>()
     private var openingURLs = Set<URL>()
     private let reviewedKey = "HanlinPackageIngress.reviewed.v1"
+
+    private init() {
+        // No payload, path, or trust decision crosses this notification.
+        // It only wakes a rescan of the authenticated local App Group store.
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),
+            nil, { _, _, _, _, _ in
+                Task { @MainActor in HanlinPackageIngressCoordinator.shared.signal() }
+            }, "com.hanlin.miniapps.package-ingress" as CFString, nil, .deliverImmediately)
+    }
+
+    func signal() { revision += 1 }
 
     func stage(_ url: URL, configuration: HanlinExtensionHostConfiguration,
                completion: @escaping @MainActor (Error?) -> Void) {
@@ -411,11 +429,16 @@ final class HanlinPackageIngressCoordinator {
               platform.activity != .installing, platform.activity != .importing else { return nil }
         active = true
         do {
-            guard let selection = try await ChavrusaShareInbox.shared.nextPackageImport(excluding: reviewed) else {
+            let scan = try await ChavrusaShareInbox.shared.nextPackageImport(excluding: reviewed.union(failedItems))
+            failedItems.formUnion(scan.failed)
+            failedItemCount = failedItems.count
+            guard let selection = scan.selection else {
                 active = false
                 return nil
             }
-            guard !Task.isCancelled, !platform.hasImportPresentation else {
+            guard !Task.isCancelled, !platform.hasImportPresentation,
+                  !platform.isTransferringProductData,
+                  platform.activity != .installing, platform.activity != .importing else {
                 await ChavrusaShareInbox.shared.discardPackageImport(selection)
                 active = false
                 return nil
@@ -436,11 +459,15 @@ final class HanlinPackageIngressCoordinator {
                 active = false
                 return nil
             }
-            guard !Task.isCancelled, !platform.hasImportPresentation else {
+            guard !Task.isCancelled, !platform.hasImportPresentation,
+                  !platform.isTransferringProductData,
+                  platform.activity != .installing, platform.activity != .importing else {
                 await ChavrusaShareInbox.shared.discardPackageImport(selection)
                 active = false
                 return nil
             }
+            failedItems.remove(itemID)
+            failedItemCount = failedItems.count
             return selection
         } catch {
             active = false

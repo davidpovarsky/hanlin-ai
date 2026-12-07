@@ -120,6 +120,16 @@ struct HanlinMiniAppsWindow: View {
         HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
     }
 
+    private var packageIngressTrigger: Int? {
+        guard bootstrap.phase == .ready, ingressScenePhase == .active,
+              externalRequestID == nil, !showsImport, foreground.presentation == nil,
+              !HanlinScriptingPlatform.shared.hasImportPresentation,
+              !HanlinScriptingPlatform.shared.isTransferringProductData,
+              HanlinScriptingPlatform.shared.activity != .installing,
+              HanlinScriptingPlatform.shared.activity != .importing else { return nil }
+        return packageIngress.revision
+    }
+
     var body: some View {
         Group {
             Group {
@@ -163,15 +173,16 @@ struct HanlinMiniAppsWindow: View {
                     incomingURLs.append(url)
                 }
             }
-            .task(id: bootstrap.phase == .ready && ingressScenePhase == .active
-                    ? packageIngress.revision : nil) {
-                guard bootstrap.phase == .ready, ingressScenePhase == .active,
-                      externalRequestID == nil, !showsImport else { return }
+            .task(id: packageIngressTrigger) {
+                guard packageIngressTrigger != nil else { return }
                 do {
                     if let selection = try await packageIngress.claimNext(platform: .shared) {
                         ownedPackageImport = selection
                         importAttemptID = nil
                         showsImport = true
+                    }
+                    if !showsImport, packageIngress.failedItemCount > 0 {
+                        packageIngressError = "Some shared packages could not be read. Their files were kept in Shared Items for retry."
                     }
                 } catch is CancellationError { }
                 catch { packageIngressError = error.localizedDescription }
@@ -217,8 +228,8 @@ struct HanlinMiniAppsWindow: View {
                         foreground.error = error.localizedDescription
                     }
                 } else if SplitCompanionCatalogRoute.matches(url) {
-                    // The existing root is already the catalog. Never execute an
-                    // action or discard an in-flight operation on a catalog wake.
+                    // A catalog wake is also a signal to recheck durable imports.
+                    packageIngress.signal()
                 } else {
                     await foreground.open(url)
                 }
