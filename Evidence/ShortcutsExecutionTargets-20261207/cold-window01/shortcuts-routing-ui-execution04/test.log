@@ -1,0 +1,24 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/xcode-derived/Build/Products/HanlinShareSystemLab-shortcuts-routing-ui-execution04.xctestrun -destination "platform=iOS Simulator,id=1BD85C21-37D8-42FB-85A8-369C6D01FE63" -resultBundlePath /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution04/Tests.xcresult -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 "-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute"
+
+Writing result bundle at path:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution04/Tests.xcresult
+
+2026-12-07 22:04:26.525059+0100 HanlinShareSystemTests-Runner[35089:28703803] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-07 22:04:31.707.
+Test Suite 'HanlinShareSystemTests.xctest' started at 2026-12-07 22:04:31.707.
+Test Suite 'HanlinShareSystemTests' started at 2026-12-07 22:04:31.708.
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' started.
+    t =     0.02s Start Test at 2026-12-07 22:04:31.726
+    t =     0.08s Set Up
+SYSTEM_SHORTCUT_UI_STEP 0 com.apple.shortcuts tap
+    t =     0.09s Waiting 12.0s for Button (First Match) to exist
+objc[35089]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1097c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1097fc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     1.18s         Checking existence of `Button (First Match)`
+    t =     1.45s Get number of matches for: Elements matching predicate 'label == "play"'
+    t =     1.60s Find the Button (First Match)
+    t =     1.65s Tap "play" Button
+    t =     1.65s     Wait for com.apple.shortcuts to idle
+** BUILD INTERRUPTED **

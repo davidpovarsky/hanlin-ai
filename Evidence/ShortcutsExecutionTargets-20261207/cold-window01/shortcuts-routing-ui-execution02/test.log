@@ -1,0 +1,363 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/xcode-derived/Build/Products/HanlinShareSystemLab-shortcuts-routing-ui-execution02.xctestrun -destination "platform=iOS Simulator,id=1BD85C21-37D8-42FB-85A8-369C6D01FE63" -resultBundlePath /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution02/Tests.xcresult -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 "-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute"
+
+Writing result bundle at path:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution02/Tests.xcresult
+
+2026-12-07 22:00:54.696311+0100 HanlinShareSystemTests-Runner[28620:28678768] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-07 22:01:07.085.
+Test Suite 'HanlinShareSystemTests.xctest' started at 2026-12-07 22:01:07.093.
+Test Suite 'HanlinShareSystemTests' started at 2026-12-07 22:01:07.094.
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' started.
+    t =     0.05s Start Test at 2026-12-07 22:01:07.147
+    t =     0.15s Set Up
+SYSTEM_SHORTCUT_UI_STEP 0 com.apple.shortcuts tap
+    t =     0.17s Waiting 12.0s for Button (First Match) to exist
+objc[28620]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1067ec310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106678398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     1.18s         Checking existence of `Button (First Match)`
+    t =     1.61s Get number of matches for: Elements matching predicate 'label == "Play, share"'
+    t =     1.76s Find the Button (First Match)
+    t =     2.27s Tap "shortcut.button.run" Button
+    t =     2.27s     Wait for com.apple.shortcuts to idle
+    t =     2.30s     Find the "shortcut.button.run" Button
+    t =     2.45s     Check for interrupting elements affecting "shortcut.button.run" Button
+    t =     2.71s     Synthesize event
+    t =     3.31s     Wait for com.apple.shortcuts to idle
+    t =    10.86s Find the Application 'com.apple.shortcuts'
+    t =    11.21s Added attachment named 'Signed Shortcut observed UI step 0: tap'
+    t =    11.22s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =    11.46s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =    11.51s Added attachment named 'Signed Shortcut observed UI step 0: tap hierarchy'
+    t =    11.51s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =    11.71s Requesting snapshot of accessibility hierarchy for app with pid 28064
+SYSTEM_SHORTCUT_UI_HIERARCHY 0
+Attributes: Application, 0x10abec640, pid: 28064, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x10abec640, pid: 28064, label: 'Shortcuts'
+    Window (Main), 0x107b97200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107b970c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107b97700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107b975c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107b97840, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x107b97980, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x107b97c00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x107b97ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x107b97d40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x107b95b80, {{0.0, 0.0}, {402.0, 874.0}}
+                    NavigationBar, 0x107b94c80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'share'
+                      Button, 0x107b95040, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                      Button, 0x107b95180, {{165.7, 73.7}, {44.7, 20.7}}, label: 'share, Actions Menu'
+                      Button, 0x107b94f00, {{327.7, 66.0}, {54.3, 36.0}}, label: 'Editor'
+                    Other, 0x107b97e80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x107b94a00, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x107b943c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'editor'
+                          Other, 0x107b94500, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x107b97340, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x107b97480, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113534000, {{-100.0, -100.0}, {602.0, 1074.0}}
+                              Other, 0x113534140, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x113534280, {{0.0, 0.0}, {402.0, 156.0}}
+                              Other, 0x1135343c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113534500, {{32.0, 148.0}, {338.0, 240.0}}
+                              Other, 0x113534640, {{32.0, 148.0}, {338.0, 240.0}}
+                                Other, 0x113534780, {{32.0, 148.0}, {338.0, 240.0}}
+                                  StaticText, 0x1135348c0, {{56.0, 240.8}, {290.0, 54.3}}, label: 'Preparing support for Describe a Shortcut'
+                              Other, 0x113534a00, {{32.0, 148.0}, {338.0, 240.0}}
+                              Other, 0x113534b40, {{115.0, 404.0}, {172.0, 28.0}}
+                                Other, 0x113534c80, {{115.0, 404.0}, {172.0, 28.0}}
+                                  Button, 0x113534dc0, {{115.0, 404.0}, {172.0, 28.0}}, label: 'Report a Concern'
+                                    StaticText, 0x113534f00, {{156.3, 409.0}, {120.7, 18.0}}, label: 'Report a Concern'
+                              Other, 0x113535040, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x113535180, {{396.0, 422.7}, {3.0, 386.3}}
+                              Other, 0x1135352c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x113535400, {{396.0, 422.7}, {3.0, 386.3}}
+                    Toolbar, 0x113535540, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x113535680, {{0.0, 0.0}, {402.0, 874.0}}
+                Toolbar, 0x1135357c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x113535900, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113535a40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113535b80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113535cc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113535e00, {{20.0, 907.0}, {362.0, 125.0}}
+              Other, 0x113535f40, {{20.0, 907.0}, {362.0, 125.0}}
+                Other, 0x113536080, {{20.0, 907.0}, {362.0, 125.0}}
+                  Other, 0x1135361c0, {{20.0, 907.0}, {362.0, 787.0}}
+                    Other, 0x113536300, {{20.0, 907.0}, {362.0, 787.0}}
+                  Other, 0x113536440, {{20.0, 907.0}, {362.0, 874.0}}
+                    Other, 0x113536580, {{20.0, 907.0}, {362.0, 63.0}}
+                      Other, 0x1135366c0, {{32.0, 924.0}, {338.0, 46.0}}
+                        Other, 0x113536800, {{32.0, 924.0}, {338.0, 46.0}}
+                          Other, 0x113536940, {{32.0, 924.0}, {338.0, 46.0}}
+                          SearchField, 0x113536a80, {{40.0, 925.0}, {322.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                            Button, 0x113536bc0, {{328.7, 936.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                            Image, 0x113536d00, {{52.0, 937.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                            Button, 0x113536e40, {{328.7, 936.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                    Other, 0x113536f80, {{20.0, 972.0}, {362.0, 50.0}}
+                      Button, 0x1135370c0, {{39.0, 970.7}, {50.0, 50.0}}, label: 'undo', Disabled
+                      Button, 0x113537200, {{107.7, 970.7}, {50.0, 50.0}}, label: 'redo', Disabled
+                      Button, 0x113537340, {{176.3, 972.0}, {50.0, 50.0}}, label: 'info'
+                      Button, 0x113537480, {{245.0, 969.3}, {50.0, 50.0}}, label: 'Share'
+                      Button, 0x1135375c0, {{313.7, 972.0}, {50.0, 50.0}}, label: 'play'
+                  Other, 0x113537700, {{171.0, 913.3}, {60.0, 4.0}}
+                Other, 0x113537840, {{20.0, 907.0}, {362.0, 125.0}}
+                  Other, 0x113537980, {{20.0, 907.0}, {362.0, 125.0}}
+                    Other, 0x113537ac0, {{20.0, 907.0}, {362.0, 125.0}}
+                      Other, 0x113537c00, {{20.0, 907.0}, {362.0, 125.0}}
+                        Other, 0x113537d40, {{20.0, 907.0}, {362.0, 125.0}}
+                          Other, 0x113537e80, {{20.0, 907.0}, {362.0, 125.0}}
+                      Other, 0x113538000, {{20.0, 907.0}, {362.0, 125.0}}
+                        Other, 0x113538140, {{20.0, 907.0}, {362.0, 125.0}}
+    Window, 0x113538280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1135383c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113538500, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10abec640, pid: 28064, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x113538640, pid: 28064, label: 'Shortcuts'
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 0 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 1 com.itorah.shortcuts.kit.actionslab assertNotForeground
+SYSTEM_SHORTCUT_UI_STATES 1 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 2 com.apple.shortcuts inspect
+    t =    11.77s Find the Application 'com.apple.shortcuts'
+    t =    12.02s Added attachment named 'Signed Shortcut observed UI step 2: inspect'
+    t =    12.02s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =    12.81s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =    12.85s Added attachment named 'Signed Shortcut observed UI step 2: inspect hierarchy'
+    t =    12.85s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =    13.06s Requesting snapshot of accessibility hierarchy for app with pid 28064
+SYSTEM_SHORTCUT_UI_HIERARCHY 2
+Attributes: Application, 0x1079bf840, pid: 28064, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x1079bf840, pid: 28064, label: 'Shortcuts'
+    Window (Main), 0x10abeef80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10abef0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10abeee40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10abeea80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10abeebc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10abeed00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10abee940, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10abee800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10abee580, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10abeda40, {{0.0, 0.0}, {402.0, 874.0}}
+                    NavigationBar, 0x10abed900, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'share'
+                      Button, 0x10abed7c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                      Button, 0x10abecb40, {{165.7, 73.7}, {44.7, 20.7}}, label: 'share, Actions Menu'
+                      Button, 0x10abecc80, {{327.7, 66.0}, {54.3, 36.0}}, label: 'Editor'
+                    Other, 0x10abee6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10abed680, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10abee1c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'editor'
+                          Other, 0x10abee440, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10abef200, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x10abef340, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113538000, {{-100.0, -100.0}, {602.0, 1074.0}}
+                              Other, 0x113538140, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x113538280, {{0.0, 0.0}, {402.0, 156.0}}
+                              Other, 0x1135383c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113538500, {{32.0, 148.0}, {338.0, 240.0}}
+                              Other, 0x113538640, {{32.0, 148.0}, {338.0, 240.0}}
+                                Other, 0x113538780, {{32.0, 148.0}, {338.0, 240.0}}
+                                  StaticText, 0x1135388c0, {{56.0, 240.8}, {290.0, 54.3}}, label: 'Preparing support for Describe a Shortcut'
+                              Other, 0x113538a00, {{32.0, 148.0}, {338.0, 240.0}}
+                              Other, 0x113538b40, {{115.0, 404.0}, {172.0, 28.0}}
+                                Other, 0x113538c80, {{115.0, 404.0}, {172.0, 28.0}}
+                                  Button, 0x113538dc0, {{115.0, 404.0}, {172.0, 28.0}}, label: 'Report a Concern'
+                                    StaticText, 0x113538f00, {{156.3, 409.0}, {120.7, 18.0}}, label: 'Report a Concern'
+                              Other, 0x113539040, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x113539180, {{396.0, 422.7}, {3.0, 386.3}}
+                              Other, 0x1135392c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x113539400, {{396.0, 422.7}, {3.0, 386.3}}
+                    Toolbar, 0x113539540, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x113539680, {{0.0, 0.0}, {402.0, 874.0}}
+                Toolbar, 0x1135397c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x113539900, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113539a40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113539b80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113539cc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113539e00, {{20.0, 907.0}, {362.0, 125.0}}
+              Other, 0x113539f40, {{20.0, 907.0}, {362.0, 125.0}}
+                Other, 0x11353a080, {{20.0, 907.0}, {362.0, 125.0}}
+                  Other, 0x11353a1c0, {{20.0, 907.0}, {362.0, 787.0}}
+                    Other, 0x11353a300, {{20.0, 907.0}, {362.0, 787.0}}
+                  Other, 0x11353a440, {{20.0, 907.0}, {362.0, 874.0}}
+                    Other, 0x11353a580, {{20.0, 907.0}, {362.0, 63.0}}
+                      Other, 0x11353a6c0, {{32.0, 924.0}, {338.0, 46.0}}
+                        Other, 0x11353a800, {{32.0, 924.0}, {338.0, 46.0}}
+                          Other, 0x11353a940, {{32.0, 924.0}, {338.0, 46.0}}
+                          SearchField, 0x11353aa80, {{40.0, 925.0}, {322.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                            Button, 0x11353abc0, {{328.7, 936.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                            Image, 0x11353ad00, {{52.0, 937.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                            Button, 0x11353ae40, {{328.7, 936.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                    Other, 0x11353af80, {{20.0, 972.0}, {362.0, 50.0}}
+                      Button, 0x11353b0c0, {{39.0, 970.7}, {50.0, 50.0}}, label: 'undo', Disabled
+                      Button, 0x11353b200, {{107.7, 970.7}, {50.0, 50.0}}, label: 'redo', Disabled
+                      Button, 0x11353b340, {{176.3, 972.0}, {50.0, 50.0}}, label: 'info'
+                      Button, 0x11353b480, {{245.0, 969.3}, {50.0, 50.0}}, label: 'Share'
+                      Button, 0x11353b5c0, {{313.7, 972.0}, {50.0, 50.0}}, label: 'play'
+                  Other, 0x11353b700, {{171.0, 913.3}, {60.0, 4.0}}
+                Other, 0x11353b840, {{20.0, 907.0}, {362.0, 125.0}}
+                  Other, 0x11353b980, {{20.0, 907.0}, {362.0, 125.0}}
+                    Other, 0x11353bac0, {{20.0, 907.0}, {362.0, 125.0}}
+                      Other, 0x11353bc00, {{20.0, 907.0}, {362.0, 125.0}}
+                        Other, 0x11353bd40, {{20.0, 907.0}, {362.0, 125.0}}
+                          Other, 0x11353be80, {{20.0, 907.0}, {362.0, 125.0}}
+                      Other, 0x113534000, {{20.0, 907.0}, {362.0, 125.0}}
+                        Other, 0x113534140, {{20.0, 907.0}, {362.0, 125.0}}
+    Window, 0x113534280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1135343c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113534500, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1079bf840, pid: 28064, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x113534640, pid: 28064, label: 'Shortcuts'
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 2 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 3 com.apple.springboard inspect
+    t =    13.14s Find the Application 'com.apple.springboard'
+    t =    13.49s Added attachment named 'Signed Shortcut observed UI step 3: inspect'
+    t =    13.49s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =    13.74s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =    13.78s Added attachment named 'Signed Shortcut observed UI step 3: inspect hierarchy'
+    t =    13.78s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =    14.05s Requesting snapshot of accessibility hierarchy for app with pid 6788
+SYSTEM_SHORTCUT_UI_HIERARCHY 3
+Attributes: Application, 0x107b96f80, pid: 6788, label: ' '
+Element subtree:
+ →Application, 0x107b96f80, pid: 6788, label: ' '
+    Window, 0x1135348c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113537980, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x113537ac0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113537c00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113537d40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113537e80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113537700, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113537840, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x1135370c0, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x113537200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1135375c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113537480, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113537340, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113535540, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x113535680, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x1135357c0, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x113536f80, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x1135366c0, {{154.7, 15.0}, {92.7, 34.7}}
+          Other, 0x113536800, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113536a80, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x113536e40, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x113536bc0, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x113536d00, {{154.3, 14.7}, {93.3, 35.3}}
+          Other, 0x113536940, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113536080, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x113536440, {{143.7, 10.0}, {114.7, 52.0}}
+              Other, 0x113536580, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x1135361c0, {{153.7, 14.0}, {94.7, 36.7}}
+                  Other, 0x113536300, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x113535900, {{153.7, 14.0}, {94.7, 36.7}}
+          Other, 0x113535a40, {{202.7, 28.0}, {9.0, 9.0}}
+    Window, 0x113535f40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113535cc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113535e00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113535b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113534c80, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x113534dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113534f00, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1135352c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SBSwitcherWindow:Main'
+      Other, 0x113535400, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113535180, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113535040, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113534a00, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x113534b40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113538000, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'AppSwitcherContentView'
+                Other, 0x113538140, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113538280, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1135383c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113538500, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'card:com.apple.shortcuts:sceneID:com.apple.shortcuts-B6FEB4AE-0E34-4B1C-98F4-6AD0C6BA564E', label: 'Shortcuts'
+                  Other, 0x113538640, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x113538780, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1135388c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113538a00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x113538b40, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x113538c80, {{0.0, -437.0}, {402.0, 1311.0}}
+                              Other, 0x113538dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x113538f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x113539040, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x113539180, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1135392c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113539400, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x113539540, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x113539680, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x1135397c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                StatusBar, 0x113539900, {{0.0, 0.0}, {402.0, 54.0}}
+                                                  Other, 0x113539a40, {{0.0, 0.0}, {402.0, 54.0}}
+                                                    Other, 0x113539b80, {{0.0, 0.0}, {402.0, 54.0}}
+                                                      StaticText, 0x113539cc0, {{58.3, 21.7}, {47.0, 21.7}}, label: '22:01'
+                                                      Other, 0x113539e00, {{63.3, 14.3}, {36.7, 36.7}}
+                                                      Other, 0x113539f40, {{301.3, 14.3}, {36.7, 36.7}}
+                                                      Other, 0x11353a080, {{277.0, 25.0}, {20.7, 13.7}}, label: 'Mobile Service', value: No signal
+                                                      Other, 0x11353a1c0, {{306.7, 26.0}, {17.3, 12.7}}, identifier: '3 of 3 Wi-Fi bars', value: SSID, 3 of 3 Wi-Fi...
+                                                        Image, 0x11353a300, {{304.0, 23.7}, {23.0, 17.3}}, identifier: 'wifi', label: 'Wi-Fi'
+                                                      Other, 0x11353a440, {{333.0, 25.3}, {29.3, 13.7}}, label: '100 % battery power', value: Not charging
+                                          Other, 0x11353a580, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x11353a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x11353a800, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11353a940, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11353aa80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11353abc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11353ad00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11353ae40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11353af80, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x11353b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11353b200, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11353b340, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x11353b480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11353b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11353b700, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x11353b840, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x11353b980, {{0.0, 0.0}, {134.0, 291.3}}
+        Other, 0x11353bac0, {{0.0, 0.0}, {134.0, 291.3}}
+    Window, 0x11353bc00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11353bd40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11353be80, {{0.0, 0.0}, {402.0, 874.0}}
+    Window (Main), 0x11446c000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11446c140, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x11446c280, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x11446c3c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11446c500, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x11446c640, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11446c780, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x107b96f80, pid: 6788, label: ' '
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x11446c8c0, pid: 6788, label: ' '
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 3 host=1 shortcuts=4
+    t =    14.10s Tear Down
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' passed (14.101 seconds).
+Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 22:01:21.248.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.101 (14.155) seconds
+Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 22:01:21.251.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.101 (14.158) seconds
+Test Suite 'Selected tests' passed at 2026-12-07 22:01:21.252.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.101 (14.167) seconds
+2026-12-07 22:01:21.744 xcodebuild[28483:28677226] [MT] IDETestOperationsObserverDebug: 31.015 elapsed -- Testing started completed.
+2026-12-07 22:01:21.744 xcodebuild[28483:28677226] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-07 22:01:21.744 xcodebuild[28483:28677226] [MT] IDETestOperationsObserverDebug: 31.015 sec, +31.015 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution02/Tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

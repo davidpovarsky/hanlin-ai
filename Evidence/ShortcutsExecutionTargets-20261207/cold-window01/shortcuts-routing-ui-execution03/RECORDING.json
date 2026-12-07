@@ -1,0 +1,21 @@
+{
+  "pid": 32770,
+  "pgid": 32770,
+  "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "args": [
+    "xcrun",
+    "simctl",
+    "io",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "recordVideo",
+    "--codec=h264",
+    "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution03/ObservedWorkflow.mov"
+  ],
+  "startedAt": 1796677350.0993311,
+  "stopRequestedAt": 1796677429.32374,
+  "stopSignal": "SIGINT",
+  "code": 0,
+  "finishedAt": 1796677429.341116,
+  "bytes": 3201628,
+  "sha256": "18d878c911c1bb3b0b41c6fedf3a302f0452d0be35871ff77babd349ed443a88"
+}

@@ -1,0 +1,56 @@
+{
+  "code": -15,
+  "timeout": true,
+  "failure": null,
+  "seconds": 46.010392904281616,
+  "burstDeadline": 1796677530.8265548,
+  "deadlineFired": false,
+  "purpose": "Run the retained14-action shortcut using its observed actual editor play button; record native Prepare action/query routing and any current picker/error without launching the host foreground.",
+  "inspectionOnly": true,
+  "sourceUnchanged": true,
+  "candidateUnchanged": true,
+  "events": [
+    "SYSTEM_SHORTCUT_UI_STEP 0 com.apple.shortcuts tap"
+  ],
+  "tail": [
+    "Test Suite 'HanlinShareSystemTests.xctest' started at 2026-12-07 22:04:31.707.",
+    "Test Suite 'HanlinShareSystemTests' started at 2026-12-07 22:04:31.708.",
+    "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' started.",
+    "    t =     0.02s Start Test at 2026-12-07 22:04:31.726",
+    "    t =     0.08s Set Up",
+    "SYSTEM_SHORTCUT_UI_STEP 0 com.apple.shortcuts tap",
+    "    t =     0.09s Waiting 12.0s for Button (First Match) to exist",
+    "objc[35089]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1097c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1097fc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.",
+    "    t =     1.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`",
+    "    t =     1.18s         Checking existence of `Button (First Match)`",
+    "    t =     1.45s Get number of matches for: Elements matching predicate 'label == \"play\"'",
+    "    t =     1.60s Find the Button (First Match)",
+    "    t =     1.65s Tap \"play\" Button",
+    "    t =     1.65s     Wait for com.apple.shortcuts to idle",
+    "** BUILD INTERRUPTED **"
+  ],
+  "freeBytes": 13607247872,
+  "recording": {
+    "pid": 35021,
+    "pgid": 35021,
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "args": [
+      "xcrun",
+      "simctl",
+      "io",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "recordVideo",
+      "--codec=h264",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution04/ObservedWorkflow.mov"
+    ],
+    "startedAt": 1796677455.145431,
+    "stopRequestedAt": 1796677500.942566,
+    "stopSignal": "SIGINT",
+    "code": 0,
+    "finishedAt": 1796677501.1215591,
+    "bytes": 148743,
+    "sha256": "77276656aa67f64301ce01d3ba5ed8589fe70cf08efe9de4fbc4f98c35b4b66a"
+  },
+  "ownTestPGIDAbsent": true,
+  "ownRecorderPGIDAbsent": true
+}

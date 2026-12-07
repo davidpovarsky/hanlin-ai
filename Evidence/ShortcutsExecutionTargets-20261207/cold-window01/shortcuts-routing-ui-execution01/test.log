@@ -1,0 +1,178 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/xcode-derived/Build/Products/HanlinShareSystemLab-shortcuts-routing-ui-execution01.xctestrun -destination "platform=iOS Simulator,id=1BD85C21-37D8-42FB-85A8-369C6D01FE63" -resultBundlePath /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution01/Tests.xcresult -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 "-only-testing:HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute"
+
+Writing result bundle at path:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution01/Tests.xcresult
+
+2026-12-07 21:59:40.421641+0100 HanlinShareSystemTests-Runner[28014:28671650] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-07 21:59:45.065.
+Test Suite 'HanlinShareSystemTests.xctest' started at 2026-12-07 21:59:45.065.
+Test Suite 'HanlinShareSystemTests' started at 2026-12-07 21:59:45.066.
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' started.
+    t =     0.01s Start Test at 2026-12-07 21:59:45.073
+    t =     0.04s Set Up
+SYSTEM_SHORTCUT_UI_STEP 0 com.apple.shortcuts activate
+    t =     0.04s Open com.apple.shortcuts
+    t =     0.04s     Launch com.apple.shortcuts
+    t =     0.11s         Setting up automation session
+objc[28014]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10659c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106550398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     4.20s         Wait for com.apple.shortcuts to idle
+    t =     7.73s Wait for com.apple.shortcuts to become Running Foreground
+    t =     7.73s Find the Application 'com.apple.shortcuts'
+    t =     7.98s Added attachment named 'Signed Shortcut observed UI step 0: activate'
+    t =     7.98s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =     8.12s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =     8.15s Added attachment named 'Signed Shortcut observed UI step 0: activate hierarchy'
+    t =     8.15s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =     8.25s Requesting snapshot of accessibility hierarchy for app with pid 28064
+SYSTEM_SHORTCUT_UI_HIERARCHY 0
+Attributes: Application, 0x109d48140, pid: 28064, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x109d48140, pid: 28064, label: 'Shortcuts'
+    Window (Main), 0x109d48280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x109d483c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x109d48500, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x109d48640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x109d48780, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x109d4bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x109d4bd40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x109d488c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x109d48a00, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x109d4b980, {{0.0, 62.0}, {402.0, 160.0}}, identifier: 'All Shortcuts'
+                        Button, 0x109d4bac0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Library'
+                        Button, 0x109d48b40, {{308.7, 66.0}, {73.3, 36.0}}, label: 'Select'
+                        StaticText, 0x109d48c80, {{16.0, 119.7}, {205.3, 40.7}}, label: 'All Shortcuts'
+                        SearchField, 0x109d4b700, {{16.0, 168.0}, {370.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                          Button, 0x109d4b840, {{352.7, 179.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                          Image, 0x109d497c0, {{28.0, 180.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                          Button, 0x109d49900, {{352.7, 179.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                      Other, 0x109d49a40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x109d4b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x109d49b80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'all_shortcuts_library'
+                            CollectionView, 0x109d4b340, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x109d4b480, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x109d4b0c0, {{0.0, 0.0}, {402.0, 156.0}}
+                              Other, 0x109d4b200, {{0.0, 0.0}, {402.0, 874.0}}
+                              Cell, 0x109d4ae40, {{16.0, 226.0}, {180.0, 112.0}}, label: 'share, 14 actions'
+                                Other, 0x109d4af80, {{16.0, 226.0}, {180.0, 112.0}}
+                                  Other, 0x109d4abc0, {{16.0, 226.0}, {180.0, 112.0}}
+                                    Other, 0x109d4ad00, {{16.0, 226.0}, {180.0, 112.0}}
+                                      Button, 0x109d4aa80, {{16.0, 226.0}, {180.0, 112.0}}, identifier: 'shortcut.button.run', label: 'Play, share'
+                                        Image, 0x109d4a080, {{31.3, 238.7}, {30.0, 30.7}}, identifier: 'app.2.stack.3d.fill', label: 'Two App Rectangles Stacked In Perspective, Filled'
+                                        Button, 0x109d4a1c0, {{151.3, 240.7}, {29.0, 29.0}}, identifier: 'shortcut.button.run', label: 'Play'
+                                        StaticText, 0x109d4a300, {{32.0, 303.0}, {44.3, 20.3}}, label: 'share'
+                              Other, 0x109d4a440, {{0.0, 353.0}, {402.0, 10.0}}
+                              Other, 0x109d4a580, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x109d4a940, {{396.0, 791.0}, {3.0, 22.3}}
+                              Other, 0x109d4a800, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x109d4a6c0, {{334.3, 868.0}, {7.0, 3.0}}
+                              Other, 0x109d49f40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x109d49cc0, {{396.0, 791.0}, {3.0, 22.3}}
+                              Other, 0x109d49e00, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x109d48dc0, {{334.3, 868.0}, {7.0, 3.0}}
+                            Button, 0x109d492c0, {{167.7, 773.0}, {67.0, 67.0}}, identifier: 'main.button.newshortcut', label: 'New Shortcut'
+                      Toolbar, 0x109d49680, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                        Other, 0x109d49540, {{0.0, 0.0}, {402.0, 874.0}}
+                  Toolbar, 0x109d49400, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x109d49180, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x109d49040, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x109d48f00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x109d48140, pid: 28064, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x109d48000, pid: 28064, label: 'Shortcuts'
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 0 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 1 com.itorah.shortcuts.kit.actionslab assertNotForeground
+SYSTEM_SHORTCUT_UI_STATES 1 host=1 shortcuts=4
+SYSTEM_SHORTCUT_UI_STEP 2 com.apple.shortcuts inspect
+    t =     8.29s Find the Application 'com.apple.shortcuts'
+    t =     8.40s Added attachment named 'Signed Shortcut observed UI step 2: inspect'
+    t =     8.40s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =     8.50s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =     8.53s Added attachment named 'Signed Shortcut observed UI step 2: inspect hierarchy'
+    t =     8.53s Requesting snapshot of accessibility hierarchy for app with pid 28064
+    t =     8.63s Requesting snapshot of accessibility hierarchy for app with pid 28064
+SYSTEM_SHORTCUT_UI_HIERARCHY 2
+Attributes: Application, 0x109d48140, pid: 28064, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x109d48140, pid: 28064, label: 'Shortcuts'
+    Window (Main), 0x109d48280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x109d483c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x109d48500, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x109d48640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x109d48780, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x109d4bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x109d4bd40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x109d488c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x109d48a00, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x109d4b980, {{0.0, 62.0}, {402.0, 160.0}}, identifier: 'All Shortcuts'
+                        Button, 0x109d4bac0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Library'
+                        Button, 0x109d48b40, {{308.7, 66.0}, {73.3, 36.0}}, label: 'Select'
+                        StaticText, 0x109d48c80, {{16.0, 119.7}, {205.3, 40.7}}, label: 'All Shortcuts'
+                        SearchField, 0x109d4b700, {{16.0, 168.0}, {370.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                          Button, 0x109d4b840, {{352.7, 179.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                          Image, 0x109d497c0, {{28.0, 180.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                          Button, 0x109d49900, {{352.7, 179.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                      Other, 0x109d49a40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x109d4b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x109d49b80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'all_shortcuts_library'
+                            CollectionView, 0x109d4b340, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x109d4b480, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x109d4b0c0, {{0.0, 0.0}, {402.0, 156.0}}
+                              Other, 0x109d4b200, {{0.0, 0.0}, {402.0, 874.0}}
+                              Cell, 0x109d4ae40, {{16.0, 226.0}, {180.0, 112.0}}, label: 'share, 14 actions'
+                                Other, 0x109d4af80, {{16.0, 226.0}, {180.0, 112.0}}
+                                  Other, 0x109d4abc0, {{16.0, 226.0}, {180.0, 112.0}}
+                                    Other, 0x109d4ad00, {{16.0, 226.0}, {180.0, 112.0}}
+                                      Button, 0x109d4aa80, {{16.0, 226.0}, {180.0, 112.0}}, identifier: 'shortcut.button.run', label: 'Play, share'
+                                        Image, 0x109d4a080, {{31.3, 238.7}, {30.0, 30.7}}, identifier: 'app.2.stack.3d.fill', label: 'Two App Rectangles Stacked In Perspective, Filled'
+                                        Button, 0x109d4a1c0, {{151.3, 240.7}, {29.0, 29.0}}, identifier: 'shortcut.button.run', label: 'Play'
+                                        StaticText, 0x109d4a300, {{32.0, 303.0}, {44.3, 20.3}}, label: 'share'
+                              Other, 0x109d4a440, {{0.0, 353.0}, {402.0, 10.0}}
+                              Other, 0x109d4a580, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x109d4a940, {{396.0, 791.0}, {3.0, 22.3}}
+                              Other, 0x109d4a800, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x109d4a6c0, {{334.3, 868.0}, {7.0, 3.0}}
+                              Other, 0x109d49f40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                Other, 0x109d49cc0, {{396.0, 791.0}, {3.0, 22.3}}
+                              Other, 0x109d49e00, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                Other, 0x109d48dc0, {{334.3, 868.0}, {7.0, 3.0}}
+                            Button, 0x109d492c0, {{167.7, 773.0}, {67.0, 67.0}}, identifier: 'main.button.newshortcut', label: 'New Shortcut'
+                      Toolbar, 0x109d49680, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                        Other, 0x109d49540, {{0.0, 0.0}, {402.0, 874.0}}
+                  Toolbar, 0x109d49400, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x109d49180, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x109d49040, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x109d48f00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x109d48140, pid: 28064, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x109d48000, pid: 28064, label: 'Shortcuts'
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 2 host=1 shortcuts=4
+    t =     8.66s Tear Down
+Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' passed (8.925 seconds).
+Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 21:59:53.998.
+	 Executed 1 test, with 0 failures (0 unexpected) in 8.925 (8.933) seconds
+Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 21:59:54.000.
+	 Executed 1 test, with 0 failures (0 unexpected) in 8.925 (8.935) seconds
+Test Suite 'Selected tests' passed at 2026-12-07 21:59:54.000.
+	 Executed 1 test, with 0 failures (0 unexpected) in 8.925 (8.935) seconds
+2026-12-07 21:59:54.441 xcodebuild[27997:28671434] [MT] IDETestOperationsObserverDebug: 16.034 elapsed -- Testing started completed.
+2026-12-07 21:59:54.441 xcodebuild[27997:28671434] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-07 21:59:54.441 xcodebuild[27997:28671434] [MT] IDETestOperationsObserverDebug: 16.034 sec, +16.034 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution01/Tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,91 @@
+{
+  "atUTC": "2026-12-07T21:07:11.919926+00:00",
+  "xcresults": [
+    {
+      "run": 1,
+      "kind": "summary",
+      "code": 0,
+      "bytes": 1040
+    },
+    {
+      "run": 1,
+      "kind": "tests",
+      "code": 0,
+      "bytes": 1761
+    },
+    {
+      "run": 2,
+      "kind": "summary",
+      "code": 0,
+      "bytes": 1040
+    },
+    {
+      "run": 2,
+      "kind": "tests",
+      "code": 0,
+      "bytes": 1763
+    },
+    {
+      "run": 3,
+      "kind": "summary",
+      "code": 0,
+      "bytes": 1040
+    },
+    {
+      "run": 3,
+      "kind": "tests",
+      "code": 0,
+      "bytes": 1764
+    },
+    {
+      "run": 4,
+      "kind": "summary",
+      "code": 64,
+      "bytes": 420
+    },
+    {
+      "run": 4,
+      "kind": "tests",
+      "code": 64,
+      "bytes": 420
+    }
+  ],
+  "systemLog": {
+    "args": [
+      "xcrun",
+      "simctl",
+      "spawn",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "log",
+      "show",
+      "--last",
+      "10m",
+      "--style",
+      "compact",
+      "--predicate",
+      "eventMessage CONTAINS[c] \"HanlinPrepareMiniAppShareIntent\" OR eventMessage CONTAINS[c] \"com.itorah.shortcuts.kit.actionslab\" OR eventMessage CONTAINS[c] \"LNConnectionErrorDomain\""
+    ],
+    "code": 0,
+    "timeout": false,
+    "bytes": 1731593,
+    "sha256": "25e74f66bf245b5d29085c854ca687af8d9be0f625522e8db7adccf6ac46d3df",
+    "prepareNamedLines": 3,
+    "selectedTail": [
+      "2026-12-07 22:05:01.983 Df SpringBoard[6788:1b6096e] [com.apple.FrontBoard:Process] Removing: <FBApplicationProcess: 0x10b270d80; app<com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner>:35089(v80510D)>",
+      "2026-12-07 22:05:01.984 Df SpringBoard[6788:1b60967] [com.apple.runningboard:monitor] Received state update for 35089 (app<com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner((null))>, none-NotVisible",
+      "2026-12-07 22:05:02.003 Df SpringBoard[6788:19bb9c4] [com.apple.SpringBoard:Workspace] Process exited: <FBApplicationProcess: 0x10b270d80; app<com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner>:35089(v80510D)> -> <RBSProcessExitContext| voluntary>",
+      "2026-12-07 22:05:02.029 Df SpringBoard[6788:1b6097e] [com.apple.UserNotifications:RemoteNotifications] [com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner] com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner application state changed to <RBSProcessState| task:none debug:none>",
+      "2026-12-07 22:05:02.115 Df SpringBoard[6788:19bb9c4] [com.apple.SpringBoard:Common] Application process state changed for com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner: (null)",
+      "2026-12-07 22:05:02.139 Df SpringBoard[6788:19bb9c4] [com.apple.FrontBoard:Scene] Deactivating scene: (FBSceneManager):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default",
+      "2026-12-07 22:05:02.351 Df SpringBoard[6788:19bb9c4] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default][1] Scene deactivated.",
+      "2026-12-07 22:05:02.351 Df SpringBoard[6788:19bb9c4] [com.apple.FrontBoard:Scene] Invalidating scene: (FBSceneManager):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default",
+      "2026-12-07 22:05:02.352 Df SpringBoard[6788:19bb9c4] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default][1] Scene invalidated.",
+      "2026-12-07 22:05:02.371 E  SpringBoard[6788:19bb9c4] [com.apple.FrontBoard:Scene] Ignoring update for invalidated scene: (FBSceneManager):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default",
+      "2026-12-07 22:05:02.472 Df SpringBoard[6788:19bb9c4] [com.apple.SpringBoard:CompanionScenes] [sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default] Host scene invalidated, unregistering all presentations.",
+      "2026-12-07 22:05:02.475 Df SpringBoard[6788:19bb9c4] [com.apple.SpringBoard:CompanionScenes] [sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default] Component invalidated, unregistering all presentations.",
+      "2026-12-07 22:05:02.542 E  SpringBoard[6788:19bb9c4] [com.apple.FrontBoard:Scene] Ignoring update for invalidated scene: (FBSceneManager):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default",
+      "2026-12-07 22:05:02.557 Df SpringBoard[6788:19bb9c4] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x117d8ab80> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationScene: 0x11d90ca50> Tracking scene: <FBScene: 0x117ed2900; (null):sceneID:com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner-default>",
+      "2026-12-07 22:07:14.180 Df log[35988:0] [com.apple.log:] log run noninteractively, parent: 6785 (launchd_sim), args: 'log' 'show' '--last' '10m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] \"HanlinPrepareMiniAppShareIntent\" OR eventMessage CONTAINS[c] \"com.itorah.shortcuts.kit.actionslab\" OR even"
+    ]
+  }
+}
