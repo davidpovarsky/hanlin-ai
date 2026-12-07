@@ -153,7 +153,8 @@ struct HanlinGetInvocationResultTests {
             for _ in 0..<8 {
                 for (id, expected) in [(first.id, "FIRST_ACTUAL_RESULT"), (second.id, "SECOND_ACTUAL_RESULT")] {
                     group.addTask {
-                        #expect(try HanlinInvocationResultFile.read(id, from: cold).data == Data(expected.utf8))
+                        let output = try HanlinInvocationResultFile.read(id, from: cold)
+                        #expect(output.data == Data(expected.utf8))
                     }
                 }
             }
