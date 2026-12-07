@@ -5,6 +5,9 @@ import Observation
 import HanlinPresentationKit
 import HanlinRichUI
 import HanlinLocalization
+#if DEBUG
+import OSLog
+#endif
 
 /// Inline document content uses precisely the same original Markdown and OpenUI
 /// implementations as Hanlin chat. Hosts persist each returned snapshot through
@@ -200,10 +203,25 @@ public struct HanlinRichDocumentEditor: View {
         }
         .sheet(item: $insertion) { template in
             HanlinRichDocumentInsertion(template: template, actions: actions) { input in
+                #if DEBUG
+                HanlinRichInsertionTrace.record(.commitStarted)
+                #endif
                 try await controller.commitPendingChanges()
+                #if DEBUG
+                HanlinRichInsertionTrace.record(.commitFinished)
+                #endif
                 let next = try HanlinRichDocumentAuthoring.appending(template, input: input, to: document)
+                #if DEBUG
+                HanlinRichInsertionTrace.record(.documentAppended)
+                #endif
                 document = next
+                #if DEBUG
+                HanlinRichInsertionTrace.record(.bindingAssigned)
+                #endif
                 try controller.replaceDocument(next)
+                #if DEBUG
+                HanlinRichInsertionTrace.record(.documentReplaced)
+                #endif
             }
         }
         .sheet(isPresented: $editingText) { textEditorSheet }
@@ -455,8 +473,19 @@ private struct HanlinRichDocumentInsertion: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
+                        #if DEBUG
+                        HanlinRichInsertionTrace.record(.addActionEntered)
+                        #endif
                         Task { @MainActor in
-                          guard !isSaving else { return }
+                          #if DEBUG
+                          HanlinRichInsertionTrace.record(.addTaskEntered)
+                          #endif
+                          guard !isSaving else {
+                            #if DEBUG
+                            HanlinRichInsertionTrace.record(.alreadySaving)
+                            #endif
+                            return
+                          }
                           isSaving = true
                           do {
                             let body: String
@@ -467,11 +496,23 @@ private struct HanlinRichDocumentInsertion: View {
                                     .map { $0.label + " | " + $0.value }.joined(separator: "\n")
                             } else { body = content }
                             let heading = template == .table ? firstColumn + " | " + secondColumn : title
+                            #if DEBUG
+                            HanlinRichInsertionTrace.record(.insertStarted)
+                            #endif
                             try await insert(.init(title: heading, content: body,
                                 action: actions.first { $0.id == actionID },
                                 editLabel: String(localized: "Edit content", bundle: HanlinLocalization.bundle)))
+                            #if DEBUG
+                            HanlinRichInsertionTrace.record(.insertFinished)
+                            #endif
                             dismiss()
+                            #if DEBUG
+                            HanlinRichInsertionTrace.record(.dismissRequested)
+                            #endif
                           } catch {
+                            #if DEBUG
+                            HanlinRichInsertionTrace.record(.insertFailed)
+                            #endif
                             self.error = error.localizedDescription
                             isSaving = false
                           }
@@ -484,8 +525,40 @@ private struct HanlinRichDocumentInsertion: View {
         }
         .frame(minWidth: 320, minHeight: 360)
         .interactiveDismissDisabled(isSaving)
+        #if DEBUG
+        .onAppear { HanlinRichInsertionTrace.record(.sheetAppeared) }
+        #endif
     }
 }
+
+#if DEBUG
+/// Temporary, explicitly enabled phase-only diagnostics for the original editor.
+/// No document content, error descriptions, account data or URLs are recorded.
+@MainActor
+private enum HanlinRichInsertionTrace {
+    enum Phase: String {
+        case sheetAppeared, addActionEntered, addTaskEntered, alreadySaving
+        case insertStarted, commitStarted, commitFinished, documentAppended
+        case bindingAssigned, documentReplaced, insertFinished, dismissRequested
+        case insertFailed
+    }
+
+    private static let traceID: String? = {
+        guard let raw = ProcessInfo.processInfo.environment["HANLIN_RICH_INSERT_TRACE_ID"],
+              let value = UUID(uuidString: raw) else { return nil }
+        return value.uuidString
+    }()
+    private static let logger = Logger(
+        subsystem: "com.hanlin.presentation", category: "RichInsertionTrace")
+    private static var eventCount = 0
+
+    static func record(_ phase: Phase) {
+        guard let traceID, eventCount < 96 else { return }
+        eventCount += 1
+        logger.notice("rich-insert id=\(traceID, privacy: .public) phase=\(phase.rawValue, privacy: .public)")
+    }
+}
+#endif
 
 private func localized(_ key: String) -> Text { Text(LocalizedStringKey(key), bundle: HanlinLocalization.bundle) }
 
