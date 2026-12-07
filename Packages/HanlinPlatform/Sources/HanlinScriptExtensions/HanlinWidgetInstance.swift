@@ -230,7 +230,7 @@ extension HanlinScriptExtensionStore {
             var migrations = current.widgetEntityMigrations
             var seen: Set<String> = []
             let activeIDs = Set(templates.map { $0.identity.installedPackageID })
-            let activePresentationIDs = Set(intentEntities.filter { $0.nativePresentation != nil }.map { $0.identity.installedPackageID })
+            let activePresentationIDs = Set(intentEntities.filter { $0.nativePresentation != nil || $0.richPresentation != nil }.map { $0.identity.installedPackageID })
                 .union(translationApps.filter { $0.nativePresentation != nil }.map { $0.identity.installedPackageID })
                 .union(nativePresentations.map { $0.identity.installedPackageID })
             for template in templates {

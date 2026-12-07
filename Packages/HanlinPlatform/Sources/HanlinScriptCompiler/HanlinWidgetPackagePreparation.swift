@@ -43,15 +43,38 @@ public enum HanlinWidgetPackagePreparation {
             encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
             programs["widgets/\(entrypoint.id).json"] = try encoder.encode(program)
         }
-        for (entrypointID, declaration) in try HanlinNativePresentationMetadata.declarations(in: manifest) {
-            guard preview.entrypoints.contains(where: {
-                $0.id == entrypointID && [.appIntent, .translationUI].contains($0.kind)
-            }) else { throw HanlinWidgetProgramError.invalidProgram }
-            let program = try HanlinWidgetCompiler.preparePresentation(declaration, files: files)
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-            programs[HanlinNativePresentationMetadata.artifactPath(for: entrypointID)] = try encoder.encode(program)
+        for (entrypointID, declaration) in try HanlinNativePresentationDeclaration.declarations(in: manifest) {
+            guard let entrypoint = preview.entrypoints.first(where: { $0.id == entrypointID }) else {
+                throw HanlinWidgetProgramError.invalidProgram
+            }
+            programs[HanlinNativePresentationMetadata.artifactPath(for: entrypointID)] =
+                try prepareNativePresentation(declaration, entrypoint: entrypoint, files: files)
         }
         return programs
+    }
+
+    /// Validates the immutable presentation payload using its original engine.
+    /// OpenUI source is retained verbatim for the original profile-aware renderer.
+    public static func prepareNativePresentation(
+        _ declaration: HanlinNativePresentationDeclaration,
+        entrypoint: HanlinPackageEntrypointDescriptor, files: [String: Data]
+    ) throws -> Data {
+        switch declaration {
+        case .widget(let metadata):
+            guard [.appIntent, .translationUI, .keyboard, .notificationUI].contains(entrypoint.kind) else {
+                throw HanlinWidgetProgramError.invalidProgram
+            }
+            let program = try HanlinWidgetCompiler.preparePresentation(metadata, files: files)
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            return try encoder.encode(program)
+        case .openUI(let metadata):
+            try metadata.validate()
+            guard entrypoint.kind == .appIntent,
+                  HanlinArchivePolicy.normalizedRelativePath(metadata.sourcePath) == metadata.sourcePath,
+                  let data = files[metadata.sourcePath] else { throw HanlinWidgetProgramError.invalidSource }
+            _ = try HanlinOpenUIPresentationMetadata.validatedProgram(data)
+            return data
+        }
     }
 }

@@ -202,6 +202,7 @@ public enum HanlinNativePresentationExecutor {
         var output: HanlinValue?
         var terminal: Terminal?
         var requiresConfirmation: Bool?
+        var contentBindingSHA256: String? = nil
     }
 
     public static func descriptor(for request: HanlinNativePresentationRequest,
@@ -224,6 +225,155 @@ public enum HanlinNativePresentationExecutor {
         }
         guard let descriptor, descriptor.engine != .legacy else { throw HanlinNativePresentationError.unavailable }
         return descriptor
+    }
+
+    /// Resolves both presentation forms from the original installed action record.
+    /// Widget-only callers retain descriptor(for:in:) and its original return type.
+    public static func contentDescriptor(for request: HanlinNativePresentationRequest,
+                                         in snapshot: HanlinScriptExtensionSnapshot) throws -> HanlinNativePresentationContentDescriptor {
+        guard !snapshot.inactiveWidgetInstallations.contains(request.identity.installedPackageID.rawValue) else {
+            throw HanlinNativePresentationError.unavailable
+        }
+        if request.kind == .share || request.kind == .snippet,
+           let record = snapshot.intentEntities.first(where: {
+               $0.identity == request.identity && $0.id == request.actionName
+           }), let rich = record.richPresentation {
+            guard record.nativePresentation == nil, request.kind == .share else {
+                throw HanlinNativePresentationError.unavailable
+            }
+            try rich.validate()
+            return .openUI(rich)
+        }
+        return .widget(try descriptor(for: request, in: snapshot))
+    }
+
+    /// The digest also fences profile, result selection and surface changes when
+    /// a publisher has not changed the installed generation or program bytes.
+    private static func contentBinding(for descriptor: HanlinNativePresentationContentDescriptor) throws -> String? {
+        guard case .openUI(let rich) = descriptor else { return nil }
+        struct Binding: Encodable {
+            let contentType = "openUI"
+            let programRef: String
+            let programSHA256: String
+            let profileID: String
+            let profileVersion: Int
+            let resultStateKey: String
+            let allowedKinds: [String]
+        }
+        return digest(try encoder().encode(Binding(programRef: rich.programRef,
+            programSHA256: rich.programSHA256, profileID: rich.profileID,
+            profileVersion: rich.profileVersion, resultStateKey: rich.resultStateKey,
+            allowedKinds: rich.allowedKinds.map(\.rawValue).sorted())))
+    }
+
+    public static func prepareRich(_ request: HanlinNativePresentationRequest,
+                                   store: HanlinScriptExtensionStore) throws -> HanlinPreparedRichPresentation {
+        try validateConfirmed(request)
+        _ = try request.parameters.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)
+        return try store.withLock {
+            try Task.checkCancellation()
+            guard let catalog = try store.loadUnlocked().snapshot,
+                  case .openUI(let descriptor) = try contentDescriptor(for: request, in: catalog) else {
+                throw HanlinNativePresentationError.unavailable
+            }
+            let program = try HanlinOpenUIPresentationMetadata.validatedProgram(
+                store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
+                    installedPackageID: request.identity.installedPackageID, generation: request.identity.generation))
+            let binding = try contentBinding(for: .openUI(descriptor))
+            let (url, inputSHA) = try location(for: request, store: store)
+            var state: State
+            if FileManager.default.fileExists(atPath: url.path) {
+                state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
+                guard state.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
+                guard state.inputSHA256 == inputSHA,
+                      state.artifactSHA256 == descriptor.programSHA256,
+                      state.contentBindingSHA256 == binding,
+                      state.requiresConfirmation == true else { throw HanlinNativePresentationError.staleProgram }
+            } else {
+                let values: [String: HanlinValue] = [
+                    "$input": request.parameters, "$inputText": .string(request.inputText)
+                ]
+                try validateRichValues(values)
+                state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
+                    revision: 1, values: values, committedNonces: [], requiresConfirmation: true,
+                    contentBindingSHA256: binding)
+                try Task.checkCancellation()
+                try persist(state, at: url, synchronize: true)
+            }
+            try validateRichValues(state.values)
+            return .init(request: request, descriptor: descriptor, program: program,
+                revision: state.revision, values: state.values)
+        }
+    }
+
+    /// Drafts may omit the declared result. Only explicit confirmation returns it.
+    public static func stageRich(_ prepared: HanlinPreparedRichPresentation,
+                                 values: [String: HanlinValue],
+                                 store: HanlinScriptExtensionStore) throws -> HanlinPreparedRichPresentation {
+        try validateRichValues(values)
+        return try store.withLock {
+            let (current, url) = try currentRichState(prepared, store: store)
+            var state = current
+            // Swift String equality normalizes Unicode. Selection of an authored
+            // output key must retain the exact UTF-8 identity of the declaration.
+            let output = values.first {
+                $0.key.utf8.elementsEqual(prepared.descriptor.resultStateKey.utf8)
+            }?.value
+            let changed = try encoder().encode(state.values) != encoder().encode(values)
+                || encoder().encode(state.output) != encoder().encode(output)
+            if changed {
+                guard state.revision < UInt64.max else { throw HanlinNativePresentationError.invalidState }
+                state.revision += 1
+            }
+            state.values = values
+            state.output = output
+            try Task.checkCancellation()
+            // An unchanged draft already has the prior durable write. Keep its
+            // revision without forcing another filesystem sync on every ACK.
+            if changed { try persist(state, at: url, synchronize: true) }
+            return .init(request: prepared.request, descriptor: prepared.descriptor,
+                program: prepared.program, revision: state.revision, values: state.values)
+        }
+    }
+
+    /// Used on both sides of the original renderer's asynchronous commit ACK.
+    /// It creates no state, effects, terminal receipt or replacement revision.
+    public static func validateRich(_ prepared: HanlinPreparedRichPresentation,
+                                    store: HanlinScriptExtensionStore) throws {
+        try store.withLock { _ = try currentRichState(prepared, store: store) }
+    }
+
+    private static func validateRichValues(_ values: [String: HanlinValue]) throws {
+        let members = try HanlinObject<HanlinValue>(uniqueMembers: values.map { (key: $0.key, value: $0.value) })
+        _ = try HanlinValue.object(members).jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)
+    }
+
+    private static func currentRichState(_ prepared: HanlinPreparedRichPresentation,
+                                         store: HanlinScriptExtensionStore) throws -> (State, URL) {
+        try validateConfirmed(prepared.request)
+        try Task.checkCancellation()
+        guard let catalog = try store.loadUnlocked().snapshot,
+              case .openUI(let descriptor) = try contentDescriptor(for: prepared.request, in: catalog),
+              try contentBinding(for: .openUI(descriptor)) == contentBinding(for: .openUI(prepared.descriptor)) else {
+            throw HanlinNativePresentationError.staleProgram
+        }
+        let data = try store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
+            installedPackageID: prepared.request.identity.installedPackageID,
+            generation: prepared.request.identity.generation)
+        guard Data(prepared.program.utf8) == data else { throw HanlinNativePresentationError.staleProgram }
+        _ = try HanlinOpenUIPresentationMetadata.validatedProgram(data)
+        let (url, inputSHA) = try location(for: prepared.request, store: store)
+        guard FileManager.default.fileExists(atPath: url.path) else { throw HanlinNativePresentationError.staleAction }
+        let state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
+        guard state.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
+        guard state.inputSHA256 == inputSHA, state.artifactSHA256 == descriptor.programSHA256,
+              state.contentBindingSHA256 == (try contentBinding(for: .openUI(descriptor))),
+              state.requiresConfirmation == true else { throw HanlinNativePresentationError.staleProgram }
+        guard state.revision > 0, state.revision == prepared.revision else {
+            throw HanlinNativePresentationError.staleAction
+        }
+        try validateRichValues(state.values)
+        return (state, url)
     }
 
     public static func prepare(_ request: HanlinNativePresentationRequest,
@@ -277,7 +427,7 @@ public enum HanlinNativePresentationExecutor {
             guard let catalog = try store.loadUnlocked().snapshot else {
                 throw HanlinNativePresentationError.unavailable
             }
-            let descriptor = try descriptor(for: request, in: catalog)
+            let descriptor = try contentDescriptor(for: request, in: catalog)
             _ = try store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
                 installedPackageID: request.identity.installedPackageID, generation: request.identity.generation)
             let (url, inputSHA) = try location(for: request, store: store)
@@ -285,12 +435,14 @@ public enum HanlinNativePresentationExecutor {
                 throw HanlinNativePresentationError.outputUnavailable
             }
             var state = try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
-            guard state.inputSHA256 == inputSHA, state.artifactSHA256 == descriptor.programSHA256 else {
+            guard state.inputSHA256 == inputSHA, state.artifactSHA256 == descriptor.programSHA256,
+                  state.contentBindingSHA256 == (try contentBinding(for: descriptor)) else {
                 throw HanlinNativePresentationError.staleProgram
             }
             guard state.terminal != .cancelled else { throw HanlinNativePresentationError.sessionEnded }
             guard revision > 0, state.revision == revision else { throw HanlinNativePresentationError.staleAction }
             guard let output = state.output else { throw HanlinNativePresentationError.outputUnavailable }
+            if case .openUI = descriptor { _ = try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical) }
             if state.terminal != .completed {
                 try Task.checkCancellation()
                 state.terminal = .completed
@@ -316,9 +468,10 @@ public enum HanlinNativePresentationExecutor {
                 guard let catalog = try store.loadUnlocked().snapshot else {
                     throw HanlinNativePresentationError.unavailable
                 }
-                let descriptor = try descriptor(for: request, in: catalog)
+                let descriptor = try contentDescriptor(for: request, in: catalog)
                 state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
-                    revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation)
+                    revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation,
+                    contentBindingSHA256: try contentBinding(for: descriptor))
             }
             state.terminal = .cancelled
             try persist(state, at: url, synchronize: true)
@@ -399,7 +552,8 @@ public enum HanlinNativePresentationExecutor {
         if existed {
             let saved = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
             guard saved.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
-            if saved.inputSHA256 == inputSHA && saved.artifactSHA256 == descriptor.programSHA256 {
+            if saved.inputSHA256 == inputSHA && saved.artifactSHA256 == descriptor.programSHA256
+                && saved.contentBindingSHA256 == nil {
                 state = saved
             } else if request.requiresConfirmation == true || saved.requiresConfirmation == true {
                 throw HanlinNativePresentationError.staleProgram

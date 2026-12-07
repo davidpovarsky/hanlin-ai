@@ -2095,9 +2095,9 @@ final class HanlinScriptingPlatform {
                 trace("artifact-root.returned")
                 #endif
                 let displayName = package.manifest?.name ?? package.record.packageID.rawValue
-                let nativeDeclarations = try package.manifest.map(HanlinNativePresentationMetadata.declarations) ?? [:]
+                let nativeDeclarations = try package.manifest.map(HanlinNativePresentationDeclaration.declarations) ?? [:]
                 func publishNativePresentation(_ entrypointID: String) throws -> HanlinNativePresentationDescriptor? {
-                    guard let declaration = nativeDeclarations[entrypointID] else { return nil }
+                    guard case .widget(let declaration)? = nativeDeclarations[entrypointID] else { return nil }
                     let path = HanlinNativePresentationMetadata.artifactPath(for: entrypointID)
                     let bytes = try Data(contentsOf: artifactRoot.appending(path: path))
                     let program = try JSONDecoder().decode(HanlinWidgetProgram.self, from: bytes)
@@ -2106,6 +2106,23 @@ final class HanlinScriptingPlatform {
                         installedPackageID: package.record.installedPackageID, generation: package.record.activeGeneration)
                     return .init(engine: declaration.engine, programRef: artifact.ref,
                         programSHA256: artifact.sha256, input: declaration.input)
+                }
+
+
+                func publishRichPresentation(_ entrypointID: String) throws -> HanlinRichPresentationDescriptor? {
+                    guard case .openUI(let declaration)? = nativeDeclarations[entrypointID] else { return nil }
+                    try declaration.validate()
+                    guard package.entrypoints.contains(where: {
+                        $0.id == entrypointID && $0.kind == .appIntent
+                    }) else { throw HanlinNativePresentationError.unavailable }
+                    let path = HanlinNativePresentationMetadata.artifactPath(for: entrypointID)
+                    let bytes = try Data(contentsOf: artifactRoot.appending(path: path))
+                    _ = try HanlinOpenUIPresentationMetadata.validatedProgram(bytes)
+                    let artifact = try extensionStore.storeArtifact(data: bytes,
+                        installedPackageID: package.record.installedPackageID, generation: package.record.activeGeneration)
+                    return .init(programRef: artifact.ref, programSHA256: artifact.sha256,
+                        profileID: declaration.profileID, profileVersion: declaration.profileVersion,
+                        resultStateKey: declaration.resultStateKey)
                 }
 
                 // Keyboard and notification panels use the same compiled original
@@ -2280,9 +2297,12 @@ final class HanlinScriptingPlatform {
                     }
 
                     let nativePresentation = try publishNativePresentation(entrypoint.id)
-                    if entrypoint.runtimePolicyID == "native-presentation-v1", let nativePresentation {
+                    let richPresentation = try publishRichPresentation(entrypoint.id)
+                    if entrypoint.runtimePolicyID == "native-presentation-v1",
+                       nativePresentation != nil || richPresentation != nil {
                         intentEntities.append(.init(identity: identity, id: entrypoint.exportedSymbol ?? entrypoint.id,
-                            displayName: displayName, appID: package.appID, nativePresentation: nativePresentation))
+                            displayName: displayName, appID: package.appID,
+                            nativePresentation: nativePresentation, richPresentation: richPresentation))
                         continue
                     }
                     if entrypoint.runtimeProfile == .hanlinNativeScript || entrypoint.runtimeProfile == .hanlinExpo {
@@ -2305,7 +2325,7 @@ final class HanlinScriptingPlatform {
                                 actionIDs.append((id: action.id.rawValue, title: action.title.resolved(locale: .current)))
                             }
                         }
-                        if nativePresentation != nil && actionIDs.isEmpty {
+                        if (nativePresentation != nil || richPresentation != nil) && actionIDs.isEmpty {
                             actionIDs.append((id: entrypoint.exportedSymbol ?? entrypoint.id, title: displayName))
                         }
                         let declaredActions = try package.appDescriptor().actions
@@ -2322,7 +2342,7 @@ final class HanlinScriptingPlatform {
                                 ? matching.first?.handler : nil
                             intentEntities.append(.init(identity: identity, id: item.id, displayName: item.title,
                                 appID: package.appID, hostActionHandler: hostActionHandler,
-                                nativePresentation: nativePresentation))
+                                nativePresentation: nativePresentation, richPresentation: richPresentation))
                         }
                         continue
                     }

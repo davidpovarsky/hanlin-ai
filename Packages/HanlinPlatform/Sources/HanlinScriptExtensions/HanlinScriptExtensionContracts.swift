@@ -245,6 +245,7 @@ public struct HanlinScriptIntentEntityRecord: Codable, Hashable, Sendable {
     /// Present only for an actual declared native action matched during publication.
     public let hostActionHandler: String?
     public let nativePresentation: HanlinNativePresentationDescriptor?
+    public let richPresentation: HanlinRichPresentationDescriptor?
 
     public init(
         identity: HanlinScriptExtensionIdentity,
@@ -253,7 +254,8 @@ public struct HanlinScriptIntentEntityRecord: Codable, Hashable, Sendable {
         subtitle: String? = nil,
         appID: HanlinAppID? = nil,
         hostActionHandler: String? = nil,
-        nativePresentation: HanlinNativePresentationDescriptor? = nil
+        nativePresentation: HanlinNativePresentationDescriptor? = nil,
+        richPresentation: HanlinRichPresentationDescriptor? = nil
     ) {
         self.identity = identity
         self.id = id
@@ -262,6 +264,7 @@ public struct HanlinScriptIntentEntityRecord: Codable, Hashable, Sendable {
         self.appID = appID
         self.hostActionHandler = hostActionHandler
         self.nativePresentation = nativePresentation
+        self.richPresentation = richPresentation
     }
 }
 

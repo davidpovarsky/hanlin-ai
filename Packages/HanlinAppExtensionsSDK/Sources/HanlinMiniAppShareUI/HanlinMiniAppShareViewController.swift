@@ -68,19 +68,47 @@ open class HanlinMiniAppShareViewController: HanlinShareViewController {
     private func present(
         request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore
     ) async throws -> HanlinValue {
-        let session = HanlinMiniAppShareSession(request: request, store: store)
+        guard let snapshot = try store.loadReadOnly() else { throw HanlinNativePresentationError.unavailable }
+        let richAppID: String?
+        switch try HanlinNativePresentationExecutor.contentDescriptor(for: request, in: snapshot) {
+        case .widget: richAppID = nil
+        case .openUI:
+            guard let record = snapshot.intentEntities.first(where: {
+                $0.identity == request.identity && $0.id == request.actionName
+            }), let appID = record.appID else { throw HanlinNativePresentationError.unavailable }
+            richAppID = appID.rawValue
+        }
+        let session = HanlinMiniAppShareSession(request: request, store: store, richAppID: richAppID)
         return try await withTaskCancellationHandler {
             // Always enter the awaited session. A pre-wait cancellation must
             // not let an unstructured onCancel task outlive the receipt commit.
             return try await session.wait {
-                let view = HanlinMiniAppShareView(session: session) { [weak self] in
+                let view = HanlinMiniAppShareView(session: session, cancel: { [weak self] in
                     self?.cancelSharing()
-                }
+                }, endingInput: { [weak self] in
+                    guard let self else { throw CancellationError() }
+                    try self.endInteractiveInput()
+                })
                 try presentInteractiveContent(UIHostingController(rootView: view))
             }
         } onCancel: {
             Task { @MainActor in await session.cancel() }
         }
+    }
+
+    /// Scope keyboard/marked-text completion to this extension's own view tree.
+    private func endInteractiveInput() throws {
+        guard isViewLoaded, view.window != nil else { throw CancellationError() }
+        func unmark(in candidate: UIView) -> Bool {
+            if candidate.isFirstResponder {
+                (candidate as? any UITextInput)?.unmarkText()
+                return true
+            }
+            for child in candidate.subviews where unmark(in: child) { return true }
+            return false
+        }
+        _ = unmark(in: view)
+        view.endEditing(true)
     }
 }
 
@@ -94,19 +122,33 @@ private enum HanlinMiniAppShareError: Error, LocalizedError {
 private struct HanlinMiniAppShareView: View {
     @ObservedObject var session: HanlinMiniAppShareSession
     let cancel: () -> Void
+    let endingInput: @MainActor () throws -> Void
 
     var body: some View {
         let generation = session.generation
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HanlinNativePresentationContentView(
-                        request: session.request, store: session.store,
-                        onExecution: { session.received($0, generation: generation) },
-                        onLoadingChanged: { session.loadingChanged($0, generation: generation) }
-                    )
-                    .id(generation)
-                    .disabled(session.isConfirming || session.isClosing)
+                    if session.usesRichPresentation {
+                        Group {
+                            if let presentation = session.richPresentation {
+                                HanlinMiniAppOpenUIContent(presentation: presentation)
+                            } else if session.isLoading {
+                                ProgressView()
+                            }
+                        }
+                        .id(generation)
+                        .disabled(session.isConfirming || session.isClosing)
+                        .task(id: generation) { await session.prepareRich(generation: generation) }
+                    } else {
+                        HanlinNativePresentationContentView(
+                            request: session.request, store: session.store,
+                            onExecution: { session.received($0, generation: generation) },
+                            onLoadingChanged: { session.loadingChanged($0, generation: generation) }
+                        )
+                        .id(generation)
+                        .disabled(session.isConfirming || session.isClosing)
+                    }
                     if let error = session.errorMessage {
                         Text(error).foregroundStyle(.red)
                             .accessibilityIdentifier("hanlin.share.confirmationError")
@@ -117,7 +159,7 @@ private struct HanlinMiniAppShareView: View {
                         }
                         .disabled(session.isLoading || session.isConfirming || session.isClosing)
                     }
-                    if !session.isLoading, session.revision == nil, !session.isClosing {
+                    if !session.usesRichPresentation, !session.isLoading, session.revision == nil, !session.isClosing {
                         Text(String(localized: "Waiting for a MiniApp result…", bundle: HanlinLocalization.bundle))
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("hanlin.share.waitingForResult")
@@ -137,21 +179,47 @@ private struct HanlinMiniAppShareView: View {
                     .accessibilityIdentifier("hanlin.share.cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button {
-                        session.confirm()
-                    } label: {
-                        if session.isConfirming {
-                            ProgressView()
-                        } else {
-                            Text(String(localized: "Done", bundle: HanlinLocalization.bundle))
+                    if let presentation = session.richPresentation {
+                        HanlinMiniAppRichConfirmationButton(session: session,
+                            presentation: presentation, endingInput: endingInput)
+                    } else {
+                        Button {
+                            session.confirm()
+                        } label: {
+                            if session.isConfirming {
+                                ProgressView()
+                            } else {
+                                Text(String(localized: "Done", bundle: HanlinLocalization.bundle))
+                            }
                         }
+                        .disabled(!session.canConfirm)
+                        .accessibilityIdentifier("hanlin.share.confirm")
                     }
-                    .disabled(!session.canConfirm)
-                    .accessibilityIdentifier("hanlin.share.confirm")
                 }
             }
         }
         .interactiveDismissDisabled(session.isConfirming || session.isClosing)
+    }
+}
+
+@MainActor
+private struct HanlinMiniAppRichConfirmationButton: View {
+    @ObservedObject var session: HanlinMiniAppShareSession
+    @ObservedObject var presentation: HanlinMiniAppOpenUIPresentation
+    let endingInput: @MainActor () throws -> Void
+
+    var body: some View {
+        Button {
+            session.confirm(endingInput: endingInput)
+        } label: {
+            if session.isConfirming {
+                ProgressView()
+            } else {
+                Text(String(localized: "Done", bundle: HanlinLocalization.bundle))
+            }
+        }
+        .disabled(!session.canConfirm || !presentation.canAcknowledge)
+        .accessibilityIdentifier("hanlin.share.confirm")
     }
 }
 #endif

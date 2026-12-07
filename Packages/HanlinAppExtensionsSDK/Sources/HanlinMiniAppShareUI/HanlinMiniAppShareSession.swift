@@ -12,6 +12,9 @@ import SwiftUI
 final class HanlinMiniAppShareSession: ObservableObject {
     let request: HanlinNativePresentationRequest
     let store: HanlinScriptExtensionStore
+    private let richAppID: String?
+    @Published private(set) var richPresentation: HanlinMiniAppOpenUIPresentation?
+    private var preparation: Task<HanlinPreparedRichPresentation, any Error>?
     @Published private(set) var revision: UInt64?
     @Published private(set) var isLoading = true
     @Published private(set) var isConfirming = false
@@ -24,13 +27,49 @@ final class HanlinMiniAppShareSession: ObservableObject {
     private var cancellationStarted = false
     private var cancellation: Task<Void, Never>?
 
-    init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore) {
+    init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore, richAppID: String? = nil) {
         self.request = request
         self.store = store
+        self.richAppID = richAppID
     }
 
     var canConfirm: Bool {
-        revision != nil && !isLoading && !isConfirming && !isClosing && outcome == nil
+        (usesRichPresentation ? richPresentation?.canAcknowledge == true : revision != nil)
+            && !isLoading && !isConfirming && !isClosing && outcome == nil
+    }
+
+
+    var usesRichPresentation: Bool { richAppID != nil }
+
+    func prepareRich(generation: UUID) async {
+        guard generation == self.generation, let appID = richAppID,
+              outcome == nil, !cancellationStarted, richPresentation == nil, preparation == nil else { return }
+        let request = self.request
+        let store = self.store
+        let worker = Task.detached(priority: .userInitiated) {
+            try HanlinNativePresentationExecutor.prepareRich(request, store: store)
+        }
+        preparation = worker
+        defer {
+            if generation == self.generation {
+                preparation = nil
+                isLoading = false
+            }
+        }
+        do {
+            let prepared = try await withTaskCancellationHandler {
+                try await worker.value
+            } onCancel: { worker.cancel() }
+            try Task.checkCancellation()
+            guard generation == self.generation, outcome == nil, !cancellationStarted else { return }
+            richPresentation = try HanlinMiniAppOpenUIPresentation(prepared: prepared, store: store, appID: appID)
+            revision = prepared.revision
+        } catch is CancellationError {
+            return
+        } catch {
+            guard generation == self.generation, outcome == nil, !cancellationStarted else { return }
+            errorMessage = error.localizedDescription
+        }
     }
 
     func wait(present: () throws -> Void) async throws -> HanlinValue {
@@ -68,18 +107,36 @@ final class HanlinMiniAppShareSession: ObservableObject {
         revision = nil
         errorMessage = nil
         isLoading = true
+        richPresentation = nil
         generation = UUID()
     }
 
-    func confirm() {
-        guard canConfirm, let revision else { return }
+    func confirm(endingInput: @escaping @MainActor () throws -> Void = {}) {
+        guard canConfirm, let revision = richPresentation?.prepared.revision ?? revision else { return }
         isConfirming = true
         errorMessage = nil
         let request = self.request
         let store = self.store
-        let worker = Task.detached(priority: .userInitiated) {
-            try Task.checkCancellation()
-            return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
+        let worker: Task<HanlinValue, any Error>
+        if let richPresentation {
+            worker = Task { @MainActor in
+                let values = try await richPresentation.acknowledgedValues(endingInput: endingInput)
+                try Task.checkCancellation()
+                let prepared = richPresentation.prepared
+                let durable = Task.detached(priority: .userInitiated) {
+                    let staged = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)
+                    try Task.checkCancellation()
+                    return try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
+                }
+                return try await withTaskCancellationHandler {
+                    try await durable.value
+                } onCancel: { durable.cancel() }
+            }
+        } else {
+            worker = Task.detached(priority: .userInitiated) {
+                try Task.checkCancellation()
+                return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
+            }
         }
         confirmation = worker
         Task {
@@ -117,6 +174,11 @@ final class HanlinMiniAppShareSession: ObservableObject {
     }
 
     private func performCancellation(reporting requestedError: any Error) async {
+        if let preparing = preparation {
+            preparing.cancel()
+            _ = await preparing.result
+            preparation = nil
+        }
         if let worker = confirmation {
             worker.cancel()
             // A durable confirmation that won the race remains the real result.

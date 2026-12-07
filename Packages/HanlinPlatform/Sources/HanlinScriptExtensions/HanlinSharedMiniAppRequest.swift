@@ -175,7 +175,7 @@ public struct HanlinSharedMiniAppRequest: Encodable, Hashable, Sendable {
             identity: invocation.identity, kind: .share, sessionID: command.id,
             actionName: actionID, inputText: text, parameters: parameters,
             requiresConfirmation: true)
-        let descriptor = try HanlinNativePresentationExecutor.descriptor(for: presentation, in: snapshot)
+        let descriptor = try HanlinNativePresentationExecutor.contentDescriptor(for: presentation, in: snapshot)
         _ = try store.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
             installedPackageID: invocation.identity.installedPackageID,
             generation: invocation.identity.generation)
