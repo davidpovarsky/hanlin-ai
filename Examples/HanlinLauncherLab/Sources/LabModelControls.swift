@@ -53,31 +53,15 @@ struct LabThinkingDepthControl: View {
     }
     private var selectedLevel: Int { store.thinkingEnabled ? store.thinkingLength : -1 }
 
+    let height: CGFloat
+
     var body: some View {
         VStack(spacing: 18) {
-            HStack {
-                Spacer()
-                Button(action: onClose) {
-                    Image(systemName:"xmark")
-                        .font(.system(size:13,weight:.semibold))
-                        .foregroundStyle(.secondary)
-                        .frame(width:36,height:36)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(hebrew ? "סגור" : "Close")
-                .accessibilityIdentifier("lab-thinking-panel-close")
-            }
-            .frame(height: 28)
-            VStack(spacing: 4) {
-                Text(store.selectedModel.title + " · " + Self.label(selectedLevel,hebrew:hebrew))
-                    .font(.title3.weight(.semibold))
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("lab-thinking-level-title")
-                Text(hebrew ? "עומק החשיבה" : "Thinking depth")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            Spacer(minLength: 0)
+            Text(store.selectedModel.title + " · " + Self.label(selectedLevel,hebrew:hebrew))
+                .font(.system(size:23,weight:.semibold))
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("lab-thinking-level-title")
             LevelPicker(options: Array(-1...3), selection: Binding(
                 get: { selectedLevel },
                 set: { level in
@@ -85,29 +69,39 @@ struct LabThinkingDepthControl: View {
                     if level >= 0 { store.thinkingLength = level }
                 }),
                 showsLabels: false,
-                style: .init(accent: .primary, detent: .secondary.opacity(0.45),
-                             trackHeight: 60,thumbWidth: 56)) {
-                    Self.label($0,hebrew:hebrew)
-                }
-                .frame(maxWidth: 370)
+                style: .init(accent: LevelPickerStyle.adaptive(light:0x000000,dark:0xFFFFFF),
+                    detent: LevelPickerStyle.adaptive(light:0xC6C6C6,dark:0x6C6C6C),
+                    trackHeight:78,thumbWidth:54,fillsFromStart:true,trackInset:12,
+                    thumbColor:LevelPickerStyle.adaptive(light:0xFFFFFF,dark:0x000000),
+                    filledDetent:LevelPickerStyle.adaptive(light:0x393939,dark:0xBDBDBD),
+                    detentSize:12)) {
+                        Self.label($0,hebrew:hebrew)
+                    }
+                // The reference is a low-to-high numeric scale, left to
+                // right even in the Hebrew chat. Labels keep native bidi.
+                .environment(\.layoutDirection,.leftToRight)
+                .frame(maxWidth:370)
                 .accessibilityLabel(hebrew ? "עומק החשיבה" : "Thinking depth")
                 .accessibilityIdentifier("hanlin-general-thinking-length-picker")
         }
         .padding(.horizontal,20)
-        .padding(.bottom,24)
-        .padding(.top,10)
+        .padding(.bottom,16)
+        .padding(.top,12)
         .frame(maxWidth:.infinity)
+        .frame(height:height)
         .background {
             if reduceTransparency {
                 RoundedRectangle(cornerRadius:32,style:.continuous).fill(Color(uiColor:.systemBackground))
             } else {
-                RoundedRectangle(cornerRadius:32,style:.continuous).fill(.regularMaterial)
+                RoundedRectangle(cornerRadius:32,style:.continuous).fill(.ultraThinMaterial)
             }
         }
         .overlay { RoundedRectangle(cornerRadius:32,style:.continuous)
             .strokeBorder(Color.primary.opacity(0.08),lineWidth:0.7).allowsHitTesting(false) }
         .accessibilityElement(children:.contain)
         .accessibilityIdentifier("lab-thinking-panel")
+        .accessibilityAction(.escape,onClose)
+        .accessibilityAction(named:hebrew ? "סגור" : "Close",onClose)
     }
 }
 
@@ -149,7 +143,7 @@ struct LabOriginalModelControl: View {
                 coordinator:coordinator, models:rows, selectedModelIndex:selection,
                 onSelectModel: { value in selection.wrappedValue = value },
                 temporaryRecord:false, ifToolUse:!store.selected.isEmpty,
-                ifThink:store.thinkingEnabled, ifAudio:false)
+                ifThink:store.thinkingEnabled, ifAudio:false, showsCloseButton:false)
         }
         .fixedSize(horizontal:true,vertical:false)
         .frame(height:HanlinMorphStyle.inputControlHitSize)

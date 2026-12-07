@@ -55,20 +55,38 @@ public struct LevelPickerStyle: Sendable {
     /// The capsule's width.
     public var thumbWidth: CGFloat
 
+    // Hanlin reference appearance, opt-in; original SwiftPieces style and
+    // both spring-driven endpoints remain the defaults for other consumers.
+    public var fillsFromStart: Bool
+    public var trackInset: CGFloat
+    public var thumbColor: Color
+    public var filledDetent: Color
+    public var detentSize: CGFloat
+
     public init(
         accent: Color = LevelPickerStyle.adaptive(light: 0xFF0000, dark: 0xFF0000),
         detent: Color = LevelPickerStyle.adaptive(light: 0xB9B7B1, dark: 0x5A5A58),
         label: Color = LevelPickerStyle.adaptive(light: 0x141414, dark: 0xF4F3EF),
         secondaryLabel: Color = LevelPickerStyle.adaptive(light: 0x8B8984, dark: 0x6F6D69),
         trackHeight: CGFloat = 36,
-        thumbWidth: CGFloat = 44
+        thumbWidth: CGFloat = 44,
+        fillsFromStart: Bool = false,
+        trackInset: CGFloat = 4,
+        thumbColor: Color = .white,
+        filledDetent: Color = .white.opacity(0.25),
+        detentSize: CGFloat = 6
     ) {
         self.accent = accent
         self.detent = detent
         self.label = label
         self.secondaryLabel = secondaryLabel
         self.trackHeight = max(trackHeight, 24)
-        self.thumbWidth = max(thumbWidth, trackHeight - 8)
+        self.trackInset = min(self.trackHeight / 3, max(2, trackInset))
+        self.thumbWidth = max(thumbWidth, self.trackHeight - 2*self.trackInset)
+        self.fillsFromStart = fillsFromStart
+        self.thumbColor = thumbColor
+        self.filledDetent = filledDetent
+        self.detentSize = max(2, detentSize)
     }
 
     public static let standard = LevelPickerStyle()
@@ -116,7 +134,7 @@ public struct LevelPicker<Option: Hashable>: View {
     private let label: (Option) -> String
 
     /// The track's padding around the capsule.
-    private let inset: CGFloat = 4
+    private var inset: CGFloat { style.trackInset }
 
     public init(options: [Option], selection: Binding<Option>, showsLabels: Bool = true, minimumImage: String? = nil, maximumImage: String? = nil, style: Style = .standard, label: @escaping (Option) -> String) {
         self.options = options
@@ -163,18 +181,28 @@ public struct LevelPicker<Option: Hashable>: View {
         GeometryReader { proxy in
             let step = stepWidth(proxy.size.width)
             ZStack(alignment: .leading) {
-                ForEach(options.indices, id: \.self) { index in
-                    Circle()
-                        .fill(style.detent)
-                        .frame(width: 6, height: 6)
-                        .offset(x: x(CGFloat(index), step) + style.thumbWidth / 2 - 3)
-                }
-                LevelPickerEdge(value: lower) { lower in
-                    LevelPickerEdge(value: upper) { upper in
-                        Capsule()
-                            .fill(style.accent)
-                            .frame(width: x(upper, step) - x(lower, step) + style.thumbWidth, height: style.trackHeight - inset * 2)
-                            .offset(x: x(lower, step))
+                if style.fillsFromStart {
+                    // Both original animated endpoints feed the reference
+                    // progress silhouette; the thumb stays inside its end.
+                    LevelPickerEdge(value: lower) { lower in
+                        LevelPickerEdge(value: upper) { upper in
+                            filledRail(lower: lower, upper: upper, step: step)
+                        }
+                    }
+                } else {
+                    ForEach(options.indices, id: \.self) { index in
+                        Circle()
+                            .fill(style.detent)
+                            .frame(width: style.detentSize, height: style.detentSize)
+                            .offset(x: x(CGFloat(index), step) + style.thumbWidth / 2 - style.detentSize/2)
+                    }
+                    LevelPickerEdge(value: lower) { lower in
+                        LevelPickerEdge(value: upper) { upper in
+                            Capsule()
+                                .fill(style.accent)
+                                .frame(width: x(upper, step) - x(lower, step) + style.thumbWidth, height: style.trackHeight - inset * 2)
+                                .offset(x: x(lower, step))
+                        }
                     }
                 }
             }
@@ -194,6 +222,32 @@ public struct LevelPicker<Option: Hashable>: View {
         .background { PieceLiquidGroup { Color.clear.pieceLiquid(.capsule, interactive: false) } }
         .environment(\.layoutDirection, .leftToRight)
         .scaleEffect(x: layoutDirection == .rightToLeft ? -1 : 1)
+    }
+
+    private func filledRail(lower: CGFloat, upper: CGFloat, step: CGFloat) -> some View {
+        let last = CGFloat(max(0,options.count-1))
+        let l = min(last,max(0,lower))
+        let u = min(last,max(0,upper))
+        let thumbCenter = x((l+u)/2,step) + style.thumbWidth/2
+        let fillEnd = x(max(l,u),step) + style.thumbWidth
+        let height = style.trackHeight - 2*inset
+        let diameter = max(8,min(style.thumbWidth,height)-8)
+        return ZStack(alignment:.leading) {
+            Capsule().fill(style.accent)
+                .frame(width:max(height,fillEnd-inset),height:height)
+                .offset(x:inset)
+            ForEach(options.indices,id: \.self) { index in
+                let center = x(CGFloat(index),step)+style.thumbWidth/2
+                Circle()
+                    .fill(center <= fillEnd ? style.filledDetent : style.detent)
+                    .frame(width:style.detentSize,height:style.detentSize)
+                    .offset(x:center-style.detentSize/2)
+            }
+            Circle().fill(style.thumbColor)
+                .frame(width:diameter,height:diameter)
+                .offset(x:thumbCenter-diameter/2)
+        }
+        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.leading)
     }
 
     private var names: some View {

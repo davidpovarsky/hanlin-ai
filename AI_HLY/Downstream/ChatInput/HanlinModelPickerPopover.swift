@@ -36,6 +36,7 @@ struct HanlinModelPickerPopover: View {
     let ifAudio: Bool
     // Embedded hosts own their layout and do not send a native resize acknowledgement.
     var nativePopoverPresentation = true
+    var showsCloseButton = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var searchText: String = ""
@@ -207,6 +208,7 @@ struct HanlinModelPickerPopover: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-model-picker-popover")
+        .accessibilityAction(.escape) { coordinator.close(.model) }
         .onAppear { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
         .onChange(of: coordinator.isModelPresented) { _, isPresented in
             if isPresented { appleOnDeviceAvailable = Self.nativeModelIsAvailable() }
@@ -221,7 +223,7 @@ struct HanlinModelPickerPopover: View {
 
     @ViewBuilder
     private var closeButton: some View {
-        if nativePopoverPresentation {
+        if nativePopoverPresentation && showsCloseButton {
             Button {
                 coordinator.close(.model)
             } label: {

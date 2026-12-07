@@ -1090,7 +1090,7 @@ private struct LabChat: View {
     @State private var editingAttachmentID: UUID?
     @State private var showsCamera = false
     @State private var cameraUnavailable = false
-    @State private var modelPopup = HanlinComposerPopupCoordinator()
+    @State private var modelPopup = HanlinComposerPopupCoordinator(fixedModelPopoverSize: CGSize(width:286,height:324))
     @State private var showsThinkingPanel = false
     @State private var showsMessageIndex = false
     @State private var indexSelection: UUID?
@@ -1794,6 +1794,9 @@ private struct LabChat: View {
                 .frame(maxWidth: 820)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 6)
+                .blur(radius: showsThinkingPanel ? 5 : 0)
+                .allowsHitTesting(!showsThinkingPanel)
+                .accessibilityHidden(showsThinkingPanel)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
                     if value.isFinite && abs(value - measuredChromeHeight) > 1 { measuredChromeHeight = value }
                 }
@@ -1804,7 +1807,8 @@ private struct LabChat: View {
                         Color.clear.contentShape(Rectangle())
                             .onTapGesture(perform:closeThinkingPanel)
                             .accessibilityHidden(true)
-                        LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel)
+                        LabThinkingDepthControl(store:session.plugins,hebrew:hebrew,onClose:closeThinkingPanel,
+                            height:min(max(164,measuredChromeHeight),max(164,geo.size.height-12)))
                             .frame(maxWidth:820)
                             .padding(.horizontal,16)
                             .padding(.bottom,6)

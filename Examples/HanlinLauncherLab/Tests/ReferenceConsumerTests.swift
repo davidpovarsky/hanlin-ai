@@ -148,6 +148,23 @@ struct LabSendPresentationGateTests {
 
 @MainActor @Suite("Selected chat components", .serialized)
 struct LabSelectedComponentTests {
+    @Test func fixedNativePopoverSizeSurvivesCatalogNavigation() {
+        let coordinator = HanlinComposerPopupCoordinator(fixedModelPopoverSize: CGSize(width:286,height:324))
+        coordinator.measuredContainerSize = CGSize(width:700,height:900)
+        coordinator.open(.model)
+        let compact = coordinator.modelPopoverSize
+        coordinator.pushModelSubroute(.allModels)
+        #expect(coordinator.modelPopoverSize == compact)
+        #expect(coordinator.modelNavigationPath == [.allModels])
+        coordinator.popModelSubroute()
+        #expect(coordinator.modelPopoverSize == compact)
+        coordinator.close(.model)
+        #expect(!coordinator.isModelPresented)
+        coordinator.measuredContainerSize = CGSize(width:240,height:280)
+        #expect(coordinator.modelPopoverSize.width <= 220)
+        #expect(coordinator.modelPopoverSize.height <= 252)
+    }
+
     @Test func selectedModelSnapshotsAndGatesThinking() {
         let store = LabPluginStore()
         store.selectModel(.reasoning)
