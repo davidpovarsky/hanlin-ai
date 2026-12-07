@@ -1,9 +1,29 @@
 {
-  "status": "CLOSED_NATIVE_PROOF_PENDING_ARCHIVE",
-  "candidate": "d427ff3fe8572df79c884618a88fc0c6cd0e5606",
-  "nativeRoot": "/Users/m1/builds/hanlin-presentation-value-3be487f3",
-  "uploaded": false,
-  "restored": false,
-  "localArtifactsRetained": true,
-  "recordedAt": "2026-12-07T20:15:36.291862+00:00"
+  "status": "BLOCKED_SINGLE_ATTEMPT_NO_RETRY",
+  "sourceEvidenceCommit": "a05a8d32f1b93ce066a733ec7dfb70a8f79a26a9",
+  "archiveBytes": 5871188,
+  "archiveSHA256": "b7d025129728fac52287145f0a2839fcb208a960b8afe251da0c5cee5934d8c9",
+  "entries": 136,
+  "localArchive": "/Users/m1/builds/hanlin-presentation-value-3be487f3/delivery/presentation-value-d427ff3f.tar.gz",
+  "intendedRemote": "dev_archive_crypt:evidence/HanlinPresentationKit/20261207-value-boundary-3be487f3-d427ff3f/presentation-value-d427ff3f.tar.gz",
+  "putAttempts": 1,
+  "putExitCode": 2,
+  "putElapsedSeconds": 3.92121925,
+  "putFinishedAt": "2026-12-07T20:24:22.508467+00:00",
+  "failure": "Google Drive403 RATE_LIMIT_EXCEEDED at existing root resolution",
+  "rawPutLogSHA256": "391d545214c98f0acc4de718db4f66373ac88919fb5a1155d014840ce4d2fbf8",
+  "remoteVerified": false,
+  "restoreRun": false,
+  "sourceRetained": true,
+  "custodyZIP": {
+    "bytes": 17346,
+    "sha256": "d31ab66378c5f72016808f5de1d812e14ca42f8f74879d02d3b912835d7b9b8a",
+    "payloads": 8
+  },
+  "publicationAdmission": {
+    "firstAttempt": "git add refused the explicitly requested17,346B ZIP due to original .gitignore149 *.zip",
+    "resolution": "git add -f only this audited evidence ZIP; no ignore/config change",
+    "firstReceiptSHA256": "78878d4201cf3cff68e482704f838c03692d4c264f8b5193b4a34dc4f3f00291",
+    "receiptPath": "/mnt/development/projects/evidence/presentation-value-native-3be487f3/CUSTODY_PUBLICATION_ATTEMPT01.json"
+  }
 }
