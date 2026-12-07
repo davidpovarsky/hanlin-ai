@@ -124,9 +124,10 @@ struct HanlinTaskWorkspaceCatalogTests {
         let context = HanlinTaskWorkspaceMount()
         context.appear(enabled: true)
         let lease = context.lease
-        let display = try #require(content.presentationStateBinding(
+        let resolvedDisplay = content.presentationStateBinding(
             node: node, source: source, resolveWorkspace: fixture.host.resolve,
-            canInteract: { context.canInteract(lease) }))
+            canInteract: { context.canInteract(lease) })
+        let display = try #require(resolvedDisplay)
         let originalDisplay = fixture.host.displayState
         var component = Fixture.component()
         switch change {
@@ -192,8 +193,9 @@ struct HanlinTaskWorkspaceCatalogTests {
         let model = try #require(first.session.surface("workspace")).dataModel
         let binding = content.presentationBinding(
             node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true })
-        let display = try #require(content.presentationStateBinding(
-            node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true }))
+        let resolvedDisplay = content.presentationStateBinding(
+            node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true })
+        let display = try #require(resolvedDisplay)
         let originalDisplay = first.host.displayState
         switch retirement {
         case .sealed: first.session.seal()
@@ -229,9 +231,10 @@ struct HanlinTaskWorkspaceCatalogTests {
         let mount = HanlinTaskWorkspaceMount()
         mount.appear(enabled: true)
         let lease = mount.lease
-        let binding = try #require(content.presentationStateBinding(
+        let resolvedBinding = content.presentationStateBinding(
             node: node, source: source, resolveWorkspace: fixture.host.resolve,
-            canInteract: { mount.canInteract(lease) }))
+            canInteract: { mount.canInteract(lease) })
+        let binding = try #require(resolvedBinding)
         fixture.host.displayState.collapsedLaneIDs = ["absent-lane"]
         #expect(binding.wrappedValue.collapsedLaneIDs == ["absent-lane"])
         fixture.host.snapshot.title = "Fresh canonical snapshot"
@@ -256,9 +259,10 @@ struct HanlinTaskWorkspaceCatalogTests {
         let oldMode = content.presentationBinding(
             node: node, source: source, resolveWorkspace: fixture.host.resolve,
             canInteract: { mount.canInteract(retired) })
-        let oldDisplay = try #require(content.presentationStateBinding(
+        let resolvedOldDisplay = content.presentationStateBinding(
             node: node, source: source, resolveWorkspace: fixture.host.resolve,
-            canInteract: { mount.canInteract(retired) }))
+            canInteract: { mount.canInteract(retired) })
+        let oldDisplay = try #require(resolvedOldDisplay)
         let originalState = fixture.host.displayState
         switch cycle {
         case .remount:
@@ -283,9 +287,10 @@ struct HanlinTaskWorkspaceCatalogTests {
         let freshMode = content.presentationBinding(
             node: node, source: source, resolveWorkspace: fixture.host.resolve,
             canInteract: { mount.canInteract(current) })
-        let freshDisplay = try #require(content.presentationStateBinding(
+        let resolvedFreshDisplay = content.presentationStateBinding(
             node: node, source: source, resolveWorkspace: fixture.host.resolve,
-            canInteract: { mount.canInteract(current) }))
+            canInteract: { mount.canInteract(current) })
+        let freshDisplay = try #require(resolvedFreshDisplay)
         freshMode.wrappedValue = .table
         var currentState = freshDisplay.wrappedValue
         currentState.collapsedLaneIDs = ["todo"]
