@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-12-07T20:11:37.850368+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceCommit": "0592df2c6e198bf0d3c809aa7ffc1684a2d6ba25",
+  "rootBase": "b22c1edbb803c5b57bd3ce99a634adb9be7edf01",
+  "verifiedPayloads": 6,
+  "allBytesAndHashesVerified": true,
+  "productCut": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "driverSHA256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+  "nativeBuildJob": "job_eedd4973c06e",
+  "buildExit": 0,
+  "seconds": 9.91420578956604,
+  "productSourceInputsUnchanged": 535,
+  "productAppUnchanged": true,
+  "review": "Root recomputed each payload hash and read original build/admission receipts. Single changed XCTest driver compiled; original product preserved. Initial overstrict admission failures remain. Runtime evidence is a separate successor.",
+  "acceptanceScope": "Incremental original test-driver build only. ActualAllow and Prepare1100 diagnostic must not be reported as full Shortcuts acceptance. No full roundtrip/physical result inferred."
+}

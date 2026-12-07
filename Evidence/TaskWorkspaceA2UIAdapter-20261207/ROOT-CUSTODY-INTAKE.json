@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-12-07T20:11:37.850368+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceCommit": "b657c6f10b5a69c7e2a24763154952d40046a789",
+  "rootBase": "b22c1edbb803c5b57bd3ce99a634adb9be7edf01",
+  "changedPaths": 4,
+  "compactPayloads": 14,
+  "compactBytes": 85294,
+  "compactSHA256": "f17f2d4d0b3cd98bc3ed6ed0e911793659f2795409a57007d6e37cf6b7a142ba",
+  "allCompactBytesAndHashesVerified": true,
+  "actualPutExit": 0,
+  "actualGetExit": 0,
+  "actualMetadataExtractExit": 0,
+  "verifiedRestoreEntries": 1420,
+  "metadataDifferences": [],
+  "archiveBytes": 65919280,
+  "archiveSHA256": "ef77b4c04d613f5cb9d6ccf17e442a958a42b6bc0a876105dcf6fb3da6c3acc1",
+  "actualPutFinishedAt": "2026-12-07T19:47:56.399530+00:00",
+  "actualRestoreFinishedAt": "2026-12-07T19:52:03.950129+00:00",
+  "review": "Root read the original helper put/get receipts and full metadata restore controller; recomputed all14 compact payload hashes against its original manifest. Root did not replay the remote upload or test run. Actual restore compares every original entry, ACLs and retained manifest.",
+  "acceptanceScope": "Custody only; native27 contract acceptance stays separately source-scoped. Mounted consumer, physicaldevice and application UI not run. Original failed pack and timeout remain."
+}
