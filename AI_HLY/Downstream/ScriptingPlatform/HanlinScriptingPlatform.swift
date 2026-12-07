@@ -2298,11 +2298,24 @@ final class HanlinScriptingPlatform {
 
                     let nativePresentation = try publishNativePresentation(entrypoint.id)
                     let richPresentation = try publishRichPresentation(entrypoint.id)
+                    let richActions = try richPresentation.map { _ in try package.appDescriptor().actions }
+                    func richPresentationForAction(_ actionID: String) throws -> HanlinRichPresentationDescriptor? {
+                        guard let richPresentation else { return nil }
+                        let matching = (richActions ?? []).filter {
+                            $0.id.rawValue == actionID &&
+                                (entrypoint.exportedSymbol == nil || entrypoint.exportedSymbol == $0.id.rawValue) &&
+                                (entrypoint.runtimePolicyID != "prepared-foreground-action-v1" ||
+                                    $0.handler == entrypoint.sourcePath)
+                        }
+                        guard matching.count <= 1 else { throw HanlinNativePresentationError.invalidAction }
+                        return try richPresentation.bindingOutputSchema(matching.first?.outputSchema)
+                    }
                     if entrypoint.runtimePolicyID == "native-presentation-v1",
                        nativePresentation != nil || richPresentation != nil {
                         intentEntities.append(.init(identity: identity, id: entrypoint.exportedSymbol ?? entrypoint.id,
                             displayName: displayName, appID: package.appID,
-                            nativePresentation: nativePresentation, richPresentation: richPresentation))
+                            nativePresentation: nativePresentation,
+                            richPresentation: try richPresentationForAction(entrypoint.exportedSymbol ?? entrypoint.id)))
                         continue
                     }
                     if entrypoint.runtimeProfile == .hanlinNativeScript || entrypoint.runtimeProfile == .hanlinExpo {
@@ -2342,7 +2355,8 @@ final class HanlinScriptingPlatform {
                                 ? matching.first?.handler : nil
                             intentEntities.append(.init(identity: identity, id: item.id, displayName: item.title,
                                 appID: package.appID, hostActionHandler: hostActionHandler,
-                                nativePresentation: nativePresentation, richPresentation: richPresentation))
+                                nativePresentation: nativePresentation,
+                                richPresentation: try richPresentationForAction(item.id)))
                         }
                         continue
                     }

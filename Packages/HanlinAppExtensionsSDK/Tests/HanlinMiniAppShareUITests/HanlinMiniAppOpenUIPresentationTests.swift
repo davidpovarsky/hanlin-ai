@@ -493,6 +493,55 @@ struct HanlinMiniAppOpenUIPresentationTests {
         #expect(persisted.values == prepared.values)
     }
 
+    @Test func schemaRejectionKeepsNativeTypingAndACorrectedDoneCommits() async throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"string","minLength":8}"#.utf8), defaultDialect: .draft2020_12)
+        let fixture = try Fixture(outputSchema: schema)
+        defer { fixture.remove() }
+        let session = HanlinMiniAppShareSession(request: fixture.request, store: fixture.store,
+            richAppID: "test.original.openui.share")
+        await session.prepareRich(generation: session.generation)
+        let owner = try #require(session.richPresentation)
+        defer { owner.retireMount() }
+        try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
+            _ = try await readyWebView(in: controller.view)
+            try await eventually { owner.canAcknowledge && findTextField(in: controller.view) != nil }
+            let field = try #require(findTextField(in: controller.view))
+            #expect(field.becomeFirstResponder())
+            field.selectAll(nil)
+            field.insertText("bad")
+            session.confirm {
+                field.unmarkText()
+                controller.view.endEditing(false)
+            }
+            try await eventually { session.errorMessage != nil && !session.isConfirming }
+            #expect(session.errorMessage == HanlinNativePresentationError.outputSchemaRejected.errorDescription)
+            #expect(!session.isClosing && session.canConfirm)
+            #expect(field.text == "bad")
+            #expect(owner.state.values["$result"] == .string("bad"))
+            let rejected = try fixture.prepare()
+            #expect(rejected.values["$result"] == .string("bad"))
+            #expect(rejected.revision == owner.prepared.revision)
+            #expect(rejected.values["$input"] == .object(["privateInput": .string("Kept")]))
+
+            let corrected = "תוצאה תקינה / accepted"
+            #expect(field.becomeFirstResponder())
+            field.selectAll(nil)
+            field.insertText(corrected)
+            let output = try await session.wait {
+                session.confirm {
+                    field.unmarkText()
+                    controller.view.endEditing(false)
+                }
+            }
+            #expect(output == .string(corrected))
+            #expect(session.isClosing && !session.canConfirm)
+            let reopened = HanlinScriptExtensionStore(root: fixture.root)
+            #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: owner.prepared.revision, store: reopened) == output)
+        }
+    }
+
     @Test func missingDeclaredResultAtDonePreservesTheAlreadyAcceptedOriginalDraft() async throws {
         let fixture = try Fixture(resultStateKey: "$notProduced")
         defer { fixture.remove() }
@@ -637,7 +686,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let request: HanlinNativePresentationRequest
         let descriptor: HanlinRichPresentationDescriptor
 
-        init(resultStateKey: String = "$result") throws {
+        init(resultStateKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil) throws {
             root = FileManager.default.temporaryDirectory
                 .appending(path: "hanlin-openui-share-" + UUID().uuidString)
                 .resolvingSymlinksInPath()
@@ -658,7 +707,8 @@ struct HanlinMiniAppOpenUIPresentationTests {
                 installedPackageID: identity.installedPackageID, generation: identity.generation)
             descriptor = HanlinRichPresentationDescriptor(
                 programRef: artifact.ref, programSHA256: artifact.sha256,
-                profileID: "hanlin.standard", profileVersion: 1, resultStateKey: resultStateKey
+                profileID: "hanlin.standard", profileVersion: 1, resultStateKey: resultStateKey,
+                outputSchema: outputSchema
             )
             try store.save(.init(schemaVersion: 2, generatedAt: .now,
                 intentEntities: [.init(identity: identity, id: "present", displayName: "Original OpenUI Share",
@@ -677,7 +727,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
             let changed = HanlinRichPresentationDescriptor(
                 programRef: descriptor.programRef, programSHA256: descriptor.programSHA256,
                 profileID: descriptor.profileID, profileVersion: profileVersion,
-                resultStateKey: descriptor.resultStateKey
+                resultStateKey: descriptor.resultStateKey, outputSchema: descriptor.outputSchema
             )
             try store.save(.init(schemaVersion: 2, generatedAt: .now,
                 intentEntities: [.init(identity: request.identity, id: "present",

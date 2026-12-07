@@ -1,7 +1,7 @@
 import AISDKProvider
 import Foundation
 import JSON
-import HanlinExactJSONSchema
+import HanlinSchemaValidation
 import HanlinPlatformContracts
 
 /// A transient, bounded validation plan. JSON/JSONSchema are implementation details, not a
@@ -11,31 +11,23 @@ public struct HanlinHostSchemaValidation: Sendable {
         case inputTooLarge, invalidArguments, lossyProjection, unsupportedSchema
     }
 
-    private let plan: CompiledJSONSchema
-    private static let maximumBytes = 1_048_576
-    private static var limits: JSONLimits {
-        var limits = JSONLimits.conservative
-        limits[.inputBytes] = UInt64(maximumBytes)
-        limits[.schemaBytes] = UInt64(maximumBytes)
-        return limits
-    }
-    private static var options: JSONSchemaOptions { .init(limits: limits, formatAssertion: false,
-        output: .basic, diagnosticPolicy: .complete, collectAnnotations: false) }
+    private let plan: HanlinSchemaValidation
+    private static var maximumBytes: Int { HanlinSchemaValidation.maximumBytes }
+    private static var limits: JSONLimits { HanlinSchemaValidation.limits }
 
     public init(schemaJSON: Data) throws {
-        try Task.checkCancellation()
-        let schema = try Self.parse(schemaJSON)
-        // Explicit empty offline registry: unresolved external refs fail; no network fetching.
-        plan = try JSONSchemaCompiler(options: Self.options).compileWithReport(schema, registry: .empty).result
-        try Task.checkCancellation()
+        plan = try Self.preservingFailure { try HanlinSchemaValidation(schemaJSON: schemaJSON) }
     }
 
     public func validate(argumentsJSON: Data) throws {
-        try Task.checkCancellation()
-        let value = try Self.parse(argumentsJSON)
-        let verdict = try plan.validate(value, options: Self.options)
-        guard verdict.isValid, verdict.diagnosticsComplete else { throw Failure.invalidArguments }
-        try Task.checkCancellation()
+        try Self.preservingFailure { try plan.validate(argumentsJSON: argumentsJSON) }
+    }
+
+    // Keep the original host API's error identity while consuming the shared plan.
+    private static func preservingFailure<T>(_ operation: () throws -> T) throws -> T {
+        do { return try operation() }
+        catch HanlinSchemaValidation.Failure.inputTooLarge { throw Failure.inputTooLarge }
+        catch HanlinSchemaValidation.Failure.invalidArguments { throw Failure.invalidArguments }
     }
 
     /// Capture exact schema values at the original MCP wire boundary, before MCP.Value
@@ -228,7 +220,6 @@ public struct HanlinHostSchemaValidation: Sendable {
     }
 
     private static func parse(_ data: Data) throws -> JSON {
-        guard data.count <= maximumBytes else { throw Failure.inputTooLarge }
-        return try JSONParser(options: .init(limits: limits)).parse(data)
+        try preservingFailure { try HanlinSchemaValidation.parse(data) }
     }
 }

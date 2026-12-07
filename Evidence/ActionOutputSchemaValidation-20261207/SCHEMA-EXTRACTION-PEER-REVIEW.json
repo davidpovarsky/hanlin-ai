@@ -1,0 +1,59 @@
+{
+  "atUTC": "2026-12-07T23:48:45.538891+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "scope": "Independent read-only source extraction review; no source edits/native execution",
+  "status": "NO_BLOCKING_SOURCE_FINDING_NATIVE_PENDING",
+  "originalCoreSHA256": "3607f6a6fe85707f61ce2c3f4e1bdd96e9ef64a3c85f81508406ad289d72c088",
+  "candidateFiles": [
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+      "sha256": "532b74ac6e468c275562f435e34d4593ea8d8501163a1d03b03308f507ca5a15"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf"
+    }
+  ],
+  "unchangedOriginalUtilityBody": {
+    "bytes": 10776,
+    "sha256": "d21f0ae00319aab88536a4ed483ad829775d032b11cec90f9a075647a3a5e9e1",
+    "byteIdentical": true
+  },
+  "preservedCompilerPolicyExpressions": [
+    "limits[.inputBytes] = UInt64(maximumBytes)",
+    "limits[.schemaBytes] = UInt64(maximumBytes)",
+    "formatAssertion: false",
+    "output: .basic, diagnosticPolicy: .complete, collectAnnotations: false",
+    "JSONSchemaCompiler(options: Self.options).compileWithReport(schema, registry: .empty).result",
+    "guard verdict.isValid, verdict.diagnosticsComplete else { throw Failure.invalidArguments }",
+    "guard data.count <= maximumBytes else { throw Failure.inputTooLarge }",
+    "JSONParser(options: .init(limits: limits)).parse(data)"
+  ],
+  "findings": [
+    "Exactly the original parser/compiler/compiled validation plan moved into a lean target; Vendor Swift-JSON sources unmodified. No additional schema engine, store, canonical value or external resource loader.",
+    "Same1MiB schema+argument byte admission, JSONLimits.conservative, basic/complete/noannotations/formatAssertionfalse options and offline registry.empty.",
+    "Initializer and validate retain Task.checkCancellation before and after original plan work. Cancellation and parser/compiler errors propagate. Existing parse utility cancellation behavior is unchanged.",
+    "Core adapter remaps exactly the two newly qualified Failure cases to original HanlinHostSchemaValidation.Failure; lossyProjection/unsupportedSchema and other utility code stay original.",
+    "New target closure HanlinSchemaValidation -> JSON/HanlinExactJSONSchema -> JSON/JSONRegexRuntime is acyclic and has no agent/AI/Platform backedge. Core consumes it rather than maintaining another plan. No remaining original compiler/module imports in HanlinAgentCore.",
+    "New5 authored test methods contain8 argument-expanded cases by source count only: exact numbers/decimals,3 invalidoutputs,2 unsupportedofflinecases,bytebounds,cancellation. None executed by this reviewer."
+  ],
+  "limits": [
+    "No native module/typecheck/test acceptance from this source review. Existing HostSchemaValidationTests preserve old error-type assertions and cancellation checks, but old executions do not automatically cover the new wrapper.",
+    "Target-level closure is verified from exact manifest; a full native package-resolution/app build is not claimed. Sparse review worktree lacks sibling Presentation/Expo manifests.",
+    "Share/NativePresentation new callsites and their canonical projection/lifecycle behavior are outside this extraction-only verdict."
+  ],
+  "recommendedExistingCompatibilityMethods": [
+    "requiredTypeAndAdditionalAssertionsAdmitHebrewAndEmoji",
+    "finiteInputDepthAndCancellationFailWithoutVerdict"
+  ],
+  "authorization": "Root requested read-only peer review; no edits to root-owned worktree."
+}

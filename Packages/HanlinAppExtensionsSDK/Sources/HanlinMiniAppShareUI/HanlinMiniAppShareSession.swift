@@ -127,7 +127,8 @@ final class HanlinMiniAppShareSession: ObservableObject {
                 let durable = Task.detached(priority: .userInitiated) {
                     let staged = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)
                     try Task.checkCancellation()
-                    return try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
+                    return try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store,
+                        validateOutput: HanlinMiniAppOutputSchemaValidation.validate)
                 }
                 return try await withTaskCancellationHandler {
                     try await durable.value

@@ -1,0 +1,99 @@
+{
+  "status": "SOURCE_ONLY_NEW_NATIVE_CASES_NOT_RUN",
+  "createdAtUTC": "2026-12-07T23:56:24.665910+00:00",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "parentCommit": "f045ca9730feef4b21aabace0660988c2d0e9185",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 197249,
+      "sha256": "a216ce62e31753b704df8ae5a10f5bea8ee09fb661a5a7816f2c7218ba74da59"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "bytes": 3867,
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+      "bytes": 12304,
+      "sha256": "532b74ac6e468c275562f435e34d4593ea8d8501163a1d03b03308f507ca5a15"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "bytes": 1823,
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "bytes": 2933,
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 4961,
+      "sha256": "ce76b84c5e30d4264f221d40f56518158f7b8f200be1182c0298abf9a2198759"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift",
+      "bytes": 1064,
+      "sha256": "e416414903f2f2206b211a060b48214edc3e69b176e1cdb54c9ef37d985c41ea"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "bytes": 8847,
+      "sha256": "ee6f3c6f8837ba7df32ea3ce8c1adafcf9a0b3a8428b7751c0dfe22af2ce7333"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+      "bytes": 39713,
+      "sha256": "8fedf00eaed827bfab811425d210d4bdd080f51857236fc75731d2a4b4c2bc38"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "bytes": 1542,
+      "sha256": "06be8f9826bb7b3a856aa2f9c3d19309fb9e86d96fb3f7c3088145b3ec58850e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "bytes": 38586,
+      "sha256": "32e8545b88d6683d83940055a972013489df63415dc0e6b572cc8ad92e810643"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "bytes": 4238,
+      "sha256": "368c6a085bac4862b3869f76f348e1ef7740abf3da8f8d9f032ca38061b1746f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "bytes": 17328,
+      "sha256": "46aaf592dc0a858f105834a7c8b2e185cbc0d2894683b7500adaf22f72b96818"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 48677,
+      "sha256": "85b97653ade061d87e1a962bfd6ae250fc4a28bd75678675f96565665747d54f"
+    }
+  ],
+  "originalVendorModified": false,
+  "dependencyLocksModified": false,
+  "newExpectedCases": {
+    "leanOriginalSchemaPlan": 8,
+    "originalDurableState": 4,
+    "actualShareAdapter": 2,
+    "actualMountedNativeInputCorrection": 1
+  },
+  "nativeStatus": "NOT_RUN",
+  "originalCoreCompatibilityCasesStillRequired": [
+    "requiredTypeAndAdditionalAssertionsAdmitHebrewAndEmoji",
+    "finiteInputDepthAndCancellationFailWithoutVerdict"
+  ],
+  "sourcePeerReviewSHA256": "dc5b9355a7be3f03a1fdc4ddb73d34bafbe9857e5b9c73ad41d2dcd56520e789",
+  "legacyRegistrationEvidence": {
+    "originalExecutedCommit": "f3d9e159caf131310a0e3a0e10831e8b6dc15986",
+    "proofCommit": "f045ca9730feef4b21aabace0660988c2d0e9185",
+    "exactOriginalInputCount": 63,
+    "scope": "Only the original four-module registration/catalog gate is reusable by unchanged63-input identity; no acceptance inferred for new output validation or whole candidate."
+  }
+}

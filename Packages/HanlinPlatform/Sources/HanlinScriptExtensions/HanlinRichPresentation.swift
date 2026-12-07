@@ -11,16 +11,41 @@ public struct HanlinRichPresentationDescriptor: Codable, Hashable, Sendable {
     public let profileVersion: Int
     public let resultStateKey: String
     public let allowedKinds: Set<HanlinNativePresentationKind>
+    public let outputSchema: HanlinJSONSchemaDocument?
 
     public init(programRef: String, programSHA256: String, profileID: String,
                 profileVersion: Int, resultStateKey: String,
-                allowedKinds: Set<HanlinNativePresentationKind> = [.share]) {
+                allowedKinds: Set<HanlinNativePresentationKind> = [.share],
+                outputSchema: HanlinJSONSchemaDocument? = nil) {
         self.programRef = programRef
         self.programSHA256 = programSHA256
         self.profileID = profileID
         self.profileVersion = profileVersion
         self.resultStateKey = resultStateKey
         self.allowedKinds = allowedKinds
+        self.outputSchema = outputSchema
+    }
+
+    /// Bind the schema of the exact original registered action, without a second catalog.
+    public func bindingOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws -> Self {
+        let bound = Self(programRef: programRef, programSHA256: programSHA256,
+            profileID: profileID, profileVersion: profileVersion,
+            resultStateKey: resultStateKey, allowedKinds: allowedKinds, outputSchema: schema)
+        try bound.validate()
+        return bound
+    }
+
+    // Reapply the original structural contract after synthesized Codable decoding.
+    // A caller-provided contentHash is metadata, never the content-binding authority.
+    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
+        guard let outputSchema else { return nil }
+        let schema = try HanlinJSONSchemaDocument(
+            dialect: .init(validating: outputSchema.dialect.rawValue), root: outputSchema.root,
+            contentHash: outputSchema.contentHash,
+            sourceProviderInstanceID: outputSchema.sourceProviderInstanceID,
+            findings: outputSchema.findings)
+        _ = try schema.canonicalJSONData()
+        return schema
     }
 
     public func validate() throws {
@@ -28,8 +53,14 @@ public struct HanlinRichPresentationDescriptor: Codable, Hashable, Sendable {
             profileID: profileID, profileVersion: profileVersion,
             resultStateKey: resultStateKey).validate()
         guard allowedKinds == [.share] else { throw HanlinNativePresentationError.unavailable }
+        _ = try validatedOutputSchema()
     }
 }
+
+/// A host's bounded local validator. It must not reenter the presentation store.
+/// Required only for a newly confirmed rich output that declares a schema.
+public typealias HanlinNativePresentationOutputValidation =
+    @Sendable (HanlinJSONSchemaDocument, HanlinValue) throws -> Void
 
 public enum HanlinNativePresentationContentDescriptor: Hashable, Sendable {
     case widget(HanlinNativePresentationDescriptor)

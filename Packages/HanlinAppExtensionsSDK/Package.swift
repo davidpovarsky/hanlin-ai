@@ -14,6 +14,7 @@ let package = Package(
         .library(name: "HanlinCameraCaptureUI", targets: ["HanlinCameraCaptureUI"])
     ],
     dependencies: [
+        .package(path: "../HanlinAgentSDK"),
         .package(path: "../HanlinPlatform"),
         .package(path: "../HanlinPresentationSDK"),
         .package(path: "../HanlinExpoRuntime")
@@ -39,6 +40,7 @@ let package = Package(
         .target(name: "HanlinMiniAppShareUI", dependencies: [
             "HanlinShareExtensionUI",
             "HanlinTranslationUI",
+            .product(name: "HanlinSchemaValidation", package: "HanlinAgentSDK"),
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
             .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),

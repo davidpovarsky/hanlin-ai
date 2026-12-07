@@ -172,6 +172,7 @@ public struct HanlinNativePresentationExecution: Sendable {
 public enum HanlinNativePresentationError: Error, LocalizedError, Sendable {
     case unavailable, invalidRequest, invalidAction, staleProgram, invalidState
     case staleAction, outputUnavailable, sessionEnded
+    case outputSchemaUnavailable, outputSchemaRejected
 
     public var errorDescription: String? {
         switch self {
@@ -182,6 +183,8 @@ public enum HanlinNativePresentationError: Error, LocalizedError, Sendable {
         case .invalidState: "The native presentation returned invalid state."
         case .staleAction: String(localized: "The MiniApp changed after this control was displayed. Try the current control again.", table: "HanlinAppIntents")
         case .outputUnavailable: String(localized: "This MiniApp has not supplied a result to confirm.", table: "HanlinAppIntents")
+        case .outputSchemaUnavailable: String(localized: "This MiniApp's result requirements could not be checked.", table: "HanlinAppIntents")
+        case .outputSchemaRejected: String(localized: "Some values do not meet this MiniApp's requirements. Update them and try again.", table: "HanlinAppIntents")
         case .sessionEnded: String(localized: "This MiniApp presentation has already ended.", table: "HanlinAppIntents")
         }
     }
@@ -259,11 +262,15 @@ public enum HanlinNativePresentationExecutor {
             let profileVersion: Int
             let resultStateKey: String
             let allowedKinds: [String]
+            let outputSchemaSHA256: String?
         }
         return digest(try encoder().encode(Binding(programRef: rich.programRef,
             programSHA256: rich.programSHA256, profileID: rich.profileID,
             profileVersion: rich.profileVersion, resultStateKey: rich.resultStateKey,
-            allowedKinds: rich.allowedKinds.map(\.rawValue).sorted())))
+            allowedKinds: rich.allowedKinds.map(\.rawValue).sorted(),
+            outputSchemaSHA256: try rich.validatedOutputSchema().map {
+                digest(try $0.canonicalJSONData())
+            })))
     }
 
     public static func prepareRich(_ request: HanlinNativePresentationRequest,
@@ -420,7 +427,8 @@ public enum HanlinNativePresentationExecutor {
     /// SnippetIntent. The original App Group lock serializes confirmation,
     /// actions and cancellation; a successful return acknowledges the write.
     public static func confirm(_ request: HanlinNativePresentationRequest,
-                               revision: UInt64, store: HanlinScriptExtensionStore) throws -> HanlinValue {
+                               revision: UInt64, store: HanlinScriptExtensionStore,
+                               validateOutput: HanlinNativePresentationOutputValidation? = nil) throws -> HanlinValue {
         try validateConfirmed(request)
         return try store.withLock {
             try Task.checkCancellation()
@@ -444,6 +452,12 @@ public enum HanlinNativePresentationExecutor {
             guard let output = state.output else { throw HanlinNativePresentationError.outputUnavailable }
             if case .openUI = descriptor { _ = try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical) }
             if state.terminal != .completed {
+                if case .openUI(let rich) = descriptor, let schema = try rich.validatedOutputSchema() {
+                    guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }
+                    // Validate the exact selected output before any terminal write. Draft
+                    // staging remains permissive, so a rejected result stays correctable.
+                    try validateOutput(schema, output)
+                }
                 try Task.checkCancellation()
                 state.terminal = .completed
                 try persist(state, at: url, synchronize: true)

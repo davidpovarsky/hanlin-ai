@@ -165,7 +165,87 @@ struct HanlinRichPresentationStateTests {
         }
     }
 
-    private func withFixture(resultKey: String = "$result",
+    @Test func declaredSchemaRequiresAValidatorBeforeTheTerminalWrite() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"string","minLength":5}"#.utf8), defaultDialect: .draft2020_12)
+        try withFixture(outputSchema: schema) { store, request, _ in
+            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
+            let staged = try HanlinNativePresentationExecutor.stageRich(prepared,
+                values: ["$result": .string("a draft")], store: store)
+            #expect(throws: HanlinNativePresentationError.outputSchemaUnavailable) {
+                try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
+            }
+            let reopened = HanlinScriptExtensionStore(root: store.root)
+            let retained = try HanlinNativePresentationExecutor.prepareRich(request, store: reopened)
+            #expect(retained.revision == staged.revision && retained.values == staged.values)
+        }
+    }
+
+    @Test func rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"const":"approved"}"#.utf8), defaultDialect: .draft2020_12)
+        try withFixture(outputSchema: schema) { store, request, _ in
+            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
+            let invalid = try HanlinNativePresentationExecutor.stageRich(prepared,
+                values: ["$result": .string("draft"), "$private": .string("keep my typing")], store: store)
+            #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
+                try HanlinNativePresentationExecutor.confirm(request, revision: invalid.revision, store: store) { received, output in
+                    #expect(try received.canonicalJSONData() == schema.canonicalJSONData())
+                    #expect(output == .string("draft"))
+                    throw HanlinNativePresentationError.outputSchemaRejected
+                }
+            }
+            let reopened = HanlinScriptExtensionStore(root: store.root)
+            let retained = try HanlinNativePresentationExecutor.prepareRich(request, store: reopened)
+            #expect(retained.revision == invalid.revision && retained.values == invalid.values)
+            var values = retained.values
+            values["$result"] = .string("approved")
+            let corrected = try HanlinNativePresentationExecutor.stageRich(retained, values: values, store: reopened)
+            let output = try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) { received, value in
+                #expect(try received.canonicalJSONData() == schema.canonicalJSONData())
+                #expect(value == .string("approved"))
+            }
+            #expect(output == .string("approved"))
+            // A completed winner does not depend on a later validator's availability.
+            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) == output)
+            try HanlinNativePresentationExecutor.cancel(request, store: reopened)
+            #expect(try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) == output)
+            #expect(throws: HanlinNativePresentationError.sessionEnded) {
+                try HanlinNativePresentationExecutor.stageRich(corrected, values: values, store: reopened)
+            }
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func schemaBindingUsesContentsInsteadOfTheClaimedHash(changedContent: Bool) throws {
+        let schema = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
+            root: .object(["const": .string("first")]), contentHash: String(repeating: "0", count: 64))
+        try withFixture(outputSchema: schema) { store, request, descriptor in
+            let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
+            let staged = try HanlinNativePresentationExecutor.stageRich(prepared,
+                values: ["$result": .string("first")], store: store)
+            let changed = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
+                root: .object(["const": .string(changedContent ? "second" : "first")]),
+                contentHash: String(repeating: changedContent ? "0" : "1", count: 64))
+            try publish(descriptor.bindingOutputSchema(changed), identity: request.identity, store: store)
+            if changedContent {
+                #expect(throws: HanlinNativePresentationError.staleProgram) {
+                    try HanlinNativePresentationExecutor.validateRich(staged, store: store)
+                }
+                #expect(throws: HanlinNativePresentationError.staleProgram) {
+                    try HanlinNativePresentationExecutor.confirm(request, revision: staged.revision, store: store)
+                }
+                #expect(throws: HanlinNativePresentationError.staleProgram) {
+                    try HanlinNativePresentationExecutor.prepareRich(request, store: store)
+                }
+            } else {
+                try HanlinNativePresentationExecutor.validateRich(staged, store: store)
+                #expect(try HanlinNativePresentationExecutor.prepareRich(request, store: store).values == staged.values)
+            }
+        }
+    }
+
+    private func withFixture(resultKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil,
         _ body: (HanlinScriptExtensionStore, HanlinNativePresentationRequest,
                  HanlinRichPresentationDescriptor) throws -> Void) throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -180,7 +260,7 @@ struct HanlinRichPresentationStateTests {
             installedPackageID: identity.installedPackageID, generation: identity.generation)
         let descriptor = HanlinRichPresentationDescriptor(programRef: artifact.ref,
             programSHA256: artifact.sha256, profileID: "hanlin.standard",
-            profileVersion: 1, resultStateKey: resultKey)
+            profileVersion: 1, resultStateKey: resultKey, outputSchema: outputSchema)
         try publish(descriptor, identity: identity, store: store)
         let request = HanlinNativePresentationRequest(identity: identity, kind: .share,
             actionName: "edit", inputText: "מקור",
