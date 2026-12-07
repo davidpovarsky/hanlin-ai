@@ -1,0 +1,31 @@
+{
+  "firstFailure": "Wrong review helper import: actual validator owner is original project_graph, as original test suite imports. Product/native inputs unchanged.",
+  "secondFailure": "Local evidence copy inherited group-write umask, so destination-mode verification rejected it. Original source payload bytes/modes were already correct. Copy modes restored exactly from original manifest; no original files changed.",
+  "copyModeCorrections": [
+    {
+      "path": "source/Package.swift",
+      "copyModeBefore": "0o664",
+      "sourceMode": "0o644"
+    },
+    {
+      "path": "run.py",
+      "copyModeBefore": "0o664",
+      "sourceMode": "0o644"
+    },
+    {
+      "path": "dump-package.json",
+      "copyModeBefore": "0o664",
+      "sourceMode": "0o644"
+    },
+    {
+      "path": "dump-package.stderr.log",
+      "copyModeBefore": "0o664",
+      "sourceMode": "0o644"
+    },
+    {
+      "path": "EXECUTION.json",
+      "copyModeBefore": "0o664",
+      "sourceMode": "0o644"
+    }
+  ]
+}

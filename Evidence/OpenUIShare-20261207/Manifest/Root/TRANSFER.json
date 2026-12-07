@@ -1,0 +1,43 @@
+{
+  "archiveSHA256": "ce7defd4979dc7cd1dedd084b7a249d3d11bf1b5c425258066c7bfc6a9a5f5e3",
+  "archiveBytes": 61171,
+  "payloadsVerified": 5,
+  "bytesHashesModesVerified": true,
+  "sourceCommit": "b05f13500f2ffe42e5523ab79457ae8664605041",
+  "nativeSourceRoot": "/Users/m1/builds/shortcuts-manifest-root-b05f1350-3be487f3/source",
+  "dumpSHA256": "52690e32ed0ee97433378b0fab5d44b44d70e86be05b48b2d2b8ab8cc622647b",
+  "executionSHA256": "8c2738a3b8993cb418482929c407b023803da14620b93bf9047cd84c0dfd380c",
+  "payloads": [
+    {
+      "path": "source/Package.swift",
+      "bytes": 105208,
+      "sha256": "87a6d9b47c5e1c2ce54f90ee0a6912c973ce169ab6930674b13b697ed9a80f37",
+      "mode": 420
+    },
+    {
+      "path": "run.py",
+      "bytes": 38202,
+      "sha256": "b4b7f20e47b42e38739b4865379a2322a6487b19025c420f2be12cfcacac6766",
+      "mode": 420
+    },
+    {
+      "path": "dump-package.json",
+      "bytes": 193697,
+      "sha256": "52690e32ed0ee97433378b0fab5d44b44d70e86be05b48b2d2b8ab8cc622647b",
+      "mode": 420
+    },
+    {
+      "path": "dump-package.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "EXECUTION.json",
+      "bytes": 7226,
+      "sha256": "8c2738a3b8993cb418482929c407b023803da14620b93bf9047cd84c0dfd380c",
+      "mode": 420
+    }
+  ],
+  "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/root-manifest-b05f1350/native-proof"
+}
