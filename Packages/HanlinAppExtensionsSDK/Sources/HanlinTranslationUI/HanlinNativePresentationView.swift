@@ -117,6 +117,7 @@ public struct HanlinNativePresentationContentView: View {
                     .disabled(isLoading)
                     .accessibilityIdentifier("hanlin.nativePresentation.action." + command.actionID))
                 }
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("hanlin.nativePresentation.content")
             }
         }
@@ -313,6 +314,7 @@ public struct HanlinNativePresentationSnippetIntent: SnippetIntent {
                 return AnyView(label.disabled(true))
             }
             .padding()
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("hanlin.nativePresentation.snippet")
         })
     }
