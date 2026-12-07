@@ -84,6 +84,7 @@ Swift Testing emitted authentic XML as native/attempt02/test-results-swift-testi
 - source-review.json records legacy call sites, original assertion preservation and preparation ordering.
 - native/attempt02/native-tests.json and native-tests.log preserve the successful command and raw result.
 - native/parsed-test-summary.json lists all 29 functions and expanded case counts.
+- native/invocation-derivation.json matches 14 actual parameter invocation-start records to completed 2/2/5/5 case groups, plus 25 ordinary started/passed functions. No source argument multiplication is used.
 - native/native-tests.json and native-tests.log preserve the initial adapter failure.
 - native/harness-correction.json records the nonshipping manifest correction.
 - native/NATIVE-PROOF-MANIFEST.json hashes all 82 archived source, product and evidence files.
