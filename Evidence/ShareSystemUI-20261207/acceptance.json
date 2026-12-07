@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "worker": "/root/miniapps_share",
+  "source": "eb540223bd32aa56838462f04043d565c819df49",
+  "sdk": "4d47d0b76e799155680adabc4b7d537f32ddcaeb",
+  "nativeModuleSourceFiles": 153,
+  "sourceResourceTestManifestEntries": 534,
+  "simulator": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "runtime": "iOS27.2 /24B8117",
+  "toolchain": "Xcode27.2 /Swift6.4.2",
+  "physical": false,
+  "normalSystemShare": {
+    "passed": 3,
+    "failed": 0,
+    "runs": [
+      {
+        "path": "system-share-hanlin-only-attempt01/execution01",
+        "testCount": 1,
+        "details": {
+          "code": 0,
+          "cap": false,
+          "seconds": 49.67914795875549,
+          "freeBytes": 54786686976,
+          "events": [
+            "2026-12-07 17:31:13.676 xcodebuild[50946:27298256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+            "SYSTEM_SHARE_ROUTE",
+            "SYSTEM_SHARE_CONFIRM COMPLETE count=2 next=20 receipt=succeeded returned=0",
+            "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemShareConfirmsInteractiveOutputAndUsesExactResultInNextStep]' passed (30.888 seconds).",
+            "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 17:31:43.115.",
+            "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 17:31:43.124.",
+            "Test Suite 'Selected tests' passed at 2026-12-07 17:31:43.124."
+          ],
+          "tail": [
+            "    t =    30.58s Find the \"qa.share.status\" StaticText",
+            "SYSTEM_SHARE_CONFIRM COMPLETE count=2 next=20 receipt=succeeded returned=0",
+            "    t =    30.59s Tear Down",
+            "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemShareConfirmsInteractiveOutputAndUsesExactResultInNextStep]' passed (30.888 seconds).",
+            "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 17:31:43.115.",
+            "\t Executed 1 test, with 0 failures (0 unexpected) in 30.888 (30.899) seconds",
+            "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 17:31:43.124.",
+            "\t Executed 1 test, with 0 failures (0 unexpected) in 30.888 (30.908) seconds",
+            "Test Suite 'Selected tests' passed at 2026-12-07 17:31:43.124.",
+            "\t Executed 1 test, with 0 failures (0 unexpected) in 30.888 (30.908) seconds",
+            "2026-12-07 17:31:43.707 xcodebuild[50946:27298256] [MT] IDETestOperationsObserverDebug: 44.211 elapsed -- Testing started completed.",
+            "2026-12-07 17:31:43.707 xcodebuild[50946:27298256] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+            "2026-12-07 17:31:43.707 xcodebuild[50946:27298256] [MT] IDETestOperationsObserverDebug: 44.211 sec, +44.211 sec -- end",
+            "",
+            "Test session results, code coverage, and logs:",
+            "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-hanlin-only-attempt01/execution01/Tests.xcresult",
+            "",
+            "** TEST EXECUTE SUCCEEDED **",
+            "",
+            "Testing started"
+          ],
+          "candidateUnchanged": true
+        }
+      },
+      {
+        "path": "system-share-hanlin-only-attempt01/execution02",
+        "testCount": 2,
+        "details": {
+          "code": 0,
+          "cap": false,
+          "seconds": 101.27242636680603,
+          "freeBytes": 85573292032,
+          "events": [
+            "2026-12-07 17:37:35.067 xcodebuild[65977:27512043] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+            "SYSTEM_SHARE_ROUTE",
+            "SYSTEM_SHARE_ORDINARY ORDINARY COMPLETE; no invocation",
+            "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOrdinaryJSONStillUsesOriginalShareInbox]' passed (52.615 seconds).",
+            "2026-12-07 17:38:29.129 xcodebuild[65977:27512043] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL",
+            "SYSTEM_SHARE_ROUTE",
+            "SYSTEM_SHARE_CANCEL_RECEIPT_BEFORE_ACTIVITY RECEIPT cancelled beforeActivityCompletion=true id=6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+            "SYSTEM_SHARE_CANCEL CANCELLED receipt=cancelled",
+            "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemShareCancelWaitsForExactCancelledReceipt]' passed (28.819 seconds).",
+            "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 17:38:55.726.",
+            "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 17:38:55.731.",
+            "Test Suite 'Selected tests' passed at 2026-12-07 17:38:55.731."
+          ],
+          "tail": [
+            "    t =    28.48s Find the \"qa.share.status\" StaticText",
+            "SYSTEM_SHARE_CANCEL CANCELLED receipt=cancelled",
+            "    t =    28.49s Tear Down",
+            "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testSystemShareCancelWaitsForExactCancelledReceipt]' passed (28.819 seconds).",
+            "Test Suite 'HanlinShareSystemTests' passed at 2026-12-07 17:38:55.726.",
+            "\t Executed 2 tests, with 0 failures (0 unexpected) in 81.433 (81.458) seconds",
+            "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-07 17:38:55.731.",
+            "\t Executed 2 tests, with 0 failures (0 unexpected) in 81.433 (81.463) seconds",
+            "Test Suite 'Selected tests' passed at 2026-12-07 17:38:55.731.",
+            "\t Executed 2 tests, with 0 failures (0 unexpected) in 81.433 (81.464) seconds",
+            "2026-12-07 17:38:56.427 xcodebuild[65977:27512043] [MT] IDETestOperationsObserverDebug: 97.393 elapsed -- Testing started completed.",
+            "2026-12-07 17:38:56.427 xcodebuild[65977:27512043] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+            "2026-12-07 17:38:56.427 xcodebuild[65977:27512043] [MT] IDETestOperationsObserverDebug: 97.393 sec, +97.393 sec -- end",
+            "",
+            "Test session results, code coverage, and logs:",
+            "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-hanlin-only-attempt01/execution02/Tests.xcresult",
+            "",
+            "** TEST EXECUTE SUCCEEDED **",
+            "",
+            "Testing started"
+          ],
+          "candidateUnchanged": true
+        }
+      }
+    ]
+  },
+  "hostCompletion": [
+    {
+      "activityType": "com.itorah.shortcuts.kit.actionslab.hanlinshare",
+      "completed": true,
+      "getFilename": "MiniApp Result.json",
+      "getIntentDispatch": "in-process actual perform; not Shortcuts",
+      "getUTF8": "{\"count\":2,\"inputText\":\"שלום from system Share\",\"invocationID\":\"C75C29CB-54E8-4303-85BB-EB0A25329F63\",\"seed\":41}",
+      "inputFile": "MiniApp Request.hanlin-share.json",
+      "inputSHA256": "12ef263ae1668a42bfbdc86d40212b33da47e6eb5c72fe8ee64c1ec1c8ebc7f2",
+      "invocationID": "C75C29CB-54E8-4303-85BB-EB0A25329F63",
+      "nextStepValue": 20,
+      "observedAt": 1796661101.053121,
+      "ordinary": false,
+      "receiptID": "C75C29CB-54E8-4303-85BB-EB0A25329F63",
+      "receiptStatus": "succeeded",
+      "returnedItemCount": 0,
+      "returnedItems": [],
+      "statusLabel": "COMPLETE count=2 next=20 receipt=succeeded returned=0"
+    }
+  ],
+  "ordinaryAndCancellation": [
+    {
+      "record": {
+        "activityType": "com.itorah.shortcuts.kit.actionslab.hanlinshare",
+        "completed": true,
+        "inputFile": "ordinary-8F655432-1977-4B25-9BBF-C2A1626287FB.json",
+        "inputSHA256": "366b7148df1d50de70b1942c5dee11f83920974695cb68c6c9bda8f7ccb7da4a",
+        "invocationID": "8F655432-1977-4B25-9BBF-C2A1626287FB",
+        "observedAt": 1796661504.114543,
+        "ordinary": true,
+        "returnedItemCount": 0,
+        "returnedItems": [],
+        "statusLabel": "ORDINARY COMPLETE; no invocation"
+      },
+      "originalFiles": [
+        {
+          "path": "SystemShareQA/3be487f3/ShareInbox/Batches/589ec9f7-3104-43ae-bdc9-e46b3923fa6c/batch.json",
+          "sha256": "9b41ea11d713e757cba4f00878d2b9bd20c12b96994ac3c52c48d20caa55d987",
+          "text": "{\"id\":\"589EC9F7-3104-43AE-BDC9-E46B3923FA6C\",\"createdAt\":818354297.215532,\"items\":[{\"name\":\"ordinary-8F655432-1977-4B25-9BBF-C2A1626287FB.json\",\"sha256\":\"366b7148df1d50de70b1942c5dee11f83920974695cb68c6c9bda8f7ccb7da4a\",\"ordinal\":0,\"typeIdentifier\":\"public.file-url\",\"id\":\"7F322374-5E65-4B8B-826C-C4FE6C4687A3\",\"content\":\"file\",\"bytes\":45,\"file\":\"7f322374-5e65-4b8b-826c-c4fe6c4687a3\"}],\"schemaVersion\":1}"
+        }
+      ]
+    },
+    {
+      "record": {
+        "cancelledGetError": "CancellationError()",
+        "completed": false,
+        "inputFile": "MiniApp Request.hanlin-share.json",
+        "inputSHA256": "d8ee5a3a37949db82caf874be389826d4da26c125c7e262064d7745f3d64fcb9",
+        "invocationID": "6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+        "observedAt": 1796661534.162554,
+        "ordinary": false,
+        "receiptID": "6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+        "receiptObservationBeforeCallback": {
+          "beforeActivityCompletion": true,
+          "invocationID": "6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+          "observedAt": 1796661531.78422,
+          "originalRecordSHA256": "bf8e6244480c0fdb3bdf31cc9d0eed3c2fabc1304f33e2646d0df0e9bbd88cef",
+          "originalRecordUTF8": "{\"createdAt\":1796661518136.7522,\"deliverySchemaVersion\":1,\"id\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796662118136.7458,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.share.qa\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\",\"status\":\"cancelled\",\"updatedAt\":1796661531679.871}}",
+          "receiptID": "6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+          "receiptStatus": "cancelled"
+        },
+        "receiptStatus": "cancelled",
+        "returnedItemCount": 0,
+        "returnedItems": [],
+        "statusLabel": "CANCELLED receipt=cancelled"
+      },
+      "originalFiles": [
+        {
+          "path": "SystemShareQA/3be487f3/ScriptingExtensions/ResumeQueue/Receipts/6bc45da8-947a-4195-8ffc-11a0c951ddec.json",
+          "sha256": "bf8e6244480c0fdb3bdf31cc9d0eed3c2fabc1304f33e2646d0df0e9bbd88cef",
+          "text": "{\"createdAt\":1796661518136.7522,\"deliverySchemaVersion\":1,\"id\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796662118136.7458,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.share.qa\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\",\"status\":\"cancelled\",\"updatedAt\":1796661531679.871}}"
+        },
+        {
+          "path": "SystemShareQA/3be487f3/ScriptingExtensions/Packages/installed.system.share.qa/generations/1/presentations/763cf2558eadc8710b96763b0c7dd4e4c6378cc957911ccfec16f7a0a10d29ba/6BC45DA8-947A-4195-8FFC-11A0C951DDEC.json",
+          "sha256": "e29f735d2a6042d48aad49e584047246aa46281a7cc26369d102b03e2992aa34",
+          "text": "{\"artifactSHA256\":\"e0d3fdcda0254816626841c66d7480fead0d895779122223432b45e0bf6c0933\",\"committedNonces\":[\"8AE01DC7-9B36-45CF-B3C9-3180E0EE24EB\"],\"inputSHA256\":\"df4f5a8acd8dd8d81e3694ced6e297a22b4a0b8d6a2324142bc1c7221b9d81a3\",\"output\":{\"type\":\"object\",\"value\":[{\"key\":\"count\",\"value\":{\"type\":\"integer\",\"value\":\"1\"}},{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"invocationID\",\"value\":{\"type\":\"string\",\"value\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\"}},{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]},\"requiresConfirmation\":true,\"revision\":2,\"terminal\":\"cancelled\",\"values\":{\"count\":{\"type\":\"integer\",\"value\":\"1\"}}}"
+        }
+      ],
+      "beforeCompletionObservation": {
+        "beforeActivityCompletion": true,
+        "invocationID": "6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+        "observedAt": 1796661531.78422,
+        "originalRecordSHA256": "bf8e6244480c0fdb3bdf31cc9d0eed3c2fabc1304f33e2646d0df0e9bbd88cef",
+        "originalRecordUTF8": "{\"createdAt\":1796661518136.7522,\"deliverySchemaVersion\":1,\"id\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\",\"invocation\":{\"continueInForeground\":false,\"delivery\":{\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"expectedResult\":\"value\",\"expiresAt\":1796662118136.7458,\"idempotent\":false,\"maximumAttempts\":1,\"schemaVersion\":1,\"source\":\"share\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"identity\":{\"entrypointID\":\"intents.systemShare\",\"generation\":1,\"installedPackageID\":\"installed.system.share.qa\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"שלום from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}},\"receipt\":{\"attempt\":1,\"cancellationRequested\":false,\"invocationID\":\"6BC45DA8-947A-4195-8FFC-11A0C951DDEC\",\"status\":\"cancelled\",\"updatedAt\":1796661531679.871}}",
+        "receiptID": "6BC45DA8-947A-4195-8FFC-11A0C951DDEC",
+        "receiptStatus": "cancelled"
+      },
+      "beforeAfterReceiptByteIdentical": true,
+      "observationPrecedesHostCallback": true
+    }
+  ],
+  "retainedOrdinaryBytes": {
+    "checkedAt": 1796663108.408546,
+    "batchID": "589EC9F7-3104-43AE-BDC9-E46B3923FA6C",
+    "files": [
+      {
+        "relative": "SystemShareQA/3be487f3/ShareInbox/Batches/589ec9f7-3104-43ae-bdc9-e46b3923fa6c/Files/7f322374-5e65-4b8b-826c-c4fe6c4687a3",
+        "bytes": 45,
+        "sha256": "366b7148df1d50de70b1942c5dee11f83920974695cb68c6c9bda8f7ccb7da4a",
+        "utf8": "{\"note\":\"ordinary JSON preserved\",\"count\":73}"
+      }
+    ]
+  },
+  "directResultForwarding": {
+    "observedReturnedItemCount": 0,
+    "exactIDGetResult": "PASS actual original perform called in ActionsLab process",
+    "actualShortcutsForwarding": "NOT_RUN"
+  },
+  "shortcuts": {
+    "applicationLaunch": "PASS",
+    "originalPrepareActionDiscovery": "PASS actual Apple editor search",
+    "workflowNextStep": "NOT_RUN",
+    "noMainAppForeground": "NOT_RUN",
+    "interactiveSnippet": "NOT_RUN"
+  },
+  "archive": {
+    "logicalPath": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/system-share-normal-proof-preserved.tar.gz",
+    "put": {
+      "code": 0,
+      "cap": false,
+      "seconds": 56.469568729400635,
+      "sourceBytes": 172316708,
+      "sourceSHA256": "367abe87a321b3727dc32d454bd1e327b87f52faa966b3509a09eb784a85c8ae",
+      "output": "2026/12/07 17:57:12 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/07 17:57:56 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T16:58:07.312911+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-normal-proof-preserved.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/system-share-normal-proof-preserved.tar.gz\", \"bytes\": 172316708, \"sha256\": \"367abe87a321b3727dc32d454bd1e327b87f52faa966b3509a09eb784a85c8ae\", \"local_deleted\": false}\n"
+    },
+    "restore": {
+      "getCode": 0,
+      "cap": false,
+      "getOutput": "2026/12/07 18:02:18 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T17:02:45.428065+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3-system-share/system-share-normal-proof-preserved.tar.gz\", \"destination\": \"/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/archive-normal-restore01/restored.tar.gz\", \"bytes\": 172316708, \"sha256\": \"367abe87a321b3727dc32d454bd1e327b87f52faa966b3509a09eb784a85c8ae\"}\n",
+      "seconds": 27.719637870788574,
+      "bytes": 172316708,
+      "sha256": "367abe87a321b3727dc32d454bd1e327b87f52faa966b3509a09eb784a85c8ae",
+      "nodesChecked": 5290,
+      "mismatch": [],
+      "mismatchCount": 0,
+      "xattrsByteInventorySame": true,
+      "xattrsSourceChars": 0,
+      "xattrsRestoredChars": 0,
+      "metadataPreserved": true,
+      "extractWarnings": "",
+      "restoredDirectory": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/archive-normal-restore01/files",
+      "totalSeconds": 30.283812999725342
+    }
+  },
+  "compact": {
+    "bytes": 388479,
+    "sha256": "921a8faffa635c3f8fb90d758b14e5a34e563561a27d4421713476eed01c545f"
+  },
+  "laterTerminalProbe": {
+    "baseline": "eb540223",
+    "successThenLateCancellation": "FAIL real completed=false despite durable succeeded receipt; separate root7ef controller fix awaiting native gate",
+    "cancellationWins": "PASS",
+    "nativeCancellationWriteFailure": "FAIL actual original NSCocoaError512 mapped to cancelled receipt; original executor fix in progress"
+  },
+  "boundaries": [
+    "Nonshipping original ActionsLab adaptation; no new renderer, runtime, catalog or result store",
+    "Only the original Hanlin Share extension is embedded in the successful fixture; original SDK ComposeShare remains unchanged and is not embedded here",
+    "System UIActivityViewController proof is distinct from an Apple Shortcuts workflow",
+    "No physical device, signed archive, TestFlight or release readiness claim"
+  ]
+}
