@@ -1,0 +1,2479 @@
+[
+  {
+    "typeName": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+    "mangledTypeName": "19HanlinTranslationUI0A19NativeSnippetEntityV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 173,
+    "conformances": [
+      "AppIntents.AppEntity",
+      "AppIntents.AppValue",
+      "AppIntents.DisplayRepresentable",
+      "Swift.Identifiable",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents.TypeDisplayRepresentable",
+      "AppIntents._IntentValue",
+      "Swift.Sendable",
+      "AppIntents.InstanceDisplayRepresentable",
+      "Swift.SendableMetatype",
+      "Foundation.CustomLocalizedStringResourceConvertible"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppEntity",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.AppValue",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.DisplayRepresentable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Identifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.TypeDisplayRepresentable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._IntentValue",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.InstanceDisplayRepresentable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Foundation.CustomLocalizedStringResourceConvertible",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "DefaultQuery",
+        "substitutedTypeName": "HanlinTranslationUI.HanlinNativeSnippetEntityQuery",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A24NativeSnippetEntityQueryV"
+      },
+      {
+        "typeAliasName": "ID",
+        "substitutedTypeName": "Swift.String",
+        "substitutedMangledTypeName": "SS"
+      },
+      {
+        "typeAliasName": "ValueType",
+        "substitutedTypeName": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A19NativeSnippetEntityV"
+      },
+      {
+        "typeAliasName": "UnwrappedType",
+        "substitutedTypeName": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A19NativeSnippetEntityV"
+      },
+      {
+        "typeAliasName": "Specification",
+        "substitutedTypeName": "AppIntents.EmptyResolverSpecification<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "substitutedMangledTypeName": "10AppIntents26EmptyResolverSpecificationVy19HanlinTranslationUI0F19NativeSnippetEntityVG"
+      }
+    ],
+    "properties": [
+      {
+        "label": "id",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 176,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "displayName",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 177,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "identity",
+        "type": "HanlinScriptExtensions.HanlinScriptExtensionIdentity",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 178,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "actionName",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 179,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "typeDisplayRepresentation",
+        "type": "AppIntents.TypeDisplayRepresentation",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 174,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.TypeDisplayRepresentation",
+          "arguments": [
+            {
+              "label": "name",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "MiniApp snippet"
+            },
+            {
+              "label": "numericFormat",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            }
+          ]
+        }
+      },
+      {
+        "label": "defaultQuery",
+        "type": "HanlinTranslationUI.HanlinNativeSnippetEntityQuery",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 175,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "HanlinTranslationUI.HanlinNativeSnippetEntityQuery",
+          "arguments": []
+        }
+      },
+      {
+        "label": "displayRepresentation",
+        "type": "AppIntents.DisplayRepresentation",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 180,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.DisplayRepresentation",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "InterpolatedStringLiteral",
+              "value": {
+                "segments": [
+                  {
+                    "valueKind": "RawLiteral",
+                    "value": ""
+                  },
+                  {
+                    "valueKind": "Runtime"
+                  },
+                  {
+                    "valueKind": "RawLiteral",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "label": "subtitle",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "image",
+              "type": "Swift.Optional<AppIntents.DisplayRepresentation.Image>",
+              "valueKind": "NilLiteral"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinNativeSnippetEntityQuery",
+    "mangledTypeName": "19HanlinTranslationUI0A24NativeSnippetEntityQueryV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 193,
+    "conformances": [
+      "AppIntents.EnumerableEntityQuery",
+      "AppIntents.EntityStringQuery",
+      "AppIntents.EntityQuery",
+      "AppIntents.DynamicOptionsProvider",
+      "AppIntents.PersistentlyIdentifiable",
+      "Swift.Sendable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.SendableMetatype"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.EnumerableEntityQuery",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.EntityStringQuery",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.EntityQuery",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.DynamicOptionsProvider",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "Entity",
+        "substitutedTypeName": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A19NativeSnippetEntityV"
+      },
+      {
+        "typeAliasName": "Result",
+        "substitutedTypeName": "Swift.Array<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "substitutedMangledTypeName": "Say19HanlinTranslationUI0A19NativeSnippetEntityVG"
+      },
+      {
+        "typeAliasName": "Result",
+        "substitutedTypeName": "Swift.Array<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "substitutedMangledTypeName": "Say19HanlinTranslationUI0A19NativeSnippetEntityVG"
+      },
+      {
+        "typeAliasName": "DefaultValue",
+        "substitutedTypeName": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A19NativeSnippetEntityV"
+      }
+    ],
+    "properties": [
+      {
+        "label": "allowedExecutionTargets",
+        "type": "AppIntents.IntentExecutionTargets",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 196,
+        "valueKind": "Array",
+        "value": [
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "main"
+            }
+          },
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "appIntentsExtension"
+            }
+          }
+        ],
+        "availabilityAttributes": [
+          {
+            "platform": "visionOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "watchOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "tvOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macCatalyst",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "iOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinShowMiniAppSnippetIntent",
+    "mangledTypeName": "19HanlinTranslationUI0A24ShowMiniAppSnippetIntentV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 222,
+    "conformances": [
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.ReturnsValue<Swift.String> & AppIntents.ShowsSnippetIntent",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A24ShowMiniAppSnippetIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ReturnsValue",
+          "AppIntents.ShowsSnippetIntent"
+        ],
+        "opaqueTypeSameTypeRequirements": [
+          {
+            "typeAliasName": "AppIntents.IntentResult.Value",
+            "substitutedTypeName": "Swift.String",
+            "substitutedMangledTypeName": "SS"
+          }
+        ]
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy19HanlinTranslationUI0f8ShowMinia7SnippetC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "_miniApp",
+        "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 234,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "MiniApp"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestDisambiguationDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "_text",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 235,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Text"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": ""
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "_parametersJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 236,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Parameters JSON"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": "{}"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "allowedExecutionTargets",
+        "type": "AppIntents.IntentExecutionTargets",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 225,
+        "valueKind": "Array",
+        "value": [
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "main"
+            }
+          },
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "appIntentsExtension"
+            }
+          }
+        ],
+        "availabilityAttributes": [
+          {
+            "platform": "visionOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "watchOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "tvOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macCatalyst",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "iOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 230,
+        "valueKind": "RawLiteral",
+        "value": "Show MiniApp Snippet"
+      },
+      {
+        "label": "description",
+        "type": "AppIntents.IntentDescription",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 231,
+        "valueKind": "RawLiteral",
+        "value": "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts."
+      },
+      {
+        "label": "openAppWhenRun",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 232,
+        "valueKind": "RawLiteral",
+        "value": "false"
+      },
+      {
+        "label": "miniApp",
+        "type": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 234,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "MiniApp"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestDisambiguationDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 234,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "MiniApp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$miniApp",
+        "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 234,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "text",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 235,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Text"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": ""
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 235,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Text"
+              },
+              {
+                "label": "default",
+                "type": "Swift.Optional<Swift.String>",
+                "valueKind": "RawLiteral",
+                "value": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$text",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 235,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "parametersJSON",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 236,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Parameters JSON"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": "{}"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 236,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Parameters JSON"
+              },
+              {
+                "label": "default",
+                "type": "Swift.Optional<Swift.String>",
+                "valueKind": "RawLiteral",
+                "value": "{}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$parametersJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 236,
+        "valueKind": "Runtime"
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinRunMiniAppSnippetIntent",
+    "mangledTypeName": "19HanlinTranslationUI0A23RunMiniAppSnippetIntentV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 253,
+    "conformances": [
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.ReturnsValue<AppIntents.IntentFile>",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A23RunMiniAppSnippetIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ReturnsValue"
+        ],
+        "opaqueTypeSameTypeRequirements": [
+          {
+            "typeAliasName": "AppIntents.IntentResult.Value",
+            "substitutedTypeName": "AppIntents.IntentFile",
+            "substitutedMangledTypeName": "10AppIntents10IntentFileV"
+          }
+        ]
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy19HanlinTranslationUI0f7RunMinia7SnippetC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "_miniApp",
+        "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 266,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "MiniApp"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestDisambiguationDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "_text",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 267,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Text"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": ""
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "_parametersJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 268,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Parameters JSON"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": "{}"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "allowedExecutionTargets",
+        "type": "AppIntents.IntentExecutionTargets",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 256,
+        "valueKind": "Array",
+        "value": [
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "main"
+            }
+          },
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "appIntentsExtension"
+            }
+          }
+        ],
+        "availabilityAttributes": [
+          {
+            "platform": "visionOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "watchOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "tvOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macCatalyst",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "iOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 261,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "Foundation.LocalizedStringResource",
+          "arguments": [
+            {
+              "label": "",
+              "type": "Swift.String.LocalizationValue",
+              "valueKind": "RawLiteral",
+              "value": "Run MiniApp Snippet"
+            },
+            {
+              "label": "table",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": "HanlinAppIntents"
+            },
+            {
+              "label": "locale",
+              "type": "Foundation.Locale",
+              "valueKind": "Runtime"
+            },
+            {
+              "label": "bundle",
+              "type": "Foundation.LocalizedStringResource.BundleDescription",
+              "valueKind": "Runtime"
+            },
+            {
+              "label": "comment",
+              "type": "Swift.Optional<Swift.StaticString>",
+              "valueKind": "NilLiteral"
+            }
+          ]
+        }
+      },
+      {
+        "label": "description",
+        "type": "AppIntents.IntentDescription",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 262,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentDescription",
+          "arguments": [
+            {
+              "label": "",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "InitCall",
+              "value": {
+                "type": "Foundation.LocalizedStringResource",
+                "arguments": [
+                  {
+                    "label": "",
+                    "type": "Swift.String.LocalizationValue",
+                    "valueKind": "RawLiteral",
+                    "value": "Runs an interactive MiniApp snippet and returns its result after you confirm."
+                  },
+                  {
+                    "label": "table",
+                    "type": "Swift.Optional<Swift.String>",
+                    "valueKind": "RawLiteral",
+                    "value": "HanlinAppIntents"
+                  },
+                  {
+                    "label": "locale",
+                    "type": "Foundation.Locale",
+                    "valueKind": "Runtime"
+                  },
+                  {
+                    "label": "bundle",
+                    "type": "Foundation.LocalizedStringResource.BundleDescription",
+                    "valueKind": "Runtime"
+                  },
+                  {
+                    "label": "comment",
+                    "type": "Swift.Optional<Swift.StaticString>",
+                    "valueKind": "NilLiteral"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "categoryName",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "searchKeywords",
+              "type": "Swift.Array<Foundation.LocalizedStringResource>",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "supportedModes",
+        "type": "AppIntents.IntentModes",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 264,
+        "valueKind": "MemberReference",
+        "value": {
+          "baseType": "AppIntents.IntentModes",
+          "memberLabel": "background"
+        }
+      },
+      {
+        "label": "miniApp",
+        "type": "HanlinTranslationUI.HanlinNativeSnippetEntity",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 266,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "MiniApp"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestDisambiguationDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 266,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "MiniApp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$miniApp",
+        "type": "AppIntents.IntentParameter<HanlinTranslationUI.HanlinNativeSnippetEntity>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 266,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "text",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 267,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Text"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": ""
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 267,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Text"
+              },
+              {
+                "label": "default",
+                "type": "Swift.Optional<Swift.String>",
+                "valueKind": "RawLiteral",
+                "value": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$text",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 267,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "parametersJSON",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 268,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Parameters JSON"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "RawLiteral",
+              "value": "{}"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 268,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Parameters JSON"
+              },
+              {
+                "label": "default",
+                "type": "Swift.Optional<Swift.String>",
+                "valueKind": "RawLiteral",
+                "value": "{}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$parametersJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 268,
+        "valueKind": "Runtime"
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinNativePresentationSnippetIntent",
+    "mangledTypeName": "19HanlinTranslationUI0A31NativePresentationSnippetIntentV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 299,
+    "conformances": [
+      "AppIntents.SnippetIntent",
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.SnippetIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.ReturnsValue<Swift.String> & AppIntents.ShowsSnippetView",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A31NativePresentationSnippetIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ReturnsValue",
+          "AppIntents.ShowsSnippetView"
+        ],
+        "opaqueTypeSameTypeRequirements": [
+          {
+            "typeAliasName": "AppIntents.IntentResult.Value",
+            "substitutedTypeName": "Swift.String",
+            "substitutedMangledTypeName": "SS"
+          }
+        ]
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy19HanlinTranslationUI0f25NativePresentationSnippetC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "_requestJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 310,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Native presentation"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "allowedExecutionTargets",
+        "type": "AppIntents.IntentExecutionTargets",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 302,
+        "valueKind": "Array",
+        "value": [
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "main"
+            }
+          },
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "appIntentsExtension"
+            }
+          }
+        ],
+        "availabilityAttributes": [
+          {
+            "platform": "visionOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "watchOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "tvOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macCatalyst",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "iOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 307,
+        "valueKind": "RawLiteral",
+        "value": "MiniApp Native Result"
+      },
+      {
+        "label": "isDiscoverable",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 308,
+        "valueKind": "RawLiteral",
+        "value": "false"
+      },
+      {
+        "label": "supportedModes",
+        "type": "AppIntents.IntentModes",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 309,
+        "valueKind": "MemberReference",
+        "value": {
+          "baseType": "AppIntents.IntentModes",
+          "memberLabel": "background"
+        }
+      },
+      {
+        "label": "requestJSON",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 310,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Native presentation"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 310,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Native presentation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$requestJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 310,
+        "valueKind": "Runtime"
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinNativePresentationActionIntent",
+    "mangledTypeName": "19HanlinTranslationUI0A30NativePresentationActionIntentV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 350,
+    "conformances": [
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.ShowsSnippetIntent",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A30NativePresentationActionIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ShowsSnippetIntent"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy19HanlinTranslationUI0f24NativePresentationActionC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "_commandJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 361,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Native action"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "allowedExecutionTargets",
+        "type": "AppIntents.IntentExecutionTargets",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 353,
+        "valueKind": "Array",
+        "value": [
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "main"
+            }
+          },
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "appIntentsExtension"
+            }
+          }
+        ],
+        "availabilityAttributes": [
+          {
+            "platform": "visionOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "watchOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "tvOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macCatalyst",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "iOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 358,
+        "valueKind": "RawLiteral",
+        "value": "Update MiniApp Snippet"
+      },
+      {
+        "label": "isDiscoverable",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 359,
+        "valueKind": "RawLiteral",
+        "value": "false"
+      },
+      {
+        "label": "openAppWhenRun",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 360,
+        "valueKind": "RawLiteral",
+        "value": "false"
+      },
+      {
+        "label": "commandJSON",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 361,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Native action"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 361,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Native action"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$commandJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 361,
+        "valueKind": "Runtime"
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinNativePresentationToggleIntent",
+    "mangledTypeName": "19HanlinTranslationUI0A30NativePresentationToggleIntentV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 379,
+    "conformances": [
+      "AppIntents.SetValueIntent",
+      "AppIntents.AppIntent",
+      "AppIntents.PersistentlyIdentifiable",
+      "AppIntents._SupportsAppDependencies",
+      "Swift.Sendable",
+      "Swift.SendableMetatype"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.SetValueIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.AppIntent",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents.PersistentlyIdentifiable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "AppIntents._SupportsAppDependencies",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      },
+      {
+        "protocolName": "Swift.SendableMetatype",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "ValueType",
+        "substitutedTypeName": "Swift.Bool",
+        "substitutedMangledTypeName": "Sb"
+      },
+      {
+        "typeAliasName": "PerformResult",
+        "substitutedTypeName": "some AppIntents.ShowsSnippetIntent",
+        "substitutedMangledTypeName": "19HanlinTranslationUI0A30NativePresentationToggleIntentV7performQryYaKFQOy_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ShowsSnippetIntent"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      },
+      {
+        "typeAliasName": "SummaryContent",
+        "substitutedTypeName": "some AppIntents.ParameterSummary",
+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy19HanlinTranslationUI0f24NativePresentationToggleC0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "AppIntents.ParameterSummary"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": [
+      {
+        "label": "_commandJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 390,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Native action"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "_value",
+        "type": "AppIntents.IntentParameter<Swift.Bool>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 391,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.Bool>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Value"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.Bool>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "displayName",
+              "type": "Swift.Optional<Swift.Bool.IntentDisplayName>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        }
+      },
+      {
+        "label": "allowedExecutionTargets",
+        "type": "AppIntents.IntentExecutionTargets",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 382,
+        "valueKind": "Array",
+        "value": [
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "main"
+            }
+          },
+          {
+            "valueKind": "MemberReference",
+            "value": {
+              "baseType": "AppIntents.IntentExecutionTargets",
+              "memberLabel": "appIntentsExtension"
+            }
+          }
+        ],
+        "availabilityAttributes": [
+          {
+            "platform": "visionOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "watchOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "tvOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macCatalyst",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "macOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          },
+          {
+            "platform": "iOS",
+            "introducedVersion": "27.0",
+            "isUnavailable": false,
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "label": "title",
+        "type": "Foundation.LocalizedStringResource",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 387,
+        "valueKind": "RawLiteral",
+        "value": "Set MiniApp Snippet Value"
+      },
+      {
+        "label": "isDiscoverable",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 388,
+        "valueKind": "RawLiteral",
+        "value": "false"
+      },
+      {
+        "label": "openAppWhenRun",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "true",
+        "isComputed": "false",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 389,
+        "valueKind": "RawLiteral",
+        "value": "false"
+      },
+      {
+        "label": "commandJSON",
+        "type": "Swift.String",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 390,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.String>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Native action"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.String>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputOptions",
+              "type": "Swift.Optional<Swift.String.IntentInputOptions>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 390,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Native action"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$commandJSON",
+        "type": "AppIntents.IntentParameter<Swift.String>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 390,
+        "valueKind": "Runtime"
+      },
+      {
+        "label": "value",
+        "type": "Swift.Bool",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 391,
+        "valueKind": "InitCall",
+        "value": {
+          "type": "AppIntents.IntentParameter<Swift.Bool>",
+          "arguments": [
+            {
+              "label": "title",
+              "type": "Foundation.LocalizedStringResource",
+              "valueKind": "RawLiteral",
+              "value": "Value"
+            },
+            {
+              "label": "description",
+              "type": "Swift.Optional<Foundation.LocalizedStringResource>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "default",
+              "type": "Swift.Optional<Swift.Bool>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "displayName",
+              "type": "Swift.Optional<Swift.Bool.IntentDisplayName>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "requestValueDialog",
+              "type": "Swift.Optional<AppIntents.IntentDialog>",
+              "valueKind": "NilLiteral"
+            },
+            {
+              "label": "inputConnectionBehavior",
+              "type": "AppIntents.InputConnectionBehavior",
+              "valueKind": "Runtime"
+            }
+          ]
+        },
+        "propertyWrappers": [
+          {
+            "type": "AppIntents.IntentParameter",
+            "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+            "line": 391,
+            "arguments": [
+              {
+                "label": "title",
+                "type": "Foundation.LocalizedStringResource",
+                "valueKind": "RawLiteral",
+                "value": "Value"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "$value",
+        "type": "AppIntents.IntentParameter<Swift.Bool>",
+        "mangledTypeName": "n/a - deprecated",
+        "isStatic": "false",
+        "isComputed": "true",
+        "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "line": 391,
+        "valueKind": "Runtime"
+      }
+    ]
+  },
+  {
+    "typeName": "HanlinTranslationUI.HanlinNativePresentationIntentsPackage",
+    "mangledTypeName": "19HanlinTranslationUI0A32NativePresentationIntentsPackageV",
+    "kind": "struct",
+    "file": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/hanlin-source/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "line": 409,
+    "conformances": [
+      "AppIntents.AppIntentsPackage"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "AppIntents.AppIntentsPackage",
+        "conformanceDefiningModule": "HanlinTranslationUI"
+      }
+    ],
+    "associatedTypeAliases": [],
+    "properties": []
+  }
+]
