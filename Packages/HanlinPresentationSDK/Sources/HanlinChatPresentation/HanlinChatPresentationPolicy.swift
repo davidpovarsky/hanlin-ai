@@ -91,6 +91,18 @@ public struct HanlinChatPresentationState: Equatable, Sendable {
         phase == .presented(mode)
     }
 
+    /// Native presentation containers may evaluate an inactive content closure.
+    /// Mount only the active surface, retaining its content until the native
+    /// dismissal completes so handoffs and closing animations keep their view.
+    public func shouldMountContent(for mode: HanlinChatPresentationMode) -> Bool {
+        switch phase {
+        case .closed:
+            return false
+        case let .presented(active), let .dismissing(active, _):
+            return active == mode
+        }
+    }
+
     @discardableResult
     public mutating func configure(_ policy: HanlinChatPresentationPolicy) -> Bool {
         guard phase == .closed else { return false }

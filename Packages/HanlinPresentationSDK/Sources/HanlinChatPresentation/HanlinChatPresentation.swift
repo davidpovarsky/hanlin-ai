@@ -253,38 +253,41 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
         }
     }
 
+    @ViewBuilder
     private func panel(_ mode: HanlinChatPresentationMode) -> some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                Label(labels.title, systemImage: "sparkles")
-                    .font(.headline)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-                if hostAllowsInspector,
-                   let alternative = controller.state.effectivePolicy.alternative(to: mode) {
-                    Button {
-                        controller.switchTo(alternative)
-                    } label: {
-                        Image(systemName: alternative == .inspector
-                              ? "sidebar.right" : "rectangle.bottomthird.inset.filled")
-                            .frame(minWidth: 28, minHeight: 28)
+        if controller.state.shouldMountContent(for: mode) {
+            VStack(spacing: 0) {
+                HStack(spacing: 10) {
+                    Label(labels.title, systemImage: "sparkles")
+                        .font(.headline)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    if hostAllowsInspector,
+                       let alternative = controller.state.effectivePolicy.alternative(to: mode) {
+                        Button {
+                            controller.switchTo(alternative)
+                        } label: {
+                            Image(systemName: alternative == .inspector
+                                  ? "sidebar.right" : "rectangle.bottomthird.inset.filled")
+                                .frame(minWidth: 28, minHeight: 28)
+                        }
+                        .buttonStyle(.glass)
+                        .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
+                        .accessibilityIdentifier("hanlin-presentation-switch")
                     }
-                    .buttonStyle(.glass)
-                    .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
-                    .accessibilityIdentifier("hanlin-presentation-switch")
+                    HanlinPanelCloseButton(controller: controller, mode: mode,
+                                           compact: !hostAllowsInspector, label: labels.close)
                 }
-                HanlinPanelCloseButton(controller: controller, mode: mode,
-                                       compact: !hostAllowsInspector, label: labels.close)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                chat(mode)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            chat(mode)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // A structural identifier must not replace the controls' own AX IDs.
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        // A structural identifier must not replace the controls' own AX IDs.
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
     }
 }
 
