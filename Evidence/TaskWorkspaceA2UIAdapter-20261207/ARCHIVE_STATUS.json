@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-07T19:16:42.271064+00:00",
+  "status": "CLOSED_PROOF_TRANSFER_PENDING",
+  "remote": "dev_archive_crypt:",
+  "nativeRoot": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3",
+  "statusProbe": {
+    "recordedAt": "2026-12-07T19:09:41.926879+00:00",
+    "status": "STATUS_COMMAND_TIMED_OUT",
+    "command": [
+      "python3",
+      "/Users/m1/.local/bin/archive-object.py",
+      "status"
+    ],
+    "timeoutSeconds": 25,
+    "archiveTransferAttempted": false,
+    "subsequentReadOnlyProcessCheck": "19:08:59UTC: no archive-object/rclone process remains",
+    "sourceNotDeleted": true
+  },
+  "localArtifactsRetained": true,
+  "uploaded": false,
+  "restored": false
+}

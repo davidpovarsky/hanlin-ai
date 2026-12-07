@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-12-07T19:05:36.484028+00:00",
+  "phase": "original-native-macos-build-for-testing",
+  "nativeTestsExecuted": 0,
+  "caseReview": "NOT_YET_PERFORMED",
+  "observations": [
+    {
+      "elapsedSeconds": 0.639932708,
+      "ownedBytes": 3600011264,
+      "freeBytes": 48788639744
+    },
+    {
+      "elapsedSeconds": 3.904256917,
+      "ownedBytes": 3599609856,
+      "freeBytes": 48788811776
+    },
+    {
+      "elapsedSeconds": 7.120516792,
+      "ownedBytes": 3599880192,
+      "freeBytes": 48799440896
+    }
+  ],
+  "pluginReviewAdmissionSHA256": "1f74cd036062d82f1a98c58b8c0619ec2afaaf95cd3b7072f4ad3c28706bcb8d",
+  "macroValidation": "ENABLED_DEFAULT_UNCHANGED",
+  "packagePluginSandbox": "ENABLED_DEFAULT_UNCHANGED",
+  "sourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+  "kitCommit": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+  "harnessManifestSHA256": "8f0d2c8e31c583fe27c2ffd42b2407ee28ce455e227d93321792c0820f0daf84",
+  "lockSHA256": "4270414d04c34e26708ab52164f8b7a547816f9309f4a2e3956a9223534d7000",
+  "freeBytesBefore": 48788799488,
+  "ownedBytesBefore": 3600011264,
+  "memoryBefore": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 58%\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "27.0",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "peerCoordination": "All prior owned PGIDs closed; corrected oracle prep19:05:13 own3.600GB/free48.789GB/memory58%; same private source/cache, no simulator; direct xctest follows separately",
+  "command": [
+    "xcodebuild",
+    "build-for-testing",
+    "-scheme",
+    "HanlinTaskWorkspaceProof",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=macOS",
+    "-derivedDataPath",
+    "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/DerivedData",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/SourcePackages",
+    "-packageCachePath",
+    "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/PackageCache",
+    "-scmProvider",
+    "system",
+    "-skipPackagePluginValidation",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "2",
+    "-only-testing:HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests",
+    "-resultBundlePath",
+    "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt06/build-for-testing01/Tests.xcresult",
+    "CODE_SIGNING_ALLOWED=NO",
+    "ARCHS=arm64",
+    "COMPILER_INDEX_STORE_ENABLE=NO"
+  ],
+  "processGroup": 77524,
+  "exitCode": 0,
+  "stopReason": null,
+  "logSHA256": "d35d186d00b9a02aedb0cfc74b83dc4e168b833b215296af3f090b1f01ad35de",
+  "inputsUnchangedAfterNativeCommand": true,
+  "xcresult_summary": {
+    "exitCode": 0,
+    "stdoutSHA256": "fdee8b4f6f41ddcfc25b7d50bf01e51872e127da9076b45619ebd85679e3cff5",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "xcresult_tests": {
+    "exitCode": 0,
+    "stdoutSHA256": "b896303d123b2522fb531e28a2eec1af6021958b65f315524f7baa8ee9c00b7a",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "NATIVE_COMMAND_PASSED_REQUIRES_CASE_REVIEW",
+  "finishedAt": "2026-12-07T19:05:47.053841+00:00",
+  "elapsedSeconds": 10.569863417,
+  "freeBytesAfter": 48735379456,
+  "ownedBytesAfter": 3600072704
+}

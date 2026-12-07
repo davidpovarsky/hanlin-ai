@@ -1,0 +1,3039 @@
+{
+  "at": "2026-12-07T18:39:53.304433+00:00",
+  "status": "PIN_AND_SOURCE_MATCH_NATIVE_NOT_RUN",
+  "nativeTestsExecuted": 0,
+  "sourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+  "kitCommit": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+  "harnessManifestSHA256": "8f0d2c8e31c583fe27c2ffd42b2407ee28ce455e227d93321792c0820f0daf84",
+  "lockSHA256": "4270414d04c34e26708ab52164f8b7a547816f9309f4a2e3956a9223534d7000",
+  "pins": [
+    {
+      "identity": "a2ui",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/a2ui-project/a2ui",
+      "state": {
+        "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+      }
+    },
+    {
+      "identity": "advancedkanban",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/NerdSnipe-Inc/AdvancedKanban.git",
+      "state": {
+        "revision": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9"
+      }
+    },
+    {
+      "identity": "forcegraph",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/ianleon/ForceGraph.git",
+      "state": {
+        "revision": "55354c76d179a3ebbe58199544442d5f5f10765c"
+      }
+    },
+    {
+      "identity": "swift-collections",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-collections.git",
+      "state": {
+        "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+        "version": "1.3.0"
+      }
+    },
+    {
+      "identity": "swift-json-schema",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/ajevans99/swift-json-schema",
+      "state": {
+        "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+        "version": "0.13.2"
+      }
+    },
+    {
+      "identity": "swift-syntax",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-syntax.git",
+      "state": {
+        "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+        "version": "603.0.2"
+      }
+    },
+    {
+      "identity": "swiftflow",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/SwiftFlow.git",
+      "state": {
+        "revision": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup",
+      "state": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      }
+    }
+  ],
+  "checkoutVerification": [
+    {
+      "identity": "advancedkanban",
+      "revision": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9",
+      "clean": true
+    },
+    {
+      "identity": "forcegraph",
+      "revision": "55354c76d179a3ebbe58199544442d5f5f10765c",
+      "clean": true
+    },
+    {
+      "identity": "swiftflow",
+      "revision": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280",
+      "clean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "clean": true
+    },
+    {
+      "identity": "a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "clean": true
+    },
+    {
+      "identity": "swift-collections",
+      "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+      "clean": true
+    },
+    {
+      "identity": "swift-json-schema",
+      "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "clean": true
+    },
+    {
+      "identity": "swift-syntax",
+      "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+      "clean": true
+    }
+  ],
+  "harnessFiles": [
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+      "sha256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+      "bytes": 2897
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+      "bytes": 5839
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "sha256": "c2e7d99680eae1616d6170833b6eca2f5ac4177f77919b1189dda2b2d5e8a966",
+      "bytes": 6978
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+      "sha256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+      "bytes": 9413
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+      "sha256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+      "bytes": 3784
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+      "bytes": 15251
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+      "sha256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+      "bytes": 6030
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+      "bytes": 5423
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "bytes": 45063
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+      "sha256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+      "bytes": 21909
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "bytes": 16108
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "sha256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "bytes": 4842
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+      "sha256": "bafbb89f6bc69858fbc2a523bc4c466107434b610537ae112076f58bef887145",
+      "bytes": 3832
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+      "sha256": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+      "bytes": 565
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+      "bytes": 5169
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+      "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+      "bytes": 6472
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+      "sha256": "f6575497334b398e1822fac3620ae1a8c7bcd66147ea547853b98e1291b6e4bc",
+      "bytes": 2058
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+      "sha256": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+      "bytes": 1600
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+      "sha256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+      "bytes": 8912
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+      "bytes": 1806
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+      "sha256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+      "bytes": 12525
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "sha256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+      "bytes": 5825
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+      "sha256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+      "bytes": 32209
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+      "sha256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+      "bytes": 6805
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+      "sha256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+      "bytes": 881
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+      "sha256": "be5460363c80ea395595b0928bed3898b3bd0764ecae6e1078a91a27183f9584",
+      "bytes": 3401
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+      "sha256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+      "bytes": 3494
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+      "bytes": 523
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+      "sha256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+      "bytes": 2265
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+      "sha256": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+      "bytes": 7298
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+      "sha256": "2aa2a0e4f1e686ad146bfe914350cb87df271903312667a2e66cfbb7c579f350",
+      "bytes": 9250
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "bytes": 57167
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "sha256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+      "bytes": 15847
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+      "sha256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+      "bytes": 6725
+    },
+    {
+      "path": "Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "bytes": 26766
+    },
+    {
+      "path": "Sources/HanlinLocalization/AppleNativeL10n.swift",
+      "sha256": "95d8153f9584d3be5cb4a1fe62e191d2990bfd0aabc89ec5ea890e6973b7cc30",
+      "bytes": 413
+    },
+    {
+      "path": "Sources/HanlinLocalization/HanlinColorAssets.swift",
+      "sha256": "a57e582eedc619ee6f0f7023e631c6169ae00aec0ceb4235203844a93aa07457",
+      "bytes": 4531
+    },
+    {
+      "path": "Sources/HanlinLocalization/HanlinImageAssets.swift",
+      "sha256": "0ca09f8cb9e052fdd1bd0265f1d8747e73483f65a09bbf90fb1192984ed66e41",
+      "bytes": 749
+    },
+    {
+      "path": "Sources/HanlinLocalization/HanlinLocalization.swift",
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e",
+      "bytes": 829
+    },
+    {
+      "path": "Sources/HanlinLocalization/HanlinLocalizedControls.swift",
+      "sha256": "b7a48118d691376e71e6032c59dfb80831491ee01851e752d63ab0fee996c9f1",
+      "bytes": 4782
+    },
+    {
+      "path": "Sources/HanlinLocalization/MCPL10n.swift",
+      "sha256": "516fdf4e70b402487fee3b3862f567ee75aff522406592cfb7a787713d6e0005",
+      "bytes": 391
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentAppleOperations.xcstrings",
+      "sha256": "3af18d917c46d176a1932e3c16d7d7c12ebc2c5121e6bc35381ce08a53159d7c",
+      "bytes": 12828
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentCreationReview.xcstrings",
+      "sha256": "d44389509592524783eef3eb4705bcffaa3c8570de1ffd1c39dcf5600860d478",
+      "bytes": 50225
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentHomeLive.xcstrings",
+      "sha256": "42c371433e56ac1b4e00f57efab99c92754689abe63e0b1faaf43efa0146d9b4",
+      "bytes": 12314
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentHomePreview.xcstrings",
+      "sha256": "4bf829309c510905b82ca74ce530d91e00b735b5e823b3ed67303e80e0098b31",
+      "bytes": 698
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+      "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e",
+      "bytes": 16963
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentProfiles.xcstrings",
+      "sha256": "a8ba6c06e980405d0d86719ef418e275b3401b39ce78d6200bac8954d1193b6f",
+      "bytes": 101975
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentSchemas.xcstrings",
+      "sha256": "06a92c1667c07ee7aae24842877fc16d73fe3361192d85c626627d986545d655",
+      "bytes": 22878
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentTeams.xcstrings",
+      "sha256": "6e8d0a8d7e82fa5514f4d62b57c57fa3a382d3cfdc044ef0160963c9302a0842",
+      "bytes": 57310
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentTemplates.xcstrings",
+      "sha256": "4a479bb53b97d2704049e693ef7e328961ce7fd09bc1ae0d9f082f20b66e7e19",
+      "bytes": 33128
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentTestingUI.xcstrings",
+      "sha256": "ccd401b50accca736a09adfd2131c0abcd8c6ecce392fddd1b86d551b2950659",
+      "bytes": 55371
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentToolReuse.xcstrings",
+      "sha256": "635d438322f9e4e7d1418f1cf7942f6d460a5c7a5fce00645d35ff13283b350f",
+      "bytes": 19459
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentTriggers.xcstrings",
+      "sha256": "a6a3b2b2cc7b2caa39242525870ac4eb1c43027e7bbb8634a46f89df791f20bc",
+      "bytes": 55304
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+      "sha256": "22a48970e8dc2a78b7a6098fc4190d6e49f0bda96b9a0f797158cd2298f74b7c",
+      "bytes": 49529
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AlarmNativeTools.xcstrings",
+      "sha256": "992023ce446cf10ff81caa7f44365243fae1b9cebd0a3ac7beb6b082d9ac9bb8",
+      "bytes": 24611
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AppAgentTesting.xcstrings",
+      "sha256": "b45e9c6a5a73c367c33391ec439160c7bdb654fa1b9ffcaaebe810d9a7b4fee4",
+      "bytes": 11228
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/AppleNativeLocalizable.xcstrings",
+      "sha256": "f3eb8e60d55c705a884bda788c2ed5da6a9985c5da3a01fb44e6de72729cbb45",
+      "bytes": 550124
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+      "sha256": "3acefeb476448163e5fc2f80fcfecdcbe46799d342d6452ee7f2d6dfc19f0b06",
+      "bytes": 45322
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ArtifactTextEditing.xcstrings",
+      "sha256": "7f5f63c1290fc5533fd7918b616deafd29014ddbd8412185246160ced9c12462",
+      "bytes": 7523
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+      "sha256": "f3b927150ec71b352c8fdd053e0c8f5ca4718210e74c15cd0affaf264df27b5d",
+      "bytes": 6980
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ComposerCapabilityErrors.xcstrings",
+      "sha256": "803aa8c4bad4471aa8706c8bd875dc8c5a92a30f4533cd810a69901049d2b190",
+      "bytes": 2796
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ComposerNativeTools.xcstrings",
+      "sha256": "a95c3e3af5cff9a650fbc672b203a793d097773aff997e9979cd2061fbcee620",
+      "bytes": 8608
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ComposerTemplates.xcstrings",
+      "sha256": "664a077257558380d7d8df093ba02d8e757babc78309409a0bc49d9ceb7cb165",
+      "bytes": 16870
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ConversationPersistence.xcstrings",
+      "sha256": "3b2dc421b5a387dcf6a34ac6f359d6b65c771b4da88b9783a8696899f6f29bb3",
+      "bytes": 1319
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ConversationUIErrors.xcstrings",
+      "sha256": "f71bbb1f302bccdc73cd9bf2b3c6fc19d7acebfebe91b44b32b7b677b5ccce40",
+      "bytes": 1473
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/CoreAIModelImport.xcstrings",
+      "sha256": "7c0816ae1b5cab9d67f62ef4ddf8cec90393daf76d681a877ed4d1294483d3da",
+      "bytes": 7862
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/CoreAIModelSelection.xcstrings",
+      "sha256": "9fc6c9af303b6b0c81842130a4d9596234584cd1a5921d02a60e60064c6a4ef7",
+      "bytes": 1246
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/DataChart.xcstrings",
+      "sha256": "58c5eb630d6430b9130fcc932cfad7d98df2a722818df986ee1007a911bcf01b",
+      "bytes": 6564
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/DataTable.xcstrings",
+      "sha256": "ab8038e1e315d0c43885da367a486d92803f3f86bede995058d00cc4ead56e6e",
+      "bytes": 9450
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/EmbeddedResultLifecycle.xcstrings",
+      "sha256": "474f53edbfb26c01251b5784e672cef7da5140b6ed1f80fbea53e1386f432d3e",
+      "bytes": 1405
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ExecutionScene.xcstrings",
+      "sha256": "97ea0c45e8aca9c8606c74c71353efdf1ed1149d6d84465d07f88216fa92f7cc",
+      "bytes": 1160
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/Contents.json",
+      "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b",
+      "bytes": 63
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLAutumn.colorset/Contents.json",
+      "sha256": "8d2920f3089e205b9b96bd31dfb16268daf5f244a5e0aad1674d1bac17f6ded0",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLAzure.colorset/Contents.json",
+      "sha256": "96b8523c3fb7da097e523965c2a67a713809556524145a87c20647479deec730",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLBlue.colorset/Contents.json",
+      "sha256": "e8074a9eaed399ee02476150c44b117b6515757354db8b9c931b733db4f3180e",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLBluefont.colorset/Contents.json",
+      "sha256": "26b4ae7db29ab464477bb180ee79ee8ed773d293ed33c70978885500b8300b08",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLBrown.colorset/Contents.json",
+      "sha256": "a5b8aa179c93511ba6f0d035cad92d6879d000cda111b6d7a18778360e03bacc",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLCyanite.colorset/Contents.json",
+      "sha256": "7f0c517c1e9f50d68e6c865934d4bb4200e62092fa9e5059d60da49c3785f58d",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLGray.colorset/Contents.json",
+      "sha256": "081101bfa952e1ffd36060666283c21121816cd406947b1828eac8f4bb2bc92e",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLGreen.colorset/Contents.json",
+      "sha256": "1b3774ce7525383d0ee03a7aa45484df0d88a90e024ad967ba6ebe90f4625b2d",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLIndigo.colorset/Contents.json",
+      "sha256": "c191986e3c1c9e9c2ec69d0c51628b00e9f7049fb4d86fd77e40ff1ab75c91e5",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLNavy.colorset/Contents.json",
+      "sha256": "7ad9e76b1fc0d15d56f5da925943bc0c9dcccc3e9551cfb22b79f549485836ea",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLOrange.colorset/Contents.json",
+      "sha256": "649a9ff7428e9bb8d16d0f5c4732d031bc0901332aa55b7ca4b5aa515fc5646c",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLPink.colorset/Contents.json",
+      "sha256": "787a40135b6e98bfcf1e49c89308dd3d2aa0fbde71d1bac0986b5738942b5d35",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLPlum.colorset/Contents.json",
+      "sha256": "afac7ddc7d7e56e65a350c983b0ae7d7c0c5c90c6c3ed0f49a65ac9e78a5b1e8",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLPurple.colorset/Contents.json",
+      "sha256": "85cbf5652f802d4599adb62448a2bf97221dcd72cf01d0d2b7af1f55fe82b251",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLRed.colorset/Contents.json",
+      "sha256": "6416355ed501e875567a1715f9d898d9482b5b5e805e1932b3bcbacb1a30687c",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLSidebarBackground.colorset/Contents.json",
+      "sha256": "e244ffb5d12172c849f1bd6a8f46c3bddb7de4eddbcca2e2336177ae512453ac",
+      "bytes": 666
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLSidebarSelection.colorset/Contents.json",
+      "sha256": "61b1519afbe0db3a5ab17a7d663de9aa4e0021f25ce6231a2edf62c2a3102c5e",
+      "bytes": 666
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLSpring.colorset/Contents.json",
+      "sha256": "90c79d5f10b83c1924ef77ba37b7b710bd896451b5e94db0ca39a886f9993818",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLTeal.colorset/Contents.json",
+      "sha256": "a21d974963a74787db8433fbafd56fb4cbff4d3e3b1feef1e76e0d9480e7b927",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/HLYellow.colorset/Contents.json",
+      "sha256": "7964b31f2ecea2e968bd98b61c1bb88a17d02924343a5e456fba9651762a75fd",
+      "bytes": 701
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/ai302.imageset/Contents.json",
+      "sha256": "f63d40a75e5f3948f8f4c19d014020a8393cd401ccf403bf0295b918df0d98df",
+      "bytes": 389
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/ai302.imageset/ai302-color 1.png",
+      "sha256": "3bbd1cb755996e47fd041193f7022a96eb6f9058d3910598846bf539eb924fad",
+      "bytes": 58641
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/ai302.imageset/ai302-color 2.png",
+      "sha256": "3bbd1cb755996e47fd041193f7022a96eb6f9058d3910598846bf539eb924fad",
+      "bytes": 58641
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/ai302.imageset/ai302-color.png",
+      "sha256": "3bbd1cb755996e47fd041193f7022a96eb6f9058d3910598846bf539eb924fad",
+      "bytes": 58641
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/aihubmix.imageset/Contents.json",
+      "sha256": "5a104695d210e0588f86e5fef143384ff8cd5a321901d2c631a400e0c8d13c79",
+      "bytes": 398
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/aihubmix.imageset/aihubmix-color 1.png",
+      "sha256": "720817d3ef36df938813103d304a47ee545d594bd727eb364f87566fe424e811",
+      "bytes": 53838
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/aihubmix.imageset/aihubmix-color 2.png",
+      "sha256": "720817d3ef36df938813103d304a47ee545d594bd727eb364f87566fe424e811",
+      "bytes": 53838
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/aihubmix.imageset/aihubmix-color.png",
+      "sha256": "720817d3ef36df938813103d304a47ee545d594bd727eb364f87566fe424e811",
+      "bytes": 53838
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/amap.imageset/Contents.json",
+      "sha256": "34aa78f3badd66eca2ba753445e60bb3e6f2218d05437325d84d7c24664677a3",
+      "bytes": 452
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/amap.imageset/c28b713232a745b497a3d136b38e15c7 1.png",
+      "sha256": "8766b3e76108c6b2e07bcf7d91ba08593a462d22ccc1ab6b39963d4128c1550f",
+      "bytes": 363379
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/amap.imageset/c28b713232a745b497a3d136b38e15c7 2.png",
+      "sha256": "8766b3e76108c6b2e07bcf7d91ba08593a462d22ccc1ab6b39963d4128c1550f",
+      "bytes": 363379
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/amap.imageset/c28b713232a745b497a3d136b38e15c7.png",
+      "sha256": "8766b3e76108c6b2e07bcf7d91ba08593a462d22ccc1ab6b39963d4128c1550f",
+      "bytes": 363379
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applemap.imageset/Contents.json",
+      "sha256": "21f669b0bc7042555a5ae69e70ac8335dc499b226bd6ff1ed1c721af84e700e1",
+      "bytes": 458
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applemap.imageset/footer_icon__pr1hkqvdj7e6_large_2x 1.png",
+      "sha256": "3dd9ec28ff51820dd6670290783e48097a527fbcd734d43f2234368f8321b9a2",
+      "bytes": 32259
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applemap.imageset/footer_icon__pr1hkqvdj7e6_large_2x 2.png",
+      "sha256": "3dd9ec28ff51820dd6670290783e48097a527fbcd734d43f2234368f8321b9a2",
+      "bytes": 32259
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applemap.imageset/footer_icon__pr1hkqvdj7e6_large_2x.png",
+      "sha256": "3dd9ec28ff51820dd6670290783e48097a527fbcd734d43f2234368f8321b9a2",
+      "bytes": 32259
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applogo.imageset/Contents.json",
+      "sha256": "b581179dc5b8fde0933843ca75d7f4a1e401c3d79e59a427ffe8c5edc118005d",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applogo.imageset/logo_3_0 1.png",
+      "sha256": "33627c30c1c853af9e9e9a27502a831b8b2c3f0ad286c91e580a5e0159163841",
+      "bytes": 225416
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applogo.imageset/logo_3_0 2.png",
+      "sha256": "33627c30c1c853af9e9e9a27502a831b8b2c3f0ad286c91e580a5e0159163841",
+      "bytes": 225416
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/applogo.imageset/logo_3_0.png",
+      "sha256": "33627c30c1c853af9e9e9a27502a831b8b2c3f0ad286c91e580a5e0159163841",
+      "bytes": 225416
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/arxiv.imageset/Contents.json",
+      "sha256": "545dc958ee147e16e080734315da90960463ecf5a268c497a72565b555637707",
+      "bytes": 425
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/arxiv.imageset/arxiv-logomark-small@2x 1.png",
+      "sha256": "8a9b6f6422b16d06b4feada756072382a3d9bb0f016e1af646fabb5b79b1950e",
+      "bytes": 2066
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/arxiv.imageset/arxiv-logomark-small@2x 2.png",
+      "sha256": "8a9b6f6422b16d06b4feada756072382a3d9bb0f016e1af646fabb5b79b1950e",
+      "bytes": 2066
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/arxiv.imageset/arxiv-logomark-small@2x.png",
+      "sha256": "8a9b6f6422b16d06b4feada756072382a3d9bb0f016e1af646fabb5b79b1950e",
+      "bytes": 2066
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/assistant.imageset/Contents.json",
+      "sha256": "f7358cd04623cd6f4dddc3ba43ccc2ca058e3957a19738dd911226b846f13674",
+      "bytes": 365
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/assistant.imageset/cpu 1.png",
+      "sha256": "12ca0f00afd51ab9f41f2488d0c9e7332bbe6a05bf0e8d59566731359aa14008",
+      "bytes": 7997
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/assistant.imageset/cpu 2.png",
+      "sha256": "12ca0f00afd51ab9f41f2488d0c9e7332bbe6a05bf0e8d59566731359aa14008",
+      "bytes": 7997
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/assistant.imageset/cpu.png",
+      "sha256": "12ca0f00afd51ab9f41f2488d0c9e7332bbe6a05bf0e8d59566731359aa14008",
+      "bytes": 7997
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/baidumap.imageset/Contents.json",
+      "sha256": "1c64e746b8d4aa756be45bd33506ad86d86dc2fbe112c1fb37a5a5cdbe74861b",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/baidumap.imageset/baidu-copy 1.png",
+      "sha256": "48e2739ef7cf7ba3d0d83dc314dc115028dbae531c17f982e521ae5d20186d35",
+      "bytes": 5951
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/baidumap.imageset/baidu-copy 2.png",
+      "sha256": "48e2739ef7cf7ba3d0d83dc314dc115028dbae531c17f982e521ae5d20186d35",
+      "bytes": 5951
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/baidumap.imageset/baidu-copy.png",
+      "sha256": "48e2739ef7cf7ba3d0d83dc314dc115028dbae531c17f982e521ae5d20186d35",
+      "bytes": 5951
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bing.imageset/Contents.json",
+      "sha256": "de0c3ce4d9e15c8ecaeebc910219dd10825d2e4a1fec40c16c50dba968ace625",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bing.imageset/bing-color 1.png",
+      "sha256": "20f7459f342ebecbbbca50524e63026404f7ec4031708455f7ae339b0f432f22",
+      "bytes": 49912
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bing.imageset/bing-color 2.png",
+      "sha256": "20f7459f342ebecbbbca50524e63026404f7ec4031708455f7ae339b0f432f22",
+      "bytes": 49912
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bing.imageset/bing-color.png",
+      "sha256": "20f7459f342ebecbbbca50524e63026404f7ec4031708455f7ae339b0f432f22",
+      "bytes": 49912
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bochaai.imageset/Contents.json",
+      "sha256": "31c1c2e0633f3c246a7c2c1ec66bcea50b312f5c07c65d95f21188e49cb57d45",
+      "bytes": 368
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bochaai.imageset/icon 1.png",
+      "sha256": "b1cddc3d7ae00e42c99747cc754deca102168c1826c967565d75d5fefb51d5a2",
+      "bytes": 147949
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bochaai.imageset/icon 2.png",
+      "sha256": "b1cddc3d7ae00e42c99747cc754deca102168c1826c967565d75d5fefb51d5a2",
+      "bytes": 147949
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/bochaai.imageset/icon.png",
+      "sha256": "b1cddc3d7ae00e42c99747cc754deca102168c1826c967565d75d5fefb51d5a2",
+      "bytes": 147949
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/brave.imageset/Contents.json",
+      "sha256": "107cafb29143c541dbd86bdbb8bcfc113bafb615aec19ee1c9e34388e6e8624c",
+      "bytes": 371
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/brave.imageset/brave 1.png",
+      "sha256": "b9ddb562825be6740e195fd208d93611b9a14e32860c8ddc48a53597b220b90f",
+      "bytes": 513467
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/brave.imageset/brave 2.png",
+      "sha256": "b9ddb562825be6740e195fd208d93611b9a14e32860c8ddc48a53597b220b90f",
+      "bytes": 513467
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/brave.imageset/brave.png",
+      "sha256": "b9ddb562825be6740e195fd208d93611b9a14e32860c8ddc48a53597b220b90f",
+      "bytes": 513467
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/cherry.imageset/Contents.json",
+      "sha256": "6f597a8c502b22d34a1f90eba21001a9dd7df6ee02167896396ff41edf419611",
+      "bytes": 383
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/cherry.imageset/cherry_in 1.png",
+      "sha256": "7ba006cbde3619816475c927d876e569908c76274c5731120c612de8ffc31f1a",
+      "bytes": 37164
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/cherry.imageset/cherry_in 2.png",
+      "sha256": "7ba006cbde3619816475c927d876e569908c76274c5731120c612de8ffc31f1a",
+      "bytes": 37164
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/cherry.imageset/cherry_in.png",
+      "sha256": "7ba006cbde3619816475c927d876e569908c76274c5731120c612de8ffc31f1a",
+      "bytes": 37164
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/claude.imageset/Contents.json",
+      "sha256": "3d8fe258377d27a449b249aad4ae6e8c06d2218bfb8333d1310471d812cc9626",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/claude.imageset/claude-color 1.png",
+      "sha256": "c266266e64f6fdb47826b9d926edacb634599bffcee5307d10f13635059d1a44",
+      "bytes": 54846
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/claude.imageset/claude-color 2.png",
+      "sha256": "c266266e64f6fdb47826b9d926edacb634599bffcee5307d10f13635059d1a44",
+      "bytes": 54846
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/claude.imageset/claude-color.png",
+      "sha256": "c266266e64f6fdb47826b9d926edacb634599bffcee5307d10f13635059d1a44",
+      "bytes": 54846
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/deepseek.imageset/Contents.json",
+      "sha256": "351ad32ad5b605a2dee60fac208464d99e589b9370b38aa8dac75a137fe40c5f",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/deepseek.imageset/deepseek 1.svg",
+      "sha256": "456c7754c2eba2c2659d5b70b9f4bfa2fc59871445f49983d6d5227057cfe3c3",
+      "bytes": 3296
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/deepseek.imageset/deepseek 2.svg",
+      "sha256": "456c7754c2eba2c2659d5b70b9f4bfa2fc59871445f49983d6d5227057cfe3c3",
+      "bytes": 3296
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/deepseek.imageset/deepseek.svg",
+      "sha256": "456c7754c2eba2c2659d5b70b9f4bfa2fc59871445f49983d6d5227057cfe3c3",
+      "bytes": 3296
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/defaultIcon.imageset/Contents.json",
+      "sha256": "cfc377d6d6d67506a23e6b8a67cd32a27b5ac4049a8cbb078ac9a4427c72200f",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/defaultIcon.imageset/sparkles 1.png",
+      "sha256": "e82256e8c02d2fbaeff5eb3d5486655ac96ca90ea329e5e78a500b0c1980170b",
+      "bytes": 10176
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/defaultIcon.imageset/sparkles 2.png",
+      "sha256": "e82256e8c02d2fbaeff5eb3d5486655ac96ca90ea329e5e78a500b0c1980170b",
+      "bytes": 10176
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/defaultIcon.imageset/sparkles.png",
+      "sha256": "e82256e8c02d2fbaeff5eb3d5486655ac96ca90ea329e5e78a500b0c1980170b",
+      "bytes": 10176
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/doubao.imageset/Contents.json",
+      "sha256": "d36d217490f81bbbfb6d9166756e981a8fc41b9718cfb8f2d2888f527a332988",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/doubao.imageset/doubao-color 1.png",
+      "sha256": "91ae6b55afe0aa5beb7beea802440d16f632387638d880477e2fd030117f1e5c",
+      "bytes": 43417
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/doubao.imageset/doubao-color 2.png",
+      "sha256": "91ae6b55afe0aa5beb7beea802440d16f632387638d880477e2fd030117f1e5c",
+      "bytes": 43417
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/doubao.imageset/doubao-color.png",
+      "sha256": "91ae6b55afe0aa5beb7beea802440d16f632387638d880477e2fd030117f1e5c",
+      "bytes": 43417
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/exa.imageset/Contents.json",
+      "sha256": "d0891b57dc17fcca8984312b7d4b17a581b323101c68e949a3221e085d17c9a6",
+      "bytes": 371
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/exa.imageset/light 1.png",
+      "sha256": "ac317a50c6222202f8b4eb254850b76f4a75aabf55987b00652689e00ec7346d",
+      "bytes": 122762
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/exa.imageset/light 2.png",
+      "sha256": "ac317a50c6222202f8b4eb254850b76f4a75aabf55987b00652689e00ec7346d",
+      "bytes": 122762
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/exa.imageset/light.png",
+      "sha256": "ac317a50c6222202f8b4eb254850b76f4a75aabf55987b00652689e00ec7346d",
+      "bytes": 122762
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee.imageset/Contents.json",
+      "sha256": "1e4a3d5a4eac4406540d66f5f4527177c95bf8981f49413d7ca274f61bcbb404",
+      "bytes": 377
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee.imageset/giteeai 1.png",
+      "sha256": "0e02d453f90709205127f65d31555c036ef9deabda0686495b613850ee641dea",
+      "bytes": 40315
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee.imageset/giteeai 2.png",
+      "sha256": "0e02d453f90709205127f65d31555c036ef9deabda0686495b613850ee641dea",
+      "bytes": 40315
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee.imageset/giteeai.png",
+      "sha256": "0e02d453f90709205127f65d31555c036ef9deabda0686495b613850ee641dea",
+      "bytes": 40315
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee_dark.imageset/Contents.json",
+      "sha256": "dde2dc842d44c9560798dc6c6690dfe808ccb3890978f91a73e7c56b2b5bde55",
+      "bytes": 383
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee_dark.imageset/giteeai-2 1.png",
+      "sha256": "b72cc2fff5261ace486d2a2308d0a11b192564f5e6d738dc0370d9f85f9e3dfd",
+      "bytes": 40235
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee_dark.imageset/giteeai-2 2.png",
+      "sha256": "b72cc2fff5261ace486d2a2308d0a11b192564f5e6d738dc0370d9f85f9e3dfd",
+      "bytes": 40235
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/gitee_dark.imageset/giteeai-2.png",
+      "sha256": "b72cc2fff5261ace486d2a2308d0a11b192564f5e6d738dc0370d9f85f9e3dfd",
+      "bytes": 40235
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github.imageset/Contents.json",
+      "sha256": "4f0b403ef7dc505b75d03bfde473fce559dcbb23628c00d297203d2343377c04",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github.imageset/github-2 1.png",
+      "sha256": "03fe7f8b724c3e2822ffaa65d2f173fb87dafbe106318bdf74c70a88211f38a6",
+      "bytes": 31445
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github.imageset/github-2 2.png",
+      "sha256": "03fe7f8b724c3e2822ffaa65d2f173fb87dafbe106318bdf74c70a88211f38a6",
+      "bytes": 31445
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github.imageset/github-2.png",
+      "sha256": "03fe7f8b724c3e2822ffaa65d2f173fb87dafbe106318bdf74c70a88211f38a6",
+      "bytes": 31445
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github_dark.imageset/Contents.json",
+      "sha256": "dfdf8f553f685d49f70c6278d358ac3040fc2651e39ab99342519cb5ec2c0c95",
+      "bytes": 374
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github_dark.imageset/github 1.png",
+      "sha256": "180f3334965f9f0e87944388e409e0e1a36fb1390892c5f3907cf5cd99177c6f",
+      "bytes": 31107
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github_dark.imageset/github 2.png",
+      "sha256": "180f3334965f9f0e87944388e409e0e1a36fb1390892c5f3907cf5cd99177c6f",
+      "bytes": 31107
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/github_dark.imageset/github.png",
+      "sha256": "180f3334965f9f0e87944388e409e0e1a36fb1390892c5f3907cf5cd99177c6f",
+      "bytes": 31107
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google.imageset/Contents.json",
+      "sha256": "adb2ee6b0215d60b58b459e57ef218a5433401cfa62354f6e56ada7430ec7e22",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google.imageset/gemini-color 1.png",
+      "sha256": "50ba22c7a5d382f242e799951462bd87a27170a714a3a786e55546ddbfaddfb0",
+      "bytes": 240400
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google.imageset/gemini-color 2.png",
+      "sha256": "50ba22c7a5d382f242e799951462bd87a27170a714a3a786e55546ddbfaddfb0",
+      "bytes": 240400
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google.imageset/gemini-color.png",
+      "sha256": "50ba22c7a5d382f242e799951462bd87a27170a714a3a786e55546ddbfaddfb0",
+      "bytes": 240400
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google_search.imageset/Contents.json",
+      "sha256": "651917ed9bef63660355e48a03a6b67ac2711c7cfa59e8b681be9668ecfdfc75",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google_search.imageset/google-color 1.png",
+      "sha256": "fbb281efb973d347524a95235f8af1a36e273b6d86a11eee421fee4d113ae392",
+      "bytes": 37557
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google_search.imageset/google-color 2.png",
+      "sha256": "fbb281efb973d347524a95235f8af1a36e273b6d86a11eee421fee4d113ae392",
+      "bytes": 37557
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/google_search.imageset/google-color.png",
+      "sha256": "fbb281efb973d347524a95235f8af1a36e273b6d86a11eee421fee4d113ae392",
+      "bytes": 37557
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/googlemap.imageset/Contents.json",
+      "sha256": "dcbabe49385550358e4822e2aaa206a599e4b96c5300d568082d78e420103697",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/googlemap.imageset/a-GoogleMaps 1.png",
+      "sha256": "7dbdb8e039d8247b9f7dc0cf8e6f515d139194bb9d662a750bc6aaea1cc6ed21",
+      "bytes": 6196
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/googlemap.imageset/a-GoogleMaps 2.png",
+      "sha256": "7dbdb8e039d8247b9f7dc0cf8e6f515d139194bb9d662a750bc6aaea1cc6ed21",
+      "bytes": 6196
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/googlemap.imageset/a-GoogleMaps.png",
+      "sha256": "7dbdb8e039d8247b9f7dc0cf8e6f515d139194bb9d662a750bc6aaea1cc6ed21",
+      "bytes": 6196
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hanlin.imageset/Contents.json",
+      "sha256": "513287ddcba8d15df2797a068b08ffee64bc4b998e36a932a929e7220919f74a",
+      "bytes": 359
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hanlin.imageset/h 1.png",
+      "sha256": "f04f7c3644f9828906236f8ae0197d8032163ef27854a63e2672067fe6b3d82e",
+      "bytes": 83407
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hanlin.imageset/h 2.png",
+      "sha256": "f04f7c3644f9828906236f8ae0197d8032163ef27854a63e2672067fe6b3d82e",
+      "bytes": 83407
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hanlin.imageset/h.png",
+      "sha256": "f04f7c3644f9828906236f8ae0197d8032163ef27854a63e2672067fe6b3d82e",
+      "bytes": 83407
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/huggingface.imageset/Contents.json",
+      "sha256": "f11b726029bd75d1faaa0d68b366ecf2d08176006cc0b44984ece13627725bd8",
+      "bytes": 407
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/huggingface.imageset/huggingface-color 1.png",
+      "sha256": "f399bb4fa79f3ff30930d6c5f2ed8b7d6094cdd6f904317a803108dd2069c664",
+      "bytes": 61054
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/huggingface.imageset/huggingface-color 2.png",
+      "sha256": "f399bb4fa79f3ff30930d6c5f2ed8b7d6094cdd6f904317a803108dd2069c664",
+      "bytes": 61054
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/huggingface.imageset/huggingface-color.png",
+      "sha256": "f399bb4fa79f3ff30930d6c5f2ed8b7d6094cdd6f904317a803108dd2069c664",
+      "bytes": 61054
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hunyuan.imageset/Contents.json",
+      "sha256": "2c52f206729a38fc66e2e9567a2f4e53fd43d900f8a75f020e2a8e6509d1fb62",
+      "bytes": 383
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hunyuan.imageset/a-yemian1 1.png",
+      "sha256": "ca8f3a4d6d6c3b4eda39c8eb6bd9069850946df26cc5f7fc4a20c885342422ce",
+      "bytes": 7558
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hunyuan.imageset/a-yemian1 2.png",
+      "sha256": "ca8f3a4d6d6c3b4eda39c8eb6bd9069850946df26cc5f7fc4a20c885342422ce",
+      "bytes": 7558
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/hunyuan.imageset/a-yemian1.png",
+      "sha256": "ca8f3a4d6d6c3b4eda39c8eb6bd9069850946df26cc5f7fc4a20c885342422ce",
+      "bytes": 7558
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/iflow.imageset/Contents.json",
+      "sha256": "948b16b7d51e3ad70f2e21073c7821f165f61781c5261534ff79c2f0724507e8",
+      "bytes": 512
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 1.svg",
+      "sha256": "7450cab608ce761bfe5d5f5c95c124788e1ef7f1741f7ca3f4b3dbf71e28abcd",
+      "bytes": 4217
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 2.svg",
+      "sha256": "7450cab608ce761bfe5d5f5c95c124788e1ef7f1741f7ca3f4b3dbf71e28abcd",
+      "bytes": 4217
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32.svg",
+      "sha256": "7450cab608ce761bfe5d5f5c95c124788e1ef7f1741f7ca3f4b3dbf71e28abcd",
+      "bytes": 4217
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi.imageset/Contents.json",
+      "sha256": "1dff867f07713dca1194e18d885315c0712a4641fe1136b8043242cb5f5eb2b1",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi.imageset/kimi-color-2 1.png",
+      "sha256": "5a722caa7b29b3eec31d7b929d527faf52c7187011fc9bae8f056c1c6e280465",
+      "bytes": 22348
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi.imageset/kimi-color-2 2.png",
+      "sha256": "5a722caa7b29b3eec31d7b929d527faf52c7187011fc9bae8f056c1c6e280465",
+      "bytes": 22348
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi.imageset/kimi-color-2.png",
+      "sha256": "5a722caa7b29b3eec31d7b929d527faf52c7187011fc9bae8f056c1c6e280465",
+      "bytes": 22348
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi_dark.imageset/Contents.json",
+      "sha256": "f11a71100179cb58b0269a823c0459247e211801feeb90f36d00be24fdbc7612",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi_dark.imageset/kimi-color 1.png",
+      "sha256": "35dd8b86a4493b01f4d699dde2b2b7fb2f119cf01173920f0df74b522be65221",
+      "bytes": 21725
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi_dark.imageset/kimi-color 2.png",
+      "sha256": "35dd8b86a4493b01f4d699dde2b2b7fb2f119cf01173920f0df74b522be65221",
+      "bytes": 21725
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/kimi_dark.imageset/kimi-color.png",
+      "sha256": "35dd8b86a4493b01f4d699dde2b2b7fb2f119cf01173920f0df74b522be65221",
+      "bytes": 21725
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/knowledge_bag.imageset/Contents.json",
+      "sha256": "5646188b6d9b071aecfabe5ee6384f878adf80efa8bc3a9de502724bf153f4ef",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/knowledge_bag.imageset/know_bag 1.png",
+      "sha256": "ca998e0ec2e2681a5d611801520a7ab9e25f811f0def98f1c71892f9c18bf126",
+      "bytes": 303971
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/knowledge_bag.imageset/know_bag 2.png",
+      "sha256": "ca998e0ec2e2681a5d611801520a7ab9e25f811f0def98f1c71892f9c18bf126",
+      "bytes": 303971
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/knowledge_bag.imageset/know_bag.png",
+      "sha256": "ca998e0ec2e2681a5d611801520a7ab9e25f811f0def98f1c71892f9c18bf126",
+      "bytes": 303971
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/langsearch.imageset/Contents.json",
+      "sha256": "f9631c104d2ebcc6523b883968b05af9a5a3f34c7150831ea1bdb5ebdf0bfc65",
+      "bytes": 377
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/langsearch.imageset/unnamed 1.png",
+      "sha256": "d995fb6d20895f67059120ef2e96d970a8a4c15cbd08db2b0dc392d0ba222d8b",
+      "bytes": 6480
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/langsearch.imageset/unnamed 2.png",
+      "sha256": "d995fb6d20895f67059120ef2e96d970a8a4c15cbd08db2b0dc392d0ba222d8b",
+      "bytes": 6480
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/langsearch.imageset/unnamed.png",
+      "sha256": "d995fb6d20895f67059120ef2e96d970a8a4c15cbd08db2b0dc392d0ba222d8b",
+      "bytes": 6480
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio.imageset/Contents.json",
+      "sha256": "d329251aaa7d56f9c5f628d87b9e74f259856b770cc4c4c837b497183b94a039",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio.imageset/lmstudio 1.png",
+      "sha256": "84a44b8e19f6036b0d736267dfe4c719a10dafcb3259305f728b8606536e2911",
+      "bytes": 18907
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio.imageset/lmstudio 2.png",
+      "sha256": "84a44b8e19f6036b0d736267dfe4c719a10dafcb3259305f728b8606536e2911",
+      "bytes": 18907
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio.imageset/lmstudio.png",
+      "sha256": "84a44b8e19f6036b0d736267dfe4c719a10dafcb3259305f728b8606536e2911",
+      "bytes": 18907
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio_dark.imageset/Contents.json",
+      "sha256": "e438d99b0f4dc8ec72a87f92439c488dbcc95d47ebeaf895b694e97b31cd8611",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio_dark.imageset/lmstudio-2 1.png",
+      "sha256": "4edcfda9c52803953d9d765efb5aa5b5523cfa096f740c67639dfcc58c8ebe7d",
+      "bytes": 18853
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio_dark.imageset/lmstudio-2 2.png",
+      "sha256": "4edcfda9c52803953d9d765efb5aa5b5523cfa096f740c67639dfcc58c8ebe7d",
+      "bytes": 18853
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/lm_studio_dark.imageset/lmstudio-2.png",
+      "sha256": "4edcfda9c52803953d9d765efb5aa5b5523cfa096f740c67639dfcc58c8ebe7d",
+      "bytes": 18853
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat.imageset/Contents.json",
+      "sha256": "e7ef6ea5f052e24deea0d79e8f32ea15ea3688588aaafe3e88f94b657bb3b8f1",
+      "bytes": 407
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat.imageset/longcat-color (1) 1.png",
+      "sha256": "64af5298e1631c3a54d86ffc46cec340dc17d2e89909c984e19a4e60909652ce",
+      "bytes": 35062
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat.imageset/longcat-color (1) 2.png",
+      "sha256": "64af5298e1631c3a54d86ffc46cec340dc17d2e89909c984e19a4e60909652ce",
+      "bytes": 35062
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat.imageset/longcat-color (1).png",
+      "sha256": "64af5298e1631c3a54d86ffc46cec340dc17d2e89909c984e19a4e60909652ce",
+      "bytes": 35062
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat_dark.imageset/Contents.json",
+      "sha256": "39c70d23fb5ae43f9575dc3aba920ae99bd9e3ee407d0563a71c06f7a15a54a2",
+      "bytes": 395
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat_dark.imageset/longcat-color 1.png",
+      "sha256": "2336d2778860511247bcbfb285bbecc2c237172aea7a151547bd03d5be85b667",
+      "bytes": 35495
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat_dark.imageset/longcat-color 2.png",
+      "sha256": "2336d2778860511247bcbfb285bbecc2c237172aea7a151547bd03d5be85b667",
+      "bytes": 35495
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/longcat_dark.imageset/longcat-color.png",
+      "sha256": "2336d2778860511247bcbfb285bbecc2c237172aea7a151547bd03d5be85b667",
+      "bytes": 35495
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/meta.imageset/Contents.json",
+      "sha256": "6ee3b43b7bc6751bb6fb3e7ea74068c32761169f3ba3411c7fa5f8b40cc10912",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/meta.imageset/meta-color 1.png",
+      "sha256": "907e3d525d295aa4c981c3533a6dcbc42d07b344bcc13de1fe01863c1359d790",
+      "bytes": 50138
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/meta.imageset/meta-color 2.png",
+      "sha256": "907e3d525d295aa4c981c3533a6dcbc42d07b344bcc13de1fe01863c1359d790",
+      "bytes": 50138
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/meta.imageset/meta-color.png",
+      "sha256": "907e3d525d295aa4c981c3533a6dcbc42d07b344bcc13de1fe01863c1359d790",
+      "bytes": 50138
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo.imageset/Contents.json",
+      "sha256": "32338edea8a07f64ea035d8d83d03dbf9a3c9dee390629577b0f76865fe6a4fa",
+      "bytes": 398
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo.imageset/xiaomimimo (1) 1.png",
+      "sha256": "3cfdf270d86c9124c69515efff080943fdfdbb579ff248af77beabe5e275d72d",
+      "bytes": 37389
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo.imageset/xiaomimimo (1) 2.png",
+      "sha256": "3cfdf270d86c9124c69515efff080943fdfdbb579ff248af77beabe5e275d72d",
+      "bytes": 37389
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo.imageset/xiaomimimo (1).png",
+      "sha256": "3cfdf270d86c9124c69515efff080943fdfdbb579ff248af77beabe5e275d72d",
+      "bytes": 37389
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo_dark.imageset/Contents.json",
+      "sha256": "a382d467484ca17817ec5f4c84be372c217237f2a4e10c1c77aa1065288bedec",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo_dark.imageset/xiaomimimo 1.png",
+      "sha256": "dc86439c3efeb848a219cd90d8078a9fba58421da313adfb17c3629ff8cb678b",
+      "bytes": 36311
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo_dark.imageset/xiaomimimo 2.png",
+      "sha256": "dc86439c3efeb848a219cd90d8078a9fba58421da313adfb17c3629ff8cb678b",
+      "bytes": 36311
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/mimo_dark.imageset/xiaomimimo.png",
+      "sha256": "dc86439c3efeb848a219cd90d8078a9fba58421da313adfb17c3629ff8cb678b",
+      "bytes": 36311
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/minimax.imageset/Contents.json",
+      "sha256": "cd33b5756a62749fd1d70d59a337366d8cc165eb04ac5870865dab10a945eb2b",
+      "bytes": 395
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/minimax.imageset/minimax-color 1.png",
+      "sha256": "4d05a9ea9ad0f71df9517e2c5426473b4ab55165440c24e6deb4ec7a9a3d60cd",
+      "bytes": 40634
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/minimax.imageset/minimax-color 2.png",
+      "sha256": "4d05a9ea9ad0f71df9517e2c5426473b4ab55165440c24e6deb4ec7a9a3d60cd",
+      "bytes": 40634
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/minimax.imageset/minimax-color.png",
+      "sha256": "4d05a9ea9ad0f71df9517e2c5426473b4ab55165440c24e6deb4ec7a9a3d60cd",
+      "bytes": 40634
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/modelscope.imageset/Contents.json",
+      "sha256": "01780f70e190fbd0ae1d52cbebd177e67239f7f8648aca13ba37b79b76e9c2be",
+      "bytes": 404
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/modelscope.imageset/modelscope-color 1.png",
+      "sha256": "8195deb625e65bdddbdc2135db67cdcce56a337c617ac85b601682c7749b8e5d",
+      "bytes": 12740
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/modelscope.imageset/modelscope-color 2.png",
+      "sha256": "8195deb625e65bdddbdc2135db67cdcce56a337c617ac85b601682c7749b8e5d",
+      "bytes": 12740
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/modelscope.imageset/modelscope-color.png",
+      "sha256": "8195deb625e65bdddbdc2135db67cdcce56a337c617ac85b601682c7749b8e5d",
+      "bytes": 12740
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/n1n.imageset/Contents.json",
+      "sha256": "1636946680700eaa246beba40b1d55d212cb02b4690e2aa4d79683385cf62920",
+      "bytes": 365
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/n1n.imageset/n1n 1.png",
+      "sha256": "82006fc4b3add8490b742f8188e1b0ae40a0b5f3c5ad654f49a1b202631ade0d",
+      "bytes": 8271
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/n1n.imageset/n1n 2.png",
+      "sha256": "82006fc4b3add8490b742f8188e1b0ae40a0b5f3c5ad654f49a1b202631ade0d",
+      "bytes": 8271
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/n1n.imageset/n1n.png",
+      "sha256": "82006fc4b3add8490b742f8188e1b0ae40a0b5f3c5ad654f49a1b202631ade0d",
+      "bytes": 8271
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai.imageset/Contents.json",
+      "sha256": "1793eeeddf5e3f4c0359ab42ae99bdb1cea80c0d7282206b4b392f795d8da31c",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai.imageset/openai-2 1.png",
+      "sha256": "3528e80f3e973b10cc6d5535d3d83d93b19408e64fa4326f0ec36c905bac9be1",
+      "bytes": 46274
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai.imageset/openai-2 2.png",
+      "sha256": "3528e80f3e973b10cc6d5535d3d83d93b19408e64fa4326f0ec36c905bac9be1",
+      "bytes": 46274
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai.imageset/openai-2.png",
+      "sha256": "3528e80f3e973b10cc6d5535d3d83d93b19408e64fa4326f0ec36c905bac9be1",
+      "bytes": 46274
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai_dark.imageset/Contents.json",
+      "sha256": "6a08b20020e33d33c526cc3d930e1c8876d53bd2d708225cc05aafed506f8837",
+      "bytes": 374
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai_dark.imageset/openai 1.png",
+      "sha256": "5d4877a114835587b9a48a22e82936275bbffd429631007c81ea44ee7800b33a",
+      "bytes": 45414
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai_dark.imageset/openai 2.png",
+      "sha256": "5d4877a114835587b9a48a22e82936275bbffd429631007c81ea44ee7800b33a",
+      "bytes": 45414
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openai_dark.imageset/openai.png",
+      "sha256": "5d4877a114835587b9a48a22e82936275bbffd429631007c81ea44ee7800b33a",
+      "bytes": 45414
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter.imageset/Contents.json",
+      "sha256": "17b4dd76f15c16dc2c4086e9dee518ffdc964716feb91c6f03afd093524e1740",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter.imageset/openrouter-2 1.png",
+      "sha256": "0634e44f566ac26b8e27ad297a5b8697c9978e1d8931f214ac2df9862bcaed2b",
+      "bytes": 21996
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter.imageset/openrouter-2 2.png",
+      "sha256": "0634e44f566ac26b8e27ad297a5b8697c9978e1d8931f214ac2df9862bcaed2b",
+      "bytes": 21996
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter.imageset/openrouter-2.png",
+      "sha256": "0634e44f566ac26b8e27ad297a5b8697c9978e1d8931f214ac2df9862bcaed2b",
+      "bytes": 21996
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter_dark.imageset/Contents.json",
+      "sha256": "1eeac645e9d644d5e9992652a5dee1d86ac75b10034f3255616442b2f290ee50",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter_dark.imageset/openrouter 1.png",
+      "sha256": "47bc2cfc604791b3c6129e202b8d57d5a48cdcba2f24a24f6ee2f09fc86d28a7",
+      "bytes": 21348
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter_dark.imageset/openrouter 2.png",
+      "sha256": "47bc2cfc604791b3c6129e202b8d57d5a48cdcba2f24a24f6ee2f09fc86d28a7",
+      "bytes": 21348
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openrouter_dark.imageset/openrouter.png",
+      "sha256": "47bc2cfc604791b3c6129e202b8d57d5a48cdcba2f24a24f6ee2f09fc86d28a7",
+      "bytes": 21348
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openweather.imageset/1743227 1.png",
+      "sha256": "aa4198f7e32aa2767cff934664d7a229d688ff5d49682b35dc553ee9112187c8",
+      "bytes": 5893
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openweather.imageset/1743227 2.png",
+      "sha256": "aa4198f7e32aa2767cff934664d7a229d688ff5d49682b35dc553ee9112187c8",
+      "bytes": 5893
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openweather.imageset/1743227.png",
+      "sha256": "aa4198f7e32aa2767cff934664d7a229d688ff5d49682b35dc553ee9112187c8",
+      "bytes": 5893
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/openweather.imageset/Contents.json",
+      "sha256": "1d65783818684b4a25d876922b25867bbed908fe98615cf6f3b3bf279078a84f",
+      "bytes": 377
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/perplexity.imageset/Contents.json",
+      "sha256": "5b5fec4af4492b87a3d076c9975914a32628eecb373e7e4e74c26e82e83907a3",
+      "bytes": 404
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/perplexity.imageset/perplexity-color 1.png",
+      "sha256": "089fa59dcece4b82a8f964576b69a736e7c6312f6f66cda5140d410ac9e61464",
+      "bytes": 43614
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/perplexity.imageset/perplexity-color 2.png",
+      "sha256": "089fa59dcece4b82a8f964576b69a736e7c6312f6f66cda5140d410ac9e61464",
+      "bytes": 43614
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/perplexity.imageset/perplexity-color.png",
+      "sha256": "089fa59dcece4b82a8f964576b69a736e7c6312f6f66cda5140d410ac9e61464",
+      "bytes": 43614
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe.imageset/Contents.json",
+      "sha256": "34963de97ab940ad85696a7e806837714a91ea399f24c29a8d3eab7f60aa45c1",
+      "bytes": 383
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe.imageset/poe-color 1.png",
+      "sha256": "cb3420735cfed2c00922d610dd1c7c43d8738927edf947298accd9f92b3845e2",
+      "bytes": 44985
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe.imageset/poe-color 2.png",
+      "sha256": "cb3420735cfed2c00922d610dd1c7c43d8738927edf947298accd9f92b3845e2",
+      "bytes": 44985
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe.imageset/poe-color.png",
+      "sha256": "cb3420735cfed2c00922d610dd1c7c43d8738927edf947298accd9f92b3845e2",
+      "bytes": 44985
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe_dark.imageset/Contents.json",
+      "sha256": "fefbf603ad503fe0974d65b3b1c9e60668b0ee464a2da1442fa566cb1e499a1b",
+      "bytes": 395
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe_dark.imageset/poe-color (1) 1.png",
+      "sha256": "cfd4f0f5d9c194cf10bcacd9171e3c1a50520617fbbaefbfcd9656bb83dcd3fd",
+      "bytes": 41358
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe_dark.imageset/poe-color (1) 2.png",
+      "sha256": "cfd4f0f5d9c194cf10bcacd9171e3c1a50520617fbbaefbfcd9656bb83dcd3fd",
+      "bytes": 41358
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/poe_dark.imageset/poe-color (1).png",
+      "sha256": "cfd4f0f5d9c194cf10bcacd9171e3c1a50520617fbbaefbfcd9656bb83dcd3fd",
+      "bytes": 41358
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/prompt.imageset/Contents.json",
+      "sha256": "ca09a0a2c4cd7c0447171f87a692859390ddb951d58684295de2573cae927dbb",
+      "bytes": 374
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/prompt.imageset/prompt 1.png",
+      "sha256": "70beb778a0e9694e26f1834f7cfae0a8531f579b5a15a2944c7c0dd21141accd",
+      "bytes": 54509
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/prompt.imageset/prompt 2.png",
+      "sha256": "70beb778a0e9694e26f1834f7cfae0a8531f579b5a15a2944c7c0dd21141accd",
+      "bytes": 54509
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/prompt.imageset/prompt.png",
+      "sha256": "70beb778a0e9694e26f1834f7cfae0a8531f579b5a15a2944c7c0dd21141accd",
+      "bytes": 54509
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather.imageset/Contents.json",
+      "sha256": "eebd4ac3adc413d807e89a67656b8cb943790988b2cdb8b9690ddeadaeda718d",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather.imageset/qweather 1.png",
+      "sha256": "8768ab21831fe0074d46172e3a41e6f02d431ef36dee2ec4465ce38a607922ae",
+      "bytes": 4857
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather.imageset/qweather 2.png",
+      "sha256": "8768ab21831fe0074d46172e3a41e6f02d431ef36dee2ec4465ce38a607922ae",
+      "bytes": 4857
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather.imageset/qweather.png",
+      "sha256": "8768ab21831fe0074d46172e3a41e6f02d431ef36dee2ec4465ce38a607922ae",
+      "bytes": 4857
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather_dark.imageset/Contents.json",
+      "sha256": "6723927b108583b72bf81bc89e4cc4ac374807744aa7ba7d0058e75f2d76e952",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather_dark.imageset/qweather (1) 1.png",
+      "sha256": "10f3c741e7236c6e5583a20ed0db01ec1b11a2ce219adfa76bede9bc75e6457e",
+      "bytes": 4952
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather_dark.imageset/qweather (1) 2.png",
+      "sha256": "10f3c741e7236c6e5583a20ed0db01ec1b11a2ce219adfa76bede9bc75e6457e",
+      "bytes": 4952
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qweather_dark.imageset/qweather (1).png",
+      "sha256": "10f3c741e7236c6e5583a20ed0db01ec1b11a2ce219adfa76bede9bc75e6457e",
+      "bytes": 4952
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qwen.imageset/Contents.json",
+      "sha256": "8b3897b67f99dafbba04f7ca5e90e8516a6d08140a26427dbc190ca24a3ed541",
+      "bytes": 368
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qwen.imageset/qwen 1.svg",
+      "sha256": "885e994548f24c0955ef23b2aae53e8a1eaadbc343323973db45ec845f9d86c1",
+      "bytes": 986
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qwen.imageset/qwen 2.svg",
+      "sha256": "885e994548f24c0955ef23b2aae53e8a1eaadbc343323973db45ec845f9d86c1",
+      "bytes": 986
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/qwen.imageset/qwen.svg",
+      "sha256": "885e994548f24c0955ef23b2aae53e8a1eaadbc343323973db45ec845f9d86c1",
+      "bytes": 986
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siliconflow.imageset/Contents.json",
+      "sha256": "8fba0e828bb83a705496ce7589180093a6a65b7d1bd47d1e81d9f781e2e77ac5",
+      "bytes": 410
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siliconflow.imageset/siliconcloud-color 1.png",
+      "sha256": "195e58ef6178547903fa512024d62cfafeee9e9a70ea17266a1b25c4a7f232c4",
+      "bytes": 10774
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siliconflow.imageset/siliconcloud-color 2.png",
+      "sha256": "195e58ef6178547903fa512024d62cfafeee9e9a70ea17266a1b25c4a7f232c4",
+      "bytes": 10774
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siliconflow.imageset/siliconcloud-color.png",
+      "sha256": "195e58ef6178547903fa512024d62cfafeee9e9a70ea17266a1b25c4a7f232c4",
+      "bytes": 10774
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siri.imageset/Contents.json",
+      "sha256": "2964f5f05bab1561ad36d912efc1d9b5f35be18d2d064d9fb409301e3311b273",
+      "bytes": 368
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siri.imageset/siri 1.png",
+      "sha256": "cdde970913f72b198b055733970b1ad1ce204f5876984144703a5c615549499a",
+      "bytes": 603861
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siri.imageset/siri 2.png",
+      "sha256": "cdde970913f72b198b055733970b1ad1ce204f5876984144703a5c615549499a",
+      "bytes": 603861
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/siri.imageset/siri.png",
+      "sha256": "cdde970913f72b198b055733970b1ad1ce204f5876984144703a5c615549499a",
+      "bytes": 603861
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/spark.imageset/Contents.json",
+      "sha256": "a7a74bf3b22e8c3b1a4e858f8d483e0b720d141e83f36a32841cc58d83af3473",
+      "bytes": 389
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/spark.imageset/spark-color 1.png",
+      "sha256": "5422fee48c9270b25a6f6eff9bae213ccab83e33cc061cd393dbce995363b7c6",
+      "bytes": 46203
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/spark.imageset/spark-color 2.png",
+      "sha256": "5422fee48c9270b25a6f6eff9bae213ccab83e33cc061cd393dbce995363b7c6",
+      "bytes": 46203
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/spark.imageset/spark-color.png",
+      "sha256": "5422fee48c9270b25a6f6eff9bae213ccab83e33cc061cd393dbce995363b7c6",
+      "bytes": 46203
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/step.imageset/Contents.json",
+      "sha256": "97e98cab202927199c129fd37dde7e2a924c316e9836bb6d2055d06f1a99d2a4",
+      "bytes": 395
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/step.imageset/stepfun-color 1.png",
+      "sha256": "90a7ab6699491a34d618362ce0493d1971b681d21f14d9c316ecd90b530535d5",
+      "bytes": 24523
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/step.imageset/stepfun-color 2.png",
+      "sha256": "90a7ab6699491a34d618362ce0493d1971b681d21f14d9c316ecd90b530535d5",
+      "bytes": 24523
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/step.imageset/stepfun-color.png",
+      "sha256": "90a7ab6699491a34d618362ce0493d1971b681d21f14d9c316ecd90b530535d5",
+      "bytes": 24523
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tavily.imageset/Contents.json",
+      "sha256": "68ddd49eef661418ed53eae653da0e49a6902cb52fe2c400bb1172fc0203adb8",
+      "bytes": 374
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tavily.imageset/tavily 1.png",
+      "sha256": "0ea9bfd05b84f6a2e47b1d57b35f4e687bbac7816bf75b063c51d88bc648c526",
+      "bytes": 46137
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tavily.imageset/tavily 2.png",
+      "sha256": "0ea9bfd05b84f6a2e47b1d57b35f4e687bbac7816bf75b063c51d88bc648c526",
+      "bytes": 46137
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tavily.imageset/tavily.png",
+      "sha256": "0ea9bfd05b84f6a2e47b1d57b35f4e687bbac7816bf75b063c51d88bc648c526",
+      "bytes": 46137
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tiangong.imageset/Contents.json",
+      "sha256": "261471236423b27b38ef334f2481e6b8eaa8b1623509171ebbf48336d25a7a27",
+      "bytes": 398
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tiangong.imageset/tiangong-color 1.png",
+      "sha256": "e9bf775ef4b3e0e958fb2baf4241755c968ce6ee805a4876e3f25883cb37dea6",
+      "bytes": 59625
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tiangong.imageset/tiangong-color 2.png",
+      "sha256": "e9bf775ef4b3e0e958fb2baf4241755c968ce6ee805a4876e3f25883cb37dea6",
+      "bytes": 59625
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/tiangong.imageset/tiangong-color.png",
+      "sha256": "e9bf775ef4b3e0e958fb2baf4241755c968ce6ee805a4876e3f25883cb37dea6",
+      "bytes": 59625
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate.imageset/Contents.json",
+      "sha256": "f87806344086061b1bf91014f8b490aa997e1a7ddefc83d8174e69578a19e22d",
+      "bytes": 434
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate.imageset/translate-bold-svgrepo-com 1.svg",
+      "sha256": "7077172335b4e6a84d317522f362515a934c8df6d5dcf9c733e84c07531f7a5d",
+      "bytes": 991
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate.imageset/translate-bold-svgrepo-com 2.svg",
+      "sha256": "7077172335b4e6a84d317522f362515a934c8df6d5dcf9c733e84c07531f7a5d",
+      "bytes": 991
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate.imageset/translate-bold-svgrepo-com.svg",
+      "sha256": "7077172335b4e6a84d317522f362515a934c8df6d5dcf9c733e84c07531f7a5d",
+      "bytes": 991
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate_circle.imageset/Contents.json",
+      "sha256": "c0509af550ad0f7f9a972ff2e69b7f4adff6380747fb3585ca70a6303a30bbbb",
+      "bytes": 371
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate_circle.imageset/svg-6 1.svg",
+      "sha256": "c10f5abc9aa3aadb740535016f8ba68129a1b68192f247c5ea2aa9b26240a1cd",
+      "bytes": 1298
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate_circle.imageset/svg-6 2.svg",
+      "sha256": "c10f5abc9aa3aadb740535016f8ba68129a1b68192f247c5ea2aa9b26240a1cd",
+      "bytes": 1298
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/translate_circle.imageset/svg-6.svg",
+      "sha256": "c10f5abc9aa3aadb740535016f8ba68129a1b68192f247c5ea2aa9b26240a1cd",
+      "bytes": 1298
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/webreader.imageset/Contents.json",
+      "sha256": "589ad184c19d4c4269f585dd73cce59bad0e34dafdbfc32cd70d7d0c212ab219",
+      "bytes": 365
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/webreader.imageset/web 1.png",
+      "sha256": "c4d0f6954eb7cc3b9deef9ce79c41fa4b1e97bab8b5abdfd22fcbdfe9a8a548b",
+      "bytes": 340326
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/webreader.imageset/web 2.png",
+      "sha256": "c4d0f6954eb7cc3b9deef9ce79c41fa4b1e97bab8b5abdfd22fcbdfe9a8a548b",
+      "bytes": 340326
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/webreader.imageset/web.png",
+      "sha256": "c4d0f6954eb7cc3b9deef9ce79c41fa4b1e97bab8b5abdfd22fcbdfe9a8a548b",
+      "bytes": 340326
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/wenxin.imageset/Contents.json",
+      "sha256": "c5da498ae663ceef48da53fb011f5d16b6e4f02f90b68035a45996f42762491e",
+      "bytes": 392
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/wenxin.imageset/wenxin-color 1.png",
+      "sha256": "9aee025d5c9faddd20c9eba3418644629cfba3443c8ced8b047080fcbe744bd7",
+      "bytes": 63990
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/wenxin.imageset/wenxin-color 2.png",
+      "sha256": "9aee025d5c9faddd20c9eba3418644629cfba3443c8ced8b047080fcbe744bd7",
+      "bytes": 63990
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/wenxin.imageset/wenxin-color.png",
+      "sha256": "9aee025d5c9faddd20c9eba3418644629cfba3443c8ced8b047080fcbe744bd7",
+      "bytes": 63990
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai.imageset/Contents.json",
+      "sha256": "b8df73214003bf6b03050ff7c85aaeb110c6a94691f042d8b0614d6098bda516",
+      "bytes": 374
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai.imageset/grok-2 1.png",
+      "sha256": "ede4f7a90fac3ede444ef4e9f6225d862f9f261e5eaf079c354c66e29091777b",
+      "bytes": 32083
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai.imageset/grok-2 2.png",
+      "sha256": "ede4f7a90fac3ede444ef4e9f6225d862f9f261e5eaf079c354c66e29091777b",
+      "bytes": 32083
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai.imageset/grok-2.png",
+      "sha256": "ede4f7a90fac3ede444ef4e9f6225d862f9f261e5eaf079c354c66e29091777b",
+      "bytes": 32083
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai_dark.imageset/Contents.json",
+      "sha256": "4e3e6f58797966b3109cc67c718a171c9a3e605fb28c38fd0250dd7896fcb927",
+      "bytes": 368
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai_dark.imageset/grok 1.png",
+      "sha256": "f39bb8901c2ba6d93de6105de951b21b0115e28b79afa268a3cdcf5cb4536f49",
+      "bytes": 32043
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai_dark.imageset/grok 2.png",
+      "sha256": "f39bb8901c2ba6d93de6105de951b21b0115e28b79afa268a3cdcf5cb4536f49",
+      "bytes": 32043
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/xai_dark.imageset/grok.png",
+      "sha256": "f39bb8901c2ba6d93de6105de951b21b0115e28b79afa268a3cdcf5cb4536f49",
+      "bytes": 32043
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi.imageset/Contents.json",
+      "sha256": "18a14592f1808f209908494b470c70db7db4ddef43521b75e52a9ff14f424516",
+      "bytes": 386
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi.imageset/yi-color-2 1.png",
+      "sha256": "f904765ec4247764278522473fdb2850fb68c685884dd796db84eba05ba9b710",
+      "bytes": 21528
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi.imageset/yi-color-2 2.png",
+      "sha256": "f904765ec4247764278522473fdb2850fb68c685884dd796db84eba05ba9b710",
+      "bytes": 21528
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi.imageset/yi-color-2.png",
+      "sha256": "f904765ec4247764278522473fdb2850fb68c685884dd796db84eba05ba9b710",
+      "bytes": 21528
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi_dark.imageset/Contents.json",
+      "sha256": "5a82fdbb3e15933a1fca08988059693d118c8e50ef7b90afc86160d5b271a8ed",
+      "bytes": 380
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi_dark.imageset/yi-color 1.png",
+      "sha256": "4501ab4496c00c84a85e85c413201b4eab3afed31fe69a2e91a853fad2eb0226",
+      "bytes": 21487
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi_dark.imageset/yi-color 2.png",
+      "sha256": "4501ab4496c00c84a85e85c413201b4eab3afed31fe69a2e91a853fad2eb0226",
+      "bytes": 21487
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/yi_dark.imageset/yi-color.png",
+      "sha256": "4501ab4496c00c84a85e85c413201b4eab3afed31fe69a2e91a853fad2eb0226",
+      "bytes": 21487
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai.imageset/Contents.json",
+      "sha256": "90fa152fcd66961414e1982023a9ca36f9f59c28c8c44914d6632925e6cf1d60",
+      "bytes": 377
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai.imageset/zai (1) 1.png",
+      "sha256": "e4b9c0070aa93d8a3da4b64e53ec05e5bd85d218545e0e253f80811c07cc873c",
+      "bytes": 24935
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai.imageset/zai (1) 2.png",
+      "sha256": "e4b9c0070aa93d8a3da4b64e53ec05e5bd85d218545e0e253f80811c07cc873c",
+      "bytes": 24935
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai.imageset/zai (1).png",
+      "sha256": "e4b9c0070aa93d8a3da4b64e53ec05e5bd85d218545e0e253f80811c07cc873c",
+      "bytes": 24935
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai_dark.imageset/Contents.json",
+      "sha256": "3ff36c57a188f6eaecb58ddd7af5368ff2a01396a34451c905ac32032d2bfe69",
+      "bytes": 365
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai_dark.imageset/zai 1.png",
+      "sha256": "c5cfd73dea9364e7c421d0e4d11d73f21110a022257856b777dfc1f3368e356d",
+      "bytes": 17575
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai_dark.imageset/zai 2.png",
+      "sha256": "c5cfd73dea9364e7c421d0e4d11d73f21110a022257856b777dfc1f3368e356d",
+      "bytes": 17575
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/zhipuai_dark.imageset/zai.png",
+      "sha256": "c5cfd73dea9364e7c421d0e4d11d73f21110a022257856b777dfc1f3368e356d",
+      "bytes": 17575
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/KnowledgeEmbeddingLifecycle.xcstrings",
+      "sha256": "4afea3959d300aec4ac5ee8fdfda05dce0d368f016cabb317fb2c8e2d878f8b0",
+      "bytes": 7458
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sha256": "fcf862cc081d77cbecf6f29052f119da97d0de1673781a908313810d66e8e005",
+      "bytes": 744491
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings",
+      "sha256": "9892233d542bc17aacaf162cf1ed257240591df68edde2f7c8e181b1e090c089",
+      "bytes": 56555
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsComponentOutline.xcstrings",
+      "sha256": "0c31723bf29cbca78fdf29b02c129efe0668931dcf2d30a3c63d7010fd9fd9ee",
+      "bytes": 6084
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "sha256": "2c2a6ab894f5ade7d5036943210eae841f4e0960eb95f11f396d68aa11504797",
+      "bytes": 65656
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsVisualBindings.xcstrings",
+      "sha256": "51a8b58febaa848069cf4a5c16fcdb2fb40dfe6ddc7edaae6aa07e0aa35709c4",
+      "bytes": 9558
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsVisualComposition.xcstrings",
+      "sha256": "c8c79120935f1a65e0ff1e3b1e6e3a943ff623a85d14a2bb1e8525801e29cda4",
+      "bytes": 15315
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsVisualNativeValues.xcstrings",
+      "sha256": "42b0bee75ad8eb8c5d70084af7ed921ab4a4d74056a7a2d230e995f58cf9b54d",
+      "bytes": 12302
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsVisualPropertyInsertion.xcstrings",
+      "sha256": "02447cc17fbff9c97fbf600c63361b679dcb3aabb4313b95217e702c89655134",
+      "bytes": 11984
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsVisualStructure.xcstrings",
+      "sha256": "f967f89deb6cd752a093ad46e46befba82a05d78a7e4d70c7be50466e071981c",
+      "bytes": 18020
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/MiniAppsVisualStructuredValues.xcstrings",
+      "sha256": "43ca4da477db9ac8fb6fbafe727048a832466b51580f09cf682183d68b2d6a86",
+      "bytes": 18617
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "sha256": "78f86c97b1083ff46a75aa192375c89fcda2bdfbbc9740a15e9856da8b67f868",
+      "bytes": 3053
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/OpenUINativeComponents.xcstrings",
+      "sha256": "1193edb6f2ef31f543c2b959075c5953ef5db521d582a6e2b3753b73d7bbcad1",
+      "bytes": 3898
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/PhotoStudy.xcstrings",
+      "sha256": "6bd85fbae9e33c98a8254a65bb31eda880997d04813f0c6f83ee2314b1095fd5",
+      "bytes": 10500
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/PhotosNativeTools.xcstrings",
+      "sha256": "2f3251713ee86e5923cdccd32c23936a288dfeb522f95d1cf492840d00c0e796",
+      "bytes": 22169
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/PresentationProfileStyle.xcstrings",
+      "sha256": "6dadcd63badfefc429086d978e688ca7572498183ae074cee44d15c7e8ffd99d",
+      "bytes": 1351
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "sha256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898",
+      "bytes": 3948
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/RichMediaUI.xcstrings",
+      "sha256": "13b690066f17b2eab06fd5775c920b07d0990df50ff3b20c66ce0eef49832f56",
+      "bytes": 12281
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/RuntimeLocalizable.xcstrings",
+      "sha256": "e21f76ac439171508053786ab9d6079fea444713a042265408605f1e425f5ccd",
+      "bytes": 276379
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/SearchActivity.xcstrings",
+      "sha256": "70c7ab5a448a6ba65679bdbf950cd62e79ba16882deb1698937297e68d665fb4",
+      "bytes": 657
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/SkillEditorSaveGuard.xcstrings",
+      "sha256": "e0f46282cbe044f138c3ca22262cf47393bd877692151c4ab57980cc1cd2c5fc",
+      "bytes": 3674
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/SkillImportRequirements.xcstrings",
+      "sha256": "52d844c2e7e97fe7381e2beaa9e346a079f6784fa8a1ef75819ed27bcdaee73c",
+      "bytes": 16999
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/SkillInvocationArguments.xcstrings",
+      "sha256": "e532bd140f3d1f425e7a659c2137bd991c0e46071e7c09f8122a51ab6cf252dc",
+      "bytes": 3686
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/SkillResourceEditing.xcstrings",
+      "sha256": "2119eb61c4c3a5c1b6be1deba3110eea99608764e5391d6a36c8ede09cc294d8",
+      "bytes": 11002
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/SkillResourceImport.xcstrings",
+      "sha256": "590850fb68683a6ae31c9f048200653d0b14e0820c6e0370cae481cfef7281b5",
+      "bytes": 13635
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/ToolIdentity.xcstrings",
+      "sha256": "4cb7236228b21a0b6b04cdb4f802ed33a7f3153cabdad3dada0b3de367bc8cdf",
+      "bytes": 10156
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/TranslationChat.xcstrings",
+      "sha256": "08f4adcba385f7898c46232a03b83421de90289e006ce2b3e1507752f82e3bae",
+      "bytes": 2730
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/TranslationNativeTools.xcstrings",
+      "sha256": "9d8c304369ceaa13b1ba537b2c2919bcc1ce85699d9ae05cd24bcd3df6d814c3",
+      "bytes": 37884
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/TriggerDeliveries.xcstrings",
+      "sha256": "68bee7e96c6702739bbc8f245049d9bb9e935686ff961eb360c1c1071ba619e2",
+      "bytes": 23117
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/TriggerExpressions.xcstrings",
+      "sha256": "098f9e91ff3e3608659b0307a5559e073750e660cc8d3c613aeef2d353f902c4",
+      "bytes": 14520
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/VisionImagePresentation.xcstrings",
+      "sha256": "74c643e80304d2b58be2560d9ce96a000ff5f87645c7edec2f4ecfb57989977b",
+      "bytes": 28357
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/WorkflowExpressionFields.xcstrings",
+      "sha256": "ae65b8ced4aa8b7ecccd21497b8f1fd8fdc205cb5df36f1fdb0c3f4286076484",
+      "bytes": 1933
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/WorkflowExpressions.xcstrings",
+      "sha256": "35dc1e3da7c5e0f080e7c49e24a5a246421d8f1e0cc0a862da680fe30e017f06",
+      "bytes": 25094
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/WorkflowInterface.xcstrings",
+      "sha256": "85653ebaeac889f350179f3621cde9c2bb5cf41b9a3e837113d23847376a48d3",
+      "bytes": 31872
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/WorkflowRuns.xcstrings",
+      "sha256": "d67234c5edb04a1f375a9afd9cab6658eb7a1a90cb266487b1596d0c3a11c052",
+      "bytes": 36825
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/WorkspaceArtifactFilters.xcstrings",
+      "sha256": "1d97a07299ec79d872c7757384e0505bcd51189bfc77318916a4d74d6ad8b443",
+      "bytes": 10419
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/WorkspaceArtifactProvenance.xcstrings",
+      "sha256": "c8614cf66debb85bf107103c2b90d8fd7b514fd06fec1a1357e043e6363ba7a1",
+      "bytes": 6661
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/en.lproj/SharedHistory.strings",
+      "sha256": "bed9c7c9967763afdc8c959908502b035e768bd27b1a75705787682620b3f100",
+      "bytes": 965
+    },
+    {
+      "path": "Sources/HanlinLocalization/Resources/he.lproj/SharedHistory.strings",
+      "sha256": "d9ce1165e5ce7a9aa78ddecdcec0aff57c0b258c764d1c065389a2bfe81194bd",
+      "bytes": 1285
+    },
+    {
+      "path": "Sources/HanlinLocalization/RuntimeL10n.swift",
+      "sha256": "ab9c346079a2e84819f35afaf85f6df62431bd37f7b95819c09a2c13acb3aa9a",
+      "bytes": 399
+    },
+    {
+      "path": "Sources/HanlinLocalization/SkillL10n.swift",
+      "sha256": "4d8297e207962347b52b84d10fd7c65b42d308e91cf54c42a8de43649bb8a059",
+      "bytes": 11195
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinActivityDisclosureState.swift",
+      "sha256": "8876d867d6aed5771cd251cbaa2e6f9c5b4579218b26fa6cef19a1640d976b69",
+      "bytes": 1244
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinCitations.swift",
+      "sha256": "bbe7b4bb1e971d9220b746fbbb140e1e0c451c5d54c596c2e2a9b9ff718c9865",
+      "bytes": 17875
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinComponentDefinition.swift",
+      "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+      "bytes": 13273
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinDataChartProjection.swift",
+      "sha256": "f94861b112bbf32a32934ded0ba0b67d5f55580d1015e7bf3be034a8189a4cb5",
+      "bytes": 9112
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinDataTableProjection.swift",
+      "sha256": "e87a811507f5eca240d086fc4e06fafa7b6ab655b9681bd48be2bac99fdb9970",
+      "bytes": 9248
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinDesignCatalog.swift",
+      "sha256": "58a33bd987cc324ba44fa9c64ce911772c2f88c16f4b78e9f1bf4122716741db",
+      "bytes": 5224
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinRichDocument.swift",
+      "sha256": "f87b2517ab85409c656d316928cab42adb0ee52481931d67c2890b2678c31347",
+      "bytes": 13957
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift",
+      "sha256": "146113b4995de2dd1ad183c062e5304d3771cb88de2da591e06eeeb394a5e2bf",
+      "bytes": 9777
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HanlinToolIconSet.swift",
+      "sha256": "6b088923d7d2ac4128d24828a444329813f4f7074b06fdf6116cb761cc80dbab",
+      "bytes": 431
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/HostSurfaceDescriptor.swift",
+      "sha256": "bc9ca63ca64c7508c9b0855ffd6d976027efc50ef4b26fd25edb2436e183cfed",
+      "bytes": 9230
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/Maps/HanlinMapContent.swift",
+      "sha256": "2395415636dfdd2b02a40645f3900e70d55a710dc2de5e4b41dd91d4f76bad20",
+      "bytes": 5924
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46",
+      "bytes": 7649
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/OpenUIInlineParts.swift",
+      "sha256": "902a002b7f3cb1092234e4a83e9fa1743a0f814502f2ba2bf21338c46eb0f5db",
+      "bytes": 3977
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+      "bytes": 13985
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/PresentationToolInvocation.swift",
+      "sha256": "a8d7447b1186b6d04762c10f5be734dd08dec4953dd17a143b7171e77728b9c8",
+      "bytes": 4125
+    },
+    {
+      "path": "Sources/HanlinPresentationKit/PresentationValue.swift",
+      "sha256": "6f3965430583bc63f1df64c6d5cd0ae5c61ad6c730814adf9878bcbae3ca881a",
+      "bytes": 2295
+    },
+    {
+      "path": "Sources/HanlinRichUI/HanlinDataChart.swift",
+      "sha256": "50f3bf96a67d277370d7a39a73b77f60289b2c23feb69b98d3dcd46ee6a84e13",
+      "bytes": 15824
+    },
+    {
+      "path": "Sources/HanlinRichUI/HanlinDataTable.swift",
+      "sha256": "a65e35ec09157339e5b0dbc3a999b5afe399dbb4884be0d439ef52660b5bb3a2",
+      "bytes": 11781
+    },
+    {
+      "path": "Sources/HanlinRichUI/HanlinRichDocumentCatalog.swift",
+      "sha256": "d29c3bd13a656609f62f7a2a4e2d2fb0f57aecaf18aaef692fb2a0ea511f0a47",
+      "bytes": 998
+    },
+    {
+      "path": "Sources/HanlinRichUI/Maps/HanlinMapView.swift",
+      "sha256": "08f0ea4ba6f0613a4ecde3dd98ac7086e1f36c584624472ca74fabfe5300e5a8",
+      "bytes": 11660
+    },
+    {
+      "path": "Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "sha256": "a70284c95a4ac21d6821a0fa5481be49bd5480aee5cc169e21687c724d06c02c",
+      "bytes": 44150
+    },
+    {
+      "path": "Sources/HanlinRichUI/NativeOpenUIPolarChart.swift",
+      "sha256": "2fa936c25e5c4261b9c930a4e07afaebfc0c8e9e197ce1713832a4fdc7b38691",
+      "bytes": 15333
+    },
+    {
+      "path": "Sources/HanlinRichUI/OpenUIBlock.swift",
+      "sha256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b",
+      "bytes": 44008
+    },
+    {
+      "path": "Sources/HanlinRichUI/OpenUICatalogs.swift",
+      "sha256": "c7a5bbe01dd665a729a130a92e1561c4a1d178cfab4897ea5b93181d5596c2d3",
+      "bytes": 4420
+    },
+    {
+      "path": "Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "sha256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+      "bytes": 12515
+    },
+    {
+      "path": "Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "sha256": "74e6f108a15c9a167ee2b7396e1d4d37c2ecf37a47b3c53af1e76fce55240905",
+      "bytes": 17751
+    },
+    {
+      "path": "Sources/HanlinRichUI/OpenUINativeInputState.swift",
+      "sha256": "630e242e3242ca3ac924fbf647342cf914b44f3dda4e53d472a9b781d1db2277",
+      "bytes": 2016
+    },
+    {
+      "path": "Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "sha256": "c01ca60811a277bfc20536fdc021153d1cf62640a9001f487bc496827959e2af",
+      "bytes": 3928
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/.gitattributes",
+      "sha256": "ef8722d0d0dd44cfb82678da6fd1056f9e9a9c6d943e9125bcd6f6a5460e88e6",
+      "bytes": 162
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/THIRD_PARTY_NOTICES.md",
+      "sha256": "c7eaf8bc243f095f8bef9e2c72a3491a0e7770acf207f5fbef7eaa38a38a7b10",
+      "bytes": 5980
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/bridge.css",
+      "sha256": "01b2fc59db6e134e86341cc8e9a1a5dd0e9c2831930744591812907dcc195b58",
+      "bytes": 356964
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "sha256": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9",
+      "bytes": 3589746
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/bridge.js.LEGAL.txt",
+      "sha256": "cc72edf544f42b902a91e479860f87404d8408e74e7908b33ff2b78173bc81df",
+      "bytes": 76610
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "sha256": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30",
+      "bytes": 7006
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/index.html",
+      "sha256": "460c6bdfd6dd964f251954900bbbb34481e3c0f0b25ca3165031fafd643d1b54",
+      "bytes": 469
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/original-prompt.txt",
+      "sha256": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+      "bytes": 34269
+    },
+    {
+      "path": "Sources/HanlinRichUI/Resources/OpenUI/torah-prompt.txt",
+      "sha256": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+      "bytes": 35025
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/ChatCodeFenceDocument.swift",
+      "sha256": "d0697232f0e0be61bee17cac86323709f71cd3461bbec14293bc50c906e0302d",
+      "bytes": 5048
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/ChatCodeFenceEngine.swift",
+      "sha256": "5c306dad71734d21c07ea019a544a40bf11bd6922d8d7e9a9949e14c6fa46392",
+      "bytes": 10145
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/ChatCodeFencePayloadRetention.swift",
+      "sha256": "e41b2bb16fe36dbece8fff2bf0c7074244a7ab8c13244d0a1571f60044e79b4c",
+      "bytes": 2078
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/ChatCodeFenceView.swift",
+      "sha256": "964d36b7e3b02537f5f885b6c59e51c50a6d5f36de19ce1f2896b96829df9fcf",
+      "bytes": 8482
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/ChatCodeFenceWebView.swift",
+      "sha256": "fe7244f2a394e6dc733125a466560d1fe7db9e79a73203070690c0dd38ca0dcd",
+      "bytes": 2319
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/Resources/HanlinCodeFenceAssets.json",
+      "sha256": "83fa172883bf5bcb46546cc9d080b9be3550ca348c01ad894d437c37df1b168d",
+      "bytes": 849
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/Resources/HanlinCodeFenceRenderer.css",
+      "sha256": "e6804c928b954fe3d2945c45b6c45c1c57b631712914c203974f9933216b1648",
+      "bytes": 18118
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/Resources/HanlinCodeFenceRenderer.js",
+      "sha256": "4a07872b5b1f65ac9003185bd48d258b0a4a0d9590a208bf0efb38bfcba6052e",
+      "bytes": 5413583
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/Resources/HanlinCodeFenceRenderer.js.LEGAL.txt",
+      "sha256": "722c5c4b2a604b4fb9a53cf03bed346136f00e4e26d8f0972a2e27538482798e",
+      "bytes": 1811
+    },
+    {
+      "path": "Sources/HanlinChatUI/CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt",
+      "sha256": "f399606a509628e5e55c41ddbc5464ccf3b648b358c8aa18f13935b24107ec45",
+      "bytes": 233740
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinCapabilityAttachmentChips.swift",
+      "sha256": "07a60e4392e174b70d57ddd76e448daae6fee58e567c63529d03e82ca68ae9c2",
+      "bytes": 12926
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+      "sha256": "1c656bf801805e916a5f673b468d0c0ef33e158b60e98ccb44f2285323163479",
+      "bytes": 17152
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinCapabilityCustomPanelProvider.swift",
+      "sha256": "d1aa1b4d573e67f4b8a358f160992da73d94a2959327485d9da94fd3533371d4",
+      "bytes": 2758
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinCapabilityLocationField.swift",
+      "sha256": "b2507f529d97c698e4a6a61d970c978a3600f051ba0ee92083e3b91678a126c8",
+      "bytes": 6333
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+      "sha256": "18df9611f35e581f3e1a559bddbb92250c1e3fe4a1df82478feaae100425f62f",
+      "bytes": 6572
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinCapabilityTemporalField.swift",
+      "sha256": "a31edb70265661c906b81143d275c521d6ef625710a3f867c16d77241cb49973",
+      "bytes": 4287
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinComposerCapabilityQuery.swift",
+      "sha256": "c9e5287c6512e058475962c4988126fa067c813cf5917df85b9e4573ff54606a",
+      "bytes": 2110
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinComposerDraft.swift",
+      "sha256": "976a6dbebdc5e681e29ea0b44a1e79e51e36ea81dfcc49b88c7366097f981682",
+      "bytes": 2277
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinComposerFieldFocus.swift",
+      "sha256": "dc8e80a6e20c9bb44a0cc43d7631c3340a7a8ec590d7b3a1b0acddec0d0a3ba1",
+      "bytes": 857
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinDetachedCapabilityChips.swift",
+      "sha256": "18a59a552616a726190f3faa1b08d841b0887f191af65a61aedf3d89fe110242",
+      "bytes": 6494
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+      "sha256": "decc61547876f48badbfe48feb0f4ca2bc8814cda19e7c4f075a00c75abf42d0",
+      "bytes": 28843
+    },
+    {
+      "path": "Sources/HanlinChatUI/Composer/NativeMultilineTextEditor.swift",
+      "sha256": "08235442b598f5f8f290305e05b05598f13679a38aec764826ea96ddca25e481",
+      "bytes": 47506
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinActivityHierarchy.swift",
+      "sha256": "eae451ba098518895927953c5f7b3a9e23203e83f29980d4f13da86dd55e09c4",
+      "bytes": 4590
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinChatAppearance.swift",
+      "sha256": "5094d0e7e1c458c29b9ee868f650901bc186fc202c2bd7bce83ddca135677311",
+      "bytes": 6048
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinChatView.swift",
+      "sha256": "9ea9d80bccecb5e76ed159b024ee4057933e0a5241e6fa6873f9348969f9a597",
+      "bytes": 3352
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+      "sha256": "5145a499f381b1d550805564442cf34e5a220952710fbb604df36d57e2d5fb91",
+      "bytes": 8540
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+      "sha256": "a6e988af55c3647820493cb3c3103a2522d2e502ac328c0b635e4d54493d6f46",
+      "bytes": 21047
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinFeedback.swift",
+      "sha256": "572961706e8101f5e8be47e75ae0c13f33902c452e6a941e6a49f20a6ea103be",
+      "bytes": 1797
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinFileContentView.swift",
+      "sha256": "cae1895609127a867a0a028f5716e602026e5c87d4f669f051e9c4e665457801",
+      "bytes": 3473
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift",
+      "sha256": "be556eb8fcb0321f5492dbe7897ed913e2c2b817367dc516c111d10bb889dda7",
+      "bytes": 11168
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinIconThumbnailLoader.swift",
+      "sha256": "91bae16d6b6d7dc8c86cabd7763fa3f13e5218596186a0d804f3fba8cd52b266",
+      "bytes": 5788
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinImageViewer.swift",
+      "sha256": "8427d5bfafea323a84d0f62f9c272aaed848241ed26af6e3f832d767b5a57f13",
+      "bytes": 7597
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinInlineToolApproval.swift",
+      "sha256": "add2f7014a69da0bb08d0f6b918e8b87e419efbb20ece7e2ced4b042a4e84a20",
+      "bytes": 12895
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMarkdownView.swift",
+      "sha256": "56bbdf4fa0a1e723911f0c74f72eca6c1cc582bdd091134ba491af6193aa937e",
+      "bytes": 10580
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageActionBar.swift",
+      "sha256": "c26f797736f133e523b3cbdf110c1b2e36228d3d16c8d83aa9ddcabfda7d6e66",
+      "bytes": 15838
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageActions.swift",
+      "sha256": "40561523428c78730dc052ed23349669860a3891638981c96a34dc2d68ef8d39",
+      "bytes": 5256
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageBubble.swift",
+      "sha256": "c8ca0b950b08a84e2a8feb73f638668a3e614a28e10fb1667395fb12572f4720",
+      "bytes": 5601
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageDocumentAttachments.swift",
+      "sha256": "2a43941439a510070cf555efd3e0e1791421bee39b239520f98684e31c73c3fc",
+      "bytes": 4411
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageImageAttachments.swift",
+      "sha256": "57937e1357681156acc2314b787d8223083fd45d5129b4210a6ffc3e56b2e029",
+      "bytes": 4714
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageMarkdownView.swift",
+      "sha256": "f8bac13f6937d2ebe652d7ec26aa905cb295617cc5fb1cde4576b13ff6f4a0d9",
+      "bytes": 4687
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessagePreview.swift",
+      "sha256": "3ffe0ba0d520f0a8489388bab991bf51316c9cec21b411986e77e885b6dd73b1",
+      "bytes": 7115
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessagePreviewMetrics.swift",
+      "sha256": "5faf31d6d9278f3488cfcf35188c7fe722c7a4f91393d5ac128a659cc6076be8",
+      "bytes": 659
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinMessageSelectionView.swift",
+      "sha256": "b53108a0ddc25c49eb10ba5992f67e908ae3bba7f5cea3b417adacc5e941c52b",
+      "bytes": 5909
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinPresentationDiagnostics.swift",
+      "sha256": "30db36f46bc50709716c0422f0ac19d74e09404d5ce197e97fe6c6a65cb8afd5",
+      "bytes": 352
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinPresentationProfileStyle.swift",
+      "sha256": "94f8c82f37365486bb73099a04d20aa2803c416bd09d1fa7c8abdda0998123f6",
+      "bytes": 4381
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+      "sha256": "fa04cc8b029ea3e04b67ca82cef656badafdd7faec3d1ac7bdc8ca41bbdf9f9c",
+      "bytes": 7789
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "sha256": "e5b63070c07f031cf75a60d42f3fc4dfb761097247df3fd96390c54a613f5cd6",
+      "bytes": 27640
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinSearchField.swift",
+      "sha256": "edf6edef9b62bcdaa23326473880ee31a7f26526fa515b1d56dee73591aab822",
+      "bytes": 4855
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinSourceIcon.swift",
+      "sha256": "2054776207e7ac121667aa21bbaa4c54aa67ed51d48e908251462814ca985414",
+      "bytes": 1328
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinSources.swift",
+      "sha256": "dce4c8d59ddda3724102c9653f5c23583b885e138b30c464834418fb46fef9cf",
+      "bytes": 4210
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinToolActivityHeader.swift",
+      "sha256": "d722b5f7f68abd097ebd60b19794c0603874e9f33970a6a9a1b3c1e28cbe57c2",
+      "bytes": 19295
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinToolDomainActivityGlyph.swift",
+      "sha256": "1da959230a530bb4e0be2d08f2f8c4be428880c4fcd34f828e78a527b0764bcb",
+      "bytes": 6098
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinToolIdentityEditor.swift",
+      "sha256": "6a20855b43a5d487d86d5fd6bd4a04de88d616e4d0eac48922a46db13d43436b",
+      "bytes": 11551
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinToolIdentityIcon.swift",
+      "sha256": "4ea8d648429769b0c05e3c8c62bc970624025932833ff250d22c58e3109a92ed",
+      "bytes": 11746
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinVisualEffectBlur.swift",
+      "sha256": "9f87a1d6c1a28314d90c49e5e5f0776315ab21e398b32faed8db3f6fb5340a49",
+      "bytes": 522
+    },
+    {
+      "path": "Sources/HanlinChatUI/HanlinWritingTool.swift",
+      "sha256": "4d6d6679d1669aa0c071223c59af8e4b9ce0a696e6b0966b3aaa4a549e529661",
+      "bytes": 523
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/ChatLabelReveal.swift",
+      "sha256": "7f898d4ffc34ca2e3df5aed8dcdad17c2b8c60f6e243cdf809753bdc43ea9d5c",
+      "bytes": 4760
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/ChatMotionConfiguration.swift",
+      "sha256": "f69f4e098e0820eac6100f0536538b7496e55304e2226cc7b9cd7e71399dcb43",
+      "bytes": 3311
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/ChatMotionPreferences.swift",
+      "sha256": "6e774a0fc4b2fbf5fc3333b2418225655e07f382d68e5b6c6726c2e7157ca7f2",
+      "bytes": 4883
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/ChatScrollMotionVisibility.swift",
+      "sha256": "df0e10db252b51bc9303fae1d7ec0be574855068c03bfd44929bbb69749a041c",
+      "bytes": 1712
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/ChatShimmerEffect.swift",
+      "sha256": "6d2dd6c4c4e118452458dc5ded5afa31844804367fd44c604e3884f9f7f2cd01",
+      "bytes": 5322
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift",
+      "sha256": "8119f3be5dd7b52ae252ce5129d02e110b16bef686d0f6d83c134c6f4a6eb97c",
+      "bytes": 16907
+    },
+    {
+      "path": "Sources/HanlinChatUI/Motion/HanlinOriginalActivityControls.swift",
+      "sha256": "95c6b4024bb498266b65d858a0eb16b9bd3c1a68179a98b6562eb0fb1fc4882b",
+      "bytes": 3319
+    },
+    {
+      "path": "Sources/HanlinChatUI/Scrolling/ChatAutoFollowController.swift",
+      "sha256": "789957a8ae0947482e8e1be4c6d2153cda51e764fc0a04f10a238712ae87c7a3",
+      "bytes": 10440
+    },
+    {
+      "path": "Sources/HanlinChatUI/Scrolling/ChatAutoFollowValidation.swift",
+      "sha256": "acff6190820537c5c751f24d7809faa471f6370db86601f3683aa4a1d176a6e4",
+      "bytes": 979
+    },
+    {
+      "path": "Sources/HanlinChatUI/Scrolling/ChatScrollImmediateContentTouches.swift",
+      "sha256": "a1d02f4bf1edea1e3e6361797dd75415cb2ba1638ff3af0a158dbc188f535618",
+      "bytes": 5766
+    },
+    {
+      "path": "Sources/HanlinChatUI/Scrolling/ChatScrollViewHandle.swift",
+      "sha256": "6c32cd42b665bd96bcd256161564d92fbee5cdf2b6947faf577734ace12efad0",
+      "bytes": 15086
+    },
+    {
+      "path": "Sources/HanlinChatUI/Scrolling/HanlinFollowLatestOverlay.swift",
+      "sha256": "35292ed7ae8e89e80fd3ea9ef899270ce6916b613e8db4b4fabf92efcc44c2ba",
+      "bytes": 12056
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+      "bytes": 5858
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UIContentLimits.swift",
+      "sha256": "edb2bea244c8b95f676b98f44fbd492087269bb829f496b6a8d538a1cc686f72",
+      "bytes": 328
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UIFrameLifetime.swift",
+      "sha256": "0fe21ddac134899baedec4d656364ef8f29108b972f890b1cee06c87c1f77940",
+      "bytes": 1066
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+      "sha256": "a396b15bad93130e9853d2edbbeefba1cd843c4c774dbf3baa6adb88a7d38322",
+      "bytes": 5951
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UILocalMedia.swift",
+      "sha256": "492acbf8635e3049df17cdcbc737ade616d64e16a94225c7b7d8d906346884da",
+      "bytes": 1030
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+      "sha256": "6ad4c82fe8b4038ebe84ad56c9b445cb116020192b4e54949efbd16e0c90eadc",
+      "bytes": 14380
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UIResultProjectionSource.swift",
+      "sha256": "8b6da50e32d8e7ba2e15eafc3b77b51fa0eb98541592a361329c20e7eecdd3ab",
+      "bytes": 1582
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UIResultView.swift",
+      "sha256": "a6e42ae91cf512c97a8c33520820dc41d4081be9184f02bc098ab1b960acf1b1",
+      "bytes": 1997
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+      "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d",
+      "bytes": 11142
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinChartCatalog.swift",
+      "sha256": "834c8db5253102ec09cca8c589cb01245f9343e49902e87f731f17cc4ca8f6b0",
+      "bytes": 4920
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinChatContentProjection.swift",
+      "sha256": "0bae6b919c4c5748f624944e637b02a1a8980af338b8ecb78fa94053f0638142",
+      "bytes": 3586
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinMapCatalog.swift",
+      "sha256": "a8524044cdf10d050a1fc93fd5bbc5e173c025d4786827b7a02f9c1c65e73eab",
+      "bytes": 5943
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinMediaCatalog.swift",
+      "sha256": "6108621d78de614803ec9fb77f9effd4d89de5d71b4c51810047f47b4c116276",
+      "bytes": 4394
+    },
+    {
+      "path": "Sources/HanlinA2UI/A2UI/HanlinRichCatalog.swift",
+      "sha256": "2df4ee05cf576cb7f62df03f831330d33da6ad31a737dc1566ef5b8348b16c66",
+      "bytes": 6406
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinA2UIMediaURLGate.swift",
+      "sha256": "45f28c080e1b300adc827285de82ae5a0781ab6004e430352a52177fc820c703",
+      "bytes": 3541
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinMediaAddressPolicy.swift",
+      "sha256": "007ae1313773d4232d763e7eae50cf459f2e5b01fb37fa46b10de85f53f102d1",
+      "bytes": 1727
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinMediaCatalogImplementation.swift",
+      "sha256": "caf80a136502e987f4ccbcea21110b2a6c45700ef0f60e1234240129577272e5",
+      "bytes": 2995
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinRemoteMediaURL.swift",
+      "sha256": "4d9fee9b710183ba3cbfa213b1b81b57fcdf8e024836a7f5a9894fc641f287ca",
+      "bytes": 2202
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinRichMediaStore.swift",
+      "sha256": "8d26017863c4af5d85e0f8376bc46d77a379ba855bbdcf959fe91c791be98650",
+      "bytes": 21822
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinRichMediaViews.swift",
+      "sha256": "2e925e17b445e484cac6ef2b7087876083829226b08bc0970d96781a833ff649",
+      "bytes": 16494
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinYouTubeDocument.swift",
+      "sha256": "87f70ec15cce329a397f1b81d13a6edb49d6d58ad9624dab9874aef497f951d3",
+      "bytes": 2815
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinYouTubePlayerView.swift",
+      "sha256": "dbd82fbe26147da92a4a36cf4486b0d027e304db044f147913de2a294e220138",
+      "bytes": 9743
+    },
+    {
+      "path": "Sources/HanlinA2UI/Media/HanlinYouTubeVideo.swift",
+      "sha256": "24f6f96c6abe93ad399d3cee6408f44c401f352af5653a66c195ecae955b2e2e",
+      "bytes": 3210
+    },
+    {
+      "path": "Sources/HanlinA2UI/RichCatalog/HanlinA2UIDataChart.swift",
+      "sha256": "beaa41ee1c62208e3f60d3e8e92a9da0fcf24b2f06d2b7c4df4b47c2cdbfc04a",
+      "bytes": 6137
+    },
+    {
+      "path": "Sources/HanlinA2UI/RichCatalog/HanlinA2UIDataTable.swift",
+      "sha256": "0f9c8d2eb3f26e704d9c652d63b1752a4097006b1ff8cde3cc403119dd82ad05",
+      "bytes": 4163
+    },
+    {
+      "path": "Sources/HanlinA2UI/RichCatalog/HanlinA2UIMap.swift",
+      "sha256": "0da01be1c93faca9dbc8861917eff13ea3a2f081ef7a354f53fe890f89c1a9a3",
+      "bytes": 8664
+    },
+    {
+      "path": "Sources/HanlinA2UI/RichCatalog/HanlinA2UIYouTubePreview.swift",
+      "sha256": "63adb9d8d17a68be9a83770834a4db78e05c313eeb16df4dcbb2108550773935",
+      "bytes": 1970
+    },
+    {
+      "path": "Sources/HanlinA2UI/RichCatalog/HanlinRichCatalogImplementation.swift",
+      "sha256": "620835f9184236e7c5e94b3e95b594f4c212cbc2115e1e431e387522f5216e76",
+      "bytes": 2060
+    },
+    {
+      "path": "Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+      "bytes": 7787
+    },
+    {
+      "path": "Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8",
+      "bytes": 3283
+    },
+    {
+      "path": "Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01",
+      "bytes": 2271
+    },
+    {
+      "path": "Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "bytes": 27260
+    }
+  ],
+  "kitSourceFiles": [
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/Resources/ThirdPartyNotices.txt",
+      "mode": "100644",
+      "sha256": "0c569281ebf40d464db3b562d393a9e1aa1e36da54d89d4321cc2e2fdcc5e5a5"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/Resources/en.lproj/Localizable.strings",
+      "mode": "100644",
+      "sha256": "95522cc36ca7cc64892ed9ed0534fdb10e44dab8ac2cd9563d499febb063b50e"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/Resources/he.lproj/Localizable.strings",
+      "mode": "100644",
+      "sha256": "3876d7ddc9ac58228d018fd4d539e3b52f1d630c79fc86ed135640adfed5a0c4"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskBoardPlacement.swift",
+      "mode": "100644",
+      "sha256": "9eb72329c28e1bee46b5d94714cf589da503ce7da04220b6670c21e68d2c3704"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskBoardView.swift",
+      "mode": "100644",
+      "sha256": "10fc30c7f7e575e1181229a276362753ba77d4bfcdb14c67047c0afd884304b9"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskCalendarProjection.swift",
+      "mode": "100644",
+      "sha256": "5159ea27851ef8de226baf92633fa1096b877e579631c19841f734cff51b126b"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskCalendarView.swift",
+      "mode": "100644",
+      "sha256": "e698dce1615f599ea0ba796cba57257c92c55f7b4a95d4523ecfdaa61ff9a8ae"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskDatesEditor.swift",
+      "mode": "100644",
+      "sha256": "456957288321ac75fe8e6712597534f52579788a805d6555675103dfc3fee4fc"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskDependencyEditor.swift",
+      "mode": "100644",
+      "sha256": "3d328b4d145f022ada4386a25f755827eb7480c9c6d7affdfc56528908538953"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphConnectionGeometry.swift",
+      "mode": "100644",
+      "sha256": "855b49e6c6470409279045a48cfb288b5936d8233f51d4631da44d0e089e1845"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphConnectionLayer.swift",
+      "mode": "100644",
+      "sha256": "0aead4cc892aaa9b8760e81aef33eb0c210988b2addb366d15809df79b56344c"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphHandle.swift",
+      "mode": "100644",
+      "sha256": "25408df465590de73ef84dbbdef26e164655b647a3e8858b88ddb12f701c0eac"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphInteractionState.swift",
+      "mode": "100644",
+      "sha256": "8148685a07a2942619f12510dd1d2dc37f6c07bc0aeaf610851c8e7f37cdfdd4"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphLayout.swift",
+      "mode": "100644",
+      "sha256": "49b74b3ef586e2af583c5d6c1932573c9eac990b32b2e6fc63f25de8ef6b2f60"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphNavigation.swift",
+      "mode": "100644",
+      "sha256": "f4a1d578e593425bf7b6f7b8cd362632123c97e24ff02eb0791a0cad5f01e913"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphNavigator.swift",
+      "mode": "100644",
+      "sha256": "934b0e0299563e1d8e8ad837f6e0b58f5c5bc67c1aa096001b52d60f9f47c54b"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphOverlayGeometry.swift",
+      "mode": "100644",
+      "sha256": "91a6deaa96f78186e72c7b2debf6521da1a68298f127ceb2fffb59d45a3b8bd9"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskGraphView.swift",
+      "mode": "100644",
+      "sha256": "0db7c955e1f1a5e748582fa4d0f60aff5f22a52eea7b06123af69d95f974829c"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskNetworkCanvas.swift",
+      "mode": "100644",
+      "sha256": "8644610037bc5bfa43227e63f2d24f15380f5549706435b8f85dc328fb2495c4"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskNetworkGeometry.swift",
+      "mode": "100644",
+      "sha256": "fb1b9ea88ecf0bb5c495aed34c908cd15937b676b7d0eddb4bc2fc8119857073"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskNetworkProjection.swift",
+      "mode": "100644",
+      "sha256": "a16332ee2393bca22c79ee4a83144e2fdec74f92572434dfe789a9dae1a0fa67"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskNetworkView.swift",
+      "mode": "100644",
+      "sha256": "cd0141eed2c03ff801a4223e4ed6e5ac8aed134f3db881018df543e7af1ed990"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskTableView.swift",
+      "mode": "100644",
+      "sha256": "7f31ddb5ecfd340e02ea6a38b54190acff2a05f415f1ca1f1c47448461c3cc0e"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskTimelineView.swift",
+      "mode": "100644",
+      "sha256": "6fc93cb4f61bbd14019d1c0ffbb16df0c245816b1e1d6d922cfb692b43cacef4"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskTouchBoard.swift",
+      "mode": "100644",
+      "sha256": "5ec44a5aa61e0da7af4f9d9952f43779f10cc596467512989f6c25d9dd945506"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskWorkspaceActionFrames.swift",
+      "mode": "100644",
+      "sha256": "eab61961e8a640faec3eec8213b3dd0b126492cab7f33ac4e3f38324d8db482e"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskWorkspaceModels.swift",
+      "mode": "100644",
+      "sha256": "6da941144bcda6871b6820b372c4d97104e6b5e7a05227fd636f217b3632efeb"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskWorkspacePresentationState.swift",
+      "mode": "100644",
+      "sha256": "7fee02ba95803ee4a8b9b83bf0a2e7d6b7296eb6a49babea95b86566c1daa4cb"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskWorkspaceStyle.swift",
+      "mode": "100644",
+      "sha256": "89baa234219b680dd6871ac1110d00ee15416dbc40f9bf00fc654c03f247c2a6"
+    },
+    {
+      "path": "Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+      "mode": "100644",
+      "sha256": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab"
+    }
+  ],
+  "freeBytes": 56247427072,
+  "ownedBytes": 2782621696,
+  "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 61%\n",
+  "compilerProcesses": [],
+  "reviewedAt": "2026-12-07T19:05:13.630242+00:00",
+  "predecessorReview": {
+    "path": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3/native-contract-attempt05/PIN_AND_SOURCE_REVIEW.json",
+    "sha256": "73a2fb5829a0eefb297dc082a0f2fe6e69896307df0aa134e9149b6ab0d5bd9f"
+  },
+  "correction": "Correct original v1 catalog assertion: runtime has @index only, wire excludes system functions and rejects arbitrary calls with exact anyFunction:{not:{}}. Original serializer source verified; no product or argument changes."
+}

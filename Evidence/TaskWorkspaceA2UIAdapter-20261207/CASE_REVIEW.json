@@ -1,0 +1,130 @@
+{
+  "reviewedAt": "2026-12-07T19:09:41.925197+00:00",
+  "status": "PASS_27_OF_27_AUTHORED_CASES",
+  "sourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+  "productSourceCommit": "d7f239d81244a6fc7137066d48f479dbd9f166fd",
+  "testSHA256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+  "methods": 14,
+  "casesExecuted": 27,
+  "passedCases": 27,
+  "failedCases": 0,
+  "skippedCases": 0,
+  "suiteRuntimeSeconds": 0.382,
+  "methodsResults": [
+    {
+      "method": "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "originalValidatorRejectsUndeclaredShapes",
+      "arguments": [
+        "missingMode",
+        "literalMode",
+        "taskRecords",
+        "callback",
+        "numericID",
+        "longID"
+      ],
+      "cases": 6,
+      "result": "PASS"
+    },
+    {
+      "method": "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "retainedActionCannotAdoptAnotherSourceOrLeaf",
+      "arguments": [
+        "workspace",
+        "bindingPath",
+        "owner",
+        "snapshot",
+        "unmounted",
+        "disabled"
+      ],
+      "cases": 6,
+      "result": "PASS"
+    },
+    {
+      "method": "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+      "arguments": [
+        "sealed",
+        "closed",
+        "hostRevoked"
+      ],
+      "cases": 3,
+      "result": "PASS"
+    },
+    {
+      "method": "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+      "arguments": [
+        "remount",
+        "reenable"
+      ],
+      "cases": 2,
+      "result": "PASS"
+    },
+    {
+      "method": "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "actualHostFailureIsPropagatedWithoutReportingACommit",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    },
+    {
+      "method": "alreadyCancelledCallerNeverEntersTheOriginalHandler",
+      "arguments": [],
+      "cases": 1,
+      "result": "PASS"
+    }
+  ],
+  "runtimeLogSHA256": "9bbeb5262bea5df027bd1d3fa6fc32e2840f90cb97ee18a155f98b9057907861",
+  "binarySHA256": "737ac5d796a0e03913cbf2b9f5967ce30d7d499066185b8a7afd965dabc30ecd",
+  "bundleManifestSHA256": "2090ac0730920273de11d8468f29364ad7b372c5a95657d78f4e2df48a680678",
+  "sourceAndArtifactUnchanged": true,
+  "runtimeProcessGroupClosed": true,
+  "actualRunner": "Installed original xcrun xctest, executing original Swift Testing @Test declarations in the source-bound linked bundle. No replacement runner/entrypoint or stub.",
+  "legacyXCTestSummary": "Executed0tests is the legacy XCTest wrapper; the subsequent Swift Testing14methods/27cases were individually reconciled.",
+  "priorFailureRetained": "native-contract-attempt05/direct-xctest-execution01/CASE_REVIEW.json reports26PASS/1FAIL and preserves the exact failed bundle.",
+  "xcodebuildHelperGate": "BLOCKED: com.apple.testmanagerd.control unavailable before authored cases in attempt05. Build-for-testing plus documented direct xctest succeeds without OS/service/security changes.",
+  "scope": "Native macOS contract validation only: original A2UI processor/schema/node, original TaskWorkspace APIs, binding/authority, real async host-handler acknowledgement/error/cancellation boundary. No mounted UI, full Hanlin consumer, app database persistence, iOS/physical device, Share or Snippet acceptance inferred."
+}
