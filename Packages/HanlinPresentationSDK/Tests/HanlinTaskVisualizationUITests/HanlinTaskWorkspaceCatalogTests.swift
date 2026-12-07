@@ -26,7 +26,14 @@ struct HanlinTaskWorkspaceCatalogTests {
             $0["catalogId"] as? String == HanlinTaskWorkspaceCatalog.catalogID
         })
         #expect((workspace["components"] as? [String: Any])?.keys.sorted() == ["TaskWorkspace"])
-        #expect((workspace["functions"] as? [String: Any])?.keys.sorted() == ["@index"])
+        // Original v1 capability serialization omits reserved system functions.
+        // The empty function union must reject arbitrary host/domain calls.
+        #expect(workspace["functions"] == nil)
+        let definitions = try #require(workspace["$defs"] as? [String: Any])
+        let functions = try #require(definitions["anyFunction"] as? [String: Any])
+        #expect(functions.keys.sorted() == ["not"])
+        let rejectedValues = try #require(functions["not"] as? [String: Any])
+        #expect(rejectedValues.isEmpty)
         let standard = HanlinA2UISession(onEvent: { _ in })
         defer { standard.close() }
         guard case let .failure(rejection) = standard.receive(Fixture.createSurface) else {
@@ -37,6 +44,8 @@ struct HanlinTaskWorkspaceCatalogTests {
         let node = try fixture.node()
         let native = Dictionary(uniqueKeysWithValues:
             fixture.configuration.nativeCatalogs(locale: Locale(identifier: "en")).map { ($0.id, $0) })
+        let originalCatalog = try #require(native[HanlinTaskWorkspaceCatalog.catalogID])
+        #expect(originalCatalog.functions.keys.sorted() == ["@index"])
         #expect(Surface.implementation(for: node, using: native)?.name == "TaskWorkspace")
         #expect(Surface.render(node: node, using: native) != nil)
         #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)
