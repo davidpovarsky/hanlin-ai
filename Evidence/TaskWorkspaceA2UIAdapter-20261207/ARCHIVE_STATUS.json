@@ -1,9 +1,27 @@
 {
-  "recordedAt": "2026-12-07T19:16:42.271064+00:00",
-  "status": "CLOSED_PROOF_TRANSFER_PENDING",
-  "remote": "dev_archive_crypt:",
+  "recordedAt": "2026-12-07T19:56:36.569925+00:00",
+  "status": "VERIFIED_OFFLOAD_RESTORE_AND_METADATA_PASS",
+  "remote": "dev_archive_crypt:evidence/HanlinTaskVisualizationUI/20261207-592f2d32-3be487f3/taskworkspace-a2ui-native-592f2d32.tar.gz",
+  "bytes": 65919280,
+  "sha256": "ef77b4c04d613f5cb9d6ccf17e442a958a42b6bc0a876105dcf6fb3da6c3acc1",
   "nativeRoot": "/Users/m1/builds/hanlin-taskworkspace-a2ui-3be487f3",
-  "statusProbe": {
+  "archivedEvidenceCommit": "55898b87bb73b0e3157489a3280a0eb3a778906a",
+  "candidateSourceCommit": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+  "productSourceCommit": "d7f239d81244a6fc7137066d48f479dbd9f166fd",
+  "putFinishedAt": "2026-12-07T19:47:56.399530+00:00",
+  "restoreFinishedAt": "2026-12-07T19:52:03.950129+00:00",
+  "verifiedEntries": 1420,
+  "aclMatch": true,
+  "metadataDifferences": [],
+  "restoredManifestMatches": true,
+  "originalArchiveUnchanged": true,
+  "metadataFormat": "pax, mac-metadata, ACLs, xattrs, symlinks",
+  "uploaded": true,
+  "restored": true,
+  "localArtifactsRetained": true,
+  "putAttempts": 1,
+  "getAttempts": 1,
+  "previousStatusProbe": {
     "recordedAt": "2026-12-07T19:09:41.926879+00:00",
     "status": "STATUS_COMMAND_TIMED_OUT",
     "command": [
@@ -16,7 +34,11 @@
     "subsequentReadOnlyProcessCheck": "19:08:59UTC: no archive-object/rclone process remains",
     "sourceNotDeleted": true
   },
-  "localArtifactsRetained": true,
-  "uploaded": false,
-  "restored": false
+  "pack01FailurePreserved": true,
+  "custodyZIP": {
+    "path": "archive-custody.zip",
+    "bytes": 85294,
+    "sha256": "f17f2d4d0b3cd98bc3ed6ed0e911793659f2795409a57007d6e37cf6b7a142ba",
+    "payloadFiles": 14
+  }
 }
