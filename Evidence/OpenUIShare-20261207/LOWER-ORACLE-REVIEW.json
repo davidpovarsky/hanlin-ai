@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-07T22:05:00.573733+00:00",
+  "peerReviewCommit": "4e39f9cd177b5f4f4c2acc095c5f7af6077c49f1",
+  "peerReviewFilesVerifiedAgainstCurrentSource": 11,
+  "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+  "beforeSHA256": "8129f4539bd53c83452ffbe7d5d818550bd8143dfa4594447228fbb51ced5214",
+  "afterSHA256": "cdbd6ce2af36a905f38b7e9341c2d7a8d08ee81da2519ebd09fc374c345b01ff",
+  "changes": [
+    "Require the original exact binaryNotRepresentable case with javaScriptBinary64 destination and /$result path; unrelated errors escape and fail the original test.",
+    "Validate the original prepared state and require unchanged reopened revision/values after rejected binary input.",
+    "Require only unavailable for the exact empty installed snapshot."
+  ],
+  "sourceFilesChanged": 1,
+  "methods": 10,
+  "nativeStatus": "NOT_RUN",
+  "validation": "Peer finding matched original HanlinValue and executor source; git diff --check. No native test was rerun or declared passing."
+}

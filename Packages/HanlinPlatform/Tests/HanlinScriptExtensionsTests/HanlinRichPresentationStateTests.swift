@@ -135,16 +135,23 @@ struct HanlinRichPresentationStateTests {
     @Test func removedInstallationAndBinaryDraftAreRejected() throws {
         try withFixture { store, request, _ in
             let prepared = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
-            #expect(throws: (any Error).self) {
-                try HanlinNativePresentationExecutor.stageRich(prepared,
+            do {
+                _ = try HanlinNativePresentationExecutor.stageRich(prepared,
                     values: ["$result": .data(Data([1, 2]))], store: store)
+                Issue.record("A binary draft must fail the exact JSON value boundary.")
+            } catch let HanlinContractError.binaryNotRepresentable(destination, path) {
+                #expect(destination == HanlinNumericDestination.javaScriptBinary64.rawValue)
+                #expect(path == "/$result")
             }
+            try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
+            let reopened = try HanlinNativePresentationExecutor.prepareRich(request, store: store)
+            #expect(reopened.revision == prepared.revision)
+            #expect(reopened.values == prepared.values)
             try store.save(.init(schemaVersion: 2, generatedAt: .now))
             do {
                 try HanlinNativePresentationExecutor.validateRich(prepared, store: store)
                 Issue.record("An uninstalled action cannot accept input.")
-            } catch HanlinNativePresentationError.unavailable {
-            } catch HanlinNativePresentationError.staleProgram {}
+            } catch HanlinNativePresentationError.unavailable {}
         }
     }
 
