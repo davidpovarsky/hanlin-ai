@@ -74,6 +74,14 @@ KEYS += (
     "The MiniApp action did not complete successfully (%@).",
 )
 
+# Exact background result lookup uses the original host-localized table.
+KEYS += (
+    "Get MiniApp Result",
+    "Gets the recorded text, JSON or file result for an exact MiniApp invocation without opening the app or running the action again.",
+    "Enter the invocation identifier returned by the MiniApp action.",
+    "This MiniApp action has not finished yet. Get its result after it finishes.",
+)
+
 # Optional native List parameters use the same canonical translations.
 KEYS += (
     "Text List",
