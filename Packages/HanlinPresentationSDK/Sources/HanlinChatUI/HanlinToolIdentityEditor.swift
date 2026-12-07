@@ -408,6 +408,7 @@ public struct HanlinToolIdentityEditor: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(local("Cancel", "ביטול")) { dismiss() }
+                    .accessibilityIdentifier("hanlin-icon-cancel")
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button(local("Done", "סיום"), systemImage: "checkmark") {
@@ -447,6 +448,7 @@ public struct HanlinToolIdentityEditor: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(local(value.1, value.2))
+                .accessibilityIdentifier("hanlin-icon-color-" + String(value.0, radix: 16))
                 .accessibilityAddTraits(style.foreground == value.0 ? .isSelected : [])
             }
             ColorPicker(local("Custom color", "צבע מותאם"), selection:
