@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "cd40f1b0e64f289d4d32816a0eeb5a69391abca4",
+  "sourceCommit": "168c127c889e6f903d7aa00e12cc8d78c702c01b",
   "uncommittedSourcePaths": [],
   "schemaVersion": 1,
   "auditParser": {
@@ -20,8 +20,8 @@
       "nativeScriptRuntimeVersion": "9.1.1",
       "nativeScriptCoreVersion": "9.1.4",
       "nativeScriptSwiftUIVersion": "4.0.2",
-      "expoSDKVersion": "58.0.26",
-      "expoUIVersion": "58.0.29",
+      "expoSDKVersion": "58.1.1",
+      "expoUIVersion": "58.1.0",
       "expoUIBridgeVersion": "3.0.0"
     },
     "versionSources": {
@@ -43,13 +43,13 @@
       "swiftUIVersion": "4.0.2"
     },
     "expoSession": {
-      "sdkVersion": "58.0.26",
-      "uiVersion": "58.0.29",
-      "runtimeVersion": "58.0.29",
+      "sdkVersion": "58.1.1",
+      "uiVersion": "58.1.0",
+      "runtimeVersion": "58.1.0",
       "bridgeVersion": "3.0.0"
     },
     "expoBridgeRuntimeMetadata": {
-      "runtimeVersion": "58.0.29",
+      "runtimeVersion": "58.1.0",
       "configuration": "Tools/SwiftUIBridge/configuration.json",
       "typescriptSources": [
         "Generated/SwiftUIBridge/bridge-manifest.ts",
@@ -1145,12 +1145,12 @@
   "expo": {
     "declaredAndLocked": {
       "expo": {
-        "declared": "58.0.26",
-        "locked": "58.0.26"
+        "declared": "58.1.1",
+        "locked": "58.1.1"
       },
       "@expo/ui": {
-        "declared": "58.0.29",
-        "locked": "58.0.29"
+        "declared": "58.1.0",
+        "locked": "58.1.0"
       },
       "react": {
         "declared": "19.3.0",
@@ -1161,12 +1161,12 @@
         "locked": "0.88.1"
       },
       "expo-modules-core": {
-        "declared": "58.1.0",
-        "locked": "58.1.0"
+        "declared": "58.2.1",
+        "locked": "58.2.1"
       },
       "expo-modules-jsi": {
-        "declared": "58.0.23",
-        "locked": "58.0.23"
+        "declared": "58.0.24",
+        "locked": "58.0.24"
       },
       "react-native-worklets": {
         "declared": "0.13.0",
@@ -1183,14 +1183,14 @@
         "base64-js": "1.5.1"
       },
       "peerDependencies": {
-        "@expo/ui": "58.0.29",
-        "expo": "58.0.26",
+        "@expo/ui": "58.1.0",
+        "expo": "58.1.1",
         "react": "19.3.0",
         "react-native": "0.88.1"
       },
       "generatedBridgeVersion": "3.0.0",
-      "generatedRuntimeContract": "58.0.29",
-      "expoUIVersion": "58.0.29",
+      "generatedRuntimeContract": "58.1.0",
+      "expoUIVersion": "58.1.0",
       "reviewedCoverageExpoUIVersion": "58.0.3",
       "upstreamViewCount": 68,
       "upstreamModifierCount": 157,
@@ -1974,7 +1974,7 @@
         "line": 2,
         "name": "HANLIN_EXPO_RUNTIME_VERSION",
         "kind": "variable",
-        "literalValue": "58.0.29"
+        "literalValue": "58.1.0"
       },
       {
         "source": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
@@ -9995,8 +9995,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 761
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 762
             }
           ]
         },
@@ -10187,8 +10187,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 763
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 764
             }
           ]
         }
@@ -10201,7 +10201,7 @@
         },
         {
           "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
-          "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d",
+          "sha256": "4f75e9859c151553ddc87be74a21b8f4c72202bacab3670e690c2b0ea7aed2a4",
           "line": 3
         }
       ],
@@ -10229,8 +10229,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 875
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 876
             }
           ]
         },
@@ -10360,8 +10360,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 872
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 873
             }
           ]
         },
@@ -10374,8 +10374,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 872
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 873
             }
           ]
         },
@@ -10388,8 +10388,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 872
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 873
             }
           ]
         },
@@ -10566,7 +10566,7 @@
         },
         {
           "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
-          "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d",
+          "sha256": "4f75e9859c151553ddc87be74a21b8f4c72202bacab3670e690c2b0ea7aed2a4",
           "line": 3
         }
       ],
@@ -10610,8 +10610,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 184
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 185
             }
           ]
         },
@@ -10624,8 +10624,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 184
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 185
             }
           ]
         },
@@ -10638,8 +10638,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 141
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 142
             }
           ]
         },
@@ -10652,8 +10652,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 145
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 146
             }
           ]
         },
@@ -10666,8 +10666,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 560
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 561
             }
           ]
         },
@@ -10680,8 +10680,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 118
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 119
             }
           ]
         },
@@ -10694,13 +10694,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 993
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 994
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 950
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 951
             }
           ]
         },
@@ -10713,13 +10713,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 993
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 994
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 950
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 951
             }
           ]
         },
@@ -10732,13 +10732,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 993
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 994
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 950
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 951
             }
           ]
         },
@@ -10751,13 +10751,13 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 993
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 994
             },
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 950
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 951
             }
           ]
         },
@@ -10770,8 +10770,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 183
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 184
             }
           ]
         },
@@ -10784,8 +10784,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 183
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 184
             }
           ]
         },
@@ -10798,8 +10798,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 119
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 120
             }
           ]
         },
@@ -10812,8 +10812,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 215
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 216
             }
           ]
         }
@@ -10842,8 +10842,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 673
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 674
             }
           ]
         },
@@ -10856,8 +10856,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 673
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 674
             }
           ]
         },
@@ -10870,8 +10870,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 666
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 667
             }
           ]
         },
@@ -10884,8 +10884,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 666
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 667
             }
           ]
         },
@@ -10898,8 +10898,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 666
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 667
             }
           ]
         },
@@ -10912,8 +10912,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 674
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 675
             }
           ]
         },
@@ -10926,8 +10926,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 674
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 675
             }
           ]
         },
@@ -10940,8 +10940,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 673
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 674
             }
           ]
         },
@@ -10954,8 +10954,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 673
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 674
             }
           ]
         },
@@ -10968,8 +10968,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 675
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 676
             }
           ]
         },
@@ -10982,8 +10982,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 676
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 677
             }
           ]
         },
@@ -10996,8 +10996,8 @@
           "sources": [
             {
               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-              "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
-              "line": 665
+              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+              "line": 666
             }
           ]
         }
@@ -16237,7 +16237,7 @@
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
-      "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea"
+      "sha256": "a155855c572e5c62794741c2a82166856dd1b960d3da44e960005ba7dcf8fe7c"
     },
     {
       "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
@@ -16253,7 +16253,7 @@
     },
     {
       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-      "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967"
+      "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a"
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -16269,11 +16269,11 @@
     },
     {
       "path": "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
-      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18"
+      "sha256": "ff5e7c586b5c11cbd9fedd202998c73073b0c026999f51619e80790d4ee060ad"
     },
     {
       "path": "Generated/SwiftUIBridge/bridge-manifest.ts",
-      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
+      "sha256": "b984d4a6bc0c96bcb87edf3c8dd3a9862c2cd2818476804415586a538badd192"
     },
     {
       "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
@@ -16317,7 +16317,7 @@
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
-      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18"
+      "sha256": "ff5e7c586b5c11cbd9fedd202998c73073b0c026999f51619e80790d4ee060ad"
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoBridgeMetadata.swift",
@@ -16329,7 +16329,7 @@
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
-      "sha256": "5c28d3e33ecd38d42ddf13e44ddaab9d277d8dfd9b2742bf6d14293675437a8c"
+      "sha256": "cc2c3fba9c89f9b46f431d9be15be51336f4806c669e017ff15667a8d4576a25"
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
@@ -16341,7 +16341,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/package.json",
-      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568"
+      "sha256": "e5e8923a81f5c5798dd71284c1211bc4870fcbf2b573b0483b497d368191069c"
     },
     {
       "path": "Packages/HanlinExpoUI/src/apple-services.ts",
@@ -16349,7 +16349,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
-      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
+      "sha256": "b984d4a6bc0c96bcb87edf3c8dd3a9862c2cd2818476804415586a538badd192"
     },
     {
       "path": "Packages/HanlinExpoUI/src/generated/modifiers.ts",
@@ -16457,7 +16457,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
-      "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d"
+      "sha256": "4f75e9859c151553ddc87be74a21b8f4c72202bacab3670e690c2b0ea7aed2a4"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
@@ -16541,15 +16541,15 @@
     },
     {
       "path": "Scripts/Expo/dependency-lock.json",
-      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+      "sha256": "4db1540409d92173be725d907cb80971fa499da8a75f37d65de4d100864e654a"
     },
     {
       "path": "Scripts/Expo/package-lock.json",
-      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56"
+      "sha256": "4a52acef47523eaa30766cec7e061a84d395f1e392a521ab39a285cee9ab6453"
     },
     {
       "path": "Scripts/Expo/package.json",
-      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563"
+      "sha256": "8263b1819e337ab0ae5c72618dd1cee67631bf439431403fce9446dc51302556"
     },
     {
       "path": "Scripts/Expo/prepare-types.mjs",
@@ -16557,7 +16557,7 @@
     },
     {
       "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
-      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768"
+      "sha256": "39b970619cfc146b173dc9b54ba0fb5b283acd52813fd6be24d01f9d1fcd073f"
     },
     {
       "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
@@ -16621,7 +16621,7 @@
     },
     {
       "path": "Tools/SwiftUIBridge/configuration.json",
-      "sha256": "a8711bcfc51ae85ee58cf8ebd5a5724c6a142994dcbe3d558e8644d9c48fda8a"
+      "sha256": "7a60525fee1a7744c39058a35b7f7f42e085acf28d80731d61682ec15919d3d4"
     },
     {
       "path": "Tools/SwiftUIBridge/expo-reviewed-capabilities.json",

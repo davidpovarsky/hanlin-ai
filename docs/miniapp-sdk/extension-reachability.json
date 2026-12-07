@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "cd40f1b0e64f289d4d32816a0eeb5a69391abca4",
+  "sourceCommit": "168c127c889e6f903d7aa00e12cc8d78c702c01b",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
@@ -32,7 +32,7 @@
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
-      "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea"
+      "sha256": "a155855c572e5c62794741c2a82166856dd1b960d3da44e960005ba7dcf8fe7c"
     },
     {
       "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
@@ -48,7 +48,7 @@
     },
     {
       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
-      "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967"
+      "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a"
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -64,11 +64,11 @@
     },
     {
       "path": "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
-      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18"
+      "sha256": "ff5e7c586b5c11cbd9fedd202998c73073b0c026999f51619e80790d4ee060ad"
     },
     {
       "path": "Generated/SwiftUIBridge/bridge-manifest.ts",
-      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
+      "sha256": "b984d4a6bc0c96bcb87edf3c8dd3a9862c2cd2818476804415586a538badd192"
     },
     {
       "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
@@ -112,7 +112,7 @@
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
-      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18"
+      "sha256": "ff5e7c586b5c11cbd9fedd202998c73073b0c026999f51619e80790d4ee060ad"
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoBridgeMetadata.swift",
@@ -124,7 +124,7 @@
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
-      "sha256": "5c28d3e33ecd38d42ddf13e44ddaab9d277d8dfd9b2742bf6d14293675437a8c"
+      "sha256": "cc2c3fba9c89f9b46f431d9be15be51336f4806c669e017ff15667a8d4576a25"
     },
     {
       "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
@@ -136,7 +136,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/package.json",
-      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568"
+      "sha256": "e5e8923a81f5c5798dd71284c1211bc4870fcbf2b573b0483b497d368191069c"
     },
     {
       "path": "Packages/HanlinExpoUI/src/apple-services.ts",
@@ -144,7 +144,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
-      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
+      "sha256": "b984d4a6bc0c96bcb87edf3c8dd3a9862c2cd2818476804415586a538badd192"
     },
     {
       "path": "Packages/HanlinExpoUI/src/generated/modifiers.ts",
@@ -252,7 +252,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
-      "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d"
+      "sha256": "4f75e9859c151553ddc87be74a21b8f4c72202bacab3670e690c2b0ea7aed2a4"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
@@ -336,15 +336,15 @@
     },
     {
       "path": "Scripts/Expo/dependency-lock.json",
-      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65"
+      "sha256": "4db1540409d92173be725d907cb80971fa499da8a75f37d65de4d100864e654a"
     },
     {
       "path": "Scripts/Expo/package-lock.json",
-      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56"
+      "sha256": "4a52acef47523eaa30766cec7e061a84d395f1e392a521ab39a285cee9ab6453"
     },
     {
       "path": "Scripts/Expo/package.json",
-      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563"
+      "sha256": "8263b1819e337ab0ae5c72618dd1cee67631bf439431403fce9446dc51302556"
     },
     {
       "path": "Scripts/Expo/prepare-types.mjs",
@@ -352,7 +352,7 @@
     },
     {
       "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
-      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768"
+      "sha256": "39b970619cfc146b173dc9b54ba0fb5b283acd52813fd6be24d01f9d1fcd073f"
     },
     {
       "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
@@ -416,7 +416,7 @@
     },
     {
       "path": "Tools/SwiftUIBridge/configuration.json",
-      "sha256": "a8711bcfc51ae85ee58cf8ebd5a5724c6a142994dcbe3d558e8644d9c48fda8a"
+      "sha256": "7a60525fee1a7744c39058a35b7f7f42e085acf28d80731d61682ec15919d3d4"
     },
     {
       "path": "Tools/SwiftUIBridge/expo-reviewed-capabilities.json",
@@ -1155,7 +1155,7 @@
       "file": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
       "line": 3150,
       "anchor": "ScriptWidgetControls/Original/ScriptWidgetControlWidget.swift",
-      "sha256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244"
+      "sha256": "6068627843fa76def8c422fc73b5cef6f2c1ee7fff4d5c342991d4974db2897b"
     },
     "controlSourceRefresh": {
       "file": "Scripts/MiniApps/refresh-original-sources.mjs",
@@ -1503,7 +1503,7 @@
       "file": "HanlinMiniAppsExtensions/CameraCapture/Info.plist",
       "line": 3,
       "anchor": "<plist",
-      "sha256": "00cd0f32a7c53877e49d41e713f9dfec85137dc0043ad5934d531ccfe6657de5"
+      "sha256": "1e8731f5c12b9d2bfc0dadfb6c8995be68db317c789b7cfcc7755d36875f45af"
     }
   },
   "paths": {
