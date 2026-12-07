@@ -1,0 +1,545 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "atUTC": "2026-12-07T20:48:46.798181+00:00",
+  "processChecks": {
+    "pid": {
+      "code": 1,
+      "out": "",
+      "err": ""
+    },
+    "group": {
+      "code": 1,
+      "out": "",
+      "err": ""
+    },
+    "scope": {
+      "code": 1,
+      "out": "",
+      "err": ""
+    }
+  },
+  "source535Match": true,
+  "xcresultCode": 0,
+  "nativeBuild": {
+    "code": 0,
+    "timeout": false,
+    "stopReason": null,
+    "seconds": 83.62436604499817,
+    "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+    "monitorErrors": [],
+    "observerDrained": true,
+    "source535MatchFrozen": true,
+    "baseline535Unchanged": true,
+    "baselineMainMetadataSHA256": "1407cb105f817adeb946af0b0ab052a4ae79f48454663661cbf7acbd3de3cd10",
+    "errors": [],
+    "resourceSamples": 8,
+    "maxObservedOwnedGroupRSSBytesLowerBound": 246759424
+  },
+  "xcresult": {
+    "actionTitle": "Build for Testing \"HanlinShareSystemLab\"",
+    "analyzerWarningCount": 0,
+    "destination": {
+      "architecture": "undefined_arch",
+      "deviceId": "dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder",
+      "deviceName": "Any iOS Simulator Device",
+      "modelName": "GenericiOS SimulatorSimulator",
+      "osVersion": "",
+      "platform": "iOS Simulator"
+    },
+    "endTime": 1796676231.313,
+    "errorCount": 0,
+    "startTime": 1796676151.595,
+    "status": "succeeded",
+    "warningCount": 1000
+  },
+  "warningClasses": {
+    "stale-cloned-path": 1000
+  },
+  "metadata": [
+    {
+      "label": "main",
+      "beforeSHA256": "1407cb105f817adeb946af0b0ab052a4ae79f48454663661cbf7acbd3de3cd10",
+      "afterSHA256": "d9b3640a676ffbf4f62981e690193b1e38f218b86abb2f0ff364f3634f50a66d",
+      "beforeBytes": 145098,
+      "afterBytes": 146007,
+      "items": [
+        {
+          "group": "actions",
+          "name": "HanlinPrepareMiniAppShareIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinGetInvocationResultIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets",
+            "parameters"
+          ],
+          "parametersExactExceptResolvableInputTypesOrder": true
+        },
+        {
+          "group": "actions",
+          "name": "HanlinShowMiniAppSnippetIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinRunMiniAppSnippetIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinNativePresentationSnippetIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinNativePresentationActionIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinNativePresentationToggleIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "queries",
+          "name": "HanlinNativeSnippetEntityQuery",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedIdentifier": true,
+            "mangledTypeName": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "share",
+      "beforeSHA256": "7f9a31cfb4d0903814067d188d85f3aa81a32ad644354aca31908099ccebbb21",
+      "afterSHA256": "deafbfdcf6f0e79970bf72b40a51edc6400ffbfa05384244cd4987d1ad5732a6",
+      "beforeBytes": 39255,
+      "afterBytes": 40164,
+      "items": [
+        {
+          "group": "actions",
+          "name": "HanlinPrepareMiniAppShareIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinGetInvocationResultIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets",
+            "parameters"
+          ],
+          "parametersExactExceptResolvableInputTypesOrder": true
+        },
+        {
+          "group": "actions",
+          "name": "HanlinShowMiniAppSnippetIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinRunMiniAppSnippetIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinNativePresentationSnippetIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinNativePresentationActionIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "actions",
+          "name": "HanlinNativePresentationToggleIntent",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedTypeName": true,
+            "mangledTypeName": true,
+            "mangledTypeNameV2": true,
+            "openAppWhenRun": true,
+            "supportedModes": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        },
+        {
+          "group": "queries",
+          "name": "HanlinNativeSnippetEntityQuery",
+          "presentBefore": true,
+          "presentAfter": true,
+          "identityAndModesUnchanged": {
+            "identifier": true,
+            "fullyQualifiedIdentifier": true,
+            "mangledTypeName": true
+          },
+          "newFields": {
+            "allowedTargets": [
+              {
+                "type": 1
+              },
+              {
+                "extensionPointIdentifier": "com.apple.appintents-extension",
+                "type": 3
+              }
+            ]
+          },
+          "changedFieldNames": [
+            "allowedTargets"
+          ]
+        }
+      ]
+    }
+  ],
+  "compilerConstants": [
+    {
+      "path": "HanlinNativeShareValidation.build/Debug-iphonesimulator/HanlinTranslationUI-t.build/Objects-normal/arm64/HanlinNativePresentationView.swiftconstvalues",
+      "bytes": 90782,
+      "sha256": "4d9b6c3fa04ab7aaec23bee336319dbee306e19f09acec89d299c26d5d5c4c15",
+      "allowedExecutionTargetsOccurrences": 6
+    },
+    {
+      "path": "HanlinNativeShareValidation.build/Debug-iphonesimulator/HanlinTranslationUI-t.build/Objects-normal/arm64/HanlinPrepareMiniAppShareIntent.swiftconstvalues",
+      "bytes": 22558,
+      "sha256": "afa8c055f884597f64d1c555108d0a3cc46cbf82a9057b2f3a01f2b091557ab1",
+      "allowedExecutionTargetsOccurrences": 1
+    },
+    {
+      "path": "HanlinNativeShareValidation.build/Debug-iphonesimulator/HanlinScriptExtensions-t.build/Objects-normal/arm64/HanlinGetInvocationResultIntent.swiftconstvalues",
+      "bytes": 16766,
+      "sha256": "e05ee1c3f7f942728a5f177940223e8d8f9fface73f5da1a6c7a257ee758540f",
+      "allowedExecutionTargetsOccurrences": 1
+    }
+  ],
+  "observationSHA256": "6d28c26ced40a5c72303f3327238c5e898d7fe7a463ff8badee0deca9c998aa2"
+}
