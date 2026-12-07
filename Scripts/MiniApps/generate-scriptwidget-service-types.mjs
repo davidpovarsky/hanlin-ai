@@ -9,6 +9,7 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 const nativeRoot = 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal';
 const originalRoot = nativeRoot + '/Original';
 const hostPath = 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift';
+const presentationPath = 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const normalized = type => type.replace(/\s/g, '');
 function primitive(swiftType) {
@@ -148,6 +149,20 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
   if (host.includes('globalThis.$presentation = {')) {
     if (!host.includes('expandSheet: __hanlinPresentationExpand') || !host.includes('finish: text => __hanlinPresentationFinish'))
       throw new Error('Native presentation command binding changed.');
+    const presentation = await read(presentationPath);
+    const kindBody = presentation.match(/public enum HanlinNativePresentationKind:[^{]+\{\s*case\s+([\w\s,]+)\s*\}/)?.[1];
+    if (!kindBody) throw new Error('Original native presentation kind declaration changed.');
+    const kinds = kindBody.split(',').map(value => value.trim());
+    if (!kinds.length || kinds.some(value => !/^[A-Za-z_]\w*$/.test(value)) || new Set(kinds).size !== kinds.length)
+      throw new Error('Original native presentation kinds cannot be projected.');
+    const publicTypes = await read('Scripts/MiniApps/native-presentations.d.ts');
+    const publicKindBody = publicTypes.match(/export type NativePresentationKind = ([^;]+);/)?.[1];
+    const publicKinds = publicKindBody?.split('|').map(value => value.trim().match(/^['"]([A-Za-z_]\w*)['"]$/)?.[1]);
+    if (!publicKinds || publicKinds.some(value => !value) ||
+        JSON.stringify([...publicKinds].sort()) !== JSON.stringify([...kinds].sort()))
+      throw new Error('Public NativePresentationKind differs from the original native surface kinds.');
+    outputLines.push('/** Surface kinds projected from ' + presentationPath + '. */',
+      'type ScriptWidgetPresentationKind = ' + kinds.map(value => JSON.stringify(value)).join(' | ') + ';', '');
     hostGlobalsInstalled.push('$presentation');
     for (const [binding, name, signature] of [
       ['setResult', '__hanlinPresentationResult', '(String)->Void'],
@@ -168,7 +183,7 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
       'declare const $presentation: {',
       '  expandSheet(): void;',
       '  finish(replacementText?: string | null): void;',
-      '  /** Explicit snippet output, committed before system confirmation completes. */',
+      '  /** Explicit JSON output for Snippet/Share; host confirmation commits the acknowledged result. */',
       '  setResult(value: ScriptWidgetJSON): void;',
       '  keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};',
       '  notification: {openApp(): void; dismiss(): void};',

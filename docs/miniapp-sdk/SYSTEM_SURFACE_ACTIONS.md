@@ -57,6 +57,188 @@ A widget action has one unique ID. A Host action must not also declare a local `
 
 The SDK and native application must be built from matching source inputs. Updating a declaration file in the repository without staging a new SDK does not update the agent's environment. `stage-sdk.mjs` includes the exact contract, compiler, queue and intent source identities in the SDK input fingerprint, and the original Host preparation workflow runs the authoring tests and produces the archive. See [original upstream build](ORIGINAL_UPSTREAM_BUILD.md) for upstream version resolution and maintained source reconciliation.
 
+## Confirmed native Snippet and interactive Share
+
+A package can expose the same installed `appIntent` action and its
+`nativePresentations[entrypointID]` program in a Snippet or the interactive
+MiniApps Share extension. Both use the original installed action catalog,
+installation/generation identity and native presentation executor. The surface is
+chosen by the Shortcuts action; it does not require another MiniApp definition,
+another action list, or a `share` entrypoint for this native presentation route.
+
+| Route | Result contract | Foreground policy |
+| --- | --- | --- |
+| **Run MiniApp Snippet** | Returns the explicitly supplied result after the system confirms the current persisted revision. | Background App Intent with a native Snippet. |
+| **Prepare MiniApp Share** → system **Share** → MiniApps → **Get MiniApp Result** | Prepare returns a request file. Keep its `command.id`, share that exact file, then retrieve the completed result using that exact invocation ID. | The interactive extension uses the local native renderer. It does not silently open the containing app. |
+| Existing **Show MiniApp Snippet** | Retains its original immediate session UUID return. That UUID is not a completed result or a queue receipt. | Existing native Snippet behavior is preserved. |
+| Full Expo/NativeScript action | Uses the existing registered foreground handler and durable invocation receipt. | Opening the full MiniApp is an explicit choice for capabilities requiring its app runtime. |
+
+Prepare validates the current installed action and creates no queued execution.
+The Share extension admits the marked request from the committed Share Inbox
+batch, runs the native presentation and records confirmation or cancellation in
+the original invocation queue. A request's session ID is its exact `command.id`;
+a Snippet session has its own identity and does not create a Share queue receipt.
+Keep the request file unchanged, including its marker and expiry. Ordinary shares
+continue through the existing Share Inbox route.
+
+Do not depend on the system Share action returning the extension's output items
+directly into the next Shortcuts action. The explicit Get action is the supported
+receipt read path in this implementation; it neither runs the action again nor
+chooses the most recent request. Pending, cancelled, failed, expired or unknown
+invocations are real outcomes, not successful empty results. Direct system Share
+return behavior and the complete Shortcuts-to-extension-to-next-action flow still
+require OS acceptance evidence.
+
+### Declare one native program for both surfaces
+
+Merge this fragment into an existing Expo package whose prepared foreground
+bundle is `bundle.js` and whose registered `selection.choose` handler targets
+that bundle. This is metadata plus native source, not a complete installable
+application. A NativeScript package keeps its actual prepared
+`nativescript/app/bundle.mjs` path and may use the same ScriptWidget presentation.
+
+<!-- miniapp-snippet: native.selection.manifest -->
+```json
+{
+  "entrypoints": [
+    {
+      "id": "selection",
+      "kind": "appIntent",
+      "sourcePath": "bundle.js",
+      "exportedSymbol": "selection.choose"
+    }
+  ],
+  "actions": [{"id": "selection.choose", "handler": "bundle.js"}],
+  "nativePresentations": {
+    "selection": {
+      "engine": "scriptwidget",
+      "sourcePath": "native/selection.tsx",
+      "sourceFormat": "tsx",
+      "actions": [{"id": "choose", "kind": "function", "handler": "choose"}]
+    }
+  }
+}
+```
+
+The entrypoint ID `selection`, registered package action ID `selection.choose`
+and local control ID `choose` have different jobs. Preserve all three exactly.
+Local controls name a declared action in their native program; they do not
+register a second foreground handler.
+
+### ScriptWidget: explicit output from a local action
+
+Save this original ScriptWidget source as `native/selection.tsx`. Its state
+belongs to the current invocation, including when two shortcuts use the same
+installed package concurrently. A new callback VM reads the retained state; it
+does not rely on a JavaScript global surviving between taps.
+
+<!-- miniapp-snippet: native.selection.scriptwidget -->
+```tsx
+export function choose(event: ScriptWidgetActionEvent<{id: string}>) {
+  const context = $getenv("presentation");
+  if (!context) throw new Error("A native presentation context is required");
+  $storage.set("selected", event.parameters.id);
+  $presentation.setResult({
+    selected: event.parameters.id,
+    text: context.inputText,
+    surface: context.kind
+  });
+}
+
+export default function render() {
+  const selected = $storage.get("selected");
+  $render(
+    <vstack>
+      <text>{selected === null ? "Choose / בחירה" : String(selected)}</text>
+      <button onClick="choose" actionParameters={{id: "berakhot"}}>
+        <text>Berakhot / ברכות</text>
+      </button>
+    </vstack>
+  );
+}
+```
+
+`$getenv("presentation")` and `$widget.presentation` expose the same typed native
+context. The current `kind` includes `snippet` and `share`; `sessionID`
+identifies that invocation. Input text and parameters come from the request,
+not from a global latest-request slot.
+
+### Expo Widgets: return the original callback effect
+
+An Expo native presentation uses the original **Expo Widgets** compiler and
+component subset. It is separate from the package's full Expo application.
+For this alternative, set the same native declaration's `engine` to `expo`,
+its `sourcePath` to `native/selection-expo.tsx`, and its local actions to
+`[{"id":"choose","kind":"expoCallback"}]`.
+
+<!-- miniapp-snippet: native.selection.expo -->
+```tsx
+import React from "react";
+import {Button, Text, VStack} from "@expo/ui/swift-ui";
+import type {NativePresentationPropsEffect} from "@hanlin/system-surfaces";
+
+type Props = {selected?: string};
+
+export default function render(props: Props) {
+  return (
+    <VStack>
+      <Text>{props.selected ?? "Choose / בחירה"}</Text>
+      <Button target="choose" onPress={(): Props & NativePresentationPropsEffect => ({
+        ...props,
+        selected: "berakhot",
+        __hanlinPresentationEffect: {
+          output: {selected: "berakhot", confirmedChoice: true}
+        }
+      })}>
+        <Text>Berakhot / ברכות</Text>
+      </Button>
+    </VStack>
+  );
+}
+```
+
+The callback returns ordinary props plus `__hanlinPresentationEffect.output`.
+The existing executor merges props into invocation-owned state and removes the
+effect from the next render's props. A different or obsolete revision cannot
+commit a result for the current display.
+
+### Output, confirmation and supported controls
+
+`$presentation.setResult(value)` and the Expo `output` effect accept ordinary
+JSON: strings, booleans, finite numbers, null, arrays and objects. Explicit
+`null` is a valid result; omitting output keeps the previously supplied result.
+Internal `$storage` values and rendered props are not implicitly returned.
+Functions, `undefined`, `bigint`, non-finite numbers and cyclic objects cannot
+be native JSON results. A byte array in this JSON contract remains an array;
+it does not become a file. The existing Get action can return a genuine data
+result recorded by another supported action without converting its bytes.
+
+A supplied output enables confirmation only after the original executor
+acknowledges its durable current revision. Setting output does not approve or
+close the surface. Cancellation seals that invocation and old callbacks cannot
+revive it. The existing `$presentation.finish(text)` translation behavior is
+preserved; it is not a substitute for Snippet or Share confirmation.
+
+The confirmed action uses the shared original Shortcuts result conversion:
+a string becomes a UTF-8 text file, while JSON null, numbers, booleans, arrays
+and objects become a JSON file. The next Shortcuts action can read that file or
+parse its JSON. No internal tagged `HanlinValue` representation is required
+from an author.
+
+| Capability | Native presentation boundary |
+| --- | --- |
+| Information, labels, supported layout and display components | Use the original renderer's actual supported component catalog. Inclusion in the full SwiftUI/TSX catalog does not establish Snippet support. |
+| Declared buttons and supported toggle callbacks | Use the original local action path, persisted state and exact revision. |
+| Free-form text fields, arbitrary forms, editable rich documents, web views, full-app graphs or full JavaScript frameworks | Do not assume these run in a Snippet or this native Share projection. Select an explicitly supported surface or open the full MiniApp explicitly. |
+| `nativePresentations.*.input` metadata | Host input metadata does not make arbitrary text entry available inside a Snippet. |
+| Full Expo/NativeScript, Node, TypeScript, Python or shell Host execution | Uses the existing app runtime route; the native presentation does not instantiate another copy of these engines. |
+
+The source, generator/type tests and focused native lifecycle tests establish
+specific parts of this contract. They do not establish an OS-launched Snippet,
+system Share return propagation, a foreground-free end-to-end shortcut, or a
+physical iPhone/iPad pass. Those remain separate acceptance gates. Ship matching
+native host and staged SDK source before advertising the new actions as installed.
+
 ## Keyboard, notification content, Spotlight and capture
 
 The three new shipping extensions and installed Spotlight/camera publication belong to the standalone MiniApps app. Hanlin retains its existing extensions and the shared SDK contracts and catalog; it does not register or publish these new system surfaces.

@@ -1,4 +1,5 @@
 /** Hanlin system-surface metadata. Runtime APIs/types come from the original engine SDK. */
+/** Original Expo Widgets or ScriptWidget projection; not a full Expo/NativeScript app runtime. */
 export type NativePresentationEngine = 'expo' | 'scriptwidget';
 export type NativePresentationSourceFormat = 'jsx' | 'tsx' | 'javascript' | 'expo-layout';
 export type NativePresentationKind = 'snippet' | 'share' | 'translationUI' | 'keyboard' | 'notificationUI';
@@ -33,6 +34,7 @@ export interface NativePresentationDefinition {
   sourceFormat: NativePresentationSourceFormat;
   /** Panels use local original-engine actions. A notification continues its existing event envelope. */
   actions?: NativePresentationAction[];
+  /** Host-provided input metadata; it does not make arbitrary text fields available in Snippet. */
   input?: { title: string; placeholder?: string; submitTitle: string };
 }
 /** An explicit exposure of an installed Expo or NativeScript package. */
@@ -53,7 +55,11 @@ export type PreparedMiniAppEntrypoint = PreparedMiniAppEntrypointBase & (
 );
 export interface NativePresentationManifest {
   entrypoints?: PreparedMiniAppEntrypoint[];
-  /** Keys are declared appIntent, translationUI, keyboard or notificationUI entrypoint IDs. */
+  /**
+   * Keys are declared appIntent, translationUI, keyboard or notificationUI entrypoint IDs.
+   * Snippet and interactive Share use the same appIntent descriptor and registered action ID;
+   * do not create a separate Share catalog or a second entrypoint just to select the surface.
+   */
   nativePresentations?: Record<string, NativePresentationDefinition>;
 }
 export interface KeyboardPresentationContext {
@@ -85,7 +91,11 @@ export interface NativePresentationEffect {
   keyboardEdits?: KeyboardPresentationEdit[];
   /** openApp persists the notification's exact event, then performs its system default action. */
   notificationAction?: 'openApp' | 'dismiss';
-  /** Snippet/Share explicit result. Null is a result; omission leaves the prior result unchanged. */
+  /**
+   * Snippet/Share explicit JSON result. Null is a result; omission retains the prior result.
+   * The host confirms only an acknowledged current revision; setting output does not close the surface.
+   * JavaScript numbers must be finite. Byte buffers, bigint, functions and undefined are not JSON results.
+   */
   output?: WidgetActionJSON;
 }
 /** Return this field from an original Expo Widgets callback to affect its current surface. */

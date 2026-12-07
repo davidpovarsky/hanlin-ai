@@ -168,3 +168,56 @@ test('Expo original compiler accepts source graphs beyond the former borrowed by
   assert.equal(layout().props.text.length, chunk.length * 3);
   assert.ok(program.length > 2097152);
 });
+
+function confirmedGuideBlock(id, language) {
+  const guide = fs.readFileSync(path.join(root, 'docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md'), 'utf8');
+  const opening = '<!-- miniapp-snippet: ' + id + ' -->\n' + String.fromCharCode(96).repeat(3) + language + '\n';
+  const start = guide.indexOf(opening);
+  assert.ok(start >= 0, 'Missing original guide source: ' + id);
+  assert.equal(guide.indexOf(opening, start + opening.length), -1, 'Duplicate guide source: ' + id);
+  const end = guide.indexOf('\n' + String.fromCharCode(96).repeat(3), start + opening.length);
+  assert.ok(end >= 0, 'Unclosed original guide source: ' + id);
+  return guide.slice(start + opening.length, end);
+}
+
+test('documented ScriptWidget selection compiles and emits explicit results for both native surfaces', async () => {
+  const manifest = JSON.parse(confirmedGuideBlock('native.selection.manifest', 'json'));
+  const entrypoint = manifest.entrypoints[0];
+  assert.equal(entrypoint.kind, 'appIntent');
+  assert.equal(manifest.actions[0].id, entrypoint.exportedSymbol);
+  assert.equal(manifest.actions[0].handler, entrypoint.sourcePath);
+  const declaration = manifest.nativePresentations[entrypoint.id];
+  const program = compile({engine: declaration.engine, format: declaration.sourceFormat,
+    entry: declaration.sourcePath, files: {[declaration.sourcePath]: confirmedGuideBlock('native.selection.scriptwidget', 'tsx')},
+    actions: declaration.actions});
+  for (const kind of ['snippet', 'share']) {
+    let output;
+    const values = {};
+    const globals = {
+      $getenv: () => ({kind, sessionID: kind + '-session', inputText: 'שלום', parameters: null, allowsReplacement: false}),
+      $presentation: {setResult(value) { output = JSON.parse(JSON.stringify(value)); }}
+    };
+    const initial = await execution(program, '', null, values, globals);
+    assert.equal(output, undefined, 'Rendering state alone must not supply an implicit result');
+    assert.equal(initial.rendered.tag, 'vstack');
+    const selected = await execution(program, 'choose', {id: 'berakhot'}, values, globals);
+    assert.deepEqual(output, {selected: 'berakhot', text: 'שלום', surface: kind});
+    assert.equal(selected.values.selected, 'berakhot');
+    assert.equal(selected.rendered.children[0].children[0], 'berakhot');
+  }
+});
+
+test('documented Expo native projection uses the original widget callback result effect', () => {
+  const program = compile({engine: 'expo', format: 'tsx', entry: 'native/selection-expo.tsx',
+    files: {'native/selection-expo.tsx': confirmedGuideBlock('native.selection.expo', 'tsx')},
+    actions: [{id: 'choose', kind: 'expoCallback'}]});
+  const context = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(root,
+    'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle'), 'utf8'), context);
+  context.__expoWidgetLayout = vm.runInContext(program, context);
+  const initial = context.__expoWidgetRender({}, {});
+  assert.ok(initial, 'The actual original renderer must produce a layout');
+  const updated = context.__expoWidgetHandlePress({}, {target: 'choose'});
+  assert.deepEqual(JSON.parse(JSON.stringify(updated)), {selected: 'berakhot',
+    __hanlinPresentationEffect: {output: {selected: 'berakhot', confirmedChoice: true}}});
+});

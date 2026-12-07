@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-07T15:26:03.512895+00:00",
+  "baseCommit": "90aafc8482cb5f5f55cf0f901afd6f49257c505b",
+  "branch": "hanlin/shortcuts-presentation-20261207-3be487f3",
+  "status": "EXECUTED_PASS_AT_AUTHORED_SCOPE",
+  "sourceFiles": [
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "sha256": "7943a1c7a4524155435700ceab3cc865f448f505eac6d1ee21bb9af2f0721668"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "sha256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a"
+    },
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "sha256": "78c9fb6fb75fb9f1ce191afd4158c0cf8d50203c73f30d03170b199fb029342e"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "sha256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "sha256": "6f9d698a64440d307d568e2b1b857e63b06cc4868ea03ccdb44fc5efa4c44273"
+    },
+    {
+      "path": "Scripts/MiniApps/test-native-presentations.mjs",
+      "sha256": "ae87ca8277e7c65e61e0c91bda06062f1a5fa9e1009645acdb81328893accff7"
+    },
+    {
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "742c96af49896d01739c464dc539a12ac7e64bf4c396d4d3680af5d879f0663a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/core.js",
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle",
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+    }
+  ],
+  "toolchain": {
+    "node": "v24.22.0",
+    "typescriptVersion": "6.0.3",
+    "typescriptSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "checks": [
+    {
+      "command": "node --test Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "attempt02-0.log"
+    },
+    {
+      "command": "node --test Scripts/MiniApps/test-native-presentations.mjs",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "log": "attempt02-1.log"
+    },
+    {
+      "command": "node Scripts/MiniApps/generate-scriptwidget-service-types.mjs --check",
+      "globals": 41,
+      "nativeObjects": 24,
+      "nativeMethods": 118,
+      "log": "attempt02-2.log"
+    }
+  ],
+  "retainedAttempt01": {
+    "strictTypeScript": "10/10 PASS before adding the documentation semantic check",
+    "nativePrograms": "8/9 PASS; missing original sparse-checkout fixture caused ENOENT before that existing test ran. Exact tracked fixture restored with sparse-checkout add; unchanged test then passed.",
+    "logs": [
+      "attempt01-0.log",
+      "attempt01-1.log"
+    ]
+  },
+  "limits": {
+    "sdkArchiveStaging": "NOT_RUN",
+    "fullExpoOrNativeScriptApp": "NOT_RUN",
+    "appleOSSnippetLaunch": "NOT_RUN",
+    "systemShareRoundTrip": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "nativeSourceTests": "Previously recorded separately in NATIVE-RUNTIME-ACCEPTANCE.md; not relabeled by this authoring run.",
+    "typescriptExamples": "Full documented ScriptWidget example is semantically checked. Expo example is compiled and exercised through the original widget compiler/runtime; its output effect contract is checked in the strict TS suite, not a full Expo SDK build."
+  },
+  "logs": [
+    {
+      "path": "attempt01-0.log",
+      "sha256": "725310dcca2887363d1787754a2604052326af0604aeb440749667c4caceb67d"
+    },
+    {
+      "path": "attempt01-1.log",
+      "sha256": "7e028815e67cdd025c63ad9c0255b0860da5ba7120cb348da39ea970ca5ca28b"
+    },
+    {
+      "path": "attempt02-0.log",
+      "sha256": "000847bac699f3a0ed62aa67a1e9e58aec7489af3f9f9bfdb62c5d70193f954d"
+    },
+    {
+      "path": "attempt02-1.log",
+      "sha256": "4ec71a2ea06f7021d3ccf683840d4950e761fedfd84e8af7bb661a80a34a3e3f"
+    },
+    {
+      "path": "attempt02-2.log",
+      "sha256": "0c178829613ff979f14b0927b9f6422f04d05efc5b2151fbd3450d75a62d8374"
+    }
+  ]
+}
