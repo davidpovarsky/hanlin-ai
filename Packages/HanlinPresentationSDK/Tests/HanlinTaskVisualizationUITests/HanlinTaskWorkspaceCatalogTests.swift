@@ -422,7 +422,7 @@ struct HanlinTaskWorkspaceCatalogTests {
     }
 
     @MainActor @Observable
-    private final class Host {
+    fileprivate final class Host {
         var identity = PresentationMessageIdentity(appID: "test.host", conversationID: UUID(), messageID: UUID())
         var snapshot = TaskWorkspaceSnapshot(title: "Original host tasks", tasks: [
             VisualTask(id: "one", title: "Existing task", laneID: "todo")
