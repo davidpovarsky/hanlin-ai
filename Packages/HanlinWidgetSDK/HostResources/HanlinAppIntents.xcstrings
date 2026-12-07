@@ -1338,6 +1338,94 @@
         }
       }
     },
+    "Get MiniApp Result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get MiniApp Result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלת תוצאת המיני־אפליקציה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取迷你应用结果"
+          }
+        }
+      }
+    },
+    "Gets the recorded text, JSON or file result for an exact MiniApp invocation without opening the app or running the action again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gets the recorded text, JSON or file result for an exact MiniApp invocation without opening the app or running the action again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקבלת את תוצאת הטקסט, ה־JSON או הקובץ שנשמרה להפעלה מסוימת של מיני־אפליקציה, בלי לפתוח את האפליקציה או להפעיל את הפעולה שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取指定迷你应用调用已记录的文本、JSON 或文件结果，不会打开应用或再次运行操作。"
+          }
+        }
+      }
+    },
+    "Enter the invocation identifier returned by the MiniApp action.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the invocation identifier returned by the MiniApp action."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין את מזהה ההפעלה שהוחזר מפעולת המיני־אפליקציה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入迷你应用操作返回的调用标识符。"
+          }
+        }
+      }
+    },
+    "This MiniApp action has not finished yet. Get its result after it finishes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This MiniApp action has not finished yet. Get its result after it finishes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה זו של המיני־אפליקציה טרם הסתיימה. ניתן לקבל את תוצאתה לאחר שתסתיים."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此迷你应用操作尚未完成。请在操作完成后获取结果。"
+          }
+        }
+      }
+    },
     "Text List": {
       "extractionState": "manual",
       "localizations": {
