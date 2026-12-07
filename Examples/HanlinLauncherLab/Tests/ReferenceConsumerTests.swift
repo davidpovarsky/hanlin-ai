@@ -148,6 +148,58 @@ struct LabSendPresentationGateTests {
 
 @MainActor @Suite("Selected chat components", .serialized)
 struct LabSelectedComponentTests {
+    @Test func directionalThinkingGlowIsExclusiveAndBoundedAtEveryDepth() {
+        let levels = [0.0, 0.25, 0.5, 0.75, 1.0]
+        for from in levels {
+            for to in levels {
+                let motion = HanlinThinkingDepthTransition(from: from, to: to, previousSelection: from)
+                let expected: HanlinThinkingDepthTransition.Mode =
+                    to == from ? .none : to < from ? .decrease : to == 1 ? .deep : .increase
+                #expect(motion.mode == expected)
+                for i in 0...200 {
+                    let sample = motion.sample(elapsed: motion.duration * Double(i) / 200)
+                    #expect(sample.fraction >= min(from, to)-0.000001)
+                    #expect(sample.fraction <= max(from, to)+0.000001)
+                    #expect(sample.edgeOpacity >= 0 && sample.edgeOpacity <= 1)
+                    #expect(sample.fullOpacity >= 0 && sample.fullOpacity <= 1)
+                    if expected != .increase { #expect(sample.edgeOpacity == 0) }
+                    if expected != .deep { #expect(sample.fullOpacity == 0) }
+                    if sample.edgeOpacity > 0 {
+                        #expect(sample.edgeStart >= from)
+                        #expect(sample.edgeStart < sample.fraction)
+                        #expect(sample.fraction-sample.edgeStart <= 0.160001)
+                    }
+                    if sample.fullOpacity > 0 {
+                        #expect(sample.fraction == 1)
+                        #expect(sample.edgeOpacity == 0)
+                    }
+                }
+                let final = motion.sample(elapsed: motion.duration + 0.01)
+                #expect(final.fraction == to && final.edgeOpacity == 0 && final.fullOpacity == 0)
+            }
+        }
+    }
+
+    @Test func deepAndInterruptedMotionKeepOnlyTheApprovedEffect() {
+        let deep = HanlinThinkingDepthTransition(from: 0.25, to: 1, previousSelection: 0.25)
+        #expect(deep.sample(elapsed: 0.25).fraction < 1)
+        #expect(deep.sample(elapsed: 0.25).edgeOpacity == 0)
+        #expect(deep.sample(elapsed: 0.25).fullOpacity == 0)
+        let complete = deep.sample(elapsed: 0.9)
+        #expect(complete.fraction == 1 && complete.fullOpacity > 0.99 && complete.edgeOpacity == 0)
+        #expect(deep.sample(elapsed: 1.1).rotation > complete.rotation)
+        let mid = HanlinThinkingDepthTransition(from: 0, to: 0.75, previousSelection: 0)
+        let visible = mid.sample(elapsed: 0.15).fraction
+        // Direction is the user's selection change, not the lagging display.
+        let downgrade = HanlinThinkingDepthTransition(from: visible, to: 0.5, previousSelection: 0.75)
+        #expect(downgrade.mode == .decrease)
+        #expect(downgrade.sample(elapsed: 0).fraction == visible)
+        #expect(downgrade.sample(elapsed: 0.24).edgeOpacity == 0)
+        #expect(downgrade.sample(elapsed: 0.24).fullOpacity == 0)
+        #expect(downgrade.sample(elapsed: 0.48).fraction == 0.5)
+        #expect(HanlinThinkingDepthTransition(from: 1, to: 1, previousSelection: 1).mode == .none)
+    }
+
     @Test func thinkingRingTracksEveryDepthAndClamps() {
         #expect(LabThinkingDepthControl.fraction(enabled:false,length:3) == 0)
         #expect((0...3).map { LabThinkingDepthControl.fraction(enabled:true,length:$0) } == [0.25,0.5,0.75,1])

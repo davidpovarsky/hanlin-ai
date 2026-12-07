@@ -1400,8 +1400,9 @@ private struct LabChat: View {
         guard session.plugins.selectedModel.supportsThinking, !session.isResponseActive else { return }
         if showsThinkingPanel { closeThinkingPanel(); return }
         modelPopup.close(.model)
-        let canCapture = !isExpanded && !reduceTransparency
-        closePanel()
+        // Thinking is independent of the action-center route and drawer.
+        // Capture the actual current surface, including an open tool page.
+        let canCapture = !reduceTransparency
         let frame = LabThinkingOverlayGeometry.frame(anchor:thinkingSourceFrame,viewport:thinkingViewport)
         // Capture before mounting any overlay. Never sample the slider
         // itself or recurse through a previously captured backdrop.
@@ -1698,6 +1699,7 @@ private struct LabChat: View {
                 VStack(spacing: 0) {
                     HanlinMorphComposer(
                         isExpanded: $isExpanded, activePage: $activePage,
+                        presentation: .init(isExpanded: isExpanded, activePage: activePage),
                         availableHeight: geo.size.height, accessoryHeight: 0,
                         inputHeight: inputHeight,
                         title: pageTitle,

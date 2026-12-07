@@ -318,6 +318,72 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(editor.value as? String == "Sample text stays in the composer while selecting thinking depth.")
     }
 
+    func testThinkingOverlayPreservesExpandedToolPage() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture","-LabThinkingOverlayFixture"]
+        app.launch()
+        let plus = app.buttons["hanlin-composer-general-menu"]
+        XCTAssertTrue(plus.waitForExistence(timeout:15))
+        plus.tap()
+        let parameters = app.buttons["lab-tile-parameters"]
+        XCTAssertTrue(parameters.waitForExistence(timeout:10))
+        if !parameters.isHittable { app.scrollViews["hanlin-composer-page-scroll"].swipeUp() }
+        parameters.tap()
+        let temperature = element(app,"lab-temperature")
+        let back = app.buttons["lab-composer-back"]
+        XCTAssertTrue(temperature.waitForExistence(timeout:10))
+        XCTAssertTrue(back.exists)
+        let value = temperature.value as? String
+        let position = app.buttons["lab-thinking-shortcut"].frame
+        capture("48-expanded-parameters-before-thinking",app)
+        let icon = app.buttons["lab-thinking-shortcut"]
+        icon.tap()
+        let overlay = element(app,"lab-thinking-overlay")
+        XCTAssertTrue(overlay.waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertEqual(overlay.value as? String,"backdrop-ready")
+        XCTAssertTrue(back.exists && temperature.exists,"Thinking must not pop the tool detail route")
+        let rail = element(app,"hanlin-general-thinking-length-picker")
+        XCTAssertTrue(rail.waitForExistence(timeout:8))
+        rail.coordinate(withNormalizedOffset:CGVector(dx:0.08,dy:0.50)).tap()
+        capture("48-thinking-over-expanded-tool-page",app)
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.35,dy:0.25)).tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:overlay)],timeout:6),.completed)
+        XCTAssertTrue(back.exists && temperature.exists)
+        XCTAssertEqual(temperature.value as? String,value)
+        XCTAssertEqual(icon.frame,position)
+        capture("48-expanded-parameters-preserved",app)
+    }
+
+    func testThinkingOverlayPreservesAttachmentDrawerAndSelections() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture","-LabThinkingOverlayFixture","-LabDrawerFixture"]
+        app.launch()
+        let drawer = app.buttons["lab-drawer-handle"]
+        XCTAssertTrue(drawer.waitForExistence(timeout:15))
+        let chip = app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH %@", "hanlin-capability-edit-")).firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout:10))
+        let identity = chip.identifier
+        let value = drawer.value as? String
+        let frame = drawer.frame
+        let icon = app.buttons["lab-thinking-shortcut"]
+        XCTAssertTrue(icon.waitForExistence(timeout:10))
+        icon.tap()
+        let overlay = element(app,"lab-thinking-overlay")
+        XCTAssertTrue(overlay.waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertTrue(drawer.exists)
+        XCTAssertEqual(overlay.value as? String,"backdrop-ready")
+        capture("48-thinking-over-attached-drawer",app)
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.35,dy:0.25)).tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:overlay)],timeout:6),.completed)
+        XCTAssertTrue(drawer.exists)
+        XCTAssertEqual(drawer.value as? String,value)
+        XCTAssertEqual(drawer.frame,frame)
+        XCTAssertTrue(app.buttons[identity].exists)
+        capture("48-attachment-drawer-preserved",app)
+    }
+
     func testVisibleModelPickerSelectSearchCloseAndCapabilityGate() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -326,6 +392,7 @@ final class SelectedComponentsUITests: XCTestCase {
         let source = app.buttons["lab-model-picker-button"]
         XCTAssertTrue(source.waitForExistence(timeout:15),app.debugDescription)
         XCTAssertEqual(source.value as? String,"Hanlin Reasoning")
+        capture("48-single-model-capsule",app)
         source.tap()
         let standard = app.buttons["hanlin-model-picker-option-1"]
         XCTAssertTrue(standard.waitForExistence(timeout:8),app.debugDescription)

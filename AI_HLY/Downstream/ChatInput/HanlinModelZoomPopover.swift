@@ -284,10 +284,11 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
             sourceHost.view.heightAnchor.constraint(equalToConstant: HanlinMorphStyle.inputControlHitSize)
         ])
 
-        // Keep the existing SwiftUI label/action, hosted in an actual system
-        // toolbar item. UIKit owns the glass and replaces this item during the
-        // popover morph; no proxy, snapshot or second zoom competes with it.
+        // The shared Hanlin label already draws its own capsule. Suppress
+        // the extra native toolbar-item background, but keep the real item
+        // as UIKit's popover morph source. No proxy or second zoom.
         sourceItem.sharesBackground = false
+        sourceItem.hidesSharedBackground = true
         sourceToolbar.items = [sourceItem]
         sourceToolbar.directionalLayoutMargins = .zero
         sourceToolbar.translatesAutoresizingMaskIntoConstraints = false
