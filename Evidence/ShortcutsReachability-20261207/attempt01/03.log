@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-reachability-3be487f3/Scripts/Audit/audit_miniapp_reachability.py", line 14, in <module>
+    from Scripts.CI.IntegrationValidation.project_graph import parse_project
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-reachability-3be487f3/Scripts/CI/IntegrationValidation/project_graph.py", line 9, in <module>
+    from extension_inventory import EXTENSIONS, MINIAPPS_EXTENSIONS, NEW_EXTENSION_KEYS, SIGNING_TARGETS
+ModuleNotFoundError: No module named 'extension_inventory'

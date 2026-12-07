@@ -1,0 +1,46 @@
+{
+  "frozenCombinedSource": "825a6e4532e41de296a2c872706809f760d7aa2f",
+  "auditSourceCommit": "160a8371f1405cb7deff40a010032ac2353b1220",
+  "startedAt": "2026-12-07T16:15:13.413602+00:00",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 2.63,
+      "log": "attempt01/01.log"
+    },
+    {
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.871,
+      "log": "attempt01/02.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 0.316,
+      "log": "attempt01/03.log"
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "realSurfaceE2E": false,
+  "physicalAcceptance": "NOT_RUN",
+  "status": "FAIL",
+  "finishedAt": "2026-12-07T16:15:17.231189+00:00"
+}
