@@ -38,6 +38,8 @@ public struct TranslationProviderRootView: View {
                         TranslationProviderAppsView(session: session)
                     case let .miniApp(app):
                         TranslationProviderMiniAppView(session: session, app: app)
+                    case let .catalogApp(entry):
+                        TranslationProviderMiniAppView(session: session, app: entry.app, source: entry.source)
                     case .chat:
                         TranslationProviderMiniChatView(session: session, draft: chatDraft)
                     }

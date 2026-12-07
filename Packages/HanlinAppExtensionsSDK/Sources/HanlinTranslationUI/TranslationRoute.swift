@@ -9,6 +9,7 @@ import HanlinScriptExtensions
 public enum TranslationRoute: Hashable {
     case apps
     case miniApp(HanlinScriptTranslationUISnapshot)
+    case catalogApp(HanlinTranslationCatalogEntry)
     case chat
 }
 
