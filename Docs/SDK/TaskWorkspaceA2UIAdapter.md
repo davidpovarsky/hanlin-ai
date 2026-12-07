@@ -201,8 +201,9 @@ The authored suite has 14 test methods / 27 expanded cases covering:
 - Exact host failure, task cancellation and prevention of later work.
 - Successful committed outcome retained after retirement or late cancellation.
 
-The 27 adapter runtime cases remain **NOT_RUN** until their immutable corrected
-source manifest and actual successful result are attached. A native mounted
+The 27 adapter runtime cases are **PASS** on the exact source and native
+artifact documented in the acceptance section below. Earlier failed and
+unexecuted attempts retain their original evidence and are not relabeled. A native mounted
 consumer, production host persistence, iPhone/iPad layout, Hebrew/English,
 RTL, dark mode, accessibility and physical-device acceptance are separate
 gates. None is inferred from source-only checks or the previous Kit-only proof.

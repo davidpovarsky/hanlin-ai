@@ -1,0 +1,478 @@
+{
+  "atUTC": "2026-12-07T19:18:35.792854+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "source": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "evidenceSource": "3f821470e956d915d4181a8d8ee8c24cda30799e",
+  "compactSHA256": "fe7329162b02222e0121e05f997ad3df007e2cb1002ccda72c7aa0907aad9874",
+  "payloadFiles": 72,
+  "manifestFiles": 1,
+  "verifiedFiles": [
+    {
+      "path": "SHORTCUTS-DESCRIPTORS-AUTHENTICATION.json",
+      "bytes": 33699,
+      "sha256": "1927662be5b04b83907c0ea69bd2a1b64e63ced1c4ed4c1640cf33073c908560"
+    },
+    {
+      "path": "UI-HARNESS-AMENDMENT03-PLANNED.json",
+      "bytes": 759,
+      "sha256": "fc4f3ae983fd33692caddaf96d053ca6f59c2c51745d7e86b551f605e154771a"
+    },
+    {
+      "path": "UI-HARNESS-AMENDMENT03.patch",
+      "bytes": 648,
+      "sha256": "810bcc7443deff2ab630817b816768b9d2956e0fbf090f716459acaf080c19a2"
+    },
+    {
+      "path": "UI-HARNESS-SOURCE03.swift",
+      "bytes": 20009,
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+    },
+    {
+      "path": "shortcuts-runtime-diagnostic01/TERMINAL-RELEASE.json",
+      "bytes": 579,
+      "sha256": "120261d45a455d230a8c1b857abc716c3a743c4becc9f4c34b2761d180b3ecaf"
+    },
+    {
+      "path": "shortcuts-runtime-diagnostic01/command.json",
+      "bytes": 397,
+      "sha256": "0a42c7f66e14dd54b1a3dff10a2228abff1f22ec5ad218b0911571868b2b7c54"
+    },
+    {
+      "path": "shortcuts-runtime-diagnostic01/original-store-files.json",
+      "bytes": 21225,
+      "sha256": "a9730d5120bf7b6ef5044bbb35bbc59d32fe95fd33573f9fa2e8abfd509f2554"
+    },
+    {
+      "path": "shortcuts-runtime-diagnostic01/screen-native.jpeg",
+      "bytes": 367054,
+      "sha256": "fe9571e1b896146e0f64ec13358b82bf7eac711c9bedbd9c72de0bf49c892977"
+    },
+    {
+      "path": "shortcuts-runtime-diagnostic01/system.log",
+      "bytes": 824088,
+      "sha256": "4278cae71dc4d07502bc1accf60088cc0da2912c45d46205ba08e20b00213dc2"
+    },
+    {
+      "path": "shortcuts-ui-execution01/PREPARATION.json",
+      "bytes": 166650,
+      "sha256": "4a5b4eabe1c9e27b1afa3872d19695c3f2ff5d6435abfd39c9ea40375444ca12"
+    },
+    {
+      "path": "shortcuts-ui-execution01/RESULT.json",
+      "bytes": 2134,
+      "sha256": "b47ce00adefc618960dcd809a03db27a8519d32a29e45afd5375a93f1aece2f2"
+    },
+    {
+      "path": "shortcuts-ui-execution01/RUNNING.json",
+      "bytes": 852,
+      "sha256": "5992dd8cd2f5908fddb8163c0e4f8970cbfd6ed5b3f7943416024e86f10f38ca"
+    },
+    {
+      "path": "shortcuts-ui-execution01/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution01/summary.json",
+      "bytes": 1041,
+      "sha256": "d0fd36f9917c4bb9de7c63d21a4796c863879195c766486a6dad91384080e0bd"
+    },
+    {
+      "path": "shortcuts-ui-execution01/test.log",
+      "bytes": 36249,
+      "sha256": "8ea29019539a4ad70aacbd94b9c6750d2c3f145590fdb0283fb1540009181463"
+    },
+    {
+      "path": "shortcuts-ui-execution01/tests.json",
+      "bytes": 1761,
+      "sha256": "27659082835fcbf393ad7985c8ec46426092b16dee9d5a6b2d1d113da2c67c3b"
+    },
+    {
+      "path": "shortcuts-ui-execution02/PREPARATION.json",
+      "bytes": 166672,
+      "sha256": "4533fa3bf6c41e723dd90d6adb4fafbb645b314aae2687bd360ad33f544f7a51"
+    },
+    {
+      "path": "shortcuts-ui-execution02/RESULT.json",
+      "bytes": 2005,
+      "sha256": "c96516fd777eb63a8ed527dd18ff0ee051330585ff24dfa18997adb7bd78f3ad"
+    },
+    {
+      "path": "shortcuts-ui-execution02/RUNNING.json",
+      "bytes": 852,
+      "sha256": "08e6156050f891d85d39ba38ddd763fad177369c62dd9b57e1aeb0f2e86e43e4"
+    },
+    {
+      "path": "shortcuts-ui-execution02/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution02/summary.json",
+      "bytes": 1041,
+      "sha256": "3509412b21a509784a04ad168a928d2ccc118145d37bb62568ee6c2e3c466055"
+    },
+    {
+      "path": "shortcuts-ui-execution02/test.log",
+      "bytes": 19776,
+      "sha256": "0939c54439750586f8465297380445f9fd706475beaddc538aba65fba52fb1ef"
+    },
+    {
+      "path": "shortcuts-ui-execution02/tests.json",
+      "bytes": 1762,
+      "sha256": "5c647a1a711b119c9d5771b7bb8367304efb491c70d740aefaf744de4c73b823"
+    },
+    {
+      "path": "shortcuts-ui-execution03/PREPARATION.json",
+      "bytes": 166562,
+      "sha256": "96057a71bc072dedf4056cb1929496a1f0d58ea14bcd9e52f82da8fcb493cb1f"
+    },
+    {
+      "path": "shortcuts-ui-execution03/RESULT.json",
+      "bytes": 2124,
+      "sha256": "7f880ef3a9d8488e1dc76ec59a823bae751ea3de0ff130c779ca6e446e8f6638"
+    },
+    {
+      "path": "shortcuts-ui-execution03/RUNNING.json",
+      "bytes": 852,
+      "sha256": "9ec66bca84a9e444f1933413e515a0b61e38d7893aac90a05e268435ed732d21"
+    },
+    {
+      "path": "shortcuts-ui-execution03/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution03/summary.json",
+      "bytes": 1041,
+      "sha256": "fbdd556e28631d21ead8252e93ef279bcc4cc7b7c676ab7501ec90ae29791223"
+    },
+    {
+      "path": "shortcuts-ui-execution03/test.log",
+      "bytes": 44164,
+      "sha256": "31cba019e398d84c14323d68f20988412f852f5fede829a2a8e29c5fc8400446"
+    },
+    {
+      "path": "shortcuts-ui-execution03/tests.json",
+      "bytes": 1761,
+      "sha256": "c523646b0574e3b668ffa9ef0c2eb969322923987134bcbf643ebc5ee64e1aa4"
+    },
+    {
+      "path": "shortcuts-ui-execution04/PREPARATION.json",
+      "bytes": 166430,
+      "sha256": "8c17dd815f9bda6fea15bc6ad702ffc87f34cea9abda1ccf89629d6c616e281f"
+    },
+    {
+      "path": "shortcuts-ui-execution04/RESULT.json",
+      "bytes": 2013,
+      "sha256": "394606fbef37b2c4e070508ed837345ddcac61ace9f62571a154fce67269a43e"
+    },
+    {
+      "path": "shortcuts-ui-execution04/RUNNING.json",
+      "bytes": 851,
+      "sha256": "0a611e61f7b7e8ede4ddf00e0462fe29f5225a43d9350bcd8b647f7bf24f44cc"
+    },
+    {
+      "path": "shortcuts-ui-execution04/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution04/summary.json",
+      "bytes": 1040,
+      "sha256": "dbb532e05a4be0ef0fedcbe3edc6491f12e198b1f74918bcdddb9726173b0679"
+    },
+    {
+      "path": "shortcuts-ui-execution04/test.log",
+      "bytes": 25729,
+      "sha256": "e5d5749b029e0e6218a482681ec43d1fe76bddd815545c5759178c62e48247d6"
+    },
+    {
+      "path": "shortcuts-ui-execution04/tests.json",
+      "bytes": 1762,
+      "sha256": "d85537435f6ef993249bd7b38c27d06a61189e1550b346d3acfecc09e76011b3"
+    },
+    {
+      "path": "shortcuts-ui-execution05/PREPARATION.json",
+      "bytes": 166643,
+      "sha256": "29a01ddbe82364949f6794d74e48043c1a1c3b771a11ea4d3b85e72e44cee36c"
+    },
+    {
+      "path": "shortcuts-ui-execution05/RESULT.json",
+      "bytes": 2231,
+      "sha256": "c1b1dfaa457bef936ffbf84317ee80cd48dd4d423e127337fd5c5237a4bec38e"
+    },
+    {
+      "path": "shortcuts-ui-execution05/RUNNING.json",
+      "bytes": 852,
+      "sha256": "315bf5fab2a3fe16273f550dbb5778e0d7446a22afd4b87660f1bd5936191bb0"
+    },
+    {
+      "path": "shortcuts-ui-execution05/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution05/summary.json",
+      "bytes": 1040,
+      "sha256": "8d8eaeb7fc9cb6c444e01e4e6d6601e426d995ae44fc98d9c0b7b516ac2e5a75"
+    },
+    {
+      "path": "shortcuts-ui-execution05/test.log",
+      "bytes": 55912,
+      "sha256": "3e9831b6de090049b4478d51f454a361ca0614795a739c1fda34884a20f78505"
+    },
+    {
+      "path": "shortcuts-ui-execution05/tests.json",
+      "bytes": 1762,
+      "sha256": "19effef3448145cf3f31badac5d6910886ab0315391e3dd5199a4b5b3dc43871"
+    },
+    {
+      "path": "shortcuts-ui-execution06/PREPARATION.json",
+      "bytes": 166668,
+      "sha256": "d89167fc4292b9e9d827bdecadc3f74153c2e67a8fbfaccdb381ad0aa8b43476"
+    },
+    {
+      "path": "shortcuts-ui-execution06/RESULT.json",
+      "bytes": 2264,
+      "sha256": "2a2460a5306d14583e6ffbb7851dfde028420475188867517223fb0026c152a9"
+    },
+    {
+      "path": "shortcuts-ui-execution06/RUNNING.json",
+      "bytes": 853,
+      "sha256": "f22f7a7ec7d271bd60e70e3355bdf2782ce57abf3206337dce72a982cabbccc4"
+    },
+    {
+      "path": "shortcuts-ui-execution06/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution06/summary.json",
+      "bytes": 1041,
+      "sha256": "0c79b81e7db72c335254dfa54c69ebb1a7aea4a656b1044efd21eaf7a5cdfa11"
+    },
+    {
+      "path": "shortcuts-ui-execution06/test.log",
+      "bytes": 38435,
+      "sha256": "a93b02ab7e16c6350b33ac2069af37f07e67d1366b039a7705abf90118234831"
+    },
+    {
+      "path": "shortcuts-ui-execution06/tests.json",
+      "bytes": 1761,
+      "sha256": "2a1b8df22308dae9cb97cb927f7f02a447979393b2792da4312220e4c896b2e3"
+    },
+    {
+      "path": "shortcuts-ui-execution07/PREPARATION.json",
+      "bytes": 166651,
+      "sha256": "7ca965208075f68df24a755237cd40f8512d4623301c6114d9b2b803376c4db6"
+    },
+    {
+      "path": "shortcuts-ui-execution07/RESULT.json",
+      "bytes": 2253,
+      "sha256": "3ee59b5ccdbd2134c9a7b36038b1f7f58c6e2d460caf8a3536b969557a21f1f2"
+    },
+    {
+      "path": "shortcuts-ui-execution07/RUNNING.json",
+      "bytes": 852,
+      "sha256": "6d692c49d4eb34a2191df0a0276d756c576e595734091834e165941943402d7a"
+    },
+    {
+      "path": "shortcuts-ui-execution07/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution07/summary.json",
+      "bytes": 1041,
+      "sha256": "d24603a8504f71e317b3b480f471c67c8e1462941610d088921aa5ae04fdef94"
+    },
+    {
+      "path": "shortcuts-ui-execution07/test.log",
+      "bytes": 75027,
+      "sha256": "a21bf00d2f625ad2ef6232314af4a01c708250648542f28269f324a286d01cf1"
+    },
+    {
+      "path": "shortcuts-ui-execution07/tests.json",
+      "bytes": 1761,
+      "sha256": "7a6236209aa7650c0e817b3437a23a6b698b635f72d35360092a23a283f6fc91"
+    },
+    {
+      "path": "shortcuts-ui-execution08/PREPARATION.json",
+      "bytes": 166683,
+      "sha256": "dd0d62b29a0212f764455102c9fadeb4d5723bf681ef8ff5fa870e239bbae03a"
+    },
+    {
+      "path": "shortcuts-ui-execution08/RESULT.json",
+      "bytes": 2287,
+      "sha256": "b47f0de9723f1b6b16e46b75bd8380382dbbe62aab5eaa2052064e86a550b524"
+    },
+    {
+      "path": "shortcuts-ui-execution08/RUNNING.json",
+      "bytes": 852,
+      "sha256": "7726222165d2fbf0364271b52f00a1b575c594f83066679aac73a5f46c21784b"
+    },
+    {
+      "path": "shortcuts-ui-execution08/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution08/summary.json",
+      "bytes": 1041,
+      "sha256": "c9b7dfc2fe925b41bdb8b60cc780e262af55fc5c8dfb5b53d7d8d6ee98a4ea48"
+    },
+    {
+      "path": "shortcuts-ui-execution08/test.log",
+      "bytes": 100049,
+      "sha256": "5e957f453b3edf9b00f2f5c1ee49ba222412de23bfa4ad59595cc99407230133"
+    },
+    {
+      "path": "shortcuts-ui-execution08/tests.json",
+      "bytes": 1761,
+      "sha256": "0e20617833dbfa8c73516a58eac63cbc2f96b28d6c772026f1502b55ce80b11e"
+    },
+    {
+      "path": "shortcuts-ui-execution09/PREPARATION.json",
+      "bytes": 166544,
+      "sha256": "a596c22d74380def9ef1e4013360b4bd371a50d02aa95ee0b1799c5cd0b8b6db"
+    },
+    {
+      "path": "shortcuts-ui-execution09/RESULT.json",
+      "bytes": 2157,
+      "sha256": "4d5ce61d9c5891ee97c0ca4bfb8d07932df370295b573309c0922b657730716a"
+    },
+    {
+      "path": "shortcuts-ui-execution09/RUNNING.json",
+      "bytes": 852,
+      "sha256": "9ece3c837e7c7194e40dd0a5c1f86c2a8a8a379e05a60dfc34b629daa7e5f5f1"
+    },
+    {
+      "path": "shortcuts-ui-execution09/runner.py",
+      "bytes": 4774,
+      "sha256": "f39e2681a0b2424b3d4af849d0e68ef59e7b4675ed220b128c351acd311aa132"
+    },
+    {
+      "path": "shortcuts-ui-execution09/summary.json",
+      "bytes": 1041,
+      "sha256": "516e8c91e625e4d1b7a38750b2481d1231cd04de0b9278b6cff458eaf63b160b"
+    },
+    {
+      "path": "shortcuts-ui-execution09/test.log",
+      "bytes": 65395,
+      "sha256": "2800a7b50fc83ed0d1026b4e7d426e97e89a68725064dd58941bfb123b74fd7e"
+    },
+    {
+      "path": "shortcuts-ui-execution09/tests.json",
+      "bytes": 1762,
+      "sha256": "2e81a9900153ac549c5dbcf185904b7a25029200824dfc771f8ac707433e2f81"
+    }
+  ],
+  "sourceAnchors": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 194610,
+      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 4505,
+      "sha256": "223b43e095c5efc157c581f8b0c81a82d5f83417d9a34d7e1849119dcf5b9f47"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "bytes": 5695,
+      "sha256": "3a9a6bbd5b18899a05d24f5df505a2c1c5b9b2ab3080d968074fb4055ad756fb"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "bytes": 7126,
+      "sha256": "b9ee8d372f2fd7ce30e164fbae5757937135643bedab202e46f6cad6edf1dc66"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "bytes": 27993,
+      "sha256": "742c96af49896d01739c464dc539a12ac7e64bf4c396d4d3680af5d879f0663a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "bytes": 31677,
+      "sha256": "1298b4e420292a4e331cad7903f119861ae6df675a4fc90456fbde2bae24efd9"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+      "bytes": 8850,
+      "sha256": "c03891bab0032893f6be1caf34b899f358806b499fc9dc5c8930a82d49082705"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/ViewRenderer.swift",
+      "bytes": 6749,
+      "sha256": "3060507b885276d669029357bedbbc58595e3892d7b5d9192329ad051b19d543"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 5965,
+      "sha256": "630f2c7598429480ea3a598900d71a038345cde718b513d3c99e7704e6a2b6b5"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "bytes": 44008,
+      "sha256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "bytes": 12515,
+      "sha256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUINativeInputState.swift",
+      "bytes": 2016,
+      "sha256": "630e242e3242ca3ac924fbf647342cf914b44f3dda4e53d472a9b781d1db2277"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "bytes": 7649,
+      "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "bytes": 13985,
+      "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinComponentKit/HanlinOpenUIComponentOverride.swift",
+      "bytes": 4171,
+      "sha256": "88e30b9f7a737201cf3c44fb2053328771c044daf2bcc23c8583240c15cb5387"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationAgentHome.swift",
+      "bytes": 21971,
+      "sha256": "8adb07a753f2787c66af6412561459ea7ae096028cc620a08a8fbeadb045098c"
+    }
+  ],
+  "actualTerminal": {
+    "time": 1796669591.4863942,
+    "ownPIDs": "16844,18279,18533,18777,19049,19251,19535,19784,20414,20773,21007,21242",
+    "psCode": 1,
+    "psOut": "",
+    "psErr": "",
+    "memory": [
+      "Pageins: 639466041 ",
+      "Pageouts: 2584524 ",
+      "",
+      "System-wide memory free percentage: 41%"
+    ],
+    "freeBytes": 41263386624,
+    "screen": {
+      "bytes": 997022,
+      "base64Chars": 1329364,
+      "sha256": "6a304697f514dce38abf854eeb38091463e40d5144657eecdc7bb90a2c63aaaa"
+    },
+    "lastOwnedTestTerminal": "2026-12-07T18:50:01.212214Z",
+    "noNewUITestDuringCoordinatedForeignWindow": true
+  },
+  "stagedHarnessOnlyPatch": "--- /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift\n+++ /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01/UI-HARNESS-SOURCE03.swift\n@@ -246,6 +246,7 @@\n         }\n         let permittedApps: Set<String> = [\n             \"com.apple.mobilesafari\", \"com.apple.DocumentsApp\",\n+            \"com.apple.springboard\",\n             \"com.apple.shortcuts\", \"com.itorah.shortcuts.kit.actionslab\"\n         ]\n         if environment[\"QA_SEED_ORIGINAL_CATALOG\"] == \"1\" { _ = startHost() }\n",
+  "screenSHA256": "fe9571e1b896146e0f64ec13358b82bf7eac711c9bedbd9c72de0bf49c892977",
+  "status": "OFFICIAL_IMPORT_PASS; ACTUAL_SHORTCUT_ROUNDTRIP_PENDING_SYSTEM_ALLOW",
+  "scope": "Nine diagnostic runs are not nine product acceptance tests. No final output, Snippet, physical or distribution qualification. Full new closed proof archive has two retained403 failures; earlier archived terminal3cut remains valid."
+}

@@ -1,0 +1,393 @@
+{
+  "atUTC": "2026-12-07T19:05:37.973936+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sdkSource": "0475f1153ad302bf41aa3c0d0cd4a9335ed79f0f",
+  "sdkEvidence": "acc8c7411ce4e43b0d68a6842341468e65d636b2",
+  "sourceFilesChanged": [
+    "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift"
+  ],
+  "builderSHA256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8",
+  "nativePayloadFilesVerified": 54,
+  "manifestFiles": 1,
+  "files": [
+    {
+      "bytes": 1484,
+      "path": "PLAN.json",
+      "sha256": "359be91b3446d613f0ee9257062d080c8e14af2d7d03ad4972566b424b65b1ec"
+    },
+    {
+      "bytes": 631,
+      "path": "PREPARATION.json",
+      "sha256": "784974297f8c048a11b3a0918cdea5e9a9197c81739e0afd936248de2291f12e"
+    },
+    {
+      "bytes": 376,
+      "path": "RESOURCE-RELEASE.json",
+      "sha256": "f9cbc062e42526af73d0038203a6396e9cd0a2be9677573da9c2b909591bd249"
+    },
+    {
+      "bytes": 1214,
+      "path": "SENTINEL-JOBS.json",
+      "sha256": "10200ceb93d4830064e2c6a46c4a6b6d1300552b1a9438ad4b50cda52f1bebe8"
+    },
+    {
+      "bytes": 845,
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "199e7aa001f7e0b7496ac638170b99fc75f4596a82be756a4661dbda16212f94"
+    },
+    {
+      "bytes": 8539,
+      "path": "candidate/0475f11/Tests/VCardFilenames/main.swift",
+      "sha256": "c9757a57e18cafd8a25298daf25021fab75b2f3eeb92aa2d6e6450d845e2b567"
+    },
+    {
+      "bytes": 1346,
+      "path": "candidate/ad55384/PREPARATION.json",
+      "sha256": "fdc91eb0489d6056be0966e040fd4700275e0299566e4f51d65b976a91d6c367"
+    },
+    {
+      "bytes": 713,
+      "path": "candidate/ad55384/SOURCE-MANIFEST.json",
+      "sha256": "8c165eff1337f3ef2898d45f516a2bfe7e4cbba58b5ba4ff7a48bd8ec3320915"
+    },
+    {
+      "bytes": 3030,
+      "path": "candidate/ad55384/Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "sha256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8"
+    },
+    {
+      "bytes": 8213,
+      "path": "candidate/ad55384/Tests/VCardFilenames/main.swift",
+      "sha256": "a6476cf978bc080023fdfb5750266cefb8f374498fde94649089efff3bdcad1a"
+    },
+    {
+      "bytes": 5742,
+      "path": "controllers/01-baseline.py",
+      "sha256": "54a4014ee31ac497e57859c7853550834a0a40e002a34e9433931cbe8d9e2386"
+    },
+    {
+      "bytes": 7928,
+      "path": "controllers/02-candidate.py",
+      "sha256": "a06f0bf286c6b381569739ca26055bd9ef69de54c6c8bd8946c342343eb06834"
+    },
+    {
+      "bytes": 7631,
+      "path": "controllers/03-unfold-diagnostic.py",
+      "sha256": "4c49c489762eebaa4528966302e67aa6d6b559fb226d849dbbbd1b7889fa2c5e"
+    },
+    {
+      "bytes": 15604,
+      "path": "controllers/04-focused-final.py",
+      "sha256": "1ffd4014cec34f7b714d51c577b006f3506a4b801b9876186dcb5c0fb0282e18"
+    },
+    {
+      "bytes": 16483,
+      "path": "execution01/EXECUTION.json",
+      "sha256": "f24bcbeb431946885df53b4a719a5b2937ba103326136bdd7931547a364cf1ce"
+    },
+    {
+      "bytes": 777,
+      "path": "execution01/compile.stderr.log",
+      "sha256": "53251af30253325cb9e74dd856e49fac17a1b26f163154531e015a0eb2fb578f"
+    },
+    {
+      "bytes": 0,
+      "path": "execution01/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "execution01/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8600,
+      "path": "execution01/runtime.stdout.log",
+      "sha256": "f83dd122c2d4b1055f3608cd218611b6e123bcc8b9cf628ca676fc7b1bede806"
+    },
+    {
+      "bytes": 8599,
+      "path": "execution01/runtime/REPORT.json",
+      "sha256": "10a670cf224eb64844edd4723f1424fc76c91398123ce5f84eb3e0390e416a5b"
+    },
+    {
+      "bytes": 26142,
+      "path": "execution02/EXECUTION.json",
+      "sha256": "ca753c56cbf72edc3c3ed3cb5ddd96c7c044453d20b296cb0cea2c6cca21adc5"
+    },
+    {
+      "bytes": 8204,
+      "path": "execution02/focusedFifteen/REPORT.json",
+      "sha256": "993732793614f2b45cef7a34dab6fc2421b46aaabf4cbd571fb85d4c181b74c5"
+    },
+    {
+      "bytes": 777,
+      "path": "execution02/focusedFifteenCompile.stderr.log",
+      "sha256": "0950d87cd3dbd674206ad5559301a02c6362d7498ab17eef595e7713ce8f4103"
+    },
+    {
+      "bytes": 0,
+      "path": "execution02/focusedFifteenCompile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "execution02/focusedFifteenRuntime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8205,
+      "path": "execution02/focusedFifteenRuntime.stdout.log",
+      "sha256": "5f1ea0cd4843480928de97cc8901bfa95402d597da439ba73ecb74b068d469e4"
+    },
+    {
+      "bytes": 5403,
+      "path": "execution02/originalFive/REPORT.json",
+      "sha256": "00454bcaecbaf5039239919bf748e480ecfdf7e6179859f9dfa9c3591e501838"
+    },
+    {
+      "bytes": 777,
+      "path": "execution02/originalFiveCompile.stderr.log",
+      "sha256": "822652125a4b3ce3c8b34d5b634e2e0b491397181616c82e73718865c6125b17"
+    },
+    {
+      "bytes": 0,
+      "path": "execution02/originalFiveCompile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "execution02/originalFiveRuntime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5404,
+      "path": "execution02/originalFiveRuntime.stdout.log",
+      "sha256": "ef820f7bdfc9936ffa4aafee6f4efcc9ed5b0649ea90615f93438a7953039ed0"
+    },
+    {
+      "bytes": 4363,
+      "path": "execution03-diagnostic/EXECUTION.json",
+      "sha256": "17173aed5a09cf4d35efb54f31a1ce565bdd62776769c9684607daf1b7f8b6ec"
+    },
+    {
+      "bytes": 0,
+      "path": "execution03-diagnostic/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "execution03-diagnostic/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2947,
+      "path": "execution03-diagnostic/main.swift",
+      "sha256": "d1009c2f1592962bc118e6d1a21f3a67c7252ae7752db4f31ae433e5e320f2d4"
+    },
+    {
+      "bytes": 0,
+      "path": "execution03-diagnostic/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4877,
+      "path": "execution03-diagnostic/runtime.stdout.log",
+      "sha256": "2fe7d0294cb1a55b98443d0ae3d1ed0d13e4e7b2ba8e1804b850124167e6da9d"
+    },
+    {
+      "bytes": 10909,
+      "path": "execution04/EXECUTION.json",
+      "sha256": "2048e1171a7d9df811380ee4b53f408afcd26d3ed14051cfb392f05997bfa8e9"
+    },
+    {
+      "bytes": 777,
+      "path": "execution04/compile.stderr.log",
+      "sha256": "7e8bcf006dc24369b19526c71ce4cb282c9260dfd43f8f5e53148f9111cb3617"
+    },
+    {
+      "bytes": 0,
+      "path": "execution04/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8679,
+      "path": "execution04/focusedFifteen/REPORT.json",
+      "sha256": "0f26d016f84c259a691c5bcdf3739d797fef16fdfbd39773b9478021b7166988"
+    },
+    {
+      "bytes": 0,
+      "path": "execution04/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8680,
+      "path": "execution04/runtime.stdout.log",
+      "sha256": "22f0bb6040541beb8aa43496461c1ac54c28a421f787abd0e131a5e556a461ec"
+    },
+    {
+      "bytes": 2184,
+      "path": "retention/ARCHIVE-PUT.json",
+      "sha256": "61ba98dd33fa328c9b49777a61d08034744ae3d48d688c955f1993e75faf3c8f"
+    },
+    {
+      "bytes": 1973,
+      "path": "retention/ARCHIVE-REMOTE-READBACK.json",
+      "sha256": "dea4440c968158b802297cf4554e44e392ce40239bad9945a63f2d263616d49a"
+    },
+    {
+      "bytes": 649,
+      "path": "retention/LOCAL-RESTORE.json",
+      "sha256": "428a053198108d29f039230606d45d0f9355ce471f86dacfc4d9db0601a76edd"
+    },
+    {
+      "bytes": 30868,
+      "path": "retention/MANIFEST.json",
+      "sha256": "2b815d284728af411cece723c3600c471ad4c2142a9b51474eb2bfadc9561949"
+    },
+    {
+      "bytes": 1286,
+      "path": "retention/archive-put.log",
+      "sha256": "5316bbae77c20dbe7d4d569f8c1f90b56df1f0f54ceb6e4d4cd0dc68e22710cc"
+    },
+    {
+      "bytes": 729,
+      "path": "retention/archive-remote-readback.log",
+      "sha256": "d206955a5a76aadf4cbf62da87b57d55f0715e6f9b817477f4083413309d9b79"
+    },
+    {
+      "bytes": 7687,
+      "path": "source/Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+      "sha256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e"
+    },
+    {
+      "bytes": 1998,
+      "path": "source/Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "sha256": "ae336f8a327ed93f4b0b2dc13e8880b7abc549d2ba78267cef16f3d213636fdc"
+    },
+    {
+      "bytes": 8243,
+      "path": "source/main.swift",
+      "sha256": "83d94b857c570122f26348c2e6ae16870deacdf99d1752119db0657266a8325e"
+    },
+    {
+      "bytes": 0,
+      "path": "storage-plan.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 541,
+      "path": "storage-plan.stdout.json",
+      "sha256": "069e1616711ea40b4dd596b0c04e5ea2eccbf35e158111ab60db820f9c8e018a"
+    }
+  ],
+  "actualReportHashes": {
+    "execution01/runtime/REPORT.json": "10a670cf224eb64844edd4723f1424fc76c91398123ce5f84eb3e0390e416a5b",
+    "execution02/originalFive/REPORT.json": "00454bcaecbaf5039239919bf748e480ecfdf7e6179859f9dfa9c3591e501838",
+    "execution02/focusedFifteen/REPORT.json": "993732793614f2b45cef7a34dab6fc2421b46aaabf4cbd571fb85d4c181b74c5",
+    "execution04/focusedFifteen/REPORT.json": "0f26d016f84c259a691c5bcdf3739d797fef16fdfbd39773b9478021b7166988",
+    "execution04/EXECUTION.json": "2048e1171a7d9df811380ee4b53f408afcd26d3ed14051cfb392f05997bfa8e9",
+    "retention/ARCHIVE-PUT.json": "61ba98dd33fa328c9b49777a61d08034744ae3d48d688c955f1993e75faf3c8f",
+    "retention/ARCHIVE-REMOTE-READBACK.json": "dea4440c968158b802297cf4554e44e392ce40239bad9945a63f2d263616d49a"
+  },
+  "baselinePersistence": {
+    "pass": 1,
+    "fail": 4
+  },
+  "sameFivePersistence": {
+    "pass": 5,
+    "fail": 0
+  },
+  "focusedInitial": {
+    "pass": 13,
+    "fail": 2,
+    "reason": "New oracle canonical unfolding fails combining marks, exact native literal and byte diagnostic preserved"
+  },
+  "focusedCorrected": {
+    "pass": 15,
+    "fail": 0
+  },
+  "unchangedPayloads": [
+    {
+      "label": "short-ascii",
+      "dataSHA256": "947a48c50dd43fcbc9e1f8c5c15851545b5c5372fc2a35edcff9d80505ff2189",
+      "baselineFilenameBytes": 11,
+      "fixedFilenameBytes": 11,
+      "payloadIdentical": true
+    },
+    {
+      "label": "long-ascii",
+      "dataSHA256": "8a15e64824d072d154b8b6c61787922a2ca27ea8a43f5df5f33956ab78af294b",
+      "baselineFilenameBytes": 304,
+      "fixedFilenameBytes": 255,
+      "payloadIdentical": true
+    },
+    {
+      "label": "long-hebrew",
+      "dataSHA256": "a0af5fd5d48a780f07c7eeb9876b9967f57c6a0759a3bb147c16041e03097c06",
+      "baselineFilenameBytes": 604,
+      "fixedFilenameBytes": 255,
+      "payloadIdentical": true
+    },
+    {
+      "label": "same-prefix-one",
+      "dataSHA256": "5db59c577f55ae2e10b40472c1eb09ccb89d1424c27198c9200eb6857a767e59",
+      "baselineFilenameBytes": 308,
+      "fixedFilenameBytes": 255,
+      "payloadIdentical": true
+    },
+    {
+      "label": "same-prefix-two",
+      "dataSHA256": "01b2e12f4f281d630bf5c886d8e5f24b5a71296ec3086691647c5261efb67481",
+      "baselineFilenameBytes": 308,
+      "fixedFilenameBytes": 255,
+      "payloadIdentical": true
+    }
+  ],
+  "archiveRemoteReadback": {
+    "at": "2026-12-07T18:52:17.879214+00:00",
+    "command": [
+      "sudo",
+      "-n",
+      "launchctl",
+      "asuser",
+      "501",
+      "sudo",
+      "-n",
+      "-u",
+      "m1",
+      "-H",
+      "/Users/m1/.local/bin/archive-object.py",
+      "get",
+      "--remote",
+      "evidence/iTorahShortcutsKit/vcard-filename-20261207-3be487f3/vcard-filename-native-proof.tar.gz",
+      "--sha256",
+      "b7fcc76ae649f80618241eea1b1b3dc7b6657d57fc28d4bc162f34307bc6aadd",
+      "--dest",
+      "/Users/m1/builds/shortcuts-vcard-filename-2f4-3be487f3/retention/remote-readback.tar.gz"
+    ],
+    "status": "REMOTE_READBACK_AND_RESTORE_PASS",
+    "expectedSHA256": "b7fcc76ae649f80618241eea1b1b3dc7b6657d57fc28d4bc162f34307bc6aadd",
+    "expectedBytes": 3061249,
+    "ownedPID": 72023,
+    "ownedPGID": 72023,
+    "exitCode": 0,
+    "elapsedSeconds": 37.933152791000005,
+    "finishedAt": "2026-12-07T18:52:55.812872+00:00",
+    "output": "2026/12/07 19:52:18 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T18:52:55.728768+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/vcard-filename-20261207-3be487f3/vcard-filename-native-proof.tar.gz\", \"destination\": \"/Users/m1/builds/shortcuts-vcard-filename-2f4-3be487f3/retention/remote-readback.tar.gz\", \"bytes\": 3061249, \"sha256\": \"b7fcc76ae649f80618241eea1b1b3dc7b6657d57fc28d4bc162f34307bc6aadd\"}\n",
+    "actualSHA256": "b7fcc76ae649f80618241eea1b1b3dc7b6657d57fc28d4bc162f34307bc6aadd",
+    "actualBytes": 3061249,
+    "restoredFiles": 99,
+    "restoredBytes": 8078713,
+    "allFileHashesAndModesVerified": true,
+    "restorePath": "/Users/m1/builds/shortcuts-vcard-filename-2f4-3be487f3/archive-remote-restore",
+    "localDeleted": false
+  },
+  "review": "Complete product diff reviewed; original sanitize and short names preserved, only long filenames bounded with complete Characters/full original ID digest. New fixture literal unfolding plus stricter byte equality follows exact native diagnostic. Historical19/51 not rerun or credited. Root independently read three actual Mac reports and original proof records.",
+  "limits": [
+    "Not full SDK/app candidate acceptance",
+    "No Shortcuts/file-provider/UI/physical gate inferred",
+    "Original cold notification failures remain",
+    "Integrated host SDK pin still2f4 at this intake"
+  ]
+}
