@@ -97,24 +97,28 @@ extension HanlinApplePhotosService {
         let options = PHAssetResourceRequestOptions()
         options.isNetworkAccessAllowed = networkAccessAllowed
         options.progressHandler = { fraction in
-            guard !pending.isFinished else { return }
-            progress?(.init(operation: "read_resource", assetID: reference.assetID,
-                fractionCompleted: fraction, bytesReceived: counter.value))
+            pending.withCallback {
+                progress?(.init(operation: "read_resource", assetID: reference.assetID,
+                    fractionCompleted: fraction, bytesReceived: counter.value))
+            }
         }
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 pending.install(continuation)
                 if pending.isFinished { return }
                 let requestID = manager.requestData(for: resource, options: options) { data in
-                    guard !pending.isFinished else { return }
-                    do {
-                        // Apple's callback buffer lifetime is not guaranteed
-                        // after return. Copy before handing it to a public sink.
-                        let owned = data.withUnsafeBytes { Data($0) }
-                        try receive(owned)
-                        let count = try counter.add(owned.count)
-                        progress?(.init(operation: "read_resource", assetID: reference.assetID, bytesReceived: count))
-                    } catch { pending.abort(error) }
+                    pending.withCallback {
+                        do {
+                            // Apple's callback buffer lifetime is not guaranteed
+                            // after return. Copy before handing it to a public sink.
+                            let owned = data.withUnsafeBytes { Data($0) }
+                            try receive(owned)
+                            let count = try counter.add(owned.count)
+                            pending.withCallback {
+                                progress?(.init(operation: "read_resource", assetID: reference.assetID, bytesReceived: count))
+                            }
+                        } catch { pending.abort(error) }
+                    }
                 } completionHandler: { error in
                     if let error { pending.finish(.failure(error)) }
                     else { pending.finish(.success(counter.value)) }
@@ -198,45 +202,99 @@ extension HanlinApplePhotosService {
 
 /// Exactly-once continuation ownership handles cancellation before a request ID
 /// exists, native synchronous completion and callbacks arriving after cancellation.
+/// Resource-stream callbacks retain the caller's sink until every admitted call
+/// exits, even when cancellation or a native error has already chosen the result.
 final class HanlinPhotosPending<Value: Sendable>: @unchecked Sendable {
     private let lock = NSLock()
     private var continuation: CheckedContinuation<Value, Error>?
     private var terminal: Result<Value, Error>?
     private var nativeCancellation: (@Sendable () -> Void)?
     private var abortNative = false
+    private var activeCalls = 0
+
     var isFinished: Bool { lock.withLock { terminal != nil } }
+
     func install(_ value: CheckedContinuation<Value, Error>) {
         let result = lock.withLock { () -> Result<Value, Error>? in
-            if let terminal { return terminal }
+            if let terminal, activeCalls == 0 { return terminal }
             continuation = value; return nil
         }
         if let result { value.resume(with: result) }
     }
+
+    /// Admit under the same lock that selects the terminal result. External
+    /// callbacks run outside the lock and may synchronously cancel this request.
+    @discardableResult
+    func withCallback(_ body: () -> Void) -> Bool {
+        let admitted = lock.withLock {
+            guard terminal == nil else { return false }
+            activeCalls += 1
+            return true
+        }
+        guard admitted else { return false }
+        defer { releaseCall() }
+        body()
+        return true
+    }
+
     func installNativeCancellation(_ action: @escaping @Sendable () -> Void) {
         let run = lock.withLock { () -> Bool in
-            if abortNative { return true }
+            if abortNative {
+                activeCalls += 1
+                return true
+            }
             if terminal == nil { nativeCancellation = action }
             return false
         }
-        if run { action() }
+        if run {
+            defer { releaseCall() }
+            action()
+        }
     }
+
     func finish(_ result: Result<Value, Error>) {
-        let target = lock.withLock { () -> CheckedContinuation<Value, Error>? in
+        let ready = lock.withLock { () -> (CheckedContinuation<Value, Error>, Result<Value, Error>)? in
             guard terminal == nil else { return nil }
-            terminal = result; let value = continuation; continuation = nil; nativeCancellation = nil; return value
+            terminal = result
+            nativeCancellation = nil
+            return takeReadyContinuation()
         }
-        target?.resume(with: result)
+        if let ready { ready.0.resume(with: ready.1) }
     }
+
     func cancel() { abort(CancellationError()) }
+
     func abort(_ error: Error) {
-        let state = lock.withLock { () -> (CheckedContinuation<Value, Error>?, (@Sendable () -> Void)?) in
-            guard terminal == nil else { return (nil, nil) }
-            abortNative = true; terminal = .failure(error)
-            let value = continuation, action = nativeCancellation
-            continuation = nil; nativeCancellation = nil
-            return (value, action)
+        let state = lock.withLock { () -> (accepted: Bool, action: (@Sendable () -> Void)?) in
+            guard terminal == nil else { return (false, nil) }
+            abortNative = true
+            terminal = .failure(error)
+            let action = nativeCancellation
+            nativeCancellation = nil
+            // Preserve the original ordering: native cancellation returns
+            // before the caller can regain ownership of its sink.
+            activeCalls += 1
+            return (true, action)
         }
-        state.1?(); state.0?.resume(throwing: error)
+        guard state.accepted else { return }
+        defer { releaseCall() }
+        state.action?()
+    }
+
+    private func releaseCall() {
+        let ready = lock.withLock {
+            precondition(activeCalls > 0)
+            activeCalls -= 1
+            return takeReadyContinuation()
+        }
+        if let ready { ready.0.resume(with: ready.1) }
+    }
+
+    /// Called only while holding lock; the continuation is removed exactly once.
+    private func takeReadyContinuation() -> (CheckedContinuation<Value, Error>, Result<Value, Error>)? {
+        guard activeCalls == 0, let terminal, let continuation else { return nil }
+        self.continuation = nil
+        return (continuation, terminal)
     }
 }
 private final class HanlinPhotosByteCounter: @unchecked Sendable {
