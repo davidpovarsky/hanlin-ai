@@ -12,7 +12,7 @@ import SwiftUI
 /// NativePresentation executor and HanlinMiniAppShareSession.
 @MainActor
 final class HanlinMiniAppOpenUIPresentation: ObservableObject {
-    let prepared: HanlinPreparedRichPresentation
+    private(set) var prepared: HanlinPreparedRichPresentation
     let store: HanlinScriptExtensionStore
     let state: MessageOpenUIStateStore
     let part: MessageRichPart
@@ -125,7 +125,11 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
         guard snapshot.identity == state.identity, snapshot.profile == state.profile else {
             throw OpenUICommitError.replaced
         }
-        _ = try HanlinMiniAppOpenUIValues.platformState(snapshot.values)
+        let values = try HanlinMiniAppOpenUIValues.platformState(snapshot.values)
+        // The original state store calls this synchronously before replacing its
+        // values or acknowledging renderer input. A failed CAS/write leaves both
+        // its accepted state and our current prepared revision unchanged.
+        prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)
     }
 
     func rejectHostAction(_ action: PresentationAction, lease: UUID) throws -> PresentationValue {
@@ -142,8 +146,9 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
     /// marked/native input on its own mounted view before the original transport
     /// freezes its frontier. This returns values only; it cannot mark success.
     ///
-    /// The caller must stage these values with the original CAS, then confirm
-    /// the returned revision. It owns the committed winner and cancellation.
+    /// Accepted input has already been durably staged by validateRendererState.
+    /// The caller still stages these final values with the latest prepared CAS,
+    /// then confirms its returned revision. It owns the terminal winner.
     func acknowledgedValues(
         endingInput: @MainActor () throws -> Void
     ) async throws -> [String: HanlinValue] {
