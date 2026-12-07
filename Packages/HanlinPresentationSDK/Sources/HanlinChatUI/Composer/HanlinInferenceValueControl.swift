@@ -81,17 +81,18 @@ public struct HanlinInferenceValueControl: View {
                 ZStack {
                     Capsule().fill(Color.secondary.opacity(0.13))
                         .frame(width: width,height: 6).position(x: inset+width/2,y: 26)
-                    GlassEffectContainer(spacing: 8) {
+                    ZStack {
                         if fill > 0.5 {
                             Capsule().fill(HanlinMorphStyle.azure.opacity(0.58))
                                 .frame(width: fill,height: 7).position(x: (x+start)/2,y: 26)
                         }
-                        Circle().fill(reduceTransparency ? Color(uiColor: .secondarySystemBackground) : .clear)
+                        Circle().fill(reduceTransparency ? Color(uiColor: .secondarySystemBackground) : Color(uiColor: .systemBackground).opacity(0.65))
                             .frame(width: touching ? 34 : 28,height: touching ? 34 : 28)
                             .glassEffect(reduceTransparency ? .identity : .regular, in: Circle())
                             .overlay { Circle().strokeBorder(HanlinMorphStyle.azure.opacity(0.24),lineWidth: 0.7) }
                             .position(x: x,y: 26)
                     }
+                    .frame(width: geo.size.width,height: geo.size.height)
                 }
                 .frame(maxWidth: .infinity,maxHeight: .infinity)
                 .contentShape(Rectangle())

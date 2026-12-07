@@ -79,8 +79,9 @@ struct LabRemoteHistorySection: View {
     var body: some View {
         Section {
             if history.showsSkeleton {
-                HanlinConversationLoadingRows(count: 5,label: hebrew ? "טוען שיחות לדוגמה" : "Loading sample conversations")
-                    .listRowSeparator(.hidden)
+                ForEach(0..<5,id: \.self) { _ in
+                    HanlinConversationLoadingRows(count: 1,label: hebrew ? "טוען שיחות לדוגמה" : "Loading sample conversations")
+                }
             } else {
                 ForEach(history.records) { record in
                     Button { open(record) } label: {

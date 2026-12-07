@@ -1023,7 +1023,7 @@ private struct LabExperimentRoot: View {
             #endif
         }
         .task(id: remoteHistory.requestID) {
-            if let id = remoteHistory.requestID { await remoteHistory.load(id,hebrew: hebrew) }
+            if let id = remoteHistory.requestID { await remoteHistory.load(id,hebrew: hebrew,delay: .seconds(5)) }
         }
         .sheet(item: $remotePreview) { record in
             NavigationStack {
@@ -1647,14 +1647,15 @@ private struct LabChat: View {
                                     indexAllMessages.toggle()
                                     indexSelection = nil
                                 } label: {
-                                    Image(systemName: indexAllMessages ? "text.bubble" : "person.crop.circle")
+                                    Image(systemName: indexAllMessages ? "text.bubble" : "person.crop.circle").frame(width: 44,height: 44).contentShape(Rectangle())
                                 }
                                 .accessibilityLabel(hebrew ? "שנה סינון הודעות" : "Change message filter")
                                 .accessibilityIdentifier("lab-index-filter")
-                                Button { showsMessageIndex = false } label: { Image(systemName: "xmark") }
+                                Button { showsMessageIndex = false } label: { Image(systemName: "xmark").frame(width: 44,height: 44).contentShape(Rectangle()) }
+                                    .accessibilityLabel(hebrew ? "סגור ניווט" : "Close navigation")
                                     .accessibilityIdentifier("lab-index-close")
                             }
-                            .buttonStyle(.borderless).font(.caption)
+                            .buttonStyle(.plain).font(.caption)
                             HanlinMessageIndexScrubber(entries: messageIndexEntries,selection: $indexSelection,
                                 hebrew: hebrew,onSelect: navigateToMessage)
                         }
@@ -2065,7 +2066,7 @@ private struct LabMessageRow: View {
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         .chatMessagePreviewSource(presentPreview)
                     if let run = message.agentRun {
-                        HanlinAgentActivityView(snapshot: .init(run: run,
+                        HanlinAgentActivityView(snapshot: .init(run: HanlinPublicWorkPlan(run: run).activityOutsidePlan(in: run),
                             isActive: session.isCurrent(message.id),
                             hasAnswerText: run.finalAnswerStartedAt != nil),
                             isExpanded: $isActivityExpanded,

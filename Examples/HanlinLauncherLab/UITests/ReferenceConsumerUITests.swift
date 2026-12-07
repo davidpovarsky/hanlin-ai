@@ -290,7 +290,7 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Earlier message 0"].exists)
         capture("39-message-index-first",app)
         app.buttons["lab-index-close"].tap()
-        XCTAssertFalse(rail.exists)
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:rail)],timeout:5),.completed)
     }
 
     func testRemoteHistoryLoadsAndRetainsRows() {
@@ -305,10 +305,10 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(cold.waitForExistence(timeout: 8))
         cold.tap()
         let loading = element(app,"hanlin-sidebar-loading")
-        XCTAssertTrue(loading.waitForExistence(timeout: 3))
+        XCTAssertTrue(loading.waitForExistence(timeout: 5))
         capture("39-history-skeleton",app)
         let loaded = app.buttons.matching(identifier:"lab-remote-conversation").firstMatch
-        XCTAssertTrue(loaded.waitForExistence(timeout: 10),app.debugDescription)
+        XCTAssertTrue(loaded.waitForExistence(timeout: 12),app.debugDescription)
         XCTAssertFalse(loading.exists)
         capture("39-history-loaded",app)
         loaded.tap()

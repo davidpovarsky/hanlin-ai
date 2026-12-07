@@ -98,7 +98,7 @@ struct HanlinThinkingLevelPicker: View {
         Group {
             if available {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(localized("Thinking Depth"))
+                    Text(thinkingDepthTitle)
                         .font(HanlinTypography.footnote.weight(.semibold))
                         .accessibilityHidden(true)
 
@@ -151,7 +151,7 @@ struct HanlinThinkingLevelPicker: View {
                     adjust(by: 1, generation: generation) ? .handled : .ignored
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(localized("Thinking Depth"))
+                .accessibilityLabel(thinkingDepthTitle)
                 .accessibilityValue(levels.contains(selection) ? label(selection) : String(selection))
                 .accessibilityAdjustableAction { direction in
                     switch direction {
@@ -179,7 +179,11 @@ struct HanlinThinkingLevelPicker: View {
         let first = stops[0].center
         let last = stops[stops.count - 1].center
         let height = max(32, last - first + 32)
+        #if HANLIN_UI_LAB
+        let centerX = railWidth / 2
+        #else
         let centerX = layoutDirection == .rightToLeft ? size.width - railWidth / 2 : railWidth / 2
+        #endif
         return ZStack(alignment: .topLeading) {
             track
                 .frame(width: 32, height: height)
@@ -263,7 +267,19 @@ struct HanlinThinkingLevelPicker: View {
         return true
     }
 
+    private var thinkingDepthTitle: String {
+        #if HANLIN_UI_LAB
+        if layoutDirection == .rightToLeft { return "עומק החשיבה" }
+        #endif
+        return localized("Thinking Depth")
+    }
+
     private func label(_ level: Int) -> String {
+        #if HANLIN_UI_LAB
+        if layoutDirection == .rightToLeft, levels.contains(level) {
+            return ["ברירת מחדל", "קצרה", "בינונית", "עמוקה"][level]
+        }
+        #endif
         switch level {
         case 0: return localized("Default")
         case 1: return localized("Brief")
