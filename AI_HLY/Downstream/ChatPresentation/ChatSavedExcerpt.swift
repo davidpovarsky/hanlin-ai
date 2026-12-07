@@ -166,6 +166,52 @@ struct ChatSourceDestination: Sendable, Equatable, Identifiable {
         } else { selection = nil }
     }
 
+
+    /// Revalidate the exact captured rows at action time; UUID lookup alone cannot
+    /// authorize a replacement object or a message moved into another conversation.
+    @MainActor
+    @discardableResult
+    func openOriginalSource(
+        excerpt: ChatSavedExcerpt,
+        record: ChatRecords,
+        message: ChatMessages,
+        in context: ModelContext,
+        perform: @MainActor (ChatRecords, ChatSourceDestination) -> Void
+    ) throws -> Bool {
+        guard excerpt.modelContext === context, !excerpt.isDeleted,
+              record.modelContext === context, !record.isDeleted,
+              message.modelContext === context, !message.isDeleted else { return false }
+
+        let excerptID = excerpt.id
+        let selectedRecordID: UUID? = chatRecordID
+        let selectedMessageID = messageID
+        guard excerpt.chatRecordID == selectedRecordID, excerpt.messageID == selectedMessageID,
+              record.id == selectedRecordID, message.id == selectedMessageID else { return false }
+
+        var excerpts = FetchDescriptor<ChatSavedExcerpt>(predicate: #Predicate { $0.id == excerptID })
+        var records = FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == selectedRecordID })
+        var messages = FetchDescriptor<ChatMessages>(predicate: #Predicate { $0.id == selectedMessageID })
+        excerpts.fetchLimit = 2
+        records.fetchLimit = 2
+        messages.fetchLimit = 2
+        let currentExcerpts = try context.fetch(excerpts)
+        let currentRecords = try context.fetch(records)
+        let currentMessages = try context.fetch(messages)
+        guard currentExcerpts.count == 1, currentExcerpts.first === excerpt,
+              currentRecords.count == 1, currentRecords.first === record,
+              currentMessages.count == 1, currentMessages.first === message,
+              excerpt.modelContext === context, !excerpt.isDeleted,
+              record.modelContext === context, !record.isDeleted,
+              message.modelContext === context, !message.isDeleted,
+              excerpt.chatRecordID == selectedRecordID, excerpt.messageID == selectedMessageID,
+              record.id == selectedRecordID, message.id == selectedMessageID,
+              message.record === record,
+              record.messages?.contains(where: { $0 === message }) == true else { return false }
+
+        perform(record, self)
+        return true
+    }
+
     func matchingSurface(original: String, translation: String) -> Surface? {
         if matchesSnapshot(original) { return .original }
         if !translation.isEmpty, matchesSnapshot(translation) { return .translation }
