@@ -148,7 +148,7 @@ private struct AgentDiagnosticsSessionFile: Identifiable {
 private struct AgentDiagnosticsSessionView: View {
     let file: AgentDiagnosticsSessionFile
     @State private var preparedExport: AgentDiagnosticsExport?
-    @State private var exportDirectory: URL?
+    @State private var exportForCleanup: AgentDiagnosticsExport?
     @State private var exportTask: Task<Void, Never>?
     @State private var exportError: String?
     @State private var isExporting = false
@@ -208,7 +208,7 @@ private struct AgentDiagnosticsSessionView: View {
                         do {
                             let result = try await AgentDiagnosticsExporter.prepareLocally(sessionJSON: input)
                             if Task.isCancelled { result.discard() } else {
-                                exportDirectory = result.directory
+                                exportForCleanup = result
                                 preparedExport = result
                             }
                         } catch is CancellationError { } catch {
@@ -257,8 +257,8 @@ private struct AgentDiagnosticsSessionView: View {
             Text(String(localized: "Only this run will be decrypted in memory with this device's key. Requests and conversation text may contain private information. Nothing is uploaded or executed. Credentials are masked before review; sharing the reviewed report is optional.", bundle: HanlinLocalization.bundle))
         }
         .sheet(item: $preparedExport, onDismiss: {
-            if let exportDirectory { try? FileManager.default.removeItem(at: exportDirectory) }
-            exportDirectory = nil
+            exportForCleanup?.discard()
+            exportForCleanup = nil
             preparedExport = nil
         }) { export in
             NavigationStack {
