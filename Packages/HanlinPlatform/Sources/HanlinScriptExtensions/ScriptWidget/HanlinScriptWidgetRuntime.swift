@@ -187,6 +187,17 @@ public struct HanlinScriptWidgetRuntime: Sendable {
                 presentationEffect.finishRequested = true
                 presentationEffect.replacementText = text
             }
+            let setResult: @convention(block) (String) -> Void = { json in
+                guard case let .object(presentation)? = environment["presentation"],
+                      presentation["kind"] == .string("snippet") else {
+                    completion.finish(.failure(HanlinScriptWidgetError("setResult requires a snippet presentation")))
+                    return
+                }
+                do {
+                    let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8), limits: .unbounded)
+                    presentationEffect.output = try HanlinValue(jsonValue: value)
+                } catch { completion.finish(.failure(error)) }
+            }
             let keyboardEdit: @convention(block) (NSDictionary) -> Void = { value in
                 guard case let .object(presentation)? = environment["presentation"],
                       presentation["kind"] == .string("keyboard") else {
@@ -213,10 +224,22 @@ public struct HanlinScriptWidgetRuntime: Sendable {
             context.setObject(notificationAction, forKeyedSubscript: "__hanlinNotificationAction" as NSString)
             context.setObject(expand, forKeyedSubscript: "__hanlinPresentationExpand" as NSString)
             context.setObject(finish, forKeyedSubscript: "__hanlinPresentationFinish" as NSString)
+            context.setObject(setResult, forKeyedSubscript: "__hanlinPresentationResult" as NSString)
             context.evaluateScript("""
                 globalThis.$presentation = {
                   expandSheet: __hanlinPresentationExpand,
                   finish: text => __hanlinPresentationFinish(text == null ? null : String(text)),
+                  setResult(value) {
+                    const json = JSON.stringify(value, (_key, item) => {
+                      if (item === undefined || typeof item === "function" ||
+                          typeof item === "symbol" || typeof item === "bigint" ||
+                          (typeof item === "number" && !Number.isFinite(item)))
+                        throw new TypeError("setResult requires a JSON value");
+                      return item;
+                    });
+                    if (typeof json !== "string") throw new TypeError("setResult requires a JSON value");
+                    __hanlinPresentationResult(json);
+                  },
                   keyboard: {
                     insertText(text) {
                       if (typeof text !== "string") throw new TypeError("insertText requires a string");
@@ -306,7 +329,7 @@ public struct HanlinScriptWidgetRuntime: Sendable {
             rendered = nil
             dynamicRegions.removeAll()
             context.exceptionHandler = nil
-            for key in ["$render", "$dynamic_island", "$component", "$error", "$storage", "$presentation", "__hanlinPresentationExpand", "__hanlinPresentationFinish", "__hanlinKeyboardEdit", "__hanlinNotificationAction", "__hanlinFinishWidget", "__hanlinGetWidgetValue", "__hanlinSetWidgetValue"] {
+            for key in ["$render", "$dynamic_island", "$component", "$error", "$storage", "$presentation", "__hanlinPresentationExpand", "__hanlinPresentationFinish", "__hanlinPresentationResult", "__hanlinKeyboardEdit", "__hanlinNotificationAction", "__hanlinFinishWidget", "__hanlinGetWidgetValue", "__hanlinSetWidgetValue"] {
                 context.setObject(nil, forKeyedSubscript: key as NSString)
             }
         }
