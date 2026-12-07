@@ -35,9 +35,9 @@ struct LabMessage: Identifiable {
     var agentRun: AgentRun? = nil
     var activityState: MessageOpenUIStateStore? = nil
     var a2uiSession: HanlinA2UISession? = nil
-    var isCopied = false
-    var copyFeedback = false
-    var copyGeneration = UUID()
+    let messageCopyFeedback = HanlinMessageCopyFeedback()
+    @MainActor var isCopied: Bool { messageCopyFeedback.isCopied }
+    @MainActor var copyFeedback: Bool { messageCopyFeedback.feedbackPulse }
 }
 
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
@@ -261,21 +261,13 @@ final class LabSession {
     func copyMessage(_ id: UUID, text: String) {
         guard let index = messages.firstIndex(where: { $0.id == id }) else { return }
         UIPasteboard.general.string = text
-        let token = UUID()
-        messages[index].copyGeneration = token
-        messages[index].isCopied = true
-        messages[index].copyFeedback.toggle()
-        Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(3))
-            guard let self, let index = self.messages.firstIndex(where: { $0.id == id }),
-                  self.messages[index].copyGeneration == token else { return }
-            self.messages[index].isCopied = false
-        }
+        messages[index].messageCopyFeedback.recordCopy()
     }
 
     func deleteMessage(_ id: UUID) {
         if isCurrent(id) || pendingSendUserID == id || isPendingResponse(id) { stop() }
         if let message = messages.first(where: { $0.id == id }) {
+            message.messageCopyFeedback.reset()
             message.a2uiSession?.close()
             message.fileAttachments.forEach { $0.retire() }
         }
