@@ -346,8 +346,10 @@ struct HanlinCompactChatWorkspace: View {
             // reveal host owns the bottom actions and their hit region across
             // an iPad window resize, outside the list destination's inset.
             VStack(spacing: 0) {
-                NavigationStack {
-                    historySidebarContent
+                HanlinCompactHistoryNavigationHost {
+                    NavigationStack {
+                        historySidebarContent
+                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -1414,5 +1416,48 @@ private extension View {
         #else
         self
         #endif
+    }
+}
+
+/// A native hosting boundary for the iPad History navigation surface.
+/// Its original SwiftUI list, toolbar and actions remain together; the retained
+/// workspace and composer continue to belong to their existing whole-window host.
+@MainActor
+private struct HanlinCompactHistoryNavigationHost<Content: View>: UIViewControllerRepresentable {
+    var content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    struct HostedContent: View {
+        var content: Content
+        var environment: EnvironmentValues
+
+        var body: some View {
+            content.environment(\.self, environment)
+        }
+    }
+
+    func makeUIViewController(context: Context) -> UIHostingController<HostedContent> {
+        let controller = UIHostingController(
+            rootView: HostedContent(content: content, environment: context.environment))
+        controller.view.backgroundColor = .clear
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIHostingController<HostedContent>, context: Context) {
+        withTransaction(context.transaction) {
+            controller.rootView = HostedContent(content: content, environment: context.environment)
+        }
+    }
+
+    func sizeThatFits(
+        _ proposal: ProposedViewSize,
+        uiViewController: UIHostingController<HostedContent>,
+        context: Context
+    ) -> CGSize? {
+        guard let width = proposal.width, let height = proposal.height else { return nil }
+        return CGSize(width: width, height: height)
     }
 }
