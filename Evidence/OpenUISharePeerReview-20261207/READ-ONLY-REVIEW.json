@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "read-only-source-review",
+  "reviewer": "/root/miniapps_share",
+  "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+  "reviewed_at_utc": "2026-12-07T21:57:05Z",
+  "scope": {
+    "upper_source_cut": "893bd371b0add6686e81daa01617d9bbae1281af",
+    "lower_source_cut": "12c2a9a595d4d35a072b85821baafec7345421ca",
+    "authored_upper_methods": 26,
+    "authored_upper_expanded_cases": 37,
+    "mounted_upper_expanded_cases": 8,
+    "authored_lower_methods": 10,
+    "authored_total_expanded_cases": 47,
+    "native_status": "NOT_RUN",
+    "compiler_execution": false,
+    "source_edits": false
+  },
+  "files": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+      "sha256": "2863457d2496f81fe2cfefc286ce3632178b862cce64927728cdcdbc2ed4cf9c"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "sha256": "fa2e0494640273b4cce954844e2ea2aee936e3015529b327009ee7f5375c3578"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "sha256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "sha256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "fbf0df7814f21c111ee10c2d92da83458dd40a120ff3abb332dce48c9b006ae8"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "sha256": "7ea3cf63214970d6ded5d8bbfe15359bd779d57df7250d5a0a5e0d61165fed94"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "sha256": "8129f4539bd53c83452ffbe7d5d818550bd8143dfa4594447228fbb51ced5214"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8"
+    }
+  ],
+  "official_sdk_readback": {
+    "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+    "sha256": "543d8c7f7a9e1b3e56da0bb298ccb9d480babf94a0be0fd64ddde539c1224f20",
+    "error_value_requires_equatable_lines": [
+      669,
+      671,
+      724,
+      725
+    ],
+    "closure_error_matcher_lines": [
+      678,
+      681
+    ],
+    "status": "READ_ONLY_INTERFACE_OBSERVED"
+  },
+  "findings": [
+    {
+      "id": "UPPER-ACCESS",
+      "type": "source-compile-blocker",
+      "observed": "Adapter and tests name OpenUICommitError, which is package-scoped in HanlinRichUI; original HanlinPresentationSDK and HanlinAppExtensionsSDK are separate packages.",
+      "source_anchors": [
+        "OpenUICommitScope.swift:7-10",
+        "HanlinMiniAppOpenUIPresentation.swift:141,153,170,172,180,194-195",
+        "HanlinAppExtensionsSDK/Package.swift:18,30-31,47-48"
+      ],
+      "required": "Consume existing public errors without broadening original visibility; preserve actual package identities in qualification.",
+      "owner": "/root/presentation_sdk",
+      "owner_accepted": true
+    },
+    {
+      "id": "UPPER-REQUIRED-ARGUMENT",
+      "type": "source-compile-blocker",
+      "observed": "The rejection test calls public commitPendingChanges(for:) without its required validating closure.",
+      "source_anchors": [
+        "HanlinMiniAppOpenUIPresentationTests.swift:551-553",
+        "OpenUICommitScope.swift:89-90"
+      ],
+      "required": "Pass the deliberate empty validating closure to exercise the original renderer validation callback.",
+      "owner": "/root/presentation_sdk",
+      "owner_accepted": true
+    },
+    {
+      "id": "UPPER-ERROR-MATCHER",
+      "type": "source-compile-blocker",
+      "observed": "Error-value expect macros require Equatable; OpenUICommitError and HanlinNativePresentationError do not declare that conformance.",
+      "required": "Use exact typed enum pattern matchers, with unexpected errors failing the case.",
+      "owner": "/root/presentation_sdk",
+      "owner_accepted": true
+    },
+    {
+      "id": "UPPER-REJECTION-ORACLE",
+      "type": "false-positive-risk",
+      "observed": "The three mounted admission-rejection cases and failedReply currently accept any Error; unrelated timeout/readiness failure can satisfy unchanged-state assertions.",
+      "source_anchors": [
+        "HanlinMiniAppOpenUIPresentationTests.swift:436,551-558",
+        "OpenUIBlock.swift:317-349,617"
+      ],
+      "required": "Bind rejection to the actual original WK reply and expected public validator description; require the unique failed-reply marker. No fabricated ACK.",
+      "owner": "/root/presentation_sdk",
+      "owner_accepted": true
+    },
+    {
+      "id": "LOWER-BINARY-ORACLE",
+      "type": "false-positive-risk",
+      "observed": "removedInstallationAndBinaryDraftAreRejected accepts any Error for a binary draft, so an unrelated store/filesystem error can satisfy that assertion.",
+      "source_anchors": [
+        "HanlinRichPresentationStateTests.swift:removedInstallationAndBinaryDraftAreRejected",
+        "HanlinNativePresentation.swift:310-315,346-349",
+        "HanlinValue.swift:296-300"
+      ],
+      "required": "Require HanlinContractError.binaryNotRepresentable with destination javaScriptBinary64 and path /$result. Validate the original prepared state and unchanged revision/values before removing the installation.",
+      "owner": "/root",
+      "owner_accepted": true
+    },
+    {
+      "id": "LOWER-REMOVAL-ORACLE",
+      "type": "narrowing-suggestion",
+      "observed": "For the exact empty snapshot in this test, contentDescriptor falls through to descriptor and throws unavailable. The additional staleProgram catch is broader than this current path.",
+      "required": "Prefer the exact unavailable case for this frozen path, if retaining that fixture.",
+      "owner": "/root"
+    }
+  ],
+  "confirmed_source_properties": [
+    "Mounted cases use original OpenUIBlock, UIKit UITextField and bundled WK interpreter in a real hosted UIWindowScene; they are component gates, not system Share or Shortcuts execution.",
+    "The held ACK wraps the original commit, waits for its actual result and then delays delivery; its contents are not fabricated.",
+    "State staging happens through the original store lock and revision CAS before native-input acknowledgement. Content binding covers program, profile, result key and allowed surface.",
+    "The lower 10-case source uses public imports and matched public APIs; no lower cross-package mismatch was found.",
+    "An unchanged lower draft retains its revision without another write. Explicit null remains a value. Durable completion remains idempotent and later cancellation does not overwrite it."
+  ],
+  "limits": [
+    "All 47 proposed native cases remain NOT_RUN in these reviewed bytes.",
+    "This review does not qualify actual rendering, resource closure, older SDK compilation, system Share, Shortcuts next-action execution or physical devices.",
+    "Owner corrections are subsequent source cuts and require their own exact source review and original native validation.",
+    "Cold-window1900 evidence and all earlier accepted counts remain separate."
+  ]
+}
