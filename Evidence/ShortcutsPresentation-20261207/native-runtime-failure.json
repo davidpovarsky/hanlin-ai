@@ -1,0 +1,487 @@
+{
+  "scope": "Actual original-source native runtime; this is the failed pre-fix candidate, not release acceptance",
+  "sourceCommits": [
+    "b1c7af8a26ee1af3fe25ecba18e18af766e80239",
+    "ec05a4b4bd1af2dbe05d1a8ac0adf96e22386ba2"
+  ],
+  "sourceManifest": {
+    "Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift": "60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787",
+    "Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+    "Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+    "Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0",
+    "Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift": "131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0",
+    "Sources/HanlinScriptExtensions/HanlinMiniAppCardView.swift": "371b3260a99a490ca36756b4446ddcf279a58c3472b6adad5116100f59db9223",
+    "Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+    "Sources/HanlinScriptExtensions/HanlinShareInvocation.swift": "d224c7023b43f56e8a6cacd3748161b3ff8cf44374db84040b5378038291c393",
+    "Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift": "48ef8e2ec6f03f7556415321b569b08c84c8a4f9da1cebbebc1d5612000dbc2b",
+    "Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+    "Sources/HanlinScriptExtensions/HanlinScriptWidgetControls.swift": "19b69515575e91d74c9215e0b0c68b8c67276f0dd00b183b0a7575dfbf68aa90",
+    "Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift": "1298b4e420292a4e331cad7903f119861ae6df675a4fc90456fbde2bae24efd9",
+    "Sources/HanlinScriptExtensions/HanlinLiveActivityUILayout.swift": "66c09d350448177587f4687feefde5d308aede3d4bc6e2f7e785235ea8a22e1f",
+    "Sources/HanlinScriptExtensions/HanlinManagedStateTransaction.swift": "b0ce80f8f1ccf68cd148134cdbad5f16f67ba3053db6c37110551a9f9e3ed1a1",
+    "Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+    "Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift": "da02231a6919954cfd98af515cd9589b49954c5c0d84014878df747160f4d6cc",
+    "Sources/HanlinScriptExtensions/HanlinScriptLiveActivityController.swift": "99675397879b584e31377583f7ca16868dbb6b03447f359ab6cd9e94dcf7c5ce",
+    "Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift": "f8d8ee315d7af478129a32cbd653a21cd76c7a5ba839985d09d469b6bc5664ad",
+    "Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift": "c3185b8015f5e1e2d464334b4c512b93b3d9989111626a2035f0ee2f742ad5df",
+    "Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+    "Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift": "d53215ffb9fd0d8dc011e9baf3cab0a9164cfcae868c3666192c9fdcddbe8e41",
+    "Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248",
+    "Sources/HanlinScriptExtensions/HanlinNativePresentation.swift": "49e7926c86e41029a72c0dd952395532c40620318bc8553cf5411933204a81df",
+    "Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+    "Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift": "867613ea9cf2785e6eff3caad96c620a8c50d16fd22d266eeda899b7ab784f69",
+    "Sources/HanlinScriptExtensions/HanlinNotificationPresentation.swift": "13e1bc6edb1892c5935e4cb66743b3f31a24c7ed30f49d10cecf07e79c5ac35c",
+    "Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift": "907d22dd5f82be1a011647f508d42d3f9fe1a21d02bb5872f8f3ee7c36a8ab36",
+    "Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift": "6786d5c976ec088a374cd3f62dcd49f67cbefcda881889d860a6e9a49848ab2c",
+    "Sources/HanlinScriptExtensions/HanlinKeychainCredentialStore.swift": "b570d0cd074bc3429f02ad37ac9392fddbf520fa64b45880e39e0607b815e597",
+    "Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift": "0c211cf56adf9ad479b3407d99a1c4a88f233a6a9bf64d8f84c3d48d399d65df",
+    "Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift": "8647abd7e5adf66684c130204f9a03186df4697d29a83b921a5fcf743eacaba5",
+    "Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift": "55483e2e8500c1be80fd0d6c8a1c034be4cfab2014dfaf2160fe8f4fcaa4cd1c",
+    "Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift": "ce2b136f95d1eccfd27fc876e10307133602d673fd42d860816559510b5a5960",
+    "Sources/HanlinScriptExtensions/HanlinScriptWidgetDynamicIsland.swift": "03e1c7b50fde061b576d7610ff0800f583b462ca01ab4673ac8a8e85940e5287",
+    "Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift": "210a1266c9b276cd0865bf9238faec73c8caaf464329a22b2c470f71f6f76706",
+    "Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+    "Sources/HanlinScriptExtensions/Resources/support.bundle/util.js": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+    "Sources/HanlinScriptExtensions/Resources/support.bundle/moment.min.js": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+    "Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsDynamicView.swift": "2af39598371a388df133f71fe02658049e401102429addca084f0a8a4f139281",
+    "Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsViewRenderer.swift": "fb03a5fe6484c8d2edce4c062a118c975300b191a4d8e9344e4a5db37cc2a123",
+    "Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0",
+    "Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetServicesView.swift": "75e3086e3955db3e84986927dc49d8f5655a9366abaef0e11159f43b8023d177",
+    "Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift": "7372481af84e7e8991bbd77dbcf598b7ca09bd204f63ffdcb2c73d6b93dc43e0",
+    "Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetDynamicView.swift": "8e1241685ccf78f906f881fd47894bc46f91bb0504f91b292f8de8d168db25e0",
+    "Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetResources.swift": "28ed2b062341db64975f53781064b7d523640ea5a07ccaa31e351c23635e053d",
+    "Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineGaugeView.swift": "925deb00b1dc893b3bd94fa4890d234c667fe1b131106343ee31b10317e18e46",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementColor.swift": "86332a92b2e49d08cdbddead5ead6b72e21499f7c1b808f33cb3dc74b70fb7f0",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementPoint.swift": "c312b0e86709aed3250b96b1915c37d1bd2754f5cad3040e538cb53cad8779ca",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementGradient.swift": "3e08a463970ed8e8ed63df5f8fb39fee0261f397c0648f1c7849486fca4bc14b",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineRingView.swift": "77738eb7a15cb1ed538510431bc06ea771d518c79a1740c018e509f6ee013f54",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift": "55ef079020840873491c983687a2839b7da84ee80f4270fb7d4ad3b91d1fc1b3",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift": "01700ef51410fbb254fe2d44267c15e1c0e1bd19cbeea6be55807504f722de87",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeText.swift": "441e3b05222c1588ff762ec3074ab7fe485ff55f39082e2fad33a42c117762b4",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeGeneral.swift": "837579d921ec14adfeeac7b4c3b1f341448f2c587a9b0c7c8e5ab74abf3eb5ef",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeCornerRadiusModifier.swift": "45a279c32e99a601cb68654ec9226b328987fd7fc7b140c99c9d3a135d75c39f",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeBackgroundModifier.swift": "f960547f57144faa6b7c607e80bc231a769076256e3376ec7beaa05f0435cd7e",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeClippedModifier.swift": "6cbf7d96d5be2efbd09ca7bf1abc1eecfb5fa98df060b1961d24bc06dc6e9492",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributePaddingModifier.swift": "416a203d7e946bbb8a907b9a01be1835c7646a49776dd277e4e225d4a313f188",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeFrameModifier.swift": "57ebbad1315c3fbc86b48aec79f5e8c2a14bfc8209eee3ca09384a9854d5e9f2",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeOpacityModifier.swift": "43affb943131baea0a4b5dd0c7ba817f29863cdbd93d3ef4111fdb013e3248fd",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotation3DEffectModifier.swift": "5fe5feb87c529694157a277c9305ca29280b2ec080bee93bf764c761c7c7e927",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeShadowModifier.swift": "5b7dfa96d2251454f6cd8f05bc6af9a18dfa69b0ceebfd048aa5e93ab3683eb7",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotationEffectModifier.swift": "0fcbb02e023eafae89323e31db6ea41d7e385126d1ca9031e127262149e09ec3",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ScriptWidgetAttributeAnimationModifier.swift": "7ace3ba526338edd6e2762945c29d2d8e84f88420394c8ce80ec23efac2dfcf8",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift": "5055ea7277afe42bf3fc914bd1fe4462722cf68a1e67ca24b8177f8900b3772e",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/SwingAnimationModifier.swift": "e1106f90fd48eca8b26b21bdc576f088991c855ad3ce47fcc1e964ccb75be0ed",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Image/ScriptWidgetAttributeImageModifier.swift": "e56758652d71ab08cec689c82320af4bea8612fc7417618a2a19702db165098d",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeForegroundModifier.swift": "59020ef3cb119759d208e79270bd2c047e5cb69358c14edeb6ca8290ea0ea901",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeFontModifier.swift": "dbf56b866365155530809fb49efcffbcfed7240ae3183fe18e9c9dbcf411d4ca",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeTextAlignmentModifier.swift": "7b7b20487bfc956c42ce0b33298a8f0a7c12de08c1a597bb2c763b97dbf5fb17",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Debug/ScriptWidgetAttributeDebugModeModifier.swift": "79de4d21274385da3ff06a1083e69990f8da50d3008d9bd4441156e7bd70c4c4",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGif.swift": "8aeead9cd540e565ab6b1cd2f168ad0001701cc30e583786d7a7bffcf61ce06d",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagLink.swift": "94fef7c6700785d51d46d321d385e483f3c9b5c6175bcb17dad72f86b0b4817a",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagStack.swift": "88bc7858b237c269ea5551cefd5ba9ea014897f2d4d6032f171a5db43a3a9b2f",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagExtras.swift": "4d1267a89e671b81a3c34e0f44680465956af24c0a60b650297870f64c51fd85",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagSpacer.swift": "a04e4665e5ee585b7936027be34d4a724c1aaabf5fcc8cb1934941b1b497143b",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagDate.swift": "1247f4d44e566d3c2a08dc9d674a7fc08ecac6b16737cc39bf1892fdb9286446",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagImage.swift": "d075f2e5e2776f859695160b1482fa99600589234aaf340ef03ae38b8fb5f0e3",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagZStack.swift": "70424ae1eb2dd629ce1b59c30f96ce2fdfe517c82ea6f8d14cdf5e9788f3cd7b",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift": "74087e81c5fd3c5cac536c945410b668c72112a58f05e37708524200aea456b8",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagText.swift": "0aeb8bcb8953c39cc4a1f440e66ff07281c34203fd79d982feba09d062fe9549",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagShape.swift": "39ffb53d22a1a01fce310e3503d828478341aec60bffe425e21ea65bc2d60ac8",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagChart.swift": "9b77de749cc363bcb7147375730313b9278ea4f10a375b7fd8e541bcfccf961f",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c",
+    "Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGrid.swift": "14a57077b13cfb47bd485a752ae27870aca8b213daba44da85f5578e63addbf5",
+    "Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift": "c60f5f197164257437210ad0f299f94ea18be16866768660a1d14375884692ca",
+    "Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift": "baa42f922a8b37ea95c07d28cad6521091c19cd043bcb1485159175e45fc2e1c",
+    "Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+    "Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift": "90c901c03a7efc36667fd561afb31a91738d85c9aebb38b432aa0ad181146841"
+  },
+  "devices": [
+    {
+      "architecture": "arm64",
+      "deviceId": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "deviceName": "Hanlin-Shortcuts-3be487f3-native",
+      "modelName": "iPhone 18 Pro",
+      "osBuildNumber": "24B8117",
+      "osVersion": "27.2",
+      "platform": "iOS Simulator"
+    }
+  ],
+  "testMethodCount": 35,
+  "executedCaseCount": 64,
+  "caseCounts": {
+    "Passed": 55,
+    "Failed": 9
+  },
+  "suiteCounts": {
+    "HanlinExpoNativePresentationToggleTests": {
+      "Passed": 8
+    },
+    "HanlinGetInvocationResultTests": {
+      "Passed": 14
+    },
+    "HanlinNativeSnippetConfirmationTests": {
+      "Failed": 9,
+      "Passed": 9
+    },
+    "HanlinSharedMiniAppRequestTests": {
+      "Passed": 24
+    }
+  },
+  "caseResults": [
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/intendedValuePersistsWithoutInvertingRetries(kind:)?args=fba335967c1e04d6b4ef62b7b4365cea080f9c563ba4023e814fdf0590712a8f",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/intendedValuePersistsWithoutInvertingRetries(kind:)?args=89cb48b45678edd066d12177a169f6834aa8884aafcfa5dae9cb965528c5be13",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/intendedValuePersistsWithoutInvertingRetries(kind:)?args=78ca22782eafe06bb41f655708b62015022e05edc16618f0df7041f5cbb2fb02",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/intendedValuePersistsWithoutInvertingRetries(kind:)?args=1a04b34f2a29af1635d7e45896610e30ead5d219f465d76e39f7b00ce98d6855",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/buttonsKeepTheOriginalPressPath(kind:)?args=fba335967c1e04d6b4ef62b7b4365cea080f9c563ba4023e814fdf0590712a8f",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/buttonsKeepTheOriginalPressPath(kind:)?args=89cb48b45678edd066d12177a169f6834aa8884aafcfa5dae9cb965528c5be13",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/buttonsKeepTheOriginalPressPath(kind:)?args=78ca22782eafe06bb41f655708b62015022e05edc16618f0df7041f5cbb2fb02",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinExpoNativePresentationToggleTests/buttonsKeepTheOriginalPressPath(kind:)?args=1a04b34f2a29af1635d7e45896610e30ead5d219f465d76e39f7b00ce98d6855",
+      "result": "Passed",
+      "suite": "HanlinExpoNativePresentationToggleTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier()",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/originalReceiptReturnsNativeBytesOrLosslessJSON(value:)?args=12aeba84e08647d08e588a7b664e0425ec286d8ce2c1cc605d967fc8faa61247",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/originalReceiptReturnsNativeBytesOrLosslessJSON(value:)?args=4396e150debcef4a72f24dfbd5287ab7e58de677029f8a6ce70ba8b39ee6d673",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/originalReceiptReturnsNativeBytesOrLosslessJSON(value:)?args=e633bb9d58d487f101da32055542853dd11c25f6b6adc37e46f53a44ee322f4c",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/originalReceiptReturnsNativeBytesOrLosslessJSON(value:)?args=09b778283ebebc30124bb8a822ba42a7afc51462f762e078d584f22293be9c03",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded()",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults()",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/terminalFailuresNeverExposeAValue(status:)?args=dd5aa1af078b77bab6e631d3d267c24c5db786f32b78ea00bd1188919596348e",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/terminalFailuresNeverExposeAValue(status:)?args=1dabed06d716e646e62a51ab3836212a80a7b7bfa023ef2be12b59468bb51a16",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/terminalFailuresNeverExposeAValue(status:)?args=33d04bd775e7b6c6436742508b41fa693a15bd2c902fcd994253392abd717740",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/terminalFailuresNeverExposeAValue(status:)?args=a1471ac638b73a487764b3c7da3d7d485ec9de2cb036a1473ab36d7490624ffb",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/terminalFailuresNeverExposeAValue(status:)?args=f8a2563c3d6855f5c6128a160190711c01bd82838900e04ea21e34a580f72c0f",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes()",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinGetInvocationResultTests/parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback()",
+      "result": "Passed",
+      "suite": "HanlinGetInvocationResultTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/expoOutputRoundTrip()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/displayedRevisionFencesCallbacks()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/cancellationTombstone()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/cancellationAfterInteraction()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/explicitOutputOnly()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/immutableSessionRequest()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/backwardsCompatibleEncoding()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/oldPersistedSessionMigration()",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/missingRevisionCannotInvokeConfirmedAction()",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/scriptWidgetOutput()",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/scriptWidgetRejectsNonJSON(expression:)?args=e3ba153f3eaf403ed001395f8e0bc0216d69257e424702681b4618432a4f0995",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/scriptWidgetRejectsNonJSON(expression:)?args=0c37009f2e42f1ae2855e436dcdb55175d5c9b4b8a0eb8f3d498187319f6915c",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/scriptWidgetRejectsNonJSON(expression:)?args=3d91bcbe39170cda357c787204567d3acd30e48a0e04cd4c586ebb51e39fbd74",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/scriptWidgetRejectsNonJSON(expression:)?args=8832c23fc14920027a721e7d09588179b6e4e010531653677eb5717873a17988",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/scriptWidgetRejectsNonJSON(expression:)?args=cf939b398b75f0a65d78fbc06aaf35308fa67b9dd3dd0de3a961c4796f1be0e6",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/shareUsesOriginalSession(scriptWidget:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "Failed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/shareUsesOriginalSession(scriptWidget:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinNativeSnippetConfirmationTests/shareOutputAdmission()",
+      "result": "Passed",
+      "suite": "HanlinNativeSnippetConfirmationTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/prepareAndDecodePreserveTheInputWithoutQueueingOrRunningTheProgram()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/changedTextForTheSameUUIDIsRejectedByTheOriginalQueue(canonicallyEquivalent:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/changedTextForTheSameUUIDIsRejectedByTheOriginalQueue(canonicallyEquivalent:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/repeatedDeliveryOfTheSameFileKeepsTheOriginalExecutorReceipt()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/futureCreationIsRejectedBeforeAnyQueueAdmission()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/expiryAndTheOriginalMaximumLifetimeAreEnforced()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/theCurrentInstalledPublicationOwnsAdmission(change:)?args=431306028423d818e2d68964bd33f8502f60a801476d5f582ddc920e1daa81ee",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/theCurrentInstalledPublicationOwnsAdmission(change:)?args=f693b9deb860600fb93d749df324c55991afe7eba6300113ab381339b23d12d5",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/theCurrentInstalledPublicationOwnsAdmission(change:)?args=521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/theCurrentInstalledPublicationOwnsAdmission(change:)?args=fafc4fb07c7c1b9dd4f30fa66146033deb76d1d9290b7659aa6066e616e791b4",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/theCurrentInstalledPublicationOwnsAdmission(change:)?args=14e6f0d544542924ebf27cb8a6e50339955b4599e379a7fda5bacd69efa20ee0",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/duplicateKeysUseTheOriginalStrictParser()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/encodedByteBudgetIsCheckedBeforeAdmission()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/ordinaryJSONIsNotAMiniAppRequest(json:)?args=85bbe569c7761a94b3cfa07e8ba6725ae9804f5e52c29e379c2b1b96e996910d",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/ordinaryJSONIsNotAMiniAppRequest(json:)?args=359808bd4d5ac597865f17efe9b4ee735767abe7bf4e7288b3387e732a7afe14",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/ordinaryJSONIsNotAMiniAppRequest(json:)?args=87a7ca6bff756936dbc8329fab52e83a0ae7c88d99ecb8ff30d875b30811f675",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/ordinaryJSONIsNotAMiniAppRequest(json:)?args=131a2982d4a2a8a81b30e338e793d654510ed415a89c50bc0d59eb384f548812",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/unknownSchemaDoesNotExecuteOrMigrateTheRequest()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/shareDeliveryCannotBecomeAnImplicitForegroundRequest(field:)?args=3c2d70b4e948e76350ee18da4d272a1742225d5d6106b9755529e07d514a9954",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/shareDeliveryCannotBecomeAnImplicitForegroundRequest(field:)?args=ecd8238b2c4c0f6817a2ed207183b435c438885a8db993e4d32beaf1a7574dec",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/shareDeliveryCannotBecomeAnImplicitForegroundRequest(field:)?args=b72b0d835e4f8798c7949e1556be2610ba52cd65c3369ce78438b0228dd063ee",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/shareDeliveryCannotBecomeAnImplicitForegroundRequest(field:)?args=073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/anUnboundInputPayloadCannotReachTheNativePresentation()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    },
+    {
+      "identifier": "HanlinSharedMiniAppRequestTests/aChangedImmutableProgramIsRejectedByTheOriginalArtifactVerifier()",
+      "result": "Passed",
+      "suite": "HanlinSharedMiniAppRequestTests"
+    }
+  ],
+  "execution": {
+    "status": "FAIL",
+    "returncode": 65,
+    "seconds": 124.87743186950684,
+    "timedOut": false,
+    "fatalMissingResource": false,
+    "group": 78029,
+    "ownedGroupEmpty": true,
+    "sourceUnchanged": true,
+    "binariesUnchanged": true,
+    "descriptorUnchanged": true,
+    "resultBundleExists": true,
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "summaryExtractionReturncode": 0,
+    "testsExtractionReturncode": 0,
+    "ownedShutdownReturncode": 149,
+    "ownedShutdownOutput": "An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):\nUnable to shutdown device in current state: Shutdown\n"
+  },
+  "testBinaries": [
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "sha256": "c6f73ae62c9cafef637a44b16d31f430b56fe07cd014797b1dc2af8ec79ea797"
+    }
+  ],
+  "descriptorSHA256": "0102f23132f79c6b7ba47e534ebc647c557df1a5518bb9c86aceb678c11c88fc",
+  "artifactRoot": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/execution03",
+  "artifactHashes": {
+    "tests.json": "33911ddae302efd78dfa4d23e9fecdba5fe76cabbf3635246e529dd390d300b4",
+    "summary.json": "d2c4c3223aea320ed40436b45708ab130025c8130568391b005ac11cbe7bc5e1",
+    "test.log": "7c7d4b40269cc5cc238222a0676180d9bdba65209a95170810b538126089a5aa",
+    "ORIGINAL-RESOURCE-CLOSURE.json": "7b1fe8b0e5c591bc1d8d765005d8fd5ff49528d3f28b10cd3750f23faf4c1d60"
+  },
+  "failureExplanation": "Effect ordinary JSON decoded as tagged HanlinJSONValue; explicit null failed likewise. All nine native lifecycle issues preserved; source adapter correction required."
+}

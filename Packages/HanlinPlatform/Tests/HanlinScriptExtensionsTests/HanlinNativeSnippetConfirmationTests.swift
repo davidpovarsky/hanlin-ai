@@ -237,6 +237,33 @@ struct HanlinNativeSnippetConfirmationTests {
         }
     }
 
+    @Test("The original ordinary-JSON adapter preserves output types and tagged persistence")
+    func ordinaryOutputCodec() throws {
+        let samples: [HanlinValue] = [
+            .null, .bool(true), .bool(false), .integer(Int64.max),
+            .integer(9_007_199_254_740_993), .string("שלום"),
+            .object(["nested": .array([.null, .bool(true), .integer(-42)])])
+        ]
+        for output in samples {
+            var effect = HanlinNativePresentationEffect()
+            effect.output = output
+            let data = try JSONEncoder().encode(effect)
+            let plain = try HanlinJSONValue.decodeCanonicalJSON(data)
+            guard case .object(let members) = plain else {
+                Issue.record("Effect was not an ordinary JSON object")
+                continue
+            }
+            let expected = try output.jsonValue()
+            #expect(members["output"] == expected)
+            let decoded = try JSONDecoder().decode(HanlinNativePresentationEffect.self, from: data)
+            #expect(decoded.output == output)
+            // Persisted native values keep their original tagged representation.
+            let tagged = try JSONEncoder().encode(output)
+            let persisted = try JSONDecoder().decode(HanlinValue.self, from: tagged)
+            #expect(persisted == output)
+        }
+    }
+
     private func command(_ execution: HanlinNativePresentationExecution,
                          nonce: String) throws -> HanlinWidgetActionCommand {
         guard case let .expo(_, context) = execution.prepared else { throw HanlinNativePresentationError.invalidState }
