@@ -1,4 +1,6 @@
 import HanlinLocalization
+import HanlinProductSplit
+import UIKit
 import SwiftData
 import SwiftUI
 import TorahLibraryKit
@@ -45,6 +47,7 @@ public struct HanlinApplicationScene: Scene {
     }
 
     @State private var deepLinkTarget: String? = nil
+    @State private var packageIngressError: String?
     @Environment(\.scenePhase) private var scenePhase
 
     public var body: some Scene {
@@ -67,7 +70,17 @@ public struct HanlinApplicationScene: Scene {
                     Task { await context.handleScenePhase(newPhase) }
                 }
                 .onOpenURL { url in
-                    if url.scheme == "chavrusachat", url.host == "miniapp-authoring" {
+                    if url.isFileURL, Bundle.main.bundleIdentifier == "com.itorah.chavrusachat",
+                       HanlinSharedPackageAdmission.extensions.contains(url.pathExtension.lowercased()) {
+                        HanlinPackageIngressCoordinator.shared.stage(url, configuration: .miniapps) { error in
+                            if let error { packageIngressError = error.localizedDescription }
+                            else {
+                                UIApplication.shared.open(SplitCompanionCatalogRoute.url, options: [:]) { opened in
+                                    if !opened { packageIngressError = "The package is saved. Open Hanlin MiniApps to review it." }
+                                }
+                            }
+                        }
+                    } else if url.scheme == "chavrusachat", url.host == "miniapp-authoring" {
                         let repairs = MiniAppRepairCoordinator.shared
                         if let claim = repairs.claim(url, window: receivingWindowID) {
                             Task { @MainActor in
@@ -92,6 +105,12 @@ public struct HanlinApplicationScene: Scene {
                         )
                     }
                 }
+                .alert("Package import unavailable", isPresented: Binding(
+                    get: { packageIngressError != nil },
+                    set: { if !$0 { packageIngressError = nil } }
+                )) {
+                    Button("OK") { packageIngressError = nil }
+                } message: { Text(packageIngressError ?? "") }
             }
         }
 

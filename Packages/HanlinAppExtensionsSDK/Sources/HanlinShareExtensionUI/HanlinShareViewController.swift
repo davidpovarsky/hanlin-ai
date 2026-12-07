@@ -3,6 +3,7 @@ import HanlinExtensionContracts
 import HanlinLocalization
 import HanlinScriptStore
 import UIKit
+import CoreFoundation
 
 open class HanlinShareViewController: UIViewController {
     private let suppliedConfiguration: HanlinExtensionHostConfiguration?
@@ -90,6 +91,12 @@ open class HanlinShareViewController: UIViewController {
             try Task.checkCancellation()
             _ = try store.commit(batchID, items: items)
             staging = nil
+            // If MiniApps is already running (e.g. iPad split view), let the
+            // host notice the committed batch. Otherwise its next activation
+            // scans the same durable store; never open an app via private APIs.
+            CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                CFNotificationName("com.hanlin.miniapps.package-ingress" as CFString),
+                nil, nil, true)
             let hasErrors = items.contains { $0.content == .rejected }
             statusLabel.text = hasErrors
                 ? String(localized: "Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.", bundle: HanlinLocalization.bundle)
