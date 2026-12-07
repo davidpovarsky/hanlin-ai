@@ -1,0 +1,11 @@
+{
+  "atUTC": "2026-12-07T16:29:44.117346+00:00",
+  "reason": "The nonshipping focused adapter must use original package tools6.2 to declare macOS.v26; native Swift6 mode and product sources are unchanged.",
+  "originalToolsHeader": "// swift-tools-version: 6.2",
+  "beforeSHA256": "58a7952b73953a99274ad03aa0df187bdfa93d29c30d1a1cf68686669d2854cb",
+  "afterSHA256": "bf109a1cacac79a5ad138843ee1ba521bb9fc298758eda1ae36aca72d729d6a9",
+  "before": "// swift-tools-version: 6.0\nimport PackageDescription\n// Focused native test adapter: original complete source target and unchanged\n// target resource declaration; no substitute types or implementation stubs.\nlet package = Package(\n    name: \"HanlinShortcutJSONBoundsQualification\",\n    defaultLocalization: \"en\",\n    platforms: [.macOS(.v26)],\n    products: [.library(name: \"HanlinPlatformContracts\", targets: [\"HanlinPlatformContracts\"])],\n    targets: [\n        .target(name: \"HanlinPlatformContracts\", resources: [.process(\"Resources\")]),\n        .testTarget(name: \"HanlinPlatformContractsTests\",\n                    dependencies: [\"HanlinPlatformContracts\"])\n    ],\n    swiftLanguageModes: [.v6]\n)\n",
+  "after": "// swift-tools-version: 6.2\nimport PackageDescription\n// Focused native test adapter: original complete source target and unchanged\n// target resource declaration; no substitute types or implementation stubs.\nlet package = Package(\n    name: \"HanlinShortcutJSONBoundsQualification\",\n    defaultLocalization: \"en\",\n    platforms: [.macOS(.v26)],\n    products: [.library(name: \"HanlinPlatformContracts\", targets: [\"HanlinPlatformContracts\"])],\n    targets: [\n        .target(name: \"HanlinPlatformContracts\", resources: [.process(\"Resources\")]),\n        .testTarget(name: \"HanlinPlatformContractsTests\",\n                    dependencies: [\"HanlinPlatformContracts\"])\n    ],\n    swiftLanguageModes: [.v6]\n)\n",
+  "originalAttempt": "evidence/native-tests.json",
+  "rerun": "evidence/attempt02"
+}

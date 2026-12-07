@@ -1,0 +1,116 @@
+Building for debugging...
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[12 / 67]
+[40 / 68] HanlinPlatformContracts
+[43 / 116]
+[45 / 116]
+[48 / 116]
+[49 / 116]
+[52 / 116]
+[54 / 116]
+[57 / 116]
+[58 / 116]
+[60 / 116] HanlinShortcutJSONBoundsQualification_HanlinPlatformContracts
+[63 / 116]
+[64 / 116]
+[66 / 116]
+[69 / 116]
+[71 / 116]
+[73 / 116]
+[75 / 116]
+[77 / 116] HanlinShortcutJSONBoundsQualification_HanlinPlatformContracts
+[80 / 116] HanlinShortcutJSONBoundsQualification_HanlinPlatformContracts
+[83 / 116] HanlinPlatformContracts
+[89 / 116] HanlinPlatformContracts
+[90 / 116] HanlinPlatformContracts
+[91 / 116] HanlinPlatformContracts
+[92 / 116] HanlinPlatformContractsTests-product
+[93 / 116] HanlinPlatformContractsTests-product
+[95 / 116] HanlinPlatformContracts
+[96 / 116]
+[105 / 117] HanlinPlatformContractsTests-product
+[106 / 123]
+[109 / 123] HanlinPlatformContractsTests-product
+[110 / 123] HanlinPlatformContractsTests-product
+[112 / 123] HanlinPlatformContractsTests-product
+[117 / 123] HanlinPlatformContractsTests-product
+[119 / 123] AllIncludingTests
+[121 / 123]
+Build complete! (24,63 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary() started.
+◇ Test shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent() started.
+◇ Test binary64ExtremesRoundTripBitIdentically() started.
+◇ Test jsonDecoderRejectsDuplicateKeysAndOutOfRangeIntegers() started.
+◇ Test shortcutNativeTextListPreservesOrderAndExactUnicodeBytes() started.
+◇ Test shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy() started.
+◇ Test richValuesUseExactTaggedIntegerNumberAndDataRepresentations() started.
+◇ Test shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys() started.
+◇ Test shortcutBoundedJSONRetainsStrictParserAndContainerErrors() started.
+◇ Test shortcutBoundedJSONRejectsOversizedMultibytePayload(_:) started.
+◇ Test shortcutNativeIntegerListRetainsValuesBeyondBinary64Precision() started.
+◇ Test shortcutTextRemainsTextAndBinaryOutputRequiresAFile() started.
+◇ Test shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:) started.
+◇ Test jsonSchemaDocumentsPreserveUnknownAndNarrowingKeywords() started.
+◇ Test shortcutNativeBooleanListDoesNotCoerceToNumbersOrText() started.
+◇ Test canonicalLimitsRejectExcessiveDepthAndSize() started.
+◇ Test shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits() started.
+◇ Test shortcutNativeNumberListRejectsNonfiniteItems() started.
+◇ Test jsonPrimitivesUseCanonicalLexicalForms() started.
+◇ Test shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary() started.
+◇ Test shortcutJSONRejectsMalformedOrLossyInput(_:) started.
+◇ Test shortcutDictionaryAndListRetainStructureAndExactNumbers() started.
+◇ Test shortcutNativeEmptyListsRemainArrays() started.
+◇ Test conversionsRejectLossAndNonFiniteNumbers() started.
+◇ Test shortcutNativeNumberListRetainsFiniteBinary64TypesAndBits() started.
+◇ Test valueSchemasValidateAndRoundTrip() started.
+◇ Test jsonObjectsSortByUnmodifiedUTF8KeyBytes() started.
+◇ Test shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) started.
+◇ Test shortcutExplicitJSONLimitsDoNotReinterpretLiteralText() started.
+◇ Test case passing 1 argument format → .json to shortcutBoundedJSONRejectsOversizedMultibytePayload(_:) started.
+◇ Test case passing 1 argument format → .dictionaryOrList to shortcutBoundedJSONRejectsOversizedMultibytePayload(_:) started.
+◇ Test case passing 1 argument depth → 65 to shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:) started.
+◇ Test case passing 1 argument depth → 4096 to shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:) started.
+◇ Test case passing 1 argument input → "" to shortcutJSONRejectsMalformedOrLossyInput(_:) started.
+◇ Test case passing 1 argument input → "[" to shortcutJSONRejectsMalformedOrLossyInput(_:) started.
+◇ Test case passing 1 argument input → "{"duplicate":1,"duplicate":2}" to shortcutJSONRejectsMalformedOrLossyInput(_:) started.
+◇ Test case passing 1 argument input → "9223372036854775808" to shortcutJSONRejectsMalformedOrLossyInput(_:) started.
+◇ Test case passing 1 argument input → "NaN" to shortcutJSONRejectsMalformedOrLossyInput(_:) started.
+◇ Test case passing 1 argument input → "null" to shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) started.
+◇ Test case passing 1 argument input → "true" to shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) started.
+◇ Test case passing 1 argument input → "1.5" to shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) started.
+◇ Test case passing 1 argument input → "42" to shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) started.
+◇ Test case passing 1 argument input → ""hello"" to shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) started.
+✔ Test shortcutNativeIntegerListRetainsValuesBeyondBinary64Precision() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys() passed after 0.003 seconds.
+✔ Test jsonSchemaDocumentsPreserveUnknownAndNarrowingKeywords() passed after 0.003 seconds.
+✔ Test shortcutNativeBooleanListDoesNotCoerceToNumbersOrText() passed after 0.003 seconds.
+✔ Test binary64ExtremesRoundTripBitIdentically() passed after 0.003 seconds.
+✔ Test shortcutNativeTextListPreservesOrderAndExactUnicodeBytes() passed after 0.003 seconds.
+✔ Test richValuesUseExactTaggedIntegerNumberAndDataRepresentations() passed after 0.003 seconds.
+✔ Test jsonDecoderRejectsDuplicateKeysAndOutOfRangeIntegers() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_:) with 2 test cases passed after 0.003 seconds.
+✔ Test shortcutTextRemainsTextAndBinaryOutputRequiresAFile() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent() passed after 0.004 seconds.
+✔ Test canonicalLimitsRejectExcessiveDepthAndSize() passed after 0.003 seconds.
+✔ Test shortcutNativeNumberListRejectsNonfiniteItems() passed after 0.003 seconds.
+✔ Test shortcutJSONRejectsMalformedOrLossyInput(_:) with 5 test cases passed after 0.003 seconds.
+✔ Test jsonPrimitivesUseCanonicalLexicalForms() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary() passed after 0.003 seconds.
+✔ Test shortcutNativeEmptyListsRemainArrays() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONRetainsStrictParserAndContainerErrors() passed after 0.003 seconds.
+✔ Test shortcutExplicitJSONLimitsDoNotReinterpretLiteralText() passed after 0.003 seconds.
+✔ Test shortcutDictionaryAndListRetainStructureAndExactNumbers() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits() passed after 0.003 seconds.
+✔ Test conversionsRejectLossAndNonFiniteNumbers() passed after 0.003 seconds.
+✔ Test jsonObjectsSortByUnmodifiedUTF8KeyBytes() passed after 0.003 seconds.
+✔ Test shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_:) with 5 test cases passed after 0.003 seconds.
+✔ Test valueSchemasValidateAndRoundTrip() passed after 0.003 seconds.
+✔ Test shortcutNativeNumberListRetainsFiniteBinary64TypesAndBits() passed after 0.003 seconds.
+✔ Test shortcutBoundedJSONRejectsOversizedMultibytePayload(_:) with 2 test cases passed after 0.011 seconds.
+✔ Test shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy() passed after 0.077 seconds.
+✔ Test run with 29 tests in 0 suites passed after 0.077 seconds.

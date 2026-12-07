@@ -1,0 +1,147 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 9550,
+      "sha256": "232ff9ac9a17d079dd634b51f2895d7c670830664d148c0f0537d7bfa2da7199"
+    },
+    "base-source-admission.json": {
+      "bytes": 1650,
+      "sha256": "0f4631cd3ab74694e962637d58369126a3833a3f047cd14c29594744d16f6d06"
+    },
+    "candidate.json": {
+      "bytes": 2002,
+      "sha256": "9783e597dc026cbec3846f6faa66454fec909769abb03c08eca9137361856103"
+    },
+    "github-source-readback.json": {
+      "bytes": 585,
+      "sha256": "f35cf10769f5c4d574ade54a464364ea455b3baeae1c960a974fc5f05ff81459"
+    },
+    "native/NATIVE-PROOF-MANIFEST.json": {
+      "bytes": 16596,
+      "sha256": "356ac4d1b4cffd83c1fbd4a972e10803f3fcbfc34e72ad85d694ae84501000e1"
+    },
+    "native/Package.swift": {
+      "bytes": 703,
+      "sha256": "bf109a1cacac79a5ad138843ee1ba521bb9fc298758eda1ae36aca72d729d6a9"
+    },
+    "native/archive-put.json": {
+      "bytes": 1514,
+      "sha256": "c5e92afed66897da3d7ffaed6c782b115af45f11cab0acdf844fa0e0350c077a"
+    },
+    "native/attempt02/native-products.json": {
+      "bytes": 3433,
+      "sha256": "e6b5ccf1d48bb79904383c3fc21757b604f6c58ff0ee0ecfcc9d9291000ab2f4"
+    },
+    "native/attempt02/native-tests.json": {
+      "bytes": 1276,
+      "sha256": "6861d6937c061029d318e3292b2d5c1be147ad9939534d63234e6a1eae14c493"
+    },
+    "native/attempt02/native-tests.log": {
+      "bytes": 7843,
+      "sha256": "016aceb4a49504d2c8697a271e21dbdc56df798d418fa4e99a8e18a4cf92956b"
+    },
+    "native/attempt02/test-results-swift-testing.xml": {
+      "bytes": 4159,
+      "sha256": "d6706c90757c13acf62b12a249eab042b23ae54aac4c2cf6c9439d8b240a4dfd"
+    },
+    "native/harness-correction.json": {
+      "bytes": 2020,
+      "sha256": "73fa666de097869c4b708788bc630f26c721b21c1582447b2cdd800741aac9f5"
+    },
+    "native/native-admission.json": {
+      "bytes": 1494,
+      "sha256": "0da1fe97e7724bd5d7dba40c056103dfc4dd21012192750cd902bad1b2fa6698"
+    },
+    "native/native-binary-provenance.json": {
+      "bytes": 694,
+      "sha256": "e546f6210abfd28b5d2ae90851dcde635d983ec8f00f2c022c764307ccf3e90f"
+    },
+    "native/native-plan-supported.json": {
+      "bytes": 1449,
+      "sha256": "5c2934943b757efc6d135965c99e0dd5e6a583d8843277f1d48dda428c2f3ec6"
+    },
+    "native/native-products.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "native/native-proof.json": {
+      "bytes": 1059,
+      "sha256": "2e973490f234946fff582958c803d6f30076bb3b4a36a2fd77549b75529f7a15"
+    },
+    "native/native-tests.json": {
+      "bytes": 1263,
+      "sha256": "c7d1bb4f9ac4a3eb92609c7e281f2eef97572b2ef360fa48cbfbe709cd7f7384"
+    },
+    "native/native-tests.log": {
+      "bytes": 2327,
+      "sha256": "d4909f970e2e54f810d226f464773c4fd5359fd54e60b834739618c5673fc5a8"
+    },
+    "native/parsed-test-summary-initial.json": {
+      "bytes": 5258,
+      "sha256": "c1baff7ece4200a08a1d4200dcf6d930b7164a6cf9d3ca678e551769cc2bb14f"
+    },
+    "native/parsed-test-summary.json": {
+      "bytes": 5452,
+      "sha256": "16dc973db104e387314cba93192978cbfc4cd01a68dd8b8584f681d975d363e9"
+    },
+    "native/platform-archive-status.json": {
+      "bytes": 493,
+      "sha256": "94ce49cc41dd4e70d58d5997bb57abbf9a918d7311228518a6084856ff80f675"
+    },
+    "native/restore-verification.json": {
+      "bytes": 453,
+      "sha256": "7b34e9f48e37b8aa93bde96a656286da1bbb6d9d0c065f4a2957fb18fb0bd427"
+    },
+    "native/run-native-tests-initial.py": {
+      "bytes": 2598,
+      "sha256": "b432ec53be35ceeb71e2c39f0b03a9997d98fd40f0422a6004ee6ddd10ceb588"
+    },
+    "native/run-native-tests-qualified.py": {
+      "bytes": 2846,
+      "sha256": "d691830fca5f1b5d90ec2d4cabb49d7e8f5a5542a927ba8c26edc2f060346aa7"
+    },
+    "native/sdk-identity-followup.json": {
+      "bytes": 676,
+      "sha256": "9585714c68b9228182afd650b38007ec7e0aabbffed80f0cd81b207274609aa7"
+    },
+    "native/xml-verification-followup.json": {
+      "bytes": 5366,
+      "sha256": "d606e9cfa8963ba7c5128eba8ae80bdd710d81b7d3572fdd3f8505a6d6598c77"
+    },
+    "native-plan.json": {
+      "bytes": 8960,
+      "sha256": "897a23640994ffb3f6853a853873bc3305ed4b04cde171c5b30cdfc75504ac2d"
+    },
+    "registration.json": {
+      "bytes": 424,
+      "sha256": "306717a7be6c4dfdd2072b339f59fc5ba46f0d9b022a5dd67916aeeb4b0d8f10"
+    },
+    "source-binding.json": {
+      "bytes": 536,
+      "sha256": "cb5211d50994dff4e37d7fcaeb309ed9be1af3c668d4e42db548c8152b6de358"
+    },
+    "source-commit.json": {
+      "bytes": 1041,
+      "sha256": "16bda6854f8a17420f8135cfe28f44273b7dc4528c5f50ec99dfc2d35b30a2e6"
+    },
+    "source-manifest.json": {
+      "bytes": 6872,
+      "sha256": "4cc4afc609c9b7b5def211de53e6c5ba28a95841f43f5b83ca6d154a43f04a6e"
+    },
+    "source-publication.json": {
+      "bytes": 1823,
+      "sha256": "8aa61102d829215195aa709bd75a53df1fa2e0d720a70900fbfe3db485ea13b1"
+    },
+    "source-review.json": {
+      "bytes": 9267,
+      "sha256": "e6f7388b6f99f35d4e11bf449eabfdbc5bd0ed2f30970bda3d41cdc52b64b43b"
+    },
+    "workspace.json": {
+      "bytes": 500,
+      "sha256": "982f19cf231353cac29c2d724c5f2e41862be0b665eebd2af24ab9aca215cbfc"
+    }
+  },
+  "sourceCommit": "6dec3121b941383ef9680d99b4cb9995ac011397",
+  "nativeReceipt": "native/attempt02/native-tests.json",
+  "scope": "Evidence only; no product changes after native source freeze; native XML path correction explicitly documented."
+}

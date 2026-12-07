@@ -1,0 +1,41 @@
+{
+  "atUTC": "2026-12-07T16:31:12.647769+00:00",
+  "base": "eb540223bd32aa56838462f04043d565c819df49",
+  "branch": "fix/shortcuts-share-json-bounds-20261207-3be487f3",
+  "paths": {
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": {
+      "sha256": "be5460363c80ea395595b0928bed3898b3bd0764ecae6e1078a91a27183f9584",
+      "bytes": 3401
+    },
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift": {
+      "sha256": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c",
+      "bytes": 1754
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinShortcutValueCodecTests.swift": {
+      "sha256": "4e66759242a9d0a5946385a5ca9b0f100dfc9ccc4189d28f0c3025135e4eb2cb",
+      "bytes": 13656
+    }
+  },
+  "sourceScopeUnchanged": true,
+  "proposedPublicAPI": "public static func decode(_ input: String, as format: Input, limits: HanlinValueLimits) throws -> HanlinValue",
+  "canonicalLimits": {
+    "maximumDepth": 64,
+    "maximumObjectMembers": 4096,
+    "maximumArrayItems": 65536,
+    "maximumStringBytes": 1048576,
+    "maximumKeyBytes": 16384,
+    "maximumInlineDataBytes": 1048576,
+    "maximumPayloadBytes": 1048576,
+    "maximumNodes": 100000
+  },
+  "boundaryNotes": [
+    "Limits apply only to ordinary JSON input formats, not literal .text.",
+    "1MiB is raw UTF-8 source size including delimiters/whitespace; String already exists before codec admission.",
+    "Existing original shared-request tagged-wire validation may impose a lower effective input size/depth after envelope overhead; it remains unchanged.",
+    "Malformed oversize JSON reports original payload-size error before parser syntax errors.",
+    "No NativeList/encodeJSON/Bridge/store/invocation schema or parameter identifiers changed."
+  ],
+  "originalCodecTestFunctions": 10,
+  "newCodecTestFunctions": 10,
+  "unchangedParser": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8"
+}

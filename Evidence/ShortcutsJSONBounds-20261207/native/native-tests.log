@@ -1,0 +1,16 @@
+error: 'source': Invalid manifest (compiled with: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc", "-vfsoverlay", "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.mDlarQ/vfs.yaml", "-L", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-lPackageDescription", "-Xlinker", "-rpath", "-Xlinker", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-target", "arm64-apple-macosx14.0", "-plugin-path", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk", "-F", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks", "-I", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-L", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-swift-version", "6", "-I", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk", "-package-description-version", "6.0.0", "/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3/source/Package.swift", "-o", "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.KCOJm9/source-manifest"])
+/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3/source/Package.swift:8:25: error: 'v26' is unavailable
+ 6 |     name: "HanlinShortcutJSONBoundsQualification",
+ 7 |     defaultLocalization: "en",
+ 8 |     platforms: [.macOS(.v26)],
+   |                         `- error: 'v26' is unavailable
+ 9 |     products: [.library(name: "HanlinPlatformContracts", targets: ["HanlinPlatformContracts"])],
+10 |     targets: [
+
+PackageDescription.SupportedPlatform.MacOSVersion.v26:4:23: note: 'v26' was introduced in PackageDescription 6.2
+2 |   struct MacOSVersion {
+3 | @available(_PackageDescription 6.2)
+4 |     public static let v26: SupportedPlatform.MacOSVersion  }
+  |                       `- note: 'v26' was introduced in PackageDescription 6.2
+5 | }
+6 |

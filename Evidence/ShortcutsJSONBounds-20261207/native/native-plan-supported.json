@@ -1,0 +1,21 @@
+{
+  "atUTC": "2026-12-07T16:27:07.471024+00:00",
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "plan",
+    "--workspace",
+    "/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3/source",
+    "--project",
+    "HanlinPlatform",
+    "--profile",
+    "json-bounds-swift6-macos"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"workspace\": \"/Users/m1/builds/hanlin-jsonbounds-eb540-3be487f3/source\",\n  \"workspace_lock_key\": \"827b58d300e240096c94caee.workspace.lock\",\n  \"project\": \"HanlinPlatform\",\n  \"profile\": \"json-bounds-swift6-macos\",\n  \"job_key\": \"89ccd3d9e0db438a6e916463\",\n  \"package_key\": \"e1a8a29534379f361d30f8d2\",\n  \"derived\": \"/Users/m1/caches/managed/derived/89ccd3d9e0db438a6e916463\",\n  \"sources\": \"/Users/m1/caches/managed/sources/89ccd3d9e0db438a6e916463\",\n  \"packages\": \"/Users/m1/caches/managed/packages/e1a8a29534379f361d30f8d2\"\n}\n",
+  "stderr": "",
+  "free": 51173732352,
+  "explicitNeedBytes": 1073741824,
+  "marginBytes": 2147483648,
+  "whyDirectSPM": "SwiftPM original Foundation-only target qualification; xcodebuild wrapper is not the native test entrypoint",
+  "help": "  --cache-path <cache-path>\n  --scratch-path <scratch-path>\n  -j, --jobs <jobs>       The number of jobs to spawn in parallel during the\n  --skip-build            Skip building the test target.\n  --filter <filter>       Run test cases that match a regular expression, for\n  --xunit-output <xunit-output>"
+}
