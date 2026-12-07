@@ -1,0 +1,102 @@
+{
+  "atUTC": "2026-12-07T20:24:09.499142+00:00",
+  "sourceSHA256": "036ddf0522328fbb24c812a27b2aab2c17e21e428041f8162e8da5607e7cd097",
+  "before": {
+    "root": {
+      "allocated": 12288,
+      "logical": 4445,
+      "files": 4
+    },
+    "cache": {
+      "allocated": 82743296,
+      "logical": 82345453,
+      "files": 184
+    },
+    "freeBytes": 42267979776,
+    "memoryFreePercent": 58,
+    "swap": "vm.swapusage: total = 4096.00M  used = 2693.50M  free = 1402.50M  (encrypted)"
+  },
+  "scope": "SDK27 availability of exact routing property block for four public protocol conformances on macOS26 target only; no original module, older SDK or runtime claim",
+  "phases": [
+    {
+      "name": "typecheck",
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-macos26.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/caches/managed/derived/6f408b6f37466dd33e20854e/ModuleCache",
+        "/Users/m1/builds/shortcuts-routing-availability-3be487f3/source/Availability.swift"
+      ],
+      "timeoutSeconds": 60,
+      "atUTC": "2026-12-07T20:24:09.707502+00:00",
+      "maxGroupRSSBytes": 353026048,
+      "samples": [
+        {
+          "elapsedSeconds": 0.0033905000000000185,
+          "groupRSSBytes": 2228224,
+          "allocatedGrowthBytes": 4096,
+          "freeBytes": 42267922432
+        },
+        {
+          "elapsedSeconds": 2.2248880829999997,
+          "groupRSSBytes": 282656768,
+          "allocatedGrowthBytes": 40669184,
+          "freeBytes": 42228174848
+        },
+        {
+          "elapsedSeconds": 4.255468208,
+          "groupRSSBytes": 353026048,
+          "allocatedGrowthBytes": 71593984,
+          "freeBytes": 42196746240
+        }
+      ],
+      "pid": 30014,
+      "pgid": 30014,
+      "exitCode": 0,
+      "durationSeconds": 4.5967217080000005,
+      "residualOwnedProcesses": [],
+      "typecheck.stdout": {
+        "path": "/Users/m1/builds/shortcuts-routing-availability-3be487f3/execution01/typecheck.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "typecheck.stderr": {
+        "path": "/Users/m1/builds/shortcuts-routing-availability-3be487f3/execution01/typecheck.stderr.log",
+        "bytes": 777,
+        "sha256": "b48a6c4ffde01d856e50bd8d68865cf0d0268a7ec3bce554fee16c14c5421670"
+      }
+    }
+  ],
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "nativeProcessesBefore": [
+    "29082 29079 29077 222784 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project vreader.xcodeproj -scheme vreader -configuration Debug -destination generic/platform=iOS Simulator -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation -parallel-testing-enabled NO -jobs 3 ENABLE_TESTABILITY=YES ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= COMPILER_INDEX_STORE_ENABLE=NO INDEX_ENABLE_DATA_STORE=NO -derivedDataPath /Users/m1/caches/managed/derived/af69cd0419580b35679e570b -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/af69cd0419580b35679e570b -packageCachePath /Users/m1/caches/managed/packages/83144db3c6ef610523e812cf"
+  ],
+  "status": "PASS",
+  "after": {
+    "root": {
+      "allocated": 20480,
+      "logical": 8789,
+      "files": 7
+    },
+    "cache": {
+      "allocated": 154329088,
+      "logical": 152837696,
+      "files": 278
+    },
+    "freeBytes": 42196725760,
+    "memoryFreePercent": 57,
+    "swap": "vm.swapusage: total = 4096.00M  used = 2693.50M  free = 1402.50M  (encrypted)"
+  },
+  "allocatedGrowthBytes": 71593984,
+  "finishedAtUTC": "2026-12-07T20:24:14.381395+00:00"
+}

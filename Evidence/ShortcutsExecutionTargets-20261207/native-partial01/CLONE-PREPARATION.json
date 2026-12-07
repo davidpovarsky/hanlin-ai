@@ -1,0 +1,67 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "parent": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-share-current-95dfb600-attempt01",
+  "destination": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01",
+  "clonedEntries": [
+    "hanlin-source",
+    "itorah-source",
+    "CachedOriginalDependencies.a",
+    "xcode-derived"
+  ],
+  "cloneMode": "APFS copy-on-write /bin/cp -cRp; no foreign cache mutation",
+  "seconds": 3.5345070362091064,
+  "freeBytesBefore": 20195045376,
+  "freeBytesAfter": 20189356032,
+  "sourceFiles": 535,
+  "changedProductSourceFiles": [
+    {
+      "path": "Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "originalRepositoryPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "beforeSHA256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a",
+      "afterSHA256": "b8ce14c90ce50290e89dd3657dd15f48962060f7edc787027c1741d373fc1a0d"
+    },
+    {
+      "path": "Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "originalRepositoryPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "beforeSHA256": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c",
+      "afterSHA256": "c3aba6b743fe21640f6f48fe740042e30ea5b62c50ccc7ed3c16cb18c9568d5b"
+    },
+    {
+      "path": "Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "originalRepositoryPath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "beforeSHA256": "907d22dd5f82be1a011647f508d42d3f9fe1a21d02bb5872f8f3ee7c36a8ab36",
+      "afterSHA256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+    }
+  ],
+  "relocations": [
+    {
+      "path": "hanlin-source/Package.swift",
+      "beforeSHA256": "3b0344df4d47c5af89a2d14dda5850f116162066111ee4ceb5b07835c44e3aec",
+      "afterSHA256": "89e7989aedddf9acb8ed6e9a2d92208cf18e0521390808383c1ec5c24f166eb2",
+      "change": "owned fixture path relocation only"
+    },
+    {
+      "path": "itorah-source/Examples/ActionsLab/copy_original_resources.py",
+      "beforeSHA256": "3f7ce77b3b791019f9bdf50a6c34b25f692bd1fcdc7be1111f9eaab062fa846c",
+      "afterSHA256": "5c941fb11a697be5abe942e10331245ec976b6453fc6eb7d6edc2c35df0aeadc",
+      "change": "owned fixture path relocation only"
+    },
+    {
+      "path": "itorah-source/Examples/ActionsLab/project.yml",
+      "beforeSHA256": "c6b6c47d2624bfc53de83719f59a277b75abbafb868b5fbcda872a9716bb4fb5",
+      "afterSHA256": "e669d2a5bf88cf26d3148fa00fe4d99df9330b9b3b933c4b22be9c99b906290d",
+      "change": "owned fixture path relocation only"
+    },
+    {
+      "path": "itorah-source/Examples/ActionsLab/iTorahActionsLab.xcodeproj/project.pbxproj",
+      "beforeSHA256": "eefe95ada5ca6ba65ba3d984e76da3606c9a5c49179c3cc67ecc3c811f7dcab6",
+      "afterSHA256": "3d1c9d32e6ca10038eb7f9525b0406ead4231d510dc3a44d5e5bde7a19730b64",
+      "change": "owned fixture path relocation only"
+    }
+  ],
+  "baselineSource535Unchanged": true,
+  "priorAppMetadataSHA256": "1407cb105f817adeb946af0b0ab052a4ae79f48454663661cbf7acbd3de3cd10",
+  "sourceTransferSHA256": "31dd56320e2edcbebb13b7c4e61b9cc223b2e7f3a971454a573413cf05f9b271",
+  "preparationSHA256": "3ad64b00465fdca65b6bd5899ba0f0fc295f5f64de4b2ce24053ee5e30ec5ad1",
+  "scopeConflicts": []
+}

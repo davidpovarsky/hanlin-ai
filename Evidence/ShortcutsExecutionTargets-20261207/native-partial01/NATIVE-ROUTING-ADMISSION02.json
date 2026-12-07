@@ -1,0 +1,103 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "phase": "original modular host build + generated metadata",
+  "before": {
+    "at": 1796675279.310554,
+    "pageBytes": 16384,
+    "vm": {
+      "Pages free": 16982,
+      "Pages active": 233470,
+      "Pages inactive": 205610,
+      "Pages speculative": 27118,
+      "Pages throttled": 0,
+      "Pages wired down": 366828,
+      "Pages purgeable": 1291,
+      "Translation faults": 22870295215,
+      "Pages copy-on-write": 493964586,
+      "Pages zero filled": 14304378667,
+      "Pages reactivated": 853344998,
+      "Pages purged": 52473200,
+      "File-backed pages": 251204,
+      "Anonymous pages": 214994,
+      "Pages stored in compressor": 486363,
+      "Pages occupied by compressor": 165036,
+      "Decompressions": 888129425,
+      "Compressions": 1240119431,
+      "Pageins": 651772500,
+      "Pageouts": 2654086,
+      "Swapins": 17728527,
+      "Swapouts": 21561688
+    },
+    "pressureLevel": 1,
+    "swapUsedBytes": 6836589690.88,
+    "reclaimableBytesConservative": 4091248640,
+    "freeBytes": 19503005696,
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 47%\n"
+  },
+  "current": {
+    "at": 1796675282.389451,
+    "pageBytes": 16384,
+    "vm": {
+      "Pages free": 4031,
+      "Pages active": 299066,
+      "Pages inactive": 189744,
+      "Pages speculative": 6575,
+      "Pages throttled": 0,
+      "Pages wired down": 366675,
+      "Pages purgeable": 9096,
+      "Translation faults": 22870383799,
+      "Pages copy-on-write": 493966528,
+      "Pages zero filled": 14304472175,
+      "Pages reactivated": 853344999,
+      "Pages purged": 52473206,
+      "File-backed pages": 155652,
+      "Anonymous pages": 339733,
+      "Pages stored in compressor": 454911,
+      "Pages occupied by compressor": 148957,
+      "Decompressions": 888166815,
+      "Compressions": 1240119431,
+      "Pageins": 651777072,
+      "Pageouts": 2654088,
+      "Swapins": 17728835,
+      "Swapouts": 21561688
+    },
+    "pressureLevel": 1,
+    "swapUsedBytes": 6828201082.88,
+    "reclaimableBytesConservative": 2723971072,
+    "freeBytes": 19504529408,
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 49%\n"
+  },
+  "growth": {
+    "swapUsedBytes": -8388608.0,
+    "Swapouts": 0
+  },
+  "pageoutDeltaDiagnosticOnly": 2,
+  "budgets": {
+    "incrementalRSSBytes": 1342177280,
+    "concurrentRSSGrowthBytes": 805306368,
+    "OSMemoryMarginBytes": 402653184,
+    "incrementalDiskBytes": 4294967296,
+    "concurrentDiskGrowthBytes": 2147483648,
+    "OSDiskMarginBytes": 4294967296
+  },
+  "requiredMemoryBytes": 2550136832,
+  "requiredDiskBytes": 10737418240,
+  "admitted": true,
+  "scopeCollision": [],
+  "activeProcesses": [
+    {
+      "pid": 69063,
+      "ppid": 68829,
+      "pgid": 69063,
+      "rssBytes": 32456704,
+      "cpuPercent": 0.0,
+      "elapsed": "19:33",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-single-core-runtime-bb3-c301f032/.native-runtime/lorvex-bb3-native-runtime/Products/final-c301f032-ipad-flow-overlay-bb3bc722-mac2-en-r1.xctestrun -destination platform=iOS Simulator,id=DC2E0061-6ADC-4563-BD77-8FE5D03B660E -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/lorvex-single-core-runtime-bb3-c301f032/.native-validation/final-c301f032/ipad-flow-overlay-bb3bc722-mac2-en-r1/acceptance.xcresult -only-testing:LorvexMobileUITests/TaskWorkspaceInteractionIntegrationTests/testOriginalFlowOverlaysRespectHanlinLauncherBounds test-without-building"
+    }
+  ],
+  "jobs": 1,
+  "capSeconds": 240,
+  "policy": "Measured incremental demand, concurrent growth, OS margin, pressure and actual swap; no fixed foreign job count or CPU-idle gate.",
+  "basis": "Owned full original fixture build took190.664s at jobs2 previously; relocated modules invalidate paths, allow up to1.25GiB compiler/driver RSS and4GiB disk. Existing APFS clone reused only exact dependency/cached sources."
+}

@@ -1,0 +1,16 @@
+{
+  "at": 1796675887.1150098,
+  "pid": 2255442,
+  "pgid": 2255442,
+  "exitCode": -15,
+  "observerDrained": true,
+  "monitorErrors": [
+    {
+      "at": 1796675887.0725737,
+      "type": "TimeoutExpired",
+      "message": "Command '['/usr/bin/python3', '-c', 'import time; time.sleep(20)']' timed out after 0.04985833901446313 seconds"
+    }
+  ],
+  "producerStoppedAtOrBefore": 1796675887.1150157,
+  "elapsed": 0.12226581573486328
+}

@@ -1,0 +1,37 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "affectedFiles": [
+    {
+      "path": "Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "originalRepositoryPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "beforeSHA256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a",
+      "afterSHA256": "b8ce14c90ce50290e89dd3657dd15f48962060f7edc787027c1741d373fc1a0d"
+    },
+    {
+      "path": "Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "originalRepositoryPath": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "beforeSHA256": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c",
+      "afterSHA256": "c3aba6b743fe21640f6f48fe740042e30ea5b62c50ccc7ed3c16cb18c9568d5b"
+    },
+    {
+      "path": "Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "originalRepositoryPath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "beforeSHA256": "907d22dd5f82be1a011647f508d42d3f9fe1a21d02bb5872f8f3ee7c36a8ab36",
+      "afterSHA256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+    }
+  ],
+  "obligations": [
+    "Original source compile/link in actual containing app and original Share appex",
+    "Actual regenerated AppIntents metadata routing restrictions and unchanged original IDs/modes",
+    "Following separate cold Shortcuts execution with official UI, exact output and foreground checkpoints"
+  ],
+  "notExecuted": [
+    "Accepted native104 suites",
+    "Accepted nativeOutcome11",
+    "Accepted generic Share3",
+    "Physical devices",
+    "SDK26 compile/runtime"
+  ],
+  "previousFailedGate": "95 Prepare1100 actual Shortcuts route, preserved in611044d5",
+  "newTestScope": "Build only existing observed UI driver; no runtime claim"
+}
