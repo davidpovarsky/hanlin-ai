@@ -115,12 +115,23 @@ struct ScriptingPackageImportView: View {
                         || platform.isInstallingImport(attemptID))
                     Button(hanlin: "Discard", role: .destructive) {
                         guard !isInstallingOwnImport, displayedAttemptID == attemptID else { return }
+                        selectionTask?.cancel()
+                        selectionTask = nil
+                        isPreparingImport = false
                         platform.discardPreview(expectedAttemptID: attemptID)
                         ownedImportAttemptID = nil
                         installationFailure = nil
                         diagnosticsSelection = nil
                     }
                     .disabled(isInstallingOwnImport || platform.isInstallingImport(attemptID))
+                }
+                if platform.isValidatingImport {
+                    Section {
+                        ProgressView {
+                            Text("Inspecting…", bundle: HanlinLocalization.bundle)
+                        }
+                        .accessibilityIdentifier("hanlin-import-validation-progress")
+                    }
                 }
                 ScriptingImportPreviewSections(preview: preview, platform: platform)
             } else {
@@ -203,9 +214,9 @@ struct ScriptingPackageImportView: View {
         .navigationTitle(Text("Import Package", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
-            if isPreparingImport || isInstallingOwnImport {
+            if (isPreparingImport && currentPreview == nil) || isInstallingOwnImport {
                 ProgressView {
-                    Text(isPreparingImport ? "Inspecting…" : "Installing…", bundle: HanlinLocalization.bundle)
+                    Text(isInstallingOwnImport ? "Installing…" : "Inspecting…", bundle: HanlinLocalization.bundle)
                 }
             }
         }

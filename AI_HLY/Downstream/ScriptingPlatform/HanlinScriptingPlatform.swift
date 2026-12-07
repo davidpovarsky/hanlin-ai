@@ -55,6 +55,8 @@ final class HanlinScriptingPlatform {
         // Existing application-composition fixtures may suspend these original
         // await boundaries; no compiler, analyzer or store is replaced.
         var beforeImportInspection: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
+        var beforeImportValidation: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
+        var afterImportValidation: (@MainActor @Sendable (UUID, HanlinMiniAppAuthoringReport?) async throws -> Void)? = nil
         var beforeInstallArtifact: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
 
         static var live: Self {
@@ -89,6 +91,11 @@ final class HanlinScriptingPlatform {
     private(set) var authoringReport: HanlinMiniAppAuthoringReport?
     private(set) var importAttemptID = UUID()
     private var importOperationID: UUID?
+    private enum ImportValidation: Equatable {
+        case pending(UUID)
+        case completed(UUID)
+    }
+    private var importValidation: ImportValidation?
     // A later preview may replace the visible attempt, but cannot remove
     // files still read by that attempt's original inspection/install worker.
     private var importArtifactReaders: Set<UUID> = []
@@ -115,8 +122,14 @@ final class HanlinScriptingPlatform {
         else { importPresentations.remove(id) }
     }
 
+    var isValidatingImport: Bool {
+        guard let importOperationID else { return false }
+        return importValidation == .pending(importOperationID)
+    }
+
     var canInstallPreview: Bool {
-        preview?.canInstall == true && (authoringReport?.succeeded ?? true)
+        guard let importOperationID, importValidation == .completed(importOperationID) else { return false }
+        return preview?.canInstall == true && (authoringReport?.succeeded ?? true)
     }
 
     var canRepairImport: Bool {
@@ -961,6 +974,9 @@ final class HanlinScriptingPlatform {
         var inspectedPackage: HanlinStagedPackage?
         defer {
             importArtifactReaders.remove(operationID)
+            if importOperationID == operationID, importValidation == .pending(operationID) {
+                importValidation = nil
+            }
             if importOperationID != operationID || retainedImportArchive != ownedArchive {
                 discardImportArtifacts(package: inspectedPackage, archive: ownedArchive)
             }
@@ -1008,6 +1024,15 @@ final class HanlinScriptingPlatform {
             inspectedPackage = result.0
             try Task.checkCancellation()
             guard importOperationID == operationID else { return nil }
+            // Inspection can already supply the original preview. Installation still
+            // requires this exact attempt to finish the unchanged authoring check.
+            stagedPackage = result.0
+            preview = result.1
+            capabilityApprovals = .init(requests: result.1.requestedCapabilities)
+            importValidation = .pending(operationID)
+            try await initialization.beforeImportValidation?(operationID)
+            try Task.checkCancellation()
+            guard importOperationID == operationID else { return nil }
             var checkedReport: HanlinMiniAppAuthoringReport?
             if FileManager.default.fileExists(atPath:
                 result.0.packageRoot.appending(path: "hanlin.authoring.json").path) {
@@ -1030,12 +1055,11 @@ final class HanlinScriptingPlatform {
                             message: error.localizedDescription)])
                 }
             }
+            try await initialization.afterImportValidation?(operationID, checkedReport)
             try Task.checkCancellation()
             guard importOperationID == operationID else { return nil }
             authoringReport = checkedReport
-            stagedPackage = result.0
-            preview = result.1
-            capabilityApprovals = .init(requests: result.1.requestedCapabilities)
+            importValidation = .completed(operationID)
             activity = .previewReady
             print("HANLIN_IMPORT_PACKAGE_PREVIEW: canInstall=\(canInstallPreview) entrypoints=\(result.1.entrypoints.count)")
             return operationID
@@ -1203,6 +1227,7 @@ final class HanlinScriptingPlatform {
         let package = stagedPackage
         let archive = retainedImportArchive
         importOperationID = nil
+        importValidation = nil
         authoringReport = nil
         repairWakeURL = nil
         retainedImportArchive = nil
