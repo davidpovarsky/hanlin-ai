@@ -1,0 +1,43 @@
+{
+  "schema": "hanlin.action-schema-propagation.source-review.v1",
+  "baseCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "branch": "hanlin/shortcuts-output-schema-20261207-3be487f3",
+  "owner": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "executionMode": "MAIN_SESSION",
+  "status": "SOURCE_CHANGE_NATIVE_NOT_RUN",
+  "source": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "beforeSHA256": "745392896eb986e52c56ececce7eeb1b2f7331bc28733d3580f30c5aa5fbf577",
+      "afterSHA256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+      "bytes": 18734
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift",
+      "beforeSHA256": "58be17da83195ba1a6687eca85f4811d4c895dde24f40bf7b712cc5665906978",
+      "afterSHA256": "e84f6a9eee367d3d17d3853ed7959504c1c08514c79ee27abfdc99b691f8e536",
+      "bytes": 47208
+    }
+  ],
+  "change": "Existing stored-package registration now preserves declared actions inputSchema/outputSchema through HanlinJSONSchemaDocument canonical codec; missing defaults unchanged; present malformed schema throws. Original IDs, handlers, capabilities and canonical catalog remain authoritative.",
+  "numericScope": "Original HanlinJSONValue contract is Int64 plus finite binary64; no arbitrary decimal lexeme fidelity is claimed. Independent expected bytes cover9007199254740993 and exact binary64 fraction0.125. An initial unexecuted test used the same parsed overprecise decimal on both sides; source review corrected that oracle before any test run.",
+  "newTestMethods": [
+    "preparedActionSchemasRemainExact",
+    "absentPreparedActionSchemasRetainLegacyDefaults",
+    "preparedActionSchemasPreserveDeclaredDialect",
+    "malformedPreparedActionSchemasAreRejected"
+  ],
+  "expectedNewExpandedCases": 16,
+  "actualNativeTestsExecuted": 0,
+  "additionalImpactedOriginalMethod": "preparedActionExportsShareCanonicalBridge",
+  "testSelectionReason": "New schema preservation/rejection cases plus original action bridge/handler/default path. Other suites are not reported as executed or reused by this change.",
+  "nativePlan": "Original four-target macOS closure: HanlinPlatformContracts, HanlinScriptContracts, HanlinMiniAppCore, HanlinScriptStore; full original registration test source retained, filtered selected methods. Preparation and fresh capacity pending.",
+  "remaining": [
+    "Native compile and selected behavioral tests",
+    "Independent source review",
+    "Exact action output schema projection into rich presentation binding",
+    "Original schema validator at final confirmation before durable success",
+    "Actual new-schema Share UI and next Shortcuts action acceptance"
+  ]
+}

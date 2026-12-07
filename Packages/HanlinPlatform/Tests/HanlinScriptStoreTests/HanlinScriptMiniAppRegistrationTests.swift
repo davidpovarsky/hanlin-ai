@@ -796,15 +796,114 @@ struct HanlinScriptMiniAppRegistrationTests {
         return try preparedActionSnapshot(entrypoints: (includeApp ? [app] : []) + tools, runtime: runtime)
     }
 
+    @Test("Declared action schemas preserve exact values through registration and the original catalog",
+          arguments: [HanlinRuntimeProfile.hanlinExpo, .hanlinNativeScript])
+    func preparedActionSchemasRemainExact(runtime: HanlinRuntimeProfile) async throws {
+        let input = try HanlinJSONValue.decodeCanonicalJSON(Data(
+            #"{"type":"object","properties":{"amount":{"type":"number","minimum":0.125},"reference":{"const":9007199254740993}},"required":["amount","reference"],"additionalProperties":false}"#.utf8))
+        let output = try HanlinJSONValue.decodeCanonicalJSON(Data(
+            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"receipt":{"const":9007199254740993}},"required":["receipt"],"additionalProperties":false}"#.utf8))
+        let expectedInput = try HanlinJSONValue.decodeCanonicalJSON(Data(
+            #"{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"amount":{"type":"number","minimum":0.125},"reference":{"const":9007199254740993}},"required":["amount","reference"],"additionalProperties":false}"#.utf8))
+        let entrypoint = HanlinPackageEntrypointDescriptor(
+            id: "app", kind: .app, sourcePath: "source/bundle.js",
+            supportedContexts: [.mainApplication], runtimePolicyID: "foreground-app-v1",
+            runtimeProfile: runtime, compatibility: .supported)
+        let snapshot = try preparedActionSnapshot(entrypoints: [entrypoint], runtime: runtime, actions: [
+            .object(["id": .string("hostServicesEcho"), "handler": .string("bundle.js"),
+                     "capability": .string("inter-app.share"),
+                     "inputSchema": input, "outputSchema": output]),
+            .object(["id": .string("hostServicesFail"), "handler": .string("bundle.js"),
+                     "capability": .string("inter-app.share"),
+                     "inputSchema": .object(["type": .string("string")])])
+        ])
+        let descriptor = try snapshot.appDescriptor()
+        let catalog = HanlinCanonicalMiniAppCatalog(
+            discovery: HanlinScriptPackageDiscovery(snapshots: [snapshot]))
+        let items = try await catalog.items()
+        let catalogItem = try #require(items.first)
+        #expect(items.count == 1)
+        #expect(catalogItem.id == snapshot.appID)
+        let restored = try HanlinAppDescriptor.decodeAndValidate(descriptor.canonicalJSONData())
+        for actions in [descriptor.actions, catalogItem.descriptor.actions, restored.actions] {
+            #expect(actions.map(\.id.rawValue) == ["hostServicesEcho", "hostServicesFail"])
+            let first = try #require(actions.first)
+            #expect(first.handler == "source/bundle.js")
+            #expect(first.inputSchema.dialect == .draft2020_12)
+            #expect(first.inputSchema.root == expectedInput)
+            // Compare independent expected bytes as well; parsing both sides
+            // would hide an accidental numeric projection in the test itself.
+            #expect(try first.inputSchema.canonicalJSONData() == Data(
+                #"{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"amount":{"minimum":0.125,"type":"number"},"reference":{"const":9007199254740993}},"required":["amount","reference"],"type":"object"}"#.utf8))
+            let actualOutput = try #require(first.outputSchema)
+            #expect(actualOutput.root == output)
+            #expect(try actualOutput.canonicalJSONData() == output.canonicalJSONData())
+            let second = try #require(actions.last)
+            #expect(second.outputSchema == nil)
+            #expect(second.inputSchema.root == .object([
+                "$schema": .string(HanlinSchemaDialect.draft2020_12.rawValue),
+                "type": .string("string")
+            ]))
+        }
+    }
+
+    @Test("Absent action schemas preserve the original input default and absent output")
+    func absentPreparedActionSchemasRetainLegacyDefaults() throws {
+        let snapshot = try preparedActionSnapshot(entrypoints: [])
+        let actions = try snapshot.appDescriptor().actions
+        #expect(actions.count == 3)
+        for action in actions {
+            #expect(action.inputSchema.dialect == .draft2020_12)
+            #expect(action.inputSchema.root == .object([
+                "$schema": .string(HanlinSchemaDialect.draft2020_12.rawValue)
+            ]))
+            #expect(action.outputSchema == nil)
+        }
+    }
+
+    @Test("Declared schema dialects are preserved as metadata without asserting engine support")
+    func preparedActionSchemasPreserveDeclaredDialect() throws {
+        let schema: HanlinJSONValue = .object([
+            "$schema": .string("https://example.test/schema/custom"),
+            "type": .string("object"), "customKeyword": .string("retained")
+        ])
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .object(["id": .string("hostServicesEcho"),
+                     "inputSchema": schema, "outputSchema": schema])
+        ])
+        let action = try #require(snapshot.appDescriptor().actions.first)
+        #expect(action.inputSchema.dialect.rawValue == "https://example.test/schema/custom")
+        #expect(action.inputSchema.root == schema)
+        #expect(action.outputSchema?.dialect == action.inputSchema.dialect)
+        #expect(action.outputSchema?.root == schema)
+    }
+
+    @Test("Malformed declared action schemas fail registration instead of being discarded",
+          arguments: ["inputSchema", "outputSchema"],
+          ["null", "true", "[]", #""schema""#, #"{"$schema":1}"#, #"{"$schema":"relative"}"#])
+    func malformedPreparedActionSchemasAreRejected(field: String, json: String) throws {
+        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .object(["id": .string("hostServicesEcho"), field: value])
+        ])
+        do {
+            _ = try snapshot.appDescriptor()
+            Issue.record("A present malformed \(field) must fail the original registration")
+        } catch HanlinContractError.invalidSchema {
+            // Expected structural rejection by the original schema contract.
+        }
+    }
+
     private func preparedActionSnapshot(
         entrypoints: [HanlinPackageEntrypointDescriptor],
-        runtime: HanlinRuntimeProfile = .hanlinExpo
+        runtime: HanlinRuntimeProfile = .hanlinExpo,
+        actions: [HanlinJSONValue]? = nil
     ) throws -> HanlinStoredPackageSnapshot {
         let actionIDs = ["hostServicesEcho", "hostServicesFail", "hostServicesPublishWidget"]
         let manifest = HanlinScriptingManifest(
             name: "Expo SwiftUI Probe A", version: "1.0.0", entry: "bundle.js",
             hanlinRuntime: runtime.rawValue,
-            unknownFields: ["actions": .array(actionIDs.map { id in
+            unknownFields: ["actions": .array(actions ?? actionIDs.map { id in
                 .object(["id": .string(id), "handler": .string("bundle.js"),
                          "capability": .string("inter-app.share")])
             })])
