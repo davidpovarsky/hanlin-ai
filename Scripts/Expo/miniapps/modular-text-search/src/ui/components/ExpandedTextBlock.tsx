@@ -3,6 +3,7 @@ import { isRtlLocale } from "../../logic/localization.js"
 import { TextVersionView } from "./TextVersionView"
 
 export function ExpandedTextBlock(props: {
+  entryID: string
   locale: string
   t: (key: string, params?: Record<string, any>) => string
   state: any
@@ -28,7 +29,7 @@ export function ExpandedTextBlock(props: {
       <VStack spacing={8} alignment={rtl ? "trailing" : "leading"} frame={{ maxWidth: "infinity", alignment: rtl ? "trailing" : "leading" }}>
         <Label title={t("fullTextError")} systemImage="exclamationmark.triangle" foregroundStyle="systemRed" />
         <Text font="footnote" foregroundStyle="secondaryLabel">{state.error}</Text>
-        <Button title={t("close")} action={props.onClose} buttonStyle="bordered" />
+        <Button accessibilityIdentifier={"modular-full-text-close-"+props.entryID} title={t("close")} action={props.onClose} buttonStyle="bordered" />
       </VStack>
     )
   }
@@ -45,7 +46,7 @@ export function ExpandedTextBlock(props: {
             {data?.categories?.join(" / ") || data?.title || "Source Text"}
           </Text>
         </VStack>
-        <Button title={t("close")} action={props.onClose} buttonStyle="borderless" />
+        <Button accessibilityIdentifier={"modular-full-text-close-"+props.entryID} title={t("close")} action={props.onClose} buttonStyle="borderless" />
       </HStack>
 
       {data?.warnings?.length ? (
@@ -58,6 +59,7 @@ export function ExpandedTextBlock(props: {
         versions.map((version: any) => (
           <TextVersionView
             key={version.id}
+            entryID={props.entryID}
             locale={props.locale}
             t={t}
             version={version}

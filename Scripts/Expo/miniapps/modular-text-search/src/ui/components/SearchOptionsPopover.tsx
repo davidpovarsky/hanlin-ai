@@ -55,7 +55,7 @@ export function SearchOptionsPopover(props: {
       presentationDragIndicator="visible"
     >
       <VStack spacing={3} alignment="leading" frame={{ maxWidth: "infinity", alignment: "leading" }}>
-        <Text font="headline" fontWeight="bold">{t("optionsTitle")}</Text>
+        <Text accessibilityIdentifier="modular-filter-heading" font="headline" fontWeight="bold">{t("optionsTitle")}</Text>
         <Text font="caption" foregroundStyle="secondaryLabel">{t("optionsSubtitle")}</Text>
       </VStack>
 
@@ -288,6 +288,7 @@ export function SearchOptionsPopover(props: {
           controlSize="small"
         />
         <Button
+          accessibilityIdentifier="modular-filter-done"
           title={t("done")}
           action={props.onClose}
           buttonStyle="borderedProminent"

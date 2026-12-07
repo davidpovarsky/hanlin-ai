@@ -15,7 +15,7 @@ export { ProgressView } from '@hanlin/expo-ui';
 type FontParams=Parameters<typeof M.font>[0];
 type FrameParams=Parameters<typeof M.frame>[0];
 type Style = {
-  children?:React.ReactNode;
+  children?:React.ReactNode; accessibilityIdentifier?:string;
   padding?:number; frame?:Omit<FrameParams,'maxWidth'|'maxHeight'> & {maxWidth?:number|'infinity';maxHeight?:number|'infinity'};
   background?:string; cornerRadius?:number; foregroundStyle?:string;
   font?:FontParams['textStyle']; fontWeight?:FontParams['weight']; monospaced?:boolean;
@@ -29,6 +29,7 @@ type Style = {
 const color=(name:string)=>PlatformColor(name+'Color');
 function modifiers(p:Style):ReturnType<typeof M.padding>[] {
   const out:ReturnType<typeof M.padding>[]=[];
+  if(p.accessibilityIdentifier)out.push(M.accessibilityIdentifier(p.accessibilityIdentifier));
   if(p.font||p.fontWeight||p.monospaced)out.push(M.font({textStyle:p.font,weight:p.fontWeight,design:p.monospaced?'monospaced':undefined}));
   if(p.foregroundStyle)out.push(M.foregroundStyle(color(p.foregroundStyle)));
   if(p.multilineTextAlignment)out.push(M.multilineTextAlignment(p.multilineTextAlignment));

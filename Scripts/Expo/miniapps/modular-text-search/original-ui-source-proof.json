@@ -7,19 +7,80 @@
     },
     "src/ui/components/TextVersionView.tsx": {
       "originalSHA256": "b69a38fb099d043f213e6f43450fb1ee2c97563909223e402266be460ac65c3d",
-      "adaptedSHA256": "1f65aa0ba8fe42cce13b72e476857e1aa0a1dc7ddc5aa397b4516c06fb6d5a19"
+      "adaptedSHA256": "a2940dcdf59d7fa9bec2549128ecbd4e34f9986885ff2ddf66adeb02a5c89634",
+      "accessibilityReplacements": [
+        [
+          "  locale: string",
+          "  entryID: string\n  locale: string",
+          1
+        ],
+        [
+          "<Text font=\"subheadline\" fontWeight=\"semibold\">",
+          "<Text accessibilityIdentifier={\"modular-loaded-version-\"+props.entryID+\":\"+String(version.id)} font=\"subheadline\" fontWeight=\"semibold\">",
+          1
+        ],
+        [
+          "<Badge>{version.language}</Badge>",
+          "<Badge accessibilityIdentifier={\"modular-version-language-\"+props.entryID+\":\"+String(version.id)}>{version.language}</Badge>",
+          1
+        ],
+        [
+          "        font=\"body\"",
+          "        accessibilityIdentifier={\"modular-full-text-body-\"+props.entryID+\":\"+String(version.id)}\n        font=\"body\"",
+          1
+        ]
+      ]
     },
     "src/ui/components/Badge.tsx": {
       "originalSHA256": "c88eb6efcee2d4de0865881e894953f5df4cd3a1e5e4a9c5290a049f30d1d3b4",
-      "adaptedSHA256": "3542d52369c1ab5d00c71d0a3c773e900bfab866ff434565074aa0688636f68e"
+      "adaptedSHA256": "c5ecfb4ac0b464a94f97120812c56a626ecb6742583aa3ba60169d3b40e6119f",
+      "accessibilityReplacements": [
+        [
+          "  tint?: string",
+          "  tint?: string\n  accessibilityIdentifier?: string",
+          1
+        ],
+        [
+          "      font=\"caption2\"",
+          "      accessibilityIdentifier={props.accessibilityIdentifier}\n      font=\"caption2\"",
+          1
+        ]
+      ]
     },
     "src/ui/components/SearchResultCard.tsx": {
       "originalSHA256": "9af304c35fc3237f9fe32f437f3648a07794a2005ebb2434244a03bcf9bee6e2",
-      "adaptedSHA256": "584feb0d66ffc3bec7bec3083ec6355b47e9820080fb2b0f7cc4ce7bfcae285c"
+      "adaptedSHA256": "c4ae3c4602327e0d2ee6b1ecc3dc80b66b464b8da92d9052f4cc73fa90736e77",
+      "accessibilityReplacements": [
+        [
+          "          font=\"title3\"",
+          "          accessibilityIdentifier={\"modular-result-reference-\"+String(result.id)}\n          font=\"title3\"",
+          1
+        ],
+        [
+          "        font=\"body\"",
+          "        accessibilityIdentifier={\"modular-result-snippet-\"+String(result.id)}\n        font=\"body\"",
+          1
+        ],
+        [
+          "          systemImage=\"doc.text\"",
+          "          accessibilityIdentifier={\"modular-full-text-load-\"+String(result.id)}\n          systemImage=\"doc.text\"",
+          2
+        ],
+        [
+          "            systemImage=\"safari\"",
+          "            accessibilityIdentifier={\"modular-source-link-\"+String(result.id)}\n            systemImage=\"safari\"",
+          2
+        ],
+        [
+          "      <ExpandedTextBlock\n        locale=",
+          "      <ExpandedTextBlock\n        entryID={String(result.id)}\n        locale=",
+          2
+        ]
+      ]
     },
     "src/ui/components/SearchOptionsPopover.tsx": {
       "originalSHA256": "b73288544df702ef033559a212995fdae832b1154b5033a57c70c4a4d172fdc6",
-      "adaptedSHA256": "ad593cd5e7c94ca5292d5cb618597e5d1d9481ced1e227fc93bb59d504753b1a",
+      "adaptedSHA256": "baf1e2118b2873063c644c5e00aff04920737501572a7d6c9e5bb5032ee845a5",
       "typingReplacements": [
         [
           "const searchTypes = metadata.",
@@ -45,6 +106,18 @@
           "const returnFormats = metadata.",
           "const returnFormats: string[] = metadata."
         ]
+      ],
+      "accessibilityReplacements": [
+        [
+          "<Text font=\"headline\" fontWeight=\"bold\">{t(\"optionsTitle\")}</Text>",
+          "<Text accessibilityIdentifier=\"modular-filter-heading\" font=\"headline\" fontWeight=\"bold\">{t(\"optionsTitle\")}</Text>",
+          1
+        ],
+        [
+          "          title={t(\"done\")}",
+          "          accessibilityIdentifier=\"modular-filter-done\"\n          title={t(\"done\")}",
+          1
+        ]
       ]
     },
     "src/ui/components/EmptyState.tsx": {
@@ -53,7 +126,24 @@
     },
     "src/ui/components/ExpandedTextBlock.tsx": {
       "originalSHA256": "c042773ae725a7da24c5bcb10cb1869b6f9799f36d202f271fcb69d918a6829e",
-      "adaptedSHA256": "27747c7aa50093f416c5c85e44faa9a9ec5983338b2b4cc161714045eb998d76"
+      "adaptedSHA256": "6ab6c9e45d78f17b793a822df0c7be814702882caf2022f20abe26ce55f1ef80",
+      "accessibilityReplacements": [
+        [
+          "  locale: string",
+          "  entryID: string\n  locale: string",
+          1
+        ],
+        [
+          "<Button title={t(\"close\")} action={props.onClose}",
+          "<Button accessibilityIdentifier={\"modular-full-text-close-\"+props.entryID} title={t(\"close\")} action={props.onClose}",
+          2
+        ],
+        [
+          "            key={version.id}",
+          "            key={version.id}\n            entryID={props.entryID}",
+          1
+        ]
+      ]
     },
     "src/theme/iosTheme.ts": {
       "originalSHA256": "579680a4734b408b2ed78da1f9060184d99bbe7eaad39fcdda0993a808debaa4",

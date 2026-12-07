@@ -68,6 +68,7 @@ function VersionSummary(props: {
       <HStack spacing={8} frame={{ maxWidth: "infinity", alignment: rtl ? "trailing" : "leading" }}>
         <Button
           title={props.expandedState ? t("refreshFullText") : t("fullText")}
+          accessibilityIdentifier={"modular-full-text-load-"+String(result.id)}
           systemImage="doc.text"
           action={() => props.onLoadFullText(result)}
           disabled={!canOpenText}
@@ -78,6 +79,7 @@ function VersionSummary(props: {
         {canOpenSource ? (
           <Button
             title={t("openInSource", { source: sourceLabel })}
+            accessibilityIdentifier={"modular-source-link-"+String(result.id)}
             systemImage="safari"
             action={() => Safari.openURL(props.engine.buildWebUrl(result.ref))}
             buttonStyle="bordered"
@@ -88,6 +90,7 @@ function VersionSummary(props: {
       </HStack>
 
       <ExpandedTextBlock
+        entryID={String(result.id)}
         locale={props.locale}
         t={t}
         state={props.expandedState}
@@ -129,6 +132,7 @@ export function SearchResultCard(props: {
         </HStack>
 
         <Text
+          accessibilityIdentifier={"modular-result-reference-"+String(result.id)}
           font="title3"
           fontWeight="semibold"
           multilineTextAlignment={rtl ? "trailing" : "leading"}
@@ -143,6 +147,7 @@ export function SearchResultCard(props: {
       </VStack>
 
       <Text
+        accessibilityIdentifier={"modular-result-snippet-"+String(result.id)}
         font="body"
         multilineTextAlignment={rtl ? "trailing" : "leading"}
         foregroundStyle="label"
@@ -171,6 +176,7 @@ export function SearchResultCard(props: {
       <HStack spacing={8} frame={{ maxWidth: "infinity", alignment: rtl ? "trailing" : "leading" }}>
         <Button
           title={props.expandedStates[result.id] ? t("refreshFullText") : t("fullText")}
+          accessibilityIdentifier={"modular-full-text-load-"+String(result.id)}
           systemImage="doc.text"
           action={() => props.onLoadFullText(result)}
           disabled={!canOpenText}
@@ -181,6 +187,7 @@ export function SearchResultCard(props: {
         {canOpenSource ? (
           <Button
             title={t("openInSource", { source: sourceLabel })}
+            accessibilityIdentifier={"modular-source-link-"+String(result.id)}
             systemImage="safari"
             action={() => Safari.openURL(props.engine.buildWebUrl(result.ref))}
             buttonStyle="bordered"
@@ -193,6 +200,7 @@ export function SearchResultCard(props: {
       </HStack>
 
       <ExpandedTextBlock
+        entryID={String(result.id)}
         locale={props.locale}
         t={t}
         state={props.expandedStates[result.id]}

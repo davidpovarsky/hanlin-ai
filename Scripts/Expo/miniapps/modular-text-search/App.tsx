@@ -224,7 +224,7 @@ export default function App() {
           <IOSCard spacing={12} background="systemBackground">
             <HStack spacing={10} frame={{ maxWidth: "infinity", alignment: rtl ? "trailing" : "leading" }}>
               <VStack spacing={3} alignment={rtl ? "trailing" : "leading"} frame={{ maxWidth: "infinity", alignment: rtl ? "trailing" : "leading" }}>
-                <Text font="headline" fontWeight="semibold">{summaryTitle}</Text>
+                <Text accessibilityIdentifier="modular-search-summary" font="headline" fontWeight="semibold">{summaryTitle}</Text>
                 <Text font="subheadline" foregroundStyle="secondaryLabel" multilineTextAlignment={rtl ? "trailing" : "leading"}>
                   {totalText}
                 </Text>
@@ -258,6 +258,7 @@ export default function App() {
               />
               <Button
                 title={filterButtonTitle}
+                accessibilityIdentifier="modular-filter"
                 systemImage="line.3.horizontal.decrease.circle"
                 action={() => setShowOptions(true)}
                 buttonStyle="bordered"
@@ -324,7 +325,7 @@ export default function App() {
         ) : null}
 
         {meta ? (
-          <Section header={<Text textCase={null}>{t("resultSummary")}</Text>}>
+          <Section header={<Text accessibilityIdentifier="modular-search-result-summary" textCase={null}>{t("resultSummary")}</Text>}>
             <HStack spacing={8}>
               <Label title={t("shownResults", { count: formatNumber(groups.length, locale) })} systemImage="list.bullet" />
               <Text foregroundStyle="secondaryLabel">{t("fromTotal", { total: formatNumber(meta.total, locale) })}</Text>
@@ -380,9 +381,9 @@ export default function App() {
           </Searchable>
           <Toolbar.Content>
             <ToolbarItem placement="topBarTrailing">
-              <Menu title={locale==='he'?t('hebrew'):t('english')} systemImage="globe">
+              <Menu accessibilityIdentifier="modular-language-menu" title={locale==='he'?t('hebrew'):t('english')} systemImage="globe">
                 <Button title={t('hebrew')} action={()=>setLocale('he')}/>
-                <Button title={t('english')} action={()=>setLocale('en')}/>
+                <Button accessibilityIdentifier="modular-language-en" title={t('english')} action={()=>setLocale('en')}/>
               </Menu>
             </ToolbarItem>
             <ToolbarItem placement="topBarTrailing">

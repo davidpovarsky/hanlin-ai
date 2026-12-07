@@ -2997,188 +2997,101 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
         importAndInstall(archive: "ModularTextSearch")
         launchInstalledPackage(named: "חיפוש טקסטים מודולרי — Expo")
 
-        // The canonical package starts in Hebrew independently of the host locale.
-        let english = app.buttons["English"].firstMatch
-        XCTAssertTrue(english.waitForExistence(timeout: 30), "The canonical search package did not render")
+        let languageMenu = app.buttons["modular-language-menu"].firstMatch
+        XCTAssertTrue(languageMenu.waitForExistence(timeout: 30), "The original toolbar must render")
+        languageMenu.tap()
+        let english = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", "modular-language-en", "English")).firstMatch
+        XCTAssertTrue(english.waitForExistence(timeout: 10))
         english.tap()
-        XCTAssertTrue(app.buttons["Search now"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Search now"].firstMatch.waitForExistence(timeout: 15))
 
-        // Submit through the shipped native Searchable, using the real Sefaria engine.
+        // The restored original filter is a popover, not an application settings screen.
+        let filter = app.buttons["modular-filter"].firstMatch
+        XCTAssertTrue(filter.waitForExistence(timeout: 15))
+        XCTAssertTrue(filter.isHittable)
+        filter.tap()
+        let filterHeading = app.staticTexts["modular-filter-heading"].firstMatch
+        XCTAssertTrue(filterHeading.waitForExistence(timeout: 15))
+        capture(name: "modular-search-original-filter")
+        let done = app.buttons["modular-filter-done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 15))
+        done.tap()
+        XCTAssertTrue(filterHeading.waitForNonExistence(timeout: 15))
+
         for _ in 0..<3 {
             if app.searchFields.allElementsBoundByIndex.contains(where: { $0.isHittable }) { break }
             app.swipeDown()
         }
         let searchField = try XCTUnwrap(
             app.searchFields.allElementsBoundByIndex.first(where: { $0.isHittable }),
-            "The package's native search field must be available")
+            "The shipped native search field must be available")
         searchField.tap()
         searchField.typeText("In the beginning God created\n")
-        XCTAssertTrue(app.staticTexts["Native search submitted."].firstMatch.waitForExistence(timeout: 15),
-            "The native submit event did not reach the package")
-        let resultSummary = app.staticTexts.matching(NSPredicate(
-            format: "label ==[c] %@", "Results summary")).firstMatch
+        let resultSummary = app.staticTexts["modular-search-result-summary"].firstMatch
         XCTAssertTrue(resultSummary.waitForExistence(timeout: 60),
-            "The actual Sefaria request must return a result summary")
+                      "The real Sefaria response must render its result summary")
 
-        // Result references and ranking belong to the live service. Select a real
-        // result row by its shipped reference + snippet label, not a fixed edition.
-        let resultRows = app.buttons.matching(NSPredicate(
-            format: "label CONTAINS %@ AND NOT (identifier BEGINSWITH %@)", "\n", "hanlin-"))
+        // Only the returned entries create these scoped native controls.
+        // No fixed result, test-only response, synthetic text or diagnostic acknowledgment.
+        let prefix = "modular-full-text-load-"
+        let loads = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
         for _ in 0..<5 {
-            if resultRows.allElementsBoundByIndex.contains(where: { $0.isHittable }) { break }
+            if loads.allElementsBoundByIndex.contains(where: { $0.isHittable }) { break }
             app.swipeUp()
         }
-        let result = try XCTUnwrap(
-            resultRows.allElementsBoundByIndex.first(where: { $0.isHittable }),
-            "The live search must produce a navigable reference and snippet")
-        let selectedReference = String(result.label.split(separator: "\n").first ?? "")
-        XCTAssertFalse(selectedReference.isEmpty)
-        capture(name: "modular-search-live-sefaria-results")
-        result.tap()
-
-        let sourceLink = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label == %@", "Open in Sefaria")).firstMatch
-        XCTAssertTrue(sourceLink.waitForExistence(timeout: 15),
-            "Opening the result must show its real source detail")
-        // The original native list can expose interactive rows without an AX
-        // hit point on the collection itself. Require the actual detail's
-        // version control and verify its real expansion transition below.
-        let sourceVersionPrefix = "modular-source-version-"
-        let loadedVersionPrefix = "modular-loaded-version-"
-        let sourceVersionPredicate = NSPredicate(
-            format: "identifier BEGINSWITH %@", sourceVersionPrefix)
-        func nativeDetailList() -> XCUIElement? {
-            let lists = app.collectionViews.allElementsBoundByIndex + app.tables.allElementsBoundByIndex
-            return lists.first {
-                $0.descendants(matching: .any).matching(NSPredicate(
-                    format: "label == %@", "Open in Sefaria")).firstMatch.exists
-            }
-        }
-        let detailReady = waitUntil(timeout: 15) {
-            nativeDetailList()?.descendants(matching: .any).matching(sourceVersionPredicate)
-                .allElementsBoundByIndex.contains(where: { $0.isHittable }) == true
-        }
-        capture(name: "modular-search-native-detail")
-        XCTAssertTrue(detailReady, "Native detail must expose an interactive original version control")
-        let detailList = try XCTUnwrap(nativeDetailList(),
-            "The result must render its native list containing the actual source link")
-        // Native SwiftUI propagates an identifier on the whole disclosure to
-        // its content rows. The fixture marks only the original label Text, so
-        // the actual load button and returned body keep their own identifiers.
-        func disclosureHeader(labelIdentifier: String) -> XCUIElement {
-            let direct = detailList.buttons.matching(NSPredicate(
-                format: "identifier == %@", labelIdentifier)).firstMatch
-            if direct.exists { return direct }
-            return detailList.buttons.containing(.any, identifier: labelIdentifier).firstMatch
-        }
-        let versionLabels = detailList.descendants(matching: .any).matching(sourceVersionPredicate)
-        for _ in 0..<5 {
-            if versionLabels.allElementsBoundByIndex.contains(where: { $0.isHittable }) { break }
-            detailList.swipeUp()
-        }
-        let sourceVersionLabel = try XCTUnwrap(
-            versionLabels.allElementsBoundByIndex.first(where: { $0.isHittable }),
-            "The result must expose an original version disclosure label")
-        let sourceVersion = disclosureHeader(labelIdentifier: sourceVersionLabel.identifier)
-        XCTAssertTrue(sourceVersion.isHittable)
-        let entryID = String(sourceVersionLabel.identifier.dropFirst(sourceVersionPrefix.count))
+        let load = try XCTUnwrap(loads.allElementsBoundByIndex.first(where: { $0.isHittable }),
+                                 "Search must return a real result with a full-text action")
+        let entryID = String(load.identifier.dropFirst(prefix.count))
         XCTAssertFalse(entryID.isEmpty)
-        let loadText = detailList.buttons.matching(NSPredicate(
-            format: "identifier == %@", "modular-full-text-load-" + entryID)).firstMatch
+        let reference = app.staticTexts["modular-result-reference-" + entryID].firstMatch
+        let snippet = app.staticTexts["modular-result-snippet-" + entryID].firstMatch
+        let source = app.buttons["modular-source-link-" + entryID].firstMatch
+        XCTAssertTrue(reference.exists && snippet.exists && source.exists)
+        let selectedReference = reference.label
+        XCTAssertFalse(selectedReference.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        XCTAssertFalse(snippet.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        capture(name: "modular-search-live-sefaria-results")
 
-        func expandDisclosure(_ header: XCUIElement, content: XCUIElement, name: String) {
-            // Use the original native disclosure's actual state, then require
-            // the matching content transition. A missing locator cannot stand
-            // in for a collapsed group.
-            let expanded = header.images["expanded"].firstMatch
-            let collapsed = header.images["collapsed"].firstMatch
-            let initiallyExpanded = expanded.exists
-            XCTAssertNotEqual(initiallyExpanded, collapsed.exists,
-                "\(name) must expose exactly one native disclosure state")
-            XCTAssertEqual(content.exists, initiallyExpanded,
-                "\(name) must expose its own content in the native expanded state")
-            header.tap()
-            XCTAssertTrue(waitUntil(timeout: 10) {
-                expanded.exists != initiallyExpanded &&
-                collapsed.exists == initiallyExpanded &&
-                content.exists != initiallyExpanded
-            }, "\(name) must respond to the original disclosure control")
-            if initiallyExpanded { header.tap() }
-            XCTAssertTrue(waitUntil(timeout: 15) {
-                expanded.exists && !collapsed.exists && content.exists
-            }, "\(name) must expose its own content after expansion")
-        }
-        expandDisclosure(sourceVersion, content: loadText, name: "Source version")
-        if !loadText.isHittable { detailList.swipeUp() }
-        XCTAssertTrue(loadText.isHittable)
-        let loadedVersions = detailList.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier BEGINSWITH %@", loadedVersionPrefix + entryID + ":"))
-        let versionsBeforeLoad = Set(loadedVersions.allElementsBoundByIndex.map { $0.identifier })
-        loadText.tap()
-
-        // These identifiers are emitted only by versions returned from the
-        // live /api/v3/texts response, scoped to source entry plus version ID.
-        func returnedVersion() -> XCUIElement? {
-            loadedVersions.allElementsBoundByIndex.first {
-                !versionsBeforeLoad.contains($0.identifier)
-            }
-        }
-        let noVersions = detailList.staticTexts["No text versions were returned for this source."].firstMatch
-        XCTAssertTrue(waitUntil(timeout: 60) { returnedVersion() != nil || noVersions.exists },
-            "The actual full-text request did not render any returned version")
-        XCTAssertFalse(noVersions.exists, "The live source returned no full-text versions")
-        for _ in 0..<4 {
-            if returnedVersion()?.isHittable == true { break }
-            detailList.swipeUp()
-        }
-        let textVersionLabel = try XCTUnwrap(returnedVersion(), "A returned full-text version is required")
-        let textVersion = disclosureHeader(labelIdentifier: textVersionLabel.identifier)
-        XCTAssertTrue(textVersion.isHittable)
-        let returnedVersionID = String(textVersionLabel.identifier.dropFirst(loadedVersionPrefix.count))
-        XCTAssertFalse(returnedVersionID.isEmpty)
-        let textBody = detailList.staticTexts.matching(NSPredicate(
-            format: "identifier == %@", "modular-full-text-body-" + returnedVersionID)).firstMatch
-        expandDisclosure(textVersion, content: textBody, name: "Returned text version")
-
-        let language = detailList.staticTexts.matching(NSPredicate(
-            format: "label == %@ OR label BEGINSWITH %@", "Language", "Language,")).firstMatch
-        XCTAssertTrue(language.waitForExistence(timeout: 15),
-            "The returned version must expose its original language metadata")
-        let noText = "No text is available for this version."
-        XCTAssertFalse(detailList.staticTexts[noText].firstMatch.exists)
-
-        // A complete Hebrew verse can be shorter than 40 grapheme clusters.
-        // Its source-scoped API body, native disclosure and real word content
-        // establish a rendered response without an English-length assumption.
-        func visibleFullText() -> XCUIElement? {
-            guard textBody.exists && textBody.isHittable else { return nil }
-            let label = textBody.label.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard label.split(whereSeparator: { $0.isWhitespace }).count >= 6 &&
-                label != noText && !label.hasPrefix("Language,") && !label.hasPrefix("License,") else {
-                return nil
-            }
-            return textBody
-        }
+        let versionPrefix = "modular-loaded-version-"
+        let returnedVersions = app.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", versionPrefix + entryID + ":"))
+        XCTAssertEqual(returnedVersions.count, 0, "Full text must not exist before the actual request")
+        load.tap()
+        XCTAssertTrue(waitUntil(timeout: 60) { returnedVersions.count > 0 },
+                      "The live full-text API must create at least one returned version inline")
+        let version = try XCTUnwrap(returnedVersions.allElementsBoundByIndex.first)
+        let versionID = String(version.identifier.dropFirst(versionPrefix.count))
+        XCTAssertFalse(versionID.isEmpty)
+        let textBody = app.staticTexts["modular-full-text-body-" + versionID].firstMatch
+        let language = app.staticTexts["modular-version-language-" + versionID].firstMatch
+        XCTAssertTrue(language.waitForExistence(timeout: 15), "Real version language must remain visible")
+        XCTAssertFalse(language.label.isEmpty)
+        XCTAssertTrue(textBody.waitForExistence(timeout: 15))
         for _ in 0..<5 {
-            if visibleFullText() != nil { break }
-            detailList.swipeUp()
+            if textBody.isHittable { break }
+            app.swipeUp()
         }
-        let fullText = try XCTUnwrap(visibleFullText(),
-            "Expanding the API response must render a nonempty full text, not only the search snippet or metadata")
-        XCTAssertFalse(fullText.label.isEmpty)
-        let evidence = XCTAttachment(string: "Reference: \(selectedReference)\nFull text: \(fullText.label)")
+        XCTAssertTrue(textBody.isHittable, "The returned full text must be reachable in the original card")
+        let body = textBody.label.trimmingCharacters(in: .whitespacesAndNewlines)
+        XCTAssertGreaterThanOrEqual(body.split(whereSeparator: { $0.isWhitespace }).count, 6)
+        XCTAssertNotEqual(body, "No text is available for this version.")
+        XCTAssertNotEqual(body, "No text versions were returned for this source.")
+        let evidence = XCTAttachment(string: "Reference: \(selectedReference)\nLanguage: \(language.label)\nFull text: \(body)")
         evidence.name = "modular-search-actual-sefaria-text"
         evidence.lifetime = .keepAlways
         add(evidence)
-        capture(name: "modular-search-live-sefaria-full-text")
-        let back = app.navigationBars.buttons["BackButton"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 10),
-                      "The native detail must expose its navigation back control.")
-        XCTAssertTrue(back.isHittable)
-        back.tap()
-        let rootClose = app.buttons["hanlin-script-app-close"].firstMatch
-        XCTAssertTrue(waitUntil(timeout: 10) { rootClose.exists && rootClose.isHittable },
-                      "Returning from the native detail must reveal the original miniapp close control.")
+        capture(name: "modular-search-live-sefaria-full-text-inline")
+
+        let closeInline = app.buttons["modular-full-text-close-" + entryID].firstMatch
+        for _ in 0..<5 {
+            if closeInline.exists && closeInline.isHittable { break }
+            app.swipeDown()
+        }
+        XCTAssertTrue(closeInline.exists && closeInline.isHittable)
+        closeInline.tap()
+        XCTAssertTrue(textBody.waitForNonExistence(timeout: 15),
+                      "Closing inline text must remove the returned version")
+        XCTAssertTrue(reference.exists, "The original result must remain after closing its text")
         closeExpoApp()
     }
 
@@ -3199,8 +3112,8 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
         // Wait for the real import outcome within the existing 420s case budget.
         // A compiler/import error ends this wait immediately instead of hiding it.
         XCTAssertTrue(waitUntil(timeout: 240) {
-            install.exists || importError.exists || diagnostics.exists
-        }, "Original package validation must finish with an install preview or diagnostics")
+            (install.exists && install.isEnabled) || importError.exists || diagnostics.exists
+        }, "Original package validation must finish with an enabled install control or diagnostics")
         XCTAssertFalse(importError.exists,
                        "The original importer failed: \(importError.exists ? importError.label : "")")
         XCTAssertFalse(diagnostics.exists, "The valid original package produced import diagnostics")
