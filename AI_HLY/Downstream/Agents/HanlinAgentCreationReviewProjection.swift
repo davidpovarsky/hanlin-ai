@@ -18,6 +18,19 @@ struct HanlinAgentCreationReviewProjection {
         var id: String { kind.rawValue }
     }
 
+    struct Summary {
+        struct Item {
+            let title: String
+            let explanation: String
+        }
+
+        let name: String
+        let modelID: String
+        let explanation: String
+        let findings: [Item]
+        let missingComponents: [Item]
+    }
+
     let review: HanlinGeneratedAgentDraftReview
     let profile: HanlinAgentProfile
     let findingGroups: [FindingGroup]
@@ -47,6 +60,22 @@ struct HanlinAgentCreationReviewProjection {
             let proposals = review.proposal.missingComponents.filter { $0.kind == kind }
             return proposals.isEmpty ? nil : MissingGroup(kind: kind, proposals: proposals)
         }
+    }
+
+    /// The compact surface uses the same display policy as the full review.
+    /// Preserve recorded order and duplicates; the original review still owns
+    /// every finding, proposal and the draft passed to the caller.
+    var summary: Summary {
+        Summary(
+            name: text(profile.name),
+            modelID: text(profile.model.modelID),
+            explanation: text(review.proposal.explanation),
+            findings: review.report.findings.map {
+                Summary.Item(title: text($0.reference), explanation: text($0.explanation))
+            },
+            missingComponents: review.proposal.missingComponents.map {
+                Summary.Item(title: text($0.title), explanation: text($0.explanation))
+            })
     }
 
     /// Model-generated and imported strings are displayed literally after the
