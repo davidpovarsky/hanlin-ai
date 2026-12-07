@@ -20,13 +20,16 @@ private func writeLegacyVisibilityPreferences(
 }
 
 private func visibleCatalogPayloadSnapshot(_ root: URL) throws -> [String: Data] {
+    let rootComponents = root.resolvingSymlinksInPath().standardizedFileURL.pathComponents
     let enumerator = try #require(FileManager.default.enumerator(
         at: root, includingPropertiesForKeys: [.isRegularFileKey]
     ))
     var result: [String: Data] = [:]
     for case let url as URL in enumerator {
         guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { continue }
-        let relative = String(url.path.dropFirst(root.path.count + 1))
+        let components = url.resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        try #require(components.count > rootComponents.count && components.starts(with: rootComponents))
+        let relative = components.dropFirst(rootComponents.count).joined(separator: "/")
         if relative != "preferences.json" { result[relative] = try Data(contentsOf: url) }
     }
     return result
