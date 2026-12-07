@@ -1,0 +1,36 @@
+{
+  "scope": "Independent root intake of original audit and bounded JSON native evidence",
+  "frozenProduct": "c704b563a1be33184056575121390e0da4995e4f",
+  "auditSource": "a82027d18ac18e933618985257034b5a1e256dd9",
+  "jsonSource": "6dec3121b941383ef9680d99b4cb9995ac011397",
+  "jsonEvidence": "b7cd4f57f8fb590502d4f92f389d5ed6acf2ada2",
+  "rootAuditRehash": {
+    "references": 156,
+    "uniqueFiles": 103,
+    "allMatched": true,
+    "canonicalRows": 100,
+    "allRowsUnchanged": true
+  },
+  "nativeXML": {
+    "Evidence/ShortcutsJSONBounds-20261207/native/attempt02/test-results-swift-testing.xml": {
+      "sha256": "d6706c90757c13acf62b12a249eab042b23ae54aac4c2cf6c9439d8b240a4dfd",
+      "testcases": 29,
+      "failureElements": 0,
+      "errorElements": 0,
+      "skippedElements": 0
+    }
+  },
+  "actualNativeFunctions": 29,
+  "actualParameterExpandedInvocations": 39,
+  "derivationRawLogSHA256": "016aceb4a49504d2c8697a271e21dbdc56df798d418fa4e99a8e18a4cf92956b",
+  "nativeRerun": false,
+  "fullSystemShortcuts": "PENDING",
+  "physical": "NOT_RUN",
+  "observedAtUTC": "2026-12-07T16:51:59.311331+00:00",
+  "sourceHashes": {
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": "be5460363c80ea395595b0928bed3898b3bd0764ecae6e1078a91a27183f9584",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56"
+  }
+}
