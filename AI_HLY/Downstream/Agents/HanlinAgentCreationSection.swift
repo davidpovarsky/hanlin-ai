@@ -30,8 +30,18 @@ struct HanlinAgentCreationSection: View {
             }
             if let errorMessage { Text(errorMessage).foregroundStyle(.secondary) }
             if let result {
-                LabeledContent(result.proposal.profile.name, value: result.proposal.profile.model.modelID)
-                if !result.proposal.explanation.isEmpty { Text(result.proposal.explanation) }
+                let summary = try? HanlinAgentCreationReviewProjection(review: result).summary
+                if let summary {
+                    LabeledContent {
+                        Text(verbatim: summary.modelID)
+                    } label: {
+                        Text(verbatim: summary.name)
+                    }
+                    if !summary.explanation.isEmpty { Text(verbatim: summary.explanation) }
+                } else {
+                    Text(HanlinAgentCreationReviewText.string("Review unavailable"))
+                        .foregroundStyle(.secondary)
+                }
                 NavigationLink {
                     HanlinAgentCreationReviewView(review: result)
                 } label: {
@@ -39,17 +49,27 @@ struct HanlinAgentCreationSection: View {
                           systemImage: "doc.text.magnifyingglass")
                 }
                 .accessibilityIdentifier("hanlin-agent-creation-review-open")
-                if !result.report.findings.isEmpty {
-                    DisclosureGroup(HanlinAgentEditorText.string("Configuration and availability")) {
-                        ForEach(Array(result.report.findings.enumerated()), id: \.offset) { _, finding in
-                            LabeledContent(finding.reference) { Text(finding.explanation) }
+                if let summary {
+                    if !summary.findings.isEmpty {
+                        DisclosureGroup(HanlinAgentEditorText.string("Configuration and availability")) {
+                            ForEach(Array(summary.findings.enumerated()), id: \.offset) { _, finding in
+                                LabeledContent {
+                                    Text(verbatim: finding.explanation)
+                                } label: {
+                                    Text(verbatim: finding.title)
+                                }
+                            }
                         }
                     }
-                }
-                if !result.proposal.missingComponents.isEmpty {
-                    DisclosureGroup(HanlinAgentEditorText.string("Suggested missing components")) {
-                        ForEach(Array(result.proposal.missingComponents.enumerated()), id: \.offset) { _, item in
-                            LabeledContent(item.title) { Text(item.explanation) }
+                    if !summary.missingComponents.isEmpty {
+                        DisclosureGroup(HanlinAgentEditorText.string("Suggested missing components")) {
+                            ForEach(Array(summary.missingComponents.enumerated()), id: \.offset) { _, item in
+                                LabeledContent {
+                                    Text(verbatim: item.explanation)
+                                } label: {
+                                    Text(verbatim: item.title)
+                                }
+                            }
                         }
                     }
                 }
