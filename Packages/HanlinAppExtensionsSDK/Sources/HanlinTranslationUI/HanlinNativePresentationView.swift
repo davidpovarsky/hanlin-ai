@@ -191,6 +191,13 @@ public struct HanlinNativeSnippetEntity: AppEntity {
 }
 
 public struct HanlinNativeSnippetEntityQuery: EnumerableEntityQuery, EntityStringQuery {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public init() {}
 
     public func allEntities() async throws -> [HanlinNativeSnippetEntity] {
@@ -213,6 +220,13 @@ public struct HanlinNativeSnippetEntityQuery: EnumerableEntityQuery, EntityStrin
 /// Direct system entrypoint: executes the installed native presentation without
 /// launching the foreground application or turning queue admission into success.
 public struct HanlinShowMiniAppSnippetIntent: AppIntent {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public static let title: LocalizedStringResource = "Show MiniApp Snippet"
     public static let description = IntentDescription("Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.")
     public static let openAppWhenRun = false
@@ -237,6 +251,13 @@ public struct HanlinShowMiniAppSnippetIntent: AppIntent {
 /// returned through Apple's confirmation contract and sealed in its original
 /// session store before the next Shortcut receives the value.
 public struct HanlinRunMiniAppSnippetIntent: AppIntent {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public static let title = LocalizedStringResource("Run MiniApp Snippet", table: "HanlinAppIntents")
     public static let description = IntentDescription(LocalizedStringResource(
         "Runs an interactive MiniApp snippet and returns its result after you confirm.", table: "HanlinAppIntents"))
@@ -276,6 +297,13 @@ public struct HanlinRunMiniAppSnippetIntent: AppIntent {
 }
 
 public struct HanlinNativePresentationSnippetIntent: SnippetIntent {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public static let title: LocalizedStringResource = "MiniApp Native Result"
     public static let isDiscoverable = false
     public static let supportedModes: IntentModes = .background
@@ -320,6 +348,13 @@ public struct HanlinNativePresentationSnippetIntent: SnippetIntent {
 }
 
 public struct HanlinNativePresentationActionIntent: AppIntent {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public static let title: LocalizedStringResource = "Update MiniApp Snippet"
     public static let isDiscoverable = false
     public static let openAppWhenRun = false
@@ -342,6 +377,13 @@ public struct HanlinNativePresentationActionIntent: AppIntent {
 /// System toggles provide their intended Boolean through SetValueIntent. The
 /// same declared native action executes, then the same snippet renders anew.
 public struct HanlinNativePresentationToggleIntent: SetValueIntent {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public static let title: LocalizedStringResource = "Set MiniApp Snippet Value"
     public static let isDiscoverable = false
     public static let openAppWhenRun = false

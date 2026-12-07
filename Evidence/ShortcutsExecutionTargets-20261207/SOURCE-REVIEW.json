@@ -1,0 +1,34 @@
+{
+  "base": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "baselineFailureEvidence": "611044d5b099a1154597e450ad0d1b04d8028591",
+  "files": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "beforeSHA256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a",
+      "afterSHA256": "b8ce14c90ce50290e89dd3657dd15f48962060f7edc787027c1741d373fc1a0d",
+      "propertyCount": 6,
+      "unchangedOriginalBody": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "beforeSHA256": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c",
+      "afterSHA256": "c3aba6b743fe21640f6f48fe740042e30ea5b62c50ccc7ed3c16cb18c9568d5b",
+      "propertyCount": 1,
+      "unchangedOriginalBody": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "beforeSHA256": "907d22dd5f82be1a011647f508d42d3f9fe1a21d02bb5872f8f3ee7c36a8ab36",
+      "afterSHA256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "propertyCount": 1,
+      "unchangedOriginalBody": true
+    }
+  ],
+  "originalBodiesRestoredByteIdentical": true,
+  "rootIndependentReview": "PASS: actual /root read full diff and independently reconstructed all original files; source review only",
+  "nativeBuild": "NOT_RUN at source publication",
+  "regeneratedMetadata": "NOT_RUN at source publication",
+  "coldShortcutsRuntime": "NOT_RUN for this new cut",
+  "olderSDK26Compiler": "NOT_RUN: not installed on observed Mac2",
+  "physical": "NOT_RUN"
+}

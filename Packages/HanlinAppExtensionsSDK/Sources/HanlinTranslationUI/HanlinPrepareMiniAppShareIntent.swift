@@ -7,6 +7,13 @@ import UniformTypeIdentifiers
 /// Prepares a file for the system Share action. Preparation has no queue or UI
 /// side effects. The selected entity is the existing native-presentation catalog.
 public struct HanlinPrepareMiniAppShareIntent: AppIntent {
+    #if compiler(>=6.4)
+    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
+    public static var allowedExecutionTargets: IntentExecutionTargets {
+        [.main, .appIntentsExtension]
+    }
+    #endif
+
     public static let title = LocalizedStringResource("Prepare MiniApp Share", table: "HanlinAppIntents")
     public static let description = IntentDescription(LocalizedStringResource("Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.", table: "HanlinAppIntents"))
     public static let supportedModes: IntentModes = .background
