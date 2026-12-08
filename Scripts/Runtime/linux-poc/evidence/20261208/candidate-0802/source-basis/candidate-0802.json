@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/swipt-automation/SwiptermKit.git",
+  "release_tag": "0.2.2026120802",
+  "revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+  "binary_tag": "binary.ac4d23dd3c3e",
+  "producer_revision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+  "upstream_manifest_sha256": "5283d80fb3cfddfd3b6a120b2cc18df7863ab87119674242dfe2ef638c618f97",
+  "canonical_main_sha256": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+  "assets": {
+    "LibSwipterm": {
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.ac4d23dd3c3e/LibSwipterm.xcframework.zip",
+      "bytes": 24421698,
+      "sha256": "1dae450aa51a29b36ae74c08282f45301d38ac8bce53854c262cec42ab9b9f19"
+    },
+    "LibSwiptermKernel": {
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.ac4d23dd3c3e/LibSwiptermKernel.xcframework.zip",
+      "bytes": 30842705,
+      "sha256": "bc50f0f0b4aa5dd27713a70a975c5ba9ceb1c677d41cf0abd039ebd0d4411896"
+    }
+  },
+  "input_audit_commit": "6108bf8adbdd030ac03143681a52aa0cd39f8d2e",
+  "new_optional_pairing_inspector_functionally_tested": false,
+  "distribution_admitted": false,
+  "g0_accepted": false,
+  "g1_accepted": false
+}
