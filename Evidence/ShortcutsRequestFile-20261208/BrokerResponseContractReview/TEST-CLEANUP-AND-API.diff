@@ -1,0 +1,29 @@
+--- test7b
++++ testcf6a
+@@ -49,8 +49,8 @@
+     func legacyAndValidatedResponsesKeepExactIdentity(timed: Bool) async throws {
+         let broker = broker(timed: timed)
+         let request = try request(.string("שלום🙂"))
+-        await broker.register(target: request.target, action: request.action,
+-                              capability: request.capability) { $0.payload }
++        let registerLegacy = broker.register(target:action:capability:handler:)
++        await registerLegacy(request.target, request.action, request.capability) { $0.payload }
+         let legacy = try await broker.request(request)
+         #expect(legacy.requestID == request.id)
+         #expect(legacy.value == request.payload)
+@@ -203,7 +203,14 @@
+                 guard value == current.payload else { throw ResponseContractFailure.rejected }
+             }
+         }) { $0.payload }
+-        let second = try await broker.request(current)
++        let second: HanlinMiniAppResponse
++        do {
++            second = try await broker.request(current)
++        } catch {
++            await gate.finish(old.payload)
++            _ = try? await first.value
++            throw error
++        }
+         await gate.finish(old.payload)
+         let previous = try await first.value
+         #expect(previous.requestID == old.id)
