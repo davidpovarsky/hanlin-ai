@@ -12,12 +12,30 @@ public enum HanlinAppleResourceInput: Sendable {
 struct HanlinAppleResourceSnapshot {
     let input: HanlinAppleResourceInput
     private let temporaryURL: URL?
+    #if canImport(Darwin)
+    private let lifetime: HanlinAppleResourceSnapshotLifetime?
+    #endif
 
-    init(data: Data) { input = .data(data); temporaryURL = nil }
-    init(temporaryURL: URL) { input = .fileURL(temporaryURL); self.temporaryURL = temporaryURL }
+    init(data: Data) {
+        input = .data(data); temporaryURL = nil
+        #if canImport(Darwin)
+        lifetime = nil
+        #endif
+    }
+
+    init(temporaryURL: URL) {
+        input = .fileURL(temporaryURL); self.temporaryURL = temporaryURL
+        #if canImport(Darwin)
+        lifetime = HanlinAppleResourceSnapshotLifetime(file: temporaryURL)
+        #endif
+    }
 
     func cleanup() {
+        #if canImport(Darwin)
+        lifetime?.cleanup()
+        #else
         if let temporaryURL { try? FileManager.default.removeItem(at: temporaryURL) }
+        #endif
     }
 }
 
@@ -35,15 +53,32 @@ enum HanlinAppleResourceAccess {
         case .data(let data):
             let url = FileManager.default.temporaryDirectory
                 .appendingPathComponent("hanlin-apple-snapshot-" + UUID().uuidString)
-            do {
-                try checkCancellation()
-                try data.write(to: url, options: .atomic)
-                try checkCancellation()
-                return .init(temporaryURL: url)
-            } catch {
-                try? FileManager.default.removeItem(at: url)
-                throw error
-            }
+            return try dataFileSnapshot(data, to: url, checkCancellation: checkCancellation)
+        }
+    }
+
+    /// Internal so failure tests can use an owned destination without searching
+    /// the shared temporary directory for fileSnapshot()'s random filename.
+    static func dataFileSnapshot(_ data: Data, to url: URL,
+                                 checkCancellation: () throws -> Void) throws -> HanlinAppleResourceSnapshot {
+        let value: HanlinAppleResourceSnapshot
+        do {
+            try checkCancellation()
+            try data.write(to: url, options: .atomic)
+            // Capture the successfully written file before caller cancellation
+            // can move or replace its path. Reuse the original cleanup lifetime.
+            value = .init(temporaryURL: url)
+        } catch {
+            // Preserve the original pre-write and write-failure behavior.
+            try? FileManager.default.removeItem(at: url)
+            throw error
+        }
+        do {
+            try checkCancellation()
+            return value
+        } catch {
+            value.cleanup()
+            throw error
         }
     }
 
@@ -120,7 +155,9 @@ enum HanlinAppleResourceAccess {
     #if canImport(Darwin)
     /// Hard-bounded copying stays inside the original file coordinator. The
     /// opened source descriptor, not cached URL metadata, controls admission.
-    private static func copyBoundedFile(_ source: URL, to destination: URL,
+    // Internal so failure tests can use an owned destination without scanning
+    // the shared temporary directory for snapshot()'s random filename.
+    static func copyBoundedFile(_ source: URL, to destination: URL,
         maximumByteCount: Int, checkCancellation: () throws -> Void) throws {
         let sourceFD = source.withUnsafeFileSystemRepresentation { path -> Int32 in
             guard let path else { errno = EINVAL; return -1 }
@@ -146,10 +183,34 @@ enum HanlinAppleResourceAccess {
         }
         guard destinationFD >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
         let writer = FileHandle(fileDescriptor: destinationFD, closeOnDealloc: true)
+        // Keep the exclusive file open through cleanup even if the final
+        // FileHandle.close() throws after releasing its descriptor.
+        let retainedFD = fcntl(destinationFD, F_DUPFD_CLOEXEC, 0)
+        let retainedError = errno
         var completed = false
         defer {
+            if !completed {
+                let ownedFD = retainedFD >= 0 ? retainedFD : destinationFD
+                var original = stat()
+                if fstat(ownedFD, &original) == 0 {
+                    destination.withUnsafeFileSystemRepresentation { path in
+                        var current = stat()
+                        guard let path, lstat(path, &current) == 0,
+                              (current.st_mode & S_IFMT) == S_IFREG,
+                              current.st_dev == original.st_dev,
+                              current.st_ino == original.st_ino else { return }
+                        // Preserve observed replacements without recursively
+                        // deleting a directory. A concurrent rename after this
+                        // identity check still cannot be made atomic with unlink.
+                        _ = unlink(path)
+                    }
+                }
+            }
+            if retainedFD >= 0 { _ = close(retainedFD) }
             try? writer.close()
-            if !completed { try? FileManager.default.removeItem(at: destination) }
+        }
+        guard retainedFD >= 0 else {
+            throw POSIXError(POSIXErrorCode(rawValue: retainedError) ?? .EIO)
         }
         var copied = 0
         while true {
@@ -326,6 +387,62 @@ private nonisolated final class HanlinAppleResourceOutputLifetime: Sendable {
         }
         // Keep the original explicit-cleanup policy: releasing a value never
         // deletes files. Only the retained descriptor and scope are released.
+    }
+}
+#endif
+
+#if canImport(Darwin)
+/// All copies share one explicit cleanup of the captured temporary file.
+/// Keeping its descriptor open prevents inode reuse before cleanup. This
+/// validates ownership at action time; it does not lock concurrent renames.
+private nonisolated final class HanlinAppleResourceSnapshotLifetime: Sendable {
+    private let file: URL
+    private let descriptor: Mutex<Int32?>
+
+    init?(file: URL) {
+        var named = stat()
+        guard file.isFileURL, lstat(file.path, &named) == 0,
+              named.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG) else { return nil }
+        let opened = open(file.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
+        guard opened >= 0 else { return nil }
+        var original = stat()
+        guard fstat(opened, &original) == 0,
+              original.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+              original.st_dev == named.st_dev, original.st_ino == named.st_ino else {
+            close(opened)
+            return nil
+        }
+        self.file = file
+        descriptor = Mutex(opened)
+    }
+
+    func cleanup() {
+        descriptor.withLock { current in
+            guard let opened = current else { return }
+            // Missing and replaced paths consume the same one-use claim. A
+            // later copy cannot acquire authority over a future file here.
+            defer {
+                current = nil
+                close(opened)
+            }
+            var original = stat(), named = stat()
+            guard fstat(opened, &original) == 0,
+                  lstat(file.path, &named) == 0,
+                  named.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+                  original.st_dev == named.st_dev, original.st_ino == named.st_ino else { return }
+            // File-only removal cannot recursively delete a replacement directory.
+            _ = unlink(file.path)
+        }
+    }
+
+    deinit {
+        descriptor.withLock { current in
+            if let opened = current {
+                close(opened)
+                current = nil
+            }
+        }
+        // Releasing the value keeps the existing explicit-cleanup policy.
     }
 }
 #endif
