@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-08T06:48:58.892863+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "scope": "Read-only complete packaging runner/config/original1900 runner plus private observer and exact lifecycle delta. No Mac query/staging/build/signing/simulator action.",
+  "status": "SOURCE_REVIEW_NO_BLOCKER_WITH_POSTPACKAGING_GATES_OPEN",
+  "inputs": {
+    "run_phase.py": {
+      "bytes": 17216,
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d"
+    },
+    "RUN_CONFIG.json": {
+      "bytes": 3449,
+      "sha256": "5294971d048a476d7e17e4e8eeb908e681e290bd675ca770ae4fada9592a96cc"
+    },
+    "PLAN.json": {
+      "bytes": 6422,
+      "sha256": "ebdb0b02fb81ee0f71de6ded91b280e894dab3782a5137014808db496320e6a9"
+    },
+    "BUILD06-TO-PACKAGING02.patch": {
+      "bytes": 12915,
+      "sha256": "a6dd1a8c9a123f6f6695288b48538b1b4ea3906e5ce6cb4c9114767922c33ef0"
+    },
+    "owned_workers.py": {
+      "bytes": 8541,
+      "sha256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422"
+    },
+    "original1900-runner.py": {
+      "bytes": 10242,
+      "sha256": "85e3df44728749b9f1d652dbe5c6687fc05a28ce11f07aa5e7949ab71e31692c"
+    },
+    "OBSERVER-SOURCE-CHECKS.json": {
+      "bytes": 4802,
+      "sha256": "7668f40b067e96c358181409af2ca47eb64465f579b1b4b4407f0853be53ae13"
+    },
+    "UNCHANGED-OBSERVER-AST.json": {
+      "bytes": 324,
+      "sha256": "b24e884c872314a7bc7512a2151fdc2b35646737fff8f59c48a3e1b81980681a"
+    }
+  },
+  "signingFlagSourceComparison": {
+    "method": "AST constants in original1900 args and candidate common, exact ordered equality",
+    "original": [
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_REQUIRED=NO",
+      "DEVELOPMENT_TEAM="
+    ],
+    "candidate": [
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_REQUIRED=NO",
+      "DEVELOPMENT_TEAM="
+    ],
+    "equal": true
+  },
+  "reviewedInvariants": [
+    "Only build is accepted by argparse; device argument must be absent. Native build flag remains false in frozen source-only config.",
+    "The new DerivedData root must be absent. All40 original product files are regular non-symlink, byte/hash/mode checked and exact file set compared both before and after. Original source and retained inputs are checked; no mutation of old Products is requested.",
+    "Codesign classifier requires same UID, literal /usr/bin/codesign, --force, --sign followed by -, and an absolute final target without parent traversal under only new packaging Products. The special branch rejects wrong codesign executables before generic Xcode compiler handling.",
+    "The submitted patch leaves original read_rows/key/OwnedWorkers bodies unchanged. Existing PID/start identity and fresh before-signal classification are preserved; no shared service signalling is added.",
+    "Known8s guardian drain, independent group absence, worker/no-error/no-signal predicates and unknown-state private-spec retention remain in the complete runner.",
+    "Original four signing flags match actual original1900 source exactly; no manual codesign launch or Apple-library copy appears in candidate argv.",
+    "Lifecycle v2 adds regular-file/non-symlink validation to all80 lookup-scope records, plus namespace/config binding only; prior finding59b24064 is closed at source level."
+  ],
+  "lifecycleDelta": {
+    "patchSHA256": "4ce691351f5cc6ce324255e9b4b1c2f12b467a1a6c570ea7c019b3e6c750b35d",
+    "successorRunnerSHA256": "37975202bab16646a3f85adf66e92d4a124742680a6662e99dd382a41678a411",
+    "status": "SOURCE_FINDING_CLOSED"
+  },
+  "limits": [
+    "Actual signing commands, new product hashes/modes/code identity, strict codesign verification and resource seals still require postpackaging inspection. Controller phase completion alone is not runtime qualification.",
+    "Original1900 is a UI test host signing mechanism. It does not prove hosted unit-test libXCTestBundleInject availability. Preserve the missing support input until original Xcode product/descriptor proves the exact closure.",
+    "Actual new xctestrun version/target/paths must be read and pinned; do not carry old4f1b blindly.",
+    "16/16 classifier checks are reviewed peer-produced pure argument evidence only; this review ran no native process, signals, deadline or runtime tests.",
+    "No root admission, native outcome, Apple Shortcuts/Share end-to-end result, or SDK runtime acceptance is inferred."
+  ],
+  "nativeActions": 0,
+  "productEdits": 0,
+  "controlEdits": 0
+}
