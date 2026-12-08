@@ -63,19 +63,21 @@
   "gates": {
     "license": {
       "status": "BLOCKED",
-      "reason": "No accepted combined distribution model or alternate grant. Root license unchanged; current changed sing-tun and complete kernel/wrapper/source distribution obligations remain open."
+      "reason": "No accepted combined distribution model or alternate grant. Root24 and four additional source-version notice inventories are complete within documented scope; complete corresponding-source, kernel/native, archive redistribution and Apple obligations remain open."
     },
     "sourceToBinary": {
       "status": "NOT_RUN",
       "reason": "No full source chain for exact0802 producer has been admitted. CI2/CI3 validate prior0801 only; original recipes unchanged is not complete input identity."
     },
     "nativePOC": {
-      "status": "NOT_RUN",
-      "reason": "New exact0802 package/asset candidate authenticated; separate original-runtime probe pending. Hash-valid0801 canonical receipt cannot qualify a different release."
+      "status": "EXECUTED_PASS",
+      "reason": "Exact0802 original native macOS probe passed all12 records with disabled/unprepared JIT, verified consumed artifacts and unchanged source. This scoped observation does not accept full G1, physical device, either product, security or distribution.",
+      "evidencePath": "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/candidate-poc-summary.json",
+      "evidenceSHA256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
     },
     "guestBoundaries": {
       "status": "NOT_RUN",
-      "reason": "No executed boundary receipt bound to current0802. Older0801 controlled fixtures are retained historically; full hostile-guest and both-consumer security admission remains open."
+      "reason": "Exact0802 original controlled readonly/parent/symlink and loopback fixtures passed in the native probe. Complete hostile-guest, multi-tenant and both-consumer security admission has not run; known advisory findings remain unresolved."
     },
     "physicalDevice": {
       "status": "NOT_RUN",

@@ -14,12 +14,12 @@ that POC rather than creating another production engine.
 
 The published App160 branch was revalidated at
 `b597867b63772a6bf8e691348466bafaf7fbe5b6`. The current MiniApps response
-branch was revalidated at `65901ab12e170d140b6317a71a238f6a464bf895`, and the
+branch was revalidated at `39e7a491c3fa61fd0325cbb96fef0669b52cb5a0`, and the
 current Apple snapshot leaf at `4ddb6e7da458f265681043c8bdaeb6c837de94fd`.
 
 `source-identity-20261208.json` records exact Git objects. The upstream
 scripts, performance analyzer, durable job store, Skill planner/registry and
-host broker are identical across these source points, including both observed MiniApps advances. Other source
+host broker are identical across these source points, including the latest 13:08 UTC MiniApps advance. Other source
 areas differ, so this is a scoped identity proof, not an assertion that the
 applications or their complete tests are equivalent.
 
@@ -31,77 +31,45 @@ its simulator, rebuild its original runtimes or replace its signing inputs.
 | Execution owner | Scope |
 | --- | --- |
 | `/root/upstream_gate` | Official source, artifact/rootfs provenance, standalone native POC |
-| `/root/quality_upstream` | Original upstream inventory, candidate admission and focused controls |
-| `/root/mac2_inventory` | Original performance analyzer and Runtime Tooling benchmark intake |
+| `/root/quality_upstream` | Original inventory/maintenance, Node coexistence and independent source-continuation review |
+| `/root/mac2_inventory` | Original benchmark intake, license evidence and candidate-receipt compatibility |
 | `/root` | Source reconciliation, acceptance record, integration and handoff |
 
 ## Executed results and remaining acceptance
 
-This checkpoint reflects actual execution on 2026-12-08. It is an internal
-admission tranche, with production integration still dependent on G0/G1.
+This checkpoint records actual execution on 2026-12-08 at 13:08 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
 
 | Work | Observed result | Evidence and limit |
 | --- | --- | --- |
-| Original pinned SwiptermKit native POC | All 11 functional checks and completion PASS | [Canonical R5 summary](../../../Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json); SHA256 `134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e`; macOS host only |
-| JIT and process behavior | JIT disabled and unprepared; eight guest processes ready before release; PTY stdout/stderr, exit7, SIGKILL and lifecycle PASS | Original framework runtime, not a mock or rewritten engine |
-| Files and networking | Unicode roundtrip, controlled readonly/parent/symlink mount fixtures and guest loopback PASS | Narrow executed fixtures; complete tenant/network security admission remains open |
-| Corresponding-source producer | First run's original guest and kernel commands succeeded; guest evidence collection failed | [Run48045992874](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48045992874); exact e2fsprogs notice filename corrected, failure retained |
-| Original 0801 source chain | Guest/kernel/native BUILT and actual rebuilt-consumer 12 records PASS | [Source/binary comparison report](source-build-20261208.md); same-run inputs, original commands; full admission remains open |
-| Corrective source-input closure | 43 combined controls PASS; CI3 guest/kernel PASS, Apple job queued at12:12UTC | [Run48054994062](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48054994062); authenticated Arm/bootstrap inputs and executed-binary retention |
-| Actual Go license inventory | All24root ZIP SHA/bytes/content h1/go.mod h1 PASS; exact notices retained | [Bounded license review](go-license-review-20261208.md); not combined-license or complete-graph approval |
-| Dependency security | 32distinct version advisories; actual R5 binary16IDs,11with function-symbol evidence | [Query report](security-advisory-20261208.md); symbol presence is not caller/exploit proof |
-| iSH ARM64 reference | Seven of eight functional checks PASS; host CLI nonzero exit propagation FAILED | [Comparator report](benchmark-ish-comparator.md); this does not establish the behavior of iSH's embedded API |
-| Same-Mac2 paired reference campaign | 70 unique invocations completed: 5 warmups and 30 timed samples per engine; all output checks PASS | [Full report and raw evidence](benchmark-host-paired.md); bounded intake verified both host rows; no physical-device or automatic-routing admission |
-| iOS Simulator | One actual XCTest PASS, zero failures,11 functional rows PASS | [Simulator report](simulator-poc-20261208.md); exact original release, verified IOSSIMULATOR binary/ad-hoc signature; prior packaging/init failures retained |
-| Physical iPhone/iPad | NOT_RUN: zero physical devices on both Macs | CoreSimulator devices reported by devicectl were explicitly excluded using hardware reality |
-| Existing benchmark tooling | 57 unique controls PASS:20 analyzer,27 bounded intake,10 original collector | Required empty/malformed evidence fails; explicitly unselected empty performance reports cannot block unrelated release work |
-| Original source monitor | 48 controls PASS after reproducing and fixing cross-release receipt reuse | Hash-valid0801 evidence is rejected for0802; latest candidate starts NOT_RUN, all admission flags false |
-| Original Renovate extraction | Actual extraction PASS, all five tracked sources discovered | Original manager/config retained; protected live activation credentials absent |
-| Complete dependency inventory | Actual ENOBUFS reproduced and fixed; complete inventory PASS | 1,888 manifests plus native lock; exact Git path/blob set independently verified |
-| Source/build controls | 43combined source-control checks,10inventory and15original-dispatcher controls PASS | Tooling controls, distinct from actual source execution |
-| Evidence retention | Canonical POC, simulator and both CI source bundles encrypted/offloaded and explicitly restored with matching hashes | [CI2 archive receipt](integration-validation/source-ci-run2-archive-summary.json); local originals retained |
+| Original 0801 native R5 | Eleven functional checks plus completion PASS | [Original summary](../../../Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json); JIT disabled, eight ready-barrier workers, PTY/exit7, files, controlled mounts, loopback, cancellation and lifecycle |
+| Original 0801 Simulator | One actual XCTest PASS, zero failures, eleven functional rows | [Simulator report](simulator-poc-20261208.md); real IOSSIMULATOR binary/ad-hoc signature; earlier failures retained |
+| Original 0801 source chain | CI2 guest/kernel/native BUILT; rebuilt consumer twelve records PASS | [Source comparison](source-build-20261208.md); three kernel outputs byte-identical; non-DWARF framework sections and relocations match, whole Apple archives differ |
+| Source-input closure continuation | CI3 Linux stages PASS; hosted native job failed to acquire a runner, zero steps executed | [CI3](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48054994062); authenticated local native continuation is being qualified separately, never reported as a GitHub execution |
+| Actual 0801 bounded soak | 1,800.021897 seconds, 590 cycles, 1,375 workers and 590 ready-before-kill cancellations; no failed result rows | [Soak report](upstream-gate-native-soak-20261208.md); all 1,182 native RSS observations and 330 host samples retained; RSS increased 66.5 MiB, so no leak-free claim |
+| Exact new 0802 native candidate | Twelve passed records, actual executable and all 45 consumed files/symlinks qualified | [Candidate execution](upstream-gate-candidate-0802-20261208.md); exact package9b6bfa2/producer7a52, disabled/unprepared JIT, no borrowed 0801 receipt |
+| Original Node + 0802 in one Simulator process | Fourteen passed checks, four signal observations and one input identity row, same PID43324 | [Coexistence report](coexistence-20261208/README.md); unchanged NodeMobile24.5.0/NodeRunner/original Host, bidirectional cancellation and continuing peers; CPython/full products not accepted |
+| Same-Mac2 paired reference | Seventy unique invocations, five warmups and thirty timed samples per engine; output checks PASS | [Paired report](benchmark-host-paired.md); contested host and outlier preserved; no general performance or automatic-routing admission |
+| Original iSH CLI reference | Seven of eight functional checks PASS; nonzero guest-exit propagation FAILED | [Comparator report](benchmark-ish-comparator.md); does not establish embedded iSH API behavior |
+| Source licenses | Root24 inventories and four additional exact source versions authenticated and reviewed within documented scope | [Root review](go-license-review-20261208.md), [additional review](go-additional-license-review-20261208/README.md); complete ZIPs stay private, combined distribution obligations remain open |
+| Go security | Thirty-two version-level advisory IDs; actual R5 and separately scanned 0802 each report sixteen IDs, eleven at symbol level | [Advisory review](security-advisory-20261208.md), [actual 0802 scan](security-candidate-0802-20261208/README.md); symbol presence is not caller/exploit proof |
+| Original source monitor | 120 controls PASS; actual 0802 receipt now binds exact release, producer and both asset identities | [Schema and negative controls](monitor-candidate-receipt-20261208/README.md); immutable measured summaries unchanged, all product/distribution flags false |
+| Existing benchmark and inventory tools | Fifty-seven unique benchmark controls, ten inventory controls and fifteen original-dispatcher controls PASS | Required empty/malformed samples fail; unrelated unselected performance reports remain non-accepting and do not block releases |
+| Original complete inventory | Historical 1,888-manifest run and exact Git path/blob verification retained | Final combined inventory is pending the new committed test manifests; historical count is not claimed as the current tree's count |
+| Original Renovate extraction | Actual extraction discovered all five sources | Protected activation credentials remain absent; update PR and data-rollback acceptance remain open |
+| Physical iPhone/iPad | No physical device execution; last inventories found zero attached physical devices | Simulator devices are excluded; no device or TestFlight acceptance |
 
-The source-built native operation verified all four guest/kernel inputs against
-the exact workflow source, run and attempt, hashed all six generated framework
-slices and executed the canonical harness linked to the rebuilt local frameworks.
-All three kernel outputs match the published bytes. All non-DWARF framework
-section payloads and relocations match; raw Apple archives differ. The 246
-changed debug-string members differ only in the build-directory path, without
-establishing equality of all other Mach-O metadata.
+The new 0802 tag was observed at two distinct commit objects with different binary checksums. Its current package and downloaded artifacts were independently authenticated. The original monitor rejects old-release evidence and now explicitly understands the actual candidate receipt schema. The successful native observation does not satisfy the candidate's source-to-binary, complete security, physical-device or distribution gates. [Refresh audit](upstream-gate-refresh-20261208.md).
 
-CI2 did not retain the Arm AARCHMRS source input, all distinct bootstrap module
-versions or the successful executable bytes. Corrective controls are integrated
-and CI3 is executing the same immutable0801 producer. The separate 30-minute native-host soak completed 1,800.021897 seconds: 590 cycles,
-1,375 workers and590 ready-before-kill cancellations, with no failed result rows.
-All1,182 native RSS observations and330 host samples were within the cap;
-RSS increased66.5MiB, so no leak-free claim follows. [Full soak report](upstream-gate-native-soak-20261208.md).
-OriginalR5 and simulator receipts remain immutable.
+Node initialization changed the observed handlers for six signals. Those registrations then remained unchanged through guest boot and shutdown. The experiment did not test process-global signal delivery or handler chaining, and its initial snapshot is after framework load. It therefore demonstrates scoped functional coexistence, not complete signal compatibility. The original CPython Apple callback requires the original Swift runtime/application graph; no substitute callback was invented. [Exact feasibility evidence](coexistence-20261208/FEASIBILITY.md).
 
-A new official0802 release appeared during this campaign. Its package tag was
-observed at two different commit objects, with changed asset checksums. The
-latest candidate is being authenticated separately. Prior0801 receipts remain
-observations of0801; they do not qualify the newer release. The original monitor
-now rejects hash-valid evidence for a different release. The active canonical
-candidate selects exact9b6bfa2 and verified0802 archive hashes, with gates NOT_RUN
-until its separate functional probe supplies matching evidence. The prior candidate
-and all old results remain historical. [Exact refresh audit](upstream-gate-refresh-20261208.md).
+CI2 did not retain the original Arm AARCHMRS input, all distinct bootstrap source versions or the successful executable bytes. Corrective controls address those gaps, but CI3's hosted Apple job ran no native steps because no runner was acquired. Its authenticated Linux containers and outputs are preserved for an explicit local continuation of the same immutable 0801 producer. The local environment, source identity, child ownership and receipts are being reviewed before producer execution. This is separate from reproducing the new 0802 producer.
 
-The paired host experiment's initial external-lifetime median/p95 was
-748.747/944.040ms for iSH and1004.475/1188.846ms for SwiptermKit. An11.154580s
-Swipterm sample is retained. The host load was11.53–28.30, thermal/energy
-telemetry was unavailable, and the cause of contention is not established.
-These numbers include different original consumer startup paths and are
-descriptive observations of this one workload. They cannot justify engine
-selection on iOS or a general engine-speed claim. The 1052-obligation device
-matrix remains incomplete, with zero measured device rows.
+The paired host medians/p95 were 748.747/944.040 ms for iSH and 1004.475/1188.846 ms for SwiptermKit. An 11.154580-second Swipterm sample remains included. Host load ranged 11.53–28.30, and energy/thermal data were unavailable for that campaign. The measurements include different original startup paths and cannot justify general engine selection. Five later shared-Mac1 CPU-power/thermal samples are retained separately; they are neither engine-attributed energy nor physical-device measurements. The 1,052-obligation device matrix remains incomplete.
 
-The [Alpine vendor assessment](rootfs-security-20261208.md) establishes real
-v3.25 feed coverage and three potential BusyBox tracker records for the exact
-package. One has verified source-backport evidence; remaining applicability is
-being assessed against the packaged source. Empty OSV results are not clearance.
-The [Wintun scope review](wintun-scope-20261208/README.md) establishes Windows-only
-source selection for the original Apple targets, without asserting all-slice binary
-absence or complete-module-ZIP redistribution permission.
+The [Alpine assessment](rootfs-security-20261208.md) and [BusyBox source disposition](busybox-disposition-20261208/README.md) retain three exact-package potential tracker records. CVE-2026-38754 has authenticated backport evidence. The referenced CVE-2026-38753 AWK repair is absent from the reconstructed package source; a referenced recursion repair is also absent, while its mapping to CVE-2026-38755 remains unresolved. No binary exploit/reproduction or rootfs security clearance is claimed. The [Wintun review](wintun-scope-20261208/README.md) distinguishes Windows-only source selection from all-slice binary proof and complete-ZIP redistribution rights.
+
+Canonical native, Simulator, CI1 and CI2 closed archives were encrypted/offloaded and explicitly restored with matching hashes. The soak's two original-helper upload attempts failed with Drive quota403; the closed candidate and coexistence archives are pinned locally awaiting one coordinated archive attempt. Local closure is not remote retention. Failures and limits are preserved.
+
 
 ## Reuse the existing execution contracts
 
