@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-08T07:52:41.902689+00:00",
+  "status": "SOURCE_ONLY_BUILD_ACTIVATION_REVIEW_REQUIRED",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "newControllerPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging02-build",
+  "preservedGenerationControllerPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging02",
+  "fixturePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02",
+  "outputPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02",
+  "executionPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-runtime-packaging02",
+  "runnerSHA256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b",
+  "configSHA256": "7aa8d1ed0ef5d92ec04c710c823f61a30faaa0f12df9aa7c4bff1e78259f47e7",
+  "patchSHA256": "faeacf87d2c00b7329be9747486987d9d1411407bb4af642c6371ffb1c9e32de",
+  "rootGenerationIntakeSHA256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+  "actualGenerationResultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+  "sourceChanges": "Only controller namespace literal. Configuration binds exact accepted generation and disables generation. Actual build flag remains false until separate root admission.",
+  "command": [
+    "run_phase.py",
+    "--phase",
+    "build",
+    "--peer-reserve-bytes",
+    "<fresh admitted forecast at least original4GiB>",
+    "--generation-result-sha256",
+    "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d"
+  ],
+  "unchangedBudgets": {
+    "nativeSeconds": 180,
+    "xcodeJobs": 2,
+    "ownAbsoluteBytes": 2147483648,
+    "osMarginBytes": 4294967296,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "maximumOwnRSSBytes": 2147483648,
+    "maximumSwapoutGrowthBytes": 67108864
+  },
+  "peerAccounting": "Proposal only. Share newly has a separate1.5GiB build admission; count actual active/remaining peers at future dispatch. No Lower resource reservation or native admission is inferred.",
+  "openAcceptance": [
+    "Actual original Xcode build-for-testing packaging",
+    "Actual nested signatures/resource sealing",
+    "New xctestrun and hosted XCTest support closure",
+    "Separate owned-device/test lifecycle admission"
+  ],
+  "runtimeTestsExecuted": 0,
+  "deviceActions": 0
+}

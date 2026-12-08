@@ -1,0 +1,75 @@
+--- generation7d4179/run_phase.py
++++ build-controller/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-runtime-packaging02";fixture=root/"fixture-runtime-packaging02"
++controller=root/"controller-runtime-packaging02-build";fixture=root/"fixture-runtime-packaging02"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+--- generation2658/RUN_CONFIG.json
++++ build-proposal/RUN_CONFIG.json
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 23911,
+-      "sha256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0"
++      "bytes": 23917,
++      "sha256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b"
+     },
+     {
+       "path": "resource_probe.py",
+@@ -73,21 +73,45 @@
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+   "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+-  "purpose": "ROOT_ADMITTED_ONE_GENERATE30_ONLY: packaging02 exact project generation; build/test/device remain locked pending actual receipt and project review.",
++  "purpose": "SOURCE_ONLY_BUILD_ACTIVATION_PROPOSAL: separate immutable controller consuming the actual accepted packaging02 generation. Build flag remains false; no tests or device actions.",
+   "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+   "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+   "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+   "runtimePackagingBindingSHA256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+   "originalLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+-  "nativeGenerationAuthorized": true,
++  "nativeGenerationAuthorized": false,
+   "acceptedGeneration": {
+     "requiredResult": "execution-runtime-packaging02-generate/RESULT.json",
+-    "resultSHA256": null,
+-    "runUUID": null,
+-    "generatedProjectFiles": []
++    "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
++    "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
++    "generatedProjectFiles": [
++      {
++        "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
++        "bytes": 37284,
++        "mode": 420,
++        "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
++      },
++      {
++        "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
++        "bytes": 135,
++        "mode": 420,
++        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
++      },
++      {
++        "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
++        "bytes": 4936,
++        "mode": 420,
++        "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
++      }
++    ]
+   },
+   "generationAdmissionReference": {
+     "sha256": "8e4fa8fdd7b1279067596a62db6142cd09f546f7ce7b8dadc7d2ad1e591796e4",
+     "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-GENERATION-ADMISSION.json"
++  },
++  "generationAcceptanceReference": {
++    "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-GENERATION-ROOT-INTAKE.json",
++    "sha256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
++    "scope": "Actual generation result/project/closure only; not build admission"
+   }
+ }

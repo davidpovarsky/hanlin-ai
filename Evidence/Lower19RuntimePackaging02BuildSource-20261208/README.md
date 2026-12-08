@@ -1,0 +1,13 @@
+# Lower19 packaging02 build controller source
+
+This package preserves the source-only build-controller clone reviewed after the original packaging02 XcodeGen result. Both phase authorization flags remain false. It contains no new native build, signing, simulator, installation or runtime result. The original 15 test methods / 19 expanded cases remain **NOT_RUN**.
+
+The actual generation result is 46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d, run UUID e6bf3692-e145-4ea8-8133-c6fd02b2844a. The parent independently accepted that result, the three exact generated files and process closure in 94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe. Full generation evidence is preserved in the preceding Lower19RuntimePackaging02Generation-20261208 evidence package.
+
+The executable change is one controller directory literal: controller-runtime-packaging02 becomes controller-runtime-packaging02-build. Reversing that replacement returns the complete reviewed runner 7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0 byte for byte. The five helpers are unchanged. The original generation controller and its activated configuration remain immutable. Configuration binds the actual result hash, run UUID and exact three generated files, then disables generation. The build flag remains false pending separate parent admission.
+
+The existing Xcode build-for-testing command, original four signing flags, arm64 target, jobs 2, native 180-second deadline, own 2 GiB absolute cap, OS 4 GiB margin, minimum available-page estimate 2.5 GiB, own RSS 2 GiB limit, swap-out growth limit, source/product/header fences and independent guardian remain unchanged. The peer forecast must be reconciled from actual owner state before any future dispatch; the proposal's historical Share allocation note is not a current reservation.
+
+Independent source review b2f4e5436a05da4ecc8e36ed123771ec89d8a16ce51556f896c3154049cd6378 found no blocking issue in the clone and binding. This is source review only. No source guard checks or native suites were replayed: the existing six source checks remain bound to the unchanged 7d4179 guard implementation and proof ce9f8674e13afafd271b9fd8880a9461fb2208757c0561d42b66682333421328.
+
+Actual acceptance remains separate: an admitted original Xcode packaging build; verification of the resulting nested signatures, exact resource bundles, xctestrun and hosted XCTest support; then the separately reviewed and admitted owned-device lifecycle. The prior unsigned build06 and failed signed packaging01 are preserved. No manual signing or guessed Apple support-library copy is introduced.

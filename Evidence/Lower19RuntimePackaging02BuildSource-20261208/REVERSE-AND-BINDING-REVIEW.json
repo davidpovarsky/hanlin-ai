@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-08T07:52:41.902689+00:00",
+  "status": "SOURCE_ONLY_NOT_BUILD_ADMITTED",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "originalGenerationControllerPreserved": true,
+  "runnerOriginalSHA256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0",
+  "runnerSuccessorSHA256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b",
+  "runnerChange": "One controller namespace literal only",
+  "runnerReverseByteExact": true,
+  "originalConfigSHA256": "2658fdae9071cabc7edcfcecb3541fdcd6023f1a2dec5a8b9e6fd111852b848e",
+  "configSHA256": "7aa8d1ed0ef5d92ec04c710c823f61a30faaa0f12df9aa7c4bff1e78259f47e7",
+  "configChangedKeys": [
+    "acceptedGeneration",
+    "controllerFiles",
+    "generationAcceptanceReference",
+    "nativeGenerationAuthorized",
+    "purpose"
+  ],
+  "sameFiveHelpers": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "owned_workers.py",
+      "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40"
+    },
+    {
+      "path": "phase_guard.py",
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "prepare_native.py",
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    }
+  ],
+  "generationResultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+  "generationRunUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+  "exactProjectFiles": [
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "mode": 420,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "mode": 420,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "mode": 420,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "rootAcceptanceSHA256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+  "sourceGuardChecksReplayed": 0,
+  "priorSourceGuardProof": "ce9f8674e13afafd271b9fd8880a9461fb2208757c0561d42b66682333421328",
+  "buildFlag": false,
+  "generationFlag": false,
+  "sourceFixtureChanged": false,
+  "argvGuardsBudgetsChanged": false,
+  "nativeActions": 0
+}
