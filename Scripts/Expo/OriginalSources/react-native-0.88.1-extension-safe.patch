@@ -1,0 +1,41 @@
+--- a/packages/react-native/scripts/ios-prebuild/build.js
++++ b/packages/react-native/scripts/ios-prebuild/build.js
+@@ -63,7 +63,7 @@
+ ) /*: string */ {
+   const command =
+     `xcodebuild -scheme React -destination "generic/platform=${platform}" -derivedDataPath "${outputFolder}" ` +
+-    `-configuration "${buildType}" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES OTHER_SWIFT_FLAGS="-no-verify-emitted-module-interface" ` +
++    `-configuration "${buildType}" SKIP_INSTALL=NO APPLICATION_EXTENSION_API_ONLY=YES BUILD_LIBRARY_FOR_DISTRIBUTION=YES OTHER_SWIFT_FLAGS="-no-verify-emitted-module-interface" ` +
+     `DEBUG_INFORMATION_FORMAT="dwarf-with-dsym"`;
+   // Xcode defaults Release to -Os. Android builds React Native at -O2 in
+   // Release. A command-line setting applies to every configuration, so add it
+--- a/packages/react-native/React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm
++++ b/packages/react-native/React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm
+@@ -11,6 +11,7 @@
+ #import <React/RCTBridge+Private.h>
+ #import <React/RCTConstants.h>
+ #import <React/RCTScrollEvent.h>
++#import <React/RCTUtils.h>
+ 
+ #import <react/featureflags/ReactNativeFeatureFlags.h>
+ #import <react/renderer/components/scrollview/RCTComponentViewHelpers.h>
+@@ -218,7 +219,7 @@
+   self.firstResponderFocus = CGRectNull;
+ 
+   CGFloat contentDiff = 0;
+-  if ([[UIApplication sharedApplication] sendAction:@selector(reactUpdateResponderOffsetForScrollView:)
++  if ([RCTSharedApplication() sendAction:@selector(reactUpdateResponderOffsetForScrollView:)
+                                                  to:nil
+                                                from:self
+                                            forEvent:nil]) {
+--- a/packages/react-native/Package.swift
++++ b/packages/react-native/Package.swift
+@@ -835,7 +835,7 @@
+   override func target(targets: [BaseTarget]) -> Target {
+     let searchPaths: [String] = self.headerSearchPaths(targets: targets)
+ 
+-    let linkerSettings = self.linkedFrameworks.reduce([]) { $0 + [LinkerSetting.linkedFramework($1)] }
++    let linkerSettings = self.linkedFrameworks.reduce([LinkerSetting.unsafeFlags(["-Xlinker", "-application_extension"])]) { $0 + [LinkerSetting.linkedFramework($1)] }
+ 
+     return Target.reactNativeTarget(
+       name: self.name,

@@ -1,0 +1,150 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "React",
+  "original_source": {
+    "repository": "https://github.com/facebook/react-native.git",
+    "revision": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "tag": "v0.88.1",
+    "tagObject": "bac6007a74eae72398623dd4e17de4647bf78b5a"
+  },
+  "original_entrypoint": {
+    "path": "packages/react-native/scripts/ios-prebuild.js",
+    "sha256": "4ed1f5fb1f244c42e1faf9339792fa401b97edfe4df313e1d3ad8a021f24d750"
+  },
+  "source_transforms": [
+    {
+      "path": "packages/react-native/scripts/ios-prebuild/build.js",
+      "beforeSHA256": "5c1ad50fc595d45a6f4ed64e885058b12bf01c8bd92058008f0da1f9edcda1b4",
+      "afterSHA256": "b65105c1778d4a4e519ad1e93ffbcbdc44e4efe4ed12275841f415307d17051d",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
+      "patchSHA256": "63c0be31b55e264ed4acf3636823293eec524bce6f87671c80fc5d7bd99e7b92",
+      "change": "Pass application-extension API checking through the original SwiftPM React native command. All original configuration, optimization, interface, source graph and compose checks remain."
+    },
+    {
+      "path": "packages/react-native/React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm",
+      "beforeSHA256": "3612cca094b7513cc61cb2ffdae58f10a13570fc0eb03de1e2bffce18d9f3373",
+      "afterSHA256": "270d9801d27ed0ee63fa05bcf040e8fe013f848328e0277a847b9d9ce75991e2",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
+      "patchSHA256": "63c0be31b55e264ed4acf3636823293eec524bce6f87671c80fc5d7bd99e7b92",
+      "change": "Use the unchanged documented RCTSharedApplication helper in the one Fabric scroll action. Normal application behavior remains; app extensions receive nil, as in the original supported helper."
+    },
+    {
+      "path": "packages/react-native/Package.swift",
+      "beforeSHA256": "dfa0fc3bf5415fb88d198928a41dbcfc502c81f42000f12fc9b5a3eebe0b2284",
+      "afterSHA256": "bfb15c785c9eb1aab7b5972eb9143f635e8508faae8abf62b7f0b582196c6d96",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
+      "patchSHA256": "63c0be31b55e264ed4acf3636823293eec524bce6f87671c80fc5d7bd99e7b92",
+      "change": "Pass the application-extension linker assertion through the original RNTarget linkerSettings factory to the synthetic dynamic React product, preserving all original linked frameworks and target graph."
+    }
+  ],
+  "original_source_inputs": {
+    "packages/react-native/scripts/ios-prebuild/setup.js": "00cefb72f043d82e277ee0b3f9e5fbd69cc54106ecfa0a510754a61593d2ae14",
+    "packages/react-native/scripts/ios-prebuild/reactNativeDependencies.js": "af75dcf8c26f6a13f79cd505c218f09349af82ad1e59c74aeebdba5e18d68fbb",
+    "packages/react-native/scripts/ios-prebuild/hermes.js": "aad20bf666035202f7d27b88edbd84434164b878697b9101175fcc0cd95a01da",
+    "packages/react-native/scripts/ios-prebuild/xcframework.js": "eededcdc5f73ae9ad2ec821c493b0cd9623d0ec4e6c9280ea5b61048e95e3a41",
+    "packages/react-native/scripts/ios-prebuild/cli.js": "913aefed836b1f4ba03d124cb70b68f6896a4d5a4a17451772fff32c2e228c1e",
+    "packages/react-native/React/Base/RCTUtils.h": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9",
+    "packages/react-native/React/Base/RCTUtils.mm": "f6214442bd03413c00eeea9c527b4c0968d6ee33b932e1df040630e9a279b0ca",
+    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc"
+  },
+  "command": [
+    "node",
+    "scripts/ios-prebuild.js",
+    "--platforms",
+    "ios",
+    "ios-simulator",
+    "--flavor",
+    "Release",
+    "--require-hermes"
+  ],
+  "working_directory": "packages/react-native inside an isolated transformed original React Native source root",
+  "node_resolution": {
+    "mechanism": "Frozen original RN yarn.lock developer-tool projection, including the unchanged original codegen package dependencies/development tools. NODE_PATH points to this isolated installation; exact built original codegen lib is staged into the owned original sibling source package after its276 input files match.",
+    "originalPackageManager": "yarn@1.22.22",
+    "originalYarnLockSHA256": "3b8b7682b69055c9bdeef06c5dcd0828992918af63e625fd374c74c6659e043e",
+    "declaredDependencies": {
+      "metro-babel-register": {
+        "requirement": "^0.87.1",
+        "authority": "root package.json devDependencies"
+      },
+      "tinyglobby": {
+        "requirement": "^0.2.15",
+        "authority": "root package.json devDependencies"
+      },
+      "yargs": {
+        "requirement": "^17.6.2",
+        "authority": "packages/react-native/package.json dependencies"
+      }
+    },
+    "installCommand": [
+      "corepack",
+      "yarn",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--non-interactive"
+    ],
+    "unchangedOriginalLockRequired": true,
+    "fbsouce_environment": "FBSOURCE_ENV must not be1; this is the original public OSS route.",
+    "originalCodegenPackageSHA256": "c0ffa28d0fe95aa8d5ff0fb011e773b6cdbfc49690ed3cc7f5d27d9c16bb7329",
+    "codegenToolProjectionSHA256": "e04adb5dcd69c4387431fd0487abe88add7093b5295be9aecad3c6ef36f2e534",
+    "originalCodegenSourceInventorySHA256": "6d0789d1a2a8dd66a993373509585e87abf8923c202d288d3c02cd7455f330e2",
+    "compiledOriginalCodegenInventorySHA256": "756f931e480b2ec2581b8b2123fadac79f4294457dc96405596aebdeb025c42c",
+    "originalCodegenBuildCommand": [
+      "yarn",
+      "run",
+      "build"
+    ],
+    "codegenReceiptSHA256": "28f89ee2bcbee16fa8da0d7dd8354100d94496fdddeec11450029e86dab1ccfb",
+    "toolPrerequisiteStatus": "PASS_ORIGINAL_CODEGEN_BUILD_AND_CLI_HELP_NOT_NATIVE"
+  },
+  "local_dependency_inputs": {
+    "ReactNativeDependencies": {
+      "path": "packages/react-native/third-party/ReactNativeDependencies.xcframework",
+      "headers": "packages/react-native/third-party/ReactNativeDependenciesHeaders.xcframework",
+      "originalMechanism": "Original checkExistingVersion accepts a genuinely locally composed framework without version.txt and returns before creating any version marker. Do not create a historical version marker.",
+      "requiredFlavor": "Release",
+      "requiredEvidence": "Actual successful new RNDependencies phase receipt, both original XCFramework inventories, actual device/simulator architecture, extension flags and exact staged byte identity.",
+      "requiredManufacturerProfile": "react-native-0.88.1-dependencies-extension-link.json at db27f9b46cbac2adb2fa4bc8f6d6955c0fa6f7fa or exact later reviewed successor"
+    },
+    "Hermes": {
+      "environment": "HERMES_ENGINE_TARBALL_PATH",
+      "originalMechanism": "Original prepareHermesArtifactsAsync extracts the supplied existing local archive and preserves it. The archive must retain destroot/Library/Frameworks/universal/hermesvm.xcframework and destroot/include.",
+      "requiredFlavor": "Release",
+      "requiredEvidence": "Actual successful new original Hermes phase receipt and immutable transport/archive hash plus complete extracted identity."
+    }
+  },
+  "expected_outputs": [
+    {
+      "path": "packages/react-native/.build/output/xcframeworks/Release/React.xcframework",
+      "type": "original dynamic React aggregate",
+      "requiredPlatforms": [
+        "ios device arm64",
+        "ios simulator arm64"
+      ],
+      "requiredMachOFlag": "MH_APP_EXTENSION_SAFE"
+    },
+    {
+      "path": "packages/react-native/.build/output/xcframeworks/Release/ReactNativeHeaders.xcframework",
+      "type": "original required-Hermes header sidecar"
+    },
+    {
+      "path": "packages/react-native/.build/output/xcframeworks/Release/React.xcframework.tar.gz",
+      "type": "original composed transport containing both React and ReactNativeHeaders XCFrameworks",
+      "requiredFlavor": "Release"
+    },
+    {
+      "path": "packages/react-native/.build/output/xcframeworks/Release/ReactNativeHeaders.xcframework.tar.gz",
+      "type": "original separate header transport",
+      "requiredFlavor": "Release"
+    }
+  ],
+  "evidence_required": [
+    "Unchanged original codegen execution and original header layout; authentic compiler tooling closure recorded before native dispatch.",
+    "Actual source/profile/dependency receipts, native command/exit, logs and Xcode/SDK identity.",
+    "Every actual output slice: configuration, Mach-O install name, UUID, SHA256, architecture, extension-safe flag, load dependencies, public headers and Swift interfaces where emitted.",
+    "Original ABI/runtime/data checks remain; this source profile does not establish native or distribution acceptance."
+  ],
+  "custody": "Execute only in a new owned copy. Stage new matching dependency bytes with actual receipts; never use old50b artifacts or mark Release as Debug. Preserve raw RN source and existing app/SDK inputs.",
+  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED"
+}
