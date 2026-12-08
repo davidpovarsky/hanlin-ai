@@ -44,3 +44,29 @@ The resource numbers are macOS process observations from short diagnostic runs. 
 ## Retention
 
 Do not add `.build`, generated caches, rootfs archives, guest sparse disk images, or executable binaries to this repository. The source receipt inventory hashes each committed evidence file. The final executable and closed raw evidence may be retained through the existing encrypted Development Archive, with its upload/readback receipt recorded separately. No automatic deletion of the native workspace is performed.
+
+## Same-host benchmark command mode
+
+The benchmark mode is a separate path in the same original-package executable. It does not call the functional probe's fixed 100 ms output-drain delay. The canonical R5 functional evidence remains immutable and refers to its retained exact source snapshot.
+
+Prepare one immutable template from the verified archive:
+
+```sh
+HanlinLinuxUpstreamPOC prepare ALPINE_ARCHIVE NEW_TEMPLATE_DIRECTORY
+```
+
+Before **each** invocation, clone that template into a new writable directory outside the timed region and retain the clone method in the comparison receipt. Never clone a previously executed root: benchmark mode atomically creates a use marker and rejects reuse.
+
+```sh
+HanlinLinuxUpstreamPOC benchmark UNIQUE_PREPARED_ROOT \
+  Scripts/Runtime/linux-poc/Fixtures/shell-sum.sh \
+  Scripts/Runtime/linux-poc/Fixtures/shell-sum.expected.txt
+```
+
+The script computes the integer sum 1 through 10000 using the same Alpine BusyBox shell and prints exactly `HANLIN_SHARED_SHELL_SUM=50005000\n`. The executable reads identical script bytes and passes them as one `/bin/sh -c` argument. There is no guest init wrapper hiding the command's actual termination.
+
+A successful invocation emits one `check: benchmark` JSON row. Require `status: passed`, `guest_exit_status: 0`, both JIT fields false, exact script SHA-256, and exact complete expected normalized-output SHA-256. Raw PTY bytes are retained as base64 and SHA-256; the sole normalization is CRLF to LF. This is combined PTY output, not separate stdout/stderr streams.
+
+`process_seconds` stops at actual guest termination before output collection. Boot, terminal setup, bounded output drain, shutdown, and total runtime have separate measurements. There is no fixed drain sleep; if expected output has not arrived, the collection loop waits in 1 ms increments for at most 2 seconds, then verifies the entire output. `total_runtime_seconds` covers boot through shutdown and excludes template creation/copy, host process launch, and final JSON serialization. A comparable external CLI-lifetime measurement should use the same host, capture method and timing wrapper for both engines. It includes each consumer's startup/output-validation/shutdown overhead and is not a pure guest instruction benchmark.
+
+The single Mac1 benchmark-mode validation proves this new command works; it is not part of the Mac2 performance sample set. The separate comparator owner runs 5 warmup pairs followed by 30 timed pairs with alternating engine order, new writable roots, raw output/time records, and observed host load. Physical-device energy, background behavior, and steady-state product performance remain separate gates.
