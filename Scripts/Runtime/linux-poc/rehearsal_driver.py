@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import signal
 import stat
@@ -14,7 +15,7 @@ import candidate_identity as identity
 import run_poc as poc
 
 BASELINE = '3ddefa0506f162e45c7191497f959726c9530334'
-CANDIDATE = '9b6bfa2dd81067757c0c2b771ced948a5cda1ec6'
+CANDIDATE = '12384d711b95fce50da5ec43acba78e3be45c0b6'
 PURPOSE = 'internal-update-rollback-rehearsal'
 ROLES = ('baseline-write', 'candidate-update', 'rollback-read')
 
@@ -101,6 +102,13 @@ def prepare_package(label, release, source, work, state):
             retained[name] = identity.fetch(asset['url'], target, asset['bytes'])
         require(target.stat().st_size == asset['bytes'] and identity.digest(target) == asset['sha256'],
                 'exact original archive changed; no substitute allowed')
+        # Seed only this private SwiftPM cache with the already authenticated ZIP.
+        # This URL-key layout is observed in the installed SwiftPM's closed 0802 cache.
+        # The unchanged official manifest still supplies the checksum, and every
+        # consumed extracted member is independently compared after SwiftPM builds.
+        cache = package / 'spm-cache/artifacts' / re.sub(r'[^A-Za-z0-9]', '_', asset['url'])
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        retained[name]['private_swiftpm_cache'] = copy_exact(target, cache, asset['sha256'], asset['bytes'])
     save_new(package / 'receipts/pinned-inputs.json', {'status': 'VERIFIED', 'revision': release['revision'],
              'assets': retained, 'publicTagFollowing': False, 'purpose': PURPOSE})
     state['packages'][label] = {'path': str(package), 'revision': release['revision'], 'inputReceipt': poc.digest(package / 'receipts/pinned-inputs.json')}
@@ -120,6 +128,42 @@ def build_package(label, release, package, work, state):
     state['packages'][label].update(binary=str(binary), binary_sha256=consumed['binary_sha256'],
         consumed_identity_sha256=poc.digest(package / 'receipts/candidate-consumed-identity.json'))
     return binary
+
+
+def canonical_probe(release, package, binary, work, rootfs):
+    """Run the unchanged all-phase workload once with the already built candidate."""
+    candidate = dict(release)
+    candidate.pop('purpose')
+    identity.validate_spec(candidate, package / 'Sources/HanlinLinuxUpstreamPOC/main.swift', 'all')
+    probe = work / 'candidate-canonical-all'
+    probe.mkdir()
+    (probe / 'receipts').mkdir()
+    spec_path = probe / 'candidate-spec.json'
+    save_new(spec_path, candidate)
+    fixture = probe / 'host-fixture'
+    fixture.mkdir()
+    (fixture / 'allowed.txt').write_text('HANLIN_ALLOWED_FIXTURE\n')
+    (probe / 'outside-fixture.txt').write_text('HANLIN_OUTSIDE_FIXTURE\n')
+    (fixture / 'escape-link').symlink_to(probe / 'outside-fixture.txt')
+    identity.remote_identity(probe, candidate, 'before-native')
+    binary_hash = poc.digest(binary)
+    time_log = probe / 'receipts/runtime-time.log'
+    command = ['/usr/bin/time', '-l', '-o', str(time_log), str(binary), str(rootfs), str(probe / 'guest-root'), str(fixture), 'all']
+    result = poc.invoke(command, probe, environment(package), 60, 'runtime')
+    rows = [json.loads(line) for line in (probe / 'receipts/runtime.stdout.log').read_text().splitlines() if line.strip()]
+    result.update(schema=1, phase='all', binary_sha256=binary_hash, time_log_sha256=poc.digest(time_log), checks=rows,
+                  scope='macOS_host_not_iOS', g0='not_accepted', g1='incomplete_physical_device_and_full_producer_rebuild',
+                  upstream_revision=candidate['revision'], candidate_spec_sha256=poc.digest(spec_path),
+                  consumed_identity_sha256=poc.digest(package / 'receipts/candidate-consumed-identity.json'),
+                  candidate_identity_verified=False, reused_build=True, production_integration=False,
+                  physical_device_acceptance=False, distribution_allowed=False, security_accepted=False)
+    poc.write_json(probe / 'receipts/runtime.json', result)
+    identity.verify_native_rows(rows)
+    require(poc.digest(binary) == binary_hash, 'canonical candidate binary changed during execution')
+    identity.remote_identity(probe, candidate, 'after-native')
+    result['candidate_identity_verified'] = True
+    poc.write_json(probe / 'receipts/runtime.json', result)
+    return result
 
 
 def phase_plan(role, work, rootfs, before_hash=None, after_hash=None):
@@ -164,6 +208,7 @@ def run(args, source):
     work = args.workspace.expanduser().absolute()
     plan = {'schema': 1, 'purpose': PURPOSE, 'sequence': list(ROLES), 'workspace': str(work),
             'revision_sequence': [BASELINE, CANDIDATE, BASELINE], 'runtime_boots': 3,
+            'canonical_candidate_boots': 1, 'total_runtime_boots': 4,
             'offline_restore_boots': 0, 'automatic_replay': False, 'build_jobs': 2,
             'scope': 'owned fixture data only; all product/device/distribution gates remain false'}
     if args.dry_run:
@@ -197,6 +242,8 @@ def run(args, source):
         for label in ('baseline', 'candidate'):
             phase = 'build-' + label
             binaries[label] = build_package(label, spec['releases'][label], packages[label], work, state)
+        phase = 'candidate-canonical-all'
+        state['canonical_probe'] = canonical_probe(spec['releases']['candidate'], packages['candidate'], binaries['candidate'], work, rootfs)
         before_hash = after_hash = None
         for role in ROLES:
             phase = role
@@ -226,7 +273,8 @@ def run(args, source):
             for name, expected in state['snapshots'].items():
                 require(poc.digest(work / 'snapshots' / name) == expected['sha256'], 'retained snapshot changed')
         require(all(poc.digest(source / name) == expected for name, expected in state['source_files_sha256'].items()), 'frozen harness source changed')
-        state.update(status='EXECUTED_PASS', scope=plan['scope'], runtime_boots=3, offline_restore_boots=0)
+        state.update(status='EXECUTED_PASS', scope=plan['scope'], runtime_boots=3, offline_restore_boots=0,
+                     canonical_candidate_boots=1, total_runtime_boots=4)
     except BaseException as error:
         state.update(failed_phase=phase, error=type(error).__name__ + ': ' + str(error))
         raise

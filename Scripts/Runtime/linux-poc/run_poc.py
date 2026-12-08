@@ -240,7 +240,7 @@ def main():
     parser.add_argument("--candidate-spec", type=Path, help="Internal all-phase probe only: explicit immutable candidate input receipt; default baseline pin remains unchanged")
     parser.add_argument("--soak-seconds", type=int, help="Soak only: 1800 through 3600 seconds of one live runtime; defaults to 1800")
     parser.add_argument("--dry-run", action="store_true", help="Print the execution plan without writing, downloading, building, or running")
-    parser.add_argument("--rehearsal-spec", type=Path, help="Explicit internal 0801-to-0802-to-0801 fixture export/import rehearsal; no product update")
+    parser.add_argument("--rehearsal-spec", type=Path, help="Explicit internal 0801-to-0804-to-0801 fixture export/import rehearsal; no product update")
     args = parser.parse_args()
     if args.rehearsal_spec is not None:
         if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None:

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import candidate_identity as identity
 import rehearsal_driver as driver
@@ -110,6 +111,18 @@ class RehearsalControls(unittest.TestCase):
         with self.assertRaises(FileExistsError): driver.save_new(path, {'attempt': 2})
         self.assertEqual(json.loads(path.read_text()), {'attempt': 1})
 
+    def test_qualified_inputs_seed_only_private_swiftpm_cache_without_download(self):
+        spec = self.release(); archive = self.root / 'qualified.zip'; archive.write_bytes(b'owned qualified fixture bytes')
+        for asset in spec['assets'].values():
+            asset.update(source_path=str(archive), bytes=archive.stat().st_size, sha256=identity.digest(archive))
+        state = {'packages': {}}
+        with mock.patch.object(identity, 'fetch', side_effect=AssertionError('duplicate download')):
+            package = driver.prepare_package('candidate', spec, self.source, self.root, state)
+        for asset in spec['assets'].values():
+            cache = package / 'spm-cache/artifacts' / driver.re.sub(r'[^A-Za-z0-9]', '_', asset['url'])
+            self.assertEqual(cache.read_bytes(), archive.read_bytes())
+        self.assertEqual((package / 'Package.swift').read_bytes(), (self.source / 'Package.swift').read_bytes())
+
     def test_three_plans_use_distinct_fresh_roots_and_explicit_snapshots(self):
         plans = [driver.phase_plan(role, self.root, self.root / 'alpine', 'b' * 64, 'a' * 64) for role in driver.ROLES]
         self.assertEqual(len({item['root'] for item in plans}), 3)
@@ -168,6 +181,8 @@ class RehearsalControls(unittest.TestCase):
         result = subprocess.run(command, capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)['runtime_boots'], 3)
+        self.assertEqual(json.loads(result.stdout)['canonical_candidate_boots'], 1)
+        self.assertEqual(json.loads(result.stdout)['total_runtime_boots'], 4)
         self.assertFalse(output.exists())
         result = subprocess.run(command + ['--phase', 'soak'], capture_output=True, timeout=10)
         self.assertNotEqual(result.returncode, 0)
