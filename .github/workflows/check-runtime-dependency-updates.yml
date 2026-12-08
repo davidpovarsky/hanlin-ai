@@ -479,7 +479,7 @@ jobs:
               ('poc', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v',
                                                'test_vmm', 'test_vmm_benchmark', 'test_pairing'], 91),
               ('framework-identity', '.', [sys.executable, 'Scripts/Runtime/Tests/test_framework_artifact_sections.py'], 24),
-              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 36),
+              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 37),
           )
 
           def require(value, why):
