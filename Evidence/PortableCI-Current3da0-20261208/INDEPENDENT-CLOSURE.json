@@ -1,0 +1,103 @@
+{
+  "utc": "2026-12-08T19:27:17.752022+00:00",
+  "observerPID": 3140716,
+  "scope": "Exact recorded GCP controller/test PIDs and groups only; no fleet scan or signals",
+  "samples": [
+    {
+      "utc": "2026-12-08T19:27:17.591110+00:00",
+      "values": [
+        {
+          "kind": "PID",
+          "id": 3139412,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3139387,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3139386,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3139412,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3139386,
+          "state": "ABSENT_ESRCH"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-08T19:27:17.741390+00:00",
+      "values": [
+        {
+          "kind": "PID",
+          "id": 3139412,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3139387,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3139386,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3139412,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3139386,
+          "state": "ABSENT_ESRCH"
+        }
+      ]
+    }
+  ],
+  "allExactObservedAbsent": true,
+  "resultSHA256": "77c695449684bb3ec8f139603c998213e68d438fd53eab5b9b4d03b192e84490",
+  "sourceStatusReported": "",
+  "historicalProofs": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/recovery-evidence-publication01/RESULT.json",
+      "bytes": 17863,
+      "sha256": "db086d97205681bec5ce9de8e5e1dd012441de9811315841595b11a5e8f32eb1",
+      "unchanged": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/recovery-evidence-publication01/ci-router-cache-inputs.log",
+      "bytes": 362670,
+      "sha256": "9a733b64c1593c0ecca94fad060375c06dc054843cb93cf41038975cba7431f9",
+      "unchanged": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-contract-correction01/FOCUSED-RESULT.json",
+      "bytes": 16883,
+      "sha256": "a39fee4149410879f06e8d078c708383b92c652c93ceca1c11a151a53cbc09d9",
+      "unchanged": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-contract-correction01/focused-unittest.log",
+      "bytes": 29998,
+      "sha256": "080f7c9fa2680160d639f02364cf649856fec62df28892865330c2ddceba3269",
+      "unchanged": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-contract-correction01/FINAL-CASE-LEDGER.json",
+      "bytes": 845771,
+      "sha256": "2279da877807267edfa2ec86d31509fd030bc7f86824af47b0bf7111091fa2bb",
+      "unchanged": true
+    }
+  ],
+  "signals": []
+}

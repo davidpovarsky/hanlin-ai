@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T19:23:59.566907+00:00",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-ci-router-source-contracts-3be487f3",
+  "sourceCommit": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+  "pid": 3139412,
+  "pgid": 3139412,
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "historicalWrapperBound": "NOT_RETAINED",
+  "historicalRecordedElapsedSeconds": 77.74510047002696,
+  "originalWorkflowOuterMinutes": 60,
+  "controllerPID": 3139387,
+  "controllerPGID": 3139386
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_9e9c8c810fed",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796757884.110602,
+    "started_at": null,
+    "finished_at": "2026-12-08T19:25:16.374143+00:00",
+    "duration_s": 77.22,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 235,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"PASSED_CURRENT_PORTABLE_COMMAND\", \"returncode\": 0, \"pid\": 3139412, \"pgid\": 3139412, \"groupState\": \"ABSENT_ESRCH\", \"summary\": [[\"834\", \"75.015\"]], \"terminalSummary\": [\"OK (skipped=2)\"], \"resultSHA256\": \"77c695449684bb3ec8f139603c998213e68d438fd53eab5b9b4d03b192e84490\", \"log\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-current-candidate01/ci-router-cache-inputs.log\", \"bytes\": 171374, \"sha256\": \"ec7fb51038b02d6b522a22a644b392855cd3c2e543e8a42d42d535c14ca4d860\"}, \"errors\": []}"
+  }
+}
