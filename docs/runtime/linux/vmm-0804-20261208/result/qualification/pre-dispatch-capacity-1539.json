@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-08T15:41:20.910367+00:00",
+  "scope": "read-only pre-dispatch capacity/toolchain, no compilation or guest execution",
+  "commands": {
+    "head": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "0cfdf2c73008f65d351d37652cf6d51636f43517\n",
+      "stderr": ""
+    },
+    "status": {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/source",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "disk": {
+      "argv": [
+        "df",
+        "-k",
+        "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81"
+      ],
+      "returncode": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 427082076  10780048    98% 7772798 107800480    7%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    "memory": {
+      "argv": [
+        "memory_pressure",
+        "-Q"
+      ],
+      "returncode": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 68%\n",
+      "stderr": ""
+    },
+    "swap": {
+      "argv": [
+        "sysctl",
+        "vm.swapusage"
+      ],
+      "returncode": 0,
+      "stdout": "vm.swapusage: total = 2048.00M  used = 1120.62M  free = 927.38M  (encrypted)\n",
+      "stderr": ""
+    },
+    "memsize": {
+      "argv": [
+        "sysctl",
+        "hw.memsize"
+      ],
+      "returncode": 0,
+      "stdout": "hw.memsize: 17179869184\n",
+      "stderr": ""
+    },
+    "os": {
+      "argv": [
+        "sw_vers"
+      ],
+      "returncode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+      "stderr": ""
+    },
+    "architecture": {
+      "argv": [
+        "uname",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout": "arm64\n",
+      "stderr": ""
+    },
+    "xcode": {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "returncode": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    "swift": {
+      "argv": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    "processes": {
+      "argv": [
+        "ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,lstart=,comm="
+      ],
+      "returncode": 0,
+      "stdout": "  416     1   415  17344 Tue Nov 24 11:30:01 2026     /opt/local/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python\n 2714  2495  2714  26000 Tue Dec  8 14:44:14 2026     /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.SoT8K1/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Metal.framework/XPCServices/MTLCompilerService.xpc/MTLCompilerService\n 5139     1  5139  34464 Mon Dec  7 17:39:59 2026     /Users/m1/development/tadazz-escape-20261207-2bb978c6/runtime/bin/node\n14769     1 14769   9984 Mon Dec  7 17:46:42 2026     /Users/m1/development/tadazz-escape-20261207-2bb978c6/runtime/bin/node\n16970     1 16970    208 Mon Dec  7 20:52:19 2026     /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService\n28244     1 28244  61664 Sun Dec  6 19:27:59 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python\n52772     1 52772  27888 Mon Dec  7 15:39:29 2026     /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService\n60369     1 60369    240 Tue Dec  8 00:00:01 2026     /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService\n68023     1 68023    352 Mon Dec  7 16:14:38 2026     /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService\n70659 28244 70659  11616 Tue Dec  8 16:41:20 2026     /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n77434     1 77434    144 Thu Dec  3 09:46:24 2026     /usr/libexec/swiftuitraced\n87204     1 87204  25152 Wed Dec  2 04:22:33 2026     /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node",
+      "stderr": ""
+    }
+  },
+  "runR1Exists": false
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/build",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/spm-cache",
+    "--config-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/spm-config",
+    "--security-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/spm-security",
+    "-c",
+    "release",
+    "-j",
+    "2",
+    "-Xlinker",
+    "-map",
+    "-Xlinker",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/receipts/vmm-link.map",
+    "--show-bin-path"
+  ],
+  "exit": 0,
+  "stderr": "",
+  "stdout": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/build/out/Products/Release\n"
+}

@@ -1,0 +1,407 @@
+{
+  "files": [
+    {
+      "bytes": 186,
+      "path": ".storage-pin",
+      "sha256": "63ce716c1800c849fa51caf205bd3ae165915f76bf25e1225ccf1e7e1f24ef22"
+    },
+    {
+      "bytes": 6664,
+      "path": "closeout.json",
+      "sha256": "b23e36975e845ca2b096af27dd916f0e8693d22f8e061ddd5d92635f889b91be"
+    },
+    {
+      "bytes": 13904240,
+      "path": "consumer/HanlinLinuxVMMPOC",
+      "sha256": "569e5027b82be3c756a627564b24c5661a751a4f56bc26a69f2e6a3124258b6d"
+    },
+    {
+      "bytes": 371,
+      "path": "consumer/Package.resolved",
+      "sha256": "fbf25903db8d6a5090ba8cf6458486aacecfec205eb367b9de2d996dbe8dae26"
+    },
+    {
+      "bytes": 479,
+      "path": "consumer/Package.swift",
+      "sha256": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7"
+    },
+    {
+      "bytes": 33,
+      "path": "consumer/observed-root-metadata.json",
+      "sha256": "1ef81c7be5291250164ce4f6c3a0892c549cc91cf139f00b556e6d3119f3b2f0"
+    },
+    {
+      "bytes": 1478,
+      "path": "consumer/upstream-Package.swift",
+      "sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+    },
+    {
+      "bytes": 11363,
+      "path": "controller/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "bytes": 18624,
+      "path": "controller/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "bytes": 23918,
+      "path": "controller/run_poc.py",
+      "sha256": "006b858ad2f1795b7697b04c2763a4b1a7c807649da375a7045ff45e66c9467a"
+    },
+    {
+      "bytes": 16428,
+      "path": "controller/test_vmm.py",
+      "sha256": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac"
+    },
+    {
+      "bytes": 479,
+      "path": "controller/vmm/Package.swift",
+      "sha256": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7"
+    },
+    {
+      "bytes": 12937,
+      "path": "controller/vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+      "sha256": "cb61b05a60762cd5b7aa898449f98cb802e9d749066553ef85ffe3d301d39359"
+    },
+    {
+      "bytes": 34670,
+      "path": "controller/vmm_driver.py",
+      "sha256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+    },
+    {
+      "bytes": 3046,
+      "path": "decoded/concurrent-workers.jsonl",
+      "sha256": "af8496640b61a72b182d43e6660acea8bb0b67077e8bfa2d5ce9d565135533ee"
+    },
+    {
+      "bytes": 24422555,
+      "path": "inputs/LibSwipterm.xcframework.zip",
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8"
+    },
+    {
+      "bytes": 30842714,
+      "path": "inputs/LibSwiptermKernel.xcframework.zip",
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    {
+      "bytes": 4229120,
+      "path": "inputs/SwiptermKit-12384d711b95-source.tar",
+      "sha256": "8415869f320e28896f39a4cf70a97d3f4cef83ee8c1e69ccb328dd048df35500"
+    },
+    {
+      "bytes": 4043683,
+      "path": "inputs/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
+    },
+    {
+      "bytes": 506,
+      "path": "qualification/PKGINFO.txt",
+      "sha256": "d0fc85fd4388cd5e54212dcdee297be361083f2082310c397411b2ff5db115f4"
+    },
+    {
+      "bytes": 3091,
+      "path": "qualification/cleanup-final-controls.json",
+      "sha256": "cbf500cb21f3a4c27f36c7aba303027dff41431ea8a00b0f2ddc52381712c180"
+    },
+    {
+      "bytes": 932,
+      "path": "qualification/cleanup-final-controls.stderr",
+      "sha256": "6c5da2b84cde0f105659be951b7ed5c3eb1ef693c823a24f022e30ba0d0882f2"
+    },
+    {
+      "bytes": 0,
+      "path": "qualification/cleanup-final-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 13031,
+      "path": "qualification/close_vmm_result.py",
+      "sha256": "3c8099ce9f8eb194d2e510f45e09f6dd70c6129fdce48a564a3640eef5430dad"
+    },
+    {
+      "bytes": 0,
+      "path": "qualification/dry-run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1550,
+      "path": "qualification/dry-run.stdout",
+      "sha256": "7d6443f477758ff30d4eea1252b86374b94d5addea1bc1c0b67a302836452f78"
+    },
+    {
+      "bytes": 1673,
+      "path": "qualification/live-dispatch-guard.json",
+      "sha256": "76ca48094b4dcc358390ffe1f7add236ea0afab5b1900404fc4ac06c98c50fa5"
+    },
+    {
+      "bytes": 328471,
+      "path": "qualification/package-member-inventory.json",
+      "sha256": "ac5191a68d21cb6478b2f653ef8b7e7d998910b895aff202914bd2029929f492"
+    },
+    {
+      "bytes": 495,
+      "path": "qualification/package.control.gz",
+      "sha256": "39a35d7d643cd0dba9ab42ad512bebef726cede15d23555b1782ed9abece44cb"
+    },
+    {
+      "bytes": 512,
+      "path": "qualification/package.signature",
+      "sha256": "295f38b9370534220fac3ef9535bb174bf53a2a48084f7c3565d3de95dc04631"
+    },
+    {
+      "bytes": 8967,
+      "path": "qualification/peer-review.json",
+      "sha256": "01f521a29bd2625067bdc5a40d08d6a0ea939048068459d6a616a1172774b1b6"
+    },
+    {
+      "bytes": 4816,
+      "path": "qualification/pre-dispatch-capacity-1539.json",
+      "sha256": "19b0aa3d8bc2d9bb8663e88aa1f19039099d662388f7754da6d42d1cdc858a2c"
+    },
+    {
+      "bytes": 5055,
+      "path": "qualification/pure-controls-receipt.json",
+      "sha256": "a82057aff8444940772393617d7c8bea671d8ed19809949d46300873c0f910f6"
+    },
+    {
+      "bytes": 2010,
+      "path": "qualification/pure-controls.stderr",
+      "sha256": "100e03b084750614347c7dd8190e321e36f09369eaa2720874cf706063cb11a8"
+    },
+    {
+      "bytes": 0,
+      "path": "qualification/pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8770,
+      "path": "qualification/qualify_kernel.py",
+      "sha256": "fb82209441bb5d791c475f922e954f92ea92f1f69a22becc8516966c8673cc24"
+    },
+    {
+      "bytes": 2275,
+      "path": "qualification/review-corrections-controls.json",
+      "sha256": "52007893c5b9a29afd9fb5012fe08575956c501566af24824826845bb947920b"
+    },
+    {
+      "bytes": 2269,
+      "path": "qualification/review-corrections-controls.stderr",
+      "sha256": "0546199db3dc07cd481ff654e225ca0239d739834d7dfde094e75da4c803b312"
+    },
+    {
+      "bytes": 0,
+      "path": "qualification/review-corrections-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1707,
+      "path": "qualified/index-authentication.json",
+      "sha256": "4b41880e7bd3c328b68ac70983aaa27b7dd6f6c75a3c8ff5856cabd1d44ca51f"
+    },
+    {
+      "bytes": 2158,
+      "path": "qualified/index-download.json",
+      "sha256": "adf8b87c03ac0782fe3154c25528b6ca33afd68f0e5b933579d90b626cb54927"
+    },
+    {
+      "bytes": 539859,
+      "path": "qualified/inputs/APKINDEX.tar.gz",
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    {
+      "bytes": 644,
+      "path": "qualified/inputs/APKINDEX.tar.headers",
+      "sha256": "acfefdd59392bde23372dda841f1a46dd877d58cdc76f0b3fd321f8c3d06ba22"
+    },
+    {
+      "bytes": 512,
+      "path": "qualified/inputs/index.signature",
+      "sha256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10"
+    },
+    {
+      "bytes": 539110,
+      "path": "qualified/inputs/index.signed.gz",
+      "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2"
+    },
+    {
+      "bytes": 43258262,
+      "path": "qualified/inputs/linux-virt-7.3.8-r0.apk",
+      "sha256": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad"
+    },
+    {
+      "bytes": 649,
+      "path": "qualified/inputs/linux-virt-7.3.8-r0.headers",
+      "sha256": "c20542afe2b51cf87c3d9152302b77c085b7a9c8b702c0473755a8305062d1a8"
+    },
+    {
+      "bytes": 451,
+      "path": "qualified/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+    },
+    {
+      "bytes": 800,
+      "path": "qualified/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    },
+    {
+      "bytes": 6364,
+      "path": "qualified/package-authentication.json",
+      "sha256": "b3764ce68ae6852fde1ec677722b178c07404c000ac7a03bb6c98f166166c640"
+    },
+    {
+      "bytes": 1368,
+      "path": "qualified/package-download.json",
+      "sha256": "0d096bd285ef99ff62cad4b060d4d3e9845bc0e0cd8d0d597e61ed17a91dbe0d"
+    },
+    {
+      "bytes": 17562,
+      "path": "qualified/prior-rootfs-provenance.json",
+      "sha256": "a8f03344744915ec623bf0f114fb766022a92e44e6cac40aad0180c92a08a6e0"
+    },
+    {
+      "bytes": 3323,
+      "path": "qualified/private-inputs-closure.json",
+      "sha256": "e9753f4cd530b264b07fbd433e95c987a76e230e673907472f9fd96eb9d3e738"
+    },
+    {
+      "bytes": 1964,
+      "path": "qualified/vmm-spec.json",
+      "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9"
+    },
+    {
+      "bytes": 851,
+      "path": "receipts/bin-discovery.json",
+      "sha256": "d4f8c360ad948e9919c5d9a0d2e53d7c19a9483aa8514d5ddca03719319f7c98"
+    },
+    {
+      "bytes": 7199,
+      "path": "receipts/candidate-consumed-identity.json",
+      "sha256": "1576c985652092444c349cd69f89229ff1574e611fa5dcdd47cd761b41912278"
+    },
+    {
+      "bytes": 708,
+      "path": "receipts/candidate-refs-before-build.json",
+      "sha256": "b972ba8f1fd6090edddef31f0dc4bd1aac9eb64f3c2f9c25e1ec430282054993"
+    },
+    {
+      "bytes": 708,
+      "path": "receipts/candidate-refs-before-native.json",
+      "sha256": "a2fd2bb40b656eb5de83670b36ab105c7dfc77844ad4e69061238f4f6cf57bb2"
+    },
+    {
+      "bytes": 5464,
+      "path": "receipts/candidate-release-before-build.json",
+      "sha256": "ee1f39ee8762417c907d7569087105dbd4632d717893abb703d895ac9ead91b5"
+    },
+    {
+      "bytes": 5464,
+      "path": "receipts/candidate-release-before-native.json",
+      "sha256": "ee1f39ee8762417c907d7569087105dbd4632d717893abb703d895ac9ead91b5"
+    },
+    {
+      "bytes": 1550,
+      "path": "receipts/plan.json",
+      "sha256": "394abaf52c48ab98456a556dc0b4b4b4a30c2ea819d4a03efeab2b4261aae0d4"
+    },
+    {
+      "bytes": 686,
+      "path": "receipts/preflight-memory.json",
+      "sha256": "5527c496c3c10827a2369a31fb1c4f8af690f056fafec51076a5bfcb79ffc450"
+    },
+    {
+      "bytes": 48089,
+      "path": "receipts/vmm-build-resource-summary.json",
+      "sha256": "d462d1f1ac65ffe6a7eb895fc7f1c3596a97d69b66bb1050824ed1ff60677770"
+    },
+    {
+      "bytes": 113412,
+      "path": "receipts/vmm-build-resources.jsonl",
+      "sha256": "06f86e0b7218b969773448c8510d907096716bab4d2d570ea972edc998cb8a7d"
+    },
+    {
+      "bytes": 873,
+      "path": "receipts/vmm-build-running.json",
+      "sha256": "5b5b4d9e710c6675c381bf91a0ccd243bb0fc2c0a3d996d2df63395f7f38236d"
+    },
+    {
+      "bytes": 1177,
+      "path": "receipts/vmm-build.json",
+      "sha256": "89277a44f12005bae067e0119c7a011ed2e800c85cdefcc8fcdd1bc6c8b6dfed"
+    },
+    {
+      "bytes": 952,
+      "path": "receipts/vmm-build.stderr.log",
+      "sha256": "001e43437fb7260add69f322d7fc0f6f6198cd7d71b27b2b8cb440471145e228"
+    },
+    {
+      "bytes": 582,
+      "path": "receipts/vmm-build.stdout.log",
+      "sha256": "9c897958765c9107a44fea626d33def3fb96caeb9ec95781c8ac5d484084eded"
+    },
+    {
+      "bytes": 2047,
+      "path": "receipts/vmm-libraries.json",
+      "sha256": "f8910932653fe399809a60d48b0367a332d5bfebcc97ea093834a0f98e14c3f1"
+    },
+    {
+      "bytes": 683,
+      "path": "receipts/vmm-link-proof.json",
+      "sha256": "4cc889574680fa9f593cade5bc66577e6196ad30e2bb716e2600f3d72a37308c"
+    },
+    {
+      "bytes": 1968570,
+      "path": "receipts/vmm-link.map",
+      "sha256": "ba26e4b74ee9a82289a377cd8a641b2a560f3ff4bc7cd95ff54d6efc5de0edaa"
+    },
+    {
+      "bytes": 1909,
+      "path": "receipts/vmm-runtime-resource-summary.json",
+      "sha256": "a5c59177645754ce4b17e6d83910f9b7ae2e03a7d399c8a60ba14c58aadbd7bd"
+    },
+    {
+      "bytes": 4851,
+      "path": "receipts/vmm-runtime-resources.jsonl",
+      "sha256": "ad494fee69f7e671203df4c12ea3652e35c80ce794cce25f0d4f8eff98dda5f3"
+    },
+    {
+      "bytes": 795,
+      "path": "receipts/vmm-runtime-running.json",
+      "sha256": "c11f07b2d3caf076bebed2649aaae9d3db70c6828c0cfc43213ddd3530e5fcef"
+    },
+    {
+      "bytes": 1098,
+      "path": "receipts/vmm-runtime.json",
+      "sha256": "3d0c29e48d4f8f43f5033d3b0ba2b00f9638fb7c4b48e7f1520476e635b2ce77"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/vmm-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8568,
+      "path": "receipts/vmm-runtime.stdout.log",
+      "sha256": "ecda9d7c7495fea93356d858a9406f0b812e2e37012c979d8c6438191b6c7120"
+    },
+    {
+      "bytes": 20938,
+      "path": "receipts/vmm-summary.json",
+      "sha256": "a1b1483ba8d705801168ce5852438bcc47f2904cfb809d9a2aa8b825c72d0567"
+    },
+    {
+      "bytes": 2434630,
+      "path": "receipts/vmm-symbols.json",
+      "sha256": "6b894ed1308fa8fde4a02a470541ef1fa3df76a10a987186a79d4090370cb1fa"
+    },
+    {
+      "bytes": 777,
+      "path": "receipts/vmm-time.log",
+      "sha256": "ef1422c3d499fed1b41fd12a2bcec42efe181571a36fda9b88acb9f3a7050b1c"
+    }
+  ],
+  "schema": 1,
+  "scope": "Private exact binary, authenticated inputs, consumed source, and raw evidence; no distribution clearance",
+  "total_bytes": 126964725
+}

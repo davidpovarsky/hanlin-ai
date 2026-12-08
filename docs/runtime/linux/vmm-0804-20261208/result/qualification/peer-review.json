@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "reviewedAtUTC": "2026-12-08 15:42:26 UTC",
+  "reviewer": "/root/quality_upstream",
+  "owner": "/root/mac2_inventory",
+  "conversationId": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "scope": "Independent read-only source, input-identity and failure-path review of one internal original SwiptermKit VMM0804 probe. No reviewer tests, build, guest execution, publication, upload or owner-repository mutation.",
+  "source": {
+    "worktree": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/source",
+    "base": "e7f05565a9bc20bf11496e2e289af4d6e2ef970b",
+    "reviewedCommits": [
+      "9ddd2787ba3d44c125b6605688e036793a3b6888",
+      "ff3f6a945e8daeb9420e07ba45ea136774772ce7",
+      "0cfdf2c73008f65d351d37652cf6d51636f43517"
+    ],
+    "finalCommit": "0cfdf2c73008f65d351d37652cf6d51636f43517",
+    "finalGitStatusPorcelain": "",
+    "files": [
+      {
+        "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+        "bytes": 34670,
+        "sha256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+        "bytes": 12937,
+        "sha256": "cb61b05a60762cd5b7aa898449f98cb802e9d749066553ef85ffe3d301d39359"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/vmm/Package.swift",
+        "bytes": 479,
+        "sha256": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/run_poc.py",
+        "bytes": 23918,
+        "sha256": "006b858ad2f1795b7697b04c2763a4b1a7c807649da375a7045ff45e66c9467a"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+        "bytes": 16428,
+        "sha256": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac"
+      }
+    ]
+  },
+  "frozenSpec": {
+    "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-spec.json",
+    "bytes": 1964,
+    "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9"
+  },
+  "findings": [
+    {
+      "id": "VMM-R1",
+      "severity": "execution-blocking fixture false negative",
+      "finding": "Read-only write redirection attempted the failing destination before suppressing stderr, contaminating the exact PTY output check.",
+      "resolution": "stderr redirection precedes the deliberately failing destination open.",
+      "resolvedIn": "ff3f6a945e8daeb9420e07ba45ea136774772ce7",
+      "status": "CLOSED"
+    },
+    {
+      "id": "VMM-R2",
+      "severity": "evidence scope",
+      "finding": "host_forwarding_enabled=false overstated a per-port forwarding fixture.",
+      "resolution": "Receipt binds fixture_port_forwarding_enabled=false, port38465 and tcp/udp, explicitly network_confinement_proven=false.",
+      "resolvedIn": "ff3f6a945e8daeb9420e07ba45ea136774772ce7",
+      "status": "CLOSED"
+    },
+    {
+      "id": "VMM-R3",
+      "severity": "execution cleanup",
+      "finding": "Leader getpgid lookup could race with exit outside the guard and skip independently owned descendants; cleanup lacked bounded post-kill disappearance checks.",
+      "resolution": "Leader lookup and signals are guarded; observed ancestry is frozen and start-identity checked; bounded post-signal remaining-process evidence is retained.",
+      "resolvedIn": "ff3f6a945e8daeb9420e07ba45ea136774772ce7",
+      "status": "CLOSED"
+    },
+    {
+      "id": "VMM-R4",
+      "severity": "execution cleanup failure path",
+      "finding": "A full process-table failure after SIGSTOP could skip termination of frozen detached descendants.",
+      "resolution": "Successfully frozen identities survive independently; an additional four-second targeted lookup/kill/recheck budget addresses them. Reused PID is not signalled; unavailable identity remains UNVERIFIED/incomplete without fabricated cleanup.",
+      "resolvedIn": "0cfdf2c73008f65d351d37652cf6d51636f43517",
+      "status": "CLOSED"
+    }
+  ],
+  "inspectedInvariants": [
+    "Original published package revision12384d711b95fce50da5ec43acba78e3be45c0b6 and producer3e36254af48c34214e739f5b5a0c09ae220a49ca remain pinned.",
+    "Full original manifest SHA and both qualified ZIP identities remain required. Each container is copied into private owned caches with exact size/hash and source-change checks.",
+    "Consumed asset projection narrows only extraction checks to LibSwipterm for declared product SwiptermKit. Original candidate_identity/default native callers are unchanged.",
+    "Actual binary link map, successful nm and successful otool checks must exclude LibSwiptermKernel objects, SwiptermKernel target objects and _swipterm_native_kernel getter before the sole runtime launch.",
+    "Common native-support types/code inside LibSwipterm are explicitly outside the absence claim.",
+    "Original Builder.addArchive/addPackage/finish and LinuxRuntime.boot managed .release route are reused. Original C finish closes disk/root descriptors. Original .release routing does not silently substitute the linked native kernel.",
+    "Fresh owned workspace, root, fixture, source/cache paths and minimal native child environment remain required. No token variables are copied into native child environment.",
+    "Default existing native main/Package behavior is preserved; run_poc adds explicit VMM dispatch and an optional default-None Popen hook.",
+    "One build at two jobs and one runtime attempt, each180seconds; no retry or alternative engine/kernel route. Source and binary identities are rechecked after the run.",
+    "Observed ancestry includes known cross-session/reparented children by PID/start-time and excludes reused identities. Cleanup retains errors and remaining identities rather than assuming SIGKILL implies completion.",
+    "Resource limits remain operational observations:2GiB owned allocated,4GiB sampled RSS,6GiB residual free disk,8GiB start,40percent start/20percent running memory-pressure free. Original upstream guest virtual RAM/CPU defaults are retained.",
+    "Exact raw functional rows, base64 bytes, hashes, duration finiteness, worker indices/readiness, exit codes and cancellation signal are required; full product/device/licensing/security/distribution/performance acceptance remains false."
+  ],
+  "inputReview": {
+    "closurePath": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/private-inputs-closure.json",
+    "closureSha256": "e9753f4cd530b264b07fbd433e95c987a76e230e673907472f9fd96eb9d3e738",
+    "independentlyRehashedOwnInputCount": 13,
+    "allSizeShaRegularFileModeChecksMatched": true,
+    "indexAuthenticationSha256": "4b41880e7bd3c328b68ac70983aaa27b7dd6f6c75a3c8ff5856cabd1d44ca51f",
+    "packageAuthenticationSha256": "b3764ce68ae6852fde1ec677722b178c07404c000ac7a03bb6c98f166166c640",
+    "qualifierSha256": "fb82209441bb5d791c475f922e954f92ea92f1f69a22becc8516966c8673cc24",
+    "examinedChain": "Retained RSA/SHA1 original Alpine index/package signature results, trusted key from authenticated rootfs, index compressed-control checksum, signed data SHA256, exact APK identity, module inventory/dependency closure and original source image predicate.",
+    "reviewerSignatureReexecution": false
+  },
+  "ownerValidationInspected": {
+    "latestFocusedControls": 10,
+    "latestReceipt": "docs/runtime/linux/vmm-0804-20261208/cleanup-final-controls.json",
+    "latestReceiptSha256": "cbf500cb21f3a4c27f36c7aba303027dff41431ea8a00b0f2ddc52381712c180",
+    "latestReceiptReportedExit": 0,
+    "priorReceiptControls": 25,
+    "priorOwnershipControls": 5,
+    "reuse": "Owner retains prior raw receipts and unchanged definition hashes; they are not represented as freshly executed reviewer tests.",
+    "evidenceManifestSha256": "bc721d98edfa618d5903f500eadcf3aeb926055b0b1a395153b47b17ecfce090"
+  },
+  "reviewerExecution": {
+    "tests": 0,
+    "builds": 0,
+    "guestBoots": 0,
+    "uploads": 0,
+    "ownerRepositoryMutations": 0
+  },
+  "limits": [
+    "This is attributed source-review evidence, not a cryptographic signature, native execution result or product admission.",
+    "The owner must perform the already specified fresh capacity and exact-dispatch source/spec guards. Root remains execution authorizer.",
+    "PID/start-time sampling and cleanup are operational safeguards, not kernel-enforced process or memory isolation. Total telemetry loss remains explicit incomplete evidence.",
+    "Linkage absence will be determined for the actual produced executable before boot; unused-target extraction alone proves no linkage absence.",
+    "Fixture-port forwarding configuration does not establish global network confinement.",
+    "No GPL, whole-application integration, physical-device, production distribution or TestFlight clearance is inferred."
+  ]
+}
+

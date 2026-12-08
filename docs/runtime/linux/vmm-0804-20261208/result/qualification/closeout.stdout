@@ -1,0 +1,231 @@
+{
+  "archive": {
+    "status": "LOCAL_CLOSED_ARCHIVE_VERIFIED_NO_UPLOAD",
+    "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-0804-r1-closed.zip",
+    "bytes": 112801585,
+    "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337",
+    "manifest_sha256": "ebf6db223dc9fc4d799f98d6c971b203a928b0e4e1c2127e7b0caef141473a9e",
+    "closeout_sha256": "b23e36975e845ca2b096af27dd916f0e8693d22f8e061ddd5d92635f889b91be",
+    "files": 81,
+    "total_payload_bytes": 126964725,
+    "crc_verified": true,
+    "every_manifest_payload_sha256_verified": true,
+    "published_to_git": false,
+    "uploaded": false
+  },
+  "closeout": {
+    "schema": 1,
+    "at": "2026-12-08T15:51:32.231222+00:00",
+    "status": "CLOSED_EXECUTED_PASS",
+    "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+    "source_commit": "0cfdf2c73008f65d351d37652cf6d51636f43517",
+    "job_id": "job_3728b4051e1f",
+    "summary_sha256": "a1b1483ba8d705801168ce5852438bcc47f2904cfb809d9a2aa8b825c72d0567",
+    "binary_sha256": "569e5027b82be3c756a627564b24c5661a751a4f56bc26a69f2e6a3124258b6d",
+    "binary_bytes": 13904240,
+    "source_hashes_unchanged": true,
+    "check_count": 12,
+    "resources": {
+      "vmm-build": {
+        "samples": 18,
+        "observed_peak_owned_rss_bytes": 781664256,
+        "observed_maximum_owned_allocated_bytes": 381034496,
+        "observed_minimum_host_free_bytes": 10877771776,
+        "observed_minimum_memory_free_percent": 68,
+        "reason": null,
+        "thread_closed": true,
+        "sample_scope": "Sampled operational watchdog; not a continuous peak or CPU quota."
+      },
+      "vmm-runtime": {
+        "samples": 3,
+        "observed_peak_owned_rss_bytes": 954646528,
+        "observed_maximum_owned_allocated_bytes": 787841024,
+        "observed_minimum_host_free_bytes": 28795322368,
+        "observed_minimum_memory_free_percent": 68,
+        "reason": null,
+        "thread_closed": true,
+        "sample_scope": "Sampled operational watchdog; not a continuous peak or CPU quota."
+      }
+    },
+    "final_owned_allocated_bytes": 787984384,
+    "post_exit_identity_check": [
+      {
+        "phase": "vmm-build",
+        "pid": 71061,
+        "recorded_start": "Tue Dec 8 16:43:11 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71108,
+        "recorded_start": "Tue Dec 8 16:43:14 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71112,
+        "recorded_start": "Tue Dec 8 16:43:15 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71122,
+        "recorded_start": "Tue Dec 8 16:43:15 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71123,
+        "recorded_start": "Tue Dec 8 16:43:15 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71124,
+        "recorded_start": "Tue Dec 8 16:43:15 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71127,
+        "recorded_start": "Tue Dec 8 16:43:16 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71158,
+        "recorded_start": "Tue Dec 8 16:43:17 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71159,
+        "recorded_start": "Tue Dec 8 16:43:17 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71205,
+        "recorded_start": "Tue Dec 8 16:43:18 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71206,
+        "recorded_start": "Tue Dec 8 16:43:18 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71208,
+        "recorded_start": "Tue Dec 8 16:43:18 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71214,
+        "recorded_start": "Tue Dec 8 16:43:19 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71234,
+        "recorded_start": "Tue Dec 8 16:43:22 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71263,
+        "recorded_start": "Tue Dec 8 16:43:23 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71281,
+        "recorded_start": "Tue Dec 8 16:43:24 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71285,
+        "recorded_start": "Tue Dec 8 16:43:24 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71286,
+        "recorded_start": "Tue Dec 8 16:43:25 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-build",
+        "pid": 71301,
+        "recorded_start": "Tue Dec 8 16:43:30 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-runtime",
+        "pid": 71345,
+        "recorded_start": "Tue Dec 8 16:43:34 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      },
+      {
+        "phase": "vmm-runtime",
+        "pid": 71346,
+        "recorded_start": "Tue Dec 8 16:43:34 2026",
+        "observed_start": null,
+        "original_identity_absent": true
+      }
+    ],
+    "unarchived_mutable_guest_files": {
+      ".preboot_snapshot": {
+        "logical_bytes": 8589950760,
+        "allocated_bytes": 277757952,
+        "included_in_archive": false,
+        "content_hashed": false
+      },
+      "root.ext4": {
+        "logical_bytes": 68719476736,
+        "allocated_bytes": 103837696,
+        "included_in_archive": false,
+        "content_hashed": false
+      }
+    },
+    "limitations": [
+      "One macOS host run, not iOS or physical-device proof.",
+      "Native kernel product/accessor is absent from this binary; common LibSwipterm native-support code may remain.",
+      "Actual signed Alpine package/import is qualified, not a conventional APK transaction or a kernel source rebuild.",
+      "Only the fixture TCP/UDP port38465 forwarding is explicitly disabled; network confinement is unproved.",
+      "Observed host free disk increased during execution; no cleanup by this lane and no causal attribution.",
+      "The writable guest disk and sparse preboot snapshot remain pinned in run-r1, outside this input/evidence archive.",
+      "Timings and sampled resource values describe this one run; no benchmark, routing, energy or device acceptance.",
+      "GPL, package vulnerabilities, product and distribution gates remain unresolved."
+    ],
+    "product_acceptance": false,
+    "physical_device_acceptance": false,
+    "distribution_allowed": false,
+    "license_accepted": false,
+    "security_accepted": false,
+    "performance_accepted": false
+  }
+}
