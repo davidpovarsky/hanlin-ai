@@ -1,0 +1,26 @@
+--- controller/run_phase.py
++++ controller-prepare02/run_phase.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller";fixture=root/"fixture"
++controller=root/"controller-prepare02";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+@@ -32,7 +32,7 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/("execution-"+args.phase+"01");phase.mkdir(exist_ok=False)
++phase=root/("execution-"+args.phase+"02");phase.mkdir(exist_ok=False)
+ child_pgid=None
+ def probe():
+  command=[sys.executable,str(controller/"resource_probe.py"),str(root)]

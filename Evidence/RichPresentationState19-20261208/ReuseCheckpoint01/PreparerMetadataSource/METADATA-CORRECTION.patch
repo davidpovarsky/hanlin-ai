@@ -1,0 +1,27 @@
+--- controller/prepare_native.py
++++ preparer-metadata-proposal/prepare_native.py
+@@ -1,5 +1,5 @@
+ from pathlib import Path
+-import json,hashlib,shutil,os
++import json,hashlib,shutil,os,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+ producer=Path("/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01")
+ fixture=root/"fixture"
+@@ -29,11 +29,17 @@
+ old_prepared=producer/"PREPARED_INPUTS.json"
+ assert sha(old_prepared)=="5839d452d6010ba3dbacb0dba8773d3c29714a411a52326eab734667556cb8e5"
+ prepared=json.loads(old_prepared.read_text())
++prepared["producerPreparationUTC"]=prepared["utc"]
+ prepared["producerSourceCommit"]=prepared["sourceCommit"]
+ prepared["sourceCommit"]="7e906e280cf60ff4ddb4121aca8b480706fa3727"
+ prepared["producerRoot"]=str(producer)
+ prepared["reusedInputFiles"]=copies
+ prepared["producerFixtureManifestSHA256"]=sha(old_manifest)
++prepared["utc"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
++prepared["fixtureManifestSHA256"]=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")
++prepared["sourceManifestSHA256"]=sha(fixture/"SOURCE_MANIFEST.json")
++assert prepared["fixtureManifestSHA256"]=="a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933"
++assert prepared["sourceManifestSHA256"]=="f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5"
+ prepared["singleDynamicProductSHA256"]=manifest["frameworkSHA256"]
+ prepared["freshSwiftCompilationInputs"]=3
+ prepared["scope"]="Unchanged original six-module native product reused; whole original corrected test only, two unchanged harness files. No production recompile and no extra static archive link."

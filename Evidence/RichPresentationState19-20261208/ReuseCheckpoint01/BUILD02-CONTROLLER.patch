@@ -1,0 +1,42 @@
+--- controller/run_phase.py
++++ controller-build02/run_phase.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller";fixture=root/"fixture"
++controller=root/"controller-build02";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+@@ -32,7 +32,7 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/("execution-"+args.phase+"01");phase.mkdir(exist_ok=False)
++phase=root/("execution-"+args.phase+"02");phase.mkdir(exist_ok=False)
+ child_pgid=None
+ def probe():
+  command=[sys.executable,str(controller/"resource_probe.py"),str(root)]
+@@ -41,6 +41,7 @@
+  assert p.returncode==0,p.stderr
+  return json.loads(p.stdout)
+ pre=probe()
++(phase/"RESOURCE-ADMISSION-FIRST.json").write_text(json.dumps(pre,indent=2)+"\n")
+ own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
+ assert pre["ownAllocatedBytes"]<own_cap
+ assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+@@ -50,6 +51,7 @@
+ assert pre["globalProcessHeadroom"]>=128,"Insufficient actual global process headroom"
+ time.sleep(1)
+ fresh=probe()
++(phase/"RESOURCE-ADMISSION-SECOND.json").write_text(json.dumps(fresh,indent=2)+"\n")
+ assert fresh["ownAllocatedBytes"]<own_cap
+ assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"

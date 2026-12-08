@@ -1,0 +1,60 @@
+{
+  "status": "SOURCE_ONLY_ADMISSION_REQUIRED",
+  "createdUTC": "2026-12-08T02:32:07.777485+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "owner": "/root/presentation_sdk",
+  "files": [
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2173,
+      "sha256": "fb3457301fcfe502b9a3d94ebe285f28af38ea3a7b139d8e7cda5e6d5020413e"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2907,
+      "sha256": "de616bdf6f9e9c71fca028eb840487ebf18719498e9ab711c3a707189225b49f"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 12422,
+      "sha256": "3846300f8ec8674e2c308130d39cc085a5380245d22aaac080356611ac11169b"
+    }
+  ],
+  "oldRunSHA256": "3f8a2ab1de2fa1e73ca9345b67ee289dffcdbb0f09a32134b8a153b4c64f4cb1",
+  "oldApprovedConfigSHA256": "561b5a6df076a51a155753bd7c15fe386c3e473ebf9bf211dc5e1ae48d0e4b12",
+  "patchSHA256": "380ce5656b9978f257182652845b5600999f7a98ca20fe72500700a0f98528dc",
+  "semanticDelta": [
+    "Own controller-build02 directory",
+    "CLI only build",
+    "Own execution-build02 directory",
+    "Serialize first and second raw resource sample before unchanged assertions"
+  ],
+  "unchanged": [
+    "guardian fe820",
+    "workers a768",
+    "180s native budget",
+    "all capacity/closure predicates",
+    "3 whole Swift inputs",
+    "original source7e",
+    "project1404",
+    "raw prepared936e",
+    "derived bindingb2c"
+  ],
+  "proposedPeerReserveBytes": 34359738368,
+  "nativeActions": 0
+}
