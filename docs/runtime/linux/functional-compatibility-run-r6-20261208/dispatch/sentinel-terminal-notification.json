@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_c81fb48d6e58",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796760129.4824584,
+    "started_at": "2026-12-08T20:02:09.529959+00:00",
+    "finished_at": "2026-12-08T20:04:07.366322+00:00",
+    "duration_s": 117.84,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 600,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"startedAtUTC\": \"2026-12-08T20:02:10.360914+00:00\", \"endedAtUTC\": \"2026-12-08T20:04:07.350738+00:00\", \"seconds\": 116.98996725, \"returncode\": 0, \"supervisorTimeout\": false, \"controllerRevision\": \"a57e71263429906c7dd95b1124313a82b0833cab\", \"automaticRetries\": 0, \"stdoutSHA256\": \"ce7318ad56cb9f17a83d53c5958032c13990c1b878ba1a594f629b31078698bb\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}"
+  }
+}

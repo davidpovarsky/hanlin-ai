@@ -1,0 +1,43 @@
+{
+  "command" : {
+    "argv" : [
+      "\/bin\/sh",
+      "\/work\/hanlin-compat\/fixtures\/pip.sh"
+    ],
+    "id" : "tool-pip",
+    "timeout_seconds" : 45
+  },
+  "environment" : {
+    "APK_CONFIG" : "\/work\/hanlin-compat\/apk.conf",
+    "GIT_CONFIG_GLOBAL" : "\/dev\/null",
+    "GIT_CONFIG_NOSYSTEM" : "1",
+    "GIT_TERMINAL_PROMPT" : "0",
+    "HOME" : "\/work\/hanlin-compat\/home",
+    "LANG" : "C.UTF-8",
+    "LC_ALL" : "C.UTF-8",
+    "npm_config_ignore_scripts" : "true",
+    "npm_config_offline" : "true",
+    "PATH" : "\/usr\/sbin:\/usr\/bin:\/sbin:\/bin",
+    "PIP_CONFIG_FILE" : "\/dev\/null",
+    "PIP_NO_INDEX" : "1",
+    "PYTHONDONTWRITEBYTECODE" : "1"
+  },
+  "run_id" : "compatibility-0804-ff770f81-r6",
+  "seconds" : 4.719344875,
+  "shell_exit" : 0,
+  "status_scope" : "original shell wait status for the named tool; not a reinterpreted child signal",
+  "stderr" : {
+    "bytes" : 364,
+    "guest_path" : "\/work\/hanlin-compat\/logs\/tool-pip.stderr",
+    "path" : "raw\/tool-pip.stderr",
+    "sha256" : "abd6f7249a473f07f501069dde0fe2436ada294e0816606ef6d35309752ff944"
+  },
+  "stdout" : {
+    "bytes" : 322,
+    "guest_path" : "\/work\/hanlin-compat\/logs\/tool-pip.stdout",
+    "path" : "raw\/tool-pip.stdout",
+    "sha256" : "bb4bcd3464b64d067570faea5592c50d34e886017e3d89dcc01be053293ec1e9"
+  },
+  "termination" : "exited(0)",
+  "timed_out" : false
+}
