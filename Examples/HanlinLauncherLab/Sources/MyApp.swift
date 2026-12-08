@@ -931,6 +931,8 @@ private struct LabExperimentRoot: View {
     @State private var showsLauncherLab = false
     @State private var showsPluginCenter = false
     @State private var showsMotionCatalog = false
+    @State private var externalAIActivity: HanlinExternalAIActivityState = .active
+    @State private var externalAIUsesPurple = false
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var compactColumn: NavigationSplitViewColumn = .detail
 
@@ -1019,6 +1021,14 @@ private struct LabExperimentRoot: View {
                         Text("ML-231 Original").tag(HanlinStreamingAnimation.wordReveal)
                     }
                     Toggle(hebrew ? "עברית ו־RTL" : "Hebrew / RTL", isOn: $hebrew)
+                    Picker(hebrew ? "AI חיצוני — הדגמה" : "External AI — demo", selection: $externalAIActivity) {
+                        Text(hebrew ? "מנותק" : "Disconnected").tag(HanlinExternalAIActivityState.disconnected)
+                        Text(hebrew ? "מחובר" : "Connected").tag(HanlinExternalAIActivityState.connected)
+                        Text(hebrew ? "פעיל" : "Active").tag(HanlinExternalAIActivityState.active)
+                    }
+                    .accessibilityIdentifier("lab-external-ai-state")
+                    Toggle(hebrew ? "צבע מארח סגול" : "Purple host accent", isOn: $externalAIUsesPurple)
+                        .accessibilityIdentifier("lab-external-ai-host-accent")
                 }
                 Section {
                     Text(hebrew ? "סביבת ניסוי של Hanlin SDK. נתוני דוגמה בלבד." : "Hanlin SDK experiment. Local sample data only.")
@@ -1068,6 +1078,11 @@ private struct LabExperimentRoot: View {
         .hanlinChatAppearance(session.demoAppearance)
         .hanlinChatMotion(session.demoReduce ? .none : .relaxed)
         .preferredColorScheme(session.demoScheme)
+        .tint(externalAIUsesPurple ? .purple : .accentColor)
+        .hanlinExternalAIActivityGlow(
+            externalAIActivity,
+            tint: externalAIUsesPurple ? .purple : session.demoAppearance.resolvedComposerControlAccent()
+        )
         .task {
             #if targetEnvironment(simulator)
             if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }

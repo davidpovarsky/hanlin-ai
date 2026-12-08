@@ -268,7 +268,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinExternalBridgeUI",
-            dependencies: [.target(name: "HanlinExternalBridge")],
+            dependencies: [.target(name: "HanlinExternalBridge"), .target(name: "HanlinPresentationKit")],
             path: "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI",
             resources: [.process("Resources")]
         ),
