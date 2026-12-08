@@ -91,7 +91,10 @@ function updateNative(input, key, library) {
         current?.target === 'swiftui' && (current?.policy ?? 'live') === channel.policy,
     });
     native = new NativeRuntime({ library, toolProvider: nativeToolProvider, policy, allowsPreviewAction,
-      onTree: tree => { if (nativeChannel === channel) emit({ kind: 'tree', tree: encodeState(tree) }).catch(error => reportNative(channel, error)); },
+      onTree: (tree, status) => { if (nativeChannel === channel) emit({
+        kind: 'tree', tree: encodeState(tree), updateSequence: channel.updateSequence,
+        complete: status.complete, valid: status.valid, readOnly: status.readOnly,
+      }).catch(error => reportNative(channel, error)); },
       onState: state => channel.state(state),
       onAction: async event => {
         await channel.state(native.lastState, true);
@@ -132,6 +135,11 @@ window.hanlinOpenUI = {
     const key = input.catalogID ?? 'openui.original@1';
     const library = libraries[key];
     if (!library) { report(`Catalog unavailable: ${key}`); return; }
+    if (key === 'hanlin.motion@1' && input.target !== 'swiftui') {
+      native?.dispose(); native = undefined; nativeChannel = undefined;
+      mounted?.unmount(); mounted = undefined; reactChannel = undefined;
+      report('The Motion catalog requires its original native SwiftUI components'); return;
+    }
     if (input.target === 'swiftui') {
       reactChannel = undefined;
       updateNative(input, key, library);

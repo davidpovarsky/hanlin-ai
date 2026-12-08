@@ -160,7 +160,8 @@ public struct HanlinToolActivityHeader: View {
             toolIcon(width: 20)
             HanlinActivityTitle(title, font: appearance.headlineFont ?? HanlinTypography.subheadline,
                 baseColor: Color.primary.opacity(0.71),
-                isActive: active && shimmerActive && !Self.supportsLiveSurface(family))
+                isActive: active && shimmerActive && !Self.supportsLiveSurface(family),
+                revealsOnCompletion: false)
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
             HanlinActivityDisclosureArrow(isExpanded: expanded)
@@ -203,7 +204,8 @@ public struct HanlinToolActivityHeader: View {
             HanlinActivityTitle(title,
                 font: appearance.headlineFont ?? HanlinTypography.fixed(size: liveFontSize, weight: .medium),
                 baseColor: Color(red: 0.25, green: 0.37, blue: 0.54),
-                isActive: active && shimmerActive, startedAt: startedAt, stoppedAt: stoppedAt)
+                isActive: active && shimmerActive, startedAt: startedAt, stoppedAt: stoppedAt,
+                revealsOnCompletion: false)
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
             HanlinActivityDisclosureArrow(isExpanded: expanded)

@@ -10,6 +10,7 @@ public struct HanlinDataTable<CellContent: View>: View {
     private let columns: [HanlinDataTableColumn]
     private let rows: [HanlinDataTableRow]
     private let pageSize: Int
+    private let editorialStyle: Bool
     private let selectedRowID: String?
     private let onSelectRow: ((HanlinDataTableRow) -> Void)?
     private let cellContent: (HanlinDataTableRow, HanlinDataTableColumn) -> CellContent
@@ -29,11 +30,13 @@ public struct HanlinDataTable<CellContent: View>: View {
         pageSize: Int = 20,
         selectedRowID: String? = nil,
         onSelectRow: ((HanlinDataTableRow) -> Void)? = nil,
+        editorialStyle: Bool = false,
         @ViewBuilder cellContent: @escaping (HanlinDataTableRow, HanlinDataTableColumn) -> CellContent
     ) {
         self.columns = columns
         self.rows = rows
         self.pageSize = pageSize
+        self.editorialStyle = editorialStyle
         self.selectedRowID = selectedRowID
         self.onSelectRow = onSelectRow
         self.cellContent = cellContent
@@ -63,6 +66,8 @@ public struct HanlinDataTable<CellContent: View>: View {
                 tableText("This table has invalid rows or columns.")
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("hanlin-data-table-invalid")
+            } else if editorialStyle && onSelectRow == nil && rows.count <= pageSize && !rows.isEmpty {
+                editorialGrid(projection)
             } else {
                 searchField
                 if projection.totalRowCount == 0 {
@@ -138,6 +143,44 @@ public struct HanlinDataTable<CellContent: View>: View {
                                 .accessibilityElement(children: .contain)
                                 .accessibilityLabel(columnTitle(column))
                         }
+                    }
+                }
+            }
+            .textSelection(.enabled)
+        }
+        .accessibilityIdentifier("hanlin-data-table-grid")
+    }
+
+    private func editorialGrid(_ projection: HanlinDataTableProjection) -> some View {
+        let width = max(104, columnWidth * 0.72)
+        return ScrollView(.horizontal) {
+            Grid(alignment: .topLeading, horizontalSpacing: 16, verticalSpacing: 10) {
+                GridRow(alignment: .top) {
+                    ForEach(columns) { column in
+                        columnTitle(column).font(HanlinTypography.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+                            .frame(width: width, alignment: .leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Divider().gridCellColumns(columns.count)
+                ForEach(projection.rows) { row in
+                    GridRow(alignment: .top) {
+                        ForEach(columns) { column in
+                            let index = column.sourceIndex
+                            let numeric = row.cells.indices.contains(index) &&
+                                { if case .number = row.cells[index].sortValue { return true }; return false }()
+                            cellContent(row, column)
+                                .font(HanlinTypography.subheadline)
+                                .monospacedDigit()
+                                .frame(width: width, alignment: numeric ? .trailing : .leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityElement(children: .contain)
+                                .accessibilityLabel(columnTitle(column))
+                        }
+                    }
+                    if row.id != projection.rows.last?.id {
+                        Divider().gridCellColumns(columns.count)
                     }
                 }
             }

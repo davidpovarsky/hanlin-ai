@@ -11,15 +11,18 @@ public struct HanlinCapabilityAttachmentChips: View {
     public let capabilities: [HanlinComposerCapabilityDescriptor]
     public let onEdit: ((HanlinCapabilityAttachment) -> Void)?
     public let onRemove: ((UUID) -> Void)?
+    public let onChipFrame: ((UUID, CGRect) -> Void)?
 
     public init(attachments: [HanlinCapabilityAttachment],
                 capabilities: [HanlinComposerCapabilityDescriptor] = [],
                 onEdit: ((HanlinCapabilityAttachment) -> Void)? = nil,
-                onRemove: ((UUID) -> Void)? = nil) {
+                onRemove: ((UUID) -> Void)? = nil,
+                onChipFrame: ((UUID, CGRect) -> Void)? = nil) {
         self.attachments = attachments
         self.capabilities = capabilities
         self.onEdit = onEdit
         self.onRemove = onRemove
+        self.onChipFrame = onChipFrame
     }
 
     public var body: some View {
@@ -27,37 +30,10 @@ public struct HanlinCapabilityAttachmentChips: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(attachments) { attachment in
-                        HStack(spacing: 6) {
-                            if let onEdit {
-                                Button { onEdit(attachment) } label: {
-                                    attachmentLabel(attachment)
-                                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
-                                               minHeight: HanlinControlMetrics.minimumHitTarget)
-                                        .contentShape(Rectangle())
-                                }
-                                    .buttonStyle(.plain)
-                                    .accessibilityIdentifier("hanlin-capability-edit-\(attachment.id.uuidString)-\(attachment.reference.id)")
-                            } else {
-                                attachmentLabel(attachment)
+                        chip(attachment)
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                                onChipFrame?(attachment.id, frame)
                             }
-                            if let onRemove {
-                                Button { onRemove(attachment.id) } label: {
-                                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
-                                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
-                                               minHeight: HanlinControlMetrics.minimumHitTarget)
-                                        .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(String(localized: "hanlin.composer.capabilities.remove",
-                                                           bundle: HanlinLocalization.bundle) + " " + displayName(attachment))
-                                .accessibilityIdentifier("hanlin-capability-remove-\(attachment.id.uuidString)")
-                            }
-                        }
-                        .padding(.leading, 12)
-                        .padding(.trailing, onRemove == nil ? 12 : 2)
-                        .frame(minHeight: 40)
-                        .background(Color.accentColor.opacity(0.1), in: Capsule())
-                        .accessibilityElement(children: .contain)
                     }
                 }
                 .padding(.horizontal, 12)
@@ -65,6 +41,42 @@ public struct HanlinCapabilityAttachmentChips: View {
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("hanlin-capability-attachments")
         }
+    }
+
+    /// The original individual chip, also used for an inert send snapshot.
+    /// It retains its actual layout and saved configuration.
+    public func chip(_ attachment: HanlinCapabilityAttachment) -> some View {
+        HStack(spacing: 6) {
+            if let onEdit {
+                Button { onEdit(attachment) } label: {
+                    attachmentLabel(attachment)
+                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                               minHeight: HanlinControlMetrics.minimumHitTarget)
+                        .contentShape(Rectangle())
+                }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("hanlin-capability-edit-\(attachment.id.uuidString)-\(attachment.reference.id)")
+            } else {
+                attachmentLabel(attachment)
+            }
+            if let onRemove {
+                Button { onRemove(attachment.id) } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                               minHeight: HanlinControlMetrics.minimumHitTarget)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(String(localized: "hanlin.composer.capabilities.remove",
+                                           bundle: HanlinLocalization.bundle) + " " + displayName(attachment))
+                .accessibilityIdentifier("hanlin-capability-remove-\(attachment.id.uuidString)")
+            }
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, onRemove == nil ? 12 : 2)
+        .frame(minHeight: 40)
+        .background(Color.accentColor.opacity(0.1), in: Capsule())
+        .accessibilityElement(children: .contain)
     }
 
     private func descriptor(_ attachment: HanlinCapabilityAttachment) -> HanlinComposerCapabilityDescriptor? {

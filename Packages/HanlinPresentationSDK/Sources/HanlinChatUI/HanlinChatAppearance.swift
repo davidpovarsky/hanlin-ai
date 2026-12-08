@@ -13,6 +13,9 @@ public struct HanlinChatAppearance: Sendable {
     public var toolSurface: Color?
     public var activeTitle: Color?
     public var shimmerColors: [Color]?
+    /// Optional single highlight; an explicit gradient takes precedence.
+    /// Nil inherits the scoped host accent, then the neutral adaptive sweep.
+    public var shimmerColor: Color? = nil
     public var userMessageBackground: Color?
     public var userMessageForeground: Color?
     public var temporaryMessageBackground: Color?
@@ -72,6 +75,7 @@ public struct HanlinChatAppearance: Sendable {
         result.toolSurface = toolSurface ?? fallback.toolSurface
         result.activeTitle = activeTitle ?? fallback.activeTitle
         result.shimmerColors = shimmerColors ?? fallback.shimmerColors
+        result.shimmerColor = shimmerColor ?? fallback.shimmerColor
         result.userMessageBackground = userMessageBackground ?? fallback.userMessageBackground
         result.userMessageForeground = userMessageForeground ?? fallback.userMessageForeground
         result.temporaryMessageBackground = temporaryMessageBackground ?? fallback.temporaryMessageBackground
@@ -84,6 +88,25 @@ public struct HanlinChatAppearance: Sendable {
         result.metadataFont = metadataFont ?? fallback.metadataFont
         result.composerFont = composerFont ?? fallback.composerFont
         return result
+    }
+
+    /// Both Original and Dot Orb use this exact gradient policy. The
+    /// host descriptor is optional, unlike SwiftUI's implicit system-blue
+    /// accent. An unconfigured application therefore remains neutral.
+    public func resolvedShimmerColors(explicit: [Color]? = nil, hostAccent: Color? = nil) -> [Color] {
+        if let explicit, explicit.count >= 2 { return explicit }
+        if let shimmerColors, shimmerColors.count >= 2 { return shimmerColors }
+        let highlight = shimmerColor ?? hostAccent ?? toolAccent ?? composerAccent
+            ?? Color.primary.opacity(0.75)
+        return [0.0, 0.2, 0.6, 1.0, 0.6, 0.2, 0.0].map { highlight.opacity($0) }
+    }
+
+    /// One scoped accent for inference controls and their glow. Explicit
+    /// per-component overrides win; otherwise the parent owns the color.
+    public func resolvedComposerControlAccent(explicit: Color? = nil,
+                                             hostAccent: Color? = nil,
+                                             fallback: Color = .accentColor) -> Color {
+        explicit ?? composerHighlight ?? composerAccent ?? hostAccent ?? fallback
     }
 
     public static let original = Self()
@@ -105,6 +128,12 @@ public extension View {
     /// It does not mutate global appearance or another host's configuration.
     func hanlinChatAppearance(_ appearance: HanlinChatAppearance) -> some View {
         environment(\.hanlinChatAppearance, appearance)
+    }
+
+    /// Set just the shimmer highlight without replacing other appearance
+    /// tokens. Existing explicitly supplied gradient colors still win.
+    func hanlinShimmerColor(_ color: Color?) -> some View {
+        transformEnvironment(\.hanlinChatAppearance) { $0.shimmerColor = color }
     }
 }
 #endif

@@ -365,6 +365,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             openSidebar()
             tap("hanlin-new-chat-button")
             XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isEnabled)
+            tap("hanlin-chat-more-menu")
             tap("hanlin-temporary-chat-toggle")
             assertTemporaryMode()
         } else {
@@ -539,12 +540,21 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     }
 
     private func assertTemporaryMode(file: StaticString = #filePath, line: UInt = #line) {
-        let toggle = app.buttons["hanlin-temporary-chat-toggle"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
-        XCTAssertEqual(toggle.value as? String, "on", "The actual temporary mode must stay enabled",
-                       file: file, line: line)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists,
-                      file: file, line: line)
+                      "The actual temporary mode must stay enabled", file: file, line: line)
+        assertTemporaryMenuValue("on", file: file, line: line)
+    }
+
+    private func assertTemporaryMenuValue(_ expected: String, file: StaticString = #filePath, line: UInt = #line) {
+        let menu = app.buttons["hanlin-chat-more-menu"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 10), file: file, line: line)
+        menu.tap()
+        let toggle = app.descendants(matching: .any)["hanlin-temporary-chat-toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
+        XCTAssertEqual(toggle.value as? String, expected, "Original mode state in native More menu",
+                       file: file, line: line)
+        app.navigationBars.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(toggle.waitForNonExistence(timeout: 5), file: file, line: line)
     }
 
     private struct UpgradedStoreInput {
@@ -680,6 +690,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(original.waitForExistence(timeout: 10) && original.isHittable)
         original.tap()
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        tap("hanlin-chat-more-menu")
         tap("hanlin-temporary-chat-toggle")
         assertTemporaryMode()
         editor.tap()
@@ -697,7 +708,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         destination.tap()
         XCTAssertTrue(canvasList.waitForNonExistence(timeout: 10))
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
-        XCTAssertEqual(app.buttons["hanlin-temporary-chat-toggle"].firstMatch.value as? String, "off")
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists)
+        assertTemporaryMenuValue("off")
         XCTAssertNotEqual(editor.value as? String, "Temporary draft must leave with its original chat")
         openSidebar()
         XCTAssertTrue(original.waitForNonExistence(timeout: 10),

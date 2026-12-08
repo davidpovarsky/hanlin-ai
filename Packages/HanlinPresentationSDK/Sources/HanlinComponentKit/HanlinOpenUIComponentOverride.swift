@@ -24,7 +24,8 @@ import HanlinRichUI
                     return original
                 }
                 return component(for: element, actions: actions, style: style)
-            }
+            }, editorialStyle: configuration.editorialStyle,
+            bundledPreviewImage: configuration.bundledPreviewImage
         )
     }
 

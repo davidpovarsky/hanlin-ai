@@ -398,7 +398,7 @@ struct HanlinCompactChatWorkspace: View {
                                     path.append(.chat(id))
                                 }
                             } label: {
-                                Label(hanlin: "New chat", systemImage: "plus.bubble")
+                                Label(hanlin: "New chat", systemImage: "square.and.pencil")
                             }
                             .accessibilityIdentifier("hanlin-new-chat-button")
                         }
@@ -461,6 +461,16 @@ struct HanlinCompactChatWorkspace: View {
                 .environment(\.hanlinExternalCompactComposerHost, true)
                 .environment(\.hanlinExternalDockHeight, 0)
                 .environment(\.hanlinComposerSessionBridge, sessionBridge)
+                .environment(\.hanlinStartNewConversation, {
+                    // Same admitted navigation and creation transaction as Home.
+                    // A retained toolbar from another destination cannot act.
+                    guard path.last == .chat(id) else { return }
+                    navigate {
+                        let created = try createChatForNavigation()
+                        guard let newID = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                        path = [.chat(newID)]
+                    }
+                })
                 .toolbar {
                     if isCompact {
                         ToolbarItem(placement: .topBarLeading) {

@@ -181,7 +181,7 @@ public struct HanlinLauncherTransition {
 }
 
 @MainActor
-private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
+private struct HanlinPresentationModifier<Chat: View, Header: View>: ViewModifier {
     // Read the environment of the host owning both presentations, not the
     // potentially compact content inside an already presented panel.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -192,6 +192,7 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
     let labels: HanlinLauncherLabels
     let transition: HanlinLauncherTransition?
     let chat: (HanlinChatPresentationMode) -> Chat
+    let header: (HanlinChatPresentationMode) -> Header
 
     func body(content: Content) -> some View {
         content
@@ -253,9 +254,7 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
     private func panel(_ mode: HanlinChatPresentationMode) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Label(labels.title, systemImage: "sparkles")
-                    .font(.headline)
-                    .lineLimit(1)
+                header(mode)
                 Spacer(minLength: 0)
                 if hostAllowsInspector,
                    let alternative = controller.state.effectivePolicy.alternative(to: mode) {
@@ -320,7 +319,23 @@ public extension View {
         @ViewBuilder chat: @escaping (HanlinChatPresentationMode) -> Chat
     ) -> some View {
         modifier(HanlinPresentationModifier(controller: controller, labels: labels,
-                                            transition: transition, chat: chat))
+                                            transition: transition, chat: chat, header: { _ in
+            Label(labels.title, systemImage: "sparkles").font(.headline).lineLimit(1)
+        }))
+    }
+
+    /// Hosts may provide the exact same principal activity component in the
+    /// native Sheet and Inspector, without changing their close/switch controls.
+    @MainActor
+    func hanlinChatPresentation<Chat: View, Header: View>(
+        controller: HanlinChatPresentationController,
+        labels: HanlinLauncherLabels = .init(),
+        transition: HanlinLauncherTransition? = nil,
+        @ViewBuilder header: @escaping (HanlinChatPresentationMode) -> Header,
+        @ViewBuilder chat: @escaping (HanlinChatPresentationMode) -> Chat
+    ) -> some View {
+        modifier(HanlinPresentationModifier(controller: controller, labels: labels,
+                                            transition: transition, chat: chat, header: header))
     }
 }
 #endif
