@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796762837.1530256,
+    "duration_s": 6.35,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T20:47:23.544840+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_1edc8d323551",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"head\": \"202fb176545125edf45f8ff2a39b67f21ebcef9f\", \"branch\": \"hanlin/linux-admission-20261208-ff770f81\", \"startedAtUTC\": \"2026-12-08T20:47:17.297065+00:00\", \"status\": \"PUSH_AND_BODY_WRITES_COMPLETED_AWAITING_READBACK\", \"pushAttempts\": 1, \"bodyWriteAttempts\": 1, \"readbackRequired\": true, \"finishedAtUTC\": \"2026-12-08T20:47:23.532648+00:00\"}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T20:47:17.197610+00:00",
+    "status": "succeeded",
+    "timeout_s": 210,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

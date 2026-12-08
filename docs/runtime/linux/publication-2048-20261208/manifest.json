@@ -1,0 +1,126 @@
+{
+  "payloads": [
+    {
+      "bytes": 280,
+      "path": "execution/intent.json",
+      "sha256": "80c358e4a20fdbd640f3a5b233e6f6ab6cef241c82b91873d925eca1a27d130b"
+    },
+    {
+      "bytes": 0,
+      "path": "execution/pr-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24848,
+      "path": "execution/pr-before.stdout",
+      "sha256": "5b19593604d53203d72b604f3c093bf8e0a06c58195c546eb417741144137881"
+    },
+    {
+      "bytes": 585,
+      "path": "execution/pr-edit.json",
+      "sha256": "7098755705ba6c091f13ecac7c41ec27c0548f567c733122b6ead25dd157f25c"
+    },
+    {
+      "bytes": 0,
+      "path": "execution/pr-edit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 51,
+      "path": "execution/pr-edit.stdout",
+      "sha256": "0c988ec9283177cfab956dba3b86dae61ddb5c03a76d8edba548959dfffd5a58"
+    },
+    {
+      "bytes": 229,
+      "path": "execution/pr48-readback.command.json",
+      "sha256": "f2b0b9b5dbfdf9efc525ae4be1660570deebb185ebc356a1ed4c785aefd85606"
+    },
+    {
+      "bytes": 0,
+      "path": "execution/pr48-readback.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 26429,
+      "path": "execution/pr48-readback.stdout",
+      "sha256": "e5013bd6a4af055194a21828fd02d49a0c467cb6983a61beed83d5ba6b1512ea"
+    },
+    {
+      "bytes": 440,
+      "path": "execution/prepared.json",
+      "sha256": "aea35330947e5d6be3187b7327d9d57ca1f5928f42bde5328d6366e001070a49"
+    },
+    {
+      "bytes": 515,
+      "path": "execution/push.json",
+      "sha256": "e5ce234ef3fa493f6b6094e68aba807d6292a58e6d7763cc43c8a7d4963522af"
+    },
+    {
+      "bytes": 160,
+      "path": "execution/push.stderr",
+      "sha256": "0383053b83d99d917340cc69884b882de9d8196a52666f53e21e3291fb6b8f52"
+    },
+    {
+      "bytes": 0,
+      "path": "execution/push.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 689,
+      "path": "execution/readback.json",
+      "sha256": "2b581c2071ca47f94a25d9c5e2282cbbd1fabee7840faf4291bd5a01f6659a7e"
+    },
+    {
+      "bytes": 245,
+      "path": "execution/ref-readback.command.json",
+      "sha256": "650684bc27127cb7ab18f05f96e35a03933bf08edc557cfaead4abdc27de67e5"
+    },
+    {
+      "bytes": 0,
+      "path": "execution/ref-readback.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 93,
+      "path": "execution/ref-readback.stdout",
+      "sha256": "70c50bbac5b3199d905148beb588829aac911193d60d2e1a48f61dca4a965c5b"
+    },
+    {
+      "bytes": 93,
+      "path": "execution/remote-before.stdout",
+      "sha256": "a34978b968c8813d1d348bb674981c6731c00623aeaa3ab849c1dff32f1f1299"
+    },
+    {
+      "bytes": 376,
+      "path": "execution/terminal.json",
+      "sha256": "bcfae2af56be3b1333980a0a7415801677e6736e8c920b5a886f38134adf0a74"
+    },
+    {
+      "bytes": 676,
+      "path": "preparation-history/attempt1-observation.json",
+      "sha256": "1efaa95cc899f04edfceee9495fbc8b293e2ff34cce06a87c5abb5d67b8d8063"
+    },
+    {
+      "bytes": 4378,
+      "path": "preparation-history/attempt1-source.py",
+      "sha256": "edff41a8710f72148a116effa33210f0c974bb4c543ddd7bd0688e3892a2b023"
+    },
+    {
+      "bytes": 9866,
+      "path": "pr-body-r6-closed.md",
+      "sha256": "c4c18b061a000fe9af04195c2ffa6bf98779c2a28e12eb1010991f056942cbdd"
+    },
+    {
+      "bytes": 90162,
+      "path": "publication-audit-r6-closed.json",
+      "sha256": "11eea0d753cf1ffcaa57c4eac247782790f7af1c1013d4b84292330dc216d1a4"
+    },
+    {
+      "bytes": 1028,
+      "path": "sentinel-terminal-notification.json",
+      "sha256": "6d7ed8cb6b4f55baf95081a8b957c5c3fdc681a9a85394f4c15af34e6d050998"
+    }
+  ],
+  "publishedHead": "202fb176545125edf45f8ff2a39b67f21ebcef9f",
+  "schema": 1
+}
