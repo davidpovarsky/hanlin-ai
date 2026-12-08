@@ -1,0 +1,2020 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "physicalDeviceAcceptance": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "actualExecutionEvidenceReferences": {
+    "attemptSummary": {
+      "bytes": 7926,
+      "gitBlob": "a75afce10c25579e6f2819c4ecc77cea976704ff",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/attempt-summary.json",
+      "sha256": "ba4c58ce8b339bf22ef3c27d78bdb6707aa6b0a99f074d5c9ccfd4edf3e26b82"
+    },
+    "binarySHA256Inherited": "ada06f6934b2fe30c3b68294ff55bbf28f7fa4ecbc31b1ee1c2b2eba47a2e7ab",
+    "controllerRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
+    "independentClosedOutcomeReview": {
+      "bytes": 158464,
+      "gitBlob": "6cc21f99a1de0b7146abb9b7ebab0baf4870e58a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/review/closed/attempt-r6-result-review.json",
+      "sha256": "5978165544573ada2246b6f22975bc1debd30ba6d2bdb30e58e48f159eab7346"
+    },
+    "sentinelJobID": "job_c81fb48d6e58",
+    "sourceReceiptSHA256Inherited": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "specificationSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+  },
+  "baseEvidenceRevision": "e059cdf1c69c176b98938e343053ac49380461c9",
+  "closedAtUTC": "2026-12-08T20:35:48.157612+00:00",
+  "closureManifest": {
+    "bytes": 3563,
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/closure-manifest.json",
+    "sha256": "f48235f266934e4b0ad96d7fb8bd61ce92a678693a99546d68d02ab5864dac0a"
+  },
+  "components": [
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "comparisonCount": 17,
+      "declaredLicense": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "dependencyTokens": 3,
+      "name": "ada-libs",
+      "origin": "ada",
+      "version": "4.1.1-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 2,
+      "name": "alpine-baselayout",
+      "origin": "alpine-baselayout",
+      "version": "3.8.0-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 0,
+      "name": "alpine-baselayout-data",
+      "origin": "alpine-baselayout",
+      "version": "3.8.0-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+      "comparisonCount": 16,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 0,
+      "name": "alpine-keys",
+      "origin": "alpine-keys",
+      "version": "2.6-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+      "comparisonCount": 16,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "alpine-release",
+      "origin": "alpine-base",
+      "version": "3.25.0-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 7,
+      "name": "apk-tools",
+      "origin": "apk-tools",
+      "version": "3.0.11-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-3.0-or-later",
+      "dependencyTokens": 3,
+      "name": "bash",
+      "origin": "bash",
+      "version": "5.3.9-r2"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "brotli-libs",
+      "origin": "brotli",
+      "version": "1.2.1-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 1,
+      "name": "busybox",
+      "origin": "busybox",
+      "version": "1.38.0-r9"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 1,
+      "name": "busybox-binsh",
+      "origin": "busybox",
+      "version": "1.38.0-r9"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "c-ares",
+      "origin": "c-ares",
+      "version": "1.34.9-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "comparisonCount": 17,
+      "declaredLicense": "MPL-2.0 AND MIT",
+      "dependencyTokens": 3,
+      "name": "ca-certificates",
+      "origin": "ca-certificates",
+      "version": "20261020-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "comparisonCount": 16,
+      "declaredLicense": "MPL-2.0 AND MIT",
+      "dependencyTokens": 0,
+      "name": "ca-certificates-bundle",
+      "origin": "ca-certificates",
+      "version": "20261020-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 5,
+      "name": "git",
+      "origin": "git",
+      "version": "2.56.1-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 0,
+      "name": "git-init-template",
+      "origin": "git",
+      "version": "2.56.1-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+      "comparisonCount": 17,
+      "declaredLicense": "BSD-2-Clause",
+      "dependencyTokens": 2,
+      "name": "hdrhistogram-c",
+      "origin": "hdrhistogram-c",
+      "version": "0.12.1-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "comparisonCount": 17,
+      "declaredLicense": "ICU",
+      "dependencyTokens": 0,
+      "name": "icu-data-full",
+      "origin": "icu",
+      "version": "78.3-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "comparisonCount": 17,
+      "declaredLicense": "ICU",
+      "dependencyTokens": 4,
+      "name": "icu-libs",
+      "origin": "icu",
+      "version": "78.3-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 4,
+      "name": "libapk",
+      "origin": "apk-tools",
+      "version": "3.0.11-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+      "comparisonCount": 17,
+      "declaredLicense": "bzip2-1.0.6",
+      "dependencyTokens": 1,
+      "name": "libbz2",
+      "origin": "bzip2",
+      "version": "1.0.8-r6"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "comparisonCount": 16,
+      "declaredLicense": "Apache-2.0",
+      "dependencyTokens": 1,
+      "name": "libcrypto3",
+      "origin": "openssl",
+      "version": "3.5.10-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+      "comparisonCount": 17,
+      "declaredLicense": "curl",
+      "dependencyTokens": 11,
+      "name": "libcurl",
+      "origin": "curl",
+      "version": "8.23.0-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "libexpat",
+      "origin": "expat",
+      "version": "2.11.0-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "libffi",
+      "origin": "libffi",
+      "version": "3.8.2-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "dependencyTokens": 1,
+      "name": "libgcc",
+      "origin": "gcc",
+      "version": "15.2.0-r9"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "dependencyTokens": 2,
+      "name": "libidn2",
+      "origin": "libidn2",
+      "version": "2.3.8-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "comparisonCount": 17,
+      "declaredLicense": "X11",
+      "dependencyTokens": 2,
+      "name": "libncursesw",
+      "origin": "ncurses",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "comparisonCount": 17,
+      "declaredLicense": "X11",
+      "dependencyTokens": 3,
+      "name": "libpanelw",
+      "origin": "ncurses",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 3,
+      "name": "libpsl",
+      "origin": "libpsl",
+      "version": "0.21.5-r3"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "comparisonCount": 16,
+      "declaredLicense": "Apache-2.0",
+      "dependencyTokens": 3,
+      "name": "libssl3",
+      "origin": "openssl",
+      "version": "3.5.10-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "dependencyTokens": 2,
+      "name": "libstdc++",
+      "origin": "gcc",
+      "version": "15.2.0-r9"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "dependencyTokens": 1,
+      "name": "libunistring",
+      "origin": "libunistring",
+      "version": "1.4.2-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "llhttp",
+      "origin": "llhttp",
+      "version": "9.4.4-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "comparisonCount": 17,
+      "declaredLicense": "BSD-2-Clause",
+      "dependencyTokens": 3,
+      "name": "mpdecimal",
+      "origin": "mpdecimal",
+      "version": "4.0.1-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "comparisonCount": 16,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 0,
+      "name": "musl",
+      "origin": "musl",
+      "version": "1.2.6-r7"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "comparisonCount": 16,
+      "declaredLicense": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+      "dependencyTokens": 2,
+      "name": "musl-utils",
+      "origin": "musl",
+      "version": "1.2.6-r7"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "comparisonCount": 17,
+      "declaredLicense": "X11",
+      "dependencyTokens": 0,
+      "name": "ncurses-terminfo-base",
+      "origin": "ncurses",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "nghttp2-libs",
+      "origin": "nghttp2",
+      "version": "1.71.0-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 22,
+      "name": "nodejs",
+      "origin": "nodejs",
+      "version": "26.13.1-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "comparisonCount": 17,
+      "declaredLicense": "Artistic-2.0",
+      "dependencyTokens": 1,
+      "name": "npm",
+      "origin": "npm",
+      "version": "12.2.3-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+      "comparisonCount": 17,
+      "declaredLicense": "BSD-3-Clause",
+      "dependencyTokens": 1,
+      "name": "pcre2",
+      "origin": "pcre2",
+      "version": "10.49-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 2,
+      "name": "py3-pip",
+      "origin": "py3-pip",
+      "version": "26.2.1-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "comparisonCount": 17,
+      "declaredLicense": "MIT",
+      "dependencyTokens": 1,
+      "name": "py3-pip-pyc",
+      "origin": "py3-pip",
+      "version": "26.2.1-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "comparisonCount": 17,
+      "declaredLicense": "PSF-2.0",
+      "dependencyTokens": 0,
+      "name": "pyc",
+      "origin": "python3",
+      "version": "3.14.10-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "comparisonCount": 17,
+      "declaredLicense": "PSF-2.0",
+      "dependencyTokens": 15,
+      "name": "python3",
+      "origin": "python3",
+      "version": "3.14.10-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "comparisonCount": 17,
+      "declaredLicense": "PSF-2.0",
+      "dependencyTokens": 2,
+      "name": "python3-pyc",
+      "origin": "python3",
+      "version": "3.14.10-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "comparisonCount": 17,
+      "declaredLicense": "PSF-2.0",
+      "dependencyTokens": 0,
+      "name": "python3-pycache-pyc0",
+      "origin": "python3",
+      "version": "3.14.10-r1"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-3.0-or-later",
+      "dependencyTokens": 2,
+      "name": "readline",
+      "origin": "readline",
+      "version": "8.3.3-r1"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 1,
+      "name": "scanelf",
+      "origin": "pax-utils",
+      "version": "1.3.11-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+      "comparisonCount": 17,
+      "declaredLicense": "Apache-2.0 OR MIT",
+      "dependencyTokens": 3,
+      "name": "simdjson",
+      "origin": "simdjson",
+      "version": "5.2.0-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+      "comparisonCount": 17,
+      "declaredLicense": "Apache-2.0 OR MIT",
+      "dependencyTokens": 3,
+      "name": "simdutf",
+      "origin": "simdutf",
+      "version": "9.4.0-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+      "comparisonCount": 17,
+      "declaredLicense": "blessing",
+      "dependencyTokens": 1,
+      "name": "sqlite-libs",
+      "origin": "sqlite",
+      "version": "3.54.1-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "comparisonCount": 16,
+      "declaredLicense": "GPL-2.0-only",
+      "dependencyTokens": 3,
+      "name": "ssl_client",
+      "origin": "busybox",
+      "version": "1.38.0-r9"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+      "comparisonCount": 17,
+      "declaredLicense": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "dependencyTokens": 1,
+      "name": "xz-libs",
+      "origin": "xz",
+      "version": "5.8.5-r0"
+    },
+    {
+      "acquisition": "EMBEDDED_IN_ORIGINAL_ROOTFS",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "comparisonCount": 16,
+      "declaredLicense": "Zlib",
+      "dependencyTokens": 1,
+      "name": "zlib",
+      "origin": "zlib",
+      "version": "1.4-r0"
+    },
+    {
+      "acquisition": "DOWNLOADED_BY_ORIGINAL_APK_IN_R6",
+      "allIndependentFieldComparisonsMatch": true,
+      "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "comparisonCount": 17,
+      "declaredLicense": "BSD-3-Clause OR GPL-2.0-or-later",
+      "dependencyTokens": 1,
+      "name": "zstd-libs",
+      "origin": "zstd",
+      "version": "1.6.0-r1"
+    }
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "counts": {
+    "actualDownloadedArchiveBytes": 65581656,
+    "declaredDependencyTokens": 137,
+    "declaredInstalledBytesAllPackages": 189137561,
+    "downloadedAPKPackages": 40,
+    "embeddedRootfsPackages": 16,
+    "exactRetainedRecipeOrigins": 2,
+    "installedAPKPackages": 56,
+    "originCommitGroups": 40,
+    "packagesWithReferencedExactRecipe": 5,
+    "packagesWithoutReferencedExactRecipe": 51,
+    "separateOwnedFixtureGroups": 2,
+    "verbatimLicenseExpressionGroups": 22
+  },
+  "declaredLicenseGroups": [
+    {
+      "expressionVerbatim": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "packageCount": 1,
+      "packages": [
+        "ada-libs"
+      ]
+    },
+    {
+      "expressionVerbatim": "Apache-2.0",
+      "packageCount": 2,
+      "packages": [
+        "libcrypto3",
+        "libssl3"
+      ]
+    },
+    {
+      "expressionVerbatim": "Apache-2.0 OR MIT",
+      "packageCount": 2,
+      "packages": [
+        "simdjson",
+        "simdutf"
+      ]
+    },
+    {
+      "expressionVerbatim": "Artistic-2.0",
+      "packageCount": 1,
+      "packages": [
+        "npm"
+      ]
+    },
+    {
+      "expressionVerbatim": "BSD-2-Clause",
+      "packageCount": 2,
+      "packages": [
+        "hdrhistogram-c",
+        "mpdecimal"
+      ]
+    },
+    {
+      "expressionVerbatim": "BSD-3-Clause",
+      "packageCount": 1,
+      "packages": [
+        "pcre2"
+      ]
+    },
+    {
+      "expressionVerbatim": "BSD-3-Clause OR GPL-2.0-or-later",
+      "packageCount": 1,
+      "packages": [
+        "zstd-libs"
+      ]
+    },
+    {
+      "expressionVerbatim": "GPL-2.0-only",
+      "packageCount": 10,
+      "packages": [
+        "alpine-baselayout",
+        "alpine-baselayout-data",
+        "apk-tools",
+        "busybox",
+        "busybox-binsh",
+        "git",
+        "git-init-template",
+        "libapk",
+        "scanelf",
+        "ssl_client"
+      ]
+    },
+    {
+      "expressionVerbatim": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "packageCount": 1,
+      "packages": [
+        "xz-libs"
+      ]
+    },
+    {
+      "expressionVerbatim": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "packageCount": 2,
+      "packages": [
+        "libgcc",
+        "libstdc++"
+      ]
+    },
+    {
+      "expressionVerbatim": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "packageCount": 2,
+      "packages": [
+        "libidn2",
+        "libunistring"
+      ]
+    },
+    {
+      "expressionVerbatim": "GPL-3.0-or-later",
+      "packageCount": 2,
+      "packages": [
+        "bash",
+        "readline"
+      ]
+    },
+    {
+      "expressionVerbatim": "ICU",
+      "packageCount": 2,
+      "packages": [
+        "icu-data-full",
+        "icu-libs"
+      ]
+    },
+    {
+      "expressionVerbatim": "MIT",
+      "packageCount": 13,
+      "packages": [
+        "alpine-keys",
+        "alpine-release",
+        "brotli-libs",
+        "c-ares",
+        "libexpat",
+        "libffi",
+        "libpsl",
+        "llhttp",
+        "musl",
+        "nghttp2-libs",
+        "nodejs",
+        "py3-pip",
+        "py3-pip-pyc"
+      ]
+    },
+    {
+      "expressionVerbatim": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+      "packageCount": 1,
+      "packages": [
+        "musl-utils"
+      ]
+    },
+    {
+      "expressionVerbatim": "MPL-2.0 AND MIT",
+      "packageCount": 2,
+      "packages": [
+        "ca-certificates",
+        "ca-certificates-bundle"
+      ]
+    },
+    {
+      "expressionVerbatim": "PSF-2.0",
+      "packageCount": 4,
+      "packages": [
+        "pyc",
+        "python3",
+        "python3-pyc",
+        "python3-pycache-pyc0"
+      ]
+    },
+    {
+      "expressionVerbatim": "X11",
+      "packageCount": 3,
+      "packages": [
+        "libncursesw",
+        "libpanelw",
+        "ncurses-terminfo-base"
+      ]
+    },
+    {
+      "expressionVerbatim": "Zlib",
+      "packageCount": 1,
+      "packages": [
+        "zlib"
+      ]
+    },
+    {
+      "expressionVerbatim": "blessing",
+      "packageCount": 1,
+      "packages": [
+        "sqlite-libs"
+      ]
+    },
+    {
+      "expressionVerbatim": "bzip2-1.0.6",
+      "packageCount": 1,
+      "packages": [
+        "libbz2"
+      ]
+    },
+    {
+      "expressionVerbatim": "curl",
+      "packageCount": 1,
+      "packages": [
+        "libcurl"
+      ]
+    }
+  ],
+  "directory": "docs/runtime/linux/apk-runtime-sbom-20261208",
+  "disposition": "NO_BLOCKING_FINDINGS_IN_FROZEN_APK_EVIDENCE_PROJECTION",
+  "findings": [],
+  "groupChecks": {
+    "allAcceptanceFalse": true,
+    "allCatalogArchiveFieldsHistorical": true,
+    "countsExact": true,
+    "historicalSolverStillNotDownloaded": true,
+    "licenseGroupsExact": true,
+    "originGroupsExact": true
+  },
+  "limits": [
+    "This review covers the exact closed R6 APK package set. It does not certify all bundled components, all installed file content, all build-time dependencies or the host application.",
+    "License expressions are vendor declarations. Neither a license compatibility ruling nor a conclusion about distribution-specific corresponding-source obligations is made.",
+    "Recipe/source references are scoped to the referenced retained evidence; absence from that evidence is not a claim of global unavailability.",
+    "Original signature and payload-hash verification remain inherited from the already-closed execution/provenance receipts; no new signature or binary rehash was performed.",
+    "The full-index/provider enumeration was not repeated, and the projection was not rerun during this review.",
+    "The existing complete-source, notice, build recipe/toolchain, legal, security, physical-device, product and distribution gates remain open."
+  ],
+  "outputClosureParity": [
+    {
+      "bytes": 12738,
+      "matchesFrozenGitAndClosure": true,
+      "path": "README.md",
+      "sha256": "0d5f113fb9c23ed2ddae51a61b31c77225d99f587565516d5b28150ad7aee9c8"
+    },
+    {
+      "bytes": 1562,
+      "matchesFrozenGitAndClosure": true,
+      "path": "execution.json",
+      "sha256": "c96c831919111f1dfb8dbdefa92b283d60d7c54ea70c143b8a0ad15ecaffed74"
+    },
+    {
+      "bytes": 8959,
+      "matchesFrozenGitAndClosure": true,
+      "path": "input-manifest.json",
+      "sha256": "bf5b0197ddab3b1f75f2d4c1e43e2e51a99526033cf59628385d4b754b464e29"
+    },
+    {
+      "bytes": 934,
+      "matchesFrozenGitAndClosure": true,
+      "path": "manifest.json",
+      "sha256": "08b883359d6232d6fac7b0b4764c4a6642aee68b8eba311beed4a43a4162fa61"
+    },
+    {
+      "bytes": 45696,
+      "matchesFrozenGitAndClosure": true,
+      "path": "projection.py",
+      "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+    },
+    {
+      "bytes": 1250,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/README.md",
+      "sha256": "f8aca030326770ed21a2c019fb7db9030b32ee7e9e080d4f68dd46fa38c49683"
+    },
+    {
+      "bytes": 604,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r1/invocation.json",
+      "sha256": "d93023d3c9d7748c6bc6604b7fe5f888d2d76d17171b22d90618f9f3c1388335"
+    },
+    {
+      "bytes": 45583,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r1/projection.py",
+      "sha256": "141dec2bb089e8d9571f3f805a3089f37a2f3b2714df12e24b047a6c141161ea"
+    },
+    {
+      "bytes": 797,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r1/projection.stderr",
+      "sha256": "2edc7844093d7ea0baf31bcea69544d707bd517b24f385667b2dfbf94b0c98b2"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r1/projection.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 607,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r2/invocation.json",
+      "sha256": "91aab26b54f4413739ed61a42e9d2d64193178cf2fe8e6ed14f193953b407e80"
+    },
+    {
+      "bytes": 45692,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r2/projection.py",
+      "sha256": "eb866d36168b5460fe787fa0100048246ad297d137aff7394fb48adf46d41324"
+    },
+    {
+      "bytes": 527,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r2/projection.stderr",
+      "sha256": "b0330f110f82ecedf5ecf1ee7e89695dc8e83c4ab9457e55efbed5fde084993a"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r2/projection.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 607,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r3/invocation.json",
+      "sha256": "51a82f9bc573c2fcd2af1ed6f5a1c449909275bf51310b5a9266c44a1d19f355"
+    },
+    {
+      "bytes": 45696,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r3/projection.py",
+      "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r3/projection.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1436,
+      "matchesFrozenGitAndClosure": true,
+      "path": "reader-attempts/r3/projection.stdout",
+      "sha256": "658656d089e847f3aac5c150aa0b08570d69383a637cbff82c87808c2854aa73"
+    },
+    {
+      "bytes": 321447,
+      "matchesFrozenGitAndClosure": true,
+      "path": "runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 2377,
+      "matchesFrozenGitAndClosure": true,
+      "path": "schema.md",
+      "sha256": "dbb1233b2e0b26654534233948dcbccf62c095a4f775bee404c9eb117e1a3ef7"
+    },
+    {
+      "bytes": 2788,
+      "matchesFrozenGitAndClosure": true,
+      "path": "tooling-assessment.json",
+      "sha256": "2c618bae2beacf0dedab3573bd7e88057fc60712126d92e84422737eae43a842"
+    }
+  ],
+  "outputGitParity": [
+    {
+      "bytes": 12738,
+      "matchesFrozenGit": true,
+      "path": "README.md",
+      "sha256": "0d5f113fb9c23ed2ddae51a61b31c77225d99f587565516d5b28150ad7aee9c8"
+    },
+    {
+      "bytes": 3563,
+      "matchesFrozenGit": true,
+      "path": "closure-manifest.json",
+      "sha256": "f48235f266934e4b0ad96d7fb8bd61ce92a678693a99546d68d02ab5864dac0a"
+    },
+    {
+      "bytes": 1562,
+      "matchesFrozenGit": true,
+      "path": "execution.json",
+      "sha256": "c96c831919111f1dfb8dbdefa92b283d60d7c54ea70c143b8a0ad15ecaffed74"
+    },
+    {
+      "bytes": 8959,
+      "matchesFrozenGit": true,
+      "path": "input-manifest.json",
+      "sha256": "bf5b0197ddab3b1f75f2d4c1e43e2e51a99526033cf59628385d4b754b464e29"
+    },
+    {
+      "bytes": 934,
+      "matchesFrozenGit": true,
+      "path": "manifest.json",
+      "sha256": "08b883359d6232d6fac7b0b4764c4a6642aee68b8eba311beed4a43a4162fa61"
+    },
+    {
+      "bytes": 45696,
+      "matchesFrozenGit": true,
+      "path": "projection.py",
+      "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+    },
+    {
+      "bytes": 1250,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/README.md",
+      "sha256": "f8aca030326770ed21a2c019fb7db9030b32ee7e9e080d4f68dd46fa38c49683"
+    },
+    {
+      "bytes": 604,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r1/invocation.json",
+      "sha256": "d93023d3c9d7748c6bc6604b7fe5f888d2d76d17171b22d90618f9f3c1388335"
+    },
+    {
+      "bytes": 45583,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r1/projection.py",
+      "sha256": "141dec2bb089e8d9571f3f805a3089f37a2f3b2714df12e24b047a6c141161ea"
+    },
+    {
+      "bytes": 797,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r1/projection.stderr",
+      "sha256": "2edc7844093d7ea0baf31bcea69544d707bd517b24f385667b2dfbf94b0c98b2"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r1/projection.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 607,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r2/invocation.json",
+      "sha256": "91aab26b54f4413739ed61a42e9d2d64193178cf2fe8e6ed14f193953b407e80"
+    },
+    {
+      "bytes": 45692,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r2/projection.py",
+      "sha256": "eb866d36168b5460fe787fa0100048246ad297d137aff7394fb48adf46d41324"
+    },
+    {
+      "bytes": 527,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r2/projection.stderr",
+      "sha256": "b0330f110f82ecedf5ecf1ee7e89695dc8e83c4ab9457e55efbed5fde084993a"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r2/projection.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 607,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r3/invocation.json",
+      "sha256": "51a82f9bc573c2fcd2af1ed6f5a1c449909275bf51310b5a9266c44a1d19f355"
+    },
+    {
+      "bytes": 45696,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r3/projection.py",
+      "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r3/projection.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1436,
+      "matchesFrozenGit": true,
+      "path": "reader-attempts/r3/projection.stdout",
+      "sha256": "658656d089e847f3aac5c150aa0b08570d69383a637cbff82c87808c2854aa73"
+    },
+    {
+      "bytes": 321447,
+      "matchesFrozenGit": true,
+      "path": "runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 2377,
+      "matchesFrozenGit": true,
+      "path": "schema.md",
+      "sha256": "dbb1233b2e0b26654534233948dcbccf62c095a4f775bee404c9eb117e1a3ef7"
+    },
+    {
+      "bytes": 2788,
+      "matchesFrozenGit": true,
+      "path": "tooling-assessment.json",
+      "sha256": "2c618bae2beacf0dedab3573bd7e88057fc60712126d92e84422737eae43a842"
+    }
+  ],
+  "ownerProjectionExecution": {
+    "arguments": {
+      "output": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/apk-runtime-sbom-20261208",
+      "repository": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81"
+    },
+    "binaryPayloadOrFullIndexRead": false,
+    "checks": [
+      "Frozen Git/text/hash parity",
+      "Actual 56 + initial 16 + downloaded 40 exact identity sets",
+      "Verbatim DB/query/catalog identity and relationship equality",
+      "Later payload receipt/install-gate/closed-manifest metadata equality",
+      "Historical NOT_DOWNLOADED receipt preserved",
+      "Original input custody and source-recipe evidence references"
+    ],
+    "counts": {
+      "actualDownloadedArchiveBytes": 65581656,
+      "declaredDependencyTokens": 137,
+      "declaredInstalledBytesAllPackages": 189137561,
+      "downloadedAPKPackages": 40,
+      "embeddedRootfsPackages": 16,
+      "exactRetainedRecipeOrigins": 2,
+      "installedAPKPackages": 56,
+      "originCommitGroups": 40,
+      "packagesWithReferencedExactRecipe": 5,
+      "packagesWithoutReferencedExactRecipe": 51,
+      "separateOwnedFixtureGroups": 2,
+      "verbatimLicenseExpressionGroups": 22
+    },
+    "finishedAtUTC": "2026-12-08T20:31:53.741665+00:00",
+    "nativeOrTestOrSignatureOrNetworkExecution": false,
+    "projectionScriptSHA256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae",
+    "schema": 1,
+    "sourceEvidenceGitCommit": "e059cdf1c69c176b98938e343053ac49380461c9",
+    "startedAtUTC": "2026-12-08T20:31:53.394549+00:00",
+    "status": "CLOSED_METADATA_PROJECTION_CREATED",
+    "textInputCount": 32
+  },
+  "projectionRevision": "1b53c301e43987c110c260b2e9bf6f62df1d5130",
+  "projectionSource": {
+    "bytes": 45696,
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/projection.py",
+    "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+  },
+  "rawObservations": [
+    {
+      "bytes": 79576,
+      "path": "frozen-source-and-schema.json",
+      "sha256": "59187aa3c2bd044bc619c5131c568985692b1ce4ed779188309c2765827feb4b"
+    },
+    {
+      "bytes": 70870,
+      "path": "independent-56-record-and-git-parity.json",
+      "sha256": "4ad43ed935d8cc55fdf113947fd9da5985dcc8756a2d689c95d368a4655ba028"
+    },
+    {
+      "bytes": 66555,
+      "path": "source-coverage-scope.json",
+      "sha256": "3963069b634f1992a8dcb83299e1bae3ec090be203a75b0707f34498e43a78c1"
+    }
+  ],
+  "readerHistory": {
+    "r1stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py\", line 571, in <module>\n    main()\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py\", line 537, in main\n    result, input_rows = project(repository)\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py\", line 253, in project\n    coverage = source_coverage(inputs)\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py\", line 143, in source_coverage\n    require(len(matches) <= 1, 'ambiguous ordinary recipe input manifest entry')\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py\", line 47, in require\n    raise ValueError(text)\nValueError: ambiguous ordinary recipe input manifest entry\n",
+    "r2stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py\", line 572, in <module>\n    main()\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py\", line 538, in main\n    result, input_rows = project(repository)\n  File \"/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py\", line 282, in project\n    and tokens(fields, 'i') == record['installIf'] and one(fields, 'k') == record['providerPriority'],\nKeyError: 'providerPriority'\n",
+    "r3invocation": {
+      "command": [
+        "python3",
+        "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r3/projection.py",
+        "--repository",
+        "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+        "--output",
+        "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/apk-runtime-sbom-20261208"
+      ],
+      "returncode": 0,
+      "scriptSHA256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "658656d089e847f3aac5c150aa0b08570d69383a637cbff82c87808c2854aa73"
+    },
+    "readme": "# Read-only projection attempts\n\nThese are metadata-reader iterations, separate from the six historical native compatibility attempts. No guest, package, signature, download, full-index scan or binary-payload read was performed by any projection iteration.\n\n- Reader r1 failed before output creation because matching manifest entries by basename encountered both full original vendor patches and later selected excerpts. The precise correction restricts matching to original declared paths (`<name>`, `inputs/<name>`, `patches/<name>`). No patch contents were read. The existing archive is included in the44 represented input names.\n- Reader r2 failed before output creation because five closed catalog records omit the optional `providerPriority` field. The correction treats absence as absent (`None`) and still requires equality to the original DB header; it does not choose a provider, rank a package or relax any identity.\n- Reader r3 created the projection successfully. The final script equals its retained r3 script. The raw failures, source versions and invocations remain unchanged.\n\nThe native R6 success, existing signatures, private payload hashes and all prior native failures are inherited evidence and were not replayed or relabeled.\n"
+  },
+  "result": {
+    "bytes": 321447,
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+    "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+  },
+  "reviewedConclusions": [
+    {
+      "finding": "All56 unique components match the actual R6 final installed database, installed query, original discovery and frozen catalog. The split is exactly16 identities embedded in the original rootfs plus40 downloaded by the original guest apk. All architectures, installed statuses, versions, origin names and aports commits match.",
+      "topic": "Exact installed package set"
+    },
+    {
+      "finding": "All22 declared license expressions remain verbatim, including case, parentheses, AND/OR and composite declarations. Description, homepage, maintainer, build-time epoch and package-header arrays match the original DB text. The projection claims neither SPDX normalization nor complete license-text/notice review.",
+      "topic": "Raw licenses and metadata"
+    },
+    {
+      "finding": "All137 dependency tokens and raw dependency/provides/install-if/replaces/provider-priority declarations match the actual DB and frozen catalog. No resolved edges or provider choice is invented; resolvedDependencyEdges remains null and the original transaction remains the only solver evidence.",
+      "topic": "Dependencies and provider scope"
+    },
+    {
+      "finding": "All40 whole-file SHA-256 values, filenames and byte sizes match the later closed authenticated-package-payloads receipt, actual install gate capture metadata and private-payload closure manifest. Their total is65,581,656 bytes. C:Q1 control identities are kept separately and never substituted for whole-APK SHA-256. I did not open or rehash APK payloads.",
+      "topic": "Actual40 APK identities"
+    },
+    {
+      "finding": "Each of the16 embedded records has archiveSHA256 and actual archive bytes null, with the existing rootfs SHA-256/size, initial DB and original input custody references. None is assigned an invented individual APK hash or download URL. Initial package identity/declaration fields match the final DB.",
+      "topic": "Embedded16 provenance"
+    },
+    {
+      "finding": "The frozen catalog and original solver receipt still retain their legitimate pre-download NOT_DOWNLOADED state. The projection adds later actual hash references without modifying those historical records or transferring a result from an earlier attempt.",
+      "topic": "Historical stage semantics"
+    },
+    {
+      "finding": "The total189,137,561 installed bytes is labelled declared package metadata, not measured allocation. Original query omission of zero installed-size for pyc/python3-pyc is explicitly recorded through field-presence flags and exact DB/catalog zero values; no other coercion or relaxation is introduced.",
+      "topic": "Sizes and zero omission"
+    },
+    {
+      "finding": "The56 package binaries form40 exact origin+aports-commit groups. Exact referenced recipes exist for BusyBox and apk-tools, covering5 installed APK identities. The other38 origin groups/51 identities have lookup metadata but no established exact recipe/source closure in the referenced evidence. Every component keeps completeCorrespondingSource NOT_ESTABLISHED.",
+      "topic": "Source and recipe gaps"
+    },
+    {
+      "finding": "The74 checksum declarations match the exact retained APKBUILD. Of those names,44 have the corresponding original entry in the referenced closed manifest and30 do not. The44 include42 patches, the config and the separately authenticated2,695,723-byte source archive. This is inherited manifest coverage, not a claim that30 files are globally absent or all required for each installed subpackage. The archive itself was not opened or rehashed.",
+      "topic": "BusyBox retention"
+    },
+    {
+      "finding": "The exact apports recipe, vendor-patch receipt and selected original source/license reference are bound to the recorded2352a603/06d2fcf revisions. The complete original source archive remains unestablished in the referenced evidence. Selected files and declared URL/SHA512 are not promoted to complete corresponding-source retention.",
+      "topic": "apk-tools retention"
+    },
+    {
+      "finding": "The local npm package and pip wheel are separate authored workload groups, excluded from the56 APK count. Their MIT declaration and source/fixture-manifest references are scoped to those authored inputs. No generated npm whole-file SHA-256 is invented, and the wheel hash is explicitly inherited. This does not expand or clear bundled npm/Node/Python third-party components.",
+      "topic": "Owned fixture separation"
+    },
+    {
+      "finding": "The one-off metadata reader reuses only the existing pure parse_database function. The existing Yams/CYaml-specific CycloneDX output is not misapplied or duplicated as a new production system. All22 changed paths are under the new documentation directory; no product, engine, source receipt, shipping pin or policy is changed.",
+      "topic": "Original tooling and mutation scope"
+    },
+    {
+      "finding": "All32 consumed text inputs match their recorded size/SHA-256/Git blob and closed e059 Git bytes. All22 output files match frozen1b53 Git bytes; all21 entries in the closure manifest match those files exactly. The final projection source is the exact successful r3 reader source. Two prior read-only reader failures remain preserved with their source versions and corrections; no runtime result is relabelled.",
+      "topic": "Evidence custody"
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "reviewerActions": {
+    "archiveOperations": 0,
+    "binaryPayloadReadsOrRehashes": 0,
+    "boundedTextComparisonOnly": true,
+    "compilerExecutions": 0,
+    "externalDownloads": 0,
+    "fullIndexEnumerations": 0,
+    "nativeExecutions": 0,
+    "originalParserExecution": 0,
+    "projectionExecution": 0,
+    "signatureVerifications": 0,
+    "testExecutions": 0
+  },
+  "schema": 1,
+  "scope": "Independent read-only review of a documentation projection of the closed R6 APK database and existing provenance; not legal/security/distribution clearance or a standardized SBOM certification.",
+  "sourceCoverageChecks": {
+    "all74DeclarationChecksMatch": true,
+    "allCorrespondingSourceStatusUnestablished": true,
+    "declaredBusyBoxInputCount": 74,
+    "notRepresentedInReferencedManifest": 30,
+    "originGroups": [
+      {
+        "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "ada",
+        "packages": [
+          "ada-libs"
+        ]
+      },
+      {
+        "aportsCommit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "alpine-base",
+        "packages": [
+          "alpine-release"
+        ]
+      },
+      {
+        "aportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "alpine-baselayout",
+        "packages": [
+          "alpine-baselayout",
+          "alpine-baselayout-data"
+        ]
+      },
+      {
+        "aportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "alpine-keys",
+        "packages": [
+          "alpine-keys"
+        ]
+      },
+      {
+        "aportsCommit": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+        "hasExactRecipeReference": true,
+        "missingEvidence": [
+          "Complete build-input/toolchain/notice closure and reproduction are not established."
+        ],
+        "originPackage": "apk-tools",
+        "packages": [
+          "apk-tools",
+          "libapk"
+        ]
+      },
+      {
+        "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "bash",
+        "packages": [
+          "bash"
+        ]
+      },
+      {
+        "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "brotli",
+        "packages": [
+          "brotli-libs"
+        ]
+      },
+      {
+        "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+        "hasExactRecipeReference": true,
+        "missingEvidence": [
+          "Complete build-input/toolchain/notice closure and reproduction are not established."
+        ],
+        "originPackage": "busybox",
+        "packages": [
+          "busybox",
+          "busybox-binsh",
+          "ssl_client"
+        ]
+      },
+      {
+        "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "bzip2",
+        "packages": [
+          "libbz2"
+        ]
+      },
+      {
+        "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "c-ares",
+        "packages": [
+          "c-ares"
+        ]
+      },
+      {
+        "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "ca-certificates",
+        "packages": [
+          "ca-certificates",
+          "ca-certificates-bundle"
+        ]
+      },
+      {
+        "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "curl",
+        "packages": [
+          "libcurl"
+        ]
+      },
+      {
+        "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "expat",
+        "packages": [
+          "libexpat"
+        ]
+      },
+      {
+        "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "gcc",
+        "packages": [
+          "libgcc",
+          "libstdc++"
+        ]
+      },
+      {
+        "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "git",
+        "packages": [
+          "git",
+          "git-init-template"
+        ]
+      },
+      {
+        "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "hdrhistogram-c",
+        "packages": [
+          "hdrhistogram-c"
+        ]
+      },
+      {
+        "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "icu",
+        "packages": [
+          "icu-data-full",
+          "icu-libs"
+        ]
+      },
+      {
+        "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "libffi",
+        "packages": [
+          "libffi"
+        ]
+      },
+      {
+        "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "libidn2",
+        "packages": [
+          "libidn2"
+        ]
+      },
+      {
+        "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "libpsl",
+        "packages": [
+          "libpsl"
+        ]
+      },
+      {
+        "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "libunistring",
+        "packages": [
+          "libunistring"
+        ]
+      },
+      {
+        "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "llhttp",
+        "packages": [
+          "llhttp"
+        ]
+      },
+      {
+        "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "mpdecimal",
+        "packages": [
+          "mpdecimal"
+        ]
+      },
+      {
+        "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "musl",
+        "packages": [
+          "musl",
+          "musl-utils"
+        ]
+      },
+      {
+        "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "ncurses",
+        "packages": [
+          "libncursesw",
+          "libpanelw",
+          "ncurses-terminfo-base"
+        ]
+      },
+      {
+        "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "nghttp2",
+        "packages": [
+          "nghttp2-libs"
+        ]
+      },
+      {
+        "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "nodejs",
+        "packages": [
+          "nodejs"
+        ]
+      },
+      {
+        "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "npm",
+        "packages": [
+          "npm"
+        ]
+      },
+      {
+        "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "openssl",
+        "packages": [
+          "libcrypto3",
+          "libssl3"
+        ]
+      },
+      {
+        "aportsCommit": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "pax-utils",
+        "packages": [
+          "scanelf"
+        ]
+      },
+      {
+        "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "pcre2",
+        "packages": [
+          "pcre2"
+        ]
+      },
+      {
+        "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "py3-pip",
+        "packages": [
+          "py3-pip",
+          "py3-pip-pyc"
+        ]
+      },
+      {
+        "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "python3",
+        "packages": [
+          "pyc",
+          "python3",
+          "python3-pyc",
+          "python3-pycache-pyc0"
+        ]
+      },
+      {
+        "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "readline",
+        "packages": [
+          "readline"
+        ]
+      },
+      {
+        "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "simdjson",
+        "packages": [
+          "simdjson"
+        ]
+      },
+      {
+        "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "simdutf",
+        "packages": [
+          "simdutf"
+        ]
+      },
+      {
+        "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "sqlite",
+        "packages": [
+          "sqlite-libs"
+        ]
+      },
+      {
+        "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "xz",
+        "packages": [
+          "xz-libs"
+        ]
+      },
+      {
+        "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "zlib",
+        "packages": [
+          "zlib"
+        ]
+      },
+      {
+        "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+        "hasExactRecipeReference": false,
+        "missingEvidence": [
+          "Exact APKBUILD contents and full declared input list are not established in the referenced evidence.",
+          "Complete corresponding-source archive identities, patches, license/notice contents and build/toolchain closure are not established."
+        ],
+        "originPackage": "zstd",
+        "packages": [
+          "zstd-libs"
+        ]
+      }
+    ],
+    "recipeChecksumMetadataExact": true,
+    "representedInReferencedManifest": 44,
+    "sourceReceiptIdentities": {
+      "apkLicenseReceipt": {
+        "bytes": 1856,
+        "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/license-reference-receipt.json",
+        "sha256": "4f437c56bd710ae63ec8cb99894f38fc5f141c6f35f68caf21553583e4b75c49"
+      },
+      "apkRecipeAuthentication": {
+        "bytes": 1924,
+        "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-aports-reference.json",
+        "sha256": "5bf07dfe73a8cc177f68e90567d85a1d76241b249c16dfdbf0c49d978ffddd70"
+      },
+      "apkVendorPatchReceipt": {
+        "bytes": 2095,
+        "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-vendor-patch-receipt.json",
+        "sha256": "2d0641ca782660faf61afc84d8d0ffb8da05b099d94b91527b5cee7845e3cea6"
+      },
+      "busyboxArchiveReceipt": {
+        "bytes": 1443,
+        "path": "docs/runtime/linux/busybox-disposition-20261208/http/busybox-source.receipt.json",
+        "sha256": "865a96a67200bd35445f17d78e84f0639a8f8727f7e0087b2b85a25f5964df90"
+      },
+      "busyboxRecipeAuthentication": {
+        "bytes": 1853,
+        "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-apkbuild.receipt.json",
+        "sha256": "d5dd7de649b99432b9025f0066452c38cba4aa6002b1e4f65eabef469a65e78f"
+      }
+    }
+  },
+  "textInputParity": [
+    {
+      "bytes": 3873,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+      "sha256": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793"
+    },
+    {
+      "bytes": 46074,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d"
+    },
+    {
+      "bytes": 3110,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+    },
+    {
+      "bytes": 27,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    {
+      "bytes": 175,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    {
+      "bytes": 15104,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 27399,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+    },
+    {
+      "bytes": 4365,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "Scripts/Runtime/linux-poc/evidence/20261208/upstream/alpine-rootfs-sbom.json",
+      "sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b"
+    },
+    {
+      "bytes": 1443,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/busybox-disposition-20261208/http/busybox-source.receipt.json",
+      "sha256": "865a96a67200bd35445f17d78e84f0639a8f8727f7e0087b2b85a25f5964df90"
+    },
+    {
+      "bytes": 24336,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/busybox-disposition-20261208/inputs/APKBUILD",
+      "sha256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff"
+    },
+    {
+      "bytes": 12854,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/busybox-disposition-20261208/inputs/checksums.json",
+      "sha256": "aa1d51e57fcc9a8e291e64c6c6d7ff321f9444aec6ce58c4c93e94a05dc76657"
+    },
+    {
+      "bytes": 31640,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/busybox-disposition-20261208/manifest.json",
+      "sha256": "6de75116f8ac0e28bd64293cdb5ec4927acf83f07bfe6a0f9eb4a3b185af0c5c"
+    },
+    {
+      "bytes": 7926,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/attempt-summary.json",
+      "sha256": "ba4c58ce8b339bf22ef3c27d78bdb6707aa6b0a99f074d5c9ccfd4edf3e26b82"
+    },
+    {
+      "bytes": 10272,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/gates/install.request.json",
+      "sha256": "597614ffaf6f8d5697e019cee84d5c7e298e92fea1bc1efe523512c304ee0096"
+    },
+    {
+      "bytes": 171698,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/manifest.json",
+      "sha256": "0d4699f1cee9ab109d88f41a875357662290e6458ac37632e193ac4f3658c922"
+    },
+    {
+      "bytes": 4698,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/apk-installed-before.stdout",
+      "sha256": "73509fb3eab139d47f94b3a3319e2931d92dac556e96116154cb628c0604ea34"
+    },
+    {
+      "bytes": 16343,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/apk-installed.stdout",
+      "sha256": "80aec44c42c8f0dccaad24d653cadc6b274f525e2347d82b6401b847b67fea08"
+    },
+    {
+      "bytes": 19903,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/apk-query.stdout",
+      "sha256": "146b61bcb9ea7d57e4f562f68df389b41ee123bb791865b3ffe33c798b2f0f06"
+    },
+    {
+      "bytes": 290346,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/final-db",
+      "sha256": "a4ebb3fbdb09a892c05580428a4725cdd916ba983e62f4a458ce0e3cf6c296f4"
+    },
+    {
+      "bytes": 15104,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/initial-db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 8723,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/authenticated-package-payloads.json",
+      "sha256": "49ea442001c4762644620c4572b32776baa28c6c6f25ab07b28a5af6e0717aa3"
+    },
+    {
+      "bytes": 5088,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/compatibility-summary.json",
+      "sha256": "f56957342c9747aec6ec4d28dbeb5fa7621873baf4d08115fa1ef1d05a768716"
+    },
+    {
+      "bytes": 13884,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/inputs-after.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 13884,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/inputs-before.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 32871,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/original-solver-admission.json",
+      "sha256": "9c5879de5d5be37b288fb9975443f515cf1428730ee65f52027a9f0cb407ec2a"
+    },
+    {
+      "bytes": 2170,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/tool-results.json",
+      "sha256": "2990d419d5266e6158bcaadd57d9342acc6ba283390ecd97666c03b37feb1ef4"
+    },
+    {
+      "bytes": 158464,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/review/closed/attempt-r6-result-review.json",
+      "sha256": "5978165544573ada2246b6f22975bc1debd30ba6d2bdb30e58e48f159eab7346"
+    },
+    {
+      "bytes": 1924,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-aports-reference.json",
+      "sha256": "5bf07dfe73a8cc177f68e90567d85a1d76241b249c16dfdbf0c49d978ffddd70"
+    },
+    {
+      "bytes": 2095,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-vendor-patch-receipt.json",
+      "sha256": "2d0641ca782660faf61afc84d8d0ffb8da05b099d94b91527b5cee7845e3cea6"
+    },
+    {
+      "bytes": 3964,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools.APKBUILD",
+      "sha256": "eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054"
+    },
+    {
+      "bytes": 1856,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/license-reference-receipt.json",
+      "sha256": "4f437c56bd710ae63ec8cb99894f38fc5f141c6f35f68caf21553583e4b75c49"
+    },
+    {
+      "bytes": 1853,
+      "matchesManifestAndFrozenBaseGit": true,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-apkbuild.receipt.json",
+      "sha256": "d5dd7de649b99432b9025f0066452c38cba4aa6002b1e4f65eabef469a65e78f"
+    }
+  ]
+}

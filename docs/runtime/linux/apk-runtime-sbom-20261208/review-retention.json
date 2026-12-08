@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "bytes": 79576,
+      "path": "review/apk-sbom-read-observations/frozen-source-and-schema.json",
+      "sha256": "59187aa3c2bd044bc619c5131c568985692b1ce4ed779188309c2765827feb4b"
+    },
+    {
+      "bytes": 70870,
+      "path": "review/apk-sbom-read-observations/independent-56-record-and-git-parity.json",
+      "sha256": "4ad43ed935d8cc55fdf113947fd9da5985dcc8756a2d689c95d368a4655ba028"
+    },
+    {
+      "bytes": 66555,
+      "path": "review/apk-sbom-read-observations/source-coverage-scope.json",
+      "sha256": "3963069b634f1992a8dcb83299e1bae3ec090be203a75b0707f34498e43a78c1"
+    },
+    {
+      "bytes": 894,
+      "path": "review/closed/r6-apk-sbom-review-manifest.json",
+      "sha256": "9390839a6df0a6830e2c862f2ac590ac71f682b070f6c0de8ed34aac0a35f929"
+    },
+    {
+      "bytes": 79501,
+      "path": "review/closed/r6-apk-sbom-review.json",
+      "sha256": "c4b4ec7f09182dc38faa7a432ad60a5eb978c0bed42916cb8295817bd51a0a12"
+    }
+  ],
+  "frozenProjectionCommit": "1b53c301e43987c110c260b2e9bf6f62df1d5130",
+  "frozenProjectionSHA256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4",
+  "reviewSHA256": "c4b4ec7f09182dc38faa7a432ad60a5eb978c0bed42916cb8295817bd51a0a12",
+  "schema": 1,
+  "scope": "Single canonical retention of independent text-only review; original projection and closure manifest unchanged"
+}
