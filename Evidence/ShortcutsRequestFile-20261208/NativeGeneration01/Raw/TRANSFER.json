@@ -1,0 +1,88 @@
+{
+  "allBytesModesVerified": true,
+  "archiveSHA256": "adde9840322c322e60d006ae17b1781b00bfce6e6a9cb3dd912d9072b89bbb5f",
+  "files": [
+    {
+      "bytes": 2504,
+      "mode": 420,
+      "path": "execution-generate01/ADMISSION-FIRST.json",
+      "sha256": "28713546a697a63744eee3a012f1b00df6d9fc147730a8b2fcef76fc063bd199"
+    },
+    {
+      "bytes": 2504,
+      "mode": 420,
+      "path": "execution-generate01/ADMISSION-SECOND.json",
+      "sha256": "9296fc0f8f2c8c9126b7dcd0a53a02d75af8a02e1900cfc67beb8f94424314fa"
+    },
+    {
+      "bytes": 5024,
+      "mode": 420,
+      "path": "execution-generate01/PREFLIGHT.json",
+      "sha256": "2bc02210709ba6e54f655f5b21ff68266fe3f6f8d1be2389b80f9f29911fb6a9"
+    },
+    {
+      "bytes": 9871,
+      "mode": 420,
+      "path": "execution-generate01/RESULT.json",
+      "sha256": "eceac5fa1224966cbfbe89e2b88ef313fab66525d11f7ba831f7c2ac7b13a7ea"
+    },
+    {
+      "bytes": 227,
+      "mode": 420,
+      "path": "execution-generate01/native.log",
+      "sha256": "84b57afa01ed55714e10e6c5e466b34787b4c074ae5ef6b90b14d888a8c770f0"
+    },
+    {
+      "bytes": 1087,
+      "mode": 420,
+      "path": "GENERATE01-TERMINAL-READ01.json",
+      "sha256": "32514c0cddb435bb110d3e9fde508ba8556fb98a450428c13ed7dfd79c499f14"
+    },
+    {
+      "bytes": 4831,
+      "mode": 420,
+      "path": "GENERATE01-PROJECT-READ01.json",
+      "sha256": "db32b47bfb155766e7fdaae39ec1366d2b76e57b64964121726408b13132cd9e"
+    },
+    {
+      "bytes": 38547,
+      "mode": 420,
+      "path": "fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+    },
+    {
+      "bytes": 135,
+      "mode": 420,
+      "path": "fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4973,
+      "mode": 420,
+      "path": "fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "strictGenerationOnly": true,
+  "threeGeneratedFiles": [
+    {
+      "bytes": 38547,
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+    },
+    {
+      "bytes": 135,
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4973,
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ]
+}

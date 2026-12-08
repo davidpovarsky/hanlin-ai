@@ -1,0 +1,27 @@
+{
+  "combinedHistoricalIncrementsBytes": 920596480,
+  "fullProduction": {
+    "baselineBytes": 2928640,
+    "elapsedSeconds": 47.856165000004694,
+    "largestRecordedOwnAllocatedBytes": 632889344,
+    "overallStatus": "FAILED_TEST_MACRO_COMPILE",
+    "preflightPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/execution-build01/PREFLIGHT.json",
+    "preflightSHA256": "3d06fdff635c06f8dc8c7615f83637b5f2a28079e05a387108b36c2eb3d44e82",
+    "productionModuleScope": "Six original production modules/framework completed; exact five are reused by native11. This is not a test PASS or guaranteed final/instantaneous peak.",
+    "resultPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/execution-build01/RESULT.json",
+    "resultSHA256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9",
+    "rssLimitation": "Older observer measured only original group; not a total detached compiler RSS bound.",
+    "sampledIncrementBytes": 629960704
+  },
+  "lower06": {
+    "baselineBytes": 103763968,
+    "closureSHA256": "80a1f3b142411a4a765908ab3a1ed04b9b6d9b6c9c2142830bce282095b98021",
+    "incrementBytes": 290635776,
+    "postflightOwnAllocatedBytes": 394399744,
+    "preflightSHA256": "a86b9482977efaf5aecc6cc13dee02bfeb836ed34c9290c80a685f6fb7d92395",
+    "resultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+    "scope": "Only three fresh Swift files (two host + whole lower19 test), reusing complete8358 framework. Not fresh87 compile proof.",
+    "sourceRoot": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-build-observer06/Native"
+  },
+  "recordedAtUTC": "2026-12-08T06:33:43.579494+00:00"
+}

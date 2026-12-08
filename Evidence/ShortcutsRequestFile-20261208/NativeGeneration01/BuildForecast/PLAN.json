@@ -1,0 +1,94 @@
+{
+  "actualProjectReadSHA256": "db32b47bfb155766e7fdaae39ec1366d2b76e57b64964121726408b13132cd9e",
+  "budget": {
+    "OSMarginBytes": 4294967296,
+    "absoluteOwnNamespaceCapBytes": 4294967296,
+    "allOriginalMonitoringAndClosurePredicatesUnchanged": true,
+    "countsDiagnosticOnly": true,
+    "currentCapacityClaim": false,
+    "externalHeadersBeforeAfter": 80,
+    "maximumAdmissionSwapoutGrowthBytes": 67108864,
+    "maximumIncrementBytes": 1610612736,
+    "maximumObservedOwnCompilerAndGroupRSSBytes": 2147483648,
+    "memoryPressureMustEqual": 1,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "minimumPeerReserveBytes": 7516192768,
+    "originalDeadlineSeconds": 600,
+    "originalInputsBeforeAfter": 353,
+    "qualification": "Proposed1.5GiB growth allowance is based on actual historical cost with conservative margin, not tuned to current free disk. Periodic and final guards enforce the own phase limit; this is not an instantaneous filesystem quota or proven maximum. Absolute4GiB remains. Actual peer forecasts may rise; no current allocation.",
+    "ratioToCombinedHistoricalIncrements": 1.7495317123089587,
+    "sampleAndPostflightIncrementGuardRequired": true,
+    "sourceAndCacheBeforeAfterRequired": true
+  },
+  "commandPolicy": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "originalCommand": "Original existing xcodebuild build-for-testing from1853, generated HanlinRequestFileLab project/scheme, Debug, exact owned derivedData, -disableAutomaticPackageResolution -skipPackageUpdates -jobs1 CODE_SIGNING_ALLOWED=NO ENABLE_TESTABILITY=YES COMPILER_INDEX_STORE_ENABLE=NO LD_GENERATE_MAP_FILE=YES ARCHS=arm64 -sdk iphonesimulator -destination generic/platform=iOS Simulator; new own build01 resultBundle only.",
+    "sdk": "iPhoneSimulator27.2.sdk",
+    "semanticFlagsAndAssertionsUnchanged": true,
+    "swiftLanguage": "6",
+    "target": "arm64-apple-ios27.0-simulator"
+  },
+  "controllerProposal": "Use distinct immutable build01-only successor of1853; require exact accepted prepare+generation receipts and3generated file hashes. Reuse its existing original guard/observer/resource machinery. Add build phase increment baseline and sampled/postflight enforcement; retain original600s command and all ownership, memory, swap, disk/OS and strict closure checks. Leave1853 installed metadata controller unchanged. Root must review exact successor before any staging; this PLAN is not executable or admitted.",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "generatedProjectFiles": [
+    {
+      "bytes": 38547,
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+    },
+    {
+      "bytes": 135,
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4973,
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "generationResultSHA256": "eceac5fa1224966cbfbe89e2b88ef313fab66525d11f7ba831f7c2ac7b13a7ea",
+  "linkRules": [
+    "Do not combine lower8358framework (old ScriptExtensions) with fresh87 module. Existing five whole object/module inputs are the reused boundary.",
+    "Keep one private dynamicNativeHost linking original113 plus five whole objects; app/test consume that image.",
+    "Validate actual link maps, module/resource source identity and effective compiler scheduling before future runtime admission."
+  ],
+  "nativeBuildAuthorized": false,
+  "noAutomaticRetry": true,
+  "noProductMutations": true,
+  "openGates": [
+    "Native whole87 compile/link",
+    "Local execution-copy signing and separate original unit11 run",
+    "Actual Shortcuts Prepare\u2192Share\u2192exact ID Get\u2192nextaction",
+    "Currentquota27/richschemas/adapter8/fullconsumer acceptance",
+    "Physicaldevices and release"
+  ],
+  "originalControllerSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "owner": "/root/miniapps_share",
+  "preparationResultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "preparedInputsSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+  "recordedAtUTC": "2026-12-08T06:33:43.579790+00:00",
+  "scope": {
+    "freshAppHostSwift": 2,
+    "freshPrivateAnchorSwift": 1,
+    "originalProductionSwiftFiles": 87,
+    "retainedArchiveMembers": 113,
+    "reusedWholeTargets": [
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinLegacyWidgetStoreFixture"
+    ],
+    "selectedRuntimeCases": 11,
+    "selectedRuntimeMethods": 9,
+    "sharedRequestFixtureSupport24CasesSelected": false,
+    "sourceDeltaFromD411": "Only original HanlinSharedMiniAppRequestFile.swift,33 additive lines; compile the entire current87 target with original SwiftPM, not sliced source or a modified build database.",
+    "wholeFreshProductionTarget": "HanlinScriptExtensions",
+    "wholeTestFilesCompiled": 2
+  },
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "status": "SOURCE_ONLY_BUILD_FORECAST_NO_NATIVE_ADMISSION"
+}
