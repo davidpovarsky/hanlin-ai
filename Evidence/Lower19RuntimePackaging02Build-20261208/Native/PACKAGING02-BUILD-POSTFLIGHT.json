@@ -1,0 +1,296 @@
+{
+  "utc": "2026-12-08T08:13:14.714811+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultSHA256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+  "nativeLogSHA256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595",
+  "resultStatus": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+  "guardianExit": 0,
+  "nativeExit": 0,
+  "guardianGroupState": "ABSENT_ESRCH",
+  "childGroupState": "ABSENT_ESRCH",
+  "resultErrors": [],
+  "guardianSignals": [],
+  "guardianTerminationReason": null,
+  "guardianError": null,
+  "knownProcessIDs": 22,
+  "knownProcessGroups": 18,
+  "closures": [
+    {
+      "kind": "pid",
+      "id": 7718,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 8869,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 8939,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 8942,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9128,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9149,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9226,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9241,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9259,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9308,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9315,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9333,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9360,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9373,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9389,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9404,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9408,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9525,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9532,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9533,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9556,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9557,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 7718,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 8869,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 8942,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9149,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9241,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9259,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9308,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9315,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9333,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9360,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9373,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9389,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9404,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9408,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9525,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9532,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9533,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9556,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "allReportedProducerIdentitiesAbsent": true,
+  "sourceFixtureFiles": 175,
+  "sourceFixtureUnchanged": true,
+  "cached57AndLookup80Unchanged": true,
+  "unsigned40Unchanged": true,
+  "generation46cAndExact3FilesUnchanged": true,
+  "privateSpecAbsent": true,
+  "freshReadOnlyResource": {
+    "code": 0,
+    "sample": {
+      "utc": "2026-12-08T08:13:14.657706+00:00",
+      "ownAllocatedBytes": 963383296,
+      "ownFiles": 2732,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 9087574016,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4861.81M  free = 1282.19M  (encrypted)",
+      "swapouts": 23868480,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4626.\nPages active:                                 257957.\nPages inactive:                               256634.\nPages speculative:                               173.\nPages throttled:                                   0.\nPages wired down:                             293913.\nPages purgeable:                                4004.\n\"Translation faults\":                    24929958141.\nPages copy-on-write:                       593067194.\nPages zero filled:                       15055155294.\nPages reactivated:                         969857368.\nPages purged:                               64325479.\nFile-backed pages:                            231227.\nAnonymous pages:                              283537.\nPages stored in compressor:                   611766.\nPages occupied by compressor:                 201745.\nDecompressions:                           1014272768.\nCompressions:                             1425965788.\nPageins:                                   801528214.\nPageouts:                                    3128388.\nSwapins:                                    19610220.\nSwapouts:                                   23868480.\n",
+      "uid": 501,
+      "uidProcesses": 1933,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 733,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4280483840,
+      "globalProcesses": 2149,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1851,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+    },
+    "stderr": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":3e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.034968}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.034981}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.034994}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.035001}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.037784}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.037819}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.039893}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.039919}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.04194}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.042315}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.044256}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.04429}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.083882}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.083906}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.086157}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.086179}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.092208}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.092408}\n"
+  },
+  "nativeLogHighlights": [
+    {
+      "line": 1310,
+      "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1325,
+      "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1332,
+      "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/__preview.dylib (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1339,
+      "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1364,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1366,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1371,
+      "text": "** TEST BUILD SUCCEEDED **"
+    }
+  ],
+  "testsExecuted": 0,
+  "deviceActions": 0,
+  "reviewerPID": 10115,
+  "reviewerPGID": 10115,
+  "productSignatureAndRuntimeAcceptance": "PENDING_SEPARATE_REVIEW"
+}

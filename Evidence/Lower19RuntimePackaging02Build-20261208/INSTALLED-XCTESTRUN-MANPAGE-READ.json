@@ -1,0 +1,55 @@
+{
+  "path": "/Applications/Xcode_27.2.app/Contents/Developer/usr/share/man/man5/xcodebuild.xctestrun.5",
+  "sha256": "8499de84ffca0fc5619bb7e14fea1bc7b31fa5e798cc7d091cedd3a5f1bcf687",
+  "bytes": 17069,
+  "matches": [
+    {
+      "line": 122,
+      "text": ".It Sy BlueprintName <string>\nThe name of the test target, without the file extension of its build product.\n.It Sy TestBundlePath <string>\nA path to the test bundle to be tested. The\n.Nm xcodebuild\ntool will expand the following placeholder strings in the path:\n.Pp\n.Bl -ohang -offset indent -compact\n.It Sy __TESTROOT__\n.It Sy __TESTHOST__\n.El\n.Pp\n.It Sy TestHostPath <string>\nA path to the test host. For framework tests, this should be a path to the xctest command line tool. For application hosted tests, this should be a path the application host. For UI tests, this should be a path to the test runner application that the UI test target produces. The"
+    },
+    {
+      "line": 132,
+      "text": ".El\n.Pp\n.It Sy TestHostPath <string>\nA path to the test host. For framework tests, this should be a path to the xctest command line tool. For application hosted tests, this should be a path the application host. For UI tests, this should be a path to the test runner application that the UI test target produces. The\n.Nm xcodebuild\ntool will expand the following placeholder strings in the path:\n.Pp\n.Bl -ohang -offset indent -compact\n.It Sy __TESTROOT__\n.It Sy __PLATFORMS__\n.El\n.Pp\n.It Sy UITargetAppPath <string>\nA path to the target application for UI tests. The parameter is mandatory for UI tests only. The"
+    },
+    {
+      "line": 153,
+      "text": "These parameters are optional for all commands:\n.Bl -ohang -offset indent\n.It Sy EnvironmentVariables <dictionary of string keys and values>\nThe environment variables from the scheme test action that\n.Nm xcodebuild\nwill provide to the test host process.\n.It Sy CommandLineArguments <array of string values>\nThe command line arguments from the scheme test action that\n.Nm xcodebuild\nwill provide to the test host process.\n.It Sy UITargetAppEnvironmentVariables <dictionary of string keys and values>\nThe environment variables that\n.Nm xcodebuild\nwill provide to the target application during UI tests."
+    },
+    {
+      "line": 161,
+      "text": ".Nm xcodebuild\nwill provide to the test host process.\n.It Sy UITargetAppEnvironmentVariables <dictionary of string keys and values>\nThe environment variables that\n.Nm xcodebuild\nwill provide to the target application during UI tests.\n.It Sy UITargetAppCommandLineArguments <array of string values>\nThe command line arguments that\n.Nm xcodebuild\nwill provide to the target application during UI tests.\n.It Sy BaselinePath <string>\nA path to a performance test baseline that xcodebuild will provide to the tests. The\n.Nm xcodebuild\ntool will expand the following placeholder strings in the path:"
+    },
+    {
+      "line": 239,
+      "text": ".Nm xcodebuild\nwill not install test artifacts to the destination during testing.\n.Ar TestBundlePath,\n.Ar TestHostPath,\nand\n.Ar UITargetAppPath\nshould be excluded when this flag is set. Instead,\n.Nm xcodebuild\nrequires the following parameters.\n.It Sy TestHostBundleIdentifier <string>\nA bundle identifier for the test host on the destination. This parameter is mandatory when\n.Ar UseDestinationArtifacts\nis set.\n.It Sy TestBundleDestinationRelativePath <string>"
+    },
+    {
+      "line": 240,
+      "text": "will not install test artifacts to the destination during testing.\n.Ar TestBundlePath,\n.Ar TestHostPath,\nand\n.Ar UITargetAppPath\nshould be excluded when this flag is set. Instead,\n.Nm xcodebuild\nrequires the following parameters.\n.It Sy TestHostBundleIdentifier <string>\nA bundle identifier for the test host on the destination. This parameter is mandatory when\n.Ar UseDestinationArtifacts\nis set.\n.It Sy TestBundleDestinationRelativePath <string>\nA path to the test bundle on the destination. This parameter is mandatory when"
+    },
+    {
+      "line": 267,
+      "text": "This last parameter is mandatory for all commands and is needed to configure the test host environment:\n.Bl -ohang -offset indent\n.It Sy TestingEnvironmentVariables <dictionary of string keys and values>\nAdditional testing environment variables that\n.Nm xcodebuild\nwill provide to the\n.Ar TestHostPath\nprocess. The \n.Nm xcodebuild\ntool will expand the following placeholder strings in the dictionary values:\n.Pp\n.Bl -ohang -offset indent -compact\n.It Sy __TESTBUNDLE__\n.It Sy __TESTHOST__"
+    },
+    {
+      "line": 271,
+      "text": ".Nm xcodebuild\nwill provide to the\n.Ar TestHostPath\nprocess. The \n.Nm xcodebuild\ntool will expand the following placeholder strings in the dictionary values:\n.Pp\n.Bl -ohang -offset indent -compact\n.It Sy __TESTBUNDLE__\n.It Sy __TESTHOST__\n.It Sy __TESTROOT__\n.It Sy __PLATFORMS__\n.It Sy __SHAREDFRAMEWORKS__\n.El"
+    },
+    {
+      "line": 362,
+      "text": "is set.\n.It Sy __TESTHOST__\nThe test host directory provided by TestHostPath.\n.It Sy __TESTROOT__\nThe directory containing the xctestrun file.\n.It Sy __PLATFORMS__\nThe platforms directory in the active Xcode.app.\n.It Sy __SHAREDFRAMEWORKS__\nThe shared frameworks directory in the active Xcode.app.\n.El\n.Pp\n.Sh EXAMPLE PROPERTY LIST\nThis example will run tests from one test target called\n.Ar MyAppTests.xctest"
+    },
+    {
+      "line": 401,
+      "text": ".Dl \t\t\t\t\t<key>BlueprintName</key>\n.Dl \t\t\t\t\t<string>MyAppTests</string>\n.Dl \t\t\t\t\t<key>TestBundlePath</key>\n.Dl \t\t\t\t\t<string>__TESTHOST__/PlugIns/MyAppTests.xctest</string>\n.Dl \t\t\t\t\t<key>TestHostPath</key>\n.Dl \t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>\n.Dl \t\t\t\t\t<key>UITargetAppPath</key>\n.Dl \t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>\n.Dl \t\t\t\t\t<key>TestHostBundleIdentifier</key>\n.Dl \t\t\t\t\t<string>com.example.MyApp</string>\n.Dl \t\t\t\t\t<key>DependentProductPaths</key>\n.Dl \t\t\t\t\t<array>\n.Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>\n.Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app/PlugIns/MyAppTests.xctest</string>"
+    },
+    {
+      "line": 403,
+      "text": ".Dl \t\t\t\t\t<key>TestBundlePath</key>\n.Dl \t\t\t\t\t<string>__TESTHOST__/PlugIns/MyAppTests.xctest</string>\n.Dl \t\t\t\t\t<key>TestHostPath</key>\n.Dl \t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>\n.Dl \t\t\t\t\t<key>UITargetAppPath</key>\n.Dl \t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>\n.Dl \t\t\t\t\t<key>TestHostBundleIdentifier</key>\n.Dl \t\t\t\t\t<string>com.example.MyApp</string>\n.Dl \t\t\t\t\t<key>DependentProductPaths</key>\n.Dl \t\t\t\t\t<array>\n.Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>\n.Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app/PlugIns/MyAppTests.xctest</string>\n.Dl \t\t\t\t\t</array>\n.Dl \t\t\t\t\t<key>TestingEnvironmentVariables</key>"
+    },
+    {
+      "line": 414,
+      "text": ".Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app/PlugIns/MyAppTests.xctest</string>\n.Dl \t\t\t\t\t</array>\n.Dl \t\t\t\t\t<key>TestingEnvironmentVariables</key>\n.Dl \t\t\t\t\t<dict>\n.Dl \t\t\t\t\t\t<key>DYLD_FRAMEWORK_PATH</key>\n.Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator</string>\n.Dl \t\t\t\t\t\t<key>DYLD_LIBRARY_PATH</key>\n.Dl \t\t\t\t\t\t<string>__TESTROOT__/Debug-iphonesimulator</string>\n.Dl \t\t\t\t\t</dict>\n.Dl \t\t\t\t\t<key>ProductModuleName</key>\n.Dl \t\t\t\t\t<string>MyAppTests</string>\n.Dl \t\t\t\t\t<key>SystemAttachmentLifetime</key>\n.Dl \t\t\t\t\t<string>deleteOnSuccess</string>\n.Dl \t\t\t\t\t<key>UserAttachmentLifetime</key>"
+    }
+  ]
+}

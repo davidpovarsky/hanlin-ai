@@ -1,0 +1,187 @@
+{
+  "utc": "2026-12-08T08:21:38.491259+00:00",
+  "status": "BUILD_PASS_APP_TEST_SIGNATURES_PASS_FRAMEWORK_SEAL_AND_XCTEST_SUPPORT_OPEN",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultSHA256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+  "productReviewSHA256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855",
+  "resourceComparison": {
+    "all8Bundles22FilesExactAgainstUnsignedBuild06": true,
+    "bundleRoots": [
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle",
+      "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle"
+    ],
+    "files": [
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+        "bytes": 26766,
+        "mode": 420,
+        "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+        "bytes": 702,
+        "mode": 420,
+        "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+        "bytes": 696,
+        "mode": 420,
+        "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+        "bytes": 629,
+        "mode": 420,
+        "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+        "bytes": 3936,
+        "mode": 420,
+        "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+        "bytes": 839,
+        "mode": 420,
+        "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+        "bytes": 698,
+        "mode": 420,
+        "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+        "bytes": 102063,
+        "mode": 420,
+        "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+        "bytes": 700,
+        "mode": 420,
+        "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+        "bytes": 58862,
+        "mode": 420,
+        "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+        "bytes": 1025,
+        "mode": 420,
+        "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+        "bytes": 707,
+        "mode": 420,
+        "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+        "bytes": 1681,
+        "mode": 420,
+        "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+        "bytes": 731,
+        "mode": 420,
+        "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+        "bytes": 2805380,
+        "mode": 420,
+        "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+        "bytes": 58862,
+        "mode": 420,
+        "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+        "bytes": 1025,
+        "mode": 420,
+        "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+        "bytes": 719,
+        "mode": 420,
+        "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+        "bytes": 2805380,
+        "mode": 420,
+        "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+        "bytes": 11782,
+        "mode": 420,
+        "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+        "bytes": 711,
+        "mode": 420,
+        "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+      },
+      {
+        "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+        "bytes": 599,
+        "mode": 420,
+        "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+      }
+    ]
+  },
+  "linkMaps": [
+    {
+      "path": "xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt",
+      "sha256": "622edf521a917b5a78ddfa6af4c2065282311d23573c46fde5dc0aa634363b2b",
+      "bytes": 18518,
+      "objectTable": "\n[  0] linker synthesized\n[  1] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-DebugDylibInstallName-normal-arm64.txt\n[  2] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a(PreviewsJITStubExecutor.o)\n[  3] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost.app-Simulated.xcent\n[  4] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost.app-Simulated.xcent.der\n[  5] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib\n[  6] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libSystem.tbd\n[  7] /usr/lib/system/libdyld.dylib\n[  8] /usr/lib/system/libmacho.dylib\n[  9] /usr/lib/system/libsystem_c.dylib\n[ 10] /usr/lib/system/libsystem_malloc.dylib\n[ 11] /usr/lib/system/libsystem_trace.dylib\n",
+      "reusedWholeObjectPaths": []
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+      "sha256": "5f97c4a4fc3b1f6641261cd8b16e443d5ec4c33dadc0a2a1305a83538fab7ce7",
+      "bytes": 306263,
+      "objectTable": "\n[  0] linker synthesized\n[  1] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost\n[  2] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinRichPresentationStateTests.o\n[  3] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib\n[  4] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libz.tbd\n[  5] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libsqlite3.tbd\n[  6] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest\n[  7] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib\n[  8] ../../Inputs/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost\n[  9] /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib\n[ 10] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Foundation.framework/Foundation.tbd\n[ 11] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libobjc.tbd\n[ 12] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libSystem.tbd\n[ 13] /usr/lib/system/libsystem_c.dylib\n[ 14] /usr/lib/system/libunwind.dylib\n[ 15] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing\n[ 16] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftARKit.tbd\n[ 17] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftAVFoundation.tbd\n[ 18] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftAccelerate.tbd\n[ 19] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCompression.tbd\n[ 20] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCore.tbd\n[ 21] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreAudio.tbd\n[ 22] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreFoundation.tbd\n[ 23] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreImage.tbd\n[ 24] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreLocation.tbd\n[ 25] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreMIDI.tbd\n[ 26] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftDispatch.tbd\n[ 27] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftGLKit.tbd\n[ 28] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftIntents.tbd\n[ 29] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftMetal.tbd\n[ 30] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftModelIO.tbd\n[ 31] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftNaturalLanguage.tbd\n[ 32] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftOSLog.tbd\n[ 33] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftObjectiveC.tbd\n[ 34] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftQuartzCore.tbd\n[ 35] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSceneKit.tbd\n[ 36] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSpatial.tbd\n[ 37] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSpriteKit.tbd\n[ 38] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftUniformTypeIdentifiers.tbd\n[ 39] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftXPC.tbd\n[ 40] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_Builtin_float.tbd\n[ 41] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_Concurrency.tbd\n[ 42] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftos.tbd\n[ 43] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftsimd.tbd\n[ 44] /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore\n",
+      "reusedWholeObjectPaths": []
+    }
+  ],
+  "projectSHA256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+  "embedPBXEntries": [
+    {
+      "line": 13,
+      "text": "\t\t4F77E7BE39B2A5B0FDF9177B /* HanlinRichStateNativeHost.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F29C3AA941F34CCD8013E434 /* HanlinRichStateNativeHost.framework */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };"
+    },
+    {
+      "line": 35,
+      "text": "\t\t\t\t4F77E7BE39B2A5B0FDF9177B /* HanlinRichStateNativeHost.framework in Embed Frameworks */,"
+    }
+  ],
+  "codeSignOnCopyOccurrenceCount": 0,
+  "frameworkSigningConclusion": "YAML codeSign:false produced embedding without CodeSignOnCopy. Original Xcode signed the app and test but kept the embedded original framework's linker signature; standalone strict verification returned1. App deep verification returned0, so it is not substituted for direct framework verification.",
+  "xctestSupportConclusion": "Actual xctestrun references __TESTHOST__/Frameworks/libXCTestBundleInject.dylib; it is absent from build output. Whether original Xcode adds it during test preparation remains unproven; no missing-build-file runtime failure is claimed.",
+  "runtimeTestsExecuted": 0,
+  "deviceActions": 0,
+  "rawProductBinaries": "42 files are retained immutable in original owned xcode-runtime-packaging02/Build/Products; this compact proof contains their complete bytes/mode/SHA inventory, not the90MB binaries."
+}

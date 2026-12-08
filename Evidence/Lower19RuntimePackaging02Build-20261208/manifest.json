@@ -1,0 +1,259 @@
+{
+  "schema": 2,
+  "utc": "2026-12-08T08:34:24.624783+00:00",
+  "owner": "/root/presentation_sdk",
+  "baseCommit": "0298693aab0e04d9faecf7a6a09e8726e1cbe69a",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "BUILD_PASS_FRAMEWORK_SEAL_AND_XCTEST_PREPARATION_OPEN",
+  "payloadCount": 27,
+  "nativePayloadCount": 52,
+  "files": [
+    {
+      "path": "Admission/CONFIG-ACTIVATION.patch",
+      "bytes": 1759,
+      "sha256": "4378a3dcbb6d0d1c835a1af8fe0e8c534c4976810662a52ba0536f4221f6f0c1",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/CONFIG-ACTIVATION.patch"
+    },
+    {
+      "path": "Admission/CONFIG-REVIEW.json",
+      "bytes": 765,
+      "sha256": "bee90109575c79bf7055fc5752330671b83e94b0126ce44844cffd10e81aee48",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/CONFIG-REVIEW.json"
+    },
+    {
+      "path": "Admission/DISPATCH.py",
+      "bytes": 1614,
+      "sha256": "ab083ee37d0457c04ad39b1e57eca7aee6e38ee4722acd0ae43c3b6b7c5007f8",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/DISPATCH.py"
+    },
+    {
+      "path": "Admission/FRESH-ORIGINAL-INBOX.json",
+      "bytes": 6266,
+      "sha256": "fe90f5f5fd61742fa3a99544fc5fc9109de3ba3e7bedea4cb3b64428a9e4c0d6",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/FRESH-ORIGINAL-INBOX.json"
+    },
+    {
+      "path": "Admission/PEER-DISPATCH-LEDGER.json",
+      "bytes": 821,
+      "sha256": "c51bec1acec30e92bed60060577050f8ff7b56075ebd89ac99240c1b074b17af",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/PEER-DISPATCH-LEDGER.json"
+    },
+    {
+      "path": "Admission/PRE-DISPATCH-INBOX.json",
+      "bytes": 4592,
+      "sha256": "043e2f9cdcc5a460fa72fe248aa843e2de8f4c7e5d72e1ea5c7f8a474e32f115",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/PRE-DISPATCH-INBOX.json"
+    },
+    {
+      "path": "Admission/ROOT-ADMISSION.json",
+      "bytes": 12876,
+      "sha256": "762bb1728466dd68852e35ebd80c2fb56a0da938a90a8c0574f48e268dcda281",
+      "recordedSourceMode": 436,
+      "workingCopyMode": 436,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/ROOT-ADMISSION.json"
+    },
+    {
+      "path": "Admission/RUN_CONFIG.json",
+      "bytes": 5415,
+      "sha256": "ef2ca625c06878b0aa1afb1a339b56c9e2e6266d7488220eb33072ab8a4fbf80",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/RUN_CONFIG.json"
+    },
+    {
+      "path": "Admission/STAGE-ACTUAL.py",
+      "bytes": 52052,
+      "sha256": "d6c49263006a7ca0737003ccf676ba124a0d130c187e8173d8692900580e392d",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/STAGE-ACTUAL.py"
+    },
+    {
+      "path": "Admission/controller-packet.json.gz",
+      "bytes": 33964,
+      "sha256": "63719353fa8764bf520cce15ced4c31494cadda0611f9ef395eff33b6dde2a68",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/controller-packet.json.gz"
+    },
+    {
+      "path": "Commands/PACK-COMPACT.py",
+      "bytes": 6904,
+      "sha256": "9fd547a72c1984c6a6e4a0418fda41183901ecbe982fd851ad730d532544c730",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Commands/PACK-COMPACT.py"
+    },
+    {
+      "path": "Commands/POSTFLIGHT.py",
+      "bytes": 5733,
+      "sha256": "2591c643e3e565fa3feb5a254c094896e255307d5660825e1be17c20e64c3880",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Commands/POSTFLIGHT.py"
+    },
+    {
+      "path": "Commands/PRODUCT-REVIEW.py",
+      "bytes": 6746,
+      "sha256": "f1e523c1fd5e067ba1393bfe25d1d1b02c0c37ed73eb899c4f48d21047e06a3f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Commands/PRODUCT-REVIEW.py"
+    },
+    {
+      "path": "INSTALLED-XCTESTRUN-MANPAGE-READ.json",
+      "bytes": 7842,
+      "sha256": "ecddf866859619b6ec3ce329b51a875adef450672a0fe03261feefa59441ec8d",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/INSTALLED-XCTESTRUN-MANPAGE-READ.json"
+    },
+    {
+      "path": "INTAKE.json",
+      "bytes": 950,
+      "sha256": "ae3725ef21deedc14379939a7d2d4d4c2d79c387849a3f720840c26ad6ed9ada",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/INTAKE.json"
+    },
+    {
+      "path": "NATIVE-PAYLOAD-MANIFEST.json",
+      "bytes": 13309,
+      "sha256": "f710a0ada075d0c98a916742124ed36304fea168061a6f810a238fd48bd2d05e",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/manifest.json"
+    },
+    {
+      "path": "Native/PACKAGING02-BUILD-POSTFLIGHT.json",
+      "bytes": 10423,
+      "sha256": "9a48798a2cb8d0dbf1532b5871ea7c1b1ff0f9d748dead5056d29042ba5df67f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/PACKAGING02-BUILD-POSTFLIGHT.json"
+    },
+    {
+      "path": "Native/PACKAGING02-PRODUCT-REVIEW.json",
+      "bytes": 140593,
+      "sha256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/PACKAGING02-PRODUCT-REVIEW.json"
+    },
+    {
+      "path": "Native/PACKAGING02-RESOURCE-LINK-ASSESSMENT.json",
+      "bytes": 17961,
+      "sha256": "0c11b0bb4923f58029da9f73051a0aef8f7c05a91dbef9d140196770c62cc959",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/PACKAGING02-RESOURCE-LINK-ASSESSMENT.json"
+    },
+    {
+      "path": "Native/STAGE-RUNTIME-PACKAGING02-BUILD.json",
+      "bytes": 10177,
+      "sha256": "ba4a9f18022978c7cf4123d9272ad251631b3734d1204969eee05aeeba2d47fe",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/STAGE-RUNTIME-PACKAGING02-BUILD.json"
+    },
+    {
+      "path": "Native/execution-runtime-packaging02/RESULT.json",
+      "bytes": 802422,
+      "sha256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/execution-runtime-packaging02/RESULT.json"
+    },
+    {
+      "path": "Native/execution-runtime-packaging02/native.log",
+      "bytes": 266748,
+      "sha256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/execution-runtime-packaging02/native.log"
+    },
+    {
+      "path": "PUBLICATION-WHITESPACE-REVIEW.json",
+      "bytes": 3514,
+      "sha256": "6db28307d1831e4521b804b4eaf6131f9c6bc1494f589acbf28042e8c353b717",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "derived publication-only raw-byte preservation review"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5406,
+      "sha256": "85394d46066772fae5328e9c83c1bbadb38014bf5663cc0147c2b0ab861fe607",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "derived publication narrative"
+    },
+    {
+      "path": "SENTINEL-JOB.json",
+      "bytes": 124755,
+      "sha256": "790be623b343894bd566492189f0e7bfd42c2bdf9acb9b9095e63bf163b419d9",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/SENTINEL-JOB.json"
+    },
+    {
+      "path": "XCODE-PACKAGING-SOURCE-ASSESSMENT.json",
+      "bytes": 4561,
+      "sha256": "4c85497dd0afc86316b1a300b060e594a34384f52ef6ca4b1280d7d73c5b4d50",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/XCODE-PACKAGING-SOURCE-ASSESSMENT.json"
+    },
+    {
+      "path": "compact-proof.zip",
+      "bytes": 275830,
+      "sha256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/compact-proof.zip"
+    }
+  ],
+  "modeSemantics": "Source mode retained explicitly. Git records executable bit only; nonexecutable0664 and0644 map to100644. NativeZIP mode verification is exact.",
+  "runtimeTestsExecuted": 0,
+  "deviceActions": 0,
+  "publicationWhitespaceReview": "PUBLICATION-WHITESPACE-REVIEW.json"
+}

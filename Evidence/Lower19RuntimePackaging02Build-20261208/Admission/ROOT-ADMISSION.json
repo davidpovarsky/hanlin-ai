@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "owner": "/root",
+  "executor": "/root/presentation_sdk",
+  "status": "CONDITIONAL_ONE_BUILD_PHASE_ADMISSION_NOT_A_RESULT",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "scope": "One immutable build-controller staging and one original packaging02 build-for-testing, consuming actual reviewed generation. No test, simulator, installation, release archive or upload.",
+  "runnerSHA256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b",
+  "proposalConfigSHA256": "93c8d607f03e239cb3173a40b0b5cf7ecf1024ba9e90b94e9596f88f28616a3c",
+  "clonePeerReview": "b2f4e5436a05da4ecc8e36ed123771ec89d8a16ce51556f896c3154049cd6378",
+  "clonePublication": "0298693aab0e04d9faecf7a6a09e8726e1cbe69a",
+  "sourceGuardProof": "ce9f8674e13afafd271b9fd8880a9461fb2208757c0561d42b66682333421328",
+  "ownerLedgerSHA256": "0249fd96bfe3f4ee54187147808bb082a1306e8676a58fb892b7af991733552c",
+  "peerConfigDelta": "Root independently verified only minimumPeerReserveBytes 4GiB -> 2GiB versus 7aa8; all executable guards retained. Release of ended VReader forecast, not a new OS/memory threshold.",
+  "generation": {
+    "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+    "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+    "rootIntakeSHA256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+    "exactProjectFiles": "3d92c29c PBX, 7f3b00b5 workspace, 55eebb22 scheme; full hashes/bytes/modes in pinned config and root intake"
+  },
+  "allowedConfigChanges": {
+    "nativeBuildAuthorized": true,
+    "nativeGenerationAuthorized": false,
+    "purpose": "May identify this exact build-only admission",
+    "buildAdmissionReference": "May point to this immutable root receipt; no other data/code changes."
+  },
+  "budgets": {
+    "nativeSeconds": 180,
+    "xcodeJobs": 2,
+    "absoluteOwnNamespaceBytes": 2147483648,
+    "conservativePhaseForecastBytes": 2147483648,
+    "planningNote": "Original actual gate subtracts existing own allocated bytes from absolute cap; observed own674140160B. Conservative announced phase envelope2GiB is not measured new growth.",
+    "osMarginBytes": 4294967296,
+    "peerFloorBytes": 2147483648,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "maximumOwnRSSBytes": 2147483648,
+    "maximumSwapoutGrowthBytes": 67108864,
+    "pressureRequired": 1
+  },
+  "peerAccounting": {
+    "basis": "Cherri prospective next original BFT1GiB + contingency1GiB; no current VReader/Share/Lower generation/GSD4/Lorvex2 reservation retained after their documented closures.",
+    "messages": [
+      "msg-ed9edb10f34f463d8124497095768051",
+      "msg-b7d74bf63e314b4daa16a1a3f260b6bf",
+      "msg-60c34e55861643068410f64cbaf5845d",
+      "msg-af4f54faf83b4746a3a8d29cd758fdd0",
+      "msg-75673ac201894de4ab7852e92584ead2"
+    ],
+    "nextGSD": "HE own4GiB currently source-only; if actually admitted add its envelope at fresh dispatch.",
+    "otherOwn": "Share successor/source59 remain source-only, root product edits remain GCP-only; no host-exclusive hold."
+  },
+  "rootReadOnlyObservation": {
+    "utc": "2026-12-08T08:02:58.614152+00:00",
+    "scope": "READ_ONLY_ORIGINAL_PROBE_NO_NATIVE",
+    "samples": [
+      {
+        "code": 0,
+        "out": {
+          "utc": "2026-12-08T08:02:57.315814+00:00",
+          "ownAllocatedBytes": 674140160,
+          "ownFiles": 2063,
+          "concurrentDisappearedEntries": 0,
+          "freeBytes": 10231701504,
+          "pressure": 1,
+          "swap": "total = 6144.00M  used = 4877.81M  free = 1266.19M  (encrypted)",
+          "swapouts": 23868480,
+          "pageSize": 16384,
+          "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   105136.\nPages active:                                 209231.\nPages inactive:                               231285.\nPages speculative:                               184.\nPages throttled:                                   0.\nPages wired down:                             292546.\nPages purgeable:                                3180.\n\"Translation faults\":                    24915254850.\nPages copy-on-write:                       592465165.\nPages zero filled:                       15049991245.\nPages reactivated:                         969458979.\nPages purged:                               64263627.\nFile-backed pages:                            172322.\nAnonymous pages:                              268378.\nPages stored in compressor:                   538345.\nPages occupied by compressor:                 176666.\nDecompressions:                           1013883179.\nCompressions:                             1425328914.\nPageins:                                   800487889.\nPageouts:                                    3128247.\nSwapins:                                    19608880.\nSwapouts:                                   23868480.\n",
+          "uid": 501,
+          "uidProcesses": 1920,
+          "uidProcessLimit": 2666,
+          "uidProcessHeadroom": 746,
+          "ownGroupID": null,
+          "ownGroupRSSBytes": 0,
+          "ownGroupPIDs": [],
+          "availablePagesEstimateBytes": 5511921664,
+          "globalProcesses": 2136,
+          "globalProcessLimit": 4000,
+          "globalProcessHeadroom": 1864,
+          "observedOwnCompilerPIDs": [],
+          "observedOwnCompilerAndGroupRSSBytes": 0,
+          "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+          "probeDiagnosticEvents": 19,
+          "probeDiagnosticDroppedEvents": 0,
+          "probeDiagnosticSinkError": null,
+          "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+        },
+        "stderr": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":4e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.100011}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.100041}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.100057}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.100064}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.102824}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.102872}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.10511}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.105139}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.107472}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.107883}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.110226}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.110255}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.157045}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.157078}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.160451}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.16048}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.168774}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.169138}\n"
+      },
+      {
+        "code": 0,
+        "out": {
+          "utc": "2026-12-08T08:02:58.554838+00:00",
+          "ownAllocatedBytes": 674140160,
+          "ownFiles": 2063,
+          "concurrentDisappearedEntries": 0,
+          "freeBytes": 10230968320,
+          "pressure": 1,
+          "swap": "total = 6144.00M  used = 4877.81M  free = 1266.19M  (encrypted)",
+          "swapouts": 23868480,
+          "pageSize": 16384,
+          "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   103863.\nPages active:                                 210865.\nPages inactive:                               231252.\nPages speculative:                               229.\nPages throttled:                                   0.\nPages wired down:                             292564.\nPages purgeable:                                3198.\n\"Translation faults\":                    24915291555.\nPages copy-on-write:                       592467234.\nPages zero filled:                       15050000448.\nPages reactivated:                         969458979.\nPages purged:                               64263627.\nFile-backed pages:                            172469.\nAnonymous pages:                              269877.\nPages stored in compressor:                   537110.\nPages occupied by compressor:                 176275.\nDecompressions:                           1013884412.\nCompressions:                             1425328914.\nPageins:                                   800487974.\nPageouts:                                    3128247.\nSwapins:                                    19608880.\nSwapouts:                                   23868480.\n",
+          "uid": 501,
+          "uidProcesses": 1922,
+          "uidProcessLimit": 2666,
+          "uidProcessHeadroom": 744,
+          "ownGroupID": null,
+          "ownGroupRSSBytes": 0,
+          "ownGroupPIDs": [],
+          "availablePagesEstimateBytes": 5490524160,
+          "globalProcesses": 2138,
+          "globalProcessLimit": 4000,
+          "globalProcessHeadroom": 1862,
+          "observedOwnCompilerPIDs": [],
+          "observedOwnCompilerAndGroupRSSBytes": 0,
+          "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+          "probeDiagnosticEvents": 19,
+          "probeDiagnosticDroppedEvents": 0,
+          "probeDiagnosticSinkError": null,
+          "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+        },
+        "stderr": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":5e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.031045}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.031061}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.031072}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.031078}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.033705}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.033758}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.035926}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.035977}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.038105}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.038572}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.040669}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.040703}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.085428}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.085459}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.087728}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.087761}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.094186}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.094412}\n"
+      }
+    ]
+  },
+  "requirements": [
+    "Preserve generation controller2658, original159/source175, all57 reused products/80headers/40unsigned baseline files, all previous failed outputs and receipts.",
+    "Keep exact six controller/helper hashes and actual-generation/result/runUUID/three-file fence; create new controller-runtime-packaging02-build namespace.",
+    "Only original build argv including original ad-hoc simulator packaging/signing flags; no distribution signing assets or certificate changes.",
+    "Fresh original paired resource and process identity probes plus inbox at stage and native dispatch; add any newly admitted peer allocations.",
+    "Return full actual RESULT/native log/source+product pre/post fences and actual knownPID/PGID closure; no automatic retry after failure.",
+    "Review actual new product signatures, resource bundles, linker images and xctestrun/XCTest support separately before any tests."
+  ],
+  "automaticRetry": false,
+  "nativeTestsExecuted": 0,
+  "createdAtUTC": "2026-12-08T08:07:32.070422+00:00"
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:34:24.399257+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_AND_PRODUCT_REVIEW_RUNTIME_NOT_RUN",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "actualBuildResultSHA256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+  "rawNativeLogSHA256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595",
+  "originalYAMLSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+  "actualPBXSHA256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+  "frameworkEmbedding": {
+    "embed": true,
+    "codeSign": false,
+    "PBXCodeSignOnCopyCount": 0,
+    "actualFrameworkCodeSignCount": 0,
+    "actualCodeSignSteps": [
+      {
+        "line": 1310,
+        "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+      },
+      {
+        "line": 1325,
+        "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+      },
+      {
+        "line": 1332,
+        "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/__preview.dylib (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+      },
+      {
+        "line": 1339,
+        "text": "CodeSign /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+      }
+    ]
+  },
+  "signatureResults": {
+    "appStrict": 0,
+    "testBundleStrict": 0,
+    "appDeepStrict": 0,
+    "frameworkStandaloneStrict": 1,
+    "frameworkError": "code has no resources but signature indicates they must be present"
+  },
+  "resourceEvidence": {
+    "assessmentSHA256": "0c11b0bb4923f58029da9f73051a0aef8f7c05a91dbef9d140196770c62cc959",
+    "originalBundles": 8,
+    "originalFiles": 22,
+    "byteModeHashExact": true
+  },
+  "warnings": [
+    {
+      "line": 1364,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1366,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    }
+  ],
+  "xctestrun": {
+    "sha256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50",
+    "formatVersion": 1,
+    "declaredInjection": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib",
+    "declaredInjectionAbsentInBuildOutput": true,
+    "injectionPreparationTiming": "UNKNOWN; installed man page documents environment placeholders, not this copy timing. No test or installation has been attempted."
+  },
+  "primaryDocumentation": [
+    {
+      "url": "https://developer.apple.com/library/archive/technotes/tn2339/",
+      "scope": "Original build-for-testing / xctestrun / test-without-building workflow; does not establish specific injection-library copy timing."
+    },
+    {
+      "url": "https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md",
+      "scope": "codeSign controls CodeSignOnCopy for framework embedding; actual frozen YAML and PBX bind observed behavior."
+    },
+    {
+      "url": "https://github.com/yonaskolb/XcodeGen/blob/master/Sources/XcodeGenKit/PBXProjGenerator.swift",
+      "scope": "Original getEmbedSettings adds CodeSignOnCopy when codeSign is true; no manual signing helper is proposed."
+    }
+  ],
+  "installedManPageSHA256": "8499de84ffca0fc5619bb7e14fea1bc7b31fa5e798cc7d091cedd3a5f1bcf687",
+  "runtimeTestsExecuted": 0,
+  "expectedAuthoredMethods": 15,
+  "expectedExpandedCases": 19,
+  "deviceActions": 0,
+  "remainingAcceptance": "Source-reviewed original CodeSignOnCopy correction, actual new nested signatures and original XCTest preparation/lifecycle evidence. No new native phase authorized by this receipt."
+}

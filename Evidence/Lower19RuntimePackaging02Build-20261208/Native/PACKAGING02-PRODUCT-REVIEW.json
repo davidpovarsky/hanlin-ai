@@ -1,0 +1,886 @@
+{
+  "utc": "2026-12-08T08:14:59.644299+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultSHA256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+  "priorPostflightSHA256": "9a48798a2cb8d0dbf1532b5871ea7c1b1ff0f9d748dead5056d29042ba5df67f",
+  "closureSupplement": "Adds explicit guardian targetPID/targetPGID and prior read-only reviewer identities; prior receipt is unchanged.",
+  "closures": [
+    {
+      "kind": "pid",
+      "id": 7718,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 8869,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 8939,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 8942,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9128,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9149,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9226,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9241,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9259,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9308,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9315,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9333,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9360,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9373,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9389,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9404,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9408,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9525,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9532,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9533,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9556,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 9557,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 10115,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 7718,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 8869,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 8942,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9149,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9241,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9259,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9308,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9315,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9333,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9360,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9373,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9389,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9404,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9408,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9525,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9532,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9533,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 9556,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 10115,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "allReportedProducerAndPriorReviewerIdentitiesAbsent": true,
+  "knownPIDs": 23,
+  "knownPGIDs": 19,
+  "productFiles": [
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392,
+      "mode": 493,
+      "sha256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "bytes": 782,
+      "mode": 420,
+      "sha256": "caab22aa170dd3d418baf7296308718f1a0cc3e10802289efbbc21c57f8de919"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "mode": 420,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702,
+      "mode": 420,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696,
+      "mode": 420,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "bytes": 629,
+      "mode": 420,
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "bytes": 3936,
+      "mode": 420,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "bytes": 839,
+      "mode": 420,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698,
+      "mode": 420,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "bytes": 102063,
+      "mode": 420,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700,
+      "mode": 420,
+      "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "mode": 420,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "mode": 420,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost",
+      "bytes": 40096,
+      "mode": 493,
+      "sha256": "187a3b1eb54d48b5e42fa73f5ec76110a7b7b90ce058e7489b8970c5ea1c2238"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib",
+      "bytes": 134768,
+      "mode": 493,
+      "sha256": "fdfeb3c59ec427f775ba026bb72a2f21fd4027b947e6cf060467127276219ec3"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "mode": 420,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681,
+      "mode": 420,
+      "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "mode": 420,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380,
+      "mode": 420,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "mode": 420,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "mode": 420,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "mode": 420,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380,
+      "mode": 420,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782,
+      "mode": 420,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/Info.plist",
+      "bytes": 863,
+      "mode": 420,
+      "sha256": "b381f191fe09825946f86a5bd5022e4f52f0934ee40967d0dba4fe46b1d3a4d8"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/PkgInfo",
+      "bytes": 8,
+      "mode": 420,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "bytes": 471568,
+      "mode": 493,
+      "sha256": "bee749fcd107b5fe80ce41d7f62e1698525b5d725ec715d46734854bef4a69d8"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist",
+      "bytes": 715,
+      "mode": 420,
+      "sha256": "bfc74083c8ffa38e76dac0285c26fea6d3cdafca7dd4610417f0b98621a85856"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/_CodeSignature/CodeResources",
+      "bytes": 1798,
+      "mode": 420,
+      "sha256": "d3e0d1f8481b009f19a42afd6aa2b266d1fac7526bf5d1247ce8fa3f73513669"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "mode": 420,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599,
+      "mode": 420,
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/_CodeSignature/CodeResources",
+      "bytes": 10647,
+      "mode": 420,
+      "sha256": "2d192d50a76f5953f44daabad53ed9bf8a461f9e87607142972dfbebfac6c3b4"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/__preview.dylib",
+      "bytes": 16800,
+      "mode": 493,
+      "sha256": "731382c1949afab30bd2e5702419d3472079465b8167ee184f73ba9d77762211"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 1756,
+      "mode": 420,
+      "sha256": "c4dbf141793afac62776a5bdc1dc4034fd20cfc528b90561f4aa6b9165c82719"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "mode": 420,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 692,
+      "mode": 420,
+      "sha256": "0b3ea85560822c05c08088ad595e12bee2f2ecf0c9a3545cdb09fb1b83899dc3"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 121044,
+      "mode": 420,
+      "sha256": "95fd53a166aed2c1a6fa876c70bdebbbdb3da702a72e7ce342fb39020623f212"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 4424,
+      "mode": 420,
+      "sha256": "c4372611e26c24f6522d97f59d07855e799be8485072d9186ca2e4dda2be14f9"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "mode": 420,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420,
+      "mode": 420,
+      "sha256": "6a6c49455d0a660124c19331ab702ddab8d9f7be95cee3a17a0ab1568b9602a2"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 151168,
+      "mode": 420,
+      "sha256": "c5aec5a74901c5674dc6408ac043aba620d2c8afc1a83c9b4377d2515f74c23f"
+    },
+    {
+      "path": "HanlinRichStateLab_iphonesimulator27.2-arm64.xctestrun",
+      "bytes": 4325,
+      "mode": 420,
+      "sha256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50"
+    }
+  ],
+  "productLinks": [],
+  "productsUnchangedDuringReadOnlyReview": true,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: valid on disk\n/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: satisfies its Designated Requirement\n",
+      "elapsedSeconds": 0.04984399996465072
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost\nIdentifier=com.hanlin.richstate.lower19.conv3be487f3\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=322 flags=0x2(adhoc) hashes=3+3 location=embedded\nVersionPlatform=7\nVersionMin=1769472\nVersionSDK=1769984\nHash type=sha256 size=32\nCandidateCDHash sha256=c60f209b8f1c848f7b7ce90f13be36898c0097ab\nCandidateCDHashFull sha256=c60f209b8f1c848f7b7ce90f13be36898c0097abfe2323b2de76da8f4928ebe6\nHash choices=sha256\nCMSDigest=c60f209b8f1c848f7b7ce90f13be36898c0097abfe2323b2de76da8f4928ebe6\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=16384\nCDHash=c60f209b8f1c848f7b7ce90f13be36898c0097ab\nSignature=adhoc\nInfo.plist entries=21\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=29\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n",
+      "elapsedSeconds": 0.008940999978221953
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework: code has no resources but signature indicates they must be present\n",
+      "elapsedSeconds": 0.057772999978624284
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost\nIdentifier=HanlinRichStateNativeHost\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=646194 flags=0x20002(adhoc,linker-signed) hashes=20190+0 location=embedded\nVersionPlatform=7\nVersionMin=1769472\nVersionSDK=1769472\nHash type=sha256 size=32\nCandidateCDHash sha256=28d47a579620b2a15d1e95acb1c452f652b9591e\nCandidateCDHashFull sha256=28d47a579620b2a15d1e95acb1c452f652b9591e1ab1cd692eb9ed171f3bef34\nHash choices=sha256\nCMSDigest=28d47a579620b2a15d1e95acb1c452f652b9591e1ab1cd692eb9ed171f3bef34\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=26432072\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=28d47a579620b2a15d1e95acb1c452f652b9591e\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n",
+      "elapsedSeconds": 0.01123199996072799
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest: valid on disk\n/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest: satisfies its Designated Requirement\n",
+      "elapsedSeconds": 0.02360199997201562
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests\nIdentifier=com.hanlin.richstate.lower19.conv3be487f3.tests\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=1160 flags=0x2(adhoc) hashes=29+3 location=embedded\nVersionPlatform=7\nVersionMin=1769472\nVersionSDK=1769984\nHash type=sha256 size=32\nCandidateCDHash sha256=a83cf4512fee50e916f5ecc98aa6e3bbaf14cf84\nCandidateCDHashFull sha256=a83cf4512fee50e916f5ecc98aa6e3bbaf14cf84b131bfab4ce220e773f0bf2e\nHash choices=sha256\nCMSDigest=a83cf4512fee50e916f5ecc98aa6e3bbaf14cf84b131bfab4ce220e773f0bf2e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=163840\nExecutable Segment flags=0x0\nPage size=16384\nCDHash=a83cf4512fee50e916f5ecc98aa6e3bbaf14cf84\nSignature=adhoc\nInfo.plist entries=18\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=0\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n",
+      "elapsedSeconds": 0.01019200001610443
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: valid on disk\n/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: satisfies its Designated Requirement\n",
+      "elapsedSeconds": 0.04808600002434105
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost:\n\t@rpath/HanlinRichStateHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+      "stderr": "",
+      "elapsedSeconds": 0.015437999973073602
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib:\n\t@rpath/HanlinRichStateHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t@rpath/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13, weak)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1, weak)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+      "stderr": "",
+      "elapsedSeconds": 0.008930000010877848
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost:\n\t@rpath/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore (compatibility version 1.0.0, current version 625.2.8)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/AVFAudio.framework/AVFAudio (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)\n\t/System/Library/Frameworks/ActivityKit.framework/ActivityKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AlarmKit.framework/AlarmKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AppIntents.framework/AppIntents (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox (compatibility version 1.0.0, current version 1000.0.0)\n\t/System/Library/Frameworks/Charts.framework/Charts (compatibility version 1.0.0, current version 8.1.9)\n\t/System/Library/Frameworks/CloudKit.framework/CloudKit (compatibility version 1.0.0, current version 2720.17.6)\n\t/System/Library/Frameworks/Combine.framework/Combine (compatibility version 1.0.0, current version 3023.0.0)\n\t/System/Library/Frameworks/Contacts.framework/Contacts (compatibility version 0.0.0, current version 3846.200.91)\n\t/System/Library/Frameworks/ContactsUI.framework/ContactsUI (compatibility version 1.0.0, current version 1463.200.91)\n\t/System/Library/Frameworks/CoreBluetooth.framework/CoreBluetooth (compatibility version 1.0.0, current version 2701.7.1)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 2050.1.6)\n\t/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreImage.framework/CoreImage (compatibility version 1.0.0, current version 7.0.0)\n\t/System/Library/Frameworks/CoreLocation.framework/CoreLocation (compatibility version 1.0.0, current version 3186.0.22)\n\t/System/Library/Frameworks/CoreML.framework/CoreML (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreMedia.framework/CoreMedia (compatibility version 1.0.0, current version 3385.14.1)\n\t/System/Library/Frameworks/CoreMotion.framework/CoreMotion (compatibility version 1.0.0, current version 3186.0.22)\n\t/System/Library/Frameworks/CoreNFC.framework/CoreNFC (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreText.framework/CoreText (compatibility version 1.0.0, current version 910.0.0)\n\t/System/Library/Frameworks/CoreVideo.framework/CoreVideo (compatibility version 1.2.0, current version 776.2.0)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport (compatibility version 1.0.0, current version 24.20.2)\n\t/System/Library/Frameworks/EventKit.framework/EventKit (compatibility version 1.0.0, current version 1976.2.2)\n\t/System/Library/Frameworks/HealthKit.framework/HealthKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/HomeKit.framework/HomeKit (compatibility version 1.0.0, current version 1520.2.7)\n\t/System/Library/Frameworks/ImageIO.framework/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication (compatibility version 1.0.0, current version 2319.42.1)\n\t/System/Library/Frameworks/MapKit.framework/MapKit (compatibility version 1.0.0, current version 14.0.0)\n\t/System/Library/Frameworks/MediaIntelligence.framework/MediaIntelligence (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MessageUI.framework/MessageUI (compatibility version 1.0.0, current version 3901.200.71)\n\t/System/Library/Frameworks/MusicKit.framework/MusicKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MusicUnderstanding.framework/MusicUnderstanding (compatibility version 13.0.0, current version 13.0.0)\n\t/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage (compatibility version 1.0.0, current version 114.0.0)\n\t/System/Library/Frameworks/Network.framework/Network (compatibility version 1.0.0, current version 6681.42.3)\n\t/System/Library/Frameworks/PDFKit.framework/PDFKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Photos.framework/Photos (compatibility version 1.0.0, current version 916.57.154)\n\t/System/Library/Frameworks/ReplayKit.framework/ReplayKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/RoomPlan.framework/RoomPlan (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 62460.40.78)\n\t/System/Library/Frameworks/ShazamKit.framework/ShazamKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SoundAnalysis.framework/SoundAnalysis (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Speech.framework/Speech (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/TabularData.framework/TabularData (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Translation.framework/Translation (compatibility version 0.0.0, current version 396.2.0)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13)\n\t/System/Library/Frameworks/UserNotifications.framework/UserNotifications (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox (compatibility version 1.0.0, current version 3385.14.1)\n\t/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 10.1.7)\n\t/System/Library/Frameworks/VisionKit.framework/VisionKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/WeatherKit.framework/WeatherKit (compatibility version 0.0.0, current version 1474.0.0)\n\t/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 625.2.8)\n\t/System/Library/Frameworks/WidgetKit.framework/WidgetKit (compatibility version 1.0.0, current version 749.2.13)\n\t/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libcompression.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftObservation.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+      "stderr": "",
+      "elapsedSeconds": 0.009554999996908009
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests:\n\t@rpath/HanlinRichStateHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t@rpath/XCTest.framework/XCTest (compatibility version 0.0.0, current version 25435.0.0)\n\t@rpath/libXCTestSwiftSupport.dylib (compatibility version 1.0.0, current version 25435.0.0)\n\t@rpath/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13, weak)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1, weak)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n\t@rpath/Testing.framework/Testing (compatibility version 1.0.0, current version 1.0.0)\n",
+      "stderr": "",
+      "elapsedSeconds": 0.009824999957345426
+    }
+  ],
+  "xctestrun": [
+    {
+      "path": "HanlinRichStateLab_iphonesimulator27.2-arm64.xctestrun",
+      "bytes": 4325,
+      "sha256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50",
+      "plist": {
+        "HanlinScriptExtensionsTests": {
+          "BlueprintName": "HanlinScriptExtensionsTests",
+          "BlueprintProviderName": "HanlinRichStateLab",
+          "BlueprintProviderRelativePath": "HanlinRichStateLab.xcodeproj",
+          "BundleIdentifiersForCrashReportEmphasis": [
+            "com.hanlin.richstate.lower19.conv3be487f3",
+            "com.hanlin.richstate.lower19.conv3be487f3.tests"
+          ],
+          "CommandLineArguments": [],
+          "DefaultTestExecutionTimeAllowance": 600,
+          "DependentProductPaths": [
+            "__TESTROOT__/Debug-iphonesimulator/HanlinRichStateHost.app",
+            "__TESTROOT__/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+          ],
+          "DiagnosticCollectionPolicy": 1,
+          "EnvironmentVariables": {
+            "APP_DISTRIBUTOR_ID_OVERRIDE": "com.apple.AppStore",
+            "DYLD_INSERT_LIBRARIES": "/usr/lib/libRPAC.dylib",
+            "HANLIN_RICH_STATE_ADMISSION_RUN": "lower19-7e906e280cf60ff4ddb4121aca8b480706fa3727-reuse01",
+            "IDE_CHOSEN_LOGGING_METHOD": "1",
+            "OS_ACTIVITY_DT_MODE": "YES",
+            "PERFC_ENABLE_EXTENDED_DIAGNOSTIC_FORMAT": "1",
+            "PERFC_ENABLE_PROFILE_MODE": "1",
+            "PERFC_RESET_INSERT_LIBRARIES": "1",
+            "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
+            "SQLITE_ENABLE_THREAD_ASSERTIONS": "1",
+            "TERM": "dumb"
+          },
+          "InProcessParallelizationEnabled": false,
+          "IsAppHostedTestBundle": true,
+          "IsMemoryTaggingAddressSanitizerEnabled": false,
+          "PreferredScreenCaptureFormat": "screenRecording",
+          "ProcessNamesForCrashReportCollection": [
+            "HanlinRichStateHost"
+          ],
+          "ProductModuleName": "HanlinScriptExtensionsTests",
+          "RunOrder": 0,
+          "SystemAttachmentLifetime": "deleteOnSuccess",
+          "TestBundlePath": "__TESTHOST__/PlugIns/HanlinScriptExtensionsTests.xctest",
+          "TestHostBundleIdentifier": "com.hanlin.richstate.lower19.conv3be487f3",
+          "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/HanlinRichStateHost.app",
+          "TestLanguage": "",
+          "TestRegion": "",
+          "TestTimeoutsEnabled": false,
+          "TestingEnvironmentVariables": {
+            "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
+            "DYLD_INSERT_LIBRARIES": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/usr/lib/libRPAC.dylib",
+            "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
+            "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
+            "XCInjectBundleInto": "unused",
+            "XCODE_SCHEME_NAME": "HanlinRichStateLab",
+            "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",
+            "__XPC_DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator",
+            "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator"
+          },
+          "ToolchainsSettingValue": [],
+          "UserAttachmentLifetime": "deleteOnSuccess"
+        },
+        "__xctestrun_metadata__": {
+          "ContainerInfo": {
+            "ContainerName": "HanlinRichStateLab",
+            "SchemeName": "HanlinRichStateLab"
+          },
+          "FormatVersion": 1
+        }
+      }
+    }
+  ],
+  "expectedInjectionFile": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/libXCTestBundleInject.dylib",
+    "exists": false,
+    "sha256": null
+  },
+  "resourceFiles": [
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "mode": 420,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702,
+      "mode": 420,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696,
+      "mode": 420,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "bytes": 629,
+      "mode": 420,
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "bytes": 3936,
+      "mode": 420,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "bytes": 839,
+      "mode": 420,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698,
+      "mode": 420,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "bytes": 102063,
+      "mode": 420,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700,
+      "mode": 420,
+      "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "mode": 420,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "mode": 420,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "mode": 420,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681,
+      "mode": 420,
+      "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "mode": 420,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380,
+      "mode": 420,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "mode": 420,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "mode": 420,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "mode": 420,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380,
+      "mode": 420,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782,
+      "mode": 420,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "mode": 420,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599,
+      "mode": 420,
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+    }
+  ],
+  "retainedFrameworkSHA256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+  "retainedFrameworkByteEqualTo8358": true,
+  "warnings": [
+    {
+      "line": 1364,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1366,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    }
+  ],
+  "swiftCommandObservations": [
+    {
+      "line": 265,
+      "text": "    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HanlinRichStateHost -Onone @/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.SwiftFileList -DDEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -cxx-interoperability-mode\\=default -Xcc -std\\=gnu++20 -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/clang-module-cache -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F ../../Inputs/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-generated-files.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-own-target-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-all-target-headers.hmap -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-project-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-Swift.h -working-directory /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host -experimental-emit-module-separately -disable-cmo",
+      "versions": [
+        "6"
+      ]
+    },
+    {
+      "line": 560,
+      "text": "    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HanlinRichStateHost -Onone @/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.SwiftFileList -DDEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -cxx-interoperability-mode\\=default -Xcc -std\\=gnu++20 -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/clang-module-cache -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F ../../Inputs/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-generated-files.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-own-target-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-all-target-headers.hmap -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-project-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-Swift.h -working-directory /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host -experimental-emit-module-separately -disable-cmo",
+      "versions": [
+        "6"
+      ]
+    },
+    {
+      "line": 586,
+      "text": "    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HanlinRichStateHost -Onone @/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.SwiftFileList -DDEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -cxx-interoperability-mode\\=default -Xcc -std\\=gnu++20 -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/clang-module-cache -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F ../../Inputs/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-generated-files.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-own-target-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-all-target-headers.hmap -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-project-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/DerivedSources -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost-Swift.h -working-directory /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host -experimental-emit-module-separately -disable-cmo",
+      "versions": [
+        "6"
+      ]
+    },
+    {
+      "line": 1227,
+      "text": "    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HanlinScriptExtensionsTests -Onone @/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.SwiftFileList -DDEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -cxx-interoperability-mode\\=default -Xcc -std\\=gnu++20 -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/clang-module-cache -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F ../../Inputs/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-generated-files.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-own-target-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-project-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-Swift.h -working-directory /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host -experimental-emit-module-separately -disable-cmo",
+      "versions": [
+        "6"
+      ]
+    },
+    {
+      "line": 1261,
+      "text": "    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HanlinScriptExtensionsTests -Onone @/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.SwiftFileList -DDEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -cxx-interoperability-mode\\=default -Xcc -std\\=gnu++20 -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/clang-module-cache -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F ../../Inputs/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-generated-files.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-own-target-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-project-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-Swift.h -working-directory /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host -experimental-emit-module-separately -disable-cmo",
+      "versions": [
+        "6"
+      ]
+    },
+    {
+      "line": 1287,
+      "text": "    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HanlinScriptExtensionsTests -Onone @/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.SwiftFileList -DDEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap -Xcc -fmodule-map-file\\=/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -cxx-interoperability-mode\\=default -Xcc -std\\=gnu++20 -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/clang-module-cache -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -I /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator -F ../../Inputs/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-generated-files.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-own-target-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-project-headers.hmap -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/DerivedSources -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests-Swift.h -working-directory /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host -experimental-emit-module-separately -disable-cmo",
+      "versions": [
+        "6"
+      ]
+    }
+  ],
+  "runtimeTestsExecuted": 0,
+  "deviceActions": 0,
+  "status": "READ_ONLY_PRODUCT_REVIEW_REQUIRES_SCOPE_ASSESSMENT"
+}

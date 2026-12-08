@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-08T08:08:53.807697+00:00",
+  "status": "PROSPECTIVE_PEER_RECONCILIATION_BEFORE_STAGE",
+  "configFloorBytes": 2147483648,
+  "actualCLIReserveBytes": 2684354560,
+  "components": [
+    {
+      "owner": "Cherri",
+      "bytes": 1610612736,
+      "status": "prospective conditionally prepared; not observed active",
+      "messageID": "msg-41b662d9fdd24be38321182928577c2a"
+    },
+    {
+      "owner": "contingency",
+      "bytes": 1073741824
+    }
+  ],
+  "closed": [
+    "VReader transfer/native",
+    "Share build01",
+    "GSD4",
+    "Lorvex2"
+  ],
+  "sourceRule": "Any new actual admission must be added before dispatch. Fresh original resource/source/ownership guards still required.",
+  "rootAdmissionSHA256": "762bb1728466dd68852e35ebd80c2fb56a0da938a90a8c0574f48e268dcda281",
+  "nativeActions": 0
+}

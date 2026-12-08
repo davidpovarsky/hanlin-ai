@@ -1,0 +1,30 @@
+--- proposal93c8/RUN_CONFIG.json
++++ admitted/RUN_CONFIG.json
+@@ -8,7 +8,7 @@
+   "expectedMethods": 15,
+   "expectedExpandedCases": 19,
+   "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+-  "nativeBuildAuthorized": false,
++  "nativeBuildAuthorized": true,
+   "phases": {
+     "prepare": 90,
+     "generate": 30,
+@@ -73,7 +73,7 @@
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+   "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+-  "purpose": "SOURCE_ONLY_BUILD_ACTIVATION_PROPOSAL: separate immutable controller consuming the actual accepted packaging02 generation. Build flag remains false; no tests or device actions.",
++  "purpose": "ROOT_ADMITTED_ONE_ORIGINAL_PACKAGING02_BUILD180_ONLY; accepted generation/result/project/source remain pinned. No tests, device, installation or distribution.",
+   "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+   "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+   "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+@@ -113,5 +113,9 @@
+     "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-GENERATION-ROOT-INTAKE.json",
+     "sha256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+     "scope": "Actual generation result/project/closure only; not build admission"
++  },
++  "buildAdmissionReference": {
++    "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-BUILD-ADMISSION01.json",
++    "sha256": "762bb1728466dd68852e35ebd80c2fb56a0da938a90a8c0574f48e268dcda281"
+   }
+ }
