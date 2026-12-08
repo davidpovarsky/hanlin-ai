@@ -1,0 +1,24 @@
+[
+  {
+    "aggregatePCPU": 0.0,
+    "aggregateRSSBytes": 1130496,
+    "at": "2026-12-08T13:14:19.404180+00:00",
+    "elapsedSeconds": 0.0014164999999994876,
+    "freeDiskBytes": 42171297792,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 666882048,
+    "ownedProcesses": [
+      {
+        "command": "Python",
+        "pcpu": 0.0,
+        "pgid": 52016,
+        "pid": 52016,
+        "ppid": 51928,
+        "rssBytes": 1130496,
+        "started": "Tue Dec 8 14:14:19 2026",
+        "state": "RNs"
+      }
+    ],
+    "ownerProcessGroup": 52016
+  }
+]

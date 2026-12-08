@@ -1,0 +1,26 @@
+test_api_digest_artifact_id_name_size_and_repository_must_match (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_changed_container_is_rejected_even_with_unchanged_selected_payloads (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_changed_local_run_cannot_reuse_previous_authentication (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_changed_semantically_valid_api_bytes_invalidate_frozen_authentication (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_default_ci_identity_still_requires_actual_same_run_environment (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_exact_origin_containers_and_all_four_outputs_are_qualified (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_extracted_receipt_and_payload_must_match_the_original_container (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_failed_or_partial_payload_is_rejected_even_if_container_digest_is_reanchored (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_failed_overall_workflow_does_not_erase_successful_linux_origin (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_frozen_configuration_keeps_real_origin_separate_from_new_local_run (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_local_receipt_cannot_supply_an_input_from_a_different_ci_attempt (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_local_staging_records_local_executor_and_keeps_ci_origin_separate (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_missing_duplicate_failed_or_cross_attempt_linux_job_is_rejected (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_missing_input_file_and_symlinked_container_are_rejected (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_original_source_archive_must_cover_and_match_actual_official_checkout (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_self_consistent_tampered_payload_cannot_change_authenticated_container (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_source_tree_or_controller_hash_drift_is_rejected (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_unqualified_input_root_cannot_replace_authenticated_container_inputs (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_wrong_official_source_api_identity_is_rejected (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_wrong_origin_repository_workflow_attempt_head_or_run_is_rejected (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+test_wrong_receipt_source_or_ci_identity_cannot_be_reanchored (test_swipterm_local_continuation.LocalContinuationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.205s
+
+OK

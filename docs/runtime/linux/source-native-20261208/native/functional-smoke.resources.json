@@ -1,0 +1,140 @@
+[
+  {
+    "aggregatePCPU": 0.0,
+    "aggregateRSSBytes": 1064960,
+    "at": "2026-12-08T13:15:05.343016+00:00",
+    "elapsedSeconds": 0.0018047500000051286,
+    "freeDiskBytes": 41032523776,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1924755456,
+    "ownedProcesses": [
+      {
+        "command": "Python",
+        "pcpu": 0.0,
+        "pgid": 55039,
+        "pid": 55039,
+        "ppid": 51928,
+        "rssBytes": 1064960,
+        "started": "Tue Dec 8 14:15:05 2026",
+        "state": "RNs"
+      }
+    ],
+    "ownerProcessGroup": 55039
+  },
+  {
+    "aggregatePCPU": 56.8,
+    "aggregateRSSBytes": 366346240,
+    "at": "2026-12-08T13:15:10.633385+00:00",
+    "elapsedSeconds": 5.292195250000006,
+    "freeDiskBytes": 40995823616,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 2001510400,
+    "ownedProcesses": [
+      {
+        "command": "Python",
+        "pcpu": 0.0,
+        "pgid": 55039,
+        "pid": 55039,
+        "ppid": 51928,
+        "rssBytes": 40255488,
+        "started": "Tue Dec 8 14:15:05 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "swift-build",
+        "pcpu": 56.8,
+        "pgid": 55059,
+        "pid": 55059,
+        "ppid": 55039,
+        "rssBytes": 326090752,
+        "started": "Tue Dec 8 14:15:06 2026",
+        "state": "RNs"
+      }
+    ],
+    "ownerProcessGroup": 55039
+  },
+  {
+    "aggregatePCPU": 100.0,
+    "aggregateRSSBytes": 715194368,
+    "at": "2026-12-08T13:15:15.945901+00:00",
+    "elapsedSeconds": 10.604725541999997,
+    "freeDiskBytes": 40964378624,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 2033479680,
+    "ownedProcesses": [
+      {
+        "command": "Python",
+        "pcpu": 0.0,
+        "pgid": 55039,
+        "pid": 55039,
+        "ppid": 51928,
+        "rssBytes": 40255488,
+        "started": "Tue Dec 8 14:15:05 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "swift-build",
+        "pcpu": 0.0,
+        "pgid": 55059,
+        "pid": 55059,
+        "ppid": 55039,
+        "rssBytes": 340279296,
+        "started": "Tue Dec 8 14:15:06 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "swift-frontend",
+        "pcpu": 100.0,
+        "pgid": 55158,
+        "pid": 55158,
+        "ppid": 55059,
+        "rssBytes": 324681728,
+        "started": "Tue Dec 8 14:15:12 2026",
+        "state": "RN"
+      },
+      {
+        "command": "swift-plugin-server",
+        "pcpu": 0.0,
+        "pgid": 55158,
+        "pid": 55159,
+        "ppid": 55158,
+        "rssBytes": 9977856,
+        "started": "Tue Dec 8 14:15:12 2026",
+        "state": "SN"
+      }
+    ],
+    "ownerProcessGroup": 55039
+  },
+  {
+    "aggregatePCPU": 0.0,
+    "aggregateRSSBytes": 41271296,
+    "at": "2026-12-08T13:15:21.332762+00:00",
+    "elapsedSeconds": 15.991601291999999,
+    "freeDiskBytes": 40904904704,
+    "memoryFreePercent": 73,
+    "ownAllocatedStorageBytes": 2092740608,
+    "ownedProcesses": [
+      {
+        "command": "Python",
+        "pcpu": 0.0,
+        "pgid": 55039,
+        "pid": 55039,
+        "ppid": 51928,
+        "rssBytes": 40321024,
+        "started": "Tue Dec 8 14:15:05 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "swift",
+        "pcpu": 0.0,
+        "pgid": 55039,
+        "pid": 55201,
+        "ppid": 55039,
+        "rssBytes": 950272,
+        "started": "Tue Dec 8 14:15:21 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 55039
+  }
+]

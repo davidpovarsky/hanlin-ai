@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "go",
+    "mod",
+    "download",
+    "-json"
+  ],
+  "completedAt": "2026-12-08T13:14:18.751397+00:00",
+  "durationSeconds": 1.5409867080000001,
+  "executorKind": "local-native-continuation",
+  "exitCode": 0,
+  "label": "go-mod-download",
+  "observations": [
+    {
+      "aggregatePCPU": 0.0,
+      "aggregateRSSBytes": 163840,
+      "at": "2026-12-08T13:14:17.211849+00:00",
+      "elapsedSeconds": 0.001424624999999402,
+      "freeDiskBytes": 42245124096,
+      "memoryFreePercent": 72,
+      "ownAllocatedStorageBytes": 595664896,
+      "ownedProcesses": [
+        {
+          "command": "go",
+          "pcpu": 0.0,
+          "pgid": 52000,
+          "pid": 52000,
+          "ppid": 51928,
+          "rssBytes": 163840,
+          "started": "Tue Dec 8 14:14:17 2026",
+          "state": "RNs"
+        }
+      ],
+      "ownerProcessGroup": 52000
+    }
+  ],
+  "pid": 52000,
+  "startedAt": "2026-12-08T13:14:17.210443+00:00",
+  "status": "PASS",
+  "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/go-mod-download.stderr.log",
+  "stdout": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/go-modules.json",
+  "timeoutSeconds": 240
+}

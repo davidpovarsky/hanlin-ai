@@ -1,0 +1,75 @@
+{
+  "startedAt": "2026-12-08T13:11:53.756150+00:00",
+  "status": "PASS",
+  "scope": "synthetic nested-session process ownership only; no native build or engine",
+  "launcherSHA256": "b4b7c1bae899de8340b7fdff4a77ec44cd5d152ade9b9a3dee75e7401d67fc75",
+  "parentPID": 51502,
+  "nestedSessionPID": 51504,
+  "unrelatedOwnFixturePID": 51501,
+  "unrelatedFixtureSurvived": true,
+  "observations": [
+    {
+      "pid": 51502,
+      "ppid": 51498,
+      "pgid": 51502,
+      "rssBytes": 10027008,
+      "pcpu": 0.0,
+      "state": "Ss",
+      "started": "Tue Dec 8 14:11:53 2026",
+      "command": "Python"
+    },
+    {
+      "pid": 51504,
+      "ppid": 51502,
+      "pgid": 51504,
+      "rssBytes": 2572288,
+      "pcpu": 0.0,
+      "state": "Rs",
+      "started": "Tue Dec 8 14:11:53 2026",
+      "command": "Python"
+    }
+  ],
+  "cleanupSignals": [
+    {
+      "pid": 51502,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGSTOP"
+    },
+    {
+      "pid": 51504,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGSTOP"
+    },
+    {
+      "pid": 51502,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGSTOP"
+    },
+    {
+      "pid": 51504,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGSTOP"
+    },
+    {
+      "pid": 51502,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGSTOP"
+    },
+    {
+      "pid": 51504,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGSTOP"
+    },
+    {
+      "pid": 51504,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGTERM+SIGCONT"
+    },
+    {
+      "pid": 51502,
+      "started": "Tue Dec 8 14:11:53 2026",
+      "signal": "SIGTERM+SIGCONT"
+    }
+  ],
+  "completedAt": "2026-12-08T13:11:54.205329+00:00"
+}
