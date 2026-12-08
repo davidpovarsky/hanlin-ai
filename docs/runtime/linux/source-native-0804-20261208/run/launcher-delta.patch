@@ -1,7 +1,7 @@
-diff --git a/Users/m1/builds/hanlin-linux-native-0804-ff770f81/source/docs/runtime/linux/source-native-20261208/run/execute-local-ci3.py b/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804.py
-index 63c8419..8499d96 100644
+diff --git a/Users/m1/builds/hanlin-linux-native-0804-ff770f81/source/docs/runtime/linux/source-native-20261208/run/execute-local-ci3.py b/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804-r2.py
+index 63c8419..640ec51 100644
 --- a/Users/m1/builds/hanlin-linux-native-0804-ff770f81/source/docs/runtime/linux/source-native-20261208/run/execute-local-ci3.py
-+++ b/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804.py
++++ b/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804-r2.py
 @@ -13,14 +13,16 @@ import sys
  import tarfile
  import time
@@ -11,16 +11,16 @@ index 63c8419..8499d96 100644
 -SOURCE, OUTPUT = ROOT / 'source', ROOT / 'evidence/native-r2'
 +ROOT = Path('/Users/m1/builds/hanlin-linux-native-0804-ff770f81')
 +CONTROL = ROOT / 'source'
-+SOURCE, OUTPUT = ROOT / 'upstream-source', ROOT / 'evidence/native'
++SOURCE, OUTPUT = ROOT / 'upstream-source', ROOT / 'evidence/native-r2'
  HELPER = CONTROL / 'Scripts/Runtime/swipterm-source-poc.py'
--SPEC = ROOT / 'local-spec-r2.json'
-+SPEC = ROOT / 'local-spec.json'
+ SPEC = ROOT / 'local-spec-r2.json'
  RSS_CAP = 6 * 1024**3
- OWN_STORAGE_CAP = 6 * 1024**3
+-OWN_STORAGE_CAP = 6 * 1024**3
 -FREE_DISK_FLOOR = 12 * 1024**3
++OWN_STORAGE_CAP = 3 * 1024**3
 +FREE_DISK_FLOOR = 6 * 1024**3
-+CAPACITY_PLAN = ROOT / 'capacity-plan.json'
-+CAPACITY_PLAN_SHA256 = '79bd5405d7433a5ac866b2926be5dfced611254e0d3eae968e39796274a857c0'
++CAPACITY_PLAN = ROOT / 'capacity-plan-r2.json'
++CAPACITY_PLAN_SHA256 = 'cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d'
  START = time.monotonic()
  ALL_LIMIT = 2400
  
@@ -54,7 +54,7 @@ index 63c8419..8499d96 100644
  
 -result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-ci3-ff770f81-20261208-r2',
 -          'sourceRevision': '05619decd1b7af167232d589cbd9081931d2ad51', 'executorID': 'host_4b47bdb65d00e49d',
-+result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-0804-ff770f81-20261208-01',
++result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-0804-ff770f81-20261208-02',
 +          'sourceRevision': '3e36254af48c34214e739f5b5a0c09ae220a49ca', 'executorID': 'host_4b47bdb65d00e49d',
            'executorKind': 'local-native-continuation', 'originalGitHubWorkflowPassed': False,
            'distributionAllowed': False, 'productAcceptance': False, 'physicalDeviceAcceptance': False}

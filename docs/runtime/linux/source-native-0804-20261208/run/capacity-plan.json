@@ -1,7 +1,7 @@
 {
-  "createdAt": "2026-12-08T14:42:23.652673+00:00",
+  "createdAt": "2026-12-08T14:44:43.871143+00:00",
   "deadlineSeconds": 2400,
-  "decisionBasis": "Previous same original native producer allocated2.173GB and peak1.221GB; reserve3GiB incremental own plus2GiB peer growth and6GiB free disk. The pre-existing12GiB floor is replaced by this measured budget, retaining6GiB own hard cap and6GiB runtime disk floor. No idle-host, build-count or load-average admission gate. Low free-pages alone is not declared exhaustion; resource samples and own hard caps are retained.",
+  "decisionBasis": "The prior original0801 recipe/toolchain campaign (producer05619) allocated2.173GB with peak1.221GB RSS. The audited0804 source changes netstack code while keeping these original producer recipes and Go toolchain unchanged; this is an estimate, not an0804 measurement. Budget3GiB additional own plus2GiB peer growth and6GiB reserved free disk; total owned allocated-storage hard cap3GiB is stricter than the projected additional budget. Start requires11GiB; runtime disk floor6GiB. No idle-host, build-count or load-average admission gate. A low free-pages observation alone is not labeled exhaustion; resource observations and explicit hard limits are retained.",
   "distributionAllowed": false,
   "expectedNativePeakRSSBudgetBytes": 2147483648,
   "goParallelism": 2,
@@ -10,14 +10,16 @@
     "maximumOwnRSSBytes": 1221427200,
     "minimumMemoryFreePercent": 72,
     "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/outcome-r2.json",
-    "sha256": "7624834b39aa24e8f9167ac7837f4bdecc9e0fd37fa608c1a8bf6110faa39607"
+    "producerRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+    "sha256": "7624834b39aa24e8f9167ac7837f4bdecc9e0fd37fa608c1a8bf6110faa39607",
+    "sourceProfile": "original-0801"
   },
   "hostPhysicalMemoryBytes": 17179869184,
   "minimumRuntimeFreeDiskBytes": 6442450944,
   "minimumStartFreeDiskBytes": 11811160064,
   "nativeCProducerParallelism": "unchanged official runtime.NumCPU(); host10",
   "ownNice": 10,
-  "ownedAllocatedStorageCapBytes": 6442450944,
+  "ownedAllocatedStorageCapBytes": 3221225472,
   "ownedRSSHardCapBytes": 6442450944,
   "peer": "source-mode govulncheck original0804, nice19/GOMAXPROCS1/-p1; <=360s",
   "peerPeakRSSBudgetBytes": 3221225472,

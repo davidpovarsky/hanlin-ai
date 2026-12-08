@@ -1,8 +1,8 @@
 {
   "status": "SYNTAX_AND_PROVEN_WATCHDOG_SOURCE_IDENTITY_CHECKED",
   "originalLauncherSHA256": "b4b7c1bae899de8340b7fdff4a77ec44cd5d152ade9b9a3dee75e7401d67fc75",
-  "launcherSHA256": "8156b19fb239c578e7f4c7122e7e22985a4f39a458c9ae9e0be034d79824a8d2",
-  "capacityPlanSHA256": "79bd5405d7433a5ac866b2926be5dfced611254e0d3eae968e39796274a857c0",
+  "launcherSHA256": "a1a1a333de21a364484119f20635a4053b3a28b32e6536b35d700e31725e64c5",
+  "capacityPlanSHA256": "cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d",
   "unchangedOwnershipFunctions": [
     "process_snapshot",
     "owned_processes",
@@ -11,5 +11,6 @@
     "execute except own progress filename",
     "interrupted"
   ],
-  "testsOrNativeExecuted": false
+  "testsOrNativeExecuted": false,
+  "revisionReason": "Correct historical0801 estimate attribution and tighten owned storage cap to3GiB before any native dispatch; preserve initial authentication-only receipt separately."
 }

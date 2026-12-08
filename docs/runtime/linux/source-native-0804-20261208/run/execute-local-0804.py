@@ -15,14 +15,14 @@ import time
 
 ROOT = Path('/Users/m1/builds/hanlin-linux-native-0804-ff770f81')
 CONTROL = ROOT / 'source'
-SOURCE, OUTPUT = ROOT / 'upstream-source', ROOT / 'evidence/native'
+SOURCE, OUTPUT = ROOT / 'upstream-source', ROOT / 'evidence/native-r2'
 HELPER = CONTROL / 'Scripts/Runtime/swipterm-source-poc.py'
-SPEC = ROOT / 'local-spec.json'
+SPEC = ROOT / 'local-spec-r2.json'
 RSS_CAP = 6 * 1024**3
-OWN_STORAGE_CAP = 6 * 1024**3
+OWN_STORAGE_CAP = 3 * 1024**3
 FREE_DISK_FLOOR = 6 * 1024**3
-CAPACITY_PLAN = ROOT / 'capacity-plan.json'
-CAPACITY_PLAN_SHA256 = '79bd5405d7433a5ac866b2926be5dfced611254e0d3eae968e39796274a857c0'
+CAPACITY_PLAN = ROOT / 'capacity-plan-r2.json'
+CAPACITY_PLAN_SHA256 = 'cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d'
 START = time.monotonic()
 ALL_LIMIT = 2400
 
@@ -227,7 +227,7 @@ def helper(operation, *extra):
             '--output', str(OUTPUT), '--local-spec', str(SPEC), *extra]
 
 
-result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-0804-ff770f81-20261208-01',
+result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-0804-ff770f81-20261208-02',
           'sourceRevision': '3e36254af48c34214e739f5b5a0c09ae220a49ca', 'executorID': 'host_4b47bdb65d00e49d',
           'executorKind': 'local-native-continuation', 'originalGitHubWorkflowPassed': False,
           'distributionAllowed': False, 'productAcceptance': False, 'physicalDeviceAcceptance': False}
