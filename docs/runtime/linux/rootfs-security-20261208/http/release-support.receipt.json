@@ -1,0 +1,25 @@
+{
+  "url": "https://alpinelinux.org/releases/",
+  "started_at": "2026-12-08T12:06:26.185454+00:00",
+  "method": "GET",
+  "max_body_bytes": 2097152,
+  "timeout_seconds": 20,
+  "TLS": "system certificate verification enabled",
+  "redirect_policy": "HTTPS official Alpine domains only",
+  "http_status": 200,
+  "final_url": "https://alpinelinux.org/releases/",
+  "headers": {
+    "Server": "nginx",
+    "Date": "Tue, 08 Dec 2026 12:06:26 GMT",
+    "Content-Type": "text/html",
+    "Content-Length": "34766",
+    "Last-Modified": "Tue, 08 Dec 2026 12:04:07 GMT",
+    "ETag": "\"6b17f237-87ce\""
+  },
+  "body_path": "http/release-support.body",
+  "body_bytes": 34766,
+  "body_sha256": "e266f52aa2386cff285ce61f3a0b848e8f7be88d27f2bb52940e9c25186c5dd5",
+  "status": "FETCHED",
+  "finished_at": "2026-12-08T12:06:26.245335+00:00",
+  "elapsed_seconds": 0.05987962499999999
+}
