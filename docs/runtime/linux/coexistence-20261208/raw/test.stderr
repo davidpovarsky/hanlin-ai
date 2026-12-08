@@ -1,0 +1,17 @@
+2026-12-08 13:46:30.933 xcodebuild[41908:83096590] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Testing failed:
+	Missing argument labels '__sigaction_u:sa_mask:sa_flags:' in call
+	Cannot convert value of type 'Int32' to expected argument type '__sigaction_u'
+	Cannot convert value of type 'sigaction' to expected argument type 'Int32'
+	'nil' is not compatible with expected argument type 'sigset_t' (aka 'UInt32')
+	Referencing operator function '==' on 'BinaryInteger' requires that 'sigaction' conform to 'BinaryInteger'
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ OriginalEngineCoexistenceTests.swift /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/package/Tests/CoexistenceTests/OriginalEngineCoexistenceTests.swift (in target 'CoexistenceTests-product' from project 'HanlinLinuxCoexistencePOC')
+	SwiftCompile normal arm64 /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/package/Tests/CoexistenceTests/OriginalEngineCoexistenceTests.swift (in target 'CoexistenceTests-product' from project 'HanlinLinuxCoexistencePOC')
+	Testing workspace HanlinLinuxCoexistencePOC with scheme HanlinLinuxCoexistencePOC-Package
+(3 failures)

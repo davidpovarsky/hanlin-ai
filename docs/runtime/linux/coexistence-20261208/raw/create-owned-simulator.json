@@ -1,0 +1,22 @@
+{
+  "command": [
+    "xcrun",
+    "simctl",
+    "create",
+    "Hanlin-Coexistence-f642c64214",
+    "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+    "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+  ],
+  "startedAt": "2026-12-08T12:46:26.073385+00:00",
+  "timeoutSeconds": 30,
+  "ownedPID": 41899,
+  "ownedProcessGroup": 41899,
+  "timedOut": false,
+  "finishedAt": "2026-12-08T12:46:26.536957+00:00",
+  "seconds": 0.463665417,
+  "exitCode": 0,
+  "stdoutSHA256": "8a5f68d7926fe79f63e6f5152a93ce2e05f8159f39627114bab1b335c82e4a3d",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 37,
+  "stderrBytes": 0
+}

@@ -1,0 +1,26 @@
+{
+  "status": "RAW_OUTPUTS_RETAINED_TEMP_FILES_ABSENT",
+  "nodeJournalOutputPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/C0FBB30A-BED9-400B-B8F8-B14446774032/data/tmp/hanlin-coexistence-B34CF851-614E-43BC-BC57-68352149A719/node/jobs/node/6855a2fe-8dbf-42f5-8833-7ec79e804042/stdout.log",
+  "existsAfterXCTest": false,
+  "fixtureRoot": "/Users/m1/Library/Developer/CoreSimulator/Devices/C0FBB30A-BED9-400B-B8F8-B14446774032/data/tmp/hanlin-coexistence-B34CF851-614E-43BC-BC57-68352149A719",
+  "scope": "No post-exit temporary fixture retention claim; exact raw returned outputs remain in functional JSON and xcresult.",
+  "fixtureExistsAfterXCTest": false,
+  "imageSelectionLimit": "The exact dyld-selected NodeMobile path was not captured; original and signed packaged variants are retained and all Mach-O section payloads match.",
+  "identifiedBuildOutputs": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/DerivedData/Build/Products/Debug-iphonesimulator/CoexistenceTests.xctest/CoexistenceTests",
+      "bytes": 35823376,
+      "sha256": "06132ba3a26f4297470ff3496ae4fb835938ce2de3f98bc42897894b3f77c20c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/DerivedData/Build/Products/Debug-iphonesimulator/CoexistenceTests.xctest/Frameworks/NodeMobile.framework/NodeMobile",
+      "bytes": 99977920,
+      "sha256": "171b76f4cc92f2b0f5a4f3265fd548ea2ea582df8f807d5c6ed6fc74ca279cb8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/DerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinNodeBridge.framework/HanlinNodeBridge",
+      "bytes": 72144,
+      "sha256": "124b523746cffe2570d9e5176c5b92506103195d1b428bf27c35d94ac02a31ff"
+    }
+  ]
+}

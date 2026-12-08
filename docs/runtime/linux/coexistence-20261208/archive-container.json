@@ -1,0 +1,128 @@
+{
+  "status": "CLOSED_LOCAL_CONTAINER_VERIFIED",
+  "startedAt": "2026-12-08T13:00:50.634006+00:00",
+  "finishedAt": "2026-12-08T13:01:19.380265+00:00",
+  "archive": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d.zip",
+  "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195",
+  "bytes": 373965935,
+  "stagingPath": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d",
+  "sourceCommit": "dbcf9637d6e90278fd3b99481236739a5022ebab",
+  "expandedBytes": 825147373,
+  "regularFiles": 29040,
+  "zipMembers": 33475,
+  "appleDoubleMetadataMembers": 0,
+  "criticalFileCount": 23,
+  "zipCRCVerified": true,
+  "criticalPayloadHashesVerified": true,
+  "metadataMethod": "ditto --rsrc --extattr --acl copy; ditto -c -k --sequesterRsrc --keepParent container",
+  "remoteUploadAttempted": false,
+  "remoteRestoreVerified": false,
+  "freeBytesAfter": 43123904512,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/DerivedData/Build/Products/Debug-iphonesimulator/CoexistenceTests.xctest",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/build/CoexistenceTests.xctest"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/DerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinNodeBridge.framework",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/build/PackageFrameworks/HanlinNodeBridge.framework"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/DerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/NodeMobile.framework",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/build/PackageFrameworks/NodeMobile.framework"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/inputs",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/inputs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/receipts",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/receipts"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/Coexistence.xcresult",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/failed-attempt1.xcresult"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "--rsrc",
+        "--extattr",
+        "--acl",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/attempt2-Coexistence.xcresult",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d/passed-attempt2.xcresult"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "-c",
+        "-k",
+        "--sequesterRsrc",
+        "--keepParent",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d",
+        "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d.zip"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

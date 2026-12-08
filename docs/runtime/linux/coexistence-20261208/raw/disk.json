@@ -1,0 +1,19 @@
+{
+  "command": [
+    "df",
+    "-k",
+    "/System/Volumes/Data"
+  ],
+  "startedAt": "2026-12-08T12:44:56.257158+00:00",
+  "timeoutSeconds": 20,
+  "ownedPID": 41597,
+  "ownedProcessGroup": 41597,
+  "timedOut": false,
+  "finishedAt": "2026-12-08T12:44:56.268787+00:00",
+  "seconds": 0.011639749999999616,
+  "exitCode": 0,
+  "stdoutSHA256": "913c5efe866e1825b8c2886ecd8999879ade6df7ef10c4ac078fa8a29c7ffbd2",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 188,
+  "stderrBytes": 0
+}
