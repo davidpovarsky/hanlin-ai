@@ -105,3 +105,18 @@ The POC's controlled mount checks and guest-only loopback leave arbitrary archiv
 4. Only after the required gates clear, integrate through existing RuntimeCore, HanlinRuntimeBroker, SkillRuntimeRegistry and SDK contracts; run genuine cross-engine/integration/regression/load/security/device comparisons without deleting existing engines.
 
 All evidence paths, hashes and exact inputs are indexed in `upstream-provenance-20261208.json` and `Scripts/Runtime/linux-poc/evidence/20261208/manifest.json`. The existing upstream-maintenance lane and comparator lane have distinct owners; this POC introduced neither a duplicate maintenance service nor a production execution subsystem.
+
+## 8. Additional input and retention verification
+
+The four published intermediate assets were subsequently downloaded from original upstream releases, and their byte counts/SHA-256 digests matched GitHub's recorded asset digests. Both published guest/kernel releases target source `6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff`; independent full SHA-256 comparison of their declared git-index inputs against binary producer `05619de...` confirms identical guest and kernel input sets. This validates the recorded upstream cache reuse relationship, not the compiler/environment or a source-rebuild match. Exact URLs, sizes, release metadata and all comparisons are retained in `Scripts/Runtime/linux-poc/evidence/published-stage-assets-20261208/`.
+
+| Published intermediate | SHA-256 |
+|---|---|
+| `initramfs.cpio.gz` | `a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc` |
+| `host.h` | `b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3` |
+| `modules.cpio` | `35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39` |
+| `vmlinux` | `055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea` |
+
+The existing encrypted Development Archive helper successfully offloaded and restored a closed 16,801,273-byte canonical POC ZIP, SHA-256 `22569f11eedce5ecd607a69763d99e2871c847d6b8ede364b6685e989fe8cb22`. A first attempt failed with an external shared-client Drive quota response; one bounded immutable retry succeeded. Restore to a new local path verified both the ZIP hash and the canonical executable hash `f73afd...`. No local data was deleted. Failure/success/restore receipts are retained separately in `Scripts/Runtime/linux-poc/evidence/archive-20261208/`; the canonical R5 summary remains unchanged.
+
+A separate benchmark command mode and one actual mode validation were added after the canonical functional probe. They preserve original upstream engine code, reject reused writable images, validate the complete shared-workload output and expose command time separately from bounded output drain. They do not modify the canonical R5 receipt. Same-host paired engine sampling belongs to the independent comparator lane.

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "evidence",
+    "--subpath",
+    "hanlin-linux/conv-ff770f81/canonical-414127e4b",
+    "--source",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/closed-canonical-poc-414127e4b.zip"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "2026/12/08 11:50:25 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/08 11:50:28 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/08 11:50:29 CRITICAL: Failed to create file system for destination \"dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/canonical-414127e4b/\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\narchive-object: CalledProcessError Command '['/Users/m1/.local/bin/rclone', 'copyto', '/Users/m1/builds/hanlin-linux-poc-ff770f81/closed-canonical-poc-414127e4b.zip', 'dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/canonical-414127e4b/closed-canonical-poc-414127e4b.zip', '--immutable', '--no-traverse', '--transfers', '1', '--checkers', '2', '--retries', '2', '--low-level-retries', '3']' returned non-zero exit status 1.\n"
+}
