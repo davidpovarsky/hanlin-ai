@@ -1,0 +1,48 @@
+test_all_actual_tables_and_unchanged_inputs_are_required (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_archive_hash_mismatch_writes_nothing (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_exact_selected_inputs_stream_to_private_directory (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_existing_input_directory_is_never_trusted_or_replaced (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_input_sources_survive_missing_generated_tables_without_fake_pass (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_member_count_and_expanded_bounds_are_enforced (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_missing_real_notice_or_changed_member_hash_is_rejected (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_shared_darwin_cache_or_symlink_override_cannot_be_used (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_traversal_symlinks_and_duplicate_archive_entries_fail_closed (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_changed_executable_cannot_be_labeled_as_successfully_executed (test_linux_source_poc.ExecutedBinaryRetentionTests) ... ok
+test_oversized_executable_is_rejected_before_reading_or_copying (test_linux_source_poc.ExecutedBinaryRetentionTests) ... ok
+test_retained_bytes_match_the_pre_execution_fingerprint (test_linux_source_poc.ExecutedBinaryRetentionTests) ... ok
+test_binary_wrong_go_version_changed_checksum_or_replacement_is_rejected (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_bootstrap_graph_captures_older_requirements_and_actual_tool_identities_offline (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_cache_path_symlink_and_unexpected_path_cannot_supply_sources (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_cache_zip_tampering_is_detected_even_when_metadata_and_ziphash_appear_valid (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_changed_module_manifest_or_source_pins_fail_closed (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_malformed_module_identity_preserves_explicit_unavailable_receipt (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_missing_bootstrap_cache_is_partial_without_network_fallback (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_native_failure_still_attempts_bootstrap_retention_and_remains_failed (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_partial_download_retains_valid_source_but_never_reports_complete (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_root_sources_are_authenticated_and_retained_before_any_producer (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_truncated_complete_json_cannot_hide_an_unretained_declared_requirement (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_zip_expansion_limit_precedes_member_read (test_linux_source_poc.GoInputRetentionTests) ... ok
+test_artifact_size_bound_precedes_read (test_linux_source_poc.InputEvidenceTests) ... ok
+test_changed_input_bytes_fail_before_any_staging (test_linux_source_poc.InputEvidenceTests) ... ok
+test_exact_four_same_run_outputs_are_staged_and_receipted (test_linux_source_poc.InputEvidenceTests) ... ok
+test_existing_native_input_is_never_overwritten (test_linux_source_poc.InputEvidenceTests) ... ok
+test_failed_stage_cannot_qualify_even_with_all_files (test_linux_source_poc.InputEvidenceTests) ... ok
+test_guest_records_actual_e2fsprogs_notice_layout_without_top_level_copying (test_linux_source_poc.InputEvidenceTests) ... ok
+test_missing_actual_run_identity_is_rejected (test_linux_source_poc.InputEvidenceTests) ... ok
+test_missing_and_extra_output_inventory_is_rejected (test_linux_source_poc.InputEvidenceTests) ... ok
+test_missing_last_input_stages_nothing (test_linux_source_poc.InputEvidenceTests) ... ok
+test_missing_notice_preserves_producer_output_but_cannot_qualify (test_linux_source_poc.InputEvidenceTests) ... ok
+test_missing_uuid_notice_is_not_covered_by_top_level_notice (test_linux_source_poc.InputEvidenceTests) ... ok
+test_other_source_run_attempt_or_workflow_cannot_qualify (test_linux_source_poc.InputEvidenceTests) ... ok
+test_oversized_receipt_is_rejected_without_reading_it (test_linux_source_poc.InputEvidenceTests) ... ok
+test_skipped_producer_retains_failure_receipt_without_pass (test_linux_source_poc.InputEvidenceTests) ... ok
+test_symbolic_input_file_is_rejected (test_linux_source_poc.InputEvidenceTests) ... ok
+test_hosted_read_only_jobs_preserve_original_producer_commands (test_linux_source_poc.WorkflowRoutingTests) ... ok
+test_new_operation_cannot_enter_any_existing_mutating_or_shared_mac_path (test_linux_source_poc.WorkflowRoutingTests) ... ok
+test_original_operation_routing_is_preserved (test_linux_source_poc.WorkflowRoutingTests) ... ok
+test_private_aarchmrs_override_and_preproducer_retention_are_wired (test_linux_source_poc.WorkflowRoutingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.233s
+
+OK

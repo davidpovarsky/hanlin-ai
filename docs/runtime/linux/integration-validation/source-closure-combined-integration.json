@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-08T11:58:42.213742+00:00",
+  "head": "21679cb3f5c41e98d94f080499b63420b142e787",
+  "integratedLog": [
+    "21679cb3f5c41e98d94f080499b63420b142e787 docs(runtime): audit exact Go module license evidence",
+    "47f2e00383d93b9b491c161fe54c8e2630a99296 Retain raw source-closure control results including Darwin failure",
+    "1a3a92169ab871b885df57cc25290e99d16288e7 Retain authenticated original producer inputs and bootstrap graphs",
+    "9348337e9a5c65b66a8bdc766238779a351bd3e2 test(runtime): retain soak process identity and exception cleanup",
+    "62d515110c78b9de47ded98bae051135d471c1a5 test(runtime): add bounded original-runtime soak mode"
+  ],
+  "codeWhitespaceExit": 0,
+  "rawNoticeWhitespace": "Original legal texts and exact source prefixes intentionally retained byte-for-byte; broad diff check reported original trailing whitespace/blank final lines. No source text normalized.",
+  "testExit": 0,
+  "testLogSHA256": "7c32b0dc18d5457266750a69febd5e27ba3cf4f8ad3da2ae506fdd5cbac8d4bc",
+  "testSummary": [
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 43 tests in 0.233s",
+    "",
+    "OK"
+  ],
+  "credentialShapeScan": {
+    "files": 184,
+    "hits": []
+  }
+}
