@@ -189,7 +189,7 @@ def validate_spec(args):
     return spec, raw
 
 
-def authenticate_api(body, headers, row, candidate):
+def authenticate_api(body, headers, row, candidate, remaining_decoded):
     content = unique_json(body)
     require(type(content) is dict, 'Expected official file API object')
     required = ('file_name', 'file_path', 'size', 'encoding', 'content', 'content_sha256',
@@ -200,6 +200,8 @@ def authenticate_api(body, headers, row, candidate):
     require(content['ref'] == revision and content['commit_id'] == revision, 'API exact revision identity mismatch')
     require(content['encoding'] == 'base64' and type(content['content']) is str, 'API encoding mismatch')
     require(type(content['size']) is int and 0 <= content['size'] <= MAX_DECODED, 'Decoded file size invalid/oversize')
+    require(type(remaining_decoded) is int and 0 <= remaining_decoded <= MAX_DECODED_AGGREGATE
+            and content['size'] <= remaining_decoded, 'Remaining decoded-byte budget exceeded before decode')
     require(type(content['execute_filemode']) is bool, 'API file-mode field')
     for key in ('blob_id', 'commit_id', 'last_commit_id'):
         require(type(content[key]) is str and re.fullmatch(r'[0-9a-f]{40}', content[key]), 'Invalid Git identity field')
@@ -207,7 +209,11 @@ def authenticate_api(body, headers, row, candidate):
     # GitLab may wrap base64 at newline boundaries; permit only those ASCII
     # separators and retain the original JSON bytes unchanged.
     compact = content['content'].replace('\n', '').replace('\r', '')
-    require(len(compact) <= 4 * ((MAX_DECODED + 2) // 3), 'Encoded payload exceeds decoded bound')
+    require(len(compact) == 4 * ((content['size'] + 2) // 3), 'Encoded payload does not match declared size')
+    padding = (-content['size']) % 3
+    require((padding == 0 and '=' not in compact)
+            or (padding > 0 and compact.endswith('=' * padding) and '=' not in compact[:-padding]),
+            'Base64 padding does not match declared decoded size')
     decoded = base64.b64decode(compact, validate=True)
     require(len(decoded) == content['size'] and sha(decoded) == content['content_sha256'], 'Decoded byte/SHA identity mismatch')
     git_blob = hashlib.sha1(b'blob ' + str(len(decoded)).encode() + b'\0' + decoded).hexdigest()
@@ -309,7 +315,8 @@ def request_once(opener, out, number, row, candidate, aggregate, decoded_aggrega
         require(status == 200, 'Terminal HTTP status without alternate/retry: ' + str(status))
         content_type = safe_headers.get('content-type', '').split(';', 1)[0].strip().lower()
         require(content_type == 'application/json', 'Expected official JSON content type')
-        decoded, identity = authenticate_api(bytes(body), safe_headers, row, candidate)
+        decoded, identity = authenticate_api(bytes(body), safe_headers, row, candidate,
+                                              MAX_DECODED_AGGREGATE - decoded_aggregate[0])
         require(decoded_aggregate[0] + len(decoded) <= MAX_DECODED_AGGREGATE, 'Aggregate decoded-byte cap exceeded')
         WRITER.write(target / 'decoded-source.txt', decoded)
         decoded_aggregate[0] += len(decoded)

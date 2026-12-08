@@ -1,16 +1,28 @@
 {
   "entries": [
     {
-      "bytes": 4263,
-      "gitBlobID": "a4d82432d1f388a773763588080193f0420bb2ee",
+      "bytes": 4349,
+      "gitBlobID": "d59e0528f81963f278e267bfb529acbd5ba284a7",
       "path": "README.md",
-      "sha256": "2681c4d8d7e15e6aa31b99344d5f86d0f087e9418c9642af33d11452253eb0ac"
+      "sha256": "21804d1c54bed674a823e6b2aa7c2e7e6e430e9e52b21cedb4e892561d4f89f5"
     },
     {
-      "bytes": 27045,
-      "gitBlobID": "15ef7d80bf72ab79cb3d8819316dd859b8410ce0",
+      "bytes": 27626,
+      "gitBlobID": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
       "path": "collect_support.py",
-      "sha256": "78ec2cce871964e59526137fe2b78cab6453e796fc5f630dd39d3b10923c0bbf"
+      "sha256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4"
+    },
+    {
+      "bytes": 2274,
+      "gitBlobID": "0346a776becadc44fbbe8e67aec09d4e4b66da1d",
+      "path": "decoded-bound-correction.diff",
+      "sha256": "e4e8859e5417716c4f81d7f35c5437fd36dc755667699ffaf4c375208d2b0372"
+    },
+    {
+      "bytes": 1374,
+      "gitBlobID": "dde61ed509da6cfcccc5142c7c29342fe6eee2b9",
+      "path": "decoded-bound-correction.json",
+      "sha256": "784d854ed358f89c32389c4fdcc0ab13377c2a9fe384e201fa53e92548f7775b"
     },
     {
       "bytes": 561,
@@ -26,18 +38,19 @@
     },
     {
       "bytes": 1341,
-      "gitBlobID": "d149c05eded66c68c6bbcd93b903df51f4e7c7f2",
+      "gitBlobID": "2365925cd3cb72aef14fc811cc9b1099c54be8a3",
       "path": "reuse-analysis.json",
-      "sha256": "dfb5510e3aaf0e71560a14a09009989ad2620ed692b7ad75b275e0ee448ef7c8"
+      "sha256": "ca315f4c24dabe8b1d5e0ebdb7fd03f0a7e0acd17ae4ded52c6064c8915e2a19"
     },
     {
       "bytes": 16363,
-      "gitBlobID": "dd02dd82e4c00cc86000ff380ea22426bb4d9c74",
+      "gitBlobID": "b04da4a8059b94cfb6feceaa04aacc23f6e6a346",
       "path": "specification.json",
-      "sha256": "a5e5e3d40375796c3d119963bb166069a7d605d8b9ab76a5956587c3360bb3ec"
+      "sha256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee"
     }
   ],
   "excludes": "manifest.json itself",
+  "previousFreezeCommit": "c9b8ea0d81e8e3dfc0d8669610229e47ad84a4c6",
   "schema": 1,
   "state": "PRE_EXECUTION_SOURCE_FREEZE"
 }

@@ -1,0 +1,27 @@
+{
+  "changedFunctionASTs": [
+    "authenticate_api",
+    "request_once"
+  ],
+  "collectorImportedOrExecuted": false,
+  "diffSHA256": "e4e8859e5417716c4f81d7f35c5437fd36dc755667699ffaf4c375208d2b0372",
+  "networkRequests": 0,
+  "newCollectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+  "newSpecSHA256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee",
+  "oldCollectorSHA256": "78ec2cce871964e59526137fe2b78cab6453e796fc5f630dd39d3b10923c0bbf",
+  "oldSpecSHA256": "a5e5e3d40375796c3d119963bb166069a7d605d8b9ab76a5956587c3360bb3ec",
+  "originalPreparationRetainedAtPreviousCommit": true,
+  "otherFunctionClassASTsUnchanged": 18,
+  "preparedUTC": "2026-12-08T21:07:44.168967+00:00",
+  "previousFreeze": "c9b8ea0d81e8e3dfc0d8669610229e47ad84a4c6",
+  "rawPatchFormattingObservation": {
+    "rawPatchRetainedByteForByte": true,
+    "reason": "The unmodified raw Git patch contains its required single-space blank context line; no source whitespace error.",
+    "scopedSourceCheck": "git diff --cached --check excluding only decoded-bound-correction.diff",
+    "wholeStagedDiffCheckExitCode": 2
+  },
+  "reason": "Enforce remaining aggregate decoded budget before allocating the next decoded input, and bind canonical base64 length/padding to declared size.",
+  "schema": 1,
+  "tests": 0,
+  "unchangedCopiedUnit1HelperASTs": 14
+}
