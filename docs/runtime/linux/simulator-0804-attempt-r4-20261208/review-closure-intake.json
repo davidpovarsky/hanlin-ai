@@ -1,0 +1,139 @@
+{
+  "R5NativeExecutionAuthorized": false,
+  "atUTC": "2026-12-08T23:53:09.451751+00:00",
+  "current0804SimulatorAccepted": false,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 2735,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/closed/simulator-0804-r4-result-review-manifest.json",
+      "sha256": "d5a8706487811e07d9e5ebffdac51df7e46c43ccd911562c1c66c00b9947227f",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 53175,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/closed/simulator-0804-r4-result-review.json",
+      "sha256": "d8bd4fab2a2fe1000a77b3fbc019c3ff9bdfb3d3efe150f428edf83f5304492f",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 15619,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/close-r4-result-review.py",
+      "sha256": "16e5e172124ed6c4df6cfef3f7aa2d6e6823e64cad3d29c44abb8cca4d398eb9",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 725,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/derivation-self-review-disposition.json",
+      "sha256": "f1ca098999086fc8f24a5266d1305ba3227c0aa7688cfa22cea874bb49daacbf",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 18621,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/derive-r4-result-bindings.py",
+      "sha256": "f9d9fd1518e83a5611045c9b1e4862ca172a17a124ae7072b0e074fc74a3aee4",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 6318,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/derived-r4-result-bindings.json",
+      "sha256": "dd00702e61ac1a0289f38488b1317704e6c46b959e52dd5f070caa85ba881b08",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 464,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/derived-reader-result.json",
+      "sha256": "3f3c7afa68f736ce2521898651b50bc41c01563ae755c41f0c8c01b22d847dc6",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 56431,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/frozen-execution-guard-and-manifest-parity.json",
+      "sha256": "39c72012ce4a411b0b262ce57d77bfc4ff3fdabc4eac3cb9d2b6b4415857d67e",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 34071,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/frozen-generated-admissions-and-custody.json",
+      "sha256": "3dc902d2e2eaea46daec45d7fba6cc61d5dd5617cffff1a18ee82c855b087eb2",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 41893,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/frozen-input-resource-and-device-records.json",
+      "sha256": "50a1dcbb4ca5f207eb0f7d5a8c513573b400c45d41da8a714507dadd22bfb250",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 52377,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/frozen-manifest-and-outcome.json",
+      "sha256": "edc9e48199eb9c660f22092672c0a22ac057e4338307c5a22a127836b9bdacdb",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 3628,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/result-review/simulator-0804-r4-result-observations/frozen-original-text-custody-map.json",
+      "sha256": "53a25f2824a381dad1c3ceab8544671f94f57a78a73c963569e6ef03ccc3c903",
+      "source": "independent frozen actual-result review"
+    },
+    {
+      "bytes": 2393,
+      "path": "docs/runtime/linux/simulator-0804-r4-measurement-diagnosis-20261208/README.md",
+      "scope": "Separate owner retained-source diagnosis/proposal only; not R5 execution or acceptance.",
+      "sha256": "908e2dd2abd52ca59107e7f5fb10f78b5f01c0b69c26a7b98700062f0dc2059a",
+      "sourceCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818"
+    },
+    {
+      "bytes": 5573,
+      "path": "docs/runtime/linux/simulator-0804-r4-measurement-diagnosis-20261208/analysis.json",
+      "scope": "Separate owner retained-source diagnosis/proposal only; not R5 execution or acceptance.",
+      "sha256": "dba8f31a1d0c29894775446770459d9de284f590410ce30be31f0d67f790a7c0",
+      "sourceCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818"
+    },
+    {
+      "bytes": 20622,
+      "path": "docs/runtime/linux/simulator-0804-r4-measurement-diagnosis-20261208/frozen-source-excerpts.json",
+      "scope": "Separate owner retained-source diagnosis/proposal only; not R5 execution or acceptance.",
+      "sha256": "a568ef3553791f7ba5a1ea3df780f1d5d7853867705d54e34cc160f1c2688913",
+      "sourceCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818"
+    },
+    {
+      "bytes": 906,
+      "path": "docs/runtime/linux/simulator-0804-r4-measurement-diagnosis-20261208/manifest.json",
+      "scope": "Separate owner retained-source diagnosis/proposal only; not R5 execution or acceptance.",
+      "sha256": "31cde600af967545722e35d8ca0857754ca13a7ef2e61cb58df7cccb35a49601",
+      "sourceCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818"
+    },
+    {
+      "bytes": 2648,
+      "path": "docs/runtime/linux/simulator-0804-r4-measurement-diagnosis-20261208/proposal.json",
+      "scope": "Separate owner retained-source diagnosis/proposal only; not R5 execution or acceptance.",
+      "sha256": "51e266950feba9c47bcd383df0da45dccbb2836883f5be3401e72b34aa3ca190",
+      "sourceCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818"
+    },
+    {
+      "bytes": 1850,
+      "path": "docs/runtime/linux/simulator-0804-r4-measurement-diagnosis-20261208/retained-evidence-bindings.json",
+      "scope": "Separate owner retained-source diagnosis/proposal only; not R5 execution or acceptance.",
+      "sha256": "448523a830ffc6ddd9b60dc9451f39149170d4830b264a4fcd03deaca1899520",
+      "sourceCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818"
+    },
+    {
+      "bytes": 9802,
+      "path": "docs/runtime/linux/r4-cohort-publication-20261208/ci183-scoped-reuse.json",
+      "sha256": "0e130f90ca08f210b8b584cbff778d7f6783c0597860801669f7e4ef3af812c0",
+      "source": "Exact39-input existingCI183 parity; no tests rerun."
+    }
+  ],
+  "independentR4ResultReview": "CLOSED_NO_BLOCKING_INCONSISTENCY; ACTUAL_FIRST_FAILURE_PRESERVED",
+  "payloadBytes": 329851,
+  "payloadFiles": 19,
+  "peerManifestSHA256": "d5a8706487811e07d9e5ebffdac51df7e46c43ccd911562c1c66c00b9947227f",
+  "peerReportSHA256": "d8bd4fab2a2fe1000a77b3fbc019c3ff9bdfb3d3efe150f428edf83f5304492f",
+  "productAccepted": false,
+  "rawIntakeCommit": "7af662dcaf9eda324141db783be57fc29fee8f90",
+  "rawIntakeSHA256": "cbdff510eaba5de440cd2433f297d1e5c9dec56ce8a86cbfe548cc7620447516",
+  "rawOutcomesUnmodified": true,
+  "rootParent": "e45a85847f8648fe17aaee104a78262b8da9230c",
+  "schema": 1
+}

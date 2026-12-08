@@ -1,0 +1,20 @@
+{
+  "kind": "Independent R4 saved original-text custody relation",
+  "readerScript": "from pathlib import Path\nimport subprocess,json,hashlib,datetime\nroot=Path('/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81');commit='57c3bb8d1b008d10d187e8fc284b4058b386ced8';prefix='docs/runtime/linux/simulator-0804-attempt-r4-20261208'\ndef read(n):\n b=subprocess.run(['git','show',commit+':'+prefix+'/'+n],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15,check=True).stdout\n assert len(b)<100000 and b==(root/prefix/n).read_bytes()\n return b\nmr=read('manifest.json');m={r['path']:r for r in json.loads(mr)['entries']}\nrb=read('retention-observation.json');r=json.loads(rb);rows=r['selected_files'];mapped=[]\nfor x in rows:\n name=x['path'];assert name in m\n assert x['bytes']==m[name]['bytes'] and x['sha256']==m[name]['sha256'],name\n mapped.append({'path':name,'bytes':x['bytes'],'sha256':x['sha256']})\nassert len(mapped)==92 and sum(x['bytes'] for x in mapped)==777888\nprint(json.dumps({'schema':1,'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'commit':commit,'scope':'Missing custody relation checked from two already frozen text records only; no original worktree/input/device/process/byte-payload probe.','retentionSHA256':hashlib.sha256(rb).hexdigest(),'manifestSHA256':hashlib.sha256(mr).hexdigest(),'selectedRecordKeys':sorted(set(k for x in rows for k in x)),'firstSelectedRecord':rows[0],'lastSelectedRecord':rows[-1],'selectedCount':len(mapped),'selectedBytes':sum(x['bytes'] for x in mapped),'all92SelectedCaptureIdentitiesMatchFrozenPublicManifest':True,'remainingPublicPayloads':sorted(set(m)-{x['path'] for x in rows}),'absenceCount':len(r['actual_absences'])},ensure_ascii=False))\n",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_b28855c96dbd44e995c3a6abc7a9531a/script.py"
+    ],
+    "output": "{\"schema\": 1, \"atUTC\": \"2026-12-08T23:48:25.892675+00:00\", \"commit\": \"57c3bb8d1b008d10d187e8fc284b4058b386ced8\", \"scope\": \"Missing custody relation checked from two already frozen text records only; no original worktree/input/device/process/byte-payload probe.\", \"retentionSHA256\": \"bab821504c3c826d001357b44b2ba769d4c36e5ac17b31996d6e2d074e560f24\", \"manifestSHA256\": \"808dfb96d7eb41b80e81a5dc70bfbeb6ffd44331029d1a2d3c96ec2efdacdf65\", \"selectedRecordKeys\": [\"bytes\", \"path\", \"sha256\", \"source_path\"], \"firstSelectedRecord\": {\"bytes\": 371, \"path\": \"inner/Package.resolved\", \"sha256\": \"d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de\", \"source_path\": \"/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/Package.resolved\"}, \"lastSelectedRecord\": {\"bytes\": 4731, \"path\": \"outer/sentinel-job.json\", \"sha256\": \"cf87ceb2784b77f2847b3007a6cfb624090bcc779dcbe02733c924a73dbb9386\", \"source_path\": \"/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r4/sentinel-job.json\"}, \"selectedCount\": 92, \"selectedBytes\": 777888, \"all92SelectedCaptureIdentitiesMatchFrozenPublicManifest\": true, \"remainingPublicPayloads\": [\"README.md\", \"compact-read.json\", \"outcome.json\", \"pre-run-retention-checklist.json\", \"private-custody.json\", \"retention-observation.json\"], \"absenceCount\": 21}",
+    "duration": 0.11,
+    "returncode": 0
+  }
+}
