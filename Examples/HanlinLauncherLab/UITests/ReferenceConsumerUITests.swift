@@ -2,55 +2,6 @@ import XCTest
 
 @MainActor
 final class ReferenceConsumerUITests: XCTestCase {
-    /// Run on an iPhone simulator and on iPad (compact window separately).
-    /// The same physical send target must stay in the input before and after
-    /// opening the tall parameter page, with keyboard and without keyboard.
-    func testComposerSendContainedWithTallParametersRTLAndLTR() {
-        continueAfterFailure = false
-        for ltr in [false, true] {
-            let app = XCUIApplication()
-            app.launchArguments = ["-LabModelControlFixture", "-LabThinkingOverlayFixture"]
-            if ltr { app.launchArguments.append("-LabSentLTR") }
-            app.launch()
-            let body = element(app, "hanlin-organizer-input-body")
-            let send = app.buttons["lab-send"]
-            let model = app.buttons["lab-model-picker-button"]
-            let thinking = app.buttons["lab-thinking-shortcut"]
-            XCTAssertTrue(send.waitForExistence(timeout: 15))
-            func contained() {
-                XCTAssertTrue(body.exists && send.exists)
-                let b = body.frame, s = send.frame
-                XCTAssertGreaterThanOrEqual(s.minX, b.minX - 1)
-                XCTAssertLessThanOrEqual(s.maxX, b.maxX + 1)
-                XCTAssertGreaterThanOrEqual(s.minY, b.minY - 1)
-                XCTAssertLessThanOrEqual(s.maxY, b.maxY + 1)
-                XCTAssertTrue(model.exists && thinking.exists)
-                XCTAssertFalse(s.intersects(model.frame))
-                XCTAssertFalse(s.intersects(thinking.frame))
-                if ltr { XCTAssertGreaterThan(s.midX, b.midX) }
-                else { XCTAssertLessThan(s.midX, b.midX) }
-            }
-            contained()
-            let plus = app.buttons["hanlin-composer-general-menu"]
-            plus.tap()
-            let parameters = app.buttons["lab-tile-parameters"]
-            XCTAssertTrue(parameters.waitForExistence(timeout: 10))
-            if !parameters.isHittable { app.scrollViews["hanlin-composer-page-scroll"].swipeUp() }
-            parameters.tap()
-            XCTAssertTrue(element(app, "lab-temperature").waitForExistence(timeout: 10))
-            contained()
-            capture(ltr ? "compact-parameters-ltr" : "compact-parameters-rtl", app)
-            app.buttons["composer-toolbar-close"].tap()
-            let editor = app.textViews["hanlin-chat-input"]
-            XCTAssertTrue(editor.waitForExistence(timeout: 8))
-            editor.tap()
-            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
-            contained()
-            capture(ltr ? "compact-keyboard-ltr" : "compact-keyboard-rtl", app)
-            app.terminate()
-        }
-    }
-
     func testNativeApprovalAndSources() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -276,6 +227,153 @@ final class SelectedComponentsUITests: XCTestCase {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name; shot.lifetime = .keepAlways; add(shot)
     }
+    /// Run on an iPhone simulator and on iPad (compact window separately).
+    /// The same physical send target must stay in the input before and after
+    /// opening the tall parameter page, with keyboard and without keyboard.
+    func testComposerSendContainedWithTallParametersRTLAndLTR() {
+        continueAfterFailure = false
+        for ltr in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabModelControlFixture", "-LabThinkingOverlayFixture"]
+            if ltr { app.launchArguments.append("-LabSentLTR") }
+            app.launch()
+            let body = element(app, "hanlin-organizer-input-body")
+            let send = app.buttons["lab-send"]
+            let model = app.buttons["lab-model-picker-button"]
+            let thinking = app.buttons["lab-thinking-shortcut"]
+            XCTAssertTrue(send.waitForExistence(timeout: 15))
+            func contained() {
+                let editor = app.textViews["hanlin-chat-input"]
+                XCTAssertTrue(body.exists && send.exists && editor.exists)
+                let e = editor.frame
+                XCTAssertGreaterThanOrEqual(e.minX, body.frame.minX - 1)
+                XCTAssertLessThanOrEqual(e.maxX, body.frame.maxX + 1)
+                XCTAssertGreaterThanOrEqual(e.minY, body.frame.minY - 1)
+                XCTAssertLessThanOrEqual(e.maxY, body.frame.maxY + 1)
+                let b = body.frame, s = send.frame
+                XCTAssertGreaterThanOrEqual(s.minX, b.minX - 1)
+                XCTAssertLessThanOrEqual(s.maxX, b.maxX + 1)
+                XCTAssertGreaterThanOrEqual(s.minY, b.minY - 1)
+                XCTAssertLessThanOrEqual(s.maxY, b.maxY + 1)
+                XCTAssertTrue(model.exists && thinking.exists)
+                XCTAssertFalse(s.intersects(model.frame))
+                XCTAssertFalse(s.intersects(thinking.frame))
+                if ltr { XCTAssertGreaterThan(s.midX, b.midX) }
+                else { XCTAssertLessThan(s.midX, b.midX) }
+            }
+            contained()
+            let plus = app.buttons["hanlin-composer-general-menu"]
+            plus.tap()
+            let parameters = app.buttons["lab-tile-parameters"]
+            XCTAssertTrue(parameters.waitForExistence(timeout: 10))
+            if !parameters.isHittable { app.scrollViews["hanlin-composer-page-scroll"].swipeUp() }
+            parameters.tap()
+            XCTAssertTrue(element(app, "lab-temperature").waitForExistence(timeout: 10))
+            contained()
+            capture(ltr ? "compact-parameters-ltr" : "compact-parameters-rtl", app)
+            app.buttons["composer-toolbar-close"].tap()
+            let editor = app.textViews["hanlin-chat-input"]
+            XCTAssertTrue(editor.waitForExistence(timeout: 8))
+            editor.tap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+            contained()
+            capture(ltr ? "compact-keyboard-ltr" : "compact-keyboard-rtl", app)
+            app.terminate()
+        }
+    }
+
+
+    /// UIKit may hide background accessibility elements while the native popover
+    /// owns focus. Capture the open surface, then verify the same live page,
+    /// values and draft after dismissal (do not reopen the drawer in the test).
+    func testModelPopoverPreservesExpandedParametersAndDraft() {
+        continueAfterFailure = false
+        for ltr in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabModelControlFixture", "-LabThinkingOverlayFixture"]
+            if ltr { app.launchArguments.append("-LabSentLTR") }
+            app.launch()
+            let source = app.buttons["lab-model-picker-button"]
+            XCTAssertTrue(source.waitForExistence(timeout: 15))
+            let editor = app.textViews["hanlin-chat-input"]
+            let draft = editor.value as? String
+            XCTAssertNotNil(draft)
+            app.buttons["hanlin-composer-general-menu"].tap()
+            let parameters = app.buttons["lab-tile-parameters"]
+            XCTAssertTrue(parameters.waitForExistence(timeout: 10))
+            if !parameters.isHittable { app.scrollViews["hanlin-composer-page-scroll"].swipeUp() }
+            parameters.tap()
+            let temperature = element(app, "lab-temperature")
+            let back = app.buttons["lab-composer-back"]
+            XCTAssertTrue(temperature.waitForExistence(timeout: 10))
+            XCTAssertTrue(back.exists)
+            let value = temperature.value as? String
+            let popover = element(app, "hanlin-model-picker-popover")
+            func assertPreserved() {
+                XCTAssertTrue(back.waitForExistence(timeout: 8))
+                XCTAssertTrue(temperature.exists, "Model picker must not close or replace the parameters page")
+                XCTAssertEqual(temperature.value as? String, value)
+                XCTAssertEqual(editor.value as? String, draft)
+            }
+            capture("model-parameters-before-" + (ltr ? "ltr" : "rtl"), app)
+            source.tap()
+            XCTAssertTrue(popover.waitForExistence(timeout: 8))
+            capture("model-parameters-open-" + (ltr ? "ltr" : "rtl"), app)
+            let all = app.buttons["hanlin-model-picker-all-models-button"]
+            XCTAssertTrue(all.waitForExistence(timeout: 8))
+            all.tap()
+            XCTAssertTrue(element(app, "hanlin-model-picker-search").waitForExistence(timeout: 8))
+            let backToModels = app.buttons["hanlin-model-picker-back-button"]
+            XCTAssertTrue(backToModels.waitForExistence(timeout: 8))
+            backToModels.tap()
+            // Use the native dismissal region where exposed. The same
+            // backdrop coordinate is already used by the original picker test.
+            let dismissRegion = app.otherElements["PopoverDismissRegion"].firstMatch
+            if dismissRegion.exists && dismissRegion.isHittable { dismissRegion.tap() }
+            else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.35)).tap() }
+            XCTAssertTrue(popover.waitForNonExistence(timeout: 8))
+            assertPreserved()
+            source.tap()
+            let standard = app.buttons["hanlin-model-picker-option-1"]
+            XCTAssertTrue(standard.waitForExistence(timeout: 8))
+            standard.tap()
+            XCTAssertTrue(popover.waitForNonExistence(timeout: 8))
+            XCTAssertEqual(source.value as? String, "Hanlin Standard")
+            assertPreserved()
+            capture("model-parameters-preserved-" + (ltr ? "ltr" : "rtl"), app)
+            app.terminate()
+        }
+    }
+
+    func testModelPopoverPreservesAttachedDrawer() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabModelControlFixture", "-LabDrawerFixture"]
+        app.launch()
+        let drawer = app.buttons["lab-drawer-handle"]
+        XCTAssertTrue(drawer.waitForExistence(timeout: 15))
+        let chip = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "hanlin-capability-edit-")).firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 10))
+        let identity = chip.identifier
+        let value = drawer.value as? String
+        let frame = drawer.frame
+        let source = app.buttons["lab-model-picker-button"]
+        XCTAssertTrue(source.waitForExistence(timeout: 10))
+        source.tap()
+        let popover = element(app, "hanlin-model-picker-popover")
+        XCTAssertTrue(popover.waitForExistence(timeout: 8))
+        capture("model-over-attached-drawer", app)
+        let standard = app.buttons["hanlin-model-picker-option-1"]
+        XCTAssertTrue(standard.waitForExistence(timeout: 8))
+        standard.tap()
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(drawer.waitForExistence(timeout: 8))
+        XCTAssertEqual(drawer.value as? String, value)
+        XCTAssertEqual(drawer.frame, frame)
+        XCTAssertTrue(app.buttons[identity].exists)
+        capture("model-attachment-drawer-preserved", app)
+    }
+
     func testThinkingAndInferenceControls() {
         continueAfterFailure = false
         let app = XCUIApplication()
