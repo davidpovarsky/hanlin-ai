@@ -1,6 +1,6 @@
 # Original VMM 0804 qualification — frozen pre-execution proposal
 
-Status: source layout and signed inputs authenticated; 35 distinct pure controls passed (30 affected controls executed after review, five unchanged ownership passes reused with source proof). See REVIEW_CORRECTIONS.md. **VMM compilation and guest boot are NOT_RUN at this commit.** This is a bounded internal extension of the existing standalone POC, separate from product admission.
+Status: source layout and signed inputs authenticated; 40 distinct pure controls passed (10 final cleanup controls executed, 30 unchanged receipt/ownership passes reused with source proof). See REVIEW_CORRECTIONS.md and CLEANUP_FINAL.md. **VMM compilation and guest boot are NOT_RUN at this commit.** This is a bounded internal extension of the existing standalone POC, separate from product admission.
 
 Owner: /root/mac2_inventory. Conversation: conv-ff770f81be75451e8b0afb40f1d7e7da. Base: e7f05565a9bc20bf11496e2e289af4d6e2ef970b. Root coordinates execution and archives; no other owner's branch, process, cache, release or source is changed.
 

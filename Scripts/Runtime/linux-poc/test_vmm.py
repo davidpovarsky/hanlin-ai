@@ -203,6 +203,7 @@ class CleanupControls(unittest.TestCase):
             if number == signal.SIGKILL:
                 table.pop(pid, None)
         with mock.patch.object(vmm, "processes", side_effect=lambda **kwargs: dict(table)), \
+             mock.patch.object(vmm, "process_identity", side_effect=lambda pid, **kwargs: table.get(pid)), \
              mock.patch.object(vmm.os, "getpgid", side_effect=ProcessLookupError()), \
              mock.patch.object(vmm.os, "kill", side_effect=kill), mock.patch.object(vmm.os, "killpg") as groups:
             result = vmm.cleanup_owned(launched, owner, known)
@@ -221,6 +222,7 @@ class CleanupControls(unittest.TestCase):
         launched.poll.return_value = 0
         ticks = (number / 4 for number in itertools.count())
         with mock.patch.object(vmm, "processes", side_effect=lambda **kwargs: dict(table)), \
+             mock.patch.object(vmm, "process_identity", side_effect=lambda pid, **kwargs: table.get(pid)), \
              mock.patch.object(vmm.os, "kill"), mock.patch.object(vmm.os, "killpg"), \
              mock.patch.object(vmm.time, "monotonic", side_effect=lambda: next(ticks)), mock.patch.object(vmm.time, "sleep"):
             result = vmm.cleanup_owned(launched, owner, {11: process(11, 10, 11)})
@@ -251,6 +253,60 @@ class CleanupControls(unittest.TestCase):
             vmm.effective_limits({"maximum_owned_allocated_bytes": 3 * vmm.GiB})
         with self.assertRaises(RuntimeError):
             vmm.effective_limits({"minimum_host_free_disk_bytes": vmm.GiB})
+
+    def test_full_snapshot_failure_still_cleans_frozen_cross_session_child(self):
+        owner = process(10, 1, 10)
+        table = {11: process(11, 1, 11)}
+        launched = mock.Mock(pid=10)
+        launched.poll.return_value = 0
+        def kill(pid, number):
+            if number == signal.SIGKILL:
+                table.pop(pid, None)
+        with mock.patch.object(vmm, "processes", side_effect=[dict(table), RuntimeError("full table unavailable"), RuntimeError("full table unavailable")]), \
+             mock.patch.object(vmm, "process_identity", side_effect=lambda pid, **kwargs: table.get(pid)), \
+             mock.patch.object(vmm.os, "kill", side_effect=kill) as killed, mock.patch.object(vmm.os, "killpg"):
+            result = vmm.cleanup_owned(launched, owner, {11: process(11, 10, 11)})
+        self.assertIn(mock.call(11, signal.SIGSTOP), killed.call_args_list)
+        self.assertIn(mock.call(11, signal.SIGKILL), killed.call_args_list)
+        self.assertEqual(result["unresolved_frozen"], [])
+        self.assertEqual(result["frozen_cleanup"][0]["status"], "TERMINATED_RECHECKED")
+        self.assertFalse(result["complete"])  # Lost full-table coverage remains explicit.
+
+    def test_fallback_reused_pid_is_not_killed(self):
+        owner = process(10, 1, 10)
+        table = {11: process(11, 1, 11)}
+        launched = mock.Mock(pid=10)
+        launched.poll.return_value = 0
+        with mock.patch.object(vmm, "processes", side_effect=[table, RuntimeError("table failure"), RuntimeError("table failure")]), \
+             mock.patch.object(vmm, "process_identity", return_value={"pid": 11, "started": "new-owner"}), \
+             mock.patch.object(vmm.os, "kill") as killed, mock.patch.object(vmm.os, "killpg"):
+            result = vmm.cleanup_owned(launched, owner, {11: process(11, 10, 11)})
+        self.assertEqual(killed.call_args_list, [mock.call(11, signal.SIGSTOP)])
+        self.assertEqual(result["frozen_cleanup"][0]["status"], "ORIGINAL_IDENTITY_GONE")
+
+    def test_targeted_lookup_failure_is_explicit_incomplete_cleanup(self):
+        owner = process(10, 1, 10)
+        table = {11: process(11, 1, 11)}
+        launched = mock.Mock(pid=10)
+        launched.poll.return_value = 0
+        with mock.patch.object(vmm, "processes", side_effect=[table, RuntimeError("table failure"), RuntimeError("table failure")]), \
+             mock.patch.object(vmm, "process_identity", side_effect=RuntimeError("targeted lookup unavailable")), \
+             mock.patch.object(vmm.os, "kill") as killed, mock.patch.object(vmm.os, "killpg"):
+            result = vmm.cleanup_owned(launched, owner, {11: process(11, 10, 11)})
+        self.assertFalse(result["complete"])
+        self.assertEqual([row["pid"] for row in result["unresolved_frozen"]], [11])
+        self.assertEqual(killed.call_args_list, [mock.call(11, signal.SIGSTOP)])
+
+    def test_targeted_lookup_rejects_wrong_pid(self):
+        value = mock.Mock(returncode=0, stdout="12 Tue Dec 8 15:00:00 2026\n")
+        with mock.patch.object(vmm.subprocess, "run", return_value=value):
+            with self.assertRaises(RuntimeError):
+                vmm.process_identity(11)
+
+    def test_targeted_lookup_preserves_start_identity(self):
+        value = mock.Mock(returncode=0, stdout="11 Tue Dec 8 15:00:00 2026\n")
+        with mock.patch.object(vmm.subprocess, "run", return_value=value):
+            self.assertEqual(vmm.process_identity(11), {"pid": 11, "started": "Tue Dec 8 15:00:00 2026"})
 
 
 if __name__ == "__main__":
