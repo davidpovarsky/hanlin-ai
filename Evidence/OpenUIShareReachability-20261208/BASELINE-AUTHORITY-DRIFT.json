@@ -1,0 +1,45 @@
+{
+  "reviewedAtUTC": "2026-12-08T04:59:15.507307+00:00",
+  "source": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "authorityCount": 104,
+  "authorityDrift": [
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "recordedSHA256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea",
+      "actualSHA256": "79abe6b19e8e14ebc2f211bcd4d3fe3df343da3917daf7dcde0e6008c00a9b1c"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "recordedSHA256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51",
+      "actualSHA256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
+    },
+    {
+      "path": "Package.swift",
+      "recordedSHA256": "3acb57ed42af18db96ffcc1bd98266376bf2c061510458b65ddaae8ae1ab223b",
+      "actualSHA256": "e5d132dc6ab40525eca10c75d8f65a3ec7502cf8a6d74acafad55d0535ff90db"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "recordedSHA256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c",
+      "actualSHA256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "recordedSHA256": "7e3a1ff682abef2b319a4c428c9da6a4069989872cdbab777479e2eced0d1306",
+      "actualSHA256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "recordedSHA256": "745392896eb986e52c56ececce7eeb1b2f7331bc28733d3580f30c5aa5fbf577",
+      "actualSHA256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+    }
+  ],
+  "originalSourceCheck": "FAILED_BEFORE_INVENTORY_COMPARE",
+  "failure": "Unmapped manifest field drift: actions[] actual inputSchema/outputSchema absent from original producer mapping",
+  "rawLogs": [
+    "baseline-authority-check.stdout.log",
+    "baseline-authority-check.stderr.log"
+  ],
+  "originalAssertKeysPreserved": true,
+  "nativeExecutions": 0
+}

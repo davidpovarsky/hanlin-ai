@@ -1,0 +1,143 @@
+{
+  "createdAtUTC": "2026-12-08T05:06:35.679722+00:00",
+  "sourceCommit": "5f03fa404908d4408411e4ec2083225566a95f76",
+  "baseCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "payloads": [
+    {
+      "path": "BASELINE-AUTHORITY-DRIFT.json",
+      "bytes": 2185,
+      "sha256": "d5e2315befcff049a73ebe7871c856f1d6124d9d8e7772dae48221a9c6e6e000"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4030,
+      "sha256": "1beb7c39f62bb11e2a24dee3b95eb8715217592ba8748d197fae117ea86aefb2"
+    },
+    {
+      "path": "SOURCE-AND-GENERATED.patch",
+      "bytes": 227841,
+      "sha256": "23c7d2a977013229e87a1a76144543ffc9e20a352832a7d340cfe1dff7c06459"
+    },
+    {
+      "path": "SOURCE-COMMIT.json",
+      "bytes": 854,
+      "sha256": "6c3635ef508a06344b0eef2ff112231b2fb52c0685e50a4dde78efb8a77402f4"
+    },
+    {
+      "path": "SOURCE-REVIEW.json",
+      "bytes": 3891,
+      "sha256": "e9a65b29ac02bac63d1c57653390b22fe4d837c5709c2954377cfb36ea8a80b3"
+    },
+    {
+      "path": "WORKTREE-INITIAL-MATERIALIZATION-REFUSAL.json",
+      "bytes": 16590,
+      "sha256": "275354c91fe8dac58498e643694ac1e98812dd34c4c93f9df54c30260a23dd52"
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 1124,
+      "sha256": "d6e3503e86d9845cafd91ea7f821f61a5be00cf24f98e28702458233c7638d37"
+    },
+    {
+      "path": "authority-check01.json",
+      "bytes": 670,
+      "sha256": "1427a759798b93a40db7dac37c51c8ac8089972074f327df8c2f39288330464b"
+    },
+    {
+      "path": "authority-check01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "authority-check01.stdout.log",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b"
+    },
+    {
+      "path": "authority-generate01.json",
+      "bytes": 670,
+      "sha256": "5d9136321ee46c6ce6c7f670258a439eb2a9ca5b1eaa8a4da3d6eb63a4f3846e"
+    },
+    {
+      "path": "authority-generate01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "authority-generate01.stdout.log",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221"
+    },
+    {
+      "path": "baseline-authority-check.stderr.log",
+      "bytes": 1164,
+      "sha256": "be0ca6ac360c20b3e537f0fd9f24ad95055481b3c9a4bd1ca802f3bdfd2c1fdb"
+    },
+    {
+      "path": "baseline-authority-check.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manifest-contracts-tests01.json",
+      "bytes": 516,
+      "sha256": "1c050e2a8f16aa52f12b1b20b00a86e387ec7f99769d4d013dd65e2f65589464"
+    },
+    {
+      "path": "manifest-contracts-tests01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manifest-contracts-tests01.stdout.log",
+      "bytes": 5231,
+      "sha256": "67b89ee008c02322c14afb97db8a3922b11c590fe0ec136bde4e8cc6d64b93df"
+    },
+    {
+      "path": "reachability-check01.json",
+      "bytes": 516,
+      "sha256": "292a3883fb387d0b85e77f75cb138b90754a8e940e5f9c16c922cefe0fca0d99"
+    },
+    {
+      "path": "reachability-check01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reachability-check01.stdout.log",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "path": "reachability-generate01.json",
+      "bytes": 501,
+      "sha256": "c2ee4af0d7be9607671e1953dbc9a1a433b9b3ddb552de77380876ec380961b1"
+    },
+    {
+      "path": "reachability-generate01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reachability-generate01.stdout.log",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "path": "reachability-tests01.json",
+      "bytes": 551,
+      "sha256": "fee874e9196c726d1ef15df66d3562f6d8625e5e8ed24f84bdb97aa5a3f5bf0d"
+    },
+    {
+      "path": "reachability-tests01.stderr.log",
+      "bytes": 1545,
+      "sha256": "2b9e2e22959174f8cbaf8b9710db69f6257afba294f81a147336d523da57c4d9"
+    },
+    {
+      "path": "reachability-tests01.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeExecutions": 0
+}

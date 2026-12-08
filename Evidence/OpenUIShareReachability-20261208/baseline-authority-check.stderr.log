@@ -1,0 +1,11 @@
+file:///mnt/development/projects/worktrees/hanlin-system-surface-catalog-3be487f3/Scripts/Audit/miniapp-manifest-contracts.mjs:56
+    throw new Error('Unmapped manifest field drift: ' + label + '; actual=' + a.join(',') + '; mapped=' + e.join(','));
+          ^
+
+Error: Unmapped manifest field drift: Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift:actions[].; actual=capability,entrypoint,handler,id,inputSchema,outputSchema,title; mapped=capability,entrypoint,handler,id,title
+    at assertKeys (file:///mnt/development/projects/worktrees/hanlin-system-surface-catalog-3be487f3/Scripts/Audit/miniapp-manifest-contracts.mjs:56:11)
+    at addDictionary (file:///mnt/development/projects/worktrees/hanlin-system-surface-catalog-3be487f3/Scripts/Audit/miniapp-manifest-contracts.mjs:74:3)
+    at auditManifestContracts (file:///mnt/development/projects/worktrees/hanlin-system-surface-catalog-3be487f3/Scripts/Audit/miniapp-manifest-contracts.mjs:224:3)
+    at async file:///mnt/development/projects/worktrees/hanlin-system-surface-catalog-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:155:26
+
+Node.js v24.22.0
