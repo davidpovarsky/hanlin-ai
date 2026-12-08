@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796768615.4669728,
+    "duration_s": 12.74,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T22:23:48.242826+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_709b572dd3d2",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receipt\": \"/mnt/development/projects/hanlin-linux-archive-ff770f81/musl-source-transfer-20261208/receipt.json\", \"bytes\": 1378, \"sha256\": \"4afba270ed5304b5e19e779606ccfe21988c3ad6e7b851d454e5f6d7749030da\", \"result\": {\"schema\": 1, \"conversationID\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\", \"startedAtUTC\": \"2026-12-08T22:23:35.839138+00:00\", \"source\": \"/Users/m1/builds/hanlin-linux-musl-source-ff770f81-r1/musl-1.2.6.tar.gz\", \"destination\": \"/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/musl-1.2.6-source.tar.gz\", \"expected\": {\"bytes\": 1082499, \"sha256\": \"d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a\"}, \"cloudUploadAttempted\": false, \"status\": \"PASS_PRIVATE_REPLICA_HASH_VERIFIED\", \"sourceBefore\": {\"bytes\": 1082499, \"sha256\": \"d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a\", \"inode\": 133121394, \"mtime_ns\": 1796767816063693163}, \"destinationPreflight\": {\"freeBefore\": 33699799040, \"reservedNewExclusivePath\": \"/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/musl-1.2.6-source.tar.gz\"}, \"transferPID\": 3246222, \"transferExit\": 0, \"destinationAfter\": {\"bytes\": 1082499, \"sha256\": \"d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a\", \"inode\": 42119692, \"mtime_ns\": 1796768624510761932}, \"sourceAfter\": {\"bytes\": 1082499, \"sha256\": \"d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a\", \"inode\": 133121394, \"mtime_ns\": 1796767816063693163}, \"finishedAtUTC\": \"2026-12-08T22:23:48.200339+00:00\"}}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-08T22:23:35.498370+00:00",
+    "status": "succeeded",
+    "timeout_s": 280,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

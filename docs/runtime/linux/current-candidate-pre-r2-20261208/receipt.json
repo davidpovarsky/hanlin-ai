@@ -1,0 +1,102 @@
+{
+  "requests": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/releases/latest"
+      ],
+      "exit": 0,
+      "finishedUTC": "2026-12-08T22:13:11.412049+00:00",
+      "name": "kit-latest-release",
+      "startedUTC": "2026-12-08T22:13:10.889603+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2052,
+        "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+      }
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/commits/main"
+      ],
+      "exit": 0,
+      "finishedUTC": "2026-12-08T22:13:11.440180+00:00",
+      "name": "kit-main",
+      "startedUTC": "2026-12-08T22:13:10.890833+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 16817,
+        "sha256": "a7b7f4b2ba0ae269c16e15bbebf3128e991135a5edc44febae37d162dab7debe"
+      }
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120804"
+      ],
+      "exit": 0,
+      "finishedUTC": "2026-12-08T22:13:11.446228+00:00",
+      "name": "kit0804-ref",
+      "startedUTC": "2026-12-08T22:13:10.892042+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 384,
+        "sha256": "462d19bfcace7a9e9da8dfd1d52c7f8c28585fdc7170463262baa5d12597cc5b"
+      }
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/releases/473751631"
+      ],
+      "exit": 0,
+      "finishedUTC": "2026-12-08T22:13:11.407089+00:00",
+      "name": "kit-binary-release",
+      "startedUTC": "2026-12-08T22:13:10.892203+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5464,
+        "sha256": "7def1b46038bc94782bd1de2276894bdd812fcad6eadf40968516f367400f759"
+      }
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/pulls/48"
+      ],
+      "exit": 0,
+      "finishedUTC": "2026-12-08T22:13:11.559465+00:00",
+      "name": "own-pr48",
+      "startedUTC": "2026-12-08T22:13:10.893369+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 26429,
+        "sha256": "f09d8ba492b2a6c59923968756ff055164b8eea08f04557bbf56b6d1f137b06f"
+      }
+    }
+  ],
+  "retried": false,
+  "schema": 1,
+  "scope": "One pre-R2 metadata freshness read; no archive content download or native execution"
+}
