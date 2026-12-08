@@ -1,0 +1,54 @@
+{
+  "rawReadObservations": [
+    {
+      "bytes": 2084,
+      "path": "frozen-read-observations/apkVendorParity.json",
+      "sha256": "2600963a27f2d1ed3995dea5d71b70a495abba4b1a8cce882244092dd2f6b260"
+    },
+    {
+      "bytes": 28716,
+      "path": "frozen-read-observations/compatFinalEvidence1.json",
+      "sha256": "f5e29b61ab812977dced794e6f5b0702143cdd5e75c3e99476703db829ecf736"
+    },
+    {
+      "bytes": 15123,
+      "path": "frozen-read-observations/compatFinalReadGuard.json",
+      "sha256": "6f9886f9a432ae0c426b35a9575f2020e15b16af1218476fbd67cc92c2414385"
+    },
+    {
+      "bytes": 33192,
+      "path": "frozen-read-observations/compatFixtureIdentityRead.json",
+      "sha256": "a1c902575cf2703ae000dc919c4e67ebe7f8e5e4f8cf63d6df994a327f0fe8e4"
+    },
+    {
+      "bytes": 16574,
+      "path": "frozen-read-observations/compatFrozenBindings.json",
+      "sha256": "12350c60969b02e1f157f9abc35ac72bbe61ebb383cdd70d9e052b36ebcd68ae"
+    },
+    {
+      "bytes": 11576,
+      "path": "frozen-read-observations/compatIdentityReferenceRead.json",
+      "sha256": "a8248e3a974d6643d580838096f10d6d782e9ba971c9368636b0ecabbbe6ae2b"
+    },
+    {
+      "bytes": 18795,
+      "path": "frozen-read-observations/compatQueryFetchRead.json",
+      "sha256": "ab61ea49e6157e6ef2c115ec89cfe5909be146bfbb3fa5edffa18fd9b52a444e"
+    },
+    {
+      "bytes": 3829,
+      "path": "frozen-read-observations/compatQueryWorldClosure.json",
+      "sha256": "4ee5570f32225bc0190003981ec7c3a707a4a110d014808e28abff460f81505a"
+    },
+    {
+      "bytes": 26421,
+      "path": "frozen-read-observations/compatSwiftPreFreeze.json",
+      "sha256": "0ba4edbc04a3e59019b94b175706db38d61ddc133209ce4f9a8d3632f89d867d"
+    }
+  ],
+  "reviewBytes": 17398,
+  "reviewPath": "closed/frozen-source-review.json",
+  "reviewSHA256": "c5ca8221f202339432db97d606542b548b3eb8f18f1a6fa8e8e116ae9511af3c",
+  "schema": 1,
+  "scope": "Read-only source review custody; no tests, compiler, package or runtime execution"
+}

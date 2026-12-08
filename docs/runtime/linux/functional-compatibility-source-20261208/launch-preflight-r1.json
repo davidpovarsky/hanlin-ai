@@ -1,0 +1,40 @@
+{
+  "bounds": {
+    "consumerBuildJobs": 2,
+    "maximumOwnedAllocationBytes": 1073741824,
+    "maximumOwnedRSSBytes": 2147483648,
+    "minimumFreeDiskBytes": 6442450944,
+    "nice": 19,
+    "operationSecondsIncludingCleanup": 540
+  },
+  "desiredWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81",
+  "finishedUTC": "2026-12-08T17:43:23.296292+00:00",
+  "freeDiskBytes": 56590360576,
+  "hardware": "hw.memsize: 17179869184\nhw.ncpu: 10\n",
+  "jobCountOrCPUIdleUsedAsGate": false,
+  "memoryPressureFreePercent": 66,
+  "observedSwapGrowthBytes": 0.0,
+  "originalInputProofSha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "requirements": {
+    "desiredWorkspaceAbsent": true,
+    "diskMarginAtLeast8GiB": true,
+    "frozenSourceClean": true,
+    "memoryPressureFreeAtLeast20Percent": true,
+    "noExistingOwnedCompatibilityProcess": true,
+    "noObservedSwapGrowth": true,
+    "sourceCommitMatches": true,
+    "specMatches": true,
+    "toolchainCommandsSucceeded": true
+  },
+  "scope": "read-only source/input/SDK/resource/ownership qualification; no build/package/runtime",
+  "sdkPath": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sdkVersion": "27.0",
+  "sourceCommit": "181dd383930693f38ac7d0f995324f30c1f72f63",
+  "specSha256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921",
+  "startedUTC": "2026-12-08T17:43:22.471456+00:00",
+  "status": "GO_FOR_REVIEWED_BOUNDS_PENDING_ROOT_EXECUTION_AUTHORIZATION",
+  "swapAfterBytes": 1175055237.12,
+  "swapBeforeBytes": 1175055237.12,
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcodeVersion": "Xcode 27.0\nBuild version 27A266a"
+}
