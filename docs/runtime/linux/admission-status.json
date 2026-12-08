@@ -47,7 +47,7 @@
     {
       "id": "G4",
       "status": "IN_PROGRESS",
-      "reason": "70same-Mac2 reference invocations and57tooling controls PASS within disclosed host scope. Frozen0801 native30minsoak running since11:50:24UTC; final strictcloseout pending. No physical/product/routing admission.",
+      "reason": "70 same-Mac2 reference invocations and57tooling controls completed. Original0801 actual1800s soak/590cycles/1965operations passed strict closeout; RSS grew66.5MiB within cap. Five shared-host power/thermal samples retained. Full physical/product/energy/routing matrix not accepted.",
       "tasks": [
         "1221274717703468"
       ]
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original Renovate and complete1888manifest inventory executed. CI2 source/runtimePASS;CI3 closure active. Actual cross-release evidence-binding gap being fixed. Newly observed0802 mutable refs under review. Protected updater credentials absent; update/consumer/data rollback acceptance pending.",
+      "reason": "Existing monitor now rejects cross-release POC reuse;48controlsPASS. Latest authenticated0802 candidate separately NOT_RUN with all admissionfalse. CI2 source/functionalPASS;CI3 Apple runner queued. Original full1888manifest run retained; final combined scan pending. Protected updater credentials absent; no update/data-rollback acceptance.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T12:14:55.122373+00:00",
+  "observedAtUTC": "2026-12-08T12:33:31.878810+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -130,12 +130,23 @@
       "CI3 exact successful functional executable retained"
     ],
     "nativeHostSoak": {
-      "status": "RUNNING",
-      "startedAtUTC": "2026-12-08T11:50:24Z",
-      "requestedDurationSeconds": 1800,
-      "completedAcceptance": false,
+      "status": "EXECUTED_PASS",
       "release": "0.2.2026120801",
-      "scope": "one long-lived original JITless runtime;1/2/4 guest concurrency; host-only"
+      "elapsedSeconds": 1800.021896833,
+      "cycles": 590,
+      "workers": 1375,
+      "readyBeforeKillCancellations": 590,
+      "nativeRows": 3148,
+      "failedRows": 0,
+      "hostSamples": 330,
+      "unavailableHostSamples": 0,
+      "initialRSSBytes": 177946624,
+      "finalRSSBytes": 247676928,
+      "externalPeakRSSBytes": 249167872,
+      "leakFreeClaim": false,
+      "summarySHA256": "8049eabc789035590ceecf5be06a2064e4304537318e82a00de1a96878743554",
+      "report": "upstream-gate-native-soak-20261208.md",
+      "physicalDeviceAcceptance": false
     },
     "secondSourceCI": {
       "runID": 48047989349,
@@ -166,9 +177,35 @@
     },
     "newUpstreamRelease": {
       "tag": "0.2.2026120802",
-      "status": "FRESHNESS_AND_MUTABLE_REF_REVIEW",
+      "revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+      "producerRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+      "status": "AUTHENTICATED_CANDIDATE_NOT_ADMITTED",
       "oldReceiptReuseAllowed": false,
-      "nativeCandidateRun": "NOT_RUN"
+      "nativeCandidateRun": "NOT_RUN",
+      "mutableTagObservation": true,
+      "report": "upstream-gate-refresh-20261208.md"
+    },
+    "monitorReleaseBinding": {
+      "controls": 48,
+      "failedBeforeFix": 2,
+      "controlsStatus": "PASS",
+      "result": "CONTENT_HASH_AND_RELEASE_VERIFIED",
+      "automaticPromotion": false
+    },
+    "hostPower": {
+      "samples": 5,
+      "thermal": "5_NOMINAL",
+      "scope": "SharedMac1 brief window; not engine-attributed or physical-device energy",
+      "report": "host-power-20261208/README.md"
+    },
+    "rootfsVendorCoverage": {
+      "status": "PRESENT_WITH_UNRESOLVED_DISPOSITIONS",
+      "exactBusyBoxPotentialTrackerIDs": 3,
+      "backportEvidenceIDs": [
+        "CVE-2026-38754"
+      ],
+      "securityAccepted": false,
+      "report": "rootfs-security-20261208.md"
     }
   }
 }

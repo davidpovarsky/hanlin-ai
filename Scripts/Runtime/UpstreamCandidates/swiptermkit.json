@@ -2,36 +2,36 @@
   "schemaVersion": 1,
   "kind": "native-runtime-monitor",
   "repository": "https://github.com/swipt-automation/SwiptermKit",
-  "sourceRevision": "fa890771f27f9d64760afdaa8b8926522be621ea",
+  "sourceRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
   "mode": "monitor-only",
   "productDependency": false,
   "automaticPromotion": false,
   "otaCodeUpdates": false,
   "release": {
-    "tag": "0.2.2026120801",
-    "revision": "3ddefa0506f162e45c7191497f959726c9530334",
-    "binaryTag": "binary.2efe5362f42b",
-    "binaryTagRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+    "tag": "0.2.2026120802",
+    "revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+    "binaryTag": "binary.ac4d23dd3c3e",
+    "binaryTagRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
     "immutable": false
   },
   "components": [
     {
       "id": "runtime-library",
       "kind": "archive",
-      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwipterm.xcframework.zip",
-      "sha256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
-      "sizeBytes": 24403537,
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.ac4d23dd3c3e/LibSwipterm.xcframework.zip",
+      "sha256": "1dae450aa51a29b36ae74c08282f45301d38ac8bce53854c262cec42ab9b9f19",
+      "sizeBytes": 24421698,
       "license": "GPL-3.0-or-later; complete dependency closure requires review",
-      "checksumOrigin": "Official release Package.swift and GitHub asset digest; exact bytes independently checked in the internal POC lane"
+      "checksumOrigin": "Captured exact0802 package manifest, current official asset digest and independently verified downloaded bytes; see upstream-refresh summary at Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/upstream-refresh-summary.json"
     },
     {
       "id": "kernel-framework",
       "kind": "archive",
-      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwiptermKernel.xcframework.zip",
-      "sha256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
-      "sizeBytes": 30842711,
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.ac4d23dd3c3e/LibSwiptermKernel.xcframework.zip",
+      "sha256": "bc50f0f0b4aa5dd27713a70a975c5ba9ceb1c677d41cf0abd039ebd0d4411896",
+      "sizeBytes": 30842705,
       "license": "Kernel and bundled components retain original licenses; linking review open",
-      "checksumOrigin": "Official release Package.swift and GitHub asset digest; exact bytes independently checked in the internal POC lane"
+      "checksumOrigin": "Captured exact0802 package manifest, current official asset digest and independently verified downloaded bytes; see upstream-refresh summary at Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/upstream-refresh-summary.json"
     },
     {
       "id": "kernel-source",
@@ -40,7 +40,7 @@
       "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
       "version": "6.12.120",
       "license": "GPL-2.0-only WITH Linux-syscall-note",
-      "note": "Pin verified in exact official binary producer05619decd1b7af167232d589cbd9081931d2ad51; this is not proof of published binary correspondence."
+      "note": "Current original producer7a52d5dc55677c5a41e33265e63a30bd2bd986d6 retains this exact pin; all3candidate kernel ar member payload sets equal the0801 baseline. This is not full candidate producer or distribution acceptance."
     },
     {
       "id": "e2fsprogs",
@@ -63,29 +63,27 @@
   "gates": {
     "license": {
       "status": "BLOCKED",
-      "reason": "No compatible distribution model or alternate grant established; kernel/wrapper linking and trademark conditions require review"
+      "reason": "No accepted combined distribution model or alternate grant. Root license unchanged; current changed sing-tun and complete kernel/wrapper/source distribution obligations remain open."
     },
     "sourceToBinary": {
-      "status": "IN_PROGRESS",
-      "reason": "Exact original producer source and authenticated e2fsprogs input identified; isolated producer operation prepared in existing CI. Actual source build receipt remains pending."
+      "status": "NOT_RUN",
+      "reason": "No full source chain for exact0802 producer has been admitted. CI2/CI3 validate prior0801 only; original recipes unchanged is not complete input identity."
     },
     "nativePOC": {
-      "status": "EXECUTED_PASS",
-      "reason": "Canonical original macOS JITless native-kernel probe passed all11 concrete checks plus completion on exact R4 source/binary. This observation does not pass physical-device, distribution or Hanlin consumer acceptance.",
-      "evidencePath": "Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json",
-      "evidenceSHA256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e"
+      "status": "NOT_RUN",
+      "reason": "New exact0802 package/asset candidate authenticated; separate original-runtime probe pending. Hash-valid0801 canonical receipt cannot qualify a different release."
     },
     "guestBoundaries": {
-      "status": "IN_PROGRESS",
-      "reason": "Controlled readonly mount/path-escape fixtures and guest loopback passed in canonical POC. Full hostile guest, outbound-network, resource and two-consumer boundary acceptance remain open."
+      "status": "NOT_RUN",
+      "reason": "No executed boundary receipt bound to current0802. Older0801 controlled fixtures are retained historically; full hostile-guest and both-consumer security admission remains open."
     },
     "physicalDevice": {
       "status": "NOT_RUN",
-      "reason": "Both Mac inventories contain simulated records only; physical iPhone/iPad execution has not occurred."
+      "reason": "No physical iPhone/iPad execution for current0802; both Mac inventories contain0physical devices."
     },
     "updateRollback": {
       "status": "NOT_RUN",
-      "reason": "A source-metadata rollback fixture is not native binary/guest-data update and rollback acceptance"
+      "reason": "No native binary/guest-data update and rollback acceptance for current0802; source metadata rollback is insufficient."
     }
   },
   "task": "https://app.asana.com/0/0/1221274717712143",
