@@ -1,0 +1,36 @@
+{
+  "owner": "/root/shortcuts_source",
+  "scope": "Independent read-only source review; no native application or test rerun",
+  "candidateSHA256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+  "originalSHA256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+  "patchSHA256": "cc5eae341917b47a139c526fdc4b8fa8ac24394197ad5da551660a105542eb62",
+  "planSHA256": "737951689c2ed5290cb0f1faf77ab2a2de0d31e2d57a4faede0b5b72865419d6",
+  "fullCandidateAndPatchRead": true,
+  "ownershipFunctionsASTIndependentlyEqual": {
+    "owned_output": true,
+    "key": true
+  },
+  "findings": [],
+  "result": "NO_BLOCKING_SOURCE_FINDING_IN_REVIEWED_DELTA",
+  "checks": [
+    "The base public inventory retains UID/PID/PPID/PGID/RSS/start identity and only short accounting names; the candidate shortlist cannot authorize a signal.",
+    "Kernel-truncated compiler accounting prefixes widen the targeted argv shortlist; known PIDs are selected even if their accounting name differs.",
+    "One CLOCK_MONOTONIC deadline supplies the remaining original one-second budget to both ps calls and final reconciliation.",
+    "Targeted identities must be requested, unique and complete with unchanged UID/PID/start; missing selected PID requires actual ESRCH. EPERM/present/other uncertainty fails closed.",
+    "Original executable and output-path predicates and fresh-before-signal query remain unchanged; no shared service signal route is added."
+  ],
+  "peerSourceUnitEvidence": {
+    "sourceSHA256": "e110553eae4336565a9d1f5a4a3fc644a7e24ad6e9876c672d99c95fb385d39e",
+    "resultSHA256": "9843380db58ed39188a4e5e74b9fd103a6796a67afc1bb70f3734c85c9c9200c",
+    "rawLogSHA256": "e04a7b56533dd932b4f5d614d86cc7e243f404271ed27a227a3c10721d4020f7",
+    "actualMethods": 13,
+    "caseSourceAndFullRawLogRead": true,
+    "kind": "Explicit mocked process-query/signal source checks, not native control acceptance"
+  },
+  "limits": [
+    "No actual Mac observer execution, timeout, signal or cleanup path was run by this review.",
+    "No native19 product tests or SDK runtime results are inferred.",
+    "Actual application needs root-reviewed frozen successor/controller/ownership/resource admission; historical failures remain unchanged."
+  ],
+  "atUTC": "2026-12-08T03:58:24.452078+00:00"
+}

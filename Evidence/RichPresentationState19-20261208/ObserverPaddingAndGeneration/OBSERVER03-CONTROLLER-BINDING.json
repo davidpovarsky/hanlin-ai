@@ -1,0 +1,77 @@
+{
+  "reviewedAtUTC": "2026-12-08T04:22:19.110047+00:00",
+  "status": "SOURCE_ONLY_CONTROLLER_BINDING_NOT_STAGED_OR_EXECUTED",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "oldControllerConfigSHA256": "02f4140af1190f912b83922342084587bb9327fa4e16b50e47f3afbbdc3da8a3",
+  "newControllerConfigSHA256": "9e07ebca5bd13cdfc9bfd23225db6b26fa40dbad4473ebf2d7ee864b2741b578",
+  "newControllerPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-observer03",
+  "fixtureUnchanged": "fixture-lookup02",
+  "fixtureManifestSHA256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+  "preparedLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+  "actualReadonly02ResultSHA256": "af1fe075797f3a337fa0a5c9ed436b536709502649b5144edc248d959df69e74",
+  "actualReadonly02ClosureSHA256": "7d4c40797eef48565bd6afc9e81a1f02e7bc3391c8ced6b83ef81aee88394a2a",
+  "sourceUnit14ResultSHA256": "bb78b13ff56c4b18dd893938e696c048fa2071c255943be36299962112182a03",
+  "sourcePeerReviewSHA256": "01f80685a5cdb00129de25602f68fc4b668d20ea6367c0cb502b18f5a8450b5b",
+  "allowedDelta": "Owned worker4004; runner changes only controller/evidence namespaces; config changes only two file hash/byte entries. All actual resource, native deadline, source/product/header and ownership predicates remain.",
+  "originalRunnerLogicVerifiedByReversingOnlyNamespaceTokens": true,
+  "originalConfigVerifiedAfterRestoringOnlyTwoFileEntries": true,
+  "productsRecopied": 0,
+  "requiredReverification": {
+    "fixturePayloads": 175,
+    "originalInputs": 159,
+    "reusedProducts": 57,
+    "originalHeaderSourceFiles": 80
+  },
+  "nativeBuildAuthorized": false,
+  "testDeviceAuthorized": false,
+  "generationBudgetSeconds": 30,
+  "generationCommand": [
+    "python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-observer03/run_phase.py",
+    "--phase",
+    "generate",
+    "--peer-reserve-bytes",
+    "CURRENT_VERIFIED_OWNER_FORECAST"
+  ],
+  "currentPeerReserveNotYetFrozen": true,
+  "files": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 14055,
+      "sha256": "09f314df867ed596c87dbfc148b652d8b3ab621527c0a8a6f6415268ebb1edd4"
+    },
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2973,
+      "sha256": "9e07ebca5bd13cdfc9bfd23225db6b26fa40dbad4473ebf2d7ee864b2741b578"
+    }
+  ]
+}

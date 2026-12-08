@@ -1,0 +1,82 @@
+{
+  "atUTC": "2026-12-08T04:34:59.511961+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "GENERATION_ACCEPTED_WITH_POSTFLIGHT",
+  "resultSHA256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+  "projectFiles": [
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "oldProjectSHA256": "1404e3c264c4d4d8fd338ae578c179c1ca2223545f814b5b98abc1a7aceb9806",
+  "closure": [
+    {
+      "pid": "ABSENT_ESRCH",
+      "pgid": "ABSENT_ESRCH"
+    },
+    {
+      "pid": "ABSENT_ESRCH",
+      "pgid": "ABSENT_ESRCH"
+    },
+    {
+      "pid": "ABSENT_ESRCH",
+      "pgid": "ABSENT_ESRCH"
+    },
+    {
+      "pid": "ABSENT_ESRCH",
+      "pgid": "ABSENT_ESRCH"
+    }
+  ],
+  "postflight": {
+    "returnCode": 0,
+    "stdout": "{\"utc\": \"2026-12-08T04:34:59.456273+00:00\", \"ownAllocatedBytes\": 101789696, \"ownFiles\": 657, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 24394412032, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 4884.69M  free = 1259.31M  (encrypted)\", \"swapouts\": 23649002, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                   105421.\\nPages active:                                 206694.\\nPages inactive:                               226886.\\nPages speculative:                              3433.\\nPages throttled:                                   0.\\nPages wired down:                             286159.\\nPages purgeable:                                4154.\\n\\\"Translation faults\\\":                    24461836494.\\nPages copy-on-write:                       571507470.\\nPages zero filled:                       14883262558.\\nPages reactivated:                         951717280.\\nPages purged:                               62139127.\\nFile-backed pages:                            174185.\\nAnonymous pages:                              262828.\\nPages stored in compressor:                   554473.\\nPages occupied by compressor:                 186455.\\nDecompressions:                            992749465.\\nCompressions:                             1392127066.\\nPageins:                                   780667927.\\nPageouts:                                    3059788.\\nSwapins:                                    19439460.\\nSwapouts:                                   23649002.\\n\", \"uid\": 501, \"uidProcesses\": 1797, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 869, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 5444517888, \"globalProcesses\": 1993, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 2007, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\", \"probeDiagnosticEvents\": 19, \"probeDiagnosticDroppedEvents\": 0, \"probeDiagnosticSinkError\": null, \"processCountsPolicy\": \"Diagnostic observations only; no count/headroom admission predicates.\"}\n",
+    "stderr": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":4e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.033324}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.033355}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.033372}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.033379}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.037421}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.037458}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.040672}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.040741}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.043973}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.04443}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.04671}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.046752}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.087554}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.087577}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.089944}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.089978}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.095533}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.095731}\n",
+    "sample": {
+      "utc": "2026-12-08T04:34:59.456273+00:00",
+      "ownAllocatedBytes": 101789696,
+      "ownFiles": 657,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 24394412032,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4884.69M  free = 1259.31M  (encrypted)",
+      "swapouts": 23649002,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   105421.\nPages active:                                 206694.\nPages inactive:                               226886.\nPages speculative:                              3433.\nPages throttled:                                   0.\nPages wired down:                             286159.\nPages purgeable:                                4154.\n\"Translation faults\":                    24461836494.\nPages copy-on-write:                       571507470.\nPages zero filled:                       14883262558.\nPages reactivated:                         951717280.\nPages purged:                               62139127.\nFile-backed pages:                            174185.\nAnonymous pages:                              262828.\nPages stored in compressor:                   554473.\nPages occupied by compressor:                 186455.\nDecompressions:                            992749465.\nCompressions:                             1392127066.\nPageins:                                   780667927.\nPageouts:                                    3059788.\nSwapins:                                    19439460.\nSwapouts:                                   23649002.\n",
+      "uid": 501,
+      "uidProcesses": 1797,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 869,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 5444517888,
+      "globalProcesses": 1993,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 2007,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+    }
+  },
+  "errors": [],
+  "nativeCompilation": false,
+  "testsExecuted": 0,
+  "deviceAction": false
+}

@@ -1,0 +1,302 @@
+{
+  "createdAtUTC": "2026-12-08T04:38:33.114168+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "ORIGINAL_GENERATION_AND_SOURCE_OBSERVER_SCOPES_ONLY",
+  "files": [
+    {
+      "path": "ApprovedController/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "ApprovedController/RUN_CONFIG.json",
+      "bytes": 2973,
+      "sha256": "9283b727017d473a64489c0f30f0c12709a71e0b1a66341f3fdffb9c54fb0d0d",
+      "mode": 420
+    },
+    {
+      "path": "ApprovedController/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "ApprovedController/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "mode": 420
+    },
+    {
+      "path": "ApprovedController/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "ApprovedController/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "mode": 420
+    },
+    {
+      "path": "ApprovedController/run_phase.py",
+      "bytes": 15421,
+      "sha256": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/INTAKE-MANIFEST.json",
+      "bytes": 2787,
+      "sha256": "43d31812dc081a19960215d06efc8a2f72eff11cca9690c9c9b0ce8e493a409e",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/OBSERVER03-GENERATE-DISPATCH.json",
+      "bytes": 438,
+      "sha256": "8a2e0ab703c0a691daa26ee7aec25a5d22c4dcc87bff0187079bd18f003308e6",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/OBSERVER03-STAGING.json",
+      "bytes": 2381,
+      "sha256": "5a8969eab6ef71e74c90daffb17fe6014d18a5b22305b133324a5d6c1800e523",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/POSTFLIGHT-AND-GENERATED-PROJECT.json",
+      "bytes": 8052,
+      "sha256": "6278a096f387d5c58a78fbcae2bbe2219eee3120bcebadf6eabe32f6b8e64b08",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/POSTFLIGHT-IDENTITY-CORRECTION.json",
+      "bytes": 2249,
+      "sha256": "1ce4c615cfa80c76285f26cc859a11fb1b9bc2d6e5ef67e2b95152a51423aca1",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/PREFLIGHT.json",
+      "bytes": 8326,
+      "sha256": "95e1d136ca49a129763dd21cd23eb3b5723ba04df231edc129b877c79807cec0",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 4024,
+      "sha256": "cfe4724e60ea6f0d463e06e182dd035aa5e752b240d15e85fc322d43b210939b",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/RESOURCE-ADMISSION-SECOND.json",
+      "bytes": 4027,
+      "sha256": "dd2baacb6cd820457145c26e209b9cb43cbd52d0a7b4634f5fa79ef96963baed",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/RESULT.json",
+      "bytes": 8083,
+      "sha256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/execution-generate-observer03/native.log",
+      "bytes": 229,
+      "sha256": "c5ac96fe1591a6622e03c149c5fe1a761f3eef5efb9137f4921d31bdd5683939",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "mode": 420
+    },
+    {
+      "path": "NativeGeneration/fixture-lookup02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1",
+      "mode": 420
+    },
+    {
+      "path": "OBSERVER03-BINDING.patch",
+      "bytes": 1994,
+      "sha256": "5a82601872270846b4c26cb8050f0f43ff187ce0279f59235772d995d97333ed",
+      "mode": 420
+    },
+    {
+      "path": "OBSERVER03-CONTROLLER-BINDING.json",
+      "bytes": 3462,
+      "sha256": "6009373a17918fa6beb0efb9658dbaa8f3ad587f14ac517503e7fb2a475aec7d",
+      "mode": 420
+    },
+    {
+      "path": "OBSERVER03-DRAIN-CORRECTION.patch",
+      "bytes": 5998,
+      "sha256": "330e2d43ba25ae29b57b987d76554e2ecc4798d89dd160d91d2da3059eca292c",
+      "mode": 420
+    },
+    {
+      "path": "OBSERVER03-DRAIN-REVIEW.json",
+      "bytes": 3376,
+      "sha256": "186b556bbc7f577359df08fa9602cc8c9bf636d710035698291e3bbdf021611f",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/PADDING-CORRECTION.patch",
+      "bytes": 564,
+      "sha256": "e895abd93add81f2ad20c820b65549019e67c73439ab7186625678d544bb68ea",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/PADDING-TEST.patch",
+      "bytes": 1351,
+      "sha256": "eec6e79a16d5cc813c991186124539e04159a7b56eecc71310d458577545e840",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/READONLY02-DELTA.patch",
+      "bytes": 1613,
+      "sha256": "b4dd3cb360f07f7f27f468c20915f48366364fbad1e3d68aadde088a28a1921d",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/READ_ONLY_OS_PROPOSAL.json",
+      "bytes": 1414,
+      "sha256": "d35c7c54fb4b68e7e4fb215b3463692240ecd61ca572f356a0918fe5d0d9abbc",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/RESULT.json",
+      "bytes": 561,
+      "sha256": "bb78b13ff56c4b18dd893938e696c048fa2071c255943be36299962112182a03",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/REVIEW.json",
+      "bytes": 2335,
+      "sha256": "69528f2314cece44a514cb7f032ee563854c15cb426ef536ca46aec803672583",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/actual-os-observation01/READBACK-AND-CLOSURE.json",
+      "bytes": 1442,
+      "sha256": "8d8a1090b21092a8d8a19b98b703e35ebb229c1c10994e3d4ab895ddc6855233",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/actual-os-observation01/RESULT.json",
+      "bytes": 1642,
+      "sha256": "e91522cc93044f4afa740cc014988b546ad18358b700f549f2ef4df3af1f1e11",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/actual-os-observation02/READBACK-AND-CLOSURE.json",
+      "bytes": 1691,
+      "sha256": "7d4c40797eef48565bd6afc9e81a1f02e7bc3391c8ced6b83ef81aee88394a2a",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/actual-os-observation02/RESULT.json",
+      "bytes": 1630,
+      "sha256": "af1fe075797f3a337fa0a5c9ed436b536709502649b5144edc248d959df69e74",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/observe_once.py",
+      "bytes": 3028,
+      "sha256": "ae49610177c9d6e6e2f1c2cdc92dad636248aeee84fe02151e5fbc4a8c187c1e",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/padded-baseline01/RESULT.json",
+      "bytes": 560,
+      "sha256": "777f97564b47cdf5ec8347dabcabe41252da82796d5d1f03b7d680fa47f0dce2",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/padded-baseline01/owned_workers.py",
+      "bytes": 7818,
+      "sha256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/padded-baseline01/stderr.log",
+      "bytes": 3042,
+      "sha256": "4c779f2dac0124c97b8865f1740e543ff1be7b798b71cde8393afc6d3f8b2487",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/padded-baseline01/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/padded-baseline01/test_observer_identity.py",
+      "bytes": 7539,
+      "sha256": "e48d441d225b39a7d056db8e74dca673a72a2403cbb33a2f11d718a7cdcdabd4",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/stderr.log",
+      "bytes": 2251,
+      "sha256": "a1deaa53b1ddad64701ec58a572382b3b8b4a3f89ce0326dd837566876a7b0ef",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ObserverAndSourceTests/test_observer_identity.py",
+      "bytes": 7539,
+      "sha256": "e48d441d225b39a7d056db8e74dca673a72a2403cbb33a2f11d718a7cdcdabd4",
+      "mode": 420
+    },
+    {
+      "path": "PeerReviews/BrokerControlV2-SourceReview.json",
+      "bytes": 2854,
+      "sha256": "b6fef627a1a45d1050310e0d0547f30b44bc4214dffb46106aa2c0c099b59e93",
+      "mode": 420
+    },
+    {
+      "path": "PeerReviews/Observer4004-SourceReview.json",
+      "bytes": 2200,
+      "sha256": "01f80685a5cdb00129de25602f68fc4b668d20ea6367c0cb502b18f5a8450b5b",
+      "mode": 436
+    },
+    {
+      "path": "PeerReviews/Observer93b-SourceReview.json",
+      "bytes": 2306,
+      "sha256": "de2d62f7c9d2ee5ae3ddc5bfecc713d3b48959e0ea9e88673db938436ca8dd6b",
+      "mode": 436
+    },
+    {
+      "path": "PeerReviews/ShareControl04-SourceReview.json",
+      "bytes": 1181,
+      "sha256": "5807aa88e41a9ce885d6776d082ce06def01dfe924384c348ed917200fedc35e",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 4079,
+      "sha256": "6eb595929599f19b27a23dad23fc03d401235f26beb39972d8490447edb61a8f",
+      "mode": 436
+    }
+  ]
+}

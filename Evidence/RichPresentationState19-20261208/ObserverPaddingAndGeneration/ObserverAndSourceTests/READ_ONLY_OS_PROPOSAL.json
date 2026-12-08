@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSED_NOT_STAGED_NOT_RUN",
+  "namespace": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/observer-readonly02",
+  "candidateSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+  "observerSHA256": "ae49610177c9d6e6e2f1c2cdc92dad636248aeee84fe02151e5fbc4a8c187c1e",
+  "command": [
+    "python3",
+    "-B",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/observer-readonly02/observe_once.py"
+  ],
+  "originalSharedQueryBudgetSeconds": 1,
+  "outerToolBudgetSeconds": 10,
+  "sourceFiles": 2,
+  "ownGrowthMaximumBytes": 65536,
+  "changeFromReadonly01": "Only distinct namespace, corrected candidate hash, new14-method source-unit result hash and independent padding peer-review hash. Actual original-control pre/post fences and single diagnostic caller selection unchanged.",
+  "helperScope": "Actual subprocess.run return/wait/reap behavior; individual ps helper PIDs are not separately captured. Only exact stage/diagnostic PID/PGID closure can be independently read back.",
+  "nonzeroSignalsToObservedProcesses": false,
+  "controllerApplicationAuthorized": false,
+  "native19CasesExecuted": 0,
+  "preserveReadonly01": true,
+  "sourceUnitResultSHA256": "bb78b13ff56c4b18dd893938e696c048fa2071c255943be36299962112182a03",
+  "paddingPeerReviewSHA256": "01f80685a5cdb00129de25602f68fc4b668d20ea6367c0cb502b18f5a8450b5b"
+}

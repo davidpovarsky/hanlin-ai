@@ -1,0 +1,57 @@
+{
+  "atUTC": "2026-12-08T04:30:58.533757+00:00",
+  "reviewer": "/root/presentation_sdk",
+  "status": "FOCUSED_SOURCE_REVIEW_NO_REMAINING_BLOCKING_FINDING",
+  "files": [
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/native25/run_native.py",
+      "sha256": "a52db2ac546830ff08c4eb7055edceb019945299699bc12d58324e393c9be3bb",
+      "bytes": 11484
+    },
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/native25/PEER-CORRECTION.patch",
+      "sha256": "bea3a0ac402b565b1c5e1ee437e8d630e20442d8c67c2ed82e59d710987e8648",
+      "bytes": 1737
+    },
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/root30/run_native.py",
+      "sha256": "99e7cab351b008333bfa7452ac404adb2eed87756758352124cc3feba3a7963c",
+      "bytes": 11207
+    },
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/root30/PEER-CORRECTION.patch",
+      "sha256": "59ed705421fe2b9f3e4e99d27490f2e8ccb5ccfa78416be313e484086c16f121",
+      "bytes": 1717
+    },
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/PLAN-v2.json",
+      "sha256": "4062f202f7fc671f4ebb6662d163b087db6ed34238debfebedbcab740b84475e",
+      "bytes": 11411
+    },
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/controller/phase_guard.py",
+      "sha256": "ab4f7044dc9eb91518e3878fddabcf50da71b740418ece1e6a0cd3559c626345",
+      "bytes": 5441
+    },
+    {
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/rootdump/controller/phase_guard.py",
+      "sha256": "030f94d650f979dc9ebab550692516ae5f29f3cc47e7c46ac478d99c057b558e",
+      "bytes": 5456
+    }
+  ],
+  "findingsResolved": [
+    "Both original resource samples are serialized immediately after return and before admission predicates.",
+    "Finally drain increased from6 to8 seconds, consumes guardian tail/stderr and reaps before independent closure probes.",
+    "Private immutable spec retained unless guardian terminal and both guardian/native PGIDs have actual ESRCH; unknown state fails acceptance."
+  ],
+  "unchanged": [
+    "Original native30/27 and180/177 budgets",
+    "Source/test assertions and original package identity",
+    "Paired/postflight storage/memory/swap predicates",
+    "Independent direct-parent guardian source"
+  ],
+  "limitations": [
+    "No execution, timeout, signal or native product acceptance from this review.",
+    "Resource reads remain sampled acceptance, not a filesystem quota or continuous peak guarantee."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "atUTC": "2026-12-08T04:33:19.079013+00:00",
+  "status": "SOURCE_CONTROLLER_STAGED_NO_NATIVE_OR_DEVICE",
+  "owner": "/root/presentation_sdk",
+  "pid": 69872,
+  "pgid": 69872,
+  "uid": 501,
+  "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-observer03",
+  "packetSHA256": "734db2e6c3160bfcc738ba3426f84f305e098d209e90e11a5944b0a579acd22f",
+  "files": [
+    {
+      "name": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "name": "RUN_CONFIG.json",
+      "bytes": 2973,
+      "sha256": "9283b727017d473a64489c0f30f0c12709a71e0b1a66341f3fdffb9c54fb0d0d"
+    },
+    {
+      "name": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "name": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "name": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "name": "resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "name": "run_phase.py",
+      "bytes": 15421,
+      "sha256": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105"
+    }
+  ],
+  "bytes": 60247,
+  "oldInputsUnchanged": {
+    "controller-lookup02/owned_workers.py": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+    "controller-lookup02/run_phase.py": "f375cfc152d9dd8ba0bb86b01cbb411f84df3f0771b56b3f281914e0bf3db888",
+    "fixture-lookup02/FIXTURE_COMPLETE_MANIFEST.json": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+    "PREPARED_INPUTS.json": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+    "PREPARED_CONSUMER_BINDING.json": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+    "PREPARED_LOOKUP02_BINDING.json": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+    "observer-readonly02/RESULT.json": "af1fe075797f3a337fa0a5c9ed436b536709502649b5144edc248d959df69e74"
+  },
+  "preStageObservedPressure": "1",
+  "preStageFreeBytes": 24519503872,
+  "nativeBuildAuthorized": false
+}

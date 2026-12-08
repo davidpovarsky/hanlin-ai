@@ -1,0 +1,31 @@
+{
+  "startedAtUTC": "2026-12-08T04:04:22.052139+00:00",
+  "scope": "One actual read-only public-ps observation. This diagnostic caller PID is explicitly selected to exercise both real queries; it is not a compiler or an owned-worker cleanup test.",
+  "candidateSHA256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+  "diagnosticCallerPID": 59280,
+  "diagnosticCallerUID": 501,
+  "originalControlApplied": false,
+  "nativeCompilerInvocations": 0,
+  "native19CasesExecuted": 0,
+  "deviceActions": 0,
+  "controlUnitEvidenceSHA256": "9843380db58ed39188a4e5e74b9fd103a6796a67afc1bb70f3734c85c9c9200c",
+  "sourcePeerReviewSHA256": "de2d62f7c9d2ee5ae3ddc5bfecc713d3b48959e0ea9e88673db938436ca8dd6b",
+  "status": "READ_ONLY_OS_OBSERVATION_RETURNED",
+  "returnedIdentityRows": 1971,
+  "returnedRowsWithArguments": 1,
+  "callerIdentity": {
+    "uid": 501,
+    "pid": 59280,
+    "ppid": 5990,
+    "pgid": 59280,
+    "rssBytes": 15908864,
+    "startIdentity": "Tue Dec 8 05:04:21 2026",
+    "command": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -B /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/observer-readonly01/observe_once.py",
+    "accountingName": "Python          "
+  },
+  "observedOwnCompilerMatches": [],
+  "observationSeconds": 0.061945000023115426,
+  "originalControlSHA256After": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+  "candidateSHA256After": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+  "finishedAtUTC": "2026-12-08T04:04:22.114201+00:00"
+}

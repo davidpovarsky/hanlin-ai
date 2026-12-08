@@ -1,0 +1,52 @@
+{
+  "status": "PADDED_UCOMM_REGRESSION_REPRODUCED_AND_SOURCE_FIX_PASSES",
+  "observedFormat": "Actual Mac2 caller accountingName was Python plus10 trailing spaces; exact e915 observation retained.",
+  "before": {
+    "atUTC": "2026-12-08T04:07:34.183160+00:00",
+    "returncode": 1,
+    "durationSeconds": 0.2561937610153109,
+    "moduleSHA256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+    "testSHA256": "e48d441d225b39a7d056db8e74dca673a72a2403cbb33a2f11d718a7cdcdabd4",
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "4c779f2dac0124c97b8865f1740e543ff1be7b798b71cde8393afc6d3f8b2487",
+    "scope": "Mocked source-control tests only; no actual Mac process, native compiler or SDK runtime case."
+  },
+  "after": {
+    "atUTC": "2026-12-08T04:07:34.384277+00:00",
+    "returncode": 0,
+    "durationSeconds": 0.19296649901662022,
+    "moduleSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+    "testSHA256": "e48d441d225b39a7d056db8e74dca673a72a2403cbb33a2f11d718a7cdcdabd4",
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "a1deaa53b1ddad64701ec58a572382b3b8b4a3f89ce0326dd837566876a7b0ef",
+    "scope": "Mocked source-control tests only; no actual Mac process, native compiler or SDK runtime case."
+  },
+  "originalObserverUnchangedOnMac": true,
+  "candidateAppliedToController": false,
+  "native19CasesExecuted": 0,
+  "nativeCompilerInvocations": 0,
+  "deviceActions": 0,
+  "scope": "Only accountingName presentation padding is trimmed; command bytes, budgets, original ownership and before-signal logic unchanged.",
+  "files": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "test_observer_identity.py",
+      "bytes": 7539,
+      "sha256": "e48d441d225b39a7d056db8e74dca673a72a2403cbb33a2f11d718a7cdcdabd4"
+    },
+    {
+      "path": "PADDING-CORRECTION.patch",
+      "bytes": 564,
+      "sha256": "e895abd93add81f2ad20c820b65549019e67c73439ab7186625678d544bb68ea"
+    },
+    {
+      "path": "PADDING-TEST.patch",
+      "bytes": 1351,
+      "sha256": "eec6e79a16d5cc813c991186124539e04159a7b56eecc71310d458577545e840"
+    }
+  ]
+}

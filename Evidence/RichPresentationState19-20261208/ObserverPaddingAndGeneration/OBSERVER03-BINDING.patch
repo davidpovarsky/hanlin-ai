@@ -1,0 +1,44 @@
+--- controller-lookup02/run_phase.py
++++ controller-observer03/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-lookup02";fixture=root/"fixture-lookup02"
++controller=root/"controller-observer03";fixture=root/"fixture-lookup02"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -51,7 +51,7 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"] and verify_lookup_inputs()
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/("execution-generate-lookup02" if args.phase=="generate" else "execution-build03");phase.mkdir(exist_ok=False)
++phase=root/("execution-generate-observer03" if args.phase=="generate" else "execution-build-observer03");phase.mkdir(exist_ok=False)
+ child_pgid=None
+ probe_sequence=0
+ def probe():
+--- controller-lookup02/RUN_CONFIG.json
++++ controller-observer03/RUN_CONFIG.json
+@@ -26,8 +26,8 @@
+   "controllerFiles": [
+     {
+       "path": "owned_workers.py",
+-      "bytes": 4877,
+-      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
++      "bytes": 7948,
++      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+     },
+     {
+       "path": "phase_guard.py",
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 14042,
+-      "sha256": "f375cfc152d9dd8ba0bb86b01cbb411f84df3f0771b56b3f281914e0bf3db888"
++      "bytes": 14055,
++      "sha256": "09f314df867ed596c87dbfc148b652d8b3ab621527c0a8a6f6415268ebb1edd4"
+     },
+     {
+       "path": "LOOKUP_EXPECTED.json",

@@ -1,0 +1,37 @@
+{
+  "reviewer": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "status": "SOURCE_ONLY_NO_BLOCKING_FINDING_IN_PADDING_DELTA",
+  "scope": "Read full candidate4004, exact padding/test patches and retained before/after mocked unit logs. No native process, source-unit rerun, signals or controller application by reviewer.",
+  "candidateSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+  "previousCandidateSHA256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+  "patchSHA256": "e895abd93add81f2ad20c820b65549019e67c73439ab7186625678d544bb68ea",
+  "testSHA256": "e48d441d225b39a7d056db8e74dca673a72a2403cbb33a2f11d718a7cdcdabd4",
+  "beforeLogSHA256": "4c779f2dac0124c97b8865f1740e543ff1be7b798b71cde8393afc6d3f8b2487",
+  "afterLogSHA256": "a1deaa53b1ddad64701ec58a572382b3b8b4a3f89ce0326dd837566876a7b0ef",
+  "findings": [
+    "The only observer behavior delta is rstrip on accountingName; full command argument bytes are preserved.",
+    "The new regression requires padded swift-frontend and clang discovery and exact trailing command whitespace; it fails old93b with both expected compiler PIDs missing and passes4004.",
+    "Original shared one-second deadline, signed UID, PID/start consistency, known-PID selection, before-signal identity and owned_output predicates are unchanged by this delta.",
+    "Prior de2d source review did not cover the actual padded-ucomm representation. Preserve that review and observed failure instead of implying retrospective coverage."
+  ],
+  "observedUnitScope": {
+    "before": {
+      "methods": 14,
+      "passed": 13,
+      "failed": 1
+    },
+    "after": {
+      "methods": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "mockedQueriesAndSignals": true,
+    "native19CasesExecuted": 0
+  },
+  "limits": [
+    "Actual e915 OS observation was reported by original owner; this review inspected the corresponding source delta and retained unit logs, not a new OS observation.",
+    "No native timing, signalling, cleanup, current controller application or product acceptance is established by this source review."
+  ],
+  "atUTC": "2026-12-08T04:09:58.986760+00:00"
+}

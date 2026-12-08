@@ -1,0 +1,69 @@
+{
+  "atUTC": "2026-12-08T04:35:30.737554+00:00",
+  "status": "FRESH_EXPLICIT_IDENTITY_CLOSURE",
+  "reason": "Prior raw6278 receipt used pid for both numeric identifier and state. Preserve it unchanged; this new read-only receipt keeps distinct identifier/state fields. This is not a rerun of generation or resource sample.",
+  "priorRawSHA256": "6278a096f387d5c58a78fbcae2bbe2219eee3120bcebadf6eabe32f6b8e64b08",
+  "originalResultSHA256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+  "closure": [
+    {
+      "targetPID": 69872,
+      "targetPGID": 69872,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "targetPID": 70366,
+      "targetPGID": 70366,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "targetPID": 70381,
+      "targetPGID": 70381,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "targetPID": 70383,
+      "targetPGID": 70383,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    }
+  ],
+  "controllerInputs": [
+    {
+      "path": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "matches": true
+    },
+    {
+      "path": "phase_guard.py",
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "matches": true
+    },
+    {
+      "path": "prepare_native.py",
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "matches": true
+    },
+    {
+      "path": "resource_probe.py",
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "matches": true
+    },
+    {
+      "path": "run_phase.py",
+      "sha256": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105",
+      "matches": true
+    },
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "matches": true
+    }
+  ],
+  "configSHA256": "9283b727017d473a64489c0f30f0c12709a71e0b1a66341f3fdffb9c54fb0d0d",
+  "oldObserverSHA256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+  "privateSpecAbsent": true,
+  "freshNativeInvocation": false
+}

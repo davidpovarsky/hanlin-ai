@@ -1,0 +1,12 @@
+--- proposal01/owned_workers.py
++++ proposal02/owned_workers.py
+@@ -16,7 +16,8 @@
+         seen.add(pid)
+         row={"uid":uid,"pid":pid,"ppid":ppid,"pgid":pgid,"rssBytes":rss*1024,
+              "startIdentity":" ".join(fields[5:10]),"command":""}
+-        row[last_field]=fields[10];rows.append(row)
++        # ps right-pads ucomm; preserve original command argument bytes.
++        row[last_field]=fields[10].rstrip() if last_field=="accountingName" else fields[10];rows.append(row)
+     return rows
+ def _remaining(deadline):
+     remaining=deadline-clock()

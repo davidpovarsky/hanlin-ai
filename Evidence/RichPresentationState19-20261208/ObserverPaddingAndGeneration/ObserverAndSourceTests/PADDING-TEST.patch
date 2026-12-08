@@ -1,0 +1,19 @@
+--- proposal01/test_observer_identity.py
++++ proposal02/test_observer_identity.py
+@@ -27,6 +27,16 @@
+         self.assertEqual(run.call_args_list[1].args[0][3],"101")
+         self.assertTrue(m.owned_output(rows[0],ROOT));self.assertFalse(m.owned_output(rows[1],ROOT))
+         self.assertEqual(rows[2]["command"],"");self.signal.assert_not_called()
++    def test_real_ps_right_padding_keeps_compiler_discovery_and_original_argv(self):
++        initial=row(101,"swift-frontend  ")+row(102,"clang           ")+row(202,"Python          ")
++        exact_argv=command("clang")+"   "
++        with patch.object(m.subprocess,"run",side_effect=[answer(initial),answer(row(101,command())+row(102,exact_argv))]) as run:
++            rows=m.read_rows()
++        self.assertEqual({r["pid"] for r in rows if m.owned_output(r,ROOT)},{101,102})
++        self.assertEqual(run.call_count,2)
++        self.assertEqual({r["pid"]:r for r in rows}[102]["command"],exact_argv)
++        self.assertEqual({r["pid"]:r for r in rows}[202]["command"],"")
++        self.signal.assert_not_called()
+     def test_truncated_accounting_name_cannot_itself_authorize_output(self):
+         initial=row(101,"appintentsmetada")
+         with patch.object(m.subprocess,"run",side_effect=[answer(initial),answer(row(101,command("appintentsmetadataprocessor","/foreign/file")))]) as run:

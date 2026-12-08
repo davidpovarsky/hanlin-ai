@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-08T04:15:53.308600+00:00",
+  "scope": "Exact stage/diagnostic process closure and source readback; original controller remains unchanged.",
+  "processes": [
+    {
+      "kind": "PID",
+      "id": 62698,
+      "state": "ABSENT_ESRCH",
+      "errno": 3
+    },
+    {
+      "kind": "PGID",
+      "id": 62698,
+      "state": "ABSENT_ESRCH",
+      "errno": 3
+    },
+    {
+      "kind": "PID",
+      "id": 62737,
+      "state": "ABSENT_ESRCH",
+      "errno": 3
+    },
+    {
+      "kind": "PGID",
+      "id": 62737,
+      "state": "ABSENT_ESRCH",
+      "errno": 3
+    }
+  ],
+  "allKnownPIDAndPGIDAbsent": true,
+  "sourceFences": {
+    "owned_workers.py": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+    "observe_once.py": "ae49610177c9d6e6e2f1c2cdc92dad636248aeee84fe02151e5fbc4a8c187c1e"
+  },
+  "originalControlSHA256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+  "priorReadonly01ResultSHA256": "e91522cc93044f4afa740cc014988b546ad18358b700f549f2ef4df3af1f1e11",
+  "readonly02ResultSHA256": "af1fe075797f3a337fa0a5c9ed436b536709502649b5144edc248d959df69e74",
+  "returnedUnforcedArgumentRows": 0,
+  "argumentIdentityScope": "One explicitly selected current diagnostic Python PID. No unforced compiler argv row was returned in this snapshot; this is not real compiler cleanup evidence.",
+  "psHelperEvidence": "Both public ps subprocess.run calls returned/reaped; individual helper PIDs were not recorded, so no independent per-helper PID closure is claimed.",
+  "nativeCompilerInvocations": 0,
+  "native19CasesExecuted": 0,
+  "deviceActions": 0,
+  "controllerApplicationAuthorized": false,
+  "allocatedNamespaceBytes": 16384
+}
