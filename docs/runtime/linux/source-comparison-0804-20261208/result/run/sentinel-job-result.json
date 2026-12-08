@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796750097.233369,
+    "duration_s": 1.7,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T17:14:58.990168+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_20c8a9929f84",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\n  \"schema\": 1,\n  \"attempt\": 1,\n  \"startedAt\": \"2026-12-08T17:14:57.330117+00:00\",\n  \"status\": \"CLOSED_ANALYSIS_COMPLETE\",\n  \"nativeExecution\": false,\n  \"automaticRetry\": false,\n  \"processStartedAt\": \"2026-12-08T17:14:57.491489+00:00\",\n  \"ownedPID\": 98567,\n  \"ownedPGID\": 98567,\n  \"exit\": 0,\n  \"timedOut\": false,\n  \"processFinishedAt\": \"2026-12-08T17:14:58.857026+00:00\",\n  \"durationSeconds\": 1.368510208,\n  \"inputsUnchanged\": true,\n  \"sourceUnchanged\": true,\n  \"priorUnchanged\": true,\n  \"analysisStatus\": \"COMPLETE\",\n  \"reportBytes\": 16085576,\n  \"reportSHA256\": \"a3446808c4f9e0963e2d4fc9bef7e8c1e41063aa0528dd68f7102a48139c6783\",\n  \"slices\": 6,\n  \"stdoutSHA256\": \"833ad1927a0fd14d3cea9cb88f2513c31d1e5b145fc0facec8dfcd69c0ad402f\",\n  \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"timeSHA256\": \"42cbc4c02f68c90da0d2eda19b11ef4a07aa2f5a97112905bec18ef133903df7\",\n  \"finishedAt\": \"2026-12-08T17:14:58.972212+00:00\"\n}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T17:14:57.286484+00:00",
+    "status": "succeeded",
+    "timeout_s": 175,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

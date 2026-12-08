@@ -1,0 +1,94 @@
+{
+  "executedControllerCommit": "e963164ec459722731803cf19ca8a85765fee0c2",
+  "files": [
+    {
+      "bytes": 5533,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/RESULT.md",
+      "sha256": "2f3aa095fb3523c514614c56d0c77ecdf4a1849af33c85e03a4751bb16c27eaa"
+    },
+    {
+      "bytes": 48112,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/assessment.json",
+      "sha256": "003d81fd8bea3aa5439b02ac23e853e7119fb4610eaa009520fd54c5812086ea"
+    },
+    {
+      "bytes": 16085576,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/comparison.json",
+      "sha256": "a3446808c4f9e0963e2d4fc9bef7e8c1e41063aa0528dd68f7102a48139c6783"
+    },
+    {
+      "bytes": 12953,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/investigation/investigation.json",
+      "sha256": "cb521d479b1e4fc95c47b86a2631d1c06a51bb67f48b455fdbcedac9e5524c6c"
+    },
+    {
+      "bytes": 26930,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/investigation/object-000005-headers.jsonl",
+      "sha256": "52e575cc7a6fb0b6907a46c971a7f03e105c58c67dbd076961f44f4e828d6c67"
+    },
+    {
+      "bytes": 10182,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/investigation/object-000005-small-payloads-and-sdk.jsonl",
+      "sha256": "976adc90b064f6c335fde7011dc5689362e7ed010558b3b4f67afcce6162760b"
+    },
+    {
+      "bytes": 1209,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/command.json",
+      "sha256": "06fea016c5409430af2def89c1c586e212eba8242f137cb581dc4bd40519d053"
+    },
+    {
+      "bytes": 20779,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/comparator-executed.py",
+      "sha256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+    },
+    {
+      "bytes": 6629,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/execute_analysis.py",
+      "sha256": "88150400a396677cad142ece52ddc56063965ae4bc33b5fb0c41a9f33fda34fe"
+    },
+    {
+      "bytes": 956,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/execution-result.json",
+      "sha256": "79b1b02a35a68ce067aa77fd193463aa05e62668d06d27e798fa5dcbfb4589b0"
+    },
+    {
+      "bytes": 1759,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/inputs-after.json",
+      "sha256": "7bcd567175c09f3db15d4a025b3f716410b09502ea4c15f441cd46348bc61546"
+    },
+    {
+      "bytes": 2165,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/preflight.json",
+      "sha256": "c9e28b984605ea93856dabfe38429fbacfb3df48807890d324800034330731bd"
+    },
+    {
+      "bytes": 263,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/running.json",
+      "sha256": "66d5d0ccaf688ff44fd4f64c3bc5048f46625fd3ebafc0527ecd7d8c20ef1809"
+    },
+    {
+      "bytes": 1691,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/sentinel-job-result.json",
+      "sha256": "b44fa04eaa06410dbfe57958b97bf404539f32e800d296ea5f57043a26e86837"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 255,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/stdout.log",
+      "sha256": "833ad1927a0fd14d3cea9cb88f2513c31d1e5b145fc0facec8dfcd69c0ad402f"
+    },
+    {
+      "bytes": 777,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/result/run/time.log",
+      "sha256": "42cbc4c02f68c90da0d2eda19b11ef4a07aa2f5a97112905bec18ef133903df7"
+    }
+  ],
+  "fullReportSHA256": "a3446808c4f9e0963e2d4fc9bef7e8c1e41063aa0528dd68f7102a48139c6783",
+  "schema": 1,
+  "scope": "Single original0804 closed-container analysis; coverage complete with genuine differences retained",
+  "sentinelJobID": "job_20c8a9929f84"
+}
