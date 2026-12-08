@@ -1,0 +1,32 @@
+{
+  "base": "3610398804bfd72b99f0404561a3f86c4846960e",
+  "kind": "source-only-authored-regressions",
+  "nativeExecution": "NOT_RUN",
+  "tests": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+      "bytes": 30563,
+      "addedTests": 6,
+      "allAuthoredTests": 20
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "sha256": "11f76d896640475de2f8aec643d0af0b40d9fead418b05155cd4928e63fc5c3f",
+      "bytes": 6850,
+      "addedTests": 3,
+      "allAuthoredTests": 5
+    }
+  ],
+  "limitations": [
+    "Shared-core retry is not same-session Apple Snippet retry; existing RunSnippet catch cancels on confirmation errors.",
+    "Int64 durable test seeds typed persisted output after original JS produced zero; it is not proof of a JS or Apple UI Int64 producer.",
+    "No generic non-presentation action-output schema claim."
+  ],
+  "candidate": 2,
+  "changesSinceCandidate01": [
+    "Explicit original HanlinScriptContracts import for HanlinWidgetProgram; existing target dependency unchanged.",
+    "Require nonnil bound schema and evaluate throwing conversions outside equality macro.",
+    "Use explicit typed nonfinite sample array with ordinary iteration."
+  ]
+}

@@ -12,13 +12,35 @@ public struct HanlinNativePresentationDescriptor: Codable, Hashable, Sendable {
     public let programRef: String
     public let programSHA256: String
     public let input: HanlinNativePresentationInput?
+    public let outputSchema: HanlinJSONSchemaDocument?
 
     public init(engine: HanlinWidgetEngine, programRef: String, programSHA256: String,
-                input: HanlinNativePresentationInput? = nil) {
+                input: HanlinNativePresentationInput? = nil,
+                outputSchema: HanlinJSONSchemaDocument? = nil) {
         self.engine = engine
         self.programRef = programRef
         self.programSHA256 = programSHA256
         self.input = input
+        self.outputSchema = outputSchema
+    }
+
+    public func bindingOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws -> Self {
+        let bound = Self(engine: engine, programRef: programRef, programSHA256: programSHA256,
+            input: input, outputSchema: schema)
+        _ = try bound.validatedOutputSchema()
+        return bound
+    }
+
+    public func bindingActionOutputSchema(actionID: String, exportedSymbol: String?,
+                                         requiredHandler: String?,
+                                         declaredActions: [HanlinActionDescriptor]) throws -> Self {
+        try bindingOutputSchema(HanlinNativePresentationSchemaBinding.outputSchema(
+            actionID: actionID, exportedSymbol: exportedSymbol,
+            requiredHandler: requiredHandler, declaredActions: declaredActions))
+    }
+
+    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
+        try HanlinNativePresentationSchemaBinding.validated(outputSchema)
     }
 }
 
@@ -227,6 +249,7 @@ public enum HanlinNativePresentationExecutor {
             }?.nativePresentation
         }
         guard let descriptor, descriptor.engine != .legacy else { throw HanlinNativePresentationError.unavailable }
+        _ = try descriptor.validatedOutputSchema()
         return descriptor
     }
 
@@ -253,6 +276,20 @@ public enum HanlinNativePresentationExecutor {
     /// The digest also fences profile, result selection and surface changes when
     /// a publisher has not changed the installed generation or program bytes.
     private static func contentBinding(for descriptor: HanlinNativePresentationContentDescriptor) throws -> String? {
+        if case .widget(let native) = descriptor {
+            // Nil retains the exact legacy binding and persisted-session contract.
+            guard let schema = try native.validatedOutputSchema() else { return nil }
+            struct NativeBinding: Encodable {
+                let contentType = "native"
+                let engine: String
+                let programRef: String
+                let programSHA256: String
+                let outputSchemaSHA256: String
+            }
+            return digest(try encoder().encode(NativeBinding(engine: native.engine.rawValue,
+                programRef: native.programRef, programSHA256: native.programSHA256,
+                outputSchemaSHA256: digest(try schema.canonicalJSONData()))))
+        }
         guard case .openUI(let rich) = descriptor else { return nil }
         struct Binding: Encodable {
             let contentType = "openUI"
@@ -452,7 +489,7 @@ public enum HanlinNativePresentationExecutor {
             guard let output = state.output else { throw HanlinNativePresentationError.outputUnavailable }
             if case .openUI = descriptor { _ = try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical) }
             if state.terminal != .completed {
-                if case .openUI(let rich) = descriptor, let schema = try rich.validatedOutputSchema() {
+                if let schema = try descriptor.validatedOutputSchema() {
                     guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }
                     // Validate the exact selected output before any terminal write. Draft
                     // staging remains permissive, so a rejected result stays correctable.
@@ -556,18 +593,20 @@ public enum HanlinNativePresentationExecutor {
         let encoder = encoder()
         let (stateURL, inputSHA) = try location(for: request, store: stateStore)
         let descriptor = try descriptor(for: request, in: catalog)
+        let contentBindingSHA256 = try contentBinding(for: .widget(descriptor))
         let bytes = try catalogStore.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
             installedPackageID: request.identity.installedPackageID, generation: request.identity.generation)
         let program = try JSONDecoder().decode(HanlinWidgetProgram.self, from: bytes)
         try program.validate(engine: descriptor.engine)
         var state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
-            revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation)
+            revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation,
+            contentBindingSHA256: contentBindingSHA256)
         let existed = FileManager.default.fileExists(atPath: stateURL.path)
         if existed {
             let saved = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
             guard saved.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
             if saved.inputSHA256 == inputSHA && saved.artifactSHA256 == descriptor.programSHA256
-                && saved.contentBindingSHA256 == nil {
+                && saved.contentBindingSHA256 == contentBindingSHA256 {
                 state = saved
             } else if request.requiresConfirmation == true || saved.requiresConfirmation == true {
                 throw HanlinNativePresentationError.staleProgram

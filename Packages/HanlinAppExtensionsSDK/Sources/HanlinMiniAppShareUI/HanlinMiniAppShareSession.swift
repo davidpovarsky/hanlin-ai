@@ -137,7 +137,8 @@ final class HanlinMiniAppShareSession: ObservableObject {
         } else {
             worker = Task.detached(priority: .userInitiated) {
                 try Task.checkCancellation()
-                return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
+                return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store,
+                    validateOutput: HanlinNativePresentationOutputSchemaValidation.validateNative)
             }
         }
         confirmation = worker

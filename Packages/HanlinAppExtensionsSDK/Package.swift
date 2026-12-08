@@ -40,7 +40,6 @@ let package = Package(
         .target(name: "HanlinMiniAppShareUI", dependencies: [
             "HanlinShareExtensionUI",
             "HanlinTranslationUI",
-            .product(name: "HanlinSchemaValidation", package: "HanlinAgentSDK"),
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
             .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
@@ -68,6 +67,7 @@ let package = Package(
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform")
         ]),
         .target(name: "HanlinTranslationUI", dependencies: [
+            .product(name: "HanlinSchemaValidation", package: "HanlinAgentSDK"),
             .product(name: "HanlinExpoWidgetNative", package: "HanlinExpoRuntime"),
             .product(name: "HanlinScriptContracts", package: "HanlinPlatform"),
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),

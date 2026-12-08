@@ -1,0 +1,759 @@
+diff --git a/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift b/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
+index 1f081dc14d6..0705a8d55ab 100644
+--- a/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
++++ b/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift
+@@ -2298,20 +2298,29 @@ final class HanlinScriptingPlatform {
+ 
+                     let nativePresentation = try publishNativePresentation(entrypoint.id)
+                     let richPresentation = try publishRichPresentation(entrypoint.id)
+-                    let richActions = try richPresentation.map { _ in try package.appDescriptor().actions }
++                    let presentationActions = try (nativePresentation != nil || richPresentation != nil
++                        ? package.appDescriptor().actions : [])
++                    func nativePresentationForAction(_ actionID: String) throws -> HanlinNativePresentationDescriptor? {
++                        guard let nativePresentation else { return nil }
++                        return try nativePresentation.bindingActionOutputSchema(actionID: actionID,
++                            exportedSymbol: entrypoint.exportedSymbol,
++                            requiredHandler: entrypoint.runtimePolicyID == "prepared-foreground-action-v1"
++                                ? entrypoint.sourcePath : nil,
++                            declaredActions: presentationActions)
++                    }
+                     func richPresentationForAction(_ actionID: String) throws -> HanlinRichPresentationDescriptor? {
+                         guard let richPresentation else { return nil }
+                         return try richPresentation.bindingActionOutputSchema(actionID: actionID,
+                             exportedSymbol: entrypoint.exportedSymbol,
+                             requiredHandler: entrypoint.runtimePolicyID == "prepared-foreground-action-v1"
+                                 ? entrypoint.sourcePath : nil,
+-                            declaredActions: richActions ?? [])
++                            declaredActions: presentationActions)
+                     }
+                     if entrypoint.runtimePolicyID == "native-presentation-v1",
+                        nativePresentation != nil || richPresentation != nil {
+                         intentEntities.append(.init(identity: identity, id: entrypoint.exportedSymbol ?? entrypoint.id,
+                             displayName: displayName, appID: package.appID,
+-                            nativePresentation: nativePresentation,
++                            nativePresentation: try nativePresentationForAction(entrypoint.exportedSymbol ?? entrypoint.id),
+                             richPresentation: try richPresentationForAction(entrypoint.exportedSymbol ?? entrypoint.id)))
+                         continue
+                     }
+@@ -2352,7 +2361,7 @@ final class HanlinScriptingPlatform {
+                                 ? matching.first?.handler : nil
+                             intentEntities.append(.init(identity: identity, id: item.id, displayName: item.title,
+                                 appID: package.appID, hostActionHandler: hostActionHandler,
+-                                nativePresentation: nativePresentation,
++                                nativePresentation: try nativePresentationForAction(item.id),
+                                 richPresentation: try richPresentationForAction(item.id)))
+                         }
+                         continue
+diff --git a/Docs/SDK/MiniAppOpenUIShare.md b/Docs/SDK/MiniAppOpenUIShare.md
+index 8a7d29a6047..35ecb807426 100644
+--- a/Docs/SDK/MiniAppOpenUIShare.md
++++ b/Docs/SDK/MiniAppOpenUIShare.md
+@@ -42,3 +42,18 @@ The adapter uses only public Presentation SDK APIs. Its local mount, renderer, i
+ A source review of the first unexecuted candidate found cross-package references to `package`-scoped `OpenUICommitError`, non-Equatable error-value assertions, and a test call missing the public `validating:` argument. These are corrected in the owned adapter/test files without broadening original renderer visibility. Exact public-error pattern matchers preserve the expected stale-authority cause. The failed-reply test now requires its unique original WK exception message; the three renderer-rejection cases require the original public validator's exact localized reason, so unrelated timeout/readiness failures cannot satisfy them. Original state, input preservation and durable revision assertions remain.
+ 
+ A flat single-package native wrapper would conceal package access-control failures. The pending native qualification must preserve the original HanlinPlatform, HanlinPresentationSDK, HanlinExpoRuntime and HanlinAppExtensionsSDK package identities, independently of the dynamic host's single-image link ownership. The 26 methods /37 expanded upper cases remain NOT_RUN at this source-review checkpoint.
++
++## Declared action output schema
++
++The installed action's optional output schema is checked after acknowledged values are staged
++and before the original confirmation operation writes a completed result. The existing Share
++adapter name delegates to the shared `HanlinNativePresentationOutputSchemaValidation.validate`
++in HanlinTranslationUI. It uses the original bounded offline schema engine and preserves the
++JavaScript Binary64 conversion policy. A declared schema without a usable validator fails
++closed; a rejected result remains a durable draft, and an already completed winner is retained.
++
++This output assertion is separate from the original Form submit rules described above. It
++does not trigger a Form submit or promise that every component-specific edit rule was run.
++The shared schema adapter adds no renderer, action dispatcher or state owner. See the
++[shared presentation contract](MiniAppShortcutsSurfaces.md#declared-output-schemas) and
++[exact new candidate evidence](../../Evidence/NativeOutputSchema-20261208/README.md).
+diff --git a/Docs/SDK/MiniAppShortcutsSurfaces.md b/Docs/SDK/MiniAppShortcutsSurfaces.md
+index cd0834bf9b7..ac81de494ea 100644
+--- a/Docs/SDK/MiniAppShortcutsSurfaces.md
++++ b/Docs/SDK/MiniAppShortcutsSurfaces.md
+@@ -53,6 +53,47 @@ generations cannot replace a current confirmation candidate. A stale displayed r
+ requires refresh before it can be confirmed. The transient Share coordinator owns UI
+ readiness and continuation delivery only; it adds no persistent result registry or queue.
+ 
++## Declared output schemas
++
++The canonical installed action owns its optional output schema. Publication binds the same
++declaration to either the native or rich presentation descriptor, using the existing action ID,
++exported symbol and prepared-handler authority. A duplicate or mismatched declaration fails;
++it cannot silently become a presentation without a schema. A genuinely undeclared legacy
++presentation, or an authorized action without a schema, keeps its previous optional behavior.
++
++`HanlinNativePresentationDescriptor.outputSchema` is additive. Its initializer defaults to nil,
++and old descriptor/session encodings remain valid. `bindingActionOutputSchema` resolves the
++original action declaration; `bindingOutputSchema` revalidates the supplied document. A declared
++schema is bound to the displayed native session using its actual canonical content. Adding,
++changing or removing that schema invalidates an old confirmation even when the program and
++installed generation have not changed. A caller-supplied contentHash does not override this check.
++
++Confirmation validates the exact durable output under the original session lock before writing
++a completed result. The lower Platform API accepts its existing synchronous `validateOutput`
++callback and fails with `outputSchemaUnavailable` when a declared schema has no validator.
++HanlinTranslationUI supplies `HanlinNativePresentationOutputSchemaValidation`, a thin adapter
++over the existing bounded offline `HanlinSchemaValidation` product. Both Run MiniApp Snippet
++and the native Share coordinator use `validateNative`; rich Share retains `validate`.
++The existing Share helper name aliases that adapter. No extra renderer, schema engine, catalog
++or result store is added, and neither HanlinPlatform nor iTorahShortcutsKit acquires an
++AgentSDK dependency.
++
++Native validation uses the original exact JSON conversion, including Int64. Rich validation
++retains the original JavaScript Binary64 boundary. This distinction describes the typed
++confirmation/codec boundary; it does not make an unsafe integer lossless inside a JavaScript
++producer or renderer.
++
++A rejected or unsupported result does not write a successful terminal result. The shared
++confirmation core keeps the draft; Share can refresh and correct it. Run MiniApp Snippet's
++existing outer error handler cancels the session and throws on a confirmation error, so this
++entry point does **not** promise correction within that same system Snippet session.
++Cancellation and an already completed winning result retain their original behavior.
++
++This contract covers these presentation paths. It does not establish output-schema enforcement
++for every generic Run MiniApp Action runtime. The new source and pending regressions are
++recorded in [Native output-schema evidence](../../Evidence/NativeOutputSchema-20261208/README.md).
++An authored test or source review is not an Apple surface acceptance result.
++
+ ## Admission and ordinary sharing
+ 
+ The request has format hanlin-miniapp-share, schema version 1 and the original
+diff --git a/Packages/HanlinAppExtensionsSDK/Package.swift b/Packages/HanlinAppExtensionsSDK/Package.swift
+index 2179b2cd964..03e529d9575 100644
+--- a/Packages/HanlinAppExtensionsSDK/Package.swift
++++ b/Packages/HanlinAppExtensionsSDK/Package.swift
+@@ -40,7 +40,6 @@ let package = Package(
+         .target(name: "HanlinMiniAppShareUI", dependencies: [
+             "HanlinShareExtensionUI",
+             "HanlinTranslationUI",
+-            .product(name: "HanlinSchemaValidation", package: "HanlinAgentSDK"),
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinScriptStore", package: "HanlinPlatform"),
+             .product(name: "HanlinScriptExtensions", package: "HanlinPlatform"),
+@@ -68,6 +67,7 @@ let package = Package(
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform")
+         ]),
+         .target(name: "HanlinTranslationUI", dependencies: [
++            .product(name: "HanlinSchemaValidation", package: "HanlinAgentSDK"),
+             .product(name: "HanlinExpoWidgetNative", package: "HanlinExpoRuntime"),
+             .product(name: "HanlinScriptContracts", package: "HanlinPlatform"),
+             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift
+index 1e62ffb47cf..cd496841ad0 100644
+--- a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift
+@@ -1,27 +1,4 @@
+-import Foundation
+-import HanlinPlatformContracts
+-import HanlinSchemaValidation
+-import HanlinScriptExtensions
++import HanlinTranslationUI
+ 
+-/// A thin presentation boundary over the original bounded, offline schema plan.
+-/// It owns no schemas, catalog, runtime, persistence or terminal state.
+-enum HanlinMiniAppOutputSchemaValidation {
+-    static func validate(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws {
+-        let plan: HanlinSchemaValidation
+-        do {
+-            plan = try HanlinSchemaValidation(schemaJSON: schema.canonicalJSONData())
+-        } catch is CancellationError {
+-            throw CancellationError()
+-        } catch {
+-            throw HanlinNativePresentationError.outputSchemaUnavailable
+-        }
+-        do {
+-            try plan.validate(argumentsJSON: output.jsonValue(destination: .javaScriptBinary64)
+-                .canonicalJSONData(limits: .canonical))
+-        } catch is CancellationError {
+-            throw CancellationError()
+-        } catch {
+-            throw HanlinNativePresentationError.outputSchemaRejected
+-        }
+-    }
+-}
++// Keep the existing Share-local API while both surfaces use the one original adapter.
++typealias HanlinMiniAppOutputSchemaValidation = HanlinNativePresentationOutputSchemaValidation
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift
+index 50959c7b1a5..4e76d5603d3 100644
+--- a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift
+@@ -137,7 +137,8 @@ final class HanlinMiniAppShareSession: ObservableObject {
+         } else {
+             worker = Task.detached(priority: .userInitiated) {
+                 try Task.checkCancellation()
+-                return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
++                return try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store,
++                    validateOutput: HanlinNativePresentationOutputSchemaValidation.validateNative)
+             }
+         }
+         confirmation = worker
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift
+new file mode 100644
+index 00000000000..36948ce0ff3
+--- /dev/null
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift
+@@ -0,0 +1,41 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinSchemaValidation
++import HanlinScriptExtensions
++
++/// Shared surface adapter over the original bounded, offline schema plan.
++/// It owns no schemas, catalog, runtime, persistence or terminal state.
++public enum HanlinNativePresentationOutputSchemaValidation {
++    /// Retains the existing rich/JavaScript numeric boundary.
++    public static func validate(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws {
++        try validate(schema) {
++            try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)
++        }
++    }
++
++    /// Native JSON preserves the original exact Int64 representation.
++    public static func validateNative(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws {
++        try validate(schema) {
++            try output.jsonValue().canonicalJSONData(limits: .canonical)
++        }
++    }
++
++    private static func validate(_ schema: HanlinJSONSchemaDocument,
++                                 arguments: () throws -> Data) throws {
++        let plan: HanlinSchemaValidation
++        do {
++            plan = try HanlinSchemaValidation(schemaJSON: schema.canonicalJSONData())
++        } catch is CancellationError {
++            throw CancellationError()
++        } catch {
++            throw HanlinNativePresentationError.outputSchemaUnavailable
++        }
++        do {
++            try plan.validate(argumentsJSON: arguments())
++        } catch is CancellationError {
++            throw CancellationError()
++        } catch {
++            throw HanlinNativePresentationError.outputSchemaRejected
++        }
++    }
++}
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift
+index b419e3890b9..e5725ab582f 100644
+--- a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift
+@@ -287,7 +287,8 @@ public struct HanlinRunMiniAppSnippetIntent: AppIntent {
+                 try? HanlinNativePresentationExecutor.cancel(request, store: store)
+             }
+             guard let revision = UInt64(displayedRevision) else { throw HanlinNativePresentationError.invalidState }
+-            let output = try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
++            let output = try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store,
++                validateOutput: HanlinNativePresentationOutputSchemaValidation.validateNative)
+             return .result(value: try HanlinShortcutResultFile.make(output))
+         } catch {
+             try HanlinNativePresentationExecutor.cancel(request, store: store)
+diff --git a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift
+index 89e0c04f199..656ce543223 100644
+--- a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift
++++ b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift
+@@ -1,5 +1,6 @@
+ import Foundation
+ import HanlinPlatformContracts
++import HanlinScriptContracts
+ import HanlinScriptExtensions
+ import Testing
+ @testable import HanlinMiniAppShareUI
+@@ -26,4 +27,82 @@ struct HanlinMiniAppOutputSchemaValidationTests {
+             try HanlinMiniAppOutputSchemaValidation.validate(schema, .string("plausible"))
+         }
+     }
++
++    @Test("Native schema validation preserves exact Int64 while Rich retains Binary64",
++          arguments: [Int64.min, Int64.max, 9_007_199_254_740_993])
++    func nativeIntegerAssertionsUseExactJSON(value: Int64) throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data("{\"const\":\(value)}".utf8), defaultDialect: .draft2020_12)
++        try HanlinMiniAppOutputSchemaValidation.validateNative(schema, .integer(value))
++        let adjacent = value == Int64.max ? value - 1 : value + 1
++        #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
++            try HanlinMiniAppOutputSchemaValidation.validateNative(schema, .integer(adjacent))
++        }
++        #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
++            try HanlinMiniAppOutputSchemaValidation.validate(schema, .integer(value))
++        }
++    }
++
++    @Test func nativeSchemaAdapterRetainsOfflineFailureMapping() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"$schema":"https://unavailable.example/dialect","$vocabulary":{"https://unavailable.example/vocab":true}}"#.utf8))
++        #expect(throws: HanlinNativePresentationError.outputSchemaUnavailable) {
++            try HanlinMiniAppOutputSchemaValidation.validateNative(schema, .string("plausible"))
++        }
++        let finite = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"number"}"#.utf8), defaultDialect: .draft2020_12)
++        let nonFinite: [HanlinValue] = [.number(.infinity), .number(-.infinity), .number(.nan)]
++        for output in nonFinite {
++            #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
++                try HanlinMiniAppOutputSchemaValidation.validateNative(finite, output)
++            }
++        }
++    }
++
++    @Test("The typed durable output confirms through the real native schema adapter",
++          arguments: [HanlinNativePresentationKind.snippet, .share])
++    func persistedInt64ConfirmsWithoutANumberConversion(kind: HanlinNativePresentationKind) throws {
++        let root = FileManager.default.temporaryDirectory
++            .appendingPathComponent("hanlin-native-schema-boundary-" + UUID().uuidString)
++            .resolvingSymlinksInPath()
++        defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root)
++        let identity = HanlinScriptExtensionIdentity(
++            installedPackageID: try .init(validating: "installed.native.schema"),
++            packageID: try .init(validating: "package.native.schema"),
++            generation: 1, entrypointID: "present")
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data("{\"const\":\(Int64.max)}".utf8), defaultDialect: .draft2020_12)
++        let program = HanlinWidgetProgram(engine: .scriptwidget,
++            sourceSHA256: String(repeating: "a", count: 64),
++            compilerSHA256: String(repeating: "b", count: 64),
++            javaScript: "async function $main() { $presentation.setResult(0); $render(ScriptWidget.createElement('text', {}, 'Typed storage fixture')); }",
++            actions: [], families: ["systemLarge"])
++        let artifact = try store.storeArtifact(data: JSONEncoder().encode(program),
++            installedPackageID: identity.installedPackageID, generation: identity.generation)
++        try store.save(.init(schemaVersion: 2, generatedAt: .now,
++            intentEntities: [.init(identity: identity, id: "present", displayName: "Typed output",
++                nativePresentation: .init(engine: .scriptwidget, programRef: artifact.ref,
++                    programSHA256: artifact.sha256, outputSchema: schema))]))
++        let request = HanlinNativePresentationRequest(identity: identity, kind: kind,
++            actionName: "present", requiresConfirmation: true)
++        let prepared = try HanlinNativePresentationExecutor.prepare(request, store: store)
++        #expect(prepared.hasOutput)
++        let files = try #require(FileManager.default.enumerator(at: root,
++            includingPropertiesForKeys: nil)?.allObjects as? [URL])
++        let url = try #require(files.first { $0.lastPathComponent == request.sessionID.uuidString + ".json" })
++        var state = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
++        // Seed only the typed output using the original persistence codec. This
++        // tests the durable/confirmation boundary; JavaScript produced 0 above,
++        // not Int64.max. It is not evidence of a JavaScript or Apple UI producer.
++        state["output"] = try JSONSerialization.jsonObject(
++            with: JSONEncoder().encode(HanlinValue.integer(Int64.max)))
++        try JSONSerialization.data(withJSONObject: state, options: [.sortedKeys]).write(to: url, options: .atomic)
++        let result = try HanlinNativePresentationExecutor.confirm(request,
++            revision: prepared.revision, store: .init(root: root),
++            validateOutput: HanlinMiniAppOutputSchemaValidation.validateNative)
++        #expect(result == .integer(Int64.max))
++        #expect(try HanlinNativePresentationExecutor.confirm(request,
++            revision: prepared.revision, store: .init(root: root)) == result)
++    }
+ }
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift
+index 97c02099011..b0ad2678148 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift
+@@ -12,13 +12,35 @@ public struct HanlinNativePresentationDescriptor: Codable, Hashable, Sendable {
+     public let programRef: String
+     public let programSHA256: String
+     public let input: HanlinNativePresentationInput?
++    public let outputSchema: HanlinJSONSchemaDocument?
+ 
+     public init(engine: HanlinWidgetEngine, programRef: String, programSHA256: String,
+-                input: HanlinNativePresentationInput? = nil) {
++                input: HanlinNativePresentationInput? = nil,
++                outputSchema: HanlinJSONSchemaDocument? = nil) {
+         self.engine = engine
+         self.programRef = programRef
+         self.programSHA256 = programSHA256
+         self.input = input
++        self.outputSchema = outputSchema
++    }
++
++    public func bindingOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws -> Self {
++        let bound = Self(engine: engine, programRef: programRef, programSHA256: programSHA256,
++            input: input, outputSchema: schema)
++        _ = try bound.validatedOutputSchema()
++        return bound
++    }
++
++    public func bindingActionOutputSchema(actionID: String, exportedSymbol: String?,
++                                         requiredHandler: String?,
++                                         declaredActions: [HanlinActionDescriptor]) throws -> Self {
++        try bindingOutputSchema(HanlinNativePresentationSchemaBinding.outputSchema(
++            actionID: actionID, exportedSymbol: exportedSymbol,
++            requiredHandler: requiredHandler, declaredActions: declaredActions))
++    }
++
++    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
++        try HanlinNativePresentationSchemaBinding.validated(outputSchema)
+     }
+ }
+ 
+@@ -227,6 +249,7 @@ public enum HanlinNativePresentationExecutor {
+             }?.nativePresentation
+         }
+         guard let descriptor, descriptor.engine != .legacy else { throw HanlinNativePresentationError.unavailable }
++        _ = try descriptor.validatedOutputSchema()
+         return descriptor
+     }
+ 
+@@ -253,6 +276,20 @@ public enum HanlinNativePresentationExecutor {
+     /// The digest also fences profile, result selection and surface changes when
+     /// a publisher has not changed the installed generation or program bytes.
+     private static func contentBinding(for descriptor: HanlinNativePresentationContentDescriptor) throws -> String? {
++        if case .widget(let native) = descriptor {
++            // Nil retains the exact legacy binding and persisted-session contract.
++            guard let schema = try native.validatedOutputSchema() else { return nil }
++            struct NativeBinding: Encodable {
++                let contentType = "native"
++                let engine: String
++                let programRef: String
++                let programSHA256: String
++                let outputSchemaSHA256: String
++            }
++            return digest(try encoder().encode(NativeBinding(engine: native.engine.rawValue,
++                programRef: native.programRef, programSHA256: native.programSHA256,
++                outputSchemaSHA256: digest(try schema.canonicalJSONData()))))
++        }
+         guard case .openUI(let rich) = descriptor else { return nil }
+         struct Binding: Encodable {
+             let contentType = "openUI"
+@@ -452,7 +489,7 @@ public enum HanlinNativePresentationExecutor {
+             guard let output = state.output else { throw HanlinNativePresentationError.outputUnavailable }
+             if case .openUI = descriptor { _ = try output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical) }
+             if state.terminal != .completed {
+-                if case .openUI(let rich) = descriptor, let schema = try rich.validatedOutputSchema() {
++                if let schema = try descriptor.validatedOutputSchema() {
+                     guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }
+                     // Validate the exact selected output before any terminal write. Draft
+                     // staging remains permissive, so a rejected result stays correctable.
+@@ -556,18 +593,20 @@ public enum HanlinNativePresentationExecutor {
+         let encoder = encoder()
+         let (stateURL, inputSHA) = try location(for: request, store: stateStore)
+         let descriptor = try descriptor(for: request, in: catalog)
++        let contentBindingSHA256 = try contentBinding(for: .widget(descriptor))
+         let bytes = try catalogStore.loadVerifiedArtifact(ref: descriptor.programRef, sha256: descriptor.programSHA256,
+             installedPackageID: request.identity.installedPackageID, generation: request.identity.generation)
+         let program = try JSONDecoder().decode(HanlinWidgetProgram.self, from: bytes)
+         try program.validate(engine: descriptor.engine)
+         var state = State(inputSHA256: inputSHA, artifactSHA256: descriptor.programSHA256,
+-            revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation)
++            revision: 0, values: [:], committedNonces: [], requiresConfirmation: request.requiresConfirmation,
++            contentBindingSHA256: contentBindingSHA256)
+         let existed = FileManager.default.fileExists(atPath: stateURL.path)
+         if existed {
+             let saved = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
+             guard saved.terminal == nil else { throw HanlinNativePresentationError.sessionEnded }
+             if saved.inputSHA256 == inputSHA && saved.artifactSHA256 == descriptor.programSHA256
+-                && saved.contentBindingSHA256 == nil {
++                && saved.contentBindingSHA256 == contentBindingSHA256 {
+                 state = saved
+             } else if request.requiresConfirmation == true || saved.requiresConfirmation == true {
+                 throw HanlinNativePresentationError.staleProgram
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift
+index b421455f1a7..4a1b9141e61 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift
+@@ -40,27 +40,15 @@ public struct HanlinRichPresentationDescriptor: Codable, Hashable, Sendable {
+     public func bindingActionOutputSchema(actionID: String, exportedSymbol: String?,
+                                          requiredHandler: String?,
+                                          declaredActions: [HanlinActionDescriptor]) throws -> Self {
+-        let declared = declaredActions.filter { $0.id.rawValue == actionID }
+-        guard !declared.isEmpty else { return try bindingOutputSchema(nil) }
+-        guard declared.count == 1,
+-              exportedSymbol == nil || exportedSymbol == actionID,
+-              requiredHandler == nil || declared[0].handler == requiredHandler else {
+-            throw HanlinNativePresentationError.invalidAction
+-        }
+-        return try bindingOutputSchema(declared[0].outputSchema)
++        try bindingOutputSchema(HanlinNativePresentationSchemaBinding.outputSchema(
++            actionID: actionID, exportedSymbol: exportedSymbol,
++            requiredHandler: requiredHandler, declaredActions: declaredActions))
+     }
+ 
+     // Reapply the original structural contract after synthesized Codable decoding.
+     // A caller-provided contentHash is metadata, never the content-binding authority.
+     func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
+-        guard let outputSchema else { return nil }
+-        let schema = try HanlinJSONSchemaDocument(
+-            dialect: .init(validating: outputSchema.dialect.rawValue), root: outputSchema.root,
+-            contentHash: outputSchema.contentHash,
+-            sourceProviderInstanceID: outputSchema.sourceProviderInstanceID,
+-            findings: outputSchema.findings)
+-        _ = try schema.canonicalJSONData()
+-        return schema
++        try HanlinNativePresentationSchemaBinding.validated(outputSchema)
+     }
+ 
+     public func validate() throws {
+@@ -73,7 +61,7 @@ public struct HanlinRichPresentationDescriptor: Codable, Hashable, Sendable {
+ }
+ 
+ /// A host's bounded local validator. It must not reenter the presentation store.
+-/// Required only for a newly confirmed rich output that declares a schema.
++/// Required for a newly confirmed native or rich output that declares a schema.
+ public typealias HanlinNativePresentationOutputValidation =
+     @Sendable (HanlinJSONSchemaDocument, HanlinValue) throws -> Void
+ 
+@@ -93,6 +81,41 @@ public enum HanlinNativePresentationContentDescriptor: Hashable, Sendable {
+         case .openUI(let descriptor): descriptor.programSHA256
+         }
+     }
++
++    func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
++        switch self {
++        case .widget(let descriptor): try descriptor.validatedOutputSchema()
++        case .openUI(let descriptor): try descriptor.validatedOutputSchema()
++        }
++    }
++}
++
++/// One binding policy for both original presentation descriptors, over the
++/// original registered actions. This owns neither a catalog nor a schema engine.
++enum HanlinNativePresentationSchemaBinding {
++    static func outputSchema(actionID: String, exportedSymbol: String?,
++                             requiredHandler: String?,
++                             declaredActions: [HanlinActionDescriptor]) throws -> HanlinJSONSchemaDocument? {
++        let declared = declaredActions.filter { $0.id.rawValue == actionID }
++        guard !declared.isEmpty else { return nil }
++        guard declared.count == 1,
++              exportedSymbol == nil || exportedSymbol == actionID,
++              requiredHandler == nil || declared[0].handler == requiredHandler else {
++            throw HanlinNativePresentationError.invalidAction
++        }
++        return declared[0].outputSchema
++    }
++
++    static func validated(_ outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinJSONSchemaDocument? {
++        guard let outputSchema else { return nil }
++        let schema = try HanlinJSONSchemaDocument(
++            dialect: .init(validating: outputSchema.dialect.rawValue), root: outputSchema.root,
++            contentHash: outputSchema.contentHash,
++            sourceProviderInstanceID: outputSchema.sourceProviderInstanceID,
++            findings: outputSchema.findings)
++        _ = try schema.canonicalJSONData()
++        return schema
++    }
+ }
+ 
+ public struct HanlinPreparedRichPresentation: Sendable {
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift
+index a0d7b1999c1..9a710f36a59 100644
+--- a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift
+@@ -264,6 +264,179 @@ struct HanlinNativeSnippetConfirmationTests {
+         }
+     }
+ 
++
++    @Test("Declared native schemas validate the exact draft before a terminal write",
++          arguments: [HanlinNativePresentationKind.snippet, .share])
++    func declaredSchemaKeepsRejectedDraftCorrectable(kind: HanlinNativePresentationKind) throws {
++        // This exercises the shared core. RunSnippet's outer error handler cancels
++        // its session, so it is not evidence of same-session retry in Apple UI.
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object","properties":{"count":{"const":2},"label":{"type":"string"}},"required":["count","label"],"additionalProperties":false}"#.utf8),
++            defaultDialect: .draft2020_12)
++        let fixture = try Fixture(kind: kind, outputSchema: schema)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let draft = try fixture.prepare(action: command(initial, nonce: "schema-draft"))
++        let retainedBytes = try fixture.stateData()
++        #expect(throws: HanlinNativePresentationError.outputSchemaUnavailable) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store)
++        }
++        #expect(try fixture.stateData() == retainedBytes)
++        #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store) { received, output in
++                let receivedJSON = try received.canonicalJSONData()
++                let expectedJSON = try schema.canonicalJSONData()
++                #expect(receivedJSON == expectedJSON)
++                #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
++                throw HanlinNativePresentationError.outputSchemaRejected
++            }
++        }
++        #expect(try fixture.stateData() == retainedBytes)
++        let reopened = try HanlinNativePresentationExecutor.prepare(fixture.request,
++            store: .init(root: fixture.root))
++        #expect(reopened.revision == draft.revision && reopened.hasOutput)
++        let corrected = try fixture.prepare(action: command(reopened, nonce: "schema-corrected"))
++        #expect(corrected.revision == draft.revision + 1)
++        let accepted = try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: corrected.revision, store: .init(root: fixture.root)) { received, output in
++            let receivedJSON = try received.canonicalJSONData()
++            let expectedJSON = try schema.canonicalJSONData()
++            #expect(receivedJSON == expectedJSON)
++            #expect(output == .object(["count": .integer(2), "label": .string("שלום")]))
++        }
++        #expect(accepted == .object(["count": .integer(2), "label": .string("שלום")]))
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: corrected.revision, store: fixture.store) == accepted)
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++            revision: corrected.revision, store: fixture.store) == accepted)
++        let sibling = try HanlinNativePresentationExecutor.prepare(fixture.sibling(), store: fixture.store)
++        #expect(!sibling.hasOutput)
++    }
++
++    @Test("Native content binding tracks schema bytes, addition and removal",
++          arguments: ["content", "claimed-hash", "add", "remove"])
++    func nativeSchemaChangesFenceDisplayedState(change: String) throws {
++        let original = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
++            root: .object(["type": .string("object")]), contentHash: String(repeating: "0", count: 64))
++        let fixture = try Fixture(kind: .share, outputSchema: change == "add" ? nil : original)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let draft = try fixture.prepare(action: command(initial, nonce: "before-publication"))
++        let pending = try command(draft, nonce: "old-displayed-control")
++        let retainedBytes = try fixture.stateData()
++        let replacement = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
++            root: .object(["type": .string(change == "content" ? "string" : "object")]),
++            contentHash: String(repeating: change == "claimed-hash" ? "1" : "0", count: 64))
++        try fixture.replaceOutputSchema(change == "remove" ? nil : replacement)
++        if change == "claimed-hash" {
++            let reopened = try fixture.prepare()
++            #expect(reopened.revision == draft.revision && reopened.hasOutput)
++            let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store) { received, _ in
++                let actual = try received.canonicalJSONData()
++                let expected = try original.canonicalJSONData()
++                #expect(actual == expected)
++            }
++            #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
++        } else {
++            #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare() }
++            #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare(action: pending) }
++            #expect(throws: HanlinNativePresentationError.staleProgram) {
++                try HanlinNativePresentationExecutor.confirm(fixture.request,
++                    revision: draft.revision, store: fixture.store)
++            }
++            #expect(try fixture.stateData() == retainedBytes)
++            // A newly identified invocation can use the current declaration.
++            _ = try HanlinNativePresentationExecutor.prepare(fixture.sibling(), store: fixture.store)
++        }
++    }
++
++    @Test("A native descriptor without a schema retains its original wire and state contract")
++    func nativeSchemaOmissionRetainsLegacyDescriptor() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let data = try JSONEncoder().encode(fixture.descriptor)
++        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
++        #expect(object["outputSchema"] == nil)
++        let decoded = try JSONDecoder().decode(HanlinNativePresentationDescriptor.self, from: data)
++        #expect(decoded == fixture.descriptor && decoded.outputSchema == nil)
++        _ = try fixture.prepare()
++        let state = try #require(JSONSerialization.jsonObject(with: fixture.stateData()) as? [String: Any])
++        #expect(state["contentBindingSHA256"] == nil)
++    }
++
++    @Test(arguments: [false, true], [false, true])
++    func nativeActionAuthorityMismatchCannotDropSchema(hasSchema: Bool, handlerMismatch: Bool) throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
++        let action = try declaredNativeAction(outputSchema: hasSchema ? schema : nil)
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        #expect(throws: HanlinNativePresentationError.invalidAction) {
++            try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++                exportedSymbol: handlerMismatch ? "present" : "different.action",
++                requiredHandler: handlerMismatch ? "actions/different.json" : "actions/present.json",
++                declaredActions: [action])
++        }
++    }
++
++    @Test("Exact native action authority and legacy declarations remain distinct")
++    func nativeActionSchemaBindingUsesTheOriginalDeclaration() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
++        let action = try declaredNativeAction(outputSchema: schema)
++        let fixture = try Fixture(outputSchema: schema)
++        defer { fixture.remove() }
++        let bound = try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++            exportedSymbol: "present", requiredHandler: "actions/present.json", declaredActions: [action])
++        let boundSchema = try #require(bound.outputSchema)
++        let boundJSON = try boundSchema.canonicalJSONData()
++        let expectedJSON = try schema.canonicalJSONData()
++        #expect(boundJSON == expectedJSON)
++        #expect(throws: HanlinNativePresentationError.invalidAction) {
++            try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++                exportedSymbol: "present", requiredHandler: nil, declaredActions: [action, action])
++        }
++        let undeclared = try fixture.descriptor.bindingActionOutputSchema(actionID: "legacy",
++            exportedSymbol: "legacy", requiredHandler: nil, declaredActions: [action])
++        #expect(undeclared.outputSchema == nil)
++        let schemaLess = try declaredNativeAction(outputSchema: nil)
++        let omitted = try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
++            exportedSymbol: "present", requiredHandler: "actions/present.json", declaredActions: [schemaLess])
++        #expect(omitted.outputSchema == nil)
++    }
++
++    @Test("Validator cancellation propagates without committing or discarding the native draft")
++    func nativeValidatorCancellationDoesNotCommit() throws {
++        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
++            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
++        let fixture = try Fixture(outputSchema: schema)
++        defer { fixture.remove() }
++        let initial = try fixture.prepare()
++        let draft = try fixture.prepare(action: command(initial, nonce: "cancellable-schema"))
++        let bytes = try fixture.stateData()
++        #expect(throws: CancellationError.self) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store) { _, _ in throw CancellationError() }
++        }
++        #expect(try fixture.stateData() == bytes)
++        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
++        #expect(throws: HanlinNativePresentationError.sessionEnded) {
++            try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: draft.revision, store: fixture.store)
++        }
++    }
++
++    private func declaredNativeAction(outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinActionDescriptor {
++        try HanlinActionDescriptor(id: .init(validating: "present"),
++            title: .init(["en": "Present", "he": "הצגה"]),
++            inputSchema: .init(dialect: .draft2020_12, root: .object([:])),
++            outputSchema: outputSchema, handler: "actions/present.json", risk: .write)
++    }
++
+     private func command(_ execution: HanlinNativePresentationExecution,
+                          nonce: String) throws -> HanlinWidgetActionCommand {
+         guard case let .expo(_, context) = execution.prepared else { throw HanlinNativePresentationError.invalidState }
+@@ -275,9 +448,11 @@ struct HanlinNativeSnippetConfirmationTests {
+         let root: URL
+         let store: HanlinScriptExtensionStore
+         let request: HanlinNativePresentationRequest
++        let descriptor: HanlinNativePresentationDescriptor
+ 
+         init(output: String? = #"{count: count, label: "שלום"}"#,
+-             confirmed: Bool = true, script: String? = nil, kind: HanlinNativePresentationKind = .snippet) throws {
++             confirmed: Bool = true, script: String? = nil, kind: HanlinNativePresentationKind = .snippet,
++             outputSchema: HanlinJSONSchemaDocument? = nil) throws {
+             root = FileManager.default.temporaryDirectory.appending(path: "hanlin-snippet-confirmation-" + UUID().uuidString)
+                 .resolvingSymlinksInPath()
+             store = .init(root: root)
+@@ -307,9 +482,26 @@ struct HanlinNativeSnippetConfirmationTests {
+                 families: ["systemLarge"])
+             let artifact = try store.storeArtifact(data: JSONEncoder().encode(program),
+                 installedPackageID: identity.installedPackageID, generation: identity.generation)
++            descriptor = .init(engine: engine, programRef: artifact.ref, programSHA256: artifact.sha256,
++                outputSchema: outputSchema)
+             try store.save(.init(schemaVersion: 2, generatedAt: .now,
+                 intentEntities: [.init(identity: identity, id: "present", displayName: "Confirmed snippet",
+-                    nativePresentation: .init(engine: engine, programRef: artifact.ref, programSHA256: artifact.sha256))]))
++                    nativePresentation: descriptor)]))
++        }
++
++
++        func replaceOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws {
++            let bound = try descriptor.bindingOutputSchema(schema)
++            try store.save(.init(schemaVersion: 2, generatedAt: .now,
++                intentEntities: [.init(identity: request.identity, id: "present", displayName: "Confirmed snippet",
++                    nativePresentation: bound)]))
++        }
++
++        func stateData() throws -> Data {
++            let files = try #require(FileManager.default.enumerator(at: root,
++                includingPropertiesForKeys: nil)?.allObjects as? [URL])
++            let url = try #require(files.first { $0.lastPathComponent == request.sessionID.uuidString + ".json" })
++            return try Data(contentsOf: url)
+         }
+ 
+         func prepare(action: HanlinWidgetActionCommand? = nil) throws -> HanlinNativePresentationExecution {

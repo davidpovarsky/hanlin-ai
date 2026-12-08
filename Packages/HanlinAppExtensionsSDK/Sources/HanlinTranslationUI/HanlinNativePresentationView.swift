@@ -287,7 +287,8 @@ public struct HanlinRunMiniAppSnippetIntent: AppIntent {
                 try? HanlinNativePresentationExecutor.cancel(request, store: store)
             }
             guard let revision = UInt64(displayedRevision) else { throw HanlinNativePresentationError.invalidState }
-            let output = try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store)
+            let output = try HanlinNativePresentationExecutor.confirm(request, revision: revision, store: store,
+                validateOutput: HanlinNativePresentationOutputSchemaValidation.validateNative)
             return .result(value: try HanlinShortcutResultFile.make(output))
         } catch {
             try HanlinNativePresentationExecutor.cancel(request, store: store)

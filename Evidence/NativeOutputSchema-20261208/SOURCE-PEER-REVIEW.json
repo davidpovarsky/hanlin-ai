@@ -1,0 +1,91 @@
+{
+  "base": "3610398804bfd72b99f0404561a3f86c4846960e",
+  "candidateManifestSHA256": "d2a73526b111f882b136c0a8a81779695b92197379efb3d911464c5beab60907",
+  "trackedDiffSHA256": "a95fdc9595565403f7b387ca2b6b2dcdb5d82a22ef01d235ad660dd18af697b7",
+  "owner": "/root",
+  "reviewer": "/root/shortcuts_source",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "status": "NO_BLOCKING_SOURCE_FINDING_WITH_EXPLICIT_ACCEPTANCE_LIMITS",
+  "newNativeRuns": 0,
+  "reviewedSources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+      "bytes": 40618
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "sha256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+      "bytes": 6256
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sha256": "e06bb7c03e0a10845d7e82ac5cb1b818b604e7a453745f207e95d7c5beb31b9d",
+      "bytes": 197765
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c",
+      "bytes": 1644
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift",
+      "sha256": "46bf41242329d30541c9a078919ad7001d1d6a7d1af04dc3b7da74fbd09f75f8",
+      "bytes": 210
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "bytes": 4961
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79",
+      "bytes": 20645
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+      "bytes": 8946
+    }
+  ],
+  "findings": [
+    {
+      "severity": "accepted-source",
+      "area": "legacy",
+      "detail": "Optional schema defaults nil; optional Codable decoding preserves old descriptor documents; nil native schema returns nil content binding, preserving old state comparison."
+    },
+    {
+      "severity": "accepted-source",
+      "area": "schema-fence",
+      "detail": "Canonical schema byte digest participates in native binding; execute and confirm compare it before resuming/confirming, so add/change/remove invalidates confirmed state with unchanged generation/program."
+    },
+    {
+      "severity": "accepted-source",
+      "area": "authority",
+      "detail": "Factored action-schema authority filter/count/exportedSymbol/requiredHandler matches prior rich implementation; original publisher binds per action."
+    },
+    {
+      "severity": "accepted-source",
+      "area": "numeric-boundary",
+      "detail": "Original rich validate remains JavaScriptBinary64 with same unavailable/rejected/CancellationError mapping; validateNative invokes original .json then same bounded exact schema plan."
+    },
+    {
+      "severity": "accepted-source",
+      "area": "reuse-graph",
+      "detail": "ShareUI already depends on TranslationUI. One lean schema dependency moves to existing TranslationUI; JSON/Regex/Schema leaf targets have no AppExtensions back-edge. No new target, parser or schema engine."
+    },
+    {
+      "severity": "acceptance-limit",
+      "area": "Snippet-catch",
+      "detail": "Unchanged RunSnippet catch calls cancel on any confirm error; schema rejection therefore cancels that invocation/session and throws. Direct confirm and Share may keep an invalid draft correctable, but those tests cannot prove same-session system Snippet retry."
+    },
+    {
+      "severity": "acceptance-limit",
+      "area": "native",
+      "detail": "Source review does not establish compilation, metadata extraction, runtime schema checks, original full consumer or UI/physical acceptance. New tests are still being authored by root."
+    }
+  ],
+  "sourceReadScope": "All8 candidate hashes independently verified; complete tracked diff, full new untracked adapter, original context around native execute/confirm/storage and current target dependency declarations read. No product files edited.",
+  "reviewedAtUTC": "2026-12-08T01:18:16.809113+00:00"
+}

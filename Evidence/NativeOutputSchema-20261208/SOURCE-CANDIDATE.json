@@ -1,0 +1,48 @@
+{
+  "base": "3610398804bfd72b99f0404561a3f86c4846960e",
+  "branch": "hanlin/native-output-schema-20261208-3be487f3",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "oldSHA256": "32e8545b88d6683d83940055a972013489df63415dc0e6b572cc8ad92e810643",
+      "newSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "oldSHA256": "4dd886f639601dc5f353778dae2086e2586e508f1c7c83326526ec470acc0044",
+      "newSHA256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "oldSHA256": "a3f641de8be0bea3dc0dfa204c17c9ab41ee36604ecd0d00fcd88c823d74c72f",
+      "newSHA256": "e06bb7c03e0a10845d7e82ac5cb1b818b604e7a453745f207e95d7c5beb31b9d"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "newSHA256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift",
+      "oldSHA256": "e416414903f2f2206b211a060b48214edc3e69b176e1cdb54c9ef37d985c41ea",
+      "newSHA256": "46bf41242329d30541c9a078919ad7001d1d6a7d1af04dc3b7da74fbd09f75f8"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "oldSHA256": "ce76b84c5e30d4264f221d40f56518158f7b8f200be1182c0298abf9a2198759",
+      "newSHA256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "oldSHA256": "b8ce14c90ce50290e89dd3657dd15f48962060f7edc787027c1741d373fc1a0d",
+      "newSHA256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "oldSHA256": "ee6f3c6f8837ba7df32ea3ce8c1adafcf9a0b3a8428b7751c0dfe22af2ce7333",
+      "newSHA256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
+    }
+  ],
+  "native": "NOT_RUN",
+  "tests": "PENDING_AUTHORING",
+  "scope": "Native Snippet and native interactive Share terminal output schema; existing rich adapter policy preserved. Generic non-presentation action execution not qualified by this change."
+}
