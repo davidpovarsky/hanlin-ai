@@ -1,0 +1,34 @@
+[
+  {
+    "label": "distinct third staging receipt",
+    "old": "BUILD01-CONTROLLER-STAGE02.json",
+    "new": "BUILD01-CONTROLLER-STAGE03.json",
+    "newOffsets": [
+      285
+    ]
+  },
+  {
+    "label": "source-bound prior refusal and independent closure record",
+    "old": "'priorStageFailureSHA256':'72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d',",
+    "new": "'priorStageFailureSHA256':'72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d','priorStage02SHA256':'28bc724cc600935d4ff4422479498204200671935b21a5b5225e5fb3ae6cd0f1','priorStage02ClosureSHA256':'636627373dc7cdc979f991df72fe278fbb26f750f031ae8d5a6d17a956dbba18','currentPeerReconciliationSHA256':'b9865909e4560dfb93a7db9a25cdc66806bcae2ee9764eb40d587320915c4aed',",
+    "newOffsets": [
+      773
+    ]
+  },
+  {
+    "label": "same numerical peer floor with current verified composition",
+    "old": "'currentPeerEvidence':['root428617/ledger82908:conservative4GiBfloor','msg-d508a52e8dd043da80b977e9340ca48e:TodaymetadataClosedPASSb2b4;Cherri1closed88fac;Lorvexfuture2unadmitted','msg-94b6d02d059d448f916a17ec7115ab78:GSDartifact1GiBreleased','msg-376b430fb1b54ba3994a2eeb18415ed6:VReaderMac1buildOnly;Mac2zero']",
+    "new": "'currentPeerEvidence':['root b9865909:VReader2actual+Cherri1prospective+contingency1GiB;freshInboxStillRequired','msg-101ff779e67d4d82bea0295cfac09f52:VReaderMac2receiver2GiBactual','msg-af4f54faf83b4746a3a8d29cd758fdd0:GSD4GiBreleased','msg-75673ac201894de4ab7852e92584ead2:Lorvex2GiBreleased']",
+    "newOffsets": [
+      1214
+    ]
+  },
+  {
+    "label": "retain and verify stage02 refusal/closure before a new stage",
+    "old": " assert sha(root/'BUILD01-CONTROLLER-STAGE01.json')==record['priorStageFailureSHA256']",
+    "new": " assert sha(root/'BUILD01-CONTROLLER-STAGE01.json')==record['priorStageFailureSHA256']\n assert sha(root/'BUILD01-CONTROLLER-STAGE02.json')==record['priorStage02SHA256']\n assert sha(root/'BUILD01-STAGE02-CLOSURE.json')==record['priorStage02ClosureSHA256']\n prior_closure=json.loads((root/'BUILD01-STAGE02-CLOSURE.json').read_text())\n assert prior_closure['states']=={'pid':'ESRCH','pgid':'ESRCH'} and prior_closure['newControllerAbsent'] is True and prior_closure['nativePhaseAbsent'] is True and prior_closure['nativeDispatched'] is False",
+    "newOffsets": [
+      2570
+    ]
+  }
+]

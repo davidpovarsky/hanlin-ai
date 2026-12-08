@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-08T08:06:42.366641+00:00",
+  "owner": "/root/miniapps_share",
+  "productSource": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "status": "BUILD_FAILED_LINK_DUPLICATE_OBJECTS",
+  "actualStage03": "ef3d38eab04db90f132f5fa5c9b4d006b8b1cff076d05a8f80aec8fa191e9884",
+  "jobID": "job_3df087c1a7f4",
+  "nativeStartedAtUTC": "2026-12-08T07:55:25.393898+00:00",
+  "finishedAtUTC": "2026-12-08T07:56:23.280382+00:00",
+  "elapsedSeconds": 57.964208999997936,
+  "childReturnCode": 65,
+  "guardianExit": 125,
+  "resultSHA256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca",
+  "nativeLogSHA256": "e90a2926c5afc6db2bd157074f6cca298dea9d125f67e918476ca165dde23f44",
+  "signals": [],
+  "terminationReason": null,
+  "errors": [],
+  "finalGroupState": "ABSENT_ESRCH",
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "privateSpecRemoved": true,
+  "buildPostflightPassed": true,
+  "originalSourceUnchanged": true,
+  "cachedInputsUnchanged": true,
+  "nativeTestsExecuted": 0,
+  "knownPIDCount": 43,
+  "knownPGIDCount": 38,
+  "allKnownAbsent": true,
+  "sourceCompilationProof": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinPlatform.build/Debug-iphonesimulator/HanlinScriptExtensions-t.build/Objects-normal/arm64/HanlinScriptExtensions.SwiftFileList",
+      "sha256": "2017ee49dac51e15a4ecc0b1486813224880f8c52b5cda7ffa4815ca61e11c54",
+      "count": 88,
+      "originalCount": 87,
+      "all87OriginalSourcesPresent": true,
+      "extraGeneratedSources": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinPlatform.build/Debug-iphonesimulator/HanlinScriptExtensions-t.build/DerivedSources/resource_bundle_accessor.swift"
+      ]
+    }
+  ],
+  "framework": {
+    "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+    "bytes": 83345656,
+    "sha256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48"
+  },
+  "linkFailure": "Five original reused .o files and retained113 archive appear twice in test link through dynamic product linkerSettings inheritance. Host debug image also receives the .o files separately from the framework.",
+  "overallBuildPass": false,
+  "runtimeOrSystemShortcutPass": false,
+  "nextSourceOnlyProposal": "Use the exact produced framework via the already-existing direct-framework consumer pattern; keep original87/host/tests/resources and verify one-image link maps. No retry authorization implied."
+}

@@ -1,0 +1,26 @@
+--- stage02-f731.py
++++ stage03-proposed.py
+@@ -1,10 +1,10 @@
+ from pathlib import Path
+ import json,hashlib,subprocess,sys,os,time,datetime,stat,gzip,base64,traceback
+ root=Path('/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01')
+-old=root/'controller-metadata04-generation01';new=root/'controller-build01';receipt=root/'BUILD01-CONTROLLER-STAGE02.json'
++old=root/'controller-metadata04-generation01';new=root/'controller-build01';receipt=root/'BUILD01-CONTROLLER-STAGE03.json'
+ assert not receipt.exists()
+ start=time.monotonic();peer=4294967296;increment=1610612736
+-record={'owner':'/root/miniapps_share','scope':'SIX_SOURCE_FILES_ONLY_NO_NATIVE_CHILD','startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'rootAdmissionSHA256':'4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f','successorReviewSHA256':'50051ee11fe4e6113881b0094af44d19cf8ee3b389bc985646e8737d93315d4b','priorStageFailureSHA256':'72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d','peerReserveBytes':peer,'buildForecastIncrementBytes':increment,'currentPeerEvidence':['root428617/ledger82908:conservative4GiBfloor','msg-d508a52e8dd043da80b977e9340ca48e:TodaymetadataClosedPASSb2b4;Cherri1closed88fac;Lorvexfuture2unadmitted','msg-94b6d02d059d448f916a17ec7115ab78:GSDartifact1GiBreleased','msg-376b430fb1b54ba3994a2eeb18415ed6:VReaderMac1buildOnly;Mac2zero'],'sourceCopies':[],'nativeBuildStarted':False}
++record={'owner':'/root/miniapps_share','scope':'SIX_SOURCE_FILES_ONLY_NO_NATIVE_CHILD','startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'rootAdmissionSHA256':'4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f','successorReviewSHA256':'50051ee11fe4e6113881b0094af44d19cf8ee3b389bc985646e8737d93315d4b','priorStageFailureSHA256':'72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d','priorStage02SHA256':'28bc724cc600935d4ff4422479498204200671935b21a5b5225e5fb3ae6cd0f1','priorStage02ClosureSHA256':'636627373dc7cdc979f991df72fe278fbb26f750f031ae8d5a6d17a956dbba18','currentPeerReconciliationSHA256':'b9865909e4560dfb93a7db9a25cdc66806bcae2ee9764eb40d587320915c4aed','peerReserveBytes':peer,'buildForecastIncrementBytes':increment,'currentPeerEvidence':['root b9865909:VReader2actual+Cherri1prospective+contingency1GiB;freshInboxStillRequired','msg-101ff779e67d4d82bea0295cfac09f52:VReaderMac2receiver2GiBactual','msg-af4f54faf83b4746a3a8d29cd758fdd0:GSD4GiBreleased','msg-75673ac201894de4ab7852e92584ead2:Lorvex2GiBreleased'],'sourceCopies':[],'nativeBuildStarted':False}
+ def sha(p):
+  h=hashlib.sha256()
+  with Path(p).open('rb') as f:
+@@ -26,6 +26,10 @@
+  assert root.is_dir() and not root.is_symlink() and not new.exists() and not new.is_symlink()
+  assert not (root/'execution-build01').exists()
+  assert sha(root/'BUILD01-CONTROLLER-STAGE01.json')==record['priorStageFailureSHA256']
++ assert sha(root/'BUILD01-CONTROLLER-STAGE02.json')==record['priorStage02SHA256']
++ assert sha(root/'BUILD01-STAGE02-CLOSURE.json')==record['priorStage02ClosureSHA256']
++ prior_closure=json.loads((root/'BUILD01-STAGE02-CLOSURE.json').read_text())
++ assert prior_closure['states']=={'pid':'ESRCH','pgid':'ESRCH'} and prior_closure['newControllerAbsent'] is True and prior_closure['nativePhaseAbsent'] is True and prior_closure['nativeDispatched'] is False
+  assert sha(root/'BUILD01-DERIVED-PATH-READ01.json')=='5d172e0a72f06ab1bd8dc4f16ea3ebf17800e283d465887f408d31f8b2309343'
+  prepared_derived=root/'xcode-derived'
+  assert prepared_derived.is_dir() and not prepared_derived.is_symlink()

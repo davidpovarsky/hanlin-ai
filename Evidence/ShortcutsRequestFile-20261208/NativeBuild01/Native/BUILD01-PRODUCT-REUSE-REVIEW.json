@@ -1,0 +1,385 @@
+{
+  "utc": "2026-12-08T08:01:00.072298+00:00",
+  "scope": "read-only exact original whole-source compilation and linked dynamic image; overall build failed test link",
+  "nativeLogSHA256": "e90a2926c5afc6db2bd157074f6cca298dea9d125f67e918476ca165dde23f44",
+  "compiledSourceLists": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinPlatform.build/Debug-iphonesimulator/HanlinScriptExtensions-t.build/Objects-normal/arm64/HanlinScriptExtensions.SwiftFileList",
+      "sha256": "2017ee49dac51e15a4ecc0b1486813224880f8c52b5cda7ffa4815ca61e11c54",
+      "count": 88,
+      "originalCount": 87,
+      "all87OriginalSourcesPresent": true,
+      "extraGeneratedSources": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinPlatform.build/Debug-iphonesimulator/HanlinScriptExtensions-t.build/DerivedSources/resource_bundle_accessor.swift"
+      ]
+    }
+  ],
+  "linkMaps": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileNativeHost.build/Debug-iphonesimulator/HanlinRequestFileNativeHost-product-t.build/HanlinRequestFileNativeHost-LinkMap-normal-arm64.txt",
+      "sha256": "c07f074d476cada0fdf69af389dddfa9669d3f3c01ee7e359ed710c20c31d0c6",
+      "bytes": 52984047,
+      "objects": [
+        "# Object files:",
+        "[  0] linker synthesized",
+        "[  1] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileNativeHost.o",
+        "[  2] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.o",
+        "[  3] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinPlatformContracts.o",
+        "[  4] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptContracts.o",
+        "[  5] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptCompiler.o",
+        "[  6] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptStore.o",
+        "[  7] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinLegacyWidgetStoreFixture.o",
+        "[  8] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(AISDKJSONSchema.o)",
+        "[  9] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(AISDKProvider.o)",
+        "[ 10] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(AISDKProviderUtils.o)",
+        "[ 11] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(AISDKZodAdapter.o)",
+        "[ 12] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(AnthropicProvider.o)",
+        "[ 13] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(EventSourceParser.o)",
+        "[ 14] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(GatewayProvider.o)",
+        "[ 15] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(GoogleProvider.o)",
+        "[ 16] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinChatCore.o)",
+        "[ 17] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinExtensionContracts.o)",
+        "[ 18] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinMiniAppCore.o)",
+        "[ 19] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinScriptDeviceServices.o)",
+        "[ 20] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinScriptUI.o)",
+        "[ 21] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinScriptWidgetOriginal.o)",
+        "[ 22] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(HanlinWidgetCompiler.o)",
+        "[ 23] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(OpenAICompatibleProvider.o)",
+        "[ 24] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(OpenAIProvider.o)",
+        "[ 25] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(OpenTelemetryApi.o)",
+        "[ 26] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(OpenTelemetrySdk.o)",
+        "[ 27] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(SwiftAISDK.o)",
+        "[ 28] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(SwiftyJSON.o)",
+        "[ 29] /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a(ZIPFoundation.o)",
+        "[ 30] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore.tbd",
+        "[ 31] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libz.tbd",
+        "[ 32] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libsqlite3.tbd",
+        "[ 33] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Foundation.framework/Foundation.tbd",
+        "[ 34] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libobjc.tbd",
+        "[ 35] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libSystem.tbd",
+        "[ 36] /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.iossim.a(os_version_check.c.o)",
+        "[ 37] /usr/lib/system/libdispatch.dylib",
+        "[ 38] /usr/lib/system/libdyld.dylib",
+        "[ 39] /usr/lib/system/libsystem_blocks.dylib",
+        "[ 40] /usr/lib/system/libsystem_c.dylib",
+        "[ 41] /usr/lib/system/libsystem_m.dylib",
+        "[ 42] /usr/lib/system/libsystem_malloc.dylib",
+        "[ 43] /usr/lib/system/libsystem_trace.dylib",
+        "[ 44] /usr/lib/system/libunwind.dylib",
+        "[ 45] /usr/lib/system/libxpc.dylib",
+        "[ 46] /usr/lib/system/libsystem_kernel.dylib",
+        "[ 47] /usr/lib/system/libsystem_platform.dylib",
+        "[ 48] /usr/lib/system/libsystem_pthread.dylib",
+        "[ 49] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/AVFAudio.framework/AVFAudio.tbd",
+        "[ 50] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/ActivityKit.framework/ActivityKit.tbd",
+        "[ 51] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/AlarmKit.framework/AlarmKit.tbd",
+        "[ 52] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/AppIntents.framework/AppIntents.tbd",
+        "[ 53] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Charts.framework/Charts.tbd",
+        "[ 54] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CloudKit.framework/CloudKit.tbd",
+        "[ 55] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Combine.framework/Combine.tbd",
+        "[ 56] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Contacts.framework/Contacts.tbd",
+        "[ 57] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/ContactsUI.framework/ContactsUI.tbd",
+        "[ 58] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreBluetooth.framework/CoreBluetooth.tbd",
+        "[ 59] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd",
+        "[ 60] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics.tbd",
+        "[ 61] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics.tbd",
+        "[ 62] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreImage.framework/CoreImage.tbd",
+        "[ 63] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreLocation.framework/CoreLocation.tbd",
+        "[ 64] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreML.framework/CoreML.tbd",
+        "[ 65] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreMedia.framework/CoreMedia.tbd",
+        "[ 66] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreMotion.framework/CoreMotion.tbd",
+        "[ 67] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreNFC.framework/CoreNFC.tbd",
+        "[ 68] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreText.framework/CoreText.tbd",
+        "[ 69] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreVideo.framework/CoreVideo.tbd",
+        "[ 70] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CryptoKit.framework/CryptoKit.tbd",
+        "[ 71] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport.tbd",
+        "[ 72] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/EventKit.framework/EventKit.tbd",
+        "[ 73] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/HealthKit.framework/HealthKit.tbd",
+        "[ 74] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/HomeKit.framework/HomeKit.tbd",
+        "[ 75] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/ImageIO.framework/ImageIO.tbd",
+        "[ 76] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication.tbd",
+        "[ 77] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/MapKit.framework/MapKit.tbd",
+        "[ 78] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/MediaIntelligence.framework/MediaIntelligence.tbd",
+        "[ 79] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer.tbd",
+        "[ 80] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/MessageUI.framework/MessageUI.tbd",
+        "[ 81] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/MusicKit.framework/MusicKit.tbd",
+        "[ 82] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/MusicUnderstanding.framework/MusicUnderstanding.tbd",
+        "[ 83] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage.tbd",
+        "[ 84] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Network.framework/Network.tbd",
+        "[ 85] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/PDFKit.framework/PDFKit.tbd",
+        "[ 86] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Photos.framework/Photos.tbd",
+        "[ 87] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/ReplayKit.framework/ReplayKit.tbd",
+        "[ 88] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/RoomPlan.framework/RoomPlan.tbd",
+        "[ 89] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Security.framework/Security.tbd",
+        "[ 90] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/ShazamKit.framework/ShazamKit.tbd",
+        "[ 91] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SoundAnalysis.framework/SoundAnalysis.tbd",
+        "[ 92] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Speech.framework/Speech.tbd",
+        "[ 93] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftUI.framework/SwiftUI.tbd",
+        "[ 94] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/TabularData.framework/TabularData.tbd",
+        "[ 95] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Translation.framework/Translation.tbd",
+        "[ 96] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/UserNotifications.framework/UserNotifications.tbd",
+        "[ 97] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox.tbd",
+        "[ 98] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Vision.framework/Vision.tbd",
+        "[ 99] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/VisionKit.framework/VisionKit.tbd",
+        "[100] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/WeatherKit.framework/WeatherKit.tbd",
+        "[101] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/WebKit.framework/WebKit.tbd",
+        "[102] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/WidgetKit.framework/WidgetKit.tbd",
+        "[103] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI.tbd",
+        "[104] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials.tbd",
+        "[105] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libcompression.tbd",
+        "[106] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftARKit.tbd",
+        "[107] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftAVFoundation.tbd",
+        "[108] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftAccelerate.tbd",
+        "[109] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCompression.tbd",
+        "[110] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCore.tbd",
+        "[111] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreAudio.tbd",
+        "[112] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreFoundation.tbd",
+        "[113] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreImage.tbd",
+        "[114] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreLocation.tbd",
+        "[115] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreMIDI.tbd",
+        "[116] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftDarwin.tbd",
+        "[117] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftDispatch.tbd",
+        "[118] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftGLKit.tbd",
+        "[119] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftIntents.tbd",
+        "[120] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftMetal.tbd",
+        "[121] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftModelIO.tbd",
+        "[122] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftNaturalLanguage.tbd",
+        "[123] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftOSLog.tbd",
+        "[124] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftObjectiveC.tbd",
+        "[125] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftObservation.tbd",
+        "[126] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftQuartzCore.tbd",
+        "[127] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSceneKit.tbd",
+        "[128] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSpatial.tbd",
+        "[129] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSpriteKit.tbd",
+        "[130] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSynchronization.tbd",
+        "[131] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftUniformTypeIdentifiers.tbd",
+        "[132] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftXPC.tbd",
+        "[133] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_Builtin_float.tbd",
+        "[134] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_Concurrency.tbd",
+        "[135] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_DarwinFoundation1.tbd",
+        "[136] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_DarwinFoundation2.tbd",
+        "[137] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_StringProcessing.tbd",
+        "[138] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftos.tbd",
+        "[139] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftsimd.tbd",
+        "[140] /System/Library/PrivateFrameworks/AVFCapture.framework/AVFCapture",
+        "[141] /System/Library/PrivateFrameworks/AVFCore.framework/AVFCore",
+        "[142] /System/Library/PrivateFrameworks/AudioToolboxCore.framework/AudioToolboxCore",
+        "[143] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftUICore.framework/SwiftUICore.tbd",
+        "[144] /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore",
+        "[145] /System/Library/PrivateFrameworks/DocumentCamera.framework/DocumentCamera",
+        "[146] /System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation"
+      ],
+      "containsOld8358Framework": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileNativeHost.build/Debug-iphonesimulator/HanlinRequestFileNativeHost-t.build/HanlinRequestFileNativeHost-LinkMap-normal-arm64.txt",
+      "sha256": "69ec68cecfbbf091cb86446cb84d599a2f33bca294c4d6701623d44d291572d1",
+      "bytes": 4382,
+      "objects": [
+        "# Object files:",
+        "[  0] linker synthesized",
+        "[  1] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileNativeHost.build/Debug-iphonesimulator/HanlinRequestFileNativeHost-t.build/Objects-normal/arm64/NativeHost.o"
+      ],
+      "containsOld8358Framework": false
+    }
+  ],
+  "commands": [
+    {
+      "step": "Ld /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost normal (in target 'HanlinRequestFileNativeHost-product' from project 'HanlinRequestFileNativeHost')",
+      "line": 1279,
+      "command": null
+    },
+    {
+      "step": "Ld /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests normal (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')",
+      "line": 2012,
+      "command": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios27.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -map -Xlinker /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt -Xlinker -dead_strip -bundle_loader /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftmodule -lz -lsqlite3 -lz -lsqlite3 /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinPlatformContracts.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptContracts.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptCompiler.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptStore.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinLegacyWidgetStoreFixture.o /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -Xlinker -dead_strip -framework JavaScriptCore -lz -lsqlite3 /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinPlatformContracts.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptContracts.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptCompiler.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptStore.o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinLegacyWidgetStoreFixture.o /Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator -F /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks -Xlinker -dead_strip -framework JavaScriptCore -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib -o /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "retainedObjectCounts": {
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinPlatformContracts.o": 2,
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptContracts.o": 2,
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptCompiler.o": 2,
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptStore.o": 2,
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinLegacyWidgetStoreFixture.o": 2,
+        "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a": 2
+      }
+    }
+  ],
+  "resourceFiles": [
+    {
+      "bundle": "HanlinPlatform_HanlinPlatformContracts.bundle",
+      "files": [
+        {
+          "path": "HanlinAppManifest.schema.json",
+          "bytes": 26766,
+          "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 702,
+          "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+        }
+      ]
+    },
+    {
+      "bundle": "HanlinPlatform_HanlinScriptCompiler.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 696,
+          "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+        },
+        {
+          "path": "production-compiler-profile.json",
+          "bytes": 629,
+          "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+        }
+      ]
+    },
+    {
+      "bundle": "HanlinPlatform_HanlinScriptContracts.bundle",
+      "files": [
+        {
+          "path": "HanlinExpoWidgetInteractions.js",
+          "bytes": 3936,
+          "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+        },
+        {
+          "path": "HanlinScriptingPackage.schema.json",
+          "bytes": 839,
+          "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 698,
+          "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+        }
+      ]
+    },
+    {
+      "bundle": "HanlinPlatform_HanlinScriptExtensions.bundle",
+      "files": [
+        {
+          "path": "ExpoWidgets.bundle",
+          "bytes": 102063,
+          "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 700,
+          "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+        },
+        {
+          "path": "support.bundle/moment.min.js",
+          "bytes": 58862,
+          "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+        },
+        {
+          "path": "support.bundle/util.js",
+          "bytes": 1025,
+          "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+        }
+      ]
+    },
+    {
+      "bundle": "HanlinSDK_HanlinScriptUI.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 707,
+          "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+        },
+        {
+          "path": "jsx-runtime.js",
+          "bytes": 1681,
+          "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+        }
+      ]
+    },
+    {
+      "bundle": "HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 731,
+          "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+        },
+        {
+          "path": "support.bundle/core.js",
+          "bytes": 2805380,
+          "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+        },
+        {
+          "path": "support.bundle/moment.min.js",
+          "bytes": 58862,
+          "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+        },
+        {
+          "path": "support.bundle/util.js",
+          "bytes": 1025,
+          "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+        }
+      ]
+    },
+    {
+      "bundle": "HanlinSDK_HanlinWidgetCompiler.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 719,
+          "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+        },
+        {
+          "path": "core.js",
+          "bytes": 2805380,
+          "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+        },
+        {
+          "path": "prepare-widget.js",
+          "bytes": 11782,
+          "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+        }
+      ]
+    },
+    {
+      "bundle": "ZIPFoundation_ZIPFoundation.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 711,
+          "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+        },
+        {
+          "path": "PrivacyInfo.xcprivacy",
+          "bytes": 599,
+          "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+        }
+      ]
+    }
+  ],
+  "framework": {
+    "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+    "bytes": 83345656,
+    "sha256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48"
+  },
+  "binaryInspection": [
+    {
+      "argv": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+      ],
+      "code": 0,
+      "stdout": "arm64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+      ],
+      "code": 0,
+      "stdout": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost:\n\t@rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore (compatibility version 1.0.0, current version 625.2.8)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/AVFAudio.framework/AVFAudio (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)\n\t/System/Library/Frameworks/ActivityKit.framework/ActivityKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AlarmKit.framework/AlarmKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AppIntents.framework/AppIntents (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox (compatibility version 1.0.0, current version 1000.0.0)\n\t/System/Library/Frameworks/Charts.framework/Charts (compatibility version 1.0.0, current version 8.1.9)\n\t/System/Library/Frameworks/CloudKit.framework/CloudKit (compatibility version 1.0.0, current version 2720.17.6)\n\t/System/Library/Frameworks/Combine.framework/Combine (compatibility version 1.0.0, current version 3023.0.0)\n\t/System/Library/Frameworks/Contacts.framework/Contacts (compatibility version 0.0.0, current version 3846.200.91)\n\t/System/Library/Frameworks/ContactsUI.framework/ContactsUI (compatibility version 1.0.0, current version 1463.200.91)\n\t/System/Library/Frameworks/CoreBluetooth.framework/CoreBluetooth (compatibility version 1.0.0, current version 2701.7.1)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 2050.1.6)\n\t/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreImage.framework/CoreImage (compatibility version 1.0.0, current version 7.0.0)\n\t/System/Library/Frameworks/CoreLocation.framework/CoreLocation (compatibility version 1.0.0, current version 3186.0.22)\n\t/System/Library/Frameworks/CoreML.framework/CoreML (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreMedia.framework/CoreMedia (compatibility version 1.0.0, current version 3385.14.1)\n\t/System/Library/Frameworks/CoreMotion.framework/CoreMotion (compatibility version 1.0.0, current version 3186.0.22)\n\t/System/Library/Frameworks/CoreNFC.framework/CoreNFC (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreText.framework/CoreText (compatibility version 1.0.0, current version 910.0.0)\n\t/System/Library/Frameworks/CoreVideo.framework/CoreVideo (compatibility version 1.2.0, current version 776.2.0)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport (compatibility version 1.0.0, current version 24.20.2)\n\t/System/Library/Frameworks/EventKit.framework/EventKit (compatibility version 1.0.0, current version 1976.2.2)\n\t/System/Library/Frameworks/HealthKit.framework/HealthKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/HomeKit.framework/HomeKit (compatibility version 1.0.0, current version 1520.2.7)\n\t/System/Library/Frameworks/ImageIO.framework/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication (compatibility version 1.0.0, current version 2319.42.1)\n\t/System/Library/Frameworks/MapKit.framework/MapKit (compatibility version 1.0.0, current version 14.0.0)\n\t/System/Library/Frameworks/MediaIntelligence.framework/MediaIntelligence (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MessageUI.framework/MessageUI (compatibility version 1.0.0, current version 3901.200.71)\n\t/System/Library/Frameworks/MusicKit.framework/MusicKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MusicUnderstanding.framework/MusicUnderstanding (compatibility version 13.0.0, current version 13.0.0)\n\t/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage (compatibility version 1.0.0, current version 114.0.0)\n\t/System/Library/Frameworks/Network.framework/Network (compatibility version 1.0.0, current version 6681.42.3)\n\t/System/Library/Frameworks/PDFKit.framework/PDFKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Photos.framework/Photos (compatibility version 1.0.0, current version 916.57.154)\n\t/System/Library/Frameworks/ReplayKit.framework/ReplayKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/RoomPlan.framework/RoomPlan (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 62460.40.78)\n\t/System/Library/Frameworks/ShazamKit.framework/ShazamKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SoundAnalysis.framework/SoundAnalysis (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Speech.framework/Speech (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/TabularData.framework/TabularData (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Translation.framework/Translation (compatibility version 0.0.0, current version 396.2.0)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13)\n\t/System/Library/Frameworks/UserNotifications.framework/UserNotifications (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox (compatibility version 1.0.0, current version 3385.14.1)\n\t/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 10.1.7)\n\t/System/Library/Frameworks/VisionKit.framework/VisionKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/WeatherKit.framework/WeatherKit (compatibility version 0.0.0, current version 1474.0.0)\n\t/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 625.2.8)\n\t/System/Library/Frameworks/WidgetKit.framework/WidgetKit (compatibility version 1.0.0, current version 749.2.13)\n\t/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libcompression.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftObservation.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+      "stderr": ""
+    }
+  ]
+}

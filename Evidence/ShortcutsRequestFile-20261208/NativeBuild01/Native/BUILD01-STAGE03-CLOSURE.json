@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-08T07:55:09.918806+00:00",
+  "stageSHA256": "ef3d38eab04db90f132f5fa5c9b4d006b8b1cff076d05a8f80aec8fa191e9884",
+  "pid": 3210,
+  "pgid": 3210,
+  "states": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "stagedFiles": [
+    {
+      "name": "RUN_CONFIG.json",
+      "sha256": "b45ffa5489dab683cadb7b838489e82960276c5dd838595aff46535d7e8fa29c",
+      "bytes": 7210,
+      "mode": 420
+    },
+    {
+      "name": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948,
+      "mode": 420
+    },
+    {
+      "name": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "bytes": 7290,
+      "mode": 420
+    },
+    {
+      "name": "prepare_native.py",
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+      "bytes": 8579,
+      "mode": 420
+    },
+    {
+      "name": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "bytes": 2912,
+      "mode": 420
+    },
+    {
+      "name": "run_phase.py",
+      "sha256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+      "bytes": 32437,
+      "mode": 420
+    }
+  ],
+  "nativePhaseAbsent": true,
+  "nativeDispatched": false
+}

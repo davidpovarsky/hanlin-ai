@@ -1,0 +1,148 @@
+{
+  "utc": "2026-12-08T08:02:03.684000+00:00",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "overallStatus": "BUILD_FAILED_LINK_DUPLICATE_OBJECTS",
+  "nativeTestsExecuted": 0,
+  "files": [
+    {
+      "path": "BUILD01-CONTROLLER-STAGE03.json",
+      "bytes": 20062,
+      "sha256": "ef3d38eab04db90f132f5fa5c9b4d006b8b1cff076d05a8f80aec8fa191e9884",
+      "mode": 420
+    },
+    {
+      "path": "BUILD01-INDEPENDENT-CLOSURE01.json",
+      "bytes": 9319,
+      "sha256": "0c1a93f221dcbe95dfed8408d85da5e8c6d7670bcb76afaa764426389d3e8bd6",
+      "mode": 420
+    },
+    {
+      "path": "BUILD01-PRODUCT-REUSE-REVIEW.json",
+      "bytes": 51615,
+      "sha256": "b284f94c1d7bf650b82a1eeba1a3a1376422ca3587a148f2136741d561cd4c38",
+      "mode": 420
+    },
+    {
+      "path": "BUILD01-STAGE03-CLOSURE.json",
+      "bytes": 1320,
+      "sha256": "5fef90be43e8550e5f744de248178a0518e46d7b7bc1b1b2635001c840db4c1f",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_INPUTS.json",
+      "bytes": 265431,
+      "sha256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/ADMISSION-FIRST.json",
+      "bytes": 2501,
+      "sha256": "f8e0f01de8bacb0521a2f75de831597a6e481dcc92d9a8cfed9bda8258911556",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/ADMISSION-SECOND.json",
+      "bytes": 2501,
+      "sha256": "08c7a45b5ab785524c6f06034e4e1681e3f4b04e68f28082859eb7582fb53ef1",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/data.0~EohYbYNc68C2cl6743EhmFti3bQmfM9mryTR305mN7TdgTMejbfFs8et24Ue3t0EjDLsL73KYJ0e1f5sc3yR5Q==",
+      "bytes": 2765,
+      "sha256": "9ee563332ff0fb777622338902fe2b10ecf029639eb6fdc5f8ea016043109d76",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/data.0~RV1weBSJyJdR4HiHjpdVeYR5hXq8q8DU2VLhlSZBbVsuglBhphadTo8hI5lf_ifQp_uhkDaKlvkAG5BgPwAv9A==",
+      "bytes": 339,
+      "sha256": "16e7f315d4f197ca19a04a061a11a8fc414b544b95349e11958ffe5a5fc0c497",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/data.0~V42_o8-pqKq5IVa9W_FkjwtLtJwuL5SRitVkmIaMTx-HTr8XgaksHAAFtJ4AaGbKOh4bwDs5oGOpLwQN3yNAyw==",
+      "bytes": 214995,
+      "sha256": "e870d5d4fd7ba0913b57f4b6744015db64f9c4855017f92c66bf6203ace3ce65",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/refs.0~EohYbYNc68C2cl6743EhmFti3bQmfM9mryTR305mN7TdgTMejbfFs8et24Ue3t0EjDLsL73KYJ0e1f5sc3yR5Q==",
+      "bytes": 133,
+      "sha256": "e65e633704f803be3ff1b58e94e495bcc813039e9bf032e343b41275f5645542",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/refs.0~RV1weBSJyJdR4HiHjpdVeYR5hXq8q8DU2VLhlSZBbVsuglBhphadTo8hI5lf_ifQp_uhkDaKlvkAG5BgPwAv9A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/refs.0~V42_o8-pqKq5IVa9W_FkjwtLtJwuL5SRitVkmIaMTx-HTr8XgaksHAAFtJ4AaGbKOh4bwDs5oGOpLwQN3yNAyw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Info.plist",
+      "bytes": 776,
+      "sha256": "78c6d04585f7feabd23a93acff162608c3039dd1d5b9007332cd90a6ea982559",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/PREFLIGHT.json",
+      "bytes": 5220,
+      "sha256": "914cc2f10a64b311ceff321a72691b25886beb622d08f5d889e5232963dd1450",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/RESULT.json",
+      "bytes": 2388392,
+      "sha256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/native.log",
+      "bytes": 3338949,
+      "sha256": "e90a2926c5afc6db2bd157074f6cca298dea9d125f67e918476ca165dde23f44",
+      "mode": 420
+    },
+    {
+      "path": "fixture/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40248,
+      "sha256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+      "mode": 420
+    },
+    {
+      "path": "fixture/SOURCE_MANIFEST.json",
+      "bytes": 57938,
+      "sha256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+      "mode": 420
+    },
+    {
+      "path": "fixture/host/project.yml",
+      "bytes": 11219,
+      "sha256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293",
+      "mode": 420
+    },
+    {
+      "path": "fixture/packages/HanlinPlatform/Package.swift",
+      "bytes": 9574,
+      "sha256": "58a69216c3972464c0e3aaad65b62526da7b4fbff92e0e0424c04f415c492ebc",
+      "mode": 420
+    },
+    {
+      "path": "fixture/packages/HanlinRequestFileNativeHost/Package.swift",
+      "bytes": 10423,
+      "sha256": "8adc387ab3bd96c397975dff2749ffaa8e593e3daaf01db98f35fd9f8ce4ae9c",
+      "mode": 420
+    }
+  ],
+  "retainedRawLinkMap": {
+    "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileNativeHost.build/Debug-iphonesimulator/HanlinRequestFileNativeHost-product-t.build/HanlinRequestFileNativeHost-LinkMap-normal-arm64.txt",
+    "sha256": "c07f074d476cada0fdf69af389dddfa9669d3f3c01ee7e359ed710c20c31d0c6",
+    "bytes": 52984047,
+    "fullOriginalRemainsOnMac": true,
+    "objectTableAndHashInProductReview": true
+  }
+}
