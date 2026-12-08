@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater has reviewed immutable0804 source profile and frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS with4 boots and independently restored prior snapshot. Existing linux-poc-controls workflow actually passed183 pure controls on d5a4d784 in run48150539677 attempt1 with zero skipped tests; authenticated artifact and independent review retained. Full product update PR/migration/crash recovery, protected credentials and final original inventory remain open; no shipping runtime pin or duplicate updater.",
+      "reason": "Original updater has reviewed immutable0804 source profile and frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS with4 boots and independently restored prior snapshot. Existing linux-poc-controls workflow actually passed183 pure controls on d5a4d784 in run48150539677 attempt1 with zero skipped tests; authenticated artifact and independent review retained. Full product update PR/migration/crash recovery, protected credentials remain open; final original inventory1925 manifests and independent Git parity passed on c164f23c; no shipping runtime pin or duplicate updater.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T20:27:53.120939+00:00",
+  "observedAtUTC": "2026-12-08T20:32:52.055880+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -137,12 +137,33 @@
       "sourceCommit": "050c4254162d9e582c7c34cfcd89b5d993b93b53"
     },
     "originalInventory": {
-      "status": "EXECUTED_PASS",
-      "scopeSource": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
-      "manifests": 1888,
-      "sparseGitBlobReads": 1883,
-      "reportSHA256": "103b8d57d0daef6070b7744547db759cf2c0f275a5cd6ef5bf3c8f87dd36a779",
-      "combinedRootReceiptPending": true
+      "status": "EXECUTED_PASS_AND_INDEPENDENT_GIT_PARITY_PASS",
+      "scopeSource": "c164f23c5f16c31be5500fb1ddd35287c7bf76e4",
+      "nodeTool": "v24.22.1",
+      "manifests": 1925,
+      "eligibleFilesIncludingNativeLock": 1926,
+      "sparseGitBlobReads": 1884,
+      "aggregateManifestBytes": 7636801,
+      "workingTreeOverrides": [],
+      "reportBytes": 7452883,
+      "reportSHA256": "afd29acf6ec6609b633c2553803841503e6442e541a21dbf81dc11abd0277b9c",
+      "executionReceiptSHA256": "c8c84e1265b639a6b7a7db28cb59176b84708db866ac0edd50d2c7c33c8fbd76",
+      "paritySHA256": "20fbfdbfb19a4362f98b6508dd4b469400fb720de65fb0700c1705220a9ef6c3",
+      "inventoryInvocations": 1,
+      "separateMonitorLoaderInvocations": 0,
+      "combinedRootReceiptPending": false,
+      "monitorResult": "CONTENT_HASH_RELEASE_PRODUCER_AND_ASSETS_VERIFIED",
+      "report": "final-original-inventory-20261208/README.md",
+      "priorHistoricalSourceObservation": {
+        "status": "EXECUTED_PASS",
+        "scopeSource": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
+        "manifests": 1888,
+        "sparseGitBlobReads": 1883,
+        "reportSHA256": "103b8d57d0daef6070b7744547db759cf2c0f275a5cd6ef5bf3c8f87dd36a779",
+        "combinedRootReceiptPending": true
+      },
+      "productAcceptance": false,
+      "distributionAllowed": false
     },
     "sourceInputClosurePending": [
       "Complete source-to-published-binary equivalence remains unproven; supplemental0804 comparison coverage is complete with real non-DWARF differences",
@@ -360,10 +381,10 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 2292975755,
+      "pendingVerifiedReplicaBytes": 2292984535,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 14,
+      "pendingVerifiedReplicaObjects": 15,
       "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
       "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7",
@@ -381,7 +402,10 @@
       "compatibilityR5ReplicaSHA256": "5dad222b062a331869803d1989a56a338ed4ed8d0a95254ed3ffc319a48991d8",
       "compatibilityR6CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR6ReplicaReport": "archive-compatibility-r6-replica-20261208/README.md",
-      "compatibilityR6ReplicaSHA256": "8cbf7df88d244b1613d62e8d5cc709058af4fb34612e1bcf48e6ee7cb642d82e"
+      "compatibilityR6ReplicaSHA256": "8cbf7df88d244b1613d62e8d5cc709058af4fb34612e1bcf48e6ee7cb642d82e",
+      "hostedCI183CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "hostedCI183ReplicaReport": "archive-ci183-replica-20261208/README.md",
+      "hostedCI183ReplicaSHA256": "db4f9892edc55b9682e1b81f8530879e0af57a3c1e79acc45274089dac859d53"
     },
     "thirdSourceCI": {
       "runID": 48054994062,

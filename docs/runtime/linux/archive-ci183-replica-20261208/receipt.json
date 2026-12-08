@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/linux-poc-controls-48150539677-1.zip",
+  "destinationAfter": {
+    "bytes": 8780,
+    "inode": 41388660,
+    "mtime_ns": 1796761888319287840,
+    "sha256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68"
+  },
+  "destinationPreflight": {
+    "freeBefore": 15189118976,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/linux-poc-controls-48150539677-1.zip"
+  },
+  "expected": {
+    "bytes": 8780,
+    "sha256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68"
+  },
+  "finishedAtUTC": "2026-12-08T20:31:31.712504+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/linux-poc-controls-48150539677-1.zip",
+  "sourceAfter": {
+    "bytes": 8780,
+    "inode": 132490226,
+    "mtime_ns": 1796760778864598277,
+    "sha256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68"
+  },
+  "sourceBefore": {
+    "bytes": 8780,
+    "inode": 132490226,
+    "mtime_ns": 1796760778864598277,
+    "sha256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68"
+  },
+  "startedAtUTC": "2026-12-08T20:31:21.669691+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3167932
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-final-inventory-parity-ff770f81/verify_final_inventory.py",
+    "--root",
+    "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+    "--expected-head",
+    "c164f23c5f16c31be5500fb1ddd35287c7bf76e4",
+    "--report",
+    "/Users/m1/builds/hanlin-linux-final-inventory-parity-ff770f81/execution/inventory-report.json",
+    "--report-sha256",
+    "afd29acf6ec6609b633c2553803841503e6442e541a21dbf81dc11abd0277b9c",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-final-inventory-parity-ff770f81/verification.json"
+  ],
+  "inventoryInvocations": 0,
+  "monitorLoaderInvocations": 0,
+  "schema": 1,
+  "startedAtUTC": "2026-12-08T20:31:25.145659+00:00",
+  "status": "STARTED",
+  "testsInvoked": 0,
+  "timeoutSeconds": 120,
+  "verifierSHA256": "fb32400fa871acaf1f1615ff754d10e890d20998b1edad953a1557676c676b5c"
+}

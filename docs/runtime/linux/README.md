@@ -37,7 +37,7 @@ its simulator, rebuild its original runtimes or replace its signing inputs.
 
 ## Executed results and remaining acceptance
 
-This checkpoint records actual execution and source observations through 2026-12-08 at 20:19 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
+This checkpoint records actual execution and source observations through 2026-12-08 at 20:31 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
 
 | Work | Observed result | Evidence and limit |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ The [separately authorized second attempt](functional-compatibility-run-r2-20261
 
 The existing upstream workflow's scoped `linux-poc-controls` operation [actually passed183 controls](upstream-poc-controls-ci-20261208/hosted183/README.md):24 dispatcher,91 POC,24 artifact-comparator and44 compatibility controls, with zero skipped tests. Run48150539677 attempt1 tested d5a4d784; six unrelated workflow jobs were intentionally skipped. All39 required source inputs, three Git objects, authenticated artifact and raw outputs passed independent receipt review. Later documentation heads are not represented as that run's executed HEAD. This does not replace native, product or physical acceptance.
 
-The [R1 private replica](archive-compatibility-r1-replica-20261208/README.md) was copied and SHA-256 verified on both Macs. Fourteen listed pending bundles, including the [R2 replica](archive-compatibility-r2-replica-20261208/README.md), [R3 replica](archive-compatibility-r3-replica-20261208/README.md), [R4 replica](archive-compatibility-r4-replica-20261208/README.md), [R5 replica](archive-compatibility-r5-replica-20261208/README.md) and [R6 replica](archive-compatibility-r6-replica-20261208/README.md), total2,292,975,755bytes; the original encrypted-archive write403 remains unresolved. Native binaries and third-party package payloads are not published to this public repository.
+The [R1 private replica](archive-compatibility-r1-replica-20261208/README.md) was copied and SHA-256 verified on both Macs. Fifteen listed pending bundles, including the [R2 replica](archive-compatibility-r2-replica-20261208/README.md), [R3 replica](archive-compatibility-r3-replica-20261208/README.md), [R4 replica](archive-compatibility-r4-replica-20261208/README.md), [R5 replica](archive-compatibility-r5-replica-20261208/README.md) [R6 replica](archive-compatibility-r6-replica-20261208/README.md) and [original CI183 artifact replica](archive-ci183-replica-20261208/README.md), total2,292,984,535bytes; the original encrypted-archive write403 remains unresolved. Native binaries and third-party package payloads are not published to this public repository.
 
 At18:09UTC, the latest official SwiptermKit release remained0804. At18:10UTC, the other release owner's integration branch advanced to `a1fd228fa409348940cc2ce3d6c700127e7c2f4a`; its24 changed paths have no overlap with this lane and all8 inspected original contracts match current App160. See [fresh source and release observations](freshness-1810-20261208/README.md). G0/G1 and downstream product/distribution gates remain open.
 
@@ -219,3 +219,7 @@ The [pre-R6 source refresh](freshness-before-r6-20261208/README.md) observed Min
 The [19:44 repository-name check](upstream-activation-readiness-current-20261208/README.md) confirms that the two original upstream activation credential names remain absent from the complete14-name repository inventory. This does not inspect organization/environment inheritance or alter credentials.
 
 The [frozen R6 source](functional-compatibility-source-20261208/fetch-binding-r6/README.md) passed11 affected pure controls and is bound to12 consumed source files. Its complete metadata fixture and immediate repository/config captures passed independent source review. One read-only original-input/resource preflight passed. Root separately authorized and dispatched one original R6 operation as jobc81fb48d6e58 with the unchanged finite budgets; its actual scoped pass and independent outcome review are now [closed and retained](functional-compatibility-run-r6-20261208/README.md). The [20:09 publication readback](publication-2009-20261208/README.md) binds the exact draft PR48 head and body without changing any release owner branch.
+
+## Final original inventory execution
+
+The [actual original inventory and independent Git parity](final-original-inventory-20261208/README.md) passed on c164f23c at20:30–20:31 UTC:1925 manifests plus the native lock,1884 sparse Git-blob fallbacks and zero working-tree overrides. The existing monitor loader verified the canonical0804 receipt and exact asset/release/producer bindings, while retaining monitor-only status and all shipping/promotion flags false. The verifier did not rerun the inventory, loader or native tests. Later evidence-only commits require unchanged selected-input proof; the historical1888 count is not the current report.
