@@ -202,7 +202,9 @@ struct HanlinRichPresentationStateTests {
             values["$result"] = .string("approved")
             let corrected = try HanlinNativePresentationExecutor.stageRich(retained, values: values, store: reopened)
             let output = try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) { received, value in
-                #expect(try received.canonicalJSONData() == schema.canonicalJSONData())
+                let receivedJSON = try received.canonicalJSONData()
+                let expectedJSON = try schema.canonicalJSONData()
+                #expect(receivedJSON == expectedJSON)
                 #expect(value == .string("approved"))
             }
             #expect(output == .string("approved"))
