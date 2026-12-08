@@ -7,7 +7,8 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
-    case openUI, a2uiForm, reasoningOnly, timingOnly, workPlan
+    case openUI, openUIBusiness, openUITravel, openUIComparison, openUIBudget, openUIProject, openUIStudy
+    case a2uiForm, reasoningOnly, timingOnly, workPlan
     case activityWebSearch, activityComputer, activityTerminal, activityParallel,
          activityDelegation, activityApproval, activityFailure, activityCancellation, activityCreative, activityAll
 
@@ -32,6 +33,12 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         switch self {
         case .workPlan: "תוכנית עבודה · Work plan"
         case .openUI: "OpenUI · native interactive tabs"
+        case .openUIBusiness: "OpenUI · דשבורד עסקי"
+        case .openUITravel: "OpenUI · תכנון חופשה"
+        case .openUIComparison: "OpenUI · workstation comparison"
+        case .openUIBudget: "OpenUI · מחשבון אירוע חי"
+        case .openUIProject: "OpenUI · דוח פרויקט מפורט"
+        case .openUIStudy: "OpenUI · לימוד אינטראקטיבי"
         case .a2uiForm: "A2UI · native form and action"
         case .reasoningOnly: "Thinking · public summary, no tools"
         case .timingOnly: "Thinking · duration only, no tools"
@@ -64,6 +71,12 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         switch self {
         case .workPlan: "This local demonstration shows a public work plan. Each status changes only when the corresponding presentation phase actually happens. No external model or tool is connected."
         case .openUI: LabRichFixtures.openUIAnswer
+        case .openUIBusiness: LabRichFixtures.businessDashboard
+        case .openUITravel: LabRichFixtures.tripPlanner
+        case .openUIComparison: LabRichFixtures.productComparison
+        case .openUIBudget: LabRichFixtures.eventBudget
+        case .openUIProject: LabRichFixtures.projectReport
+        case .openUIStudy: LabRichFixtures.studyGuide
         case .reasoningOnly: "A local answer with a public activity summary and no tools. Open its elapsed-work header to read the summary."
         case .timingOnly: "A local answer with measured work time but no public activity summary."
         case .a2uiForm: "This is the original A2UI native renderer. Edit the sample name and tap Continue; only a local event is received."
@@ -91,9 +104,23 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
             activityScenario?.answer ?? ""
         }
     }
+    static let richOpenUICases: [Self] = [.openUIBusiness,.openUITravel,.openUIComparison,.openUIBudget,.openUIProject,.openUIStudy]
+    var userPrompt: String {
+        switch self {
+        case .openUIBusiness: "תכין לי סקירה עסקית עם כל הנתונים, מגמות וגרפים."
+        case .openUITravel: "תכנן לנו חופשה משפחתית בצפון איטליה כולל מסלול ותקציב."
+        case .openUIComparison: "Compare three workstations for my design studio and help me choose."
+        case .openUIBudget: "בנה לי מחשבון תקציב אינטראקטיבי לאירוע."
+        case .openUIProject: "הצג דוח התקדמות מפורט, כולל בדיקות, גרפים ותוכנית המשך."
+        case .openUIStudy: "הכן לי מדריך לימוד אינטראקטיבי על טיעונים לוגיים, בעברית ובאנגלית."
+        default: title
+        }
+    }
     var includesImages: Bool { self == .images || self == .imagesOnly }
     var defaults: (ChunkStyle, Double, Double) {
         switch self {
+        case .openUIBusiness, .openUITravel, .openUIComparison, .openUIBudget, .openUIProject, .openUIStudy:
+            return (.bursts, 15, 0.8)
         case .rapidBursts: return (.bursts, 20, 0.5)
         case .slowStream: return (.words, 450, 0.5)
         case .longThinking: return (.words, 75, 12)
@@ -152,7 +179,17 @@ struct LabResponseControls: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Menu {
-                    ForEach(ResponseFixture.allCases) { fixture in
+                    Section("OpenUI · Rich conversations") {
+                        ForEach(ResponseFixture.richOpenUICases) { fixture in
+                            Button {
+                                session.selectFixture(fixture)
+                            } label: {
+                                if session.fixture == fixture { Label(fixture.title, systemImage: "checkmark") }
+                                else { Text(fixture.title) }
+                            }
+                        }
+                    }
+                    ForEach(ResponseFixture.allCases.filter { !ResponseFixture.richOpenUICases.contains($0) }) { fixture in
                         Button {
                             session.selectFixture(fixture)
                         } label: {

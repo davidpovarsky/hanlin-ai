@@ -274,6 +274,35 @@ final class LabSession {
         messages.removeAll { $0.id == id }
     }
 
+    /// The shipping local-preview boundary admits only continue_conversation.
+    /// Preserve existing unsent input and never send a provider request.
+    func receiveLocalOpenUIAction(_ action: PresentationAction) throws {
+        guard let index = messages.firstIndex(where: { $0.id == action.identity.messageID }),
+              let state = messages[index].activityState, state.identity == action.identity,
+              action.identity.conversationID == conversationID,
+              action.name == "action", action.toolInvocation == nil,
+              let event = action.parameters["event"]?.object,
+              event["type"] == .string("continue_conversation"),
+              let prompt = event["humanFriendlyMessage"]?.string,
+              !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              OpenUIInlineParts.split(messages[index].text, identity: state.identity,
+                catalogs: state.profile.catalogs.map(\.reference), isStreaming: isCurrent(messages[index].id))
+                .contains(where: { part in
+                    guard part.id == action.partID, part.isComplete else { return false }
+                    if case .openUI(_, .swiftui) = part.payload { return true }
+                    return false
+                }) else { throw LabRichFixtureError.externalActionDisabled }
+        var continuation = prompt
+        if let formState = event["formState"], let fields = formState.object, !fields.isEmpty {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys,.withoutEscapingSlashes]
+            continuation += "\n" + String(decoding: try encoder.encode(formState), as: UTF8.self)
+        }
+        if !draft.text.isEmpty { continuation = draft.text + "\n\n" + continuation }
+        draft.text = continuation
+        messages[index].responseNotice = "OpenUI · טיוטת המשך מקומית מוכנה / Local follow-up draft ready"
+    }
+
     private func installLocalForm(for index: Int) {
         let id = messages[index].id
         let form = HanlinA2UISession { [weak self] event in
@@ -449,7 +478,7 @@ final class LabSession {
         guard pendingSendUserID == nil else { return }
         stop()
         let selected = fixture
-        begin(user: .init(isUser: true, text: selected.title),
+        begin(user: .init(isUser: true, text: selected.userPrompt),
               answer: selected == .custom ? demoCustom : selected.text,
               fixture: selected, chunks: demoChunkStyle, interval: demoInterval, wait: demoWait)
         if selected == .history {
@@ -652,7 +681,7 @@ final class LabSession {
         guard canStepResponse else { return }
         if !isDemoResponse || !isResponseActive || responseIndex == nil {
             stop()
-            begin(user: .init(isUser: true, text: fixture.title),
+            begin(user: .init(isUser: true, text: fixture.userPrompt),
                   answer: fixture == .custom ? demoCustom : fixture.text, fixture: fixture,
                   chunks: demoChunkStyle, interval: demoInterval, wait: 0)
         }
@@ -1039,6 +1068,11 @@ private struct LabExperimentRoot: View {
             if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }
             session.loadDrawerFixture()
             session.loadScrollStabilityFixture()
+            if let argument = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("-LabOpenUIFixture=") }),
+               let fixture = ResponseFixture(rawValue: String(argument.dropFirst("-LabOpenUIFixture=".count))),
+               ResponseFixture.richOpenUICases.contains(fixture) {
+                session.selectFixture(fixture)
+            }
             if ProcessInfo.processInfo.arguments.contains("-LabToolbarOrbFixture") {
                 session.loadOrbAcceptanceFixture(original: false)
                 session.responseMotion.thinking = .toolbarOrb
@@ -2094,7 +2128,8 @@ private struct LabMessageRow: View {
                 switch part.payload {
                 case .markdown(let text): answerMarkdown(text, namespace: part.id)
                 case .openUI:
-                    OpenUIBlock(part: part, state: state, configuration: .init(policy: .localPreview)) { _ in
+                    OpenUIBlock(part: part, state: state, configuration: .init(policy: .localPreview,
+                        onPreviewAction: { action in try session.receiveLocalOpenUIAction(action) })) { _ in
                         throw LabRichFixtureError.externalActionDisabled
                     }
                     .accessibilityIdentifier("lab-openui-result")

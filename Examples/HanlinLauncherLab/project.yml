@@ -53,8 +53,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Hanlin Plugins Lab
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_NSCameraUsageDescription: "Attach a photo to the local interface demonstration."
-        MARKETING_VERSION: "1.4.36"
-        CURRENT_PROJECT_VERSION: "50"
+        MARKETING_VERSION: "1.4.37"
+        CURRENT_PROJECT_VERSION: "51"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
@@ -63,6 +63,7 @@ targets:
     platform: iOS
     sources:
       - path: Tests/ReferenceConsumerTests.swift
+      - path: Tests/LabRichConversationTests.swift
       - path: Tests/OrbActivityPolicyTests.swift
       - path: Tests/PresentationParityTests.swift
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinMessageInteractionTests.swift
@@ -72,6 +73,10 @@ targets:
       - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinChatPresentationTests/HanlinChatPresentationTests.swift
     dependencies:
       - target: HanlinLauncherLab
+      - package: HanlinSDK
+        product: HanlinPresentationKit
+      - package: HanlinSDK
+        product: HanlinRichUI
       - package: HanlinSDK
         product: HanlinAgentActivityCore
       - package: HanlinSDK

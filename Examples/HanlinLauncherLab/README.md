@@ -529,3 +529,18 @@ creates a different local conversation; earlier local conversations can be
 reopened from the sidebar. The app's new-chat action is not the original
 destructive clear-history action. The full app release gate is separate from
 the focused Lab build and simulator acceptance.
+
+
+### Build 51 — six rich OpenUI conversations
+
+Choose the **OpenUI · Rich conversations** section in the existing response
+fixture picker and press Run. Six realistic offline prompts stream mixed
+Markdown and 13 native OpenUI blocks: business dashboard, family trip,
+workstation comparison, event budget, project report and interactive study.
+Use tabs, charts, tables, accordions, option cards, checkboxes, radio controls,
+selectors, sliders and text areas. Each response owns its existing
+MessageOpenUIStateStore. The local-preview callback validates the originating
+message and completed part, and appends the canonical follow-up plus actual
+form state to the existing composer draft. It does not send, call a model,
+execute a tool or acquire data. All example data is fictional; the fixtures
+exercise the SwiftUI catalog, not the React-only or live-host tool features.
