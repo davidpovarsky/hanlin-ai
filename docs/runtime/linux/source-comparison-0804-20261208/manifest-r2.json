@@ -1,0 +1,89 @@
+{
+  "baseCommit": "c389d5d65ed5646a32e09d06f3adff5afa0732b5",
+  "files": [
+    {
+      "bytes": 20779,
+      "path": "Scripts/Runtime/compare_framework_artifact_sections.py",
+      "sha256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+    },
+    {
+      "bytes": 18544,
+      "path": "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+      "sha256": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924"
+    },
+    {
+      "bytes": 8,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 1838,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/CORRECTION.md",
+      "sha256": "b6f9aa93d3f2a89fb5d6218ab7b7ef924b5ac44ad560c599e315a839b21a1e1b"
+    },
+    {
+      "bytes": 3939,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/IMPLEMENTATION.md",
+      "sha256": "f274809041ed835d10d63f45a6bec6305d70b5627f70fa16a1d37cf91fad9347"
+    },
+    {
+      "bytes": 1175,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r1.json",
+      "sha256": "2b86bd44b9dfeb6da4d4b366177993064a7428580dad8a0c0ca043d9a51f485d"
+    },
+    {
+      "bytes": 2718,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r1.stderr",
+      "sha256": "f2cdacc999984681f3edd5631a68ebdc1ee26d2a67da94054dd1d9abc5c1a4c9"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1189,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r2.json",
+      "sha256": "c3c4412ec3eea108d2c0b6a5f3825e0814870a562a9a6673a313712b93fa849f"
+    },
+    {
+      "bytes": 475,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r2.stderr",
+      "sha256": "bfcd2a9dbc08c0449ffb19dd8e39bd932d395db1955df497da42b27366303468"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1614,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/implementation-r2.json",
+      "sha256": "a21d5303006b8846d8c89ff6bb2b47127fb8768f9bb559e41ff6d37f6698ca3a"
+    },
+    {
+      "bytes": 690,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/implementation-result.json",
+      "sha256": "bfeac5e9e77b1c91423c03aa22cc0b648887a9405b82c3dcf18b0cbc6d932549"
+    },
+    {
+      "bytes": 2216,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/manifest.json",
+      "sha256": "946c0de24309bb164eb916c3b419e21653e1af5b4ef5b925a06561f569cc7169"
+    },
+    {
+      "bytes": 2051,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/source-preservation.json",
+      "sha256": "d3f9897986d1d6c8e5bd8d9d7145293422351f143aada87c071172be169b3b56"
+    },
+    {
+      "bytes": 1174,
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/validation-plan.json",
+      "sha256": "db798256a310628fa60e1b824f18aa8961dcdc6829882acd5920941aeeb46412"
+    }
+  ],
+  "historicalReceiptsUnchanged": true,
+  "schema": 1,
+  "scope": "Corrected comparator and focused pure controls; original closed-container analysis NOT_RUN",
+  "supersedesCurrentSourceManifestOnly": "manifest.json"
+}

@@ -153,6 +153,56 @@ class SectionIdentityControls(unittest.TestCase):
         self.assertIn('member count/name/order differs', result['error'])
 
 
+class ObjectFormatControls(unittest.TestCase):
+    def test_unknown_magic_preserves_raw_hashes_and_marks_slice_limited(self):
+        for name in ('unknown.o', '__.SYMDEF.fake', '__.SYMDEF_64'):
+            for left, right in ((b'unknown-format', b'unknown-format'), (b'\x7fELFold', b'\x7fELFnew')):
+                with self.subTest(name=name, left=left, right=right):
+                    result = member_comparison(left, right, name)
+                    row = result['members'][0]
+                    self.assertEqual(result['status'], 'LIMITED')
+                    self.assertEqual(row['kind'], 'UNSUPPORTED_OBJECT_FORMAT')
+                    self.assertFalse(row['baselineMachO64'])
+                    self.assertFalse(row['localMachO64'])
+                    self.assertEqual(row['baselinePayloadSHA256'], hashlib.sha256(left).hexdigest())
+                    self.assertEqual(row['localPayloadSHA256'], hashlib.sha256(right).hexdigest())
+                    self.assertEqual(row['payloadIdentical'], left == right)
+                    self.assertNotIn('sectionComparison', row)
+                    self.assertEqual(comparison.summary(result)['limitations'][0]['member'], name)
+
+    def test_one_sided_macho_is_unsupported_even_under_metadata_name(self):
+        valid = macho([('__TEXT', '__text', b'code')])
+        for name in ('one-sided.o', '__.SYMDEF', '__.SYMDEF SORTED'):
+            for left, right in ((valid, b'unknown'), (b'unknown', valid)):
+                with self.subTest(name=name, left_is_macho=left == valid):
+                    result = member_comparison(left, right, name)
+                    row = result['members'][0]
+                    self.assertEqual(result['status'], 'LIMITED')
+                    self.assertEqual(row['kind'], 'UNSUPPORTED_OBJECT_FORMAT')
+                    self.assertEqual(row['baselineMachO64'], left == valid)
+                    self.assertEqual(row['localMachO64'], right == valid)
+                    self.assertEqual(row['baselinePayloadSHA256'], hashlib.sha256(left).hexdigest())
+                    self.assertEqual(row['localPayloadSHA256'], hashlib.sha256(right).hexdigest())
+                    self.assertIn('one-sided', row['error'])
+                    self.assertNotIn('sectionComparison', row)
+
+    def test_only_observed_symbol_metadata_names_retain_raw_comparison(self):
+        self.assertEqual(comparison.RAW_METADATA_NAMES, frozenset(('__.SYMDEF', '__.SYMDEF SORTED')))
+        for name in comparison.RAW_METADATA_NAMES:
+            for left, right in ((b'index', b'index'), (b'old-index', b'new-index')):
+                with self.subTest(name=name, identical=left == right):
+                    result = member_comparison(left, right, name)
+                    row = result['members'][0]
+                    self.assertEqual(result['status'], 'COMPARED')
+                    self.assertEqual(row['kind'], 'RAW_BYTES_ONLY')
+                    self.assertEqual(row['metadataKind'], 'BSD_AR_SYMBOL_INDEX')
+                    self.assertEqual(row['payloadIdentical'], left == right)
+                    self.assertEqual(row['baselinePayloadSHA256'], hashlib.sha256(left).hexdigest())
+                    self.assertEqual(row['localPayloadSHA256'], hashlib.sha256(right).hexdigest())
+                    self.assertNotIn('sectionComparison', row)
+                    self.assertEqual(comparison.summary(result)['limitations'], [])
+
+
 class BoundsControls(unittest.TestCase):
     def test_truncated_ar_header_payload_padding_and_extended_name_rejected(self):
         valid = archive([('a', b'xx')])
