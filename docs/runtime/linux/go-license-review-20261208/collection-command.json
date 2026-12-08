@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-08T11:43:53.259683+00:00",
+  "command": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-license-review-20261208/tools/collect_go_licenses.py",
+    "--artifact-root",
+    "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48047989349/native",
+    "--inputs",
+    "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-license-review-20261208/source",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-license-review-20261208/archives",
+    "--ci-run",
+    "48047989349"
+  ],
+  "returncode": 0,
+  "stdout": "{\"archives_present\": 24, \"candidate_legal_files_retained\": 41, \"declared_modules\": 24, \"hash_verified\": 24}\n",
+  "stderr": ""
+}

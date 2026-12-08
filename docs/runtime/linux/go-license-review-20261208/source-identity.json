@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-08T11:36:36.347888+00:00",
+  "source_revision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "source_repository": "https://github.com/swipt-automation/SwiptermKit",
+  "inputs": [
+    {
+      "path": "source/go.mod",
+      "bytes": 1282,
+      "sha256": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29"
+    },
+    {
+      "path": "source/go.sum",
+      "bytes": 5328,
+      "sha256": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18"
+    }
+  ],
+  "source_modified": false,
+  "network_downloads": false,
+  "scope": "Only original root go.mod requirements; actual target linkage and bootstrap graph separate",
+  "go_hash_reference": "https://pkg.go.dev/golang.org/x/mod@v0.31.0/sumdb/dirhash",
+  "go_module_reference": "https://go.dev/ref/mod#authenticating",
+  "collector_sha256": "4bc9629e3be539a6128b785b07ebcc734bbcb246b28b3ac664849f7cee77bfa7",
+  "ci_retention_schema_revision": "975b2a4e98998bf819fb153a76273a9212cd1726"
+}

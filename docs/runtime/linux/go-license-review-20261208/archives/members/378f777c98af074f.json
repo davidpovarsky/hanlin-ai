@@ -1,0 +1,597 @@
+[
+  {
+    "path": ".cirrus.yml",
+    "bytes": 593,
+    "sha256": "2f1766123cb761152067df5105780164a9efafb66f7d77d156e9f73e353512c8"
+  },
+  {
+    "path": ".github/FUNDING.yml",
+    "bytes": 15,
+    "sha256": "11695bc7fd9f300a5238ec4f7db42d9a8bc7f71d85574f09d10c821f4ab39668"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/bug.yml",
+    "bytes": 1536,
+    "sha256": "514b30a51681ced2a0ebe0f16fad8bc2756ad1622da6e2411175f5c863eca975"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/other.md",
+    "bytes": 136,
+    "sha256": "77b40d77ae7b373064b1caa552b0efdf57a21e67bb41c58a9fa7b53d170cd960"
+  },
+  {
+    "path": ".github/workflows/staticcheck.yml",
+    "bytes": 2187,
+    "sha256": "037969de0f5b2b0b0f595bdfe1824f01c7ae31621ae2920bbdb48b852dd8418a"
+  },
+  {
+    "path": ".github/workflows/test.yml",
+    "bytes": 6240,
+    "sha256": "3c5563e5a284c60f79cb269cd1fc9fefbc13ef1902c8eb9e7d088ba2a6990836"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 125,
+    "sha256": "7034ec798dc9168a19de7fa58dc9085146ab9fd17c33febf010699ad084f27a7"
+  },
+  {
+    "path": ".mailmap",
+    "bytes": 122,
+    "sha256": "0e25329d9f08af16f4dcfc1b4a2352a4ae571628db659439e83a8899b57e5d7c"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 23422,
+    "sha256": "d6de3d10dec0bb911342f8988f5858ccf9ccacbccc4e8a1e810e28235d4a3ccc"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "bytes": 4417,
+    "sha256": "d10e41d0ac5aab8a330344efeff0d92aeb47ec2e1817eb6b780a526ce31a4342"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1531,
+    "sha256": "2dfbe6d2b5eb18b55148f3805d88648a09e0d17e38428123259afb08c8996e37"
+  },
+  {
+    "path": "README.md",
+    "bytes": 6836,
+    "sha256": "6c6a4b8b802def1be8f2a0bca4517d8596a9b979ec3d199f44dd8346856d3785"
+  },
+  {
+    "path": "backend_fen.go",
+    "bytes": 11496,
+    "sha256": "ed58662fd737356b055a776a4dadee1dc80ff48beda94ab6c3484b416b6ea5e8"
+  },
+  {
+    "path": "backend_fen_test.go",
+    "bytes": 1240,
+    "sha256": "0aedb9560b68e37854cc948205ececf4ef665584bd8415150006f0022180b9d1"
+  },
+  {
+    "path": "backend_inotify.go",
+    "bytes": 15066,
+    "sha256": "cf073b95e3ab072a0c2beed5ff972481a79ffea340fd7cafcf064a5667782e1c"
+  },
+  {
+    "path": "backend_inotify_test.go",
+    "bytes": 2645,
+    "sha256": "5ee927b436c35268a33a71131c56c9578d287b6338ba624ece995b07ec45461c"
+  },
+  {
+    "path": "backend_kqueue.go",
+    "bytes": 17669,
+    "sha256": "75c4ebaa6ee92c5637c23ec49249461850b627a4b8f0d37907b17b74835fc8ac"
+  },
+  {
+    "path": "backend_kqueue_test.go",
+    "bytes": 2387,
+    "sha256": "5a28ffc4beca9a5612dd5a2f8e0a6fd4cdc8ed3697a5ee3e7907893eece28787"
+  },
+  {
+    "path": "backend_other.go",
+    "bytes": 830,
+    "sha256": "98a6f1b6e8a961948d2d163cf6d859e75e3a7fbd4ea86e929e6746b9d8e5f81a"
+  },
+  {
+    "path": "backend_windows.go",
+    "bytes": 16743,
+    "sha256": "750aa64aa42d366b59af209b02089e08a0795281bc2a95dd160c8775094ebf36"
+  },
+  {
+    "path": "backend_windows_test.go",
+    "bytes": 1404,
+    "sha256": "9a54521aec1a68873be0e8fce31560e335a15618969c1ad5070e8756f3b101db"
+  },
+  {
+    "path": "cmd/fsnotify/closewrite.go",
+    "bytes": 1527,
+    "sha256": "509d467f217df33266e44738315a0cd4055c5c8529f8e8d1cf3b3138224cd92a"
+  },
+  {
+    "path": "cmd/fsnotify/dedup.go",
+    "bytes": 2253,
+    "sha256": "242fb3861b85be63d27e08b64285d39c7a6ba22d109d9ab2c652c239c67b17f5"
+  },
+  {
+    "path": "cmd/fsnotify/file.go",
+    "bytes": 1825,
+    "sha256": "7ff7f13248c864090296c22aaec551e2e578a38fec92d7dd21f9833c699c6421"
+  },
+  {
+    "path": "cmd/fsnotify/main.go",
+    "bytes": 1482,
+    "sha256": "dd5d64257c2bb7e3a5c2e06837d8c9828867246134c90b241c4e007188dff307"
+  },
+  {
+    "path": "cmd/fsnotify/watch.go",
+    "bytes": 1162,
+    "sha256": "677fc109753b114a789b318621d2df507e756ff2c775b13ff59ff1c75edf2886"
+  },
+  {
+    "path": "fsnotify.go",
+    "bytes": 17441,
+    "sha256": "c721c84f2a2c6734ec0e82c0c9f4133ba3f62761457b52cc2a26aaf511e2c78a"
+  },
+  {
+    "path": "fsnotify_test.go",
+    "bytes": 25287,
+    "sha256": "1b44f6213291463d61e92b46147a2541632db85d1c1c9219d6659318d2d55518"
+  },
+  {
+    "path": "go.mod",
+    "bytes": 279,
+    "sha256": "da3713c5c57d252d25520de0e6b397b033858b3aff5dddf21164abe3297c9ff9"
+  },
+  {
+    "path": "go.sum",
+    "bytes": 153,
+    "sha256": "72abc4d3c327a7e175202cf15a75d03eeac1be4aefcb449452af3362a7c11202"
+  },
+  {
+    "path": "helpers_test.go",
+    "bytes": 23484,
+    "sha256": "cb5ad3be7bdcc2214e3be5534e786a776b75f6744a44677c82b89281d8c62b9d"
+  },
+  {
+    "path": "internal/darwin.go",
+    "bytes": 980,
+    "sha256": "ff421898a2a8a4e59856264648b0a4caaa1e691edb4c5f5cbb7662a390d70e92"
+  },
+  {
+    "path": "internal/debug_darwin.go",
+    "bytes": 2077,
+    "sha256": "0650c8ef6f9ef667778bfd2f2a7d8ee0d2cc65a76317b6fe8d55fa97dc8cdba0"
+  },
+  {
+    "path": "internal/debug_dragonfly.go",
+    "bytes": 958,
+    "sha256": "d673ad89602bc02aeb7c891597595a85ca5fabfd99dc85ba3fa17cb65b5ebc1e"
+  },
+  {
+    "path": "internal/debug_freebsd.go",
+    "bytes": 1310,
+    "sha256": "48995e576c6499bc725744ff1e4ba7786f86fdcafc80471d1b44a095944f1ea8"
+  },
+  {
+    "path": "internal/debug_kqueue.go",
+    "bytes": 591,
+    "sha256": "7ebf2d7e3704d01d643651ce35f1eba0189ba2be7cf0ce12330bb3c409dd1b1d"
+  },
+  {
+    "path": "internal/debug_linux.go",
+    "bytes": 1259,
+    "sha256": "0ce1024a12a1ddff9a04f7da012b4a2af190bb96c7a5f6d46b9e607f4c6618e5"
+  },
+  {
+    "path": "internal/debug_netbsd.go",
+    "bytes": 666,
+    "sha256": "dae8a547c668abd2d6fc2008bc69fcd70185642793925c9848c52f462219bab6"
+  },
+  {
+    "path": "internal/debug_openbsd.go",
+    "bytes": 790,
+    "sha256": "b8dc618d0b95ab44d309726fe835c6a1f702dc9b5e424434bcab943a83e91ba6"
+  },
+  {
+    "path": "internal/debug_solaris.go",
+    "bytes": 965,
+    "sha256": "0c4ac2eebe3945ea5c3c1a1a0bebc59b32638b242af04a480a0c6113c2c7a002"
+  },
+  {
+    "path": "internal/debug_windows.go",
+    "bytes": 877,
+    "sha256": "9b2a56096dc7f6a7824da8973650e75e37e8af22cb5bcb326d8b31c6aaf5b9de"
+  },
+  {
+    "path": "internal/freebsd.go",
+    "bytes": 756,
+    "sha256": "2117e84734953367f93f21a9382bb1690bafb6c88148424f6ef0a84238b8991b"
+  },
+  {
+    "path": "internal/internal.go",
+    "bytes": 60,
+    "sha256": "302c2af770de165e816672367fd17a47be05c84b174ce97f2afdc4adbc1d609a"
+  },
+  {
+    "path": "internal/unix.go",
+    "bytes": 782,
+    "sha256": "0f680a5a4338197518b56fd66b64ffa16c7e61826674d9c474935885c1f2e04b"
+  },
+  {
+    "path": "internal/unix2.go",
+    "bytes": 92,
+    "sha256": "b7da5309c0b93ccb5e4bacd52bd4f9794b9f28f78a6e938351ea77731b9c0495"
+  },
+  {
+    "path": "internal/windows.go",
+    "bytes": 968,
+    "sha256": "0c4b9298c37bfef592276bcc0a9e2bc2914c32d48b4ac84a6215cc334b209ad0"
+  },
+  {
+    "path": "internal/ztest/diff.go",
+    "bytes": 17021,
+    "sha256": "1d519057d156dee021dbc93a0c07fd11656983fb7b4e5002a5dd505d3b6cd959"
+  },
+  {
+    "path": "internal/ztest/diff_test.go",
+    "bytes": 7233,
+    "sha256": "0ea5fa250e761ee7c7c1aef594b8fda9aadf95878f2a656ba9fb625adbd4a420"
+  },
+  {
+    "path": "shared.go",
+    "bytes": 1035,
+    "sha256": "61f8d8b304077329f8c0bf843fbbffff05b9a0e856ac92d6861b137e30815192"
+  },
+  {
+    "path": "staticcheck.conf",
+    "bytes": 72,
+    "sha256": "265063155dfbf6bce103ff33d4038b111076ddc1cf445ea94464f9652c56305b"
+  },
+  {
+    "path": "system_bsd.go",
+    "bytes": 170,
+    "sha256": "71909136347ab1f0d3f193b22e5ccadca9ddc6c14fde704ca3e63d00b91f42e4"
+  },
+  {
+    "path": "system_darwin.go",
+    "bytes": 163,
+    "sha256": "910e412c7f03abe4b6099c8287deab0d2e491e8540b7dd4cbd4f8d668fd6e276"
+  },
+  {
+    "path": "test/kqueue.c",
+    "bytes": 2807,
+    "sha256": "2ed750393e64966ee3f1e33f240572885beb8cfe162c9d94f99b0d4c03bcde50"
+  },
+  {
+    "path": "testdata/watch-dir/bug-277",
+    "bytes": 542,
+    "sha256": "dad0cf323e33266107ee868b802ab3371184f7aa532e793dba6d9ffde0ac221f"
+  },
+  {
+    "path": "testdata/watch-dir/create-cyclic-symlink",
+    "bytes": 192,
+    "sha256": "2af2675666cfa34169c0d542bbfb83db23f318933c5c04d4b9f61ea44365d0c8"
+  },
+  {
+    "path": "testdata/watch-dir/create-dev",
+    "bytes": 59,
+    "sha256": "0e8907249135f7fce6b45203e1b69018ea17639a019c162422f71fb0a80b4f69"
+  },
+  {
+    "path": "testdata/watch-dir/create-dir",
+    "bytes": 68,
+    "sha256": "978f39278e84b6e50450a3c1d9965d70d05faf74a283150deb71d0076fb0d38e"
+  },
+  {
+    "path": "testdata/watch-dir/create-empty-file",
+    "bytes": 71,
+    "sha256": "2935eb301780078398ed68f2e4ae711d64b6452a4b70b96adab14b15a85c46bf"
+  },
+  {
+    "path": "testdata/watch-dir/create-fifo",
+    "bytes": 70,
+    "sha256": "cd0a8e76826a1fc1c3db14354b3c76d5fc519588f885875cf2aceaa178612ac7"
+  },
+  {
+    "path": "testdata/watch-dir/create-file-in-subdir",
+    "bytes": 102,
+    "sha256": "abb94379816a2571a42bf41da135a86d4853a19c401b92ade00e719ca00cd989"
+  },
+  {
+    "path": "testdata/watch-dir/create-file-with-data",
+    "bytes": 107,
+    "sha256": "0c08fbe414b8d59e3f8a4d9450faeba386281a68f3e33e7509b7669c043ee1f9"
+  },
+  {
+    "path": "testdata/watch-dir/create-unresolvable-symlink",
+    "bytes": 161,
+    "sha256": "60ad7ae050f02909548ee9c8c77c2d0faf3a1b6825bfb7f50010f163c62a3a51"
+  },
+  {
+    "path": "testdata/watch-dir/dir-only",
+    "bytes": 149,
+    "sha256": "f90ebb93863ba0771d304cce11923f0cbec997fac528afa863bfbfd8200c165c"
+  },
+  {
+    "path": "testdata/watch-dir/make-file-unreadable",
+    "bytes": 293,
+    "sha256": "0a36a1d8cf12603cd5823881db34bee0c918619619d78726dfbd1b09f1a5221d"
+  },
+  {
+    "path": "testdata/watch-dir/multiple-creates",
+    "bytes": 480,
+    "sha256": "950bab8a0026d7705397bf6d15fe66b80ac8c2a3028c88d438a896b66c54d769"
+  },
+  {
+    "path": "testdata/watch-dir/only-chmod",
+    "bytes": 427,
+    "sha256": "6deff7d5477fe01e9b42931ba71966dd936f2bf67edfc32b0b6b52600b95bb17"
+  },
+  {
+    "path": "testdata/watch-dir/only-create",
+    "bytes": 435,
+    "sha256": "5c352384b49aa9286501db8de828b13aee404bd67d29f879d4cbe7df6214303a"
+  },
+  {
+    "path": "testdata/watch-dir/only-remove",
+    "bytes": 435,
+    "sha256": "43ad9aa9a2ff3c601101052ccc245eccd5b065c35b78cfa2c383de6a8c91a000"
+  },
+  {
+    "path": "testdata/watch-dir/only-rename",
+    "bytes": 663,
+    "sha256": "5f3b8b9f81802134a535df2d01e8a10340a2c80ee24173cb854dbd2ab5ec2835"
+  },
+  {
+    "path": "testdata/watch-dir/only-write",
+    "bytes": 415,
+    "sha256": "f9344e10e0bf760a80d7fcdab337e1bb8ec511714277bb0c8b4331fadef37055"
+  },
+  {
+    "path": "testdata/watch-dir/op-all",
+    "bytes": 481,
+    "sha256": "6d90145621b84926e2ce013adfee87869c4ece68025b5b244530a4025adffbcf"
+  },
+  {
+    "path": "testdata/watch-dir/op-closeread",
+    "bytes": 142,
+    "sha256": "00801be81b98a7e950db1eb88ff45dba0aa89500877588f1ccefefd72343a7e1"
+  },
+  {
+    "path": "testdata/watch-dir/op-closewrite",
+    "bytes": 347,
+    "sha256": "60b5818d599a2c6a0c05c4418d687c0d4a7203a5ddf23545d493d922a9232fea"
+  },
+  {
+    "path": "testdata/watch-dir/op-open",
+    "bytes": 118,
+    "sha256": "76acda287f75d594c3d926b752a878b7635b7ccb15334de90716ad732195ddbd"
+  },
+  {
+    "path": "testdata/watch-dir/op-read",
+    "bytes": 124,
+    "sha256": "457aa8e3eaa63874b85e1660341ae27d1ebeda9ebafa7ec51980359dcf044d39"
+  },
+  {
+    "path": "testdata/watch-dir/remove-symlink",
+    "bytes": 156,
+    "sha256": "bdc40f93ae725445ef36d50a0d6b01fd9449a73353a2aaa910fe45ac81e45bb3"
+  },
+  {
+    "path": "testdata/watch-dir/remove-while-watching-parent",
+    "bytes": 504,
+    "sha256": "458d78b2debace798aaef41db72295898eb4966c650b1c4d4961abbf74d35a0d"
+  },
+  {
+    "path": "testdata/watch-dir/rename-file",
+    "bytes": 122,
+    "sha256": "960761c05e859a5223e287fb4873f06b196e57144b79374d501919ad06858d09"
+  },
+  {
+    "path": "testdata/watch-dir/rename-from-other-watch",
+    "bytes": 435,
+    "sha256": "146f99f2ceb2b1be2b85ed4a7180c8628e44e159123c7d6cef231b045f2c1ab8"
+  },
+  {
+    "path": "testdata/watch-dir/rename-from-unwatched",
+    "bytes": 143,
+    "sha256": "ce3e625a2a2a79f570d90276aa6b220a808413b56bfbad1ebf50744f2e8cdf90"
+  },
+  {
+    "path": "testdata/watch-dir/rename-from-unwatched-overwrite",
+    "bytes": 337,
+    "sha256": "d50f83a26922e61c093e1b75abccf95a54428550d94783e14af7ed9b5c0c0c52"
+  },
+  {
+    "path": "testdata/watch-dir/rename-overwrite",
+    "bytes": 319,
+    "sha256": "b27c1c03af460021be88c73176abd16df3c383e28e3179c3719f6281cb7de187"
+  },
+  {
+    "path": "testdata/watch-dir/rename-symlink",
+    "bytes": 210,
+    "sha256": "ca9869bac64a6036a77a58b97314b1bae51159451071a7302fec86411fca5fc4"
+  },
+  {
+    "path": "testdata/watch-dir/rename-to-unwatched",
+    "bytes": 648,
+    "sha256": "255b555c03e6608f0f74a7fdf13c4270e4bb1b2b6ce59df963af77fd16b51aad"
+  },
+  {
+    "path": "testdata/watch-dir/rename-watched-dir",
+    "bytes": 212,
+    "sha256": "dcf1dbab6a6bc616789163152d26dc056c35ed96d239ae6095f857ebc9731aa4"
+  },
+  {
+    "path": "testdata/watch-dir/subdir",
+    "bytes": 688,
+    "sha256": "a434aedc879eaf91e649020ba35e928dc5b9b32d74aaff827fab4f6837938d8b"
+  },
+  {
+    "path": "testdata/watch-dir/symlink-dir",
+    "bytes": 739,
+    "sha256": "2c2abccdd45d88db88a61675948d4b3821d3b7c6167611100b98031e468a9e9b"
+  },
+  {
+    "path": "testdata/watch-dir/symlink-file",
+    "bytes": 163,
+    "sha256": "c14f38091bc14bfc72f28147442c5b33e5a6b0b12b0468c1508c209215384568"
+  },
+  {
+    "path": "testdata/watch-dir/symlink-nofollow",
+    "bytes": 370,
+    "sha256": "73dc77fc3e6af02614e4cbb36e833de4b8cd68e7be275ad4451a98f8de4b100f"
+  },
+  {
+    "path": "testdata/watch-dir/truncate-file",
+    "bytes": 276,
+    "sha256": "db4eeb58d3420e10be42f802b9eb42fbd4eaa9acc945ac403f4d5aab30ab4f91"
+  },
+  {
+    "path": "testdata/watch-dir/unreadable-file",
+    "bytes": 419,
+    "sha256": "d96cb93c19d9e5c883b872ad1a8be81d9988a4a410893d7be005443bffaed9ab"
+  },
+  {
+    "path": "testdata/watch-dir/watch-dir-inside-watched",
+    "bytes": 637,
+    "sha256": "56f9b034e1d81d02e5d6dc247989a54ddc224440d2e2a4fc59a13054bff84e03"
+  },
+  {
+    "path": "testdata/watch-dir/watch-file-inside-watched-dir",
+    "bytes": 426,
+    "sha256": "38e7efbd59b297529ba8d49e797050cd044c8594d8dd205394351e562b565b8e"
+  },
+  {
+    "path": "testdata/watch-dir/watch-twice",
+    "bytes": 175,
+    "sha256": "372c811561b142d3fc1799deb3fc460007952e4cc09e4f651010949993557a7d"
+  },
+  {
+    "path": "testdata/watch-file/chmod",
+    "bytes": 112,
+    "sha256": "c04a438ec35365aaf0faa5db1d905a6641982092bbd6bbf80fdf241c54056133"
+  },
+  {
+    "path": "testdata/watch-file/chmod-after-write",
+    "bytes": 180,
+    "sha256": "70114f393d515659fb6b12e1e945ee3c7664548bd82a07b321f9d66040c0d40d"
+  },
+  {
+    "path": "testdata/watch-file/op-all",
+    "bytes": 330,
+    "sha256": "8d4f3a640fc7ee82b83b4a40e87f2ab52004a3199c78255d8a4cc86c24fda8f4"
+  },
+  {
+    "path": "testdata/watch-file/op-closeread",
+    "bytes": 146,
+    "sha256": "49d787f8165afe3f0615a943368cc2cf1bcd252cac92939db256b14ae2847f46"
+  },
+  {
+    "path": "testdata/watch-file/op-closewrite",
+    "bytes": 289,
+    "sha256": "d39eeb902b32f8d80c690784e8405f3267457d77b79bc4b5f1eefbbca55bad9e"
+  },
+  {
+    "path": "testdata/watch-file/op-open",
+    "bytes": 122,
+    "sha256": "e2b293d4e55688e65051210a0f8fca17ddf741db22ad96baeb47366e5f29b34d"
+  },
+  {
+    "path": "testdata/watch-file/op-read",
+    "bytes": 128,
+    "sha256": "325257e630edacb83d3a35c34bf069384802dfa1ac3b62676803af22b165cabd"
+  },
+  {
+    "path": "testdata/watch-file/overwrite-watched-file",
+    "bytes": 419,
+    "sha256": "a8a1f3881e22098f95ceab700af1a8ddbc878f4002a24840172cd44784716baf"
+  },
+  {
+    "path": "testdata/watch-file/overwrite-watched-file-with-watched-file",
+    "bytes": 661,
+    "sha256": "5ee11a2a4a1c50e2229b156193199d2b603ea6b5246706e5a3f5a6edd09bedad"
+  },
+  {
+    "path": "testdata/watch-file/re-add-renamed-filed",
+    "bytes": 395,
+    "sha256": "5207e0a1f7d5c0b2b7372e1323d4e6bdefd73ecb8fd8c5cd4eb54ea3515004fb"
+  },
+  {
+    "path": "testdata/watch-file/remove-watched-file",
+    "bytes": 160,
+    "sha256": "f614ac10fcc3f123c079e075944219d603c9f3834599e5a558637551e0289009"
+  },
+  {
+    "path": "testdata/watch-file/rename-watched-file",
+    "bytes": 238,
+    "sha256": "e00fca2af191b6eb43311b0b865419428cbc52294cb98ed9cd35c52fc8e5954a"
+  },
+  {
+    "path": "testdata/watch-file/watch-twice",
+    "bytes": 108,
+    "sha256": "c5d65e931c7abd5ddeff7b76194ed0f21580a3d484787e15cd7e5563b8a1cde0"
+  },
+  {
+    "path": "testdata/watch-recurse/add-dir",
+    "bytes": 864,
+    "sha256": "0bd1456c98a734c35abef4cd31c076eeec1af6345b090805bf48d6c15d61eb92"
+  },
+  {
+    "path": "testdata/watch-recurse/add-file",
+    "bytes": 300,
+    "sha256": "6bb7e7cbe7ffcbc3c6a5ea315ff20d05b0906a0f0877d7c45de70a40ccaff51a"
+  },
+  {
+    "path": "testdata/watch-recurse/remove-dir",
+    "bytes": 464,
+    "sha256": "d811d9340349ee1ff09ccd01ef1feef41c35d51e1caaa2c5de80578c0fcd4790"
+  },
+  {
+    "path": "testdata/watch-recurse/remove-recursive",
+    "bytes": 551,
+    "sha256": "2502593d3d945c3f1c3ec51e1545c06f64db96fc9d760bb09e0d136988c6aa46"
+  },
+  {
+    "path": "testdata/watch-recurse/remove-watched-dir",
+    "bytes": 1150,
+    "sha256": "66c40879fb7a3978bd92ec7b47450dfb048e685eaf67d7290ce36d18a9e16dc1"
+  },
+  {
+    "path": "testdata/watch-recurse/rename-dir",
+    "bytes": 729,
+    "sha256": "e5f0e7225251039d0cb41cac0cf1099410f379aeb964e5b2d355edb2f20e41f9"
+  },
+  {
+    "path": "testdata/watch-symlink/nofollow-dir",
+    "bytes": 201,
+    "sha256": "4181d4c378eadec0f6b1528ca47f2408ea38d2b9894a7e02b882138f3dceeed9"
+  },
+  {
+    "path": "testdata/watch-symlink/nofollow-file",
+    "bytes": 217,
+    "sha256": "339dcc245217153fef596de9fa692d066d0e4a48b7a936a1176529fdcc43b072"
+  },
+  {
+    "path": "testdata/watch-symlink/to-dir",
+    "bytes": 152,
+    "sha256": "1b8dbc7e18bb5124089a3589796210bcc5042f2eff77c43f1bdd1b2159ca211e"
+  },
+  {
+    "path": "testdata/watch-symlink/to-dir-relative",
+    "bytes": 133,
+    "sha256": "72b31a4aface815fba42b1159a7e35547d0034f22e80d0002d9718e5cf98862d"
+  },
+  {
+    "path": "testdata/watch-symlink/to-file",
+    "bytes": 177,
+    "sha256": "15e1693f4e41d60531783f748e0fb315277cf27ced7d3742b17e7fda9bcd1df9"
+  },
+  {
+    "path": "testdata/watch-symlink/to-file-relative",
+    "bytes": 179,
+    "sha256": "3c137ed0e6467be5b6908ee3ab1276ceb2136889ae0541dfc60320f4c357f939"
+  }
+]

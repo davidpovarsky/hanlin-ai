@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-08T11:54:09.874096+00:00",
+  "command": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-license-review-20261208/tools/write_go_license_review.py"
+  ],
+  "returncode": 0,
+  "stdout": "{\n  \"status\": \"BOUNDED_ROOT24_LICENSE_TEXT_INVENTORY_COMPLETE\",\n  \"summary\": {\n    \"declared_root_modules\": 24,\n    \"direct\": 6,\n    \"indirect\": 18,\n    \"zip_identities_verified\": 24,\n    \"content_h1_matches\": 24,\n    \"go_mod_h1_matches\": 24,\n    \"root_license_documents_found\": 24,\n    \"missing_root_license_documents\": 0,\n    \"candidate_legal_files_retained\": 41,\n    \"legal_and_attribution_files\": 39,\n    \"filename_false_positive_source_files\": 2,\n    \"candidate_legal_file_bytes\": 108369,\n    \"additional_source_prefixes_retained\": 73,\n    \"additional_source_prefix_bytes\": 71518,\n    \"contribution_policy_files_retained\": 2,\n    \"source_files_content_hashed\": 5857,\n    \"module_zip_bytes\": 12459842,\n    \"module_uncompressed_bytes\": 42609762,\n    \"literal_spdx_source_files\": 35,\n    \"literal_spdx_expressions\": {\n      \"MIT\": 33,\n      \"BSD-3-Clause\": 2\n    }\n  }\n}\n",
+  "stderr": ""
+}

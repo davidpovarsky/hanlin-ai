@@ -1,0 +1,48 @@
+{
+  "scope": "additional case-insensitive literal permission and license keyword scan; first 65536 bytes/member; named legal files and previously matched source files excluded",
+  "patterns": [
+    "permission is hereby granted",
+    "permission to use",
+    "redistribution and use",
+    "spdx-license-identifier:",
+    "gnu general public license",
+    "gnu lesser general public license",
+    "gnu affero",
+    "public domain",
+    "mozilla public license",
+    "artistic license",
+    "boost software license",
+    "isc license",
+    "zlib license"
+  ],
+  "new_candidate_files": [
+    {
+      "module": "github.com/google/go-cmp",
+      "version": "v0.7.0",
+      "path": "CONTRIBUTING.md",
+      "source_bytes": 969,
+      "prefix_bytes": 969,
+      "prefix_sha256": "0096fb56dc6bac4ec7201f79ffabe86245c4a6176ea57e2f02ff6d411df9cfe7",
+      "matches": [
+        {
+          "line": 10,
+          "text": "this simply gives us permission to use and redistribute your contributions as"
+        }
+      ]
+    },
+    {
+      "module": "github.com/sagernet/nftables",
+      "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b",
+      "path": "CONTRIBUTING.md",
+      "source_bytes": 969,
+      "prefix_bytes": 969,
+      "prefix_sha256": "0096fb56dc6bac4ec7201f79ffabe86245c4a6176ea57e2f02ff6d411df9cfe7",
+      "matches": [
+        {
+          "line": 10,
+          "text": "this simply gives us permission to use and redistribute your contributions as"
+        }
+      ]
+    }
+  ]
+}

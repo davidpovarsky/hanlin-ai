@@ -1,0 +1,462 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 345,
+    "sha256": "f01a52100b87112941cedcd5cd60a7146c104fc7971c3efa3f13ea0d3fd3d725"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 505,
+    "sha256": "5f3de5031abe8212c0bc8870235916a2db9b39175c872c44e92aa7573838a855"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "bytes": 913,
+    "sha256": "6f509e4bff3be1f056f1d8d5224c5e8eefd61fdf62c57fb1d0c8c6ce369e56e4"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1479,
+    "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+  },
+  {
+    "path": "PATENTS",
+    "bytes": 1303,
+    "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  {
+    "path": "asset/asset.go",
+    "bytes": 505,
+    "sha256": "98d56f503e7996692b1e3913d0bd45e31a6e1b9fb73fc1e13d250c5cbb9b0aaf"
+  },
+  {
+    "path": "asset/asset_android.go",
+    "bytes": 2836,
+    "sha256": "21e1145ca440c316b9cfbf32bd2aa3043d7f5de70857cb493c76958f69a7fc65"
+  },
+  {
+    "path": "asset/asset_darwin_armx.go",
+    "bytes": 441,
+    "sha256": "e51ed03f9eed84f4deac977bac28c329147283442dc6da2b1bd5cec03a3c2739"
+  },
+  {
+    "path": "asset/asset_desktop.go",
+    "bytes": 477,
+    "sha256": "af89d293ec7addc7dd9df847272aea54827b0312d6d3bb0b3197d0922d20f879"
+  },
+  {
+    "path": "asset/doc.go",
+    "bytes": 817,
+    "sha256": "146c71d7232a965429f27b039021c86ca1ba0793979ec5e4d9767aa12ea08a66"
+  },
+  {
+    "path": "bind/bind.go",
+    "bytes": 1345,
+    "sha256": "59c4d707e77b2b307e1f975abbb03e640661f6739d24b2ab7264206157744481"
+  },
+  {
+    "path": "bind/gen.go",
+    "bytes": 13537,
+    "sha256": "e3c8c36b33830ea1a1874dffdb7b3c5a63688df403c307a2fc6a0d74b03ee310"
+  },
+  {
+    "path": "bind/genclasses.go",
+    "bytes": 25772,
+    "sha256": "cbe8b693dbc88173edb70f86a487d8083504106b7b3794ebbc5aead875493c5f"
+  },
+  {
+    "path": "bind/gengo.go",
+    "bytes": 16397,
+    "sha256": "7bc661a2c2ef0c4426c2b97ee4ba9ca92140365df87347308d54ded36b9ceae1"
+  },
+  {
+    "path": "bind/genjava.go",
+    "bytes": 48096,
+    "sha256": "863edda3aa958c94466a19ddbf4415f66f0f552bda77cc154392031a6bf03144"
+  },
+  {
+    "path": "bind/genobjc.go",
+    "bytes": 38329,
+    "sha256": "898700645b833e34dd1444c3994dc592eefec450fea852d2387bd39bf4c70b25"
+  },
+  {
+    "path": "bind/genobjcw.go",
+    "bytes": 19376,
+    "sha256": "efa23b7c1d940ab14e47098d242383d715b2026a38863520093dd062fcf9b687"
+  },
+  {
+    "path": "bind/implicit.go",
+    "bytes": 168,
+    "sha256": "382eb4208c893691555811ea868c62e4bf75e9257c768f888b1e58fca9bb1dc1"
+  },
+  {
+    "path": "bind/java/ClassesTest.java",
+    "bytes": 4365,
+    "sha256": "ff48c76d49042a48cd4b465b75bff2a193bedf15f5188e0f2205c82213488277"
+  },
+  {
+    "path": "bind/java/CustomPkgTest.java",
+    "bytes": 375,
+    "sha256": "c227d6e0d827f28e8e4be4a88720dc06944844ccd4114db874ad69d5745ad715"
+  },
+  {
+    "path": "bind/java/Seq.java",
+    "bytes": 11129,
+    "sha256": "1f5fb7742c3a20fb1eb661c317084b2d1d0d16fed16e84c700c34006cde2b3ca"
+  },
+  {
+    "path": "bind/java/SeqBench.java",
+    "bytes": 4524,
+    "sha256": "90cbd5181d7c4ff63375c5add4975646372f88dc47e7c573a91e8ae58b8ff3a2"
+  },
+  {
+    "path": "bind/java/SeqTest.java",
+    "bytes": 17315,
+    "sha256": "ddf84050bad282b05ee9eb612d72d3800a3b5adf4d2874637c89d6207b8f2069"
+  },
+  {
+    "path": "bind/java/context_android.c",
+    "bytes": 461,
+    "sha256": "bae804b56e16e86d92524f3ec3d7c4a83bff46e8923019c7cbe650f34aa31f44"
+  },
+  {
+    "path": "bind/java/context_android.go",
+    "bytes": 490,
+    "sha256": "51d590985e1166f77414846189f91d56dd1a29fe6c457991d7ff33361177f989"
+  },
+  {
+    "path": "bind/java/doc.go",
+    "bytes": 288,
+    "sha256": "867187c8271c64683f1cfb12935f131a3b0b581e0bc955dc3a260cbc568edf7f"
+  },
+  {
+    "path": "bind/java/seq_android.c.support",
+    "bytes": 11490,
+    "sha256": "3c18382fa7a7172733db541d3ffcc00cc5b80e2fa225c93e000c388a8dcb6b4f"
+  },
+  {
+    "path": "bind/java/seq_android.go.support",
+    "bytes": 2799,
+    "sha256": "e251858b0019c4689712cfe9dca9a30a6f938f1c52f28d39861b4400e820f74a"
+  },
+  {
+    "path": "bind/java/seq_android.h",
+    "bytes": 2839,
+    "sha256": "2f4388126dcfad153597e8075ff25e34a96951ed500fd26d0f29d5af7356b772"
+  },
+  {
+    "path": "bind/objc/SeqBench.m",
+    "bytes": 4656,
+    "sha256": "2609bf2ee4680ade6a56502e9e17686aa557af843af75929c2ac347ba5e3302c"
+  },
+  {
+    "path": "bind/objc/SeqCustom.m",
+    "bytes": 383,
+    "sha256": "8b7755a1c68470c9a4c09b4ee84c8a3b3cee2f488c7f39aa2668a63551fcc71d"
+  },
+  {
+    "path": "bind/objc/SeqTest.m",
+    "bytes": 15837,
+    "sha256": "5cb05c9368f40c3ccb2e30d198951596096ad37cc6b0b652b0db30a82c9c6562"
+  },
+  {
+    "path": "bind/objc/SeqWrappers.m",
+    "bytes": 2598,
+    "sha256": "0dd41a023dd491f95702e2eee2ec08feafe4919f7501011fa6eb4d2074b7ef70"
+  },
+  {
+    "path": "bind/objc/doc.go",
+    "bytes": 235,
+    "sha256": "510f7b8ec5143047a59e1dc03268617dfe2ad5813b2325058902ff99000c09cc"
+  },
+  {
+    "path": "bind/objc/ref.h",
+    "bytes": 1163,
+    "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+  },
+  {
+    "path": "bind/objc/seq_darwin.go.support",
+    "bytes": 2223,
+    "sha256": "32e8ed49b6fb3bac28ec6ab09510ea9ff807f6cb1981d3326dedf4844a96f190"
+  },
+  {
+    "path": "bind/objc/seq_darwin.h",
+    "bytes": 2213,
+    "sha256": "a93aaf442e7712d7c8e381fd6a923f4b02b998a4b4dabcbe661291e42050d3b6"
+  },
+  {
+    "path": "bind/objc/seq_darwin.m.support",
+    "bytes": 10593,
+    "sha256": "cd691d1c60650320fe92dfe30b4410a4a0f9a0bca655ef8909e78088255ffeb4"
+  },
+  {
+    "path": "bind/printer.go",
+    "bytes": 1266,
+    "sha256": "f1b2894054d92ce608491d70fa4231da967e11ea518b0850c6fe4d6adc226262"
+  },
+  {
+    "path": "bind/seq.go.support",
+    "bytes": 1261,
+    "sha256": "36c794dacee52dafc86b04a286c4f29509693b4f7e40f70d7d9d6aa6db243edc"
+  },
+  {
+    "path": "bind/seq/ref.go",
+    "bytes": 3515,
+    "sha256": "5467308d3b70d6aac322bcb5e8ef2ef9ca2ae317ba99c5a18467c9c7d71f2111"
+  },
+  {
+    "path": "bind/seq/seq.go",
+    "bytes": 891,
+    "sha256": "d82316feae92ba6a35175cf7bbf90c491358490e1e1a18ce72a72e681fc321f1"
+  },
+  {
+    "path": "bind/seq/string.go",
+    "bytes": 1224,
+    "sha256": "ecd1af7b47d2777ac8d1ad42022492be5b5512b3eb20d3a46cc5b1d0f68fe273"
+  },
+  {
+    "path": "bind/types.go",
+    "bytes": 3763,
+    "sha256": "189ee4f6ba4189d6608cdd1f5dcea29517e48d8b83febfd58b0c828382def136"
+  },
+  {
+    "path": "cmd/gobind/doc.go",
+    "bytes": 7152,
+    "sha256": "469c93dcaa2e264c936a6f0e4ae9a773f3ecaf432c729b42b7a4d7f259854a50"
+  },
+  {
+    "path": "cmd/gobind/gen.go",
+    "bytes": 10685,
+    "sha256": "c1fac86803ff5486f95dae781ef158e691e86f04de09a5490d1c42a6ed94e3bd"
+  },
+  {
+    "path": "cmd/gobind/implicit.go",
+    "bytes": 252,
+    "sha256": "0c8eda5c5b436b651cc878a83fb5eba06a9bd3e781d3ec27d824694cbbf59a7c"
+  },
+  {
+    "path": "cmd/gobind/main.go",
+    "bytes": 4906,
+    "sha256": "55bab1b046153d3b4358f707116bf1be0c2e1393447911ec62ef19a72777ac5e"
+  },
+  {
+    "path": "cmd/gomobile/bind.go",
+    "bytes": 10614,
+    "sha256": "f0c1bfd9074989552c0f70e0642b6a2d9d0b7c3894bb7be1751ea8203ba79d42"
+  },
+  {
+    "path": "cmd/gomobile/bind_androidapp.go",
+    "bytes": 9154,
+    "sha256": "aa73cd540662f582f328b4927cac7746b1343bb0c75328060064a128c9f9fb0d"
+  },
+  {
+    "path": "cmd/gomobile/bind_iosapp.go",
+    "bytes": 13097,
+    "sha256": "c393ede386548befd82488bc184fe3a661d874c69a3521dfc0a3b3f4abed1a87"
+  },
+  {
+    "path": "cmd/gomobile/build.go",
+    "bytes": 13129,
+    "sha256": "e7f2fde256c0890dc9005c489628a9666d1eb0330c73f7a53b6cc0827288cc4f"
+  },
+  {
+    "path": "cmd/gomobile/build_androidapp.go",
+    "bytes": 10226,
+    "sha256": "e406089537558d518e5a33006b12cdb2dd6808795375ed22c64c45aac314f4d6"
+  },
+  {
+    "path": "cmd/gomobile/build_apple.go",
+    "bytes": 17836,
+    "sha256": "900202ede1c1423c153b9b36c6161d6d04bb6c6aabc601de63b634a90c8e5013"
+  },
+  {
+    "path": "cmd/gomobile/cert.go",
+    "bytes": 4149,
+    "sha256": "4684a98e0e313991a5c1be24e1f43f37a6132a2c91f2bf9eabbd0fb29bc7bcb3"
+  },
+  {
+    "path": "cmd/gomobile/clean.go",
+    "bytes": 744,
+    "sha256": "c4942879c3a2ff04ef87ba839cd5c4857d0472a088188cdd02e9c50398837129"
+  },
+  {
+    "path": "cmd/gomobile/dex.go",
+    "bytes": 3413,
+    "sha256": "a0de355219640bdd7802f039bc4f468183f9006ff1ac94d5754072f140b19180"
+  },
+  {
+    "path": "cmd/gomobile/doc.go",
+    "bytes": 6188,
+    "sha256": "fc1449daa3c5d669efc54da98d334681e858508d53135f3997f23eebf91821f3"
+  },
+  {
+    "path": "cmd/gomobile/env.go",
+    "bytes": 18253,
+    "sha256": "ab67b7034f5a63036a653e9e07a2132a49a54c216b434a54853c62dcfefd14f7"
+  },
+  {
+    "path": "cmd/gomobile/gendex.go",
+    "bytes": 3417,
+    "sha256": "fd651bddd400942bc9b47bd7353195e8102fcf169104e63030a0c15de85a694f"
+  },
+  {
+    "path": "cmd/gomobile/init.go",
+    "bytes": 7575,
+    "sha256": "307f5b72ee2e1fd5c44e573eb249da0ace556f72b83e4a7e01898dcf32ed9197"
+  },
+  {
+    "path": "cmd/gomobile/install.go",
+    "bytes": 1297,
+    "sha256": "7ff6705ccd587dfe9aaa393604d03ff811c2e51b906310beea89379d47dd0a1f"
+  },
+  {
+    "path": "cmd/gomobile/main.go",
+    "bytes": 4521,
+    "sha256": "db9bdc053ae02b81d0bd5a995902125003d363663da72fe72c8717590f52ed6d"
+  },
+  {
+    "path": "cmd/gomobile/manifest.go",
+    "bytes": 2033,
+    "sha256": "a8b6c184f8005d8d6818eae10e88809a228c974dccf1f086fc24fc9030e8c256"
+  },
+  {
+    "path": "cmd/gomobile/strings_flag.go",
+    "bytes": 1228,
+    "sha256": "2f35763407e36e4bbcebb7b4d64e019bf5c69d7933d4101c25bfa86551005fad"
+  },
+  {
+    "path": "cmd/gomobile/tools.go",
+    "bytes": 146,
+    "sha256": "6af61714150438b191ea20060effd2649443283991c6c036722ebb20f9bca0f2"
+  },
+  {
+    "path": "cmd/gomobile/version.go",
+    "bytes": 2380,
+    "sha256": "7e772c0e538771aed0d43603744365229a54837b90cde93efd295fe439eeee62"
+  },
+  {
+    "path": "cmd/gomobile/writer.go",
+    "bytes": 6963,
+    "sha256": "e2f0a4438bbd940a4366cfdf07e0a5844ec8a75781f91775a7c8a7edbe06076c"
+  },
+  {
+    "path": "codereview.cfg",
+    "bytes": 21,
+    "sha256": "7c54d4c5f43de8c5cba7ec4ed15d1a497e075b1656ba5e8a51d86a86543a516d"
+  },
+  {
+    "path": "go.mod",
+    "bytes": 141,
+    "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35"
+  },
+  {
+    "path": "go.sum",
+    "bytes": 632,
+    "sha256": "3b423539c29460b977ec958cd53a84c813d2c15a3d2cdfb841f07f3ef7a6104c"
+  },
+  {
+    "path": "internal/binres/arsc.go",
+    "bytes": 195786,
+    "sha256": "077a24bf0766aec191863b474884ed99240ad58cd54177b90dfe7814a815c52c"
+  },
+  {
+    "path": "internal/binres/binres.go",
+    "bytes": 25923,
+    "sha256": "282a1acc6da11db9088dfbedf2855ae9bcd50c38839adc421c26ef40064d40c5"
+  },
+  {
+    "path": "internal/binres/binres_string.go",
+    "bytes": 1932,
+    "sha256": "7675527091c1b4e8b4c1222ab0e298472a5908e390db7e189f11414ac178aa66"
+  },
+  {
+    "path": "internal/binres/genarsc.go",
+    "bytes": 972,
+    "sha256": "eb040ea14376900c4e47fdae5dec92724b163b4fd504f4a394c76733781c68e5"
+  },
+  {
+    "path": "internal/binres/node.go",
+    "bytes": 6458,
+    "sha256": "8a0fe86ce3fad531dd067f691698d43d273903b88612bab2ae3aacf9cdb65a56"
+  },
+  {
+    "path": "internal/binres/pool.go",
+    "bytes": 7643,
+    "sha256": "dfd3c9aabf44fa4392c75a56559260345e37689ca247ffb0b9b4afb5e3e54ffd"
+  },
+  {
+    "path": "internal/binres/sdk.go",
+    "bytes": 3150,
+    "sha256": "8d92a2022493a669cbd0d8a11a565913f74484bdbcf60930396b9a2d0ca7e80c"
+  },
+  {
+    "path": "internal/binres/table.go",
+    "bytes": 21417,
+    "sha256": "4c315e0ec601844faebcd66ed24bdb68dff6aefa002965f804cd49156c8d3cb5"
+  },
+  {
+    "path": "internal/binres/testdata/bootstrap-res/mipmap-xxxhdpi/icon.png",
+    "bytes": 486,
+    "sha256": "599f47ae8eb053c29750beafa71e06bf349b1eece8c464bb5dde4b2cc319aa77"
+  },
+  {
+    "path": "internal/binres/testdata/bootstrap.arsc",
+    "bytes": 644,
+    "sha256": "462d6160c06aceb3f27ab2adda4ee52d246de53a090b2151597b8a6be477f922"
+  },
+  {
+    "path": "internal/binres/testdata/bootstrap.bin",
+    "bytes": 2416,
+    "sha256": "7ace9159dfa6b772f63e68b8ff9cb3b6ca357ad2c815ef01bd35e4ab85d662c8"
+  },
+  {
+    "path": "internal/binres/testdata/bootstrap.xml",
+    "bytes": 1206,
+    "sha256": "093037c9faab3abdd3a240ac6d3781eb1aeda18d05b14f6be74b08bedb911fc1"
+  },
+  {
+    "path": "internal/binres/testdata/gen.sh",
+    "bytes": 607,
+    "sha256": "3bf6ef313ff44b5d776a0a9c1c3b78427b455a41ae9eb42bca258430935c5f93"
+  },
+  {
+    "path": "internal/importers/ast.go",
+    "bytes": 6297,
+    "sha256": "155bbbb5689a71a6bcb95a198735bfbffd3d6c8b6a53f4e7b71bc15d3706f261"
+  },
+  {
+    "path": "internal/importers/java/java.go",
+    "bytes": 27695,
+    "sha256": "9b40fa65badbabfc7821a69a486e6f7b5ce9b8490282fd3849ed50ef03f0dd7d"
+  },
+  {
+    "path": "internal/importers/objc/objc.go",
+    "bytes": 21300,
+    "sha256": "5e85afeee69d6ac7c8b0f776c089e45a2ed9ed450fc3042160b194a77d5b7d55"
+  },
+  {
+    "path": "internal/mobileinit/ctx_android.go",
+    "bytes": 3174,
+    "sha256": "d568db08f2ae3f4641427b2410a86b297c5823f618e8d9734cf0b6d917168568"
+  },
+  {
+    "path": "internal/mobileinit/mobileinit.go",
+    "bytes": 416,
+    "sha256": "cdd99d22bfbc8055dfbcb824cfae7b18d3418151cb6746e29a655211dbf562c7"
+  },
+  {
+    "path": "internal/mobileinit/mobileinit_ios.go",
+    "bytes": 732,
+    "sha256": "14601b022d5f02b5cb069240b1e50a2df5f051dae5e82b8123ad76b0d8a4d5da"
+  },
+  {
+    "path": "internal/sdkpath/sdkpath.go",
+    "bytes": 2799,
+    "sha256": "d09450351e5feb66b28fb2d35b37cccb1da15e2ac886963dc9db96a7a1756729"
+  },
+  {
+    "path": "mobile.go",
+    "bytes": 33,
+    "sha256": "a204289e06181c09b673626ab18521b7647e937d289ad87aab5ca89340911c1a"
+  }
+]
