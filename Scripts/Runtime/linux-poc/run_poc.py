@@ -92,71 +92,89 @@ def invoke_soak(command, workspace, environment, requested_seconds):
     sample_environment = dict(environment, LC_ALL="C")
     with stdout_path.open("wb") as output, stderr_path.open("wb") as errors, samples_path.open("w") as samples:
         process = subprocess.Popen(command, cwd=workspace, env=environment, stdout=output, stderr=errors, start_new_session=True)
-        while process.poll() is None:
-            now = time.monotonic()
-            size = stdout_path.stat().st_size
-            if size != last_size:
-                last_progress = now
-                last_size = size
-            if now - started > timeout_seconds:
-                watchdog_reason = "whole_process_deadline"
-            elif now - last_progress > 45:
-                watchdog_reason = "no_native_progress_for_45_seconds"
-            elif size + stderr_path.stat().st_size > 64 * 1024 ** 2:
-                watchdog_reason = "raw_log_size_limit"
-            if now >= next_sample:
-                sample = {
-                    "at": utc_now(), "elapsed_seconds": now - started, "pid": process.pid,
-                    "system_load_1_5_15": os.getloadavg(),
-                    "free_disk_bytes": shutil.disk_usage(workspace).free,
-                    "native_stdout_bytes": size, "last_progress_age_seconds": now - last_progress,
-                    "rss_limit_bytes": max_rss_bytes, "minimum_free_disk_bytes": min_free_bytes,
-                }
-                ps = ["ps", "-p", str(process.pid), "-o", "pid=,rss=,pcpu=,time="]
-                sample["command"] = ps
-                try:
-                    value = subprocess.run(ps, text=True, capture_output=True, timeout=2, env=sample_environment)
-                    sample.update(exit=value.returncode, stdout=value.stdout, stderr=value.stderr)
-                    fields = value.stdout.split()
-                    if value.returncode != 0 or len(fields) != 4 or int(fields[0]) != process.pid:
-                        raise ValueError("bounded ps sample did not identify the owned POC process")
-                    sample.update(
-                        telemetry_status="available", process_rss_bytes=int(fields[1]) * 1024,
-                        process_percent_cpu=float(fields[2]), process_cpu_time_display=fields[3],
-                        rss_units="ps RSS KiB converted to bytes",
-                    )
-                    unavailable_in_a_row = 0
-                    if sample["process_rss_bytes"] > max_rss_bytes:
-                        watchdog_reason = "sampled_owned_process_RSS_limit"
-                except (OSError, ValueError, subprocess.SubprocessError) as error:
-                    unavailable_count += 1
-                    unavailable_in_a_row += 1
-                    sample.update(telemetry_status="unavailable", error=str(error))
-                    if process.poll() is None and unavailable_in_a_row >= 2:
-                        watchdog_reason = "two_consecutive_resource_telemetry_failures"
-                if sample["free_disk_bytes"] < min_free_bytes:
-                    watchdog_reason = "host_free_disk_safety_threshold"
-                samples.write(json.dumps(sample, sort_keys=True) + "\n")
-                samples.flush()
-                sample_count += 1
-                next_sample = time.monotonic() + 5
-            if watchdog_reason:
-                if process.poll() is None:
+        write_json(receipts / "soak-process.json", {"at": utc_now(), "pid": process.pid, "process_group": process.pid, "command": command, "owner": "standalone-native-soak-watchdog"})
+        try:
+            while process.poll() is None:
+                now = time.monotonic()
+                size = stdout_path.stat().st_size
+                if size != last_size:
+                    last_progress = now
+                    last_size = size
+                if now - started > timeout_seconds:
+                    watchdog_reason = "whole_process_deadline"
+                elif now - last_progress > 45:
+                    watchdog_reason = "no_native_progress_for_45_seconds"
+                elif size + stderr_path.stat().st_size > 64 * 1024 ** 2:
+                    watchdog_reason = "raw_log_size_limit"
+                if now >= next_sample:
+                    sample = {
+                        "at": utc_now(), "elapsed_seconds": now - started, "pid": process.pid,
+                        "system_load_1_5_15": os.getloadavg(),
+                        "free_disk_bytes": shutil.disk_usage(workspace).free,
+                        "native_stdout_bytes": size, "last_progress_age_seconds": now - last_progress,
+                        "rss_limit_bytes": max_rss_bytes, "minimum_free_disk_bytes": min_free_bytes,
+                    }
+                    ps = ["ps", "-p", str(process.pid), "-o", "pid=,rss=,pcpu=,time="]
+                    sample["command"] = ps
                     try:
-                        os.killpg(process.pid, signal.SIGTERM)
-                    except ProcessLookupError:
-                        pass
-                    try:
-                        process.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
+                        value = subprocess.run(ps, text=True, capture_output=True, timeout=2, env=sample_environment)
+                        sample.update(exit=value.returncode, stdout=value.stdout, stderr=value.stderr)
+                        fields = value.stdout.split()
+                        if value.returncode != 0 or len(fields) != 4 or int(fields[0]) != process.pid:
+                            raise ValueError("bounded ps sample did not identify the owned POC process")
+                        sample.update(
+                            telemetry_status="available", process_rss_bytes=int(fields[1]) * 1024,
+                            process_percent_cpu=float(fields[2]), process_cpu_time_display=fields[3],
+                            rss_units="ps RSS KiB converted to bytes",
+                        )
+                        unavailable_in_a_row = 0
+                        if sample["process_rss_bytes"] > max_rss_bytes:
+                            watchdog_reason = "sampled_owned_process_RSS_limit"
+                    except (OSError, ValueError, subprocess.SubprocessError) as error:
+                        unavailable_count += 1
+                        unavailable_in_a_row += 1
+                        sample.update(telemetry_status="unavailable", error=str(error))
+                        if process.poll() is None and unavailable_in_a_row >= 2:
+                            watchdog_reason = "two_consecutive_resource_telemetry_failures"
+                    if sample["free_disk_bytes"] < min_free_bytes:
+                        watchdog_reason = "host_free_disk_safety_threshold"
+                    samples.write(json.dumps(sample, sort_keys=True) + "\n")
+                    samples.flush()
+                    sample_count += 1
+                    next_sample = time.monotonic() + 5
+                if watchdog_reason:
+                    if process.poll() is None:
                         try:
-                            os.killpg(process.pid, signal.SIGKILL)
+                            os.killpg(process.pid, signal.SIGTERM)
                         except ProcessLookupError:
                             pass
-                        process.wait()
-                break
-            time.sleep(1)
-        process.wait()
+                        try:
+                            process.wait(timeout=5)
+                        except subprocess.TimeoutExpired:
+                            try:
+                                os.killpg(process.pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            process.wait()
+                    break
+                time.sleep(1)
+            process.wait()
+        except BaseException as error:
+            watchdog_reason = "watchdog_exception: " + type(error).__name__ + ": " + str(error)
+        finally:
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait()
     rows = []
     parse_errors = []
     for index, line in enumerate(stdout_path.read_text(errors="replace").splitlines(), 1):
