@@ -3,8 +3,10 @@
 
 import argparse
 import base64
+from datetime import datetime, timezone
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -51,6 +53,10 @@ PUBLISHED = {
     "build/LibSwipterm.xcframework.zip": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
     "build/LibSwiptermKernel.xcframework.zip": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
 }
+LOCAL_CONTEXT = None
+HANLIN_REPOSITORY = "davidpovarsky/hanlin-ai"
+SOURCE_REPOSITORY = "swipt-automation/SwiptermKit"
+SOURCE_WORKFLOW = ".github/workflows/check-runtime-dependency-updates.yml"
 
 
 class EvidenceError(ValueError):
@@ -107,6 +113,8 @@ def copy_file(source, target, maximum=MAX_FILE):
 
 
 def identity():
+    if LOCAL_CONTEXT is not None:
+        return dict(LOCAL_CONTEXT["execution"])
     keys = ("GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")
     values = {key: os.environ.get(key, "") for key in keys}
     if values["GITHUB_REPOSITORY"] != "davidpovarsky/hanlin-ai":
@@ -116,6 +124,236 @@ def identity():
     if any(not values[key].isdigit() for key in keys[2:]):
         raise EvidenceError("Missing actual run identity")
     return values
+
+
+def origin_identity(spec):
+    origin = spec["origin"]
+    return {"GITHUB_REPOSITORY": origin["repository"], "GITHUB_SHA": origin["headSHA"],
+            "GITHUB_RUN_ID": str(origin["runID"]), "GITHUB_RUN_ATTEMPT": str(origin["attempt"])}
+
+
+def validate_local_spec(spec, source, output):
+    # Local execution is explicit and never masquerades as a GitHub Actions job.
+    if any(key.startswith("GITHUB_") and value for key, value in os.environ.items()):
+        raise EvidenceError("Local continuation cannot run with a GitHub execution environment")
+    if (not isinstance(spec, dict) or spec.get("schemaVersion") != 1 or spec.get("sourceRevision") != SOURCE or
+            not re.fullmatch(r"hanlin-local-[a-z0-9-]{8,80}", spec.get("localRunID", "")) or
+            not re.fullmatch(r"host_[a-z0-9]{8,64}", spec.get("executorID", "")) or
+            not re.fullmatch(r"[0-9a-f]{40}", spec.get("controllerRevision", "")) or
+            not re.fullmatch(r"[0-9a-f]{64}", spec.get("controllerHelperSHA256", ""))):
+        raise EvidenceError("Missing exact local executor, run, source or controller identity")
+    origin = spec.get("origin", {})
+    if (origin.get("repository") != HANLIN_REPOSITORY or origin.get("workflowPath") != SOURCE_WORKFLOW or
+            not re.fullmatch(r"[0-9a-f]{40}", origin.get("headSHA", "")) or
+            any(type(origin.get(key)) is not int or origin[key] <= 0 for key in ("runID", "attempt", "workflowID"))):
+        raise EvidenceError("Invalid original GitHub workflow identity")
+    for key in ("source", "output", "inputRoot"):
+        path = Path(spec.get(key, ""))
+        if not path.is_absolute() or path.absolute() != path.resolve():
+            raise EvidenceError("Local continuation paths must be absolute and contain no symlinks")
+    if Path(spec["source"]) != source or Path(spec["output"]) != output:
+        raise EvidenceError("Local continuation source or evidence directory differs from the frozen specification")
+    if set(spec.get("artifacts", {})) != {"guest", "kernel"}:
+        raise EvidenceError("Local continuation requires both original Linux artifact containers")
+    for item in spec["artifacts"].values():
+        if (not isinstance(item, dict) or type(item.get("id")) is not int or item["id"] <= 0 or
+                type(item.get("sizeBytes")) is not int or not 0 < item["sizeBytes"] <= MAX_FILE or
+                not re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", ""))):
+            raise EvidenceError("Invalid frozen artifact container identity")
+
+
+def validate_origin_api(spec, metadata):
+    origin = spec["origin"]
+    attempt, jobs, producer = metadata["run"], metadata["jobs"], metadata["source"]
+    if (attempt.get("id") != origin["runID"] or attempt.get("run_attempt") != origin["attempt"] or
+            attempt.get("head_sha") != origin["headSHA"] or attempt.get("path") != SOURCE_WORKFLOW or
+            attempt.get("workflow_id") != origin["workflowID"] or attempt.get("event") != "workflow_dispatch" or
+            attempt.get("status") != "completed" or attempt.get("repository", {}).get("full_name") != HANLIN_REPOSITORY):
+        raise EvidenceError("GitHub API does not authenticate the frozen workflow run and attempt")
+    if (producer.get("sha") != SOURCE or not re.fullmatch(r"[0-9a-f]{40}", producer.get("tree", {}).get("sha", ""))):
+        raise EvidenceError("GitHub API does not authenticate the original producer source")
+    if not isinstance(jobs.get("jobs"), list) or jobs.get("total_count") != len(jobs["jobs"]) or len(jobs["jobs"]) > 100:
+        raise EvidenceError("Incomplete or excessive original GitHub jobs inventory")
+    for stage in ("guest", "kernel"):
+        name = "Original SwiptermKit " + stage + " source producer"
+        selected = [job for job in jobs["jobs"] if job.get("name") == name]
+        if (len(selected) != 1 or any(selected[0].get(key) != value for key, value in {
+                "status": "completed", "conclusion": "success", "run_id": origin["runID"],
+                "run_attempt": origin["attempt"], "head_sha": origin["headSHA"]}.items())):
+            raise EvidenceError("Original Linux stage did not succeed in the exact source run: " + stage)
+        artifact, expected = metadata[stage], spec["artifacts"][stage]
+        observed_run = artifact.get("workflow_run", {})
+        if (artifact.get("id") != expected["id"] or artifact.get("name") !=
+                f"linux-source-{stage}-{origin['runID']}-{origin['attempt']}" or
+                artifact.get("size_in_bytes") != expected["sizeBytes"] or
+                artifact.get("digest") != "sha256:" + expected["sha256"] or artifact.get("expired") is not False or
+                observed_run.get("id") != origin["runID"] or observed_run.get("head_sha") != origin["headSHA"] or
+                observed_run.get("repository_id") != attempt["repository"]["id"] or
+                observed_run.get("head_repository_id") != attempt["repository"]["id"]):
+            raise EvidenceError("GitHub API artifact origin or immutable container digest mismatch: " + stage)
+
+
+def zip_member_digest(bundle, name, maximum=MAX_FILE):
+    info = bundle.getinfo(name)
+    mode = info.external_attr >> 16
+    if (info.is_dir() or info.flag_bits & 1 or stat.S_ISLNK(mode) or
+            not 0 < info.file_size <= maximum):
+        raise EvidenceError("Invalid or oversized original artifact member: " + name)
+    value, size = hashlib.sha256(), 0
+    with bundle.open(info) as stream:
+        while chunk := stream.read(1024 * 1024):
+            size += len(chunk)
+            if size > info.file_size:
+                raise EvidenceError("Original artifact member exceeds its advertised size")
+            value.update(chunk)
+    if size != info.file_size:
+        raise EvidenceError("Truncated original artifact member")
+    return {"sizeBytes": size, "sha256": value.hexdigest()}
+
+
+def verify_source_tar(raw, source):
+    tracked = set(run(["git", "ls-files", "-z"], source).split("\0")) - {""}
+    seen, expanded = set(), 0
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+        for member in archive:
+            name = member.name
+            if member.isdir():
+                continue
+            if name in seen or name not in tracked or not (member.isfile() or member.issym()):
+                raise EvidenceError("Original source archive has an unknown, duplicate or unsafe member")
+            seen.add(name)
+            expanded += member.size
+            if expanded > 64 * 1024 * 1024:
+                raise EvidenceError("Original producer source archive exceeds its bounded expansion")
+            actual = source / name
+            if member.issym():
+                if not actual.is_symlink() or os.readlink(actual) != member.linkname:
+                    raise EvidenceError("Original source archive symlink differs from the official Git checkout")
+            else:
+                if actual.is_symlink() or not actual.is_file():
+                    raise EvidenceError("Original source archive file differs from the official Git checkout")
+                with archive.extractfile(member) as stream:
+                    value = hashlib.sha256(stream.read()).hexdigest()
+                if actual.stat().st_size != member.size or hashlib.sha256(actual.read_bytes()).hexdigest() != value:
+                    raise EvidenceError("Original source archive bytes differ from the official Git checkout")
+    if seen != tracked:
+        raise EvidenceError("Original source archive omits tracked producer inputs")
+
+
+def authenticate_containers(spec, source):
+    root, expected_execution = Path(spec["inputRoot"]), origin_identity(spec)
+    result = {}
+    for stage in ("guest", "kernel"):
+        item = spec["artifacts"][stage]
+        container = safe_file(root, stage + "-artifact.zip")
+        expected = {key: item[key] for key in ("sizeBytes", "sha256")}
+        if digest(container) != expected:
+            raise EvidenceError("Original GitHub artifact container digest mismatch: " + stage)
+        with zipfile.ZipFile(container) as bundle:
+            names = bundle.namelist()
+            if (len(names) != len(set(names)) or len(names) > 1024 or
+                    sum(member.file_size for member in bundle.infolist()) > MAX_FILE * 2 or
+                    any(PurePosixPath(name).is_absolute() or ".." in PurePosixPath(name).parts or
+                        str(PurePosixPath(name)) != name.rstrip("/") for name in names)):
+                raise EvidenceError("Unsafe or excessive original artifact container inventory")
+            for name in ("receipt.json", "preflight.json", "toolchain.log"):
+                if zip_member_digest(bundle, name, MAX_JSON) != digest(safe_file(root, stage + "/" + name), MAX_JSON):
+                    raise EvidenceError("Extracted original stage evidence differs from authenticated container: " + name)
+            receipt = read_json(root / stage / "receipt.json")
+            preflight = read_json(root / stage / "preflight.json")
+            for row in (receipt, preflight):
+                if (row.get("stage") != stage or row.get("sourceRevision") != SOURCE or
+                        row.get("execution") != expected_execution or row.get("goVersion") != GO or
+                        row.get("distributionAllowed") is not False):
+                    raise EvidenceError("Original Linux receipt has a different source, origin or execution")
+            if (receipt.get("status") != "BUILT" or receipt.get("producerOutcome") != "success" or
+                    set(receipt.get("outputs", {})) != set(OUTPUTS[stage])):
+                raise EvidenceError("Original Linux artifact contains failed or partial producer outputs")
+            selected = {}
+            for name, expected_output in receipt["outputs"].items():
+                actual = zip_member_digest(bundle, "payload/" + name)
+                if actual != expected_output or digest(safe_file(root, stage + "/payload/" + name)) != actual:
+                    raise EvidenceError("Original Linux output bytes differ from authenticated receipt/container")
+                selected[name] = actual
+            archive_name = "source/SwiptermKit-" + SOURCE + ".tar.gz"
+            archive_hash = zip_member_digest(bundle, archive_name, 16 * 1024 * 1024)
+            if archive_hash != receipt.get("sourceArchive") or archive_hash != preflight.get("sourceArchive"):
+                raise EvidenceError("Original producer source archive receipt mismatch")
+            verify_source_tar(bundle.read(archive_name), source)
+            for filename, field in (("go.mod", "goMod"), ("go.sum", "goSum")):
+                if digest(source / filename) != receipt.get(field) or receipt.get(field) != preflight.get(field):
+                    raise EvidenceError("Original source dependency pins differ from the successful Linux stages")
+            result[stage] = {"container": expected, "outputs": selected,
+                             "sourceArchive": archive_hash, "receipt": digest(root / stage / "receipt.json", MAX_JSON)}
+    return result
+
+
+def fetch_origin_metadata(spec, destination):
+    origin = spec["origin"]
+    prefix = f"repos/{HANLIN_REPOSITORY}/actions/runs/{origin['runID']}/attempts/{origin['attempt']}"
+    endpoints = {"run": prefix, "jobs": prefix + "/jobs?per_page=100",
+                 "source": f"repos/{SOURCE_REPOSITORY}/git/commits/{SOURCE}"}
+    endpoints.update({stage: f"repos/{HANLIN_REPOSITORY}/actions/artifacts/{item['id']}"
+                      for stage, item in spec["artifacts"].items()})
+    metadata = {}
+    destination.mkdir(parents=True, exist_ok=False)
+    for name, endpoint in endpoints.items():
+        target = destination / (name + ".json")
+        with target.open("xb") as stdout, (destination / (name + ".stderr")).open("xb") as stderr:
+            subprocess.run(["gh", "api", "--hostname", "github.com", endpoint],
+                           stdout=stdout, stderr=stderr, timeout=45, check=True)
+        metadata[name] = read_json(target)
+    return metadata
+
+
+def configure_local(spec_path, source, output, authenticate=False):
+    global LOCAL_CONTEXT
+    LOCAL_CONTEXT = None
+    spec = read_json(spec_path)
+    validate_local_spec(spec, source, output)
+    controller = Path(__file__).resolve().parents[2]
+    if (run(["git", "rev-parse", "HEAD"], controller) != spec["controllerRevision"] or
+            run(["git", "status", "--porcelain", "--untracked-files=no"], controller) or
+            digest(Path(__file__), MAX_JSON)["sha256"] != spec["controllerHelperSHA256"]):
+        raise EvidenceError("Local evidence controller differs from its frozen clean source")
+    if (run(["git", "rev-parse", "HEAD"], source) != SOURCE or
+            run(["git", "status", "--porcelain", "--untracked-files=no"], source) or
+            run(["git", "remote", "get-url", "origin"], source).removesuffix(".git") !=
+            "https://github.com/" + SOURCE_REPOSITORY):
+        raise EvidenceError("Local source is not the exact clean official producer checkout")
+    execution = {"kind": "local-native-continuation", "executor": "sentinelx-host",
+                 "executorID": spec["executorID"], "localRunID": spec["localRunID"],
+                 "controllerRevision": spec["controllerRevision"],
+                 "controllerHelperSHA256": spec["controllerHelperSHA256"]}
+    destination = output / "local-origin"
+    receipt_path = destination / "authentication.json"
+    if authenticate:
+        metadata = fetch_origin_metadata(spec, destination / "github")
+    else:
+        metadata = {name: read_json(destination / "github" / (name + ".json"))
+                    for name in ("run", "jobs", "source", "guest", "kernel")}
+    validate_origin_api(spec, metadata)
+    tree = run(["git", "rev-parse", "HEAD^{tree}"], source)
+    if tree != metadata["source"]["tree"]["sha"]:
+        raise EvidenceError("Local producer Git tree differs from the official API source")
+    containers = authenticate_containers(spec, source)
+    bound = {"execution": execution, "origin": spec["origin"], "sourceRevision": SOURCE, "sourceTree": tree,
+             "specification": digest(spec_path, MAX_JSON), "containers": containers,
+             "apiEvidence": {name: digest(destination / "github" / (name + ".json"), MAX_JSON) for name in metadata}}
+    if authenticate:
+        if receipt_path.exists():
+            raise EvidenceError("Refusing to replace an earlier local authentication receipt")
+        write_json(receipt_path, {**bound, "status": "AUTHENTICATED", "authenticatedAt": datetime.now(timezone.utc).isoformat(),
+                   "originalWorkflowConclusion": metadata["run"].get("conclusion"),
+                   "originalGitHubWorkflowPassed": False, "distributionAllowed": False,
+                   "trust": "GitHub HTTPS API digests and exact Git source; no independent signed provenance attestation is claimed"})
+    else:
+        previous = read_json(receipt_path)
+        if previous.get("status") != "AUTHENTICATED" or any(previous.get(key) != value for key, value in bound.items()):
+            raise EvidenceError("Frozen local authentication receipt or original inputs changed")
+    LOCAL_CONTEXT = {"execution": execution, "originExecution": origin_identity(spec),
+                     "inputRoot": Path(spec["inputRoot"]), "authentication": digest(receipt_path, MAX_JSON)}
+    return LOCAL_CONTEXT
 
 
 def source_archive(source, output):
@@ -257,6 +495,10 @@ def prepare(stage, source, output):
         "toolchainReceipt": digest(output / "toolchain.log", MAX_JSON),
         "toolchainLimitation": "Hosted image, apt repositories, compiler and SDK selection are mutable. Actual versions are retained; no hermetic or byte-reproducible build is claimed.",
     }
+    if LOCAL_CONTEXT is not None:
+        receipt.update(executorKind="local-native-continuation", originExecution=LOCAL_CONTEXT["originExecution"],
+                       originAuthentication=LOCAL_CONTEXT["authentication"], hostedImage=None,
+                       toolchainLimitation="Local Apple compiler and SDK selection are mutable. Exact observed versions are retained; this is not a hosted GitHub job, hermetic build or byte-reproducibility claim.")
     for name in ("LICENSE", "VMM/deps/zstd/LICENSE", "VMM/deps/xz/COPYING"):
         copy_file(source / name, output / "source" / "notices" / name)
     if stage == "guest":
@@ -282,6 +524,9 @@ def prepare(stage, source, output):
 
 def verify_inputs(source, incoming, output):
     execution = identity()
+    expected_origin = LOCAL_CONTEXT["originExecution"] if LOCAL_CONTEXT is not None else execution
+    if LOCAL_CONTEXT is not None and incoming != LOCAL_CONTEXT["inputRoot"]:
+        raise EvidenceError("Local staging must use the authenticated original artifact directory")
     verified = {}
     pending = []
     # Exactly four same-run inputs; no missing-path upstream release fallback is allowed.
@@ -289,7 +534,7 @@ def verify_inputs(source, incoming, output):
         artifact = incoming / stage
         receipt = read_json(safe_file(artifact, "receipt.json"))
         if (not isinstance(receipt, dict) or receipt.get("stage") != stage or
-                receipt.get("sourceRevision") != SOURCE or receipt.get("execution") != execution or
+                receipt.get("sourceRevision") != SOURCE or receipt.get("execution") != expected_origin or
                 receipt.get("status") != "BUILT" or receipt.get("distributionAllowed") is not False):
             raise EvidenceError("Input artifact is not the expected same-run original source build: " + stage)
         files = receipt.get("outputs")
@@ -309,6 +554,8 @@ def verify_inputs(source, incoming, output):
     write_json(output / "verified-inputs.json", {
         "sourceRevision": SOURCE, "execution": execution, "inputs": verified,
         "publishedReleaseFallbackAllowed": False,
+        **({"originExecution": expected_origin, "originAuthentication": LOCAL_CONTEXT["authentication"]}
+           if LOCAL_CONTEXT is not None else {}),
     })
     return verified
 
@@ -614,6 +861,9 @@ def record(stage, source, output, outcome):
             inputs = read_json(output / "verified-inputs.json")
             if inputs.get("execution") != identity() or set(inputs.get("inputs", {})) != set(OUTPUTS["guest"] + OUTPUTS["kernel"]):
                 raise EvidenceError("Native producer did not receive all four authenticated stage outputs")
+            if LOCAL_CONTEXT is not None and (inputs.get("originExecution") != LOCAL_CONTEXT["originExecution"] or
+                    inputs.get("originAuthentication") != LOCAL_CONTEXT["authentication"]):
+                raise EvidenceError("Local producer origin authentication changed after staging")
             for name, expected in inputs["inputs"].items():
                 if digest(source / name) != expected:
                     raise EvidenceError("Native producer input changed: " + name)
@@ -727,7 +977,7 @@ def functional_smoke(source, output, canonical, workspace):
                "scope": "source-built macOS host native-kernel POC; no iOS or consumer acceptance"}
     try:
         if platform.system() != "Darwin" or platform.machine() != "arm64":
-            raise EvidenceError("Functional execution requires the hosted Apple Silicon source producer")
+            raise EvidenceError("Functional execution requires the Apple Silicon source producer")
         producer = read_json(output / "receipt.json")
         summary["sourceBuildStatus"] = producer.get("status")
         summary["linkedFrameworks"] = rebuilt_frameworks(source, producer)
@@ -783,7 +1033,7 @@ def functional_smoke(source, output, canonical, workspace):
         build = ["xcrun", "swift", "build", "--package-path", str(workspace),
                  "--scratch-path", str(workspace / "build"), "--cache-path", str(workspace / "spm-cache"),
                  "--config-path", str(workspace / "spm-config"), "--security-path", str(workspace / "spm-security"),
-                 "-c", "release", "-j", "4"]
+                 "-c", "release", "-j", "2" if LOCAL_CONTEXT is not None else "4"]
         summary["swiftBuild"] = runner.invoke(build, workspace, environment, 180, "swift-build")
         discovery = subprocess.run(build + ["--show-bin-path"], cwd=workspace, env=environment,
                                    capture_output=True, text=True, timeout=30, check=True)
@@ -823,7 +1073,7 @@ def functional_smoke(source, output, canonical, workspace):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("prepare", "retain-modules", "verify-inputs", "record", "smoke"))
+    parser.add_argument("operation", choices=("authenticate-local", "prepare", "retain-modules", "verify-inputs", "record", "smoke"))
     parser.add_argument("--stage", choices=tuple(OUTPUTS), required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -831,10 +1081,19 @@ def main():
     parser.add_argument("--outcome", default="not-run")
     parser.add_argument("--canonical", type=Path, default=Path(__file__).resolve().parent / "linux-poc")
     parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--local-spec", type=Path,
+                        help="Explicit frozen local continuation specification; never supplies GITHUB_* execution variables")
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
     try:
-        if args.operation == "prepare":
+        if args.local_spec is not None:
+            if args.stage != "native":
+                raise EvidenceError("Local continuation supports only the missing Apple native stage")
+            configure_local(args.local_spec.absolute(), source, output, args.operation == "authenticate-local")
+        if args.operation == "authenticate-local":
+            if args.local_spec is None:
+                raise EvidenceError("Local authentication requires an explicit frozen local specification")
+        elif args.operation == "prepare":
             prepare(args.stage, source, output)
         elif args.operation == "retain-modules":
             retain_modules(source, output)
