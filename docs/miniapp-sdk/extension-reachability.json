@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "95dfb60041f3e8ea913c2dfa39a5515104068cce",
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "Scripts/Audit/audit_miniapp_reachability.py"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -32,7 +34,7 @@
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
-      "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea"
+      "sha256": "79abe6b19e8e14ebc2f211bcd4d3fe3df343da3917daf7dcde0e6008c00a9b1c"
     },
     {
       "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
@@ -52,7 +54,7 @@
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     {
       "path": "Fixtures/ExpoNativeAPIProbe/tsconfig.json",
@@ -76,7 +78,7 @@
     },
     {
       "path": "Package.swift",
-      "sha256": "3acb57ed42af18db96ffcc1bd98266376bf2c061510458b65ddaae8ae1ab223b"
+      "sha256": "e5d132dc6ab40525eca10c75d8f65a3ec7502cf8a6d74acafad55d0535ff90db"
     },
     {
       "path": "Packages/HanlinExpoNativeAPI/Package.swift",
@@ -228,7 +230,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
-      "sha256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c"
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
@@ -256,7 +258,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
-      "sha256": "7e3a1ff682abef2b319a4c428c9da6a4069989872cdbab777479e2eced0d1306"
+      "sha256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
@@ -284,7 +286,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
-      "sha256": "745392896eb986e52c56ececce7eeb1b2f7331bc28733d3580f30c5aa5fbf577"
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
@@ -320,7 +322,7 @@
     },
     {
       "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
-      "sha256": "1bdcb939698c11b9de7a3fc74d3e0a8e9e34a76b573e5c54b73883174ac05587"
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
     },
     {
       "path": "Scripts/Audit/miniapp-runtime-contract.mjs",
@@ -793,21 +795,21 @@
     },
     "resume": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 2634,
+      "line": 2683,
       "anchor": "private func processPendingResumeCommands()",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "headless": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
       "line": 1698,
       "anchor": "func executeHeadlessAction(",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "expoActionDispatch": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 1740,
+      "line": 1749,
       "anchor": "return try await adapter.actionChannel.invoke(",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "nativeActionDispatch": {
       "file": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
@@ -817,15 +819,15 @@
     },
     "resumeDispatch": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 2711,
+      "line": 2760,
       "anchor": "func dispatchResumeCommand(",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "translationContinuation": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 2152,
+      "line": 2178,
       "anchor": "\"source\": .string(\"translationUI\")",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "translationAction": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
@@ -867,7 +869,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
       "line": 29,
       "anchor": "public enum HanlinWidgetHostActionExecutor",
-      "sha256": "f8d8ee315d7af478129a32cbd653a21cd76c7a5ba839985d09d469b6bc5664ad"
+      "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b"
     },
     "widgetHostIntent": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
@@ -879,7 +881,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
       "line": 238,
       "anchor": "public enum HanlinWidgetHostActionContinuation",
-      "sha256": "f8d8ee315d7af478129a32cbd653a21cd76c7a5ba839985d09d469b6bc5664ad"
+      "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b"
     },
     "nativeNodeActivityIntent": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
@@ -963,13 +965,13 @@
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
       "line": 781,
       "anchor": "func resumePendingInvocations(",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "requestBroker": {
       "file": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
-      "line": 147,
+      "line": 164,
       "anchor": "public func request(",
-      "sha256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c"
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
     },
     "nativeBridge": {
       "file": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
@@ -1045,15 +1047,15 @@
     },
     "projectTargets": {
       "file": "AI_HLY.xcodeproj/project.pbxproj",
-      "line": 4720,
+      "line": 4725,
       "anchor": "/* Begin PBXNativeTarget section */",
-      "sha256": "3e00515a8d933c7f64a13d4e3ea538515367e270ca20c85d9b913a38debe258b"
+      "sha256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce"
     },
     "audit": {
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "a1b992638ab8bf85ea1fd84aeafdd9cae72cb2389c8aaa1f77ad9b419bd7788e"
+      "sha256": "4c8e8381b8fe52ab34268cf62bec5d02548a6a2355d17fb3b98551dfede886a4"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -1093,63 +1095,63 @@
     },
     "nativePresentationExecutor": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
-      "line": 192,
+      "line": 217,
       "anchor": "public enum HanlinNativePresentationExecutor",
-      "sha256": "742c96af49896d01739c464dc539a12ac7e64bf4c396d4d3680af5d879f0663a"
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
     },
     "nativePresentationView": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
       "line": 53,
       "anchor": "public struct HanlinNativePresentationContentView",
-      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
     },
     "nativeSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 215,
+      "line": 222,
       "anchor": "public struct HanlinShowMiniAppSnippetIntent",
-      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
     },
     "nativeConfirmedSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 239,
+      "line": 253,
       "anchor": "public struct HanlinRunMiniAppSnippetIntent",
-      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
     },
     "nativeSnippetConfirmation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 261,
+      "line": 282,
       "anchor": "return try await requestConfirmation(",
-      "sha256": "d5a9cf38440a3c4abb5ff6e86c39d3a138fa6a734cdafb024c7350b6fc6e9f3a"
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
     },
     "nativeResultConfirm": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
-      "line": 272,
+      "line": 466,
       "anchor": "public static func confirm(",
-      "sha256": "742c96af49896d01739c464dc539a12ac7e64bf4c396d4d3680af5d879f0663a"
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
     },
     "nativeResultCancel": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
-      "line": 305,
+      "line": 508,
       "anchor": "public static func cancel(",
-      "sha256": "742c96af49896d01739c464dc539a12ac7e64bf4c396d4d3680af5d879f0663a"
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
     },
     "nativeSharePrepare": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
       "line": 9,
       "anchor": "public struct HanlinPrepareMiniAppShareIntent",
-      "sha256": "89267a8abe202587e71aa4a0700e0bd68675db9be454812393e40dc21f55b06c"
+      "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
     },
     "nativeShareRequest": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
       "line": 25,
       "anchor": "public static func prepare(",
-      "sha256": "c03891bab0032893f6be1caf34b899f358806b499fc9dc5c8930a82d49082705"
+      "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753"
     },
     "nativeShareIdentity": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
       "line": 175,
       "anchor": "identity: invocation.identity, kind: .share, sessionID: command.id",
-      "sha256": "c03891bab0032893f6be1caf34b899f358806b499fc9dc5c8930a82d49082705"
+      "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753"
     },
     "nativeShareIngress": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
@@ -1161,37 +1163,37 @@
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
       "line": 16,
       "anchor": "open class HanlinMiniAppShareViewController: HanlinShareViewController",
-      "sha256": "b9ee8d372f2fd7ce30e164fbae5757937135643bedab202e46f6cad6edf1dc66"
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
     },
     "nativeShareClaim": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
       "line": 27,
       "anchor": "let receipt = try await executor.execute(shared.command)",
-      "sha256": "b9ee8d372f2fd7ce30e164fbae5757937135643bedab202e46f6cad6edf1dc66"
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
     },
     "nativeShareACK": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
-      "line": 56,
+      "line": 95,
       "anchor": "revision = execution.hasOutput ? execution.revision : nil",
-      "sha256": "3a9a6bbd5b18899a05d24f5df505a2c1c5b9b2ab3080d968074fb4055ad756fb"
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
     },
     "nativeShareCancellation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
-      "line": 102,
+      "line": 162,
       "anchor": "await finishCancellation(reporting: CancellationError())",
-      "sha256": "3a9a6bbd5b18899a05d24f5df505a2c1c5b9b2ab3080d968074fb4055ad756fb"
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
     },
     "nativeShareReturnItems": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
       "line": 59,
       "anchor": "completeSharing(returningItems: [item])",
-      "sha256": "b9ee8d372f2fd7ce30e164fbae5757937135643bedab202e46f6cad6edf1dc66"
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
     },
     "nativeGetResult": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
       "line": 6,
       "anchor": "public struct HanlinGetInvocationResultIntent",
-      "sha256": "907d22dd5f82be1a011647f508d42d3f9fe1a21d02bb5872f8f3ee7c36a8ab36"
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
     },
     "nativeExactReceipt": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
@@ -1209,7 +1211,139 @@
       "file": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
       "line": 60,
       "anchor": "## Confirmed native Snippet and interactive Share",
-      "sha256": "67e5e42c9b52b9905c0a0a84c41a8fd92bc1d474cc4b345eade2a88046512696"
+      "sha256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805"
+    },
+    "nativeShareRequestFile": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "line": 36,
+      "anchor": "var file = IntentFile(fileURL: url",
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    "nativeOpenUIDeclaration": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "line": 65,
+      "anchor": "public enum HanlinNativePresentationDeclaration",
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+    },
+    "nativeOpenUIProgram": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "line": 36,
+      "anchor": "public static func validatedProgram(",
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+    },
+    "nativeOpenUIShareOnly": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "line": 58,
+      "anchor": "guard allowedKinds == [.share]",
+      "sha256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50"
+    },
+    "nativeOpenUIPublication": {
+      "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "line": 2121,
+      "anchor": "func publishRichPresentation(_ entrypointID: String)",
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
+    },
+    "nativeOpenUIPrepare": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "line": 313,
+      "anchor": "public static func prepareRich(",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    "nativeOpenUIStage": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "line": 354,
+      "anchor": "public static func stageRich(",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    "nativeOpenUIValidate": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "line": 395,
+      "anchor": "private static func currentRichState(",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    "nativeOpenUICatalog": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 60,
+      "anchor": "let original = try OpenUICatalogs.host(appID: appID)",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIProfile": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 68,
+      "anchor": "let resolved = try ProfileResolver.resolve(",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIRenderTarget": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 72,
+      "anchor": "guard resolved.renderTargets.contains(.swiftui)",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIRenderer": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 217,
+      "anchor": "OpenUIBlock(",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIDurableDraft": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 147,
+      "anchor": "prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIInputACK": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 179,
+      "anchor": "try await inputScope.commitPendingChanges(for: [part])",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIResultKey": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "line": 56,
+      "anchor": "$0.key.utf8.elementsEqual(resultStateKey.utf8)",
+      "sha256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+    },
+    "nativeOpenUIFinalConfirmation": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "line": 124,
+      "anchor": "let values = try await richPresentation.acknowledgedValues(endingInput: endingInput)",
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
+    },
+    "nativeOpenUIActionPolicy": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 150,
+      "anchor": "func rejectHostAction(",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOpenUIRetirement": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "line": 100,
+      "anchor": "func retireMount()",
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    "nativeOutputSchemaAuthority": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "line": 95,
+      "anchor": "enum HanlinNativePresentationSchemaBinding",
+      "sha256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50"
+    },
+    "nativeOutputSchemaBeforeTerminal": {
+      "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "line": 493,
+      "anchor": "guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    "nativeOutputSchemaValidation": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "line": 10,
+      "anchor": "public static func validate(_ schema: HanlinJSONSchemaDocument, _ output: HanlinValue) throws",
+      "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c"
+    },
+    "nativeOpenUIAuthoring": {
+      "file": "Docs/SDK/MiniAppOpenUIShare.md",
+      "line": 25,
+      "anchor": "## Capabilities and limits",
+      "sha256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362"
     },
     "nativeTranslation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
@@ -1399,27 +1533,27 @@
     },
     "systemCatalogPublication": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 2571,
+      "line": 2620,
       "anchor": "await HanlinMiniAppSystemEntrypoints.shared.reconcile(",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "nativePresentationPublication": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 2506,
+      "line": 2555,
       "anchor": "nativePresentations: nativePresentations,",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "systemEntrypointOpen": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
       "line": 667,
       "anchor": "func openSystemEntrypoint(",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "systemEntrypointAdmission": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "line": 2778,
+      "line": 2827,
       "anchor": "if entrypoint.kind == .spotlight || entrypoint.kind == .capture {",
-      "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
     },
     "cameraIntent": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureIntent.swift",
@@ -5316,9 +5450,13 @@
         "nativeExactReceipt",
         "nativeResultFile",
         "nativeSurfaceAuthoring",
-        "nativeTranslation"
+        "nativeTranslation",
+        "nativeOpenUIDeclaration",
+        "nativeOpenUIPublication",
+        "nativeOpenUIAuthoring",
+        "nativeShareRequestFile"
       ],
-      "sourceSupport": "Snippet and interactive MiniApps Share resolve the same installed appIntent descriptor and registered action ID, then execute the original Expo Widgets/ScriptWidget program with invocation-owned state. Explicit JSON output is confirmed only at the acknowledged persisted revision; cancellation seals the exact session and obsolete callbacks cannot revive it. The optional Share adapter consumes the original committed inbox batch and claims the existing invocation queue before presenting UI. It does not replace ordinary sharing. Translation expansion/text replacement retains its original provider context. These local projections are not a React Native/NativeScript VM or proof that arbitrary forms, graphs, web views or full-app components are Snippet-safe.",
+      "sourceSupport": "Snippet and interactive MiniApps Share resolve the same installed appIntent/action namespace. Widget content uses the original Expo Widgets/ScriptWidget program; an explicitly declared OpenUI variant is available only through the interactive Share adapter below. Explicit output is confirmed only at the acknowledged persisted revision; cancellation seals the exact session and obsolete callbacks cannot revive it. The optional Share adapter consumes the original committed inbox batch and claims the existing invocation queue before presenting UI, preserving ordinary sharing. Translation retains its original provider context. The widget engines listed here do not describe OpenUI or a React Native/NativeScript VM. No arbitrary forms, graphs, web views or full-app components are inferred to be Snippet-safe.",
       "resultRoutes": {
         "legacyShow": {
           "action": "Show MiniApp Snippet",
@@ -5367,10 +5505,77 @@
             "nativeResultCancel",
             "nativeShareReturnItems",
             "nativeGetResult",
-            "nativeResultFile"
+            "nativeResultFile",
+            "nativeShareRequestFile"
           ],
-          "resultBoundary": "Prepare validates the installed native program and returns a marked request file without enqueueing. The exact committed Share Inbox batch admits one request; sessionID equals command.id. The original executor claims the command, runs the local presentation and commits the real terminal receipt before returning extension items. A confirmation that durably completed first remains completed during cancellation. Get MiniApp Result reads the same command.id; direct system Share propagation to the next Shortcut is not established by source wiring.",
+          "resultBoundary": "Prepare validates the installed presentation and returns a marked file-backed request from the original verified artifact store without enqueueing. The exact committed Share Inbox batch admits one request; sessionID equals command.id. The original executor claims the command, runs the local presentation and commits the real terminal receipt before returning extension items. A confirmation that durably completed first remains completed during cancellation. Get MiniApp Result reads the same command.id; direct system Share propagation to the next Shortcut is not established by source wiring.",
           "foregroundPolicy": "The optional MiniApps Share extension uses the existing local renderer, with no silent app-open fallback. Ordinary Share Inbox handling remains available.",
+          "contentVariants": {
+            "widget": {
+              "contentType": "widget",
+              "allowedKinds": [
+                "share"
+              ],
+              "refs": [
+                "nativePresentationExecutor",
+                "nativePresentationView",
+                "nativeShareACK"
+              ],
+              "admission": "The original installed widget descriptor and Expo Widgets/ScriptWidget engine contract remain unchanged.",
+              "stateAndResult": "Existing native controls update the invocation-owned persisted state; explicit output and its acknowledged revision feed the same confirmation and receipt path.",
+              "limitations": "Only the original widget renderer's supported native components are available; this adds no full app or OpenUI support to Snippet.",
+              "status": "source-wired",
+              "canonicalHostRuntimePassthroughEstablished": false,
+              "realSurfaceE2E": false,
+              "onDeviceProof": null
+            },
+            "openUI": {
+              "contentType": "openUI",
+              "allowedKinds": [
+                "share"
+              ],
+              "metadata": [
+                "contentType",
+                "sourcePath",
+                "profileID",
+                "profileVersion",
+                "resultStateKey"
+              ],
+              "refs": [
+                "nativeOpenUIDeclaration",
+                "nativeOpenUIProgram",
+                "nativeOpenUIPublication",
+                "nativeOpenUIShareOnly",
+                "nativeOpenUICatalog",
+                "nativeOpenUIProfile",
+                "nativeOpenUIRenderTarget",
+                "nativeOpenUIRenderer",
+                "nativeOpenUIPrepare",
+                "nativeOpenUIStage",
+                "nativeOpenUIValidate",
+                "nativeOpenUIDurableDraft",
+                "nativeOpenUIInputACK",
+                "nativeOpenUIResultKey",
+                "nativeOpenUIFinalConfirmation",
+                "nativeOpenUIActionPolicy",
+                "nativeOpenUIRetirement",
+                "nativeOutputSchemaAuthority",
+                "nativeOutputSchemaBeforeTerminal",
+                "nativeOutputSchemaValidation",
+                "nativeOpenUIAuthoring"
+              ],
+              "admission": "Explicit contentType openUI names a bounded original UTF-8 program, pinned profile ID/version and exact raw resultStateKey in the same installed action namespace. Original OpenUICatalogs and ProfileResolver must admit the pinned profile with the host's filtered capabilities and a swiftui render target. HanlinRichUI.OpenUIBlock owns rendering; no second catalog, renderer or widget-engine identity is introduced.",
+              "input": "Only a new original session seeds $input from request.parameters and $inputText from request.inputText. Resume restores accepted edits. Plain JSON conversion uses the original canonical limits and JavaScript binary64 boundary; unsupported native values or distinct UTF-8 keys that collide in the destination dictionary fail closed.",
+              "stateAndResult": "The original throwing validateState callback stages accepted drafts through stageRich CAS before renderer acknowledgement and updates the prepared revision. Original input commit ACK, current mount/renderer and live session/artifact/profile checks precede explicit Done. Done selects only resultStateKey by exact UTF-8 bytes: missing output is unavailable, while an explicitly present null is a value. It stages the final values and uses the same original confirm/receipt coordinator. Rejected validation preserves the accepted draft; cancellation retires the mount and obsolete callbacks cannot revive it.",
+              "outputSchema": "The exact declared action authority binds its outputSchema. The existing bounded offline HanlinSchemaValidation adapter validates the selected output before the original terminal write. Missing validator, unsupported schema and rejected output fail closed; a genuinely undeclared legacy action may retain no schema. This is separate from OpenUI Form submission rules.",
+              "actions": "Original local Set/Reset remain local. ToAssistant (including default buttons), tools, URLs and other host actions are rejected by this Share adapter; no implicit AI, query/mutation or foreground route is granted.",
+              "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Done does not automatically run Form submission rules, and no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence.",
+              "status": "source-wired",
+              "canonicalHostRuntimePassthroughEstablished": false,
+              "realSurfaceE2E": false,
+              "onDeviceProof": null
+            }
+          },
           "status": "source-wired",
           "canonicalHostRuntimePassthroughEstablished": false,
           "realSurfaceE2E": false,
