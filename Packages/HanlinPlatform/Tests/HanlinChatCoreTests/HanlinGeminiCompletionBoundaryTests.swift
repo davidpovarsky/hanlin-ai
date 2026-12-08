@@ -210,6 +210,68 @@ struct HanlinGeminiCompletionBoundaryTests {
         try Self.assertFailureTrace(trace, bytes: wire)
     }
 
+    @Test
+    func consumerCancellationAfterObservedSTOPDoesNotPublishCompletion() async throws {
+        let wire = try Self.stopLine(ending: "\n")
+        let fixture = GeminiCompletionFixture(bytes: wire, holdOpen: true)
+        let endpoint = GeminiCompletionProtocol.register(fixture)
+        defer { GeminiCompletionProtocol.remove(endpoint) }
+        let trace = GeminiCompletionTrace()
+        let (transportEnded, endContinuation) = AsyncStream<Bool>.makeStream()
+        defer { endContinuation.finish() }
+        let stream = await Self.engine().stream(request: URLRequest(url: endpoint),
+            configuration: Self.model(endpoint), transportObserver: { event in
+                trace.append(event)
+                if case .end = event {
+                    endContinuation.yield(true)
+                    endContinuation.finish()
+                }
+            })
+
+        // Cancel the actual consumer without cancelling the test's trace waiter.
+        let consumer = Task { () -> GeminiCompletionOutcome in
+            var events: [HanlinChatStreamEvent] = []
+            do {
+                for try await event in stream {
+                    events.append(event)
+                    if event.content == Self.answer {
+                        #expect(!event.isDone && event.finishReason == nil)
+                        #expect(fixture.completionCount == 0)
+                        withUnsafeCurrentTask { $0?.cancel() }
+                    }
+                }
+                return GeminiCompletionOutcome(events: events, error: nil)
+            } catch {
+                return GeminiCompletionOutcome(events: events, error: error)
+            }
+        }
+        defer { consumer.cancel() }
+        let result = await consumer.value
+        #expect(consumer.isCancelled)
+        #expect(result.events.compactMap(\.responseMetadata).map(\.statusCode) == [200])
+        #expect(result.events.compactMap(\.content).joined() == Self.answer)
+        #expect(result.events.compactMap(\.reasoning).joined() == Self.reasoning)
+        let usage = try #require(result.events.compactMap(\.tokenUsage).last)
+        #expect(usage.inputTokens == 7 && usage.outputTokens == 3
+            && usage.reasoningTokens == 1 && usage.totalTokens == 10)
+        #expect(result.events.allSatisfy { !$0.isDone && $0.finishReason == nil })
+        if let error = result.error {
+            var isCancellation = error is CancellationError
+            if let chatError = error as? HanlinChatError, case .cancelled = chatError {
+                isCancellation = true
+            }
+            if let networkError = error as? URLError, networkError.code == .cancelled {
+                isCancellation = true
+            }
+            #expect(isCancellation)
+        }
+
+        var endIterator = transportEnded.makeAsyncIterator()
+        try #require(await endIterator.next() == true)
+        #expect(fixture.requests.count == 1 && fixture.completionCount == 0)
+        try Self.assertFailureTrace(trace, bytes: wire)
+    }
+
     private static func stopLine(ending: String = "\n\n") throws -> Data {
         try dataLine([
             "candidates": [["content": ["parts": [
