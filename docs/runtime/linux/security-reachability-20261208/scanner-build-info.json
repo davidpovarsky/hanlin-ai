@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "scanner-build-info.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "scanner-build-info.stdout": {
+      "sha256": "cd4f15d9cc2560cb1461311312a77a8a3a8523c663b92c525936f16188289ede",
+      "sizeBytes": 823
+    },
+    "scanner-build-info.time": {
+      "sha256": "4dfced68e3525af7effb7127ef3acefac530092e385912ebfc6c5d239135bf5a",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/toolchain/go/bin/go",
+    "version",
+    "-m",
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 0.027004082999999568,
+  "finishedAtUTC": "2026-12-08T11:58:39.490153+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:58:39.463189+00:00",
+  "timedOut": false
+}

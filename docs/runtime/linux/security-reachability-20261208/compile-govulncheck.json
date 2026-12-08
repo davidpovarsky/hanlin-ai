@@ -1,0 +1,28 @@
+{
+  "artifacts": {
+    "compile-govulncheck.stderr": {
+      "sha256": "4ea1fbe8ff653e4f769aa2683d620509e59927f31bf64eb4cc410ad12762c5ff",
+      "sizeBytes": 200
+    },
+    "compile-govulncheck.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "compile-govulncheck.time": {
+      "sha256": "e20afd1a0b84f576e3c4b85afe304ad30b0b86bde23b014471587246a78d03e1",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/toolchain/go/bin/go",
+    "install",
+    "golang.org/x/vuln/cmd/govulncheck@v1.10.0"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 10.71775075,
+  "finishedAtUTC": "2026-12-08T11:58:39.455257+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:58:28.737572+00:00",
+  "timedOut": false
+}

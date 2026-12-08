@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "scanner-source-download.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "scanner-source-download.stdout": {
+      "sha256": "2f08c37173e304fd41275d1aa1aeb04c5dbdb7f7568f7dde4db7929d46100cbe",
+      "sizeBytes": 818
+    },
+    "scanner-source-download.time": {
+      "sha256": "c89c7abff690a749050581d78b95bacc0e56d360b04a500e2b56ce77d3dec14f",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/toolchain/go/bin/go",
+    "mod",
+    "download",
+    "-json",
+    "golang.org/x/vuln@v1.10.0"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 0.28050054199999996,
+  "finishedAtUTC": "2026-12-08T11:58:28.736463+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:58:28.455983+00:00",
+  "timedOut": false
+}

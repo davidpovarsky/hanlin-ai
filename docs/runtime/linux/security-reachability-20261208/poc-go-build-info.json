@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "poc-go-build-info.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "poc-go-build-info.stdout": {
+      "sha256": "fa8743dee305808bc0cc45a70349442613d25f4414c386bf78250ebf91792509",
+      "sizeBytes": 1133
+    },
+    "poc-go-build-info.time": {
+      "sha256": "8cdcb1267835dc65f12d05ba5e484416a328524adad0964e0cc7e1c348f35771",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/toolchain/go/bin/go",
+    "version",
+    "-m",
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/HanlinLinuxUpstreamPOC"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 0.0515987090000003,
+  "finishedAtUTC": "2026-12-08T11:58:40.176673+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:58:40.125109+00:00",
+  "timedOut": false
+}
