@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:57:36.476768+00:00",
+  "status": "SOURCE_ONLY_REVERSE_VERIFIED_TESTS_PENDING",
+  "owner": "/root/presentation_sdk",
+  "baseRunnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+  "runnerSHA256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+  "configSHA256": "e2d7db98a0dca788f7873fdcfc71d3d40ad31bef2767ada6b63514375726e13b",
+  "baseConfigSHA256": "d68e38eac1999aedfd96501c58f4666f94785840e4a4f59ae057a296c28d7947",
+  "exactReverse": true,
+  "transformations": 10,
+  "shareSourcePath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-control-source02/controller-consumer02/run_phase.py",
+  "shareSourceSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "shareGenerationArithmeticAndGrowthLinesExact": true,
+  "unchangedHelpers": {
+    "LOOKUP_EXPECTED.json": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+    "phase_guard.py": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+    "owned_workers.py": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516",
+    "prepare_native.py": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+    "resource_probe.py": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+  },
+  "fixtureSHA256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+  "bindingSHA256": "f51184c9124445c1a7c0e0ec7efb109726af44936e869e9eae633b506479a2eb",
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "old03SourceUntouched": true,
+  "nativeActions": 0
+}

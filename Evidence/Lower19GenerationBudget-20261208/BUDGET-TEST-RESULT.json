@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scope": "GCP source-only execution of actual extracted guard AST; no probe/guardian/native loop",
+  "runnerSHA256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+  "testSourceSHA256": "59dff90e80fd10d79c5521773000c6be09289e790c85e89411069bc7df8c6d23",
+  "baseRunnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+  "methods": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "success": true,
+  "actualCallSites": [
+    "second admission",
+    "monitor",
+    "postflight"
+  ],
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0
+}

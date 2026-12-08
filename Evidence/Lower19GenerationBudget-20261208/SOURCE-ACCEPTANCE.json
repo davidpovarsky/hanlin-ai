@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T09:03:44.311811+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_5_FOCUSED_GUARD_METHODS_PASS_NATIVE_NOT_RUN",
+  "basePublishedCommit": "f64a7930060695150d4f2d241dc2bcdf8394b41a",
+  "files": {
+    "controller/run_phase.py": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+    "controller/RUN_CONFIG.json": "e2d7db98a0dca788f7873fdcfc71d3d40ad31bef2767ada6b63514375726e13b",
+    "generation_budget_tests.py": "59dff90e80fd10d79c5521773000c6be09289e790c85e89411069bc7df8c6d23",
+    "BUDGET-TEST-RAW.log": "951f55a1cce6848218572396a533d460468c82fdf786e250555de6ec482cd0ed",
+    "BUDGET-TEST-RESULT.json": "482bb9485f235eca2df871c342fdc415326517fbcd74cdd19da7a552fa230cb0"
+  },
+  "patchSHA256": "1edefb157f6767f939e95b38e093bc95af1a3c77141359ffa21334f6fe1538c0",
+  "reverseReviewSHA256": "de9c9b0da48dbcf4f06fd4e9bf2455c50272897231457e692bb436c88e42c081",
+  "oldReverseReviewStatusPreserved": "SOURCE_ONLY_REVERSE_VERIFIED_TESTS_PENDING",
+  "actualChecks": [
+    "Exact16MiB passes the existing second-admission, monitor and postflight guard blocks",
+    "16MiB+1 is rejected by the exact phase-growth assertion at each of those three actual guard call sites",
+    "Build's original full remaining own-envelope boundary passes/fails identically before and after the source delta",
+    "Reclaimed own bytes cannot increase the16MiB generation budget; measured77,824B decreases it",
+    "Original absolute2GiB own guard still rejects even if incremental generation growth is below16MiB"
+  ],
+  "limits": [
+    "Tests extract and execute the actual two functions and actual guard AST from this immutable runner",
+    "No controller top-level, resource probe, guardian, process observer, native generation, build, simulator or XCTest was executed",
+    "Five Python methods are not the original15Swift methods/19expanded runtime cases",
+    "The former6generation-admission and14observer suites were not replayed"
+  ],
+  "fixtureBindingUnchanged": {
+    "fixture": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+    "binding": "f51184c9124445c1a7c0e0ec7efb109726af44936e869e9eae633b506479a2eb"
+  },
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "reviewer": "/root/shortcuts_source",
+  "at": "2026-12-08T09:03:33.595634+00:00",
+  "status": "SOURCE_REVIEW_NO_BLOCKING_DELTA_FINDING",
+  "candidate": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal",
+  "planSHA256": "01e5d969d92ac45bb1d15d04793d0b050e3a009fd84ecb02de99f3b5252c1dd1",
+  "patchSHA256": "1e66543bef41e75940847e69a35808acb07a6c2badc7c49726ff1d168e0ab63e",
+  "runnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+  "configSHA256": "d68e38eac1999aedfd96501c58f4666f94785840e4a4f59ae057a296c28d7947",
+  "independentChecks": [
+    "Full source delta, config, binding, host YAML and resource helper read",
+    "Both lowercase namespace and uppercase binding filename reversal reconstruct exact original7d4179 bytes",
+    "Observer reversal reconstructs a843d1b5; owned codesign only new03 Products; executable/identity/sign flags unchanged",
+    "Only app host opts SKIP_COPYING_TEST_FRAMEWORKS=NO and original frameworkCodeSign=true; other target and global settings equal",
+    "Resource helper restores be290f62 by single exact allowed-output parent reversal; no broader parent allowed",
+    "Four unchanged original helper hashes verified",
+    "Generation/build flags false; prior02 receipts not reused as03 admission; actual new RESULT+three-file generation fence remains required",
+    "Binding source/test counts and currentfixture/source hashes internally consistent;159 original inputs not re-audited or recompiled during delta review"
+  ],
+  "sourcePrimaryBasis": {
+    "repository": "swiftlang/swift-build",
+    "commit": "780625808918e4384ed16ea091954dd2364d5397",
+    "producerSHA256": "1f16aa33115b530b7da791a10b522e5c7e0c239d3897726d6649863ea18fe56f",
+    "scope": "Original public build source requires recognized host and !SKIP_COPYING_TEST_FRAMEWORKS and !DEPLOYMENT_LOCATION; narrow source opt-in is supported. Not claimed binary-identical to installed Xcode."
+  },
+  "reviewerDiagnostic": "Initial case-sensitive normalization omitted uppercase PACKAGE03 binding string and differed in exactly that one line; corrected normalization includes both namespace forms and is byte-exact. Candidate unchanged.",
+  "remainingAcceptance": [
+    "Actual generated host mapping and NO setting",
+    "Actual Xcode support-copy/sign tasks and declared xctestrun closure",
+    "Strict nested framework/app/test signatures and full product inventory",
+    "OriginalLower19 runtime separately admitted; no PASS inferred"
+  ],
+  "nativeActions": 0,
+  "sourceTestsReplayed": 0,
+  "staging": false,
+  "findings": []
+}

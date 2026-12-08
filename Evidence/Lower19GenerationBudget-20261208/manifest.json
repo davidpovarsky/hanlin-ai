@@ -1,0 +1,187 @@
+{
+  "schema": 2,
+  "utc": "2026-12-08T09:05:34.838182+00:00",
+  "owner": "/root/presentation_sdk",
+  "baseCommit": "f64a7930060695150d4f2d241dc2bcdf8394b41a",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "SOURCE_ONLY_5_FOCUSED_METHODS_PASS_NATIVE_NOT_ADMITTED",
+  "payloadCount": 21,
+  "files": [
+    {
+      "path": "BASE-PACKAGING03-PEER-REVIEW.json",
+      "bytes": 2669,
+      "sha256": "c7db7b19b3b7363f37bce3c64aed2babffb11029e38a543103f446331c4fee0b",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "BUDGET-TEST-RAW.log",
+      "bytes": 842,
+      "sha256": "951f55a1cce6848218572396a533d460468c82fdf786e250555de6ec482cd0ed",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "BUDGET-TEST-RESULT.json",
+      "bytes": 603,
+      "sha256": "482bb9485f235eca2df871c342fdc415326517fbcd74cdd19da7a552fa230cb0",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "EXACT-TRANSFORMATIONS.json",
+      "bytes": 3877,
+      "sha256": "dae6cd056f6cda8d0a7624273bb8ec8057690f55e616716767b6165f08882e68",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "GENERATION-BUDGET.patch",
+      "bytes": 12706,
+      "sha256": "1edefb157f6767f939e95b38e093bc95af1a3c77141359ffa21334f6fe1538c0",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "GENERATION-COST-REVIEW.json",
+      "bytes": 4391,
+      "sha256": "f38fb0497bf137999eab5cf7aebf33c239eba98369e6fbb9231f2f49ec11b777",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 2310,
+      "sha256": "dc7dfda58e9d8b219471a23e6ddb44aba7f90e1be8ff6bfa1540bd5fe190fa06",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4840,
+      "sha256": "b1e32e52c193eea6dfc8263f59f8bb212ab6010a4cb1743355f0d1024df28cc6",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "REVERSE-REVIEW.json",
+      "bytes": 1679,
+      "sha256": "de9c9b0da48dbcf4f06fd4e9bf2455c50272897231457e692bb436c88e42c081",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "SOURCE-ACCEPTANCE.json",
+      "bytes": 2316,
+      "sha256": "c4da00a71dcc6f93a313c9811bbb264a2116624b13521075fe13e2bf21deaeab",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "SOURCE-TRANSPORT-RECONCILIATION.json",
+      "bytes": 939,
+      "sha256": "fef1bb9ab221677521d9ea82534ee48b26c994f34a28b3cf948e6c6cd455679d",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "STAGING-PAYLOAD-MANIFEST.json",
+      "bytes": 50758,
+      "sha256": "538d71d9e7ac137a6b38c7f75b233335f1c808dc4cd761ba0642b22241a85a83",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 4364,
+      "sha256": "e2d7db98a0dca788f7873fdcfc71d3d40ad31bef2767ada6b63514375726e13b",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 8541,
+      "sha256": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 25595,
+      "sha256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "generation_budget_tests.py",
+      "bytes": 5868,
+      "sha256": "59dff90e80fd10d79c5521773000c6be09289e790c85e89411069bc7df8c6d23",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "staging-packet.json.gz",
+      "bytes": 583530,
+      "sha256": "91bc733299e9ecf4d34540f266c65fd9bc7507245eef1098b89c6ca4796ab05a",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    }
+  ],
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0,
+  "pythonMethodsPassed": 5,
+  "budgetDeltaPeerReview": "Requested; not yet received at publication",
+  "basePackagingPeerReviewSHA256": "c7db7b19b3b7363f37bce3c64aed2babffb11029e38a543103f446331c4fee0b",
+  "modeSemantics": "Git preserves executable distinction only. Recorded nonexecutable 0644/0664 both map to 100644."
+}

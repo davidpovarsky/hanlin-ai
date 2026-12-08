@@ -1,0 +1,10 @@
+test_absolute_cap_still_rejects_when_phase_growth_is_small (__main__.GenerationBudgetTests.test_absolute_cap_still_rejects_when_phase_growth_is_small) ... ok
+test_build_retains_original_full_remaining_envelope (__main__.GenerationBudgetTests.test_build_retains_original_full_remaining_envelope) ... ok
+test_exact_cap_passes_admission_monitor_and_postflight (__main__.GenerationBudgetTests.test_exact_cap_passes_admission_monitor_and_postflight) ... ok
+test_one_byte_above_cap_rejected_at_each_actual_call_site (__main__.GenerationBudgetTests.test_one_byte_above_cap_rejected_at_each_actual_call_site) ... ok
+test_reclaimed_bytes_do_not_expand_phase_budget (__main__.GenerationBudgetTests.test_reclaimed_bytes_do_not_expand_phase_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

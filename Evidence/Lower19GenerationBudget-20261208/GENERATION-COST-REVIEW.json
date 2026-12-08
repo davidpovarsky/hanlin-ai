@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:53:16.277598+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "READ_ONLY_EXISTING_EVIDENCE_CALCULATION_NO_CONTROLLER_CHANGE",
+  "originalGeneration": {
+    "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+    "nativeSeconds": 0.13872199994511902,
+    "controllerSeconds": 0.6506949999602512,
+    "outputFiles": [
+      {
+        "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+        "bytes": 37284,
+        "mode": 420,
+        "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+      },
+      {
+        "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+        "bytes": 135,
+        "mode": 420,
+        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+      },
+      {
+        "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+        "bytes": 4936,
+        "mode": 420,
+        "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+      }
+    ],
+    "outputFileBytes": 42355,
+    "firstOwnAllocatedBytes": 673910784,
+    "secondOwnAllocatedBytes": 673914880,
+    "observedMaximumOwnAllocatedBytes": 673988608,
+    "postflightOwnAllocatedBytes": 673988608,
+    "observedGrowthFromFirstBytes": 77824,
+    "postflightGrowthFromSecondBytes": 73728,
+    "qualification": "Observed namespace samples, not a claim of continuously observed peak."
+  },
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/RESULT.json",
+      "sha256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/RESOURCE-ADMISSION-FIRST.json",
+      "sha256": "e875c046ec6920877216011f50dd1dfa81003d9699d70901da0b6f0444a31c07"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/RESOURCE-ADMISSION-SECOND.json",
+      "sha256": "ff901089eae96409a8213c8ad8fdf66fc64102db67be3b3c19e553bde7b04be0"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/POSTFLIGHT-RESOURCE.json",
+      "sha256": "a0252e96fa8ebe25f029830a4d619159ef1435674b1bd279fe808861d4c7e211"
+    }
+  ],
+  "currentOriginalGuard": {
+    "runnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+    "formula": "required free bytes = absolute own cap - current own allocated bytes + OS margin + actual peer reserve",
+    "ownCapBytes": 2147483648,
+    "OSMarginBytes": 4294967296,
+    "generationAndBuildUseSameRemainingOwnEnvelope": true
+  },
+  "historicalExampleOnly": {
+    "namespaceMeasurementUTC": "2026-12-08T08:13:14Z",
+    "ownAllocatedBytes": 963383296,
+    "peerReserveBytes": 3221225472,
+    "remainingOwnEnvelopeBytes": 1184100352,
+    "originalRequiredFreeBytes": 8700293120,
+    "scope": "Not fresh admission; future exact original paired sample must supply actual own/free bytes."
+  },
+  "potentialMetadataOnlyProposal": {
+    "generationIncrementBytes": 16777216,
+    "formula": "for generate only, reserve min(original remaining own envelope, generation increment); enforce original absolute cap AND growth from first sample <= generation increment on every original sample and final postflight",
+    "requiredFreeBytesAtSameHistoricalExample": 7532969984,
+    "observedOriginalGenerationGrowthBytes": 77824,
+    "doesNotAuthorizeStageOrGeneration": true,
+    "buildStillUsesOriginalRemainingOwnEnvelope": true,
+    "unchanged": [
+      "OS4GiB",
+      "RAM2.5GiB",
+      "ownRSS2GiB",
+      "swap64MiB",
+      "normalpressure",
+      "1s observer/4s probe",
+      "30s generation/180s build",
+      "source/product/header and actual generation-result fences"
+    ]
+  },
+  "nativeActions": 0,
+  "controllerFilesChanged": 0
+}

@@ -1,0 +1,118 @@
+--- immutable03/controller/run_phase.py
++++ generation-budget01/controller/run_phase.py
+@@ -10,6 +10,11 @@
+ ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["generate","build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+ ap.add_argument("--generation-result-sha256")
+ args=ap.parse_args()
++project_generate=args.phase=="generate"
++generation_policy=cfg.get("projectOnlyGeneration") if project_generate else None
++if project_generate:
++ assert generation_policy["phase"]=="generate"
++ assert generation_policy["maximumIncrementBytes"]==16*1024**2
+ assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+ if args.phase=="generate":
+@@ -155,20 +160,28 @@
+ pre=probe()
+ (phase/"RESOURCE-ADMISSION-FIRST.json").write_text(json.dumps(pre,indent=2)+"\n")
+ own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
++generation_baseline_bytes=pre["ownAllocatedBytes"] if project_generate else None
++generation_increment_bytes=generation_policy["maximumIncrementBytes"] if project_generate else None
++def remaining_phase_increment(sample):
++ if project_generate:return max(0,generation_increment_bytes-max(0,sample["ownAllocatedBytes"]-generation_baseline_bytes))
++ return own_cap-sample["ownAllocatedBytes"]
++def verify_metadata_growth(sample):
++ if project_generate:assert sample["ownAllocatedBytes"]-generation_baseline_bytes<=generation_increment_bytes,"PROJECT_GENERATE_16_MIB_GROWTH_CAP"
+ assert pre["ownAllocatedBytes"]<own_cap
+-assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++assert pre["freeBytes"] >= remaining_phase_increment(pre)+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+ time.sleep(1)
+ fresh=probe()
+ (phase/"RESOURCE-ADMISSION-SECOND.json").write_text(json.dumps(fresh,indent=2)+"\n")
+ assert fresh["ownAllocatedBytes"]<own_cap
+-assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++verify_metadata_growth(fresh)
++assert fresh["freeBytes"] >= remaining_phase_increment(fresh)+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+-(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
++(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"projectOnlyGeneration":project_generate,"generationBaselineBytes":generation_baseline_bytes,"generationIncrementCapBytes":generation_increment_bytes,"admittedRemainingIncrementBytes":remaining_phase_increment(fresh)},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+ common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-runtime-packaging03"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=YES","CODE_SIGN_IDENTITY=-","CODE_SIGNING_REQUIRED=NO","DEVELOPMENT_TEAM=","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+ if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+@@ -219,6 +232,8 @@
+    try:
+     measure=probe();resources.append(measure)
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
++    verify_metadata_growth(measure)
++    if project_generate:assert measure["freeBytes"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,"GENERATION_REMAINING_INCREMENT_MARGIN"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+@@ -279,6 +294,7 @@
+  if args.phase=="generate":
+   try:
+    generation_output_rows=read_generated_project()
++   assert sum(row["bytes"] for row in generation_output_rows)<=generation_increment_bytes,"Generated files exceed the phase budget"
+    generation_postflight_ok=True
+   except BaseException as exc:errors.append("Project generation postflight: "+type(exc).__name__+": "+str(exc))
+  build_postflight_ok=args.phase!="build"
+@@ -290,6 +306,8 @@
+   post=probe();resources.append(post)
+   (phase/"POSTFLIGHT-RESOURCE.json").write_text(json.dumps(post,indent=2)+"\n")
+   assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
++  verify_metadata_growth(post)
++  if project_generate:assert post["freeBytes"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,"POSTFLIGHT_GENERATION_REMAINING_INCREMENT_MARGIN"
+   assert post["freeBytes"]>=margin+args.peer_reserve_bytes,"POSTFLIGHT_OS_AND_PEER_MARGIN"
+   assert post["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
+   assert post["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_RAM"
+@@ -297,7 +315,7 @@
+   assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=64*1024**2,"POSTFLIGHT_SWAPOUT_GROWTH"
+   postflight_resource_ok=True
+  except BaseException as exc:errors.append("Packaging postflight resource: "+type(exc).__name__+": "+str(exc))
+- final={"runtimePackagingNamespace":"runtime-packaging03","fixturePath":str(fixture),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"runtimePackagingBindingSHA256":cfg["runtimePackagingBindingSHA256"],"originalPreparedInputsSHA256":sha(root/"PREPARED_INPUTS.json"),"originalConsumerBindingSHA256":sha(root/"PREPARED_CONSUMER_BINDING.json"),"projectOnlyGeneration":args.phase=="generate","generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"buildGenerationResultSHA256":args.generation_result_sha256 if args.phase=="build" else None,"buildGenerationRunUUID":cfg["acceptedGeneration"]["runUUID"] if args.phase=="build" else None,"buildProjectFiles":cfg["acceptedGeneration"]["generatedProjectFiles"] if args.phase=="build" else None,"buildPostflightPassed":build_postflight_ok,"postflightResourcePassed":postflight_resource_ok,"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final={"runtimePackagingNamespace":"runtime-packaging03","fixturePath":str(fixture),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"runtimePackagingBindingSHA256":cfg["runtimePackagingBindingSHA256"],"originalPreparedInputsSHA256":sha(root/"PREPARED_INPUTS.json"),"originalConsumerBindingSHA256":sha(root/"PREPARED_CONSUMER_BINDING.json"),"projectOnlyGeneration":project_generate,"generationBaselineBytes":generation_baseline_bytes,"generationIncrementCapBytes":generation_increment_bytes,"generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"buildGenerationResultSHA256":args.generation_result_sha256 if args.phase=="build" else None,"buildGenerationRunUUID":cfg["acceptedGeneration"]["runUUID"] if args.phase=="build" else None,"buildProjectFiles":cfg["acceptedGeneration"]["generatedProjectFiles"] if args.phase=="build" else None,"buildPostflightPassed":build_postflight_ok,"postflightResourcePassed":postflight_resource_ok,"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+  final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and protected_ok and generation_postflight_ok and build_postflight_ok and postflight_resource_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+--- immutable03/controller/RUN_CONFIG.json
++++ generation-budget01/controller/RUN_CONFIG.json
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 23911,
+-      "sha256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e"
++      "bytes": 25595,
++      "sha256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c"
+     },
+     {
+       "path": "resource_probe.py",
+@@ -73,7 +73,7 @@
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+   "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+-  "purpose": "SOURCE_ONLY_ORIGINAL_PACKAGING03_HOST_COPY_AND_SIGN_OPT_IN; generation/build separately require new parent admission. No test/device/install/manual signing or library copying.",
++  "purpose": "SOURCE_ONLY_PACKAGING03_GENERATION_16_MIB_BOUNDED_INCREMENT; original absolute own2GiB and build envelope unchanged. Both phases remain unadmitted.",
+   "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+   "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+   "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+@@ -85,5 +85,14 @@
+     "resultSHA256": null,
+     "runUUID": null,
+     "generatedProjectFiles": []
++  },
++  "projectOnlyGeneration": {
++    "phase": "generate",
++    "maximumIncrementBytes": 16777216,
++    "measurementReference": {
++      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-generation-cost/GENERATION-COST-REVIEW.json",
++      "sha256": "f38fb0497bf137999eab5cf7aebf33c239eba98369e6fbb9231f2f49ec11b777"
++    },
++    "scope": "Original XcodeGen metadata only; build retains original full remaining own envelope."
+   }
+ }

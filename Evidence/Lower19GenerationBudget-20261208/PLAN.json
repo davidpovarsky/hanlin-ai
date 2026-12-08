@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:57:36.477570+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_AWAITING_REVIEW",
+  "baseProposal": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "controller": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-generation-budget-source01/controller",
+  "futureController": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging03",
+  "futureControllerMustBeAbsentBeforeAnyStage": true,
+  "fixtureUnchanged": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal/fixture",
+  "phaseIncrementBytes": 16777216,
+  "measurementSHA256": "f38fb0497bf137999eab5cf7aebf33c239eba98369e6fbb9231f2f49ec11b777",
+  "originalGenerationObservedGrowthBytes": 77824,
+  "originalGenerationOutputBytes": 42355,
+  "generationReserve": "Original Share remaining16MiB increment, conservatively retained even if absolute remaining own capacity is smaller. Absolute own2GiB is checked independently.",
+  "buildReserve": "Unchanged own_cap-current ownAllocatedBytes before launch; no generation growth cap is applied to build.",
+  "enforcement": [
+    "Second admission sample",
+    "Every original monitor sample",
+    "Final original postflight sample",
+    "Three generated output files totalbytes"
+  ],
+  "unchanged": [
+    "absoluteown2GiB",
+    "OS4GiB",
+    "RAM2.5GiB",
+    "RSS2GiB",
+    "swap64MiB",
+    "normalpressure",
+    "paired admission",
+    "guardian/worker ownership",
+    "1s observer/4s probe",
+    "generation30/build180/jobs2",
+    "source159/fixture175/reuse57/header80/original products",
+    "accepted actual generation/result/3files before build"
+  ],
+  "configurationOnlyChanges": [
+    "projectOnlyGeneration policy",
+    "runner hash/bytes",
+    "purpose"
+  ],
+  "stageBudget": "Separate staging admission remains required; this proposal changes no stager and performs no Mac operation.",
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "nativeActions": 0
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T09:03:44.311811+00:00",
+  "scope": "GCP source-file creation only",
+  "firstAttempt": {
+    "result": "MCP -32603 Internal error",
+    "mutationOutcomeInitiallyUnknown": true
+  },
+  "reconciliation": {
+    "result": "Target directory absent; no files present; original03runner unchanged",
+    "scriptJob": "script_job_2d22d06e236f40359f9b9e792408341c",
+    "returncode": 0,
+    "durationSeconds": 0.08,
+    "oldRunnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e"
+  },
+  "successorSourceCreation": {
+    "scriptJob": "script_job_30c73aed95eb4f079ee7e60c41734f7f",
+    "returncode": 0,
+    "durationSeconds": 0.14,
+    "runnerSHA256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c"
+  },
+  "nativeAttempt": false,
+  "reasonForSourceRetry": "A bounded read established that the prior ambiguous connector operation had not created the target namespace."
+}

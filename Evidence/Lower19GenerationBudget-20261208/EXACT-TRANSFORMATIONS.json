@@ -1,0 +1,52 @@
+[
+  {
+    "label": "generation-only policy",
+    "before": "args=ap.parse_args()\n",
+    "after": "args=ap.parse_args()\nproject_generate=args.phase==\"generate\"\ngeneration_policy=cfg.get(\"projectOnlyGeneration\") if project_generate else None\nif project_generate:\n assert generation_policy[\"phase\"]==\"generate\"\n assert generation_policy[\"maximumIncrementBytes\"]==16*1024**2\n"
+  },
+  {
+    "label": "original Share generation baseline/functions",
+    "before": "own_cap=cfg[\"ownAllocationCapBytes\"];margin=4*1024**3\n",
+    "after": "own_cap=cfg[\"ownAllocationCapBytes\"];margin=4*1024**3\ngeneration_baseline_bytes=pre[\"ownAllocatedBytes\"] if project_generate else None\ngeneration_increment_bytes=generation_policy[\"maximumIncrementBytes\"] if project_generate else None\ndef remaining_phase_increment(sample):\n if project_generate:return max(0,generation_increment_bytes-max(0,sample[\"ownAllocatedBytes\"]-generation_baseline_bytes))\n return own_cap-sample[\"ownAllocatedBytes\"]\ndef verify_metadata_growth(sample):\n if project_generate:assert sample[\"ownAllocatedBytes\"]-generation_baseline_bytes<=generation_increment_bytes,\"PROJECT_GENERATE_16_MIB_GROWTH_CAP\"\n"
+  },
+  {
+    "label": "first admission phase reserve",
+    "before": "(own_cap-pre[\"ownAllocatedBytes\"])+margin+args.peer_reserve_bytes",
+    "after": "remaining_phase_increment(pre)+margin+args.peer_reserve_bytes"
+  },
+  {
+    "label": "second-sample phase growth",
+    "before": "assert fresh[\"ownAllocatedBytes\"]<own_cap\n",
+    "after": "assert fresh[\"ownAllocatedBytes\"]<own_cap\nverify_metadata_growth(fresh)\n"
+  },
+  {
+    "label": "second admission phase reserve",
+    "before": "(own_cap-fresh[\"ownAllocatedBytes\"])+margin+args.peer_reserve_bytes",
+    "after": "remaining_phase_increment(fresh)+margin+args.peer_reserve_bytes"
+  },
+  {
+    "label": "preflight budget evidence",
+    "before": "\"ownCapBytes\":own_cap,\"minimumMarginBytes\":margin},indent=2)",
+    "after": "\"ownCapBytes\":own_cap,\"minimumMarginBytes\":margin,\"projectOnlyGeneration\":project_generate,\"generationBaselineBytes\":generation_baseline_bytes,\"generationIncrementCapBytes\":generation_increment_bytes,\"admittedRemainingIncrementBytes\":remaining_phase_increment(fresh)},indent=2)"
+  },
+  {
+    "label": "monitor growth and remaining margin",
+    "before": "    assert measure[\"ownAllocatedBytes\"]<=own_cap,\"OWN_ALLOCATION_CAP\"\n",
+    "after": "    assert measure[\"ownAllocatedBytes\"]<=own_cap,\"OWN_ALLOCATION_CAP\"\n    verify_metadata_growth(measure)\n    if project_generate:assert measure[\"freeBytes\"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,\"GENERATION_REMAINING_INCREMENT_MARGIN\"\n"
+  },
+  {
+    "label": "exact outputs within metadata budget",
+    "before": "   generation_output_rows=read_generated_project()\n",
+    "after": "   generation_output_rows=read_generated_project()\n   assert sum(row[\"bytes\"] for row in generation_output_rows)<=generation_increment_bytes,\"Generated files exceed the phase budget\"\n"
+  },
+  {
+    "label": "postflight growth and remaining margin",
+    "before": "  assert post[\"ownAllocatedBytes\"]<=own_cap,\"POSTFLIGHT_OWN_ALLOCATION_CAP\"\n",
+    "after": "  assert post[\"ownAllocatedBytes\"]<=own_cap,\"POSTFLIGHT_OWN_ALLOCATION_CAP\"\n  verify_metadata_growth(post)\n  if project_generate:assert post[\"freeBytes\"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,\"POSTFLIGHT_GENERATION_REMAINING_INCREMENT_MARGIN\"\n"
+  },
+  {
+    "label": "final budget evidence",
+    "before": "\"projectOnlyGeneration\":args.phase==\"generate\",\"generationPostflightPassed\"",
+    "after": "\"projectOnlyGeneration\":project_generate,\"generationBaselineBytes\":generation_baseline_bytes,\"generationIncrementCapBytes\":generation_increment_bytes,\"generationPostflightPassed\""
+  }
+]
