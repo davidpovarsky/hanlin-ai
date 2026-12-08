@@ -1,0 +1,29 @@
+--- a/packages/expo-modules-jsi/apple/scripts/build-xcframework.sh
++++ b/packages/expo-modules-jsi/apple/scripts/build-xcframework.sh
+@@ -258,12 +258,16 @@
+     OBJROOT="${DERIVED_DATA_PATH}/Build/Intermediates.noindex" \
+     BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+     SKIP_INSTALL=NO \
++    APPLICATION_EXTENSION_API_ONLY=YES \
+     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym \
+     STRIP_SWIFT_SYMBOLS=NO \
+     COMPILER_INDEX_STORE_ENABLE=NO \
+     SWIFT_COMPILATION_MODE=wholemodule \
+     CLANG_ENABLE_CODE_COVERAGE=NO \
+     CLANG_COVERAGE_MAPPING=NO \
++    CODE_SIGNING_REQUIRED=NO \
++    CODE_SIGNING_ALLOWED=NO \
++    CODE_SIGN_IDENTITY="" \
+     SWIFT_SERIALIZE_DEBUGGING_OPTIONS=NO \
+     SWIFT_ENABLE_EXPLICIT_MODULES=NO \
+     "OTHER_LDFLAGS=\$(inherited) -Xlinker -unexported_symbols_list -Xlinker \"${UNEXPORTED_SYMBOLS_LIST}\"" \
+--- a/packages/expo-modules-jsi/apple/Package.swift
++++ b/packages/expo-modules-jsi/apple/Package.swift
+@@ -129,6 +129,7 @@
+         // app at final link time. Defer their resolution so the xcframework
+         // builds without those static libs being available here.
+         .unsafeFlags([
++          "-Xlinker", "-application_extension",
+           "-Xlinker", "-undefined", "-Xlinker", "dynamic_lookup",
+         ])
+       ],

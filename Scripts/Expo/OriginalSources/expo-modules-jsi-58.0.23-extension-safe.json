@@ -1,0 +1,84 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "ExpoModulesJSI",
+  "original_source": {
+    "repository": "https://github.com/expo/expo.git",
+    "revision": "e579718110a93144461d58bbebbf32451cfb5f2a",
+    "tree": "2e3e330e338eb045eb14fed5c9a71bdf8dd9f875",
+    "package": "expo-modules-jsi",
+    "version": "58.0.23"
+  },
+  "source_transforms": [
+    {
+      "path": "packages/expo-modules-jsi/apple/scripts/build-xcframework.sh",
+      "beforeSHA256": "2551dc6457f370cf9fefe184f030ddf85d2899f3bcc0eef4d6ef135b04f25678",
+      "afterSHA256": "10e42a6ee8a4b0525b476abd9b4f5fa7c4674aa5764675c2b7c6342d04af64f4",
+      "patch": "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch",
+      "patchSHA256": "1ff893822d2fe93196a0f719ea203a98a7f46ee12c15047d1bd67f9cfa666e43",
+      "change": "Preserve the original Hanlin unsigned-vendor settings and unchanged upstream __ObjC(.|::) interface cleanup; add actual extension compiler checking inside the original nested Xcode invocation."
+    },
+    {
+      "path": "packages/expo-modules-jsi/apple/Package.swift",
+      "beforeSHA256": "79f046c9cf2a9045bf6d6b61f4628a4dfd35693d4d102394e30c145bc03490c4",
+      "afterSHA256": "79492050aefb08f9a08f8c7fe1d82f92cb1984d1c3a8c7eb816279e3aa759592",
+      "patch": "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch",
+      "patchSHA256": "1ff893822d2fe93196a0f719ea203a98a7f46ee12c15047d1bd67f9cfa666e43",
+      "change": "Propagate extension-safe linkage through the original dynamic SwiftPM target, keeping the complete original host-owned unresolved-symbol contract and all source/test targets."
+    }
+  ],
+  "preservedOriginalHanlinProducerSHA256": "864d02bbcb0bbed4e45cb1236b023791521f20869b6f1ec6a128b7d2918e5e7c",
+  "original_source_inputs": {
+    "packages/expo-modules-jsi/spm.config.json": "3b73e7a907903e121ec4cd56a3c14f15774aef3bc32596f26e7774e185e749f5",
+    "packages/expo-modules-jsi/apple/scripts/generate-modulemap.sh": "1407fd90e794c32acd629eef37613afc2de9c3776a26b702dadb9db2a92ac8eb",
+    "packages/expo-modules-jsi/apple/scripts/xcframework-helpers.sh": "0a037461c7e8e03ac0153eb47e9d4a5d8440df78e1c5ab0e65d9e6f027c26dbd",
+    "packages/expo-modules-jsi/apple/scripts/create-stub-xcframework.sh": "b041a03a4fe9a2ee54d9a74f29b3016386c15cda361fabf070f87f749a04f410",
+    "packages/expo-modules-jsi/apple/scripts/unexported-swift-runtime-symbols.txt": "3952e6028bce8d0b0201396eca51411653e6c67d2fe1c226ab8f8a58c74ec724",
+    "tools/src/prebuilds/CustomBuild.ts": "77ab62f6148650272f9c454448d6ebcecee29b34674ce7d4ce3ef159b9995371"
+  },
+  "command": [
+    "bash",
+    "apple/scripts/build-xcframework.sh"
+  ],
+  "working_directory": "the exact transformed original expo-modules-jsi package directory",
+  "environment": {
+    "PODS_ROOT": "owned canonical original public-header staging directory",
+    "REACT_NATIVE_PATH": "exact original RNc30 packages/react-native source root",
+    "EXPO_CUSTOM_BUILD_ROOT": "owned original factory-compatible custom-build output root",
+    "PLATFORM_NAME": "omit for the original device+simulator default; explicit per-slice original invocations may be admitted separately"
+  },
+  "header_inputs": {
+    "reactNativeSource": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "hermesSource": "9a115f15785851f4ff2747ebb090ddd066fc8ad2",
+    "hermesSourceRoots": [
+      "API",
+      "public"
+    ],
+    "reactSourceRoots": [
+      "packages/react-native/ReactCommon/jsi",
+      "packages/react-native/ReactCommon"
+    ],
+    "originalHeaderClosureReceiptSHA256": "26765503ead61f6f0717367180f262cab15f291082fec3080d97b7bd6e48195b",
+    "nativeDependencyHeadersReceiptSHA256": "03634d447c7477d15a4293d574d5fc6e65245fedf6e90edb3ca434d033038d2a",
+    "layout": "Use the unchanged original PODS_ROOT/Headers/Public layout and source fallback. Expose exact Hermes API/hermes and public/hermes header trees through hermes-engine; React-jsi and original source fallback resolve c30 JSI headers; use only freshly qualified RNDependencies headers. Record all copied byte identities."
+  },
+  "binary_prerequisite": "Original production target deliberately uses undefined dynamic_lookup and has no React/Hermes/RNDependencies binary targets; only original Tests/Benchmarks introduce those binary targets. This permits source-header preparation independently, but final complete host symbol resolution remains mandatory.",
+  "flavor": "Release, fixed explicitly by original script; do not relabel it Debug. The original Expo factory reuses this Release custom output across requesting flavors.",
+  "expected_outputs": [
+    {
+      "path": "<EXPO_CUSTOM_BUILD_ROOT>/Products/ExpoModulesJSI.xcframework",
+      "type": "original dynamic JSI framework",
+      "requiredMachOFlag": "MH_APP_EXTENSION_SAFE",
+      "requiredPlatforms": [
+        "ios arm64",
+        "ios simulator arm64 and x86_64"
+      ]
+    }
+  ],
+  "evidence_required": [
+    "Full original source/header/input cache-key closure and actual per-slice native commands/exit/logs.",
+    "Actual extension-safe compiler and final linker flags; every output architecture/UUID/install name/dependency/SHA, Swift interfaces/public headers/ABI/dSYM identities.",
+    "Original component verification and later complete host/SDK consumer, runtime/data and distribution gates; no qualification solely from undefined dynamic_lookup link success."
+  ],
+  "custody": "Use new owned transformed source and original output/cache paths. Retain original source and every50b/05 receipt. Do not run clean over retained products or introduce a parallel duplicate JSI build.",
+  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED"
+}
