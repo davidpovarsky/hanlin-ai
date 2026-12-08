@@ -1,0 +1,725 @@
+{
+  "created_at": "2026-12-08T12:53:44.208910+00:00",
+  "excluded": [
+    "manifest.json itself",
+    "four complete ZIP archives retained only at the exact private paths in private_archives",
+    "Python interpreter caches"
+  ],
+  "file_count": 110,
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 121,
+      "path": ".gitignore",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "dc009c8adac03dbbad63f8150ffcf75e1a837cc13366c7f7ac57895087644fc0"
+    },
+    {
+      "bytes": 12441,
+      "path": "README.md",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "cc25d92e63c0473fdac13f7477934de6970099a976bd01f53261351d5efc0220"
+    },
+    {
+      "bytes": 17573,
+      "path": "archive-review.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "cd93033ff6625c21154f2c59e86d5e5a537620c573454247e73e890aa102fe90"
+    },
+    {
+      "bytes": 5021,
+      "path": "collect_additional_go_licenses.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "047a9b3f2b92c1aeacc9026d89681ace4f6fa74535c44286405e75729ed69c69"
+    },
+    {
+      "bytes": 454,
+      "path": "collection-execution.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "b588bd5f0726c9f286a3d320167985aac9f5be7abede0bc7a896a667a652fdce"
+    },
+    {
+      "bytes": 0,
+      "path": "collection.stderr",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1577,
+      "path": "collection.stdout",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "ce8324579bcb62d0adf4c4eb647af3cb0fd0db80fe4d07c79a5b751f60383d94"
+    },
+    {
+      "bytes": 913,
+      "path": "contributing-notes/2232b98e2c79dfee/CONTRIBUTING.md",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "6f509e4bff3be1f056f1d8d5224c5e8eefd61fdf62c57fb1d0c8c6ce369e56e4"
+    },
+    {
+      "bytes": 913,
+      "path": "contributing-notes/59a011b259d75da5/CONTRIBUTING.md",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "6f509e4bff3be1f056f1d8d5224c5e8eefd61fdf62c57fb1d0c8c6ce369e56e4"
+    },
+    {
+      "bytes": 896,
+      "path": "contributing-notes.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "fce5214f6b71c1bc2b8fe3176dd418ee92027f7c1d1fae5e9685ece92cd3f486"
+    },
+    {
+      "bytes": 253964,
+      "path": "delta-comparison.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "fbcec8958c7a77901ef2abf6f1f31dde2ff00f982bf9ecd057921cb62e28d325"
+    },
+    {
+      "bytes": 198,
+      "path": "downloads/0.info",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "5a340412d049a77efaa48ea8f6dbef4e1f86de8da5897c317599d9d4581f7d5a"
+    },
+    {
+      "bytes": 1121,
+      "path": "downloads/0.mod",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "89300830457522375df3f4326c69d60da5746c5553625d368334e7e1b2951979"
+    },
+    {
+      "bytes": 190,
+      "path": "downloads/1.info",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "04349209629977dda443e3693aac2e1fe69e4ec11f9e2394abd7964562081f77"
+    },
+    {
+      "bytes": 86,
+      "path": "downloads/1.mod",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "b20d6c1f4b46742e6af828327160346aeb3e622ab1780ad51b80e1d67adfe95b"
+    },
+    {
+      "bytes": 191,
+      "path": "downloads/2.info",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "fd24e5454141026609d9f4fc219860cf6b35ba6755d18fea1bb0f8c57a5c21a7"
+    },
+    {
+      "bytes": 36,
+      "path": "downloads/2.mod",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587"
+    },
+    {
+      "bytes": 192,
+      "path": "downloads/3.info",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "e216832347c36cd14aef42dc5fc33f5a1cc8715533297beec84806513c697f2a"
+    },
+    {
+      "bytes": 301,
+      "path": "downloads/3.mod",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "53792e623827ef40be8f1af36dcf12790e82780b3d33b4b0944f56a3584bc429"
+    },
+    {
+      "bytes": 4483,
+      "path": "embedded-content-inventory.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "0a33e12e8d5fdf68782b4a013d42764bf76003fbd617a20bd246b70db5ea56cf"
+    },
+    {
+      "bytes": 20517,
+      "path": "fetch-summary.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "87d1c87a7a87a9252a0c01c15ff86cd8ec4c6925d7561320cc6376ecc0ff435b"
+    },
+    {
+      "bytes": 1581,
+      "path": "http/0-info.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "dfc418f7965d2a4ae78fc928ebdd395f7638d2380ec6bc8285bb866862493b5d"
+    },
+    {
+      "bytes": 1727,
+      "path": "http/0-mod.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "88934a4ba091cd3404ad859064fe1d09026c32923950268c15213cfe2dd5f183"
+    },
+    {
+      "bytes": 1724,
+      "path": "http/0-zip.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d959c8bdadcaebd1f1841687eec3e9bde6066f09499ae7d17f9d7395263a7615"
+    },
+    {
+      "bytes": 1518,
+      "path": "http/1-info.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "2b8579949475911805d5d8223506290aa5d31e5ef56e4cd760e11dd718864b93"
+    },
+    {
+      "bytes": 1660,
+      "path": "http/1-mod.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "ce419c6e0efc84a6a0e2d1c135b4862d0f6b71b966089ca45da691713cf99c83"
+    },
+    {
+      "bytes": 1659,
+      "path": "http/1-zip.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "0c2951abe5124bd69ac7ef25febaacd78358d40029f675a0853bc9746f49c945"
+    },
+    {
+      "bytes": 1520,
+      "path": "http/2-info.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "38a3f72e69d3ba3f392ebfb7f0d605858aae4245b011b4e1448ac971be5a7a7f"
+    },
+    {
+      "bytes": 1662,
+      "path": "http/2-mod.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "419d8820f519f55f76a0be4a93c057580449dd36a9f5df49080c6fc5cc23153f"
+    },
+    {
+      "bytes": 1660,
+      "path": "http/2-zip.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "acebe55a8bb70b1f5553ad8e44f4b785f91babb98dfcb608b15db7a0c937e11e"
+    },
+    {
+      "bytes": 1522,
+      "path": "http/3-info.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "67e83eccdee33c9c9effd42b9b9ed31ccc735f3f37342f2d1df5cf0caa1ef20a"
+    },
+    {
+      "bytes": 1666,
+      "path": "http/3-mod.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "dbe8f91650606c3f26257d81bb99ee634258a315d4f846e5c8308087086c907a"
+    },
+    {
+      "bytes": 1665,
+      "path": "http/3-zip.receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e7ad4def1aa387b9c097ed4c12c293abd676f8858b0dbc9cfb08e9d5b54fdf9"
+    },
+    {
+      "bytes": 2122,
+      "path": "inline-notices/59a011b259d75da5/cmd/goyacc/yacc.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "712f7ef7effaae40fc2a3e023ec3c3257fda2ed894f435d0154298fbef69efba"
+    },
+    {
+      "bytes": 3034,
+      "path": "inline-notices/59a011b259d75da5/internal/mcp/create-repo.sh.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc"
+    },
+    {
+      "bytes": 777,
+      "path": "inline-notices/b60bbc5099222920/README.md.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11"
+    },
+    {
+      "bytes": 193,
+      "path": "inline-notices/b60bbc5099222920/internal/winfw/winfw.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "07ee00a7666a2330aa14799f366c494887ee147b2180d5bd72848ed62c3f4c0d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/interface_change_handler.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/luid.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/mksyscall.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/netsh.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/route_change_handler.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/types.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 139,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_32.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab"
+    },
+    {
+      "bytes": 143,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_test.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 139,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_test_32.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab"
+    },
+    {
+      "bytes": 143,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_test_64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/unicast_address_change_handler.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 123,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/winipcfg.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d"
+    },
+    {
+      "bytes": 545,
+      "path": "inline-notices/b60bbc5099222920/internal/winipcfg/winipcfg_test.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "e5d67919d8fec98ffac86b890f00ed0a1d06c8dbcccac11fcd6510f09db005b0"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_386.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_amd64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_arm.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_arm64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 152,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_32.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_386.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 156,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_amd64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_arm.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_arm64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/syscall_windows.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 152,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/syscall_windows_32.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338"
+    },
+    {
+      "bytes": 156,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/syscall_windows_64.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/session_windows.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/internal/wintun/wintun_windows.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213"
+    },
+    {
+      "bytes": 115,
+      "path": "inline-notices/b60bbc5099222920/stack_gvisor_tcpbuf_default.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "46f455899b86c79ca9956d561eb2ac9cfd5592a67647c7c1bf49fca144bcb156"
+    },
+    {
+      "bytes": 107,
+      "path": "inline-notices/b60bbc5099222920/stack_gvisor_tcpbuf_ios.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "14ece8efdbe6be054c889029b6663dbe4483a11b489aa0991da2c75876c13ff4"
+    },
+    {
+      "bytes": 103,
+      "path": "inline-notices/b60bbc5099222920/tun_offload_linux.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "9e228851fd98857aa859125c014821b704e72fcba87350445a9b9ba0493d95dd"
+    },
+    {
+      "bytes": 34719,
+      "path": "inline-notices.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "f156fc5748e9a559ab2bb43c87a2afc90c27fa6e9da249314f4fa339df70c47e"
+    },
+    {
+      "bytes": 2378,
+      "path": "input-identities.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "c4ceba5f073af558ef933066df90f491507917fc2ef6c289106bb7f15dfe1489"
+    },
+    {
+      "bytes": 141,
+      "path": "inputs/gomobile-v0.1.13-go.mod",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35"
+    },
+    {
+      "bytes": 632,
+      "path": "inputs/gomobile-v0.1.13-go.sum",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "3b423539c29460b977ec958cd53a84c813d2c15a3d2cdfb841f07f3ef7a6104c"
+    },
+    {
+      "bytes": 1282,
+      "path": "inputs/refresh-go.mod",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "82142f9c9378e53732a25b79eefcaa018ad89e7c9492536bf1588312e2166b4e"
+    },
+    {
+      "bytes": 5328,
+      "path": "inputs/refresh-go.sum",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "3f3e8b58fe7439e05b5e9ae3d6f9f012262733fd952aeae3a3dbb1be2ddae980"
+    },
+    {
+      "bytes": 16533,
+      "path": "inputs/refresh-new-producer-commit.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "44b7afea0aa6a25a397e735c7c42d0078abf2d5dd55030547b83a89be56e559e"
+    },
+    {
+      "bytes": 1453,
+      "path": "licenses/2232b98e2c79dfee/LICENSE",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "bytes": 1303,
+      "path": "licenses/2232b98e2c79dfee/PATENTS",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "bytes": 1453,
+      "path": "licenses/59a011b259d75da5/LICENSE",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "bytes": 1303,
+      "path": "licenses/59a011b259d75da5/PATENTS",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "bytes": 2392,
+      "path": "licenses/59a011b259d75da5/copyright/copyright.go",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "baba6d0b0c166373f5691e3982176d15519c6150bc9ead641b89366670618bf0"
+    },
+    {
+      "bytes": 446,
+      "path": "licenses/59a011b259d75da5/copyright/copyright_test.go",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "4496ed3ad571fb90f8abd650c6973565c834d650cff2d2c57cb970ff462dc4bf"
+    },
+    {
+      "bytes": 1453,
+      "path": "licenses/9fe9328a0a3b3da2/LICENSE",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "bytes": 1303,
+      "path": "licenses/9fe9328a0a3b3da2/PATENTS",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "bytes": 674,
+      "path": "licenses/b60bbc5099222920/LICENSE",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd"
+    },
+    {
+      "bytes": 2779,
+      "path": "members/2232b98e2c79dfee.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "56712e9e9a3a4a3e36de810c317ffafe0872e37e5af58877e31d6ac924a31af6"
+    },
+    {
+      "bytes": 260273,
+      "path": "members/59a011b259d75da5.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "94ee970696646d56fe902315198a5bfedea1c46f1a0429c6bd099353e619d81e"
+    },
+    {
+      "bytes": 20475,
+      "path": "members/9fe9328a0a3b3da2.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "cd8f5b7784c2b85bbee222ea78bedd2233fd600b86771e9f691ad4affb8088e2"
+    },
+    {
+      "bytes": 39036,
+      "path": "members/b60bbc5099222920.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "3e7ffb7ef629b4182363bbf2e8e7580cbe6ec70f49c67fb727a95a026b7dcdfc"
+    },
+    {
+      "bytes": 654,
+      "path": "notice-review-execution.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "7d233a69926cf0f848fe0830d577808f55c40ab42b9e9f2b9407189a72e476ce"
+    },
+    {
+      "bytes": 0,
+      "path": "notice-review.stderr",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 950,
+      "path": "notice-review.stdout",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d1cf2f7a80de10775d24c92c4881ed4b413c858de3f5eac298246569e9f27db0"
+    },
+    {
+      "bytes": 2617,
+      "path": "private-archives.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "8b3ff01f2096c844859199186404f124acde1ede389de8b8f85aad42e3dd6497"
+    },
+    {
+      "bytes": 19308,
+      "path": "private-audit-manifest.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "ff483fc1e2a30a40ced93bd31cfa28f819b3a08f06f96692b94cabe35cdf62ec"
+    },
+    {
+      "bytes": 10710,
+      "path": "private-audit-review.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d956840d1e2659fa9463f6ed4062eafe05c5946fd0e814813914f78ea5558172"
+    },
+    {
+      "bytes": 1105,
+      "path": "publication-scope.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "e0f090a80668fd5996a90ef898da46c7e9b215b5b21145a9ef82e7946a823eda"
+    },
+    {
+      "bytes": 518,
+      "path": "report-execution.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "7fabd34dbae730423360f34d5d3e1a9509b75d1f8f15f4278412e93dc0893a33"
+    },
+    {
+      "bytes": 0,
+      "path": "report.stderr",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 753,
+      "path": "report.stdout",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "a0c4f18e1f994d866db39f4771629fce1b3a1a5110423f72b771634c4ef3498f"
+    },
+    {
+      "bytes": 1168,
+      "path": "requested-modules.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "4b98021b21601280fdfbeb21e74f577ab5ffa6dc85506d8f9a7fb0fd9cebed05"
+    },
+    {
+      "bytes": 11655,
+      "path": "review.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "63a4ec3efd063bb0c3dca84dcba29a4255fa7dfa2f4a47992ba5290dd7748a88"
+    },
+    {
+      "bytes": 12541,
+      "path": "review_additional_go_notices.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "0f4086d8c37950b2e9b42146e6b65724f2c6d8a7c1c02a10337cb6d08a1576c1"
+    },
+    {
+      "bytes": 23751,
+      "path": "source-notice-scan.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d3d110ba0c5d8fc1175997df13f9ad253285273aaf1d0c5e2099610042f1482e"
+    },
+    {
+      "bytes": 12634,
+      "path": "tools/collect_go_licenses.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "4bc9629e3be539a6128b785b07ebcc734bbcb246b28b3ac664849f7cee77bfa7"
+    },
+    {
+      "bytes": 4094,
+      "path": "tools/original-xmod-dirhash.go.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "24de6a735c1605e39b6381e6962787faa5c59adab896fb66dbc1ac8b6afcb297"
+    },
+    {
+      "bytes": 4302,
+      "path": "verify_go_license_retention.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "ebbec8f9ed14ce1a4d9d2323bbd33f2fc469f75a8ad2c97d431e8fcadc199e92"
+    },
+    {
+      "bytes": 19608,
+      "path": "write_additional_go_license_report.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d63eb7b0d58cb4d51bce1291f75407950015d5f6705855d09bd83a1c644f800d"
+    }
+  ],
+  "git_payloads_are_text_only": true,
+  "new_branch_base": "a15850ed3a621baf12e452e99f876091face6086",
+  "payload_bytes": 873106,
+  "private_archive_bytes": 5127373,
+  "private_archive_count": 4,
+  "private_archives": [
+    {
+      "bytes": 1375431,
+      "distribution_accepted": false,
+      "path": "downloads/0.zip",
+      "private_absolute_path": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/0.zip",
+      "private_git_blob": "848bc542ed1b80cdcff842e4e8849608206e4ab8",
+      "private_git_commit": "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+      "public_git_included": false,
+      "retention": "PRIVATE_PINNED_WORKSPACE_ONLY",
+      "sha256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a"
+    },
+    {
+      "bytes": 172649,
+      "distribution_accepted": false,
+      "path": "downloads/1.zip",
+      "private_absolute_path": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/1.zip",
+      "private_git_blob": "6c0451eb0132747f67cb1b1bfb1160b1385c2af8",
+      "private_git_commit": "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+      "public_git_included": false,
+      "retention": "PRIVATE_PINNED_WORKSPACE_ONLY",
+      "sha256": "19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c"
+    },
+    {
+      "bytes": 25707,
+      "distribution_accepted": false,
+      "path": "downloads/2.zip",
+      "private_absolute_path": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/2.zip",
+      "private_git_blob": "aeed01529aa7567fde39acb2f339a8bc15a795a2",
+      "private_git_commit": "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+      "public_git_included": false,
+      "retention": "PRIVATE_PINNED_WORKSPACE_ONLY",
+      "sha256": "ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd"
+    },
+    {
+      "bytes": 3553586,
+      "distribution_accepted": false,
+      "path": "downloads/3.zip",
+      "private_absolute_path": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/3.zip",
+      "private_git_blob": "7e615a63a9df40ca13d42d0c6e9731dde588a014",
+      "private_git_commit": "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+      "public_git_included": false,
+      "retention": "PRIVATE_PINNED_WORKSPACE_ONLY",
+      "sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8"
+    }
+  ],
+  "private_original_commit": "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+  "schema_version": 2,
+  "scope": "Publishable text evidence plus private authenticated source archive references; no distribution acceptance"
+}

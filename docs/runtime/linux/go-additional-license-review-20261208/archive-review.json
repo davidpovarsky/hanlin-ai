@@ -1,0 +1,478 @@
+{
+  "ci3_usage_proven": false,
+  "distribution_accepted": false,
+  "helper_sha256": "4bc9629e3be539a6128b785b07ebcc734bbcb246b28b3ac664849f7cee77bfa7",
+  "legal_clearance": "NOT_ESTABLISHED",
+  "modules": [
+    {
+      "archive_files": 260,
+      "archive_go_mod_h1": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "archive_uncompressed_bytes": 3543472,
+      "ci3_installed_or_executed_claim": false,
+      "go_mod_sum_h1": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "go_sum_h1": "h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=",
+      "index": 0,
+      "license_files": [
+        {
+          "bytes": 674,
+          "retained_path": "licenses/b60bbc5099222920/LICENSE",
+          "scope": "module_root",
+          "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+          "source_path": "LICENSE"
+        }
+      ],
+      "member_inventory_path": "members/b60bbc5099222920.json",
+      "module": "github.com/sagernet/sing-tun",
+      "normalized_module_spdx_expression": null,
+      "proxy_info": {
+        "Origin": {
+          "Hash": "8bea429fe24dd0093598e1a06a61671eaa5cbfc9",
+          "URL": "https://github.com/sagernet/sing-tun",
+          "VCS": "git"
+        },
+        "Time": "2026-12-08T11:55:07Z",
+        "Version": "v0.9.7-0.20261208115507-8bea429fe24d"
+      },
+      "proxy_mod_h1": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "recomputed_go_h1": "h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=",
+      "scope": "candidate0802 producer requirement",
+      "source_header_scan_bytes_per_file": 65536,
+      "source_spdx_headers": [
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winfw/winfw.go",
+          "sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/interface_change_handler.go",
+          "sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/luid.go",
+          "sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/mksyscall.go",
+          "sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/netsh.go",
+          "sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/route_change_handler.go",
+          "sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/types.go",
+          "sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/types_32.go",
+          "sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/types_64.go",
+          "sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/types_test.go",
+          "sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/types_test_32.go",
+          "sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/types_test_64.go",
+          "sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/unicast_address_change_handler.go",
+          "sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/winipcfg.go",
+          "sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/winipcfg/winipcfg_test.go",
+          "sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/dll_windows.go",
+          "sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/dll_windows_386.go",
+          "sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/dll_windows_amd64.go",
+          "sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/dll_windows_arm.go",
+          "sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/dll_windows_arm64.go",
+          "sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows.go",
+          "sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_32.go",
+          "sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_386.go",
+          "sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_64.go",
+          "sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_amd64.go",
+          "sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_arm.go",
+          "sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_arm64.go",
+          "sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/syscall_windows.go",
+          "sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/syscall_windows_32.go",
+          "sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/memmod/syscall_windows_64.go",
+          "sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/session_windows.go",
+          "sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "internal/wintun/wintun_windows.go",
+          "sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985"
+        },
+        {
+          "expressions_verbatim": [
+            "BSD-3-Clause"
+          ],
+          "path": "stack_gvisor_tcpbuf_default.go",
+          "sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05"
+        },
+        {
+          "expressions_verbatim": [
+            "BSD-3-Clause"
+          ],
+          "path": "stack_gvisor_tcpbuf_ios.go",
+          "sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52"
+        },
+        {
+          "expressions_verbatim": [
+            "MIT"
+          ],
+          "path": "tun_offload_linux.go",
+          "sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df"
+        }
+      ],
+      "status": "PROSPECTIVE_SOURCE_AUTHENTICATED_AWAITING_LICENSE_REVIEW",
+      "verified": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d",
+      "zip_bytes": 1375431,
+      "zip_sha256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a"
+    },
+    {
+      "archive_files": 133,
+      "archive_go_mod_h1": "h1:rWI627Fq0DEoudcK+MBkNkCe0EetEaDSwJJkCcjpazc=",
+      "archive_uncompressed_bytes": 482910,
+      "ci3_installed_or_executed_claim": false,
+      "go_mod_sum_h1": "h1:rWI627Fq0DEoudcK+MBkNkCe0EetEaDSwJJkCcjpazc=",
+      "go_sum_h1": "h1:kb+q2PyFnEADO2IEF935ehFUXlWiNjJWtRNgBLSfbxQ=",
+      "index": 1,
+      "license_files": [
+        {
+          "bytes": 1453,
+          "retained_path": "licenses/9fe9328a0a3b3da2/LICENSE",
+          "scope": "module_root",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "source_path": "LICENSE"
+        },
+        {
+          "bytes": 1303,
+          "retained_path": "licenses/9fe9328a0a3b3da2/PATENTS",
+          "scope": "module_root",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "source_path": "PATENTS"
+        }
+      ],
+      "member_inventory_path": "members/9fe9328a0a3b3da2.json",
+      "module": "golang.org/x/mod",
+      "normalized_module_spdx_expression": null,
+      "proxy_info": {
+        "Origin": {
+          "Hash": "f8a9fe217cff893cb67f4acad96a0021c13ee6e7",
+          "Ref": "refs/tags/v0.27.0",
+          "URL": "https://go.googlesource.com/mod",
+          "VCS": "git"
+        },
+        "Time": "2025-08-07T14:51:59Z",
+        "Version": "v0.27.0"
+      },
+      "proxy_mod_h1": "h1:rWI627Fq0DEoudcK+MBkNkCe0EetEaDSwJJkCcjpazc=",
+      "recomputed_go_h1": "h1:kb+q2PyFnEADO2IEF935ehFUXlWiNjJWtRNgBLSfbxQ=",
+      "scope": "prospective original bootstrap dependency",
+      "source_header_scan_bytes_per_file": 65536,
+      "source_spdx_headers": [],
+      "status": "PROSPECTIVE_SOURCE_AUTHENTICATED_AWAITING_LICENSE_REVIEW",
+      "verified": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "version": "v0.27.0",
+      "zip_bytes": 172649,
+      "zip_sha256": "19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c"
+    },
+    {
+      "archive_files": 19,
+      "archive_go_mod_h1": "h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=",
+      "archive_uncompressed_bytes": 59867,
+      "ci3_installed_or_executed_claim": false,
+      "go_mod_sum_h1": "h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=",
+      "go_sum_h1": "h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=",
+      "index": 2,
+      "license_files": [
+        {
+          "bytes": 1453,
+          "retained_path": "licenses/2232b98e2c79dfee/LICENSE",
+          "scope": "module_root",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "source_path": "LICENSE"
+        },
+        {
+          "bytes": 1303,
+          "retained_path": "licenses/2232b98e2c79dfee/PATENTS",
+          "scope": "module_root",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "source_path": "PATENTS"
+        }
+      ],
+      "member_inventory_path": "members/2232b98e2c79dfee.json",
+      "module": "golang.org/x/sync",
+      "normalized_module_spdx_expression": null,
+      "proxy_info": {
+        "Origin": {
+          "Hash": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+          "Ref": "refs/tags/v0.16.0",
+          "URL": "https://go.googlesource.com/sync",
+          "VCS": "git"
+        },
+        "Time": "2025-06-20T18:29:35Z",
+        "Version": "v0.16.0"
+      },
+      "proxy_mod_h1": "h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=",
+      "recomputed_go_h1": "h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=",
+      "scope": "prospective original bootstrap dependency",
+      "source_header_scan_bytes_per_file": 65536,
+      "source_spdx_headers": [],
+      "status": "PROSPECTIVE_SOURCE_AUTHENTICATED_AWAITING_LICENSE_REVIEW",
+      "verified": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "version": "v0.16.0",
+      "zip_bytes": 25707,
+      "zip_sha256": "ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd"
+    },
+    {
+      "archive_files": 1599,
+      "archive_go_mod_h1": "h1:WBDiHKJK8YgLHlcQPYQzNCkUxUypCaa5ZegCVutKm+s=",
+      "archive_uncompressed_bytes": 9450937,
+      "ci3_installed_or_executed_claim": false,
+      "go_mod_sum_h1": "h1:WBDiHKJK8YgLHlcQPYQzNCkUxUypCaa5ZegCVutKm+s=",
+      "go_sum_h1": "h1:kWS0uv/zsvHEle1LbV5LE8QujrxB3wfQyxHfhOk0Qkg=",
+      "index": 3,
+      "license_files": [
+        {
+          "bytes": 1453,
+          "retained_path": "licenses/59a011b259d75da5/LICENSE",
+          "scope": "module_root",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "source_path": "LICENSE"
+        },
+        {
+          "bytes": 1303,
+          "retained_path": "licenses/59a011b259d75da5/PATENTS",
+          "scope": "module_root",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "source_path": "PATENTS"
+        },
+        {
+          "bytes": 2392,
+          "retained_path": "licenses/59a011b259d75da5/copyright/copyright.go",
+          "scope": "nested",
+          "sha256": "baba6d0b0c166373f5691e3982176d15519c6150bc9ead641b89366670618bf0",
+          "source_path": "copyright/copyright.go"
+        },
+        {
+          "bytes": 446,
+          "retained_path": "licenses/59a011b259d75da5/copyright/copyright_test.go",
+          "scope": "nested",
+          "sha256": "4496ed3ad571fb90f8abd650c6973565c834d650cff2d2c57cb970ff462dc4bf",
+          "source_path": "copyright/copyright_test.go"
+        }
+      ],
+      "member_inventory_path": "members/59a011b259d75da5.json",
+      "module": "golang.org/x/tools",
+      "normalized_module_spdx_expression": null,
+      "proxy_info": {
+        "Origin": {
+          "Hash": "44d18e11572cd133e1eec6811ba57d78ff20addf",
+          "Ref": "refs/tags/v0.36.0",
+          "URL": "https://go.googlesource.com/tools",
+          "VCS": "git"
+        },
+        "Time": "2025-08-07T20:42:58Z",
+        "Version": "v0.36.0"
+      },
+      "proxy_mod_h1": "h1:WBDiHKJK8YgLHlcQPYQzNCkUxUypCaa5ZegCVutKm+s=",
+      "recomputed_go_h1": "h1:kWS0uv/zsvHEle1LbV5LE8QujrxB3wfQyxHfhOk0Qkg=",
+      "scope": "prospective original bootstrap dependency",
+      "source_header_scan_bytes_per_file": 65536,
+      "source_spdx_headers": [],
+      "status": "PROSPECTIVE_SOURCE_AUTHENTICATED_AWAITING_LICENSE_REVIEW",
+      "verified": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "version": "v0.36.0",
+      "zip_bytes": 3553586,
+      "zip_sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8"
+    }
+  ],
+  "scope": "Only candidate0802 changed sing-tun plus three original bootstrap module versions; not a repeat of the root24 audit",
+  "security_accepted": false
+}

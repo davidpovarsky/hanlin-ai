@@ -1,0 +1,53 @@
+[
+  {
+    "retained_path": "inputs/refresh-go.mod",
+    "source_git_commit": "b83ef7ca56b283392faeae9a4919e9c8eaf4a524",
+    "source_path": "Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/producer-files/go.mod",
+    "bytes": 1282,
+    "sha256": "82142f9c9378e53732a25b79eefcaa018ad89e7c9492536bf1588312e2166b4e"
+  },
+  {
+    "retained_path": "inputs/refresh-go.sum",
+    "source_git_commit": "b83ef7ca56b283392faeae9a4919e9c8eaf4a524",
+    "source_path": "Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/producer-files/go.sum",
+    "bytes": 5328,
+    "sha256": "3f3e8b58fe7439e05b5e9ae3d6f9f012262733fd952aeae3a3dbb1be2ddae980"
+  },
+  {
+    "retained_path": "inputs/refresh-new-producer-commit.json",
+    "source_git_commit": "b83ef7ca56b283392faeae9a4919e9c8eaf4a524",
+    "source_path": "Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/new-producer-commit.json",
+    "bytes": 16533,
+    "sha256": "44b7afea0aa6a25a397e735c7c42d0078abf2d5dd55030547b83a89be56e559e"
+  },
+  {
+    "retained_path": "inputs/gomobile-v0.1.13-go.mod",
+    "source_archive": {
+      "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+      "goModSum": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "path": "github.com/sagernet/gomobile",
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211,
+      "version": "v0.1.13"
+    },
+    "member": "github.com/sagernet/gomobile@v0.1.13/go.mod",
+    "bytes": 141,
+    "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35"
+  },
+  {
+    "retained_path": "inputs/gomobile-v0.1.13-go.sum",
+    "source_archive": {
+      "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+      "goModSum": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "path": "github.com/sagernet/gomobile",
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211,
+      "version": "v0.1.13"
+    },
+    "member": "github.com/sagernet/gomobile@v0.1.13/go.sum",
+    "bytes": 632,
+    "sha256": "3b423539c29460b977ec958cd53a84c813d2c15a3d2cdfb841f07f3ef7a6104c"
+  }
+]

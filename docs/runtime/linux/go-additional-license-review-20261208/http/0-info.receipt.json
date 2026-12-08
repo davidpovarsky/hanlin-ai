@@ -1,0 +1,37 @@
+{
+  "url": "https://proxy.golang.org/github.com/sagernet/sing-tun/@v/v0.9.7-0.20261208115507-8bea429fe24d.info",
+  "method": "GET",
+  "started_at": "2026-12-08T12:37:14.366146+00:00",
+  "request_headers": {
+    "Accept-Encoding": "identity"
+  },
+  "timeout_seconds": 20,
+  "max_body_bytes": 262144,
+  "TLS": "system certificate verification enabled",
+  "http_status": 200,
+  "final_url_without_query": "https://proxy.golang.org/github.com/sagernet/sing-tun/@v/v0.9.7-0.20261208115507-8bea429fe24d.info",
+  "redirect_query_present": false,
+  "headers": {
+    "Accept-Ranges": "bytes",
+    "Access-Control-Allow-Headers": "Range",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Range, Content-Length",
+    "Cache-Control": "public, max-age=10800",
+    "Content-Length": "198",
+    "Content-Security-Policy-Report-Only": "script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/goa-fa2dfb7c_2",
+    "Content-Type": "application/json",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Date": "Tue, 08 Dec 2026 12:37:14 GMT",
+    "Expires": "Tue, 08 Dec 2026 15:37:14 GMT",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Xss-Protection": "0",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close"
+  },
+  "body_path": "downloads/0.info",
+  "body_bytes": 198,
+  "body_sha256": "5a340412d049a77efaa48ea8f6dbef4e1f86de8da5897c317599d9d4581f7d5a",
+  "status": "FETCHED",
+  "finished_at": "2026-12-08T12:37:14.473593+00:00"
+}
