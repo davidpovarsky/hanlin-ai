@@ -1,0 +1,19 @@
+/Users/m1/builds/hanlin-linux-security-0804-ff770f81/HanlinLinuxUpstreamPOC: go1.26.8
+	path	github.com/swipt-automation/SwiptermKit/build/macos-arm64/Libbox
+	mod	github.com/swipt-automation/SwiptermKit	(devel)	
+	dep	github.com/google/btree	v1.1.3	h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=
+	dep	github.com/miekg/dns	v1.1.72	h1:vhmr+TF2A3tuoGNkLDFK9zi36F2LS+hKTRW0Uf8kbzI=
+	dep	github.com/sagernet/gomobile	v0.1.13	h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=
+	dep	github.com/sagernet/sing	v0.9.7-0.20261110095940-27b73774b240	h1:VtsWVLrPqf1brgvW4pwNxmROSitei/2OrFNsOHQ3/o8=
+	dep	github.com/sagernet/sing-tun	v0.9.7-0.20261208115507-8bea429fe24d	h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=
+	dep	go4.org/netipx	v0.0.0-20231129151722-fdeea329fbba	h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=
+	dep	golang.org/x/net	v0.57.0	h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=
+	dep	golang.org/x/sys	v0.47.0	h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=
+	build	-buildmode=c-archive
+	build	-compiler=gc
+	build	-tags=macos
+	build	-trimpath=true
+	build	CGO_ENABLED=1
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
