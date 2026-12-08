@@ -1101,7 +1101,14 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
             let canShowSidebar = !parent.compactPresentation && !split.isCollapsed &&
                 host.parent === secondarySlot
             if !canShowSidebar { removeSidebarItem() }
-            let navigations = host.children.compactMap { $0 as? UINavigationController }
+            let navigations = host.children.flatMap { child -> [UINavigationController] in
+                if let navigation = child as? UINavigationController { return [navigation] }
+                guard let foreground = child as? any HanlinSidebarForegroundNavigationOwner else { return [] }
+                foreground.sidebarForegroundDidLayout = { [weak self] in
+                    self?.reconcileNativeChrome()
+                }
+                return foreground.sidebarForegroundNavigationControllers
+            }
             guard navigations.count == 1, let navigation = navigations.first else {
                 removeSidebarItem()
                 return
@@ -1308,6 +1315,9 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
     static func dismantleUIViewController(_ controller: UISplitViewController, coordinator: Coordinator) {
         controller.delegate = nil
         coordinator.detailHost?.didLayout = nil
+        for child in coordinator.detailHost?.children ?? [] {
+            (child as? any HanlinSidebarForegroundNavigationOwner)?.sidebarForegroundDidLayout = nil
+        }
         coordinator.removeSidebarItem()
         coordinator.secondarySlot?.mountWorkspace = nil
         coordinator.compactSlot?.mountWorkspace = nil
