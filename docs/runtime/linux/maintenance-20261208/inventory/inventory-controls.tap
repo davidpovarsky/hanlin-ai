@@ -1,0 +1,18 @@
+✔ original full manifest kinds, exclusions, owners and native lock survive sparse Git reads (179.505917ms)
+✔ a real Git tracked-name list over 1 MiB no longer overflows original inventory (425.217208ms)
+✔ working-tree manifest overrides remain authoritative and are disclosed (113.805458ms)
+✔ missing working-tree files are not silently restored unless Git marks them sparse (90.564833ms)
+✔ malformed JSON in a sparse tracked blob still fails the complete inventory (142.804417ms)
+✔ symbolic manifest replacements are rejected before reading their target (89.402667ms)
+✔ oversized manifests are bounded before reading their payload (88.704333ms)
+✔ repeated sparse blobs count against the logical aggregate budget before payload extraction (154.485917ms)
+✔ new original updater manifests are retained before their first commit (110.536667ms)
+✔ unmerged manifest index entries never become accepted inventory (112.434916ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1576.705958

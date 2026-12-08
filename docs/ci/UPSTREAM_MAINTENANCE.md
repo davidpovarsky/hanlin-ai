@@ -220,3 +220,23 @@ inputs, bounded build/runtime logs and JSON receipts, and the raw timing record.
 Licensing, physical-device, product and performance acceptance remain false even
 when this finite source-built functional POC succeeds. Portable wrapper tests use
 explicit mocked fixtures and cannot substitute for that actual hosted execution.
+
+### Bounded complete inventory in sparse checkouts
+
+The original dependency inventory queries Git only for its existing manifest
+basenames and the native lock, preserving the original exclusions and ownership
+rules. The filename response is capped at 8 MiB and 20,000 eligible index entries.
+Each manifest is capped at 16 MiB; logical input bytes and the JSON report are
+capped at 128 MiB. These bounds fail explicitly rather than truncating the graph.
+
+Existing working-tree files remain authoritative, including the original updater
+manifests before their first commit. Their hashes and index agreement are recorded.
+A missing file is read from its exact Git index blob only when Git marks that path
+skip-worktree. Sparse reads use one metadata batch and one bounded content batch,
+verify each blob identity, and record the object ID and content source. A normal
+missing file, conflict, symlink, invalid JSON or exceeded budget fails the inventory.
+No files are materialized and no sparse/index configuration is changed. HEAD and
+the manifest index are checked again before writing the report; sourceSHA remains
+the observed immutable HEAD, while per-row origin and hashes describe actual
+working-tree or index content. Native/source-monitor admission stays with its
+original validators; a successful inventory is not a native or device test.
