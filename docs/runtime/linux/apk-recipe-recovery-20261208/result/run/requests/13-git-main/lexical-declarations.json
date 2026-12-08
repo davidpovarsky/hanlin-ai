@@ -1,0 +1,137 @@
+{
+  "declarations": [
+    {
+      "endLine": 73,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "git",
+      "name": "pkgname",
+      "rawAssignmentOrFirstLine": "pkgname=git",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 73
+    },
+    {
+      "endLine": 74,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "2.56.1",
+      "name": "pkgver",
+      "rawAssignmentOrFirstLine": "pkgver=2.56.1",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 74
+    },
+    {
+      "endLine": 75,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "0",
+      "name": "pkgrel",
+      "rawAssignmentOrFirstLine": "pkgrel=0",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 75
+    },
+    {
+      "endLine": 76,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "Distributed version control system",
+      "name": "pkgdesc",
+      "rawAssignmentOrFirstLine": "pkgdesc=\"Distributed version control system\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 76
+    },
+    {
+      "endLine": 77,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "https://www.git-scm.com/",
+      "name": "url",
+      "rawAssignmentOrFirstLine": "url=\"https://www.git-scm.com/\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 77
+    },
+    {
+      "endLine": 78,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "all",
+      "name": "arch",
+      "rawAssignmentOrFirstLine": "arch=\"all\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 78
+    },
+    {
+      "endLine": 79,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "GPL-2.0-only",
+      "name": "license",
+      "rawAssignmentOrFirstLine": "license=\"GPL-2.0-only\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 79
+    },
+    {
+      "endLine": 90,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n\tcurl-dev\n\texpat-dev\n\tfile\n\topenssl-dev>3\n\tpcre2-dev\n\tperl-dev\n\tperl-error\n\txmlto\n\tzlib-dev\n\t",
+      "name": "makedepends",
+      "rawAssignmentOrFirstLine": "makedepends=\"\n\tcurl-dev\n\texpat-dev\n\tfile\n\topenssl-dev>3\n\tpcre2-dev\n\tperl-dev\n\tperl-error\n\txmlto\n\tzlib-dev\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 80
+    },
+    {
+      "endLine": 91,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "openssh-client-common openssh-keygen",
+      "name": "checkdepends",
+      "rawAssignmentOrFirstLine": "checkdepends=\"openssh-client-common openssh-keygen\" # force ssh-agent test to run",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 91
+    },
+    {
+      "endLine": 111,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "subpackages",
+      "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-dbg\n\t$pkgname-bash-completion\n\t$pkgname-prompt::noarch\n\tperl-$pkgname-svn:_perl_git_svn:noarch\n\tperl-$pkgname:_perl_git:noarch\n\t$pkgname-svn::noarch\n\t$pkgname-email\n\t$pkgname-fast-import:_fast_import:noarch\n\t$pkgname-cvs::noarch\n\t$pkgname-daemon\n\t$pkgname-daemon-openrc:daemon_openrc\n\t$pkgname-scalar\n\t$pkgname-gitweb::noarch\n\t$pkgname-subtree::noarch\n\t$pkgname-diff-highlight:diff_highlight:noarch\n\t$pkgname-perl:_git_perl:noarch\n\t$pkgname-init-template:_init_template:noarch\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 93
+    },
+    {
+      "endLine": 115,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "source",
+      "rawAssignmentOrFirstLine": "source=\"https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz\n\tgit-daemon.initd\n\tgit-daemon.confd\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 112
+    },
+    {
+      "endLine": 411,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c  git-2.56.1.tar.xz\n89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a  git-daemon.initd\nfbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec  git-daemon.confd\n",
+      "name": "sha512sums",
+      "rawAssignmentOrFirstLine": "sha512sums=\"\n61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c  git-2.56.1.tar.xz\n89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a  git-daemon.initd\nfbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec  git-daemon.confd\n\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 407
+    }
+  ],
+  "legalOrBuildAcceptance": false,
+  "requestedFieldsWithoutLexicalOccurrence": [
+    "builddir",
+    "depends",
+    "install",
+    "options",
+    "provides",
+    "replaces",
+    "triggers"
+  ],
+  "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+  "shellEvaluated": false,
+  "sourceURLsResolved": false
+}

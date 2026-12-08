@@ -1,0 +1,59 @@
+# Contributor: Leo <thinkabit.ukim@gmail.com>
+# Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
+# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+pkgname=pax-utils
+pkgver=1.3.11
+pkgrel=0
+pkgdesc="ELF related utils for ELF 32/64 binaries"
+url="https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities"
+arch="all"
+license="GPL-2.0-only"
+depends="scanelf"
+makedepends_build="meson"
+makedepends_host="linux-headers libcap-dev"
+checkdepends="bash python3 py3-elftools"
+subpackages="$pkgname-doc scanelf:_scanelf lddtreepax:_lddtreepax:noarch"
+[ -n "$BOOTSTRAP" ] && options="$options !check" # prevent python dependency
+source="https://distfiles.gentoo.org/pub/proj/toolchain/pax-utils/pax-utils-$pkgver.tar.xz
+	"
+
+build() {
+	abuild-meson \
+		-Db_lto=true \
+		-Dlddtree_implementation=python \
+		-Duse_seccomp=false \
+		-Duse_libcap=enabled \
+		-Dtests="$(want_check && echo true || echo false)" \
+		. output
+	meson compile -C output
+}
+
+check() {
+	meson test --print-errorlogs -C output
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+
+	# Don't conflict with main/lddtree
+	mv "$pkgdir"/usr/bin/lddtree "$pkgdir"/usr/bin/lddtreepax
+}
+
+_scanelf() {
+	depends=""
+	pkgdesc="Scan ELF binaries for stuff"
+	replaces="pax-utils"
+
+	amove usr/bin/scanelf
+}
+
+_lddtreepax() {
+	depends="python3 py3-elftools"
+	pkgdesc="Read and package ELF dependency trees"
+
+	amove usr/bin/lddtreepax
+}
+
+sha512sums="
+c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754  pax-utils-1.3.11.tar.xz
+"

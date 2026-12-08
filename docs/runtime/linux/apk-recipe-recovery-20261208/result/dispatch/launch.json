@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/apk-recipe-recovery-20261208/source/collect_recipes.py",
+    "--repository",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "--spec",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/apk-recipe-recovery-20261208/source/specification.json",
+    "--expected-spec-sha256",
+    "ce799b2f248404b1609cde8771d5c9fe0871d96e8f3365410b0fd416e12d31b8"
+  ],
+  "automaticRetry": false,
+  "campaignLimitSeconds": 600,
+  "credentialVariablesPassed": false,
+  "docsHead": "7b2af3687dbf76a7d50e46bdd67d95164bc41ec3",
+  "environmentNames": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "TMPDIR",
+    "TZ"
+  ],
+  "guardedInputSHA256": {
+    "source-review/closed/apk-recipe-unit1-source-review.json": "4d21b144ac6ef638a5ebd8857e808cd0071b3377e94034d29784ff592c885ca0",
+    "source/collect_recipes.py": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406",
+    "source/specification.json": "ce799b2f248404b1609cde8771d5c9fe0871d96e8f3365410b0fd416e12d31b8"
+  },
+  "hostFreeBytesAtDispatch": 13003206656,
+  "hostPID": 31104,
+  "launchTimeUTC": "2026-12-08T20:51:58.470569+00:00",
+  "niceAtExec": 19,
+  "niceBefore": 0,
+  "outerSupervisorTimeoutSeconds": 650,
+  "outputRootAbsentBeforeLaunch": true,
+  "parentAuthorizedSingleOperation": true,
+  "schema": 1,
+  "sourceCommit": "dfd99be7194045e9860fd141df7d7475a39597da"
+}

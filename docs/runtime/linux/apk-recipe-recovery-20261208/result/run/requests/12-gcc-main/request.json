@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "candidateOrder": 1,
+  "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "expectedPath": "main/gcc/APKBUILD",
+  "method": "GET",
+  "number": 12,
+  "origin": "gcc",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T20:52:00.134734+00:00",
+  "startedMonotonic": 1.653386333,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2FAPKBUILD?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "candidateOrder": 1,
+  "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+  "expectedPath": "main/py3-pip/APKBUILD",
+  "method": "GET",
+  "number": 30,
+  "origin": "py3-pip",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T20:52:02.796827+00:00",
+  "startedMonotonic": 4.31549425,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2FAPKBUILD?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+}
