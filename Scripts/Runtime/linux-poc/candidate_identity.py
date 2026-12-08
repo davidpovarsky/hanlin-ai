@@ -41,8 +41,15 @@ def save(path, value):
 
 
 def load_spec(path, swift_source, phase):
-    require(phase == "all", "candidate input is allowed only for the unchanged all-phase workload")
-    spec = json.loads(path.read_text())
+    return validate_spec(json.loads(path.read_text()), swift_source, phase)
+
+
+def validate_spec(spec, swift_source, phase):
+    if phase == "rehearsal":
+        require(spec.get("purpose") == "internal-update-rollback-rehearsal", "rehearsal requires an explicit fixture-only purpose")
+    else:
+        require(phase == "all" and spec.get("purpose") != "internal-update-rollback-rehearsal",
+                "candidate input is allowed only for the unchanged all-phase workload")
     require(spec.get("schema") == 1 and spec.get("repository") == REPOSITORY, "unsupported candidate schema/repository")
     for key in ("revision", "producer_revision"):
         require(re.fullmatch(r"[0-9a-f]{40}", spec.get(key, "")) is not None, "invalid immutable " + key)
@@ -127,7 +134,9 @@ def prepare(workspace, spec):
         save(workspace / "receipts/candidate-inputs.json", result)
 
 
-def verify_consumed(workspace, spec, binary):
+def verify_consumed(workspace, spec, binary, historical_rehearsal=False):
+    if historical_rehearsal:
+        require(spec.get("purpose") == "internal-update-rollback-rehearsal", "historical identity is limited to the explicit fixture rehearsal")
     result = {"started_at": utc(), "verified": False, "revision": spec["revision"]}
     try:
         resolved = json.loads((workspace / "Package.resolved").read_text())
@@ -168,7 +177,11 @@ def verify_consumed(workspace, spec, binary):
                     require(actual_bytes == expected_bytes, "consumed framework bytes differ: " + entry.filename)
                     members[entry.filename] = {"bytes": len(actual_bytes), "sha256": hashlib.sha256(actual_bytes).hexdigest()}
             result["archive_members"][name] = members
-        result["remote_identity"] = remote_identity(workspace, spec, "before-native")
+        if historical_rehearsal:
+            result["remote_identity"] = {"checked": False, "policy": "explicit immutable historical package and authenticated artifact hashes; public tags are not followed"}
+            result["scope"] = "fixture-only historical update/rollback rehearsal"
+        else:
+            result["remote_identity"] = remote_identity(workspace, spec, "before-native")
         result["binary_sha256"] = digest(binary)
         result["verified"] = True
         return result

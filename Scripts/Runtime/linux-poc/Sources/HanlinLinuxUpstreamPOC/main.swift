@@ -58,6 +58,7 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
     }
     static func run() async throws {
         let args = CommandLine.arguments
+        if args.count > 1 && args[1] == "rehearsal" { try await rehearsal(args); return }
         if args.count > 1 && args[1] == "prepare" { try await prepareBenchmark(args); return }
         if args.count > 1 && args[1] == "benchmark" { try await benchmark(args); return }
         if args.count > 1 && args[1] == "soak" { try await soak(args); return }
@@ -527,4 +528,186 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
         ])
     }
 
+}
+
+extension HanlinLinuxUpstreamPOC {
+    // Explicit internal data rehearsal. Historical modes and their root markers
+    // remain unchanged. Package identity is verified by the existing runner gates.
+    private struct RehearsalFile: Decodable {
+        let path: String
+        let base64: String
+        let sha256: String
+        let mode: UInt32
+        var bytes: Data {
+            get throws {
+                guard let value = Data(base64Encoded: base64) else { throw ProbeError.failed("invalid rehearsal fixture encoding") }
+                try require(value.count <= 65_536, "fixture exceeds finite bound")
+                return value
+            }
+        }
+    }
+    private struct RehearsalPlan: Decodable {
+        let schema: Int
+        let role: String
+        let run_id: String
+        let root: String
+        let input_archive: String
+        let input_sha256: String
+        let output_archive: String?
+        let expected_files: [RehearsalFile]
+        let writes: [RehearsalFile]
+        let before_archive: String?
+        let before_sha256: String?
+        let offline_root: String?
+        let prior_files: [RehearsalFile]?
+    }
+    private static let rehearsalDirectory = "/var/lib/hanlin-rehearsal"
+    private static let rehearsalNames = ["נתונים-שלום.txt", "binary.dat", "update-count", "generation.txt"]
+    private static func rehearsalHash(_ bytes: Data) -> String {
+        SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+    }
+    private static func rehearsalQuote(_ value: String) -> String {
+        "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+    private static func rehearsalArchive(_ path: String, expected: String) throws -> URL {
+        let url = URL(fileURLWithPath: path)
+        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try require(values.isRegularFile == true && values.isSymbolicLink != true &&
+                    (values.fileSize ?? 0) > 0 && (values.fileSize ?? 0) <= 67_108_864,
+                    "rehearsal archive must be a bounded regular file")
+        try require(rehearsalHash(Data(contentsOf: url)) == expected, "rehearsal archive hash changed")
+        return url
+    }
+    private static func rehearsalValidateFiles(_ files: [RehearsalFile], allowEmpty: Bool) throws {
+        if allowEmpty && files.isEmpty { return }
+        try require(files.count == rehearsalNames.count &&
+                    Set(files.map(\.path)) == Set(rehearsalNames.map { rehearsalDirectory + "/" + $0 }),
+                    "unexpected rehearsal file inventory")
+        for file in files {
+            try require([UInt32(0o600), 0o640, 0o644].contains(file.mode), "unexpected fixture permissions")
+            try require(rehearsalHash(file.bytes) == file.sha256, "fixture content hash mismatch")
+        }
+    }
+    private static func rehearsalVerify(_ runtime: LinuxRuntime, _ files: [RehearsalFile], stage: String) async throws {
+        try rehearsalValidateFiles(files, allowEmpty: false)
+        var results: [[String: Any]] = []
+        var script = "set -eu\n"
+        var expectedMetadata = ""
+        for file in files {
+            let actual = try await runtime.fileSystem.contents(of: file.path)
+            try require(actual == file.bytes && rehearsalHash(actual) == file.sha256, "guest fixture bytes differ: " + file.path)
+            script += "stat -c '%a:%u:%g:%s' " + rehearsalQuote(file.path) + "\n"
+            expectedMetadata += String(file.mode, radix: 8) + ":0:0:" + String(actual.count) + "\n"
+            results.append(["path": file.path, "bytes": actual.count, "sha256": rehearsalHash(actual), "mode": String(file.mode, radix: 8)])
+        }
+        script += "stat -c '%a:%u:%g' " + rehearsalQuote(rehearsalDirectory) + "\n"
+        expectedMetadata += "750:0:0\n"
+        script += "test -L " + rehearsalQuote(rehearsalDirectory + "/current") + "\n"
+        script += "readlink " + rehearsalQuote(rehearsalDirectory + "/current") + "\n"
+        expectedMetadata += rehearsalNames[0] + "\n"
+        let metadata = try await command(runtime, script)
+        try require(metadata.0 == .exited(0) && metadata.1.replacingOccurrences(of: "\r\n", with: "\n") == expectedMetadata,
+                    "guest permissions/ownership/symlink identity differ")
+        emit("rehearsal_fixture", "passed", ["stage": stage, "files": results, "metadata": metadata.1,
+            "symlink_target": rehearsalNames[0], "directory_mode": "750", "guest_uid": 0, "guest_gid": 0])
+    }
+    static func rehearsal(_ args: [String]) async throws {
+        try require(args.count == 3, "rehearsal requires one frozen phase specification")
+        let specURL = URL(fileURLWithPath: args[2])
+        let specInfo = try specURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try require(specInfo.isRegularFile == true && specInfo.isSymbolicLink != true &&
+                    (specInfo.fileSize ?? 0) > 0 && (specInfo.fileSize ?? 0) <= 65_536, "bounded regular phase specification required")
+        let specBytes = try Data(contentsOf: specURL)
+        try require(specBytes.count <= 65_536, "phase specification too large")
+        let plan = try JSONDecoder().decode(RehearsalPlan.self, from: specBytes)
+        try require(plan.schema == 1 && ["baseline-write", "candidate-update", "rollback-read"].contains(plan.role),
+                    "unknown explicit rehearsal role")
+        try require(!plan.run_id.isEmpty && plan.run_id.count <= 100, "missing owned run identity")
+        try rehearsalValidateFiles(plan.expected_files, allowEmpty: plan.role == "baseline-write")
+        try rehearsalValidateFiles(plan.writes, allowEmpty: plan.role == "rollback-read")
+        try require((plan.role == "baseline-write") == plan.expected_files.isEmpty &&
+                    (plan.role == "rollback-read") == plan.writes.isEmpty, "phase read/write policy mismatch")
+        let archive = try rehearsalArchive(plan.input_archive, expected: plan.input_sha256)
+        let root = URL(fileURLWithPath: plan.root, isDirectory: true)
+        try require(!FileManager.default.fileExists(atPath: root.path), "rehearsal requires a fresh root; no phase replay")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+        try Data(plan.run_id.utf8).write(to: root.appendingPathComponent(".hanlin-rehearsal-used"), options: .withoutOverwriting)
+        LinuxRuntime.isJITEnabled = false
+        try require(!LinuxRuntime.isJITEnabled && !LinuxRuntime.isJITPrepared, "rehearsal JIT invariant failed")
+        emit("rehearsal_start", "passed", ["role": plan.role, "run_id": plan.run_id,
+            "phase_spec_sha256": rehearsalHash(specBytes), "input_archive_sha256": plan.input_sha256,
+            "fresh_root": true, "jit_enabled": false, "jit_prepared": false,
+            "package_identity_source": "runner consumed-package and binary receipts; no hardcoded native revision"])
+        do {
+            let builder = try LinuxRootImageBuilder(root: root)
+            try await builder.add(.archive(at: archive)) { _ in }
+            try await builder.finish()
+        }
+        try require(LinuxRootImage.isInstalled(at: root), "original archive import did not install a root")
+        emit("rehearsal_import", "passed", ["role": plan.role, "original_api": "LinuxRootImageBuilder.add(.archive)"])
+        let runtime = try await LinuxRuntime.boot(.init(root: root, initMode: .managed, kernel: .native(.swipterm),
+            hostname: "hanlin-rollback-fixture",
+            forwarding: [LinuxPort(.tcp, 38465): false, LinuxPort(.udp, 38465): false])) { _ in }
+        var stopped = false
+        defer { if !stopped { runtime.shutdown() } }
+        if !plan.expected_files.isEmpty { try await rehearsalVerify(runtime, plan.expected_files, stage: "imported-before-any-write") }
+        if !plan.writes.isEmpty {
+            if plan.role == "baseline-write" {
+                let existing = try? await runtime.fileSystem.stat(rehearsalDirectory)
+                try require(existing == nil, "baseline fixture already exists")
+                try await runtime.fileSystem.createDirectory(rehearsalDirectory, permissions: 0o750, withIntermediateDirectories: true)
+            }
+            var permissions = "set -eu\nchmod 750 " + rehearsalQuote(rehearsalDirectory) + "\n"
+            for file in plan.writes {
+                try await runtime.fileSystem.writeFile(file.path, contents: file.bytes, permissions: file.mode)
+                permissions += "chmod " + String(file.mode, radix: 8) + " " + rehearsalQuote(file.path) + "\n"
+            }
+            if plan.role == "baseline-write" {
+                permissions += "ln -s " + rehearsalQuote(rehearsalNames[0]) + " " + rehearsalQuote(rehearsalDirectory + "/current") + "\n"
+            }
+            let changed = try await command(runtime, permissions)
+            try require(changed.0 == .exited(0), "fixture metadata write failed")
+            try await rehearsalVerify(runtime, plan.writes, stage: "written-once")
+        }
+        runtime.shutdown(); stopped = true
+        emit("rehearsal_shutdown", "passed", ["role": plan.role, "before_export": true])
+        if let output = plan.output_archive {
+            let target = URL(fileURLWithPath: output)
+            try require(!FileManager.default.fileExists(atPath: target.path), "refusing snapshot overwrite")
+            try await LinuxRootImage.export(from: root, to: target) { _ in }
+            let size = try target.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            try require(size > 0 && size <= 67_108_864, "export exceeds fixture snapshot bound")
+            let bytes = try Data(contentsOf: target)
+            try require(!bytes.isEmpty && bytes.count <= 67_108_864, "export exceeds fixture snapshot bound")
+            emit("rehearsal_export", "passed", ["role": plan.role, "bytes": bytes.count,
+                "sha256": rehearsalHash(bytes), "original_api": "LinuxRootImage.export", "runtime_shutdown_before_export": true])
+        }
+        if plan.role == "rollback-read" {
+            guard let before = plan.before_archive, let hash = plan.before_sha256,
+                  let offline = plan.offline_root, let prior = plan.prior_files else {
+                throw ProbeError.failed("rollback requires the retained before-update snapshot and offline recovery root")
+            }
+            try rehearsalValidateFiles(prior, allowEmpty: false)
+            let beforeURL = try rehearsalArchive(before, expected: hash)
+            let offlineURL = URL(fileURLWithPath: offline, isDirectory: true)
+            try require(!FileManager.default.fileExists(atPath: offlineURL.path), "offline recovery root must be fresh")
+            do {
+                let recovery = try LinuxRootImageBuilder(root: offlineURL)
+                try await recovery.add(.archive(at: beforeURL)) { _ in }
+                for file in prior {
+                    try require(recovery.contents(of: file.path) == file.bytes, "prior snapshot content failed in original builder")
+                }
+                try await recovery.finish()
+            }
+            for file in prior {
+                try require(LinuxRootImage.contents(of: file.path, at: offlineURL) == file.bytes, "offline prior snapshot read mismatch")
+            }
+            emit("rehearsal_offline_restore", "passed", ["snapshot_sha256": hash, "restored_files": prior.count,
+                "runtime_started": false, "scope": "prior fixture bytes restored independently; mode preservation proven by live import phases"])
+        }
+        try require(!LinuxRuntime.isJITEnabled && !LinuxRuntime.isJITPrepared, "rehearsal changed JIT state")
+        emit("rehearsal_complete", "passed", ["role": plan.role, "run_id": plan.run_id,
+            "fixture_only": true, "automatic_replay": false, "product_acceptance": false,
+            "physical_device_acceptance": false, "distribution_allowed": false])
+    }
 }
