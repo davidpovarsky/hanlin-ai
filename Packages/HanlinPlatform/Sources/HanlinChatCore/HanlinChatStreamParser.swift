@@ -62,6 +62,28 @@ public struct HanlinOpenAIStreamError: LocalizedError, Sendable, Equatable {
     }
 }
 
+/// A Gemini provider error carried inside an otherwise successful HTTP stream.
+/// Its wire code and status remain separate from HTTP response metadata.
+public struct HanlinGeminiStreamError: LocalizedError, Sendable, Equatable {
+    public let providerErrorCode: Int?
+    public let providerErrorStatus: String?
+    public let providerMessage: String?
+
+    public init(providerErrorCode: Int?, providerErrorStatus: String?, providerMessage: String?) {
+        self.providerErrorCode = providerErrorCode
+        self.providerErrorStatus = providerErrorStatus
+        self.providerMessage = providerMessage
+    }
+
+    public var errorDescription: String? {
+        guard let providerMessage,
+              !providerMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "Gemini reported a streaming error."
+        }
+        return providerMessage
+    }
+}
+
 public final class HanlinChatStreamParser: @unchecked Sendable {
     private let apiType: String
     private var inThinkTag: Bool = false
@@ -106,6 +128,24 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
                 throw HanlinOpenAIStreamError(
                     providerErrorCode: code,
                     providerErrorType: detail["type"] as? String,
+                    providerMessage: detail["message"] as? String
+                )
+            }
+        }
+        if apiType == "gemini" {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.hasPrefix("data:"),
+               let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let detail = json["error"] as? [String: Any] {
+                try Task.checkCancellation()
+                let codeData: Data? = detail["code"].flatMap {
+                    try? JSONSerialization.data(withJSONObject: $0, options: .fragmentsAllowed)
+                }
+                let code = codeData.flatMap { try? JSONDecoder().decode(Int.self, from: $0) }
+                throw HanlinGeminiStreamError(
+                    providerErrorCode: code,
+                    providerErrorStatus: detail["status"] as? String,
                     providerMessage: detail["message"] as? String
                 )
             }
