@@ -20,6 +20,11 @@ async function fixture(t, src=source, manifest=original) {
   await mkdir(join(root, dirname(candidatePath)), {recursive:true});
   await writeFile(join(root, 'Scripts/Runtime/upstream-sources.json'), JSON.stringify({schemaVersion:1,sources:[src]}));
   await writeFile(join(root, candidatePath), JSON.stringify(manifest));
+  for (const gate of Object.values(original.gates)) {
+    if (!gate.evidencePath) continue;
+    await mkdir(join(root, dirname(gate.evidencePath)), {recursive:true});
+    await writeFile(join(root, gate.evidencePath), await readFile(join(repoRoot, gate.evidencePath)));
+  }
   return root;
 }
 
@@ -146,4 +151,47 @@ test('a real isolated metadata update fails on drift then rolls back exact origi
   for(let i=0;i<paths.length;i++)assert.deepEqual(await readFile(join(root,paths[i])),before[i]);
   assert.equal(git('status','--porcelain'),'');
   assert.equal((await loadUpstreamSourceMonitors(root)).monitors[0].sourceRevision,source.revision);
+});
+
+
+test('reported native observation has exact retained content without promoting acceptance', async () => {
+  const monitor = (await loadUpstreamSourceMonitors(repoRoot)).monitors[0];
+  assert.equal(monitor.reportedGates.nativePOC.status, 'EXECUTED_PASS');
+  assert.equal(monitor.evidenceChecks.length, 1);
+  assert.equal(monitor.evidenceChecks[0].result, 'CONTENT_HASH_VERIFIED');
+  assert.equal(monitor.distributionAllowed, false);
+  assert.equal(monitor.nativeAcceptanceVerified, false);
+});
+
+test('reported pass cannot reference a missing retained receipt', async t => {
+  const root = await fixture(t);
+  await rm(join(root, original.gates.nativePOC.evidencePath));
+  await assert.rejects(loadUpstreamSourceMonitors(root), /ENOENT/);
+});
+
+test('reported pass rejects changed receipt bytes', async t => {
+  const root = await fixture(t);
+  await writeFile(join(root, original.gates.nativePOC.evidencePath), '{}');
+  await assert.rejects(loadUpstreamSourceMonitors(root), /gate evidence hash or size mismatch/);
+});
+
+test('reported pass rejects symlink evidence', async t => {
+  const root = await fixture(t), other = await fixture(t);
+  const name = original.gates.nativePOC.evidencePath;
+  await rm(join(root, name));
+  await symlink(join(other, name), join(root, name));
+  await assert.rejects(loadUpstreamSourceMonitors(root), /gate evidence escaped/);
+});
+
+test('reported pass rejects traversal evidence paths', async t => {
+  const changed = structuredClone(original);
+  changed.gates.nativePOC.evidencePath = '../private.json';
+  const root = await fixture(t, source, changed);
+  await assert.rejects(loadUpstreamSourceMonitors(root), /unsafe gate evidence path/);
+});
+
+test('reported pass rejects oversized evidence before hashing', async t => {
+  const root = await fixture(t);
+  await writeFile(join(root, original.gates.nativePOC.evidencePath), ' '.repeat(1048577));
+  await assert.rejects(loadUpstreamSourceMonitors(root), /bounded regular file/);
 });

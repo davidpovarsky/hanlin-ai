@@ -1,6 +1,6 @@
 // Metadata admission for original upstream tracking. This never admits a runtime binary.
 import { createHash } from 'node:crypto';
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { lstat, open, readFile, realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -64,6 +64,40 @@ export function validateNativeMonitor(source, manifest) {
   };
 }
 
+
+async function verifyReportedGateEvidence(root, gates) {
+  const checks = [];
+  const canonicalRoot = await realpath(resolve(root));
+  for (const [key, gate] of Object.entries(gates)) {
+    if (!['EXECUTED_PASS', 'REUSED_VERIFIED_PASS'].includes(gate.status)) continue;
+    const name = gate.evidencePath;
+    if (typeof name !== 'string' || !/^[A-Za-z0-9_./-]+$/.test(name)
+        || isAbsolute(name) || name.split('/').some(p => !p || p === '.' || p === '..')) fail('unsafe gate evidence path: ' + key);
+    const path = resolve(root, name);
+    const child = relative(canonicalRoot, await realpath(path));
+    if (isAbsolute(child) || child.startsWith('..') || child.split(sep).join('/') !== name) fail('gate evidence escaped its source directory: ' + key);
+    const info = await lstat(path);
+    const limit = 1048576;
+    if (!info.isFile() || info.isSymbolicLink() || info.size < 1 || info.size > limit) fail('gate evidence must be a bounded regular file: ' + key);
+    const handle = await open(path, 'r');
+    const hash = createHash('sha256');
+    let total = 0;
+    try {
+      for await (const chunk of handle.createReadStream({ autoClose: false, highWaterMark: 65536 })) {
+        total += chunk.length;
+        if (total > limit || total > info.size) fail('gate evidence grew during read: ' + key);
+        hash.update(chunk);
+      }
+    } finally {
+      await handle.close();
+    }
+    if (total !== info.size || hash.digest('hex') !== gate.evidenceSHA256) fail('gate evidence hash or size mismatch: ' + key);
+    checks.push({ gate: key, path: name, sha256: gate.evidenceSHA256, bytes: total,
+      result: 'CONTENT_HASH_VERIFIED', limitation: 'Content binding only; no independent issuer or product admission is inferred.' });
+  }
+  return checks;
+}
+
 export async function loadUpstreamSourceMonitors(root = process.cwd()) {
   const sourcePath = resolve(root, 'Scripts/Runtime/upstream-sources.json');
   const inventory = JSON.parse(await readFile(sourcePath, 'utf8'));
@@ -85,7 +119,8 @@ export async function loadUpstreamSourceMonitors(root = process.cwd()) {
     if (isAbsolute(child) || child.startsWith('..') || child.split(sep).join('/') !== source.candidateManifest) fail('candidate escaped its source directory');
     const bytes = await readFile(path);
     const monitor = validateNativeMonitor(source, JSON.parse(bytes));
-    monitors.push({ ...monitor, manifestPath: source.candidateManifest,
+    const evidenceChecks = await verifyReportedGateEvidence(root, monitor.reportedGates);
+    monitors.push({ ...monitor, evidenceChecks, manifestPath: source.candidateManifest,
       manifestSHA256: createHash('sha256').update(bytes).digest('hex') });
   }
   return { schemaVersion: 1, sourceCount: inventory.sources.length, monitors };

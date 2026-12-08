@@ -189,3 +189,7 @@ The execution owner publishes the reviewed workflow branch, verifies its exact
 head, and dispatches this existing workflow with operation `linux-source-poc`
 and a unique `dispatch_token`. That actual Actions run and its receipts are the
 native-source evidence. The portable receipt/routing tests are separate evidence.
+
+### Retained evidence for reported monitor observations
+
+A monitor can report a scoped executed observation without authorizing a product. When a gate reports EXECUTED_PASS or REUSED_VERIFIED_PASS, the original loader now reads its actual retained repository evidence through a bounded stream, rejects missing/oversized/symlink/escaping paths, and verifies SHA-256. A content match does not authenticate an issuer, establish full device acceptance, or authorize distribution. The canonical R5 macOS POC is the first such positive observation; G0, full source correspondence, physical devices, hostile guest boundaries and both consumers remain separate gates.

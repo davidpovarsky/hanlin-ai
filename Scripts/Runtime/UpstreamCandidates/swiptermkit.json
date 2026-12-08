@@ -40,7 +40,7 @@
       "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
       "version": "6.12.120",
       "license": "GPL-2.0-only WITH Linux-syscall-note",
-      "note": "Observed main build-script pin; not proof of correspondence with the separately published binary tag"
+      "note": "Pin verified in exact official binary producer05619decd1b7af167232d589cbd9081931d2ad51; this is not proof of published binary correspondence."
     },
     {
       "id": "e2fsprogs",
@@ -49,7 +49,7 @@
       "sha256": null,
       "revision": null,
       "license": "Dependency license closure NOT_RUN",
-      "reason": "Upstream build recipe names a version/source URL without an authenticated expected archive hash"
+      "reason": "Official1.47.4 archive independently SHA/signature verified in POC evidence, but complete native dependency licensing/source-build admission is pending. No product pin admitted."
     },
     {
       "id": "rootfs",
@@ -66,20 +66,22 @@
       "reason": "No compatible distribution model or alternate grant established; kernel/wrapper linking and trademark conditions require review"
     },
     "sourceToBinary": {
-      "status": "NOT_RUN",
-      "reason": "Published binary digests are separate from reproducing source/toolchain/dependency correspondence"
+      "status": "IN_PROGRESS",
+      "reason": "Exact original producer source and authenticated e2fsprogs input identified; isolated producer operation prepared in existing CI. Actual source build receipt remains pending."
     },
     "nativePOC": {
-      "status": "NOT_RUN",
-      "reason": "Original upstream native POC results are owned by HANLIN-LINUX-01 and must be supplied with their immutable evidence"
+      "status": "EXECUTED_PASS",
+      "reason": "Canonical original macOS JITless native-kernel probe passed all11 concrete checks plus completion on exact R4 source/binary. This observation does not pass physical-device, distribution or Hanlin consumer acceptance.",
+      "evidencePath": "Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json",
+      "evidenceSHA256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e"
     },
     "guestBoundaries": {
-      "status": "NOT_RUN",
-      "reason": "Guest filesystem, network and lifecycle boundaries not accepted"
+      "status": "IN_PROGRESS",
+      "reason": "Controlled readonly mount/path-escape fixtures and guest loopback passed in canonical POC. Full hostile guest, outbound-network, resource and two-consumer boundary acceptance remain open."
     },
     "physicalDevice": {
       "status": "NOT_RUN",
-      "reason": "Signed physical-device comparison and both consumer acceptance not supplied"
+      "reason": "Both Mac inventories contain simulated records only; physical iPhone/iPad execution has not occurred."
     },
     "updateRollback": {
       "status": "NOT_RUN",
