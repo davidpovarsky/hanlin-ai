@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_173452bfd2004d95a11a1fc2fdb12377/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_173452bfd2004d95a11a1fc2fdb12377/script.py\", line 5, in <module>\n    w=pathlib.Path(plan['worktree']);source=w/plan['source']['path'];b=source.read_bytes();assert hashlib.sha256(b).hexdigest()==plan['source']['sha256'];assert len(b)==plan['source']['bytes'];assert stat.S_IMODE(source.stat().st_mode)==plan['source']['mode'];assert not source.is_symlink()\n                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 0.33,
+  "returncode": 1,
+  "hub_request_id": "hreq_92c88e781d444fee"
+}

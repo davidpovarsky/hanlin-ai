@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c475ec690efa4cc7adb29194c523b25c/script.py"
+  ],
+  "output": "{\"path\": \"/mnt/development/projects/worktrees/hanlin-taskviz-c26-3be487f3/Packages/HanlinPresentationSDK/Package.swift\", \"mode\": 436, \"sha256\": \"a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586\", \"bytes\": 6947, \"isSymlink\": false, \"gitIndex\": \"100644 8dbd35cf93623221118a5eec411b9c059bc28637 0\\tPackages/HanlinPresentationSDK/Package.swift\\n\", \"gitExit\": 0, \"plan01Entries\": []}",
+  "duration": 0.16,
+  "returncode": 0
+}

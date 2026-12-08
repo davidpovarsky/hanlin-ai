@@ -1,0 +1,66 @@
+{
+  "atUTC": "2026-12-08T04:30:58.533098+00:00",
+  "status": "SOURCE_ONLY_NO_MAC_STAGE_OR_NATIVE_INVOCATION",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "predecessorRunnerSHA256": "09f314df867ed596c87dbfc148b652d8b3ab621527c0a8a6f6415268ebb1edd4",
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/RUN_CONFIG.json",
+      "bytes": 2973,
+      "sha256": "9283b727017d473a64489c0f30f0c12709a71e0b1a66341f3fdffb9c54fb0d0d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/run_phase.py",
+      "bytes": 15421,
+      "sha256": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105"
+    }
+  ],
+  "patch": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/OBSERVER03-DRAIN-CORRECTION.patch",
+    "sha256": "330e2d43ba25ae29b57b987d76554e2ecc4798d89dd160d91d2da3059eca292c"
+  },
+  "unchanged": [
+    "phase_guard.py",
+    "owned_workers.py",
+    "resource_probe.py",
+    "prepare_native.py",
+    "LOOKUP_EXPECTED.json"
+  ],
+  "boundaries": {
+    "generateSeconds": 30,
+    "buildSeconds": 180,
+    "buildAuthorized": false,
+    "testDevicePhase": false,
+    "parentFinallyDrainSeconds": 8,
+    "guardianSpecLoad": "Only once before launch; generation has no app/CoreSimulator cleanup branch.",
+    "privateSpecRetainedUntil": "Actual direct guardian terminal, guardian PGID ESRCH, native PGID ESRCH, and for future build an exact clean original worker closure report.",
+    "earlyFailure": "Unknown closure remains FAILED and retains private input; it is never rewritten as completion.",
+    "noClaim": "Source review only; no timeout fault injection or new native result."
+  }
+}

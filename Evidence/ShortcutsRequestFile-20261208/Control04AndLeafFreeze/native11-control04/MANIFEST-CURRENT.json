@@ -1,0 +1,125 @@
+{
+  "files": [
+    {
+      "path": "CONTROL-PACKET.json",
+      "sha256": "f10f5ffeab7988c2cf17a675afd77b014cefa442e180eb7671ad616d44d838ef",
+      "bytes": 35381,
+      "mode": 420
+    },
+    {
+      "path": "CONTROL04.patch",
+      "sha256": "6e4cecce96ab367fd748d91c1fe4d0392215122f7b2de40cea5694a6b1994bb6",
+      "bytes": 12755,
+      "mode": 420
+    },
+    {
+      "path": "MANIFEST.json",
+      "sha256": "73d0c90547e5fa2b66cf1ffe0ee6f85cc75cb78a5ac9768ce5d307f2971e2b69",
+      "bytes": 2018,
+      "mode": 420
+    },
+    {
+      "path": "MATERIALIZE-CONTROL04-v2.py",
+      "sha256": "22ffbfc081aa86d2ea7cca2904a3e2c465e66ed11d2f70c343026c40f9cb9a1e",
+      "bytes": 6779,
+      "mode": 420
+    },
+    {
+      "path": "MATERIALIZE-CONTROL04.py",
+      "sha256": "4fb16d05503cffb7ea3ecd91db4d56a642a71336a98f1514e979f674046aca6f",
+      "bytes": 6678,
+      "mode": 420
+    },
+    {
+      "path": "MATERIALIZE-FORECAST-DELTA.patch",
+      "sha256": "356580e8896917e27d6221ba3ee910c850e3d3b23e75c93372c2bc5b99189a45",
+      "bytes": 1538,
+      "mode": 420
+    },
+    {
+      "path": "PROPOSAL.json",
+      "sha256": "0423fc59dc8351c75cb3d9550c1246727e8129aac71f9a1f1701b9883e04a1f7",
+      "bytes": 3815,
+      "mode": 420
+    },
+    {
+      "path": "baseline/RUN_CONFIG.json",
+      "sha256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5",
+      "bytes": 2618,
+      "mode": 420
+    },
+    {
+      "path": "baseline/owned_workers.py",
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+      "bytes": 4877,
+      "mode": 420
+    },
+    {
+      "path": "baseline/run_phase.py",
+      "sha256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1",
+      "bytes": 13640,
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "sha256": "a0e0296eed377351400caffd1f0d43693e29157dbcf7567bc683e5b7ce99a84e",
+      "bytes": 2618,
+      "mode": 420
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948,
+      "mode": 420
+    },
+    {
+      "path": "controller/run_phase.py",
+      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2",
+      "bytes": 15006,
+      "mode": 420
+    },
+    {
+      "path": "proof/CAPACITY-READONLY-0433.json",
+      "sha256": "e180e4b3ea985e624053792c1668e9eebdd0b89a01d92966dd18a57974ab60d0",
+      "bytes": 5675,
+      "mode": 420
+    },
+    {
+      "path": "proof/INDEPENDENT-PEER-REVIEW.json",
+      "sha256": "5807aa88e41a9ce885d6776d082ce06def01dfe924384c348ed917200fedc35e",
+      "bytes": 1181,
+      "mode": 420
+    },
+    {
+      "path": "proof/MATERIALIZATION-READBACK.json",
+      "sha256": "6bad8ea64729ba79fd2d68028de0bbb600c6a71bc5dd6aef965559b8db768939",
+      "bytes": 5471,
+      "mode": 420
+    },
+    {
+      "path": "proof/MATERIALIZED-CONTROL04.json",
+      "sha256": "93544ce11da555eba42560cd288a93fc7158b1535d0995b01918ce42fb0b21a8",
+      "bytes": 4891,
+      "mode": 420
+    },
+    {
+      "path": "proof/PEER-DRAIN-REVIEW.json",
+      "sha256": "186b556bbc7f577359df08fa9602cc8c9bf636d710035698291e3bbdf021611f",
+      "bytes": 3376,
+      "mode": 420
+    },
+    {
+      "path": "proof/PEER-OBSERVER-BINDING.json",
+      "sha256": "6009373a17918fa6beb0efb9658dbaa8f3ad587f14ac517503e7fb2a475aec7d",
+      "bytes": 3462,
+      "mode": 420
+    },
+    {
+      "path": "proof/RESOURCE-BLOCK.json",
+      "sha256": "b3684b78ee4d837209f4f397ee790cd007ce74a6db09f567a23fcc083a66c3bb",
+      "bytes": 936,
+      "mode": 420
+    }
+  ],
+  "nativeExecuted": false
+}

@@ -1,0 +1,26 @@
+{
+  "atUTC": "2026-12-08T04:43:16.881592+00:00",
+  "kind": "READ_ONLY_RESOURCE_BLOCK_NOT_A_NATIVE_ATTEMPT",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "nativePrepare03Started": false,
+  "phaseDirectoryAbsent": true,
+  "preparedInputsAbsent": true,
+  "sampleAtUTC": "2026-12-08T04:41:02.681129+00:00",
+  "freeBytes": 21036765184,
+  "ownAllocatedBytes": 105914368,
+  "requiredBytes": 24590147584,
+  "headroomBytes": -3553382400,
+  "peerReserveBytes": 16106127360,
+  "peerForecastGiB": {
+    "lower19": 2,
+    "Lorvex": 6,
+    "GSD": 4,
+    "VReader": 1,
+    "Cherri": 2
+  },
+  "ownCapBytes": 4294967296,
+  "osMarginBytes": 4294967296,
+  "pressure": 1,
+  "availablePagesEstimateBytes": 3398582272,
+  "noClaim": "This single sample is neither paired native admission nor a zero-swap interval. No compiler/build/test/device started; existing prepare03 admission remains unused. No process count gate or foreign hold."
+}

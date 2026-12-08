@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c56d7c0568c04a81aa03cadd5d1cda8f/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c56d7c0568c04a81aa03cadd5d1cda8f/script.py\", line 9, in <module>\n    e=w/'Evidence/TaskVizC26Candidate-20261208';e.mkdir(exist_ok=False)\n                                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1313, in mkdir\n    os.mkdir(self, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-taskviz-c26-3be487f3/Evidence/TaskVizC26Candidate-20261208'",
+  "duration": 0.34,
+  "returncode": 1,
+  "hub_request_id": "hreq_beb2ff5355fc4a2f"
+}

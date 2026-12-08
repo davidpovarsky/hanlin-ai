@@ -1,0 +1,104 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "stage": "SOURCE_ONLY_CONTROL04",
+  "startedAtUTC": "2026-12-08T04:41:03.226183+00:00",
+  "packetSHA256": "f10f5ffeab7988c2cf17a675afd77b014cefa442e180eb7671ad616d44d838ef",
+  "beforeInputs": {
+    "fixtureFiles": 176,
+    "copiedOriginalTargets": 32,
+    "externalHeaders": 80,
+    "unchanged": true
+  },
+  "resourceSample": {
+    "utc": "2026-12-08T04:41:02.681129+00:00",
+    "ownAllocatedBytes": 105914368,
+    "ownFiles": 754,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 21036765184,
+    "pressure": 1,
+    "swap": "total = 6144.00M  used = 4876.12M  free = 1267.88M  (encrypted)",
+    "swapouts": 23649990,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8426.\nPages active:                                 328415.\nPages inactive:                               199007.\nPages speculative:                               187.\nPages throttled:                                   0.\nPages wired down:                             284978.\nPages purgeable:                                9138.\n\"Translation faults\":                    24486306777.\nPages copy-on-write:                       571989903.\nPages zero filled:                       14893644770.\nPages reactivated:                         952283779.\nPages purged:                               62191146.\nFile-backed pages:                            164576.\nAnonymous pages:                              363033.\nPages stored in compressor:                   580901.\nPages occupied by compressor:                 194035.\nDecompressions:                            993486075.\nCompressions:                             1393462762.\nPageins:                                   781405139.\nPageouts:                                    3060575.\nSwapins:                                    19440907.\nSwapouts:                                   23649990.\n",
+    "uid": 501,
+    "uidProcesses": 1805,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 861,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 3398582272,
+    "globalProcesses": 2005,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1995,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "peerReserveBytes": 16106127360,
+  "peerForecast": {
+    "lower19": 2,
+    "Lorvex": 6,
+    "GSD": 4,
+    "VReader": 1,
+    "Cherri": 2
+  },
+  "oldFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/control-backups/control04/previous/run_phase.py",
+      "sha256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1",
+      "bytes": 13640,
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/control-backups/control04/previous/RUN_CONFIG.json",
+      "sha256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5",
+      "bytes": 2618,
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/control-backups/control04/previous/owned_workers.py",
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+      "bytes": 4877,
+      "mode": 420
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/run_phase.py",
+      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2",
+      "bytes": 15006,
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/RUN_CONFIG.json",
+      "sha256": "a0e0296eed377351400caffd1f0d43693e29157dbcf7567bc683e5b7ce99a84e",
+      "bytes": 2618,
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948,
+      "mode": 420
+    }
+  ],
+  "changes": [
+    "owned_workers.py",
+    "run_phase.py",
+    "RUN_CONFIG.json"
+  ],
+  "nativePrepareStarted": false,
+  "nativeBuildAuthorized": false,
+  "afterInputs": {
+    "fixtureFiles": 176,
+    "copiedOriginalTargets": 32,
+    "externalHeaders": 80,
+    "unchanged": true
+  },
+  "backupAllocatedBytes": 57344,
+  "status": "SOURCE_CONTROL04_MATERIALIZED_NO_NATIVE_PHASE",
+  "elapsedSeconds": 0.723929083,
+  "finishedAtUTC": "2026-12-08T04:41:03.254576+00:00"
+}

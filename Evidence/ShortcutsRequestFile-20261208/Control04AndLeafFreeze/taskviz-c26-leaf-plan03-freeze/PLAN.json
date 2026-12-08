@@ -1,0 +1,151 @@
+{
+  "atUTC": "2026-12-08T04:43:16.883908+00:00",
+  "status": "SOURCE_ONLY_LEAF_DUMP_PROPOSAL_NOT_NATIVE_ADMITTED",
+  "owner": "/root/miniapps_share",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "baseCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "candidateCommit": "190b16a4667cd3baa770987fd8aefc0745a05f81",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-taskviz-c26-3be487f3",
+  "branch": "hanlin/taskviz-c26-20261208-3be487f3",
+  "source": {
+    "path": "Packages/HanlinPresentationSDK/Package.swift",
+    "bytes": 6947,
+    "mode": 436,
+    "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+    "baseSHA256": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4",
+    "diffSHA256": "afc027bebb7a4e46aa6729fa05ae711ed80f4d649f3c285e99c7d9bca6465598",
+    "gitIndexMode": "100644",
+    "modeProvenance": "Exact observed worktree mode 0664 retained in the fixture; Git records the original non-executable file mode100644. No permission change to the source."
+  },
+  "change": {
+    "dependency": "task-visualization-kit",
+    "before": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "after": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "scope": "One canonical leaf revision; no generated root, lock, adapter, public model, upstream geometry or host footer edit."
+  },
+  "nativePhase": {
+    "host": "Mac1",
+    "hostOwnerCoordination": "/root/shortcuts_source original root30/native25; no host exclusivity",
+    "root": "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01",
+    "sourceLayout": "source/Packages/HanlinPresentationSDK/Package.swift",
+    "phase": "presentationsdk",
+    "package": "HanlinPresentationSDK",
+    "command": [
+      "/usr/bin/time",
+      "-l",
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "<ownRoot>/source/Packages/HanlinPresentationSDK",
+      "--scratch-path",
+      "<ownRoot>/scratch/HanlinPresentationSDK",
+      "--cache-path",
+      "<ownRoot>/cache",
+      "--config-path",
+      "<ownRoot>/config",
+      "--security-path",
+      "<ownRoot>/security",
+      "dump-package"
+    ],
+    "nativeBudgetSeconds": 30,
+    "softDeadlineSeconds": 27,
+    "ownAllocatedCapBytes": 134217728,
+    "minimumOSMarginBytes": 4294967296,
+    "minimumPeerForecastBytes": 15032385536,
+    "admissionAvailableRAMBytes": 4294967296,
+    "duringAfterAvailableRAMBytes": 3221225472,
+    "pressure": 1,
+    "swapoutGrowthBytes": 0,
+    "taskLocalDeterminism": 1,
+    "sourceFiles": 1,
+    "resolve": false,
+    "productBuild": false,
+    "tests": 0,
+    "simulator": false,
+    "dispatchAuthorized": false
+  },
+  "originalController": {
+    "runPath": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/root30/run_native.py",
+    "runSHA256": "99e7cab351b008333bfa7452ac404adb2eed87756758352124cc3feba3a7963c",
+    "guardianPath": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/root30/phase_guard.py",
+    "guardianSHA256": "030f94d650f979dc9ebab550692516ae5f29f3cc47e7c46ac478d99c057b558e",
+    "probePath": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/control-v2/root30/resource_probe.py",
+    "probeSHA256": "3c4fc438ab445860f6d32ab373e19e4e6681e45cd775cd306e9d1a4a858df996",
+    "planPath": "/mnt/development/projects/shortcuts-lab-native-3be487f3/broker-schema-native/1d1c0af1-source05/PLAN-v2.json",
+    "planSHA256": "4062f202f7fc671f4ebb6662d163b087db6ed34238debfebedbcab740b84475e",
+    "status": "Source reviewed successor; no native qualification claimed for this unexecuted adaptation",
+    "allowedAdaptation": [
+      "Dedicated root path and phase",
+      "Exact package path/name and one original manifest source binding",
+      "Actual immutable candidate commit and child owner",
+      "Derived RUN_CONFIG controller hashes"
+    ],
+    "preserved": [
+      "30/27 second CLOCK_MONOTONIC guardian",
+      "128MiB sampled own cap and all resource thresholds",
+      "8 second finally drain and strict guardian/native ESRCH",
+      "Every raw preflight sample saved before assertion",
+      "No process-count gate; no shared cache writes; private spec kept unless closure proven"
+    ]
+  },
+  "requiredBeforeDispatch": [
+    "Use exact immutable candidate190b16a4667cd3baa770987fd8aefc0745a05f81 and a103 manifest; independently verify Git source before native source freeze.",
+    "Adapt original controller only for scope/identity and preserve a byte-reversible focused diff; independent source review.",
+    "Create one source manifest for the exact original full Package.swift including bytes and mode; no synthesized or sliced manifest.",
+    "Fresh measured Mac1 owner/resource/remaining-forecast checks and explicit phase admission; peer floor cannot replace larger actual forecasts."
+  ],
+  "acceptedResultRequirements": [
+    "Actual original swift dump-package exit0/raw JSON+stderr preserved",
+    "Guardian and native groups independently ABSENT_ESRCH; no termination signals/reason/errors",
+    "Owner/sourceCommit/phase/runUUID bound across guard and result",
+    "Original source bytes/modes unchanged before/after; strict resource postflight",
+    "Compare fresh raw manifest semantics with prior original native dump: after only exact native-root relocation, the single intended TaskViz revision changes and no target/product/settings/dependency drift"
+  ],
+  "followingGates": [
+    "Original generator replay with this one new raw leaf result plus 26 source-matching accepted native results; exact prefix relocation only; no manual generated Root edits.",
+    "Original resolver/dependency lock proof if a tracked lock is actually generated or changed; currently no tracked TaskViz Package.resolved entry.",
+    "Full original optional HanlinTaskVisualizationUI consumer compile and a mounted A2UI host gate remain open.",
+    "Actual graph/canonical editor/bottom footer exclusion, resize, MiniMap drag, mode/binding/ACK, RTL/Hebrew and device coverage remain open."
+  ],
+  "evidenceReuse": {
+    "originalKitCases": 11,
+    "status": "Previously executed original-owner native proof; not rerun or attributed as a fresh Hanlin consumer pass",
+    "originalHostUI": "GSD assertion163 remains FAIL:779.5<789.0; no host footer changes are included",
+    "currentWrapper": "Original TaskWorkspace wrapper/model/state APIs remain byte-identical; no extra renderer/store/catalog"
+  },
+  "remoteObservation": {
+    "atUTC": "2026-12-08T04:29:50.341557+00:00",
+    "operation": "read-only exact original remote ref",
+    "repo": "/mnt/development/projects/gsd-lorvex-final-c301f032/task-visualization-flow-pixel-clearance-c301f032",
+    "returncode": 0,
+    "stdout": "c26ea9b07345e0950d2849830bb6e8883016d626\trefs/heads/fix/flow-overlay-pixel-clearance-c301f032-20261208\n",
+    "stderr": ""
+  },
+  "preparationHistory": {
+    "attempt01": "GCP plan-only assertion expected0644 but actual original worktree mode was0664; no source or Mac change and the new plan directory remained empty.",
+    "modeDiagnosisSHA256": "b7dfd2bb4dcbf0accd4ee136650f30d53bac4a0b4d724348fbfacceadc9537d4"
+  },
+  "priorOriginalNative": {
+    "archiveSHA256": "5f1090fd879c1d9ec57a97f375ca9d6d2684c820af252a9d31a2b73138ba4416",
+    "rawSHA256": "c80b5adfb5a633d07d0a6f0b516865fe7ebbc2b22d41d731993a36a091bd64e7",
+    "receiptSHA256": "f1ff6718e3887587dc9e6dbca42318ebb9a457ba08fa5d6fdc3f73bef3e7a872",
+    "nativePackagePath": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinPresentationSDK",
+    "exit": 0,
+    "elapsedSeconds": 0.649210416,
+    "name": "HanlinPresentationSDK",
+    "targets": 20,
+    "products": 12,
+    "dependencies": 8,
+    "status": "Historical native manifest only; c26 candidate unexecuted"
+  },
+  "sourceFreeze": {
+    "commit": "190b16a4667cd3baa770987fd8aefc0745a05f81",
+    "tree": "3e9ade99c4a80073ba6bb60a260b006a7b923804",
+    "branch": "hanlin/taskviz-c26-20261208-3be487f3",
+    "remoteExact": true,
+    "sourceSHA256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+    "previousPlanSHA256": "e4623d7d0165649113b550a07831e84c3fa85cd1482b342f13ca5a9521533ddb",
+    "note": "Plan identity only; original native controller adaptation and explicit root phase admission remain pending. No native execution."
+  }
+}

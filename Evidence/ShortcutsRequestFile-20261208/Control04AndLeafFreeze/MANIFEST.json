@@ -1,0 +1,187 @@
+{
+  "files": [
+    {
+      "path": "native11-control04/CONTROL-PACKET.json",
+      "sha256": "f10f5ffeab7988c2cf17a675afd77b014cefa442e180eb7671ad616d44d838ef",
+      "bytes": 35381
+    },
+    {
+      "path": "native11-control04/CONTROL04.patch",
+      "sha256": "6e4cecce96ab367fd748d91c1fe4d0392215122f7b2de40cea5694a6b1994bb6",
+      "bytes": 12755
+    },
+    {
+      "path": "native11-control04/MANIFEST-CURRENT.json",
+      "sha256": "2e17d2add586c6f3861d9113852993975b713f0dae7bd424ce435b573d09372c",
+      "bytes": 3639
+    },
+    {
+      "path": "native11-control04/MANIFEST.json",
+      "sha256": "73d0c90547e5fa2b66cf1ffe0ee6f85cc75cb78a5ac9768ce5d307f2971e2b69",
+      "bytes": 2018
+    },
+    {
+      "path": "native11-control04/MATERIALIZE-CONTROL04-v2.py",
+      "sha256": "22ffbfc081aa86d2ea7cca2904a3e2c465e66ed11d2f70c343026c40f9cb9a1e",
+      "bytes": 6779
+    },
+    {
+      "path": "native11-control04/MATERIALIZE-CONTROL04.py",
+      "sha256": "4fb16d05503cffb7ea3ecd91db4d56a642a71336a98f1514e979f674046aca6f",
+      "bytes": 6678
+    },
+    {
+      "path": "native11-control04/MATERIALIZE-FORECAST-DELTA.patch",
+      "sha256": "356580e8896917e27d6221ba3ee910c850e3d3b23e75c93372c2bc5b99189a45",
+      "bytes": 1538
+    },
+    {
+      "path": "native11-control04/PROPOSAL.json",
+      "sha256": "0423fc59dc8351c75cb3d9550c1246727e8129aac71f9a1f1701b9883e04a1f7",
+      "bytes": 3815
+    },
+    {
+      "path": "native11-control04/baseline/RUN_CONFIG.json",
+      "sha256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5",
+      "bytes": 2618
+    },
+    {
+      "path": "native11-control04/baseline/owned_workers.py",
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+      "bytes": 4877
+    },
+    {
+      "path": "native11-control04/baseline/run_phase.py",
+      "sha256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1",
+      "bytes": 13640
+    },
+    {
+      "path": "native11-control04/controller/RUN_CONFIG.json",
+      "sha256": "a0e0296eed377351400caffd1f0d43693e29157dbcf7567bc683e5b7ce99a84e",
+      "bytes": 2618
+    },
+    {
+      "path": "native11-control04/controller/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948
+    },
+    {
+      "path": "native11-control04/controller/run_phase.py",
+      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2",
+      "bytes": 15006
+    },
+    {
+      "path": "native11-control04/proof/CAPACITY-READONLY-0433.json",
+      "sha256": "e180e4b3ea985e624053792c1668e9eebdd0b89a01d92966dd18a57974ab60d0",
+      "bytes": 5675
+    },
+    {
+      "path": "native11-control04/proof/INDEPENDENT-PEER-REVIEW.json",
+      "sha256": "5807aa88e41a9ce885d6776d082ce06def01dfe924384c348ed917200fedc35e",
+      "bytes": 1181
+    },
+    {
+      "path": "native11-control04/proof/MATERIALIZATION-READBACK.json",
+      "sha256": "6bad8ea64729ba79fd2d68028de0bbb600c6a71bc5dd6aef965559b8db768939",
+      "bytes": 5471
+    },
+    {
+      "path": "native11-control04/proof/MATERIALIZED-CONTROL04.json",
+      "sha256": "93544ce11da555eba42560cd288a93fc7158b1535d0995b01918ce42fb0b21a8",
+      "bytes": 4891
+    },
+    {
+      "path": "native11-control04/proof/PEER-DRAIN-REVIEW.json",
+      "sha256": "186b556bbc7f577359df08fa9602cc8c9bf636d710035698291e3bbdf021611f",
+      "bytes": 3376
+    },
+    {
+      "path": "native11-control04/proof/PEER-OBSERVER-BINDING.json",
+      "sha256": "6009373a17918fa6beb0efb9658dbaa8f3ad587f14ac517503e7fb2a475aec7d",
+      "bytes": 3462
+    },
+    {
+      "path": "native11-control04/proof/RESOURCE-BLOCK.json",
+      "sha256": "b3684b78ee4d837209f4f397ee790cd007ce74a6db09f567a23fcc083a66c3bb",
+      "bytes": 936
+    },
+    {
+      "path": "taskviz-c26-leaf-plan01/MODE-DIAGNOSIS.json",
+      "sha256": "b7dfd2bb4dcbf0accd4ee136650f30d53bac4a0b4d724348fbfacceadc9537d4",
+      "bytes": 721
+    },
+    {
+      "path": "taskviz-c26-leaf-plan01/PREPARATION-FAILURE.json",
+      "sha256": "ebaf9497eeaa11c6c587b86fa71d11c49097ab226d31adcb175f84a042393e51",
+      "bytes": 1085
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/MANIFEST.json",
+      "sha256": "59c145bd33de05b8aca6f5de9d5479468760cd6e5b9f602862406c31898b1739",
+      "bytes": 1321
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/PLAN.json",
+      "sha256": "e4623d7d0165649113b550a07831e84c3fa85cd1482b342f13ca5a9521533ddb",
+      "bytes": 7825
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/PRIOR-ORIGINAL-DUMP.json",
+      "sha256": "c80b5adfb5a633d07d0a6f0b516865fe7ebbc2b22d41d731993a36a091bd64e7",
+      "bytes": 20985
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/PRIOR-ORIGINAL-RECEIPT.json",
+      "sha256": "f1ff6718e3887587dc9e6dbca42318ebb9a457ba08fa5d6fdc3f73bef3e7a872",
+      "bytes": 395
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/PRIOR-ORIGINAL-STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/REMOTE-PIN.json",
+      "sha256": "7ec660d8c54c505f581fbc99326d1f5575110d8ead7b1a90978fe84e8afc9f04",
+      "bytes": 374
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/SOURCE-MANIFEST.json",
+      "sha256": "6ded47cc968bd9432f2469ffe2359f1f4a5e6f2c7afd7990b3c25b4323a66247",
+      "bytes": 404
+    },
+    {
+      "path": "taskviz-c26-leaf-plan02/source/Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "bytes": 6947
+    },
+    {
+      "path": "taskviz-c26-leaf-plan03-freeze/MANIFEST-CURRENT.json",
+      "sha256": "1e042e9c87990016093124ed3672ff560961027b088ac179c17df9f068cb68e9",
+      "bytes": 748
+    },
+    {
+      "path": "taskviz-c26-leaf-plan03-freeze/PLAN.json",
+      "sha256": "988c74f0cfc235983e10088d6ae6c68fa02949b014b7bfebfd2c8135e04ae58c",
+      "bytes": 8426
+    },
+    {
+      "path": "taskviz-c26-leaf-plan03-freeze/PRIOR-GCP-PUBLISH-PREPARATION-FAILURE.json",
+      "sha256": "ded5d9997be43ea587885fce3c6440df356784213252c436ce9dff667883ab0e",
+      "bytes": 913
+    },
+    {
+      "path": "taskviz-c26-leaf-plan03-freeze/PUBLICATION.json",
+      "sha256": "18021b8e38ed37e42c0b7e911b01fc78da3a928bb57455243fc24636fa8cd8a6",
+      "bytes": 2248
+    },
+    {
+      "path": "taskviz-c26-leaf-plan03-freeze/SOURCE-MANIFEST.json",
+      "sha256": "4792d7b84b6cb0c83da028731a85418dc7ef8c7ee0877dece6e3de06fdbdc00f",
+      "bytes": 428
+    }
+  ],
+  "productFilesChanged": 0,
+  "native11Status": "NOT_RUN",
+  "taskVizNativeStatus": "NOT_RUN"
+}

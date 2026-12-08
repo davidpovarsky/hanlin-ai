@@ -1,0 +1,164 @@
+--- baseline/run_phase.py
++++ controller/run_phase.py
+@@ -153,24 +153,38 @@
+  if guardian is not None and guardian.poll() is None:
+   try:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush()
+   except BaseException:pass
+-  try:guardian.communicate(timeout=6)
++  try:
++   drained,drained_stderr=guardian.communicate(timeout=8)
++   consume(drained)
++   if drained_stderr:errors.append("Guardian drain stderr: "+drained_stderr.decode(errors="replace"))
+   except BaseException as exc:errors.append("Guardian drain: "+str(exc))
++ if guardian is not None:guardian.poll() # Reap before independent closure observations.
+  # Normal EOF/leader termination is never accepted as descendant closure.
+  observed=None
+  if child_pgid is not None:
+   try:os.killpg(child_pgid,0);observed="PRESENT"
+   except OSError as e:observed="ABSENT_ESRCH" if e.errno==3 else "INDETERMINATE_EPERM" if e.errno==1 else "ERROR_"+str(e.errno)
+   if observed!="ABSENT_ESRCH":errors.append("Owned group not proven absent: "+str(observed))
+- try:specpath.unlink()
+- except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
++ guardian_group=None
++ if guardian is not None:
++  try:os.killpg(guardian.pid,0);guardian_group="PRESENT"
++  except OSError as e:guardian_group="ABSENT_ESRCH" if e.errno==3 else "INDETERMINATE_EPERM" if e.errno==1 else "ERROR_"+str(e.errno)
++  if guardian_group!="ABSENT_ESRCH":errors.append("Guardian group not proven absent: "+str(guardian_group))
++ workers_closed=args.phase!="build" or bool(result and result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))
++ spec_removed=False
++ # An immutable private input must survive any unknown cleanup state.
++ if guardian is not None and guardian.returncode is not None and guardian_group=="ABSENT_ESRCH" and observed=="ABSENT_ESRCH" and workers_closed:
++  try:specpath.unlink();spec_removed=True
++  except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
++ else:errors.append("Private environment spec retained: guardian/native/worker closure not proven")
+  source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+  for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+   p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"]
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)
+--- baseline/RUN_CONFIG.json
++++ controller/RUN_CONFIG.json
+@@ -26,8 +26,8 @@
+   "controllerFiles": [
+     {
+       "path": "owned_workers.py",
+-      "bytes": 4877,
+-      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
++      "bytes": 7948,
++      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+     },
+     {
+       "path": "phase_guard.py",
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 13640,
+-      "sha256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1"
++      "bytes": 15006,
++      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+--- baseline/owned_workers.py
++++ controller/owned_workers.py
+@@ -4,17 +4,66 @@
+ COMPILERS={"swift-frontend","swiftc","clang","clang++","ld","swift-autolink-extract","appintentsmetadataprocessor"}
+ OUTPUT_OPTIONS={"-o","-emit-module-path","-output-file-map","-serialize-diagnostics-path","-output","--output"}
+ def clock(): return time.clock_gettime(time.CLOCK_MONOTONIC)
+-def read_rows():
+-    result=subprocess.run(["/bin/ps","-axo","uid=,pid=,ppid=,pgid=,rss=,lstart=,command="],text=True,capture_output=True,timeout=1)
+-    if result.returncode: raise RuntimeError("Owned-worker ps failed: "+result.stderr)
+-    rows=[]
+-    for line in result.stdout.splitlines():
++def _parse_rows(output,last_field):
++    if output and not output.endswith("\n"):
++        raise RuntimeError("Incomplete process identity output")
++    rows=[];seen=set()
++    for line in output.splitlines():
+         fields=line.split(None,10)
+         if len(fields)!=11: raise RuntimeError("Unparseable full process identity")
+         uid,pid,ppid,pgid,rss=map(int,fields[:5])
+-        rows.append({"uid":uid,"pid":pid,"ppid":ppid,"pgid":pgid,"rssBytes":rss*1024,
+-                     "startIdentity":" ".join(fields[5:10]),"command":fields[10]})
++        if pid in seen: raise RuntimeError("Duplicate process identity")
++        seen.add(pid)
++        row={"uid":uid,"pid":pid,"ppid":ppid,"pgid":pgid,"rssBytes":rss*1024,
++             "startIdentity":" ".join(fields[5:10]),"command":""}
++        # ps right-pads ucomm; preserve original command argument bytes.
++        row[last_field]=fields[10].rstrip() if last_field=="accountingName" else fields[10];rows.append(row)
+     return rows
++def _remaining(deadline):
++    remaining=deadline-clock()
++    if remaining<=0: raise TimeoutError("Owned-worker observation deadline exceeded")
++    return remaining
++def read_rows(known_pids=()):
++    # One original one-second budget covers both public queries and reconciliation.
++    deadline=clock()+1
++    inventory=subprocess.run(["/bin/ps","-axo","uid=,pid=,ppid=,pgid=,rss=,lstart=,ucomm="],
++                             text=True,capture_output=True,timeout=_remaining(deadline))
++    if inventory.returncode: raise RuntimeError("Owned-worker inventory failed: "+inventory.stderr)
++    rows=_parse_rows(inventory.stdout,"accountingName")
++    if not rows: raise RuntimeError("Empty process identity inventory")
++    by_pid={r["pid"]:r for r in rows};known=set(known_pids)
++    # Accounting names may be kernel-truncated. They are only a conservative shortlist,
++    # never ownership evidence. Actual installed swiftc/clang++ aliases resolve to
++    # swift-frontend/clang, both already in the original compiler set.
++    selected=[r for r in rows if r["pid"] in known or (
++        r["uid"]==os.getuid() and any(name.startswith(r["accountingName"]) for name in COMPILERS))]
++    if selected:
++        requested={r["pid"] for r in selected}
++        detail=subprocess.run(["/bin/ps","-ww","-p",",".join(str(p) for p in sorted(requested)),
++                               "-o","uid=,pid=,ppid=,pgid=,rss=,lstart=,command="],
++                              text=True,capture_output=True,timeout=_remaining(deadline))
++        if detail.returncode not in (0,1) or (detail.returncode==1 and detail.stderr):
++            raise RuntimeError("Owned-worker arguments failed: "+detail.stderr)
++        detailed=_parse_rows(detail.stdout,"command");found=set()
++        for row in detailed:
++            pid=row["pid"]
++            if pid not in requested: raise RuntimeError("Unexpected targeted process identity")
++            original=by_pid[pid]
++            if key(row)!=key(original):
++                raise RuntimeError("Process identity changed between inventory and arguments")
++            if row["command"].startswith("[") and row["command"].endswith("]"):
++                raise RuntimeError("Candidate process arguments are unavailable")
++            row["accountingName"]=original["accountingName"];by_pid[pid]=row;found.add(pid)
++        for pid in requested-found:
++            # A candidate that exits between snapshots is absent only after actual ESRCH.
++            try: os.kill(pid,0)
++            except OSError as exc:
++                if exc.errno==errno.ESRCH:
++                    del by_pid[pid];continue
++                raise RuntimeError("Targeted process absence is unknown") from exc
++            raise RuntimeError("Targeted process is present without arguments")
++    _remaining(deadline)
++    return list(by_pid.values())
+ def owned_output(row,root):
+     if row["uid"]!=os.getuid(): return False
+     try: args=shlex.split(row["command"])
+@@ -31,7 +80,7 @@
+         self.root=Path(root);self.known={};self.active=[];self.unknown=[];self.samples=0
+         self.signals=[];self.errors=[];self.closures={};self.peakRSS=0;self.finalStatus="NOT_OBSERVED"
+     def observe(self):
+-        rows=read_rows();self.samples+=1;current={r["pid"]:r for r in rows}
++        rows=read_rows(e["first"]["pid"] for e in self.known.values());self.samples+=1;current={r["pid"]:r for r in rows}
+         matches=[r for r in rows if owned_output(r,self.root)]
+         for row in matches:
+             identity=key(row);entry=self.known.get(identity)
+@@ -60,7 +109,7 @@
+         return not matches and not self.unknown
+     def send(self,sig,label,excluded_pgid=None):
+         # One fresh identity snapshot precedes signals. A known PID alone is insufficient.
+-        fresh=read_rows()
++        fresh=read_rows(e["first"]["pid"] for e in self.known.values())
+         for row in fresh:
+             identity=key(row)
+             if identity not in self.known or not owned_output(row,self.root):continue

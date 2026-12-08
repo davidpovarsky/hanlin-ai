@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "path": "CONTROL04.patch",
+      "bytes": 12755,
+      "sha256": "6e4cecce96ab367fd748d91c1fe4d0392215122f7b2de40cea5694a6b1994bb6",
+      "mode": 420
+    },
+    {
+      "path": "PROPOSAL.json",
+      "bytes": 3815,
+      "sha256": "0423fc59dc8351c75cb3d9550c1246727e8129aac71f9a1f1701b9883e04a1f7",
+      "mode": 420
+    },
+    {
+      "path": "baseline/RUN_CONFIG.json",
+      "bytes": 2618,
+      "sha256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5",
+      "mode": 420
+    },
+    {
+      "path": "baseline/owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+      "mode": 420
+    },
+    {
+      "path": "baseline/run_phase.py",
+      "bytes": 13640,
+      "sha256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1",
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 2618,
+      "sha256": "a0e0296eed377351400caffd1f0d43693e29157dbcf7567bc683e5b7ce99a84e",
+      "mode": 420
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 15006,
+      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2",
+      "mode": 420
+    },
+    {
+      "path": "proof/CAPACITY-READONLY-0433.json",
+      "bytes": 5675,
+      "sha256": "e180e4b3ea985e624053792c1668e9eebdd0b89a01d92966dd18a57974ab60d0",
+      "mode": 420
+    },
+    {
+      "path": "proof/PEER-DRAIN-REVIEW.json",
+      "bytes": 3376,
+      "sha256": "186b556bbc7f577359df08fa9602cc8c9bf636d710035698291e3bbdf021611f",
+      "mode": 420
+    },
+    {
+      "path": "proof/PEER-OBSERVER-BINDING.json",
+      "bytes": 3462,
+      "sha256": "6009373a17918fa6beb0efb9658dbaa8f3ad587f14ac517503e7fb2a475aec7d",
+      "mode": 420
+    }
+  ],
+  "nativeBuildAuthorized": false
+}

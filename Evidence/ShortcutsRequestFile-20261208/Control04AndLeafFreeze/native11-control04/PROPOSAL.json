@@ -1,0 +1,71 @@
+{
+  "atUTC": "2026-12-08T04:35:49.008973+00:00",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_NATIVE_ADMITTED",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "existingPhaseAdmission": "Unused prepare03 90s, conditional generate30; root must review exact controller binding before launch",
+  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "files": [
+    {
+      "path": "run_phase.py",
+      "mode": 420,
+      "bytes": 15006,
+      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2",
+      "previousSHA256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1",
+      "previousBytes": 13640
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "mode": 420,
+      "bytes": 2618,
+      "sha256": "a0e0296eed377351400caffd1f0d43693e29157dbcf7567bc683e5b7ce99a84e",
+      "previousSHA256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5",
+      "previousBytes": 2618
+    },
+    {
+      "path": "owned_workers.py",
+      "mode": 420,
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "previousSHA256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+      "previousBytes": 4877
+    }
+  ],
+  "patchSHA256": "6e4cecce96ab367fd748d91c1fe4d0392215122f7b2de40cea5694a6b1994bb6",
+  "originalRunnerRestoredByteIdentical": true,
+  "originalConfigExceptTwoControllerEntriesIdentical": true,
+  "cleanupBlockExactSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/run_phase.py",
+    "sha256": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105"
+  },
+  "observerExactSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-observer03-v2-proposal/owned_workers.py",
+    "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+    "positiveCompilerDiscoveryProof": false
+  },
+  "unchanged": [
+    "All147 original source inputs/87 full fresh Swift files",
+    "All11 original request-file test cases",
+    "Fixture9e32/source943548,32 copied original target files and80 external header identities",
+    "prepare27d3/guardianbbc47/probecadd20",
+    "Pressure1,2.5GiB RAM,64MiB maximum sampled swapout growth,own4GiB cap,OS4GiB,peer floor13GiB or larger actual remaining",
+    "Native90/generate30 independent watchdog; buildAuthorizedfalse and no device"
+  ],
+  "delta": [
+    "Exact peer-owned observer4004 without edits; one1s shared process metadata/selected-argv budget and exact ownership retained",
+    "Finally consumes drain stdout/stderr within8s and reaps direct guardian",
+    "Private immutable spec retained unless native group+guardian group actualESRCH and any future build workers clean",
+    "PASS additionally requires guardian absence and private spec cleanup"
+  ],
+  "plan": [
+    "Absent-only new baseline backup preserving previous three byte/mode inputs; no source/product/partial-copy overwrite",
+    "Install exactly three new private control files after source/one-writer checks; retain prior failed phase receipts",
+    "Then original one prepare03 with fresh original admission; any failure closes native attempt; no implicit retry",
+    "Only strict completion with correct af437 consumer binding32/80 intact admits original conditional generate30"
+  ],
+  "scopeLimits": [
+    "No timeout fault injection or native qualification inferred from source review",
+    "Resource checkpoints are sampled evidence, not continuous quota or instantaneous peak proof",
+    "No host idle/process-count gate, foreign process signals or shared-cache writes"
+  ]
+}

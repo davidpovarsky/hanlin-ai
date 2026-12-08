@@ -1,0 +1,14 @@
+--- materialize04-unexecuted
++++ materialize04-current-owner-forecast
+@@ -53,9 +53,9 @@
+ assert probe.returncode==0,probe.stderr
+ sample=json.loads(probe.stdout)
+ assert not sample['observedOwnCompilerPIDs'] and not sample['ownGroupPIDs'],'Unexpected own producer; no mutation'
+-assert sample['freeBytes']>=13*1024**3+4*1024**3+2*1024**2,'Small source stage disk margin'
++assert sample['freeBytes']>=15*1024**3+4*1024**3+2*1024**2,'Small source stage disk margin'
+ backup.mkdir(parents=True,exist_ok=False);(backup/'previous').mkdir();(backup/'successor').mkdir()
+-record={'owner':'/root/miniapps_share','sourceCommit':data['sourceCommit'],'stage':'SOURCE_ONLY_CONTROL04','startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'packetSHA256':sha(packet),'beforeInputs':before,'resourceSample':sample,'oldFiles':[],'newFiles':[],'changes':[],'nativePrepareStarted':False,'nativeBuildAuthorized':False}
++record={'owner':'/root/miniapps_share','sourceCommit':data['sourceCommit'],'stage':'SOURCE_ONLY_CONTROL04','startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'packetSHA256':sha(packet),'beforeInputs':before,'resourceSample':sample,'peerReserveBytes':15*1024**3,'peerForecast':{'lower19':2,'Lorvex':6,'GSD':4,'VReader':1,'Cherri':2},'oldFiles':[],'newFiles':[],'changes':[],'nativePrepareStarted':False,'nativeBuildAuthorized':False}
+ try:
+  for row in data['files']:
+   original=controller/row['path'];old=backup/'previous'/row['path'];old.write_bytes(original.read_bytes());old.chmod(row['mode'])
