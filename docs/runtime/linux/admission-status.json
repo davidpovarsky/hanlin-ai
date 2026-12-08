@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:23:04.963623+00:00",
+  "observedAtUTC": "2026-12-08T18:26:47.463344+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -811,7 +811,7 @@
       "ciAcceptance": false
     },
     "ordinaryCompatibility0804": {
-      "status": "FAILED_CLOSED_ATTEMPTS_SUCCESSOR_METADATA_UNDER_REVIEW",
+      "status": "R3_DISPATCHED_FIRST_TWO_FAILURES_PRESERVED",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -865,6 +865,22 @@
           "afterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
           "privateSecondHostCopyReceiptSHA256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da",
           "privateSecondHostCopyReport": "archive-compatibility-r2-replica-20261208/README.md"
+        },
+        {
+          "runID": "compatibility-0804-ff770f81-r3",
+          "jobID": "job_64eb9a873634",
+          "controllerRevision": "038f28a63079389f24a5dd3be88e75bd04020863",
+          "docsOnlyHeadAtDispatch": "73dd5b5b813cbcd981e05e3f8ac320b6159028ca",
+          "specSHA256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d",
+          "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+          "sourceReviewSHA256": "5d06c8a9c8bff4585dc9dec41b613c8dbb85a0ae0d7be938bd17a0e26bbff156",
+          "metadataReviewSHA256": "2e6b4c2a2bd591d6ad5c793ca91d5080c676e70bdc26739111c64947a4666787",
+          "preflightSHA256": "24988a2107fc197b41502e74cbf42a6f4bec03368050ec26a4eb08b3d9db9a0c",
+          "status": "SEPARATELY_AUTHORIZED_AND_DISPATCHED_OUTCOME_PENDING",
+          "sourceReport": "functional-compatibility-source-20261208/snapshot-r3/README.md",
+          "automaticRetry": false,
+          "productAcceptance": false,
+          "distributionAllowed": false
         }
       ],
       "originalSourceUnchanged": true,
@@ -872,7 +888,7 @@
       "securityAccepted": false,
       "physicalDeviceAcceptance": false,
       "distributionAllowed": false,
-      "successorMetadataStatus": "ALREADY_DOWNLOADED_METADATA_AUTHENTICATED_SEPARATE_REVIEW_PENDING"
+      "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3"
     },
     "originalUpstreamPocControlsCI": {
       "status": "SOURCE_FROZEN_HOSTED_NOT_RUN",
