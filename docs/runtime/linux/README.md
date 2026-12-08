@@ -14,12 +14,12 @@ that POC rather than creating another production engine.
 
 The published App160 branch was revalidated at
 `b597867b63772a6bf8e691348466bafaf7fbe5b6`. The current MiniApps response
-branch was revalidated at `39e7a491c3fa61fd0325cbb96fef0669b52cb5a0`, and the
+branch was revalidated at `d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51`, and the
 current Apple snapshot leaf at `4ddb6e7da458f265681043c8bdaeb6c837de94fd`.
 
 `source-identity-20261208.json` records exact Git objects. The upstream
 scripts, performance analyzer, durable job store, Skill planner/registry and
-host broker are identical across these source points, including the latest 13:08 UTC MiniApps advance. Other source
+host broker are identical across these source points, including the latest15:14UTC observed MiniApps advance. Its new resolver/map changes are outside this admission's modified paths; see the [fresh source-object comparison](freshness-miniapps-1514-20261208/README.md). Other source
 areas differ, so this is a scoped identity proof, not an assertion that the
 applications or their complete tests are equivalent.
 
