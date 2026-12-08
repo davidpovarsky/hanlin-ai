@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:07:29.278710+00:00",
+  "observedAtUTC": "2026-12-08T19:08:49.680212+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -985,9 +985,16 @@
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
       "preparedSuccessor": {
         "runID": "compatibility-0804-ff770f81-r5",
-        "status": "SOURCE_ONLY_REPAIR_AUTHORIZED",
+        "status": "SOURCE_FROZEN_PEER_REVIEW_PENDING",
         "executionStatus": "NOT_AUTHORIZED_NOT_RUN",
-        "scope": "Explicit fixed command count17 and meaningful cross-language fixed command-shape control; no original engine changes"
+        "scope": "Explicit fixed command count17 and meaningful cross-language fixed command-shape control; no original engine changes",
+        "sourceRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+        "specSHA256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe",
+        "testModuleMethods": 37,
+        "testModuleSHA256": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
+        "focusedControlsPassed": 2,
+        "sourceReport": "functional-compatibility-source-20261208/command-count-r5/README.md",
+        "originalEngineSourceChanged": false
       }
     },
     "originalUpstreamPocControlsCI": {
