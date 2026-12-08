@@ -1,0 +1,72 @@
+{
+  "createdAtUTC": "2026-12-08T07:37:20.828318+00:00",
+  "scope": "GCP_SOURCE_ONLY_PACKET_NO_MAC_OR_NATIVE",
+  "packetOwner": "/root/miniapps_share",
+  "controllerOwner": "/root/shortcuts_source",
+  "rootDelegation": "Root stage59 source-only preparation; Source explicit sole-packet handoff, no competing producer.",
+  "fixtureManifestRows": 190,
+  "fixtureManifestBytes": 47471,
+  "fixtureFilesIncludingManifest": 191,
+  "fixtureBytesIncludingManifest": 2019094,
+  "controllers": 6,
+  "sourceOnlyProvenanceFiles": 4,
+  "payloadFiles": 201,
+  "tarMembersIncludingPayloadManifest": 202,
+  "originalSourceRows": 173,
+  "swiftPartition": {
+    "freshTargets": 104,
+    "retainedTargets": 52,
+    "wholeTests": 3,
+    "originalPackageProvenance": 1,
+    "privateHarness": 3,
+    "projectedPackages": 2,
+    "total": 165
+  },
+  "configFlagsRemainFalse": true,
+  "archive113To112": "Projection declaration only;112 not created or hashed. No producer cached input accessed/copied.",
+  "sourceModesNormalized": [
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "observedSourceMode": 436,
+      "mode": 420
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "observedSourceMode": 436,
+      "mode": 420
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "observedSourceMode": 436,
+      "mode": 420
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "observedSourceMode": 436,
+      "mode": 420
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "observedSourceMode": 436,
+      "mode": 420
+    },
+    {
+      "path": "controller/run_phase.py",
+      "observedSourceMode": 436,
+      "mode": 420
+    },
+    {
+      "path": "SourceOnly/RESOURCE-PROPOSAL-02.json",
+      "observedSourceMode": 436,
+      "mode": 420
+    }
+  ],
+  "payloadBytes": 422905,
+  "payloadSHA256": "1db322b684510a75a83a78a3eefccc2abafaf38f5952dd5177ae3a17b3bae5bd",
+  "payloadManifestSHA256": "bbae3c83b36e391809f99ed144ad54769a2ed0dd918c58ba8ecd8b6b25ec011b",
+  "uncompressedPayloadBytes": 2211076,
+  "sourceFilePayloadBytes": 2089345,
+  "MacActions": 0,
+  "controllerRuns": 0,
+  "nativeExecutions": 0
+}

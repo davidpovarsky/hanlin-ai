@@ -1,0 +1,135 @@
+{
+  "status": "SOURCE_ONLY_STAGE_PROPOSAL_NO_MAC_ADMISSION",
+  "createdAtUTC": "2026-12-08T07:41:36.234690+00:00",
+  "packetOwner": "/root/miniapps_share",
+  "controllerOwner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "controllerEvidenceCommit": "bf98702798c9cd139ef27b46dbb096325e269ad9",
+  "futureTarget": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "futureUploadDirectory": "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-stage01",
+  "originalMaterializerSHA256": "664a38f2268eaa9d7c817d133cb5fcd56b101deffc525b177dc3b587c68f045c",
+  "materializerSHA256": "d9eec0bbbacffd5680e586eb3843ef44ef399c27549d0d1a0f5f9de9dd2dcd31",
+  "stageConfigSHA256": "5d0703141b1ec1d53f4298dbf273a23b0dbca6ad99902ca3bb65117bae128a64",
+  "packetSHA256": "1db322b684510a75a83a78a3eefccc2abafaf38f5952dd5177ae3a17b3bae5bd",
+  "packetBytes": 422905,
+  "payloadManifestSHA256": "bbae3c83b36e391809f99ed144ad54769a2ed0dd918c58ba8ecd8b6b25ec011b",
+  "fullMaterializerDiffSHA256": "b3fa5a8995235ac9844eacb868a3f0885e5f45a0654c859fbd39219e599c1c79",
+  "originalReverseSHA256": "0db31d5542d8158ba43c1da413c888221e86ba6c198a5ec95b49b4aab3b5e057",
+  "countInterpretation": {
+    "fixtureListedRows": 190,
+    "fixtureListedBytes": 1971623,
+    "additionalFixtureManifestBytes": 47471,
+    "fixtureTransferFiles": 191,
+    "fixtureTransferBytes": 2019094,
+    "originalSourceManifestRows": 173,
+    "actualSwiftPartition": {
+      "freshTargets": 104,
+      "retainedTargets": 52,
+      "wholeTests": 3,
+      "originalPackageManifestProvenance": 1,
+      "privateHarness": 3,
+      "projectedPackageManifests": 2
+    },
+    "originalSourceSwiftSuffixRowsIncludingPackageProvenance": 160,
+    "targetAndTestSwiftRows": 159,
+    "totalFixtureSwiftSuffixPaths": 165,
+    "controllers": 6,
+    "sourceOnlyProvenanceFiles": 4,
+    "totalPayloadFiles": 201,
+    "tarMembersIncludingNewPayloadManifest": 202
+  },
+  "modes": {
+    "sourceModeIsNotAssumedPreserved": true,
+    "targetMode": 420,
+    "normalizations": [
+      {
+        "path": "controller/RUN_CONFIG.json",
+        "observedSourceMode": 436,
+        "mode": 420
+      },
+      {
+        "path": "controller/owned_workers.py",
+        "observedSourceMode": 436,
+        "mode": 420
+      },
+      {
+        "path": "controller/phase_guard.py",
+        "observedSourceMode": 436,
+        "mode": 420
+      },
+      {
+        "path": "controller/prepare_native.py",
+        "observedSourceMode": 436,
+        "mode": 420
+      },
+      {
+        "path": "controller/resource_probe.py",
+        "observedSourceMode": 436,
+        "mode": 420
+      },
+      {
+        "path": "controller/run_phase.py",
+        "observedSourceMode": 436,
+        "mode": 420
+      },
+      {
+        "path": "SourceOnly/RESOURCE-PROPOSAL-02.json",
+        "observedSourceMode": 436,
+        "mode": 420
+      }
+    ],
+    "basis": "Frozen fixture/controller manifests use0644 and Git regular files use100644; six GCP controller files and one resource-policy source are0664. Archive and future writer explicitly normalize to0644 while recording original modes."
+  },
+  "originalArchiveBoundary": {
+    "currentSourceArchiveMembers": 113,
+    "plannedOwnedArchiveMembers": 112,
+    "removedOnlyDuringLaterOriginalPrepare": "HanlinMiniAppCore.o",
+    "owned112Created": false,
+    "owned112SHA256": null,
+    "sourceArchiveSHA256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+    "stageDoesNotReadOrCopyCachedProducts": true
+  },
+  "stageProposal": {
+    "authorized": false,
+    "budgetSeconds": 30,
+    "outerSuggestedToolBoundSeconds": 45,
+    "stageCapBytes": 16777216,
+    "scope": "Target, owned upload directory and newly-created parent allocated blocks including receipt; sampled after each file and at finalization, not a filesystem quota.",
+    "osMarginBytes": 4294967296,
+    "minimumAvailableBytes": 2684354560,
+    "memoryPressure": 1,
+    "maximumNewSwapoutBytes": 0,
+    "peerReserveBytes": null,
+    "currentOwnerLedgerReference": null,
+    "rootAdmissionReference": null,
+    "targetAndDedicatedParentMustBeAbsent": true,
+    "noProcessCountAdmission": true,
+    "allRawFirstSecondSamplesRetainedBeforeChecks": true,
+    "failureLeavesEvidenceNoDeletionOrRetry": true
+  },
+  "separateMetadataPhases": {
+    "allFrozenControllerFlagsFalse": true,
+    "controllerConfigSHA256": "91cfc7323b885592a6a1a6f9c932fcc7d43f9bf4957975e9b56bb668cbaa7376",
+    "resourceProposalSHA256": "649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239",
+    "prepare90IncrementBytes": 536870912,
+    "generate30IncrementBytes": 16777216,
+    "futurePhaseConfiguration": "RESOURCE649e is bundled as a proposal; no numerical field or permission of frozen91cf is changed. Root must separately bind actual ledger/config/admission for any phase. Generation still needs actual separately accepted preparation RESULT."
+  },
+  "validation": {
+    "packetRoundTripBytesAndTargetModes": true,
+    "manifestSourceCountsChecked": true,
+    "ASTParsed": true,
+    "reverse12OperationsTo664aByteExact": true,
+    "materializerExecuted": false,
+    "controllerExecuted": false,
+    "nativeTestsExecuted": 0
+  },
+  "unchanged": [
+    "All190 fixture payload bytes and self-manifest07ad",
+    "All173 original source rows cb9",
+    "Original six controller file bytes including guardianedf95,observer4004,preparea766,runner7aa9",
+    "No production source/test assertion/compiler flag or dependency pin changes"
+  ],
+  "nextGate": "Independent source review of this packet/materializer. No upload/stage/native until a concrete separate root admission with fresh actual capacity/owner ledger. Native59 and adapter8 remainNOT_RUN."
+}

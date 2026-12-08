@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_ONLY_STAGE_PROPOSAL_NO_ADMISSION",
+  "stageAuthorized": false,
+  "owner": "/root/miniapps_share",
+  "controllerOwner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "controllerEvidenceCommit": "bf98702798c9cd139ef27b46dbb096325e269ad9",
+  "sourcePayloadSHA256": "1db322b684510a75a83a78a3eefccc2abafaf38f5952dd5177ae3a17b3bae5bd",
+  "payloadManifestSHA256": "bbae3c83b36e391809f99ed144ad54769a2ed0dd918c58ba8ecd8b6b25ec011b",
+  "stageCapBytes": 16777216,
+  "stageBudgetSeconds": 30,
+  "osMarginBytes": 4294967296,
+  "minimumAvailableBytes": 2684354560,
+  "requiredMemoryPressure": 1,
+  "maximumNewSwapoutBytes": 0,
+  "peerReserveBytes": null,
+  "currentOwnerLedgerReference": null,
+  "rootAdmissionReference": null,
+  "resourceProposalSHA256": "649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239",
+  "scope": "Source tar materialization only. Original30s/16MiB/OS4/pressure1/RAM2.5/zero-swap staging gates preserved. Peer reserve awaits a current root ledger; historical34/14/7GiB values are not an active reservation. No prepare/native/object copy.",
+  "separatePrepareAndGeneratePolicy": "RESOURCE649e proposes numerical metadata-only policy; frozen controller91cf remains unchanged and all four phase flags false. Future activation needs a separately reviewed config and actual phase-specific root admission."
+}

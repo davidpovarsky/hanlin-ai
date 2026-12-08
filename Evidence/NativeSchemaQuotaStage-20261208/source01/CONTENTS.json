@@ -1,0 +1,63 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_PACKET",
+  "files": [
+    {
+      "path": "Baseline-MATERIALIZER664a.py",
+      "bytes": 9683,
+      "sha256": "664a38f2268eaa9d7c817d133cb5fcd56b101deffc525b177dc3b587c68f045c"
+    },
+    {
+      "path": "MATERIALIZER.patch",
+      "bytes": 15003,
+      "sha256": "b3fa5a8995235ac9844eacb868a3f0885e5f45a0654c859fbd39219e599c1c79"
+    },
+    {
+      "path": "MATERIALIZER59.py",
+      "bytes": 13064,
+      "sha256": "d9eec0bbbacffd5680e586eb3843ef44ef399c27549d0d1a0f5f9de9dd2dcd31"
+    },
+    {
+      "path": "PACKET-PRODUCER.py",
+      "bytes": 8905,
+      "sha256": "c88109c17f6d2c21f358041b6405caa6fc2e8d32bf3bf76dd428cf46c47de505"
+    },
+    {
+      "path": "PACKET-REVIEW.json",
+      "bytes": 2130,
+      "sha256": "bc41b6d743469f0f53c27676bfb978d4eb8b44ae592f992092c33cc2e2faafdd"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 5830,
+      "sha256": "c2f3cecd34758ca38322e7da59bd2c4ccd2c865d4240df4cea50d22ef86009c4"
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 13679,
+      "sha256": "0db31d5542d8158ba43c1da413c888221e86ba6c198a5ec95b49b4aab3b5e057"
+    },
+    {
+      "path": "SOURCE-PAYLOAD-MANIFEST.json",
+      "bytes": 121731,
+      "sha256": "bbae3c83b36e391809f99ed144ad54769a2ed0dd918c58ba8ecd8b6b25ec011b"
+    },
+    {
+      "path": "SOURCE-RESOURCE-PROPOSAL-02.json",
+      "bytes": 6410,
+      "sha256": "649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239"
+    },
+    {
+      "path": "STAGE-CONFIG.json",
+      "bytes": 1465,
+      "sha256": "5d0703141b1ec1d53f4298dbf273a23b0dbca6ad99902ca3bb65117bae128a64"
+    },
+    {
+      "path": "source-payload.tar.gz",
+      "bytes": 422905,
+      "sha256": "1db322b684510a75a83a78a3eefccc2abafaf38f5952dd5177ae3a17b3bae5bd"
+    }
+  ],
+  "guardiansChanged": 0,
+  "MacActions": 0,
+  "nativeExecutions": 0
+}

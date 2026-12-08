@@ -1,0 +1,110 @@
+[
+  {
+    "label": "owned source59 namespace/payload and source-only admission binding",
+    "old": "ROOT=pathlib.Path(\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\")\nUPLOAD=pathlib.Path(\"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/native11-stage01/source-payload-682c5c96.tar.gz\")\nARCHIVE_SHA=\"682c5c96a2030007a785301b1b7343a16914110e50dca4164204222c38636ff7\"\nMANIFEST_SHA=\"1bcbcc3e13cd2e8e81ba4c1991829f83aa293d23c2f2e1037747e534908b4a64\"\nCAP=16*1024**2;PEER=34*1024**3;OS=4*1024**3",
+    "new": "ROOT=pathlib.Path(\"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01\")\nUPLOAD=pathlib.Path(\"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-stage01/source-payload-1db322b6.tar.gz\")\nARCHIVE_SHA=\"1db322b684510a75a83a78a3eefccc2abafaf38f5952dd5177ae3a17b3bae5bd\"\nMANIFEST_SHA=\"bbae3c83b36e391809f99ed144ad54769a2ed0dd918c58ba8ecd8b6b25ec011b\"\nSTAGE_CONFIG=UPLOAD.parent/\"STAGE-CONFIG.json\"\nSTAGE_CONFIG_SHA=\"5d0703141b1ec1d53f4298dbf273a23b0dbca6ad99902ca3bb65117bae128a64\"\nCAP=16*1024**2;PEER=None;OS=4*1024**3",
+    "count": 1,
+    "newOffsets": [
+      84
+    ]
+  },
+  {
+    "label": "actual current product identity",
+    "old": "\"sourceCommit\":\"af437518b474f38bacec7325d0fc888d1b79483c\"",
+    "new": "\"sourceCommit\":\"e16e1618d059975aafb97f210b173d04c41d9c43\",\"controllerOwner\":\"/root/shortcuts_source\"",
+    "count": 1,
+    "newOffsets": [
+      2131
+    ]
+  },
+  {
+    "label": "unadmitted source-only stage config before any target mutation",
+    "old": "try:\n assert os.getuid()==501",
+    "new": "try:\n assert STAGE_CONFIG.is_file() and not STAGE_CONFIG.is_symlink()\n stage_config_bytes=STAGE_CONFIG.read_bytes();assert sha(stage_config_bytes)==STAGE_CONFIG_SHA\n stage_config=json.loads(stage_config_bytes)\n assert stage_config[\"stageAuthorized\"] is True,\"SOURCE_STAGE_NOT_ADMITTED\"\n assert stage_config[\"owner\"]==result[\"owner\"] and stage_config[\"controllerOwner\"]==result[\"controllerOwner\"]\n assert stage_config[\"sourceCommit\"]==result[\"sourceCommit\"]\n assert stage_config[\"sourcePayloadSHA256\"]==ARCHIVE_SHA and stage_config[\"payloadManifestSHA256\"]==MANIFEST_SHA\n assert stage_config[\"stageCapBytes\"]==CAP and stage_config[\"stageBudgetSeconds\"]==30 and stage_config[\"osMarginBytes\"]==OS\n assert stage_config[\"minimumAvailableBytes\"]==int(2.5*1024**3) and stage_config[\"requiredMemoryPressure\"]==1 and stage_config[\"maximumNewSwapoutBytes\"]==0\n assert stage_config[\"rootAdmissionReference\"] and stage_config[\"currentOwnerLedgerReference\"],\"Current reviewed root admission and owner ledger required\"\n PEER=stage_config[\"peerReserveBytes\"];assert isinstance(PEER,int) and not isinstance(PEER,bool) and PEER>=0\n result[\"peerReserveBytes\"]=PEER;result[\"rootAdmissionReference\"]=stage_config[\"rootAdmissionReference\"];result[\"currentOwnerLedgerReference\"]=stage_config[\"currentOwnerLedgerReference\"]\n result[\"stageConfigSHA256\"]=STAGE_CONFIG_SHA\n assert os.getuid()==501",
+    "count": 1,
+    "newOffsets": [
+      2705
+    ]
+  },
+  {
+    "label": "actual compressed source packet bytes",
+    "old": "UPLOAD.stat().st_size==378168",
+    "new": "UPLOAD.stat().st_size==422905",
+    "count": 1,
+    "newOffsets": [
+      4455
+    ]
+  },
+  {
+    "label": "original owner policy removes count admission and retains raw failed samples",
+    "old": " first=sample();time.sleep(1);second=sample()\n raw=call([\"/bin/ps\",\"-axo\",\"uid=,pid=,comm=\"]);rows=[x.split(None,2) for x in raw.splitlines()]\n assert all(len(x)==3 for x in rows)\n uid_count=sum(1 for x in rows if int(x[0])==501)\n uid_headroom=int(call([\"/usr/sbin/sysctl\",\"-n\",\"kern.maxprocperuid\"]))-uid_count\n global_headroom=int(call([\"/usr/sbin/sysctl\",\"-n\",\"kern.maxproc\"]))-len(rows)\n assert uid_headroom>=128 and global_headroom>=128\n assert first[\"pressure\"]==second[\"pressure\"]==1\n assert min(first[\"availableBytes\"],second[\"availableBytes\"])>=int(2.5*1024**3)\n assert first[\"swapouts\"]==second[\"swapouts\"]\n assert min(first[\"freeBytes\"],second[\"freeBytes\"])>=PEER+OS+CAP\n result[\"admission\"]={\"first\":first,\"second\":second,\"uidHeadroom\":uid_headroom,\"globalHeadroom\":global_headroom,\"requiredFreeBytes\":PEER+OS+CAP}",
+    "new": " first=sample();result[\"admission\"]={\"first\":first,\"processCountsAreNotAdmissionGates\":True}\n time.sleep(1);second=sample();result[\"admission\"][\"second\"]=second\n assert first[\"pressure\"]==second[\"pressure\"]==1\n assert min(first[\"availableBytes\"],second[\"availableBytes\"])>=int(2.5*1024**3)\n assert first[\"swapouts\"]==second[\"swapouts\"]\n assert min(first[\"freeBytes\"],second[\"freeBytes\"])>=PEER+OS+CAP\n result[\"admission\"][\"requiredFreeBytes\"]=PEER+OS+CAP",
+    "count": 1,
+    "newOffsets": [
+      4531
+    ]
+  },
+  {
+    "label": "202 regular tar members",
+    "old": "assert len(names)==193 and len(set(names))==193 and len({x.casefold() for x in names})==193",
+    "new": "assert len(names)==202 and len(set(names))==202 and len({x.casefold() for x in names})==202",
+    "count": 1,
+    "newOffsets": [
+      5097
+    ]
+  },
+  {
+    "label": "201 exact payload rows and frozen identities",
+    "old": "  assert len(rows)==manifest[\"fileCount\"]==192 and manifest[\"nativeBuildAuthorized\"] is False\n  expected={x[\"path\"]:x for x in rows};assert len(expected)==192\n  assert set(names)==set(expected)|{\"SOURCE-PAYLOAD-MANIFEST.json\"}\n  assert sum(x[\"bytes\"] for x in rows)==manifest[\"totalBytes\"]==1860879",
+    "new": "  assert len(rows)==manifest[\"fileCount\"]==201\n  assert manifest[\"owner\"]==result[\"owner\"] and manifest[\"controllerOwner\"]==result[\"controllerOwner\"] and manifest[\"sourceCommit\"]==result[\"sourceCommit\"]\n  for field in (\"nativeBuildAuthorized\",\"nativeTestAuthorized\",\"preparationAuthorized\",\"projectGenerationAuthorized\"):assert manifest[field] is False\n  assert manifest[\"fixtureManifestRows\"]==190 and manifest[\"fixtureFilesIncludingManifest\"]==191 and manifest[\"originalSourceRows\"]==173\n  expected={x[\"path\"]:x for x in rows};assert len(expected)==201\n  assert set(names)==set(expected)|{\"SOURCE-PAYLOAD-MANIFEST.json\"}\n  assert sum(x[\"bytes\"] for x in rows)==manifest[\"totalBytes\"]==2089345",
+    "count": 1,
+    "newOffsets": [
+      5601
+    ]
+  },
+  {
+    "label": "frozen source59 config/provenance/fixture guards",
+    "old": "  assert sha(blobs[\"controller/RUN_CONFIG.json\"][0])==\"75b812d0e465d9f0d69d7012c38d2871a41880dffcbdfa176ba485963993fcab\"\n  assert json.loads(blobs[\"controller/RUN_CONFIG.json\"][0])[\"nativeBuildAuthorized\"] is False\n  assert sha(blobs[\"ROOT-SOURCE-REVIEW.json\"][0])==\"b3d9d11d5e47730dc8b8660109cfe4d2e2ab3783182c1ed4258144911ced6985\"\n  assert sha(blobs[\"fixture/FIXTURE_COMPLETE_MANIFEST.json\"][0])==\"737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966\"\n  assert sha(blobs[\"fixture/SOURCE_MANIFEST.json\"][0])==\"943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727\"",
+    "new": "  assert sha(blobs[\"controller/RUN_CONFIG.json\"][0])==\"91cfc7323b885592a6a1a6f9c932fcc7d43f9bf4957975e9b56bb668cbaa7376\"\n  controller_config=json.loads(blobs[\"controller/RUN_CONFIG.json\"][0])\n  for field in (\"nativeBuildAuthorized\",\"nativeTestAuthorized\",\"preparationAuthorized\",\"projectGenerationAuthorized\"):assert controller_config[field] is False\n  assert controller_config[\"acceptedPreparationResultSHA256\"] is None\n  assert sha(blobs[\"SourceOnly/PEER-CONTROL-REVIEW.json\"][0])==\"f0c9c04c33d6cd6c9d32fa50745e09771ced8496687b5e3f6c1c4283d317670f\"\n  assert sha(blobs[\"SourceOnly/RESOURCE-PROPOSAL-02.json\"][0])==\"649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239\"\n  assert sha(blobs[\"fixture/FIXTURE_COMPLETE_MANIFEST.json\"][0])==\"07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240\"\n  assert sha(blobs[\"fixture/SOURCE_MANIFEST.json\"][0])==\"cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53\"\n  fixture_rows=json.loads(blobs[\"fixture/FIXTURE_COMPLETE_MANIFEST.json\"][0])[\"files\"]\n  assert len(fixture_rows)==190\n  assert {x[\"path\"] for x in rows if x[\"path\"].startswith(\"fixture/\")}=={\"fixture/\"+x[\"path\"] for x in fixture_rows}|{\"fixture/FIXTURE_COMPLETE_MANIFEST.json\"}\n  for row in fixture_rows:\n   file_bytes,file_mode=blobs[\"fixture/\"+row[\"path\"]]\n   assert len(file_bytes)==row[\"bytes\"] and sha(file_bytes)==row[\"sha256\"] and file_mode==int(row[\"mode\"],8)\n  controls=json.loads(blobs[\"SourceOnly/CONTROLLER-MANIFEST.json\"][0])[\"files\"];assert len(controls)==6\n  for row in controls:\n   file_bytes,file_mode=blobs[row[\"path\"]]\n   assert len(file_bytes)==row[\"bytes\"] and sha(file_bytes)==row[\"sha256\"] and file_mode==int(row[\"mode\"],8)\n  archive_plan=json.loads(blobs[\"fixture/PROJECTION.json\"][0])[\"retainedArchive\"]\n  assert archive_plan[\"sourceMembers\"]==113 and archive_plan[\"members\"]==112 and archive_plan[\"remove\"]==[\"HanlinMiniAppCore.o\"]\n  assert archive_plan[\"sha256\"] is None and archive_plan[\"status\"]==\"NOT_CREATED_SOURCE_PLAN_ONLY\"\n  assert archive_plan[\"sourceSHA256\"]==\"e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e\"",
+    "count": 1,
+    "newOffsets": [
+      6603
+    ]
+  },
+  {
+    "label": "source59 exact Swift partition; provenance never double counted",
+    "old": "  original_swift={\"fixture/\"+x[\"path\"] for x in source_rows if x[\"path\"].endswith(\".swift\") and not x[\"path\"].startswith(\"provenance/\")}\n  private_swift={\"fixture/host/Sources/HanlinRequestFileHost.swift\",\"fixture/host/Sources/NativeLinkIdentity.swift\",\"fixture/packages/HanlinRequestFileNativeHost/Sources/HanlinRequestFileNativeHost/NativeHost.swift\"}\n  projected_manifests={\"fixture/packages/HanlinPlatform/Package.swift\",\"fixture/packages/HanlinRequestFileNativeHost/Package.swift\"}\n  original_manifest={\"fixture/provenance/OriginalHanlinPlatformPackage.swift\"}\n  assert len(original_swift)==147 and len(swift_paths)==153,\"Swift source/manifest count\"\n  assert swift_paths==original_swift|private_swift|projected_manifests|original_manifest,\"Exact original/private/manifest Swift paths\"\n  assert not any(x[\"path\"].endswith((\".o\",\".swiftmodule\")) for x in rows)",
+    "new": "  assert len(source_rows)==173\n  original_swift={\"fixture/\"+x[\"path\"] for x in source_rows if x[\"path\"].endswith(\".swift\") and not x[\"path\"].startswith(\"provenance/\")}\n  private_swift={\"fixture/host/Sources/HanlinSchemaQuotaHost.swift\",\"fixture/host/Sources/NativeLinkIdentity.swift\",\"fixture/packages/HanlinSchemaQuotaNativeHost/Sources/HanlinSchemaQuotaNativeHost/NativeHost.swift\"}\n  projected_manifests={\"fixture/packages/HanlinPlatform/Package.swift\",\"fixture/packages/HanlinSchemaQuotaNativeHost/Package.swift\"}\n  original_manifest={\"fixture/provenance/OriginalHanlinPlatformPackage.swift\"}\n  assert len(original_swift)==159 and len(swift_paths)==165,\"Swift target/test/provenance count\"\n  assert swift_paths==original_swift|private_swift|projected_manifests|original_manifest,\"Exact original/private/manifest Swift paths\"\n  assert not any(x[\"path\"].endswith((\".o\",\".swiftmodule\",\".a\",\".dylib\")) for x in rows)",
+    "count": 1,
+    "newOffsets": [
+      8859
+    ]
+  },
+  {
+    "label": "source59 result counts",
+    "old": " result[\"all192FilesBytesHashesModesMatch\"]=True\n result[\"additionalPayloadManifestVerified\"]=verified==193\n result[\"swiftFilesIncludingManifestsAndProvenance\"]=153\n result[\"privateHarnessSwiftFiles\"]=3\n result[\"projectedPackageManifests\"]=2\n result[\"originalPackageManifestProvenanceFiles\"]=1\n result[\"originalSwiftFilesBoundBySourceManifest\"]=147\n result[\"originalSourceEntriesBoundByRootReview\"]=161\n result[\"freshWholeScriptExtensionsSwiftCount\"]=87\n result[\"controllerConfigSHA256\"]=sha((ROOT/\"controller/RUN_CONFIG.json\").read_bytes())\n result[\"rootReviewSHA256\"]=sha((ROOT/\"ROOT-SOURCE-REVIEW.json\").read_bytes())",
+    "new": " result[\"all201FilesBytesHashesModesMatch\"]=True\n result[\"additionalPayloadManifestVerified\"]=verified==202\n result[\"fixtureFilesIncludingManifest\"]=191\n result[\"swiftFilesIncludingManifestsAndProvenance\"]=165\n result[\"privateHarnessSwiftFiles\"]=3\n result[\"projectedPackageManifests\"]=2\n result[\"originalPackageManifestProvenanceFiles\"]=1\n result[\"originalSwiftSuffixRowsBoundBySourceManifest\"]=160\n result[\"originalTargetAndTestSwiftFiles\"]=159\n result[\"originalSourceManifestRows\"]=173\n result[\"freshWholeOriginalTargetSwiftCount\"]=104\n result[\"freshWholeScriptExtensionsSwiftCount\"]=88\n result[\"frozenControllerFlagsRemainFalse\"]=True\n result[\"sourceModesExplicitlyNormalizedToFrozenManifest0644\"]=True\n result[\"controllerConfigSHA256\"]=sha((ROOT/\"controller/RUN_CONFIG.json\").read_bytes())\n result[\"peerSourceReviewSHA256\"]=sha((ROOT/\"SourceOnly/PEER-CONTROL-REVIEW.json\").read_bytes())",
+    "count": 1,
+    "newOffsets": [
+      10583
+    ]
+  },
+  {
+    "label": "summary count field",
+    "old": "\"all192\":result.get(\"all192FilesBytesHashesModesMatch\",False)",
+    "new": "\"all201\":result.get(\"all201FilesBytesHashesModesMatch\",False)",
+    "count": 1,
+    "newOffsets": [
+      12599
+    ]
+  },
+  {
+    "label": "summary review identity",
+    "old": "\"rootReviewSHA256\":result.get(\"rootReviewSHA256\")",
+    "new": "\"peerSourceReviewSHA256\":result.get(\"peerSourceReviewSHA256\")",
+    "count": 1,
+    "newOffsets": [
+      12713
+    ]
+  }
+]
