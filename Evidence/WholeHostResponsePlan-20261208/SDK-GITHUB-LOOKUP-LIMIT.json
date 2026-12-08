@@ -1,0 +1,7 @@
+{
+  "unsupportedEncodedFeatureURL": {
+    "error": "HTTPError: 400: GitHub Fetch URL contains an invalid repository path. (Response: None)",
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "replacementEvidence": "CurrentPR3.base ref/SHA and merge Git object were read; no repeated encoded-URL lookup or repository mutation."
+}

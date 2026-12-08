@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "factsSHA256": "1931e429efee97ea69121222c861f3f10aa8640ea747dd91f76cfcfa31d37d24",
+  "rows": [
+    {
+      "path": ".github/actions/prepare-nativescript-metadata-tool/action.yml",
+      "expected": {
+        "bytes": 1366,
+        "mode": "0o644",
+        "sha256": "c02a5ef45e1ee1de883aedbd1d8a8bbfb5b508b3f41530868600d6158bab99af"
+      },
+      "actualSHA256": "c02a5ef45e1ee1de883aedbd1d8a8bbfb5b508b3f41530868600d6158bab99af",
+      "actualBytes": 1366,
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "expected": {
+        "bytes": 8098,
+        "mode": "0o644",
+        "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+      },
+      "actualSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "actualBytes": 8098,
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "expected": {
+        "bytes": 13106,
+        "mode": "0o755",
+        "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c"
+      },
+      "actualSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+      "actualBytes": 13106,
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "expected": {
+        "bytes": 1274,
+        "mode": "0o644",
+        "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+      },
+      "actualSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "actualBytes": 1274,
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/metadata_public_headers.py",
+      "expected": {
+        "bytes": 8522,
+        "mode": "0o644",
+        "sha256": "5a8a110a3fe4a692faede3211a22b0326065cd43026a4f47c3e3d7d1d5de4e5f"
+      },
+      "actualSHA256": "5a8a110a3fe4a692faede3211a22b0326065cd43026a4f47c3e3d7d1d5de4e5f",
+      "actualBytes": 8522,
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "expected": {
+        "bytes": 111524,
+        "mode": "0o644",
+        "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173"
+      },
+      "actualSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "actualBytes": 111524,
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/package.json",
+      "expected": {
+        "bytes": 851,
+        "mode": "0o644",
+        "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b"
+      },
+      "actualSHA256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+      "actualBytes": 851,
+      "match": true
+    }
+  ],
+  "qualification": "Original7tracked tooling inputs only; generated files223compiler inputs/npm6/livebytes and allruntimeXCFramework inputs remain separate; no native reuse admission"
+}

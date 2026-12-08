@@ -1,0 +1,81 @@
+{
+  "status": "SOURCE_PROVENANCE_ONLY",
+  "consumerSDKRevision": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+  "consumerInput": "Scripts/SDK/miniapps_shortcuts.json and AI_HLY.xcodeproj/project.pbxproj",
+  "observedAtUTC": "2026-12-08T08:51Z",
+  "pr2": {
+    "url": "https://github.com/davidpovarsky/iTorahShortcutsKit/pull/2",
+    "head": "e74078ec987432e7de83f5423618503b2771da3d",
+    "base": "e52cc8779cd05a528ac0fca17c2c3f56b2a72099",
+    "merged": true,
+    "mergedAt": "2026-12-07T15:39:30Z",
+    "mergeCommit": "d78ee2cbc68249c154f348d57a52a279f171c61b"
+  },
+  "sourceIntegrityCommit": {
+    "sha": "e74078ec987432e7de83f5423618503b2771da3d",
+    "parents": [
+      "e52cc8779cd05a528ac0fca17c2c3f56b2a72099"
+    ],
+    "tree": "dca818e2b6fb055ef576157464e0d2462bec8173"
+  },
+  "featureMerge": {
+    "sha": "d78ee2cbc68249c154f348d57a52a279f171c61b",
+    "parents": [
+      "e52cc8779cd05a528ac0fca17c2c3f56b2a72099",
+      "e74078ec987432e7de83f5423618503b2771da3d"
+    ],
+    "tree": "dca818e2b6fb055ef576157464e0d2462bec8173"
+  },
+  "featureReferenceFromCurrentPR3": {
+    "baseRef": "feature/shared-native-actions-20261202",
+    "baseSHA": "d78ee2cbc68249c154f348d57a52a279f171c61b"
+  },
+  "pr3": {
+    "url": "https://github.com/davidpovarsky/iTorahShortcutsKit/pull/3",
+    "open": "open",
+    "draft": true,
+    "head": "34b0a6c7237880d51b56a30fb4f943b418f30c95",
+    "headRef": "fix/swift6-notification-lab-20261207-3be487f3"
+  },
+  "fullLocalAncestry": {
+    "exit": 0,
+    "stdout": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed c6b9b33f414d5c40e634ec9d8d9f588b8084150a fix: preserve copied notification entity annotations\nc6b9b33f414d5c40e634ec9d8d9f588b8084150a e9f8668ee3376a519d305ebc680b932ad1a63123 evidence: reproduce conditional notification annotation copy-back loss\ne9f8668ee3376a519d305ebc680b932ad1a63123 34b0a6c7237880d51b56a30fb4f943b418f30c95 docs: preserve NSItemProvider compatibility diagnostics\n34b0a6c7237880d51b56a30fb4f943b418f30c95 acc8c7411ce4e43b0d68a6842341468e65d636b2 Record native SDK0475 and Hanlin host qualification\nacc8c7411ce4e43b0d68a6842341468e65d636b2 0475f1153ad302bf41aa3c0d0cd4a9335ed79f0f docs: retain native vCard filename baseline and qualified fix evidence\n0475f1153ad302bf41aa3c0d0cd4a9335ed79f0f ad55384f307067b7d45e5a602f9161127c0a7674 test(actions): validate vCard identity with literal unfolding\nad55384f307067b7d45e5a602f9161127c0a7674 2f4d762e0270e3b8766777cceb8ced527080e0d0 fix(actions): bound vCard filenames without changing payload identity\n2f4d762e0270e3b8766777cceb8ced527080e0d0 4d47d0b76e799155680adabc4b7d537f32ddcaeb Fix Swift 6 notification policy isolation with value inputs\n4d47d0b76e799155680adabc4b7d537f32ddcaeb 5e3f4a7a132345fa53a7613e01f8cfebb01d7586 fix: make Bridge host union Sendable for Swift 6\n5e3f4a7a132345fa53a7613e01f8cfebb01d7586 e74078ec987432e7de83f5423618503b2771da3d Fix concurrent compose draft publication without replacing committed results\n",
+    "stderr": ""
+  },
+  "localShallowObservation": {
+    "shallow": {
+      "exit": 0,
+      "stdout": "true\n",
+      "stderr": ""
+    },
+    "e740": {
+      "exit": 0,
+      "stdout": "tree dca818e2b6fb055ef576157464e0d2462bec8173\nparent e52cc8779cd05a528ac0fca17c2c3f56b2a72099\nauthor davidpovarsky <davidpovarski1@gmail.com> 1796223136 +0200\ncommitter davidpovarsky <davidpovarski1@gmail.com> 1796223136 +0200\n\nfix: preserve action snapshot identity and bound decoded compose sizes\n\nReject invalid attachment metadata before addition. Publish immutable sessions once across processes, with explicit mutable snippet replacement. Include two baseline defect reproductions, fifteen native regressions and iOS arm64 typecheck evidence.",
+      "stderr": ""
+    },
+    "e52": {
+      "exit": 0,
+      "stdout": "e52cc8779cd05a528ac0fca17c2c3f56b2a72099\nb9eac59e5757e574e723f5288d03fb84277e7785\n0dee72a0f3d92acacbea409789358479ee6522c9\n",
+      "stderr": ""
+    },
+    "shallowBoundary": "e74078ec987432e7de83f5423618503b2771da3d\n"
+  },
+  "interpretation": [
+    "5361 descends from the exact e740 PR2 source, followed by checked Compose/Swift 6/value-policy/vCard/notification-copy corrections.",
+    "The d78 merge and e740 have the exact same Git tree dca818e2; 5361 need not include the separate merge node to contain that merged source.",
+    "The local e740 shallow boundary causes merge-base --is-ancestor e52 5361 to exit1; raw e740 parent and independently read GitHub commit prove e52 ancestry. The shallow checkout was not changed.",
+    "PR3 remains draft at34b0; do not claim5361 has already merged into the feature branch or main.",
+    "The consumer must resolve exactly5361; do not silently substitute feature d78, old e52, PR3 head34b0, or a different release."
+  ],
+  "requiredAcceptance": [
+    "Actual resolved pin5361 with canonical repository identity/location",
+    "Actual dependency checkout HEAD5361 and source/tree receipt",
+    "All required target/script/package source unchanged outside original resolver-owned lock",
+    "Independent lock-diff review and source freeze before BFT"
+  ],
+  "unresolved": [
+    "Original cold iOS notification20PASS/8FAIL is OPEN",
+    "Physical iPhone/iPad and real Shortcuts notification association acceptance remains OPEN",
+    "Whole current Hanlin host build/runtime NOT_RUN"
+  ]
+}

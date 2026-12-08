@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-08T08:56:16.864950+00:00",
+  "scope": "15 exact evidence paths only in original no_impact_patterns; router unchanged",
+  "base": "4fb8ed8b1d458446ac62cf5e5360bf1ced95271c",
+  "branch": "fix/shortcuts-evidence-routing-20261208-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-response-evidence-routing-3be487f3",
+  "beforeSHA256": "da172810a3a2b8f4c8d9a834b4f570f593e514febf3d71a77f05fb7cfb526762",
+  "afterSHA256": "339e7700739efe473c90786ac68ce1a5cb17ae9cb9a5a22a1ae84f28a1e09d20",
+  "addedPaths": [
+    "Evidence/DirectIntentResponseCatalog-20261208/ROOT-INTAKE.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/SEMANTIC-DELTA.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.stdout.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.stdout.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.stdout.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stdout.log",
+    "Evidence/NativeProofIntake-20261208/LOWER19-PACKAGING02-BUILD-GIT-AND-ACTUAL.json"
+  ],
+  "patchSHA256": "833ced5a900c9b19a45ba710ee6a56fa16f33d7178b532237eaf8b105a349a59",
+  "allOtherJSONValuesIdentical": true,
+  "sourceChangedFiles": [
+    "Scripts/CI/affected-validation-map.json"
+  ],
+  "nativeCalls": 0
+}

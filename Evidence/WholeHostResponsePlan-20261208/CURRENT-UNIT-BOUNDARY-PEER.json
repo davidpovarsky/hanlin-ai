@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T09:19:12.756173+00:00",
+  "reviewer": "/root/presentation_sdk",
+  "status": "FOCUSED_SOURCE_BOUNDARY_NO_BLOCKING_PLAN_FINDING",
+  "candidatePlanPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/source-plan01/PLAN.json",
+  "candidatePlanSHA256": "bc425183e94f4158a1e9bb26db6a8aa51dbd3a5b8bd5e52dd8ad448fd1577a12",
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "originalHelper": {
+    "path": "Scripts/CI/current_unit_xctestrun.py",
+    "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6",
+    "readScope": "Full source SHA checked from actual Git; focused body165-396 read covering build_context,prepare,read_receipt,original_unit_target,product_path,bundle_files,inspect_manifest,seal,admit. No native invocation."
+  },
+  "originalWorkflowSHA256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+  "findings": [],
+  "sourceBoundaries": [
+    {
+      "lines": "169-222",
+      "finding": "Original helper confines Products to this checkout build tree and binds actual Git HEAD/diff, local run identity, configuration/selectors/toolchain and diagnostics provenance. Current context must match prepared/sealed receipt."
+    },
+    {
+      "lines": "226-252",
+      "finding": "Prepare archives prior descriptors and rejects a pre-existing current receipt. Read_receipt requires exact context and phase; retained e414 descriptor/receipt is not a substitute."
+    },
+    {
+      "lines": "320-378",
+      "finding": "Seal requires actual current BFT log marker plus the preceding producer's independently enforced successful exit, exactly one original host/test descriptor and current product identities. Code explicitly distinguishes reused validated compiler products from fresh compilation."
+    },
+    {
+      "lines": "381-394",
+      "finding": "Admit re-inspects the original current Products and requires the exact owned simulator run identity before returning that original descriptor path."
+    },
+    {
+      "lines": "301-317",
+      "finding": "Product identity in this helper covers Info.plist, executable and optional debug dylib for host/test. It does not enumerate nested frameworks/resources, validate codesign or resolve DYLD injection libraries."
+    },
+    {
+      "lines": "workflow2682-2694",
+      "finding": "Original workflow prunes a separate SimulatorRuntimeApp copy. The candidate correctly keeps the hosted unit path under original Build/Products; the pruned UI copy must not replace it."
+    }
+  ],
+  "planAcceptanceRemaining": [
+    "Actual original current resolution/lock and whole BFT still required; historical Debug/Release custody is reusable input evidence only",
+    "Plan separately requires current nested signatures and real XCTest support/loader closure; current_unit seal alone cannot discharge those requirements",
+    "Original native exit0, actual selected15cases, resource/source fences and owned closure remain unexecuted/unadmitted"
+  ],
+  "scopeLimits": [
+    "No review of4a product helper semantics or whole761app/278unit source",
+    "No Mac scan/cache copy/resolve/build/sign/simulator/test performed",
+    "No repeat of source routing tests or any accepted native gate"
+  ],
+  "nativeActions": 0
+}

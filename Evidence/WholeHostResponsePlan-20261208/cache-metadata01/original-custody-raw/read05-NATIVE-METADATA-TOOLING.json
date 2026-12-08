@@ -1,0 +1,2310 @@
+{
+  "architecture": "arm64",
+  "boundary": "Build tooling inputs only; no native runtime or XCTest execution.",
+  "compilerFiles": {
+    "lib/clang/17/include/__clang_cuda_builtin_vars.h": {
+      "bytes": 4892,
+      "mode": "0o644",
+      "sha256": "32d445ec643c5802efbd54d41e4e8bff952436586d992fc0f91258238cb6e115"
+    },
+    "lib/clang/17/include/__clang_cuda_cmath.h": {
+      "bytes": 18493,
+      "mode": "0o644",
+      "sha256": "e44c1e33315864e0906e901d76257ed1c17c4ffc25cb944e4223248e59adb815"
+    },
+    "lib/clang/17/include/__clang_cuda_complex_builtins.h": {
+      "bytes": 9581,
+      "mode": "0o644",
+      "sha256": "2030f2976a00a8894b1434d72c2108210a60b6726550c97e8f78c09445bccce9"
+    },
+    "lib/clang/17/include/__clang_cuda_device_functions.h": {
+      "bytes": 58044,
+      "mode": "0o644",
+      "sha256": "8727b2ade382ad78728a4c3e3583b100782f46bd0adda3a129db17e3ccc08687"
+    },
+    "lib/clang/17/include/__clang_cuda_intrinsics.h": {
+      "bytes": 30644,
+      "mode": "0o644",
+      "sha256": "78514adb59106d2d161ec2e019d1cc78d5ba78bf1b8f66fb0256390ae6da1b6f"
+    },
+    "lib/clang/17/include/__clang_cuda_libdevice_declares.h": {
+      "bytes": 22396,
+      "mode": "0o644",
+      "sha256": "31094b702f0843b6db1d86749dc43cfdc505a5d7358b5ad6bdc35a7e8ecbd2d3"
+    },
+    "lib/clang/17/include/__clang_cuda_math.h": {
+      "bytes": 16372,
+      "mode": "0o644",
+      "sha256": "c6c410358359307510ffa1b3906ee7e8dd4003ee1e1143217a26431f0937dc30"
+    },
+    "lib/clang/17/include/__clang_cuda_math_forward_declares.h": {
+      "bytes": 8469,
+      "mode": "0o644",
+      "sha256": "e8a11354786957de82d0887958cec963ee614d953dcbd1cfcee2376cda9fef64"
+    },
+    "lib/clang/17/include/__clang_cuda_runtime_wrapper.h": {
+      "bytes": 18029,
+      "mode": "0o644",
+      "sha256": "c9caa8175918bfbcf82062730e900fb9b4aa699fe4271ef7abbd7e0fb5548c73"
+    },
+    "lib/clang/17/include/__clang_cuda_texture_intrinsics.h": {
+      "bytes": 32624,
+      "mode": "0o644",
+      "sha256": "2fe5e66298eb022571302cfff75fce249234b59b229d6d0b68b4d9e629f736de"
+    },
+    "lib/clang/17/include/__clang_hip_cmath.h": {
+      "bytes": 26969,
+      "mode": "0o644",
+      "sha256": "2123aa3edd0b40d2bc5994e71aae0d1965f361226c9e4eb67febda2a29bd19ef"
+    },
+    "lib/clang/17/include/__clang_hip_libdevice_declares.h": {
+      "bytes": 20346,
+      "mode": "0o644",
+      "sha256": "a50271d3960793d86c75dfdebc973cd060dcdffa960ce42086aa8b6f302adf05"
+    },
+    "lib/clang/17/include/__clang_hip_math.h": {
+      "bytes": 32729,
+      "mode": "0o644",
+      "sha256": "218b1f09b2327d7bbd11534a4a6bba93ea990d1cc218177dbb36e2ff74b362ac"
+    },
+    "lib/clang/17/include/__clang_hip_runtime_wrapper.h": {
+      "bytes": 4757,
+      "mode": "0o644",
+      "sha256": "3abf3e8d77e6b5d65fdb9317449b6c87169207ca58c93c3a2e99f35bcd657132"
+    },
+    "lib/clang/17/include/__clang_hip_stdlib.h": {
+      "bytes": 1223,
+      "mode": "0o644",
+      "sha256": "d9a92fd8cb4712d4bf51082cf094cd6ea83d00974ecb7471dc421574693e0398"
+    },
+    "lib/clang/17/include/__stdarg___gnuc_va_list.h": {
+      "bytes": 467,
+      "mode": "0o644",
+      "sha256": "feca975bfdfb254d17458a8e3d51f8ad6d9bdc9fd6287727f0f8b2fb81fcb0b0"
+    },
+    "lib/clang/17/include/__stdarg___va_copy.h": {
+      "bytes": 445,
+      "mode": "0o644",
+      "sha256": "f0a8d3c963338173f2d57b2cbc209dde38c90536107b15eb0cf78166d4caee1f"
+    },
+    "lib/clang/17/include/__stdarg_header_macro.h": {
+      "bytes": 417,
+      "mode": "0o644",
+      "sha256": "7b3fbcc442af2508f36bb2dc98d9ad2b8a1f5c0f5333394fb2159c8bd5ecd5b8"
+    },
+    "lib/clang/17/include/__stdarg_va_arg.h": {
+      "bytes": 948,
+      "mode": "0o644",
+      "sha256": "7321d20a62572bb52821552ec3b922c3568ee2f451bb652ecbee02a02d78f533"
+    },
+    "lib/clang/17/include/__stdarg_va_copy.h": {
+      "bytes": 451,
+      "mode": "0o644",
+      "sha256": "bb195f56cb08d4cee6a60bd9f62f34466e8ac4f89f6fed043b044cb2f7ead010"
+    },
+    "lib/clang/17/include/__stdarg_va_list.h": {
+      "bytes": 448,
+      "mode": "0o644",
+      "sha256": "81c3055f7033e26e7f53705653bc9d69b5202f25c2692e03b3a4f77ff44a7d76"
+    },
+    "lib/clang/17/include/__stddef_header_macro.h": {
+      "bytes": 417,
+      "mode": "0o644",
+      "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc"
+    },
+    "lib/clang/17/include/__stddef_max_align_t.h": {
+      "bytes": 857,
+      "mode": "0o644",
+      "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f"
+    },
+    "lib/clang/17/include/__stddef_null.h": {
+      "bytes": 876,
+      "mode": "0o644",
+      "sha256": "e9474ad7a936da2de5db4a81aa0f669c0da0a133be93babf45fd306dce60f0b2"
+    },
+    "lib/clang/17/include/__stddef_nullptr_t.h": {
+      "bytes": 1113,
+      "mode": "0o644",
+      "sha256": "fe942c9a26814fd05bdb2f563bedb19eb9c859f54997be557cf3cf9200f71a65"
+    },
+    "lib/clang/17/include/__stddef_offsetof.h": {
+      "bytes": 708,
+      "mode": "0o644",
+      "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f"
+    },
+    "lib/clang/17/include/__stddef_ptrdiff_t.h": {
+      "bytes": 717,
+      "mode": "0o644",
+      "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43"
+    },
+    "lib/clang/17/include/__stddef_rsize_t.h": {
+      "bytes": 710,
+      "mode": "0o644",
+      "sha256": "132339d4f07e852bf2d879bc91c4ccdfcf08c581c7c97f6f3794510e0bdda7bd"
+    },
+    "lib/clang/17/include/__stddef_size_t.h": {
+      "bytes": 708,
+      "mode": "0o644",
+      "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad"
+    },
+    "lib/clang/17/include/__stddef_unreachable.h": {
+      "bytes": 735,
+      "mode": "0o644",
+      "sha256": "bba07c327f8168f37b266a19aed625e0fa633a25cabef4f54f21faf3df5522b8"
+    },
+    "lib/clang/17/include/__stddef_wchar_t.h": {
+      "bytes": 853,
+      "mode": "0o644",
+      "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001"
+    },
+    "lib/clang/17/include/__stddef_wint_t.h": {
+      "bytes": 443,
+      "mode": "0o644",
+      "sha256": "f2ededa38c5454397242aceaefa65b42b292a1b3cc258e7ca6e216f146e51f0d"
+    },
+    "lib/clang/17/include/__wmmintrin_aes.h": {
+      "bytes": 5269,
+      "mode": "0o644",
+      "sha256": "c72344a1e5874d3af7049ecdccae91304cc5c2b619776947434e49904f5f03a1"
+    },
+    "lib/clang/17/include/__wmmintrin_pclmul.h": {
+      "bytes": 2036,
+      "mode": "0o644",
+      "sha256": "0492aed7e0731e9d5d83bca76ef338223d3ae9c89d38f7600b7294465b6ebfdc"
+    },
+    "lib/clang/17/include/adxintrin.h": {
+      "bytes": 7543,
+      "mode": "0o644",
+      "sha256": "0d79a6819d3c8c12fd55c059adecd71380597cea153daedd291e04c4d2380111"
+    },
+    "lib/clang/17/include/altivec.h": {
+      "bytes": 714057,
+      "mode": "0o644",
+      "sha256": "aaaf96d7ecad0166929549913867c1bf1f44dc6a109fc7086abe42b752ae5889"
+    },
+    "lib/clang/17/include/ammintrin.h": {
+      "bytes": 7723,
+      "mode": "0o644",
+      "sha256": "0f8570e296b827cf320d6ca93fd36f5d66e4a543843a3a2d70b088cdd8a60270"
+    },
+    "lib/clang/17/include/amxcomplexintrin.h": {
+      "bytes": 6973,
+      "mode": "0o644",
+      "sha256": "573736da7259cd04cda142815072832bb7486db2336a3eec59ee471ed90a61b6"
+    },
+    "lib/clang/17/include/amxfp16intrin.h": {
+      "bytes": 1862,
+      "mode": "0o644",
+      "sha256": "8d01b795391b693e6dfe564b2ff8ff9ea78a961eff6ee9f52b3c9150123dc8de"
+    },
+    "lib/clang/17/include/amxintrin.h": {
+      "bytes": 21622,
+      "mode": "0o644",
+      "sha256": "b2f5b24a9831c7a2274122f627edfe6111b9b980fa0fbf05185d66eced110861"
+    },
+    "lib/clang/17/include/arm64intr.h": {
+      "bytes": 993,
+      "mode": "0o644",
+      "sha256": "183845bfa6f0bae53748d5706568fe3d8830c5c720823152eacb107e7c234046"
+    },
+    "lib/clang/17/include/arm_acle.h": {
+      "bytes": 26271,
+      "mode": "0o644",
+      "sha256": "d16df987c4de19c6cc30bb8bad0674268d96762f41e3c4dfcf6d216b1c63b3e5"
+    },
+    "lib/clang/17/include/arm_bf16.h": {
+      "bytes": 548,
+      "mode": "0o644",
+      "sha256": "87f7bc1cb7aa53a85347bd4e1855cccd45599408bb106e66515519c1033a6a3d"
+    },
+    "lib/clang/17/include/arm_cde.h": {
+      "bytes": 33450,
+      "mode": "0o644",
+      "sha256": "486e75376c1cd42b4579d342fe776591520a50b1a8ae4b9ed005d7a895fdf490"
+    },
+    "lib/clang/17/include/arm_cmse.h": {
+      "bytes": 6357,
+      "mode": "0o644",
+      "sha256": "75b8a5a66726f8c4e8fc329b7b98b21977e2033ce2c95f362d624d0cc6d8a773"
+    },
+    "lib/clang/17/include/arm_fp16.h": {
+      "bytes": 17325,
+      "mode": "0o644",
+      "sha256": "a7f77c7ac05490f87a060b46af522d49e6854cf01da7ac92c80a7b4a70342700"
+    },
+    "lib/clang/17/include/arm_mve.h": {
+      "bytes": 1554929,
+      "mode": "0o644",
+      "sha256": "8e6fa1bb91c0e5403e6f6152380b4ff318833028b0d4e9c91911e4dd107bd762"
+    },
+    "lib/clang/17/include/arm_neon.h": {
+      "bytes": 2573635,
+      "mode": "0o644",
+      "sha256": "7e347643c485383098196804b863a01d3ece143d434b83ef8439c2f8bb2fbc0f"
+    },
+    "lib/clang/17/include/arm_neon_sve_bridge.h": {
+      "bytes": 9708,
+      "mode": "0o644",
+      "sha256": "9a0e636549d26df39bec2dfcb9eb1110744972ede03bab2a52187e1b7d87bfee"
+    },
+    "lib/clang/17/include/arm_sme_draft_spec_subject_to_change.h": {
+      "bytes": 61643,
+      "mode": "0o644",
+      "sha256": "d2ee24200c5e4bafc6ff3b7f15d67abf4275b2f47bd026854249da26447cf6e0"
+    },
+    "lib/clang/17/include/arm_sve.h": {
+      "bytes": 1588164,
+      "mode": "0o644",
+      "sha256": "d0cbf9125ff4a8ad245b5a5db97e2ffa66b79ccf8e9d3026a02798444dcf886a"
+    },
+    "lib/clang/17/include/armintr.h": {
+      "bytes": 843,
+      "mode": "0o644",
+      "sha256": "6bc077ccfe4c9f230f37a1b7803ca1706850d288a18d505323a520eebab57311"
+    },
+    "lib/clang/17/include/avx2intrin.h": {
+      "bytes": 191451,
+      "mode": "0o644",
+      "sha256": "d208981408c32e40e9de74d7d311271e67a456ad3e3e98bbc4162054d98149a7"
+    },
+    "lib/clang/17/include/avx512bf16intrin.h": {
+      "bytes": 10764,
+      "mode": "0o644",
+      "sha256": "56609342393fcfe00d0fb4686f81ed53e300f79b1b5bdb593749687f85f848b8"
+    },
+    "lib/clang/17/include/avx512bitalgintrin.h": {
+      "bytes": 2466,
+      "mode": "0o644",
+      "sha256": "4cf4247cf89ece88e236778aa9fa149e7c01efcc11b132e728cb9d590220a9ff"
+    },
+    "lib/clang/17/include/avx512bwintrin.h": {
+      "bytes": 77140,
+      "mode": "0o644",
+      "sha256": "5d571a143e71c65c358a166bdcfb1e795cb9cf7bc663faa5d95eb1d49fcfbb29"
+    },
+    "lib/clang/17/include/avx512cdintrin.h": {
+      "bytes": 4214,
+      "mode": "0o644",
+      "sha256": "39215eb1f52701128679459904e8f1bc884a091d5087f2f9b99c1f411105a30c"
+    },
+    "lib/clang/17/include/avx512dqintrin.h": {
+      "bytes": 60163,
+      "mode": "0o644",
+      "sha256": "09e10a063b92865aabdfcb0ff3cb9fb95d8b5d425f1b37d3bd7b95c11c778bd0"
+    },
+    "lib/clang/17/include/avx512erintrin.h": {
+      "bytes": 12115,
+      "mode": "0o644",
+      "sha256": "93dbca3038b63ecad8b043cc6fdb1caf226b9c509e41b2876987a2aa1524540b"
+    },
+    "lib/clang/17/include/avx512fintrin.h": {
+      "bytes": 391827,
+      "mode": "0o644",
+      "sha256": "b79bd9a233a56669a7f6c73c81768177d12f89c83298cdfb0420c677e980413a"
+    },
+    "lib/clang/17/include/avx512fp16intrin.h": {
+      "bytes": 160391,
+      "mode": "0o644",
+      "sha256": "71b67a16d1c121035ddf95b01521aaffd9e873cc2c0bd604109ddbbe34a214c1"
+    },
+    "lib/clang/17/include/avx512ifmaintrin.h": {
+      "bytes": 2547,
+      "mode": "0o644",
+      "sha256": "8dcddd4041c61382b482f84edcfca3e9c8a1c2dea27d8f55c8d0edcad56b9196"
+    },
+    "lib/clang/17/include/avx512ifmavlintrin.h": {
+      "bytes": 4416,
+      "mode": "0o644",
+      "sha256": "423abc513c80a94c0beb804532bd0fed4c1d4a0c00f32f8de18c630ac67f7687"
+    },
+    "lib/clang/17/include/avx512pfintrin.h": {
+      "bytes": 4634,
+      "mode": "0o644",
+      "sha256": "72a3fcc690edd406b03815f4b0d6869095d5a4b48acb840a4f3a36a024f568d1"
+    },
+    "lib/clang/17/include/avx512vbmi2intrin.h": {
+      "bytes": 13485,
+      "mode": "0o644",
+      "sha256": "daa3a070fe341724b71b5ecfcb92b7619c27f3df53120d790a91d903c15a1188"
+    },
+    "lib/clang/17/include/avx512vbmiintrin.h": {
+      "bytes": 3808,
+      "mode": "0o644",
+      "sha256": "3e0ac7257f76c7e9fbb0f7ff17e9a4ef3fb67a2b35e5ab4f557f161382e85886"
+    },
+    "lib/clang/17/include/avx512vbmivlintrin.h": {
+      "bytes": 7107,
+      "mode": "0o644",
+      "sha256": "052e0dafeaa4f8b21d8987d43203c6e1e4ff26998b5c73dab75d8ad1a9346d04"
+    },
+    "lib/clang/17/include/avx512vlbf16intrin.h": {
+      "bytes": 19674,
+      "mode": "0o644",
+      "sha256": "850f7664822b39a8298b99fd0b3f9a31ef74caa73af58956f5cdb8135df07c57"
+    },
+    "lib/clang/17/include/avx512vlbitalgintrin.h": {
+      "bytes": 4333,
+      "mode": "0o644",
+      "sha256": "f75e040aa83f3207c1e2e5dc74bfea5c2b460419837b9d23e03132d2bb10e2ad"
+    },
+    "lib/clang/17/include/avx512vlbwintrin.h": {
+      "bytes": 124174,
+      "mode": "0o644",
+      "sha256": "ea97efc411f66e5daa48b82e9905becf5f55fc9941197c383730e95f53b266b3"
+    },
+    "lib/clang/17/include/avx512vlcdintrin.h": {
+      "bytes": 7842,
+      "mode": "0o644",
+      "sha256": "7a594d1213fb4d4bd03afc97777635478eeefa9a4482ab66e028da0eeaa21546"
+    },
+    "lib/clang/17/include/avx512vldqintrin.h": {
+      "bytes": 47527,
+      "mode": "0o644",
+      "sha256": "5de928fa70495242cc7c919d52f2b2752e3340b7fa76396a5983f2b9e93da2a6"
+    },
+    "lib/clang/17/include/avx512vlfp16intrin.h": {
+      "bytes": 87561,
+      "mode": "0o644",
+      "sha256": "300f9afb8e759b7da5b3c20d5f151f70a389806609591fb466679c90fb8ba186"
+    },
+    "lib/clang/17/include/avx512vlintrin.h": {
+      "bytes": 330021,
+      "mode": "0o644",
+      "sha256": "4c3c590a28417bffba2cdd7b78fabf7f5f716769004858e41449410425ae13fe"
+    },
+    "lib/clang/17/include/avx512vlvbmi2intrin.h": {
+      "bytes": 26339,
+      "mode": "0o644",
+      "sha256": "531b952aff1d364027f36cba7e4fed472948d759b07b24a0441f1ff5f377ec4b"
+    },
+    "lib/clang/17/include/avx512vlvnniintrin.h": {
+      "bytes": 13440,
+      "mode": "0o644",
+      "sha256": "dec34cf890f2b9acc8dc0b1072937a95a73d991376b3316597887616bef1f074"
+    },
+    "lib/clang/17/include/avx512vlvp2intersectintrin.h": {
+      "bytes": 4550,
+      "mode": "0o644",
+      "sha256": "d4fbb66dd2c96bc5d69c82feeb83593bf16bde3ad96080d482e0ac93c99618bd"
+    },
+    "lib/clang/17/include/avx512vnniintrin.h": {
+      "bytes": 4316,
+      "mode": "0o644",
+      "sha256": "888e4841151e80a6bbd0489afb4ffa6f113138eaff5d0426429c7f5eb5a1feb2"
+    },
+    "lib/clang/17/include/avx512vp2intersectintrin.h": {
+      "bytes": 2974,
+      "mode": "0o644",
+      "sha256": "fafa6d348c54be9c20184a059c56f845e2a0ce8437bfec2839fbae1d47ae6567"
+    },
+    "lib/clang/17/include/avx512vpopcntdqintrin.h": {
+      "bytes": 2043,
+      "mode": "0o644",
+      "sha256": "b22579086ee72cb395bcfc465045731c88a58e4c1d89a06044c2361f7e396e2a"
+    },
+    "lib/clang/17/include/avx512vpopcntdqvlintrin.h": {
+      "bytes": 3390,
+      "mode": "0o644",
+      "sha256": "36700850c5e2d6b8b03b1b2305001547e0060fcb3fe713f35d49203245a7801d"
+    },
+    "lib/clang/17/include/avxifmaintrin.h": {
+      "bytes": 5886,
+      "mode": "0o644",
+      "sha256": "67de2a399146be4d56423b1a1aa15792314db2fab075186c2dcb90d5d11719b6"
+    },
+    "lib/clang/17/include/avxintrin.h": {
+      "bytes": 200097,
+      "mode": "0o644",
+      "sha256": "dc887eee446ac3f77f566b12a25bf8b875039e0680f0ec5f4f8373ef963d225e"
+    },
+    "lib/clang/17/include/avxneconvertintrin.h": {
+      "bytes": 14432,
+      "mode": "0o644",
+      "sha256": "05482a9fb775e9595b1bdcc0b822cde959296b6cdaf57d116d716df6a118c91a"
+    },
+    "lib/clang/17/include/avxvnniint16intrin.h": {
+      "bytes": 17832,
+      "mode": "0o644",
+      "sha256": "7a4e239f9c3aa2dd6e94acd2a96e500159f391dd931f9d3ead0f4104491469a9"
+    },
+    "lib/clang/17/include/avxvnniint8intrin.h": {
+      "bytes": 19120,
+      "mode": "0o644",
+      "sha256": "4a9629e80a3a4d63044264e48598d7d9df53951c45d361db30ad0bdeee2bc889"
+    },
+    "lib/clang/17/include/avxvnniintrin.h": {
+      "bytes": 10690,
+      "mode": "0o644",
+      "sha256": "0e8b2996074f83b42d62c49ab8333754d1d492dcae48908ab9fd7b4a0a05bc9d"
+    },
+    "lib/clang/17/include/bmi2intrin.h": {
+      "bytes": 7256,
+      "mode": "0o644",
+      "sha256": "c7f02c68da223d986c137eeb956fcb57ead4ba223b421508c71fa2a0df947d89"
+    },
+    "lib/clang/17/include/bmiintrin.h": {
+      "bytes": 14455,
+      "mode": "0o644",
+      "sha256": "f6211e61a72c57845bae247dd4811f4825bc1bee2aa7bf08885a703570948afd"
+    },
+    "lib/clang/17/include/builtins.h": {
+      "bytes": 741,
+      "mode": "0o644",
+      "sha256": "883d4b1d51b7e47e625c6203bb3aeb34df23d76ef343ae08e0a83c96e8fea11d"
+    },
+    "lib/clang/17/include/cet.h": {
+      "bytes": 1527,
+      "mode": "0o644",
+      "sha256": "23568727f480e5701af3f7371d38680952e33264d9f184843353b87f583a2a9a"
+    },
+    "lib/clang/17/include/cetintrin.h": {
+      "bytes": 3351,
+      "mode": "0o644",
+      "sha256": "ec1203e06e12b4a21944443330eab3a968b1048d429470c4ee0236b7ddfa39e7"
+    },
+    "lib/clang/17/include/cldemoteintrin.h": {
+      "bytes": 1207,
+      "mode": "0o644",
+      "sha256": "bc5d9530ed13a5fc22ddc26f72f695d225053462bf06783a95a3532e0fcebe0c"
+    },
+    "lib/clang/17/include/clflushoptintrin.h": {
+      "bytes": 1193,
+      "mode": "0o644",
+      "sha256": "930b1feb5f02450e0f75228cdaaf380f18557fee8ea64d7d8dd7268edfb50656"
+    },
+    "lib/clang/17/include/clwbintrin.h": {
+      "bytes": 1229,
+      "mode": "0o644",
+      "sha256": "c014c43c1fc700e529fa5f0df8504af8c03bf21609ded625526ada7a1833ca08"
+    },
+    "lib/clang/17/include/clzerointrin.h": {
+      "bytes": 1220,
+      "mode": "0o644",
+      "sha256": "3ae5138554f982a100b937124ec5bb914620e1a4dfd9e57fc89689428d5bb100"
+    },
+    "lib/clang/17/include/cmpccxaddintrin.h": {
+      "bytes": 2383,
+      "mode": "0o644",
+      "sha256": "bb77dced91ba2706b64755bed994b46f012d05910e1966bc955e3317fa1e6f67"
+    },
+    "lib/clang/17/include/cpuid.h": {
+      "bytes": 11272,
+      "mode": "0o644",
+      "sha256": "7f2d6f1ff574964ec283f167256d04441035b0fca6f7eeb68c497fa597ca57d2"
+    },
+    "lib/clang/17/include/crc32intrin.h": {
+      "bytes": 3347,
+      "mode": "0o644",
+      "sha256": "0f73e381b39e4718f70159158faa3da510769bb16120ec23f35bdcff14d34cb1"
+    },
+    "lib/clang/17/include/cuda_wrappers/algorithm": {
+      "bytes": 4612,
+      "mode": "0o644",
+      "sha256": "051d51f39814a419de6dd4bbd8c964a30fd6ff68a60f96158e0af7ee2ca12c6e"
+    },
+    "lib/clang/17/include/cuda_wrappers/bits/basic_string.h": {
+      "bytes": 352,
+      "mode": "0o644",
+      "sha256": "f9aacc58217e4d682054c9bc79a855f66484c7c4941049442823c4e2fc5911ff"
+    },
+    "lib/clang/17/include/cuda_wrappers/bits/basic_string.tcc": {
+      "bytes": 354,
+      "mode": "0o644",
+      "sha256": "109eae76b6c4bd234c104ecc0966881ecb82a8da20505d6802ccf2aa2f5a78de"
+    },
+    "lib/clang/17/include/cuda_wrappers/bits/shared_ptr_base.h": {
+      "bytes": 355,
+      "mode": "0o644",
+      "sha256": "51984393c2035f289bf533c0539b40bb616833a4315380e9a7ca338282b272da"
+    },
+    "lib/clang/17/include/cuda_wrappers/cmath": {
+      "bytes": 3544,
+      "mode": "0o644",
+      "sha256": "11892958957baea536b67436a8ac8cf375abe551685d244a0e8973417af24320"
+    },
+    "lib/clang/17/include/cuda_wrappers/complex": {
+      "bytes": 3618,
+      "mode": "0o644",
+      "sha256": "fd4be2fd14eb31ba883593b450f7587af2914c0faf76073fa8c8d4a507822a7c"
+    },
+    "lib/clang/17/include/cuda_wrappers/new": {
+      "bytes": 3665,
+      "mode": "0o644",
+      "sha256": "5a04f8a86e6b9018066ebfd85b7323c11ea9d17cae9923637246b6e46c850a73"
+    },
+    "lib/clang/17/include/emmintrin.h": {
+      "bytes": 197265,
+      "mode": "0o644",
+      "sha256": "c755a2c1e58758da227450e5120d4b23b6b08cca1d202639b4f90a76ccd0baa4"
+    },
+    "lib/clang/17/include/enqcmdintrin.h": {
+      "bytes": 2167,
+      "mode": "0o644",
+      "sha256": "024a79176d11b3646aa6d3648c61cead39086228178ed1138990bd861c0818f5"
+    },
+    "lib/clang/17/include/f16cintrin.h": {
+      "bytes": 5524,
+      "mode": "0o644",
+      "sha256": "835f822dd6d88ad7f2b14b5c82255c1f124dc850e305df53f6edabe894280357"
+    },
+    "lib/clang/17/include/float.h": {
+      "bytes": 5599,
+      "mode": "0o644",
+      "sha256": "e280128c11c3a4e53aa70dcba811f559c326f8752a60f553be54569af93c1e34"
+    },
+    "lib/clang/17/include/fma4intrin.h": {
+      "bytes": 6986,
+      "mode": "0o644",
+      "sha256": "c605b5d80947d945b925ca0ed79adc98c190ddc2b4e82fcee284caffe5288361"
+    },
+    "lib/clang/17/include/fmaintrin.h": {
+      "bytes": 29081,
+      "mode": "0o644",
+      "sha256": "f90bb5dc19e04eebd90888030ed28f158e5b55d8bff7ca2021b503e7ead774e2"
+    },
+    "lib/clang/17/include/fxsrintrin.h": {
+      "bytes": 2890,
+      "mode": "0o644",
+      "sha256": "892f1f63664e34c69497333eae7495f217db9ad0b4975d13c4967faec481ce04"
+    },
+    "lib/clang/17/include/gfniintrin.h": {
+      "bytes": 7747,
+      "mode": "0o644",
+      "sha256": "e4de065bf2263b645b442fe20e00a1c5b3c107db4d401135b9c37fa949cc46ad"
+    },
+    "lib/clang/17/include/hexagon_circ_brev_intrinsics.h": {
+      "bytes": 15966,
+      "mode": "0o644",
+      "sha256": "a1e5a7d54a47697707d54edf31b6c3eef0c3593cff2a15bb9319238b08d54be7"
+    },
+    "lib/clang/17/include/hexagon_protos.h": {
+      "bytes": 383410,
+      "mode": "0o644",
+      "sha256": "0b130e0b52feb7074551b2389648a0fdc790784bb875e4f21fe47c9b0899fc8b"
+    },
+    "lib/clang/17/include/hexagon_types.h": {
+      "bytes": 133459,
+      "mode": "0o644",
+      "sha256": "260b7090ef4ec87a49cc2908ffccff518e663304e430ca65604d0bf8a153d5aa"
+    },
+    "lib/clang/17/include/hresetintrin.h": {
+      "bytes": 1395,
+      "mode": "0o644",
+      "sha256": "ea5012c0fe5e8818863fb65104783772f21dd278f5b4880e98451bb5d70f550a"
+    },
+    "lib/clang/17/include/htmintrin.h": {
+      "bytes": 6283,
+      "mode": "0o644",
+      "sha256": "8f422a3313386d8767bfb89955928e32687e5dbd0698c8451f52969b21ca4e2f"
+    },
+    "lib/clang/17/include/htmxlintrin.h": {
+      "bytes": 9225,
+      "mode": "0o644",
+      "sha256": "d42ffa98cdceb028ed7497e5245711d5667540b70f865697ffa5a1d42155807a"
+    },
+    "lib/clang/17/include/hvx_hexagon_protos.h": {
+      "bytes": 260359,
+      "mode": "0o644",
+      "sha256": "38f764f7484f660ff47258110a9e0917446ba61213d81f0ec8f5510d3140fae6"
+    },
+    "lib/clang/17/include/ia32intrin.h": {
+      "bytes": 13029,
+      "mode": "0o644",
+      "sha256": "905ea09f3fb2a8851115669e9e9691923fcaf64906a10b7ea1c0e629ae4b7718"
+    },
+    "lib/clang/17/include/immintrin.h": {
+      "bytes": 24135,
+      "mode": "0o644",
+      "sha256": "d7bd951c501ef5b053ab69c08d8d03af51baf28d299a13ac70349e33fbc7efe1"
+    },
+    "lib/clang/17/include/intrin.h": {
+      "bytes": 28895,
+      "mode": "0o644",
+      "sha256": "7da6dbc2ba565a378a12e69b0c4833285d6a575ac418563f90bd2043cc9796ce"
+    },
+    "lib/clang/17/include/inttypes.h": {
+      "bytes": 2316,
+      "mode": "0o644",
+      "sha256": "2e3f056bf2e039b2dd296ab464651248543a203bd0463cc6c8617532bb3460b7"
+    },
+    "lib/clang/17/include/invpcidintrin.h": {
+      "bytes": 764,
+      "mode": "0o644",
+      "sha256": "70f32ed90521d7135aa2b96e6fef366e9793ad99caf6fb5e0ec188be1fa6b7ed"
+    },
+    "lib/clang/17/include/iso646.h": {
+      "bytes": 656,
+      "mode": "0o644",
+      "sha256": "174b578786a20e17b3371283d05dc956ab7bfe87a9f092fd21370bb8430dfa05"
+    },
+    "lib/clang/17/include/keylockerintrin.h": {
+      "bytes": 18409,
+      "mode": "0o644",
+      "sha256": "e86a8ba9d7a9064849e9bc8b35886b42526651fb95629c6c0dbf8f92a37b7730"
+    },
+    "lib/clang/17/include/larchintrin.h": {
+      "bytes": 7992,
+      "mode": "0o644",
+      "sha256": "59a08e28bafa11a478ec6f1f2dcd2e16dc75139508e9a16fc9722e8084d7a145"
+    },
+    "lib/clang/17/include/limits.h": {
+      "bytes": 3695,
+      "mode": "0o644",
+      "sha256": "c4c31a1dc48c734a5de2d3711bced3936d174db0a83bf546713993c27d5c3ac8"
+    },
+    "lib/clang/17/include/llvm_libc_wrappers/ctype.h": {
+      "bytes": 2241,
+      "mode": "0o644",
+      "sha256": "7d31bfe5fd3f6573bd161467e467c6921f6ef6497f5e8c72bc12f233ec10f371"
+    },
+    "lib/clang/17/include/llvm_libc_wrappers/inttypes.h": {
+      "bytes": 954,
+      "mode": "0o644",
+      "sha256": "11cee61d1b4155f3ebc9a084dab327c6522a73fe6ebad86e819d4691e1a94724"
+    },
+    "lib/clang/17/include/llvm_libc_wrappers/stdio.h": {
+      "bytes": 936,
+      "mode": "0o644",
+      "sha256": "e28584223897bb2f77ad62db8921ba8933bc1b8ec5e3704b8c59be3a0dec439d"
+    },
+    "lib/clang/17/include/llvm_libc_wrappers/stdlib.h": {
+      "bytes": 1338,
+      "mode": "0o644",
+      "sha256": "636189d34df01981dedaba5d98ce40346560180ddb1800b4926edaf241b90fcd"
+    },
+    "lib/clang/17/include/llvm_libc_wrappers/string.h": {
+      "bytes": 1167,
+      "mode": "0o644",
+      "sha256": "076a51dc07d6add557b8a835da633f7877cb8be6f94db248e527e5039359bac5"
+    },
+    "lib/clang/17/include/lwpintrin.h": {
+      "bytes": 5115,
+      "mode": "0o644",
+      "sha256": "485b84552e9163bd7362e6353d5b2a5a3bce9c45d385d0c3224ad1ec543e790c"
+    },
+    "lib/clang/17/include/lzcntintrin.h": {
+      "bytes": 3252,
+      "mode": "0o644",
+      "sha256": "1fffe056b3a6edbb765ae6e7d652610cc27841ef434241dd5b87a265f2063041"
+    },
+    "lib/clang/17/include/mm3dnow.h": {
+      "bytes": 4608,
+      "mode": "0o644",
+      "sha256": "78298363b72430c100430018ca0f04309325960ed9921cb720bc8bec01dfe8b7"
+    },
+    "lib/clang/17/include/mm_malloc.h": {
+      "bytes": 1929,
+      "mode": "0o644",
+      "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af"
+    },
+    "lib/clang/17/include/mmintrin.h": {
+      "bytes": 57322,
+      "mode": "0o644",
+      "sha256": "f8c73b05f44507b207c8de8d858330567026375869b54dc053c4ecdc0c255082"
+    },
+    "lib/clang/17/include/module.modulemap": {
+      "bytes": 6638,
+      "mode": "0o644",
+      "sha256": "07d0d15d9a9e92481b9d0b12317152f8c8378b7fcf2f45ede25d2698fb3433d5"
+    },
+    "lib/clang/17/include/movdirintrin.h": {
+      "bytes": 1612,
+      "mode": "0o644",
+      "sha256": "ae4691076535aefa2a2c465e13e3873d29e1dcf7a6d12faf5f631a54ae7c77f8"
+    },
+    "lib/clang/17/include/msa.h": {
+      "bytes": 25615,
+      "mode": "0o644",
+      "sha256": "1283e2b1437a068ce0d0d287b541df50badb5ea1781d79c173db7a672c0e0d80"
+    },
+    "lib/clang/17/include/mwaitxintrin.h": {
+      "bytes": 2244,
+      "mode": "0o644",
+      "sha256": "e7dc6d77422aa1fcd6f26126dd98f6a88b2ff506ed75fd1538cc4b2aaf33ef8d"
+    },
+    "lib/clang/17/include/nmmintrin.h": {
+      "bytes": 709,
+      "mode": "0o644",
+      "sha256": "cd7b51a1c33c7e7d710f070315e7bc034757ea6be9e6804864cf159c79f48d54"
+    },
+    "lib/clang/17/include/opencl-c-base.h": {
+      "bytes": 31104,
+      "mode": "0o644",
+      "sha256": "a68a9485d362389bd2431fc41e45bb3944e3ae09eee071d05a6bc75521c5128e"
+    },
+    "lib/clang/17/include/opencl-c.h": {
+      "bytes": 895375,
+      "mode": "0o644",
+      "sha256": "92425955d27a4f703fc88671c4ae6722fcdbf77d61c3b0f1df13c4310bec6b37"
+    },
+    "lib/clang/17/include/openmp_wrappers/__clang_openmp_device_functions.h": {
+      "bytes": 2609,
+      "mode": "0o644",
+      "sha256": "c30681ff95a7d003b82121008aa35db15286d24656c6bfee153372d31a3fb947"
+    },
+    "lib/clang/17/include/openmp_wrappers/cmath": {
+      "bytes": 5252,
+      "mode": "0o644",
+      "sha256": "052989456d879273582078395cd708e0dfed787d98cc715bca0c26f1eec0a15d"
+    },
+    "lib/clang/17/include/openmp_wrappers/complex": {
+      "bytes": 1802,
+      "mode": "0o644",
+      "sha256": "c1448d113395586b11c357506f9a8dc207acf5e464b446995ba3dae5ae16e8d8"
+    },
+    "lib/clang/17/include/openmp_wrappers/complex.h": {
+      "bytes": 898,
+      "mode": "0o644",
+      "sha256": "5e0c4bd3e1165deaf1c557fa7fb9959772d476204507a42205099febd2232152"
+    },
+    "lib/clang/17/include/openmp_wrappers/complex_cmath.h": {
+      "bytes": 12423,
+      "mode": "0o644",
+      "sha256": "397e350fe772f3b478a70c13cb9762596ad5dc3e950e289a4273721f1d09d3f1"
+    },
+    "lib/clang/17/include/openmp_wrappers/math.h": {
+      "bytes": 2054,
+      "mode": "0o644",
+      "sha256": "74e192fa76f1648fc3081232fb4ebd6700ef92cde3a76ca4da30205ceea75277"
+    },
+    "lib/clang/17/include/openmp_wrappers/new": {
+      "bytes": 1409,
+      "mode": "0o644",
+      "sha256": "b5d050cf4ac693abcfaeef786c656d55900256efe274fdcbbc73d9b383e94bc2"
+    },
+    "lib/clang/17/include/pconfigintrin.h": {
+      "bytes": 1216,
+      "mode": "0o644",
+      "sha256": "c8090603fa18cca9af372a25de032695bc782e6480520a9da880907dc7f31679"
+    },
+    "lib/clang/17/include/pkuintrin.h": {
+      "bytes": 934,
+      "mode": "0o644",
+      "sha256": "d103441f018b003a07117ad8ae662294cb59c9b457196d85d8ac4287f1c0d01b"
+    },
+    "lib/clang/17/include/pmmintrin.h": {
+      "bytes": 10749,
+      "mode": "0o644",
+      "sha256": "868a7c3eec825701d6c6a445fbc330a344ff5acf7fad4f67970c8cbe7cf52dd4"
+    },
+    "lib/clang/17/include/popcntintrin.h": {
+      "bytes": 1859,
+      "mode": "0o644",
+      "sha256": "365a73b4a5fea8527395067862c7837665569e72605d6d2b5f42b282c5813e93"
+    },
+    "lib/clang/17/include/ppc_wrappers/bmi2intrin.h": {
+      "bytes": 4671,
+      "mode": "0o644",
+      "sha256": "0f0da0d31166135263adc3034475314536296ac0aa2ac45dac3ecfd75eac16b5"
+    },
+    "lib/clang/17/include/ppc_wrappers/bmiintrin.h": {
+      "bytes": 5002,
+      "mode": "0o644",
+      "sha256": "f5d485c66e0de5d881c7051432ec0e9b56e650d4a1c679877a62de3f287579cc"
+    },
+    "lib/clang/17/include/ppc_wrappers/emmintrin.h": {
+      "bytes": 71273,
+      "mode": "0o644",
+      "sha256": "3125e83d7fcdebda705ef1864aa1f765ba59ee2c3fb81b4dbdfb26dfdf258e8e"
+    },
+    "lib/clang/17/include/ppc_wrappers/immintrin.h": {
+      "bytes": 611,
+      "mode": "0o644",
+      "sha256": "fd91e22fac3443525b0863eebe7db74381b8286e5dd6631ddcd12e40022839ca"
+    },
+    "lib/clang/17/include/ppc_wrappers/mm_malloc.h": {
+      "bytes": 1337,
+      "mode": "0o644",
+      "sha256": "6ff2b87659f5184f0655b6e83f59a230051e8f0ec2238fee07195dd5f3183417"
+    },
+    "lib/clang/17/include/ppc_wrappers/mmintrin.h": {
+      "bytes": 45763,
+      "mode": "0o644",
+      "sha256": "4211ef43a49c3f06ed33c9624adcb434cbb644078fb3e0f70bb766327efff2cd"
+    },
+    "lib/clang/17/include/ppc_wrappers/pmmintrin.h": {
+      "bytes": 5898,
+      "mode": "0o644",
+      "sha256": "37eca55a0d5db5a2aa0463fe4a31ccaac6441e15b38b08ca8bd8776acd57e39a"
+    },
+    "lib/clang/17/include/ppc_wrappers/smmintrin.h": {
+      "bytes": 23026,
+      "mode": "0o644",
+      "sha256": "608d656f07fe2c2ac753d3158d0f471d88fa07552e27c4725a74388a16f2b2ac"
+    },
+    "lib/clang/17/include/ppc_wrappers/tmmintrin.h": {
+      "bytes": 16341,
+      "mode": "0o644",
+      "sha256": "1b58acbfe5f1d20dbc3f47909c2d73982ccafc9a0930b5127702e6c40d3e690f"
+    },
+    "lib/clang/17/include/ppc_wrappers/x86gprintrin.h": {
+      "bytes": 499,
+      "mode": "0o644",
+      "sha256": "9d18b4b2272918636a78e865d2087387dbb0d2a25b588b036071ffbbb76586d5"
+    },
+    "lib/clang/17/include/ppc_wrappers/x86intrin.h": {
+      "bytes": 1067,
+      "mode": "0o644",
+      "sha256": "df147bbd99a860a79bae6ab7e8ae958b4a2634f2ae9fbc89e417252960c9fa9f"
+    },
+    "lib/clang/17/include/ppc_wrappers/xmmintrin.h": {
+      "bytes": 64333,
+      "mode": "0o644",
+      "sha256": "064a446bfbb110ff61ac79faad162ff52fbef02a1943aefb45007cdcb601975e"
+    },
+    "lib/clang/17/include/prfchiintrin.h": {
+      "bytes": 2073,
+      "mode": "0o644",
+      "sha256": "8dec1f9509fd459fc4d51bf5183e2672a7a3497681b322a36e78379c7e371af0"
+    },
+    "lib/clang/17/include/prfchwintrin.h": {
+      "bytes": 2109,
+      "mode": "0o644",
+      "sha256": "b2ad360a08f5c1cbb809eba2a70a7808bb46e85f41659af116744afdf6b0719b"
+    },
+    "lib/clang/17/include/ptrauth.h": {
+      "bytes": 16340,
+      "mode": "0o644",
+      "sha256": "76659ee06e4d7519331972e3659d09952f602550ffdc7ff82da2184df7744ecb"
+    },
+    "lib/clang/17/include/ptwriteintrin.h": {
+      "bytes": 1076,
+      "mode": "0o644",
+      "sha256": "549e44eef926d5bb1333c87d32d977270649a8fd7c7161093db600e472d23039"
+    },
+    "lib/clang/17/include/raointintrin.h": {
+      "bytes": 6748,
+      "mode": "0o644",
+      "sha256": "fcc60ade967bf5152675de42f9f48fe5b17b40ff432ab993159119ba2038c5e5"
+    },
+    "lib/clang/17/include/rdpruintrin.h": {
+      "bytes": 1624,
+      "mode": "0o644",
+      "sha256": "6d0b9af132bfbbc72f6a3821b9eedbbb7457fc43cd94ad73c08d1de72ed8b7f3"
+    },
+    "lib/clang/17/include/rdseedintrin.h": {
+      "bytes": 2919,
+      "mode": "0o644",
+      "sha256": "d936c47a6fd689a47acb819dd28ba4ad779e667116ae5002c1e06149c0804b14"
+    },
+    "lib/clang/17/include/riscv_ntlh.h": {
+      "bytes": 855,
+      "mode": "0o644",
+      "sha256": "1449f0d8b0de59afd4160d2b626e4e9839ef03245929fab6a80fb59d596f7756"
+    },
+    "lib/clang/17/include/rtmintrin.h": {
+      "bytes": 1280,
+      "mode": "0o644",
+      "sha256": "18fe263a76ad5970e47d2e8b9b5c99a4370f1a4f7258e2e197c4c8fab0cb2123"
+    },
+    "lib/clang/17/include/s390intrin.h": {
+      "bytes": 604,
+      "mode": "0o644",
+      "sha256": "2c8bfec677cd371893070d06f06e2ed9a6657c8e7d1dbafb2d8e3054dd8fe7c5"
+    },
+    "lib/clang/17/include/serializeintrin.h": {
+      "bytes": 881,
+      "mode": "0o644",
+      "sha256": "dd29ae159d83161dd61d6bfcd6a7a37aa3f5930f814e8d12bf15ae131a0c6ac6"
+    },
+    "lib/clang/17/include/sgxintrin.h": {
+      "bytes": 1816,
+      "mode": "0o644",
+      "sha256": "0e8dc78c7311b9dda1499587ac5eaa3e1c485b9c7df0fc54225b8425db5ae964"
+    },
+    "lib/clang/17/include/sha512intrin.h": {
+      "bytes": 6088,
+      "mode": "0o644",
+      "sha256": "094f1882a68f1511fec3d1145aef332ce75086cf194101dd5049e143ff771de0"
+    },
+    "lib/clang/17/include/shaintrin.h": {
+      "bytes": 7551,
+      "mode": "0o644",
+      "sha256": "29dc687117c543bc40f843702b60c3e71d581a567235f645a542740d4cc182fc"
+    },
+    "lib/clang/17/include/sifive_vector.h": {
+      "bytes": 522,
+      "mode": "0o644",
+      "sha256": "357e6774171a111bcc27284502b6aa307be349f18f5275a261ac84f2ae0e9a18"
+    },
+    "lib/clang/17/include/sm3intrin.h": {
+      "bytes": 7470,
+      "mode": "0o644",
+      "sha256": "66680c0998f322f5ae97157dd422a735bcf32363fe382076d43cd669b3361d0c"
+    },
+    "lib/clang/17/include/sm4intrin.h": {
+      "bytes": 8401,
+      "mode": "0o644",
+      "sha256": "1a56d69f3c2fdadbf81c67b6cf7b36efc3892777d7c64d55bacdfb31b21aa5e6"
+    },
+    "lib/clang/17/include/smmintrin.h": {
+      "bytes": 101701,
+      "mode": "0o644",
+      "sha256": "92e6dfb1f36d8d8cd2b7c27363a887a03de4c5e380f3f16e5be2cdfcc4eacaf7"
+    },
+    "lib/clang/17/include/stdalign.h": {
+      "bytes": 911,
+      "mode": "0o644",
+      "sha256": "dda5f82d77c11b5b8758dc6dc50dcfa83fb9fecf625893a70d548c14a44180a5"
+    },
+    "lib/clang/17/include/stdarg.h": {
+      "bytes": 2240,
+      "mode": "0o644",
+      "sha256": "1ee4647b9078759239fc8d6f6bc35b214959cd1e97ca6db9f0c634bca8f69dba"
+    },
+    "lib/clang/17/include/stdatomic.h": {
+      "bytes": 8496,
+      "mode": "0o644",
+      "sha256": "ba7bed5fca6adcfe9feceacf003cf6845f8a12a772fea409c18d387cbaaa3eac"
+    },
+    "lib/clang/17/include/stdbool.h": {
+      "bytes": 1062,
+      "mode": "0o644",
+      "sha256": "a50ba3d832c0bb4faa973612a8c9114a7aa128a2e0a7753b32488860cfa1753d"
+    },
+    "lib/clang/17/include/stddef.h": {
+      "bytes": 3926,
+      "mode": "0o644",
+      "sha256": "6e1b40a922f3a6c04884425cb4cbf1f24955cd2fb306d21bfb69c7714b6b585b"
+    },
+    "lib/clang/17/include/stdint.h": {
+      "bytes": 33270,
+      "mode": "0o644",
+      "sha256": "217b5f30a428cb15c1580735c9ca8b2e4d7db3624bfb294a2a8a3e62872ebe9d"
+    },
+    "lib/clang/17/include/stdnoreturn.h": {
+      "bytes": 1197,
+      "mode": "0o644",
+      "sha256": "cf80e7c7cea93e065098e46ed99745e9c3e90076ba11badc4d8fb33a43eba39f"
+    },
+    "lib/clang/17/include/tbmintrin.h": {
+      "bytes": 3225,
+      "mode": "0o644",
+      "sha256": "1a6e123306b23b889bf7064170539ebf9446d76cb22f260cdca080cb35fe3ce1"
+    },
+    "lib/clang/17/include/tgmath.h": {
+      "bytes": 30389,
+      "mode": "0o644",
+      "sha256": "7aa69dc82ec404a51295498cc4cb07d0441e5dcd891819247c14ccb3f9745e3b"
+    },
+    "lib/clang/17/include/tmmintrin.h": {
+      "bytes": 30217,
+      "mode": "0o644",
+      "sha256": "87893ce77440b461783573e4fd1e9b4d96aaa50c5ba12e27c22ce62cf4b1c323"
+    },
+    "lib/clang/17/include/tsxldtrkintrin.h": {
+      "bytes": 2015,
+      "mode": "0o644",
+      "sha256": "c833bd7383b431a0b1bf65c864deef445a25fb7db2c924b4b83272957f2ceb51"
+    },
+    "lib/clang/17/include/uintrintrin.h": {
+      "bytes": 5079,
+      "mode": "0o644",
+      "sha256": "d34ec074087d3b827cdff359c4ce646f3563a94f335fab6ece28970e448d4bdb"
+    },
+    "lib/clang/17/include/unwind.h": {
+      "bytes": 11477,
+      "mode": "0o644",
+      "sha256": "fb7175e889f60907dbd0fd02fdc1571fcf33d867f3d0bbffb21356d2bd9b69ea"
+    },
+    "lib/clang/17/include/vadefs.h": {
+      "bytes": 1420,
+      "mode": "0o644",
+      "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec"
+    },
+    "lib/clang/17/include/vaesintrin.h": {
+      "bytes": 2516,
+      "mode": "0o644",
+      "sha256": "9253f942a6a9a83ab653cb46495c97081702834f812071b9e20d0408fa402968"
+    },
+    "lib/clang/17/include/varargs.h": {
+      "bytes": 477,
+      "mode": "0o644",
+      "sha256": "5b76a3f4536cb24d2448f34442c92dfca8cb437fe1438054a8f9be1819f5089f"
+    },
+    "lib/clang/17/include/vecintrin.h": {
+      "bytes": 369479,
+      "mode": "0o644",
+      "sha256": "c088ca3a1889389bb15f817b28fc0a6586113080bcab7d21276118156bdcd024"
+    },
+    "lib/clang/17/include/velintrin.h": {
+      "bytes": 2153,
+      "mode": "0o644",
+      "sha256": "7c2e001d36310ceaea4045d9cea1f227f491d0cdebf749959c852b44b217978f"
+    },
+    "lib/clang/17/include/velintrin_approx.h": {
+      "bytes": 3623,
+      "mode": "0o644",
+      "sha256": "6655c27881e5d1bb8d68f9aa3fee49576e22287f02e2cf422ed9dd3259727b57"
+    },
+    "lib/clang/17/include/velintrin_gen.h": {
+      "bytes": 70721,
+      "mode": "0o644",
+      "sha256": "d39909a5d140e00148cda92e485afccd02288db702b1dbb4b2eb38b2c61a7754"
+    },
+    "lib/clang/17/include/vpclmulqdqintrin.h": {
+      "bytes": 1086,
+      "mode": "0o644",
+      "sha256": "db240ad56ccfc14a7e29862b50c1214b1be5666cccecde1401d28afe075a606f"
+    },
+    "lib/clang/17/include/waitpkgintrin.h": {
+      "bytes": 1357,
+      "mode": "0o644",
+      "sha256": "8b036e6a2c20dca74fbc38b898dc32a36dc46bdb4c0a5a71d691096ca04f6ca3"
+    },
+    "lib/clang/17/include/wasm_simd128.h": {
+      "bytes": 78082,
+      "mode": "0o644",
+      "sha256": "68316973555ea3ec6f3c22489d47451d0365f5a83334faef424aa8f0066321fb"
+    },
+    "lib/clang/17/include/wbnoinvdintrin.h": {
+      "bytes": 749,
+      "mode": "0o644",
+      "sha256": "e22b8221209e1aeed8de50e81c6bfe84b378a8b92bdf018aea601bf1d3c4ac22"
+    },
+    "lib/clang/17/include/wmmintrin.h": {
+      "bytes": 659,
+      "mode": "0o644",
+      "sha256": "eb4f03593063aa1c27cc306474814e3c3caeb6644379415e1104d299288a3231"
+    },
+    "lib/clang/17/include/x86gprintrin.h": {
+      "bytes": 2372,
+      "mode": "0o644",
+      "sha256": "3677d49c407184d41ccb5553cfa1469b71e49bcb60d55aa0c5ad4f47ca46699d"
+    },
+    "lib/clang/17/include/x86intrin.h": {
+      "bytes": 1849,
+      "mode": "0o644",
+      "sha256": "cf1129c575e885451443370c49a35d1266d9308ea262cd97ebfd5e77d26bc6a5"
+    },
+    "lib/clang/17/include/xmmintrin.h": {
+      "bytes": 109292,
+      "mode": "0o644",
+      "sha256": "9fe1af7d36a2aeecb97ac82b2e4a32f19152e2072acdc8460a0bdd5361e21830"
+    },
+    "lib/clang/17/include/xopintrin.h": {
+      "bytes": 20434,
+      "mode": "0o644",
+      "sha256": "dea8859bff1b74ad2ec860136168e907907dcbf793aab0bb8c0e6e8984db10ac"
+    },
+    "lib/clang/17/include/xsavecintrin.h": {
+      "bytes": 2574,
+      "mode": "0o644",
+      "sha256": "b3d0b240cd59068ba5dd40f79a921e727815f0722d07051ec01aae09b91c4ac8"
+    },
+    "lib/clang/17/include/xsaveintrin.h": {
+      "bytes": 1678,
+      "mode": "0o644",
+      "sha256": "bb5b08b5b929d0a34b88230c7f5633071a05d17f0680332a30c4e1b607c3c164"
+    },
+    "lib/clang/17/include/xsaveoptintrin.h": {
+      "bytes": 1026,
+      "mode": "0o644",
+      "sha256": "3dee1885dff4d101804c273d87f98cdf37a5e0975d936a3683ffbe1d10ffda7e"
+    },
+    "lib/clang/17/include/xsavesintrin.h": {
+      "bytes": 1268,
+      "mode": "0o644",
+      "sha256": "cf3692a69c4c96e0b4c0d291c6aa09cba851dff1d82f8b266d08fee7bdeaa5ea"
+    },
+    "lib/clang/17/include/xtestintrin.h": {
+      "bytes": 873,
+      "mode": "0o644",
+      "sha256": "05e7c974641109d1214f9016c3939787e2912e6990fd20bf5886fcca4c40e699"
+    },
+    "objc-metadata-generator": {
+      "bytes": 35685672,
+      "mode": "0o755",
+      "sha256": "ca40f0190fa0f10fc8b6da42ce5956b48698718f20778f09919f9e22d3860ae8"
+    }
+  },
+  "files": {
+    "Scripts/NativeScript/node_modules/.package-lock.json": {
+      "bytes": 75551,
+      "mode": "0o644",
+      "sha256": "73c2f965bb145cd1855b689db4421f253f3d0b3e3516a26d95fa97577e94b09d"
+    },
+    "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator-upstream.py": {
+      "bytes": 10234,
+      "mode": "0o755",
+      "sha256": "36f669c1a00ce389ee41843807e684813ea705198ec6023c001763155d603e2a"
+    },
+    "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator.py": {
+      "bytes": 13106,
+      "mode": "0o755",
+      "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c"
+    },
+    "Scripts/NativeScript/node_modules/@nativescript/ios/package.json": {
+      "bytes": 1482,
+      "mode": "0o644",
+      "sha256": "bbc55b3d0cc17d107b5bff330f33ec99c3b7d38c57aae4f23ceca8a2ca2e7bda"
+    },
+    "build/nativescript-metadata-tool/bin/objc-metadata-generator": {
+      "bytes": 35685672,
+      "mode": "0o755",
+      "sha256": "ca40f0190fa0f10fc8b6da42ce5956b48698718f20778f09919f9e22d3860ae8"
+    },
+    "build/nativescript-metadata-tool/provenance.json": {
+      "bytes": 933,
+      "mode": "0o644",
+      "sha256": "b763edf9f1081f2c29c5982981c7a8ed22acd2345e437aca85d11ada4784949c"
+    }
+  },
+  "npmPackage": {
+    "integrity": "sha512-xgSo3sRJinexjcbcKUz7N+Wz6M53+mf8oQaTvekPWVeHG0E8WvS9S7cnkU7IYzTpyBwR5h6z9m7RfTYv9iAvOw==",
+    "resolved": "https://registry.npmjs.org/@nativescript/ios/-/ios-9.1.1.tgz",
+    "version": "9.1.1"
+  },
+  "pinnedBuiltinHeaders": {
+    "17/include/__clang_cuda_builtin_vars.h": {
+      "bytes": 4892,
+      "mode": "0o644",
+      "sha256": "32d445ec643c5802efbd54d41e4e8bff952436586d992fc0f91258238cb6e115"
+    },
+    "17/include/__clang_cuda_cmath.h": {
+      "bytes": 18493,
+      "mode": "0o644",
+      "sha256": "e44c1e33315864e0906e901d76257ed1c17c4ffc25cb944e4223248e59adb815"
+    },
+    "17/include/__clang_cuda_complex_builtins.h": {
+      "bytes": 9581,
+      "mode": "0o644",
+      "sha256": "2030f2976a00a8894b1434d72c2108210a60b6726550c97e8f78c09445bccce9"
+    },
+    "17/include/__clang_cuda_device_functions.h": {
+      "bytes": 58044,
+      "mode": "0o644",
+      "sha256": "8727b2ade382ad78728a4c3e3583b100782f46bd0adda3a129db17e3ccc08687"
+    },
+    "17/include/__clang_cuda_intrinsics.h": {
+      "bytes": 30644,
+      "mode": "0o644",
+      "sha256": "78514adb59106d2d161ec2e019d1cc78d5ba78bf1b8f66fb0256390ae6da1b6f"
+    },
+    "17/include/__clang_cuda_libdevice_declares.h": {
+      "bytes": 22396,
+      "mode": "0o644",
+      "sha256": "31094b702f0843b6db1d86749dc43cfdc505a5d7358b5ad6bdc35a7e8ecbd2d3"
+    },
+    "17/include/__clang_cuda_math.h": {
+      "bytes": 16372,
+      "mode": "0o644",
+      "sha256": "c6c410358359307510ffa1b3906ee7e8dd4003ee1e1143217a26431f0937dc30"
+    },
+    "17/include/__clang_cuda_math_forward_declares.h": {
+      "bytes": 8469,
+      "mode": "0o644",
+      "sha256": "e8a11354786957de82d0887958cec963ee614d953dcbd1cfcee2376cda9fef64"
+    },
+    "17/include/__clang_cuda_runtime_wrapper.h": {
+      "bytes": 18029,
+      "mode": "0o644",
+      "sha256": "c9caa8175918bfbcf82062730e900fb9b4aa699fe4271ef7abbd7e0fb5548c73"
+    },
+    "17/include/__clang_cuda_texture_intrinsics.h": {
+      "bytes": 32624,
+      "mode": "0o644",
+      "sha256": "2fe5e66298eb022571302cfff75fce249234b59b229d6d0b68b4d9e629f736de"
+    },
+    "17/include/__clang_hip_cmath.h": {
+      "bytes": 26969,
+      "mode": "0o644",
+      "sha256": "2123aa3edd0b40d2bc5994e71aae0d1965f361226c9e4eb67febda2a29bd19ef"
+    },
+    "17/include/__clang_hip_libdevice_declares.h": {
+      "bytes": 20346,
+      "mode": "0o644",
+      "sha256": "a50271d3960793d86c75dfdebc973cd060dcdffa960ce42086aa8b6f302adf05"
+    },
+    "17/include/__clang_hip_math.h": {
+      "bytes": 32729,
+      "mode": "0o644",
+      "sha256": "218b1f09b2327d7bbd11534a4a6bba93ea990d1cc218177dbb36e2ff74b362ac"
+    },
+    "17/include/__clang_hip_runtime_wrapper.h": {
+      "bytes": 4757,
+      "mode": "0o644",
+      "sha256": "3abf3e8d77e6b5d65fdb9317449b6c87169207ca58c93c3a2e99f35bcd657132"
+    },
+    "17/include/__clang_hip_stdlib.h": {
+      "bytes": 1223,
+      "mode": "0o644",
+      "sha256": "d9a92fd8cb4712d4bf51082cf094cd6ea83d00974ecb7471dc421574693e0398"
+    },
+    "17/include/__stdarg___gnuc_va_list.h": {
+      "bytes": 467,
+      "mode": "0o644",
+      "sha256": "feca975bfdfb254d17458a8e3d51f8ad6d9bdc9fd6287727f0f8b2fb81fcb0b0"
+    },
+    "17/include/__stdarg___va_copy.h": {
+      "bytes": 445,
+      "mode": "0o644",
+      "sha256": "f0a8d3c963338173f2d57b2cbc209dde38c90536107b15eb0cf78166d4caee1f"
+    },
+    "17/include/__stdarg_header_macro.h": {
+      "bytes": 417,
+      "mode": "0o644",
+      "sha256": "7b3fbcc442af2508f36bb2dc98d9ad2b8a1f5c0f5333394fb2159c8bd5ecd5b8"
+    },
+    "17/include/__stdarg_va_arg.h": {
+      "bytes": 948,
+      "mode": "0o644",
+      "sha256": "7321d20a62572bb52821552ec3b922c3568ee2f451bb652ecbee02a02d78f533"
+    },
+    "17/include/__stdarg_va_copy.h": {
+      "bytes": 451,
+      "mode": "0o644",
+      "sha256": "bb195f56cb08d4cee6a60bd9f62f34466e8ac4f89f6fed043b044cb2f7ead010"
+    },
+    "17/include/__stdarg_va_list.h": {
+      "bytes": 448,
+      "mode": "0o644",
+      "sha256": "81c3055f7033e26e7f53705653bc9d69b5202f25c2692e03b3a4f77ff44a7d76"
+    },
+    "17/include/__stddef_header_macro.h": {
+      "bytes": 417,
+      "mode": "0o644",
+      "sha256": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc"
+    },
+    "17/include/__stddef_max_align_t.h": {
+      "bytes": 857,
+      "mode": "0o644",
+      "sha256": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f"
+    },
+    "17/include/__stddef_null.h": {
+      "bytes": 876,
+      "mode": "0o644",
+      "sha256": "e9474ad7a936da2de5db4a81aa0f669c0da0a133be93babf45fd306dce60f0b2"
+    },
+    "17/include/__stddef_nullptr_t.h": {
+      "bytes": 1113,
+      "mode": "0o644",
+      "sha256": "fe942c9a26814fd05bdb2f563bedb19eb9c859f54997be557cf3cf9200f71a65"
+    },
+    "17/include/__stddef_offsetof.h": {
+      "bytes": 708,
+      "mode": "0o644",
+      "sha256": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f"
+    },
+    "17/include/__stddef_ptrdiff_t.h": {
+      "bytes": 717,
+      "mode": "0o644",
+      "sha256": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43"
+    },
+    "17/include/__stddef_rsize_t.h": {
+      "bytes": 710,
+      "mode": "0o644",
+      "sha256": "132339d4f07e852bf2d879bc91c4ccdfcf08c581c7c97f6f3794510e0bdda7bd"
+    },
+    "17/include/__stddef_size_t.h": {
+      "bytes": 708,
+      "mode": "0o644",
+      "sha256": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad"
+    },
+    "17/include/__stddef_unreachable.h": {
+      "bytes": 735,
+      "mode": "0o644",
+      "sha256": "bba07c327f8168f37b266a19aed625e0fa633a25cabef4f54f21faf3df5522b8"
+    },
+    "17/include/__stddef_wchar_t.h": {
+      "bytes": 853,
+      "mode": "0o644",
+      "sha256": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001"
+    },
+    "17/include/__stddef_wint_t.h": {
+      "bytes": 443,
+      "mode": "0o644",
+      "sha256": "f2ededa38c5454397242aceaefa65b42b292a1b3cc258e7ca6e216f146e51f0d"
+    },
+    "17/include/__wmmintrin_aes.h": {
+      "bytes": 5269,
+      "mode": "0o644",
+      "sha256": "c72344a1e5874d3af7049ecdccae91304cc5c2b619776947434e49904f5f03a1"
+    },
+    "17/include/__wmmintrin_pclmul.h": {
+      "bytes": 2036,
+      "mode": "0o644",
+      "sha256": "0492aed7e0731e9d5d83bca76ef338223d3ae9c89d38f7600b7294465b6ebfdc"
+    },
+    "17/include/adxintrin.h": {
+      "bytes": 7543,
+      "mode": "0o644",
+      "sha256": "0d79a6819d3c8c12fd55c059adecd71380597cea153daedd291e04c4d2380111"
+    },
+    "17/include/altivec.h": {
+      "bytes": 714057,
+      "mode": "0o644",
+      "sha256": "aaaf96d7ecad0166929549913867c1bf1f44dc6a109fc7086abe42b752ae5889"
+    },
+    "17/include/ammintrin.h": {
+      "bytes": 7723,
+      "mode": "0o644",
+      "sha256": "0f8570e296b827cf320d6ca93fd36f5d66e4a543843a3a2d70b088cdd8a60270"
+    },
+    "17/include/amxcomplexintrin.h": {
+      "bytes": 6973,
+      "mode": "0o644",
+      "sha256": "573736da7259cd04cda142815072832bb7486db2336a3eec59ee471ed90a61b6"
+    },
+    "17/include/amxfp16intrin.h": {
+      "bytes": 1862,
+      "mode": "0o644",
+      "sha256": "8d01b795391b693e6dfe564b2ff8ff9ea78a961eff6ee9f52b3c9150123dc8de"
+    },
+    "17/include/amxintrin.h": {
+      "bytes": 21622,
+      "mode": "0o644",
+      "sha256": "b2f5b24a9831c7a2274122f627edfe6111b9b980fa0fbf05185d66eced110861"
+    },
+    "17/include/arm64intr.h": {
+      "bytes": 993,
+      "mode": "0o644",
+      "sha256": "183845bfa6f0bae53748d5706568fe3d8830c5c720823152eacb107e7c234046"
+    },
+    "17/include/arm_acle.h": {
+      "bytes": 26271,
+      "mode": "0o644",
+      "sha256": "d16df987c4de19c6cc30bb8bad0674268d96762f41e3c4dfcf6d216b1c63b3e5"
+    },
+    "17/include/arm_bf16.h": {
+      "bytes": 548,
+      "mode": "0o644",
+      "sha256": "87f7bc1cb7aa53a85347bd4e1855cccd45599408bb106e66515519c1033a6a3d"
+    },
+    "17/include/arm_cde.h": {
+      "bytes": 33450,
+      "mode": "0o644",
+      "sha256": "486e75376c1cd42b4579d342fe776591520a50b1a8ae4b9ed005d7a895fdf490"
+    },
+    "17/include/arm_cmse.h": {
+      "bytes": 6357,
+      "mode": "0o644",
+      "sha256": "75b8a5a66726f8c4e8fc329b7b98b21977e2033ce2c95f362d624d0cc6d8a773"
+    },
+    "17/include/arm_fp16.h": {
+      "bytes": 17325,
+      "mode": "0o644",
+      "sha256": "a7f77c7ac05490f87a060b46af522d49e6854cf01da7ac92c80a7b4a70342700"
+    },
+    "17/include/arm_mve.h": {
+      "bytes": 1554929,
+      "mode": "0o644",
+      "sha256": "8e6fa1bb91c0e5403e6f6152380b4ff318833028b0d4e9c91911e4dd107bd762"
+    },
+    "17/include/arm_neon.h": {
+      "bytes": 2573635,
+      "mode": "0o644",
+      "sha256": "7e347643c485383098196804b863a01d3ece143d434b83ef8439c2f8bb2fbc0f"
+    },
+    "17/include/arm_neon_sve_bridge.h": {
+      "bytes": 9708,
+      "mode": "0o644",
+      "sha256": "9a0e636549d26df39bec2dfcb9eb1110744972ede03bab2a52187e1b7d87bfee"
+    },
+    "17/include/arm_sme_draft_spec_subject_to_change.h": {
+      "bytes": 61643,
+      "mode": "0o644",
+      "sha256": "d2ee24200c5e4bafc6ff3b7f15d67abf4275b2f47bd026854249da26447cf6e0"
+    },
+    "17/include/arm_sve.h": {
+      "bytes": 1588164,
+      "mode": "0o644",
+      "sha256": "d0cbf9125ff4a8ad245b5a5db97e2ffa66b79ccf8e9d3026a02798444dcf886a"
+    },
+    "17/include/armintr.h": {
+      "bytes": 843,
+      "mode": "0o644",
+      "sha256": "6bc077ccfe4c9f230f37a1b7803ca1706850d288a18d505323a520eebab57311"
+    },
+    "17/include/avx2intrin.h": {
+      "bytes": 191451,
+      "mode": "0o644",
+      "sha256": "d208981408c32e40e9de74d7d311271e67a456ad3e3e98bbc4162054d98149a7"
+    },
+    "17/include/avx512bf16intrin.h": {
+      "bytes": 10764,
+      "mode": "0o644",
+      "sha256": "56609342393fcfe00d0fb4686f81ed53e300f79b1b5bdb593749687f85f848b8"
+    },
+    "17/include/avx512bitalgintrin.h": {
+      "bytes": 2466,
+      "mode": "0o644",
+      "sha256": "4cf4247cf89ece88e236778aa9fa149e7c01efcc11b132e728cb9d590220a9ff"
+    },
+    "17/include/avx512bwintrin.h": {
+      "bytes": 77140,
+      "mode": "0o644",
+      "sha256": "5d571a143e71c65c358a166bdcfb1e795cb9cf7bc663faa5d95eb1d49fcfbb29"
+    },
+    "17/include/avx512cdintrin.h": {
+      "bytes": 4214,
+      "mode": "0o644",
+      "sha256": "39215eb1f52701128679459904e8f1bc884a091d5087f2f9b99c1f411105a30c"
+    },
+    "17/include/avx512dqintrin.h": {
+      "bytes": 60163,
+      "mode": "0o644",
+      "sha256": "09e10a063b92865aabdfcb0ff3cb9fb95d8b5d425f1b37d3bd7b95c11c778bd0"
+    },
+    "17/include/avx512erintrin.h": {
+      "bytes": 12115,
+      "mode": "0o644",
+      "sha256": "93dbca3038b63ecad8b043cc6fdb1caf226b9c509e41b2876987a2aa1524540b"
+    },
+    "17/include/avx512fintrin.h": {
+      "bytes": 391827,
+      "mode": "0o644",
+      "sha256": "b79bd9a233a56669a7f6c73c81768177d12f89c83298cdfb0420c677e980413a"
+    },
+    "17/include/avx512fp16intrin.h": {
+      "bytes": 160391,
+      "mode": "0o644",
+      "sha256": "71b67a16d1c121035ddf95b01521aaffd9e873cc2c0bd604109ddbbe34a214c1"
+    },
+    "17/include/avx512ifmaintrin.h": {
+      "bytes": 2547,
+      "mode": "0o644",
+      "sha256": "8dcddd4041c61382b482f84edcfca3e9c8a1c2dea27d8f55c8d0edcad56b9196"
+    },
+    "17/include/avx512ifmavlintrin.h": {
+      "bytes": 4416,
+      "mode": "0o644",
+      "sha256": "423abc513c80a94c0beb804532bd0fed4c1d4a0c00f32f8de18c630ac67f7687"
+    },
+    "17/include/avx512pfintrin.h": {
+      "bytes": 4634,
+      "mode": "0o644",
+      "sha256": "72a3fcc690edd406b03815f4b0d6869095d5a4b48acb840a4f3a36a024f568d1"
+    },
+    "17/include/avx512vbmi2intrin.h": {
+      "bytes": 13485,
+      "mode": "0o644",
+      "sha256": "daa3a070fe341724b71b5ecfcb92b7619c27f3df53120d790a91d903c15a1188"
+    },
+    "17/include/avx512vbmiintrin.h": {
+      "bytes": 3808,
+      "mode": "0o644",
+      "sha256": "3e0ac7257f76c7e9fbb0f7ff17e9a4ef3fb67a2b35e5ab4f557f161382e85886"
+    },
+    "17/include/avx512vbmivlintrin.h": {
+      "bytes": 7107,
+      "mode": "0o644",
+      "sha256": "052e0dafeaa4f8b21d8987d43203c6e1e4ff26998b5c73dab75d8ad1a9346d04"
+    },
+    "17/include/avx512vlbf16intrin.h": {
+      "bytes": 19674,
+      "mode": "0o644",
+      "sha256": "850f7664822b39a8298b99fd0b3f9a31ef74caa73af58956f5cdb8135df07c57"
+    },
+    "17/include/avx512vlbitalgintrin.h": {
+      "bytes": 4333,
+      "mode": "0o644",
+      "sha256": "f75e040aa83f3207c1e2e5dc74bfea5c2b460419837b9d23e03132d2bb10e2ad"
+    },
+    "17/include/avx512vlbwintrin.h": {
+      "bytes": 124174,
+      "mode": "0o644",
+      "sha256": "ea97efc411f66e5daa48b82e9905becf5f55fc9941197c383730e95f53b266b3"
+    },
+    "17/include/avx512vlcdintrin.h": {
+      "bytes": 7842,
+      "mode": "0o644",
+      "sha256": "7a594d1213fb4d4bd03afc97777635478eeefa9a4482ab66e028da0eeaa21546"
+    },
+    "17/include/avx512vldqintrin.h": {
+      "bytes": 47527,
+      "mode": "0o644",
+      "sha256": "5de928fa70495242cc7c919d52f2b2752e3340b7fa76396a5983f2b9e93da2a6"
+    },
+    "17/include/avx512vlfp16intrin.h": {
+      "bytes": 87561,
+      "mode": "0o644",
+      "sha256": "300f9afb8e759b7da5b3c20d5f151f70a389806609591fb466679c90fb8ba186"
+    },
+    "17/include/avx512vlintrin.h": {
+      "bytes": 330021,
+      "mode": "0o644",
+      "sha256": "4c3c590a28417bffba2cdd7b78fabf7f5f716769004858e41449410425ae13fe"
+    },
+    "17/include/avx512vlvbmi2intrin.h": {
+      "bytes": 26339,
+      "mode": "0o644",
+      "sha256": "531b952aff1d364027f36cba7e4fed472948d759b07b24a0441f1ff5f377ec4b"
+    },
+    "17/include/avx512vlvnniintrin.h": {
+      "bytes": 13440,
+      "mode": "0o644",
+      "sha256": "dec34cf890f2b9acc8dc0b1072937a95a73d991376b3316597887616bef1f074"
+    },
+    "17/include/avx512vlvp2intersectintrin.h": {
+      "bytes": 4550,
+      "mode": "0o644",
+      "sha256": "d4fbb66dd2c96bc5d69c82feeb83593bf16bde3ad96080d482e0ac93c99618bd"
+    },
+    "17/include/avx512vnniintrin.h": {
+      "bytes": 4316,
+      "mode": "0o644",
+      "sha256": "888e4841151e80a6bbd0489afb4ffa6f113138eaff5d0426429c7f5eb5a1feb2"
+    },
+    "17/include/avx512vp2intersectintrin.h": {
+      "bytes": 2974,
+      "mode": "0o644",
+      "sha256": "fafa6d348c54be9c20184a059c56f845e2a0ce8437bfec2839fbae1d47ae6567"
+    },
+    "17/include/avx512vpopcntdqintrin.h": {
+      "bytes": 2043,
+      "mode": "0o644",
+      "sha256": "b22579086ee72cb395bcfc465045731c88a58e4c1d89a06044c2361f7e396e2a"
+    },
+    "17/include/avx512vpopcntdqvlintrin.h": {
+      "bytes": 3390,
+      "mode": "0o644",
+      "sha256": "36700850c5e2d6b8b03b1b2305001547e0060fcb3fe713f35d49203245a7801d"
+    },
+    "17/include/avxifmaintrin.h": {
+      "bytes": 5886,
+      "mode": "0o644",
+      "sha256": "67de2a399146be4d56423b1a1aa15792314db2fab075186c2dcb90d5d11719b6"
+    },
+    "17/include/avxintrin.h": {
+      "bytes": 200097,
+      "mode": "0o644",
+      "sha256": "dc887eee446ac3f77f566b12a25bf8b875039e0680f0ec5f4f8373ef963d225e"
+    },
+    "17/include/avxneconvertintrin.h": {
+      "bytes": 14432,
+      "mode": "0o644",
+      "sha256": "05482a9fb775e9595b1bdcc0b822cde959296b6cdaf57d116d716df6a118c91a"
+    },
+    "17/include/avxvnniint16intrin.h": {
+      "bytes": 17832,
+      "mode": "0o644",
+      "sha256": "7a4e239f9c3aa2dd6e94acd2a96e500159f391dd931f9d3ead0f4104491469a9"
+    },
+    "17/include/avxvnniint8intrin.h": {
+      "bytes": 19120,
+      "mode": "0o644",
+      "sha256": "4a9629e80a3a4d63044264e48598d7d9df53951c45d361db30ad0bdeee2bc889"
+    },
+    "17/include/avxvnniintrin.h": {
+      "bytes": 10690,
+      "mode": "0o644",
+      "sha256": "0e8b2996074f83b42d62c49ab8333754d1d492dcae48908ab9fd7b4a0a05bc9d"
+    },
+    "17/include/bmi2intrin.h": {
+      "bytes": 7256,
+      "mode": "0o644",
+      "sha256": "c7f02c68da223d986c137eeb956fcb57ead4ba223b421508c71fa2a0df947d89"
+    },
+    "17/include/bmiintrin.h": {
+      "bytes": 14455,
+      "mode": "0o644",
+      "sha256": "f6211e61a72c57845bae247dd4811f4825bc1bee2aa7bf08885a703570948afd"
+    },
+    "17/include/builtins.h": {
+      "bytes": 741,
+      "mode": "0o644",
+      "sha256": "883d4b1d51b7e47e625c6203bb3aeb34df23d76ef343ae08e0a83c96e8fea11d"
+    },
+    "17/include/cet.h": {
+      "bytes": 1527,
+      "mode": "0o644",
+      "sha256": "23568727f480e5701af3f7371d38680952e33264d9f184843353b87f583a2a9a"
+    },
+    "17/include/cetintrin.h": {
+      "bytes": 3351,
+      "mode": "0o644",
+      "sha256": "ec1203e06e12b4a21944443330eab3a968b1048d429470c4ee0236b7ddfa39e7"
+    },
+    "17/include/cldemoteintrin.h": {
+      "bytes": 1207,
+      "mode": "0o644",
+      "sha256": "bc5d9530ed13a5fc22ddc26f72f695d225053462bf06783a95a3532e0fcebe0c"
+    },
+    "17/include/clflushoptintrin.h": {
+      "bytes": 1193,
+      "mode": "0o644",
+      "sha256": "930b1feb5f02450e0f75228cdaaf380f18557fee8ea64d7d8dd7268edfb50656"
+    },
+    "17/include/clwbintrin.h": {
+      "bytes": 1229,
+      "mode": "0o644",
+      "sha256": "c014c43c1fc700e529fa5f0df8504af8c03bf21609ded625526ada7a1833ca08"
+    },
+    "17/include/clzerointrin.h": {
+      "bytes": 1220,
+      "mode": "0o644",
+      "sha256": "3ae5138554f982a100b937124ec5bb914620e1a4dfd9e57fc89689428d5bb100"
+    },
+    "17/include/cmpccxaddintrin.h": {
+      "bytes": 2383,
+      "mode": "0o644",
+      "sha256": "bb77dced91ba2706b64755bed994b46f012d05910e1966bc955e3317fa1e6f67"
+    },
+    "17/include/cpuid.h": {
+      "bytes": 11272,
+      "mode": "0o644",
+      "sha256": "7f2d6f1ff574964ec283f167256d04441035b0fca6f7eeb68c497fa597ca57d2"
+    },
+    "17/include/crc32intrin.h": {
+      "bytes": 3347,
+      "mode": "0o644",
+      "sha256": "0f73e381b39e4718f70159158faa3da510769bb16120ec23f35bdcff14d34cb1"
+    },
+    "17/include/cuda_wrappers/algorithm": {
+      "bytes": 4612,
+      "mode": "0o644",
+      "sha256": "051d51f39814a419de6dd4bbd8c964a30fd6ff68a60f96158e0af7ee2ca12c6e"
+    },
+    "17/include/cuda_wrappers/bits/basic_string.h": {
+      "bytes": 352,
+      "mode": "0o644",
+      "sha256": "f9aacc58217e4d682054c9bc79a855f66484c7c4941049442823c4e2fc5911ff"
+    },
+    "17/include/cuda_wrappers/bits/basic_string.tcc": {
+      "bytes": 354,
+      "mode": "0o644",
+      "sha256": "109eae76b6c4bd234c104ecc0966881ecb82a8da20505d6802ccf2aa2f5a78de"
+    },
+    "17/include/cuda_wrappers/bits/shared_ptr_base.h": {
+      "bytes": 355,
+      "mode": "0o644",
+      "sha256": "51984393c2035f289bf533c0539b40bb616833a4315380e9a7ca338282b272da"
+    },
+    "17/include/cuda_wrappers/cmath": {
+      "bytes": 3544,
+      "mode": "0o644",
+      "sha256": "11892958957baea536b67436a8ac8cf375abe551685d244a0e8973417af24320"
+    },
+    "17/include/cuda_wrappers/complex": {
+      "bytes": 3618,
+      "mode": "0o644",
+      "sha256": "fd4be2fd14eb31ba883593b450f7587af2914c0faf76073fa8c8d4a507822a7c"
+    },
+    "17/include/cuda_wrappers/new": {
+      "bytes": 3665,
+      "mode": "0o644",
+      "sha256": "5a04f8a86e6b9018066ebfd85b7323c11ea9d17cae9923637246b6e46c850a73"
+    },
+    "17/include/emmintrin.h": {
+      "bytes": 197265,
+      "mode": "0o644",
+      "sha256": "c755a2c1e58758da227450e5120d4b23b6b08cca1d202639b4f90a76ccd0baa4"
+    },
+    "17/include/enqcmdintrin.h": {
+      "bytes": 2167,
+      "mode": "0o644",
+      "sha256": "024a79176d11b3646aa6d3648c61cead39086228178ed1138990bd861c0818f5"
+    },
+    "17/include/f16cintrin.h": {
+      "bytes": 5524,
+      "mode": "0o644",
+      "sha256": "835f822dd6d88ad7f2b14b5c82255c1f124dc850e305df53f6edabe894280357"
+    },
+    "17/include/float.h": {
+      "bytes": 5599,
+      "mode": "0o644",
+      "sha256": "e280128c11c3a4e53aa70dcba811f559c326f8752a60f553be54569af93c1e34"
+    },
+    "17/include/fma4intrin.h": {
+      "bytes": 6986,
+      "mode": "0o644",
+      "sha256": "c605b5d80947d945b925ca0ed79adc98c190ddc2b4e82fcee284caffe5288361"
+    },
+    "17/include/fmaintrin.h": {
+      "bytes": 29081,
+      "mode": "0o644",
+      "sha256": "f90bb5dc19e04eebd90888030ed28f158e5b55d8bff7ca2021b503e7ead774e2"
+    },
+    "17/include/fxsrintrin.h": {
+      "bytes": 2890,
+      "mode": "0o644",
+      "sha256": "892f1f63664e34c69497333eae7495f217db9ad0b4975d13c4967faec481ce04"
+    },
+    "17/include/gfniintrin.h": {
+      "bytes": 7747,
+      "mode": "0o644",
+      "sha256": "e4de065bf2263b645b442fe20e00a1c5b3c107db4d401135b9c37fa949cc46ad"
+    },
+    "17/include/hexagon_circ_brev_intrinsics.h": {
+      "bytes": 15966,
+      "mode": "0o644",
+      "sha256": "a1e5a7d54a47697707d54edf31b6c3eef0c3593cff2a15bb9319238b08d54be7"
+    },
+    "17/include/hexagon_protos.h": {
+      "bytes": 383410,
+      "mode": "0o644",
+      "sha256": "0b130e0b52feb7074551b2389648a0fdc790784bb875e4f21fe47c9b0899fc8b"
+    },
+    "17/include/hexagon_types.h": {
+      "bytes": 133459,
+      "mode": "0o644",
+      "sha256": "260b7090ef4ec87a49cc2908ffccff518e663304e430ca65604d0bf8a153d5aa"
+    },
+    "17/include/hresetintrin.h": {
+      "bytes": 1395,
+      "mode": "0o644",
+      "sha256": "ea5012c0fe5e8818863fb65104783772f21dd278f5b4880e98451bb5d70f550a"
+    },
+    "17/include/htmintrin.h": {
+      "bytes": 6283,
+      "mode": "0o644",
+      "sha256": "8f422a3313386d8767bfb89955928e32687e5dbd0698c8451f52969b21ca4e2f"
+    },
+    "17/include/htmxlintrin.h": {
+      "bytes": 9225,
+      "mode": "0o644",
+      "sha256": "d42ffa98cdceb028ed7497e5245711d5667540b70f865697ffa5a1d42155807a"
+    },
+    "17/include/hvx_hexagon_protos.h": {
+      "bytes": 260359,
+      "mode": "0o644",
+      "sha256": "38f764f7484f660ff47258110a9e0917446ba61213d81f0ec8f5510d3140fae6"
+    },
+    "17/include/ia32intrin.h": {
+      "bytes": 13029,
+      "mode": "0o644",
+      "sha256": "905ea09f3fb2a8851115669e9e9691923fcaf64906a10b7ea1c0e629ae4b7718"
+    },
+    "17/include/immintrin.h": {
+      "bytes": 24135,
+      "mode": "0o644",
+      "sha256": "d7bd951c501ef5b053ab69c08d8d03af51baf28d299a13ac70349e33fbc7efe1"
+    },
+    "17/include/intrin.h": {
+      "bytes": 28895,
+      "mode": "0o644",
+      "sha256": "7da6dbc2ba565a378a12e69b0c4833285d6a575ac418563f90bd2043cc9796ce"
+    },
+    "17/include/inttypes.h": {
+      "bytes": 2316,
+      "mode": "0o644",
+      "sha256": "2e3f056bf2e039b2dd296ab464651248543a203bd0463cc6c8617532bb3460b7"
+    },
+    "17/include/invpcidintrin.h": {
+      "bytes": 764,
+      "mode": "0o644",
+      "sha256": "70f32ed90521d7135aa2b96e6fef366e9793ad99caf6fb5e0ec188be1fa6b7ed"
+    },
+    "17/include/iso646.h": {
+      "bytes": 656,
+      "mode": "0o644",
+      "sha256": "174b578786a20e17b3371283d05dc956ab7bfe87a9f092fd21370bb8430dfa05"
+    },
+    "17/include/keylockerintrin.h": {
+      "bytes": 18409,
+      "mode": "0o644",
+      "sha256": "e86a8ba9d7a9064849e9bc8b35886b42526651fb95629c6c0dbf8f92a37b7730"
+    },
+    "17/include/larchintrin.h": {
+      "bytes": 7992,
+      "mode": "0o644",
+      "sha256": "59a08e28bafa11a478ec6f1f2dcd2e16dc75139508e9a16fc9722e8084d7a145"
+    },
+    "17/include/limits.h": {
+      "bytes": 3695,
+      "mode": "0o644",
+      "sha256": "c4c31a1dc48c734a5de2d3711bced3936d174db0a83bf546713993c27d5c3ac8"
+    },
+    "17/include/llvm_libc_wrappers/ctype.h": {
+      "bytes": 2241,
+      "mode": "0o644",
+      "sha256": "7d31bfe5fd3f6573bd161467e467c6921f6ef6497f5e8c72bc12f233ec10f371"
+    },
+    "17/include/llvm_libc_wrappers/inttypes.h": {
+      "bytes": 954,
+      "mode": "0o644",
+      "sha256": "11cee61d1b4155f3ebc9a084dab327c6522a73fe6ebad86e819d4691e1a94724"
+    },
+    "17/include/llvm_libc_wrappers/stdio.h": {
+      "bytes": 936,
+      "mode": "0o644",
+      "sha256": "e28584223897bb2f77ad62db8921ba8933bc1b8ec5e3704b8c59be3a0dec439d"
+    },
+    "17/include/llvm_libc_wrappers/stdlib.h": {
+      "bytes": 1338,
+      "mode": "0o644",
+      "sha256": "636189d34df01981dedaba5d98ce40346560180ddb1800b4926edaf241b90fcd"
+    },
+    "17/include/llvm_libc_wrappers/string.h": {
+      "bytes": 1167,
+      "mode": "0o644",
+      "sha256": "076a51dc07d6add557b8a835da633f7877cb8be6f94db248e527e5039359bac5"
+    },
+    "17/include/lwpintrin.h": {
+      "bytes": 5115,
+      "mode": "0o644",
+      "sha256": "485b84552e9163bd7362e6353d5b2a5a3bce9c45d385d0c3224ad1ec543e790c"
+    },
+    "17/include/lzcntintrin.h": {
+      "bytes": 3252,
+      "mode": "0o644",
+      "sha256": "1fffe056b3a6edbb765ae6e7d652610cc27841ef434241dd5b87a265f2063041"
+    },
+    "17/include/mm3dnow.h": {
+      "bytes": 4608,
+      "mode": "0o644",
+      "sha256": "78298363b72430c100430018ca0f04309325960ed9921cb720bc8bec01dfe8b7"
+    },
+    "17/include/mm_malloc.h": {
+      "bytes": 1929,
+      "mode": "0o644",
+      "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af"
+    },
+    "17/include/mmintrin.h": {
+      "bytes": 57322,
+      "mode": "0o644",
+      "sha256": "f8c73b05f44507b207c8de8d858330567026375869b54dc053c4ecdc0c255082"
+    },
+    "17/include/module.modulemap": {
+      "bytes": 6638,
+      "mode": "0o644",
+      "sha256": "07d0d15d9a9e92481b9d0b12317152f8c8378b7fcf2f45ede25d2698fb3433d5"
+    },
+    "17/include/movdirintrin.h": {
+      "bytes": 1612,
+      "mode": "0o644",
+      "sha256": "ae4691076535aefa2a2c465e13e3873d29e1dcf7a6d12faf5f631a54ae7c77f8"
+    },
+    "17/include/msa.h": {
+      "bytes": 25615,
+      "mode": "0o644",
+      "sha256": "1283e2b1437a068ce0d0d287b541df50badb5ea1781d79c173db7a672c0e0d80"
+    },
+    "17/include/mwaitxintrin.h": {
+      "bytes": 2244,
+      "mode": "0o644",
+      "sha256": "e7dc6d77422aa1fcd6f26126dd98f6a88b2ff506ed75fd1538cc4b2aaf33ef8d"
+    },
+    "17/include/nmmintrin.h": {
+      "bytes": 709,
+      "mode": "0o644",
+      "sha256": "cd7b51a1c33c7e7d710f070315e7bc034757ea6be9e6804864cf159c79f48d54"
+    },
+    "17/include/opencl-c-base.h": {
+      "bytes": 31104,
+      "mode": "0o644",
+      "sha256": "a68a9485d362389bd2431fc41e45bb3944e3ae09eee071d05a6bc75521c5128e"
+    },
+    "17/include/opencl-c.h": {
+      "bytes": 895375,
+      "mode": "0o644",
+      "sha256": "92425955d27a4f703fc88671c4ae6722fcdbf77d61c3b0f1df13c4310bec6b37"
+    },
+    "17/include/openmp_wrappers/__clang_openmp_device_functions.h": {
+      "bytes": 2609,
+      "mode": "0o644",
+      "sha256": "c30681ff95a7d003b82121008aa35db15286d24656c6bfee153372d31a3fb947"
+    },
+    "17/include/openmp_wrappers/cmath": {
+      "bytes": 5252,
+      "mode": "0o644",
+      "sha256": "052989456d879273582078395cd708e0dfed787d98cc715bca0c26f1eec0a15d"
+    },
+    "17/include/openmp_wrappers/complex": {
+      "bytes": 1802,
+      "mode": "0o644",
+      "sha256": "c1448d113395586b11c357506f9a8dc207acf5e464b446995ba3dae5ae16e8d8"
+    },
+    "17/include/openmp_wrappers/complex.h": {
+      "bytes": 898,
+      "mode": "0o644",
+      "sha256": "5e0c4bd3e1165deaf1c557fa7fb9959772d476204507a42205099febd2232152"
+    },
+    "17/include/openmp_wrappers/complex_cmath.h": {
+      "bytes": 12423,
+      "mode": "0o644",
+      "sha256": "397e350fe772f3b478a70c13cb9762596ad5dc3e950e289a4273721f1d09d3f1"
+    },
+    "17/include/openmp_wrappers/math.h": {
+      "bytes": 2054,
+      "mode": "0o644",
+      "sha256": "74e192fa76f1648fc3081232fb4ebd6700ef92cde3a76ca4da30205ceea75277"
+    },
+    "17/include/openmp_wrappers/new": {
+      "bytes": 1409,
+      "mode": "0o644",
+      "sha256": "b5d050cf4ac693abcfaeef786c656d55900256efe274fdcbbc73d9b383e94bc2"
+    },
+    "17/include/pconfigintrin.h": {
+      "bytes": 1216,
+      "mode": "0o644",
+      "sha256": "c8090603fa18cca9af372a25de032695bc782e6480520a9da880907dc7f31679"
+    },
+    "17/include/pkuintrin.h": {
+      "bytes": 934,
+      "mode": "0o644",
+      "sha256": "d103441f018b003a07117ad8ae662294cb59c9b457196d85d8ac4287f1c0d01b"
+    },
+    "17/include/pmmintrin.h": {
+      "bytes": 10749,
+      "mode": "0o644",
+      "sha256": "868a7c3eec825701d6c6a445fbc330a344ff5acf7fad4f67970c8cbe7cf52dd4"
+    },
+    "17/include/popcntintrin.h": {
+      "bytes": 1859,
+      "mode": "0o644",
+      "sha256": "365a73b4a5fea8527395067862c7837665569e72605d6d2b5f42b282c5813e93"
+    },
+    "17/include/ppc_wrappers/bmi2intrin.h": {
+      "bytes": 4671,
+      "mode": "0o644",
+      "sha256": "0f0da0d31166135263adc3034475314536296ac0aa2ac45dac3ecfd75eac16b5"
+    },
+    "17/include/ppc_wrappers/bmiintrin.h": {
+      "bytes": 5002,
+      "mode": "0o644",
+      "sha256": "f5d485c66e0de5d881c7051432ec0e9b56e650d4a1c679877a62de3f287579cc"
+    },
+    "17/include/ppc_wrappers/emmintrin.h": {
+      "bytes": 71273,
+      "mode": "0o644",
+      "sha256": "3125e83d7fcdebda705ef1864aa1f765ba59ee2c3fb81b4dbdfb26dfdf258e8e"
+    },
+    "17/include/ppc_wrappers/immintrin.h": {
+      "bytes": 611,
+      "mode": "0o644",
+      "sha256": "fd91e22fac3443525b0863eebe7db74381b8286e5dd6631ddcd12e40022839ca"
+    },
+    "17/include/ppc_wrappers/mm_malloc.h": {
+      "bytes": 1337,
+      "mode": "0o644",
+      "sha256": "6ff2b87659f5184f0655b6e83f59a230051e8f0ec2238fee07195dd5f3183417"
+    },
+    "17/include/ppc_wrappers/mmintrin.h": {
+      "bytes": 45763,
+      "mode": "0o644",
+      "sha256": "4211ef43a49c3f06ed33c9624adcb434cbb644078fb3e0f70bb766327efff2cd"
+    },
+    "17/include/ppc_wrappers/pmmintrin.h": {
+      "bytes": 5898,
+      "mode": "0o644",
+      "sha256": "37eca55a0d5db5a2aa0463fe4a31ccaac6441e15b38b08ca8bd8776acd57e39a"
+    },
+    "17/include/ppc_wrappers/smmintrin.h": {
+      "bytes": 23026,
+      "mode": "0o644",
+      "sha256": "608d656f07fe2c2ac753d3158d0f471d88fa07552e27c4725a74388a16f2b2ac"
+    },
+    "17/include/ppc_wrappers/tmmintrin.h": {
+      "bytes": 16341,
+      "mode": "0o644",
+      "sha256": "1b58acbfe5f1d20dbc3f47909c2d73982ccafc9a0930b5127702e6c40d3e690f"
+    },
+    "17/include/ppc_wrappers/x86gprintrin.h": {
+      "bytes": 499,
+      "mode": "0o644",
+      "sha256": "9d18b4b2272918636a78e865d2087387dbb0d2a25b588b036071ffbbb76586d5"
+    },
+    "17/include/ppc_wrappers/x86intrin.h": {
+      "bytes": 1067,
+      "mode": "0o644",
+      "sha256": "df147bbd99a860a79bae6ab7e8ae958b4a2634f2ae9fbc89e417252960c9fa9f"
+    },
+    "17/include/ppc_wrappers/xmmintrin.h": {
+      "bytes": 64333,
+      "mode": "0o644",
+      "sha256": "064a446bfbb110ff61ac79faad162ff52fbef02a1943aefb45007cdcb601975e"
+    },
+    "17/include/prfchiintrin.h": {
+      "bytes": 2073,
+      "mode": "0o644",
+      "sha256": "8dec1f9509fd459fc4d51bf5183e2672a7a3497681b322a36e78379c7e371af0"
+    },
+    "17/include/prfchwintrin.h": {
+      "bytes": 2109,
+      "mode": "0o644",
+      "sha256": "b2ad360a08f5c1cbb809eba2a70a7808bb46e85f41659af116744afdf6b0719b"
+    },
+    "17/include/ptrauth.h": {
+      "bytes": 16340,
+      "mode": "0o644",
+      "sha256": "76659ee06e4d7519331972e3659d09952f602550ffdc7ff82da2184df7744ecb"
+    },
+    "17/include/ptwriteintrin.h": {
+      "bytes": 1076,
+      "mode": "0o644",
+      "sha256": "549e44eef926d5bb1333c87d32d977270649a8fd7c7161093db600e472d23039"
+    },
+    "17/include/raointintrin.h": {
+      "bytes": 6748,
+      "mode": "0o644",
+      "sha256": "fcc60ade967bf5152675de42f9f48fe5b17b40ff432ab993159119ba2038c5e5"
+    },
+    "17/include/rdpruintrin.h": {
+      "bytes": 1624,
+      "mode": "0o644",
+      "sha256": "6d0b9af132bfbbc72f6a3821b9eedbbb7457fc43cd94ad73c08d1de72ed8b7f3"
+    },
+    "17/include/rdseedintrin.h": {
+      "bytes": 2919,
+      "mode": "0o644",
+      "sha256": "d936c47a6fd689a47acb819dd28ba4ad779e667116ae5002c1e06149c0804b14"
+    },
+    "17/include/riscv_ntlh.h": {
+      "bytes": 855,
+      "mode": "0o644",
+      "sha256": "1449f0d8b0de59afd4160d2b626e4e9839ef03245929fab6a80fb59d596f7756"
+    },
+    "17/include/rtmintrin.h": {
+      "bytes": 1280,
+      "mode": "0o644",
+      "sha256": "18fe263a76ad5970e47d2e8b9b5c99a4370f1a4f7258e2e197c4c8fab0cb2123"
+    },
+    "17/include/s390intrin.h": {
+      "bytes": 604,
+      "mode": "0o644",
+      "sha256": "2c8bfec677cd371893070d06f06e2ed9a6657c8e7d1dbafb2d8e3054dd8fe7c5"
+    },
+    "17/include/serializeintrin.h": {
+      "bytes": 881,
+      "mode": "0o644",
+      "sha256": "dd29ae159d83161dd61d6bfcd6a7a37aa3f5930f814e8d12bf15ae131a0c6ac6"
+    },
+    "17/include/sgxintrin.h": {
+      "bytes": 1816,
+      "mode": "0o644",
+      "sha256": "0e8dc78c7311b9dda1499587ac5eaa3e1c485b9c7df0fc54225b8425db5ae964"
+    },
+    "17/include/sha512intrin.h": {
+      "bytes": 6088,
+      "mode": "0o644",
+      "sha256": "094f1882a68f1511fec3d1145aef332ce75086cf194101dd5049e143ff771de0"
+    },
+    "17/include/shaintrin.h": {
+      "bytes": 7551,
+      "mode": "0o644",
+      "sha256": "29dc687117c543bc40f843702b60c3e71d581a567235f645a542740d4cc182fc"
+    },
+    "17/include/sifive_vector.h": {
+      "bytes": 522,
+      "mode": "0o644",
+      "sha256": "357e6774171a111bcc27284502b6aa307be349f18f5275a261ac84f2ae0e9a18"
+    },
+    "17/include/sm3intrin.h": {
+      "bytes": 7470,
+      "mode": "0o644",
+      "sha256": "66680c0998f322f5ae97157dd422a735bcf32363fe382076d43cd669b3361d0c"
+    },
+    "17/include/sm4intrin.h": {
+      "bytes": 8401,
+      "mode": "0o644",
+      "sha256": "1a56d69f3c2fdadbf81c67b6cf7b36efc3892777d7c64d55bacdfb31b21aa5e6"
+    },
+    "17/include/smmintrin.h": {
+      "bytes": 101701,
+      "mode": "0o644",
+      "sha256": "92e6dfb1f36d8d8cd2b7c27363a887a03de4c5e380f3f16e5be2cdfcc4eacaf7"
+    },
+    "17/include/stdalign.h": {
+      "bytes": 911,
+      "mode": "0o644",
+      "sha256": "dda5f82d77c11b5b8758dc6dc50dcfa83fb9fecf625893a70d548c14a44180a5"
+    },
+    "17/include/stdarg.h": {
+      "bytes": 2240,
+      "mode": "0o644",
+      "sha256": "1ee4647b9078759239fc8d6f6bc35b214959cd1e97ca6db9f0c634bca8f69dba"
+    },
+    "17/include/stdatomic.h": {
+      "bytes": 8496,
+      "mode": "0o644",
+      "sha256": "ba7bed5fca6adcfe9feceacf003cf6845f8a12a772fea409c18d387cbaaa3eac"
+    },
+    "17/include/stdbool.h": {
+      "bytes": 1062,
+      "mode": "0o644",
+      "sha256": "a50ba3d832c0bb4faa973612a8c9114a7aa128a2e0a7753b32488860cfa1753d"
+    },
+    "17/include/stddef.h": {
+      "bytes": 3926,
+      "mode": "0o644",
+      "sha256": "6e1b40a922f3a6c04884425cb4cbf1f24955cd2fb306d21bfb69c7714b6b585b"
+    },
+    "17/include/stdint.h": {
+      "bytes": 33270,
+      "mode": "0o644",
+      "sha256": "217b5f30a428cb15c1580735c9ca8b2e4d7db3624bfb294a2a8a3e62872ebe9d"
+    },
+    "17/include/stdnoreturn.h": {
+      "bytes": 1197,
+      "mode": "0o644",
+      "sha256": "cf80e7c7cea93e065098e46ed99745e9c3e90076ba11badc4d8fb33a43eba39f"
+    },
+    "17/include/tbmintrin.h": {
+      "bytes": 3225,
+      "mode": "0o644",
+      "sha256": "1a6e123306b23b889bf7064170539ebf9446d76cb22f260cdca080cb35fe3ce1"
+    },
+    "17/include/tgmath.h": {
+      "bytes": 30389,
+      "mode": "0o644",
+      "sha256": "7aa69dc82ec404a51295498cc4cb07d0441e5dcd891819247c14ccb3f9745e3b"
+    },
+    "17/include/tmmintrin.h": {
+      "bytes": 30217,
+      "mode": "0o644",
+      "sha256": "87893ce77440b461783573e4fd1e9b4d96aaa50c5ba12e27c22ce62cf4b1c323"
+    },
+    "17/include/tsxldtrkintrin.h": {
+      "bytes": 2015,
+      "mode": "0o644",
+      "sha256": "c833bd7383b431a0b1bf65c864deef445a25fb7db2c924b4b83272957f2ceb51"
+    },
+    "17/include/uintrintrin.h": {
+      "bytes": 5079,
+      "mode": "0o644",
+      "sha256": "d34ec074087d3b827cdff359c4ce646f3563a94f335fab6ece28970e448d4bdb"
+    },
+    "17/include/unwind.h": {
+      "bytes": 11477,
+      "mode": "0o644",
+      "sha256": "fb7175e889f60907dbd0fd02fdc1571fcf33d867f3d0bbffb21356d2bd9b69ea"
+    },
+    "17/include/vadefs.h": {
+      "bytes": 1420,
+      "mode": "0o644",
+      "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec"
+    },
+    "17/include/vaesintrin.h": {
+      "bytes": 2516,
+      "mode": "0o644",
+      "sha256": "9253f942a6a9a83ab653cb46495c97081702834f812071b9e20d0408fa402968"
+    },
+    "17/include/varargs.h": {
+      "bytes": 477,
+      "mode": "0o644",
+      "sha256": "5b76a3f4536cb24d2448f34442c92dfca8cb437fe1438054a8f9be1819f5089f"
+    },
+    "17/include/vecintrin.h": {
+      "bytes": 369479,
+      "mode": "0o644",
+      "sha256": "c088ca3a1889389bb15f817b28fc0a6586113080bcab7d21276118156bdcd024"
+    },
+    "17/include/velintrin.h": {
+      "bytes": 2153,
+      "mode": "0o644",
+      "sha256": "7c2e001d36310ceaea4045d9cea1f227f491d0cdebf749959c852b44b217978f"
+    },
+    "17/include/velintrin_approx.h": {
+      "bytes": 3623,
+      "mode": "0o644",
+      "sha256": "6655c27881e5d1bb8d68f9aa3fee49576e22287f02e2cf422ed9dd3259727b57"
+    },
+    "17/include/velintrin_gen.h": {
+      "bytes": 70721,
+      "mode": "0o644",
+      "sha256": "d39909a5d140e00148cda92e485afccd02288db702b1dbb4b2eb38b2c61a7754"
+    },
+    "17/include/vpclmulqdqintrin.h": {
+      "bytes": 1086,
+      "mode": "0o644",
+      "sha256": "db240ad56ccfc14a7e29862b50c1214b1be5666cccecde1401d28afe075a606f"
+    },
+    "17/include/waitpkgintrin.h": {
+      "bytes": 1357,
+      "mode": "0o644",
+      "sha256": "8b036e6a2c20dca74fbc38b898dc32a36dc46bdb4c0a5a71d691096ca04f6ca3"
+    },
+    "17/include/wasm_simd128.h": {
+      "bytes": 78082,
+      "mode": "0o644",
+      "sha256": "68316973555ea3ec6f3c22489d47451d0365f5a83334faef424aa8f0066321fb"
+    },
+    "17/include/wbnoinvdintrin.h": {
+      "bytes": 749,
+      "mode": "0o644",
+      "sha256": "e22b8221209e1aeed8de50e81c6bfe84b378a8b92bdf018aea601bf1d3c4ac22"
+    },
+    "17/include/wmmintrin.h": {
+      "bytes": 659,
+      "mode": "0o644",
+      "sha256": "eb4f03593063aa1c27cc306474814e3c3caeb6644379415e1104d299288a3231"
+    },
+    "17/include/x86gprintrin.h": {
+      "bytes": 2372,
+      "mode": "0o644",
+      "sha256": "3677d49c407184d41ccb5553cfa1469b71e49bcb60d55aa0c5ad4f47ca46699d"
+    },
+    "17/include/x86intrin.h": {
+      "bytes": 1849,
+      "mode": "0o644",
+      "sha256": "cf1129c575e885451443370c49a35d1266d9308ea262cd97ebfd5e77d26bc6a5"
+    },
+    "17/include/xmmintrin.h": {
+      "bytes": 109292,
+      "mode": "0o644",
+      "sha256": "9fe1af7d36a2aeecb97ac82b2e4a32f19152e2072acdc8460a0bdd5361e21830"
+    },
+    "17/include/xopintrin.h": {
+      "bytes": 20434,
+      "mode": "0o644",
+      "sha256": "dea8859bff1b74ad2ec860136168e907907dcbf793aab0bb8c0e6e8984db10ac"
+    },
+    "17/include/xsavecintrin.h": {
+      "bytes": 2574,
+      "mode": "0o644",
+      "sha256": "b3d0b240cd59068ba5dd40f79a921e727815f0722d07051ec01aae09b91c4ac8"
+    },
+    "17/include/xsaveintrin.h": {
+      "bytes": 1678,
+      "mode": "0o644",
+      "sha256": "bb5b08b5b929d0a34b88230c7f5633071a05d17f0680332a30c4e1b607c3c164"
+    },
+    "17/include/xsaveoptintrin.h": {
+      "bytes": 1026,
+      "mode": "0o644",
+      "sha256": "3dee1885dff4d101804c273d87f98cdf37a5e0975d936a3683ffbe1d10ffda7e"
+    },
+    "17/include/xsavesintrin.h": {
+      "bytes": 1268,
+      "mode": "0o644",
+      "sha256": "cf3692a69c4c96e0b4c0d291c6aa09cba851dff1d82f8b266d08fee7bdeaa5ea"
+    },
+    "17/include/xtestintrin.h": {
+      "bytes": 873,
+      "mode": "0o644",
+      "sha256": "05e7c974641109d1214f9016c3939787e2912e6990fd20bf5886fcca4c40e699"
+    }
+  },
+  "schema": 1,
+  "sourceInputs": {
+    ".github/actions/prepare-nativescript-metadata-tool/action.yml": {
+      "bytes": 1366,
+      "mode": "0o644",
+      "sha256": "c02a5ef45e1ee1de883aedbd1d8a8bbfb5b508b3f41530868600d6158bab99af"
+    },
+    "Scripts/NativeScript/build-metadata-tool.py": {
+      "bytes": 8098,
+      "mode": "0o644",
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+    },
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": {
+      "bytes": 13106,
+      "mode": "0o755",
+      "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c"
+    },
+    "Scripts/NativeScript/dependency-lock.json": {
+      "bytes": 1274,
+      "mode": "0o644",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+    },
+    "Scripts/NativeScript/metadata_public_headers.py": {
+      "bytes": 8522,
+      "mode": "0o644",
+      "sha256": "5a8a110a3fe4a692faede3211a22b0326065cd43026a4f47c3e3d7d1d5de4e5f"
+    },
+    "Scripts/NativeScript/package-lock.json": {
+      "bytes": 111524,
+      "mode": "0o644",
+      "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173"
+    },
+    "Scripts/NativeScript/package.json": {
+      "bytes": 851,
+      "mode": "0o644",
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b"
+    }
+  },
+  "verifierSHA256": "d31881e250249d1345c0503a9d9b359eac06aca4f58ff6f7591b949dcecac0dc",
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}

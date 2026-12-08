@@ -1,0 +1,110 @@
+{
+  "start": "2026-12-08T08:57:00.565416+00:00",
+  "end": "2026-12-08T08:57:01.599671+00:00",
+  "argv": [
+    "python3",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-response-evidence-routing-3be487f3",
+    "--event-name",
+    "workflow_dispatch",
+    "--base-sha",
+    "4a3496a4cb13d71d432b0f426545886dfb028859",
+    "--head-sha",
+    "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+    "--target-group",
+    "exact_test_selector",
+    "--exact-test-selector",
+    "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaAbsenceKeepsLegacyValues(),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaPreservesNativeIntegers(value:),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaRejectsMismatchedOutput(),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaFailurePrecedesBrokerHandler(json:),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsUndeclaredCompiledIntent(),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsHandlerlessDeclaration(),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsExactRegistrationName(actionName:),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaRejectsInvalidBinding(mismatch:),AI_HLYTests/CanonicalMiniAppIntegrationTests/compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity()",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/source-plan01/planner-successor02/original-selector-plan.json"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-response-evidence-routing-3be487f3",
+  "exit": 0,
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "baseSourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "scope": "Original source selection planner only; 9 same methods, full declaration signatures, 15 expected native cases remain NOT_RUN",
+  "cases": [
+    {
+      "method": "hostResponseSchemaAbsenceKeepsLegacyValues",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaAbsenceKeepsLegacyValues()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaAbsenceKeepsLegacyValues()"
+    },
+    {
+      "method": "hostResponseSchemaPreservesNativeIntegers",
+      "expectedExpandedCases": 3,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaPreservesNativeIntegers(value:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaPreservesNativeIntegers(value:)"
+    },
+    {
+      "method": "hostResponseSchemaRejectsMismatchedOutput",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaRejectsMismatchedOutput()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaRejectsMismatchedOutput()"
+    },
+    {
+      "method": "hostResponseSchemaFailurePrecedesBrokerHandler",
+      "expectedExpandedCases": 2,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaFailurePrecedesBrokerHandler(json:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaFailurePrecedesBrokerHandler(json:)"
+    },
+    {
+      "method": "directResponseSchemaKeepsUndeclaredCompiledIntent",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsUndeclaredCompiledIntent()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaKeepsUndeclaredCompiledIntent()"
+    },
+    {
+      "method": "directResponseSchemaKeepsHandlerlessDeclaration",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsHandlerlessDeclaration()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaKeepsHandlerlessDeclaration()"
+    },
+    {
+      "method": "directResponseSchemaKeepsExactRegistrationName",
+      "expectedExpandedCases": 2,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsExactRegistrationName(actionName:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaKeepsExactRegistrationName(actionName:)"
+    },
+    {
+      "method": "directResponseSchemaRejectsInvalidBinding",
+      "expectedExpandedCases": 3,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaRejectsInvalidBinding(mismatch:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaRejectsInvalidBinding(mismatch:)"
+    },
+    {
+      "method": "compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity()"
+    }
+  ],
+  "nativeCalls": 0,
+  "files": [
+    {
+      "path": "original-selector-plan.json",
+      "bytes": 29357,
+      "sha256": "a5aa6c765924644fe2217be47099296c9cd0d56dbe1be0b4c64824805af2d0ea"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stdout.log",
+      "bytes": 17562,
+      "sha256": "7b9ad7e00b82755582793997910b9bb5842e0bb7ab355cc21141a9aa7fd73adc"
+    }
+  ]
+}

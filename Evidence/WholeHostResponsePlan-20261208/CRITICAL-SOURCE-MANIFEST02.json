@@ -1,0 +1,172 @@
+{
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "tree": "78c72830f06c2d25afd2ff1c31a4e3633b66f28c",
+  "originalSourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "inputs": [
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "mode": "100644",
+      "gitBlob": "035411e01503547e7aa0506ac8286b4795a227fd",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "mode": "100644",
+      "gitBlob": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+      "bytes": 6479,
+      "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "mode": "100644",
+      "gitBlob": "5ac1fea5758b97763a129d54f13d936ea9166f29",
+      "bytes": 30206,
+      "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "mode": "100644",
+      "gitBlob": "3bdd597cac9c1d89feecdaa4f83a30bec9eae058",
+      "bytes": 341932,
+      "sha256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "mode": "100644",
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "mode": "100644",
+      "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "mode": "100644",
+      "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "mode": "100644",
+      "gitBlob": "4a43f6ea522d4db9ce39f48a747df8b8f314553f",
+      "bytes": 447,
+      "sha256": "038e3e4099c94cd6fa6dcd6c467afa24233f6aa40da6e4762b8f2c5309c110d2",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "mode": "100644",
+      "gitBlob": "21af208a965ea8081019289a640eff488ec104c0",
+      "bytes": 21135,
+      "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/owned_simulator_receipts.py",
+      "mode": "100644",
+      "gitBlob": "5916371131f92b62d759ccb4aaca173d4c39b7c0",
+      "bytes": 12380,
+      "sha256": "3491c9c855aefd6e2bb5f5640eee8559d63f03cf0cbd68ab5cb79cd986a246fd",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "mode": "100644",
+      "gitBlob": "ede9452251e82eab7cbd3b98951b4f1dd6472c55",
+      "bytes": 10059,
+      "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+      "mode": "100644",
+      "gitBlob": "199d199ce1d8c69058cbc81150458d0e789335d3",
+      "bytes": 4843,
+      "sha256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/resolve_agent_sdk_locks.sh",
+      "mode": "100644",
+      "gitBlob": "e5af1cf3366ad4d27001fef6995ff294952a0112",
+      "bytes": 6967,
+      "sha256": "db417137f50de61d1f8e037fe7345f2413b9682ebe8d734127df5f96bc01a994",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "mode": "100644",
+      "gitBlob": "f9363862414865316ae83288da3eb53fb64ca6cd",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "mode": "100644",
+      "gitBlob": "4964a51999834a4759726dd8ae249db13f97745b",
+      "bytes": 84883,
+      "sha256": "339e7700739efe473c90786ac68ce1a5cb17ae9cb9a5a22a1ae84f28a1e09d20",
+      "unchangedFrom4a": false
+    },
+    {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "mode": "100644",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": "Scripts/CI/simulator_test_allowance.py",
+      "mode": "100644",
+      "gitBlob": "44f2b71c0befe0e954af6461a1c7ad1a647cebc3",
+      "bytes": 670,
+      "sha256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857",
+      "unchangedFrom4a": true
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "mode": "100644",
+      "gitBlob": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+      "bytes": 228084,
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "unchangedFrom4a": true
+    }
+  ],
+  "scope": "20 critical source, product-graph, lock and original-route files; whole source is bound by source tree, not claimed materialized on Apple",
+  "allProductTestsAndOriginalNativeMechanismsUnchangedFrom4a": true,
+  "incompletePriorArtifact": "CRITICAL-SOURCE-MANIFEST.json",
+  "incompletePriorSHA256": "a3cd1b0c93bb4ebd61b34e9dc534b85a91711486d984a496f0d6de1838e205d2",
+  "priorFailure": "Collector indentation wrote one-row draft, then exclusive-write assertion stopped collector; that draft is incomplete and not an acceptance manifest. No source was changed."
+}

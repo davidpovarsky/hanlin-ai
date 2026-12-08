@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-08T08:59:24.235368+00:00",
+  "sourceOwnerCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "previousRootHead": "4fb8ed8b1d458446ac62cf5e5360bf1ced95271c",
+  "branch": "hanlin/miniapp-response-contract-20261208-3be487f3",
+  "changedPath": "Scripts/CI/affected-validation-map.json",
+  "exactAddedEvidencePaths": [
+    "Evidence/DirectIntentResponseCatalog-20261208/ROOT-INTAKE.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/SEMANTIC-DELTA.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.stdout.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.stdout.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.stdout.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.json",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stderr.log",
+    "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stdout.log",
+    "Evidence/NativeProofIntake-20261208/LOWER19-PACKAGING02-BUILD-GIT-AND-ACTUAL.json"
+  ],
+  "mapOtherValuesUnchanged": true,
+  "merge": {
+    "code": 0,
+    "stdout": "Updating 4fb8ed8b1d4..80f46e64968\nFast-forward\n Scripts/CI/affected-validation-map.json | 15 +++++++++++++++\n 1 file changed, 15 insertions(+)\n",
+    "stderr": "Updating index flags:  76% (18048/23594)\nUpdating index flags:  77% (18168/23594)\nUpdating index flags:  78% (18404/23594)\nUpdating index flags:  79% (18640/23594)\nUpdating index flags:  80% (18876/23594)\nUpdating index flags:  81% (19112/23594)\nUpdating index flags:  82% (19348/23594)\nUpdating index flags:  83% (19584/23594)\nUpdating index flags:  84% (19819/23594)\nUpdating index flags:  85% (20055/23594)\nUpdating index flags:  86% (20291/23594)\nUpdating index flags:  87% (20527/23594)\nUpdating index flags:  88% (20763/23594)\nUpdating index flags:  89% (20999/23594)\nUpdating index flags:  90% (21235/23594)\nUpdating index flags:  91% (21471/23594)\nUpdating index flags:  92% (21707/23594)\nUpdating index flags:  93% (21943/23594)\nUpdating index flags:  94% (22179/23594)\nUpdating index flags:  95% (22415/23594)\nUpdating index flags:  96% (22651/23594)\nUpdating index flags:  97% (22887/23594)\nUpdating index flags:  98% (23123/23594)\nUpdating index flags:  99% (23359/23594)\nUpdating index flags: 100% (23594/23594)\nUpdating index flags: 100% (23594/23594), done.\n"
+  },
+  "push": {
+    "code": 0,
+    "stdout": "",
+    "stderr": "To https://github.com/davidpovarsky/hanlin-ai.git\n   4fb8ed8b1d4..80f46e64968  HEAD -> hanlin/miniapp-response-contract-20261208-3be487f3\n"
+  },
+  "originalPlannerEvidence": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/source-plan01/planner-successor02/EXECUTION.json",
+  "plannerReceiptSHA256": "531447555414fe9cad44f7ee5e60021f65be0e76d58978e26ebb32ea6145a8b5",
+  "nativeRuns": 0,
+  "status": "",
+  "remoteHead": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff"
+}

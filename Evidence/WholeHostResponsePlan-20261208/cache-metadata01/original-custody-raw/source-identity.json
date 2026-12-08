@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+    "rev-parse",
+    "HEAD",
+    "HEAD^{tree}"
+  ],
+  "exit_code": 0,
+  "finished": "2026-12-06T03:53:43.932626+00:00",
+  "started": "2026-12-06T03:53:43.877707+00:00",
+  "stderr": "",
+  "stdout": "e414788966becca0d0f5565b7ac23aac7a473cf0\n823287f94046ff153d53360c8db09e9758e4e0e0\n"
+}

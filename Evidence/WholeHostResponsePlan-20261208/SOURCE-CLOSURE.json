@@ -1,0 +1,2116 @@
+{
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "productEquivalentCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "sourceTree": "78c72830f06c2d25afd2ff1c31a4e3633b66f28c",
+  "originalDump": {
+    "path": "Evidence/TaskVizRootManifest-0b6c0738/execution-root01/dump-package.json",
+    "bytes": 195081,
+    "sha256": "31da6658fd3f0c19dc761ab365baab9d43acc0ec9f8871b4eacc1444a16f16c2",
+    "name": "HanlinSDK",
+    "targets": 133,
+    "products": 60,
+    "dependencies": 28,
+    "productsWanted": [
+      {
+        "name": "HanlinSchemaValidation",
+        "settings": [],
+        "targets": [
+          "HanlinSchemaValidation"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "HanlinPlatformContracts",
+        "settings": [],
+        "targets": [
+          "HanlinPlatformContracts"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      }
+    ]
+  },
+  "nativeProjectTargets": {
+    "HanlinApp": {
+      "id": "D7B6C3C02D50A55D004E3AD6",
+      "dependencies": [
+        "HanlinScriptingWidgets",
+        "ChavrusaChatShare",
+        "ChavrusaChatTranslationProvider",
+        "ChavrusaChatNotificationService"
+      ],
+      "products": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinApplication"
+        }
+      ],
+      "configs": {
+        "Debug": {
+          "OTHER_SWIFT_FLAGS": [
+            "$(inherited)",
+            "-Xcc",
+            "-std=gnu++20",
+            "-Xcc",
+            "-DREACT_NATIVE_PRODUCTION=1",
+            "-Xcc",
+            "-DRN_DEBUG_STRING_CONVERTIBLE=0",
+            "-Xcc",
+            "-Wno-quoted-include-in-framework-header",
+            "-Xcc",
+            "-Wno-non-modular-include-in-framework-module",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+            "-Xcc",
+            "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-FArtifacts/ModularFrameworks",
+            "-Xcc",
+            "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IArtifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IArtifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ],
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) HANLIN_A2UI_POC HANLIN_SKILL_ANALYSIS_POC",
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat",
+          "PRODUCT_MODULE_NAME": "HanlinApp",
+          "SWIFT_OBJC_INTEROP_MODE": "objcxx",
+          "SWIFT_VERSION": "6.0"
+        },
+        "Release": {
+          "OTHER_SWIFT_FLAGS": [
+            "$(inherited)",
+            "-Xcc",
+            "-std=gnu++20",
+            "-Xcc",
+            "-DREACT_NATIVE_PRODUCTION=1",
+            "-Xcc",
+            "-DRN_DEBUG_STRING_CONVERTIBLE=0",
+            "-Xcc",
+            "-Wno-quoted-include-in-framework-header",
+            "-Xcc",
+            "-Wno-non-modular-include-in-framework-module",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+            "-Xcc",
+            "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-FArtifacts/ModularFrameworks",
+            "-Xcc",
+            "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IArtifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IArtifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ],
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) HANLIN_A2UI_POC HANLIN_SKILL_ANALYSIS_POC",
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat",
+          "PRODUCT_MODULE_NAME": "HanlinApp",
+          "SWIFT_OBJC_INTEROP_MODE": "objcxx",
+          "SWIFT_VERSION": "6.0"
+        }
+      },
+      "scriptPhases": [
+        {
+          "id": "A10000000000000000000051",
+          "name": "Generate NativeScript metadata",
+          "script": "set -euo pipefail\\nhost_arch=\"$(uname -m)\"\\ntarget_arch=\"${CURRENT_ARCH:-}\"\\nif [[ -z \"$target_arch\" || \"$target_arch\" == \"undefined_arch\" ]]; then\\n  target_arch=\"${ARCHS%% *}\"\\nfi\\ngenerator_root=\"$SRCROOT/Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-$host_arch/bin\"\\ngenerator=\"$generator_root/build-step-metadata-generator.py\"\\nif [[ ! -x \"$generator\" ]]; then\\n  echo \"NativeScript metadata generator is missing: $generator\" >&2\\n  exit 1\\nfi\\npushd \"$generator_root\" >/dev/null\\npython3 \"$SRCROOT/Scripts/NativeScript/build-step-metadata-generator-wrapper.py\" \"$target_arch\" --generator-root \"$generator_root\"\\npopd >/dev/null\\ntest -f \"$CONFIGURATION_BUILD_DIR/metadata-$target_arch.bin\"\\n"
+        },
+        {
+          "id": "A10000000000000000000050",
+          "name": "Process Python libraries",
+          "script": "set -e\\nsource \"$PROJECT_DIR/Vendor/Python/Python.xcframework/build/utils.sh\"\\nif [ -z \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\\n  export EXPANDED_CODE_SIGN_IDENTITY=\"-\"\\n  export EXPANDED_CODE_SIGN_IDENTITY_NAME=\"Ad Hoc\"\\nfi\\ninstall_python Vendor/Python/Python.xcframework\\n"
+        }
+      ]
+    },
+    "AI_HLYTests": {
+      "id": "B10000000000000000000007",
+      "dependencies": [
+        "HanlinApp"
+      ],
+      "products": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinApplication"
+        }
+      ],
+      "configs": {
+        "Debug": {
+          "OTHER_SWIFT_FLAGS": [
+            "$(inherited)",
+            "-Xcc",
+            "-std=gnu++20",
+            "-Xcc",
+            "-DREACT_NATIVE_PRODUCTION=1",
+            "-Xcc",
+            "-DRN_DEBUG_STRING_CONVERTIBLE=0",
+            "-Xcc",
+            "-Wno-quoted-include-in-framework-header",
+            "-Xcc",
+            "-Wno-non-modular-include-in-framework-module",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+            "-Xcc",
+            "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-FArtifacts/ModularFrameworks",
+            "-Xcc",
+            "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IArtifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IArtifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ],
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) HANLIN_A2UI_POC HANLIN_SKILL_ANALYSIS_POC",
+          "BUNDLE_LOADER": "$(TEST_HOST)",
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.tests",
+          "SWIFT_OBJC_INTEROP_MODE": "objcxx",
+          "SWIFT_VERSION": "6.0",
+          "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin"
+        },
+        "Release": {
+          "OTHER_SWIFT_FLAGS": [
+            "$(inherited)",
+            "-Xcc",
+            "-std=gnu++20",
+            "-Xcc",
+            "-DREACT_NATIVE_PRODUCTION=1",
+            "-Xcc",
+            "-DRN_DEBUG_STRING_CONVERTIBLE=0",
+            "-Xcc",
+            "-Wno-quoted-include-in-framework-header",
+            "-Xcc",
+            "-Wno-non-modular-include-in-framework-module",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+            "-Xcc",
+            "-F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-FArtifacts/ModularFrameworks",
+            "-Xcc",
+            "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IArtifacts/ReactModularHeaders",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IArtifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+            "-Xcc",
+            "-I$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IArtifacts/ReactNativeDependencies.xcframework/Headers",
+            "-Xcc",
+            "-IPackages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+          ],
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) HANLIN_A2UI_POC HANLIN_SKILL_ANALYSIS_POC",
+          "BUNDLE_LOADER": "$(TEST_HOST)",
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.tests",
+          "SWIFT_OBJC_INTEROP_MODE": "objcxx",
+          "SWIFT_VERSION": "6.0",
+          "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin"
+        }
+      },
+      "scriptPhases": [
+        {
+          "id": "AC1F52E937C84F936FC95C9E",
+          "name": "Prepare Original Source Fixtures",
+          "script": "set -eu\\n/usr/bin/env python3 \"$SRCROOT/Scripts/CI/prepare_original_source_fixtures.py\" --source-root \"$SRCROOT\" --output \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/OriginalSourceFixtures.bundle\"\\n"
+        }
+      ]
+    },
+    "HanlinScriptingWidgets": {
+      "id": "D20000000000000000000050",
+      "dependencies": [],
+      "products": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinExpoWidgetNative"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinScriptExtensions"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinScriptUI"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinPlatformContracts"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinWidgetUI"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinExtensionContracts"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinExpoWidgetsExtension"
+        }
+      ],
+      "configs": {
+        "Debug": {
+          "OTHER_SWIFT_FLAGS": [
+            "$(inherited)"
+          ],
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.widgets",
+          "PRODUCT_MODULE_NAME": "HanlinScriptingWidgetsHost",
+          "SWIFT_VERSION": "6.0"
+        },
+        "Release": {
+          "OTHER_SWIFT_FLAGS": [
+            "$(inherited)"
+          ],
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.widgets",
+          "PRODUCT_MODULE_NAME": "HanlinScriptingWidgetsHost",
+          "SWIFT_VERSION": "6.0"
+        }
+      },
+      "scriptPhases": []
+    },
+    "ChavrusaChatShare": {
+      "id": "E40000000000000000000050",
+      "dependencies": [],
+      "products": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinScriptStore"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinShareExtensionUI"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinExtensionContracts"
+        }
+      ],
+      "configs": {
+        "Debug": {
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.share",
+          "SWIFT_VERSION": "6.0"
+        },
+        "Release": {
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.share",
+          "SWIFT_VERSION": "6.0"
+        }
+      },
+      "scriptPhases": []
+    },
+    "ChavrusaChatTranslationProvider": {
+      "id": "E50000000000000000000050",
+      "dependencies": [],
+      "products": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinScriptExtensions"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinScriptUI"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinPlatformContracts"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinTranslationUI"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinExtensionContracts"
+        }
+      ],
+      "configs": {
+        "Debug": {
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.translation-provider",
+          "SWIFT_VERSION": "6.0"
+        },
+        "Release": {
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.translation-provider",
+          "SWIFT_VERSION": "6.0"
+        }
+      },
+      "scriptPhases": []
+    },
+    "ChavrusaChatNotificationService": {
+      "id": "E60000000000000000000050",
+      "dependencies": [],
+      "products": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinNotificationExtension"
+        },
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "package": "AC1900000000000000000001",
+          "productName": "HanlinExtensionContracts"
+        }
+      ],
+      "configs": {
+        "Debug": {
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.notification-service",
+          "SWIFT_VERSION": "6.0"
+        },
+        "Release": {
+          "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.itorah.chavrusachat.notification-service",
+          "SWIFT_VERSION": "6.0"
+        }
+      },
+      "scriptPhases": []
+    }
+  },
+  "originalAppModule": {
+    "name": "AI_Hanlin",
+    "swiftSources": 761,
+    "sourceBytes": 8746434,
+    "sourceListSHA256": "fe7a57788e4fbc1407dc350be5dd4821b776b9dd8d9007352e28bd0971ca0f46"
+  },
+  "wholeUnitTarget": {
+    "allTracked": 372,
+    "swift": 278
+  },
+  "rootLocalTargets": [
+    "AI_Hanlin",
+    "CQuickJS",
+    "CSQLite",
+    "ExpoAsset",
+    "ExpoBrownfield",
+    "ExpoModulesCore",
+    "ExpoModulesJSI",
+    "ExpoModulesWorklets",
+    "ExpoUI",
+    "ExpoWidgets",
+    "ExpoWidgetsHost",
+    "HanlinA2UI",
+    "HanlinAgentActivityCore",
+    "HanlinAgentActivityUI",
+    "HanlinAgentCore",
+    "HanlinAgentTestingUI",
+    "HanlinCameraCaptureUI",
+    "HanlinChatCore",
+    "HanlinChatPresentation",
+    "HanlinChatUI",
+    "HanlinComponentKit",
+    "HanlinExactJSONSchema",
+    "HanlinExpoNativeAPI",
+    "HanlinExpoRuntime",
+    "HanlinExpoWidgetNative",
+    "HanlinExpoWidgetSubset",
+    "HanlinExtensionContracts",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinLocalization",
+    "HanlinMiniAppCore",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinMiniAppsUI",
+    "HanlinNativeScriptRuntime",
+    "HanlinNotificationExtension",
+    "HanlinParityMiniApp",
+    "HanlinPersistenceAdapters",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinProductSplit",
+    "HanlinPythonBridge",
+    "HanlinRichUI",
+    "HanlinSchemaValidation",
+    "HanlinScriptCompiler",
+    "HanlinScriptContracts",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptExtensions",
+    "HanlinScriptServices",
+    "HanlinScriptStore",
+    "HanlinScriptUI",
+    "HanlinScriptWidgetOriginal",
+    "HanlinScriptingApplicationRuntime",
+    "HanlinScriptingSDK",
+    "HanlinScriptingWidgets",
+    "HanlinSefariaMiniApp",
+    "HanlinShareExtensionUI",
+    "HanlinSkillFormat",
+    "HanlinTextStudioMiniApp",
+    "HanlinTranslationUI",
+    "HanlinWidgetCompiler",
+    "HanlinWidgetUI",
+    "HanlinWikipediaMiniApp",
+    "IOSSystemLite",
+    "IOSSystemStreamBridge",
+    "JSON",
+    "JSONRegexRuntime",
+    "Python",
+    "React",
+    "ReactNativeDependencies",
+    "ReactNativeHeaders",
+    "TorahLibraryKit",
+    "awk",
+    "curl_ios",
+    "files",
+    "hermesvm",
+    "ios_system",
+    "libssh2",
+    "openssl",
+    "tar",
+    "text"
+  ],
+  "rootLocalTargetCount": 82,
+  "rootSourceTargetCensus": [
+    {
+      "target": "AI_Hanlin",
+      "path": "AI_HLY",
+      "declaredSources": 761,
+      "trackedInputFiles": 761,
+      "swift": 761,
+      "sourceBytes": 8746434,
+      "sourceListSHA256": "fe7a57788e4fbc1407dc350be5dd4821b776b9dd8d9007352e28bd0971ca0f46"
+    },
+    {
+      "target": "CQuickJS",
+      "path": "Packages/HanlinQuickJS/Sources/CQuickJS",
+      "declaredSources": 0,
+      "trackedInputFiles": 20,
+      "swift": 0,
+      "sourceBytes": 2834555,
+      "sourceListSHA256": "b5768d56290f5179181edc8703d3a798a388c685f4d740cc20f9b0b38bcd9ab7"
+    },
+    {
+      "target": "CSQLite",
+      "path": "Packages/HanlinAgentSDK/Sources/CSQLite",
+      "declaredSources": 0,
+      "trackedInputFiles": 2,
+      "swift": 0,
+      "sourceBytes": 101,
+      "sourceListSHA256": "b1aa21bbc26c7b8996cc1590c8bc45b5ee10a9d93b0888cd6bb902ad851d246b"
+    },
+    {
+      "target": "ExpoWidgets",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "declaredSources": 0,
+      "trackedInputFiles": 30,
+      "swift": 25,
+      "sourceBytes": 246303,
+      "sourceListSHA256": "c4a2d9247a2f268f5765bedce70147e348681aa96c863664542afc7b259ca181"
+    },
+    {
+      "target": "ExpoWidgetsHost",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+      "declaredSources": 6,
+      "trackedInputFiles": 6,
+      "swift": 6,
+      "sourceBytes": 15712,
+      "sourceListSHA256": "3edd981d54ff0fa56b303af2f4025532d52177a0657a6cee189282d4ce15f2b6"
+    },
+    {
+      "target": "HanlinA2UI",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI",
+      "declaredSources": 0,
+      "trackedInputFiles": 28,
+      "swift": 28,
+      "sourceBytes": 156126,
+      "sourceListSHA256": "12ed03fb2060d9fa4fe4d4a557a79c168cc27f332f836acf40d6345a0eabf808"
+    },
+    {
+      "target": "HanlinAgentActivityCore",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore",
+      "declaredSources": 0,
+      "trackedInputFiles": 28,
+      "swift": 28,
+      "sourceBytes": 151962,
+      "sourceListSHA256": "4515a7ed2edc983955cdef73ae01e01c06696b4e8274e0152d5b82a9aa631c8f"
+    },
+    {
+      "target": "HanlinAgentActivityUI",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 4,
+      "swift": 4,
+      "sourceBytes": 43962,
+      "sourceListSHA256": "7a2a82b52002842724ef367ddfe6e45ec71708eee60dc282c11cd039e387303a"
+    },
+    {
+      "target": "HanlinAgentCore",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore",
+      "declaredSources": 0,
+      "trackedInputFiles": 21,
+      "swift": 21,
+      "sourceBytes": 334512,
+      "sourceListSHA256": "4abc80e51feb09ef139372ba76a7344095aa20779c2eecba38ce6ac584ae4f42"
+    },
+    {
+      "target": "HanlinAgentTestingUI",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentTestingUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 3,
+      "sourceBytes": 54692,
+      "sourceListSHA256": "5282fa6d9706a6d33ca8eed1a144c37fd8d33ef240ff0f3d7695d4124e59ab19"
+    },
+    {
+      "target": "HanlinCameraCaptureUI",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 5,
+      "swift": 5,
+      "sourceBytes": 28108,
+      "sourceListSHA256": "77c43bbf4cf21c583cf1256e21856f31970a4c7b43f699fc268cb3a86f9be412"
+    },
+    {
+      "target": "HanlinChatCore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "declaredSources": 0,
+      "trackedInputFiles": 29,
+      "swift": 29,
+      "sourceBytes": 299791,
+      "sourceListSHA256": "b6908740690e3194ad389332642e01b0578f3ef53f64305c3bcea68ebaf9ec59"
+    },
+    {
+      "target": "HanlinChatPresentation",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatPresentation",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 3,
+      "sourceBytes": 25486,
+      "sourceListSHA256": "25f65b51a15d8ba6abc52aba36d5d9828a176d7dba0ee0b2e947c775966bb468"
+    },
+    {
+      "target": "HanlinChatUI",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 68,
+      "swift": 63,
+      "sourceBytes": 6170184,
+      "sourceListSHA256": "e21fc3c6e067a88d1155da6ee8eb1293af70330dfc7f4dd2b60795e2654ab203"
+    },
+    {
+      "target": "HanlinComponentKit",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinComponentKit",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 3,
+      "sourceBytes": 15633,
+      "sourceListSHA256": "1e0273b37bbe8c0955f29558b9c2b5f6778bb5bdad8b19394ac7caac2c1e820a"
+    },
+    {
+      "target": "HanlinExactJSONSchema",
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema",
+      "declaredSources": 0,
+      "trackedInputFiles": 53,
+      "swift": 39,
+      "sourceBytes": 749539,
+      "sourceListSHA256": "2e94b21dbd0534853aa4e22859b89043d1224e87a1f7f4fb0461dc5ea09bbbf0"
+    },
+    {
+      "target": "HanlinExpoNativeAPI",
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
+      "declaredSources": 0,
+      "trackedInputFiles": 5,
+      "swift": 2,
+      "sourceBytes": 13558997,
+      "sourceListSHA256": "5685861ad8d60237a32523f5a1bb2ada8ea22e27d46b3387c8bfbc034da6f31c"
+    },
+    {
+      "target": "HanlinExpoRuntime",
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime",
+      "declaredSources": 0,
+      "trackedInputFiles": 11,
+      "swift": 11,
+      "sourceBytes": 111935,
+      "sourceListSHA256": "2f44e60780b4f92b6cd4e414015adf6686dfd79dae43112c048c30a205e0770f"
+    },
+    {
+      "target": "HanlinExpoWidgetNative",
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative",
+      "declaredSources": 0,
+      "trackedInputFiles": 4,
+      "swift": 4,
+      "sourceBytes": 9650,
+      "sourceListSHA256": "09e785cbe52dfe0f0bd0ad0c18316385c8eeef650445db8219b478140b957c20"
+    },
+    {
+      "target": "HanlinExpoWidgetSubset",
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset",
+      "declaredSources": 0,
+      "trackedInputFiles": 113,
+      "swift": 113,
+      "sourceBytes": 296684,
+      "sourceListSHA256": "9644ec560738a3ed9711b1a63d2ea59d51f419a63bcb7718d96ced30201da859"
+    },
+    {
+      "target": "HanlinExtensionContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+      "declaredSources": 0,
+      "trackedInputFiles": 1,
+      "swift": 1,
+      "sourceBytes": 6237,
+      "sourceListSHA256": "ba84d67bf47c533660964144e74832beb77523133a76abdf7baffe99605abdb1"
+    },
+    {
+      "target": "HanlinExternalBridge",
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge",
+      "declaredSources": 0,
+      "trackedInputFiles": 11,
+      "swift": 11,
+      "sourceBytes": 85097,
+      "sourceListSHA256": "6d0738feed14ef35da886356aacaee25f30848a5cc36dd8bf4703fea65c7aeb3"
+    },
+    {
+      "target": "HanlinExternalBridgeUI",
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 11,
+      "swift": 7,
+      "sourceBytes": 53389,
+      "sourceListSHA256": "4e442b1c22c0b6536d53b42391a457737cb706cd96d28d0305a3da9cc53a5384"
+    },
+    {
+      "target": "HanlinHostContracts",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+      "declaredSources": 0,
+      "trackedInputFiles": 18,
+      "swift": 18,
+      "sourceBytes": 156500,
+      "sourceListSHA256": "8ea85276fb653f67c6bdc291dbb88df5339cf645ab00dbbb83c1c16567cc64a2"
+    },
+    {
+      "target": "HanlinLocalization",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+      "declaredSources": 0,
+      "trackedInputFiles": 378,
+      "swift": 8,
+      "sourceBytes": 16783342,
+      "sourceListSHA256": "d4584b9745a12694a890d24ad9495a40468c9a8b760e1767cba9ec096ee5e502"
+    },
+    {
+      "target": "HanlinMiniAppCore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore",
+      "declaredSources": 0,
+      "trackedInputFiles": 10,
+      "swift": 10,
+      "sourceBytes": 79766,
+      "sourceListSHA256": "818152687745153c6af35d19999f8da0e68e149fcdd817fad5dade3c5a6db8fd"
+    },
+    {
+      "target": "HanlinMiniAppsBridge",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 3,
+      "sourceBytes": 25364,
+      "sourceListSHA256": "aa7f9141fd2d3f95c7575843e865f8e9ec440df4c46574920d3b89309d1d0c22"
+    },
+    {
+      "target": "HanlinMiniAppsPicker",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 1,
+      "sourceBytes": 22614,
+      "sourceListSHA256": "dec25489ae6bff86686fa36f95f9a6268c0a85a9d772a437f46bce9f8291a322"
+    },
+    {
+      "target": "HanlinMiniAppsUI",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 2,
+      "swift": 2,
+      "sourceBytes": 8880,
+      "sourceListSHA256": "0795cffa53f138e2bf20a1a91278828f97bb642e33f7e8b3a72e8fe6a3ca432d"
+    },
+    {
+      "target": "HanlinNativeScriptRuntime",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime",
+      "declaredSources": 0,
+      "trackedInputFiles": 1046,
+      "swift": 8,
+      "sourceBytes": 9060044,
+      "sourceListSHA256": "5a4616101f18ef69a66f311e1c76dfbab9eed54fdf963b1e6d27a971d2e5d742"
+    },
+    {
+      "target": "HanlinNotificationExtension",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension",
+      "declaredSources": 0,
+      "trackedInputFiles": 2,
+      "swift": 2,
+      "sourceBytes": 6431,
+      "sourceListSHA256": "cedd9cc89f2221991ec0bd32e2cceccb51ea790284f8bc6f3c50d5e839133e47"
+    },
+    {
+      "target": "HanlinParityMiniApp",
+      "path": "Packages/HanlinParityMiniApp/Sources/HanlinParityMiniApp",
+      "declaredSources": 0,
+      "trackedInputFiles": 1,
+      "swift": 1,
+      "sourceBytes": 13486,
+      "sourceListSHA256": "ef736587f2e8f304a43b4dc5604b5bc2f1c4d5ca64e97c48cda2fdd1576e6dde"
+    },
+    {
+      "target": "HanlinPersistenceAdapters",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters",
+      "declaredSources": 0,
+      "trackedInputFiles": 9,
+      "swift": 9,
+      "sourceBytes": 118201,
+      "sourceListSHA256": "9bbe4751477b4fc16ef5c4a072c7d60b8bf2c6461cf3a170d80b24d482c3000b"
+    },
+    {
+      "target": "HanlinPlatformContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "declaredSources": 0,
+      "trackedInputFiles": 35,
+      "swift": 34,
+      "sourceBytes": 364932,
+      "sourceListSHA256": "a2185811aa717c5ecd1cf5a7355a586cf90bef300713c3cf323e5ebe10a3c796"
+    },
+    {
+      "target": "HanlinPresentationKit",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit",
+      "declaredSources": 0,
+      "trackedInputFiles": 16,
+      "swift": 16,
+      "sourceBytes": 129305,
+      "sourceListSHA256": "4abb43c5820673de04e2f45d4044ee335b1434a9110216c50bcee2262f89d6c9"
+    },
+    {
+      "target": "HanlinProductSplit",
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit",
+      "declaredSources": 0,
+      "trackedInputFiles": 9,
+      "swift": 9,
+      "sourceBytes": 59717,
+      "sourceListSHA256": "fe5e2cc02b88ec9c8a413187031e19012a3a7853c9d4aa34da8cbc1c220c69f7"
+    },
+    {
+      "target": "HanlinPythonBridge",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/Native",
+      "declaredSources": 0,
+      "trackedInputFiles": 7,
+      "swift": 0,
+      "sourceBytes": 22418,
+      "sourceListSHA256": "cda2af686f6070a364005f505c5604da714d2ef131e56120ddec3fc36b964581"
+    },
+    {
+      "target": "HanlinRichUI",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 21,
+      "swift": 12,
+      "sourceBytes": 4290615,
+      "sourceListSHA256": "fd27b203c4b9cf94c8f135d194a74f1eaa1da3a24cadced24cc4bbcdf2bab086"
+    },
+    {
+      "target": "HanlinSchemaValidation",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation",
+      "declaredSources": 0,
+      "trackedInputFiles": 1,
+      "swift": 1,
+      "sourceBytes": 1823,
+      "sourceListSHA256": "8796e2565996b282b5a44307a85df543be4721181e260fa9860a311fee274054"
+    },
+    {
+      "target": "HanlinScriptCompiler",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+      "declaredSources": 0,
+      "trackedInputFiles": 9,
+      "swift": 8,
+      "sourceBytes": 129095,
+      "sourceListSHA256": "0a3c37bfc2717c0731e3b267fca9e2592005601969629440fa30c0dc8ce6fb95"
+    },
+    {
+      "target": "HanlinScriptContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "declaredSources": 0,
+      "trackedInputFiles": 10,
+      "swift": 8,
+      "sourceBytes": 60140,
+      "sourceListSHA256": "34e42b3966ca20e0a5c111db71ea458891de02b25b71fce536835f6c0e1c2d55"
+    },
+    {
+      "target": "HanlinScriptDeviceServices",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices",
+      "declaredSources": 0,
+      "trackedInputFiles": 201,
+      "swift": 201,
+      "sourceBytes": 2688208,
+      "sourceListSHA256": "2410fb884eed95eb6f212e93a40cde226f2b740548dc9472bc13a3f78a8ae549"
+    },
+    {
+      "target": "HanlinScriptExtensions",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "declaredSources": 0,
+      "trackedInputFiles": 91,
+      "swift": 88,
+      "sourceBytes": 804421,
+      "sourceListSHA256": "f4e5d4d6c67c95570620ee66f9ff44dcb52c6025599d54cc157bd6d426c28ff5"
+    },
+    {
+      "target": "HanlinScriptServices",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptServices",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 3,
+      "sourceBytes": 15220,
+      "sourceListSHA256": "2d4dbc7f01885df98d362e579bd7bfa7f145de5244280383d14b78674027216b"
+    },
+    {
+      "target": "HanlinScriptStore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 6,
+      "sourceBytes": 111647,
+      "sourceListSHA256": "b7923365d187a810fe85c5d41763a501147bc08d003ae294ad545a048decdb01"
+    },
+    {
+      "target": "HanlinScriptUI",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 5,
+      "sourceBytes": 58085,
+      "sourceListSHA256": "e1f8dec40061ffa7036b9a2b1cdeb8a5abb5fff694a0132386293e9d93d6d78b"
+    },
+    {
+      "target": "HanlinScriptWidgetOriginal",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "declaredSources": 0,
+      "trackedInputFiles": 60,
+      "swift": 57,
+      "sourceBytes": 3899160,
+      "sourceListSHA256": "00ab6f7d3d832ce9da53c9390ad100c9bcc3f6065f553c346a1b81bfa4636d72"
+    },
+    {
+      "target": "HanlinScriptingApplicationRuntime",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime",
+      "declaredSources": 0,
+      "trackedInputFiles": 5,
+      "swift": 5,
+      "sourceBytes": 321819,
+      "sourceListSHA256": "b3904f9677ba6d7b751dc39cbf8a57e55458543dcbfcafd7b3556e1f7a4c4f5d"
+    },
+    {
+      "target": "HanlinScriptingSDK",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptingSDK",
+      "declaredSources": 0,
+      "trackedInputFiles": 10,
+      "swift": 1,
+      "sourceBytes": 2224598,
+      "sourceListSHA256": "d059bffcaa9b9667e633a6b8e89be50dd87a6cb2758768be4fa2d3834748d09d"
+    },
+    {
+      "target": "HanlinScriptingWidgets",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets",
+      "declaredSources": 0,
+      "trackedInputFiles": 9,
+      "swift": 9,
+      "sourceBytes": 70162,
+      "sourceListSHA256": "9a9ec635ca9d0a486237f9282cf6578ad48e6c9cc5b662ede6b94c0ec7551915"
+    },
+    {
+      "target": "HanlinSefariaMiniApp",
+      "path": "Packages/HanlinSefariaMiniApp/Sources/HanlinSefariaMiniApp",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 6,
+      "sourceBytes": 44350,
+      "sourceListSHA256": "7a103e0106cb2f5eafe52a492dfa8e63fac1a8f3c0174d6d64fe87b131502e43"
+    },
+    {
+      "target": "HanlinShareExtensionUI",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 1,
+      "swift": 1,
+      "sourceBytes": 10153,
+      "sourceListSHA256": "f864e52dab24ee3e63810776bc5ac55c0133294606a040c384e805c3f7388280"
+    },
+    {
+      "target": "HanlinSkillFormat",
+      "path": "Packages/HanlinSkillFormat/Sources/HanlinSkillFormat",
+      "declaredSources": 0,
+      "trackedInputFiles": 4,
+      "swift": 4,
+      "sourceBytes": 36552,
+      "sourceListSHA256": "e367aee9473d059c931f8b2e2ef7f043eca8ccb52302ef5bf410bff7613ac605"
+    },
+    {
+      "target": "HanlinTextStudioMiniApp",
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 6,
+      "sourceBytes": 31939,
+      "sourceListSHA256": "350a162064e2812e4c36e036fb59d0da975b9774839a072cefc39a13d3f5b8d3"
+    },
+    {
+      "target": "HanlinTranslationUI",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 14,
+      "swift": 14,
+      "sourceBytes": 69844,
+      "sourceListSHA256": "617f19b7494e0bfbbd52563ff5abc86ecae83d405307def5ea1082d6ece9edb7"
+    },
+    {
+      "target": "HanlinWidgetCompiler",
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 1,
+      "sourceBytes": 2850285,
+      "sourceListSHA256": "136b6240821190b7bdcb3aa55277ed97cc50dc7ce7f23d56306d4034bb2beeed"
+    },
+    {
+      "target": "HanlinWidgetUI",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinWidgetUI",
+      "declaredSources": 0,
+      "trackedInputFiles": 1,
+      "swift": 1,
+      "sourceBytes": 135,
+      "sourceListSHA256": "f92f50f4f559e86c6d82347560df8b7cfc8629038c4fbf78c8c99c45b89f894c"
+    },
+    {
+      "target": "HanlinWikipediaMiniApp",
+      "path": "Packages/HanlinWikipediaMiniApp/Sources/HanlinWikipediaMiniApp",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 6,
+      "sourceBytes": 35809,
+      "sourceListSHA256": "3e137eff54e4e03bcadedcd85d8558b02554da027e23af1f727650a83f49551b"
+    },
+    {
+      "target": "IOSSystemLite",
+      "path": "Packages/IOSSystemLite/Sources/IOSSystemLite",
+      "declaredSources": 0,
+      "trackedInputFiles": 3,
+      "swift": 1,
+      "sourceBytes": 32642,
+      "sourceListSHA256": "85d42889fcf48aa03a4396a235643c2d3c294c3a27e3a0c49214a437447cad18"
+    },
+    {
+      "target": "IOSSystemStreamBridge",
+      "path": "Packages/IOSSystemLite/Sources/IOSSystemStreamBridge",
+      "declaredSources": 0,
+      "trackedInputFiles": 2,
+      "swift": 0,
+      "sourceBytes": 579,
+      "sourceListSHA256": "2eac2108f94084bc57198aa698b780eaab3e1648d73418bd38890e1770fab9b0"
+    },
+    {
+      "target": "JSON",
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON",
+      "declaredSources": 0,
+      "trackedInputFiles": 61,
+      "swift": 54,
+      "sourceBytes": 323612,
+      "sourceListSHA256": "5a86e50c486215685fafaf5fc71c08ea0aa3ae64afd68e94b5d93af9c9d5a6b1"
+    },
+    {
+      "target": "JSONRegexRuntime",
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime",
+      "declaredSources": 0,
+      "trackedInputFiles": 6,
+      "swift": 6,
+      "sourceBytes": 395916,
+      "sourceListSHA256": "f309f8392c69c5d202d7bd6d3a6b46683aa85239f31126f8f4374b6d06fe7c08"
+    },
+    {
+      "target": "TorahLibraryKit",
+      "path": "Packages/TorahLibraryKit/Sources/TorahLibraryKit",
+      "declaredSources": 0,
+      "trackedInputFiles": 13,
+      "swift": 13,
+      "sourceBytes": 93619,
+      "sourceListSHA256": "7d591f4e3d401bd28990025c4661dc36f882ba6467e671137ac2daa4fb76c38f"
+    }
+  ],
+  "appClosure": {
+    "targets": 80,
+    "targetNames": [
+      "AI_Hanlin",
+      "CQuickJS",
+      "CSQLite",
+      "ExpoAsset",
+      "ExpoBrownfield",
+      "ExpoModulesCore",
+      "ExpoModulesJSI",
+      "ExpoModulesWorklets",
+      "ExpoUI",
+      "ExpoWidgets",
+      "ExpoWidgetsHost",
+      "HanlinA2UI",
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinAgentCore",
+      "HanlinAgentTestingUI",
+      "HanlinCameraCaptureUI",
+      "HanlinChatCore",
+      "HanlinChatPresentation",
+      "HanlinChatUI",
+      "HanlinComponentKit",
+      "HanlinExactJSONSchema",
+      "HanlinExpoNativeAPI",
+      "HanlinExpoRuntime",
+      "HanlinExpoWidgetNative",
+      "HanlinExpoWidgetSubset",
+      "HanlinExtensionContracts",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinLocalization",
+      "HanlinMiniAppCore",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinMiniAppsUI",
+      "HanlinNativeScriptRuntime",
+      "HanlinParityMiniApp",
+      "HanlinPersistenceAdapters",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinProductSplit",
+      "HanlinPythonBridge",
+      "HanlinRichUI",
+      "HanlinSchemaValidation",
+      "HanlinScriptCompiler",
+      "HanlinScriptContracts",
+      "HanlinScriptDeviceServices",
+      "HanlinScriptExtensions",
+      "HanlinScriptServices",
+      "HanlinScriptStore",
+      "HanlinScriptUI",
+      "HanlinScriptWidgetOriginal",
+      "HanlinScriptingApplicationRuntime",
+      "HanlinScriptingSDK",
+      "HanlinScriptingWidgets",
+      "HanlinSefariaMiniApp",
+      "HanlinSkillFormat",
+      "HanlinTextStudioMiniApp",
+      "HanlinTranslationUI",
+      "HanlinWidgetCompiler",
+      "HanlinWidgetUI",
+      "HanlinWikipediaMiniApp",
+      "IOSSystemLite",
+      "IOSSystemStreamBridge",
+      "JSON",
+      "JSONRegexRuntime",
+      "Python",
+      "React",
+      "ReactNativeDependencies",
+      "ReactNativeHeaders",
+      "TorahLibraryKit",
+      "awk",
+      "curl_ios",
+      "files",
+      "hermesvm",
+      "ios_system",
+      "libssh2",
+      "openssl",
+      "tar",
+      "text"
+    ],
+    "externalProducts": [
+      [
+        "CoreXLSX",
+        "CoreXLSX"
+      ],
+      [
+        "HanlinExpoNativeCore",
+        "HanlinExpoNativeCore"
+      ],
+      [
+        "HanlinNativeScriptCoreSupport",
+        "HanlinNativeScriptCoreSupport"
+      ],
+      [
+        "HanlinNodeBridge",
+        "HanlinNodeBridge"
+      ],
+      [
+        "LLM.swift",
+        "LLM"
+      ],
+      [
+        "LRUCache",
+        "LRUCache"
+      ],
+      [
+        "LaTeXSwiftUI",
+        "LaTeXSwiftUI"
+      ],
+      [
+        "MarkdownUI",
+        "MarkdownUI"
+      ],
+      [
+        "RichTextKit",
+        "RichTextKit"
+      ],
+      [
+        "SWCompression",
+        "SWCompression"
+      ],
+      [
+        "SwiftSoup",
+        "SwiftSoup"
+      ],
+      [
+        "SwiftyJSON",
+        "SwiftyJSON"
+      ],
+      [
+        "Yams",
+        "Yams"
+      ],
+      [
+        "ZIPFoundation",
+        "ZIPFoundation"
+      ],
+      [
+        "a2ui",
+        "A2UISwiftCore"
+      ],
+      [
+        "a2ui",
+        "A2UISwiftUI"
+      ],
+      [
+        "a2ui",
+        "BasicCatalog"
+      ],
+      [
+        "a2ui",
+        "BasicCatalogSwiftUI"
+      ],
+      [
+        "hanlin-streaming-markdown",
+        "SwiftStreamingMarkdown"
+      ],
+      [
+        "opentelemetry-swift-core",
+        "OpenTelemetryApi"
+      ],
+      [
+        "opentelemetry-swift-core",
+        "OpenTelemetrySdk"
+      ],
+      [
+        "swift-ai-sdk",
+        "AISDKProvider"
+      ],
+      [
+        "swift-ai-sdk",
+        "AISDKProviderUtils"
+      ],
+      [
+        "swift-ai-sdk",
+        "AnthropicProvider"
+      ],
+      [
+        "swift-ai-sdk",
+        "GoogleProvider"
+      ],
+      [
+        "swift-ai-sdk",
+        "OpenAICompatibleProvider"
+      ],
+      [
+        "swift-ai-sdk",
+        "OpenAIProvider"
+      ],
+      [
+        "swift-ai-sdk",
+        "SwiftAISDK"
+      ],
+      [
+        "swift-log",
+        "Logging"
+      ],
+      [
+        "swift-sdk",
+        "MCP"
+      ],
+      [
+        "swift-tree-sitter",
+        "SwiftTreeSitter"
+      ],
+      [
+        "tree-sitter",
+        "TreeSitter"
+      ],
+      [
+        "tree-sitter-bash",
+        "TreeSitterBash"
+      ],
+      [
+        "uim-swift",
+        "EsuissUI"
+      ]
+    ],
+    "unresolved": [],
+    "binaryTargets": [
+      {
+        "name": "ExpoAsset",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ExpoBrownfield",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ExpoModulesCore",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ExpoModulesJSI",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ExpoModulesWorklets",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ExpoUI",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "Python",
+        "path": "Vendor/Python/Python.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "React",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ReactNativeDependencies",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ReactNativeHeaders",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "awk",
+        "path": null,
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/awk.xcframework.zip",
+        "checksum": "283f368df6c44ed9d49d15651ca4281706cdd86eb2b6ddb81808c8a3b18a4f7d",
+        "type": "binary"
+      },
+      {
+        "name": "curl_ios",
+        "path": null,
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/curl_ios.xcframework.zip",
+        "checksum": "d7e2f05c9f2689d103db32f83ab045bfb6ab28ce84e3017e0c23e4b4db7ab169",
+        "type": "binary"
+      },
+      {
+        "name": "files",
+        "path": null,
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/files.xcframework.zip",
+        "checksum": "b0ee1f58c65ba306f178cd559fd6bce79ec8f275280526908c2a992bfcafedd5",
+        "type": "binary"
+      },
+      {
+        "name": "hermesvm",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
+        "url": null,
+        "checksum": null,
+        "type": "binary"
+      },
+      {
+        "name": "ios_system",
+        "path": null,
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/ios_system.xcframework.zip",
+        "checksum": "d429e68102926f58bedd8e8b7105dcd169478cd6da1cef494a5f468482d1c8f5",
+        "type": "binary"
+      },
+      {
+        "name": "libssh2",
+        "path": null,
+        "url": "https://github.com/holzschu/libssh2-apple/releases/download/v1.11.0/libssh2-dynamic.xcframework.zip",
+        "checksum": "cacfe1789b197b727119f7e32f561eaf9acc27bf38cd19975b74fce107f868a6",
+        "type": "binary"
+      },
+      {
+        "name": "openssl",
+        "path": null,
+        "url": "https://github.com/holzschu/openssl-apple/releases/download/v1.1.1w/openssl-dynamic.xcframework.zip",
+        "checksum": "329e8317cf9bee8e138da5d032330a7a1bd2473cf44c9c083cb2f0636abb8b80",
+        "type": "binary"
+      },
+      {
+        "name": "tar",
+        "path": null,
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/tar.xcframework.zip",
+        "checksum": "207ab260f8dfb3101938c9e2a949cfd7b76f0e90a000637bbfd6aff47b014a68",
+        "type": "binary"
+      },
+      {
+        "name": "text",
+        "path": null,
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/text.xcframework.zip",
+        "checksum": "6fed763c6e941817b2a2af2051871bdfb8a1af4177fad1ab7837f72023dffb79",
+        "type": "binary"
+      }
+    ],
+    "byTarget": [
+      {
+        "name": "AI_Hanlin",
+        "type": "regular",
+        "path": "AI_HLY",
+        "explicitSourceCount": 761,
+        "resources": 37
+      },
+      {
+        "name": "CQuickJS",
+        "type": "regular",
+        "path": "Packages/HanlinQuickJS/Sources/CQuickJS",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "CSQLite",
+        "type": "system",
+        "path": "Packages/HanlinAgentSDK/Sources/CSQLite",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoAsset",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoBrownfield",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoModulesCore",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoModulesJSI",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoModulesWorklets",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoUI",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ExpoWidgets",
+        "type": "regular",
+        "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "ExpoWidgetsHost",
+        "type": "regular",
+        "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+        "explicitSourceCount": 6,
+        "resources": 0
+      },
+      {
+        "name": "HanlinA2UI",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinAgentActivityCore",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinAgentActivityUI",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityUI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinAgentCore",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinAgentTestingUI",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentTestingUI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinCameraCaptureUI",
+        "type": "regular",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinChatCore",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinChatPresentation",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatPresentation",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinChatUI",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI",
+        "explicitSourceCount": 0,
+        "resources": 5
+      },
+      {
+        "name": "HanlinComponentKit",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinComponentKit",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinExactJSONSchema",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinExpoNativeAPI",
+        "type": "regular",
+        "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinExpoRuntime",
+        "type": "regular",
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinExpoWidgetNative",
+        "type": "regular",
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinExpoWidgetSubset",
+        "type": "regular",
+        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinExtensionContracts",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinExternalBridge",
+        "type": "regular",
+        "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinExternalBridgeUI",
+        "type": "regular",
+        "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinHostContracts",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinLocalization",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinMiniAppCore",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinMiniAppsBridge",
+        "type": "regular",
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinMiniAppsPicker",
+        "type": "regular",
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinMiniAppsUI",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinNativeScriptRuntime",
+        "type": "regular",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinParityMiniApp",
+        "type": "regular",
+        "path": "Packages/HanlinParityMiniApp/Sources/HanlinParityMiniApp",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinPersistenceAdapters",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinPlatformContracts",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinPresentationKit",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinProductSplit",
+        "type": "regular",
+        "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinPythonBridge",
+        "type": "regular",
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/Native",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinRichUI",
+        "type": "regular",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinSchemaValidation",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinScriptCompiler",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinScriptContracts",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinScriptDeviceServices",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinScriptExtensions",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+        "explicitSourceCount": 0,
+        "resources": 2
+      },
+      {
+        "name": "HanlinScriptServices",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptServices",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinScriptStore",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinScriptUI",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptUI",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinScriptWidgetOriginal",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinScriptingApplicationRuntime",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinScriptingSDK",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptingSDK",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "HanlinScriptingWidgets",
+        "type": "regular",
+        "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinSefariaMiniApp",
+        "type": "regular",
+        "path": "Packages/HanlinSefariaMiniApp/Sources/HanlinSefariaMiniApp",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinSkillFormat",
+        "type": "regular",
+        "path": "Packages/HanlinSkillFormat/Sources/HanlinSkillFormat",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinTextStudioMiniApp",
+        "type": "regular",
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinTranslationUI",
+        "type": "regular",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinWidgetCompiler",
+        "type": "regular",
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler",
+        "explicitSourceCount": 0,
+        "resources": 2
+      },
+      {
+        "name": "HanlinWidgetUI",
+        "type": "regular",
+        "path": "Packages/HanlinWidgetSDK/Sources/HanlinWidgetUI",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "HanlinWikipediaMiniApp",
+        "type": "regular",
+        "path": "Packages/HanlinWikipediaMiniApp/Sources/HanlinWikipediaMiniApp",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "IOSSystemLite",
+        "type": "regular",
+        "path": "Packages/IOSSystemLite/Sources/IOSSystemLite",
+        "explicitSourceCount": 0,
+        "resources": 1
+      },
+      {
+        "name": "IOSSystemStreamBridge",
+        "type": "regular",
+        "path": "Packages/IOSSystemLite/Sources/IOSSystemStreamBridge",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "JSON",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "JSONRegexRuntime",
+        "type": "regular",
+        "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "Python",
+        "type": "binary",
+        "path": "Vendor/Python/Python.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "React",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ReactNativeDependencies",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ReactNativeHeaders",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "TorahLibraryKit",
+        "type": "regular",
+        "path": "Packages/TorahLibraryKit/Sources/TorahLibraryKit",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "awk",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "curl_ios",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "files",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "hermesvm",
+        "type": "binary",
+        "path": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "ios_system",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "libssh2",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "openssl",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "tar",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      },
+      {
+        "name": "text",
+        "type": "binary",
+        "path": null,
+        "explicitSourceCount": 0,
+        "resources": 0
+      }
+    ]
+  },
+  "qualifications": [
+    "Source traversal from the unchanged actual native Package dump plus original PBX parser, not a new Xcode build graph execution.",
+    "82 root-local targets include19 binary targets. External transitive target count is unresolved until original package resolution.",
+    "Every original unit source compiles; the9 selectors narrow runtime only.",
+    "No old AI_Hanlin module, extracted method fixture, stub, language downgrade or alternative schema engine is proposed."
+  ]
+}

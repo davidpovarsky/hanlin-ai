@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-08T09:27:18.221182+00:00",
+  "head": "e7a147f7a364be293460d26c4361859ef3f90a5e",
+  "base": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "remote": "e7a147f7a364be293460d26c4361859ef3f90a5e",
+  "clean": true,
+  "newEvidenceFiles": 8,
+  "changedMapOnly": true,
+  "priorEntries": 23594,
+  "preservedOtherEntries": 23593,
+  "entries": 23602,
+  "commit": "[hanlin/miniapp-response-contract-20261208-3be487f3 e7a147f7a36] Retain verified Lower19 archive and generation source review\n 9 files changed, 1085 insertions(+)\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/README.md\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/RESULT.json\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/ROOT-READBACK.json\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/controller.py\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/get.log\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/put.log\n create mode 100644 Evidence/Lower19CompactProofRetention-20261208/status.log\n create mode 100644 Evidence/NativePhaseAdmission-20261208/LOWER03-GENERATION-SOURCE-REVIEW.json\n",
+  "push": "",
+  "files": [
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/RESULT.json",
+      "bytes": 25505,
+      "sha256": "0991597e3db3d2cdcbfc43b195e41b953dc19dee9049305f791b74b00e9c1eee"
+    },
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/ROOT-READBACK.json",
+      "bytes": 1855,
+      "sha256": "59760dab78b8842500103304a6dc3de92bcd1c1db321f89f75bf3fa94c1db6e2"
+    },
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/controller.py",
+      "bytes": 7765,
+      "sha256": "8c8fffd015183a3b5eb7b9105c6dcd387618e17158c9c7c12fdc9cf703e966c2"
+    },
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/status.log",
+      "bytes": 228,
+      "sha256": "e084189658d2c112d39eb0a42c0707c9972d7a2f3f1d72361b9654983459a4b7"
+    },
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/put.log",
+      "bytes": 1042,
+      "sha256": "ade4bb1e56ad98504ff6104618578989593d868f20349a1312a1fa40242334be"
+    },
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/get.log",
+      "bytes": 798,
+      "sha256": "7418c97d48068ad3bd8a6c460ff095216dd613fbeb33e3f1dedcf0d89f67f47f"
+    },
+    {
+      "path": "Evidence/Lower19CompactProofRetention-20261208/README.md",
+      "bytes": 1477,
+      "sha256": "2f5600fa185f9afc2d969aa1e0aec462c649751df3d23596cb9bed6bbddd4a8d"
+    },
+    {
+      "path": "Evidence/NativePhaseAdmission-20261208/LOWER03-GENERATION-SOURCE-REVIEW.json",
+      "bytes": 10382,
+      "sha256": "ef1e64b813448451d92bb6092123c1acb922aebb0c5f688dde1c045f1a6ef9c5"
+    }
+  ],
+  "publicationDiagnostic": "Initial exact git add -f refused sparse-outside paths, zero evidence paths staged; reviewed actual sparse diagnostic. Scoped git add --sparse -f admitted only the eight already-authorized new evidence files. No sparse configuration or repository-wide rules changed."
+}

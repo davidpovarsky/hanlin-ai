@@ -1,0 +1,2512 @@
+{
+  "actual_App_unit_invocations": 0,
+  "actual_BFT_status": "FAILED",
+  "actual_original_BFT": {
+    "App_test_invocations": 0,
+    "build_commands": [
+      {
+        "exit": 65,
+        "name": "build-for-testing",
+        "termination": {
+          "exit_code": 65,
+          "finished_utc": "2026-12-06T00:06:54.042002+00:00",
+          "forced_kill": false,
+          "owned_group_status": "CONFIRMED_EMPTY",
+          "owned_process_group": 91599,
+          "owned_process_group_empty": true,
+          "signal_sent": false,
+          "started_utc": "2026-12-06T00:06:54.041525+00:00",
+          "terminal_observation": {
+            "group": 91599,
+            "method": "killpg-zero",
+            "observedAtUTC": "2026-12-06T00:06:54.041941+00:00",
+            "state": "EMPTY"
+          }
+        },
+        "timed_out": false
+      }
+    ],
+    "finished_epoch": 1796515617.83833,
+    "receipt": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-3c31d686/build/receipt.json",
+    "sha256": "6ae0763c81d7d1d7e94dbbef062f5a39418ee6cedbce98ae01786c1ed70d4d49",
+    "source": "3c31d686558636318868f1eb08bdbdc944615154",
+    "status": "FAILED"
+  },
+  "available_bytes": 33052020736,
+  "bft_descriptor_qualified": false,
+  "critical_hashes": [
+    {
+      "bytes": 590,
+      "path": ".storage-pin",
+      "scope": "derived",
+      "sha256": "41c9d8a248d5f77eed5ce6a66da8f9b3aa298c41a5246fa891abfd709eea6129"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/A2UISwiftCore_BasicCatalog.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b55b9652956468354cfe4267de9bad94253c8cd8e315271128e544ed044b2ac9"
+    },
+    {
+      "bytes": 39688,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin",
+      "scope": "derived",
+      "sha256": "7822c2d2cc9535051cd18ea7c0f88c6fc3a90836c23027f141a893fbb0e59bb6"
+    },
+    {
+      "bytes": 3520160,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib",
+      "scope": "derived",
+      "sha256": "10561348389f46dafddb5d320b0aa11540394b0f7452be4de348585d45cfb7f0"
+    },
+    {
+      "bytes": 258,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Base.lproj/Launch Screen.storyboardc/Info.plist",
+      "scope": "derived",
+      "sha256": "1f255d5cc53b531e3f29a9406a8df49a958e2bf9443d3e20bd8374f707f7d5c8"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/BitByteData_BitByteData.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "5a7460e5e31a7f691db2565768d9ec8c7e35bb7b1b9a978d7485c58906b15cbc"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinChatUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "58b617d7bf2503d3d82912a662388413dfdca7c2d98fb76e891bf1a31e6317ad"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "88cc02280633d4b38159bdde0b31b086c06320ffe222aa07cd44fe8d98d4b2df"
+    },
+    {
+      "bytes": 694,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3c54cb3540be0a36319bdf0d17f3e59ff942153744fae030de0936e44d4626c8"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinRichUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "ccf557efbf63468725fcd0d30a7ff439f650fe5061cba44c9c68a2543a9514c7"
+    },
+    {
+      "bytes": 690,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "16e5318c84cd491217d6f69137d440b2fe90457dfa207c7559122ddbfdebfe44"
+    },
+    {
+      "bytes": 692,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cb3c5a48496020b11509f81dbbf48e327b4a84e9d7dcbaf98b986f0991fd1268"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "89c80dd8ae82c6b1b0da2af2d2cdc092d87e45d1acdefe61d6f57410ed769094"
+    },
+    {
+      "bytes": 700,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b95b5dc07f3ece3562af0b3f3045da3f7407546894283977e50f3f4c1e571165"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/HighlightSwift_HighlightSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9ce366a7e30059b32a2e135fea7750f80150c7cc275028067907e820d4942563"
+    },
+    {
+      "bytes": 1214,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/Info.plist",
+      "scope": "derived",
+      "sha256": "64f11aa2d22b69fd1649288206ec40abbca3beaaff6a053ef999611b71ab4f26"
+    },
+    {
+      "bytes": 719,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/SwiftStreamingMarkdown_SwiftStreamingMarkdown.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "4e885827899f53890231cf75373e9d1e584621f9e5a09bb25477eed69e71ebd2"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "77a331c451586b10435ec1e22a1f3b4984f44af1f1f2bbd20bd5e34bdd4f0043"
+    },
+    {
+      "bytes": 656,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Extensions/ChavrusaChatTranslationProvider.appex/iosMath_iosMath.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d0872767f81aa6c486d911f55431ed157829e4711802b6374713350476a9c9e"
+    },
+    {
+      "bytes": 723,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/A2UICore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "31d50da4f1ea72f70ba7c006184b21fb69032fe5eb3cb59efc6edcffbad95dcd"
+    },
+    {
+      "bytes": 723,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/A2UIJSON.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "71b69e136be89528474947cf842aaa44edd204bb84c3c4452a121551ed3efbcd"
+    },
+    {
+      "bytes": 731,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/A2UISwiftUI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "49da52515a89abf9eeddf9563fa66cc8f7a414e3d10f6e678a85a27ce3632f3c"
+    },
+    {
+      "bytes": 743,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/AISDKProvider.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "12105e8c2c0111dc779237be9637933b1b3eabb864ac3ec4bbeb516a46b37766"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/AISDKProviderUtils.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cbf05a6452fc78ef328d1bca288b1922ba957510d90f797ba9258d78e9d6f14a"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/AISDKZodAdapter.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "49568807e724d85672c5705fa817449d0f5527b933596bcb626588172e521bab"
+    },
+    {
+      "bytes": 785,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f31fbefcbdcd9982c117d5b67a93dc7363d445017a67c60319bf3367f52f54f5"
+    },
+    {
+      "bytes": 733,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/BasicCatalog.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "105a8711bd08f6972b0ea39b5ccf6e62ec9c5c8a8d791a4118c0b0aac211df0c"
+    },
+    {
+      "bytes": 781,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/BasicCatalogSwiftUI_1DEB646528BA6C5B_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8e107e0c2a489d6142bc2129a3eae05b16cf5ec31b912fedac420bd513532b96"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/BitByteData_286D841A9215A038_PackageProduct.framework/BitByteData_BitByteData.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "5a7460e5e31a7f691db2565768d9ec8c7e35bb7b1b9a978d7485c58906b15cbc"
+    },
+    {
+      "bytes": 772,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/BitByteData_286D841A9215A038_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "dfddea9632b97fe6b76b984e05846f3afdcd1ee77f012ea343a2113049011914"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/CoreXLSX_-6A6700FBE57CAD20_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "180e14e54b9d76712e3c10aee56c9162416704c10d03b6f670157a052e9cabe2"
+    },
+    {
+      "bytes": 767,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/Equatable_-35D8E7FC36476C63_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7d5ef11ab96f97a718146b942c98fc237f0ecc4390ddff0369a886b79a6266e1"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/EsuissUI_-622A4392F08184DE_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "3e8d9ae9213606fdeadc7e11f2605e3eb93c2b0bcc4a892f6e238a1bee219003"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/EventSourceParser.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "403f4cd33d7a16323c04d97b5c0abdac6518e50e97fc12e502e841c823e5688f"
+    },
+    {
+      "bytes": 772,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/EventSource_16D03289A377287E_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "11b5db538833fdafb8cd5b2c125b307eeeb7779e20215cfd07a244ccf72f807c"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ExpoAsset.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "24ea7cc46c7a627360457bb358acefd81b204218df5071628f27861da2a5f00a"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ExpoBrownfield.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "48ed106a9ad3f17347148dbf6c5bca99b0d707c1adb98a0e89338c6c6fd4b503"
+    },
+    {
+      "bytes": 752,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ExpoModulesCore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "426bd267025d1249d48e839f1ac005be2beb0e2c2f629743fcd7f2cad3f93fd2"
+    },
+    {
+      "bytes": 738,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ExpoModulesJSI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d3c5161cb31e1adbcd31a6158143da0a0d09d4a8e4a48e3658e0143068ae20ba"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ExpoModulesWorklets.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b163bd1eb8cb13c93e0e1606d3b14848959dbe9467fcc6421ceaa64d1b7b1132"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ExpoUI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cfcac96a5db6e4ae246059d73ee0d54553b86eed029815ac7486f5093733a7f1"
+    },
+    {
+      "bytes": 780,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "de015c250d659c6b60c38c6b4f30188367b824f019cdc4234cb4cbae084fae55"
+    },
+    {
+      "bytes": 782,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HTMLEntities_3A584773BC255B86_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "35ae5845a0e440d9684fc0f538b922680f3c8d501978094b36dcc6e6d251c487"
+    },
+    {
+      "bytes": 302822992,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct",
+      "scope": "derived",
+      "sha256": "6f75ceafb67109ca1103922c6540af798bc029d047e8aedb3574e99af22a5385"
+    },
+    {
+      "bytes": 666,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d9c5951cfef28557d7497c330c7ad52f72f34b6893f35e990e2c1ce5f46bba0"
+    },
+    {
+      "bytes": 784,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a"
+    },
+    {
+      "bytes": 754,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinExpoNativeCore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "bbfb8b84c57fb9f8a1d8f3e82994cd0aa61d67b0cd489c31f62248887909133b"
+    },
+    {
+      "bytes": 794,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinNativeScriptCoreSupport.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "523645eee55928cf370565738d2c8a7e670cfe9a1afa0275387df6a61c335dea"
+    },
+    {
+      "bytes": 743,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinNodeBridge.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "2a43be6c26276edfa34f8b386d053c6f1ad49ceb704e3a58c97ec7ffac3eabf4"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HighlightSwift_-2F406FEDB9CAE34D_PackageProduct.framework/HighlightSwift_HighlightSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9ce366a7e30059b32a2e135fea7750f80150c7cc275028067907e820d4942563"
+    },
+    {
+      "bytes": 782,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HighlightSwift_-2F406FEDB9CAE34D_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "311adab2e9562c4bff077279ebcc51afc33d4c9a9d8b8f429f4981ce62186741"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/JSONSchema_4F994C247B498495_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "4a7a8092113a989a53b3d431d4566e6a5a382edc140522ac125da4855da07abc"
+    },
+    {
+      "bytes": 682,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/JSONSchema_4F994C247B498495_PackageProduct.framework/swift-json-schema_JSONSchema.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cce6da26f5d09daeb3ed63029d0b31904915c19e1e40597fee2dfb61e24efc93"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/LLM_1E055D28_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ec92e83fc673c3d7bd3bedbb8a07e898d18d86b88cc3cb3e7e5ecfc7515885ac"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/LRUCache_-4615AE834559E831_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f41c4aa6dcc42534ec42f44e5a575e560ac567a80e1071704a2f2d15074d0979"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/LaTeXSwiftUI_-612D976DC7D4318B_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "fc5626faf34c2ad16f8cd5eda56802fc078963cd46d155748d8985a7ecd2fcce"
+    },
+    {
+      "bytes": 762,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/Logging_35C93DA702091ECE_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "3dafd93bddcf68b73ee0225dad008965778fd38ab11619f431614964b3b011aa"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/MCP_1E0E1DFB_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "aa3c361325408ea2546a16926b418d3f7f5174e6e282eaebad2270dbb80f255b"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/MarkdownUI_6D662E314863B6EB_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a8a40472d87955c748bf92da4970102123a1a468214191c1a9e492230b399a12"
+    },
+    {
+      "bytes": 770,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/Markdown_-41C1F4010F78A9B5_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "04a33a9454a1d5bb7389b41d9c09706565b5bf6362d64411c03c1594e83d6dec"
+    },
+    {
+      "bytes": 775,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/MathJaxSwift_6E4731435B96EEC6_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "007e11393119da70245abaab3ae7bc19749c487ecde93cd7fa4ddce695923930"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/MathJaxSwift_6E4731435B96EEC6_PackageProduct.framework/MathJaxSwift_MathJaxSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "8064f5fafadd23b225a3dc6c819ea0f001dcc2373ab79ed14f6094cf2a622639"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/NSCWinterTC.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b58a67ea34ba162279ea760e0b531dc818ba8803070811e87ec6c68742b28352"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/NativeScript.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cc50b785093985c295fbbee9a344952a6b7addf8407cec89c706c90c8e09a396"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/NetworkImage_-13F25A6DDAD36327_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f2edc7f31658ad6100da6902c5f86d515223272f5c4445ee964314da6982cbc6"
+    },
+    {
+      "bytes": 917,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/NodeMobile.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "37e16f23695ecaa30ceca344d6e86080eb3ba97b69db0b6f14fe1122e2b20939"
+    },
+    {
+      "bytes": 800,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5aec6927dfcb5f5216243d0078e7c1050c69812094b8b5734289cdaa5d98094c"
+    },
+    {
+      "bytes": 780,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a51ce37f224c973e9f914ca90920786a8562a483b5e9f13105ef4dc8d540481c"
+    },
+    {
+      "bytes": 763,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/OpenTelemetryApi.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f075dea0d5b0d41de4b73355b016d966acd73f77f9323833d152946a34e255c8"
+    },
+    {
+      "bytes": 795,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0a7ad86f0a1071712a926c3e1c2259b3298e47fd7ca1f5a353bca79117372b71"
+    },
+    {
+      "bytes": 792,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/OrderedCollections_1222128174265B56_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5f565d18245f7f5daceb3f49d48407990a33b855ab98b6f24e3d6f0beefa0d0c"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/OrderedJSON.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "562c36e7c11d1397adf089106eea6aa2895b868e30d9d93bfe62074aa93a9607"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/PhosphorSwift_-13EF9CE991380393_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "434e003347bd25155a287cefbfd1c3b80ed68bcadfbba0e8b8a832e6b2c4563f"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/PhosphorSwift_-13EF9CE991380393_PackageProduct.framework/PhosphorSwift_PhosphorSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "140f5b03c089f8def042e291ba590be2821937a9dd4c8f2e006b9a5333c1740a"
+    },
+    {
+      "bytes": 1009,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/Python.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "596f17c8224c719db727dcab98ac5dcf9d4b52b46faa686ba36d18997cf6c1c5"
+    },
+    {
+      "bytes": 724,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/React.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "6c414e3834f1ebfb96b7552eaf54c550c098f0c09af2fdad177dc436bceebc3f"
+    },
+    {
+      "bytes": 658,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/React.framework/RCTI18nStrings.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "31c14a6735128f0048d962b5bdb079c04a240d8bb2bb7b6c9831edbeed9c756a"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ReactNativeDependencies.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7f95dae8c42c9465817cacea1d5f1fbfee1f6a8d211111f0037653ed3ac9cbcb"
+    },
+    {
+      "bytes": 683,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies_SocketRocket.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "6ec15e597848f60794e837fbe7a1cb40e1455e7f1fd45ac0bab1a5ee76aecf4e"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies_boost.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "00bd56a6e8351de6ad247311b1b9167fb6bc806a7e043f85b1ffcddedfff75ae"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies_folly.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "e75bdcb2e795f45597efa6e17c870c79403802f4e7436056795701595275d7fe"
+    },
+    {
+      "bytes": 667,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies_glog.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b62cdef0d2b443fbb61a46a2814fd9b503246d4c85f7e0bed5fa781625a0e72a"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/RichTextKit_5598A367D446E5E_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "783a8b59463e5b21b0872a26adc5e8fbaf7cc71bd99170f4daffc30e972455b6"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/RichTextKit_5598A367D446E5E_PackageProduct.framework/RichTextKit_RichTextKit.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3338b9d2027bb0678f7452d50e616a62eec7178b22be80c03017fbc931fb32d7"
+    },
+    {
+      "bytes": 778,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SWCompression_24577EEF38A77749_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "1f513911f5ecce6ae51346ed3359787ee73145f0fa2881212192da875125668c"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SWCompression_24577EEF38A77749_PackageProduct.framework/SWCompression_SWCompression.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "c80757c3a3d8d0588aadd30c4141dec192a97ab21257c9f33520131cde8d5c55"
+    },
+    {
+      "bytes": 768,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/Shimmer_3962051978DE45DC_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cefbc699dcf3684b6d473a8e31e555441106d950e215fa3909133dd2f801fb39"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d5a1072272764401afd23e02bcf16fe1b458af6a7c51d9f481e57df5329de5fd"
+    },
+    {
+      "bytes": 767,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftDraw_-5E59CDEAB3B8355C_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "66ab6fc31c068bae4ceafe0abe5d02a6892b045397681734750bf00d1d6c999b"
+    },
+    {
+      "bytes": 767,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftSoup_-5E59CDCC5017C843_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c3934eb06aa1e63c754fce886c4221977b03488410b70384cc302126f55c7c62"
+    },
+    {
+      "bytes": 809,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftStreamingMarkdown_-504EC1C7D1AEC0F0_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "99a74a7b4cc320fbfd3c964782075888441bdc881384f995d0f4bcc3c24b5678"
+    },
+    {
+      "bytes": 719,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftStreamingMarkdown_-504EC1C7D1AEC0F0_PackageProduct.framework/SwiftStreamingMarkdown_SwiftStreamingMarkdown.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "4e885827899f53890231cf75373e9d1e584621f9e5a09bb25477eed69e71ebd2"
+    },
+    {
+      "bytes": 786,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftTreeSitter_2A3772C8AF086327_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "40853eb5445ba6c5ea4b800c7310d229d322fb6e8803781660b9be5a4b04b8bc"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a1f94894e92d18cd0fb494ce0b66b1867284b07c5485791fbbd75ccccd709d9f"
+    },
+    {
+      "bytes": 778,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/SystemPackage_-32606F4011EB0AC2_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b13733b9cd4a68f19d6eb9d22a26f1a411fd5caec78edf566ac9e642c9f6a769"
+    },
+    {
+      "bytes": 740,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/TKLiveSync.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ab37be3f5c2c4a73be860eabb2f4b27b07c61369ed6c4d609da683de1b6114c5"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/TNSWidgets.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0a7e31b197d27b539114b2b5fb79af68333465f6f69e824b5aa3050285f4ac00"
+    },
+    {
+      "bytes": 783,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/TreeSitterBash_1AA30C11B8314197_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b830a0bcebf3af76eb26ae9fad93176aaa104d511f4c46057ac2fc02b3d2e6d4"
+    },
+    {
+      "bytes": 686,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/TreeSitterBash_1AA30C11B8314197_PackageProduct.framework/TreeSitterBash_TreeSitterBash.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "f94722cc09bff0f935cc56c9dde1352f5ab66974a8a8dd369eb88932869e5e41"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/TreeSitter_-5E75B4324747B2EB_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "20927cd2c501e2d7f28332125f229f12096038dc645352690081b7a9bb27de4d"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/XMLCoder_-151FBA5FCEA59F1A_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b0a71982b07dc059ba857cbf6dbfc2458475d81000bb1bbad8bb6abbf0da8a56"
+    },
+    {
+      "bytes": 742,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/Yams_712EB057E_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "67b8abea39b00d1d51dc5d0dc801e3f531b8534598c9af8ac7538703ca6435e0"
+    },
+    {
+      "bytes": 779,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8cfc514a56ee1a11081a9518d2b9f7fb3ec1bda0d8aaeebd96bd6e4cbeacceac"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "77a331c451586b10435ec1e22a1f3b4984f44af1f1f2bbd20bd5e34bdd4f0043"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_asyncio.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d3c0db4edbf00eb02088ae50a65fa319c05aea7524e55e39365a72b047a6354b"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_bisect.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "101a5a2f53f43387a381cabb94e52a63de40747a362097dad1272f0e656e5e32"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_blake2.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "142b895f6b63217fb6fd82cdb94eed63414a6e9d990f29b7d49423d7997b4d9b"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_bz2.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0645ac3d5562b48d13f72868de6b625daabebc10691fefb081e0141368a0cc44"
+    },
+    {
+      "bytes": 759,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_codecs_cn.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "fa094b552c53bec6bfc7108eec83d735347324663989a62d802549af08c65e21"
+    },
+    {
+      "bytes": 759,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_codecs_hk.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "731b13ecee8595f05bedb0460c5811db351c0c0b4d56dae26bc1a4211844f0a4"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_codecs_iso2022.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "825d50921a675c825ec3d9d8118ba69a7ec3b92f8af544e2881fd671a59ce76f"
+    },
+    {
+      "bytes": 759,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_codecs_jp.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0fc136fe82b530451686b79a5b4f4b8c408b83447c6ac78158327ade507f4bf2"
+    },
+    {
+      "bytes": 759,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_codecs_kr.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f4f83674265addd41543db26fd6e9325c9ed6247667b5ffda0fdc0a0d3e4ea72"
+    },
+    {
+      "bytes": 759,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_codecs_tw.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "266be6bc2af15b5144fd0b506e5a13207a8cd0c236f6103bbf499ff09e063769"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_csv.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "22c8f08ced275e527ba347685ed2240363fc56fa356e7f1f241f65e4b6384437"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_ctypes.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "34aa3bb8fcdc15933eda2407d79633356bf4040b1e4b610b3c097f7eae06ce96"
+    },
+    {
+      "bytes": 763,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_ctypes_test.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a1224c04863362dcf28d9d0f1d01ce6c2f02e01fc898f22e89551e40d5165d73"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_dbm.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "1223a8c104705a1d6a405d7b97966bd761294b614baf83ca9c4bb303b1bef371"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_decimal.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ccc29b45ce2df634235d4ccc48fb085b5cb6bd4c0de4903ff632d949318a235f"
+    },
+    {
+      "bytes": 763,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_elementtree.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "dc5c22cb803999b3cba4320d4eeff5e1b6fe78c414e130452f99b72bc546e2f2"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_hashlib.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c2f2f5ad3bee9c112e64eae2318ad6666f75ab574d2cf32e2ee856a0750f1e3b"
+    },
+    {
+      "bytes": 751,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_heapq.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ab4ed7aea645e81c2d9d5bf6f1bc2b9a642194bf823dcdc187a0dd9c7b6de94e"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_hmac.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "490f903558039917d148f8c28436d141a8cf9ff08e3071d777c894571e385b6d"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_interpchannels.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a2ce1d8c6b65b8cf4f0ea19e07d2d0ce5e7494d94038787b7ee5f9a29da6fc5d"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_interpqueues.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "80f2c01a62e7f9e5e2c99ab196caa896ddbcc2a6c7f434b982d797c55704b6ee"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_interpreters.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "2ded3e19ef0462b46c4e96cf0a26a2fb2534566c1d0ed3df5bab2fa1e7914099"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_json.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ea76d8e03af3df571c2512bd146bd499db7a83717b7f7a074055b5764b7150f6"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_lsprof.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "738be86dd202009d5111f636776381911f4d48504056ad602bb15673a997415e"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_lzma.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "488adf603a110340660337530bc0e07c6308fa511206bd6f90bf572ef6fe102b"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_md5.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a7f29a8b8ac3a1457d9ced9a910c8e7dc269838eaaacdd0410b62cd4591525a4"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_multibytecodec.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b0d4f702193d0edddaf9e507dd263d716312d1dd0bb77534aa0bb6f03040c394"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_pickle.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "648cded0644ee5fca984ef78324ac465e22a06da5cddb389c9179ffae2d2e4ea"
+    },
+    {
+      "bytes": 751,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_queue.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "3a318196c641c9dda9d02b6ed985783b476b83e8ff60a60c80da6cfcf8971355"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_random.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d290d5cf91311f9b149b9cd5afd4700e9ade8fa2322317053db0c0550cb0de8c"
+    },
+    {
+      "bytes": 773,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_remote_debugging.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "974f49154832b1c23eb59fc2aa00727d8f1fd1c775d0eeadc7969e59f3629ce1"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_sha1.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8725dd9e4448e51155529a05cbc60815044c021fae378492cc759c6308a958eb"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_sha2.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "84689399a98234e8a09e03761cef81d3f7b2a4872739df6571b9a1830df92a70"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_sha3.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ea15b77f0e852213dbf8ea14271ca3f0a7f677e4f598fe3f1425d74df124c85e"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_socket.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "728b312f30a6fcb0c6f4c5d0917bf6a531dfeed87dcdf160c950829af020275e"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_sqlite3.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ada73caebf1dc546b35352b83397ab9ced7dfa38ea165f5fe1eb066a75c816e0"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_ssl.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "eee748a26e2b47971a7a7b1b1477c6ca1e3ab19f64d4a703eb1929d4880a8a71"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_statistics.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "10f8a7712db57f1a0ded23f6751b1d4c6e7fcd03c31051ec6598e963dc7d3882"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_struct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "4587d88b39bdc08bc823904b1c746f2e50256d051f8a18778e176e075e024854"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testbuffer.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b2260a5b342ff129d21e9b87be484146b3327c2d3038f1042ae26bd62280f110"
+    },
+    {
+      "bytes": 757,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testcapi.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7d4cc64043871d6fc19061558e8384f495662321937e7c2fdfab52e2eee33b25"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testclinic.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "94c3aa010f18a32a94de9a58b5a20555e1621401b0684e4ee62d962074fd768e"
+    },
+    {
+      "bytes": 777,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testclinic_limited.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "4939a4658b3971528060fb434c3f3b52ecc72ac9fa8e9ed581349b0fca0880e2"
+    },
+    {
+      "bytes": 777,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testimportmultiple.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "79564499c60acbb7ce6894917f63a4ecbc9dd66cd45e07ebda800c98c432a7e4"
+    },
+    {
+      "bytes": 773,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testinternalcapi.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a294f47402f9cbcded58ef0ec8d9937d4af8448460fbb766a046f64bc56e96ae"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testlimitedcapi.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0b0190fd6e11fb389297bc1717feea030b31660b1ff0a4568db333bb38922a91"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testmultiphase.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7166da1ea186702867580289ccfadab734d3092ef22a60f2dc11f8d904b503b5"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_testsinglephase.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "9effffe3c4085e49bbc7f5f7457d54aaf8a3666d01dca910f4b201770612063f"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_uuid.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c49831389839888e6b8395d3bea1aa5127991e2b3605b31bb5a8464439b6da78"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_xxtestfuzz.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "931897fa8c99b93d4caefd957a5596eaacfe7a5f74ba9242c61df6ccdc49645d"
+    },
+    {
+      "bytes": 757,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_zoneinfo.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "3c161d0ae3082fb1a1ea6a6c34a6ff14b1ee88e424e80d0140bcac73628bd403"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/_zstd.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ba3d19212746ba1aeb8cbfd4989d34203d6c372d57ae3290b44d429196a4c6fa"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/array.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "2a6f36f89ffcc8440d370daf546cba31cf5d5bcd69deee91dfffea516d657bf2"
+    },
+    {
+      "bytes": 726,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/awk.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d77fffb3ca40151d9a886341ceece4dd53f017dc3349e03762a1514734c65581"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/binascii.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "2f03100c12792d087b55daaaf416a3a2c23cdbf840306ffa8ff971a72a04bc47"
+    },
+    {
+      "bytes": 791,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/cmark-gfm-extensions_-5BB516D967F054FA_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "877fdfc640b8d64c850ed183863552d4d98a74126c7f44cca0a9eae505ae54b0"
+    },
+    {
+      "bytes": 734,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/cmark-gfm.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ca87992f4ccb4ce421224b9473491fdc3a599f2787014698219f5a3609f8e189"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/cmath.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d1c89016e89866544088d1afd38ea319c9dc640b2642b02698fb854b9220bfc6"
+    },
+    {
+      "bytes": 732,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/curl_ios.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5653fc70a6c773fc485094f9ded8092b7d5783f3614f10ff95fb942c6bfd5341"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/fcntl.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "df4d0ef5dc8ae5aef51e0ebfa18363fee2607b2ff67bc53508198a82ca1f1342"
+    },
+    {
+      "bytes": 730,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/files.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7c08d869856c45bb35023e228382315e96489f9730a7e7cba8f1951aee9ef16b"
+    },
+    {
+      "bytes": 866,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/hermesvm.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0767523a61a3ab293e6e39ea3de61622d833f2dacee418afd89f6a57d67c8119"
+    },
+    {
+      "bytes": 760,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/iosMath_44BECE163071ABDC_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "96c003bb3add824e6549b9f93cac9dab137da6aa1dfec6636ee90afb0f883083"
+    },
+    {
+      "bytes": 656,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/iosMath_44BECE163071ABDC_PackageProduct.framework/iosMath_iosMath.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d0872767f81aa6c486d911f55431ed157829e4711802b6374713350476a9c9e"
+    },
+    {
+      "bytes": 727,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/ios_system.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5aa099c58126e452410ab63a48a80fb070bed6fa06d1453c37b0b37eaaaddaf9"
+    },
+    {
+      "bytes": 1116,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/libssh2.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "226c52ef4534ecb231df3aaf682b25537f45338d087cf3b8d2504564b6c51e0e"
+    },
+    {
+      "bytes": 1081,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/llama.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d0100019d260cc910a6032801ec3b4c9e402c6a49d8fdf48c82a5c12004b1740"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/math.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "021755c9c35615f20de77f3720d4c50b8a3055f7f1d6faa24ca24fb2d44ce132"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/mmap.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8549943065b4d98eb6d17e5c5348bf2c67de4a0fb4bc9d7a35cdf3ee2a40b423"
+    },
+    {
+      "bytes": 708,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/openssl.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8f0e16c7089b0b06a28fc252c9471e3fe31051e5a0ae418ee27416424b0d403f"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/pyexpat.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "9764a7a7747a1e1644fb3f89d0a59891615d3167df2a49a8c7931bfb16d8f4c2"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/resource.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "88c24784548d70acb0f55ed24f0926f8d0429952056d6786d2de9c2f6d5afa68"
+    },
+    {
+      "bytes": 751,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/select.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "623132e0a5da785a3431180bd70ba8b349ebba0ff56f608ad26b70b2a24cd872"
+    },
+    {
+      "bytes": 726,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/tar.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c969ce44a18be1029bc1b23d3e8017638152157e9ca9045efc17e9f2b016e55d"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/termios.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "80f8a5a4456b3394cb220078b04ca92b0a8a179cf954f60fd0f285f8a50c0973"
+    },
+    {
+      "bytes": 728,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/text.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "180f56c06c4970f0988b560f6bbc8f70918e9365a4922000241c4e442eea017b"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/unicodedata.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "41934727d1d562951df1ce7cfde9915fbbee9c210bf5df3113326f76dbe477ef"
+    },
+    {
+      "bytes": 757,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/xxlimited.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d45f8d72d2abf5dbb5bfcc27e608a143fe35e3cc435a08916a43a5425f21cdb1"
+    },
+    {
+      "bytes": 763,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/xxlimited_35.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c0f4ffdf165641e6a7249ad90bc199a21dd6521cd8613d3fb44a5935761d6e95"
+    },
+    {
+      "bytes": 757,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/xxsubtype.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a8eaab2ba98a2d57aa8b70dac98bad87f73ee797341271d7d2f204875a3b5e89"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/zlib.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f1959c2e70de94be329e5ec429b6f5db43f61de51dbeecdfedd5804a90eb9f9f"
+    },
+    {
+      "bytes": 666,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_AI_Hanlin.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d9c5951cfef28557d7497c330c7ad52f72f34b6893f35e990e2c1ce5f46bba0"
+    },
+    {
+      "bytes": 364,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_ExpoWidgets.bundle/ExpoWidgets.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b"
+    },
+    {
+      "bytes": 670,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_ExpoWidgets.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "ab3f781c48215fa551db34f08251c9600291b9169332bc1c989118a42a117831"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinChatUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "58b617d7bf2503d3d82912a662388413dfdca7c2d98fb76e891bf1a31e6317ad"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinComponentKit.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "d2713df8201e2aac8d6afec2fc01b5f1249f54d44b53aedf97881f81b949a810"
+    },
+    {
+      "bytes": 690,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinExactJSONSchema.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "bd7d08557bcd99a0ad5ecb4095896b3f6aace4d7fdb3e9d164f0ccba9a422a02"
+    },
+    {
+      "bytes": 686,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinExpoNativeAPI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cb6bfb49c027c829fde0c14eaf111b47e33224333ed427df6d09d5accb2e9c63"
+    },
+    {
+      "bytes": 692,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinExternalBridgeUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "c3e38412a7798ff93945ab841f806c495d65d1a4f4a945273f90b65892492d65"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "88cc02280633d4b38159bdde0b31b086c06320ffe222aa07cd44fe8d98d4b2df"
+    },
+    {
+      "bytes": 688,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinMiniAppsPicker.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "7621a0307f1be23c8ecea20750c620a293b77fa845a46b4a4c7d5cc6dac6f674"
+    },
+    {
+      "bytes": 698,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinNativeScriptRuntime.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "ef8e004c1e74c13574089c3c11eb91e1bb11f8ad9c29f9732bebada3efc1c778"
+    },
+    {
+      "bytes": 694,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3c54cb3540be0a36319bdf0d17f3e59ff942153744fae030de0936e44d4626c8"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinRichUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "ccf557efbf63468725fcd0d30a7ff439f650fe5061cba44c9c68a2543a9514c7"
+    },
+    {
+      "bytes": 688,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinScriptCompiler.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "530263dbcc54e60b7b1353a0db043943776f6fb22b39d7a8d52a37527c473453"
+    },
+    {
+      "bytes": 690,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "16e5318c84cd491217d6f69137d440b2fe90457dfa207c7559122ddbfdebfe44"
+    },
+    {
+      "bytes": 692,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cb3c5a48496020b11509f81dbbf48e327b4a84e9d7dcbaf98b986f0991fd1268"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "89c80dd8ae82c6b1b0da2af2d2cdc092d87e45d1acdefe61d6f57410ed769094"
+    },
+    {
+      "bytes": 700,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b95b5dc07f3ece3562af0b3f3045da3f7407546894283977e50f3f4c1e571165"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinScriptingSDK.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d3b6ae9a289dbf5246cec81bb83e0305cdb3aba17f626887a078c3d483daa73"
+    },
+    {
+      "bytes": 688,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "c87a75d6a1eeaa26abe0b34b6e90c146e27041304187bce01f651beb36a7c929"
+    },
+    {
+      "bytes": 674,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HanlinSDK_IOSSystemLite.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "d7f8be8cdf492130132ce10431478f4e600eadabe5b0d8363423554dc99c946e"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/HighlightSwift_HighlightSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9ce366a7e30059b32a2e135fea7750f80150c7cc275028067907e820d4942563"
+    },
+    {
+      "bytes": 5646,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Info.plist",
+      "scope": "derived",
+      "sha256": "932741d0abf7dd1a5c6cc3c8a951ea65dbf204d96e2bdf7c55fbb41379d61312"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/MathJaxSwift_MathJaxSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "8064f5fafadd23b225a3dc6c819ea0f001dcc2373ab79ed14f6094cf2a622639"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PhosphorSwift_PhosphorSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "140f5b03c089f8def042e291ba590be2821937a9dd4c8f2e006b9a5333c1740a"
+    },
+    {
+      "bytes": 694,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3c54cb3540be0a36319bdf0d17f3e59ff942153744fae030de0936e44d4626c8"
+    },
+    {
+      "bytes": 690,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "16e5318c84cd491217d6f69137d440b2fe90457dfa207c7559122ddbfdebfe44"
+    },
+    {
+      "bytes": 692,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cb3c5a48496020b11509f81dbbf48e327b4a84e9d7dcbaf98b986f0991fd1268"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "89c80dd8ae82c6b1b0da2af2d2cdc092d87e45d1acdefe61d6f57410ed769094"
+    },
+    {
+      "bytes": 700,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b95b5dc07f3ece3562af0b3f3045da3f7407546894283977e50f3f4c1e571165"
+    },
+    {
+      "bytes": 1226,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/Info.plist",
+      "scope": "derived",
+      "sha256": "1f1a799c78954c25fcd37b46cb0194d74b8720fde55d01b85c9e2ae8cfe913d0"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatNotificationService.appex/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "77a331c451586b10435ec1e22a1f3b4984f44af1f1f2bbd20bd5e34bdd4f0043"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatShare.appex/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "88cc02280633d4b38159bdde0b31b086c06320ffe222aa07cd44fe8d98d4b2df"
+    },
+    {
+      "bytes": 694,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatShare.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3c54cb3540be0a36319bdf0d17f3e59ff942153744fae030de0936e44d4626c8"
+    },
+    {
+      "bytes": 690,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatShare.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "16e5318c84cd491217d6f69137d440b2fe90457dfa207c7559122ddbfdebfe44"
+    },
+    {
+      "bytes": 1429,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/ChavrusaChatShare.appex/Info.plist",
+      "scope": "derived",
+      "sha256": "194e3693a30db2ebd74a17d7a79790a6d63a40b46a0aae30eedd31ffb0f89a52"
+    },
+    {
+      "bytes": 364,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_ExpoWidgets.bundle/ExpoWidgets.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b"
+    },
+    {
+      "bytes": 670,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_ExpoWidgets.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "ab3f781c48215fa551db34f08251c9600291b9169332bc1c989118a42a117831"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "88cc02280633d4b38159bdde0b31b086c06320ffe222aa07cd44fe8d98d4b2df"
+    },
+    {
+      "bytes": 694,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3c54cb3540be0a36319bdf0d17f3e59ff942153744fae030de0936e44d4626c8"
+    },
+    {
+      "bytes": 690,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "16e5318c84cd491217d6f69137d440b2fe90457dfa207c7559122ddbfdebfe44"
+    },
+    {
+      "bytes": 692,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cb3c5a48496020b11509f81dbbf48e327b4a84e9d7dcbaf98b986f0991fd1268"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "89c80dd8ae82c6b1b0da2af2d2cdc092d87e45d1acdefe61d6f57410ed769094"
+    },
+    {
+      "bytes": 700,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b95b5dc07f3ece3562af0b3f3045da3f7407546894283977e50f3f4c1e571165"
+    },
+    {
+      "bytes": 2896,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/Info.plist",
+      "scope": "derived",
+      "sha256": "1d9216643a663a28ae3946565e1a2fa443e0e7ecb3ccc412b4851d318df7189b"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/HanlinScriptingWidgets.appex/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "77a331c451586b10435ec1e22a1f3b4984f44af1f1f2bbd20bd5e34bdd4f0043"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/RichTextKit_RichTextKit.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3338b9d2027bb0678f7452d50e616a62eec7178b22be80c03017fbc931fb32d7"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/SWCompression_SWCompression.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "c80757c3a3d8d0588aadd30c4141dec192a97ab21257c9f33520131cde8d5c55"
+    },
+    {
+      "bytes": 719,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/SwiftStreamingMarkdown_SwiftStreamingMarkdown.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "4e885827899f53890231cf75373e9d1e584621f9e5a09bb25477eed69e71ebd2"
+    },
+    {
+      "bytes": 686,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/TreeSitterBash_TreeSitterBash.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "f94722cc09bff0f935cc56c9dde1352f5ab66974a8a8dd369eb88932869e5e41"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "77a331c451586b10435ec1e22a1f3b4984f44af1f1f2bbd20bd5e34bdd4f0043"
+    },
+    {
+      "bytes": 656,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/iosMath_iosMath.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d0872767f81aa6c486d911f55431ed157829e4711802b6374713350476a9c9e"
+    },
+    {
+      "bytes": 682,
+      "path": "Build/Products/Debug-iphonesimulator/AI_Hanlin.app/swift-json-schema_JSONSchema.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cce6da26f5d09daeb3ed63029d0b31904915c19e1e40597fee2dfb61e24efc93"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/ExpoAsset.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "24ea7cc46c7a627360457bb358acefd81b204218df5071628f27861da2a5f00a"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/ExpoBrownfield.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "48ed106a9ad3f17347148dbf6c5bca99b0d707c1adb98a0e89338c6c6fd4b503"
+    },
+    {
+      "bytes": 752,
+      "path": "Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "426bd267025d1249d48e839f1ac005be2beb0e2c2f629743fcd7f2cad3f93fd2"
+    },
+    {
+      "bytes": 738,
+      "path": "Build/Products/Debug-iphonesimulator/ExpoModulesJSI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d3c5161cb31e1adbcd31a6158143da0a0d09d4a8e4a48e3658e0143068ae20ba"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/ExpoModulesWorklets.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b163bd1eb8cb13c93e0e1606d3b14848959dbe9467fcc6421ceaa64d1b7b1132"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/ExpoUI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cfcac96a5db6e4ae246059d73ee0d54553b86eed029815ac7486f5093733a7f1"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/NSCWinterTC.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b58a67ea34ba162279ea760e0b531dc818ba8803070811e87ec6c68742b28352"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/NativeScript.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cc50b785093985c295fbbee9a344952a6b7addf8407cec89c706c90c8e09a396"
+    },
+    {
+      "bytes": 917,
+      "path": "Build/Products/Debug-iphonesimulator/NodeMobile.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "37e16f23695ecaa30ceca344d6e86080eb3ba97b69db0b6f14fe1122e2b20939"
+    },
+    {
+      "bytes": 723,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/A2UICore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "31d50da4f1ea72f70ba7c006184b21fb69032fe5eb3cb59efc6edcffbad95dcd"
+    },
+    {
+      "bytes": 723,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/A2UIJSON.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "71b69e136be89528474947cf842aaa44edd204bb84c3c4452a121551ed3efbcd"
+    },
+    {
+      "bytes": 731,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/A2UISwiftUI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "49da52515a89abf9eeddf9563fa66cc8f7a414e3d10f6e678a85a27ce3632f3c"
+    },
+    {
+      "bytes": 743,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/AISDKProvider.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "12105e8c2c0111dc779237be9637933b1b3eabb864ac3ec4bbeb516a46b37766"
+    },
+    {
+      "bytes": 755,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/AISDKProviderUtils.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cbf05a6452fc78ef328d1bca288b1922ba957510d90f797ba9258d78e9d6f14a"
+    },
+    {
+      "bytes": 749,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/AISDKZodAdapter.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "49568807e724d85672c5705fa817449d0f5527b933596bcb626588172e521bab"
+    },
+    {
+      "bytes": 785,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f31fbefcbdcd9982c117d5b67a93dc7363d445017a67c60319bf3367f52f54f5"
+    },
+    {
+      "bytes": 733,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/BasicCatalog.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "105a8711bd08f6972b0ea39b5ccf6e62ec9c5c8a8d791a4118c0b0aac211df0c"
+    },
+    {
+      "bytes": 781,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/BasicCatalogSwiftUI_1DEB646528BA6C5B_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8e107e0c2a489d6142bc2129a3eae05b16cf5ec31b912fedac420bd513532b96"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/BitByteData_286D841A9215A038_PackageProduct.framework/BitByteData_BitByteData.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "5a7460e5e31a7f691db2565768d9ec8c7e35bb7b1b9a978d7485c58906b15cbc"
+    },
+    {
+      "bytes": 772,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/BitByteData_286D841A9215A038_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "dfddea9632b97fe6b76b984e05846f3afdcd1ee77f012ea343a2113049011914"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/CoreXLSX_-6A6700FBE57CAD20_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "180e14e54b9d76712e3c10aee56c9162416704c10d03b6f670157a052e9cabe2"
+    },
+    {
+      "bytes": 767,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/Equatable_-35D8E7FC36476C63_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7d5ef11ab96f97a718146b942c98fc237f0ecc4390ddff0369a886b79a6266e1"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/EsuissUI_-622A4392F08184DE_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "3e8d9ae9213606fdeadc7e11f2605e3eb93c2b0bcc4a892f6e238a1bee219003"
+    },
+    {
+      "bytes": 753,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/EventSourceParser.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "403f4cd33d7a16323c04d97b5c0abdac6518e50e97fc12e502e841c823e5688f"
+    },
+    {
+      "bytes": 772,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/EventSource_16D03289A377287E_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "11b5db538833fdafb8cd5b2c125b307eeeb7779e20215cfd07a244ccf72f807c"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ExpoAsset.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "24ea7cc46c7a627360457bb358acefd81b204218df5071628f27861da2a5f00a"
+    },
+    {
+      "bytes": 747,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ExpoBrownfield.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "48ed106a9ad3f17347148dbf6c5bca99b0d707c1adb98a0e89338c6c6fd4b503"
+    },
+    {
+      "bytes": 752,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ExpoModulesCore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "426bd267025d1249d48e839f1ac005be2beb0e2c2f629743fcd7f2cad3f93fd2"
+    },
+    {
+      "bytes": 738,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ExpoModulesJSI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d3c5161cb31e1adbcd31a6158143da0a0d09d4a8e4a48e3658e0143068ae20ba"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ExpoModulesWorklets.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b163bd1eb8cb13c93e0e1606d3b14848959dbe9467fcc6421ceaa64d1b7b1132"
+    },
+    {
+      "bytes": 765,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ExpoUI.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cfcac96a5db6e4ae246059d73ee0d54553b86eed029815ac7486f5093733a7f1"
+    },
+    {
+      "bytes": 780,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "de015c250d659c6b60c38c6b4f30188367b824f019cdc4234cb4cbae084fae55"
+    },
+    {
+      "bytes": 782,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HTMLEntities_3A584773BC255B86_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "35ae5845a0e440d9684fc0f538b922680f3c8d501978094b36dcc6e6d251c487"
+    },
+    {
+      "bytes": 304593776,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct",
+      "scope": "derived",
+      "sha256": "8e3f5be22b501abcbcb944a11f9c8aec00ab9aefc94cf1fb129828b70f152830"
+    },
+    {
+      "bytes": 666,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinSDK_AI_Hanlin.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d9c5951cfef28557d7497c330c7ad52f72f34b6893f35e990e2c1ce5f46bba0"
+    },
+    {
+      "bytes": 784,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "e33a1a287a8b549d53e9561bfda0537fd457b8fad3080d3bab1f279479da7d7a"
+    },
+    {
+      "bytes": 754,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinExpoNativeCore.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "bbfb8b84c57fb9f8a1d8f3e82994cd0aa61d67b0cd489c31f62248887909133b"
+    },
+    {
+      "bytes": 794,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinNativeScriptCoreSupport.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "523645eee55928cf370565738d2c8a7e670cfe9a1afa0275387df6a61c335dea"
+    },
+    {
+      "bytes": 743,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinNodeBridge.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "2a43be6c26276edfa34f8b386d053c6f1ad49ceb704e3a58c97ec7ffac3eabf4"
+    },
+    {
+      "bytes": 684,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HighlightSwift_-2F406FEDB9CAE34D_PackageProduct.framework/HighlightSwift_HighlightSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9ce366a7e30059b32a2e135fea7750f80150c7cc275028067907e820d4942563"
+    },
+    {
+      "bytes": 782,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/HighlightSwift_-2F406FEDB9CAE34D_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "311adab2e9562c4bff077279ebcc51afc33d4c9a9d8b8f429f4981ce62186741"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/JSONSchema_4F994C247B498495_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "4a7a8092113a989a53b3d431d4566e6a5a382edc140522ac125da4855da07abc"
+    },
+    {
+      "bytes": 682,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/JSONSchema_4F994C247B498495_PackageProduct.framework/swift-json-schema_JSONSchema.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "cce6da26f5d09daeb3ed63029d0b31904915c19e1e40597fee2dfb61e24efc93"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/LLM_1E055D28_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ec92e83fc673c3d7bd3bedbb8a07e898d18d86b88cc3cb3e7e5ecfc7515885ac"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/LRUCache_-4615AE834559E831_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f41c4aa6dcc42534ec42f44e5a575e560ac567a80e1071704a2f2d15074d0979"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/LaTeXSwiftUI_-612D976DC7D4318B_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "fc5626faf34c2ad16f8cd5eda56802fc078963cd46d155748d8985a7ecd2fcce"
+    },
+    {
+      "bytes": 762,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/Logging_35C93DA702091ECE_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "3dafd93bddcf68b73ee0225dad008965778fd38ab11619f431614964b3b011aa"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/MCP_1E0E1DFB_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "aa3c361325408ea2546a16926b418d3f7f5174e6e282eaebad2270dbb80f255b"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/MarkdownUI_6D662E314863B6EB_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a8a40472d87955c748bf92da4970102123a1a468214191c1a9e492230b399a12"
+    },
+    {
+      "bytes": 770,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/Markdown_-41C1F4010F78A9B5_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "04a33a9454a1d5bb7389b41d9c09706565b5bf6362d64411c03c1594e83d6dec"
+    },
+    {
+      "bytes": 775,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/MathJaxSwift_6E4731435B96EEC6_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "007e11393119da70245abaab3ae7bc19749c487ecde93cd7fa4ddce695923930"
+    },
+    {
+      "bytes": 676,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/MathJaxSwift_6E4731435B96EEC6_PackageProduct.framework/MathJaxSwift_MathJaxSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "8064f5fafadd23b225a3dc6c819ea0f001dcc2373ab79ed14f6094cf2a622639"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/NSCWinterTC.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b58a67ea34ba162279ea760e0b531dc818ba8803070811e87ec6c68742b28352"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/NativeScript.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cc50b785093985c295fbbee9a344952a6b7addf8407cec89c706c90c8e09a396"
+    },
+    {
+      "bytes": 776,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/NetworkImage_-13F25A6DDAD36327_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f2edc7f31658ad6100da6902c5f86d515223272f5c4445ee964314da6982cbc6"
+    },
+    {
+      "bytes": 917,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/NodeMobile.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "37e16f23695ecaa30ceca344d6e86080eb3ba97b69db0b6f14fe1122e2b20939"
+    },
+    {
+      "bytes": 800,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5aec6927dfcb5f5216243d0078e7c1050c69812094b8b5734289cdaa5d98094c"
+    },
+    {
+      "bytes": 780,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a51ce37f224c973e9f914ca90920786a8562a483b5e9f13105ef4dc8d540481c"
+    },
+    {
+      "bytes": 763,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/OpenTelemetryApi.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "f075dea0d5b0d41de4b73355b016d966acd73f77f9323833d152946a34e255c8"
+    },
+    {
+      "bytes": 795,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0a7ad86f0a1071712a926c3e1c2259b3298e47fd7ca1f5a353bca79117372b71"
+    },
+    {
+      "bytes": 792,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/OrderedCollections_1222128174265B56_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5f565d18245f7f5daceb3f49d48407990a33b855ab98b6f24e3d6f0beefa0d0c"
+    },
+    {
+      "bytes": 744,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/OrderedJSON.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "562c36e7c11d1397adf089106eea6aa2895b868e30d9d93bfe62074aa93a9607"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/PhosphorSwift_-13EF9CE991380393_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "434e003347bd25155a287cefbfd1c3b80ed68bcadfbba0e8b8a832e6b2c4563f"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/PhosphorSwift_-13EF9CE991380393_PackageProduct.framework/PhosphorSwift_PhosphorSwift.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "140f5b03c089f8def042e291ba590be2821937a9dd4c8f2e006b9a5333c1740a"
+    },
+    {
+      "bytes": 1009,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/Python.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "596f17c8224c719db727dcab98ac5dcf9d4b52b46faa686ba36d18997cf6c1c5"
+    },
+    {
+      "bytes": 724,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/React.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "6c414e3834f1ebfb96b7552eaf54c550c098f0c09af2fdad177dc436bceebc3f"
+    },
+    {
+      "bytes": 658,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/React.framework/RCTI18nStrings.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "31c14a6735128f0048d962b5bdb079c04a240d8bb2bb7b6c9831edbeed9c756a"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ReactNativeDependencies.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7f95dae8c42c9465817cacea1d5f1fbfee1f6a8d211111f0037653ed3ac9cbcb"
+    },
+    {
+      "bytes": 683,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ReactNativeDependencies.framework/ReactNativeDependencies_SocketRocket.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "6ec15e597848f60794e837fbe7a1cb40e1455e7f1fd45ac0bab1a5ee76aecf4e"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ReactNativeDependencies.framework/ReactNativeDependencies_boost.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "00bd56a6e8351de6ad247311b1b9167fb6bc806a7e043f85b1ffcddedfff75ae"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ReactNativeDependencies.framework/ReactNativeDependencies_folly.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "e75bdcb2e795f45597efa6e17c870c79403802f4e7436056795701595275d7fe"
+    },
+    {
+      "bytes": 667,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ReactNativeDependencies.framework/ReactNativeDependencies_glog.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b62cdef0d2b443fbb61a46a2814fd9b503246d4c85f7e0bed5fa781625a0e72a"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/RichTextKit_5598A367D446E5E_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "783a8b59463e5b21b0872a26adc5e8fbaf7cc71bd99170f4daffc30e972455b6"
+    },
+    {
+      "bytes": 672,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/RichTextKit_5598A367D446E5E_PackageProduct.framework/RichTextKit_RichTextKit.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "3338b9d2027bb0678f7452d50e616a62eec7178b22be80c03017fbc931fb32d7"
+    },
+    {
+      "bytes": 778,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SWCompression_24577EEF38A77749_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "1f513911f5ecce6ae51346ed3359787ee73145f0fa2881212192da875125668c"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SWCompression_24577EEF38A77749_PackageProduct.framework/SWCompression_SWCompression.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "c80757c3a3d8d0588aadd30c4141dec192a97ab21257c9f33520131cde8d5c55"
+    },
+    {
+      "bytes": 768,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/Shimmer_3962051978DE45DC_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "cefbc699dcf3684b6d473a8e31e555441106d950e215fa3909133dd2f801fb39"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d5a1072272764401afd23e02bcf16fe1b458af6a7c51d9f481e57df5329de5fd"
+    },
+    {
+      "bytes": 767,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftDraw_-5E59CDEAB3B8355C_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "66ab6fc31c068bae4ceafe0abe5d02a6892b045397681734750bf00d1d6c999b"
+    },
+    {
+      "bytes": 767,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftSoup_-5E59CDCC5017C843_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c3934eb06aa1e63c754fce886c4221977b03488410b70384cc302126f55c7c62"
+    },
+    {
+      "bytes": 809,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftStreamingMarkdown_-504EC1C7D1AEC0F0_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "99a74a7b4cc320fbfd3c964782075888441bdc881384f995d0f4bcc3c24b5678"
+    },
+    {
+      "bytes": 719,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftStreamingMarkdown_-504EC1C7D1AEC0F0_PackageProduct.framework/SwiftStreamingMarkdown_SwiftStreamingMarkdown.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "4e885827899f53890231cf75373e9d1e584621f9e5a09bb25477eed69e71ebd2"
+    },
+    {
+      "bytes": 786,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftTreeSitter_2A3772C8AF086327_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "40853eb5445ba6c5ea4b800c7310d229d322fb6e8803781660b9be5a4b04b8bc"
+    },
+    {
+      "bytes": 769,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "a1f94894e92d18cd0fb494ce0b66b1867284b07c5485791fbbd75ccccd709d9f"
+    },
+    {
+      "bytes": 778,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/SystemPackage_-32606F4011EB0AC2_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b13733b9cd4a68f19d6eb9d22a26f1a411fd5caec78edf566ac9e642c9f6a769"
+    },
+    {
+      "bytes": 740,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/TKLiveSync.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ab37be3f5c2c4a73be860eabb2f4b27b07c61369ed6c4d609da683de1b6114c5"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/TNSWidgets.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0a7e31b197d27b539114b2b5fb79af68333465f6f69e824b5aa3050285f4ac00"
+    },
+    {
+      "bytes": 783,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/TreeSitterBash_1AA30C11B8314197_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b830a0bcebf3af76eb26ae9fad93176aaa104d511f4c46057ac2fc02b3d2e6d4"
+    },
+    {
+      "bytes": 686,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/TreeSitterBash_1AA30C11B8314197_PackageProduct.framework/TreeSitterBash_TreeSitterBash.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "f94722cc09bff0f935cc56c9dde1352f5ab66974a8a8dd369eb88932869e5e41"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/TreeSitter_-5E75B4324747B2EB_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "20927cd2c501e2d7f28332125f229f12096038dc645352690081b7a9bb27de4d"
+    },
+    {
+      "bytes": 764,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/XMLCoder_-151FBA5FCEA59F1A_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "b0a71982b07dc059ba857cbf6dbfc2458475d81000bb1bbad8bb6abbf0da8a56"
+    },
+    {
+      "bytes": 742,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/Yams_712EB057E_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "67b8abea39b00d1d51dc5d0dc801e3f531b8534598c9af8ac7538703ca6435e0"
+    },
+    {
+      "bytes": 779,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8cfc514a56ee1a11081a9518d2b9f7fb3ec1bda0d8aaeebd96bd6e4cbeacceac"
+    },
+    {
+      "bytes": 680,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "77a331c451586b10435ec1e22a1f3b4984f44af1f1f2bbd20bd5e34bdd4f0043"
+    },
+    {
+      "bytes": 726,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/awk.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d77fffb3ca40151d9a886341ceece4dd53f017dc3349e03762a1514734c65581"
+    },
+    {
+      "bytes": 791,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/cmark-gfm-extensions_-5BB516D967F054FA_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "877fdfc640b8d64c850ed183863552d4d98a74126c7f44cca0a9eae505ae54b0"
+    },
+    {
+      "bytes": 734,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/cmark-gfm.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ca87992f4ccb4ce421224b9473491fdc3a599f2787014698219f5a3609f8e189"
+    },
+    {
+      "bytes": 732,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/curl_ios.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5653fc70a6c773fc485094f9ded8092b7d5783f3614f10ff95fb942c6bfd5341"
+    },
+    {
+      "bytes": 730,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/files.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7c08d869856c45bb35023e228382315e96489f9730a7e7cba8f1951aee9ef16b"
+    },
+    {
+      "bytes": 866,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/hermesvm.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0767523a61a3ab293e6e39ea3de61622d833f2dacee418afd89f6a57d67c8119"
+    },
+    {
+      "bytes": 760,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/iosMath_44BECE163071ABDC_PackageProduct.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "96c003bb3add824e6549b9f93cac9dab137da6aa1dfec6636ee90afb0f883083"
+    },
+    {
+      "bytes": 656,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/iosMath_44BECE163071ABDC_PackageProduct.framework/iosMath_iosMath.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "9d0872767f81aa6c486d911f55431ed157829e4711802b6374713350476a9c9e"
+    },
+    {
+      "bytes": 727,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/ios_system.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5aa099c58126e452410ab63a48a80fb070bed6fa06d1453c37b0b37eaaaddaf9"
+    },
+    {
+      "bytes": 1116,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/libssh2.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "226c52ef4534ecb231df3aaf682b25537f45338d087cf3b8d2504564b6c51e0e"
+    },
+    {
+      "bytes": 1081,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/llama.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d0100019d260cc910a6032801ec3b4c9e402c6a49d8fdf48c82a5c12004b1740"
+    },
+    {
+      "bytes": 708,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/openssl.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8f0e16c7089b0b06a28fc252c9471e3fe31051e5a0ae418ee27416424b0d403f"
+    },
+    {
+      "bytes": 726,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/tar.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c969ce44a18be1029bc1b23d3e8017638152157e9ca9045efc17e9f2b016e55d"
+    },
+    {
+      "bytes": 728,
+      "path": "Build/Products/Debug-iphonesimulator/PackageFrameworks/text.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "180f56c06c4970f0988b560f6bbc8f70918e9365a4922000241c4e442eea017b"
+    },
+    {
+      "bytes": 1009,
+      "path": "Build/Products/Debug-iphonesimulator/Python.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "596f17c8224c719db727dcab98ac5dcf9d4b52b46faa686ba36d18997cf6c1c5"
+    },
+    {
+      "bytes": 724,
+      "path": "Build/Products/Debug-iphonesimulator/React.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "6c414e3834f1ebfb96b7552eaf54c550c098f0c09af2fdad177dc436bceebc3f"
+    },
+    {
+      "bytes": 658,
+      "path": "Build/Products/Debug-iphonesimulator/React.framework/RCTI18nStrings.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "31c14a6735128f0048d962b5bdb079c04a240d8bb2bb7b6c9831edbeed9c756a"
+    },
+    {
+      "bytes": 761,
+      "path": "Build/Products/Debug-iphonesimulator/ReactNativeDependencies.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7f95dae8c42c9465817cacea1d5f1fbfee1f6a8d211111f0037653ed3ac9cbcb"
+    },
+    {
+      "bytes": 683,
+      "path": "Build/Products/Debug-iphonesimulator/ReactNativeDependencies.framework/ReactNativeDependencies_SocketRocket.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "6ec15e597848f60794e837fbe7a1cb40e1455e7f1fd45ac0bab1a5ee76aecf4e"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/ReactNativeDependencies.framework/ReactNativeDependencies_boost.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "00bd56a6e8351de6ad247311b1b9167fb6bc806a7e043f85b1ffcddedfff75ae"
+    },
+    {
+      "bytes": 669,
+      "path": "Build/Products/Debug-iphonesimulator/ReactNativeDependencies.framework/ReactNativeDependencies_folly.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "e75bdcb2e795f45597efa6e17c870c79403802f4e7436056795701595275d7fe"
+    },
+    {
+      "bytes": 667,
+      "path": "Build/Products/Debug-iphonesimulator/ReactNativeDependencies.framework/ReactNativeDependencies_glog.bundle/Info.plist",
+      "scope": "derived",
+      "sha256": "b62cdef0d2b443fbb61a46a2814fd9b503246d4c85f7e0bed5fa781625a0e72a"
+    },
+    {
+      "bytes": 740,
+      "path": "Build/Products/Debug-iphonesimulator/TKLiveSync.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "ab37be3f5c2c4a73be860eabb2f4b27b07c61369ed6c4d609da683de1b6114c5"
+    },
+    {
+      "bytes": 771,
+      "path": "Build/Products/Debug-iphonesimulator/TNSWidgets.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0a7e31b197d27b539114b2b5fb79af68333465f6f69e824b5aa3050285f4ac00"
+    },
+    {
+      "bytes": 726,
+      "path": "Build/Products/Debug-iphonesimulator/awk.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d77fffb3ca40151d9a886341ceece4dd53f017dc3349e03762a1514734c65581"
+    },
+    {
+      "bytes": 732,
+      "path": "Build/Products/Debug-iphonesimulator/curl_ios.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5653fc70a6c773fc485094f9ded8092b7d5783f3614f10ff95fb942c6bfd5341"
+    },
+    {
+      "bytes": 730,
+      "path": "Build/Products/Debug-iphonesimulator/files.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "7c08d869856c45bb35023e228382315e96489f9730a7e7cba8f1951aee9ef16b"
+    },
+    {
+      "bytes": 866,
+      "path": "Build/Products/Debug-iphonesimulator/hermesvm.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "0767523a61a3ab293e6e39ea3de61622d833f2dacee418afd89f6a57d67c8119"
+    },
+    {
+      "bytes": 727,
+      "path": "Build/Products/Debug-iphonesimulator/ios_system.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "5aa099c58126e452410ab63a48a80fb070bed6fa06d1453c37b0b37eaaaddaf9"
+    },
+    {
+      "bytes": 1116,
+      "path": "Build/Products/Debug-iphonesimulator/libssh2.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "226c52ef4534ecb231df3aaf682b25537f45338d087cf3b8d2504564b6c51e0e"
+    },
+    {
+      "bytes": 1081,
+      "path": "Build/Products/Debug-iphonesimulator/llama.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "d0100019d260cc910a6032801ec3b4c9e402c6a49d8fdf48c82a5c12004b1740"
+    },
+    {
+      "bytes": 708,
+      "path": "Build/Products/Debug-iphonesimulator/openssl.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "8f0e16c7089b0b06a28fc252c9471e3fe31051e5a0ae418ee27416424b0d403f"
+    },
+    {
+      "bytes": 726,
+      "path": "Build/Products/Debug-iphonesimulator/tar.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "c969ce44a18be1029bc1b23d3e8017638152157e9ca9045efc17e9f2b016e55d"
+    },
+    {
+      "bytes": 728,
+      "path": "Build/Products/Debug-iphonesimulator/text.framework/Info.plist",
+      "scope": "derived",
+      "sha256": "180f56c06c4970f0988b560f6bbc8f70918e9365a4922000241c4e442eea017b"
+    },
+    {
+      "bytes": 375,
+      "path": "info.plist",
+      "scope": "derived",
+      "sha256": "fc87cddbc25447f3042a8a6aec7f4fecbad21a5ce7ffafc3529e910bcf55d4be"
+    },
+    {
+      "bytes": 700,
+      "path": ".storage-pin",
+      "scope": "sources",
+      "sha256": "bfff7e5a5f0e8c122a5cb739d8e2c1b70b411091267a5f486b00ba9637f479eb"
+    },
+    {
+      "bytes": 606,
+      "path": "checkouts/CoreXLSX/Package.resolved",
+      "scope": "sources",
+      "sha256": "5c139c213b3775f9f2a5662cb09f5774ad7d9a93fc8d52af206760210677fb4e"
+    },
+    {
+      "bytes": 847,
+      "path": "checkouts/LaTeXSwiftUI/Package.resolved",
+      "scope": "sources",
+      "sha256": "6ce8cb610b8762a01c1764bb39355f080b81591e1ae67164d20165f019cbad08"
+    },
+    {
+      "bytes": 868,
+      "path": "checkouts/MarkdownUI/Package.resolved",
+      "scope": "sources",
+      "sha256": "6c25c6b1f8827348a556a37512b1758cf6f6dcc4c506efb926aa873388871397"
+    },
+    {
+      "bytes": 393,
+      "path": "checkouts/RichTextKit/Package.resolved",
+      "scope": "sources",
+      "sha256": "3243967daa6c878111a599cb780183dfd03ba0bb49fbcc853c3cb65328d0583e"
+    },
+    {
+      "bytes": 1771,
+      "path": "checkouts/TorahInspectorKit/docs/unified-ai-torah-20261202/native-bridge8/Hanlin/Packages/HanlinExternalBridge/Package.resolved",
+      "scope": "sources",
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca"
+    },
+    {
+      "bytes": 378,
+      "path": "checkouts/TorahInspectorKit/docs/unified-ai-torah-20261202/native-reader6/Maktabah/Package.resolved",
+      "scope": "sources",
+      "sha256": "f1bcadb744a6b5d9b813ab2bb6966d2304b0aae9613f6814ccfc75a6b0017fe0"
+    },
+    {
+      "bytes": 397,
+      "path": "checkouts/equatable/Package.resolved",
+      "scope": "sources",
+      "sha256": "c88921664b290eebf0c8219442b28775d6b8f5dbd40bda981bdbadf2b25f8737"
+    },
+    {
+      "bytes": 2731,
+      "path": "checkouts/hanlin-streaming-markdown/Package.resolved",
+      "scope": "sources",
+      "sha256": "35f8552d9ce934cfa15c9576ef9eb0824f86d351fc828beec9fcf6af84f123f0"
+    },
+    {
+      "bytes": 405,
+      "path": "checkouts/swift-ai-sdk/Package.resolved",
+      "scope": "sources",
+      "sha256": "98ecacdc3ccd61c5ebbdcd896cf3213bd98f5d51bf24eb1014273329e0bebd75"
+    },
+    {
+      "bytes": 965,
+      "path": "checkouts/swift-collections/Benchmarks/Package.resolved",
+      "scope": "sources",
+      "sha256": "d4e97a1037e07bd38927db3752afc0b5bbda9919233f9cea7ab9c41a76d3a94d"
+    },
+    {
+      "bytes": 585,
+      "path": "checkouts/swift-collections/Utils/swift-collections.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "scope": "sources",
+      "sha256": "4ef8a83946242e0b0edcafbd9c4679957c8fa80a54700af50090d5b1da28ca82"
+    },
+    {
+      "bytes": 3185,
+      "path": "checkouts/swift-json-schema/Benchmarks/Package.resolved",
+      "scope": "sources",
+      "sha256": "8fa27a75df265997185a47ff814f830aaf32b7b81745a41d8674ca461d0ad15e"
+    },
+    {
+      "bytes": 2100,
+      "path": "checkouts/swift-json-schema/Package.resolved",
+      "scope": "sources",
+      "sha256": "7609673850f3e7a84384b52fe85fc096b709684d7609cb127339eb6a9d00e171"
+    },
+    {
+      "bytes": 2297,
+      "path": "checkouts/swift-sdk/Package.resolved",
+      "scope": "sources",
+      "sha256": "9d6586496c8b53f4c5be7c6c80c11472da39567910224b607254e6ea8f9d59dd"
+    },
+    {
+      "bytes": 307,
+      "path": "checkouts/swift-tree-sitter/Package.resolved",
+      "scope": "sources",
+      "sha256": "a2399eb1a39eef770ce79c65c2da91b7fcc48582404627435c99661cb07ed7ff"
+    },
+    {
+      "bytes": 621,
+      "path": "checkouts/swift-tree-sitter/Projects/SwiftTreeSitterExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "scope": "sources",
+      "sha256": "18cf0483467c911ce5c78210a0add41638624fc580f0702d58f84dbdd3c6f52c"
+    },
+    {
+      "bytes": 302,
+      "path": "checkouts/swift/Example/PhosphorSwiftExample/PhosphorSwiftExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "scope": "sources",
+      "sha256": "bf542763555fbc10b8e8572765af6c37a290dacd7f607da0026ba0f86c95149f"
+    },
+    {
+      "bytes": 45146,
+      "path": "workspace-state.json",
+      "scope": "sources",
+      "sha256": "daac7e83128ea9bd690785628d9c63ea9b2f9747419f15e59edd0271a2387fef"
+    }
+  ],
+  "elapsed_seconds": 2.228587917,
+  "finished": "2026-12-06T00:15:30.034554+00:00",
+  "lock_released": true,
+  "native_writers_after": {
+    "argv_retained": false,
+    "candidate_count": 1,
+    "confirmed_exit_or_zombie_count": 0,
+    "environment_decoded_or_retained": false,
+    "finished": "2026-12-06T00:15:30.034144+00:00",
+    "matching_live_writers": [],
+    "metadata_rows": 1754,
+    "reader_path": "/Users/m1/builds/hanlin-integration-release-7d404929/tools/launch-original-ui-3c31d686-attempt03.py",
+    "reader_sha256": "f7f7ed150d70e447531d1fe8fd65ec23d558bdb76004f9bbc53d372f20dfcc95",
+    "scope": [
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+      "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+      "90b41f2454038356325f696d"
+    ],
+    "started": "2026-12-06T00:15:29.996569+00:00",
+    "status": "NO_MATCHING_LIVE_OWNED_BUILD_WRITER"
+  },
+  "native_writers_before": {
+    "argv_retained": false,
+    "candidate_count": 1,
+    "confirmed_exit_or_zombie_count": 0,
+    "environment_decoded_or_retained": false,
+    "finished": "2026-12-06T00:15:27.859567+00:00",
+    "matching_live_writers": [],
+    "metadata_rows": 1754,
+    "reader_path": "/Users/m1/builds/hanlin-integration-release-7d404929/tools/launch-original-ui-3c31d686-attempt03.py",
+    "reader_sha256": "f7f7ed150d70e447531d1fe8fd65ec23d558bdb76004f9bbc53d372f20dfcc95",
+    "scope": [
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+      "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+      "90b41f2454038356325f696d"
+    ],
+    "started": "2026-12-06T00:15:27.820152+00:00",
+    "status": "NO_MATCHING_LIVE_OWNED_BUILD_WRITER"
+  },
+  "no_recopy": true,
+  "original_groups": {
+    "91488": {
+      "bufferBytes": 16384,
+      "completeEmptyReads": 2,
+      "group": 91488,
+      "matchingPIDs": [],
+      "method": "proc_listpids",
+      "reads": [
+        {
+          "errno": 0,
+          "group": 6895,
+          "pids": [
+            6897,
+            6896,
+            6895
+          ],
+          "purpose": "positive-control-before",
+          "returnedBytes": 12
+        },
+        {
+          "errno": 0,
+          "group": 91488,
+          "pids": [],
+          "purpose": "target-1",
+          "returnedBytes": 0
+        },
+        {
+          "errno": 0,
+          "group": 91488,
+          "pids": [],
+          "purpose": "target-2",
+          "returnedBytes": 0
+        },
+        {
+          "errno": 0,
+          "group": 6895,
+          "pids": [
+            6897,
+            6896,
+            6895
+          ],
+          "purpose": "positive-control-after",
+          "returnedBytes": 12
+        }
+      ],
+      "selector": 2,
+      "state": "EMPTY"
+    },
+    "91599": {
+      "bufferBytes": 16384,
+      "completeEmptyReads": 2,
+      "group": 91599,
+      "matchingPIDs": [],
+      "method": "proc_listpids",
+      "reads": [
+        {
+          "errno": 0,
+          "group": 6895,
+          "pids": [
+            6897,
+            6896,
+            6895
+          ],
+          "purpose": "positive-control-before",
+          "returnedBytes": 12
+        },
+        {
+          "errno": 0,
+          "group": 91599,
+          "pids": [],
+          "purpose": "target-1",
+          "returnedBytes": 0
+        },
+        {
+          "errno": 0,
+          "group": 91599,
+          "pids": [],
+          "purpose": "target-2",
+          "returnedBytes": 0
+        },
+        {
+          "errno": 0,
+          "group": 6895,
+          "pids": [
+            6897,
+            6896,
+            6895
+          ],
+          "purpose": "positive-control-after",
+          "returnedBytes": 12
+        }
+      ],
+      "selector": 2,
+      "state": "EMPTY"
+    }
+  },
+  "original_result": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-3c31d686/proof/RESULT.json",
+  "original_result_sha256": "3980fcb28af3c73c24182e174f0ad340cc508344b231e5d3ce3ac48e2776c9cf",
+  "original_strict_status_retained": "BLOCKED_CUSTODY_INCOMPLETE",
+  "qualification": "Both original native APFS copies closed without fallback; derived complete recorded metadata equality is preserved. Source membership and all regular-file/symlink recorded metadata match, with only the explicitly listed directory mtimes different. Targeted critical original product/input bytes match donor and checkpoint. Original FAILED BFT and strict BLOCKED custody receipt remain unchanged. This is preservation, not release or runtime acceptance.",
+  "release_qualified": false,
+  "source_metadata_qualification": {
+    "all_other_recorded_semantic_fields_equal": true,
+    "all_regular_file_and_symlink_recorded_metadata_equal": true,
+    "directory_mtime_differences": 40,
+    "entries": 72889,
+    "limit": "Directory mtimes differ; this does not claim complete metadata equality. Identity fields excluded by the unchanged original comparator remain separately recorded.",
+    "membership_equal": true,
+    "regular_file_inodes_independent": true,
+    "regular_files": 58022
+  },
+  "started": "2026-12-06T00:15:27.811776+00:00",
+  "status": "DERIVED_VERIFIED_SOURCE_DIRECTORY_MTIMES_QUALIFIED"
+}

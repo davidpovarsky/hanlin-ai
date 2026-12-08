@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "at": "2026-12-08T09:34:13.039412+00:00",
+  "status": "SOURCE_ONLY_NEXT_PHASE_PROPOSAL_NOT_ADMITTED",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "actualOriginalPlanSHA256": "bc425183e94f4158a1e9bb26db6a8aa51dbd3a5b8bd5e52dd8ad448fd1577a12",
+  "nextMinimalOutcome": "A real current whole-project SwiftPM lock containing SDK5361 and TaskVizc26, with all other pins explicitly reviewed. No app compilation or XCTest acceptance.",
+  "originalProducer": {
+    "path": "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+    "sha256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+    "command": [
+      "xcodebuild",
+      "-resolvePackageDependencies",
+      "-project",
+      "AI_HLY.xcodeproj",
+      "-scheme",
+      "AI_HLY",
+      "-clonedSourcePackagesDirPath",
+      "<task-owned SourcePackages>"
+    ],
+    "originalTimeoutSeconds": 900,
+    "nativeBuildOrTest": false
+  },
+  "requiredBeforeDispatch": [
+    "Freeze exact current complete Git source and original project/dependency input manifest in a distinct task-owned namespace; no source checkout at5e608 is relabeled80f.",
+    "Obtain explicit custody for immutable read/clone donors or equivalent verified closed-custody+owner coordination. Preserve retention markers and do not restore/write the missing foreign90b path.",
+    "Use original dependency-preparation code669778 and canonical artifact contracts. Its existing complete clone profile requires missing NativeScript npm/SourcePackages; select a real complete donor or review a narrowly scoped resolver-only adaptation, never empty placeholder directories/frameworks.",
+    "Bind actual local binary package paths from whole manifests to genuine original artifacts, plus checksum-addressed cached remote artifacts. Root directly declares11local+8remote; nested package closure is resolved separately.",
+    "Original preparer explicitly does not copy ExpoAsset or RuntimeHostResources; any reuse must have current source/input/producer proof or execute the original producer under a separately admitted phase. Do not silently run its combined Expo/Host recipe inside resolver-only scope.",
+    "Use the closed3c31 source mirror or e355 source cache only as read-only candidate inputs; current44HEAD match is insufficient without required file/tree/source/custody checks.",
+    "Prepare current source/staging and resolver incremental disk budgets from concrete packet/clone measurements; current committed owner ledger+OS margin and measured RAM/pressure/swap, no numeric process-count or blanket host-idle gate.",
+    "Wrap the original resolver with the existing reviewed direct-parent/monotonic guardian and original worker observer. Preserve original900s producer bound, actual toolchain/env, original lock/source before-after and all failure logs; no new control engine.",
+    "After actual resolution, assert iTorah5361 ancestry as recorded in SDK-ANCESTRY, exactTaskVizc26 and all added/transitive/changed pins. Commit only actual accepted resolver output under root ownership.",
+    "Only then assess whole original Debug BFT budget/cache for the new source. Fresh current BFT+originalprepare/seal/admit and separate code-sign/resource/support inspection must precede original9method/15case runtime."
+  ],
+  "capacity": {
+    "stagingAuthorized": false,
+    "resolutionAuthorized": false,
+    "fullBuildAuthorized": false,
+    "stagingCapBytes": null,
+    "resolverGrowthCapBytes": null,
+    "reason": "Source bundle and complete original artifact copy/restore costs are not yet measured;735MB Git content and APFS donor allocations alone do not establish incremental cost. No fixed historical14GiB forecast or old2GiB warm estimate."
+  },
+  "knownBlockingInputs": [
+    "No verified complete current writable canonical checkout on Mac",
+    "Both known donors lack original NativeScript npm; original preparer does not accept them as-is",
+    "Original desired SDK/TaskViz not in44pin lock",
+    "No current compiled whole-host cache or BFT bound to4a source"
+  ],
+  "currentUnitBoundaryPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/peer-fullhost-original-boundary01/REVIEW.json",
+    "sha256": "19e3bf1515ab16e2c5c432fc88d4b56684d7cafaaa264315c94b9521afc1aa2e",
+    "limit": "Original seal validates Info/executable/debug dylib; actual nested resources/code signatures/DYLD XCTest support require separate real product inspection."
+  },
+  "native15": "NOT_RUN",
+  "existingSourcePlanner": "PASS at exact80f/4a base; no replay required"
+}
