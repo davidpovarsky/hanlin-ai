@@ -6,6 +6,26 @@
 
 import Foundation
 
+/// A provider error delivered inside an otherwise successful HTTP stream.
+/// HTTP response metadata remains separate; no status code is inferred here.
+public struct HanlinAnthropicStreamError: LocalizedError, Sendable, Equatable {
+    public let providerErrorType: String?
+    public let providerMessage: String?
+
+    public init(providerErrorType: String?, providerMessage: String?) {
+        self.providerErrorType = providerErrorType
+        self.providerMessage = providerMessage
+    }
+
+    public var errorDescription: String? {
+        guard let providerMessage,
+              !providerMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "Anthropic reported a streaming error."
+        }
+        return providerMessage
+    }
+}
+
 public final class HanlinChatStreamParser: @unchecked Sendable {
     private let apiType: String
     private var inThinkTag: Bool = false
@@ -27,6 +47,25 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
     public init(apiType: String? = "OpenAI") {
         self.apiType = (apiType ?? "OpenAI").lowercased()
+    }
+
+    /// Live transport rejects an explicit Anthropic error before ordinary decoding.
+    /// The public nonthrowing parser also serves response-only diagnostic replay.
+    func parseLive(line: String) throws -> HanlinChatStreamEvent? {
+        guard apiType == "anthropic" else { return parse(line: line) }
+        let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.hasPrefix("data:"),
+           let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           json["type"] as? String == "error" {
+            let detail = json["error"] as? [String: Any]
+            try Task.checkCancellation()
+            throw HanlinAnthropicStreamError(
+                providerErrorType: detail?["type"] as? String,
+                providerMessage: detail?["message"] as? String
+            )
+        }
+        return parse(line: line)
     }
 
     /// Parses a single SSE line into an optional HanlinChatStreamEvent.
