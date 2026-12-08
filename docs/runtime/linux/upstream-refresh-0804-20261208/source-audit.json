@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-08T13:52:42.805250+00:00",
+  "profile": "original-0804",
+  "release": "0.2.2026120804",
+  "releaseID": 473751750,
+  "releasePublishedAt": "2026-12-08T13:08:39Z",
+  "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+  "tagObjectType": "commit",
+  "producer_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "producerTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f",
+  "packageParentMatchesProducer": true,
+  "producerParent": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "producerSignature": {
+    "verificationSource": "GitHub REST commit API; no new independent GPG verification",
+    "verified": true,
+    "reason": "valid",
+    "verifiedAt": "2026-12-08T12:56:32Z"
+  },
+  "binaryTag": "binary.b5c4478e10b3",
+  "binaryReleaseID": 473751631,
+  "assets": [
+    {
+      "name": "LibSwipterm.xcframework.zip",
+      "id": 850511066,
+      "bytes": 24422555,
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+    },
+    {
+      "name": "LibSwiptermKernel.xcframework.zip",
+      "id": 850511068,
+      "bytes": 30842714,
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+    }
+  ],
+  "assetEvidence": {
+    "ownedBy": "mac2_inventory",
+    "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/closed-assets.json",
+    "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "closureManifestSHA256": "07c2c95e50f6d1cc234fb6701b9bc1b22dd1151618029501c1f3f5503e383c2a",
+    "reusedDownloadedBytes": true,
+    "noDuplicateDownload": true
+  },
+  "direct0802To0804ChangedFiles": [
+    "internal/netstack/device_pairing.go",
+    "internal/netstack/handler.go"
+  ],
+  "sourceFileEquality": {
+    "README.md": {
+      "bytes": 1670,
+      "sha256": "a13914aec0076a6016493857a966065503315fba73096e76bbe6ad783debc87b",
+      "byteIdenticalTo0802Producer": true
+    },
+    "LICENSE": {
+      "bytes": 776,
+      "sha256": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb",
+      "byteIdenticalTo0802Producer": true
+    },
+    "go.mod": {
+      "bytes": 1282,
+      "sha256": "82142f9c9378e53732a25b79eefcaa018ad89e7c9492536bf1588312e2166b4e",
+      "byteIdenticalTo0802Producer": true
+    },
+    "go.sum": {
+      "bytes": 5328,
+      "sha256": "3f3e8b58fe7439e05b5e9ae3d6f9f012262733fd952aeae3a3dbb1be2ddae980",
+      "byteIdenticalTo0802Producer": true
+    },
+    ".github/workflows/release.yml": {
+      "bytes": 7834,
+      "sha256": "bb496f627d8838a23cbd696e28af6e81c9dbaede57140f0990c037aa9ac4fd1b",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/build_guest/main.go": {
+      "bytes": 218,
+      "sha256": "0e28d6cfec7ced3150d438aa5ffb09a7b581c5a67afd9186fd25d0bd0ba90829",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/build_guest/build.go": {
+      "bytes": 11265,
+      "sha256": "8a9038693adf2eaa3288e21df8c3a9c630cb5154dc6af903d046b8d0a4702694",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/build_kernel/main.go": {
+      "bytes": 8579,
+      "sha256": "9e4d424c01e62f0402d05df61710eabacceac5cc30168f81e437987020b17488",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/build_kernel/Dockerfile": {
+      "bytes": 230,
+      "sha256": "6bc83bb0b2972a442d2898279f464c130768b2d476ed6385a875716400a2cb14",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/build_libswipterm/main.go": {
+      "bytes": 17271,
+      "sha256": "afd68996621dba1ac11a09b74a2a88194ad83e66297fb8f9e50c631856f95d9d",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/build_libswipterm/kernel.go": {
+      "bytes": 4243,
+      "sha256": "85f41a51e1e4d339962a543055c51afb596b533275c68edc039a3acac8f64048",
+      "byteIdenticalTo0802Producer": true
+    },
+    "internal/cmd/release/main.go": {
+      "bytes": 5731,
+      "sha256": "419e1dcf6c6516b2e9df61e905188cdab9e69c74e305a4ee78a891db87fc475a",
+      "byteIdenticalTo0802Producer": true
+    },
+    "Tools/gen_a64/generate.py": {
+      "bytes": 31915,
+      "sha256": "be58d641c9c053075a08f484babc4af4542a063745e979b0a790bd9f77be4833",
+      "byteIdenticalTo0802Producer": true
+    },
+    "Sources/SwiptermKit/LinuxRuntime.swift": {
+      "bytes": 17194,
+      "sha256": "0cc73da6149c3f11e9d88dce36da46cc0f7b73830a4d0f83f0c5570625b60616",
+      "byteIdenticalTo0802Producer": true
+    },
+    "Sources/SwiptermKit/LinuxRootImage.swift": {
+      "bytes": 12977,
+      "sha256": "a3db6abdae0257639276fa3285d830cb64aaa0fd0666423b088161fe6d69bd06",
+      "byteIdenticalTo0802Producer": true
+    }
+  },
+  "go": "1.26.8",
+  "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+  "e2fsprogs": "1.47.4",
+  "aarchmrsSHA256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+  "singTun": "v0.9.7-0.20261208115507-8bea429fe24d",
+  "pairingInspectorDelta": [
+    "TCP inspection now only applies when optional blocking is enabled and destination port is at least49152.",
+    "Forward RPPairing signature remains. Reverse signature is now full XML prolog plus DOCTYPE; former generic <?xml and bplist00 signatures are removed."
+  ],
+  "comparisonCaveat": "0802 and0804 producer commits are siblings of05619. GitHub triple-dot compare file patches use their merge base; the retained direct git diff is authoritative for the exact0802-to0804 file delta.",
+  "driftPolicy": "One coherent0804 profile is frozen for this campaign. Subsequent releases or ref/asset drift must be recorded separately; no old acceptance transfers.",
+  "sourceBuildForThisProfile": "NOT_RUN",
+  "optionalInspectorEnabledTests": "NOT_RUN",
+  "securityAdvisoryFixClaim": false,
+  "licenseApproval": false,
+  "productAcceptance": false,
+  "physicalDeviceAcceptance": false,
+  "distributionAllowed": false
+}
