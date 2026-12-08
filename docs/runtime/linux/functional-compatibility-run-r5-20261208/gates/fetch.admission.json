@@ -1,0 +1,397 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "999999",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "fetch",
+        "--output",
+        "/work/hanlin-compat/payload",
+        "ada-libs=4.1.1-r0",
+        "bash=5.3.9-r2",
+        "brotli-libs=1.2.1-r0",
+        "c-ares=1.34.9-r0",
+        "ca-certificates=20261020-r0",
+        "git=2.56.1-r0",
+        "git-init-template=2.56.1-r0",
+        "hdrhistogram-c=0.12.1-r0",
+        "icu-data-full=78.3-r0",
+        "icu-libs=78.3-r0",
+        "libbz2=1.0.8-r6",
+        "libcurl=8.23.0-r0",
+        "libexpat=2.11.0-r0",
+        "libffi=3.8.2-r1",
+        "libgcc=15.2.0-r9",
+        "libidn2=2.3.8-r0",
+        "libncursesw=6.6_p20261114-r0",
+        "libpanelw=6.6_p20261114-r0",
+        "libpsl=0.21.5-r3",
+        "libstdc++=15.2.0-r9",
+        "libunistring=1.4.2-r0",
+        "llhttp=9.4.4-r0",
+        "mpdecimal=4.0.1-r0",
+        "ncurses-terminfo-base=6.6_p20261114-r0",
+        "nghttp2-libs=1.71.0-r0",
+        "nodejs=26.13.1-r1",
+        "npm=12.2.3-r0",
+        "pcre2=10.49-r0",
+        "py3-pip=26.2.1-r1",
+        "py3-pip-pyc=26.2.1-r1",
+        "pyc=3.14.10-r1",
+        "python3=3.14.10-r1",
+        "python3-pyc=3.14.10-r1",
+        "python3-pycache-pyc0=3.14.10-r1",
+        "readline=8.3.3-r1",
+        "simdjson=5.2.0-r0",
+        "simdutf=9.4.0-r0",
+        "sqlite-libs=3.54.1-r0",
+        "xz-libs=5.8.5-r0",
+        "zstd-libs=1.6.0-r1"
+      ],
+      "id": "apk-fetch",
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "999999",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "--no-network",
+        "verify",
+        "/work/hanlin-compat/payload/ada-libs-4.1.1-r0.apk",
+        "/work/hanlin-compat/payload/bash-5.3.9-r2.apk",
+        "/work/hanlin-compat/payload/brotli-libs-1.2.1-r0.apk",
+        "/work/hanlin-compat/payload/c-ares-1.34.9-r0.apk",
+        "/work/hanlin-compat/payload/ca-certificates-20261020-r0.apk",
+        "/work/hanlin-compat/payload/git-2.56.1-r0.apk",
+        "/work/hanlin-compat/payload/git-init-template-2.56.1-r0.apk",
+        "/work/hanlin-compat/payload/hdrhistogram-c-0.12.1-r0.apk",
+        "/work/hanlin-compat/payload/icu-data-full-78.3-r0.apk",
+        "/work/hanlin-compat/payload/icu-libs-78.3-r0.apk",
+        "/work/hanlin-compat/payload/libbz2-1.0.8-r6.apk",
+        "/work/hanlin-compat/payload/libcurl-8.23.0-r0.apk",
+        "/work/hanlin-compat/payload/libexpat-2.11.0-r0.apk",
+        "/work/hanlin-compat/payload/libffi-3.8.2-r1.apk",
+        "/work/hanlin-compat/payload/libgcc-15.2.0-r9.apk",
+        "/work/hanlin-compat/payload/libidn2-2.3.8-r0.apk",
+        "/work/hanlin-compat/payload/libncursesw-6.6_p20261114-r0.apk",
+        "/work/hanlin-compat/payload/libpanelw-6.6_p20261114-r0.apk",
+        "/work/hanlin-compat/payload/libpsl-0.21.5-r3.apk",
+        "/work/hanlin-compat/payload/libstdc++-15.2.0-r9.apk",
+        "/work/hanlin-compat/payload/libunistring-1.4.2-r0.apk",
+        "/work/hanlin-compat/payload/llhttp-9.4.4-r0.apk",
+        "/work/hanlin-compat/payload/mpdecimal-4.0.1-r0.apk",
+        "/work/hanlin-compat/payload/ncurses-terminfo-base-6.6_p20261114-r0.apk",
+        "/work/hanlin-compat/payload/nghttp2-libs-1.71.0-r0.apk",
+        "/work/hanlin-compat/payload/nodejs-26.13.1-r1.apk",
+        "/work/hanlin-compat/payload/npm-12.2.3-r0.apk",
+        "/work/hanlin-compat/payload/pcre2-10.49-r0.apk",
+        "/work/hanlin-compat/payload/py3-pip-26.2.1-r1.apk",
+        "/work/hanlin-compat/payload/py3-pip-pyc-26.2.1-r1.apk",
+        "/work/hanlin-compat/payload/pyc-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/python3-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/python3-pyc-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/python3-pycache-pyc0-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/readline-8.3.3-r1.apk",
+        "/work/hanlin-compat/payload/simdjson-5.2.0-r0.apk",
+        "/work/hanlin-compat/payload/simdutf-9.4.0-r0.apk",
+        "/work/hanlin-compat/payload/sqlite-libs-3.54.1-r0.apk",
+        "/work/hanlin-compat/payload/xz-libs-5.8.5-r0.apk",
+        "/work/hanlin-compat/payload/zstd-libs-1.6.0-r1.apk"
+      ],
+      "id": "apk-verify",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "999999",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "--no-network",
+        "--simulate",
+        "add",
+        "/work/hanlin-compat/payload/ada-libs-4.1.1-r0.apk",
+        "/work/hanlin-compat/payload/bash-5.3.9-r2.apk",
+        "/work/hanlin-compat/payload/brotli-libs-1.2.1-r0.apk",
+        "/work/hanlin-compat/payload/c-ares-1.34.9-r0.apk",
+        "/work/hanlin-compat/payload/ca-certificates-20261020-r0.apk",
+        "/work/hanlin-compat/payload/git-2.56.1-r0.apk",
+        "/work/hanlin-compat/payload/git-init-template-2.56.1-r0.apk",
+        "/work/hanlin-compat/payload/hdrhistogram-c-0.12.1-r0.apk",
+        "/work/hanlin-compat/payload/icu-data-full-78.3-r0.apk",
+        "/work/hanlin-compat/payload/icu-libs-78.3-r0.apk",
+        "/work/hanlin-compat/payload/libbz2-1.0.8-r6.apk",
+        "/work/hanlin-compat/payload/libcurl-8.23.0-r0.apk",
+        "/work/hanlin-compat/payload/libexpat-2.11.0-r0.apk",
+        "/work/hanlin-compat/payload/libffi-3.8.2-r1.apk",
+        "/work/hanlin-compat/payload/libgcc-15.2.0-r9.apk",
+        "/work/hanlin-compat/payload/libidn2-2.3.8-r0.apk",
+        "/work/hanlin-compat/payload/libncursesw-6.6_p20261114-r0.apk",
+        "/work/hanlin-compat/payload/libpanelw-6.6_p20261114-r0.apk",
+        "/work/hanlin-compat/payload/libpsl-0.21.5-r3.apk",
+        "/work/hanlin-compat/payload/libstdc++-15.2.0-r9.apk",
+        "/work/hanlin-compat/payload/libunistring-1.4.2-r0.apk",
+        "/work/hanlin-compat/payload/llhttp-9.4.4-r0.apk",
+        "/work/hanlin-compat/payload/mpdecimal-4.0.1-r0.apk",
+        "/work/hanlin-compat/payload/ncurses-terminfo-base-6.6_p20261114-r0.apk",
+        "/work/hanlin-compat/payload/nghttp2-libs-1.71.0-r0.apk",
+        "/work/hanlin-compat/payload/nodejs-26.13.1-r1.apk",
+        "/work/hanlin-compat/payload/npm-12.2.3-r0.apk",
+        "/work/hanlin-compat/payload/pcre2-10.49-r0.apk",
+        "/work/hanlin-compat/payload/py3-pip-26.2.1-r1.apk",
+        "/work/hanlin-compat/payload/py3-pip-pyc-26.2.1-r1.apk",
+        "/work/hanlin-compat/payload/pyc-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/python3-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/python3-pyc-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/python3-pycache-pyc0-3.14.10-r1.apk",
+        "/work/hanlin-compat/payload/readline-8.3.3-r1.apk",
+        "/work/hanlin-compat/payload/simdjson-5.2.0-r0.apk",
+        "/work/hanlin-compat/payload/simdutf-9.4.0-r0.apk",
+        "/work/hanlin-compat/payload/sqlite-libs-3.54.1-r0.apk",
+        "/work/hanlin-compat/payload/xz-libs-5.8.5-r0.apk",
+        "/work/hanlin-compat/payload/zstd-libs-1.6.0-r1.apk"
+      ],
+      "id": "apk-simulate-local",
+      "timeout_seconds": 30
+    }
+  ],
+  "packages": [
+    {
+      "bytes": 280275,
+      "name": "ada-libs",
+      "version": "4.1.1-r0"
+    },
+    {
+      "bytes": 542094,
+      "name": "bash",
+      "version": "5.3.9-r2"
+    },
+    {
+      "bytes": 424996,
+      "name": "brotli-libs",
+      "version": "1.2.1-r0"
+    },
+    {
+      "bytes": 111043,
+      "name": "c-ares",
+      "version": "1.34.9-r0"
+    },
+    {
+      "bytes": 130930,
+      "name": "ca-certificates",
+      "version": "20261020-r0"
+    },
+    {
+      "bytes": 3771020,
+      "name": "git",
+      "version": "2.56.1-r0"
+    },
+    {
+      "bytes": 10813,
+      "name": "git-init-template",
+      "version": "2.56.1-r0"
+    },
+    {
+      "bytes": 24032,
+      "name": "hdrhistogram-c",
+      "version": "0.12.1-r0"
+    },
+    {
+      "bytes": 12731144,
+      "name": "icu-data-full",
+      "version": "78.3-r0"
+    },
+    {
+      "bytes": 1957353,
+      "name": "icu-libs",
+      "version": "78.3-r0"
+    },
+    {
+      "bytes": 34259,
+      "name": "libbz2",
+      "version": "1.0.8-r6"
+    },
+    {
+      "bytes": 365705,
+      "name": "libcurl",
+      "version": "8.23.0-r0"
+    },
+    {
+      "bytes": 65801,
+      "name": "libexpat",
+      "version": "2.11.0-r0"
+    },
+    {
+      "bytes": 19087,
+      "name": "libffi",
+      "version": "3.8.2-r1"
+    },
+    {
+      "bytes": 66314,
+      "name": "libgcc",
+      "version": "15.2.0-r9"
+    },
+    {
+      "bytes": 105432,
+      "name": "libidn2",
+      "version": "2.3.8-r0"
+    },
+    {
+      "bytes": 163842,
+      "name": "libncursesw",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "bytes": 5899,
+      "name": "libpanelw",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "bytes": 55304,
+      "name": "libpsl",
+      "version": "0.21.5-r3"
+    },
+    {
+      "bytes": 908698,
+      "name": "libstdc++",
+      "version": "15.2.0-r9"
+    },
+    {
+      "bytes": 746257,
+      "name": "libunistring",
+      "version": "1.4.2-r0"
+    },
+    {
+      "bytes": 22646,
+      "name": "llhttp",
+      "version": "9.4.4-r0"
+    },
+    {
+      "bytes": 81033,
+      "name": "mpdecimal",
+      "version": "4.0.1-r0"
+    },
+    {
+      "bytes": 22566,
+      "name": "ncurses-terminfo-base",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "bytes": 63970,
+      "name": "nghttp2-libs",
+      "version": "1.71.0-r0"
+    },
+    {
+      "bytes": 21441791,
+      "name": "nodejs",
+      "version": "26.13.1-r1"
+    },
+    {
+      "bytes": 2428162,
+      "name": "npm",
+      "version": "12.2.3-r0"
+    },
+    {
+      "bytes": 320291,
+      "name": "pcre2",
+      "version": "10.49-r0"
+    },
+    {
+      "bytes": 1672644,
+      "name": "py3-pip",
+      "version": "26.2.1-r1"
+    },
+    {
+      "bytes": 2265211,
+      "name": "py3-pip-pyc",
+      "version": "26.2.1-r1"
+    },
+    {
+      "bytes": 1254,
+      "name": "pyc",
+      "version": "3.14.10-r1"
+    },
+    {
+      "bytes": 8394781,
+      "name": "python3",
+      "version": "3.14.10-r1"
+    },
+    {
+      "bytes": 1317,
+      "name": "python3-pyc",
+      "version": "3.14.10-r1"
+    },
+    {
+      "bytes": 4641738,
+      "name": "python3-pycache-pyc0",
+      "version": "3.14.10-r1"
+    },
+    {
+      "bytes": 129706,
+      "name": "readline",
+      "version": "8.3.3-r1"
+    },
+    {
+      "bytes": 111185,
+      "name": "simdjson",
+      "version": "5.2.0-r0"
+    },
+    {
+      "bytes": 135558,
+      "name": "simdutf",
+      "version": "9.4.0-r0"
+    },
+    {
+      "bytes": 866489,
+      "name": "sqlite-libs",
+      "version": "3.54.1-r0"
+    },
+    {
+      "bytes": 122000,
+      "name": "xz-libs",
+      "version": "5.8.5-r0"
+    },
+    {
+      "bytes": 339016,
+      "name": "zstd-libs",
+      "version": "1.6.0-r1"
+    }
+  ],
+  "phase_spec_sha256": "a09529d43fd2fefd76a35b209b1d9395aab871e20916a31e3abcb9d3f4bb428c",
+  "request_sha256": "1a85c43a0f72f3833f0fa7bde4e2ed3ac2b1399676609a788c06117bbc3694ab",
+  "run_id": "compatibility-0804-ff770f81-r5",
+  "schema": 1,
+  "stage": "fetch",
+  "status": "ADMITTED"
+}

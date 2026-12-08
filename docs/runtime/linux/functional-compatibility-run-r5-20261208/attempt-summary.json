@@ -1,0 +1,108 @@
+{
+  "actualAdmittedGates": [
+    "cli",
+    "indexes",
+    "fetch"
+  ],
+  "automaticPinRefresh": false,
+  "automaticRetries": 0,
+  "binaryBytes": 35461816,
+  "binarySHA256": "6af7227a1cf228796f92e901c757cf39dcef6071ada2224e3f64ff5863433b4b",
+  "classification": "Original nonrecursive name=version fetch terms produced40 null-package selection errors; exact retained source supports the matcher explanation, with no engine or network failure inference",
+  "cleanup": {
+    "allObservedOwnedPIDsAbsent": true,
+    "atUTC": "2026-12-08T19:17:54.969950+00:00",
+    "distinctObservedPIDs": 10,
+    "observedIdentityRecords": 59,
+    "receiptSHA256": "d3ff3d0c4964401dbdf69f8fbd469bae6a36cd7d12734b890a243f54ab425f4e",
+    "watchdogThreadsClosed": true
+  },
+  "closedAtUTC": "2026-12-08T19:28:23.419806+00:00",
+  "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+  "consumerBuild": {
+    "exit": 0,
+    "seconds": 20.866447,
+    "status": "PASS"
+  },
+  "controllerRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+  "discoveryQuery": {
+    "records": 56,
+    "status": "EXECUTED_EXIT0_AND_ADMITTED",
+    "stdoutSHA256": "146b61bcb9ea7d57e4f562f68df389b41ee123bb791865b3ffe33c798b2f0f06"
+  },
+  "docsOnlyHeadAtExecution": "3f590193b68dc49275acb965b418aa4761dc9082",
+  "durationSeconds": 38.602592417000004,
+  "finalInstalledQuery": "NOT_RUN",
+  "finishedAtUTC": "2026-12-08T19:14:34.808769+00:00",
+  "independentOutcomeReviewSHA256": "243365c9fab0d49ce14666376c7f925f42fc533fccfcd5804301c4b64d53657c",
+  "installedStatusQuery": {
+    "records": 16,
+    "status": "EXECUTED_EXIT0_AND_ADMITTED",
+    "stdoutSHA256": "73509fb3eab139d47f94b3a3319e2931d92dac556e96116154cb628c0604ea34"
+  },
+  "localAddSimulation": "NOT_RUN",
+  "originalFetch": {
+    "exit": 40,
+    "seconds": 1.325752459,
+    "selectionErrorLines": 40,
+    "status": "EXECUTED_EXIT40_NOT_ADMITTED",
+    "stderrBytes": 0,
+    "stdoutBytes": 2317,
+    "stdoutSHA256": "4039230ce86906bf93844b3e585fd1169dde739327ff71c47c3fe4baa1e64ea5",
+    "timedOut": false
+  },
+  "originalInputsSuccessPathAfterReceipt": "ABSENT_BECAUSE_FAILURE_EXITED_EARLY",
+  "originalNativeGuestBootJITDisabled": "OBSERVED_PASS",
+  "originalProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "originalSolverSelection": {
+    "archiveBytesFromMetadata": 65581656,
+    "installedBytesFromMetadata": 180502413,
+    "packages": 40,
+    "receiptSHA256": "9c5879de5d5be37b288fb9975443f515cf1428730ee65f52027a9f0cb407ec2a"
+  },
+  "originalSourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "packageDownloadLoop": "SOURCE_SUPPORTED_NOT_ENTERED_INFERENCE; no instruction trace or post-failure guest-directory read",
+  "packageInstallation": "NOT_RUN",
+  "packagePayloadVerification": "NOT_RUN",
+  "preliminaryMetadataObservationScope": "Direct-name uniqueness only; complete provider/alias/URL/size successor admission remains unaccepted",
+  "resourceObservations": {
+    "build": {
+      "maximum_owned_allocated_bytes": 115535872,
+      "maximum_owned_rss_bytes": 997048320,
+      "memory_pressure_observations": 4,
+      "minimum_free_disk_bytes": 25606647808,
+      "minimum_memory_free_percent": 68,
+      "reason": null,
+      "samples": 18,
+      "samples_without_memory_pressure": 14,
+      "thread_closed": true
+    },
+    "runtime": {
+      "maximum_owned_allocated_bytes": 187969536,
+      "maximum_owned_rss_bytes": 333807616,
+      "memory_pressure_observations": 3,
+      "minimum_free_disk_bytes": 25534242816,
+      "minimum_memory_free_percent": 68,
+      "reason": null,
+      "samples": 14,
+      "samples_without_memory_pressure": 11,
+      "thread_closed": true
+    }
+  },
+  "schema": 1,
+  "scope": "Private macOS original0804 ordinary compatibility fixture; no completed seven-tool, physical-device, product, distribution or security acceptance",
+  "sentinelJob": "job_171699475ee9",
+  "separateReadOnlyAfterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "separateReadOnlyAfterFailureReceiptSHA256": "040ff051c9e07e1f5e53f54fd9a894bcbdc765306da99f266dcfb9e722763612",
+  "sevenToolFixtures": "NOT_RUN",
+  "sourceDiagnosisReceiptSHA256": "b8a54277746256b63c039faa8c94350c924aef7d28c464c0368249a599c789bc",
+  "specSHA256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe",
+  "startedAtUTC": "2026-12-08T19:13:56.206099+00:00",
+  "status": "FAILED_ORIGINAL_APK_FETCH_SELECTION",
+  "strictAddSimulation": {
+    "databaseAndWorldUnchanged": true,
+    "prefetchPayloadList": [],
+    "status": "EXECUTED_EXIT0_SIMULATED_ONLY",
+    "stdoutSHA256": "67b52664e763a8f822d13f0b58a944acb35630c8847ac405a0756bea29d93ca9"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "actualErrorNames": 40,
+  "actualExit": 40,
+  "automaticRetry": false,
+  "classification": "ORIGINAL_APK_NONRECURSIVE_PIN_STRING_NAME_MATCH_FAILURE",
+  "commandSHA256": "65599fe1704846f65f1a1d818aa756ea409b594ba0eb2bc36d574006ddb6e0b0",
+  "downloadLoop": "NOT_ENTERED_SOURCE_BOUND_INFERENCE_FROM_EXACT_FAILURE",
+  "fetchSource": {
+    "lines": [
+      215,
+      227,
+      273,
+      288
+    ],
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/app_fetch.c",
+    "sha256": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1"
+  },
+  "guestPayloadDirectoryAfterFailure": "NOT_READ_NO_NEW_GUEST_OPERATION",
+  "laterStages": "VERIFY_LOCAL_SIMULATE_INSTALL_TOOLS_NOT_RUN",
+  "metadataUniquenessReceiptSHA256": "3dc0fba4a46a84e29967e24fa8b076fa60b2b44c0afe5af253cf07ca6d9d9af1",
+  "noEngineDefectOrHTTPFailureInferred": true,
+  "observedAtUTC": "2026-12-08T19:21:05.872215+00:00",
+  "originalApkRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "originalSourceNotModified": true,
+  "querySource": {
+    "lines": [
+      619,
+      623,
+      732,
+      733,
+      818,
+      829,
+      840,
+      845
+    ],
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/query.c",
+    "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+  },
+  "reasoning": [
+    "The nonrecursive exact matcher keeps m.match equal to the entire name=version argument while parsing a separate bname and dependency version.",
+    "Name comparison uses strcmp(packageName,m.match), so the =version suffix prevents the name-only match before provider selection.",
+    "Each of the40 actual names triggers fetch_match_package with no package; the exact source increments errors and returns40.",
+    "The original fetch_main calls fetch_package only when errors==0; the observed40-selection-error path therefore never enters the package download loop."
+  ],
+  "schema": 1,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "4039230ce86906bf93844b3e585fd1169dde739327ff71c47c3fe4baa1e64ea5"
+}
