@@ -48,8 +48,8 @@ admission tranche, with production integration still dependent on G0/G1.
 | Corresponding-source producer | First run's original guest and kernel commands succeeded; guest evidence collection failed | [Run48045992874](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48045992874); exact e2fsprogs notice filename corrected, failure retained |
 | Complete corrected source chain | RUNNING from `975b2a4e98998bf819fb153a76273a9212cd1726` | [Run48047989349](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48047989349); native producer and rebuilt-binary functional test not yet accepted |
 | iSH ARM64 reference | Seven of eight functional checks PASS; host CLI nonzero exit propagation FAILED | [Comparator report](benchmark-ish-comparator.md); this does not establish the behavior of iSH's embedded API |
-| Same-Mac2 paired reference campaign | 70 unique invocations completed: 5 warmups and 30 timed samples per engine; all output checks PASS | One shell workload, external CLI lifetime, host contention and collection interruption retained; no physical-device or automatic-routing admission |
-| iOS Simulator | Isolated original-release XCTest attempt in progress | First attempt failed before test execution because of resource-bundle packaging/signing; no simulator PASS claimed |
+| Same-Mac2 paired reference campaign | 70 unique invocations completed: 5 warmups and 30 timed samples per engine; all output checks PASS | [Full report and raw evidence](benchmark-host-paired.md); bounded intake verified both host rows; no physical-device or automatic-routing admission |
+| iOS Simulator | One actual XCTest PASS, zero failures,11 functional rows PASS | [Simulator report](simulator-poc-20261208.md); exact original release, verified IOSSIMULATOR binary/ad-hoc signature; prior packaging/init failures retained |
 | Physical iPhone/iPad | NOT_RUN: zero physical devices on both Macs | CoreSimulator devices reported by devicectl were explicitly excluded using hardware reality |
 | Existing benchmark tooling | 57 unique controls PASS:20 analyzer,27 bounded intake,10 original collector | Required empty/malformed evidence fails; explicitly unselected empty performance reports cannot block unrelated release work |
 | Original source monitor | 34 controls PASS and actual canonical receipt bytes/hash verified | A POC observation never sets native/product/distribution acceptance |
@@ -63,7 +63,12 @@ against the exact workflow source, run and attempt, hashes all six generated
 framework slices, and runs the canonical functional harness linked to the
 newly built local frameworks. The first failure cannot qualify for that
 chain: its recorder did not retain the guest output before the notice
-failure. A complete new run preserves the original provenance rule.
+failure. A complete new run preserves the original provenance rule. Independent audit
+then identified two remaining source-input retention gaps: the original Arm
+AARCHMRS generator archive/cache and the distinct gomobile/gobind bootstrap
+module versions. Supported preseed/retention controls are being added without
+changing the upstream engine. Current source execution does not close these
+gaps by itself. A separate 30-minute bounded native-host soak is being prepared.
 
 The paired host experiment's initial external-lifetime median/p95 was
 748.747/944.040ms for iSH and1004.475/1188.846ms for SwiptermKit. An11.154580s

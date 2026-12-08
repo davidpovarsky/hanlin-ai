@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Canonical original native macOS R5 executed PASS. Original guest/kernel producer commands succeeded in48045992874 but guest source-notice retention failed; corrected complete run48047989349 executing. Isolated simulator test in progress; zero physical devices. Full G1 not accepted.",
+      "reason": "Canonical original native macOS R5 and iOS27 Simulator functional POCs executed PASS. Original kernel3 outputs byte-identical to published artifacts. Corrected source run48047989349 active; complete AARCHMRS/bootstrap input retention in progress. Zero physical devices; full security/device/input-closure G1 not accepted.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T11:17:48.917885+00:00",
+  "observedAtUTC": "2026-12-08T11:36:25.727574+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -95,14 +95,25 @@
       "warmupsPerEngine": 5,
       "physicalDeviceAcceptance": false,
       "automaticRoutingEligible": false,
-      "collectorInterrupted": true
+      "collectorInterrupted": true,
+      "evidenceCommit": "d5f6dde70d08b8b17f5c6f18f232ca84b85202d3",
+      "intakeStatus": "MEASUREMENTS_COMPLETE",
+      "report": "benchmark-host-paired.md"
     },
     "iSHHostCLIExitStatus": {
       "status": "FAILED",
       "scope": "CLI harness nonzero guest status observed as host0; embedded API not established"
     },
     "physicalDeviceCount": 0,
-    "simulatorAcceptance": "NOT_YET_EXECUTED",
+    "simulatorAcceptance": {
+      "status": "EXECUTED_PASS",
+      "tests": 1,
+      "failures": 0,
+      "functionalRows": 11,
+      "summarySHA256": "47716457695d240346b7e0429c7a5083f2748c5d189c74d111ac688fe487bba1",
+      "physicalDeviceAcceptance": false,
+      "sourceCommit": "050c4254162d9e582c7c34cfcd89b5d993b93b53"
+    },
     "originalInventory": {
       "status": "EXECUTED_PASS",
       "scopeSource": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
@@ -110,6 +121,15 @@
       "sparseGitBlobReads": 1883,
       "reportSHA256": "103b8d57d0daef6070b7744547db759cf2c0f275a5cd6ef5bf3c8f87dd36a779",
       "combinedRootReceiptPending": true
+    },
+    "sourceInputClosurePending": [
+      "Original Arm AARCHMRS archive, JSON and notice retention with supported owned-directory override",
+      "Exact gomobile/gobind bootstrap graph source archives and actual build-info binding"
+    ],
+    "nativeHostSoak": {
+      "status": "PREPARING",
+      "plannedDurationSeconds": 1800,
+      "scope": "one long-lived original JITless runtime;1/2/4 guest concurrency; host-only"
     }
   }
 }
