@@ -1,0 +1,44 @@
+{
+  "MacCalls": 0,
+  "allocationBytes": 0,
+  "atUTC": "2026-12-08T21:36:57.079572+00:00",
+  "closure": {
+    "bytes": 2217,
+    "mode": "0644",
+    "path": "INPUT-CLOSURE.json",
+    "sha256": "9737cd60a900d560a5a5e553e662aab39cbec900bd03abe19d4ed917bb127843"
+  },
+  "generatorOnThisPacketExecuted": false,
+  "historicalGCPPreexecFailure": {
+    "bytes": 1627,
+    "mode": "0644",
+    "path": "original/portable01/PREEXEC-FAILURE.json",
+    "sha256": "246a5aca0fe47599b6ebcc2eabd2b97bb7a09882c50bd9eb1991303a44b40d5b"
+  },
+  "packet": {
+    "bytes": 117584,
+    "mode": "0644",
+    "path": "SOURCE-PACKET.tar.gz",
+    "sha256": "b00552deccea0fe142b0a72bbe34538f36cef61d36cff54050606a5b528b7843"
+  },
+  "recipe": {
+    "bytes": 3261,
+    "mode": "0644",
+    "path": "EXECUTION-RECIPE.json",
+    "sha256": "8679c015a04f0e0e9bea6664e4cb43495e69829c8539966a884e35e9d1228ba3"
+  },
+  "sourceBytes": 934584,
+  "sourceFiles": 7,
+  "sourceManifest": {
+    "bytes": 4248,
+    "mode": "0644",
+    "path": "SOURCE-MANIFEST.json",
+    "sha256": "0a0983fd2d6231f1faf115229a9712411cf8a89bdb9754c3a2c7a8a0bf328d18"
+  },
+  "sourceOriginalTestsUnchanged": true,
+  "sourceOwnerWorktreeUnchanged": true,
+  "status": "SOURCE_PACKET_HASH_MODE_VERIFIED",
+  "tarMembers": 8,
+  "tarRegularOnly": true,
+  "testsExecuted": 0
+}

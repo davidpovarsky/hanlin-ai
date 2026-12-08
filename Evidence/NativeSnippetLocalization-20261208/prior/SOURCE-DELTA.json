@@ -1,0 +1,136 @@
+{
+  "view": [
+    {
+      "from": "Text(\"The native presentation returned an invalid view.\")",
+      "to": "Text(\"The native presentation returned an invalid view.\", tableName: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "Text(\"This presentation requires an active native renderer.\")",
+      "to": "Text(\"This presentation requires an active native renderer.\", tableName: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "ContentUnavailableView(\"MiniApp\", systemImage: \"exclamationmark.triangle\", description: Text(message))",
+      "to": "ContentUnavailableView {\n                Label { Text(\"MiniApp\", tableName: \"HanlinAppIntents\") } icon: {\n                    Image(systemName: \"exclamationmark.triangle\")\n                }\n            } description: {\n                Text(message)\n            }",
+      "count": 1
+    },
+    {
+      "from": "Button(\"Try again\") { Task { await execute() } }",
+      "to": "Button { Task { await execute() } } label: {\n                    Text(\"Try again\", tableName: \"HanlinAppIntents\")\n                }",
+      "count": 1
+    },
+    {
+      "from": "TypeDisplayRepresentation(name: \"MiniApp snippet\")",
+      "to": "TypeDisplayRepresentation(name: LocalizedStringResource(\"MiniApp snippet\", table: \"HanlinAppIntents\"))",
+      "count": 1
+    },
+    {
+      "from": "public static let title: LocalizedStringResource = \"Show MiniApp Snippet\"",
+      "to": "public static let title: LocalizedStringResource = LocalizedStringResource(\"Show MiniApp Snippet\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "public static let title: LocalizedStringResource = \"MiniApp Native Result\"",
+      "to": "public static let title: LocalizedStringResource = LocalizedStringResource(\"MiniApp Native Result\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "public static let title: LocalizedStringResource = \"Update MiniApp Snippet\"",
+      "to": "public static let title: LocalizedStringResource = LocalizedStringResource(\"Update MiniApp Snippet\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "public static let title: LocalizedStringResource = \"Set MiniApp Snippet Value\"",
+      "to": "public static let title: LocalizedStringResource = LocalizedStringResource(\"Set MiniApp Snippet Value\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "IntentDescription(\"Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.\")",
+      "to": "IntentDescription(LocalizedStringResource(\"Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.\", table: \"HanlinAppIntents\"))",
+      "count": 1
+    },
+    {
+      "from": "@Parameter(title: \"MiniApp\"",
+      "to": "@Parameter(title: LocalizedStringResource(\"MiniApp\", table: \"HanlinAppIntents\")",
+      "count": 2
+    },
+    {
+      "from": "@Parameter(title: \"Text\"",
+      "to": "@Parameter(title: LocalizedStringResource(\"Text\", table: \"HanlinAppIntents\")",
+      "count": 2
+    },
+    {
+      "from": "@Parameter(title: \"Parameters JSON\"",
+      "to": "@Parameter(title: LocalizedStringResource(\"Parameters JSON\", table: \"HanlinAppIntents\")",
+      "count": 2
+    },
+    {
+      "from": "@Parameter(title: \"Native presentation\"",
+      "to": "@Parameter(title: LocalizedStringResource(\"Native presentation\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "@Parameter(title: \"Native action\"",
+      "to": "@Parameter(title: LocalizedStringResource(\"Native action\", table: \"HanlinAppIntents\")",
+      "count": 2
+    },
+    {
+      "from": "@Parameter(title: \"Value\"",
+      "to": "@Parameter(title: LocalizedStringResource(\"Value\", table: \"HanlinAppIntents\")",
+      "count": 1
+    }
+  ],
+  "core": [
+    {
+      "from": "case .unavailable: \"This native presentation is unavailable in the current installed package.\"",
+      "to": "case .unavailable: String(localized: \"This native presentation is unavailable in the current installed package.\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "case .invalidRequest: \"The native presentation input could not be read.\"",
+      "to": "case .invalidRequest: String(localized: \"The native presentation input could not be read.\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "case .invalidAction: \"The native presentation does not declare this action.\"",
+      "to": "case .invalidAction: String(localized: \"The native presentation does not declare this action.\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "case .staleProgram: \"The native presentation changed. Open it again to use the current version.\"",
+      "to": "case .staleProgram: String(localized: \"The native presentation changed. Open it again to use the current version.\", table: \"HanlinAppIntents\")",
+      "count": 1
+    },
+    {
+      "from": "case .invalidState: \"The native presentation returned invalid state.\"",
+      "to": "case .invalidState: String(localized: \"The native presentation returned invalid state.\", table: \"HanlinAppIntents\")",
+      "count": 1
+    }
+  ],
+  "newCanonicalKeys": [
+    "Show MiniApp Snippet",
+    "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.",
+    "MiniApp snippet",
+    "MiniApp Native Result",
+    "Update MiniApp Snippet",
+    "Set MiniApp Snippet Value",
+    "Native presentation",
+    "Native action",
+    "The native presentation returned an invalid view.",
+    "This presentation requires an active native renderer.",
+    "Parameters JSON",
+    "MiniApp",
+    "The native presentation input could not be read.",
+    "This native presentation is unavailable in the current installed package.",
+    "The native presentation does not declare this action.",
+    "The native presentation changed. Open it again to use the current version.",
+    "The native presentation returned invalid state."
+  ],
+  "reusedCanonicalEntriesUnchanged": [
+    "Try again",
+    "Value",
+    "Text"
+  ],
+  "generatorBlock": "\n# Native Snippet metadata, controls and errors reuse the canonical host table.\nKEYS += (\n    \"Show MiniApp Snippet\",\n    \"Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.\",\n    \"MiniApp snippet\",\n    \"MiniApp Native Result\",\n    \"Update MiniApp Snippet\",\n    \"Set MiniApp Snippet Value\",\n    \"Native presentation\",\n    \"Native action\",\n    \"The native presentation returned an invalid view.\",\n    \"This presentation requires an active native renderer.\",\n    \"Parameters JSON\",\n    \"MiniApp\",\n    \"The native presentation input could not be read.\",\n    \"This native presentation is unavailable in the current installed package.\",\n    \"The native presentation does not declare this action.\",\n    \"The native presentation changed. Open it again to use the current version.\",\n    \"The native presentation returned invalid state.\",\n    \"Try again\",\n    \"Value\",\n)\n"
+}

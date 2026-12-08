@@ -1,10 +1,13 @@
 # Shared AppIntents localization
 
 The original AppIntent and AppEntity implementations remain in HanlinScriptingWidgets and AI_Hanlin.
-Twenty metadata resources use the namespaced HanlinAppIntents table in the executable.
+The original adoption moved twenty metadata resources to the namespaced
+HanlinAppIntents table in the executable. The current projection contains 101 keys
+for the shared intents, native Snippet metadata, controls and presentation errors.
 They use LocalizedStringResource(key, table: "HanlinAppIntents"), whose default bundle
 is main. This is the initializer form used by Apple's AppEntity documentation.
-The original runtime dialog and all other SDK text still use HanlinLocalization.bundle.
+The original runtime dialog and other SDK text outside this host-table projection
+continue to use HanlinLocalization.bundle.
 
 The explicit bundle: .main candidate was rejected by Xcode 27.2's metadata extractor
 in run 45224582718 even though both original package source files were recompiled.
@@ -17,8 +20,9 @@ constant metadata confirms the BundleDescription overload and HanlinAppIntents t
 The final application build then failed in separate NativeScript libssh2 discovery;
 runtime locale acceptance remains NOT_RUN.
 
-Scripts/SDK/generate_app_intents_resources.py derives the eighteen required keys for
-English, Hebrew and Simplified Chinese from the one canonical
+Scripts/SDK/generate_app_intents_resources.py derives the current required keys
+(101, including the original eighteen) for English, Hebrew and Simplified Chinese
+from the one canonical
 HanlinLocalization/Resources/Localizable.xcstrings catalog. Missing original intent labels
 were completed in that catalog; all 1,118 previously existing entries are unchanged.
 The generated Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings
@@ -51,3 +55,18 @@ Primary API references:
 - [AppEntity localized type representation](https://developer.apple.com/documentation/appintents/defining-app-entities-for-your-custom-data-types)
 - [Default BundleDescription initializer](https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-69k32)
 - [Explicit Bundle initializer](https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-8o153)
+
+## Native MiniApp snippets
+
+The original native Snippet entity, Show/Run actions, interaction intents and
+parameter labels use this same host table. Native presentation errors and the
+existing renderer/retry labels are projected from the canonical catalog as well.
+The existing Try again, Text and Value translations are reused unchanged.
+No intent identifiers, parameter properties, action signatures or result contracts
+change. The generated table remains a projection; edit translations only in
+HanlinLocalization/Resources/Localizable.xcstrings.
+
+Portable generator and real-Git installer checks validate the projection and
+modular resource selection. They do not establish metadata extraction, actual
+bundle localization or RTL layout; those require the existing Apple acceptance
+path and remain separate from source validation.

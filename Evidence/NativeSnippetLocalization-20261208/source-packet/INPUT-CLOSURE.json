@@ -1,0 +1,46 @@
+{
+  "actualInvocationCount": 0,
+  "canonicalAndProjectedCatalogs": 2,
+  "dependencies": [
+    {
+      "from": "test_app_intents_install.py",
+      "reason": "Original SDKInstallTests.setUp fixture helper is reused without test inheritance.",
+      "to": "test_install.py"
+    },
+    {
+      "from": "test_install.py",
+      "reason": "Original importlib loader binds actual installer.",
+      "to": "install.py"
+    },
+    {
+      "from": "test_app_intents_install.py",
+      "reason": "Original fixture copies the real generator and uses all current KEYS.",
+      "to": "generate_app_intents_resources.py"
+    },
+    {
+      "from": "install.py reset_generated()/verify_owned_changes()",
+      "reason": "Existing installation update loads this original sibling module; selected source-only fixtures have no native-artifact installation receipt, so managed_source_outputs returns the original empty mapping.",
+      "to": "native_artifacts.py managed_source_outputs()"
+    },
+    {
+      "from": "generator --check",
+      "reason": "Verify the actual canonical-to-host projection before the separate fixture-based installation tests.",
+      "to": "both full original xcstrings"
+    }
+  ],
+  "inputCount": 7,
+  "notRequiredBySelectedMethods": [
+    "test_dynamic_package_boundaries.py is imported only inside a different, unselected base test method.",
+    "The original tests generate their own Package.swift, generate_manifest.py, canonical Git repository and marker Swift sources.",
+    "No source __init__.py files exist; original Scripts.SDK.tests imports use Python namespace packages from the source cwd."
+  ],
+  "scopeLimit": "No whole Hanlin Swift product or installed AppIntent metadata/UI is built by this source packet.",
+  "selectedMethods": [
+    "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+    "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+  ],
+  "selectedTestClass": "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests",
+  "sourceManifestSHA256": "0a0983fd2d6231f1faf115229a9712411cf8a89bdb9754c3a2c7a8a0bf328d18",
+  "status": "SOURCE_READ_CLOSURE_COMPLETE_NOT_EXECUTED",
+  "wholeOriginalPythonFiles": 5
+}

@@ -1,0 +1,93 @@
+{
+  "fileCount": 7,
+  "files": [
+    {
+      "baseBlob": "e24cce28566e2e113325134f384fe6cf843c4606",
+      "baseBlobSHA256": "9e0f0462912f240de4b456fa2d09207155e540205dd00fb2e18d46508f594300",
+      "bytes": 756714,
+      "equalsBaseBlob": false,
+      "gitMode": "100644",
+      "mode": "0664",
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sha256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65",
+      "sourcePath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+    },
+    {
+      "baseBlob": "e6e0f2ba3c3a7bf4362e73df73ebbfcc7927d24d",
+      "baseBlobSHA256": "85b97653ade061d87e1a962bfd6ae250fc4a28bd75678675f96565665747d54f",
+      "bytes": 60414,
+      "equalsBaseBlob": false,
+      "gitMode": "100644",
+      "mode": "0664",
+      "path": "source/Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "sourcePath": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings"
+    },
+    {
+      "baseBlob": "4c72884b2927889d90fcf04bc53a371d5f683e12",
+      "baseBlobSHA256": "04a7f72a9844979c4e9057b85697cfe97f108613bbe3633e458579ba0b7a9ee7",
+      "bytes": 6638,
+      "equalsBaseBlob": false,
+      "gitMode": "100644",
+      "mode": "0664",
+      "path": "source/Scripts/SDK/generate_app_intents_resources.py",
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "sourcePath": "Scripts/SDK/generate_app_intents_resources.py"
+    },
+    {
+      "baseBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "baseBlobSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "bytes": 27917,
+      "equalsBaseBlob": true,
+      "gitMode": "100755",
+      "mode": "0775",
+      "path": "source/Scripts/SDK/install.py",
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "sourcePath": "Scripts/SDK/install.py"
+    },
+    {
+      "baseBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+      "baseBlobSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "bytes": 55791,
+      "equalsBaseBlob": true,
+      "gitMode": "100755",
+      "mode": "0775",
+      "path": "source/Scripts/SDK/native_artifacts.py",
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "sourcePath": "Scripts/SDK/native_artifacts.py"
+    },
+    {
+      "baseBlob": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+      "baseBlobSHA256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "bytes": 6824,
+      "equalsBaseBlob": true,
+      "gitMode": "100644",
+      "mode": "0664",
+      "path": "source/Scripts/SDK/tests/test_app_intents_install.py",
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "sourcePath": "Scripts/SDK/tests/test_app_intents_install.py"
+    },
+    {
+      "baseBlob": "fa2d1bd6179a33ed521f8820a10333722e94e648",
+      "baseBlobSHA256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "bytes": 20286,
+      "equalsBaseBlob": true,
+      "gitMode": "100644",
+      "mode": "0664",
+      "path": "source/Scripts/SDK/tests/test_install.py",
+      "sha256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "sourcePath": "Scripts/SDK/tests/test_install.py"
+    }
+  ],
+  "futureRoot": "/Users/m1/builds/hanlin-appintents-localization-3be487f3",
+  "notes": [
+    "Four original installer/test helper files equal the frozen base Git blobs; the generator and two catalogs bind the reviewed owner overlay.",
+    "Physical source modes are preserved explicitly; Git modes are recorded separately.",
+    "The entire original test files are retained. Only the two methods of AppIntentsHostResourceInstallTests are selected. No new fixtures or assertions are supplied."
+  ],
+  "schemaVersion": 1,
+  "sourceBaseCommit": "f0ad12454cc654a9954d829002de10fb8d76ff90",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-native-snippet-localization-3be487f3",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "totalBytes": 934584
+}

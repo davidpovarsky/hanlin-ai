@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "owner": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "host": "Mac1",
+  "purpose": "One original selected AppIntentsHostResourceInstallTests fixture run and original generator --check",
+  "namespace": "/Users/m1/builds/hanlin-appintents-localization-3be487f3",
+  "sourcePacketSHA256": "b00552deccea0fe142b0a72bbe34538f36cef61d36cff54050606a5b528b7843",
+  "sourceManifestSHA256": "0a0983fd2d6231f1faf115229a9712411cf8a89bdb9754c3a2c7a8a0bf328d18",
+  "sourceFiles": 7,
+  "sourceLogicalBytes": 934584,
+  "ownFutureDiskBytes": 268435456,
+  "forecastRAMBytes": 536870912,
+  "operationalBounds": {
+    "authority": "Root current task explicitly retains this existing operational recipe; the exact failed historical inline launcher is not present in the retained directory. No byte-identical launcher claim is made.",
+    "outerSeconds": 220,
+    "ownedGroupCleanupSeconds": 5,
+    "testTimeoutSeconds": 180
+  },
+  "OSMarginBytes": 4294967296,
+  "peerForecasts": [
+    {
+      "name": "Pinkha whole team",
+      "futureDiskBytes": 3254779904,
+      "forecastRAMBytes": 3221225472,
+      "source": "msg-2e683d784171496fa96e7c6a1c1a0481"
+    },
+    {
+      "name": "Lorvex86ff source preparation",
+      "futureDiskBytes": 1073741824,
+      "source": "msg-1c006eb4e944405f89324f20938db0f7"
+    },
+    {
+      "name": "GSD prospective recovery cushion",
+      "futureDiskBytes": 1073741824,
+      "classification": "root conservative cushion; unadmitted, not owner commitment",
+      "source": "msg-1c006eb4e944405f89324f20938db0f7"
+    },
+    {
+      "name": "Shared metadata cushion",
+      "futureDiskBytes": 268435456,
+      "classification": "GSD64MiB, Cloud64MiB and shared root128MiB"
+    },
+    {
+      "name": "Unassigned uncertainty cushion",
+      "futureDiskBytes": 3221225472,
+      "classification": "not OTZ owner forecast; existing unresolved owner question retained"
+    }
+  ],
+  "pairedMinimumAvailableRAMBytes": 4294967296,
+  "normalPressure": 1,
+  "maximumNewSwapouts": 0,
+  "toolchain": {
+    "python": {
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "-S",
+        "-B",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Python 3.12.16\n",
+      "stderr": ""
+    },
+    "git": {
+      "argv": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "git version 2.54.0 (Apple Git-157)\n",
+      "stderr": ""
+    },
+    "swift": {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--toolchain",
+        "default",
+        "swift",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    "swiftPath": {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "swift"
+      ],
+      "exit": 0,
+      "stdout": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift\n",
+      "stderr": ""
+    }
+  },
+  "priorReadOnlyPreflight": {
+    "utc": "2026-12-08T21:41:55.932203+00:00",
+    "pid": 67183,
+    "pgid": 67183,
+    "python": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "samples": [
+      {
+        "utc": "2026-12-08T21:41:53.246035+00:00",
+        "freeBytes": 41857830912,
+        "pressure": 1,
+        "availableBytes": 7687487488,
+        "swapouts": 51074441,
+        "pageSize": 16384,
+        "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    23252.\nPages active:                                 217462.\nPages inactive:                               445955.\nPages speculative:                              2173.\nPages throttled:                                   0.\nPages wired down:                             182780.\nPages purgeable:                                 861.\n\"Translation faults\":                    54664653685.\nPages copy-on-write:                      1768447489.\nPages zero filled:                       22839980271.\nPages reactivated:                        3177932026.\nPages purged:                              179762875.\nFile-backed pages:                            579058.\nAnonymous pages:                               86532.\nPages stored in compressor:                   560209.\nPages occupied by compressor:                 143426.\nDecompressions:                           2893668567.\nCompressions:                             4218426939.\nPageins:                                  2750315908.\nPageouts:                                   10856346.\nSwapins:                                    42407916.\nSwapouts:                                   51074441.\n"
+      },
+      {
+        "utc": "2026-12-08T21:41:54.410467+00:00",
+        "freeBytes": 41857744896,
+        "pressure": 1,
+        "availableBytes": 7684833280,
+        "swapouts": 51074441,
+        "pageSize": 16384,
+        "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    23085.\nPages active:                                 217602.\nPages inactive:                               445960.\nPages speculative:                              2173.\nPages throttled:                                   0.\nPages wired down:                             182806.\nPages purgeable:                                 861.\n\"Translation faults\":                    54664678818.\nPages copy-on-write:                      1768448336.\nPages zero filled:                       22839985050.\nPages reactivated:                        3177932027.\nPages purged:                              179762875.\nFile-backed pages:                            579063.\nAnonymous pages:                               86672.\nPages stored in compressor:                   560202.\nPages occupied by compressor:                 143422.\nDecompressions:                           2893668574.\nCompressions:                             4218426939.\nPageins:                                  2750315918.\nPageouts:                                   10856346.\nSwapins:                                    42407916.\nSwapouts:                                   51074441.\n"
+      }
+    ],
+    "namespaceLexists": false,
+    "namespaceParentReal": true,
+    "versions": {
+      "python": {
+        "argv": [
+          "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+          "-S",
+          "-B",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "Python 3.12.16\n",
+        "stderr": ""
+      },
+      "git": {
+        "argv": [
+          "/usr/bin/git",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "git version 2.54.0 (Apple Git-157)\n",
+        "stderr": ""
+      },
+      "swift": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "--toolchain",
+          "default",
+          "swift",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+        "stderr": "swift-driver version: 1.168.6 "
+      },
+      "swiftPath": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "--find",
+          "swift"
+        ],
+        "exit": 0,
+        "stdout": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift\n",
+        "stderr": ""
+      }
+    },
+    "ownScopeRows": [],
+    "sourceHead": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+    "configSHA256": "8a1d88ea87a82c134d24512a3c0f13fb40edd0a75e0ea65e697627f53781e4dc"
+  },
+  "stagingAuthorized": true,
+  "testsAuthorized": true,
+  "nativeBuildAuthorized": false,
+  "appIntentMetadataAuthorized": false,
+  "simulatorAuthorized": false,
+  "distributionAuthorized": false,
+  "limits": [
+    "Preserve raw stdout/stderr and actual preflight/test failures. No automatic retry.",
+    "Apply original owned-process/group cleanup only to proven new task processes; preserve return and independent closure.",
+    "No native asset installation, network package dependency, AppIntent extraction or Simulator UI acceptance is part of the selected fixtures."
+  ],
+  "fixtureMeaning": "Original real-Git/Swift manifest installation behavior only; no whole Hanlin product, native metadata, UI or RTL acceptance.",
+  "previousGCPPreexecFailure": "ec05 retained; missing Swift before either selected test",
+  "peerFutureDiskBytes": 8891924480,
+  "diskFloorBytes": 13455327232,
+  "approvedAtUTC": "2026-12-08T21:43:51.535505+00:00"
+}

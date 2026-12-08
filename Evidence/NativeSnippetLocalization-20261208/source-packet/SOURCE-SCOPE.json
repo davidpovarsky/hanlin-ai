@@ -1,0 +1,89 @@
+{
+  "baseCommit": "f0ad12454cc654a9954d829002de10fb8d76ff90",
+  "changedFiles": [
+    {
+      "bytes": 4897,
+      "includedInRunnableSource": false,
+      "mode": "0664",
+      "path": "Docs/SDK/HanlinAppIntentsLocalization.md",
+      "sha256": "17dee7d6315951711b77f0d32e41d0d8f3ad02691157acf43ba7a5d831a7cf99"
+    },
+    {
+      "bytes": 21782,
+      "includedInRunnableSource": false,
+      "mode": "0664",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40"
+    },
+    {
+      "bytes": 40848,
+      "includedInRunnableSource": false,
+      "mode": "0664",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
+    },
+    {
+      "bytes": 756714,
+      "includedInRunnableSource": true,
+      "mode": "0664",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sha256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65"
+    },
+    {
+      "bytes": 60414,
+      "includedInRunnableSource": true,
+      "mode": "0664",
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af"
+    },
+    {
+      "bytes": 6638,
+      "includedInRunnableSource": true,
+      "mode": "0664",
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72"
+    }
+  ],
+  "originalEvidence": [
+    {
+      "bytes": 2469,
+      "mode": "0644",
+      "path": "original/IMPACT-PLAN.json",
+      "sha256": "f26b9cf0acfd74c26d3193bf874435282c64a1a4b0f934140751718297d20dbb"
+    },
+    {
+      "bytes": 2045,
+      "mode": "0644",
+      "path": "original/SOURCE-RESULT.json",
+      "sha256": "845cf279234fa8bf6be24ddb01eec40b6086db40c7b3c7e49e943f34dfb2c244"
+    },
+    {
+      "bytes": 7258,
+      "mode": "0644",
+      "path": "original/SOURCE-DELTA.json",
+      "sha256": "ae50fd2263d8b4be8ea8bc85706e6c4829e5b58370d4807d6f36a9a8214e31ee"
+    },
+    {
+      "bytes": 316,
+      "mode": "0644",
+      "path": "original/GENERATOR-CHECK.json",
+      "sha256": "4495951bc842807977057e365060d4cb483af13be88c5b70f90d000c4037b3ee"
+    },
+    {
+      "bytes": 1406,
+      "mode": "0644",
+      "path": "original/PEER-DOCUMENTATION-CORRECTION.json",
+      "sha256": "893b1aa226c9457e35fa72202f310384a9854c4fdde38254e267de3d957c752f"
+    },
+    {
+      "bytes": 1627,
+      "mode": "0644",
+      "path": "original/portable01/PREEXEC-FAILURE.json",
+      "sha256": "246a5aca0fe47599b6ebcc2eabd2b97bb7a09882c50bd9eb1991303a44b40d5b"
+    }
+  ],
+  "productSwiftInputsExecuted": false,
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-native-snippet-localization-3be487f3",
+  "status": "FROZEN_BASE_PLUS_SIX_OWNER_EDITS",
+  "statusBefore": " M Docs/SDK/HanlinAppIntentsLocalization.md\n M Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift\n M Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift\n M Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings\n M Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings\n M Scripts/SDK/generate_app_intents_resources.py\n"
+}

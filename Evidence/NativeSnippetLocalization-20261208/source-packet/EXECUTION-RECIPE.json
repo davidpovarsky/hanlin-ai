@@ -1,0 +1,75 @@
+{
+  "actualFreshResourceLedger": null,
+  "actualGitPath": null,
+  "actualPythonPath": null,
+  "actualSwiftPath": null,
+  "actualToolchainReceipt": null,
+  "bounds": {
+    "authority": "Root current task explicitly retains this existing operational recipe; the exact failed historical inline launcher is not present in the retained directory. No byte-identical launcher claim is made.",
+    "outerSeconds": 220,
+    "ownedGroupCleanupSeconds": 5,
+    "testTimeoutSeconds": 180
+  },
+  "cwd": "/Users/m1/builds/hanlin-appintents-localization-3be487f3/source",
+  "environment": {
+    "inheritExistingEnvironment": true,
+    "scopeNote": "These original module-cache hooks and owned temporary roots are specified. They do not establish complete isolation of every installed SwiftPM shared cache.",
+    "set": {
+      "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/hanlin-appintents-localization-3be487f3/runtime/module-cache/clang",
+      "HANLIN_SDK_TEST_ROOT": "/Users/m1/builds/hanlin-appintents-localization-3be487f3/runtime/fixtures",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/m1/builds/hanlin-appintents-localization-3be487f3/runtime/module-cache/swiftpm",
+      "TMPDIR": "/Users/m1/builds/hanlin-appintents-localization-3be487f3/runtime/tmp"
+    },
+    "unchanged": [
+      "HOME",
+      "user Git config",
+      "global SwiftPM config"
+    ],
+    "unset": [
+      "PYTHONPATH"
+    ]
+  },
+  "expectedMethodCount": 2,
+  "failurePolicy": [
+    "Preserve raw stdout/stderr and actual preflight/test failures. No automatic retry.",
+    "Apply original owned-process/group cleanup only to proven new task processes; preserve return and independent closure.",
+    "No native asset installation, network package dependency, AppIntent extraction or Simulator UI acceptance is part of the selected fixtures."
+  ],
+  "futureRoot": "/Users/m1/builds/hanlin-appintents-localization-3be487f3",
+  "generatorCheckArgv": [
+    "<actualPythonPath>",
+    "-B",
+    "Scripts/SDK/generate_app_intents_resources.py",
+    "--check"
+  ],
+  "preflight": {
+    "requirements": [
+      "Actual selected Mac Swift supports the unchanged swift-tools-version 6.2 fixture.",
+      "Record actual Python, git and swift resolution/version; use the same PATH for original child commands.",
+      "Require all seven original source bytes/modes before and after, exact empty/absent owned execution scope and root-approved fresh resource guards."
+    ],
+    "swiftVersionArgv": [
+      "swift",
+      "--version"
+    ],
+    "swiftVersionTimeoutSeconds": 8
+  },
+  "rootAdmission": null,
+  "schemaVersion": 1,
+  "selectedCaseIDs": [
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+  ],
+  "stagingAuthorized": false,
+  "status": "INERT_ORIGINAL_COMMAND_RECIPE_NOT_A_CONTROLLER",
+  "testArgv": [
+    "<actualPythonPath>",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+  ],
+  "testsAuthorized": false
+}
