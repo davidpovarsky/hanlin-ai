@@ -17,7 +17,7 @@
       "beforeSHA256": "5c1ad50fc595d45a6f4ed64e885058b12bf01c8bd92058008f0da1f9edcda1b4",
       "afterSHA256": "b65105c1778d4a4e519ad1e93ffbcbdc44e4efe4ed12275841f415307d17051d",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "63c0be31b55e264ed4acf3636823293eec524bce6f87671c80fc5d7bd99e7b92",
+      "patchSHA256": "e2b26f838281da94aa8ea274657c56f6532365590a4dbccb0f6dc4c3cfa5ad34",
       "change": "Pass application-extension API checking through the original SwiftPM React native command. All original configuration, optimization, interface, source graph and compose checks remain."
     },
     {
@@ -25,7 +25,7 @@
       "beforeSHA256": "3612cca094b7513cc61cb2ffdae58f10a13570fc0eb03de1e2bffce18d9f3373",
       "afterSHA256": "270d9801d27ed0ee63fa05bcf040e8fe013f848328e0277a847b9d9ce75991e2",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "63c0be31b55e264ed4acf3636823293eec524bce6f87671c80fc5d7bd99e7b92",
+      "patchSHA256": "e2b26f838281da94aa8ea274657c56f6532365590a4dbccb0f6dc4c3cfa5ad34",
       "change": "Use the unchanged documented RCTSharedApplication helper in the one Fabric scroll action. Normal application behavior remains; app extensions receive nil, as in the original supported helper."
     },
     {
@@ -33,8 +33,16 @@
       "beforeSHA256": "dfa0fc3bf5415fb88d198928a41dbcfc502c81f42000f12fc9b5a3eebe0b2284",
       "afterSHA256": "bfb15c785c9eb1aab7b5972eb9143f635e8508faae8abf62b7f0b582196c6d96",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "63c0be31b55e264ed4acf3636823293eec524bce6f87671c80fc5d7bd99e7b92",
+      "patchSHA256": "e2b26f838281da94aa8ea274657c56f6532365590a4dbccb0f6dc4c3cfa5ad34",
       "change": "Pass the application-extension linker assertion through the original RNTarget linkerSettings factory to the synthetic dynamic React product, preserving all original linked frameworks and target graph."
+    },
+    {
+      "path": "packages/react-native/React/DevSupport/RCTFrameTimingsObserver.mm",
+      "beforeSHA256": "5536c6ba6385ce7db0761dee1012345da5c29c5a1f8c4dfa517b91b87b54c830",
+      "afterSHA256": "df191e0678f107974f4e5a49211811071caec1b01036470c279271ba8b229a04",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
+      "patchSHA256": "e2b26f838281da94aa8ea274657c56f6532365590a4dbccb0f6dc4c3cfa5ad34",
+      "change": "Use the unchanged original RCTSharedApplication helper for frame-timing window lookup. Ordinary applications retain the same connected-scenes traversal; app extensions receive nil and follow the existing no-window fallback. The original observer, capture logic, target graph and extension API checking remain enabled."
     }
   ],
   "original_source_inputs": {
