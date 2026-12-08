@@ -183,6 +183,35 @@ class ProfileControls(unittest.TestCase):
         self.assertEqual(json.loads((self.output / "profile-selection.json").read_text())["nativeStageStatus"], "NOT_RUN")
         self.assertEqual(list(self.source.iterdir()), [])
 
+    def test_legacy_native_record_cannot_mask_changed_staged_source_revision(self):
+        # Default 0801 accepts pre-profile receipts, but still binds every source field.
+        poc.write_json(self.output / "preflight.json", {"stage": "native", "sourceRevision": poc.SOURCE,
+                       "execution": EXECUTION, "distributionAllowed": False})
+        for relative in poc.OUTPUTS["native"]:
+            path = self.source / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"native archive fixture only")
+        inventory = self.output / "source/go-modules.json"
+        poc.write_json(inventory, [{"fixture": True}])
+        poc.write_json(self.output / "source/go-modules-retention.json", {
+            "status": "COMPLETE", "sourceRevision": poc.SOURCE, "execution": EXECUTION,
+            "retainedCount": 1, "inventory": poc.digest(inventory)})
+        inputs = {}
+        for relative in poc.OUTPUTS["guest"] + poc.OUTPUTS["kernel"]:
+            path = self.source / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"authenticated stage payload fixture")
+            inputs[relative] = poc.digest(path)
+        poc.write_json(self.output / "verified-inputs.json", {
+            "sourceRevision": poc.PROFILES["original-0804"]["sourceRevision"],
+            "execution": EXECUTION, "inputs": inputs})
+        with patch.object(poc, "record_aarchmrs", return_value={}), \
+                patch.object(poc, "retain_bootstrap_tools", return_value={"status": "COMPLETE"}), \
+                patch.object(poc, "assert_module_pins_unchanged"):
+            with self.assertRaisesRegex(poc.EvidenceError, "authenticated stage outputs"):
+                poc.record("native", self.source, self.output, "success")
+        self.assertEqual(json.loads((self.output / "receipt.json").read_text())["status"], "FAILED")
+
     def test_every_source_workflow_helper_call_carries_the_selected_profile(self):
         workflow = (ROOT / ".github/workflows/check-runtime-dependency-updates.yml").read_text()
         owned = workflow[workflow.index("  linux-source:\n"):]
