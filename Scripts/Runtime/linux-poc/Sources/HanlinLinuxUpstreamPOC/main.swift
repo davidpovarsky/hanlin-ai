@@ -1128,7 +1128,7 @@ extension HanlinLinuxUpstreamPOC {
                     plan.run_id.range(of: "^[a-z0-9_-]{8,80}$", options: .regularExpression) != nil,
                     "compatibility original source/run identity differs")
         try require(plan.tool_order == ["sh", "git", "bash", "python", "node", "npm", "pip"] &&
-                    plan.fixtures.count == 11 && plan.commands.count == 16 &&
+                    plan.fixtures.count == 11 && plan.commands.count == 17 &&
                     plan.environment["APK_CONFIG"] == "/work/hanlin-compat/apk.conf" &&
                     plan.limits["root_and_boot_seconds"] == 45 && plan.limits["package_seconds"] == 180 &&
                     plan.limits["tools_seconds"] == 90, "compatibility phases or bounds differ")
