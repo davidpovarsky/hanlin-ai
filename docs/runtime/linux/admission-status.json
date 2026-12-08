@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved, one reviewed localcontinuation preparing. Original pairing12groups82subtestsPASS with direct six-module consumed-source proof, raw offlineverifierfailures retained. License/security/fullCPython/products/physical gates remain open.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved. Explicit local0804 original producer and rebuilt consumer12/12 PASS with complete closed inputs/executable; comparison LIMITED/non-DWARF differences. Pairing12groups82subtestsPASS with six-module consumed-source proof; raw verifier failures retained. Source scan11 advisory IDs have conservative library call traces; security/license/fullCPython/products/physical acceptance remain open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T14:45:06.339084+00:00",
+  "observedAtUTC": "2026-12-08T15:06:36.185626+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -108,7 +108,8 @@
       "terminalSummaryPaths": [
         "docs/runtime/linux/ci-0804-20261208/terminal-summary.json"
       ],
-      "localContinuationStatus": "PREPARING_PENDING_INDEPENDENT_REVIEW"
+      "localContinuationStatus": "EXECUTED_PASS_SEPARATE_LOCAL_EXECUTOR",
+      "localContinuationReport": "source-native-0804-20261208/README.md"
     },
     "pairedHostReference": {
       "actualInvocations": 70,
@@ -144,7 +145,7 @@
       "combinedRootReceiptPending": true
     },
     "sourceInputClosurePending": [
-      "Current0804 producer source campaign and its actual input/tool/output binding",
+      "Complete source-to-published-binary equivalence remains unproven; current local0804 comparison is LIMITED with real non-DWARF differences",
       "Complete build-host/native target license and security acceptance remain open"
     ],
     "nativeHostSoak": {
@@ -199,7 +200,32 @@
       "actual0804BinaryAdvisoryIDs": 16,
       "actual0804FunctionSymbolIDs": 11,
       "latestCandidateScanReport": "security-candidate-0804-20261208/README.md",
-      "actual0804BinarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b"
+      "actual0804BinarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+      "callerReachabilityScope": "Prior binary-scan observations only; separate original0804 source analysis below",
+      "original0804SourceAnalysis": {
+        "status": "SOURCE_LOAD_AND_CALL_TRACE_ANALYSIS_COMPLETE",
+        "scannerExecutions": 1,
+        "scanner": "govulncheck v1.10.0",
+        "analyzedGoVersion": "go1.26.8",
+        "target": "darwin/arm64",
+        "CGOEnabled": true,
+        "tags": [
+          "macos"
+        ],
+        "rootPackage": "./libswipterm",
+        "matchedAdvisoryIDs": 17,
+        "sourceCallTraceAdvisoryIDs": 11,
+        "importedPackageOnlyAdvisoryIDs": 2,
+        "moduleOnlyAdvisoryIDs": 4,
+        "functionTraceEvents": 383,
+        "callTraceRootScope": "Conservative selected Go library export/init roots; not Swift caller or complete product reachability",
+        "sourceLoadedWithoutStandaloneVMMArchive": true,
+        "rawJSONSHA256": "afe6304b1ede81ddeecd5348d19e8bcde39bdf8098976205fa5c1cf9184b9093",
+        "assessmentSHA256": "a648391be4da18697f08db0910d6be025d5691d96406a764c7961bd4bbab48a3",
+        "report": "security-source-0804-20261208/README.md",
+        "exploitabilityVerified": false,
+        "securityAccepted": false
+      }
     },
     "newUpstreamRelease": {
       "tag": "0.2.2026120802",
@@ -316,7 +342,8 @@
       "published0802CurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE",
       "coexistenceCurrentRetention": "FAILED_FIRST_COPY_403_SOURCE_RETAINED",
       "sourceNativeCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
-      "published0804RollbackCurrentRetention": "NOT_ATTEMPTED_AFTER_403"
+      "published0804RollbackCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
+      "source0804Local": "CLOSED_PINNED_551542117_BYTES_PENDING_COORDINATED_ARCHIVE_RESULT"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -354,7 +381,9 @@
       "oldReceiptReuseAllowed": false,
       "sourceBuildAccepted": false,
       "productAcceptance": false,
-      "distributionAllowed": false
+      "distributionAllowed": false,
+      "sourceProducerExecuted": true,
+      "sourceBuiltConsumerChecks": 12
     },
     "originalUpdateRollbackFixture": {
       "status": "EXECUTED_PASS",
@@ -406,6 +435,39 @@
       "acceptance": "NOT_ACCEPTED",
       "workloadsReexecutedByThisLane": 0,
       "report": "freshness-ownership-20261208/README.md"
+    },
+    "current0804LocalNativeContinuation": {
+      "status": "EXECUTED_PASS",
+      "originRunID": 48077466209,
+      "originAttempt": 1,
+      "release": "0.2.2026120804",
+      "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+      "executedHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+      "localRunID": "hanlin-local-0804-ff770f81-20261208-02",
+      "producerExecutions": 1,
+      "functionalExecutions": 1,
+      "functionalChecks": 12,
+      "runtimeSeconds": 3.211414,
+      "producerSeconds": 44.434,
+      "successfulBinaryBytes": 35142120,
+      "successfulBinarySHA256": "eb8572f5e29976a5162f50b865d260e7cfa1c11383b082347950b79d0e549c58",
+      "sourceRootArchives": 24,
+      "sourceBootstrapArchives": 4,
+      "distinctModuleVersions": 27,
+      "generatedArmTables": 6,
+      "generatedBytesRetainedByPostExecutionSupplement": true,
+      "originalProducerReceiptUnchanged": true,
+      "githubExecutionClaimed": false,
+      "comparisonStatus": "LIMITED_NON_DWARF_DIFFERENCES_AND_LIB_LAYOUT_LIMIT",
+      "byteReproducibilityVerified": false,
+      "semanticEquivalenceVerified": false,
+      "archiveBytes": 551542117,
+      "archiveSHA256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869",
+      "report": "source-native-0804-20261208/README.md",
+      "physicalDeviceAcceptance": false,
+      "distributionAllowed": false
     }
   }
 }
