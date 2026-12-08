@@ -1,0 +1,61 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_REQUIRED_NOT_EXECUTED",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "files": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 21634,
+      "sha256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 3470,
+      "sha256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 17987,
+      "sha256": "de914bd368530c7e7b3df6c3aa3fb01038af124507c30e83877187e9cc721b8e"
+    },
+    {
+      "path": "test_app_identity.py",
+      "bytes": 10319,
+      "sha256": "6e9fbbe8fc077e8e40cbc2d9dd09fc95be140d177a562e8eb429b3e270008190"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2365,
+      "sha256": "a6113ebb95b33a16a3abeb17f0b750abc19cc666e7cba97f3c12f60bdf3e52c8"
+    },
+    {
+      "path": "phase_guard.py.patch",
+      "bytes": 15830,
+      "sha256": "c2d181d4338b8fc13000f10b32a30ceac116bcb1f9160b3eec84b59660b41f7d"
+    },
+    {
+      "path": "run_phase.py.patch",
+      "bytes": 19480,
+      "sha256": "207ca8420bfbcd60a7304060d26d0da66cfbf71e215bb93ca247b48709d986e2"
+    },
+    {
+      "path": "resource_probe.py.patch",
+      "bytes": 2399,
+      "sha256": "f7b6e04a8504e2b4cb803be754aa7b26df7a9a07cd6f5d40556061b6be6ee809"
+    }
+  ],
+  "originalBuildControllerUnchanged": true,
+  "actualNativeActions": 0,
+  "authoredCasesExecuted": 0,
+  "docSHA256": "5e147ecb6632c39560aab5350e38ac67a6a910b8b8ec4c2c9e4ae90018e8ef4a"
+}
