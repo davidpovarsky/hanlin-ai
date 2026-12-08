@@ -66,7 +66,7 @@ def verify_metadata(source):
     closure_data = c.bounded_file(root/'closure-manifest.json',65536)
     c.require(c.sha(closure_data) == c.INPUT_CLOSURE_SHA, 'input closure changed')
     closure = c.json_bytes(closure_data)
-    c.require(closure['privateRoot'] == str(root) and len(closure['files']) == 28, 'metadata ownership/count differs')
+    c.require(closure['privateRoot'] == str(root) and len(closure['files']) == 23, 'metadata ownership/count differs')
     for item in closure['files']:
         path = root/item['path']
         c.require(path.resolve().is_relative_to(root) and not path.is_symlink(), 'metadata path escapes closed root')
