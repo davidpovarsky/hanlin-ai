@@ -1,0 +1,14 @@
+{
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_aa4c4a57e804489699a5babcb3a1f4d5/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.5,
+  "interpreter": "python3",
+  "ok": true,
+  "output": "{\"status\": \"FAILED\", \"error\": \"RuntimeError: module-verify-r3 exited 1\", \"metadataBytes\": 33, \"originalSummaryUnchanged\": true}",
+  "returncode": 0,
+  "sudo": false
+}
