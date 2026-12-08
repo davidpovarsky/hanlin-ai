@@ -1,0 +1,31 @@
+{
+  "0.2.2026120802": {
+    "at": "2026-12-08T12:12:57.363012+00:00",
+    "object": {
+      "sha": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+      "type": "commit",
+      "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/9b6bfa2dd81067757c0c2b771ced948a5cda1ec6"
+    },
+    "raw_sha256": "d27fc881d15a0db1e99e4faa674f85c78354754eb28d8ccf0ee25803d9007df1",
+    "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120802"
+  },
+  "binary.ac4d23dd3c3e": {
+    "at": "2026-12-08T12:13:00.837052+00:00",
+    "object": {
+      "sha": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+      "type": "commit",
+      "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/7a52d5dc55677c5a41e33265e63a30bd2bd986d6"
+    },
+    "raw_sha256": "88c2b069a8f3575b7a9d59a068385a30c27770f861855d6d8a3d7e5b125dacf0",
+    "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/ref/tags/binary.ac4d23dd3c3e"
+  },
+  "git_object_types": {
+    "38b73c3728fe9d0da9b58e7d2bb76df1fc721ece": "commit",
+    "3e188bff19070458710c7e138b80d22eed93407f": "commit",
+    "7a52d5dc55677c5a41e33265e63a30bd2bd986d6": "commit",
+    "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6": "commit"
+  },
+  "historical_ref_evidence_limit": "The initial 0802 -> 38b73c3 ls-remote observation exists in the conversation tool output, but no standalone raw initial ref API/ls-remote file was retained. Both immutable commit objects, their API responses and original manifests have been retained. Do not claim a historical ref API was captured.",
+  "ls_remote_with_peeled": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6\trefs/tags/0.2.2026120802\n7a52d5dc55677c5a41e33265e63a30bd2bd986d6\trefs/tags/binary.ac4d23dd3c3e\n",
+  "tree_3e_equals_7a": true
+}
