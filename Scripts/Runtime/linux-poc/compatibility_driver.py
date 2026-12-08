@@ -23,7 +23,7 @@ import run_poc as poc
 SOURCE_FILES = {'compatibility_driver.py','compatibility_contract.py','run_poc.py','vmm_driver.py',
                 'pairing_driver.py','candidate_identity.py','rehearsal_driver.py',
                 'Sources/HanlinLinuxUpstreamPOC/main.swift','compatibility/catalog.json','compatibility/fixtures.json',
-                'compatibility/installed-rootfs.db'}
+                'compatibility/installed-rootfs.db','compatibility/fetch-name-bindings.json'}
 
 
 def save(path, value):
@@ -95,6 +95,24 @@ def verify_metadata(source):
                          original_apk_solver_executed=False, package_payloads_downloaded=False)
 
 
+def verify_fetch_inputs(binding):
+    """Rebind full closed index bytes; no signature replay or provider scan."""
+    root = c.INPUT_ROOT
+    c.require(c.sha(c.bounded_file(root/'closure-manifest.json',65536)) == c.INPUT_CLOSURE_SHA,
+              'fetch metadata closure changed')
+    result = {}
+    for repo,item in binding['indexes'].items():
+        result[repo] = {}
+        for kind in ('archive','plaintext','authentication_receipt'):
+            expected = item[kind]
+            path = root/expected['path']
+            c.require(path.resolve().is_relative_to(root) and not path.is_symlink(), 'fetch metadata path escapes closed input')
+            data = c.bounded_file(path,16*1024**2)
+            c.require(len(data) == expected['bytes'] and c.sha(data) == expected['sha256'], 'fetch complete index or authentication bytes changed')
+            result[repo][kind] = expected
+    return result
+
+
 @contextmanager
 def cancellation(deadline):
     event = threading.Event()
@@ -116,9 +134,10 @@ def cancellation(deadline):
 
 class Admission:
     """Six fixed single-use stage gates; original apk alone chooses packages."""
-    def __init__(self,work,phase,catalog,manifest,phase_sha,cancel):
+    def __init__(self,work,phase,catalog,manifest,phase_sha,cancel,fetch_proof=None):
         self.work,self.phase,self.catalog,self.manifest = work,phase,catalog,manifest
         self.phase_sha,self.cancel = phase_sha,cancel
+        self.fetch_proof = fetch_proof
         self.commands = {p['id']:p for p in phase['commands']}
         self.done = []
         self.selection = None
@@ -190,14 +209,24 @@ class Admission:
                       self.file(request,'simulated-world','/etc/apk/world',65536) == c.INITIAL_WORLD,
                       'original simulation changed database or world')
             c.require(request.get('payload_files_before_fetch') == [], 'payloads appeared before solver admission')
+            c.require(self.file(request,'fetch-repositories',c.GUEST+'/repositories',4096) == c.REPOSITORIES,
+                      'repository configuration changed before fetch')
+            c.require(self.file(request,'fetch-apk-config',c.GUEST+'/apk.conf',4096) == b'',
+                      'APK_CONFIG changed before fetch')
             c.qualify_installed_query(records['apk-installed-before'][0],self.catalog,{'packages':[]})
             self.selection = c.qualify_solver(records['apk-query'][0],self.catalog)
             self.selection['initial_installed_status_stdout_sha256'] = c.sha(records['apk-installed-before'][0])
+            binding = c.qualify_fetch_names(self.selection,self.fetch_proof)
+            binding['closed_inputs_observed'] = verify_fetch_inputs(binding)
+            binding.update(run_id=self.phase['run_id'],phase_spec_sha256=self.phase_sha,request_sha256=c.sha(raw),
+                           original_query_stdout_sha256=c.sha(records['apk-query'][0]))
+            save(self.work/'receipts/fetch-name-binding.json',binding)
             save(self.work/'receipts/original-solver-admission.json',self.selection)
-            pins = [p['name']+'='+p['version'] for p in self.selection['packages']]
+            names = [p['name'] for p in binding['packages']]
             paths = [c.GUEST+'/payload/'+p['name']+'-'+p['version']+'.apk' for p in self.selection['packages']]
             result['packages'] = [dict(name=p['name'],version=p['version'],bytes=p['archiveBytesFromMetadata']) for p in self.selection['packages']]
-            result['commands'] = [c.command('apk-fetch',c.apk(['fetch','--output',c.GUEST+'/payload',*pins],offline=False),90),
+            result['fetch_name_binding_receipt_sha256'] = poc.digest(self.work/'receipts/fetch-name-binding.json')
+            result['commands'] = [c.command('apk-fetch',c.apk(['fetch','--output',c.GUEST+'/payload',*names],offline=False),90),
                                   c.command('apk-verify',c.apk(['verify',*paths]),45),
                                   c.command('apk-simulate-local',c.apk(['--simulate','add',*paths]),30)]
         elif stage == 'install':
@@ -244,6 +273,8 @@ def run(args,source):
     c.require(args.rootfs_archive is None or args.rootfs_archive.resolve() == original.BASE/'functional'/poc.ROOTFS_NAME,'no alternate rootfs')
     inputs = original.verify_original_inputs()
     catalog,metadata = verify_metadata(source)
+    fetch_proof = c.bounded_file(source/'compatibility/fetch-name-bindings.json',131072)
+    c.require(c.sha(fetch_proof) == c.FETCH_BINDING_SHA,'fetch identity proof changed before execution')
     from vmm_driver import guarded_invoke
     work.mkdir(mode=0o700)
     for name in ('receipts','raw','gates','fixtures'):
@@ -285,7 +316,7 @@ def run(args,source):
                          trusted_keys=list(c.KEYS),tool_order=list(c.TOOLS),environment=c.GUEST_ENVIRONMENT)
             phase_path = work/'compatibility-phase.json'
             save(phase_path,phase)
-            admission = Admission(work,phase,catalog,manifest,poc.digest(phase_path),cancel)
+            admission = Admission(work,phase,catalog,manifest,poc.digest(phase_path),cancel,fetch_proof)
             result['runtime'] = guarded_invoke(['/usr/bin/nice','-n','19',str(binary),'compatibility',str(phase_path)],
                 work,env,330,'compatibility-runtime',limits=c.CAPS,cancellation_requested=admission)
             c.require(cancel() is None and admission.done == list(c.STAGES),'all six fixed admissions must close')

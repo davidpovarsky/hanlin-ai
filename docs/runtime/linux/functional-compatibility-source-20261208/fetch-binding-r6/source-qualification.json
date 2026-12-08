@@ -1,0 +1,30 @@
+{
+  "allSpecInputsMatch": true,
+  "basedOn": "9851ae7dbce0aedfaafd382e0f1ee26c94fb9004",
+  "canonicalPreCompatibilityBytesIdentical": true,
+  "changedPreviousTestMethods": [
+    "test_successful_admission_is_bound_once_to_actual_request"
+  ],
+  "codeSourceFiles": 12,
+  "controlExecutionRepeated": false,
+  "currentTestMethods": 44,
+  "guestFixtureBytesIdentical": true,
+  "guestFixtureCount": 11,
+  "nativeCompilerPackageExecution": false,
+  "newTestMethods": [
+    "test_fetch_configuration_captures_precede_existing_gate",
+    "test_fetch_identity_proof_is_required_and_byte_bound",
+    "test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+    "test_fetch_identity_rejects_unqualified_alias_or_source",
+    "test_fetch_identity_rejects_wrong_candidate_fields",
+    "test_fetch_rebinds_complete_index_and_authentication_bytes",
+    "test_fetch_requires_fresh_repository_and_config_captures"
+  ],
+  "previousTestMethods": 37,
+  "recordedUTC": "2026-12-08T19:44:08.299508+00:00",
+  "schema": 1,
+  "sharedGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+  "sourceDiffSHA256": "839339f87db7d0c57272f25e752a9542c583d6a4c88c99a564bfce2b1aeceef6",
+  "status": "FROZEN_SOURCE_PARITY_VERIFIED",
+  "unchangedPreviousTestMethods": 36
+}
