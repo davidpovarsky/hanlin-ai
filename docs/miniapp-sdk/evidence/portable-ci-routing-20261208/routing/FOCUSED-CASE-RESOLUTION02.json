@@ -1,0 +1,640 @@
+{
+  "utc": "2026-12-08T20:50:33.395711+00:00",
+  "status": "EXACT_TWO_BLOCKED_CASES_RESOLVED",
+  "firstRun": {
+    "resultSHA256": "7bdc2d841ad8faa53fb982613b5362514b5a10846dd8340fe6a8ec67ab9dfde4",
+    "distinctCases": 115,
+    "pass": 113,
+    "errors": 2,
+    "originalStatusRetained": "FAILED_OR_BLOCKED"
+  },
+  "secondRun": {
+    "resultSHA256": "0898dcfddba2dd7920bd60a22e3b3821488a884c7d2ea13c41af113a66f2be5f",
+    "distinctCases": 2,
+    "pass": 2,
+    "errors": 0,
+    "secondsUnittest": 0.006
+  },
+  "exactPriorFailedCaseSet": true,
+  "first113PassesNotReplayed": true,
+  "noSingle115PassRunClaim": true,
+  "knownPIDs": [
+    3168990,
+    3168991,
+    3169017,
+    3178544,
+    3178545,
+    3178571
+  ],
+  "knownPGIDs": [
+    3168990,
+    3169017,
+    3178544,
+    3178571
+  ],
+  "closureSamples": [
+    {
+      "index": 0,
+      "matchingRows": []
+    },
+    {
+      "index": 1,
+      "matchingRows": []
+    }
+  ],
+  "sourceFilesVerified": 73,
+  "sourceInputsAndOriginalFailuresUnchanged": true,
+  "caseRows": [
+    [
+      {
+        "canonical": "AffectedValidationPlannerTests.test_agent_runtime_conversation_acceptance_tests_change_routes_to_targeted_unit",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_agent_runtime_conversation_acceptance_tests_change_routes_to_targeted_unit"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_agent_runtime_conversation_ui_tests_change_routes_to_targeted_ui",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_agent_runtime_conversation_ui_tests_change_routes_to_targeted_ui"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_appearance_fixtures_have_exact_owner_without_unreviewed_siblings",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_appearance_fixtures_have_exact_owner_without_unreviewed_siblings"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_autonomous_runtime_suite_has_an_explicit_narrow_route",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_autonomous_runtime_suite_has_an_explicit_narrow_route"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_base_sha_resolution_error_diagnostic",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_base_sha_resolution_error_diagnostic"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_canonical_adapter_unit_test_file_routes_narrow_suite_without_host",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_canonical_adapter_unit_test_file_routes_narrow_suite_without_host"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_a_simulator_e2e_only_suppresses_device_build",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_a_simulator_e2e_only_suppresses_device_build"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_b_nativescript_only_selects_nativescript_ui_filter",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_b_nativescript_only_selects_nativescript_ui_filter"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_c_runtime_install_only_selects_runtime_ui_filter",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_c_runtime_install_only_selects_runtime_ui_filter"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_d_both_affected_selects_union_ui_filter",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_d_both_affected_selects_union_ui_filter"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_e_runtime_test_only_never_selects_device_or_ipa",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_e_runtime_test_only_never_selects_device_or_ipa"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_f_unmapped_targeted_ui_suite_raises_routing_error",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_f_unmapped_targeted_ui_suite_raises_routing_error"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_case_f_unmapped_ui_file_fails_planner_without_fallback",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_case_f_unmapped_ui_file_fails_planner_without_fallback"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_combined_parent_and_child_ui_suites_prune_duplicates",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_combined_parent_and_child_ui_suites_prune_duplicates"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_component_fixture_has_exact_original_owner_without_unreviewed_siblings",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_component_fixture_has_exact_original_owner_without_unreviewed_siblings"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_composer_ui_file_routes_and_exact_consumers_remain_bounded",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_composer_ui_file_routes_and_exact_consumers_remain_bounded"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_default_invocation_has_full_validation_false",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_default_invocation_has_full_validation_false"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_device_packaging_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_device_packaging_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_docs_only_change_skips_all_expensive_validations",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_docs_only_change_skips_all_expensive_validations"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_selectors_allow_compatible_execution_modes",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_allow_compatible_execution_modes"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_selectors_deduplicate_and_keep_method_boundaries",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_deduplicate_and_keep_method_boundaries"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_selectors_mix_unit_and_ui_without_broadening",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_mix_unit_and_ui_without_broadening"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_selectors_reject_invalid_members",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_reject_invalid_members"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_selectors_reject_modes_that_skip_requested_cases",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_reject_modes_that_skip_requested_cases"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_test_selector_rejects_contradictory_full_validation",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_rejects_contradictory_full_validation"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_test_selector_rejects_malformed_input",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_rejects_malformed_input"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_ui_method",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_ui_method"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_unit_method",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_unit_method"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_explicit_component_targeted_validation_avoids_full_acceptance",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_explicit_component_targeted_validation_avoids_full_acceptance"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_explicit_full_validation_selects_all_groups",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_explicit_full_validation_selects_all_groups"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_explicit_runtime_tooling_full_acceptance_override",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_explicit_runtime_tooling_full_acceptance_override"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_explicit_targeted_rerun_with_prerequisites",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_explicit_targeted_rerun_with_prerequisites"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_expo_constructor_boundary_routes_exact_unit_tests_without_full_acceptance",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_expo_constructor_boundary_routes_exact_unit_tests_without_full_acceptance"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_full_validation_enables_scriptui_fixture_staging",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_full_validation_enables_scriptui_fixture_staging"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_glob_pattern_with_wildcard_prefix_and_double_star",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_glob_pattern_with_wildcard_prefix_and_double_star"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_host_archive_prerequisite_supports_focused_sdk_selection",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_host_archive_prerequisite_supports_focused_sdk_selection"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_live_activity_lifecycle_fixtures_use_exact_split_ownership",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_live_activity_lifecycle_fixtures_use_exact_split_ownership"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_long_running_fixture_sources_use_the_original_split_owner",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_long_running_fixture_sources_use_the_original_split_owner"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_manual_mode_fast_validation_only",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_manual_mode_fast_validation_only"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_manual_mode_runtime_bundle_only",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_manual_mode_runtime_bundle_only"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_method_parentheses_do_not_admit_arguments_or_shell_syntax",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_method_parentheses_do_not_admit_arguments_or_shell_syntax"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_model_host_context_has_a_focused_real_unit_route",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_model_host_context_has_a_focused_real_unit_route"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_narrow_non_node_suite_does_not_require_runtimecore_host",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_narrow_non_node_suite_does_not_require_runtimecore_host"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_api_bridge_changes_require_expo_runtime_validation",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_api_bridge_changes_require_expo_runtime_validation"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_api_template_config_uses_the_existing_expo_route",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_api_template_config_uses_the_existing_expo_route"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_api_ui_suite_stages_its_existing_fixtures_without_full_fallback",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_api_ui_suite_stages_its_existing_fixtures_without_full_fallback"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_list_fixture_inputs_use_the_original_split_owner",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_list_fixture_inputs_use_the_original_split_owner"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_node_patch_inputs_route_to_the_bundle_pipeline",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_node_patch_inputs_route_to_the_bundle_pipeline"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_python_catalog_paths_keep_focused_consumers_without_rebuilding_frameworks",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_python_catalog_paths_keep_focused_consumers_without_rebuilding_frameworks"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_native_reuse_and_foundation_sdk_scripts_have_explicit_affected_routes",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_native_reuse_and_foundation_sdk_scripts_have_explicit_affected_routes"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_nativescript_appearance_authoring_has_exact_owner",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_appearance_authoring_has_exact_owner"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_nativescript_fixture_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_fixture_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_nativescript_generic_wire_paths_accept_exact_native_selection_without_engine_rebuild",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_generic_wire_paths_accept_exact_native_selection_without_engine_rebuild"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_nativescript_native_provider_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_native_provider_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_nativescript_runtime_change_receives_native_release_validation",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_runtime_change_receives_native_release_validation"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_new_runtime_cases_route_to_their_exact_suite_without_full_or_native_rebuild",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_new_runtime_cases_route_to_their_exact_suite_without_full_or_native_rebuild"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_original_source_amendment_routes_to_the_native_preservation_guard",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_original_source_amendment_routes_to_the_native_preservation_guard"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_original_source_fixture_helper_keeps_the_exact_legacy_request",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_keeps_the_exact_legacy_request"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_original_source_fixture_helper_selects_its_existing_consumers",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_selects_its_existing_consumers"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_original_widget_archives_select_their_existing_consumers",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_original_widget_archives_select_their_existing_consumers"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_original_widget_native_primitives_route_actual_consumers_and_packaging",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_original_widget_native_primitives_route_actual_consumers_and_packaging"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_parent_suite_ai_hlytests_requires_runtimecore_host",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_parent_suite_ai_hlytests_requires_runtimecore_host"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_prepared_runtime_version_constructor_cases_have_a_focused_unit_route",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_prepared_runtime_version_constructor_cases_have_a_focused_unit_route"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_private_runtime_candidate_source_supports_focused_sdk_selection",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_private_runtime_candidate_source_supports_focused_sdk_selection"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_python_package_manager_isolated_fast_path",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_python_package_manager_isolated_fast_path"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_run_runtime_tooling_acceptance_script_change_routes_to_full_acceptance",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_run_runtime_tooling_acceptance_script_change_routes_to_full_acceptance"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_bundle_only_does_not_build_app_consumers",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_does_not_build_app_consumers"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_bundle_only_rejects_conflicting_operator_requests",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_rejects_conflicting_operator_requests"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_center_view_change_routes_to_targeted_runtime_center_ui",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_center_view_change_routes_to_targeted_runtime_center_ui"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_install_ui_test_file_direct_change_runs_class_level",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_install_ui_test_file_direct_change_runs_class_level"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_performance_test_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_performance_test_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_tooling_full_acceptance_deduplication_and_scoped_build",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_full_acceptance_deduplication_and_scoped_build"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_runtime_tooling_target_builds_every_collected_suite_once",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_target_builds_every_collected_suite_once"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_scripting_compiler_only_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_scripting_compiler_only_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_scripting_platform_routes_narrowed_unit_and_ui_suites",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_scripting_platform_routes_narrowed_unit_and_ui_suites"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_scriptui_fixture_archive_change_selects_fixture_staging",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_scriptui_fixture_archive_change_selects_fixture_staging"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_scriptui_test_file_change_selects_fixture_staging",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_scriptui_test_file_change_selects_fixture_staging"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_shared_dependency_expands_to_consumers",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_shared_dependency_expands_to_consumers"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_swift_testing_empty_parentheses_are_preserved_in_method_selectors",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_empty_parentheses_are_preserved_in_method_selectors"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_swift_testing_parameter_labels_are_preserved_without_argument_values",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_parameter_labels_are_preserved_without_argument_values"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_system_surface_sources_use_the_original_split_owner",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_system_surface_sources_use_the_original_split_owner"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_test_only_change_targets_owning_suite",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_test_only_change_targets_owning_suite"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_ui_flow_source_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_ui_flow_source_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_ui_performance_test_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_ui_performance_test_change"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unmapped_unit_suite_raises_routing_error",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unmapped_unit_suite_raises_routing_error"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unowned_source_fixture_helper_siblings_still_fail_closed",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unowned_source_fixture_helper_siblings_still_fail_closed"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unowned_widget_native_sibling_still_fails_closed",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unowned_widget_native_sibling_still_fails_closed"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unrelated_ui_change_skips_scriptui_fixture_staging",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unrelated_ui_change_skips_scriptui_fixture_staging"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unreviewed_long_running_fixture_siblings_still_fail_closed",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_long_running_fixture_siblings_still_fail_closed"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unreviewed_native_list_fixture_siblings_still_fail_closed",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_native_list_fixture_siblings_still_fail_closed"
+      },
+      {
+        "canonical": "AffectedValidationPlannerTests.test_unreviewed_system_surface_source_still_fails_closed",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_system_surface_source_still_fails_closed"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_a_docs_only_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_a_docs_only_change"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_b_focused_swift_change",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_b_focused_swift_change"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_c_ui_change_without_device_build",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_c_ui_change_without_device_build"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_d_shared_dependency_expansion",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_d_shared_dependency_expansion"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_e_toolchain_mismatch_invalidation",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_e_toolchain_mismatch_invalidation"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_g_clean_evidence_reuse",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_g_clean_evidence_reuse"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_h_dependency_change_invalidates",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_h_dependency_change_invalidates"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+        "outcome": "ERROR",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_j_deterministic_failure_handling",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_j_deterministic_failure_handling"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_k_exact_test_selector_isolates",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_k_exact_test_selector_isolates"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_l_fake_pass_rejection",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_l_fake_pass_rejection"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_m_simulator_configuration_selection",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_m_simulator_configuration_selection"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions",
+        "outcome": "ERROR",
+        "originalIdentity": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_evaluate_reuse_cli_roundtrip",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_evaluate_reuse_cli_roundtrip"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_ledger_accepts_docs_only_commit",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_docs_only_commit"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_ledger_accepts_identical_origin_and_target_sha",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_identical_origin_and_target_sha"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_ledger_invalidates_on_changed_shared_dependency",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_shared_dependency"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_ledger_invalidates_on_changed_test_specific_dependency",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_test_specific_dependency"
+      },
+      {
+        "canonical": "TestDependencyLedgerTests.test_ledger_rejects_non_passing_status",
+        "outcome": "ok",
+        "originalIdentity": "test_affected_validation.TestDependencyLedgerTests.test_ledger_rejects_non_passing_status"
+      }
+    ],
+    [
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+        "outcome": "ok",
+        "originalIdentity": "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout"
+      },
+      {
+        "canonical": "ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions",
+        "outcome": "ok",
+        "originalIdentity": "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+      }
+    ]
+  ],
+  "signalsSent": 0,
+  "priorRecorderTransportError": "MCP -32603; intended FOCUSED-CASE-RESOLUTION.json remained absent on reconciliation, no test replay."
+}

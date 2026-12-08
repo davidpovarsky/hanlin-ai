@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-08T20:44:45.410265+00:00",
+  "status": "EXACT_ORIGINAL_WORKFLOW_MATERIALIZED_AND_RECONCILED",
+  "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "gitBlob": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+  "workflow": {
+    "exists": true,
+    "symlink": false,
+    "bytes": 228084,
+    "mode": 420,
+    "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+  },
+  "sourceStatus": " M Scripts/CI/affected-validation-map.json\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist\n",
+  "priorIndexFlag": "S",
+  "actualIndexFlag": "H",
+  "skipFlagPreservationAssertionFailedAfterSuccessfulWrite": true,
+  "manualIndexOrSparseDefinitionEdit": false,
+  "sourceStatusAndForeignFourDeletionsUnchanged": true,
+  "workflowDiff": false,
+  "originalTestAssertionsChanged": false
+}

@@ -1,0 +1,65 @@
+# Affected-Tests CI Validation Plan
+
+| Property | Value |
+| --- | --- |
+| **Event** | `workflow_dispatch` |
+| **Base SHA** | `3da0e66a16` (`3da0e66a167f84ffd72caf602e617022a3a50b7d`) |
+| **Base SHA Resolution Method** | `explicit compare_base_sha input` |
+| **Head SHA** | `289b78e942` (`289b78e94283d254d5403b5d3ed9c2db8f4f4010`) |
+| **Changed Files** | `19` |
+| **Required Build Type** | `None (Documentation / Non-Runtime Change)` |
+| **Simulator Required** | `false` |
+| **Device Build Required** | `false` |
+| **IPA Packaging Required** | `false` |
+| **Full Validation Override** | `false` |
+| **Estimated Duration** | `~3 min` |
+| **Estimated Savings** | `~177 min saved vs full run (~180 min)` |
+| **Simulator UI Filter** | `None` |
+| **Simulator Unit Filter** | `None` |
+| **Simulator Configuration** | `Debug` |
+| **Simulator Build Args** | `None` |
+| **ScriptUI Fixture Staging** | `false` |
+
+### Changed Files
+- `Evidence/PortableCI-Current3da0-20261208/ACCEPTANCE.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/CONTENTS.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/DISPATCH.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/INBOX-COMMITMENT.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/INBOX-RELEASE.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/INDEPENDENT-CLOSURE.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/PEER/INDEPENDENT-CHECKS.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/PEER/REVIEW.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/PLAN.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/PREFLIGHT.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/PUBLICATION.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/PUBLICATION.md` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/README.md` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/RESULT.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/RUN-ONCE.py` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/TRANSPORT-RESULT.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/UNIQUE-CASE-LEDGER.json` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/ci-router-cache-inputs.log` (no runtime impact)
+- `Evidence/PortableCI-Current3da0-20261208/reconcile_broad_cases.py` (no runtime impact)
+
+### Affected Logical Components
+*No logical runtime components affected.*
+
+### Selected Validation Groups & Tests
+*None -- all expensive validations safely skipped.*
+
+### Skipped Expensive Validations
+- **Device Release IPA build & packaging**: `SKIPPED` -- not affected by changed files
+- **Phase 1 NativeScript runtime package**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting baseline verification**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting compiler acceptance**: `SKIPPED` -- not affected by changed files
+- **Phase 1 platform contracts compilation**: `SKIPPED` -- not affected by changed files
+- **RuntimeCore bundle pipeline**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator MCP runtime acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator NativeScript UI E2E**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Scripting acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Shell runtime acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator downstream unit tests**: `SKIPPED` -- not affected by changed files
+
+### Tests Not Required (Zero Impact from Changes)
+*127 test suites skipped because no direct or transitive dependencies changed.*
+

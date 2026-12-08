@@ -1,0 +1,23 @@
+{
+  "oneRunAuthorized": true,
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_affected_validation.py",
+    "-v"
+  ],
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "mapSHA256": "e54d6b0c6f53474354ec663cbbcd1da0ac59cc3ac878a7445a1bbe82d86b9150",
+  "originalCommandPatternNarrowedOnly": true,
+  "testsEdited": false,
+  "broad834NotReplayed": true,
+  "preExistingSourceStatus": " M Scripts/CI/affected-validation-map.json\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist\n"
+}

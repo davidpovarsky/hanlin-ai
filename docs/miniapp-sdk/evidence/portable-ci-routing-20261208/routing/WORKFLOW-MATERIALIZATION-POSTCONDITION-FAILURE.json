@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2173c544d6004d8294643f8e5ce365a3/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2173c544d6004d8294643f8e5ce365a3/script.py\", line 17, in <module>\n    assert git('status','--porcelain')==status and git('ls-files','-v','--',rel).strip()=='S '+rel\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 0.68,
+  "returncode": 1,
+  "hub_request_id": "hreq_f2953802731246e6"
+}

@@ -1,0 +1,27 @@
+{
+  "baseSHA256": "f7f8193169f65f1c3db2da0c34764e454e77b47d0acfabc48918e164f29b168b",
+  "reversibleEdits": [
+    [
+      "E = H / 'ci-evidence-routing-focused01'",
+      "E = H / 'ci-evidence-routing-failed-cases02'"
+    ],
+    [
+      "ARGV = ['python3', '-m', 'unittest', 'discover', '-s', 'Scripts/CI/Tests', '-p', 'test_affected_validation.py', '-v']",
+      "ARGV = ['python3', '-m', 'unittest', '-v', 'Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout', 'Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions']"
+    ],
+    [
+      "H / 'ci-evidence-routing01/TEST-SOURCE-REVIEW.json'",
+      "H / 'ci-evidence-routing-failed-cases02/TEST-SOURCE-REVIEW.json'"
+    ],
+    [
+      "protected_paths = [",
+      "protected_paths = [\n    H / 'ci-evidence-routing-focused01/RESULT.json',\n    H / 'ci-evidence-routing-focused01/ci-router-cache-inputs.log',"
+    ],
+    [
+      "'scope': 'Original focused affected-validation test file on 289b plus exact e54d map change; four pre-existing unrelated deleted evidence files retained'",
+      "'scope': 'Exactly two existing cases previously blocked by missing sparse workflow; original113 passing cases are not replayed or relabeled'"
+    ]
+  ],
+  "reverseExact": true,
+  "originalHelpersCleanupBoundsUnchanged": true
+}
