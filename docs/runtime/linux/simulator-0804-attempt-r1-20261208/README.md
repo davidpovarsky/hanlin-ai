@@ -1,0 +1,11 @@
+# Original0804 Simulator attempt R1: first resolver failure
+
+The one root-dispatched operation stopped at the original Xcode package resolver with exit74 and `sandbox-exec: sandbox_apply: Operation not permitted`. Controller execution was21:41:15.821213–21:41:21.342176UTC on8December2026 (5.52098seconds). The controller returned1; the outer tool/wrapper completed with its own exit0 while correctly retaining that child failure. These layers are distinct.
+
+Original xcodebuild and the Swift package-manifest swift-driver/frontend were observed. No test-target/engine build, new Simulator, boot or XCTest occurred; no candidate Package.resolved, consumed-input receipt or current test xcresult was produced. The failure is reported through package resolution under the additional outer Seatbelt profile. Its exact nested callsite is not traced, and this result is not an observed Swipterm engine/kernel/device incompatibility. The copied plan's profileStatus is preserved as historical plan text, not reinterpreted as post-run evidence.
+
+The31 copied input records are equal before and after failure. Four resource samples recorded peak467042304bytes owned RSS. The shared guard closed without a resource-stop reason; three observed owned PID/start identities were absent at recorded cleanup, and the outer wrapper reaped its controller. No timeout, cleanup signal, device shutdown, retry or target fallback was used. No fresh process probe or binary/archive rehash was performed to create this text closure.
+
+Actual compiler arguments include a HOME/Library/Caches manifest diagnostic path and a /var/folders temporary object path. Resolver stderr also names an external error-result bundle. This closure records those arguments/logs; it does not claim that all incidental caches were private or inspect, copy or erase those external files.
+
+Exact inner/outer text records and the actual staged consumer Package.swift are retained under their natural names. Missing/unreached paths are explicit, and no success-path record is synthesized. The initial terminal-notification reader's job_id/id schema mistake is retained separately; the corrected capture reused the already received tool response without another job/native retrieval. All broader acceptance gates remain false. Independent outcome review is a separate additive receipt.

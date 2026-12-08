@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-h"
+  ],
+  "exit": 64,
+  "scope": "Actual usage/help observation only; no profile applied or target command executed. Exact per-command timestamp was not separately retained.",
+  "stderr": "/usr/bin/sandbox-exec: illegal option -- h\nUsage: sandbox-exec [options] command [args]\nOptions:\n  -f profile-file     Read profile from file.\n  -n profile-name     Use pre-defined profile.\n  -p profile-string   Specify profile on the command line.\n  -D key=value        Define a profile parameter.\nExactly one of -f, -n, -p must be specified.\n",
+  "stdout": ""
+}
