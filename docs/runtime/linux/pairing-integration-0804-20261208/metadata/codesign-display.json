@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/bin/codesign",
+    "-d",
+    "--verbose=4",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC"
+  ],
+  "exit": 0,
+  "stderr_sha256": "aca184ac094f88fb05a6020dc31d0703965b21660c45f1058b3d6eae2efd5918",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

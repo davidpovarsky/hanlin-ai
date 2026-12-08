@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "pairing-network",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/pairing-true.json"
+  ],
+  "owned_pid": 23151,
+  "owned_process_group": 23151,
+  "started_at": "2026-12-08T16:06:58.409108+00:00",
+  "timeout_seconds": 60
+}

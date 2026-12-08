@@ -1,0 +1,24 @@
+{
+  "accepted": true,
+  "accepted_at": "2026-12-08T16:06:57.764530+00:00",
+  "blocks_device_pairing": false,
+  "case_id": "pairing-0804-ff770f81-r1-false-1",
+  "elapsed_seconds": 0.8266328750000014,
+  "finished_at": "2026-12-08T16:06:57.766256+00:00",
+  "kind": "high-forward",
+  "peer": [
+    "127.0.0.1",
+    49215
+  ],
+  "port": 49152,
+  "read_end": "request-length-reached",
+  "received_hex": "525050616972696e6748414e4c494e5f434f4d504c4554455f70616972696e672d303830342d66663737306638312d72312d66616c73652d310a",
+  "received_sha256": "6a91d9edfbd621b7e47deaca25a0ee232aede87962c2f53782282b466836064b",
+  "reply_complete": true,
+  "request_complete": true,
+  "run_id": "pairing-0804-ff770f81-r1",
+  "sent_hex": "48454c4c4f5f70616972696e672d303830342d66663737306638312d72312d66616c73652d310a48414e4c494e5f434f4d504c4554455f70616972696e672d303830342d66663737306638312d72312d66616c73652d310a",
+  "sent_sha256": "90204654c08ffa709b94c2e24e97c564cf176990797f15c5a55e7ae00e95e4f8",
+  "started_at": "2026-12-08T16:06:56.939636+00:00",
+  "transport_error": null
+}
