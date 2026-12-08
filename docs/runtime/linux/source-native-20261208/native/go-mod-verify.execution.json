@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "go",
+    "mod",
+    "verify"
+  ],
+  "completedAt": "2026-12-08T13:14:19.232951+00:00",
+  "durationSeconds": 0.48101508300000084,
+  "executorKind": "local-native-continuation",
+  "exitCode": 0,
+  "label": "go-mod-verify",
+  "observations": [
+    {
+      "aggregatePCPU": 0.0,
+      "aggregateRSSBytes": 327680,
+      "at": "2026-12-08T13:14:18.753484+00:00",
+      "elapsedSeconds": 0.001529708000000518,
+      "freeDiskBytes": 42171318272,
+      "memoryFreePercent": 72,
+      "ownAllocatedStorageBytes": 666861568,
+      "ownedProcesses": [
+        {
+          "command": "go",
+          "pcpu": 0.0,
+          "pgid": 52006,
+          "pid": 52006,
+          "ppid": 51928,
+          "rssBytes": 327680,
+          "started": "Tue Dec 8 14:14:18 2026",
+          "state": "RNs"
+        }
+      ],
+      "ownerProcessGroup": 52006
+    }
+  ],
+  "pid": 52006,
+  "startedAt": "2026-12-08T13:14:18.751970+00:00",
+  "status": "PASS",
+  "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/go-mod-verify.stderr.log",
+  "stdout": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/go-mod-verify.stdout.log",
+  "timeoutSeconds": 120
+}

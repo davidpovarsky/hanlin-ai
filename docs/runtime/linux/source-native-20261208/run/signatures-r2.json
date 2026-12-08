@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-08T13:17:18.327067+00:00",
+  "scope": "read-only signatures of produced original static archive slices and actually executed macOS CLI; no distribution signing",
+  "observations": [
+    {
+      "framework": "LibSwipterm",
+      "platform": "macos-arm64",
+      "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+      "sha256": "f457aa4510d10d9cb4529fde66ac169d5de5f89fa970923f5829624c42be4db4",
+      "sizeBytes": 18810624,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm: code object is not signed at all\n"
+    },
+    {
+      "framework": "LibSwipterm",
+      "platform": "ios-arm64",
+      "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm",
+      "sha256": "d6087f39257a70a5ae3e7d9cddd879fabd24fbc8a6b937f3a923ca49826a3d4b",
+      "sizeBytes": 18782792,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm: code object is not signed at all\n"
+    },
+    {
+      "framework": "LibSwipterm",
+      "platform": "ios-arm64-simulator",
+      "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "sha256": "f91785cc21afffad303b2e9d392aa979f52b3402a31c5e43df44f45df5e493ad",
+      "sizeBytes": 18812992,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm: code object is not signed at all\n"
+    },
+    {
+      "framework": "LibSwiptermKernel",
+      "platform": "macos-arm64",
+      "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel",
+      "sha256": "d9174b25d44314be7c242445a55e3a7bc3968897135b7c89d7e502fe3589f131",
+      "sizeBytes": 22662112,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel: code object is not signed at all\n"
+    },
+    {
+      "framework": "LibSwiptermKernel",
+      "platform": "ios-arm64",
+      "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "6d3f2cc62bf842b19dcfaea1533f41b23660864d0464b646b2f9292e828060c3",
+      "sizeBytes": 22662152,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel: code object is not signed at all\n"
+    },
+    {
+      "framework": "LibSwiptermKernel",
+      "platform": "ios-arm64-simulator",
+      "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "e315c492ab9abfd41b1d0ba3db26de5f91958c8da0b8b485d16952a81bb21fe2",
+      "sizeBytes": 22662376,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source/Frameworks/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel: code object is not signed at all\n"
+    },
+    {
+      "executable": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC",
+      "operation": "display",
+      "sha256": "4cea2df7add3af85f241b10660655cd1b9c309969547db3e20ffb3e906856520",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC\nIdentifier=HanlinLinuxUpstreamPOC\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=271407 flags=0x20002(adhoc,linker-signed) hashes=8478+0 location=embedded\nVersionPlatform=1\nVersionMin=917504\nVersionSDK=917504\nHash type=sha256 size=32\nCandidateCDHash sha256=afdc63ab325c447dffb4097541d1f8659b31e467\nCandidateCDHashFull sha256=afdc63ab325c447dffb4097541d1f8659b31e467b22a015ae51109423914d1f5\nHash choices=sha256\nCMSDigest=afdc63ab325c447dffb4097541d1f8659b31e467b22a015ae51109423914d1f5\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=4673372\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=afdc63ab325c447dffb4097541d1f8659b31e467\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    },
+    {
+      "executable": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC",
+      "operation": "verify",
+      "sha256": "4cea2df7add3af85f241b10660655cd1b9c309969547db3e20ffb3e906856520",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC: valid on disk\n/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC: satisfies its Designated Requirement\n"
+    }
+  ]
+}
