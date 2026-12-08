@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T16:58:31.554614+00:00",
+  "observedAtUTC": "2026-12-08T17:17:22.083479+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -360,7 +360,10 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 1825553585
+      "pendingVerifiedReplicaBytes": 1957006125,
+      "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
+      "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
+      "pendingVerifiedReplicaObjects": 8
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -733,7 +736,20 @@
       "eligibleToChangeRouting": false,
       "formalComparisons": [],
       "resultClosureInProgress": true,
-      "report": "benchmark-vmm-native-0804-20261208/IMPLEMENTATION.md"
+      "report": "benchmark-vmm-native-0804-20261208/RESULT.md",
+      "rawResultClosureComplete": true,
+      "privateArchiveBytes": 131452540,
+      "privateArchiveSHA256": "0c4752ccae3d1490b0915c8a01b399288e7648fc53007bf3f1bb9140cc78104e",
+      "resultManifestSHA256": "53857d50f837aaed265b7bfac45a58f83a669395dee37719384a6c450a33405f",
+      "independentResultReview": "IN_PROGRESS"
+    },
+    "currentOwnershipAndDevices1700": {
+      "report": "freshness-1700-20261208/README.md",
+      "physicalDevicesMac1": 0,
+      "physicalDevicesMac2": 0,
+      "latestReviewedIntegration": "9fa65d7fae4a4bb421c61501a704d2f7d761ed3b",
+      "overlappingPaths": [],
+      "byteIdenticalRuntimeContracts": 8
     }
   }
 }
