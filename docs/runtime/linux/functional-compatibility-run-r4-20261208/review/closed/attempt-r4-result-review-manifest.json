@@ -1,0 +1,42 @@
+{
+  "observations": [
+    {
+      "bytes": 124772,
+      "outputComplete": false,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/attempt-r4-read-observations/closed-result-binding.json",
+      "sha256": "3c48de6f9e1288b9d128814293557627fbe6b6e0142f67373f8b7f40d86beb3d",
+      "toolReturncode": 0,
+      "use": "Excluded from substantive claims: upstream tool output was truncated and inner JSON incomplete; preserved as retrieval limitation"
+    },
+    {
+      "bytes": 13724,
+      "outputComplete": true,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/attempt-r4-read-observations/final-frozen-custody.json",
+      "sha256": "da33f5c541e3f431d11beab65b94b451a9163e6622f08a69f2f4daaf1e846131",
+      "toolReturncode": 0,
+      "use": "Complete retained read-only observation"
+    },
+    {
+      "bytes": 25153,
+      "outputComplete": true,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/attempt-r4-read-observations/first-result.json",
+      "sha256": "654df89df17f0ddf5c7c3dcee6121bdde8681b210ac3e934308dda09729b3788",
+      "toolReturncode": 0,
+      "use": "Complete retained read-only observation"
+    },
+    {
+      "bytes": 20611,
+      "outputComplete": true,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/attempt-r4-read-observations/retained-cleanup-projection.json",
+      "sha256": "b051b201328b1489ed364aaff7eccecbb9b8b5508ca812d28ce35be29bc7cc3a",
+      "toolReturncode": 0,
+      "use": "Complete retained read-only observation"
+    }
+  ],
+  "review": {
+    "bytes": 51346,
+    "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/closed/attempt-r4-result-review.json",
+    "sha256": "f36a7c57fef704485f9d15a8f440103f0b99c3af18d0ea53e6cc3b5d2962dcd1"
+  },
+  "schema": 1
+}
