@@ -1,0 +1,68 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "Hermes",
+  "original_source": {
+    "repository": "https://github.com/facebook/hermes.git",
+    "revision": "9a115f15785851f4ff2747ebb090ddd066fc8ad2",
+    "tag": "hermes-v260318099.0.5"
+  },
+  "source_transforms": [
+    {
+      "path": "utils/build-apple-framework.sh",
+      "beforeSHA256": "75a4b5abbe20e74c91b0e0fca3b4084ddd0e811817a05271d04f24529aaa6295",
+      "afterSHA256": "5301b7e16c9e83dc0118e16e9d414dccb14816127eb005b9e6ff20c2164b7316",
+      "patch": "Scripts/Expo/OriginalSources/hermes-260318099.0.5-extension-safe.patch",
+      "patchSHA256": "2ebdea51395de43f5b47f0cba0e678abdfe8a75ac7badf83e48ebb61baea2729",
+      "change": "Preserve original Apple CMake producer; enable genuine C/C++ application-extension API checking and link extension-safe image flag. The host hermesc producer, engine implementations, original optimization/debug/ABI/export settings are unchanged."
+    }
+  ],
+  "original_source_inputs": {
+    "utils/build-ios-framework.sh": "5611defd76ddb638d9e57e51edbc5f533e27b1d88ba153925ab9801499e8b173",
+    "CMakeLists.txt": "ae124a8b50f14fece21cccc059b82cfb5d493248bf3e817c2f1321a7b0f20beb",
+    "cmake/modules/Hermes.cmake": "d3ab44a49abb5c18b2cda0592cdf6f5e7726bbaaf3f7b473cf8d03e28de9273e",
+    "npm/hermes-compiler/package.json": "9da5577cab3a4d5900bb85d459cbf542e9ad45c8b20ed5058158fcb687a6287f"
+  },
+  "commands": [
+    [
+      "bash",
+      "utils/build-ios-framework.sh",
+      "iphoneos"
+    ],
+    [
+      "bash",
+      "utils/build-ios-framework.sh",
+      "iphonesimulator"
+    ],
+    [
+      "bash",
+      "-c",
+      "set -e\nsource \"$1\"\ncreate_universal_framework iphoneos iphonesimulator",
+      "--",
+      "utils/build-apple-framework.sh"
+    ]
+  ],
+  "working_directory": "isolated transformed original Hermes source root",
+  "environment": {
+    "BUILD_TYPE": "Release",
+    "IOS_DEPLOYMENT_TARGET": "27.0",
+    "JSI_PATH": "absolute path to packages/react-native/ReactCommon/jsi in exact original RN c30b7f86850d47422637a64c70508e7411dbd8ea"
+  },
+  "expected_outputs": [
+    {
+      "path": "destroot/Library/Frameworks/universal/hermesvm.xcframework",
+      "type": "original dynamic Hermes framework",
+      "requiredPlatforms": [
+        "ios device arm64",
+        "ios simulator arm64 and x86_64"
+      ],
+      "requiredMachOFlag": "MH_APP_EXTENSION_SAFE"
+    }
+  ],
+  "required_evidence": [
+    "Genuine host hermesc provenance or fresh original host build; no borrowed unverified compiler.",
+    "Exact original Hermes and RN JSI source inventories, source-transform receipt, CMake configure and actual native build logs.",
+    "Per-slice extension-safe compiler/linker settings, final Mach-O extension flag, architecture, UUID, load commands, ABI/public headers and original SDK/runtime gates."
+  ],
+  "custody": "Execute sequentially in a new owned copy. Preserve original9a115/RNc30 source and every50b/05 input; never relabel their acceptance.",
+  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED"
+}

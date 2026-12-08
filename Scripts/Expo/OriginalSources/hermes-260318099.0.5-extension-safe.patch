@@ -1,0 +1,22 @@
+--- a/utils/build-apple-framework.sh
++++ b/utils/build-apple-framework.sh
+@@ -107,7 +107,7 @@
+ 
+   pushd "$HERMES_PATH" > /dev/null || exit 1
+     cmake -S . -B "build_$1" \
+-      -DHERMES_EXTRA_LINKER_FLAGS="$xcode_15_flags" \
++      -DHERMES_EXTRA_LINKER_FLAGS="$xcode_15_flags;LINKER:-application_extension" \
+       -DHERMES_APPLE_TARGET_PLATFORM:STRING="$1" \
+       -DCMAKE_OSX_ARCHITECTURES:STRING="$2" \
+       -DCMAKE_OSX_DEPLOYMENT_TARGET:STRING="$3" \
+@@ -119,8 +119,8 @@
+       -DHERMES_ENABLE_BITCODE:BOOLEAN=false \
+       -DHERMES_BUILD_APPLE_FRAMEWORK:BOOLEAN=true \
+       -DHERMES_BUILD_SHARED_JSI:BOOLEAN=false \
+-      -DCMAKE_CXX_FLAGS:STRING="-gdwarf $shared_clang_flags" \
+-      -DCMAKE_C_FLAGS:STRING="-gdwarf $shared_clang_flags" \
++      -DCMAKE_CXX_FLAGS:STRING="-gdwarf -fapplication-extension $shared_clang_flags" \
++      -DCMAKE_C_FLAGS:STRING="-gdwarf -fapplication-extension $shared_clang_flags" \
+       -DIMPORT_HOST_COMPILERS:PATH="$IMPORT_HERMESC_PATH" \
+       -DJSI_DIR="$JSI_PATH" \
+       -DHERMES_RELEASE_VERSION="$(get_release_version)" \
