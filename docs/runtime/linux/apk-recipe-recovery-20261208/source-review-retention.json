@@ -1,0 +1,30 @@
+{
+  "exactInputs": [
+    {
+      "bytes": 28369,
+      "path": "source/collect_recipes.py",
+      "sha256": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406"
+    },
+    {
+      "bytes": 57753,
+      "path": "source/specification.json",
+      "sha256": "ce799b2f248404b1609cde8771d5c9fe0871d96e8f3365410b0fd416e12d31b8"
+    },
+    {
+      "bytes": 8986,
+      "path": "source-review/closed/apk-recipe-unit1-source-review.json",
+      "sha256": "4d21b144ac6ef638a5ebd8857e808cd0071b3377e94034d29784ff592c885ca0"
+    }
+  ],
+  "hostFreeBytes": 13132800000,
+  "minimumHostFreeBytes": 536870912,
+  "networkRequestsMade": 0,
+  "outputAbsent": true,
+  "outputRoot": "/Users/m1/builds/hanlin-linux-apk-recipes-ff770f81",
+  "qualification": "GO_FOR_PARENT_AUTHORIZED_SINGLE_UNIT1_OPERATION; not a product or distribution approval",
+  "schema": 1,
+  "sourceCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+  "sourceReviewRetained": true,
+  "timeUTC": "2026-12-08T20:51:23.532087+00:00",
+  "transferReaderNote": "First local manifest-copy preparation assumed an older review-manifest shape and stopped with KeyError before any transfer; corrected to the actual files list. Reviewer bytes/source/network execution unchanged."
+}

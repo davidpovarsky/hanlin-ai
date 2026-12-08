@@ -1,0 +1,39 @@
+{
+  "allThreeManifestEntriesMatchFrozenGit": true,
+  "atUTC": "2026-12-08T20:50:09.646187+00:00",
+  "collectorImportsObservedWithoutImportingCollector": [
+    "argparse",
+    "base64",
+    "datetime",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "shutil",
+    "signal",
+    "ssl",
+    "sys",
+    "time",
+    "urllib.error",
+    "urllib.parse",
+    "urllib.request"
+  ],
+  "collectorOrTestsExecuted": false,
+  "exactFourSourceDirectoryFiles": [
+    "README.md",
+    "collect_recipes.py",
+    "manifest.json",
+    "specification.json"
+  ],
+  "externalRequestsMade": 0,
+  "frozenCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+  "maximumDeclaredRequests": 45,
+  "originCount": 38,
+  "outputRootAbsentAtRead": true,
+  "proposalAndProjectionHashBinding": true,
+  "repositoryTrackedCleanAtRead": true,
+  "schema": "hanlin.read-only-frozen-source-binding/1",
+  "sourceHashEqualsSpec": true,
+  "specOriginsEqualFrozenProposal": true
+}
