@@ -7,3 +7,7 @@ Source commit cfeb6c757e50a5b23e320b42e764a44b68465642 is merged onto47e71e4036e
 The first dependent reachability audit correctly failed on the stale Expo adapter source hash. After updating the original SDK authority with the retained TypeScript6.0.2 compiler, both original authority and reachability generation/check commands passed. No gate, assertion or parser changed. The34 exact published evidence paths were added to the existing CI map, with no wildcard and no other field/order change. CI planning and native acceptance remain separate.
 
 The sparse worktree merge omitted tracked physical files. Original Git restored the merged index into this root-owned worktree, preserving the index tree, all source bytes, sparse rules and every foreign worktree. Its diagnostic is retained.
+
+## Original CI consumer relationship
+
+The original CLI on committed039c failed because the existing SwiftUI bridge/HanlinExpoUI component selected targeted UI but named no concrete consumer. Existing Expo tooling directly depends on this original package. One consumer edge to the existing expo_runtime component now selects its original two Expo UI suites and prepared-entry consumer. No validation group, fallback or suite is removed. One new regression method reproduces the original two RoutingError cases, then passes with three unchanged original guard methods (four method outcomes total). Independent source peer4d636333 confirms the exact single map-field delta and preservation of the whole original test body. These are planner unit outcomes; native suites remain NOT_RUN.

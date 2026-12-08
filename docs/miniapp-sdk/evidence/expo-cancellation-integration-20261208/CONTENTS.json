@@ -1,11 +1,6 @@
 {
   "files": [
     {
-      "path": "MERGE-REVIEW.json",
-      "bytes": 5209,
-      "sha256": "23b4bf314cae4657401c912b48050d3343dfa10ea8090200792f22092dae46f2"
-    },
-    {
       "path": "MAP-DELTA.json",
       "bytes": 3374,
       "sha256": "4b05d38e9367f18bfab1b3e6ee84c3ec0d4d22ae8336cc08d19d1fea471f40ca"
@@ -14,6 +9,16 @@
       "path": "MERGE-MATERIALIZATION-DIAGNOSTIC.json",
       "bytes": 1291,
       "sha256": "912cbb9c9298a18feab305634e1313264decda470c9b9c5c84f0913e7081651b"
+    },
+    {
+      "path": "MERGE-REVIEW.json",
+      "bytes": 5209,
+      "sha256": "23b4bf314cae4657401c912b48050d3343dfa10ea8090200792f22092dae46f2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2512,
+      "sha256": "89e506ebe82000c667a718fda8daafe795d4128907b8e66a6215421a199686d5"
     },
     {
       "path": "audit01/RESULT.json",
@@ -76,11 +81,56 @@
       "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
     },
     {
-      "path": "README.md",
-      "bytes": 1727,
-      "sha256": "9b29befb2789033986aef202ae34fc3fa11f4083660b397c4fc6556299bf6b3a"
+      "path": "impact01/MAP-ADMISSION.json",
+      "bytes": 585,
+      "sha256": "de4d698682920d79dcb050bb4ddea10e27aadb1d961896ac922560bf198bf826"
+    },
+    {
+      "path": "impact01/RESULT.json",
+      "bytes": 933,
+      "sha256": "7b9659a625aba0d5423793b7b41534eb7336c902797df620fbeb063be65c774b"
+    },
+    {
+      "path": "impact01/stderr.log",
+      "bytes": 394,
+      "sha256": "e1da75a9e391f36c7ba587c4b179cbdda96143e206f4129d28ee42d7725dd439"
+    },
+    {
+      "path": "impact01/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "routing-fix01/RESULT.json",
+      "bytes": 2389,
+      "sha256": "ddfc650976fe738f8c2e8a6830c6ae083a3ab9282a3654a3e78130df8c210be0"
+    },
+    {
+      "path": "routing-fix01/baseline.stderr",
+      "bytes": 4233,
+      "sha256": "883f0f6eb10eab76caebd1de63a106bbe196506e45ccc8efefd10c322bcf0997"
+    },
+    {
+      "path": "routing-fix01/baseline.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "routing-fix01/focused.stderr",
+      "bytes": 954,
+      "sha256": "8b1e76243f12f53009efa18daa70fd7eb5177abf428d97f8995df59263076a07"
+    },
+    {
+      "path": "routing-fix01/focused.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "routing-peer/REVIEW.json",
+      "bytes": 3857,
+      "sha256": "4d636333f9c7a8f40eaa7498f9e83a0212a978c98a86109f2fc6a7f17d5ec0ab"
     }
   ],
-  "count": 16,
-  "scope": "Root source integration evidence; no native acceptance"
+  "count": 26,
+  "scope": "Root source integration and original planner guard evidence; no native acceptance"
 }

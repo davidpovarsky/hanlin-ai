@@ -1051,7 +1051,9 @@
       "direct_validation_groups": [
         "simulator_targeted_ui"
       ],
-      "consumers": []
+      "consumers": [
+        "expo_runtime"
+      ]
     },
     "scripting_reference": {
       "description": "Scripting compatibility reference data, schemas, and generators",

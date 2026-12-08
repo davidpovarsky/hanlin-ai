@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-08T23:21:51.353044+00:00",
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+    "--base-sha",
+    "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+    "--head-sha",
+    "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-cancellation-integration01/impact01/PLAN.json"
+  ],
+  "exit": 1,
+  "seconds": 15.075881125987507,
+  "mapSHA256": "d0899ee0bc426aa96d53eb7baf0294f496740b6e536615af3aa97d024f7e2246",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e1da75a9e391f36c7ba587c4b179cbdda96143e206f4129d28ee42d7725dd439",
+  "scope": "Original CI planner on exact committed combined61 paths; plan is not test execution."
+}

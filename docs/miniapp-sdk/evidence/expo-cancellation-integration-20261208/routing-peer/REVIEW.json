@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "reviewer": "/root/shortcuts_source",
+  "utc": "2026-12-08T23:27:11.281872+00:00",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "base": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+  "reviewedFiles": {
+    "Scripts/CI/affected-validation-map.json": {
+      "bytes": 149614,
+      "sha256": "9b4515bbd1056c187e4d3be7a6365834d2d7d11752ec71c6b7e5086b930ec36d"
+    },
+    "Scripts/CI/Tests/test_affected_validation.py": {
+      "bytes": 98158,
+      "sha256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d"
+    }
+  },
+  "independentChecks": {
+    "onlyMapSemanticChange": {
+      "/components/swiftui_bridge_generator/consumers": [
+        [],
+        [
+          "expo_runtime"
+        ]
+      ]
+    },
+    "allOtherMapFieldsAndOriginalNoImpactEntriesUnchanged": true,
+    "removingOnlyNewMethodPlusItsSeparationRestoresWholeOriginalTestBytes": true,
+    "originalTestSHA256": "8ab35b2136ea658940eeb2c59dd1d2b4ab594e775cdb6b14b9304672bdf9b3c8",
+    "actualExpoToolingDependency": "@hanlin/expo-ui = file:../../Packages/HanlinExpoUI",
+    "originalExpoPackageJSONSHA256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+    "existingExpoRuntimeSuites": [
+      "AI_HLYUITests/HanlinExpoProductionE2ETests",
+      "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests"
+    ],
+    "existingExpoRuntimeConsumers": [
+      "expo_prepared_entry_tests"
+    ]
+  },
+  "sourceInterpretation": [
+    "The affected component already includes Packages/HanlinExpoUI and selects simulator_targeted_ui, but its old empty consumers list supplies no concrete suite. The new edge follows the actual original Expo tooling local package dependency.",
+    "The existing expo_runtime component supplies its original two suites and expo_prepared_entry_tests consumer. No duplicate suite list or validation engine is added.",
+    "The new original planner regression checks the package-only edit and the combined TS/adapter/channel edit, exact suite membership, fixture staging, and absence of full-validation/full-tooling fallback.",
+    "Existing unmapped-targeted-UI rejection and the original three focused methods/assertions remain byte-identical."
+  ],
+  "readOnlyResultReconciliation": {
+    "receiptPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-cancellation-integration01/routing-fix01/RESULT.json",
+    "rawFiles": {
+      "RESULT.json": {
+        "bytes": 2389,
+        "sha256": "ddfc650976fe738f8c2e8a6830c6ae083a3ab9282a3654a3e78130df8c210be0"
+      },
+      "baseline.stderr": {
+        "bytes": 4233,
+        "sha256": "883f0f6eb10eab76caebd1de63a106bbe196506e45ccc8efefd10c322bcf0997"
+      },
+      "baseline.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "focused.stderr": {
+        "bytes": 954,
+        "sha256": "8b1e76243f12f53009efa18daa70fd7eb5177abf428d97f8995df59263076a07"
+      },
+      "focused.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "baseline": "One newly added method, two subcase RoutingError outcomes, exit1; retained FAILED.",
+    "candidate": "Four original unittest method outcomes PASS/exit0, 4.450s unittest body and4.721856826s recorded wrapper; includes the new method and three original guards.",
+    "actualNativeSuitesExecuted": false
+  },
+  "limits": [
+    "Source/map planning correctness only; the selected Expo UI suites and Swift native paths were not run by this review.",
+    "Original broadCI historical outcomes remain separate.",
+    "No test replay, planner invocation, source edits, Mac action or admission occurred in this peer."
+  ]
+}

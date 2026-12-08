@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-08T23:25:08.711389+00:00",
+  "status": "PASS",
+  "baseline": {
+    "label": "baseline",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers"
+    ],
+    "exit": 1,
+    "seconds": 1.4527044671121985,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "883f0f6eb10eab76caebd1de63a106bbe196506e45ccc8efefd10c322bcf0997"
+  },
+  "focused": {
+    "label": "focused",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers",
+      "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_case_f_unmapped_targeted_ui_suite_raises_routing_error",
+      "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_native_api_bridge_changes_require_expo_runtime_validation",
+      "Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_native_api_ui_suite_stages_its_existing_fixtures_without_full_fallback"
+    ],
+    "exit": 0,
+    "seconds": 4.72185682610143,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "8b1e76243f12f53009efa18daa70fd7eb5177abf428d97f8995df59263076a07"
+  },
+  "mapBeforeSHA256": "d0899ee0bc426aa96d53eb7baf0294f496740b6e536615af3aa97d024f7e2246",
+  "mapAfterSHA256": "9b4515bbd1056c187e4d3be7a6365834d2d7d11752ec71c6b7e5086b930ec36d",
+  "onlyMapChange": {
+    "/components/swiftui_bridge_generator/consumers": [
+      [],
+      [
+        "expo_runtime"
+      ]
+    ]
+  },
+  "originalTestSHA256": "8ab35b2136ea658940eeb2c59dd1d2b4ab594e775cdb6b14b9304672bdf9b3c8",
+  "newTestSHA256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d",
+  "allOriginalTestsUnchanged": true,
+  "newTestMethods": 1,
+  "newTestSubcases": 2,
+  "existingFocusedMethods": 3,
+  "basis": "Existing Expo tooling directly depends on original HanlinExpoUI package; reuse existing expo_runtime consumer and its two native UI suites, without a duplicate suite list or full-validation fallback. These UI suites themselves are NOT_RUN."
+}

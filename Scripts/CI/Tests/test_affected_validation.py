@@ -17,6 +17,24 @@ SPEC.loader.exec_module(planner)
 
 
 class AffectedValidationPlannerTests(unittest.TestCase):
+    def test_expo_action_service_routes_to_its_existing_native_consumers(self) -> None:
+        for files in (
+            ["Packages/HanlinExpoUI/src/miniapp-actions.ts"],
+            ["Packages/HanlinExpoUI/src/miniapp-actions.ts",
+             "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+             "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift"],
+        ):
+            with self.subTest(files=files):
+                plan = self.plan_files(files)
+                self.assertEqual(set(plan.step_outputs["simulator_ui_filter"].split(",")), {
+                    "AI_HLYUITests/HanlinExpoProductionE2ETests",
+                    "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests",
+                })
+                self.assertTrue(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertTrue(plan.step_outputs["stage_scriptui_fixtures"])
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtime_tooling_full_acceptance"])
+
     def test_original_source_amendment_routes_to_the_native_preservation_guard(self) -> None:
         for path in (
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
