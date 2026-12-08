@@ -1,0 +1,37 @@
+{
+  "corrected_entries": {
+    "dispatch/closeout.stderr": {
+      "completed_bytes": 0,
+      "completed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_snapshot_bytes": 0,
+      "first_snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dispatch/closeout.stdout": {
+      "completed_bytes": 826,
+      "completed_sha256": "4ddaa8e21c0b4be5d880550de3b9bdeae46ff7361c2c429c9d0c64f1af00c733",
+      "first_snapshot_bytes": 0,
+      "first_snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "first_archive_preserved_unchanged": true,
+  "first_closed_archive": {
+    "all_members_CRC_and_SHA256_verified": true,
+    "archive_owner": "/root",
+    "bytes": 18025270,
+    "closed_manifest_sha256": "4625a6c895738c5981e5e34529715d1c52e555edd26d48358c2f0b76dccf7670",
+    "contains_actual_executed_binary": true,
+    "contains_live_caches_or_guest_images": false,
+    "member_count": 94,
+    "path": "/Users/m1/builds/hanlin-linux-pairing-0804-closed-ff770f81.zip",
+    "schema": 1,
+    "sha256": "6c28e1a17201d78452bb6f27502dcdc338b02daa9b6f67ea1d3f660b2644b0ab",
+    "status": "CLOSED_SELECTED_RUN_EVIDENCE_READY_FOR_ROOT_ARCHIVE",
+    "uploaded": false
+  },
+  "native_receipts_modified": false,
+  "reason": "The initial assembler copied its own still-open stdout/stderr. Final assembly consumes the completed logs only.",
+  "runtime_or_compilation_repeated": false,
+  "schema": 1,
+  "source_or_executed_binary_modified": false,
+  "status": "ANCILLARY_POSTPROCESS_LOG_CAPTURE_CORRECTED"
+}

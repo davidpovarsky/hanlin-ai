@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "reviewedAtUTC": "2026-12-08 16:19:08 UTC",
+  "reviewer": "/root/quality_upstream",
+  "owner": "/root/upstream_gate",
+  "conversationId": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "RETAINED_EXECUTION_EVIDENCE_CONSISTENT",
+  "scope": "Independent read-only inspection of the already completed original0804 native pairing fixture. Raw JSON/hex/scalars, file digests, frozen Git blobs and retained cleanup/resource records only; no production validator import, test, socket operation, native build/runtime or archive operation.",
+  "execution": {
+    "jobId": "job_214f584e0309",
+    "workspace": "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81",
+    "startedAtUTC": "2026-12-08T16:06:35.724067+00:00",
+    "finishedAtUTC": "2026-12-08T16:07:00.091336+00:00",
+    "outerDurationSeconds": 24.37,
+    "controllerCommit": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+    "summarySha256": "3aede564537ed09ccf2aaf01b6d2c690de0ca4ca5b679a8c739f3db675e6e096",
+    "observedStatus": "EIGHT_SYNTHETIC_LOOPBACK_TCP_CASES_PASSED",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceReceiptSha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "originalLibraryRebuilds": 0,
+    "consumerBuilds": 1,
+    "freshNativeProcesses": 2,
+    "canonicalSuiteReplays": 0,
+    "automaticRetry": false,
+    "consumerBuildSeconds": 19.889146584,
+    "phases": [
+      {
+        "blocksDevicePairing": false,
+        "ownedPid": 22960,
+        "seconds": 1.403041334000001,
+        "exit": 0,
+        "timedOut": false,
+        "timeoutSeconds": 60,
+        "root": "guest-root-false",
+        "specSha256": "7e059c2790a17872905ffc5a03b0ad1c34afff960fcb4c8fb8af2fedea2aed65",
+        "stdoutSha256": "193c551fe4ac659bafdc399a6c42318062c01848061b28ea3d0da558187ff70d"
+      },
+      {
+        "blocksDevicePairing": true,
+        "ownedPid": 23151,
+        "seconds": 1.2792565409999987,
+        "exit": 0,
+        "timedOut": false,
+        "timeoutSeconds": 60,
+        "root": "guest-root-true",
+        "specSha256": "a4f0d115342cd4969460643ea457e692a14dae80c8c8b287479efacd23f3bd26",
+        "stdoutSha256": "c06850ddfeea17b7abbb16420d9e58f499ed457b03385b3f7ca69c62095d45a7"
+      }
+    ]
+  },
+  "reviewedBinding": {
+    "binary": {
+      "path": "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "bytes": 35208984,
+      "sha256": "8cadc067f31bda78af3772df5ebba8660b2c34cfd9db37943cc5e44f1a9f5754",
+      "independentlyRehashed": true
+    },
+    "consumerMainSha256": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+    "consumerManifestSha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+    "specificationSha256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
+    "allSixControllerFilesMatchApprovedGitBlobsAndCurrentSource": true,
+    "inputReceiptsBeforeAfterByteIdentical": true,
+    "inputReceiptSha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+    "recordedOriginalSourceFiles": 24,
+    "recordedFrameworkMemberCounts": {
+      "LibSwipterm": 27,
+      "LibSwiptermKernel": 18
+    },
+    "coreSourceBuiltArchiveSha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757",
+    "kernelSourceBuiltArchiveSha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b",
+    "rootfsSha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "dispatchPeerReviewSha256": "65db2007faa2158720d8cb57749edc5ff05c7cb30493fd36592fb1df320197e7",
+    "preflightSha256": "01de22ac5e1cb65543bfddf38a6326aab4080dbaf7a718e2b051878d6139e7a0",
+    "launchSha256": "b4904af9392b16cc5db07a114122b08f2d16396922d8e1fb720aadca781b2443"
+  },
+  "rawCrossChecks": {
+    "phaseCount": 2,
+    "rowsPerPhase": 10,
+    "guestCommandCount": 8,
+    "hostReceiptCount": 8,
+    "checksPerCase": [
+      "Case request bytes equal its frozen phase specification.",
+      "Raw command DATA and ERROR od captures decode exactly to emitted case bytes.",
+      "Raw network return code, writer return code and greeting readiness equal emitted case scalars.",
+      "Guest request/receive/stderr and host receive/send SHA256 match their actual hex bytes.",
+      "Host and guest case/run/kind/port/option identities agree.",
+      "Original netcat diagnostics contain exact successful-open and counters; neither process nor diagnostic timeout occurred.",
+      "All eight guest capture commands report exited(0)."
+    ],
+    "allChecksMatched": true,
+    "eachPhaseSpecHashMatchesRawStartRow": true,
+    "eachStdoutHashMatchesProcessReceipt": true,
+    "bothFreshRootAndJitDisabledUnpreparedReported": true,
+    "scopeAcceptanceFlagsRemainFalse": true
+  },
+  "cases": [
+    {
+      "option": false,
+      "index": 0,
+      "kind": "low-forward",
+      "port": 49151,
+      "requestBytes": 58,
+      "hostReceivedBytes": 58,
+      "hostSentBytes": 88,
+      "guestReceivedBytes": 88,
+      "connectionEnd": "eof",
+      "result": "EXACT_COMPLETE_TRANSFER"
+    },
+    {
+      "option": false,
+      "index": 1,
+      "kind": "high-forward",
+      "port": 49152,
+      "requestBytes": 58,
+      "hostReceivedBytes": 58,
+      "hostSentBytes": 88,
+      "guestReceivedBytes": 88,
+      "connectionEnd": "eof",
+      "result": "EXACT_COMPLETE_TRANSFER"
+    },
+    {
+      "option": false,
+      "index": 2,
+      "kind": "high-reverse",
+      "port": 49152,
+      "requestBytes": 41,
+      "hostReceivedBytes": 41,
+      "hostSentBytes": 107,
+      "guestReceivedBytes": 107,
+      "connectionEnd": "eof",
+      "result": "EXACT_COMPLETE_TRANSFER"
+    },
+    {
+      "option": false,
+      "index": 3,
+      "kind": "high-normal",
+      "port": 49152,
+      "requestBytes": 43,
+      "hostReceivedBytes": 43,
+      "hostSentBytes": 56,
+      "guestReceivedBytes": 56,
+      "connectionEnd": "eof",
+      "result": "EXACT_COMPLETE_TRANSFER"
+    },
+    {
+      "option": true,
+      "index": 0,
+      "kind": "low-forward",
+      "port": 49151,
+      "requestBytes": 57,
+      "hostReceivedBytes": 57,
+      "hostSentBytes": 86,
+      "guestReceivedBytes": 86,
+      "connectionEnd": "eof",
+      "result": "EXACT_COMPLETE_TRANSFER"
+    },
+    {
+      "option": true,
+      "index": 1,
+      "kind": "high-forward",
+      "port": 49152,
+      "requestBytes": 57,
+      "hostReceivedBytes": 0,
+      "hostSentBytes": 38,
+      "guestReceivedBytes": 38,
+      "connectionEnd": "reset",
+      "hostReadEnd": "eof",
+      "result": "QUALIFIED_FORWARD_SIGNATURE_BLOCK",
+      "note": "The38 received guest bytes are exactly its unique complete HELLO; no forward signature or completion marker reached the host."
+    },
+    {
+      "option": true,
+      "index": 2,
+      "kind": "high-reverse",
+      "port": 49152,
+      "requestBytes": 40,
+      "hostReceivedBytes": 40,
+      "hostSentBytes": 106,
+      "guestReceivedBytes": 0,
+      "connectionEnd": "reset",
+      "result": "QUALIFIED_REVERSE_SIGNATURE_BLOCK",
+      "note": "Host accepted the complete unique request and sent the complete framed XML-signature reply; guest received no reply bytes."
+    },
+    {
+      "option": true,
+      "index": 3,
+      "kind": "high-normal",
+      "port": 49152,
+      "requestBytes": 42,
+      "hostReceivedBytes": 42,
+      "hostSentBytes": 55,
+      "guestReceivedBytes": 55,
+      "connectionEnd": "eof",
+      "result": "EXACT_COMPLETE_TRANSFER"
+    }
+  ],
+  "cleanupEvidence": {
+    "receipt": "/Users/m1/builds/hanlin-linux-pairing-dispatch-0804-ff770f81/owned-cleanup-and-resources.json",
+    "sha256": "155650cf24e30e86dbcacfd0cf72fd6ab7dbcc94fb2e33c224d21b79a52558f1",
+    "observedAtUTC": "2026-12-08T16:12:24.942970+00:00",
+    "knownChildIdentities": 13,
+    "controllerPid": 20180,
+    "totalRequestedPids": 14,
+    "retainedPsExit": 1,
+    "retainedPsStdout": "",
+    "retainedPsStderr": "",
+    "remainingOwnedIdentities": [],
+    "reusedUnrelatedPids": [],
+    "retainedListenerCommand": [
+      "/usr/sbin/lsof",
+      "-nP",
+      "-iTCP:49151",
+      "-iTCP:49152",
+      "-sTCP:LISTEN"
+    ],
+    "retainedListenerExit": 1,
+    "retainedListenerStdout": "",
+    "retainedListenerStderr": "",
+    "reviewerRepeatedProcessOrSocketProbe": false
+  },
+  "resourceEvidence": {
+    "allReasonsNull": true,
+    "allWatchdogThreadsClosed": true,
+    "build": {
+      "samples": 19,
+      "observedMaxRssBytes": 770179072,
+      "observedMaxAllocatedBytes": 154759168,
+      "observedMinFreeDiskBytes": 61446647808,
+      "observedMinMemoryFreePercent": 64
+    },
+    "falseProcess": {
+      "samples": 1,
+      "observedMaxRssBytes": 32768,
+      "observedMaxAllocatedBytes": 162045952,
+      "observedMinMemoryFreePercent": 64
+    },
+    "trueProcess": {
+      "samples": 2,
+      "observedMaxRssBytes": 207159296,
+      "observedMaxAllocatedBytes": 190996480,
+      "observedMinMemoryFreePercent": 64
+    },
+    "scope": "Operational samples only. In particular the single initial32KiB false-process sample is not a runtime memory peak or a performance result. Actual per-process timeout is60seconds; the reused helper's retained default runtime deadline field is180seconds."
+  },
+  "limits": [
+    "This validates the retained actual eight-case macOS native fixture execution; it is not a repeat execution.",
+    "The two blocks are supported by explicit original nc reset diagnostics, not inferred from silence or timeout.",
+    "Only these synthetic TCP signatures, two ports and owned loopback endpoints were exercised; no physical pairing service or device was contacted by the fixture.",
+    "No full security, general network confinement, product, licensing, distribution or comparative-performance acceptance is inferred.",
+    "The source-built0804 frameworks here are distinct from the published-archive bytes selected for the separate proposed comparison campaign.",
+    "Private archive contents/CRC were not revalidated by this reviewer. Owner retains archive and final documentation closure responsibility."
+  ],
+  "reviewerOperations": {
+    "tests": 0,
+    "productionValidatorImports": 0,
+    "socketOperations": 0,
+    "nativeBuilds": 0,
+    "nativeRuntimeInvocations": 0,
+    "archiveOperations": 0
+  }
+}
+

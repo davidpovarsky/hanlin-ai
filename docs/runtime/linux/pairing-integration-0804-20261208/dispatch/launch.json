@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-08T16:06:35.872669+00:00",
+  "automaticRetry": false,
+  "canonicalReplays": 0,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-pairing-source-ff770f81/Scripts/Runtime/linux-poc/run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81",
+    "--pairing-spec",
+    "/Users/m1/builds/hanlin-linux-pairing-source-ff770f81/docs/runtime/linux/pairing-integration-preparation-20261208/pairing-spec.json",
+    "--rootfs-archive",
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+  ],
+  "environment": {
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "innerDeadlinesSeconds": [
+    180,
+    60,
+    60
+  ],
+  "jobAcceptancePendingRawReceipts": true,
+  "originalLibraryRebuilds": 0,
+  "outerDeadlineSeconds": 480,
+  "ownedControllerPID": 20180,
+  "peerReviewSHA256": "65db2007faa2158720d8cb57749edc5ff05c7cb30493fd36592fb1df320197e7",
+  "preflightSHA256": "01de22ac5e1cb65543bfddf38a6326aab4080dbaf7a718e2b051878d6139e7a0",
+  "sourceCommit": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+  "specSHA256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
+  "status": "DISPATCHED_NOT_ACCEPTED"
+}
