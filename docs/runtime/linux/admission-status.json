@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved. Explicit local0804 original producer and rebuilt consumer12/12 PASS with complete closed inputs/executable; comparison LIMITED/non-DWARF differences. Pairing12groups82subtestsPASS with six-module consumed-source proof; raw verifier failures retained. Source scan11 advisory IDs have conservative library call traces; security/license/fullCPython/products/physical acceptance remain open. Original published0804 VMM-only consumer now one build/one runtime12/12 PASS; actual link/map/symbol proof excludes separate native kernel product for this binary only. Original Swift option-to-host-gateway pairing integration now8/8 synthetic TCP cases PASS in two fresh native processes, false then true; raw closeout pending, not full security/device acceptance.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved. Explicit local0804 original producer and rebuilt consumer12/12 PASS with complete closed inputs/executable; comparison LIMITED/non-DWARF differences. Pairing12groups82subtestsPASS with six-module consumed-source proof; raw verifier failures retained. Source scan11 advisory IDs have conservative library call traces; security/license/fullCPython/products/physical acceptance remain open. Original published0804 VMM-only consumer now one build/one runtime12/12 PASS; actual link/map/symbol proof excludes separate native kernel product for this binary only. Original Swift option-to-host-gateway pairing integration now8/8 synthetic TCP cases PASS in two fresh native processes, false then true; raw source/binary/endpoint/cleanup evidence closed and independently reviewed; not full security/device acceptance.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T16:11:07.396287+00:00",
+  "observedAtUTC": "2026-12-08T16:29:44.667547+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -251,7 +251,7 @@
       "historicalReceiptsUnchanged": true,
       "productAdmission": false,
       "currentCandidateRelease": "0.2.2026120804",
-      "currentCandidateManifestSHA256": "985e297509c76f7f092144b591afdce365cad52cf117b96302d18a72fb37d407",
+      "currentCandidateManifestSHA256": "3ef3b96116869108f372148e6e2193efe5000df342f2693b9b7ff02b65c34785",
       "currentLoaderExecutions": 1,
       "historicalControlsScope": "120 original receipt-schema and negative controls before0804 selection; no duplicate suite run",
       "report": "monitor-candidate-binding-0804-20261208/README.md",
@@ -353,7 +353,8 @@
       "vmm0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
       "mac2RecoveryBatch": "STOPPED_FIRST_PUT_403_ZERO_ACCEPTED_NEW_OFFLOADS_OR_RESTORES",
       "mac2RecoveryReport": "archive-recovery-mac2-20261208/README.md",
-      "lastReadOnlyCloseoutSHA256": "d8f789e72fb29794caf80eb78bb0acc77fe79c231941b4141a65691b49c1148a"
+      "lastReadOnlyCloseoutSHA256": "d8f789e72fb29794caf80eb78bb0acc77fe79c231941b4141a65691b49c1148a",
+      "pairing0804CurrentRetention": "CLOSED_LOCAL_NOT_ATTEMPTED_AFTER_403"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -530,7 +531,7 @@
       "report": "vmm-0804-20261208/RESULT.md"
     },
     "originalPairingNetwork0804": {
-      "status": "EXECUTED_PASS_CLOSEOUT_PENDING",
+      "status": "EXECUTED_PASS",
       "controllerRevision": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
       "sentinelJob": "job_214f584e0309",
       "specSHA256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
@@ -539,7 +540,7 @@
       "plannedFreshNativeProcesses": 2,
       "plannedCases": 8,
       "actualOutcomeAccepted": true,
-      "report": "pairing-integration-preparation-20261208/REVIEW_CORRECTIONS.md",
+      "report": "pairing-integration-0804-20261208/README.md",
       "actualConsumerBuilds": 1,
       "actualFreshNativeProcesses": 2,
       "actualCasesPassed": 8,
@@ -548,7 +549,15 @@
       "summarySHA256": "3aede564537ed09ccf2aaf01b6d2c690de0ca4ca5b679a8c739f3db675e6e096",
       "securityAccepted": false,
       "physicalDeviceAcceptance": false,
-      "distributionAllowed": false
+      "distributionAllowed": false,
+      "closeoutStatus": "CLOSED_PRIVATE_ARCHIVE_AND_RAW_GIT_EVIDENCE",
+      "assessmentSHA256": "95489f2bf7c6df0286a98a69733f9ab35eec653dbaea0a1fdabbec6b6c6e099d",
+      "resultReviewSHA256": "329ede2b8bccfe89f93a2ac62d43cfefe94ca3c991e718185602e03fdf27eccb",
+      "cleanupSHA256": "155650cf24e30e86dbcacfd0cf72fd6ab7dbcc94fb2e33c224d21b79a52558f1",
+      "ownedRecordedPIDsAbsent": 14,
+      "fixtureListenersAfter": 0,
+      "privateArchiveBytes": 18041779,
+      "privateArchiveSHA256": "154d0977d39855a8e9a67264a02a7ef24bc07852f71eff0b0f4c0b3f0c486e88"
     }
   }
 }
