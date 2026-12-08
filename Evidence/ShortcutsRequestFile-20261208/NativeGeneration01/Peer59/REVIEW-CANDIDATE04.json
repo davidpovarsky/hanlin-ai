@@ -1,0 +1,28 @@
+{
+  "allDependencyRootsPinsScopePathsHashesAndBytesUnchanged": true,
+  "atUTC": "2026-12-08T06:29:08.003530+00:00",
+  "baselinePeerReceiptSHA256": "caf75192a1c263055018cde06f182159330c1994d7904a62a3ccc0aac6fd6501",
+  "changedFixtureEntries": [
+    "provenance/EXTERNAL_LOOKUP_IDENTITY.json"
+  ],
+  "externalIdentitySHA256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+  "fixtureSHA256": "07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240",
+  "freshNativeObservation": false,
+  "nativeExecutions": 0,
+  "originalDependencyEntries": 7,
+  "originalHeaderEntries": 80,
+  "originalObservationUTC": "2026-12-08T02:58:16.321275+00:00",
+  "originalOuterVerifierSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "patchSHA256": "59ce7a750496b0d59fd10d0e25a7e7de542593ea0c701873453cc227bba2578b",
+  "peerSourceWrites": 0,
+  "planSHA256": "1686e4ccab8c8c8a6656b90b54fa7fcdb2701c328e2f7edde81abee5eb8d84b1",
+  "prepareSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+  "remainingNativeCasesNOT_RUN": 59,
+  "resourceConfigSHA256": "9e1ce97620a6877bdf909c7ecfa8dba10ec66f613abccdd075be580fd9e49bef",
+  "reverseBindingChangeRestoresOriginalBytes": true,
+  "reviewer": "/root/miniapps_share",
+  "scope": "candidate03 to04 consumer/provenance binding only; no native staging or header observation",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "status": "SOURCE_DELTA_REVIEW_NO_BLOCKER",
+  "verifierScope": "Original outer verify_external_inputs/verify_cached_inputs must be bound to successor controller before and after each admitted phase; preparea766 alone does not qualify80 live headers. Citing1853 source is not permission to execute the af437 controller for e16."
+}

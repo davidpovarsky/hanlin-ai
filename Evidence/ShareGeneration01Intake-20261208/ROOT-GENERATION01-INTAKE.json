@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-08T06:59:20.573173+00:00",
+  "status": "ROOT_GENERATION_PUBLICATION_INTAKE_PASS_RUNTIME_NOT_RUN",
+  "ownerCommit": "eef213a0e9a5042e2018c56ad5083c0072c3dbd8",
+  "custodySHA256": "a12176f86b8f5b8990aa7caa790ad61314f5a3506917ff049b953a8d9f198216",
+  "payloadsVerified": 17,
+  "payloadBytes": 88282,
+  "exactOwnerChangedPaths": 18,
+  "rawSourceBytesAndModesCompared": true,
+  "gitExecutableBitsVerified": true,
+  "independentMacObservation": {
+    "atUTC": "2026-12-08T06:29:12.501357+00:00",
+    "status": "ROOT_GENERATION01_REVIEW_PASS",
+    "resultSHA256": "eceac5fa1224966cbfbe89e2b88ef313fab66525d11f7ba831f7c2ac7b13a7ea",
+    "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "generatedFiles": [
+      {
+        "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+        "bytes": 38547,
+        "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+      },
+      {
+        "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+        "bytes": 135,
+        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+      },
+      {
+        "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+        "bytes": 4973,
+        "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+      }
+    ],
+    "bytes": 43655,
+    "closure": [
+      {
+        "pid": 54978,
+        "pidState": "ABSENT_ESRCH",
+        "pgidState": "ABSENT_ESRCH"
+      },
+      {
+        "pid": 54997,
+        "pidState": "ABSENT_ESRCH",
+        "pgidState": "ABSENT_ESRCH"
+      },
+      {
+        "pid": 54998,
+        "pidState": "ABSENT_ESRCH",
+        "pgidState": "ABSENT_ESRCH"
+      }
+    ],
+    "nativeTestsExecuted": 0,
+    "generationBaselineBytes": 106790912,
+    "generationIncrementCapBytes": 16777216,
+    "finalOwnBytes": 106864640,
+    "controllerElapsedSeconds": 0.5675049999845214,
+    "guardianElapsedSeconds": 0.1274250000133179
+  },
+  "limits": "Generation and frozen forecast only; original11 runtime cases NOT_RUN, no build/test/device in this evidence. Phase budget forecast is not a proven maximum."
+}
