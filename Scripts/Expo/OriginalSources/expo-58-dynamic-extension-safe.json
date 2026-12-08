@@ -98,8 +98,6 @@
     "prebuild-packages",
     "--flavor",
     "Release",
-    "--platform",
-    "iOS",
     "--concurrency",
     "1",
     "--react-native-version",
@@ -131,5 +129,6 @@
     "Original factory validation and full shared-host resolution, editor/runtime/data and app/distribution qualification still mandatory.",
     "Canonical final Hanlin installer/catalog/source-validator and all15 original products must be sealed after genuine new native output; this profile alone gives no SDK qualification."
   ],
-  "acceptance": "PREPARED_SOURCE_ONLY_NATIVE_NOT_RUN"
+  "acceptance": "PREPARED_SOURCE_ONLY_NATIVE_NOT_RUN",
+  "platform_selection": "Omit --platform: the original product platforms expand to iOS plus iOS Simulator. Explicit --platform iOS would select only the device and is intentionally absent."
 }
