@@ -1,0 +1,45 @@
+{
+  "compilerActivityIsNotAdmissionGate": true,
+  "freeDiskBytes": 15883862016,
+  "goParallelism": 1,
+  "niceLevel": 19,
+  "observedAt": "2026-12-08T14:28:57.349492+00:00",
+  "raw": [
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 67%\n"
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "vm.swapusage: total = 2048.00M  used = 1128.62M  free = 919.38M  (encrypted)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/vm_stat"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    48097.\nPages active:                                 291212.\nPages inactive:                               346817.\nPages speculative:                              4993.\nPages throttled:                                   0.\nPages wired down:                             181725.\nPages purgeable:                                 624.\n\"Translation faults\":                    53880906096.\nPages copy-on-write:                      1666692595.\nPages zero filled:                       22618623261.\nPages reactivated:                        3159894288.\nPages purged:                              179679687.\nFile-backed pages:                            508486.\nAnonymous pages:                              134536.\nPages stored in compressor:                   498966.\nPages occupied by compressor:                 142204.\nDecompressions:                           2880903103.\nCompressions:                             4200544557.\nPageins:                                  2663127233.\nPageouts:                                   10854122.\nSwapins:                                    42406887.\nSwapouts:                                   51074441.\n"
+    },
+    {
+      "argv": [
+        "/bin/df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 422350532  15511584    97% 7686924 155115840    5%   /System/Volumes/Data\n"
+    }
+  ]
+}

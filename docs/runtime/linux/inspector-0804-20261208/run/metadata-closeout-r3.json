@@ -1,0 +1,23 @@
+{
+  "authenticatedMetadata": {
+    "bytes": 33,
+    "computedH1": "h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=",
+    "goSumH1": "h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=",
+    "hashAlgorithmSource": "Go1.26.8/src/cmd/vendor/golang.org/x/mod/sumdb/dirhash/hash.go",
+    "hashAlgorithmSourceSHA256": "24de6a735c1605e39b6381e6962787faa5c59adab896fb66dbc1ac8b6afcb297",
+    "sha256": "f033333096fe198f3151deed93f2deba74e50bbfe7739134045bc3b7ce4a5024",
+    "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/sys/@v/v0.1.0.mod",
+    "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sys/@v/v0.1.0.mod"
+  },
+  "compilerReplays": 0,
+  "error": "RuntimeError: module-verify-r3 exited 1",
+  "finishedAt": "2026-12-08T14:34:21.242002+00:00",
+  "networkFetchEnabled": false,
+  "originalSummarySHA256": "0dd4329e0a40ad59fefb9e023bfda0e14918438cf1c802f6dd62f9f745d6ad89",
+  "originalSummaryStatus": "FAILED",
+  "schema": 1,
+  "scope": "One offline metadata-verification correction only; no compile or behavioral test replay",
+  "startedAt": "2026-12-08T14:34:20.824757+00:00",
+  "status": "FAILED",
+  "testReplays": 0
+}

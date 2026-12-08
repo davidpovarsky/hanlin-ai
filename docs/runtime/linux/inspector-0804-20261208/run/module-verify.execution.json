@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "go",
+    "mod",
+    "verify"
+  ],
+  "cleanupSignals": [],
+  "elapsedSeconds": 0.24364762500000126,
+  "error": "RuntimeError: module-verify exited 1",
+  "exitCode": 1,
+  "finishedAt": "2026-12-08T14:29:25.177278+00:00",
+  "observations": [
+    {
+      "aggregatePCPU": 0,
+      "aggregateRSSBytes": 0,
+      "at": "2026-12-08T14:29:24.935657+00:00",
+      "elapsedSeconds": 0.002035291999998634,
+      "freeDiskBytes": 15670190080,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 210636800,
+      "ownedProcesses": [],
+      "ownerProcessGroup": 20879
+    }
+  ],
+  "pid": 20879,
+  "startedAt": "2026-12-08T14:29:24.933648+00:00",
+  "status": "FAILED",
+  "stderr": {
+    "path": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/receipts/module-verify.stderr.txt",
+    "sha256": "aa68ffe5b72487825ec2c382ce6ed7f318a9a4554a1ad64b9074dbbb2b709070"
+  },
+  "stdout": {
+    "path": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/receipts/module-verify.stdout.jsonl",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

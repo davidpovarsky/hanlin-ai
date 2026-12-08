@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "go",
+    "tool",
+    "test2json",
+    "-p",
+    "command-line-arguments",
+    "-t",
+    "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/inspector.test",
+    "-test.v=test2json",
+    "-test.timeout=20s",
+    "-test.count=1"
+  ],
+  "elapsedSeconds": 1.0582582500000015,
+  "exitCode": 0,
+  "finishedAt": "2026-12-08T14:29:24.928074+00:00",
+  "observations": [
+    {
+      "aggregatePCPU": 0.0,
+      "aggregateRSSBytes": 753664,
+      "at": "2026-12-08T14:29:23.871304+00:00",
+      "elapsedSeconds": 0.0014734159999996166,
+      "freeDiskBytes": 15674970112,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 206327808,
+      "ownedProcesses": [
+        {
+          "command": "go",
+          "pcpu": 0.0,
+          "pgid": 20859,
+          "pid": 20859,
+          "ppid": 20216,
+          "rssBytes": 753664,
+          "started": "Tue Dec 8 15:29:23 2026",
+          "state": "RNs"
+        }
+      ],
+      "ownerProcessGroup": 20859
+    }
+  ],
+  "pid": 20859,
+  "startedAt": "2026-12-08T14:29:23.869846+00:00",
+  "status": "PASS",
+  "stderr": {
+    "path": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/receipts/test.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/receipts/test.stdout.jsonl",
+    "sha256": "aacd9520edc4fd11bed1baafd3dc598bec085443dca78b912bc5e29b9fd37567"
+  }
+}
