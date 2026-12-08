@@ -1,0 +1,87 @@
+{
+  "base_commit": "801bebd709ca87d8f0cc6bf3dafb7cb266ba4502",
+  "complete_source_archives_or_native_binaries_published": false,
+  "created_at": "2026-12-08T13:30:35.870928+00:00",
+  "excluded": [
+    "manifest.json itself",
+    "private complete source/module archives, installed tool binaries and full host link map"
+  ],
+  "file_count": 12,
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 5613,
+      "path": "README.md",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "256519e13f41c336308512ee09ee46b2b680a5e6dbb479f290778c5c4934204f"
+    },
+    {
+      "bytes": 732,
+      "path": "audit-execution.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "90aa2ee48fc7cb9484a618b30683cd5978fbb2231e2b577389a785443710192c"
+    },
+    {
+      "bytes": 14457,
+      "path": "bind_local_go_license_sources.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "105ce08dc4aaba8d1b25bda254e413ce6cdfe7a52365eeee38e1b4ae2fd53a29"
+    },
+    {
+      "bytes": 31513,
+      "path": "go-local-ci3-license-binding.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "c91cac64cc3cfab2cdb3e19743c4170a51f6febd6e648fa22f00082dd1ee2c80"
+    },
+    {
+      "bytes": 952,
+      "path": "raw/gobind-build-info.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "92b218ee9558ce9a189163766e5c26c3b286f0dee861d9a85750aa4854efe218"
+    },
+    {
+      "bytes": 956,
+      "path": "raw/gomobile-build-info.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "f8dd2f3c45cdd2d29872891c9699e24a378ecfe5c30635415aa5b5f5a5175001"
+    },
+    {
+      "bytes": 12502,
+      "path": "raw/receipt.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "9caaeab35b7fb24c986e2ed5b73010ff27026bc421c61ca641d20687a02a4b13"
+    },
+    {
+      "bytes": 5817,
+      "path": "raw/source-go-bootstrap-tools.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "987c04a0b4532f90e8ac0d4af98ac48a22a73a67b2112188df0b628eaba1c73f"
+    },
+    {
+      "bytes": 655,
+      "path": "raw/source-go-modules-retention.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "3911d41539394c08229ac12f29427df0adcded9ff9e17d87760bc52a9c5094db"
+    },
+    {
+      "bytes": 16889,
+      "path": "raw/source-go-modules.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d2bde7c86e4acc245cf90406c4f372e9d50038bfb73b35f64cfaadc5f67afe95"
+    },
+    {
+      "bytes": 1980,
+      "path": "retained-inputs.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "46b11be6879b3a84b24d0e3540d0f96a368eda24724c249fa06c3ec31126ac8f"
+    }
+  ],
+  "payload_bytes": 92074,
+  "schema_version": 1,
+  "text_only": true
+}
