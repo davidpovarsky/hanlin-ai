@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-08T05:05:39.554608+00:00",
+  "sourceCommit": "5f03fa404908d4408411e4ec2083225566a95f76",
+  "parent": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "tree": "4f94a41a9d634e64a411cd309c518b84380e6f41",
+  "allowedChangedPaths": [
+    "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+    "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "Scripts/Audit/miniapp-manifest-contracts.mjs",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md",
+    "docs/miniapp-sdk/source-inventory.json"
+  ],
+  "all23287BaselinePathsPreserved": true,
+  "workingTreeClean": true,
+  "reviewSHA256": "e9a65b29ac02bac63d1c57653390b22fe4d837c5709c2954377cfb36ea8a80b3",
+  "nativeExecutions": 0
+}

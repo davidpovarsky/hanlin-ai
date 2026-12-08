@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-08T05:02:07.868643+00:00",
+  "durationSeconds": 0.8524916060268879,
+  "command": [
+    "node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--write"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-system-surface-catalog-3be487f3",
+  "returncode": 0,
+  "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceOnly": true,
+  "nativeExecutions": 0
+}

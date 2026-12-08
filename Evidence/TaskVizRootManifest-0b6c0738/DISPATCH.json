@@ -1,0 +1,22 @@
+{
+  "atUTC": "2026-12-08T05:22:44.926596+00:00",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+  "pid": 44070,
+  "pgid": 44070,
+  "uid": 501,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/controller/run_native.py",
+    "--phase",
+    "root",
+    "--peer-reserve-bytes",
+    "15032385536"
+  ],
+  "planSHA256": "a73431343a43f04b9c56dee3103d8b751c9eae28e8ccf09811cf9e9c647febe0",
+  "processInventorySHA256": "ab989b25cd0e4972f769aac808373a2d6fee8ade300af1b7015057c30c64a83d",
+  "processCountsDiagnosticOnly": true,
+  "peerReserveBytes": 15032385536,
+  "peerForecastBasis": "Conservative14GiB floor retained after latest original-inbox releases; current own phase128MiB. No unrelated host quiet condition.",
+  "admission": "Root approved exact packetba77 and one root0b6 declaration30/27/128MiB; no resolve/product/tests/simulator"
+}

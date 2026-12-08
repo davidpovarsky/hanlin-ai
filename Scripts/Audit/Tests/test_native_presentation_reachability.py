@@ -74,9 +74,79 @@ class NativePresentationReachabilityTests(unittest.TestCase):
         self.assertIn("notificationHostDelegate", self.value["paths"]["notification"]["refs"])
         self.assertIn("notificationAIHostDelegate", self.value["paths"]["notification"]["refs"])
 
+
+    def test_openui_is_a_share_only_variant_of_the_existing_four_routes(self):
+        routes = self.native["resultRoutes"]
+        variants = routes["interactiveShare"]["contentVariants"]
+        self.assertEqual(set(variants), {"widget", "openUI"})
+        rich = variants["openUI"]
+        self.assertEqual(rich["contentType"], "openUI")
+        self.assertEqual(rich["allowedKinds"], ["share"])
+        self.assertEqual(rich["metadata"],
+                         ["contentType", "sourcePath", "profileID", "profileVersion", "resultStateKey"])
+        for name in ["legacyShow", "confirmedSnippet", "exactResultLookup"]:
+            self.assertNotIn("contentVariants", routes[name])
+        self.assertEqual(self.native["engines"], ["expo-widgets", "scriptwidget"])
+        self.assertIn("HanlinRichUI.OpenUIBlock", rich["admission"])
+        self.assertIn("pinned profile", rich["admission"])
+        self.assertIn("Form submission rules", rich["limitations"])
+        for variant in variants.values():
+            self.assertEqual(variant["status"], "source-wired")
+            self.assertFalse(variant["canonicalHostRuntimePassthroughEstablished"])
+            self.assertFalse(variant["realSurfaceE2E"])
+            self.assertIsNone(variant["onDeviceProof"])
+        rendered = audit.markdown(self.value)
+        self.assertIn("### Prepare MiniApp Share: openUI", rendered)
+        self.assertNotIn("### Run MiniApp Snippet: openUI", rendered)
+        self.assertIn(rich["limitations"], rendered)
+        sources = audit.TrackedSources(ROOT)
+        for key in rich["refs"]:
+            ref = self.value["sourceRefs"][key]
+            data = sources.read_bytes(ref["file"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), ref["sha256"])
+            self.assertIn(ref["anchor"], data.decode("utf-8"))
+
+    def test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries(self):
+        sources = audit.TrackedSources(ROOT)
+
+        def source(key):
+            return sources.read_text(self.value["sourceRefs"][key]["file"])
+
+        upper = source("nativeOpenUIDurableDraft")
+        self.assertIn("validateState: { try presentation.validateRendererState($0, lease: lease) }", upper)
+        self.assertIn("prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)", upper)
+        self.assertIn("try await inputScope.commitPendingChanges(for: [part])", upper)
+        self.assertIn("try self.requireCurrent(lease, renderer: expectedRenderer)", upper)
+        self.assertIn("guard !isRetired else { return lease }", upper)
+        output = source("nativeOpenUIResultKey")
+        self.assertIn("$0.key.utf8.elementsEqual(resultStateKey.utf8)", output)
+        self.assertIn("throw HanlinNativePresentationError.outputUnavailable", output)
+        self.assertIn("return try platformValue(value, limits: limits)", output)
+        executor = source("nativeOutputSchemaBeforeTerminal")
+        confirm = executor.split("public static func confirm(", 1)[1].split("public static func cancel(", 1)[0]
+        self.assertLess(confirm.index("guard let validateOutput else"),
+                        confirm.index("try validateOutput(schema, output)"))
+        self.assertLess(confirm.index("try validateOutput(schema, output)"),
+                        confirm.index("state.terminal = .completed"))
+        adapter = source("nativeOutputSchemaValidation")
+        self.assertIn("HanlinSchemaValidation(schemaJSON: schema.canonicalJSONData())", adapter)
+        self.assertIn("output.jsonValue(destination: .javaScriptBinary64).canonicalJSONData(limits: .canonical)", adapter)
+        declaration = source("nativeOpenUIShareOnly")
+        self.assertIn("guard allowedKinds == [.share]", declaration)
+        request_file = source("nativeShareRequestFile")
+        self.assertIn("store.materializePreparedRequestArtifact(", request_file)
+        self.assertIn("file.removedOnCompletion = false", request_file)
+        rich = self.native["resultRoutes"]["interactiveShare"]["contentVariants"]["openUI"]
+        self.assertIn("missing output is unavailable", rich["stateAndResult"])
+        self.assertIn("explicitly present null is a value", rich["stateAndResult"])
+        self.assertIn("before the original terminal write", rich["outputSchema"])
+
     def test_removed_native_intent_or_share_adapter_fails_source_admission(self):
         original = audit.TrackedSources.read_bytes
-        for key in ["nativeSharePrepare", "nativeGetResult", "miniAppsSharePrincipal"]:
+        for key in ["nativeSharePrepare", "nativeGetResult", "miniAppsSharePrincipal",
+                    "nativeShareRequestFile", "nativeOpenUIDeclaration", "nativeOpenUIProfile",
+                    "nativeOpenUIDurableDraft", "nativeOpenUIInputACK", "nativeOpenUIResultKey",
+                    "nativeOutputSchemaValidation"]:
             ref = self.value["sourceRefs"][key]
             expected = ref["anchor"].encode()
 
