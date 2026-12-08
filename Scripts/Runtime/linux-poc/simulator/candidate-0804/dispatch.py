@@ -29,7 +29,7 @@ REPO = POC_SOURCE.parent.parent.parent
 REVISION = "12384d711b95fce50da5ec43acba78e3be45c0b6"
 UPSTREAM = "https://github.com/swipt-automation/SwiptermKit.git"
 UPSTREAM_MANIFEST = "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
-WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3"
+WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4"
 CHECKS = ["rootfs_hash", "jitless", "rootfs_install", "native_boot", "process_pty_exit", "file_roundtrip",
           "host_mount_boundary", "cancel_process", "suspend_resume", "shutdown", "simulator_poc"]
 UUID_RE = re.compile(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}")
@@ -113,12 +113,12 @@ def git_read(directory, args, env):
 def validate_source(spec_path, controller, work):
     require(re.fullmatch(r"[0-9a-f]{40}", controller), "full frozen controller commit required")
     spec = read_json(spec_path, 128 * 1024)
-    require(spec.get("schema") == 3 and spec.get("purpose") == "root-owned-original-simulator-0804-r3-dispatch" and
+    require(spec.get("schema") == 4 and spec.get("purpose") == "root-owned-original-simulator-0804-r4-dispatch" and
             spec.get("workspace") == WORKSPACE and str(work) == WORKSPACE and
-            spec.get("packageRevision") == REVISION and spec.get("attempt") == 3,
+            spec.get("packageRevision") == REVISION and spec.get("attempt") == 4,
             "explicit frozen source/workspace/pin/attempt required")
     require(spec.get("limits") == {"campaign_seconds": 650, "active_seconds": 600, "cleanup_seconds": 45,
-            "resolver_seconds": 120, "readiness_seconds": 120, "test_seconds": 300,
+            "resolver_seconds": 120, "readiness_seconds": 240, "test_seconds": 300,
             "xctest_seconds": 90, "jobs": 2, "workspace_allocated_bytes": 2 * GiB,
             "simulator_allocated_bytes": 2 * GiB, "owned_group_rss_bytes": 4 * GiB,
             "host_free_disk_bytes": 6 * GiB}, "fixed operation limits changed")
@@ -148,7 +148,7 @@ def validate_source(spec_path, controller, work):
             base["candidate"]["originalManifestSHA256"] == UPSTREAM_MANIFEST, "original preparation identity changed")
     require(digest(HERE.parent / "Package.swift") == base["baselinePackageManifestSHA256"] and
             digest(HERE.parent / "Package.resolved") == base["baselineResolvedSHA256"], "historical0801 manifest/lock changed")
-    # The original preparation and prior receipts stay historical. Both R3 argv
+    # The original preparation and prior receipts stay historical. Both R4 argv
     # lists are explicit and bound to the new workspace, never inherited with
     # prior output paths. No alternate resolver or fallback is selected.
     resolver = ["/usr/bin/xcrun", "swift", "package", "--package-path", WORKSPACE,
@@ -161,7 +161,7 @@ def validate_source(spec_path, controller, work):
                 "--resolver-fingerprint-checking", "strict", "--enable-signature-validation",
                 "--verbose", "-j", "2", "resolve"]
     test = [value.replace(base["workspace"], WORKSPACE) for value in base["commandsNotExecuted"]["test"]]
-    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R3 resolver/test argv differs")
+    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R4 resolver/test argv differs")
     require("--disable-sandbox" not in resolver and "/usr/bin/sandbox-exec" not in resolver,
             "original SwiftPM sandbox must remain enabled without an extra outer profile")
     network = spec.get("networkScope", {})
@@ -191,7 +191,7 @@ class Operation:
         self.device_observation_at = 0.0
         self.state = {"schema": 1, "status": "FAILED", "purpose": spec["purpose"], "started_at": started_at,
                       "source": source_proof, "workspace": str(work), "controller_pid": os.getpid(),
-                      "package_revision": REVISION, "attempt": 3, "automatic_retry": False,
+                      "package_revision": REVISION, "attempt": 4, "automatic_retry": False,
                       "physical_device_acceptance": False, "product_acceptance": False,
                       "G0_accepted": False, "G1_accepted": False, "security_clearance": False,
                       "distribution_allowed": False, "network_scope": spec["networkScope"]}
@@ -496,7 +496,7 @@ class Operation:
         self.phase = "single-owned-simulator-boot"
         # The original documented -b operation boots once if required and waits
         # for that device only. Never -c, reboot, erase, delete or another target.
-        self.guarded(["/usr/bin/xcrun", "simctl", "bootstatus", udid, "-b"], "simulator-readiness", 120)
+        self.guarded(["/usr/bin/xcrun", "simctl", "bootstatus", udid, "-b"], "simulator-readiness", 240)
         require(self.select_own(self.list_devices("simulator-ready-identity")).get("state") == "Booted", "owned Simulator did not reach Booted")
 
     def validate_results(self):
