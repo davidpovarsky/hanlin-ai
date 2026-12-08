@@ -198,11 +198,11 @@ public enum HanlinNativePresentationError: Error, LocalizedError, Sendable {
 
     public var errorDescription: String? {
         switch self {
-        case .unavailable: "This native presentation is unavailable in the current installed package."
-        case .invalidRequest: "The native presentation input could not be read."
-        case .invalidAction: "The native presentation does not declare this action."
-        case .staleProgram: "The native presentation changed. Open it again to use the current version."
-        case .invalidState: "The native presentation returned invalid state."
+        case .unavailable: String(localized: "This native presentation is unavailable in the current installed package.", table: "HanlinAppIntents")
+        case .invalidRequest: String(localized: "The native presentation input could not be read.", table: "HanlinAppIntents")
+        case .invalidAction: String(localized: "The native presentation does not declare this action.", table: "HanlinAppIntents")
+        case .staleProgram: String(localized: "The native presentation changed. Open it again to use the current version.", table: "HanlinAppIntents")
+        case .invalidState: String(localized: "The native presentation returned invalid state.", table: "HanlinAppIntents")
         case .staleAction: String(localized: "The MiniApp changed after this control was displayed. Try the current control again.", table: "HanlinAppIntents")
         case .outputUnavailable: String(localized: "This MiniApp has not supplied a result to confirm.", table: "HanlinAppIntents")
         case .outputSchemaUnavailable: String(localized: "This MiniApp's result requirements could not be checked.", table: "HanlinAppIntents")

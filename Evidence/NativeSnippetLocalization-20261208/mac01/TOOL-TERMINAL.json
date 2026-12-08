@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_162ddfeb0822",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796766317.7695827,
+    "started_at": "2026-12-08T21:45:17.851839+00:00",
+    "finished_at": "2026-12-08T21:45:25.451900+00:00",
+    "duration_s": 7.6,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 220,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"TESTS_STARTED\", \"controllerPID\": 67979, \"testPID\": 67993, \"testPGID\": 67993, \"authoritySHA256\": \"5d29a6550517f3d801dbbc924b2a5ece617c5511968397b6d908c998ea46141d\"}\n{\"status\": \"PASS\", \"exit\": 0, \"cases\": [\"test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) ... ok\", \"test_unselected_table_is_absent_and_stale_selected_projection_is_rejected (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected) ... ok\"], \"summary\": [\"Ran 2 tests in 4.960s\", \"OK\"], \"elapsedSeconds\": 5.146097207907587, \"rawLogSHA256\": \"64d2c26d996383c8dfe666f3ec0501b754a61d347d36a8a7c72c9d6655b63587\", \"resultSHA256\": \"77366d1e6f6bbd2f07170ca04705840da50d36b19a261265d3f507502c41bb28\", \"signalsSent\": [], \"ownedProcessGroupRows\": [], \"sourcesUnchanged\": true}"
+  }
+}

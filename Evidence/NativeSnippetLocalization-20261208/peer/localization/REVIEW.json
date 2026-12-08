@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEW_COMPLETE_NO_CODE_BLOCKER_DOCUMENTATION_CORRECTION_REQUESTED",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root",
+  "baseCommit": "f0ad12454cc654a9954d829002de10fb8d76ff90",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-native-snippet-localization-3be487f3",
+  "scope": "Six-file localization-only change; full diff read, exact original source reversal, canonical/projection records and English/Hebrew/Simplified Chinese copy. No tests or native execution.",
+  "diff": {
+    "bytes": 36866,
+    "sha256": "8149299b62bd8a6bc808bf029c04fbc1d143923923e0b0086d24e4f1e77d1686"
+  },
+  "candidateFiles": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "bytes": 21782,
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40",
+      "mode": "0o664"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "bytes": 40848,
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+      "mode": "0o664"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 756714,
+      "sha256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65",
+      "mode": "0o664"
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 6638,
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "mode": "0o664"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 60414,
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "mode": "0o664"
+    },
+    {
+      "path": "Docs/SDK/HanlinAppIntentsLocalization.md",
+      "bytes": 4671,
+      "sha256": "6789352e18784fa984e4dd06ac473f9d58f6b3ce894225a5c981e701295c7049",
+      "mode": "0o664"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-snippet-localization01/IMPACT-PLAN.json",
+      "bytes": 2469,
+      "sha256": "f26b9cf0acfd74c26d3193bf874435282c64a1a4b0f934140751718297d20dbb"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-snippet-localization01/SOURCE-DELTA.json",
+      "bytes": 7258,
+      "sha256": "ae50fd2263d8b4be8ea8bc85706e6c4829e5b58370d4807d6f36a9a8214e31ee"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-snippet-localization01/SOURCE-RESULT.json",
+      "bytes": 2045,
+      "sha256": "845cf279234fa8bf6be24ddb01eec40b6086db40c7b3c7e49e943f34dfb2c244"
+    }
+  ],
+  "independentChecks": [
+    "Six current file hashes and their Git f0ad source hashes match SOURCE-RESULT.",
+    "Sixteen view replacement groups reverse exactly to the original Git blob, preserving request fields/defaults, public signatures, intent identities/discoverability/modes, command bodies, retry behavior and accessibility identifier.",
+    "Five native-error message wrappers reverse exactly; enum cases, state and routing remain unchanged.",
+    "The generator has only one nineteen-key constant block added; removing it restores the original file exactly. No generator execution.",
+    "All 1,445 original canonical records and 82 original projected records are unchanged, with catalog metadata unchanged.",
+    "Seventeen new canonical records plus existing Try again and Value yield 101 total projected keys. Text was already projected. Every projected record equals its canonical record.",
+    "Read all nineteen new projected en/he/zh-Hans values and their translated state. No placeholder or substantive meaning mismatch found.",
+    "Text/LocalizedStringResource use the existing HanlinAppIntents table convention; ContentUnavailableView label builder keeps the existing title/icon/description and the retry closure is unchanged."
+  ],
+  "findings": [
+    {
+      "id": "DOC_CURRENT_COUNTS_AND_BUNDLE_SCOPE",
+      "severity": "documentation",
+      "path": "Docs/SDK/HanlinAppIntentsLocalization.md",
+      "detail": "Opening present-tense text still says twenty metadata resources, describes the generator as deriving eighteen required keys, and says all other SDK text uses HanlinLocalization.bundle. The new native messages use HanlinAppIntents and the current projection has 101 keys.",
+      "requested": "Qualify initial counts as historical, state current 101-key projection and current native host-table scope, retaining historical evidence links and native extraction/runtime/RTL limits.",
+      "codeBlocker": false,
+      "status": "OPEN"
+    }
+  ],
+  "limits": [
+    "This is source review, not Swift/AppIntent compilation or metadata extraction.",
+    "Actual bundle selection/localized native UI/RTL remain untested here.",
+    "Root owns the two affected original installer cases and generator check; their fresh results were not yet reviewed.",
+    "Lower19/Share11/Source59/full-host native acceptance is unchanged.",
+    "Worktree source modes observed 0664; Git executable-bit semantics are distinct."
+  ],
+  "actions": {
+    "productEdits": 0,
+    "testReplay": 0,
+    "generatorInvocation": 0,
+    "MacCalls": 0
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-08 21:46:13 UTC",
+  "reviewer": "/root/presentation_sdk",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_PORTABLE_INPUT_AND_SELECTOR_SCOPE",
+  "sourceDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-snippet-localization-portable-source01",
+  "scope": "Independent source and retained-evidence review only. No test replay, candidate module import, installer/helper execution, Mac call or admission.",
+  "inputs": {
+    "PLAN.json": {
+      "sha256": "3b9d6faaa90954498bc7cd239d4c472404922a5de656281768cf0b1fcdb9369a",
+      "bytes": 4356
+    },
+    "CONTENTS.json": {
+      "sha256": "7483a3d7ff09e43317b7018bb942c6ade8bb2d41f027fbc553b555315cef408f",
+      "bytes": 4642
+    },
+    "SOURCE-MANIFEST.json": {
+      "sha256": "0a0983fd2d6231f1faf115229a9712411cf8a89bdb9754c3a2c7a8a0bf328d18",
+      "bytes": 4248
+    },
+    "SOURCE-PACKET.tar.gz": {
+      "sha256": "b00552deccea0fe142b0a72bbe34538f36cef61d36cff54050606a5b528b7843",
+      "bytes": 117584
+    },
+    "EXECUTION-RECIPE.json": {
+      "sha256": "8679c015a04f0e0e9bea6664e4cb43495e69829c8539966a884e35e9d1228ba3",
+      "bytes": 3261
+    },
+    "INPUT-CLOSURE.json": {
+      "sha256": "9737cd60a900d560a5a5e553e662aab39cbec900bd03abe19d4ed917bb127843",
+      "bytes": 2217
+    },
+    "DISCOVERY.json": {
+      "sha256": "7dd79cc2adce03fa4a175fb9dc5ab55356807f81ffa213ed950c307d7cc436b1",
+      "bytes": 1977
+    }
+  },
+  "independentCustody": {
+    "inventoryRowsVerified": 24,
+    "sourceFiles": 7,
+    "sourceBytes": 934584,
+    "sourceTreeExact": true,
+    "tarMembers": 8,
+    "tarRegularOnly": true,
+    "tarUniqueExactSet": true,
+    "tarExtractionPerformed": false,
+    "exactBytesAndPhysicalModes": true,
+    "originalFourFilesEqualBaseGitBlobs": true,
+    "baseCommit": "f0ad12454cc654a9954d829002de10fb8d76ff90",
+    "ownerWorktreeBytesAndModesExact": true,
+    "gitModesDistinctFromPhysicalModes": "100644 versus 0664 and 100755 versus 0775 are recorded separately; no normalization was applied.",
+    "reviewedOverlay": [
+      "generate_app_intents_resources.py 2b37a216",
+      "canonical Localizable.xcstrings 9acf72e2",
+      "projected HanlinAppIntents.xcstrings 5e4a8e9e"
+    ]
+  },
+  "sourceReads": {
+    "complete": [
+      "Scripts/SDK/tests/test_app_intents_install.py",
+      "Scripts/SDK/tests/test_install.py",
+      "Scripts/SDK/install.py",
+      "Scripts/SDK/generate_app_intents_resources.py"
+    ],
+    "boundedOriginalDependency": "native_artifacts.py module imports/constants and managed_source_outputs() lines 284–301. Its entire byte/hash/mode identity equals original2e608; no native artifact function was executed.",
+    "catalogScope": "Both full catalog bytes/hash/modes match the previously reviewed localization overlay; no additional translation or generator run was performed here."
+  },
+  "findings": [],
+  "inputClosure": [
+    {
+      "edge": "test_app_intents_install → test_install",
+      "assessment": "The selected class subclasses unittest.TestCase, constructs SDKInstallTests only as its fixture helper, calls setUp and registers doCleanups. It does not inherit or select the base class test methods."
+    },
+    {
+      "edge": "test_install → install",
+      "assessment": "Existing importlib loader resolves the sibling original install.py. The entire helper/test files are preserved; no substitute installer is introduced."
+    },
+    {
+      "edge": "selected test setup → generate_app_intents_resources",
+      "assessment": "The unchanged fixture loads the original generator constants, copies its exact source, and supplies all current KEYS with en/he/zh-Hans fixture translations. Both real catalogs are supplied for the separate original --check."
+    },
+    {
+      "edge": "install.prepare_checkout → reset_generated → native_artifacts.managed_source_outputs",
+      "assessment": "On an update the installer imports its own sibling native_artifacts.py. With no .hanlin-sdk/native-artifacts-installed.json, the original function returns {} before loading any catalog or artifact state. Exact2e608 closes this dependency without a replacement module."
+    },
+    {
+      "edge": "original fixture → external tools",
+      "assessment": "The fixture creates its own local Git repository, Package.swift, generate_manifest.py and Swift marker sources. Installer manifest evaluation calls swift package dump-package on this local fixture. Actual Swift/Git/Python availability remains a separate execution prerequisite."
+    },
+    {
+      "edge": "unselected test methods",
+      "assessment": "The dynamic-package-boundaries import and project graph file reads occur only inside unselected SDKInstallTests methods. No __init__.py is needed for the original namespace-package class selector from source cwd."
+    }
+  ],
+  "selectedCases": [
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+  ],
+  "selectorProof": {
+    "classBase": [
+      "unittest.TestCase"
+    ],
+    "methodCount": 2,
+    "staticMethodNames": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "importOnlyDiscoverySHA256": "7dd79cc2adce03fa4a175fb9dc5ab55356807f81ffa213ed950c307d7cc436b1",
+    "retainedDiscoveryReturncode": 0,
+    "retainedDiscoveryCount": 2,
+    "retainedDiscoveryExecuted": false,
+    "reviewerDiscoveryReplay": false
+  },
+  "originalAssertions": [
+    "Both selected HanlinWidgetUI and HanlinApplication install the table; source path and byte equality and installed check must hold.",
+    "Updating the immutable fixture pin updates the projected table; deletion of the installed table is rejected as an actual source edit.",
+    "HanlinAgentCore leaves the unselected host table and canonical catalog absent while its installation remains valid.",
+    "A deliberately stale selected projection must raise the original projection-is-stale error and must not retain an installed receipt state."
+  ],
+  "executionBoundary": {
+    "recipeOnly": true,
+    "newControllerSupplied": false,
+    "stageAndTestsAuthorized": false,
+    "rootAdmission": null,
+    "declaredBounds": {
+      "authority": "Root current task explicitly retains this existing operational recipe; the exact failed historical inline launcher is not present in the retained directory. No byte-identical launcher claim is made.",
+      "outerSeconds": 220,
+      "ownedGroupCleanupSeconds": 5,
+      "testTimeoutSeconds": 180
+    },
+    "actualMacToolchainResourceStageClosure": "Unbound in this frozen packet. Root owns any later execution and evidence.",
+    "environment": "Owned HANLIN_SDK_TEST_ROOT/TMPDIR and original module-cache hooks; HOME/global Git/SwiftPM unchanged. These hooks do not prove complete shared-cache isolation.",
+    "noNativeArtifactInstallOrProductBuild": "The selected fixtures declare no binary targets and exercise installation/projection of local fixture sources. No AppIntent extraction, simulator or real UI acceptance is supplied by this packet."
+  },
+  "historicalEvidence": {
+    "GCPPreexecFailure": "job_ec05bd23fb75 failed at swift --version before generator check or tests. Original PREEXEC-FAILURE246a remains unchanged.",
+    "separateGeneratorCheck": "Original GENERATOR-CHECK4495951b records return0 at2026-12-08T21:30:42.926064+00:00; this is separate from the two-test result.",
+    "actualPacketTestsRun": 0,
+    "reviewerTestsRun": 0
+  },
+  "limitations": [
+    "This source review does not qualify a materializer, launcher, actual child/process closure or resource allocation.",
+    "A later two-method PASS would establish these original fixture installation/projection assertions only; native metadata, mounted UI, RTL, physical-device and release gates remain separate.",
+    "No byte-identical historical inline launcher is claimed because it was not retained; 180/5/220 is the explicitly supplied operational recipe."
+  ],
+  "reviewerLocalPreparationNote": "The first receipt-construction expression referenced an unavailable JavaScript TextEncoder and stopped before any file write. The second uses the already-read exact index byte sizes; no candidate code or test ran.",
+  "recommendation": "Source packet and exact two-method class selector are suitable for root's separately admitted original fixture run, subject to its actual toolchain, source, capacity and closure gates."
+}

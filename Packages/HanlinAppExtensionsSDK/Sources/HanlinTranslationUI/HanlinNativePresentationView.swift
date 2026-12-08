@@ -40,12 +40,18 @@ public struct HanlinNativePresentationView: View {
                 }
                 AnyView(child)
             } else {
-                Text("The native presentation returned an invalid view.")
+                Text("The native presentation returned an invalid view.", tableName: "HanlinAppIntents")
             }
         case let .failure(message):
-            ContentUnavailableView("MiniApp", systemImage: "exclamationmark.triangle", description: Text(message))
+            ContentUnavailableView {
+                Label { Text("MiniApp", tableName: "HanlinAppIntents") } icon: {
+                    Image(systemName: "exclamationmark.triangle")
+                }
+            } description: {
+                Text(message)
+            }
         case .legacy:
-            Text("This presentation requires an active native renderer.")
+            Text("This presentation requires an active native renderer.", tableName: "HanlinAppIntents")
         }
     }
 }
@@ -97,7 +103,9 @@ public struct HanlinNativePresentationContentView: View {
             if let error {
                 Text(error).foregroundStyle(.red)
                     .accessibilityIdentifier("hanlin.nativePresentation.error")
-                Button("Try again") { Task { await execute() } }
+                Button { Task { await execute() } } label: {
+                    Text("Try again", tableName: "HanlinAppIntents")
+                }
                     .disabled(isLoading)
             }
             if let prepared {
@@ -171,7 +179,7 @@ public struct HanlinNativePresentationContentView: View {
 }
 
 public struct HanlinNativeSnippetEntity: AppEntity {
-    public static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "MiniApp snippet")
+    public static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("MiniApp snippet", table: "HanlinAppIntents"))
     public static let defaultQuery = HanlinNativeSnippetEntityQuery()
     public let id: String
     public let displayName: String
@@ -227,13 +235,13 @@ public struct HanlinShowMiniAppSnippetIntent: AppIntent {
     }
     #endif
 
-    public static let title: LocalizedStringResource = "Show MiniApp Snippet"
-    public static let description = IntentDescription("Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.")
+    public static let title: LocalizedStringResource = LocalizedStringResource("Show MiniApp Snippet", table: "HanlinAppIntents")
+    public static let description = IntentDescription(LocalizedStringResource("Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.", table: "HanlinAppIntents"))
     public static let openAppWhenRun = false
 
-    @Parameter(title: "MiniApp") public var miniApp: HanlinNativeSnippetEntity
-    @Parameter(title: "Text", default: "") public var text: String
-    @Parameter(title: "Parameters JSON", default: "{}") public var parametersJSON: String
+    @Parameter(title: LocalizedStringResource("MiniApp", table: "HanlinAppIntents")) public var miniApp: HanlinNativeSnippetEntity
+    @Parameter(title: LocalizedStringResource("Text", table: "HanlinAppIntents"), default: "") public var text: String
+    @Parameter(title: LocalizedStringResource("Parameters JSON", table: "HanlinAppIntents"), default: "{}") public var parametersJSON: String
 
     public init() {}
 
@@ -263,9 +271,9 @@ public struct HanlinRunMiniAppSnippetIntent: AppIntent {
         "Runs an interactive MiniApp snippet and returns its result after you confirm.", table: "HanlinAppIntents"))
     public static let supportedModes: IntentModes = .background
 
-    @Parameter(title: "MiniApp") public var miniApp: HanlinNativeSnippetEntity
-    @Parameter(title: "Text", default: "") public var text: String
-    @Parameter(title: "Parameters JSON", default: "{}") public var parametersJSON: String
+    @Parameter(title: LocalizedStringResource("MiniApp", table: "HanlinAppIntents")) public var miniApp: HanlinNativeSnippetEntity
+    @Parameter(title: LocalizedStringResource("Text", table: "HanlinAppIntents"), default: "") public var text: String
+    @Parameter(title: LocalizedStringResource("Parameters JSON", table: "HanlinAppIntents"), default: "{}") public var parametersJSON: String
 
     public init() {}
 
@@ -305,10 +313,10 @@ public struct HanlinNativePresentationSnippetIntent: SnippetIntent {
     }
     #endif
 
-    public static let title: LocalizedStringResource = "MiniApp Native Result"
+    public static let title: LocalizedStringResource = LocalizedStringResource("MiniApp Native Result", table: "HanlinAppIntents")
     public static let isDiscoverable = false
     public static let supportedModes: IntentModes = .background
-    @Parameter(title: "Native presentation") public var requestJSON: String
+    @Parameter(title: LocalizedStringResource("Native presentation", table: "HanlinAppIntents")) public var requestJSON: String
     public init() { requestJSON = "{}" }
     public init(request: HanlinNativePresentationRequest) throws {
         requestJSON = String(decoding: try JSONEncoder().encode(request), as: UTF8.self)
@@ -356,10 +364,10 @@ public struct HanlinNativePresentationActionIntent: AppIntent {
     }
     #endif
 
-    public static let title: LocalizedStringResource = "Update MiniApp Snippet"
+    public static let title: LocalizedStringResource = LocalizedStringResource("Update MiniApp Snippet", table: "HanlinAppIntents")
     public static let isDiscoverable = false
     public static let openAppWhenRun = false
-    @Parameter(title: "Native action") public var commandJSON: String
+    @Parameter(title: LocalizedStringResource("Native action", table: "HanlinAppIntents")) public var commandJSON: String
     public init() { commandJSON = "{}" }
     public init(command: HanlinWidgetActionCommand) throws {
         commandJSON = String(decoding: try JSONEncoder().encode(command), as: UTF8.self)
@@ -385,11 +393,11 @@ public struct HanlinNativePresentationToggleIntent: SetValueIntent {
     }
     #endif
 
-    public static let title: LocalizedStringResource = "Set MiniApp Snippet Value"
+    public static let title: LocalizedStringResource = LocalizedStringResource("Set MiniApp Snippet Value", table: "HanlinAppIntents")
     public static let isDiscoverable = false
     public static let openAppWhenRun = false
-    @Parameter(title: "Native action") public var commandJSON: String
-    @Parameter(title: "Value") public var value: Bool
+    @Parameter(title: LocalizedStringResource("Native action", table: "HanlinAppIntents")) public var commandJSON: String
+    @Parameter(title: LocalizedStringResource("Value", table: "HanlinAppIntents")) public var value: Bool
     public init() { commandJSON = "{}"; value = false }
     public init(command: HanlinWidgetActionCommand, value: Bool) throws {
         commandJSON = String(decoding: try JSONEncoder().encode(command), as: UTF8.self)
