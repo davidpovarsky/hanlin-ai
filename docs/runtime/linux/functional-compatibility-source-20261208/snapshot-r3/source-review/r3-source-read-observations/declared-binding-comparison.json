@@ -1,0 +1,108 @@
+{
+  "kind": "read-only-review-observation",
+  "data": {
+    "kind": "source-review-declared-binding-comparison",
+    "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "inputRoot": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3",
+    "declaredCount": 23,
+    "uniquePaths": 23,
+    "allDeclaredPathsRelativeAndBounded": true,
+    "peerReviewSHA256": "9b687dbcb0c3a43524ef7659afeabc7c4166c9ff7fb1721c24ecb09a41a46428",
+    "peerClosureRootAndHashMatch": true,
+    "declaredChecks": [
+      {
+        "path": "community/APKINDEX",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/APKINDEX.tar.gz",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/DESCRIPTION",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/authentication.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/index.signature",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/index.signed.gz",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/verify.stderr",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "community/verify.stdout",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "comparison/catalog-invariance.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "comparison/full-index-delta.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "main/APKINDEX",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "main/APKINDEX.tar.gz",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "main/DESCRIPTION",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "main/authentication.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "original-update/apk-update.command.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "original-update/apk-update.stderr",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "original-update/apk-update.stdout",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "original-update/cli.admission.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "original-update/indexes.request.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "original-update/inputs-before.json",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "snapshot-origin.json",
+        "derivedOriginMatches": true
+      },
+      {
+        "path": "trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+        "bytesAndHashMatchPeer": true
+      },
+      {
+        "path": "trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+        "bytesAndHashMatchPeer": true
+      }
+    ]
+  }
+}
+
