@@ -1,0 +1,61 @@
+{
+  "status": "PASS_ONLY_TASKVIZ_REVISION_CHANGE",
+  "sourceCommit": "190b16a4667cd3baa770987fd8aefc0745a05f81",
+  "oldRawSHA256": "c80b5adfb5a633d07d0a6f0b516865fe7ebbc2b22d41d731993a36a091bd64e7",
+  "newRawSHA256": "d79e23bce9025fb9ed941b1465bdc332266ba9d82d8d7b56dd8900bff1cd8512",
+  "oldNativeRootPrefix": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source",
+  "newNativeRootPrefix": "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source",
+  "allowedNormalization": "Only strings exactly equal to or beginning with these observed source prefixes followed by/ are relocated; all original other JSON values and ordered arrays compared exactly",
+  "oldPrefixRebases": [
+    {
+      "path": "$.dependencies[0].fileSystem[0].path",
+      "before": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinPlatform",
+      "after": "<EXACT_NATIVE_SOURCE_ROOT>/Packages/HanlinPlatform"
+    },
+    {
+      "path": "$.dependencies[1].fileSystem[0].path",
+      "before": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinAgentSDK",
+      "after": "<EXACT_NATIVE_SOURCE_ROOT>/Packages/HanlinAgentSDK"
+    },
+    {
+      "path": "$.packageKind.root[0]",
+      "before": "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinPresentationSDK",
+      "after": "<EXACT_NATIVE_SOURCE_ROOT>/Packages/HanlinPresentationSDK"
+    }
+  ],
+  "newPrefixRebases": [
+    {
+      "path": "$.dependencies[0].fileSystem[0].path",
+      "before": "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source/Packages/HanlinPlatform",
+      "after": "<EXACT_NATIVE_SOURCE_ROOT>/Packages/HanlinPlatform"
+    },
+    {
+      "path": "$.dependencies[1].fileSystem[0].path",
+      "before": "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source/Packages/HanlinAgentSDK",
+      "after": "<EXACT_NATIVE_SOURCE_ROOT>/Packages/HanlinAgentSDK"
+    },
+    {
+      "path": "$.packageKind.root[0]",
+      "before": "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source/Packages/HanlinPresentationSDK",
+      "after": "<EXACT_NATIVE_SOURCE_ROOT>/Packages/HanlinPresentationSDK"
+    }
+  ],
+  "differences": [
+    {
+      "path": "$.dependencies[4].sourceControl[0].requirement.revision[0]",
+      "old": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+      "new": "c26ea9b07345e0950d2849830bb6e8883016d626"
+    }
+  ],
+  "oldCounts": {
+    "targets": 20,
+    "products": 12,
+    "dependencies": 8
+  },
+  "newCounts": {
+    "targets": 20,
+    "products": 12,
+    "dependencies": 8
+  },
+  "noGeneratedRootOrLockMutation": true
+}

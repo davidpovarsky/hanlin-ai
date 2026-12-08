@@ -1,0 +1,48 @@
+{
+  "atUTC": "2026-12-08T05:17:29.774973+00:00",
+  "reviewer": "/root",
+  "candidateSourceCommit": "190b16a4667cd3baa770987fd8aefc0745a05f81",
+  "integrationBase": "9b94a13dc964d214e19c950e2c5edf3d700bef65",
+  "originalUpstreamCommit": "c26ea9b07345e0950d2849830bb6e8883016d626",
+  "actualNativeLeaf": "PASS_DECLARATION_ONLY",
+  "directRootInspection": "Actual Mac result/raw/source bytes and mode read independently; all three observed PID/PGIDs36970/36980/36982 ABSENT_ESRCH.",
+  "rawPayloadFiles": 17,
+  "rawPayloadBytes": 76883,
+  "payloadBytesAndOriginalFilesystemModesVerified": true,
+  "rawResultSHA256": "b844eaa5f338691f10d0954eacf3954101d0dd9e71e61a41bf47fb5823c6cd49",
+  "rawDumpSHA256": "d79e23bce9025fb9ed941b1465bdc332266ba9d82d8d7b56dd8900bff1cd8512",
+  "semanticComparisonSHA256": "d1699c33467d9a31878531252f11a8db03de8dedcb10a4dfad746c004ba7efca",
+  "leafCounts": {
+    "sha256": "d79e23bce9025fb9ed941b1465bdc332266ba9d82d8d7b56dd8900bff1cd8512",
+    "bytes": 20976,
+    "name": "HanlinPresentationSDK",
+    "targets": 20,
+    "products": 12,
+    "dependencies": 8
+  },
+  "nativeChildSeconds": 0.9663539999164641,
+  "rootGeneration": {
+    "originalGeneratorUnchanged": true,
+    "nativeInputCount": 27,
+    "unchangedAcceptedInputs": 26,
+    "changedActualNativeLeafInputs": 1,
+    "rootPackageSHA256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+    "generatedProvenanceSHA256": "dbc7e40894c86b6dd03ce90f5c16e0f4c005bb85031d03e67dd2f3e3b76b0aa8",
+    "XcodeProjectUnchangedSHA256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+    "onlyRootSourceDelta": "TaskVisualizationKit revision6492b3bc to c26ea9b0",
+    "onlyProvenanceDelta": "PresentationSDK source manifest SHA256",
+    "products": 60,
+    "targets": 133,
+    "applicationSourceCount": 761,
+    "freshnessAndIdempotence": true
+  },
+  "scopesNotEstablished": [
+    "fresh native root declaration for generated4b77",
+    "dependency resolution/lock update",
+    "new Hanlin TaskVisualization consumer build/tests",
+    "mounted UI or physical acceptance",
+    "distribution"
+  ],
+  "priorEvidence": "Original upstream c26 selected11 geometry executions retain their scope and were not repeated. Core25 source371 original175 inputs remain unchanged by this dependency-pin graph change; full-consumer acceptance is not inferred.",
+  "remoteEncryptedArchiveClaim": false
+}

@@ -1,0 +1,44 @@
+{
+  "base": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+  "baseIsAncestor": true,
+  "branch": "fix/flow-overlay-pixel-clearance-c301f032-20261208",
+  "createdUTC": "2026-12-08T03:31:04.957173+00:00",
+  "fullDiff": "/mnt/development/projects/gsd-lorvex-final-c301f032/task-visualization-flow-pixel-validation-c301f032/shortcuts-handoff-c26-r1/6492b3bc-to-c26ea9b.patch",
+  "fullDiffSHA256": "962a25f963296dc68c678829e707afccf4631dd61f78aa87002fb5ada777c027",
+  "gsdNative": {
+    "failures": 1,
+    "gateNotReached": [
+      "other launcher styles",
+      "canonical editor",
+      "Hebrew",
+      "iPhone",
+      "MiniMap drag",
+      "window resize"
+    ],
+    "job": "job_3cedff86c347",
+    "originalContainment158": "passed for first floating style only",
+    "originalFullCanvas163": "failed:779.5<789.0",
+    "passes": 0,
+    "receiptSHA256": "cd74232d1ee03946877c5c035f080ca2296b7025d07dcb6695f9ddaf71645755",
+    "skips": 0,
+    "source": "ffdba8def5e78fffaaa5d4291c7563dba40e6c6f"
+  },
+  "integrationGate": "Review actual source diff and qualify your own exact host/runtime before changing a release lock. c26 is published, not general UI acceptance. Root owns final shared delivery integration.",
+  "packageManifestsAndOriginalWorkspaceBindingUnchanged": true,
+  "pending": "Host placement above original measured Flow selection footer; separate isolated source draft, not included in c26.",
+  "productDiff": "/mnt/development/projects/gsd-lorvex-final-c301f032/task-visualization-flow-pixel-validation-c301f032/shortcuts-handoff-c26-r1/6492b3bc-to-c26ea9b-product.patch",
+  "productDiffSHA256": "080b918d2914735f5e3c489b93b065d6423e73d84483e8dec0b5d87a9cae0d11",
+  "result": "SOURCE_HANDOFF_NOT_NATIVE_ACCEPTANCE",
+  "revision": "c26ea9b07345e0950d2849830bb6e8883016d626",
+  "source": "/mnt/development/projects/gsd-lorvex-final-c301f032/task-visualization-flow-pixel-clearance-c301f032",
+  "unit": {
+    "failures": 0,
+    "job": "job_1f40c5f3d6e3",
+    "passes": 11,
+    "receiptSHA256": "5d895917c6ca121b516c1215c88f8d526378b5096e9a413d785f54ca4169aff2",
+    "result": "PASSED",
+    "skips": 0,
+    "sourceFilesVerified": 97,
+    "starts": 11
+  }
+}

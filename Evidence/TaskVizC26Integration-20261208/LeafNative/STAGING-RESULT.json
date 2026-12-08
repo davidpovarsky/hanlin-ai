@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-08T05:03:41.828074+00:00",
+  "sourceCommit": "190b16a4667cd3baa770987fd8aefc0745a05f81",
+  "status": "EXACT_LEAF_AND_ORIGINAL_CONTROLLER_STAGED_BYTES_MODES_VERIFIED",
+  "packetSHA256": "91632efc831470684256cbc027ab6b633992c27a63b3ff1f82b05327d77d07df",
+  "payloads": [
+    "SOURCE-MANIFEST.json",
+    "source/Packages/HanlinPresentationSDK/Package.swift",
+    "controller/run_native.py",
+    "controller/phase_guard.py",
+    "controller/resource_probe.py",
+    "controller/RUN_CONFIG.json"
+  ],
+  "sourceFiles": 1,
+  "sourceMode": 436,
+  "rootAdmission": "FullPLAN7777/patchc290/configce8; one original leaf30 after fresh controller guards",
+  "noProductCompileOrTests": true
+}

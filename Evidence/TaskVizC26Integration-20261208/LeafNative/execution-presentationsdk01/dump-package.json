@@ -1,0 +1,1190 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "defaultLocalization" : "zh-Hans",
+  "dependencies" : [
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinplatform",
+          "path" : "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source/Packages/HanlinPlatform",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinagentsdk",
+          "path" : "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source/Packages/HanlinAgentSDK",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "hanlin-streaming-markdown",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/davidpovarsky/hanlin-streaming-markdown"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "a5b5448cbc375089618cf7d465c456501c759481"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "a2ui",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/a2ui-project/a2ui"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "task-visualization-kit",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/davidpovarsky/task-visualization-kit"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "c26ea9b07345e0950d2849830bb6e8883016d626"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "swiftsoup",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/scinfu/SwiftSoup"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "bba848db50462894e7fc0891d018dfecad4ef11e"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "uim-swift",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/e-suiss/uim-swift"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "c43082ca764fae39e3b4ebae644d93aa23a5070b"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "swift",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/phosphor-icons/swift"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "exact" : [
+              "2.1.0"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name" : "HanlinPresentationSDK",
+  "packageKind" : {
+    "root" : [
+      "/Users/m1/builds/hanlin-taskviz-c26-leaf-3be487f3/attempt01/source/Packages/HanlinPresentationSDK"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+    {
+      "options" : [
+
+      ],
+      "platformName" : "ios",
+      "version" : "27.0"
+    },
+    {
+      "options" : [
+
+      ],
+      "platformName" : "macos",
+      "version" : "26.0"
+    }
+  ],
+  "products" : [
+    {
+      "name" : "HanlinLocalization",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinLocalization"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinAgentActivityCore",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinAgentActivityCore"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinAgentActivityUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinAgentActivityUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinPresentationKit",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinPresentationKit"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinRichUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinRichUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinComponentKit",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinComponentKit"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinChatUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinChatUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinAgentTestingUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinAgentTestingUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinChatPresentation",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinChatPresentation"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinA2UI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinA2UI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinTaskVisualizationUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinTaskVisualizationUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinMiniAppsUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinMiniAppsUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : [
+    "6"
+  ],
+  "targets" : [
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinLocalization",
+      "packageAccess" : true,
+      "resources" : [
+        {
+          "path" : "Resources",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinMiniAppCore",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinMiniAppsUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinPresentationKit",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinChatPresentation",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinAgentActivityCore",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinAgentActivityCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinChatUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinAgentActivityUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinChatUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinAgentCore",
+            "HanlinAgentSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinHostContracts",
+            "HanlinAgentSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinAgentTestingUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinRichUI",
+      "packageAccess" : true,
+      "resources" : [
+        {
+          "path" : "Resources/OpenUI",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinRichUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "EsuissUI",
+            "uim-swift",
+            null,
+            {
+              "platformNames" : [
+                "ios",
+                "maccatalyst"
+              ]
+            }
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinComponentKit",
+      "packageAccess" : true,
+      "resources" : [
+        {
+          "path" : "Resources/ThirdParty",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinRichUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "SwiftStreamingMarkdown",
+            "hanlin-streaming-markdown",
+            null,
+            {
+              "platformNames" : [
+                "ios",
+                "maccatalyst"
+              ]
+            }
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinChatUI",
+      "packageAccess" : true,
+      "resources" : [
+        {
+          "path" : "CodeFences/Resources/HanlinCodeFenceAssets.json",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        },
+        {
+          "path" : "CodeFences/Resources/HanlinCodeFenceRenderer.js",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        },
+        {
+          "path" : "CodeFences/Resources/HanlinCodeFenceRenderer.css",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        },
+        {
+          "path" : "CodeFences/Resources/HanlinCodeFenceRenderer.js.LEGAL.txt",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        },
+        {
+          "path" : "CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinRichUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinChatUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "A2UISwiftCore",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "A2UISwiftUI",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "BasicCatalog",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "BasicCatalogSwiftUI",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "SwiftSoup",
+            "SwiftSoup",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinA2UI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinA2UI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "A2UISwiftCore",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "A2UISwiftUI",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "TaskVisualizationKit",
+            "task-visualization-kit",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinTaskVisualizationUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinTaskVisualizationUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinA2UI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "A2UISwiftCore",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "A2UISwiftUI",
+            "a2ui",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "TaskVisualizationKit",
+            "task-visualization-kit",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinTaskVisualizationUITests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinAgentActivityCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinAgentActivityCoreTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinLocalization",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinLocalizationTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinChatUI",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinChatUITests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinComponentKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinRichUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinComponentKitTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinAgentTestingUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinAgentCore",
+            "HanlinAgentSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinHostContracts",
+            "HanlinAgentSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinAgentTestingUITests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinPresentationKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinPresentationKitTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinChatPresentation",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinChatPresentationTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "6.2.0"
+  },
+  "traits" : [
+
+  ]
+}

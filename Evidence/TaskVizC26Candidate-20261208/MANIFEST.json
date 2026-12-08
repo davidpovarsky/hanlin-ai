@@ -1,0 +1,49 @@
+{
+  "baseCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "sourceSHA256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+  "onlyProductPath": "Packages/HanlinPresentationSDK/Package.swift",
+  "evidenceFiles": [
+    {
+      "path": "Candidate/SOURCE.json",
+      "sha256": "2bd0dde7ac5c22e1c72c20cc356e9e0f590365bc350dd724fabf20358733122d",
+      "bytes": 1020
+    },
+    {
+      "path": "Candidate/SOURCE.diff",
+      "sha256": "afc027bebb7a4e46aa6729fa05ae711ed80f4d649f3c285e99c7d9bca6465598",
+      "bytes": 906
+    },
+    {
+      "path": "Compatibility/PROPOSAL.md",
+      "sha256": "6dba97c7b728b1ceb755e18ab5545a747a7a9fd0792a89664314d98fe290e69d",
+      "bytes": 8809
+    },
+    {
+      "path": "Compatibility/REVIEW.json",
+      "sha256": "288224e9c39996743e2f6e130f239a415d287b1899e1897557d139a695edbe5e",
+      "bytes": 7486
+    },
+    {
+      "path": "Compatibility/6492b3bc-to-c26ea9b-product.patch",
+      "sha256": "080b918d2914735f5e3c489b93b065d6423e73d84483e8dec0b5d87a9cae0d11",
+      "bytes": 16897
+    },
+    {
+      "path": "Compatibility/handoff-gate.json",
+      "sha256": "485d70d7f7e659eb5733c84ec1b180dcc8c31d6a5dc2415c8f1c562fffdd631a",
+      "bytes": 2162
+    },
+    {
+      "path": "REMOTE-PIN.json",
+      "sha256": "7ec660d8c54c505f581fbc99326d1f5575110d8ead7b1a90978fe84e8afc9f04",
+      "bytes": 374
+    },
+    {
+      "path": "PRIOR-ORIGINAL-RECEIPT.json",
+      "sha256": "f1ff6718e3887587dc9e6dbca42318ebb9a457ba08fa5d6fdc3f73bef3e7a872",
+      "bytes": 395
+    }
+  ],
+  "nativeStatus": "NOT_RUN",
+  "generatedRootAndLocksChanged": false
+}
