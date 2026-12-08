@@ -1,0 +1,17 @@
+# Frozen source implementation review
+
+This adds only explicit VMM prepare/benchmark modes and a finite route adapter inside the existing standalone POC. No consumer compilation, prepare-only executable call, guest boot or benchmark sample has occurred. The proposed campaign remains subject to the parent dispatch gate.
+
+The original VMM functional body is byte-identical after its unchanged argument guard; the only preceding changes are explicit mode dispatch and a benchmark-root-derived run ID. The native canonical main, original0801default package pin, run_poc.py, reviewed vmm_driver.py, shared fixtures, preserved paired helper, statistics and collector are unchanged. source-reuse-proof.json binds those facts.
+
+Actual controls-r1 executed27pure tests successfully; dry-run then authenticated the exact retained0804native source/spec/binary and signed VMM inputs without executing them. Tests cover raw historical label preservation, changed provenance/source/artifacts, wrong outputs/exits/phases, complete balanced pairs and safe clone retirement, including changed raw logs and symlink/inode/owner mismatch. These control fixtures are not benchmark measurements.
+
+The adapter imports clone_file, conditions and time_metrics from the preserved original paired resume helper at SHA78bc087ee8385018ec982b69b1cce8701581cb83d64e552632536b0cf6075eeb. Only its workspace globals are assigned to the new campaign; the helper's measured source and old evidence stay unchanged. It calls the existing guarded launcher for the one consumer build and each measured invocation, and the existing acceptance collector's benchmark-only CLI for intake. No product executor, package manager or new statistics/acceptance policy is introduced.
+
+For the two fast prepare-only operations, the existing launcher supplies the45second deadline and native time-l supplies kernel-reported peak RSS. The importer starts no guest runtime; its peak RSS and post-operation allocation/disk reserve are checked against the same4GiB/2GiB/6GiB budgets. There is no live sampler for this phase, because a successful importer can exit before one sample. Build and benchmark phases use the reviewed live watchdog unchanged. This distinction is recorded in prepare-only resources rather than presenting post-operation checks as continuous enforcement.
+
+One SIGALRM600second campaign deadline covers all35paired rounds, telemetry and cleanup between samples. Every invocation also has the45second original process deadline. A deadline or first failure stops progression and preserves raw evidence and any failed root; there is no resume/replacement/replay entrypoint. Cleanup may use the already reviewed bounded grace after a deadline. Successful clone retirement requires its exact created inode/path/owner plus its own passed sample and unchanged stdout/stderr/time artifacts.
+
+Native stdout and original prepare metadata retain their0801literal. The separately authenticated0804binding is explicit, required, hash-bound and included in every sample; it is not a rewrite or a truthy replacement flag. The new VMM mode explicitly uses the same false pairing option as the retained native benchmark. No pairing/network security acceptance follows from arithmetic timing.
+
+The final formal collector comparisons remain empty and all physical/product/security/license/distribution/routing gates remain false. A complete campaign can produce only descriptive host measurements for different original kernel/route stacks.

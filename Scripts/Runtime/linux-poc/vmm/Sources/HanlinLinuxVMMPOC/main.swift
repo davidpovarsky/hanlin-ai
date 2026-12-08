@@ -5,7 +5,11 @@ import SwiptermKit
 
 // A finite, internal consumer of the original public SDK. The engine is unchanged.
 private enum ProbeError: Error { case failed(String) }
-private let runID = CommandLine.arguments.last ?? "missing"
+private let runID: String = {
+    let args = CommandLine.arguments
+    if args.count >= 3 && args[1] == "benchmark" { return URL(fileURLWithPath: args[2]).lastPathComponent }
+    return args.last ?? "missing"
+}()
 private let kernelRelease = "7.3.8-0-virt"
 
 private func require(_ condition: Bool, _ message: String) throws {
@@ -82,6 +86,8 @@ private func command(_ runtime: LinuxRuntime, script: String, expected: String,
 
     static func run() async throws {
         let args = CommandLine.arguments
+        if args.count > 1 && args[1] == "prepare" { try await prepareBenchmark(args); return }
+        if args.count > 1 && args[1] == "benchmark" { try await benchmark(args); return }
         try require(args.count == 6, "expected ROOTFS_ARCHIVE KERNEL_APK NEW_ROOT HOST_FIXTURE RUN_ID")
         let archive = URL(fileURLWithPath: args[1])
         let apk = URL(fileURLWithPath: args[2])
@@ -228,5 +234,118 @@ private func command(_ runtime: LinuxRuntime, script: String, expected: String,
              "product_acceptance": false, "physical_device_acceptance": false, "distribution_allowed": false,
              "license_accepted": false, "security_accepted": false, "performance_comparison": false,
              "automatic_replay": false, "rootfs_kernel_package_manager_integration": false])
+    }
+
+    // The workload and phase boundaries are the existing native benchmark's.
+    // Only the original kernel route and its authenticated prepare inputs differ.
+    static func prepareBenchmark(_ args: [String]) async throws {
+        try require(args.count == 5, "prepare requires ROOTFS_ARCHIVE KERNEL_APK NEW_TEMPLATE_DIRECTORY")
+        let archive = URL(fileURLWithPath: args[2])
+        let apk = URL(fileURLWithPath: args[3])
+        let root = URL(fileURLWithPath: args[4], isDirectory: true)
+        try require(!FileManager.default.fileExists(atPath: root.path), "prepare template must be new")
+        let rootfsHash = digest(try Data(contentsOf: archive))
+        let apkHash = digest(try Data(contentsOf: apk))
+        try require(rootfsHash == "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672", "rootfs identity differs")
+        try require(apkHash == "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad", "signed kernel APK identity differs")
+        let started = ContinuousClock.now
+        let builder = try LinuxRootImageBuilder(root: root)
+        try await builder.add(.archive(at: archive)) { _ in }
+        _ = try await builder.addPackage(at: apk) { _ in }
+        try await builder.finish()
+        try require(try LinuxRootImage.installedKernels(at: root) == [kernelRelease], "installed release differs")
+        let image = try LinuxRootImage.contents(of: "/boot/vmlinuz-virt", at: root)
+        try require(image.map(digest) == "d2d937d4a37ba0684f91a39432440c29e750eff4057fafe17985388820a114ea", "imported image differs")
+        let origin = ["rootfs_sha256": rootfsHash, "kernel_apk_sha256": apkHash,
+                      "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+                      "kernel_release": kernelRelease, "purpose": "prepare-only VMM template; clone before each invocation"]
+        try JSONSerialization.data(withJSONObject: origin, options: [.sortedKeys]).write(
+            to: root.appendingPathComponent(".hanlin-benchmark-origin.json"), options: .withoutOverwriting)
+        emit("benchmark_prepare", ["rootfs_sha256": rootfsHash, "kernel_apk_sha256": apkHash,
+             "kernel_release": kernelRelease, "seconds": seconds(started), "runtime_started": false])
+    }
+
+    static func benchmark(_ args: [String]) async throws {
+        try require(args.count == 5, "benchmark requires PREPARED_UNIQUE_ROOT_DIRECTORY SCRIPT_FILE EXPECTED_OUTPUT_FILE")
+        let root = URL(fileURLWithPath: args[2], isDirectory: true)
+        let scriptBytes = try Data(contentsOf: URL(fileURLWithPath: args[3]))
+        let expectedBytes = try Data(contentsOf: URL(fileURLWithPath: args[4]))
+        guard let script = String(data: scriptBytes, encoding: .utf8),
+              let expected = String(data: expectedBytes, encoding: .utf8) else {
+            throw ProbeError.failed("benchmark fixture must be UTF-8")
+        }
+        try require(LinuxRootImage.isInstalled(at: root), "benchmark root must be prepared")
+        let originBytes = try Data(contentsOf: root.appendingPathComponent(".hanlin-benchmark-origin.json"))
+        let origin = try JSONSerialization.jsonObject(with: originBytes) as? [String: String]
+        try require(origin?["rootfs_sha256"] == "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672" &&
+                    origin?["kernel_apk_sha256"] == "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad" &&
+                    origin?["upstream_revision"] == "12384d711b95fce50da5ec43acba78e3be45c0b6" &&
+                    origin?["kernel_release"] == kernelRelease, "VMM benchmark origin mismatch")
+        try require(!FileManager.default.fileExists(atPath: root.appendingPathComponent(".preboot_snapshot").path),
+                    "benchmark must not inherit a prior runtime snapshot")
+        try Data(UUID().uuidString.utf8).write(to: root.appendingPathComponent(".hanlin-benchmark-used"), options: .withoutOverwriting)
+        LinuxRuntime.isJITEnabled = false
+        try require(!LinuxRuntime.isJITPrepared && !LinuxRuntime.isJITEnabled, "benchmark JIT invariant")
+        let totalStarted = ContinuousClock.now
+        let bootStarted = ContinuousClock.now
+        let runtime = try await LinuxRuntime.boot(.init(
+            root: root, initMode: .managed, kernel: .release(kernelRelease), hostname: "hanlin-linux-benchmark",
+            forwarding: [LinuxPort(.tcp, 38465): false, LinuxPort(.udp, 38465): false],
+            blocksDevicePairing: false
+        )) { _ in }
+        let bootSeconds = seconds(bootStarted)
+        var shutDown = false
+        defer { if !shutDown { runtime.shutdown() } }
+        let setupStarted = ContinuousClock.now
+        let terminal = try runtime.makeTerminal(size: .init(columns: 100, rows: 24))
+        defer { terminal.close() }
+        let output = Bytes()
+        let reader = Task { for await chunk in terminal.output { try await output.append(chunk) } }
+        let setupSeconds = seconds(setupStarted)
+        let processStarted = ContinuousClock.now
+        let process = try await runtime.spawn(.init(
+            executablePath: "/bin/sh", arguments: ["-c", script],
+            environment: ["PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LANG": "C.UTF-8"],
+            workingDirectory: "/", standardOutput: .terminal(terminal), standardError: .terminal(terminal)
+        ))
+        let termination = await process.termination
+        let processSeconds = seconds(processStarted)
+        let drainStarted = ContinuousClock.now
+        while String(decoding: await output.snapshot(), as: UTF8.self).replacingOccurrences(of: "\r\n", with: "\n") != expected && seconds(drainStarted) < 2 {
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        terminal.close()
+        try await reader.value
+        let raw = await output.snapshot()
+        let normalized = String(decoding: raw, as: UTF8.self).replacingOccurrences(of: "\r\n", with: "\n")
+        let drainSeconds = seconds(drainStarted)
+        let shutdownStarted = ContinuousClock.now
+        runtime.shutdown()
+        shutDown = true
+        let shutdownSeconds = seconds(shutdownStarted)
+        let totalSeconds = seconds(totalStarted)
+        let passed = termination == .exited(0) && normalized == expected && !LinuxRuntime.isJITPrepared && !LinuxRuntime.isJITEnabled
+        var values: [String: Any] = [
+            "device_kind": "macOS_host_not_iOS", "kernel_mode": "vmm", "kernel_release": kernelRelease,
+            "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+            "rootfs_sha256": origin?["rootfs_sha256"] ?? "", "kernel_apk_sha256": origin?["kernel_apk_sha256"] ?? "",
+            "script_sha256": digest(scriptBytes), "expected_output_sha256": digest(expectedBytes),
+            "output_raw_base64": raw.base64EncodedString(), "output_raw_sha256": digest(raw),
+            "output_normalized_lf": normalized, "output_normalized_sha256": digest(Data(normalized.utf8)),
+            "streams": "combined_pty", "output_normalization": "CRLF to LF only", "termination": String(describing: termination),
+            "jit_enabled": LinuxRuntime.isJITEnabled, "jit_prepared": LinuxRuntime.isJITPrepared,
+            "boot_seconds": bootSeconds, "terminal_setup_seconds": setupSeconds,
+            "process_seconds": processSeconds, "output_drain_seconds": drainSeconds,
+            "shutdown_seconds": shutdownSeconds, "total_runtime_seconds": totalSeconds,
+            "total_scope": "boot through shutdown; excludes image preparation, clone, process launch and JSON serialization",
+            "fixed_drain_delay_seconds": 0, "drain_poll_interval_seconds": 0.001, "drain_limit_seconds": 2,
+            "unique_writable_root_claimed": true, "blocks_device_pairing": false,
+            "fixture_port_forwarding_enabled": false, "fixture_port": 38465, "network_confinement_proven": false]
+        switch termination {
+        case .exited(let code): values["guest_exit_status"] = Int(code)
+        case .signaled(let signal): values["guest_signal"] = Int(signal.rawValue)
+        }
+        emit("benchmark", values, status: passed ? "passed" : "failed")
+        try require(passed, "benchmark output/exit/JIT invariant failed")
     }
 }

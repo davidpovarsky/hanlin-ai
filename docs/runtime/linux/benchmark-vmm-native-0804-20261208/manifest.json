@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "scope": "source implementation, actual pure controls and read-only input qualification; no new native execution",
+  "files": [
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/IMPLEMENTATION.md",
+      "bytes": 3491,
+      "sha256": "3e92b1f70507f7e3db88064087729dad11ff8d485efc71deb2c1597b890d5768"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/PLAN.md",
+      "bytes": 13501,
+      "sha256": "a97b2dc6fbc033fa9343b84ab2d8ae221044813d9b252edd5a31628eb0640be9"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r1.json",
+      "bytes": 630,
+      "sha256": "5b01db3d0edb340baa610a95b8951bbedc1fef1fec2304cfd86d6695603ea448"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r1.stderr",
+      "bytes": 2516,
+      "sha256": "2e907b3fca7322c5a8f22a51840804072b2a6333ad3f59b4129d80cc29a6e798"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/dry-run.json",
+      "bytes": 647,
+      "sha256": "04f3a0204e9143df7018223abcf623b0c1f66c38391481caf53bd49e016344b7"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/dry-run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/dry-run.stdout",
+      "bytes": 2832,
+      "sha256": "232fe9250a8e62e6802dfe69b32b6ab0d914055faec2cbf9f8aa03e40c91ff55"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/source-reuse-proof.json",
+      "bytes": 2875,
+      "sha256": "b599f3e2704d6ce7388d60091a38efa1dff17392f9825fc5999ed450a7f25ab7"
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/spec.json",
+      "bytes": 1074,
+      "sha256": "2380866117d0e51e108c07e2887ea0d172318d7e3d0a6c4f6dcd4d85d91bdbdd"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+      "bytes": 40656,
+      "sha256": "8ee3aed6c390902ee9d595dc5bfde6b8e6c58bd835c3be0a893a072fe19bbcbf"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+      "bytes": 11715,
+      "sha256": "8c284985fd792fb10b479789622eabf942985bdc2ec994d754fe51aebd56dbf3"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+      "bytes": 21538,
+      "sha256": "4441659d2c73c8862e20835346cc2512b678839a880402c6f2b7e33e949c5e30"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+      "bytes": 1342,
+      "sha256": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+      "bytes": 10603,
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+      "bytes": 43368,
+      "sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+      "bytes": 371,
+      "sha256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b"
+    }
+  ]
+}
