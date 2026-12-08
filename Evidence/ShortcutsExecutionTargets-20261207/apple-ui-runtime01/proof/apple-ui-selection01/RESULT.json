@@ -1,0 +1,125 @@
+{
+  "code": 0,
+  "timeout": false,
+  "failure": null,
+  "seconds": 23.410852193832397,
+  "burstDeadline": 1796688165.769592,
+  "deadlineFired": false,
+  "purpose": "Select the one actually observed StaticText row in Apple ShortcutsUI; inspect subsequent real Shortcuts/system UI while guarding main host background. No second Play.",
+  "inspectionOnly": false,
+  "sourceUnchanged": true,
+  "candidateUnchanged": true,
+  "events": [
+    "SYSTEM_SHORTCUT_UI_STEP 0 com.itorah.shortcuts.kit.actionslab assertNotForeground",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 0 bundle=com.itorah.shortcuts.kit.actionslab state=2",
+    "SYSTEM_SHORTCUT_UI_STATES 0 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 1 com.apple.ShortcutsUI tap",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 1 bundle=com.apple.ShortcutsUI state=4",
+    "SYSTEM_SHORTCUT_UI_STATES 1 host=3 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 2 com.itorah.shortcuts.kit.actionslab assertNotForeground",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 2 bundle=com.itorah.shortcuts.kit.actionslab state=3",
+    "SYSTEM_SHORTCUT_UI_STATES 2 host=3 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 3 com.apple.shortcuts inspect",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 3 bundle=com.apple.shortcuts state=4",
+    "SYSTEM_SHORTCUT_UI_STATES 3 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 4 com.apple.springboard inspect",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 4 bundle=com.apple.springboard state=4",
+    "SYSTEM_SHORTCUT_UI_STATES 4 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 5 com.itorah.shortcuts.kit.actionslab assertNotForeground",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 5 bundle=com.itorah.shortcuts.kit.actionslab state=2",
+    "SYSTEM_SHORTCUT_UI_STATES 5 host=2 shortcuts=4",
+    "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' passed (6.039 seconds).",
+    "Test Suite 'HanlinShareSystemTests' passed at 2026-12-08 00:57:08.636.",
+    "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-08 00:57:08.639.",
+    "Test Suite 'Selected tests' passed at 2026-12-08 00:57:08.639."
+  ],
+  "tail": [
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 6.039 (8.325) seconds",
+    "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-08 00:57:08.639.",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 6.039 (8.329) seconds",
+    "Test Suite 'Selected tests' passed at 2026-12-08 00:57:08.639.",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 6.039 (8.355) seconds",
+    "2026-12-08 00:57:09.077 xcodebuild[64783:29994889] [MT] IDETestOperationsObserverDebug: 20.198 elapsed -- Testing started completed.",
+    "2026-12-08 00:57:09.077 xcodebuild[64783:29994889] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+    "2026-12-08 00:57:09.077 xcodebuild[64783:29994889] [MT] IDETestOperationsObserverDebug: 20.198 sec, +20.198 sec -- end",
+    "",
+    "Test session results, code coverage, and logs:",
+    "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-selection01/Tests.xcresult",
+    "",
+    "** TEST EXECUTE SUCCEEDED **",
+    "",
+    "Testing started"
+  ],
+  "freeBytes": 53139460096,
+  "recording": {
+    "pid": 64764,
+    "pgid": 64764,
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "args": [
+      "xcrun",
+      "simctl",
+      "io",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "recordVideo",
+      "--codec=h264",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-selection01/ObservedWorkflow.mov"
+    ],
+    "startedAt": 1796687805.775018,
+    "stopRequestedAt": 1796687829.145992,
+    "stopSignal": "SIGINT",
+    "code": 0,
+    "finishedAt": 1796687829.17244,
+    "bytes": 9482586,
+    "sha256": "8620489ebf3c96fb15b0337c149a29b3c764fef3b09d00fdda08b947ef844220"
+  },
+  "ownTestPGIDAbsent": true,
+  "ownRecorderPGIDAbsent": true,
+  "timerDrained": true,
+  "monotonicDeadline": 365.025100088661,
+  "monotonicClock": {
+    "implementation": "mach_absolute_time()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 4.166666666666667e-08
+  },
+  "signalAttempts": [
+    {
+      "at": 1796687829.146014,
+      "pgid": 64764,
+      "signal": 2,
+      "observation": {
+        "state": "present",
+        "at": 1796687829.146013,
+        "pgid": 64764
+      },
+      "sent": true
+    }
+  ],
+  "groupObservations": [
+    {
+      "state": "absent",
+      "at": 1796687829.143852,
+      "pgid": 64783
+    },
+    {
+      "state": "absent",
+      "at": 1796687829.1459892,
+      "pgid": 64783
+    },
+    {
+      "state": "present",
+      "at": 1796687829.146013,
+      "pgid": 64764
+    },
+    {
+      "state": "absent",
+      "at": 1796687829.69271,
+      "pgid": 64783
+    },
+    {
+      "state": "absent",
+      "at": 1796687829.692714,
+      "pgid": 64764
+    }
+  ]
+}

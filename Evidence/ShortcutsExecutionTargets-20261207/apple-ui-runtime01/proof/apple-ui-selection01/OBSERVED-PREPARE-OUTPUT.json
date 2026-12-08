@@ -1,0 +1,45 @@
+{
+  "at": 1796687992.691133,
+  "source": "Original XCTest SpringBoard accessibility label, exact whole JSON decoded without modification; app/queue/store not written",
+  "invocationID": "8F728DCE-0056-418F-931A-43131F56E7D7",
+  "createdAtUTC": "2026-12-07T23:57:06.047666+00:00",
+  "expiresAtUTC": "2026-12-08T00:27:06.047666+00:00",
+  "input": {
+    "type": "object",
+    "value": [
+      {
+        "key": "inputText",
+        "value": {
+          "type": "string",
+          "value": "\u05e9\u05dc\u05d5\u05dd from system Share"
+        }
+      },
+      {
+        "key": "parameters",
+        "value": {
+          "type": "object",
+          "value": [
+            {
+              "key": "seed",
+              "value": {
+                "type": "integer",
+                "value": "41"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "continueInForeground": false,
+  "format": "hanlin-miniapp-share",
+  "schemaVersion": 1,
+  "envelopeSHA256": "6a7655d98089ccc5d7293c59dc34b3472b01f2a75ed0680e098e71103362d66a",
+  "hierarchySHA256": "f8d2a3ae4513dd31b32e1f5027a06acf5157b81a5f932ecb2fff18039db70fa7",
+  "nextObservedAction": {
+    "bundle": "com.apple.springboard",
+    "kind": "button",
+    "label": "Allow Once"
+  },
+  "scope": "Actual Prepare result and subsequent dictionary/ID chain reached system Share permission; MiniApps extension, exact Get and next result remain NOT_RUN"
+}

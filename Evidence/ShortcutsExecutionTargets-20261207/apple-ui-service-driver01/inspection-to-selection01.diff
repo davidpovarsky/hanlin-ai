@@ -1,0 +1,42 @@
+--- apple-ui-inspection-controller01.py
++++ apple-ui-selection-controller01.py
+@@ -3,7 +3,7 @@
+ parent=base.parent/"system-shortcuts-routing-1900eb22-attempt01"
+ env=dict(os.environ,DEVELOPER_DIR="/Applications/Xcode_27.2.app/Contents/Developer")
+ udid="1BD85C21-37D8-42FB-85A8-369C6D01FE63"
+-a=json.loads(sys.argv[1]);name=a["runName"];assert re.fullmatch(r"shortcuts-apple-ui-inspection\d\d",name)
++a=json.loads(sys.argv[1]);name=a["runName"];assert re.fullmatch(r"shortcuts-apple-ui-selection\d\d",name)
+ sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+ def cmd(args,timeout=15):
+  r=subprocess.run(args,env=env,capture_output=True,text=True,timeout=timeout)
+@@ -26,11 +26,11 @@
+ assert all(sha(products/p)==h for p,h in qualification["candidateFiles"].items())
+ test=base/"itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+ assert sha(test)=="0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32"
+-admission=base/"APPLE-UI-INSPECTION-ADMISSION01.json"
++admission=base/"APPLE-UI-SELECTION-ADMISSION01.json"
+ if not admission.exists():
+  assert a.get("coldInstall") is False and a.get("resumeRetainedEditor") is True
+- priorResult=parent/"shortcuts-routing-ui-execution06/RESULT.json"
+- terminal=json.loads(priorResult.read_text());assert terminal["code"]==65 and terminal["sourceUnchanged"] and terminal["candidateUnchanged"]
++ priorResult=base/"shortcuts-apple-ui-inspection01/RESULT.json"
++ terminal=json.loads(priorResult.read_text());assert terminal["code"]==0 and terminal["sourceUnchanged"] and terminal["candidateUnchanged"]
+  assert terminal["ownTestPGIDAbsent"] and terminal["ownRecorderPGIDAbsent"]
+  before=sample();time.sleep(3);current=sample()
+  ids=cmd(["pgrep","-x","xcodebuild"])["out"].split()
+@@ -53,12 +53,12 @@
+ original=pathlib.Path(qualification["originalDescriptor"]);assert sha(original)==qualification["originalDescriptorSHA256"]
+ data=plistlib.loads(original.read_bytes());target=data["HanlinShareSystemTests"];assert target["BlueprintName"]=="HanlinShareSystemTests"
+ steps=a["steps"]
+-assert steps==[{"bundle":"com.itorah.shortcuts.kit.actionslab","operation":"assertNotForeground"},{"bundle":"com.apple.ShortcutsUI","operation":"inspect"},{"bundle":"com.apple.shortcuts","operation":"inspect"},{"bundle":"com.itorah.shortcuts.kit.actionslab","operation":"assertNotForeground"}],steps
+-assert not a.get("seedCatalog",False) and not a.get("coldInstall",False) and a.get("inspectionOnly") is True
++assert steps==[{"bundle":"com.itorah.shortcuts.kit.actionslab","operation":"assertNotForeground"},{"bundle":"com.apple.ShortcutsUI","operation":"tap","kind":"staticText","label":"System Share Counter"},{"bundle":"com.itorah.shortcuts.kit.actionslab","operation":"assertNotForeground"},{"bundle":"com.apple.shortcuts","operation":"inspect"},{"bundle":"com.apple.springboard","operation":"inspect"},{"bundle":"com.itorah.shortcuts.kit.actionslab","operation":"assertNotForeground"}],steps
++assert not a.get("seedCatalog",False) and not a.get("coldInstall",False) and a.get("inspectionOnly") is False
+ target.setdefault("EnvironmentVariables",{})["QA_SIGNED_SHORTCUT_UI_STEPS"]=json.dumps(steps)
+ target["EnvironmentVariables"]["QA_SEED_ORIGINAL_CATALOG"]="0"
+ descriptor=products.parent/("HanlinShareSystemLab-"+name+".xctestrun");assert not descriptor.exists();descriptor.write_bytes(plistlib.dumps(data,sort_keys=True))
+-record={"resumeRetainedEditor":True,"priorWindowTerminalSHA256":sha(parent/"shortcuts-routing-ui-execution06/RESULT.json"),"sourceCut":qualification["sourceCut"],"steps":steps,"purpose":a["purpose"],"inspectionOnly":a.get("inspectionOnly",True),"sourceInputs":535,"sourceHashes":qualification["sourceHashes"],"candidateFiles":qualification["candidateFiles"],"candidateFileCount":qualification["candidateFileCount"],"originalDescriptorSHA256":sha(original),"diagnosticDescriptorSHA256":sha(descriptor),"diagnosticDescriptor":str(descriptor),"diagnosticTestSHA256":sha(test),"udid":udid,"admissionSHA256":sha(admission),"burstDeadline":deadline,"coldInstall":a.get("coldInstall",False),"seedCatalog":False}
++record={"resumeRetainedEditor":True,"priorWindowTerminalSHA256":sha(base/"shortcuts-apple-ui-inspection01/RESULT.json"),"sourceCut":qualification["sourceCut"],"steps":steps,"purpose":a["purpose"],"inspectionOnly":a.get("inspectionOnly",True),"sourceInputs":535,"sourceHashes":qualification["sourceHashes"],"candidateFiles":qualification["candidateFiles"],"candidateFileCount":qualification["candidateFileCount"],"originalDescriptorSHA256":sha(original),"diagnosticDescriptorSHA256":sha(descriptor),"diagnosticDescriptor":str(descriptor),"diagnosticTestSHA256":sha(test),"udid":udid,"admissionSHA256":sha(admission),"burstDeadline":deadline,"coldInstall":a.get("coldInstall",False),"seedCatalog":False}
+ (run/"PREPARATION.json").write_text(json.dumps(record,indent=2)+"\n")
+ owned=[];lock=threading.Lock();deadlineFired=threading.Event()
+ groupObservations=[];signalAttempts=[]

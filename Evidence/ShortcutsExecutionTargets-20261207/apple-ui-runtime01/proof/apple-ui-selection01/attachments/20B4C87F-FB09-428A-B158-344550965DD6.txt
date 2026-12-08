@@ -1,0 +1,56 @@
+Attributes: Application, 0x102fb5cc0, pid: 21045, label: 'Shortcuts'
+Element subtree:
+ →Application, 0x102fb5cc0, pid: 21045, label: 'Shortcuts'
+    Window (Main), 0x102fb5e00, {{0.0, 0.0}, {402.0, 876.0}}
+      Other, 0x102fb5f40, {{0.0, 0.0}, {402.0, 876.0}}
+        Other, 0x102fb6080, {{0.0, 0.0}, {402.0, 876.0}}
+          Other, 0x102fb61c0, {{0.0, 0.0}, {402.0, 876.0}}
+            Other, 0x102fb6300, {{8.0, 58.7}, {386.0, 1.0}}
+              Other, 0x102fb6440, {{8.0, 63.7}, {386.0, 135.0}}
+                Other, 0x102fb6580, {{8.0, 63.7}, {386.0, 135.0}}
+                  Other, 0x102fb66c0, {{8.0, 63.7}, {386.0, 135.0}}
+                    Other, 0x102fb6800, {{8.0, 78.7}, {386.0, 120.0}}, identifier: 'junior_attribution: ActionsLab'
+                      ScrollView, 0x102fb6940, {{8.0, 78.7}, {386.0, 120.0}}
+                        Other, 0x102fb6a80, {{8.0, 78.7}, {386.0, 120.0}}, identifier: 'junior_platter_view'
+                          Other, 0x102fb6bc0, {{8.0, 78.7}, {386.0, 120.0}}
+                          Other, 0x102fb6d00, {{8.0, 78.7}, {386.0, 120.0}}
+                            Other, 0x102fb6e40, {{8.0, 78.7}, {386.0, 120.0}}
+                            Other, 0x102fb6f80, {{8.0, 78.7}, {386.0, 120.0}}
+                            Other, 0x102fb70c0, {{8.0, 78.7}, {386.0, 120.0}}
+                              StaticText, 0x102fb7200, {{35.0, 84.7}, {332.0, 24.0}}, label: 'Select System Share Counter'
+                              Other, 0x102fb7480, {{23.0, 122.7}, {356.0, 61.0}}
+                                Other, 0x102fb75c0, {{23.0, 122.7}, {356.0, 61.0}}
+                                Other, 0x102fb7840, {{23.0, 122.7}, {356.0, 61.0}}
+                                  Other, 0x102fb7c00, {{23.0, 122.7}, {356.0, 61.0}}
+                                    Table, 0x102fb7e80, {{23.0, 122.7}, {356.0, 61.0}}
+                                      Cell, 0x102fb4dc0, {{23.0, 122.7}, {356.0, 61.0}}, Selected
+                                        Other, 0x102fb4b40, {{23.0, 121.7}, {356.0, 62.0}}
+                                        Other, 0x102fb7d40, {{23.0, 122.7}, {356.0, 61.0}}
+                                          Other, 0x102fb5a40, {{23.0, 122.7}, {356.0, 61.0}}
+                                            StaticText, 0x102fb4640, {{48.0, 141.2}, {196.3, 24.0}}, label: 'System Share Counter'
+                                        Other, 0x102fb7980, {{47.0, 182.7}, {322.0, 1.0}}
+                                          Other, 0x102fb7ac0, {{47.0, 182.7}, {322.0, 1.0}}
+                                      Other, 0x102fb7340, {{346.0, 144.7}, {30.0, 17.0}}, label: 'Vertical scroll bar, 1 page', value: 0 %
+                                        Other, 0x102fb7700, {{373.0, 122.7}, {3.0, 36.0}}
+                                      Other, 0x102fb52c0, {{23.0, 128.7}, {356.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0 %
+                                        Other, 0x102fb57c0, {{26.0, 155.7}, {350.0, 3.0}}
+                  Other, 0x102fb5180, {{8.0, 63.7}, {386.0, 135.0}}
+                    Other, 0x102fb5400, {{8.0, 63.7}, {386.0, 135.0}}
+                      Other, 0x102dc2940, {{8.0, 63.7}, {386.0, 135.0}}
+                        Other, 0x102dc2bc0, {{8.0, 63.7}, {386.0, 135.0}}
+                          Other, 0x102dc2f80, {{8.0, 63.7}, {386.0, 135.0}}
+                            Other, 0x102dc30c0, {{8.0, 63.7}, {386.0, 135.0}}
+                        Other, 0x102dc3340, {{8.0, 63.7}, {386.0, 135.0}}
+                          Other, 0x102dc3480, {{8.0, 63.7}, {386.0, 135.0}}
+    Window, 0x102dc35c0, {{0.0, 0.0}, {124.7, 149.6}}
+      Other, 0x102dc0f00, {{0.0, 0.0}, {124.7, 149.6}}
+        Other, 0x102dc0780, {{0.0, 0.0}, {124.7, 149.6}}
+          Other, 0x102dc3840, {{0.0, 0.0}, {124.7, 149.6}}
+            Other, 0x102dc3980, {{0.0, 0.0}, {124.7, 149.6}}
+Path to element:
+ →Application, 0x102fb5cc0, pid: 21045, label: 'Shortcuts'
+Query chain:
+ →Find: Application 'com.apple.ShortcutsUI'
+  Output: {
+    Application, 0x102dc3700, pid: 21045, label: 'Shortcuts'
+  }

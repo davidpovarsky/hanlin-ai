@@ -1,0 +1,13 @@
+{
+  "at": 1796686978.515328,
+  "uidCount": 2066,
+  "globalCount": 2245,
+  "limits": {
+    "kern.maxproc": 4000,
+    "kern.maxprocperuid": 2666
+  },
+  "ownProcessIncrementBudget": 64,
+  "OSProcessMargin": 266,
+  "admitted": true,
+  "basis": "Observed task-local compiler jobs1 + deterministicSwift;64 incremental process budget plus266 OS reserve; no foreign job-count ceiling."
+}

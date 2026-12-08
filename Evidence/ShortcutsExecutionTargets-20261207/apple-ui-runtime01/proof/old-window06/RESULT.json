@@ -1,0 +1,63 @@
+{
+  "code": 65,
+  "timeout": false,
+  "failure": null,
+  "seconds": 41.91947317123413,
+  "burstDeadline": 1796683952.3638148,
+  "deadlineFired": false,
+  "purpose": "One observed selection of the original System Share Counter picker in the retained cold1900 Shortcuts execution; assert host not foreground before and after, then inspect actual Shortcuts/SpringBoard outcome. No retry, reseed, reinstall or new workflow.",
+  "inspectionOnly": true,
+  "sourceUnchanged": true,
+  "candidateUnchanged": true,
+  "events": [
+    "SYSTEM_SHORTCUT_UI_STEP 0 com.itorah.shortcuts.kit.actionslab assertNotForeground",
+    "SYSTEM_SHORTCUT_UI_STATES 0 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 1 com.apple.shortcuts tap",
+    "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift:295: error: -[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute] : XCTAssertTrue failed - Attributes: Application, 0x10a17aa80, pid: 28064, label: 'Shortcuts'",
+    "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' failed (13.240 seconds).",
+    "Test Suite 'HanlinShareSystemTests' failed at 2026-12-07 23:46:54.973.",
+    "Test Suite 'HanlinShareSystemTests.xctest' failed at 2026-12-07 23:46:54.975.",
+    "Test Suite 'Selected tests' failed at 2026-12-07 23:46:54.976."
+  ],
+  "tail": [
+    "Test Suite 'Selected tests' failed at 2026-12-07 23:46:54.976.",
+    "\t Executed 1 test, with 1 failure (0 unexpected) in 13.240 (13.248) seconds",
+    "2026-12-07 23:47:13.528 xcodebuild[18988:29628402] [MT] IDETestOperationsObserverDebug: 37.933 elapsed -- Testing started completed.",
+    "2026-12-07 23:47:13.528 xcodebuild[18988:29628402] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+    "2026-12-07 23:47:13.528 xcodebuild[18988:29628402] [MT] IDETestOperationsObserverDebug: 37.933 sec, +37.933 sec -- end",
+    "",
+    "Test session results, code coverage, and logs:",
+    "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution06/Tests.xcresult",
+    "",
+    "Failing tests:",
+    "\tHanlinShareSystemTests.testOperateObservedSignedShortcutRoute()",
+    "",
+    "** TEST EXECUTE FAILED **",
+    "",
+    "Testing started"
+  ],
+  "freeBytes": 41144778752,
+  "recording": {
+    "pid": 18965,
+    "pgid": 18965,
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "args": [
+      "xcrun",
+      "simctl",
+      "io",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "recordVideo",
+      "--codec=h264",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution06/ObservedWorkflow.mov"
+    ],
+    "startedAt": 1796683592.36862,
+    "stopRequestedAt": 1796683634.2067049,
+    "stopSignal": "SIGINT",
+    "code": 0,
+    "finishedAt": 1796683634.285324,
+    "bytes": 114524,
+    "sha256": "08b74b98980a844f50c083718ef4fa15d2d2c32b0fa5367854adaca9dac1bad7"
+  },
+  "ownTestPGIDAbsent": true,
+  "ownRecorderPGIDAbsent": true
+}

@@ -1,0 +1,30 @@
+--- frozen-0cb68d31/HanlinShareSystemTests.swift
++++ apple-ui-service-driver01/HanlinShareSystemTests.swift
+@@ -246,7 +246,7 @@
+         }
+         let permittedApps: Set<String> = [
+             "com.apple.mobilesafari", "com.apple.DocumentsApp",
+-            "com.apple.springboard",
++            "com.apple.springboard", "com.apple.ShortcutsUI",
+             "com.apple.shortcuts", "com.itorah.shortcuts.kit.actionslab"
+         ]
+         if environment["QA_SEED_ORIGINAL_CATALOG"] == "1" { _ = startHost() }
+@@ -320,7 +320,17 @@
+                     return
+                 }
+             }
+-            if app.state == .runningForeground {
++            let requestedState = app.state
++            print("SYSTEM_SHORTCUT_UI_REQUESTED_APP \(index) bundle=\(bundle) state=\(requestedState.rawValue)")
++            let inspectRunningAppleService = operation == "inspect" && bundle == "com.apple.ShortcutsUI"
++            if inspectRunningAppleService {
++                guard [XCUIApplication.State.runningForeground, .runningBackground,
++                       .runningBackgroundSuspended].contains(requestedState) else {
++                    XCTFail("The observed Apple Shortcuts UI service must already be running; inspection must not launch it.")
++                    return
++                }
++            }
++            if requestedState == .runningForeground || inspectRunningAppleService {
+                 attach(app, "Signed Shortcut observed UI step \(index): \(operation)")
+                 print("SYSTEM_SHORTCUT_UI_HIERARCHY \(index)\n" + app.debugDescription)
+             }

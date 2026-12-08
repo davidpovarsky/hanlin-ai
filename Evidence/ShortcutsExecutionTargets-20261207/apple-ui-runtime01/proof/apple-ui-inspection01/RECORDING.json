@@ -1,0 +1,21 @@
+{
+  "pid": 59607,
+  "pgid": 59607,
+  "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "args": [
+    "xcrun",
+    "simctl",
+    "io",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "recordVideo",
+    "--codec=h264",
+    "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-inspection01/ObservedWorkflow.mov"
+  ],
+  "startedAt": 1796687346.994241,
+  "stopRequestedAt": 1796687366.115853,
+  "stopSignal": "SIGINT",
+  "code": 0,
+  "finishedAt": 1796687366.170783,
+  "bytes": 100031,
+  "sha256": "818a5e9deb53a2d3b14a2c8c587e722a11bc13d5aeac993d11986060e08f1d9d"
+}

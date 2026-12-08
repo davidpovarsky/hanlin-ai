@@ -1,0 +1,156 @@
+{
+  "utc": "2026-12-07T22:48:03.884733+00:00",
+  "runnerLine": "2026-12-07 23:46:38.338882+0100 HanlinShareSystemTests-Runner[18998:29628769] [Default] Running tests...",
+  "ownedPIDs": [
+    "18988",
+    "18965",
+    "18998"
+  ],
+  "pidCheck": {
+    "code": 1,
+    "out": "",
+    "err": ""
+  },
+  "selectedLines": [
+    [
+      57,
+      "    t =    12.21s Collecting debug information to assist test failure triage"
+    ],
+    [
+      58,
+      "    t =    12.21s     Requesting snapshot of accessibility hierarchy for app with pid 28064"
+    ],
+    [
+      59,
+      "    t =    12.36s Requesting snapshot of accessibility hierarchy for app with pid 28064"
+    ],
+    [
+      60,
+      "    t =    12.82s Requesting snapshot of accessibility hierarchy for app with pid 28064"
+    ],
+    [
+      61,
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift:295: error: -[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute] : XCTAssertTrue failed - Attributes: Application, 0x10a17aa80, pid: 28064, label: 'Shortcuts'"
+    ],
+    [
+      62,
+      "Element subtree:"
+    ],
+    [
+      63,
+      " \u2192Application, 0x10a17aa80, pid: 28064, label: 'Shortcuts'"
+    ],
+    [
+      64,
+      "    Window (Main), 0x10a17abc0, {{0.0, 0.0}, {402.0, 874.0}}"
+    ],
+    [
+      65,
+      "      Other, 0x10a17ad00, {{0.0, 0.0}, {402.0, 874.0}}"
+    ],
+    [
+      66,
+      "        Other, 0x10a17ae40, {{0.0, 0.0}, {402.0, 874.0}}"
+    ],
+    [
+      67,
+      "      Other, 0x10a17af80, {{0.0, 0.0}, {402.0, 874.0}}"
+    ],
+    [
+      355,
+      "    Application, 0x10a2792c0, pid: 28064, label: 'Shortcuts'"
+    ],
+    [
+      356,
+      "  }"
+    ],
+    [
+      357,
+      ""
+    ],
+    [
+      358,
+      "    t =    13.22s Tear Down"
+    ],
+    [
+      359,
+      "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' failed (13.240 seconds)."
+    ],
+    [
+      360,
+      "Test Suite 'HanlinShareSystemTests' failed at 2026-12-07 23:46:54.973."
+    ],
+    [
+      361,
+      "\t Executed 1 test, with 1 failure (0 unexpected) in 13.240 (13.244) seconds"
+    ],
+    [
+      362,
+      "Test Suite 'HanlinShareSystemTests.xctest' failed at 2026-12-07 23:46:54.975."
+    ],
+    [
+      363,
+      "\t Executed 1 test, with 1 failure (0 unexpected) in 13.240 (13.247) seconds"
+    ],
+    [
+      364,
+      "Test Suite 'Selected tests' failed at 2026-12-07 23:46:54.976."
+    ],
+    [
+      365,
+      "\t Executed 1 test, with 1 failure (0 unexpected) in 13.240 (13.248) seconds"
+    ],
+    [
+      366,
+      "2026-12-07 23:47:13.528 xcodebuild[18988:29628402] [MT] IDETestOperationsObserverDebug: 37.933 elapsed -- Testing started completed."
+    ],
+    [
+      367,
+      "2026-12-07 23:47:13.528 xcodebuild[18988:29628402] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start"
+    ],
+    [
+      368,
+      "2026-12-07 23:47:13.528 xcodebuild[18988:29628402] [MT] IDETestOperationsObserverDebug: 37.933 sec, +37.933 sec -- end"
+    ],
+    [
+      369,
+      ""
+    ],
+    [
+      370,
+      "Test session results, code coverage, and logs:"
+    ]
+  ],
+  "lastHierarchyLabels": [
+    "                                            StaticText, 0x10a264a00, {{275.5, 1035.8}, {25.2, 27.2}}, label: 'in'",
+    "                                            Button, 0x10a264b40, {{32.0, 1068.1}, {178.8, 27.2}}, identifier: 'enum', label: 'Dictionary', value: \ufffc, Disabled",
+    "                                        Button, 0x10a264c80, {{32.0, 1038.0}, {23.0, 23.0}}, label: 'Action Options'",
+    "                                            Button, 0x10a2657c0, {{65.3, 1132.5}, {136.8, 29.2}}, identifier: 'numberField', label: 'Number', value: \ufffc, Disabled",
+    "                                        Button, 0x10a265900, {{32.0, 1135.7}, {23.0, 23.0}}, label: 'Action Options'",
+    "                                            StaticText, 0x10a266440, {{65.3, 1200.2}, {110.2, 27.2}}, label: 'Set variable'",
+    "                                            Button, 0x10a266580, {{178.5, 1200.2}, {64.5, 27.2}}, identifier: 'variableField', label: 'Variable', value: count, Disabled",
+    "                                            StaticText, 0x10a2666c0, {{245.9, 1200.2}, {27.4, 27.2}}, label: 'to'",
+    "                                            Button, 0x10a266800, {{32.0, 1232.4}, {108.7, 27.2}}, identifier: 'enum', label: 'Input', value: \ufffc, Disabled",
+    "                                        Button, 0x10a266940, {{32.0, 1202.3}, {23.0, 23.0}}, label: 'Action Options'",
+    "                                            Button, 0x10a267480, {{65.3, 1306.8}, {87.5, 29.2}}, identifier: 'numberField', label: 'Number', value: \ufffc, Disabled",
+    "                                            Button, 0x10a2675c0, {{163.4, 1306.8}, {25.3, 29.2}}, identifier: 'enum', label: 'Operation', value: \u00d7, Disabled",
+    "                                            Button, 0x10a267700, {{199.5, 1306.8}, {34.5, 29.2}}, identifier: 'numberField', label: 'Operand', value: 10, Disabled",
+    "                                        Button, 0x10a267840, {{32.0, 1310.0}, {23.0, 23.0}}, label: 'Action Options'",
+    "                                            StaticText, 0x10a26c280, {{65.3, 1374.5}, {110.2, 27.2}}, label: 'Set variable'",
+    "                                            Button, 0x10a26c3c0, {{178.5, 1374.5}, {108.2, 27.2}}, identifier: 'variableField', label: 'Variable', value: nextResult, Disabled",
+    "                                            StaticText, 0x10a26c500, {{289.7, 1374.5}, {27.4, 27.2}}, label: 'to'",
+    "                                            Button, 0x10a26c640, {{32.0, 1406.7}, {134.4, 27.2}}, identifier: 'enum', label: 'Input', value: \ufffc, Disabled",
+    "                                        Button, 0x10a26c780, {{32.0, 1376.7}, {23.0, 23.0}}, label: 'Action Options'",
+    "                                            StaticText, 0x10a26d2c0, {{65.3, 1482.2}, {54.7, 27.2}}, label: 'Show'",
+    "                                            Button, 0x10a26d400, {{123.0, 1482.2}, {131.7, 27.2}}, identifier: 'textInput', label: 'Content', value: \ufffc, Disabled",
+    "                                        Button, 0x10a26d540, {{32.0, 1484.3}, {23.0, 23.0}}, label: 'Action Options'",
+    "                            Button, 0x10a26f700, {{328.7, 758.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'",
+    "                            Button, 0x10a26f980, {{328.7, 758.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'",
+    "                      Button, 0x10a26fc00, {{39.0, 792.7}, {50.0, 50.0}}, label: 'undo', Disabled",
+    "                      Button, 0x10a26fd40, {{107.7, 792.7}, {50.0, 50.0}}, label: 'redo', Disabled",
+    "                      Button, 0x10a26fe80, {{176.3, 794.0}, {50.0, 50.0}}, label: 'info', Disabled",
+    "                      Button, 0x10a278000, {{245.0, 791.3}, {50.0, 50.0}}, label: 'Share', Disabled",
+    "                      Button, 0x10a278140, {{313.7, 794.0}, {50.0, 50.0}}, label: 'play'",
+    "                      Button, 0x10a278280, {{313.7, 794.0}, {50.0, 50.0}}, label: 'Stop'"
+  ]
+}

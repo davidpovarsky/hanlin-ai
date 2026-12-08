@@ -1,0 +1,103 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "phase": "original selected diagnostic test producer; no shipping app change or UI execution",
+  "before": {
+    "at": 1796686978.765172,
+    "pageBytes": 16384,
+    "vm": {
+      "Pages free": 16670,
+      "Pages active": 222693,
+      "Pages inactive": 213396,
+      "Pages speculative": 9263,
+      "Pages throttled": 0,
+      "Pages wired down": 373238,
+      "Pages purgeable": 2222,
+      "Translation faults": 23459366629,
+      "Pages copy-on-write": 519032537,
+      "Pages zero filled": 14526664507,
+      "Pages reactivated": 895758547,
+      "Pages purged": 57519022,
+      "File-backed pages": 175839,
+      "Anonymous pages": 269513,
+      "Pages stored in compressor": 485391,
+      "Pages occupied by compressor": 179788,
+      "Decompressions": 933143343,
+      "Compressions": 1302022264,
+      "Pageins": 704550714,
+      "Pageouts": 2837526,
+      "Swapins": 18610352,
+      "Swapouts": 22580177
+    },
+    "pressureLevel": 1,
+    "swapUsedBytes": 7492012605.44,
+    "reclaimableBytesConservative": 3305832448,
+    "freeBytes": 55274717184,
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%\n"
+  },
+  "current": {
+    "at": 1796686981.8627672,
+    "pageBytes": 16384,
+    "vm": {
+      "Pages free": 3834,
+      "Pages active": 237944,
+      "Pages inactive": 224186,
+      "Pages speculative": 3781,
+      "Pages throttled": 0,
+      "Pages wired down": 359334,
+      "Pages purgeable": 7631,
+      "Translation faults": 23459511931,
+      "Pages copy-on-write": 519035561,
+      "Pages zero filled": 14526779072,
+      "Pages reactivated": 895785949,
+      "Pages purged": 57519140,
+      "File-backed pages": 154130,
+      "Anonymous pages": 311781,
+      "Pages stored in compressor": 520156,
+      "Pages occupied by compressor": 185969,
+      "Decompressions": 933196133,
+      "Compressions": 1302107398,
+      "Pageins": 704554795,
+      "Pageouts": 2837530,
+      "Swapins": 18610475,
+      "Swapouts": 22580177
+    },
+    "pressureLevel": 1,
+    "swapUsedBytes": 7492012605.44,
+    "reclaimableBytesConservative": 2650030080,
+    "freeBytes": 55274389504,
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 46%\n"
+  },
+  "growth": {
+    "swapUsedBytes": 0.0,
+    "Swapouts": 0
+  },
+  "pageoutDeltaDiagnosticOnly": 4,
+  "budgets": {
+    "incrementalRSSBytes": 1342177280,
+    "concurrentRSSGrowthBytes": 805306368,
+    "OSMemoryMarginBytes": 402653184,
+    "incrementalDiskBytes": 4294967296,
+    "concurrentDiskGrowthBytes": 2147483648,
+    "OSDiskMarginBytes": 4294967296
+  },
+  "requiredMemoryBytes": 2550136832,
+  "requiredDiskBytes": 10737418240,
+  "admitted": true,
+  "scopeCollision": [],
+  "activeProcesses": [
+    {
+      "pid": 47850,
+      "ppid": 47812,
+      "pgid": 47812,
+      "rssBytes": 64094208,
+      "cpuPercent": 0.0,
+      "elapsed": "11:09",
+      "command": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project AI_HLY.xcodeproj -scheme HanlinSimulatorAcceptance -configuration Release -skipPackagePluginValidation -skipMacroValidation -skipPackageUpdates -onlyUsePackageVersionsFromResolvedFile -jobs 2 CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=149203 SWIFT_ENABLE_EXPLICIT_MODULES=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES IPHONEOS_DEPLOYMENT_TARGET=27.0 COMPILER_INDEX_STORE_ENABLE=NO CLANG_CXX_LANGUAGE_STANDARD=gnu++20 FRAMEWORK_SEARCH_PATHS=/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks /Users/m1/builds/hanlin-integration-release-7d404929/source/Artifacts/ModularFrameworks $(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks $(SRCROOT)/Artifacts/ModularFrameworks $(inherited) HEADER_SEARCH_PATHS=/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders /Users/m1/builds/hanlin-integration-release-7d404929/source/Artifacts/ReactModularHeaders /Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers /Users/m1/builds/hanlin-integration-release-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers /Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers /Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react $(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders $(SRCROOT)/Artifacts/ReactModularHeaders $(inherited) $(BUILT_PRODUCTS_DIR)/React.framework/Headers $(BUILT_PRODUCTS_DIR)/react.framework/Headers $(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers $(BUILT_PRODUCTS_DIR)/Python.framework/Headers CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER=NO WARNING_CFLAGS=$(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module OTHER_CFLAGS=$(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module OTHER_SWIFT_FLAGS=-Xcc -F/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -F/Users/m1/builds/hanlin-integration-release-7d404929/source/Artifacts/ModularFrameworks -Xcc -I/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-release-7d404929/source/Artifacts/ReactModularHeaders -Xcc -I/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-release-7d404929/source/Artifacts/ReactNativeDependencies.xcframework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers -Xcc -I/Users/m1/builds/hanlin-integration-release-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react -Xcc -F$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks -Xcc -F$(SRCROOT)/Artifacts/ModularFrameworks $(inherited) -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I$(BUILT_PRODUCTS_DIR)/React.framework/Headers -Xcc -I$(BUILT_PRODUCTS_DIR)/react.framework/Headers -Xcc -I$(BUILT_PRODUCTS_DIR)/React.framework/Headers/react -Xcc -I$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers -destination platform=iOS Simulator,id=7389C6FD-4179-4707-A7B6-AC423095960B -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/hanlin-integration-release-7d404929/ui-release-149203-d0fd6e54-attempt19/iPad-en/Tests.xcresult -only-testing:AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testEnglishDraftSurvivesPortraitLandscapeRoundTrip -only-testing:AI_HLYUITests/HanlinSimulatorAcceptanceUITests/testDraftSurvivesLeavingAndReturningToSeededChat -only-testing:AI_HLYUITests/HanlinPost149201NavigationUITests/testEnglishSidebarOwnsFullScreenDestinationsAndPreservesDraft -only-testing:AI_HLYUITests/AgentRuntimeConversationUITests/testUserBubbleLongPressKeepsNativeActionsAndOriginalMessage -only-testing:AI_HLYUITests/AgentRuntimeConversationUITests/testUI07StopAndRetryRecoveryWithoutDuplicateBubbles -only-testing:AI_HLYUITests/HanlinPost149201NavigationUITests/testIPadWindowedAppsKeepsEnglishSidebarAndDraftAcrossRealResize -only-testing:AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests/testEnglishObservedLargeTextKeyboardAndRotationPreserveDraft -only-testing:AI_HLYUITests/HanlinSkillCenterUITests/testEnglishInvalidSkillFormRecoversAndPersists -derivedDataPath /Users/m1/caches/managed/derived/e3550f5715301b02eaed04de -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/e3550f5715301b02eaed04de -packageCachePath /Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839"
+    }
+  ],
+  "jobs": 1,
+  "capSeconds": 240,
+  "policy": "Measured incremental demand, concurrent growth, OS margin, pressure and actual swap; no fixed foreign job count or CPU-idle gate.",
+  "basis": "Owned full original fixture build took190.664s at jobs2 previously; relocated modules invalidate paths, allow up to1.25GiB compiler/driver RSS and4GiB disk. Existing APFS clone reused only exact dependency/cached sources."
+}

@@ -1,0 +1,61 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "driverSHA256": "0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32",
+  "selected639SHA256": "103b06e2825e50cc6d91b839a8288b9615cdbf08a6210dd521216c511768e999",
+  "priorResultSHA256": "bc094338d564ca9192c7ed950b5717d668c3f392ff0d152a3f2fdb981a803a51",
+  "hierarchySHA256": "f8d2a3ae4513dd31b32e1f5027a06acf5157b81a5f932ecb2fff18039db70fa7",
+  "screenshotSHA256": "b7a4beb96dc5888db556857207d7c005610543110a67e0ec9f836d1e7048615b",
+  "envelopeSHA256": "6a7655d98089ccc5d7293c59dc34b3472b01f2a75ed0680e098e71103362d66a",
+  "invocationID": "8F728DCE-0056-418F-931A-43131F56E7D7",
+  "expiresAtUTC": "2026-12-08T00:27:06.047666Z",
+  "continueInForeground": false,
+  "steps": [
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    },
+    {
+      "bundle": "com.apple.springboard",
+      "operation": "assertExists",
+      "kind": "staticText",
+      "label": "{\"command\":{\"createdAt\":1796687826047.666,\"id\":\"8F728DCE-0056-418F-931A-43131F56E7D7\",\"invocation\":{\"continueInForeground\":false,\"identity\":{\"installedPackageID\":\"installed.system.share.qa\",\"generation\":1,\"entrypointID\":\"intents.systemShare\",\"packageID\":\"package.system.share.qa\",\"variantID\":\"default\"},\"delivery\":{\"source\":\"share\",\"schemaVersion\":1,\"appID\":\"app.system.share.qa\",\"canPresentUI\":true,\"idempotent\":false,\"maximumAttempts\":1,\"expiresAt\":1796689626047.666,\"expectedResult\":\"value\",\"userGesturePresent\":true},\"entityID\":\"action.systemShare\",\"parameters\":{\"type\":\"object\",\"value\":[{\"key\":\"inputText\",\"value\":{\"type\":\"string\",\"value\":\"\u05e9\u05dc\u05d5\u05dd from system Share\"}},{\"key\":\"parameters\",\"value\":{\"type\":\"object\",\"value\":[{\"key\":\"seed\",\"value\":{\"type\":\"integer\",\"value\":\"41\"}}]}}]}}},\"format\":\"hanlin-miniapp-share\",\"schemaVersion\":1}"
+    },
+    {
+      "bundle": "com.apple.springboard",
+      "operation": "tap",
+      "kind": "button",
+      "label": "Allow Once"
+    },
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    },
+    {
+      "bundle": "com.apple.shortcuts",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.apple.springboard",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    }
+  ],
+  "scope": "Exact current synthetic QA envelope must exist uniquely before one official Allow Once button tap. No Always Allow/global grant. Original compiled driver and product unchanged; then actual returned UI inspection with host background guards. No second Play/selector fallback/seed/manual install.",
+  "budget": {
+    "windowSeconds": 360,
+    "testMethodSeconds": 180,
+    "requiredMemoryBytes": 1879048192,
+    "requiredDiskBytes": 11811160064,
+    "pressure": [
+      1,
+      2
+    ],
+    "swapGrowth": 0,
+    "processHeadroom": 330
+  },
+  "stopRule": "One execution. Any mismatch, absent/ambiguous selector, foreground host, expiry or failed resource gate stops. Result does not establish extension/Get/next action until observed.",
+  "controllerSHA256": "abfd23136a75aca6e2ade330674ded997333c4d5a9e15d3d68660414aff2b007"
+}

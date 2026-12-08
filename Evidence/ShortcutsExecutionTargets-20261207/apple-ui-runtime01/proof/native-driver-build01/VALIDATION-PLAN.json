@@ -1,0 +1,18 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "driverSHA256": "0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32",
+  "obligations": [
+    "Compile original diagnostic target with reviewed Apple UI-service inspection only",
+    "Preserve immutable parent535 inputs and parent429 app/runner files",
+    "Select exact original parent host+appex and actual newly built XCTest runner in a separately qualified nonshipping test product set",
+    "No manual host install, foreground launch, data reseed, selector action or test execution in this build"
+  ],
+  "notExecuted": [
+    "Accepted native104",
+    "Accepted nativeOutcome11",
+    "Accepted generic Share3",
+    "Physical devices",
+    "Cold Shortcuts complete roundtrip"
+  ],
+  "newTestScope": "Original driver allowlist and explicit running-service inspection; selector and product source unchanged"
+}

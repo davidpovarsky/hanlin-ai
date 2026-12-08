@@ -1,0 +1,44 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "driverSHA256": "0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32",
+  "purpose": "Read actual observed running Apple ShortcutsUI service hierarchy and screenshots without activate/launch/tap, preserve current picker",
+  "steps": [
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    },
+    {
+      "bundle": "com.apple.ShortcutsUI",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.apple.shortcuts",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    }
+  ],
+  "sourceCount": 535,
+  "parentAppCount": 420,
+  "newRunner": "actual original producer output; separate hash manifest",
+  "nativeBuildRequired": "code0; no stopReason/monitorErrors; source535/parent429 fixed; timer/observer drained and PGID absent",
+  "uiAdmission": {
+    "ownDevice": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "memoryBytes": 1879048192,
+    "diskBytes": 11811160064,
+    "pressure": [
+      1,
+      2
+    ],
+    "swapGrowth": 0,
+    "scopeCollision": false,
+    "windowSeconds": 360,
+    "testMethodSeconds": 180
+  },
+  "stopRule": "One execution only. No second Play, alternate selector, seed, manual app install, foreground activation, or quiescence edits. Failure/current hierarchy retained.",
+  "resultScope": "Diagnostic driver/actual AppleUI inspection only; no MiniApp roundtrip claim",
+  "controllerSHA256": "ad1895272ee6b764a0510dc94b8ae5d2904698b27a1b1c6d510522cabcda5d53",
+  "assemblerSHA256": "e43da4b4025caa933798444e2b3247eb03f3d084437f7534f5731810b5b76db6"
+}

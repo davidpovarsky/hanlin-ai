@@ -1,0 +1,119 @@
+{
+  "code": 0,
+  "timeout": false,
+  "failure": null,
+  "seconds": 19.179295301437378,
+  "burstDeadline": 1796687706.989247,
+  "deadlineFired": false,
+  "purpose": "Inspect the observed running Apple ShortcutsUI service hierarchy without activation or selection; actual roundtrip remains unqualified",
+  "inspectionOnly": true,
+  "sourceUnchanged": true,
+  "candidateUnchanged": true,
+  "events": [
+    "SYSTEM_SHORTCUT_UI_STEP 0 com.itorah.shortcuts.kit.actionslab assertNotForeground",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 0 bundle=com.itorah.shortcuts.kit.actionslab state=2",
+    "SYSTEM_SHORTCUT_UI_STATES 0 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 1 com.apple.ShortcutsUI inspect",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 1 bundle=com.apple.ShortcutsUI state=4",
+    "SYSTEM_SHORTCUT_UI_STATES 1 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 2 com.apple.shortcuts inspect",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 2 bundle=com.apple.shortcuts state=4",
+    "SYSTEM_SHORTCUT_UI_STATES 2 host=2 shortcuts=4",
+    "SYSTEM_SHORTCUT_UI_STEP 3 com.itorah.shortcuts.kit.actionslab assertNotForeground",
+    "SYSTEM_SHORTCUT_UI_REQUESTED_APP 3 bundle=com.itorah.shortcuts.kit.actionslab state=2",
+    "SYSTEM_SHORTCUT_UI_STATES 3 host=2 shortcuts=4",
+    "Test Case '-[HanlinShareSystemTests.HanlinShareSystemTests testOperateObservedSignedShortcutRoute]' passed (3.145 seconds).",
+    "Test Suite 'HanlinShareSystemTests' passed at 2026-12-08 00:49:25.582.",
+    "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-08 00:49:25.583.",
+    "Test Suite 'Selected tests' passed at 2026-12-08 00:49:25.584."
+  ],
+  "tail": [
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 3.145 (3.151) seconds",
+    "Test Suite 'HanlinShareSystemTests.xctest' passed at 2026-12-08 00:49:25.583.",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 3.145 (3.153) seconds",
+    "Test Suite 'Selected tests' passed at 2026-12-08 00:49:25.584.",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 3.145 (3.154) seconds",
+    "2026-12-08 00:49:26.028 xcodebuild[59626:29955449] [MT] IDETestOperationsObserverDebug: 16.498 elapsed -- Testing started completed.",
+    "2026-12-08 00:49:26.028 xcodebuild[59626:29955449] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start",
+    "2026-12-08 00:49:26.028 xcodebuild[59626:29955449] [MT] IDETestOperationsObserverDebug: 16.498 sec, +16.498 sec -- end",
+    "",
+    "Test session results, code coverage, and logs:",
+    "\t/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-inspection01/Tests.xcresult",
+    "",
+    "** TEST EXECUTE SUCCEEDED **",
+    "",
+    "Testing started"
+  ],
+  "freeBytes": 53585907712,
+  "recording": {
+    "pid": 59607,
+    "pgid": 59607,
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "args": [
+      "xcrun",
+      "simctl",
+      "io",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "recordVideo",
+      "--codec=h264",
+      "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-inspection01/ObservedWorkflow.mov"
+    ],
+    "startedAt": 1796687346.994241,
+    "stopRequestedAt": 1796687366.115853,
+    "stopSignal": "SIGINT",
+    "code": 0,
+    "finishedAt": 1796687366.170783,
+    "bytes": 100031,
+    "sha256": "818a5e9deb53a2d3b14a2c8c587e722a11bc13d5aeac993d11986060e08f1d9d"
+  },
+  "ownTestPGIDAbsent": true,
+  "ownRecorderPGIDAbsent": true,
+  "timerDrained": true,
+  "monotonicDeadline": 364.2398936633755,
+  "monotonicClock": {
+    "implementation": "mach_absolute_time()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 4.166666666666667e-08
+  },
+  "signalAttempts": [
+    {
+      "at": 1796687366.115905,
+      "pgid": 59607,
+      "signal": 2,
+      "observation": {
+        "state": "present",
+        "at": 1796687366.115892,
+        "pgid": 59607
+      },
+      "sent": true
+    }
+  ],
+  "groupObservations": [
+    {
+      "state": "absent",
+      "at": 1796687366.115415,
+      "pgid": 59626
+    },
+    {
+      "state": "absent",
+      "at": 1796687366.115829,
+      "pgid": 59626
+    },
+    {
+      "state": "present",
+      "at": 1796687366.115892,
+      "pgid": 59607
+    },
+    {
+      "state": "absent",
+      "at": 1796687366.7019572,
+      "pgid": 59626
+    },
+    {
+      "state": "absent",
+      "at": 1796687366.701961,
+      "pgid": 59607
+    }
+  ]
+}

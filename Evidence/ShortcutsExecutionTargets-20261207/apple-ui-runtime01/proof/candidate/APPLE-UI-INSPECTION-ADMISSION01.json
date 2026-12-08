@@ -1,0 +1,52 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "coordination": "Root approved exact ad189527 one4-step inspection; Presentation notified native55522 closed and keeps UI window clear; original GSD inbox msg-cd3c4d020cfe4f29815aa1b28648c21a identifies scope; fresh inbox23:48 has no new own conflict",
+  "before": {
+    "at": 1796687343.4118779,
+    "pressureLevel": 1,
+    "swapUsedBytes": 7097685114.88,
+    "swapouts": 22580177,
+    "pageouts": 2838042,
+    "reclaimableBytesConservative": 3885285376,
+    "freeBytes": 53711773696
+  },
+  "current": {
+    "at": 1796687346.574338,
+    "pressureLevel": 1,
+    "swapUsedBytes": 7097685114.88,
+    "swapouts": 22580177,
+    "pageouts": 2838042,
+    "reclaimableBytesConservative": 3817078784,
+    "freeBytes": 53710483456
+  },
+  "growth": {
+    "swapUsedBytes": 0.0,
+    "swapouts": 0,
+    "pageouts": 0
+  },
+  "requiredMemoryBytes": 1879048192,
+  "requiredDiskBytes": 11811160064,
+  "scopeCollision": false,
+  "ownDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+    "dataPathSize": 3643543552,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "lastUsedAt": "2026-12-07T15:48:24Z",
+    "isAvailable": true,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Shortcuts-3be487f3-native"
+  },
+  "processes": {
+    "code": 0,
+    "out": "58828 58742 58742   0.0 133840 01:25 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project iikb.xcodeproj -scheme iikb -configuration Release -sdk iphoneos -destination generic/platform=iOS -archivePath /Users/m1/builds/hanlin-keyboard-lab-20261207/release-iikb/Hanlin-iikbLab-0599f17-b3-unsigned.xcarchive -derivedDataPath /Users/m1/builds/hanlin-keyboard-lab-20261207/build-iikb -jobs 4 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive\n59352 59134 59134   6.2 186240 00:25 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project qa-cross-app/KeyboardLabAcceptance.xcodeproj -scheme KeyboardLabAcceptance -configuration Debug -destination platform=iOS Simulator,id=F356BF7C-F963-4C61-8440-B044B93F3554 -derivedDataPath /Users/m1/builds/hanlin-keyboard-lab-20261207/build-qa-cross-app -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/hanlin-keyboard-lab-20261207/evidence/iikb-v3-ipad-cross-app.xcresult -only-testing:QAHarnessUITests/CrossAppKeyboardTest/testBilingualInIndependentHost -only-testing:QAHarnessUITests/CrossAppKeyboardTest/testHostShowsObservedPermissions CODE_SIGNING_ALLOWED=NO test-without-building\n",
+    "err": ""
+  },
+  "admitted": true,
+  "maximumBurstSeconds": 360,
+  "controllerStart": 1796687346.989247,
+  "controllerDeadline": 1796687706.989247,
+  "noJobCountGate": true
+}

@@ -1,0 +1,52 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "coordination": "Root independently approved abfd controller/f4d proposal and bc094338/f8d2a3ae/6a7655d9 raw proof. Presentation bothnativegroupsclosed, no retry/UI reservation; GSD separate9A41 and pacedarchive retained, no oursarchiveupload.",
+  "before": {
+    "at": 1796688526.547631,
+    "pressureLevel": 2,
+    "swapUsedBytes": 5298129469.44,
+    "swapouts": 22637077,
+    "pageouts": 2860325,
+    "reclaimableBytesConservative": 2196537344,
+    "freeBytes": 41209430016
+  },
+  "current": {
+    "at": 1796688529.62183,
+    "pressureLevel": 2,
+    "swapUsedBytes": 5432546426.88,
+    "swapouts": 22645081,
+    "pageouts": 2860432,
+    "reclaimableBytesConservative": 2185658368,
+    "freeBytes": 41206472704
+  },
+  "growth": {
+    "swapUsedBytes": 134416957.44000053,
+    "swapouts": 8004,
+    "pageouts": 107
+  },
+  "requiredMemoryBytes": 1879048192,
+  "requiredDiskBytes": 11811160064,
+  "scopeCollision": false,
+  "ownDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+    "dataPathSize": 3645292544,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "lastUsedAt": "2026-12-07T15:48:24Z",
+    "isAvailable": true,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Shortcuts-3be487f3-native"
+  },
+  "processes": {
+    "code": 0,
+    "out": "79638 78740 78740   0.1  23744 05:19 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project iikb.xcodeproj -scheme iikb -configuration Release -sdk iphoneos -destination generic/platform=iOS -archivePath /Users/m1/builds/hanlin-keyboard-lab-20261207/release-iikb/Hanlin-iikbLab-f0d2995-b4-unsigned.xcarchive -derivedDataPath /Users/m1/builds/hanlin-keyboard-lab-20261207/build-iikb -jobs 4 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive\n83010 83007 83007   0.3  22320 01:52 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project HanlinLauncherLab.xcodeproj -scheme HanlinLauncherLab -configuration Debug -destination platform=iOS Simulator,id=29936F4D-14A6-484F-AD24-546D374300C5 -derivedDataPath /Users/m1/builds/hanlin-topbar-20261208/DerivedData -clonedSourcePackagesDirPath /Users/m1/builds/hanlin-orb-sdk-reference-20261206/SourcePackages -skipPackagePluginValidation -jobs 2 -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/hanlin-topbar-20261208/ToolbarNativeUI-R2.xcresult -only-testing:HanlinResponseMotionUITests/SelectedComponentsUITests/testToolbarOrbUsesSingleCanonicalActivityAndMoreMenu CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO test\n83035 83030 82963   0.0   8432 01:50 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/vreader-native-acceptance-2c29b841-mac2-20261207/evidence/duplicate-import-warning-ui-ae4-mac2-r3/selected.xctestrun -configuration Debug -destination platform=iOS Simulator,id=DF786565-3E4C-40C4-B028-30C1B706D053 -parallel-testing-enabled NO -skipPackagePluginValidation -skipMacroValidation -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/vreader-native-acceptance-2c29b841-mac2-20261207/evidence/duplicate-import-warning-ui-ae4-mac2-r3/ui.xcresult ONLY_ACTIVE_ARCH=YES ENABLE_TESTABILITY=YES -only-testing:vreaderUITests/ReadrDuplicateImportWarningDiagnosticTests/testDuplicateCanonicalPDFImportFromVisibleAllBooksWithOwnedWarningCapture\n84197 84194 84194  49.0  32768 00:00 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project qa-registration/KeyboardLabAcceptance.xcodeproj -scheme KeyboardLabAcceptance -configuration Debug -destination platform=iOS Simulator,id=AFEB13FF-8F05-4B87-B7E5-9FB324A8F243 -derivedDataPath /Users/m1/builds/hanlin-keyboard-lab-20261207/build-qa-registration -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/hanlin-keyboard-lab-20261207/evidence/iikb-v4-registration-v2.xcresult CODE_SIGNING_ALLOWED=NO -only-testing:QAHarnessUITests/RegistrationTests/testRegisterFromSettingsAndChooseKeyboard test\n",
+    "err": ""
+  },
+  "admitted": false,
+  "maximumBurstSeconds": 360,
+  "controllerStart": 1796688532.033739,
+  "controllerDeadline": 1796688892.033739,
+  "noJobCountGate": true
+}

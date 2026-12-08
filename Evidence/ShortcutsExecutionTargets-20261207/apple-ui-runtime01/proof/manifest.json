@@ -1,0 +1,505 @@
+{
+  "sourceFullCompactSHA256": "62e9b2bd789803e426c6a99e63bd39ef71bdf1b0548d5898c69820a89b42a684",
+  "files": {
+    "RAW-XCRESULT-INVENTORY.json": {
+      "sha256": "f6cadbef8156033eae06e5a7c09124fef959e2f2ccfcdf3a972f2aaf60586381",
+      "bytes": 467366,
+      "mode": 420
+    },
+    "ORIGINAL-SOURCE-MAP.json": {
+      "sha256": "84598d627cf766da30ef91c0683e86043e885f210b672cb5814bc4a35712e75a",
+      "bytes": 19413,
+      "mode": 420
+    },
+    "candidate/PREPARATION.json": {
+      "sha256": "349a782b2fa4d6ebdb2e1e4ca6cfc43aeb26f7b01c609e733f705a52682ea484",
+      "bytes": 167969,
+      "mode": 420
+    },
+    "candidate/APPLE-UI-INSPECTION-ADMISSION01.json": {
+      "sha256": "29b90af1d667ef4af07496136faf7fe0b2cabe95d07b45ea11f3b1b62f09a67c",
+      "bytes": 2947,
+      "mode": 420
+    },
+    "candidate/APPLE-UI-SELECTION-ADMISSION01.json": {
+      "sha256": "acfccc19e63ef69958df52bef2db8007621e0c7aef922cd65fb2278fbb7daef9",
+      "bytes": 2294,
+      "mode": 420
+    },
+    "candidate/INSPECTION-LIVE-FENCES01.json": {
+      "sha256": "599a0bee451fcbd0ff789f50df7e11b83ca7f31224645ca81b344ce33d65e467",
+      "bytes": 48983,
+      "mode": 420
+    },
+    "candidate/SELECTION-LIVE-FENCES01.json": {
+      "sha256": "4509439633706759c558b68c5fe471052181e1aecfbb79e0d1bcda5d7c80b3a3",
+      "bytes": 471,
+      "mode": 420
+    },
+    "candidate/NATIVE-DRIVER-ADMISSION01.json": {
+      "sha256": "0f6fb818c057bd40bb8f11b3ae3aa7b01e8a6e4104933d7e8f6da06c1d46f0ce",
+      "bytes": 8650,
+      "mode": 420
+    },
+    "candidate/PROCESS-HEADROOM-ADMISSION01.json": {
+      "sha256": "69d06691a1ed807a8a1c8e41bead0d993f24eec98a1a71c7c72ca56d6872f88c",
+      "bytes": 379,
+      "mode": 420
+    },
+    "candidate/inspection-products01/QUALIFIED-CANDIDATE.json": {
+      "sha256": "103b06e2825e50cc6d91b839a8288b9615cdbf08a6210dd521216c511768e999",
+      "bytes": 208468,
+      "mode": 420
+    },
+    "old-window06/OBSERVED-SELECTOR-FAILURE.json": {
+      "sha256": "ec5a30230a5014e749d812c144b83162ff719b6b6b3d2a274475269e0bd2707a",
+      "bytes": 7396,
+      "mode": 420
+    },
+    "old-window06/PREPARATION.json": {
+      "sha256": "7deb75d0723f8b149f0b96c5ce0ac6e04b0ef4cebf55facd5a9a7b811bab66c8",
+      "bytes": 167278,
+      "mode": 420
+    },
+    "old-window06/XCRESULT-SUMMARY-EXECUTION.json": {
+      "sha256": "e8df2106ee092d8449f4657187b5e4768288a81d21d8f8c692f3bd6f6e34a16f",
+      "bytes": 317,
+      "mode": 420
+    },
+    "old-window06/runner.py": {
+      "sha256": "6f8045a578a22da6ff8e98c0d45d4d1599d6df7768ab5f4ba8a86faae84f642d",
+      "bytes": 12573,
+      "mode": 420
+    },
+    "old-window06/RUNNING.json": {
+      "sha256": "ee82ec2da397cb35c902d02d7f9784b716c530b6e42df9c0da8aba3a9bd12223",
+      "bytes": 948,
+      "mode": 420
+    },
+    "old-window06/XCRESULT-SUMMARY.json": {
+      "sha256": "64c610464fd7106348ebb533acbdd42e1afc9e166743c10016aacb7c63ca4821",
+      "bytes": 31843,
+      "mode": 420
+    },
+    "old-window06/RESULT.json": {
+      "sha256": "d0df0fd004bb62aa74fc73f9b0a66f492dcd8f09bce912734f0b392c9040e2e8",
+      "bytes": 3199,
+      "mode": 420
+    },
+    "old-window06/test.log": {
+      "sha256": "af2bfbb76b7d11b139948ba9a569bb5c2ca750c976357303663bf8f753d409ec",
+      "bytes": 37447,
+      "mode": 420
+    },
+    "old-window06/RECORDING.json": {
+      "sha256": "e3018bef74f7f4c35f1d22b73c77c14c0cab434db6a4c68d15ab6bcd261b40bf",
+      "bytes": 627,
+      "mode": 420
+    },
+    "old-window06/OBSERVED-SELECTOR-SCREENSHOT.json": {
+      "sha256": "c6159122025d41cbc1d1b1ff03d2e23a1040adba4071de0af4e971f9836066a3",
+      "bytes": 1047,
+      "mode": 420
+    },
+    "old-window06/recording.log": {
+      "sha256": "db7487541f29f493839721f45302a5370ce12bdc96915c0f19f6ae3df30a5f30",
+      "bytes": 337,
+      "mode": 420
+    },
+    "old-window06/SYSTEM-OPERATIONS.json": {
+      "sha256": "ba2712dbd26acfffdf25b4a5bf6149a7130f8074623f9e9b5a6b5ad83eccfc55",
+      "bytes": 448,
+      "mode": 420
+    },
+    "old-window06/RECORDING-RUNNING.json": {
+      "sha256": "f1694e3b1b044821dd528b34cf2c511231f2850a784acb14e53fd3aa43333154",
+      "bytes": 413,
+      "mode": 420
+    },
+    "apple-ui-inspection01/PREPARATION.json": {
+      "sha256": "bd6697743e08a34ae96053cd164c2e7406b9e59041d6a2808e4a37ce12003819",
+      "bytes": 204756,
+      "mode": 420
+    },
+    "apple-ui-inspection01/XCRESULT-SUMMARY-EXECUTION.json": {
+      "sha256": "d88a75376ca8d847d33708cf2b2251c12f6906477df6addabd2d2964485a1f27",
+      "bytes": 322,
+      "mode": 420
+    },
+    "apple-ui-inspection01/runner.py": {
+      "sha256": "ad1895272ee6b764a0510dc94b8ae5d2904698b27a1b1c6d510522cabcda5d53",
+      "bytes": 14618,
+      "mode": 420
+    },
+    "apple-ui-inspection01/RUNNING.json": {
+      "sha256": "8c5ec3fcd9ebc5bc05339a78c02e81bdf69ebc5ab1320b5555f52504edf28780",
+      "bytes": 953,
+      "mode": 420
+    },
+    "apple-ui-inspection01/XCRESULT-SUMMARY.json": {
+      "sha256": "b597e28bbf28b1283a37eddc0104e0eb606d33c39a46bcd759f3f79d1f7279cb",
+      "bytes": 1041,
+      "mode": 420
+    },
+    "apple-ui-inspection01/RESULT.json": {
+      "sha256": "03c7ff9a64a85658f05b28a0ad277f6214f0cc1654b18cd9df56a415c45dd23a",
+      "bytes": 4465,
+      "mode": 420
+    },
+    "apple-ui-inspection01/test.log": {
+      "sha256": "1e9a20ff9181dafb3070fbe452243f32d6ff95d0a55f8b5adfa195ee1f948ab6",
+      "bytes": 39697,
+      "mode": 420
+    },
+    "apple-ui-inspection01/RECORDING.json": {
+      "sha256": "7d4c46f9dbfc7b70f128e2c4b6399da2efc5ed081af7edc50f5939d80e4b66fc",
+      "bytes": 634,
+      "mode": 420
+    },
+    "apple-ui-inspection01/recording.log": {
+      "sha256": "58fec901c17c7196eb708538bd63b33a014b721ee4b16259f2f997f15d3ab459",
+      "bytes": 344,
+      "mode": 420
+    },
+    "apple-ui-inspection01/OBSERVED-APPLE-UI-HIERARCHY.txt": {
+      "sha256": "f9c82138079c04fd5bd47f9c340f1ef23b971faa5f529ff40378b46502c69ccf",
+      "bytes": 5632,
+      "mode": 420
+    },
+    "apple-ui-inspection01/SYSTEM-OPERATIONS.json": {
+      "sha256": "ba2712dbd26acfffdf25b4a5bf6149a7130f8074623f9e9b5a6b5ad83eccfc55",
+      "bytes": 448,
+      "mode": 420
+    },
+    "apple-ui-inspection01/RECORDING-RUNNING.json": {
+      "sha256": "8f21cce2ec257c10fa7de9c3cc522fce53d31a0911b1b77163e81b706e9fe3f3",
+      "bytes": 421,
+      "mode": 420
+    },
+    "apple-ui-inspection01/OBSERVED-APPLE-UI.json": {
+      "sha256": "049c4d2a11bd3d7fc9360ec0a5aa7325849ce1a9324d0ddeb26b9924efad2c9c",
+      "bytes": 6006,
+      "mode": 420
+    },
+    "apple-ui-inspection01/attachments/46765271-1484-4E20-9FDE-5FDA8712034F.txt": {
+      "sha256": "7997f15b9b062eac8bd4e44c45c440575df7cde6d47287cac9adeec616e036b2",
+      "bytes": 30054,
+      "mode": 420
+    },
+    "apple-ui-inspection01/attachments/D0A02814-6C1E-48A7-B720-5A7590F93529.txt": {
+      "sha256": "18f5f33d9a872043ec37c93b52a3171097eb3467a5f49ac9dacfa38d0841f125",
+      "bytes": 4073,
+      "mode": 420
+    },
+    "apple-ui-inspection01/attachments/manifest.json": {
+      "sha256": "4bc17ad66be094815a92db54d1c060109f73b1ba0c2c0cd81e980b9ae6cfa1e4",
+      "bytes": 2180,
+      "mode": 420
+    },
+    "apple-ui-selection01/PREPARATION.json": {
+      "sha256": "40248d42818aaa9205bf48463c0890df663b6e74b453e9d28bb687044134487e",
+      "bytes": 205043,
+      "mode": 420
+    },
+    "apple-ui-selection01/XCRESULT-SUMMARY-EXECUTION.json": {
+      "sha256": "59b898c77594e8e331abae19a3f78a35f89774de4c5dde948409ff92fe6cc44c",
+      "bytes": 322,
+      "mode": 420
+    },
+    "apple-ui-selection01/runner.py": {
+      "sha256": "8857080beb0e648b5773e47393cd8c203314363cd4ed76ef3a1fe00ed1c57980",
+      "bytes": 14797,
+      "mode": 420
+    },
+    "apple-ui-selection01/RUNNING.json": {
+      "sha256": "6f63d86daeafa7d9114a721bb87faac7e1b2ce4bc19da3c76476a5d91cfa9550",
+      "bytes": 952,
+      "mode": 420
+    },
+    "apple-ui-selection01/OBSERVED-SHARE-PERMISSION-HIERARCHY.txt": {
+      "sha256": "f8d2a3ae4513dd31b32e1f5027a06acf5157b81a5f932ecb2fff18039db70fa7",
+      "bytes": 13359,
+      "mode": 420
+    },
+    "apple-ui-selection01/XCRESULT-SUMMARY.json": {
+      "sha256": "a97bb6b84dcfd6b7c930f292514d5d184efc673112479e1052fdbf04f34acf23",
+      "bytes": 1041,
+      "mode": 420
+    },
+    "apple-ui-selection01/RESULT.json": {
+      "sha256": "bc094338d564ca9192c7ed950b5717d668c3f392ff0d152a3f2fdb981a803a51",
+      "bytes": 4922,
+      "mode": 420
+    },
+    "apple-ui-selection01/test.log": {
+      "sha256": "c78fdbd97ebf470050fa242062eca2d4cda8bed37bb70acab3e3de5ba7e2d204",
+      "bytes": 54247,
+      "mode": 420
+    },
+    "apple-ui-selection01/RECORDING.json": {
+      "sha256": "857dd7ff3a7d6406ae8246e57c43ffd4241adf7b1ce779ae5e75b47706e2cbcc",
+      "bytes": 633,
+      "mode": 420
+    },
+    "apple-ui-selection01/OBSERVED-PREPARE-ENVELOPE.json": {
+      "sha256": "6a7655d98089ccc5d7293c59dc34b3472b01f2a75ed0680e098e71103362d66a",
+      "bytes": 842,
+      "mode": 420
+    },
+    "apple-ui-selection01/recording.log": {
+      "sha256": "ddc9e46b93e0af480fb26839d3670b5701d887640abecee9cc65e8cfd9dd89da",
+      "bytes": 343,
+      "mode": 420
+    },
+    "apple-ui-selection01/SYSTEM-OPERATIONS.json": {
+      "sha256": "ba2712dbd26acfffdf25b4a5bf6149a7130f8074623f9e9b5a6b5ad83eccfc55",
+      "bytes": 448,
+      "mode": 420
+    },
+    "apple-ui-selection01/RECORDING-RUNNING.json": {
+      "sha256": "b26955b10a937694ad9c2bc70e889e8b4c103267f37ac5e9406ceec2d5014e17",
+      "bytes": 420,
+      "mode": 420
+    },
+    "apple-ui-selection01/OBSERVED-PREPARE-OUTPUT.json": {
+      "sha256": "1e3d00f0987ac3e9ed146d983abff6cdc2c0fcca3bffdb66a980c442f67be15c",
+      "bytes": 1410,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/20B4C87F-FB09-428A-B158-344550965DD6.txt": {
+      "sha256": "a73f25f644e43d7e6293f93f0c32f673bcb84664e945c0f9ec244268563acc5a",
+      "bytes": 4103,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/28DA7B00-3EA0-4E2B-8A11-34D1735F4815.txt": {
+      "sha256": "202f26724f2c912ae9b41740fec29510821970f6fe5cc168fcf8ec5b104684cd",
+      "bytes": 12557,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/C5547808-8188-4ADF-AFB2-DE74A3DF31DD.txt": {
+      "sha256": "26e6bcc4036a4d3cea379a3c780f7a386050d0d366c4c804e60ef99e669e4cad",
+      "bytes": 30097,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/manifest.json": {
+      "sha256": "c29b04d03cc7ca9688e85461e6d27c0634a8470d6602e836117d41885f60a978",
+      "bytes": 3124,
+      "mode": 420
+    },
+    "controls/apple-ui-selection-controller01.py": {
+      "sha256": "8857080beb0e648b5773e47393cd8c203314363cd4ed76ef3a1fe00ed1c57980",
+      "bytes": 14797,
+      "mode": 420
+    },
+    "controls/HanlinShareSystemTests.swift": {
+      "sha256": "0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32",
+      "bytes": 20728,
+      "mode": 420
+    },
+    "controls/MATERIALIZE-RESULT.json": {
+      "sha256": "d4106660a21e3346752c30965ea588cf9a568484de3096c728465b52e94e19e4",
+      "bytes": 1049,
+      "mode": 420
+    },
+    "controls/TRANSFER.json": {
+      "sha256": "813eb0b5b90260b84ef76e5633f970b7b1d95c6edbf62962a6149969cff245d6",
+      "bytes": 516,
+      "mode": 420
+    },
+    "controls/qualify-selected-products.py": {
+      "sha256": "e43da4b4025caa933798444e2b3247eb03f3d084437f7534f5731810b5b76db6",
+      "bytes": 4441,
+      "mode": 420
+    },
+    "controls/apple-ui-inspection-controller01.py": {
+      "sha256": "ad1895272ee6b764a0510dc94b8ae5d2904698b27a1b1c6d510522cabcda5d53",
+      "bytes": 14618,
+      "mode": 420
+    },
+    "controls/materialize.py": {
+      "sha256": "4a81bdce69fe58434d3b720f27ea9fa964caf57bd405a10b169d34f70fe048b2",
+      "bytes": 3852,
+      "mode": 420
+    },
+    "controls/MATERIALIZE-RESULT02.json": {
+      "sha256": "0cd397e87f9ab120c006c3751e282cd3df3ae56ce1817fc0f8524084e96b36a8",
+      "bytes": 1905,
+      "mode": 420
+    },
+    "controls/SELECTED-PRODUCTS-RESULT.json": {
+      "sha256": "54b747a3130f5531e0168640e788f84f34ec36cd4e361974a5645f794ecfe376",
+      "bytes": 616,
+      "mode": 420
+    },
+    "controls/native-driver-controller02.py": {
+      "sha256": "3f4e9425379759eeeb5a781790204ea97bba0ff3e29e5d4a05bae2789af2a5fd",
+      "bytes": 15910,
+      "mode": 420
+    },
+    "old-window05/PREPARATION.json": {
+      "sha256": "f89d2364b8f18136788b2b2d38666bf7d9b15749600edc643311173d774ccccd",
+      "bytes": 167171,
+      "mode": 420
+    },
+    "old-window05/XCRESULT-SUMMARY-EXECUTION.json": {
+      "sha256": "d16eefe739d14ab02ca5fce1c7e80577f0e3a7f8bfc3f3c72d88cf95015f2d18",
+      "bytes": 338,
+      "mode": 420
+    },
+    "old-window05/runner.py": {
+      "sha256": "3e4a7de016b244a25712936b881b7b8e8d73e2a48087d793beb66a2f4d8805b7",
+      "bytes": 12573,
+      "mode": 420
+    },
+    "old-window05/RUNNING.json": {
+      "sha256": "f4d812686df94d09de08bb55e564fdd44b7b37d78ae367442f2515711183f490",
+      "bytes": 945,
+      "mode": 420
+    },
+    "old-window05/XCRESULT-SUMMARY.json": {
+      "sha256": "58bf8f00ca6fdc43e1e25adc8442a556b1973feadbbbf7db75d86a9566bcdfca",
+      "bytes": 999,
+      "mode": 420
+    },
+    "old-window05/RESULT.json": {
+      "sha256": "38bd506d108da2ecc63749e751c38bc9c569096b840139fe9222f4b678095b33",
+      "bytes": 3277,
+      "mode": 420
+    },
+    "old-window05/test.log": {
+      "sha256": "19e13e2597abd059c2ddda2147a5c7ff61fa489aca35fd37b66ce7bcc098621f",
+      "bytes": 76798,
+      "mode": 420
+    },
+    "old-window05/RECORDING.json": {
+      "sha256": "29d85098efe80c2481821f7a2b0a06170c5df1fe476bdbab50daf650d8081b75",
+      "bytes": 629,
+      "mode": 420
+    },
+    "old-window05/OBSERVED-IDLE-SCREENSHOT.json": {
+      "sha256": "02ae0cf28d6ca869d9a7266cdbf5a41325110c93da1a5339b513c5a190985a79",
+      "bytes": 683,
+      "mode": 420
+    },
+    "old-window05/recording.log": {
+      "sha256": "46ba68ef51f67aa48daac26147a2cccaed8ca70e0fd8be9ae280eed67eea6199",
+      "bytes": 337,
+      "mode": 420
+    },
+    "old-window05/OBSERVED-AFTER-PLAY.json": {
+      "sha256": "f643f9c539c008147e879c5f143ac28afbe6fdd4005ca37b9738b0e317a52cbc",
+      "bytes": 666,
+      "mode": 420
+    },
+    "old-window05/SYSTEM-OPERATIONS.json": {
+      "sha256": "ba2712dbd26acfffdf25b4a5bf6149a7130f8074623f9e9b5a6b5ad83eccfc55",
+      "bytes": 448,
+      "mode": 420
+    },
+    "old-window05/RECORDING-RUNNING.json": {
+      "sha256": "75558f571754145e54a07cf4ff189236deb7c0826a610fa043adb714a0f8ba0d",
+      "bytes": 414,
+      "mode": 420
+    },
+    "native-driver-build01/runner.py": {
+      "sha256": "3f4e9425379759eeeb5a781790204ea97bba0ff3e29e5d4a05bae2789af2a5fd",
+      "bytes": 15910,
+      "mode": 420
+    },
+    "native-driver-build01/RUNNING.json": {
+      "sha256": "20d95d8b7403540f351b08014fb0a577490327f72c3b15584fad11c714862178",
+      "bytes": 1274,
+      "mode": 420
+    },
+    "native-driver-build01/RESULT.json": {
+      "sha256": "68f9321302f670cfe4309d6c560e7835c7236cf5d62b8337235bed6133b6f316",
+      "bytes": 98748,
+      "mode": 420
+    },
+    "native-driver-build01/RESOURCE-SAMPLES.json": {
+      "sha256": "f029deac122d720ba74562086caa3554bcdfdd245c095c736ed29fea80e62484",
+      "bytes": 26191,
+      "mode": 420
+    },
+    "native-driver-build01/CLEANUP.json": {
+      "sha256": "2df13bdadb85aef2cc7287d46c9a10b89c945f939d76cea8b9c9f1dc7991a450",
+      "bytes": 582,
+      "mode": 420
+    },
+    "native-driver-build01/VALIDATION-PLAN.json": {
+      "sha256": "8d0dcc4e3214d0df6216e5be28c67c529c93a94b074ed278332a70047de3a642",
+      "bytes": 886,
+      "mode": 420
+    },
+    "native-driver-build01/build.log": {
+      "sha256": "7dd3660527fbdd5877403f4e80e6d69905c98528f286b30356c80867c4a71a38",
+      "bytes": 2776155,
+      "mode": 420
+    }
+  },
+  "payloadCount": 87,
+  "retainedMedia": {
+    "old-window06/ObservedWorkflow.mov": {
+      "sha256": "08b74b98980a844f50c083718ef4fa15d2d2c32b0fa5367854adaca9dac1bad7",
+      "bytes": 114524,
+      "mode": 420
+    },
+    "old-window06/ObservedSelectorFailure.png": {
+      "sha256": "bfab7bdee63c9932abf5086e82b070a07f8d058c17631ca3b35a19105895bf0b",
+      "bytes": 1510510,
+      "mode": 420
+    },
+    "apple-ui-inspection01/ObservedWorkflow.mov": {
+      "sha256": "818a5e9deb53a2d3b14a2c8c587e722a11bc13d5aeac993d11986060e08f1d9d",
+      "bytes": 100031,
+      "mode": 420
+    },
+    "apple-ui-inspection01/attachments/E446E259-CAB3-4DA8-94B0-10443C7F2A61.png": {
+      "sha256": "43bfbb5e0c949f7154bf1d963768efc64b6b2450f67af45d908da24b103d9598",
+      "bytes": 1284283,
+      "mode": 420
+    },
+    "apple-ui-inspection01/attachments/C27B0B46-8836-44EE-9657-008BB741B7EA.png": {
+      "sha256": "dcf02f9fa21ffa6554131acff3738b5447d287fb580b3c6695d71126e9225396",
+      "bytes": 1287423,
+      "mode": 420
+    },
+    "apple-ui-selection01/ObservedWorkflow.mov": {
+      "sha256": "8620489ebf3c96fb15b0337c149a29b3c764fef3b09d00fdda08b947ef844220",
+      "bytes": 9482586,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/78C75509-305B-405F-AE9A-C5FFE71400A0.png": {
+      "sha256": "b7a4beb96dc5888db556857207d7c005610543110a67e0ec9f836d1e7048615b",
+      "bytes": 1231694,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/F86C7158-33E7-4452-A31C-9AC7A4A2E077.png": {
+      "sha256": "129a1717b4c0648167d824219a118a8e1fa0040aa35fad2f16ee314caf96b32c",
+      "bytes": 1291920,
+      "mode": 420
+    },
+    "apple-ui-selection01/attachments/40834F5B-1693-48D8-BD52-D64165584BA6.png": {
+      "sha256": "243e7b01d7aaabf73a5933ccf31703249c5016410c9b00769df688977f38291a",
+      "bytes": 804370,
+      "mode": 420
+    },
+    "old-window05/ObservedWorkflow.mov": {
+      "sha256": "5ce8c6a79f3074c84fa97d2cbda7db6fb779c1d964d48becc6ef5b8f19966830",
+      "bytes": 3914889,
+      "mode": 420
+    },
+    "old-window05/ObservedIdleWait.png": {
+      "sha256": "0f4edaead4af2765c37aad46a20d543619cddef8223932dc6858d4488ab68631",
+      "bytes": 962431,
+      "mode": 420
+    },
+    "old-window05/ObservedAfterPlay.png": {
+      "sha256": "e8880d56b4e0c16394727221c11dc434be2095b9edfd7e4e0300533cb77206a2",
+      "bytes": 1509900,
+      "mode": 420
+    }
+  },
+  "retainedMediaRoot": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/compact-apple-ui-prepare01",
+  "note": "Text proof transfer only. Media and fullxcresult raw remain retained on owned Mac. No encryptedarchive restore claimed."
+}

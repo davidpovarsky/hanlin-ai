@@ -1,0 +1,77 @@
+{
+  "schema": "hanlin.shortcuts.cold-routing-window-proposal.v1",
+  "window": "03",
+  "status": "PREPARED_NOT_RUN",
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "sourceCount": 535,
+  "candidateCount": 429,
+  "priorTerminalSHA256": "27854ff7a1215c930459e0867316de1de8c58101d79ea55173eac351b79b48a0",
+  "device": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "selectorEvidence": {
+    "utc": "2026-12-07T22:40:51.417249+00:00",
+    "path": "shortcuts-routing-ui-execution05/ObservedAfterPlay.png",
+    "sha256": "e8880d56b4e0c16394727221c11dc434be2095b9edfd7e4e0300533cb77206a2",
+    "observed": "Select System Share Counter popover, one visible System Share Counter row. Prepare MiniApp Share with Ask Each Time, original seed41/text below, Shortcuts editor."
+  },
+  "originalMethod": "HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute",
+  "diagnosticTestSHA256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+  "runArgs": {
+    "runName": "shortcuts-routing-ui-execution06",
+    "coldInstall": false,
+    "resumeRetainedEditor": true,
+    "seedCatalog": false,
+    "inspectionOnly": true,
+    "purpose": "One observed selection of the original System Share Counter picker in the retained cold1900 Shortcuts execution; assert host not foreground before and after, then inspect actual Shortcuts/SpringBoard outcome. No retry, reseed, reinstall or new workflow.",
+    "coordination": "PREPARED: requires root review plus fresh actual capacity/inbox/owner admission; no start or reservation is claimed.",
+    "steps": [
+      {
+        "bundle": "com.itorah.shortcuts.kit.actionslab",
+        "operation": "assertNotForeground"
+      },
+      {
+        "bundle": "com.apple.shortcuts",
+        "operation": "tap",
+        "kind": "button",
+        "label": "System Share Counter"
+      },
+      {
+        "bundle": "com.itorah.shortcuts.kit.actionslab",
+        "operation": "assertNotForeground"
+      },
+      {
+        "bundle": "com.apple.shortcuts",
+        "operation": "inspect"
+      },
+      {
+        "bundle": "com.apple.springboard",
+        "operation": "inspect"
+      }
+    ]
+  },
+  "controllerDelta": "Only admission filename02→03 once and predecessor terminal01→02 twice; original driver, source/binary fences, measured gates, test arguments, recording and finally cleanup unchanged.",
+  "budgets": {
+    "hardWindowSeconds": 360,
+    "xctestSeconds": 180,
+    "xcodeWaitSeconds": "min(240, remainingWindowSeconds - 30)",
+    "diskRequiredBytes": 11811160064,
+    "reclaimableMemoryRequiredBytes": 1879048192,
+    "pressureLevels": [
+      1,
+      2
+    ],
+    "swapUsedGrowthMaxBytes": 0,
+    "swapoutsGrowthMax": 0,
+    "sampleIntervalSeconds": 3,
+    "noFixedForeignJobCountGate": true
+  },
+  "fences": [
+    "Prior02 actual closed PID/owned-scope receipt and both recorded PGIDs absent",
+    "535 source hashes and429 candidate files plus original metadata observation byte equality",
+    "Original diagnostic Swift test hash, original xctestrun hash and installed executable/main/share metadata bytes",
+    "Own1BD85 booted and original scoped native collision check",
+    "Fresh disk, reclaimable memory, pressure, swap usage and swapout checks; disjoint peers must fit measured envelope"
+  ],
+  "stopRule": "Exactly one original diagnostic invocation selecting this observed picker row. A missing/ambiguous control, original assertion error, routing failure, timeout or completed inspection ends the burst; retain actual outcome. No alternate selectors, second Play, new test, idle/quiescence setting, app foreground launch, workflow injection or automatic native rerun.",
+  "preparedAtUTC": "2026-12-07T22:43:28.737599+00:00",
+  "controllerSHA256": "6f8045a578a22da6ff8e98c0d45d4d1599d6df7768ab5f4ba8a86faae84f642d"
+}

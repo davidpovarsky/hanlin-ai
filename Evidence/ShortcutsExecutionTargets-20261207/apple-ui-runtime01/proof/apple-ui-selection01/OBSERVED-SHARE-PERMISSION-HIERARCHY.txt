@@ -1,0 +1,169 @@
+SYSTEM_SHORTCUT_UI_STEP 4 com.apple.springboard inspect
+SYSTEM_SHORTCUT_UI_REQUESTED_APP 4 bundle=com.apple.springboard state=4
+    t =     7.54s Find the Application 'com.apple.springboard'
+    t =     7.72s Added attachment named 'Signed Shortcut observed UI step 4: inspect'
+    t =     7.73s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     7.94s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     7.99s Added attachment named 'Signed Shortcut observed UI step 4: inspect hierarchy'
+    t =     7.99s Requesting snapshot of accessibility hierarchy for app with pid 6788
+    t =     8.20s Requesting snapshot of accessibility hierarchy for app with pid 6788
+SYSTEM_SHORTCUT_UI_HIERARCHY 4
+Attributes: Application, 0x102fb5900, pid: 6788, label: ' '
+Element subtree:
+ →Application, 0x102fb5900, pid: 6788, label: ' '
+    Window, 0x102fb57c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102fb70c0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x102fb6940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102fb6a80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102fb6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x102fb5f40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x102fb5cc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x102fb6080, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x102fb6300, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x102fb6d00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102fb5a40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102fb4640, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x102fb6580, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x102fb7c00, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102fb75c0, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102fb7340, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x102fb7200, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102fb7480, {{154.7, 15.0}, {92.7, 34.7}}
+          Other, 0x102fb4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x102fb7980, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102fb5400, {{153.7, 14.0}, {94.7, 36.7}}
+            Other, 0x102fb52c0, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102fb66c0, {{154.3, 14.7}, {93.3, 35.3}}
+          Other, 0x102fb7840, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x102fb7ac0, {{153.7, 14.0}, {94.7, 36.7}}
+              Other, 0x102fb61c0, {{143.7, 10.0}, {114.7, 52.0}}
+              Other, 0x102fb7e80, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x102fb7700, {{153.7, 14.0}, {94.7, 36.7}}
+                  Other, 0x102fb6f80, {{153.7, 14.0}, {94.7, 36.7}}
+                Other, 0x102fb6e40, {{153.7, 14.0}, {94.7, 36.7}}
+          Other, 0x102fb4b40, {{202.7, 28.0}, {9.0, 9.0}}
+    Window, 0x102fb6440, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102fb7d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102fb5180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102fb6800, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106473980, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x106470a00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064726c0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1064717c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SBSwitcherWindow:Main'
+      Other, 0x1064730c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106471e00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1064735c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106471680, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1064708c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10eccb980, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'AppSwitcherContentView'
+                Other, 0x10eccbd40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10eccbe80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10eccbac0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10eccbc00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'card:com.apple.shortcuts:sceneID:com.apple.shortcuts-B6FEB4AE-0E34-4B1C-98F4-6AD0C6BA564E', label: 'Shortcuts'
+                  Other, 0x10ecb0000, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10ecb0140, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10ecb0280, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10ecb03c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10ecb0500, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x10ecb0640, {{0.0, -437.0}, {402.0, 1311.0}}
+                              Other, 0x10ecb0780, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10ecb08c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10ecb0a00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10ecb0b40, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10ecb0c80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10ecb0dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10ecb0f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x10ecb1040, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x10ecb1180, {{0.0, 0.0}, {402.0, 874.0}}
+                                                StatusBar, 0x10ecb12c0, {{0.0, 0.0}, {402.0, 54.0}}
+                                                  Other, 0x10ecb1400, {{0.0, 0.0}, {402.0, 54.0}}
+                                                    Other, 0x10ecb1540, {{0.0, 0.0}, {402.0, 54.0}}
+                                                      StaticText, 0x10ecb1680, {{56.7, 21.7}, {50.0, 21.7}}, label: '00:57'
+                                                      Other, 0x10ecb17c0, {{63.3, 14.3}, {36.7, 36.7}}
+                                                      Other, 0x10ecb1900, {{301.3, 14.3}, {36.7, 36.7}}
+                                                      Other, 0x10ecb1a40, {{277.0, 25.0}, {20.7, 13.7}}, label: 'Mobile Service', value: No signal
+                                                      Other, 0x10ecb1b80, {{306.7, 26.0}, {17.3, 12.7}}, identifier: '3 of 3 Wi-Fi bars', value: SSID, 3 of 3 Wi-Fi...
+                                                        Image, 0x10ecb1cc0, {{304.0, 23.7}, {23.0, 17.3}}, identifier: 'wifi', label: 'Wi-Fi'
+                                                      Other, 0x10ecb1e00, {{333.0, 25.3}, {29.3, 13.7}}, label: '100 % battery power', value: Not charging
+                                          Other, 0x10ecb1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x10ecb2080, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x10ecb21c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10ecb2300, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10ecb2440, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10ecb2580, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10ecb26c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10ecb2800, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10ecb2940, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10ecb2a80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ecb2d00, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10ecb2e40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb2f80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ecb30c0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10ecb3200, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x10ecb3340, {{0.0, 0.0}, {134.0, 291.3}}
+        Other, 0x10ecb3480, {{0.0, 0.0}, {134.0, 291.3}}
+    Window, 0x10ecb35c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb3700, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ecb3840, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10ecb3980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb3ac0, {{153.7, 14.0}, {94.7, 36.7}}
+    Window, 0x10ecb3c00, {{0.0, 0.0}, {402.0, 874.0}}
+    Window (Main), 0x10ecb3d40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb3e80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ecb4000, {{0.0, 0.0}, {402.0, 874.0}}
+        BannerNotification, 0x10ecb4140, {{0.0, 0.0}, {402.0, 876.0}}
+          Other, 0x10ecb4280, {{0.0, 0.0}, {402.0, 876.0}}
+            Other, 0x10ecb43c0, {{0.0, 0.0}, {402.0, 876.0}}
+              Other, 0x10ecb4500, {{0.0, 0.0}, {402.0, 876.0}}
+                Other, 0x10ecb4640, {{0.0, 0.0}, {402.0, 876.0}}
+                  Other, 0x10ecb4780, {{0.0, 0.0}, {402.0, 876.0}}
+                    Other, 0x10ecb48c0, {{0.0, 0.0}, {402.0, 876.0}}
+                      Other, 0x10ecb4a00, {{8.0, 58.7}, {386.0, 1.0}}
+                        Other, 0x10ecb4b40, {{8.0, 63.7}, {386.0, 560.0}}
+                          Other, 0x10ecb4c80, {{8.0, 63.7}, {386.0, 560.0}}
+                            Other, 0x10ecb4dc0, {{8.0, 63.7}, {386.0, 560.0}}
+                              Other, 0x10ecb4f00, {{8.0, 78.7}, {386.0, 545.0}}, identifier: 'junior_attribution: Privacy'
+                                ScrollView, 0x10ecb5040, {{8.0, 78.7}, {386.0, 545.0}}
+                                  Other, 0x10ecb5180, {{8.0, 78.7}, {386.0, 545.0}}, identifier: 'junior_platter_view'
+                                    Other, 0x10ecb52c0, {{8.0, 78.7}, {386.0, 545.0}}
+                                    Other, 0x10ecb5400, {{8.0, 78.7}, {386.0, 545.0}}
+                                      Other, 0x10ecb5540, {{8.0, 78.7}, {386.0, 545.0}}
+                                      Other, 0x10ecb5680, {{8.0, 78.7}, {386.0, 545.0}}
+                                      Other, 0x10ecb57c0, {{8.0, 78.7}, {386.0, 545.0}}
+                                        StaticText, 0x10ecb5900, {{35.0, 84.7}, {332.0, 49.0}}, label: 'Allow “share” to share 1 dictionary with other apps?'
+                                        Other, 0x10ecb5a40, {{8.0, 147.7}, {386.0, 0.3}}
+                                        Other, 0x10ecb5b80, {{8.0, 148.0}, {386.0, 259.7}}
+                                          Other, 0x10ecb5cc0, {{8.0, 148.0}, {386.0, 259.7}}
+                                            Other, 0x10ecb5e00, {{8.0, 148.0}, {386.0, 259.7}}
+                                              Other, 0x10ecb5f40, {{8.0, 148.0}, {386.0, 259.7}}
+                                                Other, 0x10ecb6080, {{8.0, 148.0}, {386.0, 259.7}}
+                                                  StaticText, 0x10ecb61c0, {{8.0, 157.7}, {386.0, 240.3}}, label: '{"command":{"createdAt":1796687826047.666,"id":"8F728DCE-0056-418F-931A-43131F56E7D7","invocation":{"continueInForeground":false,"identity":{"installedPackageID":"installed.system.share.qa","generation":1,"entrypointID":"intents.systemShare","packageID":"package.system.share.qa","variantID":"default"},"delivery":{"source":"share","schemaVersion":1,"appID":"app.system.share.qa","canPresentUI":true,"idempotent":false,"maximumAttempts":1,"expiresAt":1796689626047.666,"expectedResult":"value","userGesturePresent":true},"entityID":"action.systemShare","parameters":{"type":"object","value":[{"key":"inputText","value":{"type":"string","value":"שלום from system Share"}},{"key":"parameters","value":{"type":"object","value":[{"key":"seed","value":{"type":"integer","value":"41"}}]}}]}}},"format":"hanlin-miniapp-share","schemaVersion":1}'
+                                        Other, 0x10ecb6300, {{8.0, 407.7}, {386.0, 216.0}}
+                                          Button, 0x10ecb6440, {{23.0, 422.7}, {356.0, 54.0}}, label: 'Don’t Allow'
+                                            StaticText, 0x10ecb6580, {{151.7, 438.3}, {99.0, 23.0}}, label: 'Don’t Allow'
+                                          Button, 0x10ecb66c0, {{23.0, 488.7}, {356.0, 54.0}}, label: 'Allow Once'
+                                            StaticText, 0x10ecb6800, {{151.0, 504.3}, {100.0, 23.0}}, label: 'Allow Once'
+                                          Button, 0x10ecb6940, {{23.0, 554.7}, {356.0, 54.0}}, label: 'Always Allow'
+                                            StaticText, 0x10ecb6a80, {{143.0, 570.3}, {116.0, 23.0}}, label: 'Always Allow'
+                            Other, 0x10ecb6bc0, {{8.0, 63.7}, {386.0, 560.0}}
+                              Other, 0x10ecb6d00, {{8.0, 63.7}, {386.0, 560.0}}
+                                Other, 0x10ecb6e40, {{8.0, 63.7}, {386.0, 560.0}}
+                                  Other, 0x10ecb6f80, {{8.0, 63.7}, {386.0, 560.0}}
+                                    Other, 0x10ecb70c0, {{8.0, 63.7}, {386.0, 560.0}}
+                                      Other, 0x10ecb7200, {{8.0, 63.7}, {386.0, 135.0}}
+                                  Other, 0x10ecb7340, {{8.0, 63.7}, {386.0, 560.0}}
+                                    Other, 0x10ecb7480, {{8.0, 63.7}, {386.0, 135.0}}
+    Window, 0x10ecb75c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb7700, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10ecb7840, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ecb7980, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x102fb5900, pid: 6788, label: ' '
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x10ecb7ac0, pid: 6788, label: ' '
+  }
+
+SYSTEM_SHORTCUT_UI_STATES 4 host=2 shortcuts=4

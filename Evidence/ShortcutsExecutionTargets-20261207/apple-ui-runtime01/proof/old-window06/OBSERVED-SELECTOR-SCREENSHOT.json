@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-07T22:48:38.693671+00:00",
+  "screenshot": {
+    "code": 0,
+    "stdout": "",
+    "stderr": "Detected file type from extension: PNG\nNote: No display specified. Defaulting to display: 67A37747-48AB-4DDF-BCF5-E9CB04BA012C (screenID: 1, name: LCD)\nWrote screenshot to: /Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution06/ObservedSelectorFailure.png\n",
+    "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/shortcuts-routing-ui-execution06/ObservedSelectorFailure.png",
+    "sha256": "bfab7bdee63c9932abf5086e82b070a07f8d058c17631ca3b35a19105895bf0b"
+  },
+  "ownDeviceServices": {
+    "code": 0,
+    "matchingLines": [
+      "-\t0\tcom.apple.remoteappintentsd",
+      "21045\t0\tcom.apple.ShortcutsUI",
+      "28064\t0\tUIKitApplication:com.apple.shortcuts[ef93][rb-legacy]",
+      "92482\t0\tUIKitApplication:com.itorah.shortcuts.kit.actionslab[ab59][rb-legacy]"
+    ],
+    "stderr": ""
+  }
+}

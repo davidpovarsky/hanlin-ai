@@ -1,0 +1,30 @@
+{
+  "at": 1796687181.2189062,
+  "pid": 55522,
+  "pgid": 55522,
+  "exitCode": 0,
+  "observerDrained": true,
+  "timerDrained": true,
+  "monitorErrors": [],
+  "ownedGroupState": {
+    "state": "absent",
+    "at": 1796687181.218905,
+    "pgid": 55522
+  },
+  "ownedPGIDAbsent": true,
+  "elapsed": 199.20539593696594,
+  "deadlineMonotonic": 243.852738208,
+  "signalAttempts": [],
+  "groupObservations": [
+    {
+      "state": "absent",
+      "at": 1796687181.2188811,
+      "pgid": 55522
+    },
+    {
+      "state": "absent",
+      "at": 1796687181.218905,
+      "pgid": 55522
+    }
+  ]
+}

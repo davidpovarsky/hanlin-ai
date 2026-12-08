@@ -1,0 +1,57 @@
+{
+  "sourceCut": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+  "driverSHA256": "0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32",
+  "previousInspectionResultSHA256": "03c7ff9a64a85658f05b28a0ad277f6214f0cc1654b18cd9df56a415c45dd23a",
+  "observedHierarchySHA256": "f9c82138079c04fd5bd47f9c340f1ef23b971faa5f529ff40378b46502c69ccf",
+  "observedScreenshotSHA256": "43bfbb5e0c949f7154bf1d963768efc64b6b2450f67af45d908da24b103d9598",
+  "exactObservedSelector": {
+    "bundle": "com.apple.ShortcutsUI",
+    "pidAtObservation": 21045,
+    "kind": "staticText",
+    "label": "System Share Counter",
+    "countInRawHierarchy": 1
+  },
+  "steps": [
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    },
+    {
+      "bundle": "com.apple.ShortcutsUI",
+      "operation": "tap",
+      "kind": "staticText",
+      "label": "System Share Counter"
+    },
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    },
+    {
+      "bundle": "com.apple.shortcuts",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.apple.springboard",
+      "operation": "inspect"
+    },
+    {
+      "bundle": "com.itorah.shortcuts.kit.actionslab",
+      "operation": "assertNotForeground"
+    }
+  ],
+  "guards": "Unchanged compiled driver requires wait existence <=12s, unique exact label and hittable before tap; host not foreground at beginning and after selection. No Play/activate/install/reseed/private importer/metadata edit. Any failure ends single run.",
+  "budget": {
+    "windowSeconds": 360,
+    "originalTestSeconds": 180,
+    "memoryBytes": 1879048192,
+    "diskBytes": 11811160064,
+    "pressure": [
+      1,
+      2
+    ],
+    "swapGrowth": 0
+  },
+  "coexistence": "Do not start until Presentation actual native terminal/refusal or root measured coordination; current1BD85 retained",
+  "expectedResult": "Observed exact selection and subsequent actual UI only. No roundtrip PASS without invocation-specific result and next action evidence.",
+  "controllerSHA256": "8857080beb0e648b5773e47393cd8c203314363cd4ed76ef3a1fe00ed1c57980"
+}
