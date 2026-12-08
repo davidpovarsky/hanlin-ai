@@ -33,6 +33,9 @@ MAX_REPORT = 16 * 1024 * 1024
 PLATFORMS = ('macos-arm64', 'ios-arm64', 'ios-arm64-simulator')
 LIBRARIES = ('LibSwipterm', 'LibSwiptermKernel')
 ZERO_FILL_KINDS = (1, 12, 18)
+# Exact BSD ar metadata names observed in the retained original six slices.
+# This is a name allowlist, not an unknown-object format exemption.
+RAW_METADATA_NAMES = frozenset(('__.SYMDEF', '__.SYMDEF SORTED'))
 
 
 class FormatError(ValueError):
@@ -183,7 +186,14 @@ def compare_ar(library, platform, baseline, local):
             try:
                 sa, sb = sections(a), sections(b)
                 if sa is None or sb is None:
-                    row.update(kind='RAW_BYTES_ONLY', baselineMachO64=sa is not None, localMachO64=sb is not None)
+                    row.update(baselineMachO64=sa is not None, localMachO64=sb is not None)
+                    if sa is None and sb is None and name in RAW_METADATA_NAMES:
+                        row.update(kind='RAW_BYTES_ONLY', metadataKind='BSD_AR_SYMBOL_INDEX')
+                    else:
+                        row.update(kind='UNSUPPORTED_OBJECT_FORMAT', status='PARSER_OR_FORMAT_LIMITATION',
+                            error=('one-sided Mach-O64 member format' if (sa is None) != (sb is None)
+                                   else 'unknown member format outside the explicit BSD ar metadata allowlist'))
+                        result['status'] = 'LIMITED'
                 else:
                     row.update(kind='MACHO64', baselineSections=sa, localSections=sb)
                     row['sectionComparison'] = compare_sections(sa, sb)

@@ -1,0 +1,9 @@
+# Explicit unsupported object formats
+
+The parent's independent review of source65c58711 identified that the first successor labeled every non-Mach-O member RAW_BYTES_ONLY without limiting the slice status. That could imply completed section analysis for an unknown object format. The original source/controls-r1 receipts and manifest remain unchanged.
+
+The corrected source permits raw-only comparison solely when both payloads are non-Mach-O and the member name is exactly `__.SYMDEF` or `__.SYMDEF SORTED`. Those are the two BSD ar symbol-index names present in the unchanged original0804 six-slice report. Other names, including unobserved symbol-name variants, remain unsupported. A one-sided Mach-O64 payload is unsupported even under an allowed metadata name. Unknown and one-sided rows retain byte lengths, raw SHA256 values, actual raw equality and both format observations; they carry an explicit format limitation, and the containing slice is LIMITED. No raw bytes or relocations are normalized.
+
+Only the three new ObjectFormatControls ran for this correction, once, at17:11:16UTC. They passed with synthetic unknown formats, both one-sided orientations and both observed metadata names, including equal/different payloads and forged/unobserved metadata-like names. All prior21 test methods/classes and fixture helpers are unchanged by AST comparison and were not rerun. The first21 results apply to their exact earlier source; this correction receipt applies to the exact new source hashes.
+
+No real original container was opened by the successor. Full supplemental comparison remains NOT_RUN pending the parent's review and explicit execution handoff. No engine, compiler, collector, native test or upload was executed. The seven protected historical report/parser/POC/shared-helper files remain byte-identical to the base.
