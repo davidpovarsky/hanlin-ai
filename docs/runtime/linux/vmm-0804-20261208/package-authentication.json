@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "timeUTC": "2026-12-08T14:59:17Z",
+  "scope": "Offline APK signature, signed index identity, compressed payload integrity, file inventory and source-level VMM layout qualification. No native loader, compile or guest run.",
+  "package": {
+    "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/linux-virt-7.3.8-r0.apk",
+    "sizeBytes": 43258262,
+    "sha256": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad"
+  },
+  "members": [
+    {
+      "index": 0,
+      "offset": 0,
+      "compressedBytes": 721,
+      "uncompressedBytes": 2048,
+      "compressedSha256": "83be64cf722e58c6f28868b2d6757dcc9e0ef00b7ed95db43c0a8bb65ed7a8b4"
+    },
+    {
+      "index": 1,
+      "offset": 721,
+      "compressedBytes": 495,
+      "uncompressedBytes": 2048,
+      "compressedSha256": "39a35d7d643cd0dba9ab42ad512bebef726cede15d23555b1782ed9abece44cb"
+    },
+    {
+      "index": 2,
+      "offset": 1216,
+      "compressedBytes": 43257046,
+      "uncompressedBytes": 88064000,
+      "compressedSha256": "81685a77e589afb6ad5ca56df8d307e0a93a976c95d2b3d95b2221d5e7f9c669"
+    }
+  ],
+  "checks": {
+    "indexControlChecksum": {
+      "expected": "Q1tqBHeZRMnOb6YQwFIYoJaLXSNig=",
+      "actual": "Q1tqBHeZRMnOb6YQwFIYoJaLXSNig="
+    },
+    "signedDataHash": {
+      "expected": "81685a77e589afb6ad5ca56df8d307e0a93a976c95d2b3d95b2221d5e7f9c669",
+      "actual": "81685a77e589afb6ad5ca56df8d307e0a93a976c95d2b3d95b2221d5e7f9c669"
+    },
+    "requiredModulesPresent": true,
+    "imageHeaderMatchesOriginalSourcePredicate": true
+  },
+  "packageSignature": {
+    "argv": [
+      "/usr/bin/openssl",
+      "dgst",
+      "-sha1",
+      "-verify",
+      "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "-signature",
+      "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/qualification/package.signature",
+      "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/qualification/package.control.gz"
+    ],
+    "rc": 0,
+    "stdout": "Verified OK\n",
+    "stderr": "",
+    "algorithm": "RSA-PKCS1-v1_5/SHA1",
+    "keySha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+    "signatureSha256": "295f38b9370534220fac3ef9535bb174bf53a2a48084f7c3565d3de95dc04631"
+  },
+  "controlEntries": [
+    {
+      "name": ".PKGINFO",
+      "sizeBytes": 506
+    }
+  ],
+  "metadata": {
+    "pkgname": [
+      "linux-virt"
+    ],
+    "pkgver": [
+      "7.3.8-r0"
+    ],
+    "pkgdesc": [
+      "Linux lts kernel"
+    ],
+    "url": [
+      "https://www.kernel.org"
+    ],
+    "builddate": [
+      "1796675772"
+    ],
+    "packager": [
+      "Unknown"
+    ],
+    "size": [
+      "85289244"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "origin": [
+      "linux-lts"
+    ],
+    "commit": [
+      "fd1bc3abe501b7769522616ca94e4f4023fa4784"
+    ],
+    "maintainer": [
+      "Natanael Copa <ncopa@alpinelinux.org>"
+    ],
+    "license": [
+      "GPL-2.0-only"
+    ],
+    "depend": [
+      "initramfs-generator"
+    ],
+    "datahash": [
+      "81685a77e589afb6ad5ca56df8d307e0a93a976c95d2b3d95b2221d5e7f9c669"
+    ]
+  },
+  "inventory": {
+    "count": 1585,
+    "regularBytes": 85289244,
+    "sha256": "ac5191a68d21cb6478b2f653ef8b7e7d998910b895aff202914bd2029929f492"
+  },
+  "release": "7.3.8-0-virt",
+  "requiredModules": [
+    {
+      "name": "virtio_mmio",
+      "builtin": false,
+      "path": "kernel/drivers/virtio/virtio_mmio.ko.gz"
+    },
+    {
+      "name": "virtio_blk",
+      "builtin": false,
+      "path": "kernel/drivers/block/virtio_blk.ko.gz"
+    },
+    {
+      "name": "ext4",
+      "builtin": false,
+      "path": "kernel/fs/ext4/ext4.ko.gz"
+    },
+    {
+      "name": "vmw_vsock_virtio_transport",
+      "builtin": false,
+      "path": "kernel/net/vmw_vsock/vmw_vsock_virtio_transport.ko.gz"
+    }
+  ],
+  "requiredDependencyClosure": [
+    {
+      "name": "crc16",
+      "path": "kernel/lib/crc/crc16.ko.gz"
+    },
+    {
+      "name": "ext4",
+      "path": "kernel/fs/ext4/ext4.ko.gz"
+    },
+    {
+      "name": "jbd2",
+      "path": "kernel/fs/jbd2/jbd2.ko.gz"
+    },
+    {
+      "name": "mbcache",
+      "path": "kernel/fs/mbcache.ko.gz"
+    },
+    {
+      "name": "virtio_blk",
+      "path": "kernel/drivers/block/virtio_blk.ko.gz"
+    },
+    {
+      "name": "virtio_mmio",
+      "path": "kernel/drivers/virtio/virtio_mmio.ko.gz"
+    },
+    {
+      "name": "vmw_vsock_virtio_transport",
+      "path": "kernel/net/vmw_vsock/vmw_vsock_virtio_transport.ko.gz"
+    },
+    {
+      "name": "vmw_vsock_virtio_transport_common",
+      "path": "kernel/net/vmw_vsock/vmw_vsock_virtio_transport_common.ko.gz"
+    },
+    {
+      "name": "vsock",
+      "path": "kernel/net/vmw_vsock/vsock.ko.gz"
+    }
+  ],
+  "moduleIndexBytes": {
+    "lib/modules/7.3.8-0-virt/modules.alias": 102154,
+    "lib/modules/7.3.8-0-virt/modules.builtin": 4322,
+    "lib/modules/7.3.8-0-virt/modules.dep": 82122,
+    "lib/modules/7.3.8-0-virt/modules.order": 29734,
+    "lib/modules/7.3.8-0-virt/modules.softdep": 490
+  },
+  "image": {
+    "archivePath": "boot/vmlinuz-virt",
+    "sizeBytes": 11076096,
+    "sha256": "d2d937d4a37ba0684f91a39432440c29e750eff4057fafe17985388820a114ea",
+    "first64Hex": "4d5a00007a696d6708cb0000fe0ea8000000000000000000677a697000000000000000000000000000000000000000000000000000000000cd23828140000000",
+    "zboot": {
+      "codec": "gzip",
+      "payloadOffset": 51976,
+      "payloadBytes": 11013886
+    },
+    "unwrappedHeader": {
+      "sizeBytes": 38207488,
+      "sha256": "e554a1724079501323c9a0aca583af37d9d24c4f3db475f75af61309eeff5f49",
+      "first64Hex": "4d5a40fa27105c14000000000000000000004702000000000a0000000000000000000000000000000000000000000000000000000000000041524d6440000000",
+      "magic": "0x644d5241",
+      "flags": 10,
+      "pageSizeBytes": 4096,
+      "matchingLinuxReleaseBanner": true
+    }
+  },
+  "status": "SOURCE_LAYOUT_AUTHENTICATED_NOT_BOOTED",
+  "limitations": [
+    "Static format/header/dependency checks are not original loader execution or VMM boot proof.",
+    "APK dependency initramfs-generator is not installed by this auditor. The original boot resolver constructs its own boot initramfs.",
+    "Package scripts were inventoried but not executed; no rootfs or kernel file was modified.",
+    "Package/rootfs licensing and distribution approval remain open; no legal clearance inferred."
+  ]
+}

@@ -40,7 +40,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
-def invoke(command, workspace, environment, timeout, stem):
+def invoke(command, workspace, environment, timeout, stem, *, on_start=None):
     receipts = workspace / "receipts"
     started = utc_now()
     clock = time.monotonic()
@@ -50,6 +50,8 @@ def invoke(command, workspace, environment, timeout, stem):
         write_json(receipts / (stem + "-running.json"), {"started_at": started, "owned_pid": process.pid,
                    "owned_process_group": process.pid, "command": command, "timeout_seconds": timeout})
         try:
+            if on_start is not None:
+                on_start(process)
             process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
@@ -240,8 +242,14 @@ def main():
     parser.add_argument("--candidate-spec", type=Path, help="Internal all-phase probe only: explicit immutable candidate input receipt; default baseline pin remains unchanged")
     parser.add_argument("--soak-seconds", type=int, help="Soak only: 1800 through 3600 seconds of one live runtime; defaults to 1800")
     parser.add_argument("--dry-run", action="store_true", help="Print the execution plan without writing, downloading, building, or running")
+    parser.add_argument("--vmm-spec", type=Path, help="One explicit internal original VMM probe; separate kernel package and SwiptermKit-only consumer")
     parser.add_argument("--rehearsal-spec", type=Path, help="Explicit internal 0801-to-0804-to-0801 fixture export/import rehearsal; no product update")
     args = parser.parse_args()
+    if args.vmm_spec is not None:
+        if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None or args.rehearsal_spec is not None:
+            parser.error("VMM cannot be combined with candidate, soak, rehearsal or other POC phases")
+        import vmm_driver
+        return vmm_driver.run(args, Path(__file__).resolve().parent)
     if args.rehearsal_spec is not None:
         if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None:
             parser.error("rehearsal cannot be combined with candidate, soak or other POC phases")
@@ -391,3 +399,4 @@ if __name__ == "__main__":
     except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as error:
         print("POC failed: " + str(error), file=sys.stderr)
         sys.exit(1)
+
