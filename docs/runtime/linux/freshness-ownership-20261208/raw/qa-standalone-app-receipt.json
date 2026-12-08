@@ -1,0 +1,159 @@
+{
+  "scope": "standalone original app smoke, independent of active Linux integration agent",
+  "swiptermSource": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13",
+  "swiptermKit": "0.2.2026120804",
+  "xcode": "27.2 (27B52)",
+  "simulator": "52361F16-E962-481F-9B93-44A169C0DD68",
+  "installed": [
+    "io.nekohasekai.swipterm",
+    "com.itorah.chavrusachat"
+  ],
+  "hanlinBuild": "149203",
+  "hanlinSource": "unavailable in local build provenance",
+  "swiptermBuild": "PASS exit 0",
+  "swiptermLaunch": "TIMEOUT job_b1e888f9c44e; screenshot shows Apple boot logo",
+  "hanlinLaunch": {
+    "app": "com.itorah.chavrusachat",
+    "status": "TIMEOUT",
+    "timeout_seconds": 18,
+    "stdout": "",
+    "stderr": "",
+    "duration_seconds": 18.011161083
+  },
+  "endToEnd": "BLOCKED_SIMULATOR_UI_READINESS",
+  "comparativeBenchmarks": "NOT_RUN on these apps",
+  "shutdown": {
+    "exit": 0,
+    "stderr": "",
+    "device": [
+      "Swipterm-Hanlin-QA-bf2cbe1-20261208 (52361F16-E962-481F-9B93-44A169C0DD68) (Shutdown)"
+    ]
+  },
+  "sourceChanges": false,
+  "files": {
+    "boot-before-install.log": {
+      "bytes": 25783,
+      "sha256": "b3f49a1b4f44b5a4016eb2d1d8bc4cbd9a469eab442b803dee78510a6a0fc346"
+    },
+    "build-exit.txt": {
+      "bytes": 3,
+      "sha256": "979b894f2d91bf199766571d58024f020d1a44a417da5f48e1fa1cdf554a14f5"
+    },
+    "build-r2-exit.txt": {
+      "bytes": 3,
+      "sha256": "979b894f2d91bf199766571d58024f020d1a44a417da5f48e1fa1cdf554a14f5"
+    },
+    "build-r2.log": {
+      "bytes": 902266,
+      "sha256": "a9235f1b45d721c86cad49e0a1c344c7511f1662f3cb89d391cdd2069878e920"
+    },
+    "build-r3-exit.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build-r3.log": {
+      "bytes": 908449,
+      "sha256": "52fd006cc75d585d49c599b0546851ecb029347c24117ce1b7a3448eca23c609"
+    },
+    "build.log": {
+      "bytes": 8823,
+      "sha256": "7a14ced6c4607d6be5f3aaf8542e8eeab61507c452a6b46c63c2721e202d5812"
+    },
+    "disk-after.txt": {
+      "bytes": 188,
+      "sha256": "035800144529f061a073bfdd27d6d2d0235d1724c1942f67638ed2426d39e8c7"
+    },
+    "disk-before.txt": {
+      "bytes": 188,
+      "sha256": "804ae1d13fee01e3d03f160b4439e80dcd301fab7c1c6cf02805ccab62bb07a9"
+    },
+    "disk-r2-after.txt": {
+      "bytes": 188,
+      "sha256": "a879a55cec4aa02eda4c518e375b1d3c12aa0e300b19d45e879ac4eb8e082516"
+    },
+    "disk-r3-after.txt": {
+      "bytes": 188,
+      "sha256": "8e8c84afb423a879ef22ebe7440b8d55df494383de34915549d77d0aa690534e"
+    },
+    "hanlin-install.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hanlin-launch-independent.json": {
+      "bytes": 154,
+      "sha256": "65f8f4da154ff79d6ebfe230b8c139561a11de0b9af8c42df5d87cd9cc3bfa0b"
+    },
+    "installed-apps.txt": {
+      "bytes": 57481,
+      "sha256": "a67783230eadf90272fc9a1aaa8d308f2d82c0d3be0a013fc54a30671bd3910a"
+    },
+    "launch-blocked-screen.png": {
+      "bytes": 114292,
+      "sha256": "aaf51c000bbc76002b7c1f745d5e5ab93d18128c5010223238e7658124a32ee2"
+    },
+    "owned-reboot.log": {
+      "bytes": 1977,
+      "sha256": "42bfe58498ab7c1c499143b8c86f15e0bc39a2b76a0a294f0f8bd940cb717e16"
+    },
+    "simulator-boot.log": {
+      "bytes": 38210,
+      "sha256": "d7be3d48d358516b72e4e2f61daec60cec24782fc7629569035d1243a16ae135"
+    },
+    "simulator-id.txt": {
+      "bytes": 37,
+      "sha256": "35679fb90d48320724ec28716ecf86ebcc4ba67acf5dd684ef36cde71bc2134d"
+    },
+    "source-sha.txt": {
+      "bytes": 41,
+      "sha256": "cac5469ac01f08c8f12a6b31512de0aeb24680013132e473f3dfbe30d4bd3499"
+    },
+    "standalone-app-path.txt": {
+      "bytes": 108,
+      "sha256": "ebc50b2b6e98d69d4d42096c33258c0079ba4140ade1445620167e623aa84df1"
+    },
+    "standalone-binary.sha256": {
+      "bytes": 183,
+      "sha256": "7e911c0182d69bbb7f6ee786b14cd6340040f113b3c92a0d9d2823252fe0a810"
+    },
+    "storage-plan-r3.json": {
+      "bytes": 542,
+      "sha256": "18ff5da0813d41eed3d66e06791074901b32f7a606ab986ba2d2b2e9c7fe5fc0"
+    },
+    "storage-plan.json": {
+      "bytes": 540,
+      "sha256": "a132ea6f14207e37e0d7e5e787519de6bc89f4cc1db86f838ec1cf4dd694cf16"
+    },
+    "swipterm-install-r2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "swipterm-launch-r2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked-status-after.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked-status-before.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked-status-r2-after.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked-status-r3-after.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "xcode-r3.txt": {
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7"
+    },
+    "xcode.txt": {
+      "bytes": 33,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    }
+  }
+}

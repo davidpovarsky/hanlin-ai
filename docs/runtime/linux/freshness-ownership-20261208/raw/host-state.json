@@ -1,0 +1,36 @@
+{
+  "Mac1": {
+    "ok": true,
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "kernel": "27.0.0",
+    "arch": "arm64",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "now_utc": "2026-12-08T14:15:42.492275+00:00",
+    "uptime_seconds": null,
+    "loadavg": null
+  },
+  "Mac2": {
+    "ok": true,
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "kernel": "27.0.0",
+    "arch": "arm64",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "now_utc": "2026-12-08T14:15:42.463037+00:00",
+    "uptime_seconds": null,
+    "loadavg": null
+  },
+  "GoogleCloud": {
+    "ok": true,
+    "hostname": "development-server",
+    "kernel": "7.0.0-1018-gcp",
+    "arch": "x86_64",
+    "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+    "now_utc": "2026-12-08T14:15:43.148070+00:00",
+    "uptime_seconds": 678829.91,
+    "loadavg": [
+      1.84,
+      1.38,
+      0.98
+    ]
+  }
+}

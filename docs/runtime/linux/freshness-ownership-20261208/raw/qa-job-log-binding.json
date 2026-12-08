@@ -1,0 +1,24 @@
+[
+  {
+    "job": "job_90ab2de43ca1",
+    "log": {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/heavy-r1/run.log",
+      "sizeBytes": 184,
+      "sha256": "b4e8ea65b91e9c3b2bf0752485aca66ff0116ec90a69df2a04ea0063b0f7a5aa",
+      "text": "START native-python\nEND native-python 0 4.171 stdout 81 stderr \nSTART native-node\nEND native-node 0 2.212 stdout 3104 stderr \nSTART guest\nEND guest 0 121.758 stdout 13639 stderr \nDONE\n"
+    },
+    "notificationTranscriptEqualAfterTerminalWhitespace": true,
+    "attribution": "Content-matched transcripts; ownership is independently self-reported in Heartbeat, not recorded by Sentinel job metadata."
+  },
+  {
+    "job": "job_7867e353b092",
+    "log": {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/run.log",
+      "sizeBytes": 228,
+      "sha256": "91996c2039c5ebcb18b05ba150218601242e299f83547ef3a2a5d5473a389a0a",
+      "text": "START jsc\nEND jsc 0 1.024 \nSTART quickjs\nEND quickjs 0 2.211 \nSTART native-typescript\nEND native-typescript 0 1.904 \nSTART native-wasm-single\nEND native-wasm-single 0 0.451 \nSTART guest-typescript\nEND guest-typescript 0 44.928 \n"
+    },
+    "notificationTranscriptEqualAfterTerminalWhitespace": true,
+    "attribution": "Content-matched transcripts; ownership is independently self-reported in Heartbeat, not recorded by Sentinel job metadata."
+  }
+]
