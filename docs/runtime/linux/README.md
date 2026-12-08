@@ -37,7 +37,7 @@ its simulator, rebuild its original runtimes or replace its signing inputs.
 
 ## Executed results and remaining acceptance
 
-This checkpoint records actual execution on 2026-12-08 at 15:06 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
+This checkpoint records actual execution on 2026-12-08 at 15:14 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
 
 | Work | Observed result | Evidence and limit |
 | --- | --- | --- |
@@ -88,6 +88,12 @@ The unchanged original optional pairing inspector was compiled once and executed
 The exact original0804 Go source also completed one bounded govulncheck source analysis using the originalGo1.26.8,CGO,macos tag and original SDK/compiler flags. It loaded successfully without a standalone libvmm archive. Of17 matched advisory IDs,11 have conservative source call traces ending at the selected library exports/init roots;2 are imported-package-only and4 module-only. These results do not establish Swift/C/VMM/kernel or full application reachability, exploitation or security clearance. No native build, stub or scan retry supplied this evidence. [Raw source-call evidence and limits](security-source-0804-20261208/README.md).
 
 Fresh source/ownership reconciliation also retained another owner's174/186 comparative warm Simulator rows, including12 Wasm failures. Its standalone package pins0804, but the native Hanlin binary lacks whole-app source provenance, versions differ and consumed framework members were not independently qualified in that lane. These are supplemental observed findings, not accepted physical/device/product/routing measurements. All18 referenced raw files matched their retained hashes; no workload was rerun. [Attribution, failed rows and limits](freshness-ownership-20261208/README.md).
+
+The [official0804 producer audit](official-producer-0804-20261208/README.md) binds the exact package and asset digests to upstream run48064828297. That run reused existing guest/kernel releases and restored an earlier native-object cache. Its image documentation identifies the default Xcode26.6; the build log does not explicitly measure every object's compiler. Exact-digest attestation queries returned404 and no verifiable bundle. This does not prove global attestation absence or explain the local comparison differences.
+
+The discovered generated-table byte-retention gap is fixed in the existing helper for future runs. Eight directly affected controls and a retention-only copy of the actual six closed0804 files passed. The actual source build remains bound to its original helper and verified supplement. [Change, focused controls and independent review](source-retention-fix-20261208/README.md).
+
+A later root-owned archive attempt at15:06UTC stopped on its first copy with the same shared-project API quota403. Zero new uploads/restores are accepted; all four current source archives remain intact locally. [Retained failure and source rehash](archive-current0804-20261208/README.md).
 
 The newest MiniApps RequestFile host was checked against authenticated source/link-map records and still lacks the original CPython callback/full runtime graph. Four MiniApp-authoring/native-value Host source files also differ from the previously executed App160-based Host archive. The prior Node coexistence result remains bound to its actual inputs. [Scoped current-host assessment](latest-host-assessment-20261208/README.md).
 

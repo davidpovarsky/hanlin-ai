@@ -67,7 +67,7 @@
     },
     "sourceToBinary": {
       "status": "IN_PROGRESS",
-      "reason": "The exact 0804 source campaign is in progress in GitHub run 48077466209. No complete 0804 source-to-binary chain has been accepted; prior 0801 results and unchanged recipes do not transfer that acceptance."
+      "reason": "Exact0804 original local producer and rebuilt consumer12/12 PASS, bound to successful Linux stages of run48077466209/attempt1. Hosted Apple remains FAILURE with zero steps/runner0. All current input/tool/output/executable bytes are closed; comparison to published0804 remains LIMITED with actual non-DWARF differences and an incomplete LibSwipterm section-layout comparison. Official producer run48064828297 binds publication but restored prior native cache; exact-digest attestation queries returned no verifiable bundle. Full reproducibility/equivalence is not accepted. See docs/runtime/linux/source-native-0804-20261208 and official-producer-0804-20261208."
     },
     "nativePOC": {
       "status": "EXECUTED_PASS",
@@ -77,7 +77,7 @@
     },
     "guestBoundaries": {
       "status": "NOT_RUN",
-      "reason": "The exact 0804 controlled read-only/parent/symlink and loopback fixtures passed in the canonical native probe. Complete hostile-guest, multi-tenant and both-consumer security admission remains unperformed; optional pairing-inspector enabled tests and known advisory disposition remain incomplete."
+      "reason": "The exact0804 controlled read-only/parent/symlink and loopback fixtures passed in the canonical native probe. Original pairing12groups/82subtests passed once with direct consumed-source verification; raw offline module-verifier failures remain retained. Exact original source scan has11 advisory IDs with conservative Go library call traces, not full-product/exploit evidence. Handler-port/Swift-option wiring, hostile-guest/multi-tenant and both-consumer security admission remain unaccepted."
     },
     "physicalDevice": {
       "status": "NOT_RUN",

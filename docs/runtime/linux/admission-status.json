@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T15:06:36.185626+00:00",
+  "observedAtUTC": "2026-12-08T15:14:35.167430+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -251,10 +251,12 @@
       "historicalReceiptsUnchanged": true,
       "productAdmission": false,
       "currentCandidateRelease": "0.2.2026120804",
-      "currentCandidateManifestSHA256": "ba4bc0d59dad4f4cfbcea162ba15b5d3982b6b393693fd5e026d84033dfe7ce3",
+      "currentCandidateManifestSHA256": "985e297509c76f7f092144b591afdce365cad52cf117b96302d18a72fb37d407",
       "currentLoaderExecutions": 1,
       "historicalControlsScope": "120 original receipt-schema and negative controls before0804 selection; no duplicate suite run",
-      "report": "monitor-candidate-binding-0804-20261208/README.md"
+      "report": "monitor-candidate-binding-0804-20261208/README.md",
+      "lastLoaderValidatedManifestSHA256": "ba4bc0d59dad4f4cfbcea162ba15b5d3982b6b393693fd5e026d84033dfe7ce3",
+      "postSourceClosureInventoryPending": true
     },
     "hostPower": {
       "samples": 5,
@@ -343,7 +345,11 @@
       "coexistenceCurrentRetention": "FAILED_FIRST_COPY_403_SOURCE_RETAINED",
       "sourceNativeCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
       "published0804RollbackCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
-      "source0804Local": "CLOSED_PINNED_551542117_BYTES_PENDING_COORDINATED_ARCHIVE_RESULT"
+      "source0804Local": "FAILED_FIRST_COPY_403_SOURCE_RETAINED",
+      "current0804Attempt": "STOPPED_ON_FIRST_ERROR_WITH_ZERO_NEW_OFFLOADS_OR_RESTORES",
+      "current0804ArchiveReport": "archive-current0804-20261208/README.md",
+      "inspector0804CurrentRetention": "CLOSED_LOCAL_NOT_ATTEMPTED_AFTER_403",
+      "sourceReachability0804CurrentRetention": "CLOSED_LOCAL_NOT_ATTEMPTED_AFTER_403"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -468,6 +474,32 @@
       "report": "source-native-0804-20261208/README.md",
       "physicalDeviceAcceptance": false,
       "distributionAllowed": false
+    },
+    "futureArmTableRetention": {
+      "status": "IMPLEMENTED_AND_SCOPED_CONTROLS_PASS",
+      "focusedControls": 8,
+      "actualClosedTables": 6,
+      "actualClosedBytes": 2870390,
+      "newHelperSHA256": "c29a615b301bf7a0be78ff183f58e936f435664ab3cbc15ab4de56fd5ffba83c",
+      "historicalProducerHelperUnchanged": true,
+      "newProducerRunClaimed": false,
+      "independentRootReview": "PASS_SCOPED",
+      "report": "source-retention-fix-20261208/README.md"
+    },
+    "official0804ProducerProvenance": {
+      "status": "OFFICIAL_BUILD_AND_PUBLICATION_BOUND",
+      "runID": 48064828297,
+      "attempt": 1,
+      "nativeJobID": 147472243817,
+      "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "guestAndKernelRebuiltInThatRun": false,
+      "priorNativeCacheRestored": true,
+      "actualCompilerVersionExplicitlyLogged": false,
+      "attestationBundleReturned": false,
+      "attestationVerified": false,
+      "globalAttestationAbsenceProven": false,
+      "sourceToBinaryEquivalenceAccepted": false,
+      "report": "official-producer-0804-20261208/README.md"
     }
   }
 }
