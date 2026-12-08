@@ -1,0 +1,27 @@
+{
+  "configuration_id": "alpine-3.25.0-aarch64-shell-sum10000-jitless",
+  "prepare_arguments": [
+    "prepare",
+    "ROOTFS_ARCHIVE",
+    "NEW_TEMPLATE_DIRECTORY"
+  ],
+  "benchmark_arguments": [
+    "benchmark",
+    "UNIQUE_PREPARED_ROOT_DIRECTORY",
+    "SCRIPT_FILE",
+    "EXPECTED_OUTPUT_FILE"
+  ],
+  "script_sha256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+  "expected_normalized_stdout_sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+  "expected_normalized_stdout": "HANLIN_SHARED_SHELL_SUM=50005000\n",
+  "required_status": "passed",
+  "required_guest_exit_status": 0,
+  "required_jit_enabled": false,
+  "required_jit_prepared": false,
+  "stdio": "combined PTY; CRLF-to-LF normalization only; raw bytes base64+hash retained",
+  "host_process_lifetime": "compare external lifetime with same communicate capture and time wrapper; includes consumer harness overhead",
+  "internal_process_time": "spawn through guest termination; output drain separate; no fixed100ms delay",
+  "writable_root_policy": "prepare once; new clone before each invocation; reuse refused atomically before boot",
+  "image_clone_in_timed_region": false,
+  "engine_auto_fallback": false
+}

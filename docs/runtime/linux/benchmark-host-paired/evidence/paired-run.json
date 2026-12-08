@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-u",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/commands/run-same-host-benchmark.py"
+  ],
+  "startedAt": "2026-12-08T11:02:00.309325+00:00",
+  "durationSeconds": 51.437421666000006,
+  "exitCode": 1,
+  "scope": "Paired same Mac2 host measurements; never physical/iOS/product admission",
+  "stdout": {
+    "path": "evidence/paired-run.stdout.log",
+    "bytes": 3637,
+    "sha256": "17c02b6d24979bf84b0a82f8e9ea981674d8de3c07673252c70688c0201e2aea"
+  },
+  "stderr": {
+    "path": "evidence/paired-run.stderr.log",
+    "bytes": 1730,
+    "sha256": "e83ed0dfb09d056861b2be13956e7c75f479bacb23360294e12f9bede28d8f77"
+  }
+}

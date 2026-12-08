@@ -1,0 +1,2565 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-08T11:19:55.344549+00:00",
+  "scope": "SameMac2 host-only original consumer measurements with documented interruption; no product/device/routing acceptance",
+  "sourcePOCCommit": "2da28038875fd4941ac37b0c1799ea5f0f57e8de",
+  "collectorCommit": "2e713a7de72b546387ac2c0e670503f910eca225",
+  "uniqueInvocations": 70,
+  "files": [
+    {
+      "path": "benchmark-host-paired/.gitattributes",
+      "bytes": 111,
+      "sha256": "b37fc374dbba749b609e17f24eb72f92435bf73e99d6ad59ae525374326a3ff7"
+    },
+    {
+      "path": "benchmark-host-paired/commands/resume-same-host-benchmark.py",
+      "bytes": 19864,
+      "sha256": "78bc087ee8385018ec982b69b1cce8701581cb83d64e552632536b0cf6075eeb"
+    },
+    {
+      "path": "benchmark-host-paired/commands/run-same-host-benchmark.py",
+      "bytes": 16799,
+      "sha256": "1d1c6111c303bb5ee6d8005b52dbe9659aac058381f27225ed1fbad27c399f8b"
+    },
+    {
+      "path": "benchmark-host-paired/current-intake/Scripts/CI/analyze_performance_results.py",
+      "bytes": 19952,
+      "sha256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91"
+    },
+    {
+      "path": "benchmark-host-paired/current-intake/Scripts/Runtime/run_runtime_tooling_acceptance.py",
+      "bytes": 33736,
+      "sha256": "17370e385de5857650794b8b67ab9d5b11e3a444fdb710ec5959a65c6f31bbc1"
+    },
+    {
+      "path": "benchmark-host-paired/current-intake/Scripts/Runtime/runtime_benchmark_evidence.py",
+      "bytes": 22691,
+      "sha256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/clone-preflight.json",
+      "bytes": 818,
+      "sha256": "cf8a278f43eda75e8f063fc5aff56ba87bad29823631158484ef96c2a3bc5de8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-00.json",
+      "bytes": 1421,
+      "sha256": "e7c11eff25c07b5c7d364610ffed125a4f4d188479597667b3d205068d385754"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-01.json",
+      "bytes": 1421,
+      "sha256": "8dc2328aa067ca4f9e3f5a5520c411dad9137957c8d48fed0585506c4509dff8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-02.json",
+      "bytes": 1421,
+      "sha256": "41617880e02fae8892af5c4b55ae5aecb7328c1780ae036bb6f592c0eaf4d907"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-03.json",
+      "bytes": 1421,
+      "sha256": "ce14d83ff3ce04ef2ce590ee9747fb3ea505b079501abf3870b64d9e2607208b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-04.json",
+      "bytes": 1421,
+      "sha256": "e908d9e7c33a175726e0f173a0b1087ef49da935c49e84dd678c31ecf93c74af"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-05.json",
+      "bytes": 1421,
+      "sha256": "2cc7a072aaba2d941bc2a7a8307d143ca1bbd02ea462dda05dd8fc9d05fb284b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-06.json",
+      "bytes": 1421,
+      "sha256": "bfc523281987c4cf935b87eb5042efd386165059119f5ec4385986229e4089bb"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-07.json",
+      "bytes": 1421,
+      "sha256": "a3f5c60b58235400429a4ffbaaa197a924be55dcc2b9d6b75ee71b5ac55ac6ed"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-08.json",
+      "bytes": 1421,
+      "sha256": "8e2978623ed098b74124e0820862f4bef900159f34b78b10febc0aee4a9b3f2a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-09.json",
+      "bytes": 1421,
+      "sha256": "e7216c222e6610b39479550f88c7db03172e13dd8bf82003178d082462bf1053"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-10.json",
+      "bytes": 1421,
+      "sha256": "e73375685c76a2af9d363bf807622c6e8aa352ca7ad0e37c0eba393ff358796d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-11.json",
+      "bytes": 1421,
+      "sha256": "6c6fa8d322f89d65596c839ad9d9a6d01e299c0ea20309bdd20bb9b935483c3e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-12.json",
+      "bytes": 1421,
+      "sha256": "d9b5ac256f3f57be09ffe1dd46d178f0d9dfa96e8dcecbdb1ac48be4adc55aa1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-13.json",
+      "bytes": 1421,
+      "sha256": "abd5daabd76dbea8c944ae153d7b89c99994d8c029e420949b412e428840f89e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-14.json",
+      "bytes": 1421,
+      "sha256": "456e9d462bd765da9583f826a3f59e01fbf3241245003de271ab51f1102de77f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-15.json",
+      "bytes": 1460,
+      "sha256": "5f8b5b584c8d2198da4199e07697f688ffa394e18bb78fb2e0cd5b188dc0a20e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-16.json",
+      "bytes": 1460,
+      "sha256": "30378ff1bb3b2bd201f90e77a8259443a9461212b41d7a40b2c6d62f5a7ce374"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-17.json",
+      "bytes": 1460,
+      "sha256": "f9b0d28b5d1750066a8c42fbb7faa39d7b128fbd20f8a7ef3eb2dfb4088c5a2a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-18.json",
+      "bytes": 1460,
+      "sha256": "82e2b6f87f5c1ee3aa542aa40be7a022d8af50863db494a1f150423695e66b88"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-19.json",
+      "bytes": 1460,
+      "sha256": "852f384d7ebb6c1a9229416df230e615e10d059d26b210406a525070cf2642b2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-20.json",
+      "bytes": 1460,
+      "sha256": "a8a09d7576b0ca974fbc1b32fcb6ba06c6d6cff52efec814554ee2bceb58b09e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-21.json",
+      "bytes": 1460,
+      "sha256": "ee6dc904c386435615a1d0c633be4ac0daea49e2e7ac45a95974ad86117112d7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-22.json",
+      "bytes": 1460,
+      "sha256": "d9843139857b36e8ad906f5a83f2cb21642254d896ac5b4cd82a0f5da430574b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-23.json",
+      "bytes": 1460,
+      "sha256": "904c78755ac41da7d9a390ad99ed978112c90c68167b3886ef29b113a055476d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-24.json",
+      "bytes": 1460,
+      "sha256": "85e6b8219cb7af4989571da43790d78a53b190a8598a2808b9184d56ae274d26"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-25.json",
+      "bytes": 1460,
+      "sha256": "8ac45bfee0383504b76cdafa390cae7bbe9839ad6201448d61fd6f69125ab105"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-26.json",
+      "bytes": 1460,
+      "sha256": "000ee5d58a88e548106fbc732e69df6d46727a0a564dc604688628c4ceb36329"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-27.json",
+      "bytes": 1460,
+      "sha256": "a93c65e9adbae66a7749b1438999f73994c574e0301d4b8eea19384303c6c296"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-28.json",
+      "bytes": 1460,
+      "sha256": "85de9222dd1929c190490d416438408b24bb5b222a335285b15ae44b3006de7b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-29.json",
+      "bytes": 1460,
+      "sha256": "60dbc57be806b570ed7651cd5d00d5c2528e387e4666e71624b2aac27bebb78d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-30.json",
+      "bytes": 1460,
+      "sha256": "328585cc7642c9cedb6adc9c471b80ecb1fac8b518716dc592bbcb7d272dc2a1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-31.json",
+      "bytes": 1460,
+      "sha256": "567c5f4fe1501ff0f831dccfb1fe0836e49c79b9aae19f8cb63c26738f32e091"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-32.json",
+      "bytes": 1460,
+      "sha256": "f2faf3bec36bad9edd7962e07f2bf73fbfdf26df530c4a3b597d66bc3c5ab12b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-33.json",
+      "bytes": 1460,
+      "sha256": "5bd517f08568e62f6b29ae7346ef5b211df848c8f24d05d5165b7a4595c1979f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/conditions-34.json",
+      "bytes": 1460,
+      "sha256": "0b78e8154c0835b23cef273c0f0d17e82d357b88af41bc57d03854d935b673fd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/current-intake-result/runtime-benchmark-evidence.json",
+      "bytes": 53222,
+      "sha256": "b8fc074a5e2d7a43219d76fccfef0a7a2a4f612285d79dc1353f042cf4ce5027"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/current-intake-result/runtime-benchmark-evidence.md",
+      "bytes": 771,
+      "sha256": "0b7e312c42bec404945ffe6736a6f505cfd9cb2feb7315a10c13752896127b87"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/current-intake.json",
+      "bytes": 756,
+      "sha256": "f92c424a41b850fa1f30e57cb2304d8a10c03c74116091e11dbb1117cfe4bc75"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/current-intake.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/current-intake.stdout.log",
+      "bytes": 772,
+      "sha256": "e6b78b119a84cd755c3e875e9c755a7e8580f50a9eaced3088a6a7743e9fb74e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/host-engine-provenance.json",
+      "bytes": 3737,
+      "sha256": "4fd63235a8b24b3adde20e4254866ca337bcc5a5d0fa4c0dd8b29b131b5a7819"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/host-observation-context.json",
+      "bytes": 587,
+      "sha256": "ff02ed15f63b762fb8b08ba6321f0ec17ca46db620a0103dd649707af208e32a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/intake-source.json",
+      "bytes": 625,
+      "sha256": "5d74ed35be64d565f33e1c9d415a4dfe68ea73b83cc8a7c3892705937201c995"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/integrity-audit.json",
+      "bytes": 759,
+      "sha256": "ee1365d5b6e9448ddb1619b933923e0dd49bd6e10122d069c4f513210869ce36"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-ish.clone.json",
+      "bytes": 438,
+      "sha256": "e90ea386cc605c40aae0ac9dcb8e4cceddab555e3b4fc43b3f2e925a82edd12a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-ish.json",
+      "bytes": 3450,
+      "sha256": "4841dcdacfb50fa504e21eb6ee021114f71af0b275004b75eac76a8b40ab568c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "c988cec7ffbb90eba009faa85cfed811d188ae4d1e17de0bb546ed76e921c890"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "640a824677f834ebeecfcae2bffa49ab9d534e5857930b8eab7f3e37c60ff409"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-swipterm.clone.json",
+      "bytes": 446,
+      "sha256": "35e9055dac4b3444d972f3462756c4f5d7be97127a98345040ae16d90d93d953"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-swipterm.json",
+      "bytes": 5335,
+      "sha256": "b7090a1228d64a14fe268e8f82c0d9b7cab658e89fc105e51dbdb0d8a8c18c35"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "79560f08ba21aa7d24d650f7060c32171060d472d1be3afeda50940446f75319"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "b071398450076f8b246e656be4d778be6ffadc20182976d595fa27b85cc19188"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-05-swipterm.stdout.log",
+      "bytes": 1396,
+      "sha256": "c7330299f886d3bfab03b9fcf145e730cab09f6e7e12fe4677c822e588ef9895"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-ish.clone.json",
+      "bytes": 437,
+      "sha256": "de32316c51015474463a9e7aaa0f42f8a86b14c14c06649d5c02dc0cc8289e4e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-ish.json",
+      "bytes": 3437,
+      "sha256": "c5e8d6152edb8369b0f867c299c00deaea4079e2ee962d828d9a9e54b90a9b32"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "0be3633d5a12b724d123b02f683caf3193a3f2bf951f1610fee4483cef3d92a1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "6759a561650f6580229086d24e113bcff853e1768b1580373bef4539af73c423"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "66dbddcb4e64801dda1962f16f9c9ee366a265649bebc501b0aa17ac7653f3c3"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-swipterm.json",
+      "bytes": 5340,
+      "sha256": "dcc33a17b2167307e89392b6cb6c4afeee6955fd0e832686eda469d63bab6577"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "cea13d34244278a82c4e9cdea39225f303ee623f6f182208d4e048ce5e19c1f2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "5e40c9d73448734c59fbdd15a6c04d4bfa7a1647a4f7316c12900a4b8ba83fb7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-06-swipterm.stdout.log",
+      "bytes": 1394,
+      "sha256": "59ff2c7164b09365dbef7584f1a83d42b388d146ad60e8036ecd97a96b1c27b4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-ish.clone.json",
+      "bytes": 438,
+      "sha256": "f0b3aac35a2a3561ccf88b159d15261217b9b632a968e152dcfd20a424b54443"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-ish.json",
+      "bytes": 3438,
+      "sha256": "109b0bc0e891ec20734f8f0e5598396d5de82fe211148e736e3235e99badf034"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "3eca0b99713c0cad7f99e83a31fa1b41f897cc9a5cef99d5c95a6e4bc73342e6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "6826baa8aec092fd90374e56fe456740feed3dc59cdf643d6a696e742179d041"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "40794a92a16f047ba3caf14c0b86cb6ee04535433b26f3c63ec606a9b93c40bd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-swipterm.json",
+      "bytes": 5338,
+      "sha256": "5c8891e8c8f268317818ad8dd788c24757a15ffa2ae1d33ac1bac676414c350f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "14fa4c524a317bdb91b8a6ef8d1b870cb60ddbca8aa0d3e018da508dca35312d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "110d8bea119756e6411846f328380a4c53a0fe33f0b6e8c8d0f5c480a910116f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-07-swipterm.stdout.log",
+      "bytes": 1382,
+      "sha256": "5398e59aa997b7c639de39421427a97bb242d377653f7c8b19baec453785617b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-ish.clone.json",
+      "bytes": 438,
+      "sha256": "7100e4902a89094838eeaf0008f3c6e37f4294eae91f4208d7ebc04e19d73c23"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-ish.json",
+      "bytes": 3437,
+      "sha256": "649f63d0f3078ad21c07b7092967e783bdab231b0f64ec493982d9f4358c2390"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "1cbc1fe33fcbb6747a7f82fe0694c1d14038a37d28ce35d5c78f904869ae63a6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "445e8b41d5312e8223e1c0b6fa8a71804412972ef124f90e795d0b1df3942e17"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-swipterm.clone.json",
+      "bytes": 446,
+      "sha256": "68d33f3c16617dca62424d4052c9b4d3ea850b3a1a7600290444d8e7b40e960b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-swipterm.json",
+      "bytes": 5333,
+      "sha256": "0f3a1fedd2f89a24ad17848ed67108123399becaf3d02bb6a8b0c8aef4b09dc9"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "4855479b328e7c075d0f7a2a6aee819dc87a543742053ef41c74f261237cd1ec"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "3783fed2109e27373abb132bd9d9de0d83ac9efe3a91cb2922fd84c85a73dc3a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-08-swipterm.stdout.log",
+      "bytes": 1380,
+      "sha256": "aff4db0f971c0664bc62d3047f595407e35e6affc56e2f87689c09a1935ea342"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-ish.clone.json",
+      "bytes": 438,
+      "sha256": "efb5d22e99b59be395bbb2413857f5813fa6afebdb6c43168df050275d89ac7f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-ish.json",
+      "bytes": 3438,
+      "sha256": "265011250e2a44a1fd6a53cc48f51b105e48280d251d6722f470da245da240e0"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "bc02d5c0eeea042bdde119883ed2a1942e04ce8befcd29b1a5ab31668e31fcb6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "f65f52a743d0c7c61495f30d2d79e2d8a1cc2eedc987efc0d340c4cd5dfc1266"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "3d314267f34c81459f0b63758f87e5ed1b1ff6760f0ba83efe21ad3851d7bc71"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-swipterm.json",
+      "bytes": 5333,
+      "sha256": "71065df5082f78cc14372d642cc79c0cea37e1bd1645b3ffd34593526027045d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "b48f6c1111cdc229fa6b6ddaf24efa38c50ac59aa08c200f1c0f34c7c3c716c4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "6626d7534eafdfeb3d957d5ed285a3f36fe078a327860d57e08ec623cb945e06"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-09-swipterm.stdout.log",
+      "bytes": 1403,
+      "sha256": "1af1a5199f28c94251e0991543c1ca4c5a30e5d560ddf12a48c959a817e5a8a4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-ish.clone.json",
+      "bytes": 438,
+      "sha256": "81b8c91d4ca7fb2e6dc9c6ec93850b4e70b4fc6661d6297e9f5b213cb3275dbe"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-ish.json",
+      "bytes": 3438,
+      "sha256": "1cab62c41576793650bb20c4fb5bf9bb8d558e1dd53ad70ac33873992889434d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "2d53213223cc1a50bc1edfe42e039d9baf9a17221ae4e7c1e37df92fcef24915"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "bf78ac422d7c7b50491054f2dbb8e5cdf4948d81bdd5b15c94c9239ef757d5f5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "8258c54765071bd76f715698e32e02bfa5d3c1cf69f12e32908bba0cee0a2d6d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-swipterm.json",
+      "bytes": 5337,
+      "sha256": "e1c57c210b19efd592247ccad046ee5971232115ef0d3c24c8b5f6b43af8cf01"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "644cfefe155e6f43345375d4e4bf12c5890f8f7f21dc7229be792ba9c50c0680"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "aafeb6d79832e9f1c406873c6096433852c0abb5624e24d9bedd1833835f49ee"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-10-swipterm.stdout.log",
+      "bytes": 1377,
+      "sha256": "bc5c6c63e77d17b37ad71596832e13fe654e74f2aacdc09ca437d29864bee70b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-ish.clone.json",
+      "bytes": 438,
+      "sha256": "bbf9655515a1dc6c4d90d8940044d68516b4041448839917f6b25be7c90d8a32"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-ish.json",
+      "bytes": 3438,
+      "sha256": "2690f845fc0d4d4cd3671ebc9c01d22d4e260b3be18a4d372d3c2c6e2c2b0751"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "de0c4c54690304e3b36633f5859b3535d92fe9c593de8d5e1b9983e617559349"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "19d0a69259646cb5a955e2f9ea1cf2df8c6eac762375bba2dcc97ad065454e7a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "52a71040eeb738f5fb26f68e2ce7dcf4b17ebc140926681fef428dc162c10cf8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-swipterm.json",
+      "bytes": 5337,
+      "sha256": "b236605f07ccf413901cfab6e01937f0f737cadecf7f126a927777f7a13dc60f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "8d0791bbdbbd2b650628bea30d1d2017326a2790ab5e134d53cf3aba78a09e51"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "d1e14d689149aab29b91b8c37a78e517e61a4c7820fa7f21a55847dc90fbdfe0"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-11-swipterm.stdout.log",
+      "bytes": 1375,
+      "sha256": "b67e93e7023435bf1e93366a4f9d6ed4a3622d683d908d70c154ece52e316e55"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-ish.clone.json",
+      "bytes": 438,
+      "sha256": "3891a0121c4b1a59962e8f4aa5ba1760442c7308e54277183139f91226a0c7b5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-ish.json",
+      "bytes": 3438,
+      "sha256": "21937963367da7e7858acf12a9bde588e5c0c85ec8172f0724f99c782506bb0f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "39f9cd83dea44ea165276e3771217b1d80b90d69e6a88b4d353bcb604148d982"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "33a82bdc8c36d019e85f3c51691991fecdb648e60632f760680b9a5ad9c673b5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "ae7b2bc6bc0bdf5e2b3d26d8cf5b0cd615726a3425a0365ab6bec53d684b738e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-swipterm.json",
+      "bytes": 5336,
+      "sha256": "8c8ef992c22a23760523779e6f8dd74ac948e650dfd00336999b700da733d5e1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "833f1458413e12e775047e2dc87f30a8eb54a6e6a8bcfd252c95dc0a395ab498"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "5ce7be8ce3e9d57aa34d54dcbabec6d2149079fc987e287429c1983b940220df"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-12-swipterm.stdout.log",
+      "bytes": 1385,
+      "sha256": "400bd361aaeac3645e19705462a358acaa6f6ba8c4053c8f57efa8c74cebdc1a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-ish.clone.json",
+      "bytes": 438,
+      "sha256": "28d75535f2e6d255ba3a941e252d97656aec496b77c2ef7425975c9c91af9dbc"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-ish.json",
+      "bytes": 3437,
+      "sha256": "d9f5b2ca352e38f705a490b0312671852b2ff83c77a7dd31a2f46171ba231d89"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "fdd94c4e929b4644a96e768ca8179f4a3d48eac3c9652cdbf8dceef781edf1c9"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "320c3ad70459ac36e5a171fd60eb360d3a0c6140e6821ffc80aad7cfa2dd3840"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "0a89c1f6ec477d53303b62c1292cd26f6a49b8926bf3bf143c126b68aaf179ba"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-swipterm.json",
+      "bytes": 5341,
+      "sha256": "e2ea1e58407863a94a7ad0da12ae7bbac583daf6f6204d4a9400f516c54549dd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "227e546ed770d484277bb09df84edf864f817ee78a66bf56397c9855e585f0da"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "10829e8eba999ac9191ab7a26b2fa321b143a10fdd70b88f1ccd9184ce1c7214"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-13-swipterm.stdout.log",
+      "bytes": 1394,
+      "sha256": "cc0d8a65e353e80c8147ef9aabaa9a5b79a849cb32698ee22f345aefd23687e5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-ish.clone.json",
+      "bytes": 438,
+      "sha256": "b36894b9a6ce13e701a10667befc0e07d18a5918ce16f8c6eaf5da3630942387"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-ish.json",
+      "bytes": 3438,
+      "sha256": "827011ff350f1c7044c9ab856a8bf741ff00df2794e89cd1377ec479e99e107a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "5a82fb922389eb58562dd1bfeb1cb065a08488f9c5e6ae20bd177222f28ef7d1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "29248a7db8bec6047b95f8510296c5cc16a545707803c159ca2cdd8225a070d2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "c33cee60245710816044ffbc9930b64ab1c2a279b219006d33d54c6230832f8c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-swipterm.json",
+      "bytes": 5351,
+      "sha256": "8abc543d8d1dd0725e2f1fef79229fbcec9164427810c62253f5874abc438ab9"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "b8d6029207c5e37699739d5bde408bc3a061c786c36ff8441134b12ed19ec758"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "a855d212776cc1764222a50150cc36e966146e6e10f47687efbc6810a1a68d02"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-14-swipterm.stdout.log",
+      "bytes": 1381,
+      "sha256": "fca87a1023dac9778c9a774bb0d7c2d74063816d5b2e041337999cb71f9e758b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-ish.clone.json",
+      "bytes": 438,
+      "sha256": "bef5407402cff76d09331fee08c25be68e26afe2dea69a3b0f8b07af3c984df6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-ish.json",
+      "bytes": 3438,
+      "sha256": "a7ea741dbc53213a7ea14e59c4b67b014d268c7319560de2b7fb9c80dad8a336"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "9245ab1e8284d4578fa1adbb36b35e5ce42a69d472e288a470248e7e95c221fd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "b9db17c1bf99d581432920b68438ec827d5e5805ffa9c7b5f21bf986072bf03a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "fb9288a022af9ba97f8c2a33b02e65fac9968bb85628a414c35c6ac5b91effe7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-swipterm.json",
+      "bytes": 5350,
+      "sha256": "87285f1da4176bec8449f9ce7dea4bf2af690380c4b33b9c93d8b515d1a94096"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "475d067cc05475269254ac94cd68753051fc098aa4b05bcdf5c676058ab14a79"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "ccd9acd7f8b14f4816575f22a1d24ac57a0bc1d8be4de53acc938dab55563c13"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-15-swipterm.stdout.log",
+      "bytes": 1373,
+      "sha256": "ca2114969fb22625196270bd7be6ae2c5ebd5e1bb6fa598fef0f3e7b97dab5db"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-ish.clone.json",
+      "bytes": 438,
+      "sha256": "e5826b1c02c14904f5fdf57cc05eb1441eaf93521deb5d36d433098bcf9f4072"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-ish.json",
+      "bytes": 3434,
+      "sha256": "a57c13b9aa434d50774ed359fcbad73a9c4100c28a7590519b1dd81807ff2e31"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "c24dbf757df443f1efa7cd13bd3c24c572cecc2ceb2f24363dfbba3034b6f123"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "0cf5f34bcf45c7481d616b85074972e0f840d4b8cd7842544a827055354702e6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "be1311e219e8eb646b818052de8ea589bbc50629590fcd2038cf971b5ad233d4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-swipterm.json",
+      "bytes": 5335,
+      "sha256": "99c1845ab2aaeabf67c0255d795d4ca09df19e60c1d59a47f4f660662fb655da"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "f9f9781715de2c3289052ba59aaae29b73a5951e25af66a48aebfe1601de5c1c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "6ec57aa9067738bd48255319e2e95acbec5eed7ffb89fa6d8e3bb7fa657d07da"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-16-swipterm.stdout.log",
+      "bytes": 1377,
+      "sha256": "52a6fe46862504f34034165d168cd0fbeebe0c9754cb73bf1cc137af47712b58"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-ish.clone.json",
+      "bytes": 438,
+      "sha256": "15c6dce048d19de4feaf17cfb1d8b097ebf404f7620b18c0afe7926706b05636"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-ish.json",
+      "bytes": 3450,
+      "sha256": "88e0bdf4a3e901738c7dd538bbc94f1f18b6e0da12c60ce13d15e6579ae12aaa"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "c3937746e69dac9933f9e080311d86e20415be5e362ac0f409e68bf35d7a399b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "ef82e7c617be9883cf24547672d7d953b4e2e8a2aca7279265d1dd017ce5f338"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "06e1620dd88483a1d87d5c9d732f91c0ef1e8b320f5614e28bf28c6ace8f970e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-swipterm.json",
+      "bytes": 5334,
+      "sha256": "343632d18a969e291ecaa6f652d8fe04605a9f72bb5bf70998a731dab429a47d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "b70c83539e5e26c8f1b13379b10a89daa30976b0d09e1b6512a79b56416e0915"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "620cc7d7e0a6b32a6660103310974fd7c41e41857b0c5fc88c8a423f95ebafb5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-17-swipterm.stdout.log",
+      "bytes": 1375,
+      "sha256": "d78ecde8313bfda0619de421c857cae44e8f0aa2457187483954eb2e400442b2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-ish.clone.json",
+      "bytes": 438,
+      "sha256": "213bd2d2f81d095aff1338d0ec68fb929458c29378c76d3baecef0898a4bad05"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-ish.json",
+      "bytes": 3437,
+      "sha256": "e5ce23ac2af657deb4cbe40bd628672da070117fc3ad468b0a491b11aed4bea5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "243e51384d0ae4a2a9af6ad6a515bdfb7c0580f041984ad86b9f822b38cc31db"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "55c822e1c008722bbdccaad589444070e56d2b4cd89a0ee44e39f65fb617d8bb"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "929c67aa4b7d624447da5ca87699c21ce643bdc29abb6b60afeab06b87ec8604"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-swipterm.json",
+      "bytes": 5340,
+      "sha256": "3352d8150da97fc92e06628d8255ae83c612756c4cb347f2b93495f67be6f492"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "d56f3fb22994825c40ed52cd100951c272eb7666ae4339c0973bffdb4840a9c2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "4619b5eb11861d5ec49b08d2d9d17e8122621edeba2aeedc2b6b91c8e2c60209"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-18-swipterm.stdout.log",
+      "bytes": 1403,
+      "sha256": "f5f4411cef69bf659706bc3b5125a3c68e565cc1521fa4b8fa85faa5cd6eb750"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-ish.clone.json",
+      "bytes": 438,
+      "sha256": "4700b8c62ea189337a97e715ad5f1a05b3f9d0e7f54a1a8d769d4f7a11ed46bd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-ish.json",
+      "bytes": 3438,
+      "sha256": "cf721f553562c7b3872099adc1b2e3d0667e3c26349e459275cb9206b3aa450d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "c06a01ff9f5e22da284d8bd32d470e0bb65fbdbf41a5d711756b7c522958a6e2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "07f9c16ff884d5ca69576c3a961e5c7accf864fb465be58832bdc16e46d948fb"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "c290fb30d447b1c625424b4655565d77d157cfbcdd13c08989fddf652263cd96"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-swipterm.json",
+      "bytes": 5345,
+      "sha256": "38f0853ef57e153dc5205f5a420b7c2dcc3736e65327ed23233bced68760b3d0"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "e0526349a1a13512e558f7b029c645cf80b9b50888a655cb62ce734a1f3d4229"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "f780db80a2f74c38b93444823aeb2a953dcde03355d41ea6b26e43f9ddb59b57"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-19-swipterm.stdout.log",
+      "bytes": 1373,
+      "sha256": "59439d398e71f99601038d562a423882b49af24a29f3d301bcdc5efcd9cf2b09"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-ish.clone.json",
+      "bytes": 438,
+      "sha256": "ae3720f4a1385a58ab303000f3880509477195ebd2f96eaec9f6feaceac411d9"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-ish.json",
+      "bytes": 3437,
+      "sha256": "b7c5dc95d573522f0d60ce2c8a20d8e58a9e565e7f0c934fbe7c3cfd5f5678e4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "63a7cd56137240e0e31c1f88bfe986d7f47e8758a17dcaf99aaf6b0abc677303"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "2bdd0640af48949136104ec1b690e2d553cf5cb466550af546a5c622eaffcbd7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "976d2c4f9ea1e0165da9fd65f41440577bf2f42e9397df767d81831b0a913d01"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-swipterm.json",
+      "bytes": 5335,
+      "sha256": "ec0f2bd214f060abf63b0b64b2637f62f9ece4606ed68a1d295b31bf51d3cf8f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "9974ee550f0e61d12af17185ee99742c1a48731d7cefa59170d3952adaa19072"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "0d46b3e01b19e05676659db80309d5f6bddf6fd1451aa81124b1fb766b68d213"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-20-swipterm.stdout.log",
+      "bytes": 1364,
+      "sha256": "7f54678f649c0a2bd5f7fb9273bcb974bad175feb76f6ba4be3ebb1eb2f45e67"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-ish.clone.json",
+      "bytes": 438,
+      "sha256": "a754b06f1c92d1e6cea252d7205fbe1755827ee11a9f352362f7862cf999ec98"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-ish.json",
+      "bytes": 3437,
+      "sha256": "33e22e94fa2288860c7b609c5d63e2d323b48cbd3bc67a8d89472e7352ee8209"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "3c57fe4931c5d41769dd5ade39167f3d3c6a99f543233e4558eaa64029ed9895"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "89cf76e6dd1678bb4698150e6703da28bba30160bc419e52c0af123e5ccd96ae"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "a3feee246c086f2302eaac6ca19c97975518e212c6e76744d66c581605323077"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-swipterm.json",
+      "bytes": 5330,
+      "sha256": "a929fca64fcdc399c0bf86de0cc1189cef459d98151b98867a4e8273451fc85e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "68a4629f042f2ae5bc681de4203d530c4dc006e315aa04c041801ee3b5caf887"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "1f5a19dfd713eeead26c418f00bd04f1fdadb626e958b4181eae11637caf1fc4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-21-swipterm.stdout.log",
+      "bytes": 1369,
+      "sha256": "fc0a927b7ab3e29e535272ab3e710a2567ef61d336efeae8c79f0d546aa39167"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-ish.clone.json",
+      "bytes": 438,
+      "sha256": "8220214f6a87640beaf403a799ddbffd7f432461e21e33612af81bc5b9801308"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-ish.json",
+      "bytes": 3437,
+      "sha256": "b8a89ddc9c801d9143831069df520fa3188fed7ef6e267d71b5b168a1346a14c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "b37bfb7f816460be211a1427a67d19db5710b9b391b6884ab3c0bc13148155c2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "edc0745e3caf8ca4ba1d2568fbbc2ded218891c26549e0a565c1d3601978362b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "9a82ed6dd210354ad72d239e14bffc2434aaccbeda3c65a6e3a91080480681d8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-swipterm.json",
+      "bytes": 5346,
+      "sha256": "b9dde7642ee9300598a8791c3c39f9066407cac460ff0c89fa3bb9e6cd66ecda"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "5903d9e67aa039e5ac451744514e59b2468993fb1b316d504f32fe95f8d67bb7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "73e33e7ee131fe57ea2f1463d042bd8de2d133d4b1592b6e863496f4b96d0cad"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-22-swipterm.stdout.log",
+      "bytes": 1395,
+      "sha256": "27660c0b2d0689f7d402027ad4bf1e7451a898f78bbb43fc917820597c616280"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-ish.clone.json",
+      "bytes": 438,
+      "sha256": "c3af49d6777bb3b7c86cf6f13f4e633b1feace39f368ca42ed76684352ffeecf"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-ish.json",
+      "bytes": 3438,
+      "sha256": "db1e85c6d48e5c402b385f5059380460c0ba215fa9a779fd7106e786857cd08c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "dbc0c1d6bf60e74e261c791dc6fda8de3e4ee40910e2180c8653b26fffe04481"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "5491a83bac224f6bfbd2ef4e0f5b724de39129f2efddd509152a62eb45acb9b4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "be94dda0fc99ac14d2e7d2e9ce0215b60865677bc5475645dddaca49c0918069"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-swipterm.json",
+      "bytes": 5337,
+      "sha256": "b5758d4835e92040dbca48861a9f720911dc80676c6066bbad27d8f1a9b1f6f7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "0598c1bd7a9020d9dfcabc1a8eeff60646e0c05aab775658e5a75f50fa88fa95"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "1ab6a779afa746490138dcac63da064bfe991814a2a2ce843e4ec28f96c3d93a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-23-swipterm.stdout.log",
+      "bytes": 1393,
+      "sha256": "ec9a2ba9a01b3543f28dc9c2b1a50e660f204af8919c39a370d47bd84ec08655"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-ish.clone.json",
+      "bytes": 438,
+      "sha256": "c5935782e97ae3481a48069307e5360d089b95475ac637391df06bd0142473d2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-ish.json",
+      "bytes": 3437,
+      "sha256": "afabf7104068f78183d3dbbeb567bd4efe5dca6cfe46faf81b7fd9402c193dfd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "76b23b8c1a25d9ad3131143e99705fe95058b650c3e8ebc2acbccdc56dc6c6f9"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "c58810ae1562d81f7e171f209de67fe441487c515decd7f4e6e9613035fdaa68"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-swipterm.clone.json",
+      "bytes": 446,
+      "sha256": "2993b71b915ab4a90aad4614fd1d8085e2757d5a175092fe9c250689d48d7156"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-swipterm.json",
+      "bytes": 5335,
+      "sha256": "de41c516173f63bb6975ca65a93e23714a8a3c6111d2efc96caa7226f4983ce4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "6e466fb17e52b079e1482b07a3ae32c0dfdfdb2fbedacd0bc3217b5283870826"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "b403279c83de983659f3d9137fd279957992090ee7ee097a00cec0b5ebecdf4a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-24-swipterm.stdout.log",
+      "bytes": 1376,
+      "sha256": "088d3fa80801f02b09bc503e8251db8ef981f74439040715d72866c240f0b571"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-ish.clone.json",
+      "bytes": 438,
+      "sha256": "419cad1373c27733392ac64e4ce5a2a5069c31e9c41f568336337f4861f877f1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-ish.json",
+      "bytes": 3438,
+      "sha256": "4f05388bfc8712aa7bed6d781453fac11cd9be28c1786e31505aba8f01cea634"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "88a280b94c2d85168aa32f701a8c7b34dbf289be5c2b09a6f1e5948580f3d625"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "5275f07a35a3101e54bb316e8c580249b4f88607d63b9d9fea748d88a7cc0517"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "913b3afa9c2ef9a4b94b86f8260f530b69b1db578fcaa4099575d30718ed1469"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-swipterm.json",
+      "bytes": 5338,
+      "sha256": "97ae68ab908c21301d6d282a0493388a25ad7bdeb57ec902445ff42d26553f6f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "33c706d5c00f972b799d3093baa28a8aa0bba83da102444848a736a4d3d14033"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "22d70f01a3b6ee655038f4ad2aacbb0b0335bc434f207fb96d33923be22140a1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-25-swipterm.stdout.log",
+      "bytes": 1383,
+      "sha256": "30f2dd3a48f692697f973f3c636b39fd35624bb43f86fc51938e85755569cc12"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-ish.clone.json",
+      "bytes": 438,
+      "sha256": "606127e1d4ce9686690d429b75bba95a4fdd9d9048a00e919b3c019db4123a42"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-ish.json",
+      "bytes": 3438,
+      "sha256": "b545598120b9a6c43124572fa373f36d98371dba73a6cd5ee0c4d25723875a70"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "7455f2d39e806a1cb5524c18eb636c1dbb0e77c5aa58a1b0f3ff71b6afdf25d7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "b1713f45bb6eeea5d122ce39e708bfd3e20ada854054279fba5303a4907a8cad"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "b3c9011b99a3bb6f4938efc869cc3620f718e3ca7c046e4413a16d52f4f8ad9f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-swipterm.json",
+      "bytes": 5340,
+      "sha256": "c488dedb86068336e6f214292085b8b61505097b0cb3815a11c970675b3f35bb"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "ef5ec7c515ac33eb19f23ea1fe6b817d1a0d59d91491b04aa8c60f612e8ed182"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "66cba3d2fff940a5bb057205f23d4a50271bb220b450f15ec1a3e7c407d92273"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-26-swipterm.stdout.log",
+      "bytes": 1403,
+      "sha256": "0b46f078ac85be4acfccfd80ee6f1559b7243d2ef2698158e5edcbbcab70e7e5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-ish.clone.json",
+      "bytes": 437,
+      "sha256": "98aca6a7fe73a655b22ce7968958cfd19bbcd8ef9c76b1a2c32e764091617485"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-ish.json",
+      "bytes": 3436,
+      "sha256": "4123dfae60ad5b7897484c4df23d30f0ff6b845c4a6e842ff9344c5b2239cc38"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "98148933878391b9f9774422b832a1cfb28465f0b053629dc4672561e3a145a7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "97dd5931b2263ec7c33eb6c1acb73cc263f06b0c803af040a51546d6ea85361c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "f7f3151761a7c56ec74167ee5e981c9537c919d6b0f92935450136e841e89a5d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-swipterm.json",
+      "bytes": 5338,
+      "sha256": "a95ab9d2676015df2c2a836cac3ca0f7bdb77b2e64305490069b07525d16d78d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "85de32f168868a1725c5c7eeb41dda0ed5f5fce61a5e549bea055c6b01dd05c5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "1617511ee2a5d2e4195b5703ee073e9c07813ad29ab24a0d0ca862a07272bd6c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-27-swipterm.stdout.log",
+      "bytes": 1402,
+      "sha256": "1f6d9f5dbbee9980a2e6100a8b07c2ad588c064347fac87eb815397e7aa37af4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-ish.clone.json",
+      "bytes": 438,
+      "sha256": "46de20cee9916fdc3abee473c24a08cafb19d30a1122c684d62c973b4350b4e6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-ish.json",
+      "bytes": 3438,
+      "sha256": "097b65afe5d6c873e1415b5412019491e5f417aff8b22ef45c6e5066ffc03370"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "235ed5652026eb6ae3d3d43a9e6f9842dad0f25b7b4c22ac60cc0264d0c68ae5"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "b532a090b88d2fd8a873ac2d6948fa5910829d31437b11971bb5ecf9976223b3"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "480845a2f511578d20bc18cc554ddf1e1a0c9f5562bac1de743fc7ce8e37a1e2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-swipterm.json",
+      "bytes": 5348,
+      "sha256": "97fcee6b5a066c55142ad8588bda9e4b3976d7bcb6e97cecdc455c37ef51c1fd"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "deb562e05c81e57e24274e77bd3d82cc61d15c76d286dbf07e2d97a071dd033c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "17be2241d316f4f06172b062d9f277f361562f96a8fe2863b302ad8bc24ef297"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-28-swipterm.stdout.log",
+      "bytes": 1390,
+      "sha256": "f5beadc3acf776ba1436bd69bd5b867034284cf2e61afb54526e10fec7ccb85a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-ish.clone.json",
+      "bytes": 435,
+      "sha256": "c44a629ebc38158058f5222ae7b66ffa4b03b74921e8e90879f6309237507b32"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-ish.json",
+      "bytes": 3434,
+      "sha256": "9782ff1f6f68701d4f8650866b922754b1b13326007eaf9913c770af3ffb369e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "de55d470b7a27c248b26ef69c90c0a0e7038e47a1cf08d0326a4b65144adb3d8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "25b83fa1c90853b82859c8a4e851ee565c8810a284fac9db86da16ef3b5293a2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "e4fca24a892f956a5a10eb534d7a623c56db6981abef1e4e18459053b2fc96ec"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-swipterm.json",
+      "bytes": 5336,
+      "sha256": "74719ba96fcfd3cb44ea559be3dad2492a3f3a73dc209b7aca6c784f2d692e58"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "c4ee5d736e8ff16acdc5a13323f2a7c25ec77b1a1877c3385f20d370865b2995"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "ec423a402905e207ba86ef5e5793a4af07f274cdf6ad6c9341c8818a8a45f9b6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-29-swipterm.stdout.log",
+      "bytes": 1382,
+      "sha256": "c71ebaae818f4c1152a6cbff1e29f4770029f6db3f6d012d046ef9d1a8acbe87"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-ish.clone.json",
+      "bytes": 437,
+      "sha256": "bcd5b24d683421acd5974e92e73f8b8702bd57487684fa336c8e0b7fd077e916"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-ish.json",
+      "bytes": 3437,
+      "sha256": "29a3726bade21bd96316f020551bcc60fb08182e8b5231e6f31c3281b711c304"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "f0675b90797eaebc5b8cfc985b3a16dd0f3e982d91d7fccc2bf9351dc2d855c2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "9aff38d1f9eb0d1f4d94a156dcdd9768a7a43cbbbc5cd21f1d33ee314240f2cb"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "2db0bfe44749498d5119504475d9a970408fe182d9cacab6ca1952eed2a4c64f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-swipterm.json",
+      "bytes": 5340,
+      "sha256": "79d598e628b38113f72177d3c0f20e665966279ef961eeeb5cb17f1df9d97e21"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "d28ad0e5b7daa29e784236d5cd25ddd8609112b8e684e16296f29efa28148561"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "79e1b6db3cfc591db14e29059858dad876b4b5f7f3057a4d7dc21cdea56794be"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-30-swipterm.stdout.log",
+      "bytes": 1401,
+      "sha256": "8fb4ee3fa082f20c26b1f609aef6ec74616ee51a9cb3f3ea30b57b0052ade504"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-ish.clone.json",
+      "bytes": 438,
+      "sha256": "ea73757371cf86b66091e7ac8c7033a41217cb960ef2c5e8a4d22b0f4d6b07f4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-ish.json",
+      "bytes": 3438,
+      "sha256": "66293c1144d26d04d54f5c157b8032bf13aac151bea32541689c6ed3813d0466"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "99da37b53b62c2b163eb8ac97e7896bf22e3e90b1c5738cafdf64b4c2ccf1eaa"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "1dfd6f2eec7a93f7704e3c07ed3f7bd5cb68de09e0567295d44228a6f176b988"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "86aa3a0b369482c8a4817b0bc3862ff5885158c12da87f25737470241632ec2b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-swipterm.json",
+      "bytes": 5344,
+      "sha256": "af67457ca89c4102a210a48b55aaecbd0e3033beef55087707f86893873522bc"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "fad2f425974933992f1f84416ee380e14ccfbc9115242a08e63f77bf91e7a802"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "bffc5ae55df0ef14e9a5d4142c9864841e581a3e0ad2141ffdc5a6bf1278b888"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-31-swipterm.stdout.log",
+      "bytes": 1402,
+      "sha256": "8209d780304ab925f9d6b663e8c72a2e2aa6d30ac38a09d2c5126746928c4189"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-ish.clone.json",
+      "bytes": 438,
+      "sha256": "643e36e1eebc1c161d6b636345e6bf7b081434016ae763231059641a88dcf168"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-ish.json",
+      "bytes": 3438,
+      "sha256": "c2d0d087fd5f6eafb12f0b221692ba23ea3bdec085d85413b8d8b4188c10933d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "0c9f0ceef177e91f7e212fe489f2c7a68ba3bad31c961aa186d5becd23c4cef7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "34c4400571f741a654b2eed05d96f0603ec2b6f117c1e2b11d4a6bdfda836137"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "6256470e70e48a353609d70f0a9cdda99e3669819b4b6fdf37b333fc266b040d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-swipterm.json",
+      "bytes": 5337,
+      "sha256": "a171a0b5cd647c819594d91820f6e3a6aa4c17a9c6dab943b758dfe0b153a459"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "1fce47d3c228ffb8c89d91e400fec2761784a00b1ba29bdfe5b42bea20d230bc"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "a927e39c62ee669d1305f4441d552903fb8a877b565fc229a88f77742c965ff8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-32-swipterm.stdout.log",
+      "bytes": 1392,
+      "sha256": "8039ced1ca0ee088b7469a13a9c7b36ed137c8da3ca3fa68dedb28fede80ab9e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-ish.clone.json",
+      "bytes": 438,
+      "sha256": "463d6a3ca97d229b5a3c503edb0f50ae3b0dc1e7d80fc793bbda2c2b87d5ecc4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-ish.json",
+      "bytes": 3438,
+      "sha256": "c20f6c706d4e5a246adc98112362ccb032da30bf37a93cd8fc94dff603b205c3"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "2fd3ef90dab3e5979bc32209057c489b150eff522d5a673bc9c25edea8eb3400"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "50697bdb9912c7e3bf17fa2943734a945ccb339939f34c1326b633ab78132c8e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "3f4dfe3b415e6503f54bbbc8ea9d25d649873780c079268373f0086559c7039f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-swipterm.json",
+      "bytes": 5350,
+      "sha256": "c8f9689a8358ae3b2764aad4f492749db3a862acb835ed9e59b71a19aa540b60"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "728ddbad951d6aedb522174ef41914b372a6642ca864379c802ba61ca09d65ec"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "2044f2bff97487fad8de4366efaf4b4f808eaa5e1d0df362254d045d0d558182"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-33-swipterm.stdout.log",
+      "bytes": 1385,
+      "sha256": "e2513fe97c20726d91c9c0da40ffda805ffd5f9285aa8d268c7e9c0ab9503fd2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-ish.clone.json",
+      "bytes": 438,
+      "sha256": "69d089be4f8435ef663c78920a67687d3b200b0c34fc134139753ce5196870c8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-ish.json",
+      "bytes": 3438,
+      "sha256": "a22dd08102cdc94a63f71e74155f7eb1a838630d178b8342768821605631d2f7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-ish.retirement.json",
+      "bytes": 275,
+      "sha256": "80fcbd56cd740d5acc651789e676bb7e3910cc62b9fc8c8a9261b5b61d79815a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "68f561b9ebcf17db4f7916ea90d62d557e550a01438a9e7de9a8e69f551f15c2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-swipterm.clone.json",
+      "bytes": 447,
+      "sha256": "722ff3cc350d30606bfb886842ec0e821766b592e4427d7428e5f47f1b1996c8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-swipterm.json",
+      "bytes": 5351,
+      "sha256": "641f5c27974795af8414c454a5a2ce52544625333d239b64bc2a867520bc1111"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-swipterm.retirement.json",
+      "bytes": 280,
+      "sha256": "fc5a4d5b7860994bb7a07e75e1f5acb91a8002187d646af1e87cf1c6b55e24a0"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "f41dc4dae56e965ca41b1325abb020de8a60423edff2b9580cc1e9e91ee9ee26"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-timed-34-swipterm.stdout.log",
+      "bytes": 1394,
+      "sha256": "ca32607e28427ecadababb04481501828a81e171f35bf1af7d4dc3c75236ae1a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-ish.clone.json",
+      "bytes": 439,
+      "sha256": "35d28d79a23f5467489bc9959d517d6a07401bee398f1dfb8bb16a0b21fc0d96"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-ish.json",
+      "bytes": 3444,
+      "sha256": "0ef61ed61e04abf1b4ae2560116458e416c9b7520c3f0471e606ebd1379ba169"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-ish.retirement.json",
+      "bytes": 276,
+      "sha256": "0629bb364f3e24cecf48eab8399825c886178a34f524f0efaddf77df238f13b4"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "5aeda6c4be746c37443bef9bf9163e90a0b0437776a3d62078165c6d4faeadad"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-swipterm.clone.json",
+      "bytes": 448,
+      "sha256": "2d332821910c87671ec43c43447983086ebcbbd3dc91fba496ad6df518c21d39"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-swipterm.json",
+      "bytes": 5351,
+      "sha256": "2b36b43c97395e7b9472238ae63c36e76696fe071af8e2850af05705ee57719c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-swipterm.retirement.json",
+      "bytes": 281,
+      "sha256": "fa17d5d26b5475e98e74773f5e6ca75f5e02a1d2b3132cb8705d5ebd6835c90b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "4f6a0b57a9f58104942407feb358b086eb6e841cd786d000c55ba1a188c14763"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-00-swipterm.stdout.log",
+      "bytes": 1383,
+      "sha256": "03173d87042be538356c317b150bca4bf3180eeeb3fccd2cab7c08e5d0c59a0f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-ish.clone.json",
+      "bytes": 439,
+      "sha256": "84e05bfebf4761250614cb34e4b3921e9e586194b32a166a5bcab1c13a80be1c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-ish.json",
+      "bytes": 3444,
+      "sha256": "b73781fe6f4a7fc0d7d3dde7fccab9ce903a9091651e059aa5061fdfde3a83fb"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-ish.retirement.json",
+      "bytes": 276,
+      "sha256": "a8b5686b709518c52636bf47455f07f084c2a0fcab1cae87c97eb88689069ded"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "3e58ee9ad2165d62ddb9fd349793e602a7601142c274f00c3c0ad46835509c20"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-swipterm.clone.json",
+      "bytes": 448,
+      "sha256": "56d0a5d2b95a577e3b052a5a6a7ea89f6666d01100c7e1ab604269ae27499175"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-swipterm.json",
+      "bytes": 5355,
+      "sha256": "c4b17fb75b8b425d5e0ed2069cd5cb5a9691063d86771724a20468cf96755ff9"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-swipterm.retirement.json",
+      "bytes": 281,
+      "sha256": "9dc5af78d5d7ee6945fc18db9dfc5178d29f26f9994d482ece9647d5ffe22fcf"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "bc4fe199e5f781831abe3c9fc4a350cbbbf822701d407015f6b653c9b4418d9d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-01-swipterm.stdout.log",
+      "bytes": 1376,
+      "sha256": "28b3056ac4b0ed25d108fc74a6d407185149c1312eca34d488a27ec2caca2c76"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-ish.clone.json",
+      "bytes": 439,
+      "sha256": "707fc63e358e2b396544bbe3cfa0288b7d23313e2a8b409509d0caf133911a71"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-ish.json",
+      "bytes": 3444,
+      "sha256": "1e22a3d2658d1fb0f09c62d0ead35bd8f9b9d9a56e286e2fbeb6e00806684fd8"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-ish.retirement.json",
+      "bytes": 276,
+      "sha256": "ca4d07be6f6404e5ada07082e99d6322123a1068ec26ab812fab071d1c8f514c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "70adafb683e14a50862615563715c857b6c74aebcfe8c5e757bc57a68f27ae88"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-swipterm.clone.json",
+      "bytes": 448,
+      "sha256": "af16d1f9c1149b0921288c6ec718e47f0a36f14301d86b1087803bf79035f7c1"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-swipterm.json",
+      "bytes": 5352,
+      "sha256": "deedfce7e99ec65627693872fecd63e9f922bb4ae29944b70d58cbb76c0c806f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-swipterm.retirement.json",
+      "bytes": 281,
+      "sha256": "1f05cdf6a96ea4261097a575de9fd4103d0303d24d8a510326e6805f6d7a0c80"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "79e5023674fe1e1805127b5ea83fbfe676d857ba237c3ea1eacced19a66cbe62"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-02-swipterm.stdout.log",
+      "bytes": 1382,
+      "sha256": "c31f67572dcf8cff002febe72660e285511ace0ff79d649c55475570c499f514"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-ish.clone.json",
+      "bytes": 439,
+      "sha256": "728451d0770e01a7a6919926784f30905d09dc2391b029b93e2fa7c9cba7a87f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-ish.json",
+      "bytes": 3456,
+      "sha256": "ee1be4c90e4749b5a009b14fe3b8a98fabc7cd109e267904b0ed37c68714da9a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-ish.retirement.json",
+      "bytes": 276,
+      "sha256": "cfc90a61886c2b638610ae4f2e7f297ab4450ecae304984d88bc95ecb75113c2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "f34ec70ae2b9cb795310f50f0946cd0af5ee6da178fa8dfdf7f1286e5d1b3f86"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-swipterm.clone.json",
+      "bytes": 445,
+      "sha256": "1f56de9844016d96e59e415a7e20fa130dad36840d3d4384227229bed4365f47"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-swipterm.json",
+      "bytes": 5359,
+      "sha256": "9df82db12113a76d5ec1a29f5568c590609f302e9480388ade143aa3a723034c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-swipterm.retirement.json",
+      "bytes": 281,
+      "sha256": "beee0464ff2eb81f2a09e70535c5d36264f80a229dda8c9315e95370de85a657"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "fb71b0680ffe3b7166ce03db4494fd2ad6b031636d47625b278503788a520520"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-03-swipterm.stdout.log",
+      "bytes": 1381,
+      "sha256": "11bffbe080268d85060cdd346af1daaf2e871b7520dd2d5acb4bdc1ff98a1e30"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-ish.clone.json",
+      "bytes": 439,
+      "sha256": "06e1afb870d087f066e6737b1a4c6c959f8fc0d1bdf599f8a28d05afc4aea360"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-ish.guest-output.bin",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-ish.json",
+      "bytes": 3444,
+      "sha256": "e91176e431aa2dd582902866e06781935a709895875de20ce6643227c3cfdb37"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-ish.retirement.json",
+      "bytes": 276,
+      "sha256": "a923db5fd5edd8a8df0b62c36df8d6c6117e12b093398456fbc673c4f7637a6b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-ish.stderr.log",
+      "bytes": 777,
+      "sha256": "e80737c36e7d6fd6f7847f2019abef7b82d92ac68e071d3de191de4b4e2a122f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-ish.stdout.log",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-swipterm.clone.json",
+      "bytes": 448,
+      "sha256": "0e6a9ef65b874d2196ed4d01ff99306345b80fc18829aede61130bd12335f971"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-swipterm.guest-output.bin",
+      "bytes": 34,
+      "sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-swipterm.json",
+      "bytes": 5356,
+      "sha256": "2c373155f436ad2171aa80cb8823b3fc73785c83476421f1c4fe79768ad593d6"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-swipterm.retirement.json",
+      "bytes": 281,
+      "sha256": "8514422a76790e36ddd01a1892fde36abf39e5a23e4eabc8458e3feef2d797f7"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-swipterm.stderr.log",
+      "bytes": 777,
+      "sha256": "43df4764138a606302ab13ea1ca9bee1f54d5c57ee15e6db6c924a53a5d8b80c"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/invocations/mac2-warmup-04-swipterm.stdout.log",
+      "bytes": 1390,
+      "sha256": "0703bac7a3f2158a6027bf9e950a39072647d08b17b5f0a5cc3dda92f317c092"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/ish-samples.jsonl",
+      "bytes": 110997,
+      "sha256": "0f359fea3a9b3ecc3bd2930f8b9e5ba4a4329e622c75e7360765a759d7d00f23"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/ish-template.json",
+      "bytes": 620,
+      "sha256": "2e41a10a5c930c76c8b91813c8fd7e3396fc2235ce77c1519102b53c97780612"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/ish-template.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/ish-template.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-host-failure.json",
+      "bytes": 217,
+      "sha256": "7a8740c8ebcc93d6aeee9f08b403e814bdc548fada833039d4b911665dacf481"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-host-summary.generated.json",
+      "bytes": 4663,
+      "sha256": "513eba0de0854f237e500fce82bcf04e3ab504eb8826462e46be84392892afad"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-host-summary.json",
+      "bytes": 5090,
+      "sha256": "ccfb7eadb4ade97a1d003b6875c9bde0ca0de18421879fc09ddfc68e76ca8ddf"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-resume.json",
+      "bytes": 698,
+      "sha256": "477894111f1b79553c11f46312130af56f98924a9ffd0bf1bfd484a43ce1551b"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-resume.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-resume.stdout.log",
+      "bytes": 4896,
+      "sha256": "c3cff0845e6a41e865e9d54818f99cbeda4e685e090330ba31776446e3ad7a5a"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-run.json",
+      "bytes": 698,
+      "sha256": "7e6a1ab7af646ea1273ae6e4ed567433f44b3b2960853a6231707ec5eabbd8ef"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-run.stderr.log",
+      "bytes": 1730,
+      "sha256": "e83ed0dfb09d056861b2be13956e7c75f479bacb23360294e12f9bede28d8f77"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/paired-run.stdout.log",
+      "bytes": 3637,
+      "sha256": "17c02b6d24979bf84b0a82f8e9ea981674d8de3c07673252c70688c0201e2aea"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/pre-resume-ish-samples.jsonl",
+      "bytes": 47601,
+      "sha256": "c98af329634ebd3ec39490ca2fb9551ca11187474c7727ed533e6559ccc87e99"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/pre-resume-swipterm-samples.jsonl",
+      "bytes": 73644,
+      "sha256": "c72dcdc335404451878ae2bd527bc2d592436b2ef16c0193ed052c8ce8332016"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/resume-admission.json",
+      "bytes": 876,
+      "sha256": "66b8a2d04547b28a842c749ee123ecb0b912531c8a3fea287176275185689f4f"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/resume-source-review.json",
+      "bytes": 563,
+      "sha256": "771664923a61a88bea7202415cbb827fe76ed1219e17e8675660ee36a1358784"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/statistics-source.json",
+      "bytes": 218,
+      "sha256": "d1cfcb13218e1f87141e9a7c731282288d8e1653fcffc332e89a24faf5d70a3e"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-build.json",
+      "bytes": 3065,
+      "sha256": "2c49c4f20a208b4e95cb9323f814bd3f754b69b26293bfe4bc27c6fa907f1229"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-build.stderr.log",
+      "bytes": 58659,
+      "sha256": "2315a29a5c4effb91ed60401df05a2e6d9031037a5483e9a4e3e430989287b6d"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-build.stdout.log",
+      "bytes": 658,
+      "sha256": "6782da37f7c8a9d96435253f42d6814e0c065a2f99af20387a0c950b7983f839"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-internal-phase-ms.json",
+      "bytes": 2006,
+      "sha256": "cdd1bb1fbe2244d39e52fc5065cb048d9939cbb34833105d410346587237e496"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-samples.jsonl",
+      "bytes": 171773,
+      "sha256": "7fddd97ecc7f1183a62fa4368ae470d9083a3a606f681b0b016ed82cc0e930e2"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-source-handoff.json",
+      "bytes": 1124,
+      "sha256": "e67018c905ffc26a076b5cdee0da57aac6a73c86995551a9eab0e2595094ed84"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-storage-plan.json",
+      "bytes": 867,
+      "sha256": "b2ce3a675cca79414b213bfedc849a1c9d9ace804b729f7067b4fd69d7e46c44"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-template.json",
+      "bytes": 928,
+      "sha256": "d69395282dee674f1177b37ee8214acf457efc7d1c887be4f45fe0dd66021cd3"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-template.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark-host-paired/evidence/swipterm-template.stdout.log",
+      "bytes": 214,
+      "sha256": "3ddce3d37f4079e25c2a43e57a09b269cbe5da3ab5afd16e61a1face00c7c38c"
+    },
+    {
+      "path": "benchmark-host-paired/expected.txt",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/host-matrix.json",
+      "bytes": 6046,
+      "sha256": "93e4cc04c2a5d9834dae4e818ef0523fdc658887f46b39bb6624e82e29a5b7ad"
+    },
+    {
+      "path": "benchmark-host-paired/statistics/analyze_performance_results.py",
+      "bytes": 19005,
+      "sha256": "ee100e3590bf616c3b918f8b54b2c7ea85c2181bdb892e05dbfe81ae806d16fc"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/Fixtures/shell-sum.expected.txt",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/Fixtures/shell-sum.sh",
+      "bytes": 155,
+      "sha256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/Package.resolved",
+      "bytes": 371,
+      "sha256": "e4efde54fd7708f3fe94de73338ea973e640b7cedc54c9119b94d8fdf6ffaf41"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/Package.swift",
+      "bytes": 563,
+      "sha256": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/README.md",
+      "bytes": 7800,
+      "sha256": "fa3eaf2b0f3d4b8dda8081137f04e378c6226ac67b1b85573a236518f9d8bad3"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "bytes": 17567,
+      "sha256": "9940e9ea5d81435de2f8e77d43ae274628212d21d441a426a21940f0afd37c75"
+    },
+    {
+      "path": "benchmark-host-paired/swipterm-poc-source/benchmark-contract.json",
+      "bytes": 1221,
+      "sha256": "ee73fc5546400371375072548267616d2eafcf4baa3492db22ac8010b7970208"
+    },
+    {
+      "path": "benchmark-host-paired/workload.sh",
+      "bytes": 155,
+      "sha256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2"
+    },
+    {
+      "path": "benchmark-host-paired.md",
+      "bytes": 12781,
+      "sha256": "28f55aa392d671bd07055376f927d708e1ba30feb51cb47a4998a8a7da997810"
+    }
+  ]
+}
