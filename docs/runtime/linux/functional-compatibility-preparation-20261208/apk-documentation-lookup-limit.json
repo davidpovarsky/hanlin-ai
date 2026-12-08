@@ -1,0 +1,104 @@
+{
+  "scope": "Read-only exact-version documentation lookup; no executable or package retrieval.",
+  "repository": "alpinelinux/apk-tools",
+  "requestedRef": "v3.0.11",
+  "results": [
+    {
+      "name": "apk.8.scd",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "No commit found for the ref v3.0.11",
+              "documentation_url": "https://docs.github.com/v3/repos/contents/",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "apk-fetch.8.scd",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "No commit found for the ref v3.0.11",
+              "documentation_url": "https://docs.github.com/v3/repos/contents/",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "apk-add.8.scd",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "No commit found for the ref v3.0.11",
+              "documentation_url": "https://docs.github.com/v3/repos/contents/",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "apk-verify.8.scd",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"No commit found for the ref v3.0.11\",\"documentation_url\":\"https://docs.github.com/v3/repos/contents/\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "No commit found for the ref v3.0.11",
+              "documentation_url": "https://docs.github.com/v3/repos/contents/",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "decision": "Retain 404. Exact installed original apk help/version must qualify the final CLI before a future package transaction; no newer tool substitution."
+}

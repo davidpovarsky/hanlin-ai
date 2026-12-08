@@ -1,0 +1,57 @@
+{
+  "argv": [
+    "/usr/bin/openssl",
+    "dgst",
+    "-sha1",
+    "-verify",
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "-signature",
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/index.signature",
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/index.signed.gz"
+  ],
+  "exitCode": 0,
+  "gzipMembers": [
+    {
+      "compressedBytes": 749,
+      "offset": 0,
+      "sha256": "59a1c36d5fd1bb06a9f30044c782a762149a7f5337bef688cc53fbff0ea756f8",
+      "uncompressedBytesIncludingTarHeaders": 2048
+    },
+    {
+      "compressedBytes": 539110,
+      "offset": 749,
+      "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2",
+      "uncompressedBytesIncludingTarHeaders": 2435584
+    }
+  ],
+  "index": {
+    "bytes": 539859,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX.tar.gz",
+    "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+  },
+  "key": {
+    "bytes": 800,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+  },
+  "signature": {
+    "bytes": 512,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/index.signature",
+    "sha256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10"
+  },
+  "signatureAlgorithm": "RSA-PKCS1-v1_5/SHA1 as original .SIGN.RSA",
+  "signedMember": {
+    "bytes": 539110,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/index.signed.gz",
+    "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2"
+  },
+  "signedScope": "exact compressed index gzip member, excluding original signature member",
+  "stderr": "",
+  "stdout": "Verified OK\n",
+  "timeUTC": "2026-12-08T16:40:46.609165+00:00",
+  "trustedKeySource": {
+    "bytes": 4043683,
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
+  }
+}
