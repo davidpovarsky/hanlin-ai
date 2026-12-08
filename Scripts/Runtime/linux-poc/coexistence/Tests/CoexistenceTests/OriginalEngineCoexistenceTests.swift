@@ -109,7 +109,7 @@ final class OriginalEngineCoexistenceTests: XCTestCase {
         var values: [[String: Any]] = []
         for (name, number) in names {
             var action = sigaction()
-            try checked(Darwin.sigaction(number, nil, &action) == 0, "sigaction read failed")
+            try checked(sigaction(number, nil, &action) == 0, "sigaction read failed")
             let pointer = withUnsafeBytes(of: action.__sigaction_u) { $0.load(as: UInt.self) }
             values.append(["name": name, "number": number, "handler_address": String(pointer, radix: 16),
                            "flags": action.sa_flags, "mask": action.sa_mask])
