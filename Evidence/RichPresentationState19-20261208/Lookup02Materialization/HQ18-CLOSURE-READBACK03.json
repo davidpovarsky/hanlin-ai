@@ -1,0 +1,39 @@
+{
+  "atUTC": "2026-12-08T03:28:13.306827+00:00",
+  "scope": "read_only_HQ18_report_reconciliation_and_own_namespace_status",
+  "processes": [
+    {
+      "pid": 2265,
+      "psReturnCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "not_present_in_ps_snapshot"
+    },
+    {
+      "pid": 2384,
+      "psReturnCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "not_present_in_ps_snapshot"
+    },
+    {
+      "pid": 25077,
+      "psReturnCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "not_present_in_ps_snapshot"
+    }
+  ],
+  "nativeCompilerInvocations": 0,
+  "deviceActions": 0,
+  "generationExists": false,
+  "generatedProjectExists": false,
+  "LOOKUP02-MATERIALIZATION.json": {
+    "sha256": "4c6917832bc08678de617591e4c594943ecbf6217bd983cdc08848ed80a338a7",
+    "bytes": 2620
+  },
+  "PREPARED_LOOKUP02_BINDING.json": {
+    "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+    "bytes": 2320
+  }
+}

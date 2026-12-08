@@ -1,0 +1,35 @@
+{
+  "scope": "Actual exact lookup-input materialization and later read-only resource/process observations. No native build, ABI, runtime, or system-surface acceptance.",
+  "files": [
+    {
+      "path": "ACCEPTANCE.json",
+      "bytes": 1004,
+      "sha256": "a0e4d362e37b1cea6fd0870fad918743d8ab526aa8d7df79a065cf2a70f13371"
+    },
+    {
+      "path": "HQ18-CLOSURE-READBACK03.json",
+      "bytes": 1003,
+      "sha256": "95bb742a0eef1ae098d2ac0b8226bf171cfc8a0ec68077f0d3c102f39a19e178"
+    },
+    {
+      "path": "LOOKUP02-MATERIALIZATION.json",
+      "bytes": 2620,
+      "sha256": "4c6917832bc08678de617591e4c594943ecbf6217bd983cdc08848ed80a338a7"
+    },
+    {
+      "path": "MATERIALIZATION-EXECUTION.json",
+      "bytes": 559,
+      "sha256": "4438f3061111e3c98c57a9497d77cd1ee2a233dfdad7f6e2d480e4a4c99b3c85"
+    },
+    {
+      "path": "PRE-GENERATE-LOOKUP02-OBSERVATION.json",
+      "bytes": 4310,
+      "sha256": "a32b04ab1fd1c83eb3140cf8d1665252f3f596c7486b180bae37d3d37121206d"
+    },
+    {
+      "path": "PREPARED_LOOKUP02_BINDING.json",
+      "bytes": 2320,
+      "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99"
+    }
+  ]
+}
