@@ -64,6 +64,59 @@ class CampaignDeadline(RuntimeError):
     pass
 
 
+class CampaignWindow:
+    """Defer deadline exceptions only across the existing owned-call cleanup."""
+    def __init__(self, end, clock=time.monotonic):
+        self.end = end
+        self.clock = clock
+        self.expired = False
+        self.termination_requested = False
+        self.inside_owned_call = False
+
+    def alarm(self, number=None, frame=None):
+        self.expired = True
+        if not self.inside_owned_call:
+            raise CampaignDeadline('600-second campaign deadline reached')
+
+    def terminate(self, number=None, frame=None):
+        self.termination_requested = True
+        if not self.inside_owned_call:
+            raise KeyboardInterrupt('comparison termination requested')
+
+    def cancellation_requested(self):
+        if self.termination_requested:
+            return 'SIGTERM'
+        if self.expired:
+            return 'campaign_deadline'
+        return None
+
+    def invoke(self, call, command, work, environment, timeout, stem):
+        if self.termination_requested:
+            raise KeyboardInterrupt('comparison termination prevents a new invocation')
+        remaining = self.end - self.clock()
+        if self.expired or remaining <= 0:
+            raise CampaignDeadline('campaign deadline prevents a new invocation')
+        self.inside_owned_call = True
+        try:
+            # The original launcher enforces the remaining execution budget.
+            # Its existing finite cleanup must not be interrupted by SIGALRM.
+            result = call(command, work, environment, min(timeout, remaining), stem,
+                          cancellation_requested=self.cancellation_requested)
+        except BaseException as error:
+            if self.termination_requested:
+                raise KeyboardInterrupt('comparison terminated; owned cleanup completed') from error
+            if self.expired:
+                raise CampaignDeadline('campaign deadline reached; owned cleanup completed') from error
+            raise
+        finally:
+            self.inside_owned_call = False
+        if self.termination_requested:
+            raise KeyboardInterrupt('comparison terminated; owned cleanup completed')
+        if self.expired or self.clock() >= self.end:
+            raise CampaignDeadline('campaign deadline reached; owned cleanup completed')
+        return result
+
+
 def require(condition, message):
     if not condition:
         raise RuntimeError('0804 comparison: ' + message)
@@ -298,7 +351,8 @@ def execute(route, round_number, order_index, context):
                'benchmark', str(root), str(work / 'workload.sh'), str(work / 'expected.txt')]
     execution_error = None
     try:
-        execution = vmm.guarded_invoke(command, work, context['environment'], INVOCATION_SECONDS, identifier)
+        execution = context['campaign_window'].invoke(vmm.guarded_invoke, command, work,
+            context['environment'], INVOCATION_SECONDS, identifier)
     except BaseException as error:
         execution_error = error
         receipt = work / 'receipts' / (identifier + '.json')
@@ -432,13 +486,14 @@ def run(args):
     collector = load_module('hanlin_existing_benchmark_collector', REPO / 'Scripts/Runtime/runtime_benchmark_evidence.py')
     statistics = load_module('hanlin_existing_performance_statistics', REPO / 'Scripts/CI/analyze_performance_results.py')
     env = retained.environment(work)
-    context = {'work': work, 'helpers': helpers, 'collector': collector, 'environment': env, 'binding': binding, 'rows': []}
+    context = {'work': work, 'helpers': helpers, 'collector': collector, 'environment': env, 'binding': binding, 'rows': [],
+               'campaign_window': CampaignWindow(float('inf'))}
     state = {'schema': 1, 'status': 'FAILED', 'sourceCommit': head, 'sourceFilesSHA256': frozen,
              'startedAt': poc.utc_now(), 'automaticReplay': False, 'productAcceptance': False,
              'physicalDeviceAcceptance': False, 'eligibleToChangeRouting': False, 'licenseAccepted': False,
              'securityAccepted': False, 'distributionAllowed': False, 'newNativeLibraryOrKernelBuild': False}
     phase = 'build-and-prepare'
-    old_term = signal.signal(signal.SIGTERM, lambda n, f: (_ for _ in ()).throw(KeyboardInterrupt('comparison terminated')))
+    old_term = signal.signal(signal.SIGTERM, context['campaign_window'].terminate)
     old_alarm = signal.getsignal(signal.SIGALRM)
     try:
         for name, sha in (('workload.sh', SCRIPT_SHA), ('expected.txt', OUTPUT_SHA)):
@@ -468,7 +523,8 @@ def run(args):
                  '--cache-path', str(consumer / 'spm-cache'), '--config-path', str(consumer / 'spm-config'),
                  '--security-path', str(consumer / 'spm-security'), '-c', 'release', '-j', '2',
                  '-Xlinker', '-map', '-Xlinker', str(consumer / 'receipts/vmm-link.map')]
-        vmm.guarded_invoke(['/usr/bin/nice', '-n', '19'] + build, work, env, 180, 'vmm-consumer-build')
+        context['campaign_window'].invoke(vmm.guarded_invoke, ['/usr/bin/nice', '-n', '19'] + build,
+            work, env, 180, 'vmm-consumer-build')
         discovery = subprocess.run(build + ['--show-bin-path'], capture_output=True, text=True, env=env, timeout=30)
         put(work / 'receipts/bin-discovery.json', {'argv': build + ['--show-bin-path'], 'exit': discovery.returncode,
                                                 'stdout': discovery.stdout, 'stderr': discovery.stderr})
@@ -511,7 +567,8 @@ def run(args):
         context['host_environment'] = capture_environment(work, helpers)
         phase = 'one-paired-campaign'
         began = time.monotonic()
-        signal.signal(signal.SIGALRM, lambda n, f: (_ for _ in ()).throw(CampaignDeadline('600-second campaign deadline reached')))
+        context['campaign_window'].end = began + CAMPAIGN_SECONDS
+        signal.signal(signal.SIGALRM, context['campaign_window'].alarm)
         signal.setitimer(signal.ITIMER_REAL, CAMPAIGN_SECONDS)
         try:
             for round_number in range(35):
@@ -552,6 +609,12 @@ def run(args):
         signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old_alarm); signal.signal(signal.SIGTERM, old_term)
         state.update(finishedAt=poc.utc_now(), completedInvocations=len(context['rows']), ownedAllocatedBytes=vmm.allocated_bytes(work),
                      freeDiskBytes=shutil.disk_usage(work).free)
+        if 'campaign_window' in context:
+            state['campaignDeadlineExpired'] = context['campaign_window'].expired
+            state['terminationRequested'] = context['campaign_window'].termination_requested
+            state['campaignDeadlineCleanupScope'] = ('Original invocation timeout is capped by remaining campaign time; '
+                'SIGALRM/SIGTERM exceptions are deferred only until the existing bounded owned-call cleanup finishes; '
+                'no subsequent invocation is admitted')
         put(work / 'receipts/campaign-summary.json', state)
     print(json.dumps({'status': state['status'], 'invocations': 70, 'physicalDeviceAcceptance': False, 'eligibleToChangeRouting': False}))
     return 0

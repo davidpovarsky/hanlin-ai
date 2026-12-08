@@ -1,0 +1,10 @@
+test_campaign_alarm_during_shared_finally_preserves_cleanup_and_prevents_replay (test_vmm_benchmark.DeadlineCleanupControls) ... ok
+test_sigterm_during_shared_finally_preserves_cleanup_and_prevents_next_operation (test_vmm_benchmark.DeadlineCleanupControls) ... ok
+test_callback_error_fails_closed_through_existing_owned_cleanup (test_vmm_benchmark.SharedCancellationControls) ... ok
+test_default_none_preserves_original_monitor_without_caller_cancellation (test_vmm_benchmark.SharedCancellationControls) ... ok
+test_monitor_observes_signal_request_and_uses_existing_owned_cleanup (test_vmm_benchmark.SharedCancellationControls) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.579s
+
+OK
