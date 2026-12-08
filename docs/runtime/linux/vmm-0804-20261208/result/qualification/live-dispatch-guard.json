@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-08T15:43:03.973422+00:00",
+  "status": "DISPATCH_GUARD_PASS",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "authorizedBy": "/root",
+  "scope": "exactly one consumer compile and one original VMM functional run; no retry or engine fallback",
+  "sourceCommit": "0cfdf2c73008f65d351d37652cf6d51636f43517",
+  "sourceFiles": {
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3",
+    "Scripts/Runtime/linux-poc/run_poc.py": "006b858ad2f1795b7697b04c2763a4b1a7c807649da375a7045ff45e66c9467a",
+    "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift": "cb61b05a60762cd5b7aa898449f98cb802e9d749066553ef85ffe3d301d39359",
+    "Scripts/Runtime/linux-poc/vmm/Package.swift": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7"
+  },
+  "specSha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9",
+  "peerReviewSha256": "01f521a29bd2625067bdc5a40d08d6a0ea939048068459d6a616a1172774b1b6",
+  "preflightSha256": "19b0aa3d8bc2d9bb8663e88aa1f19039099d662388f7754da6d42d1cdc858a2c",
+  "freeDiskBytes": 11036856320,
+  "memoryPressureFreePercent": 68,
+  "memoryPressureRaw": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 68%\n",
+  "runR1Absent": true,
+  "limits": {
+    "buildSeconds": 180,
+    "runtimeSeconds": 180,
+    "allocatedBytes": 2147483648,
+    "observedOwnedRssBytes": 4294967296,
+    "minimumFreeDiskBytes": 6442450944,
+    "minimumMemoryFreePercent": 20,
+    "JIT": false,
+    "originalVmmRamVcpuDefaultsUnchanged": true,
+    "linkProofRequiredBeforeBoot": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796744590.4768515,
+    "duration_s": 27.01,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T15:43:37.544964+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_3728b4051e1f",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\n  \"status\": \"EXECUTED_PASS\",\n  \"scope\": \"One original JIT-disabled VMM runtime on macOS with signed Alpine linux-virt. No native-kernel product linkage, iOS, product, distribution, or performance acceptance.\",\n  \"check_count\": 12,\n  \"finished_at\": \"2026-12-08T15:43:37.524992+00:00\"\n}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T15:43:10.530804+00:00",
+    "status": "succeeded",
+    "timeout_s": 600,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "ok": true
+}

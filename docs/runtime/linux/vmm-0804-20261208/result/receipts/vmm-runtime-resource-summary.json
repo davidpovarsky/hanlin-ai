@@ -1,0 +1,37 @@
+{
+  "known_descendants": {
+    "71346": {
+      "command": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/build/out/Products/Release/HanlinLinuxVMMPOC /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/alpine-minirootfs-3.25.0-aarch64.tar.gz /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/linux-virt-7.3.8-r0.apk /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/guest-root /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/host-fixture run-r1-original-vmm-0804",
+      "pgid": 71345,
+      "pid": 71346,
+      "ppid": 71345,
+      "rss_bytes": 32768,
+      "started": "Tue Dec 8 16:43:34 2026"
+    }
+  },
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/receipts/vmm-time.log /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/build/out/Products/Release/HanlinLinuxVMMPOC /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/alpine-minirootfs-3.25.0-aarch64.tar.gz /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/linux-virt-7.3.8-r0.apk /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/guest-root /Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/host-fixture run-r1-original-vmm-0804",
+    "pgid": 71345,
+    "pid": 71345,
+    "ppid": 71048,
+    "rss_bytes": 1081344,
+    "started": "Tue Dec 8 16:43:34 2026"
+  },
+  "reason": null,
+  "samples": 3,
+  "samples_sha256": "ad494fee69f7e671203df4c12ea3652e35c80ce794cce25f0d4f8eff98dda5f3",
+  "thread_closed": true
+}
