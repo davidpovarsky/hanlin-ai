@@ -39,3 +39,23 @@
  
      return Target.reactNativeTarget(
        name: self.name,
+--- a/packages/react-native/React/DevSupport/RCTFrameTimingsObserver.mm
++++ b/packages/react-native/React/DevSupport/RCTFrameTimingsObserver.mm
+@@ -6,6 +6,8 @@
+  */
+ 
+ #import "RCTFrameTimingsObserver.h"
++
++#import <React/RCTUtils.h>
+ 
+ #import <UIKit/UIKit.h>
+ 
+@@ -290,7 +292,7 @@
+ 
+ - (UIWindow *)_getKeyWindow
+ {
+-  for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
++  for (UIScene *scene in RCTSharedApplication().connectedScenes) {
+     if (scene.activationState == UISceneActivationStateForegroundActive &&
+         [scene isKindOfClass:[UIWindowScene class]]) {
+       auto windowScene = (UIWindowScene *)scene;
