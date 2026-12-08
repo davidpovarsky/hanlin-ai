@@ -1,0 +1,15 @@
+{
+  "command": [
+    "xcodebuild",
+    "-resolvePackageDependencies",
+    "-scheme",
+    "HanlinLinuxSimulatorPOC-Package",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages",
+    "-packageCachePath",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/PackageCache"
+  ],
+  "exit": 0,
+  "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme HanlinLinuxSimulatorPOC-Package -clonedSourcePackagesDirPath /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages -packageCachePath /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/PackageCache\n\nResolve Package Graph\n\n\nResolved source packages:\n  SwiptermKit: https://github.com/swipt-automation/SwiptermKit.git @ 3ddefa0\n  HanlinLinuxSimulatorPOC: /Users/m1/builds/hanlin-linux-sim-poc-ff770f81\n\nresolved source packages: SwiptermKit, HanlinLinuxSimulatorPOC\n",
+  "stderr": "2026-12-08 12:21:06.077 xcodebuild[91078:82834388] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.\n"
+}

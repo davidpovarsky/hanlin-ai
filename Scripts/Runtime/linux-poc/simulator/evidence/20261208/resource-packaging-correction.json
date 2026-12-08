@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-08T11:21:03.083134+00:00",
+  "reason": "Copy only the verified rootfs file at resource-bundle top level; preserve bytes and use Bundle.module without Resources subdirectory. No upstream change. Default Xcode signing retained.",
+  "files": [
+    {
+      "path": "Package.swift",
+      "before_sha256": "8f6d059d3e5f59b78055dcd1f02151f63feaef042b4cea008cc4571a4319e06c",
+      "after_sha256": "4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084"
+    },
+    {
+      "path": "Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "before_sha256": "78c4c2a171147c690c5f208c4e7291dacf550b47cff2cf313ad07e73f6885290",
+      "after_sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    }
+  ]
+}

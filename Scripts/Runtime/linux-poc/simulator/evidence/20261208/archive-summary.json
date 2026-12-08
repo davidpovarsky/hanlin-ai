@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE",
+  "remote": "dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/simulator-20261208T112119Z/closed-simulator-poc-20261208T112119Z-v2.zip",
+  "bytes": 24987693,
+  "sha256": "fe193fc8d10be415e2e991992bcd26e201cedcce9a13f9ca29071dd168ea1b79",
+  "initial_failure": "Google Drive shared-client 403 RATE_LIMIT_EXCEEDED; exact receipt retained",
+  "bounded_retry_count": 1,
+  "put_receipt": "archive-put-retry-result.json",
+  "restore_receipt": "archive-restore-result.json",
+  "restored_binary_sha256": "eca4ee2ae245dbdc4ec993f297d29f4b2d585769c80fdff04d3e1912e36eba0e",
+  "restored_summary_sha256": "47716457695d240346b7e0429c7a5083f2748c5d189c74d111ac688fe487bba1",
+  "zip_integrity_verified": true,
+  "local_deleted": false,
+  "archive_helper_idle_after": "2026-12-08T11:32:46.571952+00:00"
+}

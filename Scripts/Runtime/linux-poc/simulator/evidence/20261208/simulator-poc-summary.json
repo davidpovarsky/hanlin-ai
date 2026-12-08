@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "status": "EXECUTED_PASS",
+  "scope": "standalone_original_upstream_iOS_Simulator_functional_probe",
+  "platform": "iOS Simulator",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+    "deviceName": "HanlinLinuxPOC-ff770f81-d4f31c",
+    "modelName": "iPhone 17",
+    "osBuildNumber": "24A434",
+    "osVersion": "27.0",
+    "platform": "iOS Simulator"
+  },
+  "test_name": "NativeRuntimeSimulatorTests/testOriginalJITlessNativeRuntime()",
+  "total_tests": 1,
+  "passed_tests": 1,
+  "failed_tests": 0,
+  "functional_rows": 11,
+  "all_functional_rows_passed": true,
+  "source_revision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "source_checkout_clean": true,
+  "package_sha256": "4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084",
+  "test_source_sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+  "test_binary_sha256": "eca4ee2ae245dbdc4ec993f297d29f4b2d585769c80fdff04d3e1912e36eba0e",
+  "test_binary_platform": "IOSSIMULATOR",
+  "test_binary_signature": "ad_hoc_strict_verification_passed_no_team",
+  "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "kernel_version": "6.12.120-swipterm",
+  "jit_enabled": false,
+  "jit_prepared": false,
+  "attachment_sha256": "d98189725936621067bcf1f3b1bef7ece7ca15b7bcdf3d7821f89b72b9265501",
+  "raw_test_log_sha256": "360ec5a268a6b1b7937a6cd1e874173bf77ec6b3cd51516b825bf2184d139ae9",
+  "actual_run_started_at": "2026-12-08T11:21:06.113655+00:00",
+  "actual_run_finished_at": "2026-12-08T11:21:20.811169+00:00",
+  "test_case_seconds_reported": 0.623,
+  "whole_build_and_test_seconds": 14.697183083,
+  "not_comparative_performance_evidence": true,
+  "fixes": [
+    "Controlled shutdown/boot of only the uniquely owned simulator finished initial data migration",
+    "Single verified rootfs file copied at bundle top level; matching Bundle.module lookup; default Xcode signing"
+  ],
+  "limitations": [
+    "One standalone scenario; no product integration",
+    "Combined PTY output only",
+    "Controlled fixture boundary checks are not a comprehensive security audit",
+    "Suspend/resume API is not real-device app background behavior",
+    "Functional helper includes 100ms output drain; no benchmark claims",
+    "Xcode linker emitted incompatible sysroot warning (macOS 27.0 versus iOS Simulator target); binary LC_BUILD_VERSION and xcresult independently confirm IOSSIMULATOR 27.0; warning retained",
+    "No AppIntents dependency in standalone target; metadata extraction skipped",
+    "No physical device available on inspected hosts"
+  ],
+  "physical_device_acceptance": false,
+  "production_integration": false,
+  "full_source_rebuild_verified": false,
+  "g0_accepted": false,
+  "g1_accepted": false,
+  "distribution_allowed": false,
+  "owned_simulator_final_state": "Shutdown",
+  "unrelated_devices_touched": false,
+  "canonical_native_r5_summary_unchanged": true,
+  "source_and_receipts_exclusive_worktree": "/Users/m1/builds/hanlin-linux-poc-source-ff770f81",
+  "attempt_history": [
+    {
+      "attempt": "initial package query",
+      "result": "resolution required before disableAutomaticPackageResolution; no tests executed",
+      "raw_receipt_preserved": false,
+      "evidence_level": "observed setup tool output; no standalone raw query receipt captured"
+    },
+    {
+      "attempt": "test command attempt 1",
+      "exit": 65,
+      "total_tests": 0,
+      "reason": "copied whole Resources directory; resource bundle codesign rejected format",
+      "raw_receipt_preserved": true
+    },
+    {
+      "attempt": "readiness followup",
+      "total_tests": 0,
+      "reason": "30s bounded followup timed out during initial AddressBookLegacy migration; planned test not launched",
+      "raw_receipt_preserved": true
+    },
+    {
+      "attempt": "build-for-testing attempt 2",
+      "exit": 65,
+      "total_tests": 0,
+      "reason": "default signing alone did not correct copied resource bundle layout",
+      "raw_receipt_preserved": true
+    }
+  ],
+  "all_native_build_failures_and_simulator_migration_logs_preserved": true
+}

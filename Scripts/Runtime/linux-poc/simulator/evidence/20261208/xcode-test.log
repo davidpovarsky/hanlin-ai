@@ -1,0 +1,319 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme HanlinLinuxSimulatorPOC-Package -destination "platform=iOS Simulator,id=3A73CCDD-42D6-464B-9E94-2C79BBCA23A0" -destination-timeout 120 -derivedDataPath /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData -clonedSourcePackagesDirPath /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages -packageCachePath /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/PackageCache -disableAutomaticPackageResolution -jobs 2 -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 "-only-testing:SwiptermSimulatorTests/NativeRuntimeSimulatorTests/testOriginalJITlessNativeRuntime" -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 90 -resultBundlePath /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SimulatorPOC.xcresult CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+
+Resolve Package Graph
+2026-12-08 12:12:38.093 xcodebuild[86159:82802428] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  HanlinLinuxSimulatorPOC: /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+  SwiptermKit: https://github.com/swipt-automation/SwiptermKit.git @ 3ddefa0
+
+Writing result bundle at path:
+	/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SimulatorPOC.xcresult
+
+Build Preparation
+Build task concurrency set to 2 via user default IDEBuildOperationMaxNumberOfConcurrentCompileTasks
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (7 targets)
+    Target 'SwiptermSimulatorTests-product' in project 'HanlinLinuxSimulatorPOC'
+        ➜ Explicit dependency on target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' in project 'HanlinLinuxSimulatorPOC'
+        ➜ Explicit dependency on target 'SwiptermKit-product' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'SwiptermKernel-product' in project 'SwiptermKit'
+    Target 'SwiptermKernel-product' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'SwiptermKernel' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'CSwiptermKit' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'SwiptermKit' in project 'SwiptermKit'
+    Target 'SwiptermKernel' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'CSwiptermKit' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'SwiptermKit' in project 'SwiptermKit'
+    Target 'SwiptermKit-product' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'SwiptermKit' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'CSwiptermKit' in project 'SwiptermKit'
+    Target 'SwiptermKit' in project 'SwiptermKit'
+        ➜ Explicit dependency on target 'CSwiptermKit' in project 'SwiptermKit'
+    Target 'CSwiptermKit' in project 'SwiptermKit' (no dependencies)
+    Target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' in project 'HanlinLinuxSimulatorPOC' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 0eb31f1139c0b75096771327efb09f13
+Build description path: /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/XCBuildData/0eb31f1139c0b75096771327efb09f13.xcbuilddata
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/SDKExplicitPrecompiledModules
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/ModuleCache.noindex
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/ModuleCache.noindex
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/CompilationCache.noindex
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/CompilationCache.noindex
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -o /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-create-build-directory /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/empty-HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.plist (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/empty-HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.plist
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.DependencyStaticMetadataFileList (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.DependencyMetadataFileList (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.DependencyMetadataFileList
+
+MkDir /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    /bin/mkdir -p /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle
+
+ProcessXCFramework /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/LibSwiptermKernel.framework ios simulator
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-process-xcframework --xcframework /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework --platform ios --environment simulator --target-path /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/LibSwipterm.framework ios simulator
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/.swiftpm/xcode
+    builtin-process-xcframework --xcframework /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework --platform ios --environment simulator --target-path /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/empty-SwiptermSimulatorTests.plist (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/empty-SwiptermSimulatorTests.plist
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/SwiptermSimulatorTests.DependencyStaticMetadataFileList (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/SwiptermSimulatorTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/SwiptermSimulatorTests.DependencyMetadataFileList (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/SwiptermSimulatorTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests_const_extract_protocols.json (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests.SwiftFileList (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests.SwiftConstValuesFileList (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests.LinkFileList (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests.LinkFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests-OutputFileMap.json (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/Objects-normal/arm64/SwiptermSimulatorTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/SwiptermSimulatorTests-p.build/DerivedSources/resource_bundle_accessor.swift
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.modulemap (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.modulemap
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.DependencyStaticMetadataFileList (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.DependencyMetadataFileList (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit_const_extract_protocols.json (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.SwiftFileList (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.SwiftFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.SwiftConstValuesFileList (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.LinkFileList (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.LinkFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit-OutputFileMap.json (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit-OutputFileMap.json
+
+Copy /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/SwiptermKit.modulemap /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.modulemap (in target 'SwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKit-t.build/SwiptermKit.modulemap /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.modulemap (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.modulemap
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.DependencyStaticMetadataFileList (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.DependencyMetadataFileList (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel_const_extract_protocols.json (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel.SwiftFileList (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel.SwiftFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel.SwiftConstValuesFileList (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel.LinkFileList (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel.LinkFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel-OutputFileMap.json (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/Objects-normal/arm64/SwiptermKernel-OutputFileMap.json
+
+Copy /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/SwiptermKernel.modulemap /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.modulemap (in target 'SwiptermKernel' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/SwiptermKernel-t.build/SwiptermKernel.modulemap /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+MkDir /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/Frameworks (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    /bin/mkdir -p /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/Frameworks
+
+MkDir /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest (in target 'SwiptermSimulatorTests-product' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    /bin/mkdir -p /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/Objects-normal/arm64/CSwiptermKit.LinkFileList (in target 'CSwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/Objects-normal/arm64/CSwiptermKit.LinkFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp (in target 'CSwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+-fmodules -gmodules '-fmodules-cache-path=/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/ModuleCache.noindex' '-fmodule-name=CSwiptermKit' -fpascal-strings -O0 -DSWIFT_PACKAGE '-DDEBUG=1' -g -fprofile-instr-generate -fcoverage-mapping -I/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/include -I/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit/VMM/include/CSwiptermKit -I/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/DerivedSources-normal/arm64 -I/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/DerivedSources/arm64 -I/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/DerivedSources -F/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks -DXcode
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.modulemap (in target 'CSwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.modulemap
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.DependencyStaticMetadataFileList (in target 'CSwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.DependencyMetadataFileList (in target 'CSwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    write-file /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.DependencyMetadataFileList
+
+Copy /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CSwiptermKit.modulemap /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.modulemap (in target 'CSwiptermKit' from project 'SwiptermKit')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiptermKit.build/Debug-iphonesimulator/CSwiptermKit-t.build/CSwiptermKit.modulemap /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+ProcessInfoPlistFile /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle/Info.plist /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/empty-HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.plist (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    builtin-infoPlistUtility /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/HanlinLinuxSimulatorPOC.build/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests-b.build/empty-HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle/Info.plist
+
+CpResource /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle/Resources /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle
+
+CodeSign /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+    cd /Users/m1/builds/hanlin-linux-sim-poc-ff770f81
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle
+/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle: bundle format unrecognized, invalid, or unsuitable
+Command CodeSign failed with a nonzero exit code
+
+PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/SDKExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SimulatorPOC.xcresult
+
+Testing failed:
+	Command CodeSign failed with a nonzero exit code
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	CodeSign /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle (in target 'HanlinLinuxSimulatorPOC_SwiptermSimulatorTests' from project 'HanlinLinuxSimulatorPOC')
+	Testing workspace HanlinLinuxSimulatorPOC with scheme HanlinLinuxSimulatorPOC-Package
+(2 failures)

@@ -1,0 +1,73 @@
+{
+  "captured_at": "2026-12-08T11:22:49.035344+00:00",
+  "binary_sha256": "eca4ee2ae245dbdc4ec993f297d29f4b2d585769c80fdff04d3e1912e36eba0e",
+  "binary_bytes": 35529248,
+  "commands": [
+    {
+      "command": [
+        "codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/SwiptermSimulatorTests\nIdentifier=hanlin-linux-sim-poc-ff770f81.SwiptermSimulatorTests\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=69517 flags=0x2(adhoc) hashes=2165+3 location=embedded\nVersionPlatform=7\nVersionMin=1769472\nVersionSDK=1769472\nHash type=sha256 size=32\nCandidateCDHash sha256=6d5e48775f5fe2ce602664bd44778fd68dd20306\nCandidateCDHashFull sha256=6d5e48775f5fe2ce602664bd44778fd68dd2030614b6487fd70541a1c48c9756\nHash choices=sha256\nCMSDigest=6d5e48775f5fe2ce602664bd44778fd68dd2030614b6487fd70541a1c48c9756\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=23314432\nExecutable Segment flags=0x0\nPage size=16384\nCDHash=6d5e48775f5fe2ce602664bd44778fd68dd20306\nSignature=adhoc\nInfo.plist entries=18\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=12\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+    },
+    {
+      "command": [
+        "codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest: valid on disk\n/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest: satisfies its Designated Requirement\n"
+    },
+    {
+      "command": [
+        "codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle/Info.plist\nIdentifier=hanlin-linux-sim-poc-ff770f81.SwiptermSimulatorTests.resources\nFormat=bundle\nCodeDirectory v=20100 size=239 flags=0x2(adhoc) hashes=1+3 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=03c5f6b95732996e2ce63419c9ed4f51cd0d4ecf\nCandidateCDHashFull sha256=03c5f6b95732996e2ce63419c9ed4f51cd0d4ecf1bb8b8c4c3dbab734a5f5b09\nHash choices=sha256\nCMSDigest=03c5f6b95732996e2ce63419c9ed4f51cd0d4ecf1bb8b8c4c3dbab734a5f5b09\nCMSDigestType=2\nPage size=none\nCDHash=03c5f6b95732996e2ce63419c9ed4f51cd0d4ecf\nSignature=adhoc\nInfo.plist entries=17\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=1\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+    },
+    {
+      "command": [
+        "codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle: valid on disk\n/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/HanlinLinuxSimulatorPOC_SwiptermSimulatorTests.bundle: satisfies its Designated Requirement\n"
+    },
+    {
+      "command": [
+        "file",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/SwiptermSimulatorTests"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/SwiptermSimulatorTests: Mach-O 64-bit bundle arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "vtool",
+        "-show-build",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/SwiptermSimulatorTests"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/DerivedData/Build/Products/Debug-iphonesimulator/SwiptermSimulatorTests.xctest/SwiptermSimulatorTests:\nLoad command 11\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+      "stderr": ""
+    }
+  ]
+}

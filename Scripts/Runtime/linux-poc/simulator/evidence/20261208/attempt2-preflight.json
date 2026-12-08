@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-08T11:17:14.174561+00:00",
+  "free_bytes": 66254622720,
+  "load": [
+    2.14794921875,
+    3.845703125,
+    3.40576171875
+  ],
+  "memory_pressure": {
+    "command": [
+      "memory_pressure",
+      "-Q"
+    ],
+    "exit": 0,
+    "seconds": 0.0032289589999999965,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 68%\n",
+    "stderr": ""
+  },
+  "native_processes": {
+    "command": [
+      "ps",
+      "-axo",
+      "comm="
+    ],
+    "exit": 0,
+    "seconds": 0.037021541000000005,
+    "stdout": "",
+    "stderr": ""
+  }
+}
