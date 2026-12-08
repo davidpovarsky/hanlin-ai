@@ -1,0 +1,200 @@
+{
+  "utc": "2026-12-08T07:01:45.510336+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-runtime-packaging01/RESULT.json",
+  "resultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+  "resultBytes": 793156,
+  "nativeLogSHA256": "121923af2ebc74c68ebf946d72043614311605f61d62197563b0bbe939a50b0f",
+  "nativeLogBytes": 186085,
+  "childReturnCode": 65,
+  "status": "PHASE_FAILED_OR_BLOCKED",
+  "elapsedSeconds": 18.109113999991678,
+  "guardianElapsedSeconds": 17.403119000024162,
+  "guardianExit": 125,
+  "errors": [],
+  "sourceUnchanged": true,
+  "cachedInputsUnchanged": true,
+  "unsignedBuild06ProductsUnchanged": true,
+  "privateSpecRemoved": true,
+  "compilerWorkerStatus": "NO_OWN_COMPILER_WORKERS",
+  "workerCount": 17,
+  "closure": [
+    {
+      "pid": 82232,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82453,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82479,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82481,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82611,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82615,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82628,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82662,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82668,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82680,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82721,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82722,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82748,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82757,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82767,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82772,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82793,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82812,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82814,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82822,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82823,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    }
+  ],
+  "allKnownPIDAndPGIDAbsent": true,
+  "resourceProbe": {
+    "returncode": 0,
+    "stderr": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":5e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.025231}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.025248}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.025262}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.025269}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.028034}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.028065}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.030616}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.030655}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.032856}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.033347}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.035537}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.035572}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.075662}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.0757}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.078319}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.078347}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.084405}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.084649}\n",
+    "measurement": {
+      "utc": "2026-12-08T07:01:45.455443+00:00",
+      "ownAllocatedBytes": 672452608,
+      "ownFiles": 1817,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 15736598528,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4830.69M  free = 1313.31M  (encrypted)",
+      "swapouts": 23851128,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    10148.\nPages active:                                 266249.\nPages inactive:                               263267.\nPages speculative:                              1986.\nPages throttled:                                   0.\nPages wired down:                             290977.\nPages purgeable:                                3806.\n\"Translation faults\":                    24802478979.\nPages copy-on-write:                       589047665.\nPages zero filled:                       15008787252.\nPages reactivated:                         964783777.\nPages purged:                               63632591.\nFile-backed pages:                            178789.\nAnonymous pages:                              352713.\nPages stored in compressor:                   550108.\nPages occupied by compressor:                 182421.\nDecompressions:                           1008012225.\nCompressions:                             1416443877.\nPageins:                                   795457977.\nPageouts:                                    3098807.\nSwapins:                                    19595671.\nSwapouts:                                   23851128.\n",
+      "uid": 501,
+      "uidProcesses": 1897,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 769,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4479631360,
+      "globalProcesses": 2103,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1897,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+    },
+    "stdoutOnFailure": null
+  },
+  "diagnostics": [
+    {
+      "line": 261,
+      "text": "    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios27.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator -F/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator -F../../Inputs/Frameworks -install_name @rpath/HanlinRichStateHost.debug.dylib -Xlinker -map -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/__preview.dylib"
+    },
+    {
+      "line": 590,
+      "text": "    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios27.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator -F/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator -F../../Inputs/Frameworks -filelist /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.LinkFileList -install_name @rpath/HanlinRichStateHost.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -map -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Objects-normal/arm64/HanlinRichStateHost.swiftmodule -lz -lsqlite3 -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework HanlinRichStateNativeHost -Xlinker -no_adhoc_codesign -o /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib"
+    },
+    {
+      "line": 599,
+      "text": "    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios27.0-simulator -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator -F/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator -F../../Inputs/Frameworks -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -map -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost.app-Simulated.xcent.der /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost"
+    },
+    {
+      "line": 1217,
+      "text": "Command PhaseScriptExecution failed with a nonzero exit code"
+    },
+    {
+      "line": 1225,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1227,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+    },
+    {
+      "line": 1232,
+      "text": "** TEST BUILD FAILED **"
+    },
+    {
+      "line": 1235,
+      "text": "The following build commands failed:"
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "simulatorActions": 0
+}

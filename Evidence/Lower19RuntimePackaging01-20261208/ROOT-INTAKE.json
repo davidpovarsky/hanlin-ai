@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-08T07:28:47.832406+00:00",
+  "reviewer": "/root",
+  "ownerCommit": "2b30389e2756ef6ad97600825cb1aa5a71a8b456",
+  "scope": "Read-only verification of complete owner Git payload and every raw archive member; no native execution",
+  "ownerManifestSHA256": "8f24c5f9a5df3b918eaf0691c468d99c1338f31d52df4d15468982fd191206e1",
+  "gitFiles": 14,
+  "gitPayloads": 13,
+  "archiveSHA256": "afb4376f3b0878e506cfe4882593ee8dc2195588dd541aa1092e86d4fcbd860b",
+  "archiveBytes": 187906,
+  "rawPayloads": 31,
+  "rawPayloadBytes": 1459799,
+  "allGitAndArchiveBytesAndModesExact": true,
+  "actualResultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+  "status": "FAILED_PACKAGING_EVIDENCE_VERIFIED",
+  "testsExecuted": 0,
+  "sourceChanged": false,
+  "noRuntimeAcceptance": true
+}

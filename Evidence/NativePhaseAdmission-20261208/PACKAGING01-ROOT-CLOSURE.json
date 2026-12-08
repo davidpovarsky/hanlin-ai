@@ -1,0 +1,180 @@
+{
+  "utc": "2026-12-08T07:03:54.465905+00:00",
+  "resultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+  "resultBytes": 793156,
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "runUUID": "ec98f004-a806-4575-a183-3e66fde109b4",
+  "status": "PHASE_FAILED_OR_BLOCKED",
+  "elapsedSeconds": 18.109113999991678,
+  "childReturnCode": 65,
+  "guardianExit": 125,
+  "signals": [],
+  "terminationReason": null,
+  "errors": [],
+  "guardianError": null,
+  "workerCount": 17,
+  "workerFinalStatus": "NO_OWN_COMPILER_WORKERS",
+  "workerSignals": [],
+  "workerErrors": [],
+  "workerUnknown": [],
+  "sourceUnchanged": true,
+  "cachedUnchanged": true,
+  "unsigned40Unchanged": true,
+  "privateSpecRemoved": true,
+  "independentClosure": [
+    {
+      "pid": 82453,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82479,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82481,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82611,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82615,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82628,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82662,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82668,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82680,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82721,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82722,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82748,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82757,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82767,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82772,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82793,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82812,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82814,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82822,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 82823,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    }
+  ],
+  "nativeLogSHA256": "121923af2ebc74c68ebf946d72043614311605f61d62197563b0bbe939a50b0f",
+  "nativeLogBytes": 186085,
+  "failureContexts": [
+    {
+      "line": 1213,
+      "context": [
+        "    export variant\\=normal",
+        "    /bin/sh -c /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/Script-500BCC7341D1A02FB73DF529.sh",
+        "Traceback (most recent call last):",
+        "  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-lookup02/host/copy_original_resources.py\", line 5, in <module>",
+        "    assert allowed in target.parents",
+        "AssertionError",
+        "Command PhaseScriptExecution failed with a nonzero exit code"
+      ]
+    },
+    {
+      "line": 1215,
+      "context": [
+        "Traceback (most recent call last):",
+        "  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-lookup02/host/copy_original_resources.py\", line 5, in <module>",
+        "    assert allowed in target.parents",
+        "AssertionError",
+        "Command PhaseScriptExecution failed with a nonzero exit code",
+        "",
+        "PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/ExplicitPrecompiledModules"
+      ]
+    },
+    {
+      "line": 1216,
+      "context": [
+        "  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-lookup02/host/copy_original_resources.py\", line 5, in <module>",
+        "    assert allowed in target.parents",
+        "AssertionError",
+        "Command PhaseScriptExecution failed with a nonzero exit code",
+        "",
+        "PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/ExplicitPrecompiledModules",
+        ""
+      ]
+    },
+    {
+      "line": 1217,
+      "context": [
+        "    assert allowed in target.parents",
+        "AssertionError",
+        "Command PhaseScriptExecution failed with a nonzero exit code",
+        "",
+        "PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Intermediates.noindex/ExplicitPrecompiledModules",
+        "",
+        "PruneExplicitPrecompiledModules /Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/SDKExplicitPrecompiledModules"
+      ]
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "writtenAtUTC": "2026-12-08T07:05:26.579617+00:00"
+}

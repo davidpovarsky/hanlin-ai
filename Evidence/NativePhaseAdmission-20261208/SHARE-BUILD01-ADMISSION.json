@@ -1,0 +1,138 @@
+{
+  "owner": "/root",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceProposalCommit": "60e4db8a5330c82bf847a1acc835a966531defd1",
+  "rootIntegrationCommit": "e324ad1faac7c7d3641c9cc97da6f92a7476aeef",
+  "status": "ONE_ORIGINAL_SHARE_BUILD_CONDITIONALLY_AUTHORIZED",
+  "runnerSHA256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+  "sourceConfigSHA256": "831513250fa030ae8f57afb929b1bd6e54508115dfc3caf0b4e03bf89538972c",
+  "peerReviewSHA256": "a7829ca7d4d6ea1f9ade92bc14223e602ba25000777fbd0bd2cfbd485eeed8c2",
+  "peerReview": {
+    "utc": "2026-12-08T06:58:24.002467+00:00",
+    "reviewer": "/root/shortcuts_source",
+    "status": "SOURCE_REVIEW_NO_BLOCKER_NATIVE_UNADMITTED",
+    "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "inputs": {
+      "controller-build01/run_phase.py": {
+        "bytes": 31975,
+        "sha256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac"
+      },
+      "controller-build01/RUN_CONFIG.json": {
+        "bytes": 6117,
+        "sha256": "831513250fa030ae8f57afb929b1bd6e54508115dfc3caf0b4e03bf89538972c"
+      },
+      "CONTROLLER.patch": {
+        "bytes": 22890,
+        "sha256": "60473c39c0b35a47d479b6d9cfd31e4c13702e35ef3dd7529de4d030aa9bacf3"
+      },
+      "PROPOSAL.json": {
+        "bytes": 2621,
+        "sha256": "1faee9cc616ceea11005be00c6b90f5fe03b77455d8530f1d365856bafa9788d"
+      },
+      "REVERSE-REVIEW.json": {
+        "bytes": 1040,
+        "sha256": "2e93448633ff23f950fc544720ba145a3ec914175e992e82715d7352567fe1f4"
+      },
+      "CONTROLLER-MANIFEST.json": {
+        "bytes": 1281,
+        "sha256": "6e31ebe25f08d00ef262fea6183b85c7ea73f5f3ace7b7719f2a3135038572c7"
+      }
+    },
+    "actualClosedProofBindings": {
+      "preparation": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-prepare04-actual/execution-prepare04/RESULT.json",
+        "bytes": 9096,
+        "sha256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714"
+      },
+      "prepared": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-prepare04-actual/PREPARED_INPUTS.json",
+        "bytes": 265431,
+        "sha256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb"
+      },
+      "generation": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-generate01-actual/execution-generate01/RESULT.json",
+        "bytes": 9871,
+        "sha256": "eceac5fa1224966cbfbe89e2b88ef313fab66525d11f7ba831f7c2ac7b13a7ea"
+      }
+    },
+    "generatedProjectFiles": [
+      {
+        "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+        "bytes": 38547,
+        "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+      },
+      {
+        "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+        "bytes": 135,
+        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+      },
+      {
+        "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+        "bytes": 4973,
+        "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+      }
+    ],
+    "wholeOriginalSwift87": {
+      "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+      "fileSetEqualsOriginalGitModule": true,
+      "allBytesAndGitModesExact": true,
+      "count": 87
+    },
+    "originalController1853": {
+      "allFourHelperBytesAndModesUnchanged": true,
+      "nativeCommandAndEnvironmentSpanByteIdentical": true
+    },
+    "reviewed": [
+      "CLI permits build01 only; nativeBuildAuthorized=false rejects before phase mkdir or child launch. No test/device/signing phase is reachable.",
+      "Accepted preparation and generation hashes are pinned in config and mandatory CLI arguments. Both original owner/source/run/closure/error checks are required and PREPARED_INPUTS identity is chained.",
+      "All353 existing source/destination bytes and modes are rechecked before/after. Existing80 lookup files and exact scope file set remain checked through verify_cached_inputs.",
+      "Exactly3 project output files are bound to actual eceac receipt, checked regular/non-symlink with bytes/hash and exact file set before/after; first derivedData must be absent.",
+      "1.5GiB incremental growth baseline is the first actual sample. Same sampled predicate and a final postflight predicate are required, alongside original4GiB namespace/OS/peer/pressure/RAM/RSS/swap gates.",
+      "The final result cannot complete without postflight, accepted direct-group/guardian/worker closure and unchanged inputs. Unknown states retain the private spec. No control or pure-case tests were rerun."
+    ],
+    "limitations": [
+      "1.5GiB is an admission proposal based on historical cost; sampled observations do not prove an instantaneous filesystem quota.",
+      "No current Mac capacity or native admission is inferred; historical7GiB peer provenance requires a fresh actual ledger.",
+      "Original600s/jobs1 command remains; effective Swift driver scheduling and all product/link/resource/metadata qualification are future observed gates.",
+      "All11 runtime cases remainNOT_RUN; old lower19/metadata generation does not qualify whole87 source compilation.",
+      "This is a source and retained-receipt review with Python AST parsing only; no controller/producer execution, native child, simulator or signing action occurred."
+    ],
+    "nativeExecutions": 0,
+    "MacActions": 0,
+    "pureTestsRerun": 0
+  },
+  "rootIndependentPriorEvidence": "NativeGeneration01 verified17 payloads/all raw modes; root41065bde, cost9fad/a86b/80a1 verified in82908a05",
+  "minimumPeerReserveBytes": 4294967296,
+  "peerBasis": "Cherri retention1GiB + Lorvex proposed phone2GiB + extra1GiB contingency. Actual VReader/Today/relay closures preserved in82908a05. Original inbox refresh at dispatch; add newer peer admissions.",
+  "releasedOwnPackaging": {
+    "resultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+    "scope": "Original packaging01 failed resource-helper output namespace assertion. All20 recorded PID/PGID independently ESRCH07:03:54, no owned workers. No retry. Prior2GiB phase released, original files preserved."
+  },
+  "authorizedConfigDelta": [
+    "nativeBuildAuthorized false -> true",
+    "controllerScope.nativeBuildAuthorized false -> true for this one build01",
+    "minimumPeerReserveBytes 7GiB ->4GiB with fresh ledger",
+    "purpose/root admission reference only"
+  ],
+  "phase": {
+    "originalCommandUnchanged": true,
+    "jobs": 1,
+    "nativeSeconds": 600,
+    "maximumIncrementBytes": 1610612736,
+    "absoluteOwnCapBytes": 4294967296,
+    "osMarginBytes": 4294967296,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "maximumObservedOwnRSSBytes": 2147483648,
+    "swapGrowthCapBytes": 67108864
+  },
+  "requirements": [
+    "Preserve published source-only8315 and all earlier controllers/receipts; new controller-build01 directory only",
+    "Stage exact055a and four unchanged helpers; verify all353copy identities/modes plus80headers and generated3",
+    "Absent first xcode-derived; no overwriting an existing attempt",
+    "One dispatch only after fresh paired native resource guards and original owner inbox",
+    "Compile all87 original ScriptExtensions Swift and whole tests; no lower8358 framework alongside freshExtensions",
+    "Native build outcome requires actual source/link/module/resource/closure reconciliation;11runtime cases remain NOT_RUN",
+    "No boot/install/test/manual signing or automatic retry"
+  ],
+  "writtenAtUTC": "2026-12-08T07:05:26.580338+00:00"
+}

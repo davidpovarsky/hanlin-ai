@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "scope": "Closed failed original Xcode packaging01; no runtime/device acceptance",
+  "files": [
+    {
+      "path": "PACKAGING01-POSTFLIGHT.json",
+      "bytes": 16592,
+      "sha256": "4dd1ec31ecf8bb745937fbb302668a11bd18e7e0241d635777a567a8376d9563",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_CONSUMER_BINDING.json",
+      "bytes": 32861,
+      "sha256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_INPUTS.json",
+      "bytes": 149325,
+      "sha256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_LOOKUP02_BINDING.json",
+      "bytes": 2320,
+      "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+      "mode": 420
+    },
+    {
+      "path": "STAGE-RUNTIME-PACKAGING01.json",
+      "bytes": 10038,
+      "sha256": "7c4e84e78b52e041a71c12cb38f51f52c617b31bcef9c09e2e1e47aa7f1e0e05",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/RUN_CONFIG.json",
+      "bytes": 3815,
+      "sha256": "8b3915914db5a152de8387047949d2d183f933860aa3fb6f8bdd1eaff5d9452f",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/owned_workers.py",
+      "bytes": 8541,
+      "sha256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging01/run_phase.py",
+      "bytes": 17216,
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Data/data.0~-JnlpofmFYUKm1aOoUHt3zrgNbdrDgHGy-kw9UV5uyJNGluPMKZhdBYnmRnr9fAbE7y5WWsQSMrfO8IVTdvqNg==",
+      "bytes": 32947,
+      "sha256": "4c22d3a5a65fb4f36cc28a3ba379cd4341ae536450853a09f68fd5b533ca004a",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Data/data.0~ikQ0a5J9EiXXifXMiUDkowe2xNp9Gi9OwGdtEDlM2WpfDxZuKw8NWTC0KPHDwzP72XlBElMwGktMHsrCZrlcUw==",
+      "bytes": 340,
+      "sha256": "77ec21e530088b1c11917906e0055794a01f57fe3f586f5c2827e83606e3c2fe",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Data/data.0~qntyr-LoF2W_KeKzNN5bXrfQ-gLkGw39IoVRuWKoPZuKKYEAnA0yApcVBOaC5S0Dm0hdcVmVYiw30i7q0lY11g==",
+      "bytes": 1729,
+      "sha256": "5de0109a6e95398be3d952468996fdd123adc7efd24c905889fa5cb23dab1e5d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Data/refs.0~-JnlpofmFYUKm1aOoUHt3zrgNbdrDgHGy-kw9UV5uyJNGluPMKZhdBYnmRnr9fAbE7y5WWsQSMrfO8IVTdvqNg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Data/refs.0~ikQ0a5J9EiXXifXMiUDkowe2xNp9Gi9OwGdtEDlM2WpfDxZuKw8NWTC0KPHDwzP72XlBElMwGktMHsrCZrlcUw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Data/refs.0~qntyr-LoF2W_KeKzNN5bXrfQ-gLkGw39IoVRuWKoPZuKKYEAnA0yApcVBOaC5S0Dm0hdcVmVYiw30i7q0lY11g==",
+      "bytes": 133,
+      "sha256": "15d1f0e5d94cf6530dc9ddff90200f0ab3df33359ce15b5a02115c7855f52162",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/Build.xcresult/Info.plist",
+      "bytes": 776,
+      "sha256": "deac530918208691cef742843d6fec5b649a0021d28d594d93d9f06927785aba",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/PREFLIGHT.json",
+      "bytes": 8328,
+      "sha256": "129f2dfb86b643262d2fd39f1ce8036e36bc2a66767777080cace8767dd9cdeb",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 4027,
+      "sha256": "033c95ff5d2d8e9548cea94f25027154861f10e407eadf3941f3156ccfe0980c",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/RESOURCE-ADMISSION-SECOND.json",
+      "bytes": 4027,
+      "sha256": "80bc2dbc3f9595242edc0380f84a5899d92585bded01a986f2ac9a75de51f67b",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/RESULT.json",
+      "bytes": 793156,
+      "sha256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging01/native.log",
+      "bytes": 186085,
+      "sha256": "121923af2ebc74c68ebf946d72043614311605f61d62197563b0bbe939a50b0f",
+      "mode": 420
+    },
+    {
+      "path": "fixture-lookup02/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40040,
+      "sha256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+      "mode": 420
+    },
+    {
+      "path": "fixture-lookup02/SOURCE_MANIFEST.json",
+      "bytes": 57261,
+      "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+      "mode": 420
+    },
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+      "mode": 420
+    },
+    {
+      "path": "fixture-lookup02/host/OriginalResources.json",
+      "bytes": 3215,
+      "sha256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55",
+      "mode": 420
+    },
+    {
+      "path": "fixture-lookup02/host/copy_original_resources.py",
+      "bytes": 731,
+      "sha256": "3b1d0242299f068e5b3f5eceadce8cab0734c093c5054294154cc0de22fa55a5",
+      "mode": 420
+    },
+    {
+      "path": "fixture-lookup02/host/project.yml",
+      "bytes": 10947,
+      "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+      "mode": 420
+    },
+    {
+      "path": "packaging01-proof/DIAGNOSIS-AND-PARTIAL-PRODUCTS.json",
+      "bytes": 4158,
+      "sha256": "73b6ef834cf0eb0f462b17ff32df0e0c5272927b49a1a8abeca12098842cf52b",
+      "mode": 420
+    }
+  ]
+}
