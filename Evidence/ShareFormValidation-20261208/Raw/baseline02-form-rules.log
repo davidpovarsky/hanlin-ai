@@ -1,0 +1,322 @@
+✖ Share Done validates an untouched required Form after ACK and allows repair without reload (7406.86464ms)
+▶ Share Done uses original min/max and length rules without changing value types
+  ✖ number 1 {"min":2,"max":4} (50.346548ms)
+  ✖ number 2 {"min":2,"max":4} (43.501544ms)
+  ✖ number 4 {"min":2,"max":4} (40.32816ms)
+  ✖ number 5 {"min":2,"max":4} (48.866187ms)
+  ✖ string "1" {"min":2,"max":4} (82.523348ms)
+  ✖ string "2" {"min":2,"max":4} (40.880953ms)
+  ✖ string "4" {"min":2,"max":4} (33.188006ms)
+  ✖ string "5" {"min":2,"max":4} (38.485306ms)
+  ✖ string "a" {"minLength":2,"maxLength":4} (39.709068ms)
+  ✖ string "ab" {"minLength":2,"maxLength":4} (32.439871ms)
+  ✖ string "abcd" {"minLength":2,"maxLength":4} (73.451997ms)
+  ✖ string "abcde" {"minLength":2,"maxLength":4} (33.147749ms)
+✖ Share Done uses original min/max and length rules without changing value types (562.068679ms)
+✔ ordinary commit remains ACK-only even when a Form declares required rules (32.811045ms)
+✖ Share Done validates each named Form without requiring or invoking a submit action (28.684341ms)
+▶ Share Done cannot validate a changed edit, replacement or disposed mount after a delayed ACK
+  ✔ edit (36.779459ms)
+  ✔ replacement (77.460469ms)
+  ✔ dispose (37.92561ms)
+✔ Share Done cannot validate a changed edit, replacement or disposed mount after a delayed ACK (153.764183ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 5
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8459.904642
+
+✖ failing tests:
+
+test at native-input-order.test.mjs:267:1
+✖ Share Done validates an untouched required Form after ACK and allows repair without reload (7406.86464ms)
+  AssertionError [ERR_ASSERTION]: An untouched required field blocks Done
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:282:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ number 1 {"min":2,"max":4} (50.346548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ number 2 {"min":2,"max":4} (43.501544ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ number 4 {"min":2,"max":4} (40.32816ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ number 5 {"min":2,"max":4} (48.866187ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "1" {"min":2,"max":4} (82.523348ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "2" {"min":2,"max":4} (40.880953ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "4" {"min":2,"max":4} (33.188006ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "5" {"min":2,"max":4} (38.485306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "a" {"minLength":2,"maxLength":4} (39.709068ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "ab" {"minLength":2,"maxLength":4} (32.439871ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "abcd" {"minLength":2,"maxLength":4} (73.451997ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:315:37
+✖ string "abcde" {"minLength":2,"maxLength":4} (33.147749ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:320:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:315:29)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at native-input-order.test.mjs:338:1
+✖ Share Done validates each named Form without requiring or invoking a submit action (28.684341ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:348:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

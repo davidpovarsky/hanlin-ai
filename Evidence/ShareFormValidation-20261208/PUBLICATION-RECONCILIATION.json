@@ -1,0 +1,24 @@
+{
+  "status": "EXACT_RAW_FILES_EXPLICITLY_INCLUDED",
+  "sourceCommit": "241250e2194b8153d08a09cde268769f383124bf",
+  "cause": "Repository-wide ignore rules excluded15 raw logs/generated test evidence from normal git add discovery. No raw file was deleted or changed.",
+  "files": [
+    "Evidence/ShareFormValidation-20261208/Raw/asset-build01.log",
+    "Evidence/ShareFormValidation-20261208/Raw/baseline-form-rules.log",
+    "Evidence/ShareFormValidation-20261208/Raw/baseline-setup-diagnostic.log",
+    "Evidence/ShareFormValidation-20261208/Raw/baseline02-form-rules.log",
+    "Evidence/ShareFormValidation-20261208/Raw/bundled-bridge02.log",
+    "Evidence/ShareFormValidation-20261208/Raw/diff-check01.log",
+    "Evidence/ShareFormValidation-20261208/Raw/focused-js01.log",
+    "Evidence/ShareFormValidation-20261208/Raw/multiform-corrected02.log",
+    "Evidence/ShareFormValidation-20261208/Raw/multiform-fixture-diagnostic.log",
+    "Evidence/ShareFormValidation-20261208/Raw/npm-ci.log",
+    "Evidence/ShareFormValidation-20261208/Raw/reachability-check01.log",
+    "Evidence/ShareFormValidation-20261208/Raw/reachability-check03.log",
+    "Evidence/ShareFormValidation-20261208/Raw/reachability-focused01.log",
+    "Evidence/ShareFormValidation-20261208/Raw/reachability-generate01.log",
+    "Evidence/ShareFormValidation-20261208/Raw/reachability-generate03.log"
+  ],
+  "remedy": "Explicit force-add only these owned manifest-pinned evidence files; separate evidence-only follow-up commit; no source/test changes or force push",
+  "finalEvidenceCompleteness": "Every CONTENTS row will be byte/hash compared to staged Git blob before commit"
+}
