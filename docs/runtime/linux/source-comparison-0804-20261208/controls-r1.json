@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/Runtime/Tests",
+    "-p",
+    "test_framework_artifact_sections.py",
+    "-v"
+  ],
+  "closedOriginalContainerComparison": false,
+  "durationSeconds": 0.067498,
+  "exit": 0,
+  "finishedAt": "2026-12-08T17:02:56.940298+00:00",
+  "nativeBuildOrExecution": false,
+  "priorTestsRerun": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "schema": 1,
+  "scope": "Only tiny independently constructed synthetic byte-format/container controls",
+  "sourceSHA256": {
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py": "da03321dd7f439997f9b34e5eb24e7eb2c54481153a6e7e6e25c957d6b7e2030",
+    "Scripts/Runtime/compare_framework_artifact_sections.py": "65c58711b8d4db3266bad0382f45d854d707b1d405cc84f259417d84d7a96fda"
+  },
+  "sourceUnchanged": true,
+  "startedAt": "2026-12-08T17:02:56.872645+00:00",
+  "stderrSHA256": "f2cdacc999984681f3edd5631a68ebdc1ee26d2a67da94054dd1d9abc5c1a4c9",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

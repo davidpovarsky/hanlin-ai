@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "owner": "/root/quality_upstream",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "baseCommit": "c389d5d65ed5646a32e09d06f3adff5afa0732b5",
+  "affectedSources": [
+    "Scripts/Runtime/compare_framework_artifact_sections.py",
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py"
+  ],
+  "dependencyClosure": "New source successor and Python standard library; original parser/wrapper attribution is retained. No imported app/runtime/collector implementation.",
+  "requestedControls": "Only test_framework_artifact_sections.py on tiny synthetic inputs; no full-suite or original-container comparison.",
+  "reason": "New section-identity matching must not drop layout/payload/relocation differences, admit ambiguous matching or weaken input bounds/custody.",
+  "priorRelevantPassingTests": [],
+  "reusedTestClaims": [],
+  "unrelatedNativeTests": "Not affected; not rerun or counted as validation of this change.",
+  "nativeBuildOrExecution": false,
+  "originalContainerComparison": "NOT_RUN_PENDING_FROZEN_SOURCE_REVIEW",
+  "plannedSupplementalInputReportSHA256": "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8"
+}
