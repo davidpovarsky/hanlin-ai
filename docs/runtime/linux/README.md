@@ -111,6 +111,8 @@ The16:13 source-ref and16:15 official-release refreshes retained the same review
 
 At17:00–17:03, both Macs still had zero physical devices. The release owner's reviewed9fa65d7 integration has21 changes with zero overlap and eight identical runtime contracts. [Fresh source/device/ownership proof](freshness-1700-20261208/README.md). The closed benchmark was copied once to Mac2 with matching source/destination hashes; [private replica custody](archive-benchmark-replica-20261208/README.md), with no new archive write attempt.
 
+The separate supplemental0804 artifact analysis now compared all340 archive members across six slices without parser limitations. All six whole archives differ, and non-DWARF code, data, Objective-C/LLVM metadata and raw relocation differences remain explicit. COMPLETE describes comparison coverage only; no causal, binary/semantic-equivalence or reproducibility claim is made. The original LIMITED report and executed producer are unchanged. [Full supplemental result and retained raw report](source-comparison-0804-20261208/RESULT.md).
+
 ## Reuse the existing execution contracts
 
 | Need | Authoritative existing implementation | Admission consequence |

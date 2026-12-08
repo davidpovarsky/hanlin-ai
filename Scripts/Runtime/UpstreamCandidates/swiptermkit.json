@@ -67,7 +67,7 @@
     },
     "sourceToBinary": {
       "status": "IN_PROGRESS",
-      "reason": "Exact0804 original local producer and rebuilt consumer12/12 PASS, bound to successful Linux stages of run48077466209/attempt1. Hosted Apple remains FAILURE with zero steps/runner0. All current input/tool/output/executable bytes are closed; comparison to published0804 remains LIMITED with actual non-DWARF differences and an incomplete LibSwipterm section-layout comparison. Official producer run48064828297 binds publication but restored prior native cache; exact-digest attestation queries returned no verifiable bundle. Full reproducibility/equivalence is not accepted. See docs/runtime/linux/source-native-0804-20261208 and official-producer-0804-20261208."
+      "reason": "Exact0804 original local producer and rebuilt consumer12/12 PASS, bound to successful Linux stages of run48077466209/attempt1. Hosted Apple remains FAILURE with zero steps/runner0. Original retained comparison remains LIMITED. A separately executed supplemental comparison now covers all340 archive members/6slices without parser limitations and reports actual non-DWARF code, data, metadata and relocation differences; all6 whole archives differ. No byte/semantic equivalence or reproducibility is accepted. Original official producer restored prior native cache; exact-digest attestation queries returned no verifiable bundle. See docs/runtime/linux/source-comparison-0804-20261208/RESULT.md, source-native-0804-20261208 and official-producer-0804-20261208."
     },
     "nativePOC": {
       "status": "EXECUTED_PASS",

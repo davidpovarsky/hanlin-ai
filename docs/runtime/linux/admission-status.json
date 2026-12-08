@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved. Explicit local0804 original producer and rebuilt consumer12/12 PASS with complete closed inputs/executable; comparison LIMITED/non-DWARF differences. Pairing12groups82subtestsPASS with six-module consumed-source proof; raw verifier failures retained. Source scan11 advisory IDs have conservative library call traces; security/license/fullCPython/products/physical acceptance remain open. Original published0804 VMM-only consumer now one build/one runtime12/12 PASS; actual link/map/symbol proof excludes separate native kernel product for this binary only. Original Swift option-to-host-gateway pairing integration now8/8 synthetic TCP cases PASS in two fresh native processes, false then true; raw source/binary/endpoint/cleanup evidence closed and independently reviewed; not full security/device acceptance.",
+      "reason": "Published0804 canonical12checks and original datafixture19rows PASS. Actual local0804 original producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacityfailure remains. Original comparisonLIMITED is immutable; separate supplemental analysis covers all340members/6slices with actual non-DWARF differences, no equivalence or reproducibility. Original VMM12/12 and Swift-option native pairing8/8 pass within scoped fixtures, with closed raw evidence. Source advisory call traces, full security/license/CPython/product/physical acceptance and ordinary package compatibility remain open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T17:23:16.829763+00:00",
+  "observedAtUTC": "2026-12-08T17:24:26.701644+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -145,7 +145,7 @@
       "combinedRootReceiptPending": true
     },
     "sourceInputClosurePending": [
-      "Complete source-to-published-binary equivalence remains unproven; current local0804 comparison is LIMITED with real non-DWARF differences",
+      "Complete source-to-published-binary equivalence remains unproven; supplemental0804 comparison coverage is complete with real non-DWARF differences",
       "Complete build-host/native target license and security acceptance remain open"
     ],
     "nativeHostSoak": {
@@ -251,7 +251,7 @@
       "historicalReceiptsUnchanged": true,
       "productAdmission": false,
       "currentCandidateRelease": "0.2.2026120804",
-      "currentCandidateManifestSHA256": "3ef3b96116869108f372148e6e2193efe5000df342f2693b9b7ff02b65c34785",
+      "currentCandidateManifestSHA256": "39b69a704355416ec3f817c5991e9e7d5a5ec24491f444afea1ace1933dca1db",
       "currentLoaderExecutions": 1,
       "historicalControlsScope": "120 original receipt-schema and negative controls before0804 selection; no duplicate suite run",
       "report": "monitor-candidate-binding-0804-20261208/README.md",
@@ -754,6 +754,31 @@
       "latestReviewedIntegration": "9fa65d7fae4a4bb421c61501a704d2f7d761ed3b",
       "overlappingPaths": [],
       "byteIdenticalRuntimeContracts": 8
+    },
+    "supplemental0804ArtifactComparison": {
+      "status": "COVERAGE_COMPLETE_DIFFERENCES_OBSERVED",
+      "jobID": "job_20c8a9929f84",
+      "controllerCommit": "e963164ec459722731803cf19ca8a85765fee0c2",
+      "comparatorSHA256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5",
+      "priorReportSHA256": "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8",
+      "priorStatusUnchanged": "LIMITED",
+      "originalReportRewritten": false,
+      "wholeARIdentical": false,
+      "slices": 6,
+      "membersCompared": 340,
+      "machOObjects": 334,
+      "knownRawSymbolIndexes": 6,
+      "parserLimitations": 0,
+      "semanticEquivalenceClaim": false,
+      "reproducibilityEstablished": false,
+      "securityAccepted": false,
+      "distributionAllowed": false,
+      "rawBytesNormalized": false,
+      "reportSHA256": "a3446808c4f9e0963e2d4fc9bef7e8c1e41063aa0528dd68f7102a48139c6783",
+      "reportBytes": 16085576,
+      "report": "source-comparison-0804-20261208/RESULT.md",
+      "executions": 1,
+      "newEngineExecution": false
     }
   }
 }
