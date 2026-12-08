@@ -1,0 +1,22 @@
+{
+  "atUTC": "2026-12-08T22:35:33.769190+00:00",
+  "args": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+    "--base-sha",
+    "f0ad12454cc654a9954d829002de10fb8d76ff90",
+    "--head-sha",
+    "cf3db9a7710f07b4b20b9919a20e58a122982514",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/impact03/PLAN.json"
+  ],
+  "exit": 0,
+  "seconds": 36.74850985605735,
+  "mapSHA256": "01aaa14c3bab46df4710522604c6e153236ea0a12bbbb898c685b9c0150e18c2",
+  "stdoutSHA256": "c493d4c63db18d5b2ad066abd5c08d1019cb67a6a2bfe68c3cd179bf3a995779",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Original CLI on exact committed f0ad-to-cf3 changed paths using the explicitly recorded working map correction; no test execution."
+}

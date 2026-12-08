@@ -192,7 +192,7 @@ def build() -> dict:
     ref("nativeOpenUIRenderer", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "OpenUIBlock(")
     ref("nativeOpenUIDurableDraft", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)")
     ref("nativeOpenUIInputACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)")
-    ref("nativeOpenUIFormRules", "Scripts/OpenUI/native-runtime.mjs", "validateFormRules(formName)")
+    ref("nativeOpenUIFormRules", "Scripts/OpenUI/native-runtime.mjs", "validateFormRules(formName) {")
     ref("nativeOpenUIFormACK", "Scripts/OpenUI/bridge.jsx", "formsValid = native.validateFormRules()")
     ref("nativeOpenUIFormCommit", "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift", "throw OpenUICommitError.formValidationFailed")
     ref("nativeOpenUIFormChecks", "Scripts/OpenUI/native-input-order.test.mjs", "Share Done validates an untouched required Form after ACK and allows repair without reload")

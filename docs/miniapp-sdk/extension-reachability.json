@@ -1,16 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "sourceCommit": "cf3db9a7710f07b4b20b9919a20e58a122982514",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [
-    "Docs/SDK/MiniAppOpenUIShare.md",
-    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
-    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
-    "Scripts/Audit/audit_miniapp_reachability.py",
-    "Scripts/OpenUI/bridge.jsx",
-    "Scripts/OpenUI/native-input-order.test.mjs",
-    "Scripts/OpenUI/native-runtime.mjs",
-    "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md"
+    "Scripts/Audit/audit_miniapp_reachability.py"
   ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
@@ -1062,7 +1055,7 @@
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7"
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -1104,43 +1097,43 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 217,
       "anchor": "public enum HanlinNativePresentationExecutor",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativePresentationView": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 53,
+      "line": 59,
       "anchor": "public struct HanlinNativePresentationContentView",
-      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40"
     },
     "nativeSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 222,
+      "line": 230,
       "anchor": "public struct HanlinShowMiniAppSnippetIntent",
-      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40"
     },
     "nativeConfirmedSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 253,
+      "line": 261,
       "anchor": "public struct HanlinRunMiniAppSnippetIntent",
-      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40"
     },
     "nativeSnippetConfirmation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
-      "line": 282,
+      "line": 290,
       "anchor": "return try await requestConfirmation(",
-      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40"
     },
     "nativeResultConfirm": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 466,
       "anchor": "public static func confirm(",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativeResultCancel": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 508,
       "anchor": "public static func cancel(",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativeSharePrepare": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
@@ -1254,19 +1247,19 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 313,
       "anchor": "public static func prepareRich(",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativeOpenUIStage": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 354,
       "anchor": "public static func stageRich(",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativeOpenUIValidate": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 395,
       "anchor": "private static func currentRichState(",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativeOpenUICatalog": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
@@ -1307,7 +1300,7 @@
     "nativeOpenUIFormRules": {
       "file": "Scripts/OpenUI/native-runtime.mjs",
       "line": 210,
-      "anchor": "validateFormRules(formName)",
+      "anchor": "validateFormRules(formName) {",
       "sha256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e"
     },
     "nativeOpenUIFormACK": {
@@ -1362,7 +1355,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
       "line": 493,
       "anchor": "guard let validateOutput else { throw HanlinNativePresentationError.outputSchemaUnavailable }",
-      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     "nativeOutputSchemaValidation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",

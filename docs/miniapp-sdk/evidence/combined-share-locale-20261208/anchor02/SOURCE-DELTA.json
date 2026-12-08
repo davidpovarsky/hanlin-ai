@@ -1,0 +1,13 @@
+{
+  "atUTC": "2026-12-08T22:28:27.146100+00:00",
+  "baseHead": "cf3db9a7710f07b4b20b9919a20e58a122982514",
+  "path": "Scripts/Audit/audit_miniapp_reachability.py",
+  "beforeSHA256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+  "afterSHA256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+  "reason": "Generic signature matched declaration and call, so removal of declaration was falsely admitted. Anchor now names unique original declaration. Original test and native runtime unchanged.",
+  "testSHA256": "1f6936668f4ffefa09de3123d3983071b5dbb05d93f6e67484fa229d2cf63e0a",
+  "runtimeSHA256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+  "priorFailure": "../audit01/RESULT.json",
+  "priorRawFailureSHA256": "4fb9083607b8caae3641e259c8ca8caa173b293dd27e6e98cc89eacc38288ba4",
+  "diff": "diff --git a/Scripts/Audit/audit_miniapp_reachability.py b/Scripts/Audit/audit_miniapp_reachability.py\nindex ece58dbd658..75a095b78a4 100644\n--- a/Scripts/Audit/audit_miniapp_reachability.py\n+++ b/Scripts/Audit/audit_miniapp_reachability.py\n@@ -192,7 +192,7 @@ def build() -> dict:\n     ref(\"nativeOpenUIRenderer\", \"Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift\", \"OpenUIBlock(\")\n     ref(\"nativeOpenUIDurableDraft\", \"Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift\", \"prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)\")\n     ref(\"nativeOpenUIInputACK\", \"Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift\", \"try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)\")\n-    ref(\"nativeOpenUIFormRules\", \"Scripts/OpenUI/native-runtime.mjs\", \"validateFormRules(formName)\")\n+    ref(\"nativeOpenUIFormRules\", \"Scripts/OpenUI/native-runtime.mjs\", \"validateFormRules(formName) {\")\n     ref(\"nativeOpenUIFormACK\", \"Scripts/OpenUI/bridge.jsx\", \"formsValid = native.validateFormRules()\")\n     ref(\"nativeOpenUIFormCommit\", \"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift\", \"throw OpenUICommitError.formValidationFailed\")\n     ref(\"nativeOpenUIFormChecks\", \"Scripts/OpenUI/native-input-order.test.mjs\", \"Share Done validates an untouched required Form after ACK and allows repair without reload\")\n"
+}
