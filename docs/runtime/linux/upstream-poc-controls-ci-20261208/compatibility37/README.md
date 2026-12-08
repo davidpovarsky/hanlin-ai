@@ -1,0 +1,9 @@
+# Require all 37 compatibility controls after the cross-language command-shape repair
+
+Compatibility R5 is frozen at 8d2a4be9ab848b07576cf22d5d0047ba76279c7f (parent 5702d174b45de49b289bd950ad1e6d103d1f462e). Its test module SHA256 is ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e. Read-only Git and AST inspection counted 37 unique unittest methods, confirmed that the old 36 method ASTs are unchanged, and bound the new generated-phase/Swift-command-shape control. This lane did not import or execute that owner module.
+
+The existing workflow changes one minimum integer, from 36 to 37. The same four commands now require at least 176 controls: dispatcher 24, POC 91, framework comparator 24, compatibility 37. All 38 required input paths remain unchanged; all 11 existing compatibility fixture files are byte-identical to frozen R4. Original routing and producer behavior are unchanged.
+
+Exactly two affected receipt-controller methods ran once at 2026-12-08T19:08:59.297533+00:00. Both passed. They execute the real existing receipt controller against synthetic child processes: 37 reported compatibility tests are accepted; an exit-zero unqualified OK reporting 36 is rejected; skipped controls remain rejected. The dispatcher still has 24 methods and the other 22 test method ASTs are unchanged. Raw stdout/stderr, source hashes and exact command are retained in controls.json. Source-only owner binding is retained in source-binding.json.
+
+No compatibility, POC, comparator or full dispatcher suite, hosted CI, inventory, loader, parity verifier, native producer or guest operation ran in this lane. Earlier configurations and their receipts remain intact. Product, physical-device and distribution admission flags remain false. The parent owns integration and any first hosted 176-control dispatch.

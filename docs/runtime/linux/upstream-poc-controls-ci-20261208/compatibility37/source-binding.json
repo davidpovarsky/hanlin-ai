@@ -1,0 +1,151 @@
+{
+  "ciBase": "9f959d653079415e4038b6ae57e0d02cb622cc8d",
+  "compatibilityCommit": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+  "compatibilityFixturePathsUnchanged": true,
+  "compatibilityParent": "5702d174b45de49b289bd950ad1e6d103d1f462e",
+  "compatibilityRequiredPaths": [
+    "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+    "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+    "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db"
+  ],
+  "dispatcherTestMethodCount": 24,
+  "fixtureBindings": [
+    {
+      "bytes": 304,
+      "gitBlobID": "15b33e2032e1cc09f623692f2342601c6ceb3bf4",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+    },
+    {
+      "bytes": 590,
+      "gitBlobID": "3cd3c26c31a4cca950999c77690dd096071bf52f",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+    },
+    {
+      "bytes": 1207,
+      "gitBlobID": "216827121eb028409d4e937f7b89c1a35d9415de",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+    },
+    {
+      "bytes": 16,
+      "gitBlobID": "16af8896e28a895988ce042eb441f2179b39a646",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    {
+      "bytes": 818,
+      "gitBlobID": "b84008d18134c3c3dcfd96531fca4280604f55f5",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+    },
+    {
+      "bytes": 27,
+      "gitBlobID": "d81d353e3fb8cb0738b05bc0a9d05b8368934f5d",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    {
+      "bytes": 175,
+      "gitBlobID": "d566652250cf2f7f1cc7426e79768eab46122698",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    {
+      "bytes": 734,
+      "gitBlobID": "b2cc7c18706d9a54429ec45501ecada4474ed2be",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+    },
+    {
+      "bytes": 557,
+      "gitBlobID": "01a295879395466f1d22c9972d8b7fe8974e276c",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+    },
+    {
+      "bytes": 649,
+      "gitBlobID": "f8bd67db1211aa72856eee3e96b9a47a4b52cdac",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+    },
+    {
+      "bytes": 222,
+      "gitBlobID": "fcfa7804bfb70711df7d9498477e898c5cf97d15",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+    }
+  ],
+  "hostedCIExecuted": false,
+  "old36TestMethodASTsUnchanged": true,
+  "ownerModuleExecuted": false,
+  "referenceCompatibilityCommit": "055baeaadf88b07f3c7df575d9128b74872630d2",
+  "requiredInputCount": 38,
+  "requiredInputs": [
+    ".github/workflows/check-runtime-dependency-updates.yml",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+    "Scripts/Runtime/compare_framework_artifact_sections.py",
+    "Scripts/Runtime/linux-poc/test_vmm.py",
+    "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+    "Scripts/Runtime/linux-poc/test_pairing.py",
+    "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "Scripts/Runtime/linux-poc/compatibility_contract.py",
+    "Scripts/Runtime/linux-poc/compatibility_driver.py",
+    "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+    "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+    "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+    "Scripts/Runtime/linux-poc/vmm_driver.py",
+    "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+    "Scripts/Runtime/linux-poc/pairing_driver.py",
+    "Scripts/Runtime/linux-poc/run_poc.py",
+    "Scripts/Runtime/linux-poc/candidate_identity.py",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+    "Scripts/Runtime/runtime_benchmark_evidence.py",
+    "Scripts/CI/analyze_performance_results.py"
+  ],
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "scope": "Immutable Git and static AST binding only; no owner module import or execution",
+  "testSource": {
+    "bytes": 31076,
+    "gitBlobID": "d89caae3fc3ae0c34f6aefbe4a5a858f09ac3983",
+    "newTestMethods": [
+      "FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape"
+    ],
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "sha256": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
+    "testMethodCount": 37
+  },
+  "unchangedFixtureFileCount": 11
+}
