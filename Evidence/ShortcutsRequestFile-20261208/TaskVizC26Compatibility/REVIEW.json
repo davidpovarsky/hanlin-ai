@@ -1,0 +1,127 @@
+{
+  "owner": "/root/miniapps_share",
+  "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "status": "SOURCE_COMPATIBILITY_REVIEW_AND_INTAKE_PROPOSAL_ONLY",
+  "kit": {
+    "repository": "https://github.com/davidpovarsky/task-visualization-kit",
+    "sourceWorktree": "/mnt/development/projects/gsd-lorvex-final-c301f032/task-visualization-flow-pixel-clearance-c301f032",
+    "base": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "candidate": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "productPatchSHA256": "080b918d2914735f5e3c489b93b065d6423e73d84483e8dec0b5d87a9cae0d11",
+    "handoffGateSHA256": "485d70d7f7e659eb5733c84ec1b180dcc8c31d6a5dc2415c8f1c562fffdd631a"
+  },
+  "hanlin": {
+    "commit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+    "currentCanonicalPin": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "canonicalManifestSHA256": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4",
+    "generatedManifestSHA256": "e5d132dc6ab40525eca10c75d8f65a3ec7502cf8a6d74acafad55d0535ff90db",
+    "sourceFiles": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+        "bytes": 7787
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8",
+        "bytes": 3283
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01",
+        "bytes": 2271
+      }
+    ],
+    "trackedResolvedTaskVizEntries": 0,
+    "trackedResolvedSearchExitCode": 1
+  },
+  "compatibility": {
+    "exactSuppliedProductPatchMatchesGit": true,
+    "baseIsAncestor": true,
+    "unchangedContractHashes": {
+      "Package.swift": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67",
+      "Sources/TaskVisualizationKit/TaskWorkspaceView.swift": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab",
+      "Sources/TaskVisualizationKit/TaskWorkspaceModels.swift": "6da941144bcda6871b6820b372c4d97104e6b5e7a05227fd636f217b3632efeb",
+      "Sources/TaskVisualizationKit/TaskWorkspacePresentationState.swift": "7fee02ba95803ee4a8b9b83bf0a2e7d6b7296eb6a49babea95b86566c1daa4cb",
+      "Sources/TaskVisualizationKit/TaskWorkspaceActionFrames.swift": "eab61961e8a640faec3eec8213b3dd0b126492cab7f33ac4e3f38324d8db482e",
+      "Sources/TaskVisualizationKit/Resources/en.lproj/Localizable.strings": "95522cc36ca7cc64892ed9ed0534fdb10e44dab8ac2cd9563d499febb063b50e",
+      "Sources/TaskVisualizationKit/Resources/he.lproj/Localizable.strings": "3876d7ddc9ac58228d018fd4d539e3b52f1d630c79fc86ed135640adfed5a0c4"
+    },
+    "hanlinTest": {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "bytes": 27260,
+      "selectors": [
+        "18:     @Test func originalSchemaAndNativeBuilderRequireExplicitInstallation() throws {",
+        "56:     @Test(arguments: InvalidShape.allCases)",
+        "57:     func originalValidatorRejectsUndeclaredShapes(_ invalid: InvalidShape) throws {",
+        "77:     @Test func originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents() throws {",
+        "101:     @Test func invalidResolvedValuesAndUnknownWorkspacesCannotDispatch() async throws {",
+        "126:     @Test(arguments: StaleChange.allCases)",
+        "127:     func retainedActionCannotAdoptAnotherSourceOrLeaf(_ change: StaleChange) async throws {",
+        "169:     @Test func retainedBindingCannotWriteAfterPathOrWorkspaceReplacement() throws {",
+        "195:     @Test(arguments: Retirement.allCases)",
+        "196:     func originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_ retirement: Retirement) async throws {",
+        "235:     @Test func originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh() throws {",
+        "259:     @Test(arguments: MountCycle.allCases)",
+        "260:     func retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_ cycle: MountCycle) async throws {",
+        "315:     @Test func nativeActionWaitsForTheOriginalHostCommitAcknowledgment() async throws {",
+        "327:     @Test func actualHostFailureIsPropagatedWithoutReportingACommit() async throws {",
+        "340:     @Test func cancellationPropagatesToTheWaitingHostAndPreventsFutureWork() async throws {",
+        "357:     @Test func acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation() async throws {",
+        "372:     @Test func alreadyCancelledCallerNeverEntersTheOriginalHandler() async throws {",
+        "389:     private func expectUnavailable(_ operation: @MainActor () async throws -> Void) async {",
+        "395:     private func eventually(_ predicate: @MainActor () -> Bool) async throws {",
+        "408:         func run() async throws {",
+        "424:         private func suspend() async throws {",
+        "431:         func finish(_ result: Result<Void, any Error>) {",
+        "451:         func resolve(_ workspaceID: String) -> HanlinTaskWorkspaceSource? {",
+        "473:         func append(_ event: RendererToAgentMessage) { values.withLock { $0.append(event) } }",
+        "504:         func node() throws -> Node { try #require(session.surface(\"workspace\")?.rootNode) }",
+        "506:         func update(path: String, value: Any) throws {",
+        "511:         func replaceResult(_ component: [String: Any]) throws -> Result<Void, HanlinA2UIIngress.Rejection> {",
+        "516:         func replace(_ component: [String: Any]) throws { try replaceResult(component).get() }",
+        "518:         func actionTask() throws -> Task<Void, any Error> {",
+        "529:         static func component() -> [String: Any] {",
+        "534:         static func encode(_ frame: [String: Any]) throws -> String {"
+      ]
+    },
+    "kitTestsExecuted": 0,
+    "pinsMutated": 0
+  },
+  "assessment": {
+    "publicAPIAndBindingUnchanged": true,
+    "newAdapterRequired": false,
+    "noBlockingSourceCompatibilityFinding": true,
+    "hostUIAcceptance": false,
+    "releasePinChanged": false,
+    "generatorExecuted": false,
+    "nativeTestsExecuted": 0
+  },
+  "acceptedPriorEvidence": {
+    "kitGeometryUnit": {
+      "passes": 11,
+      "receiptSHA256": "5d895917c6ca121b516c1215c88f8d526378b5096e9a413d785f54ca4169aff2",
+      "qualifiedBy": "original owner and root; not rerun by this reviewer"
+    },
+    "gsdHostUI": {
+      "passes": 0,
+      "failures": 1,
+      "assertion163": "779.5 < 789.0",
+      "onlyContainment158": "first floating style reached",
+      "receiptSHA256": "cd74232d1ee03946877c5c035f080ca2296b7025d07dcb6695f9ddaf71645755"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/view/ongeometrychange(for:of:action:).md",
+      "fact": "Single-value geometry action available from iOS/iPadOS16 and macOS13; no installed-SDK compile inferred."
+    }
+  ],
+  "limits": [
+    "No current Hanlin c26 consumer build or UI acceptance.",
+    "No Share/Snippet/physical acceptance.",
+    "No pin, source or simulator mutation."
+  ],
+  "reviewedAtUTC": "2026-12-08T04:20:00.761942+00:00"
+}
