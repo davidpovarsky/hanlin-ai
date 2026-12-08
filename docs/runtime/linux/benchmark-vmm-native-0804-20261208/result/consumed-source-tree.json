@@ -1,0 +1,1625 @@
+{
+  "entries": [
+    {
+      "gitObject": "6b30c6be008a62598f1283d76c645f9eb15e44ff",
+      "kind": "blob",
+      "mode": "100644",
+      "path": ".github/workflows/release.yml"
+    },
+    {
+      "gitObject": "a9c9d823ea4aa5c31db1819e6a965a2e7dd51e79",
+      "kind": "blob",
+      "mode": "100644",
+      "path": ".gitignore"
+    },
+    {
+      "gitObject": "ca7ee3fc087bbf61c2652e4b05a8f2c9cf98fccf",
+      "kind": "blob",
+      "mode": "100644",
+      "path": ".golangci.yml"
+    },
+    {
+      "gitObject": "7d0f6cecc8bad0f9ba0ca9d6093d87e540b40daf",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/clipboard.c"
+    },
+    {
+      "gitObject": "ccaf526de63a72d294f2984d0d3bc8d69e189708",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/cmd_stub.c"
+    },
+    {
+      "gitObject": "07581ea864d96137a81b772606a0286453c669da",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/container.c"
+    },
+    {
+      "gitObject": "e88fc4b79e8112dfe5197e8ad0b45eb446b0c345",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/disk.c"
+    },
+    {
+      "gitObject": "dde6c60b445a126eb26d02028c5a8bf11d2b80c2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/dns.c"
+    },
+    {
+      "gitObject": "ecbfb02a8b41e05a71f19a346353bae0c76b7ed3",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/fs_ops.c"
+    },
+    {
+      "gitObject": "958a4f6cb98f557eaa3405eb1db805ed320ce5e9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/guest_clip.c"
+    },
+    {
+      "gitObject": "944daf899641112c7a2da38c69a89a179462cb37",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/guest_ipc.h"
+    },
+    {
+      "gitObject": "ad61243c3f0d0dac0a058f12f03b2b09c33caddb",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/host_cmd_cuse.c"
+    },
+    {
+      "gitObject": "5b28f8b9de0bd292356f76cc401bf7180b116511",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/login.c"
+    },
+    {
+      "gitObject": "fc07b5a0dc6912d6db702681db48a38412aee4b0",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/main.c"
+    },
+    {
+      "gitObject": "54473de4baf02a55ab14668548d9f65d2e09a56d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/modprobe.c"
+    },
+    {
+      "gitObject": "6bb251438435782d8d0952d6525993044e44da3a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/network.c"
+    },
+    {
+      "gitObject": "cebf7cf4da239f03c900a61910fad04594480965",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/notify.c"
+    },
+    {
+      "gitObject": "a531f34b48889baafa3ac96eb432692644472024",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/ns_init.c"
+    },
+    {
+      "gitObject": "bc63eee12e2ca561e03117d4f0d57d277141f0cd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/page_compat.c"
+    },
+    {
+      "gitObject": "7d3fabaddc638535e618f12be558cdf49d895fea",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/proc_pty.c"
+    },
+    {
+      "gitObject": "6b6c762f4bfec3fc6545c2d1eef929d79cf2ac6c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/protocol.h"
+    },
+    {
+      "gitObject": "1c9edfa6f8c7e497a8faa6a7baa71cb07e26948a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/readiness.c"
+    },
+    {
+      "gitObject": "4555f25f6ae5311e192e3556cb2e0a7fcae88f7d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/reclaim.c"
+    },
+    {
+      "gitObject": "3b6f255673fa2a9c2abd719a3db15ecb4833d544",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/sock_addr.bpf.c"
+    },
+    {
+      "gitObject": "886d62d1849561ace0b7d1364e7b9f79793ac1c9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/sock_mirror.c"
+    },
+    {
+      "gitObject": "5834707d34a43688e474fb74be6d10f7ad9b6ed5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/storage.c"
+    },
+    {
+      "gitObject": "36dbdfa799b671567f30018db51d381c2a599acf",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/swiptermd.h"
+    },
+    {
+      "gitObject": "053135c5397008906947502460c181f8bc456ede",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/usage.c"
+    },
+    {
+      "gitObject": "d73aa65cbcc34266eb4285322e45fe69b7d715b6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Guest/swiptermd/wire_format.h"
+    },
+    {
+      "gitObject": "b95fac0b4d105bb510a26eaab1493bd7a6108ae9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/host_functions.h"
+    },
+    {
+      "gitObject": "b9359f90cd9f44328a7b9c25b67fd2f1e11243fe",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/image.c"
+    },
+    {
+      "gitObject": "28ffd92ae71161d1d4537e02026c3cb94764c617",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/include/LibSwiptermKernel.h"
+    },
+    {
+      "gitObject": "f3676de66f53f8a404bb6a3e7c975fe91aaefcc8",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/modules.S"
+    },
+    {
+      "gitObject": "34645e33f592a47229c21d88cca529fb5b07726f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/runtime.c"
+    },
+    {
+      "gitObject": "4b77ee5c5b66883b648f9e0ab9f9068608d1eae1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/runtime.h"
+    },
+    {
+      "gitObject": "44974e6ea6376821a5864b7e237ce1a4e31ca7e5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/stack.S"
+    },
+    {
+      "gitObject": "627da29e2521554e24989f1f43859fd8514409ff",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Kernel/runtime/swipterm_kernel.h"
+    },
+    {
+      "gitObject": "70d7d42cbbb9a81dbac7f08cad670a466fb9f2d7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "LICENSE"
+    },
+    {
+      "gitObject": "eafd1998157f03a1f39e70ce19dcc20bd7057637",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Makefile"
+    },
+    {
+      "gitObject": "41adb925592b0867bcd93897ea54e11872a637f1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Package.swift"
+    },
+    {
+      "gitObject": "e7f4756cfe0b0b8963166041ba9cc681bcb84ddf",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "README.md"
+    },
+    {
+      "gitObject": "444d073fad79aa461dc34c070d9edfeaede43e7d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKernel/LinuxNativeKernel.swift"
+    },
+    {
+      "gitObject": "4b51e23e826b9504262fca7acf444446b40a8d82",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/HTTPClient.swift"
+    },
+    {
+      "gitObject": "a5132719c3c0addcd23ffd9f4fc233a75a5f4334",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/HostCommand.swift"
+    },
+    {
+      "gitObject": "fb160dba1235484e471f610f5568114dbe94a138",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxArchiveReader.swift"
+    },
+    {
+      "gitObject": "37592f5cf590b6b83353fb79a2ccca0ea88074fb",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxCharacterDevice.swift"
+    },
+    {
+      "gitObject": "907436b81032fc1e3b310e7bebac4e9277aad438",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxClipboard.swift"
+    },
+    {
+      "gitObject": "8a25b6c8fc38ece88810e53f9e6c3bed4d459890",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxDisk.swift"
+    },
+    {
+      "gitObject": "c90bb164fb975c3dfc555966a41d2099fba63b3e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxError.swift"
+    },
+    {
+      "gitObject": "43b361343e83c8bfbd4c34e64b146770fd0384da",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxFileSystem.swift"
+    },
+    {
+      "gitObject": "af45e8c23a676b72d916f611e194495e111e81a2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxNativeKernel.swift"
+    },
+    {
+      "gitObject": "5ea983cc057ac28874b8ca9b1f6164c0bd648c63",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxNetwork.swift"
+    },
+    {
+      "gitObject": "5a424fc9da195c05e13452861f009fde4f3c1a9e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxPipe.swift"
+    },
+    {
+      "gitObject": "ae7c6e0232ba35a32d33f6a6bc6f6179698bac87",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxProcess.swift"
+    },
+    {
+      "gitObject": "491451d0155ebc8f2cf25d0b4ab724c1371165d9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxRootImage.swift"
+    },
+    {
+      "gitObject": "e20c5050c171ecbe681e009e96e9f4bb3d158293",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxRuntime.swift"
+    },
+    {
+      "gitObject": "4b25a84b6466ffacfbfa6e35100d297d2a336680",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxSignal.swift"
+    },
+    {
+      "gitObject": "2cb2472dcadceea7776e52385233af2ac7a5a537",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/LinuxTerminal.swift"
+    },
+    {
+      "gitObject": "6febf59b5f7e7f7fa43da60b9f97c6cf20af7211",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/OCIImageArchive.swift"
+    },
+    {
+      "gitObject": "bd3a4467f19d509e6fca21f73e5b8787361f1795",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/OCIRegistry.swift"
+    },
+    {
+      "gitObject": "fdd3cbed12bdaf6762872851c5f2a49d930efb56",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/RuntimeCallbacks.swift"
+    },
+    {
+      "gitObject": "89770d8e0959dca31bdde5611c7f61b076de23d7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/RuntimeReadiness.swift"
+    },
+    {
+      "gitObject": "9cd7c99d916f03c2a0bfaeae65fb92a313d1e2a5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Sources/SwiptermKit/Support.swift"
+    },
+    {
+      "gitObject": "b34f06c45b9a0a97b44c0bf47582b8bb4af4bb53",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/a64_check/Makefile"
+    },
+    {
+      "gitObject": "b45088a9dfe1bb6d6ff7f9fe1d07e6e7fa0a544f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/a64_check/a64_check.c"
+    },
+    {
+      "gitObject": "1bbda904d1caeabdb1ef095d63651036e5a9daa1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/a64_check/board_stubs.c"
+    },
+    {
+      "gitObject": "1b586c2cb896e1198b670948c5c48523ac41e65d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/a64_check/native.S"
+    },
+    {
+      "gitObject": "6dd23a89b17ff9d98fd0af1ca8d4319b894c49a6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/a64_check/state.h"
+    },
+    {
+      "gitObject": "0fa7a49e1a7f38a236c6584086ebbe96d68b7960",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/gen_a64/generate.py"
+    },
+    {
+      "gitObject": "0499f621e9937435a3e21fdc336c63fb9e63c0d5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "Tools/gen_a64/passthrough.py"
+    },
+    {
+      "gitObject": "4db3991c6b60a7ac0074322a31939dadaf367a3f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/board_internal.h"
+    },
+    {
+      "gitObject": "e39c52bea0b952e3a536354b779cd01e46bd8f49",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/fdt.c"
+    },
+    {
+      "gitObject": "626949fb3821a2a119cbe0a72c2d6e8d8d85081d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/gicv2.c"
+    },
+    {
+      "gitObject": "42ca530278defe55e63ea71d19650185ce875867",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/machine.c"
+    },
+    {
+      "gitObject": "88a00ded82a733e24a734bd8fbb454849c1dc69f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/machine.h"
+    },
+    {
+      "gitObject": "c4901c202c4ccf6046406cee2f8792bee9aebf18",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/native.c"
+    },
+    {
+      "gitObject": "c6d967ec8ad7afed74355e89ead48f99cc171dcc",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/pl011.c"
+    },
+    {
+      "gitObject": "45052e278f573776580855513b31d001351822f2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/rtc_pl031.c"
+    },
+    {
+      "gitObject": "7a07a7d1a039006ee320b77b7319c9ce76e2fc26",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/board/timer.c"
+    },
+    {
+      "gitObject": "16d0914697ab44c0dec76672d923a38dde7eaa96",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/common/linux_errno.h"
+    },
+    {
+      "gitObject": "f4e3f4c6954541f18f49635d1031691cbfcf213b",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/common/vmm_types.h"
+    },
+    {
+      "gitObject": "3b514c0dc4d227f03825e1d717b1c52892415abd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu.h"
+    },
+    {
+      "gitObject": "0c0a1053d73c2f3a37999c03ddd0b22cdb6488dd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_exec.c"
+    },
+    {
+      "gitObject": "a61605d42529c15800a78ce83026f33a3fea488c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_fast_arm64.S"
+    },
+    {
+      "gitObject": "e7af7de6167571d6c57191d4c084a55a3bdda76c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_fast_decode.inc"
+    },
+    {
+      "gitObject": "591d164bab3a3c4cb3b6f547b4a69b9bbb03383d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_fast_layout.h"
+    },
+    {
+      "gitObject": "970c9ea310043ab6d221b8921ae451d6ebaa3b99",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_fast_ops.inc"
+    },
+    {
+      "gitObject": "a1274f7d1c13c253ddf157b9e3982f2b92b590af",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_fp_simd.c"
+    },
+    {
+      "gitObject": "f532dda588f1f1af11e69f1e8327c440deb1494a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_internal.h"
+    },
+    {
+      "gitObject": "56a482047bc98c7f39a4fb381f3329feebfba28f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_jit.inc"
+    },
+    {
+      "gitObject": "45faa6d2433845936540a702a2889dabf3ce03dd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_jit_memory.c"
+    },
+    {
+      "gitObject": "eff5981b3975ff1c166f20c738681ce683440ee5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_ldst.c"
+    },
+    {
+      "gitObject": "18b3e793cce682e63aa708593727747641dee78f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_pool.c"
+    },
+    {
+      "gitObject": "006f44665b4960b7d7491c793d337c949410b2d6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/cpu/cpu_sysreg.c"
+    },
+    {
+      "gitObject": "ef3371389d7d45db6593a146fd9e027347f3122c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/COPYING"
+    },
+    {
+      "gitObject": "4322122aecf1aecff317bd50334ba206dcb9ac41",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/COPYING.0BSD"
+    },
+    {
+      "gitObject": "c1cab75257dd2cd6241ff887275c75185d39fd31",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/config.h"
+    },
+    {
+      "gitObject": "bec69b4487cb161d6489573eab395d83c4c3c627",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/mythread.h"
+    },
+    {
+      "gitObject": "b10ffa7c3b182185d6f021d51888e93beebb037c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/sysdefs.h"
+    },
+    {
+      "gitObject": "d73f07255e4d1a3a7a7a332af007926f5a8e2e66",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/tuklib_common.h"
+    },
+    {
+      "gitObject": "b27251dc27657f2fccfe1955a0e8a203d3dbe24a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/tuklib_config.h"
+    },
+    {
+      "gitObject": "c4a781ac387c8f67f6e0baba81c4de49b8c1a66d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/tuklib_cpucores.c"
+    },
+    {
+      "gitObject": "edff9395e41ccae976bf9903cdf6900aa8ce18cb",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/tuklib_cpucores.h"
+    },
+    {
+      "gitObject": "bbb695dbd496fdb8c55726ebda24ec0a2da3280d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/common/tuklib_integer.h"
+    },
+    {
+      "gitObject": "6ca6e503d8a6eb0b49ff4ba66ca89b0fd014347b",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma.h"
+    },
+    {
+      "gitObject": "00499381426a8490704244a02a59e620ff5c1f9c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/base.h"
+    },
+    {
+      "gitObject": "fb737cbba49c7c0c15b28651124bfe2af9efc43e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/bcj.h"
+    },
+    {
+      "gitObject": "05b77e59aabbbd515ab0033cebfe9fea02c069da",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/block.h"
+    },
+    {
+      "gitObject": "e7a50ed3a3c3dc6c85049a62b35caa34c38d8ebd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/check.h"
+    },
+    {
+      "gitObject": "ea773946f1bb19c2fd8753823d7e6f0e5a843474",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/container.h"
+    },
+    {
+      "gitObject": "5ebacef815841ae3206b15c46aca1034f992df67",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/delta.h"
+    },
+    {
+      "gitObject": "e86809c4e395d71d2a7f0e8dfc40873906b98be2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/filter.h"
+    },
+    {
+      "gitObject": "6b14a2e2036c080eddd80feb03fa27baa5e46034",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/hardware.h"
+    },
+    {
+      "gitObject": "b17025e3d901663b7a44bdf988e93c2f83db6c45",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/index.h"
+    },
+    {
+      "gitObject": "68f9024eb3bc66561107d1767c8585828546ef0d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/index_hash.h"
+    },
+    {
+      "gitObject": "fec3e0dadb2332561697c8cb996b9d76d686f3dc",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/lzma12.h"
+    },
+    {
+      "gitObject": "a33fe46837602a8a5314505a3a660209fe4fdf91",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/stream_flags.h"
+    },
+    {
+      "gitObject": "db83389f3339c3f33954a7cb7249266abf0f204e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/version.h"
+    },
+    {
+      "gitObject": "6b049021b9090a913db9996f24ad90cb62e760af",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/api/lzma/vli.h"
+    },
+    {
+      "gitObject": "7734ace1856edce8c7b4936995189294ed13066b",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/check.c"
+    },
+    {
+      "gitObject": "16a56334211a1dd4dc232a0650fb6f00dfb17d4c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/check.h"
+    },
+    {
+      "gitObject": "4a0818f173004fa85dcf489135f8eec6c0e30f02",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/crc32_arm64.h"
+    },
+    {
+      "gitObject": "d8ba37ea8794f25dea18eb31c84eee8f0cae80bf",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/crc32_fast.c"
+    },
+    {
+      "gitObject": "e89c21a7b23d6bf64b221a3331fbb1d1618967d3",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/crc32_table_le.h"
+    },
+    {
+      "gitObject": "792d0f9488bd261eaba2a5b7f5f95ddd67764dc7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/crc64_fast.c"
+    },
+    {
+      "gitObject": "e40a8c82105ea391b76cf08b511c1c15adc04597",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/crc64_table_le.h"
+    },
+    {
+      "gitObject": "4897dfee49ae02e509eaac7d2dbb60192c53b114",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/crc_common.h"
+    },
+    {
+      "gitObject": "c067a3a693fa4af49025f6de4361c790a2b0fae1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/check/sha256.c"
+    },
+    {
+      "gitObject": "174b3b1dfebb184392b4395c87f8cefb661db283",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/alone_decoder.c"
+    },
+    {
+      "gitObject": "61ee24d97fe4a10232074739714c9f8945d1094e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/alone_decoder.h"
+    },
+    {
+      "gitObject": "da49345f909de1d2bc21d91aff7f463c59d808d0",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/auto_decoder.c"
+    },
+    {
+      "gitObject": "bbc9f5566c8bfc51fddf0975c5f419e437d7250d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/block_decoder.c"
+    },
+    {
+      "gitObject": "2cbf9ba6db832a49cc762dc1abbe0140f301240b",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/block_decoder.h"
+    },
+    {
+      "gitObject": "f0b2fbe54d8d3e50c613e93743c8b98226995d2c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/block_header_decoder.c"
+    },
+    {
+      "gitObject": "191f6d444aa60387cd4070049b43b3613cafee12",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/block_util.c"
+    },
+    {
+      "gitObject": "6e031a56c888c21be1a4577bb1b84abf57315e53",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/common.c"
+    },
+    {
+      "gitObject": "20af32f6d6cd9a322bce101674c7eb02a3d6d593",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/common.h"
+    },
+    {
+      "gitObject": "6c06c78ddc152bb30a62c30a76115a4922a06ec5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/filter_common.c"
+    },
+    {
+      "gitObject": "95f9fe27017bf78e3c9f23a12c40236358e0f4e5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/filter_common.h"
+    },
+    {
+      "gitObject": "cbdeb5858f6625d7fa1c5c70e9209540e8ee31e6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/filter_decoder.c"
+    },
+    {
+      "gitObject": "e610bc1f44ec243e3795614c0005067938f72688",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/filter_decoder.h"
+    },
+    {
+      "gitObject": "0f5d204d474e5c0d4a300526d8a4e778b3a87a15",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/filter_flags_decoder.c"
+    },
+    {
+      "gitObject": "4ce852b42c3da36252b8a8e99f4aa62182c4a299",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/hardware_cputhreads.c"
+    },
+    {
+      "gitObject": "3fbb5b1c74e8dc7b79d6b83117634985083fd1b9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/index.c"
+    },
+    {
+      "gitObject": "c06528b22c835e0c97edb84cb004a072ecf3fa3f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/index.h"
+    },
+    {
+      "gitObject": "a59e4fbf619a0cc02446f3956498135ab05cc0c1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/index_decoder.c"
+    },
+    {
+      "gitObject": "fa8dc4df129bd2dd933d03dabe3a813c4316e243",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/index_decoder.h"
+    },
+    {
+      "gitObject": "b7f1b6b58d1ac3ae592161dda20162a1fcdd5da6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/index_hash.c"
+    },
+    {
+      "gitObject": "eb018eb42b26922793de7287fc83941adb46a2da",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/outqueue.c"
+    },
+    {
+      "gitObject": "0e4e9141dab55947aabae99e476336d3a247cabb",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/outqueue.h"
+    },
+    {
+      "gitObject": "94004b74a165915c947b572beb8089b58d2dd024",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/stream_decoder.c"
+    },
+    {
+      "gitObject": "5803715374d614e4d71d4e7ca1e84aab139114af",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/stream_decoder.h"
+    },
+    {
+      "gitObject": "44696bd9fb40d7b3b2f7badf0ecdef15ab7744b1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/stream_decoder_mt.c"
+    },
+    {
+      "gitObject": "41b8dcb70d745729303e35f8cfc3b88d71c07aa8",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/stream_flags_common.c"
+    },
+    {
+      "gitObject": "28729dbcb6f286fd02a98559161c287fd8a0b238",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/stream_flags_common.h"
+    },
+    {
+      "gitObject": "522c98b6fd5cc8066e1450aec82893a721cc97f0",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/stream_flags_decoder.c"
+    },
+    {
+      "gitObject": "7fa5f47e10c47ab81de29a5eee1476d2c0acd631",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/vli_decoder.c"
+    },
+    {
+      "gitObject": "c8cb2ec10adeb5d8715552bf77d8188415d58f7b",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/common/vli_size.c"
+    },
+    {
+      "gitObject": "5dbe253b4b3ab3cb5924fd40d5c3bb1b3421200a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/delta/delta_common.c"
+    },
+    {
+      "gitObject": "bd0912769724d1ebdb6694098eafedebb39c0c9e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/delta/delta_common.h"
+    },
+    {
+      "gitObject": "9f0d49ca415a4544be8a9054a9e7f5baed19e2e2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/delta/delta_decoder.c"
+    },
+    {
+      "gitObject": "e2268ed44e72645a1493add90cc2280fb3937764",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/delta/delta_decoder.h"
+    },
+    {
+      "gitObject": "e54721a84665652df0e0fdb9a39c9296de636fa8",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/delta/delta_private.h"
+    },
+    {
+      "gitObject": "6dc4cefb767973e3fc0763af26eaa43dac4b6034",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lz/lz_decoder.c"
+    },
+    {
+      "gitObject": "2698e0167fcc84b4d4e579fbc7bac2c4b4782122",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lz/lz_decoder.h"
+    },
+    {
+      "gitObject": "164897ad1333abd6c7c90e191b9b44c392f72744",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lzma/lzma2_decoder.c"
+    },
+    {
+      "gitObject": "cdd8b463abfdce5b8219eec74e4444baa33b4878",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lzma/lzma2_decoder.h"
+    },
+    {
+      "gitObject": "49d9516bd1930a5840ece57a26dcdcf66acd8dff",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lzma/lzma_common.h"
+    },
+    {
+      "gitObject": "2088a2faa54eaebdd750d9e6293dee35b69194e1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lzma/lzma_decoder.c"
+    },
+    {
+      "gitObject": "09aa16eacb2bc85e0a083a30bc6caecb69d79641",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/lzma/lzma_decoder.h"
+    },
+    {
+      "gitObject": "ac4dbe196f5010fb8729a8dbbc0639767f7ca482",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/rangecoder/range_common.h"
+    },
+    {
+      "gitObject": "bcc53dbe192a84cefdc0238ff9dad9615f6a702a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/rangecoder/range_decoder.h"
+    },
+    {
+      "gitObject": "f9d9c08b3c4238f71b96f12b57882a6753774ef3",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/arm.c"
+    },
+    {
+      "gitObject": "2ec10d937fbdea7ead44ebc1e4af40a6cd035529",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/arm64.c"
+    },
+    {
+      "gitObject": "368b51c7fea9015b0d4fb9a73aa9509ef7f6db4a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/armthumb.c"
+    },
+    {
+      "gitObject": "2a4aaebb47207864ffb05f845a3a786b7697ea5c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/ia64.c"
+    },
+    {
+      "gitObject": "ea47d14d4c3f8c3a4691f603fddf3b93dde2729a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/powerpc.c"
+    },
+    {
+      "gitObject": "bc97ebdbb0fbfa60723c82b1824d754a08765206",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/riscv.c"
+    },
+    {
+      "gitObject": "48ae90dfc0934b573b017195ac7056608573d586",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/simple_coder.c"
+    },
+    {
+      "gitObject": "2b762d50071d0ea842e5e4c31f8e41a5502b34c9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/simple_coder.h"
+    },
+    {
+      "gitObject": "d9820ee8ed2345c55d2d2da05584bc1385a6f834",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/simple_decoder.c"
+    },
+    {
+      "gitObject": "2ae87bb863288e361d83ce8cf78e52ce957f7412",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/simple_decoder.h"
+    },
+    {
+      "gitObject": "7aa360ff49e8ae9882779d04a2c265e6993c36d5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/simple_private.h"
+    },
+    {
+      "gitObject": "1fa4850458e8085a3c6cfe8f05325748a42127d4",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/sparc.c"
+    },
+    {
+      "gitObject": "dffa7863131ae98cd91a671ec5cd1f74ed561602",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/xz/src/liblzma/simple/x86.c"
+    },
+    {
+      "gitObject": "75800288cc243f164b9d130f125e2ffae28f8e39",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/LICENSE"
+    },
+    {
+      "gitObject": "5e8995501090fd631c0773e2c5ec233e7acc05e6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/allocations.h"
+    },
+    {
+      "gitObject": "f452f0889142cb0db6c4db8b74dfc34f5343a22e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/bits.h"
+    },
+    {
+      "gitObject": "3b7ad483d9e978537679e8b00796ba169295dfe7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/bitstream.h"
+    },
+    {
+      "gitObject": "1f7da50e6da9fb6269cb56550a12271938759dc1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/compiler.h"
+    },
+    {
+      "gitObject": "3f15d560f0ccf9b9aa259a4c080bb04e6359d4aa",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/cpu.h"
+    },
+    {
+      "gitObject": "9d0b7d229c14ca63dc365c53b2089570ae958e43",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/debug.c"
+    },
+    {
+      "gitObject": "36059821af0452f610c8d042a89d168c9b471edc",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/debug.h"
+    },
+    {
+      "gitObject": "e2173afb0a8b0c8c070033ac404f830157c27c6a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/entropy_common.c"
+    },
+    {
+      "gitObject": "7e7f24f6756535cf379251987e49421a2341df5e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/error_private.c"
+    },
+    {
+      "gitObject": "9dcc8595123cd70c8e3a7808ab36da8402141d08",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/error_private.h"
+    },
+    {
+      "gitObject": "180f47e27cd00e8a5fbfa107de59139994c8975c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/fse.h"
+    },
+    {
+      "gitObject": "bab692b77eff573eace1249fdbd6b901fe94e549",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/fse_decompress.c"
+    },
+    {
+      "gitObject": "4b142c4f996c1f9cc77d38270091f5948d049aa2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/huf.h"
+    },
+    {
+      "gitObject": "e66a2eaeb27c7ec80def54bd4dee50c48ecf308d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/mem.h"
+    },
+    {
+      "gitObject": "860734141dfbd934ea104aae98b6e7675e8b8ffb",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/portability_macros.h"
+    },
+    {
+      "gitObject": "3d2dc81219282edfbed1bfb971440bf5c4170b93",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/swipterm_zstd_namespace.h"
+    },
+    {
+      "gitObject": "052cd522824b1eb0fa04d5d87e3c27fdc8e069a3",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/xxhash.c"
+    },
+    {
+      "gitObject": "b6af402fdf4c9a39207974448a0525e20631c115",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/xxhash.h"
+    },
+    {
+      "gitObject": "f62e3c8221b06a84bbc79906666caecb527e5ecf",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/zstd_common.c"
+    },
+    {
+      "gitObject": "8a9c7cc5313ad8c507f456e43f2b3afaad374673",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/zstd_deps.h"
+    },
+    {
+      "gitObject": "fbc960bec0e2233699bf85504313e43ab009caa3",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/zstd_internal.h"
+    },
+    {
+      "gitObject": "d8eec100758fa4ade9e502e77c1e1a8c58026304",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/common/zstd_trace.h"
+    },
+    {
+      "gitObject": "f85dd0beea060e3358099b94e5bd39d480e3a2cd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/huf_decompress.c"
+    },
+    {
+      "gitObject": "309ec0d03642a1372aa9130eed51bc56d9d67ab5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/zstd_ddict.c"
+    },
+    {
+      "gitObject": "c4ca8877a077c84d97c095481175f12de03860db",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/zstd_ddict.h"
+    },
+    {
+      "gitObject": "9eb98327ef3b3d177c2137be5d3d10a372bc10d9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/zstd_decompress.c"
+    },
+    {
+      "gitObject": "862785a49c6853024d17df57c658c18566e56029",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/zstd_decompress_block.c"
+    },
+    {
+      "gitObject": "ab152404ba057a2e22abd669951a435e6b3fddc9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/zstd_decompress_block.h"
+    },
+    {
+      "gitObject": "e4bffdbc6cf219c0cf1f205bd80328e8cbc5138c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/decompress/zstd_decompress_internal.h"
+    },
+    {
+      "gitObject": "b8c0644a7ec6533916e06aa8392a2727cbe55573",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/zstd.h"
+    },
+    {
+      "gitObject": "2028e15e7d5978128ff555be7b6420f43ef62dc7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/deps/zstd/lib/zstd_errors.h"
+    },
+    {
+      "gitObject": "8ddfbf27d890f99c6bed6ddab53994212118cefc",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/archive_import.c"
+    },
+    {
+      "gitObject": "93c75ea45438d4680c37f9fdf69209b762419452",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/archive_stream.c"
+    },
+    {
+      "gitObject": "221d31c52ef8e68dfda6d8919bedbc9c3a9a9c10",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/boot_resolver.c"
+    },
+    {
+      "gitObject": "553a999ff72f40d00d25dfc6e38aed0d9ca8b3f0",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/decompress.c"
+    },
+    {
+      "gitObject": "da560cfb120f16ca43c318e00e02314c3e0ac92f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/ext4_format.h"
+    },
+    {
+      "gitObject": "4e21f7b8e3ce92a39610cd9997487a5106dfac3e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/ext4_reader.c"
+    },
+    {
+      "gitObject": "906a6c76522c7691c6b9bab9370fb1245443f2a7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/ext4_writer.c"
+    },
+    {
+      "gitObject": "51ba5b9fdd2a7aed0863a0a20eaca2959606ef0d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/host_internal.h"
+    },
+    {
+      "gitObject": "9ca32d31a09a3b5f7a1e8c6e68887b60a792b00e",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/host_util.h"
+    },
+    {
+      "gitObject": "9570d4430a32f180b0d324311ceab72feeacd449",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/module_index.c"
+    },
+    {
+      "gitObject": "abf9fd90e43c506b66610dec43fa5f910da04d17",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/network.c"
+    },
+    {
+      "gitObject": "ba09b95d4e45ce04ce96ce3073077905207ceadd",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/network.h"
+    },
+    {
+      "gitObject": "cc526095168e3b6ef77624e8ad41f2bba411a5b2",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/root_export.c"
+    },
+    {
+      "gitObject": "053eaac9442d8b69cc463a464cad977e9a0f6e91",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/host/vmm_api.c"
+    },
+    {
+      "gitObject": "c60f5a3c7fa39bbe7d22d95f4535ce41de9787db",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/include/CSwiptermKit/CSwiptermKit.c"
+    },
+    {
+      "gitObject": "f3e0455c5bb7dff6ea067d5ed44a385d7b03dbfe",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/include/CSwiptermKit/swipterm.h"
+    },
+    {
+      "gitObject": "785c33d4b56a1715314edecbc0126162321d3b12",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/mmu/mmu.c"
+    },
+    {
+      "gitObject": "e5866b56909ebda18ae0b433a764658fc191d6d0",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/mmu/mmu.h"
+    },
+    {
+      "gitObject": "f8a2ca4869ef79fa8f1a4fee6ec34a83fa38cdd8",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_balloon_rng.c"
+    },
+    {
+      "gitObject": "154de54ae74f1608f6551b6ff93f0fc4067248c4",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_blk.c"
+    },
+    {
+      "gitObject": "b3f5b280ce5e6a5c9114faf75f0412c872c28ec9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_fs.c"
+    },
+    {
+      "gitObject": "f5fa51dec84ad1516bb386415ab6209ce71db253",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_internal.h"
+    },
+    {
+      "gitObject": "2cb3e6d0b72e0b440284f24fe20925c594cc06b6",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_mmio.c"
+    },
+    {
+      "gitObject": "ddfbd9857b185d499a04d18315e07aedf88a2a9c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_mmio.h"
+    },
+    {
+      "gitObject": "ca4e682b0e2373ccd2326d228dcaefa104d5a983",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_net.c"
+    },
+    {
+      "gitObject": "ae04955decbc1d0c4df0cd607e4aedce8697ba5c",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "VMM/virtio/virtio_vsock.c"
+    },
+    {
+      "gitObject": "c8e4b2e29a3448ef7073786a3e62e3b14b932fc1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "go.mod"
+    },
+    {
+      "gitObject": "6b061eb63d243bf9cbf7d9343cf03a0fcb2149af",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "go.sum"
+    },
+    {
+      "gitObject": "b24972e0d509d5fd2ed6be92ff46f3ca19ef7d25",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/artifact/artifact.go"
+    },
+    {
+      "gitObject": "e68318433db13dc07d55566981f1c7b14f7b61a7",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/build_guest/build.go"
+    },
+    {
+      "gitObject": "5581203a64e9b13aa7e3c291ab6c1bfe103eee2f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/build_guest/main.go"
+    },
+    {
+      "gitObject": "14d4e7425799c732c7dc70d32ddafd33fbfed914",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/build_kernel/Dockerfile"
+    },
+    {
+      "gitObject": "0c84f10b6682a615909a9228229baac69145243a",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/build_kernel/main.go"
+    },
+    {
+      "gitObject": "7be50ccbb0cc84f9c06ae5e50c39ce0fb5e3fe5d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/build_libswipterm/kernel.go"
+    },
+    {
+      "gitObject": "8b7bf5eb4ea65c44a827d036ef4dde0aaea46811",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/build_libswipterm/main.go"
+    },
+    {
+      "gitObject": "17c60a16b3827fa594c8864585ea92f170fc5e66",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cmd/release/main.go"
+    },
+    {
+      "gitObject": "607be4dfe6fbfe832b12f5e7b8885d3d91c13140",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/cpio/cpio.go"
+    },
+    {
+      "gitObject": "4c8170025d3732fbfc8b1450f054ff9feb8f87b1",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/elf2macho/image.go"
+    },
+    {
+      "gitObject": "57633aa386beee731fa5512b256a1dd459544471",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/elf2macho/macho.go"
+    },
+    {
+      "gitObject": "33a832d148121d152e0892b0d401944dbb553675",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/elf2macho/relocate.go"
+    },
+    {
+      "gitObject": "ac16d92c18ced237ccc82820bc3c0fa085e92140",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/connection.go"
+    },
+    {
+      "gitObject": "bbde56269d14897905556fb0b2fa1524350b11e3",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/device_pairing.go"
+    },
+    {
+      "gitObject": "520c07a4e87491c5a1fe5ae2597de0ded0af65df",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/dhcp4.go"
+    },
+    {
+      "gitObject": "fd1bebcd52a5aaaa740988ee2473771f059f9790",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/dns.go"
+    },
+    {
+      "gitObject": "9e6527070587ef8e07d2d9113f3b0036b2b68b86",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/handler.go"
+    },
+    {
+      "gitObject": "76aa1348500849c05278a521c3451013613ad8d9",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/mirror.go"
+    },
+    {
+      "gitObject": "2e21211acbaa95ec4c554732543683fd51cdf5b5",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/mirror_udp.go"
+    },
+    {
+      "gitObject": "c5b0ccf444f4fe622775bf467635ba5557871b2d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/stack.go"
+    },
+    {
+      "gitObject": "cd656c5d1426ea6eae7777a2ed9412405f6ae211",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/netstack/status.go"
+    },
+    {
+      "gitObject": "737396c3124511f88a18ba550dab850e0040fb7d",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/tool/tool.go"
+    },
+    {
+      "gitObject": "5f2e45d38836a534138a3e4976871a68ad4ed865",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "internal/vmm/network.go"
+    },
+    {
+      "gitObject": "ef3020a89653c64eccfbfc23df832e82d844727f",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "libswipterm/http.go"
+    },
+    {
+      "gitObject": "5ae5001490d52517e1155cd2031e48d54817d349",
+      "kind": "blob",
+      "mode": "100644",
+      "path": "libswipterm/network.go"
+    }
+  ],
+  "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+}

@@ -1,0 +1,10 @@
+{
+  "authorization": "Explicit parent /root one-dispatch approval in this conversation; no rerun/replacement/fallback",
+  "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 -c 'import hashlib,os,pathlib,sys; p=pathlib.Path('\"'\"'/Users/m1/builds/hanlin-linux-benchmark-0804-qualification-ff770f81/dispatch_guard.py'\"'\"'); assert hashlib.sha256(p.read_bytes()).hexdigest()==\"df4d0e32cb9fa33e8dfaada98084106bab355d6fd40f5a0f799e250421b58ab4\", \"dispatch guard changed\"; os.execv(sys.executable,[sys.executable,str(p),\"--receipt\",'\"'\"'/Users/m1/builds/hanlin-linux-benchmark-0804-qualification-ff770f81/preflight-live-r1.json'\"'\"',\"--execute-authorized-once\"])'",
+  "executedControllerCommit": "17ada23a476757a50d21fab56912ec35a18dd911",
+  "expectedGuardSHA256": "df4d0e32cb9fa33e8dfaada98084106bab355d6fd40f5a0f799e250421b58ab4",
+  "host": "host_4b47bdb65d00e49d",
+  "jobID": "job_81c4639dbc87",
+  "liveReceipt": "/Users/m1/builds/hanlin-linux-benchmark-0804-qualification-ff770f81/preflight-live-r1.json",
+  "outerTimeoutSeconds": 960
+}

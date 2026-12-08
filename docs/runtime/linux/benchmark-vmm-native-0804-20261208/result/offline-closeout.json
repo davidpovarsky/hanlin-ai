@@ -1,0 +1,1380 @@
+{
+  "allRawArtifactsRehashed": true,
+  "at": "2026-12-08T17:05:19.355426+00:00",
+  "binaryIdentities": {
+    "native": {
+      "bytes": 35142200,
+      "path": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b"
+    },
+    "vmm": {
+      "bytes": 13930288,
+      "path": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC",
+      "sha256": "ab8dcdef8ebbf70271b9da80bccc90b757aa690532f7aa0ee3d4587bedda7d53"
+    }
+  },
+  "eligibleToChangeRouting": false,
+  "energy": "UNAVAILABLE",
+  "executedSourceCommit": "17ada23a476757a50d21fab56912ec35a18dd911",
+  "formalComparisons": [],
+  "hostConditionSnapshots": 35,
+  "intakeSHA256": "4993d56bb8c9b86a0ebbce21102f8ff753f313f4243a04254a2778d1ce78e882",
+  "maxObservedAllocatedBytes": 960880640,
+  "maxObservedGroupRSSBytes": 882458624,
+  "minimumObservedFreeDiskBytes": 65025974272,
+  "minimumObservedMemoryFreePercent": 66,
+  "nativeBindingSHA256": "e3e5127d824ead7f1ce48c7e014ee3868376f97259f6d9fe1cd60598dd917e88",
+  "newCollectorRunByThisAuditor": false,
+  "newNativeExecutionByThisAuditor": false,
+  "ownedIdentityCount": 153,
+  "ownedIdentityObservation": [
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-21-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81033,
+      "pid": 81034,
+      "ppid": 81033,
+      "rss_bytes": 147357696,
+      "started": "Tue Dec 8 17:52:23 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-21-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-21-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81033,
+      "pid": 81033,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:23 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-28-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81221,
+      "pid": 81222,
+      "ppid": 81221,
+      "rss_bytes": 250691584,
+      "started": "Tue Dec 8 17:52:46 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-28-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-28-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81221,
+      "pid": 81221,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:46 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-00-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80539,
+      "pid": 80540,
+      "ppid": 80539,
+      "rss_bytes": 152256512,
+      "started": "Tue Dec 8 17:51:11 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-00-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-00-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80539,
+      "pid": 80539,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:11 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-34-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81412,
+      "pid": 81413,
+      "ppid": 81412,
+      "rss_bytes": 160989184,
+      "started": "Tue Dec 8 17:53:05 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-34-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-34-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81412,
+      "pid": 81412,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:53:05 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-06-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80666,
+      "pid": 80667,
+      "ppid": 80666,
+      "rss_bytes": 257425408,
+      "started": "Tue Dec 8 17:51:31 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-06-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-06-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80666,
+      "pid": 80666,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:31 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-20-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81004,
+      "pid": 81005,
+      "ppid": 81004,
+      "rss_bytes": 377061376,
+      "started": "Tue Dec 8 17:52:19 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-20-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-20-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81004,
+      "pid": 81004,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:19 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-10-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80760,
+      "pid": 80761,
+      "ppid": 80760,
+      "rss_bytes": 156352512,
+      "started": "Tue Dec 8 17:51:44 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-10-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-10-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80760,
+      "pid": 80760,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:44 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-05-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80643,
+      "pid": 80644,
+      "ppid": 80643,
+      "rss_bytes": 161251328,
+      "started": "Tue Dec 8 17:51:29 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-05-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-05-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80643,
+      "pid": 80643,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:29 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-13-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80825,
+      "pid": 80826,
+      "ppid": 80825,
+      "rss_bytes": 144359424,
+      "started": "Tue Dec 8 17:51:54 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-13-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-13-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80825,
+      "pid": 80825,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:54 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-14-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80851,
+      "pid": 80852,
+      "ppid": 80851,
+      "rss_bytes": 296140800,
+      "started": "Tue Dec 8 17:51:58 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-14-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-14-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80851,
+      "pid": 80851,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:58 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-32-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81311,
+      "pid": 81312,
+      "ppid": 81311,
+      "rss_bytes": 298811392,
+      "started": "Tue Dec 8 17:52:59 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-32-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-32-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81311,
+      "pid": 81311,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:59 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-09-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80734,
+      "pid": 80735,
+      "ppid": 80734,
+      "rss_bytes": 377389056,
+      "started": "Tue Dec 8 17:51:40 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-09-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-09-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80734,
+      "pid": 80734,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:40 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-27-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81171,
+      "pid": 81172,
+      "ppid": 81171,
+      "rss_bytes": 141017088,
+      "started": "Tue Dec 8 17:52:41 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-27-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-27-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81171,
+      "pid": 81171,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:41 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-22-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81047,
+      "pid": 81048,
+      "ppid": 81047,
+      "rss_bytes": 147275776,
+      "started": "Tue Dec 8 17:52:24 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-22-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-22-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81047,
+      "pid": 81047,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:24 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-06-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80658,
+      "pid": 80659,
+      "ppid": 80658,
+      "rss_bytes": 167739392,
+      "started": "Tue Dec 8 17:51:30 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-06-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-06-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80658,
+      "pid": 80658,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:30 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-08-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80703,
+      "pid": 80704,
+      "ppid": 80703,
+      "rss_bytes": 160890880,
+      "started": "Tue Dec 8 17:51:37 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-08-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-08-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80703,
+      "pid": 80703,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:37 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-13-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80833,
+      "pid": 80834,
+      "ppid": 80833,
+      "rss_bytes": 159105024,
+      "started": "Tue Dec 8 17:51:56 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-13-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-13-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80833,
+      "pid": 80833,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:56 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-02-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80577,
+      "pid": 80578,
+      "ppid": 80577,
+      "rss_bytes": 296910848,
+      "started": "Tue Dec 8 17:51:18 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-02-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-02-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80577,
+      "pid": 80577,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:18 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-03-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80603,
+      "pid": 80604,
+      "ppid": 80603,
+      "rss_bytes": 170672128,
+      "started": "Tue Dec 8 17:51:22 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-03-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-03-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80603,
+      "pid": 80603,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:22 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-22-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81052,
+      "pid": 81053,
+      "ppid": 81052,
+      "rss_bytes": 377372672,
+      "started": "Tue Dec 8 17:52:25 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-22-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-22-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81052,
+      "pid": 81052,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:25 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-15-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80871,
+      "pid": 80872,
+      "ppid": 80871,
+      "rss_bytes": 154451968,
+      "started": "Tue Dec 8 17:52:03 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-15-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-15-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80871,
+      "pid": 80871,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:03 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-19-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80957,
+      "pid": 80958,
+      "ppid": 80957,
+      "rss_bytes": 377126912,
+      "started": "Tue Dec 8 17:52:14 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-19-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-19-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80957,
+      "pid": 80957,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:14 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-24-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81081,
+      "pid": 81082,
+      "ppid": 81081,
+      "rss_bytes": 158793728,
+      "started": "Tue Dec 8 17:52:31 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-24-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-24-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81081,
+      "pid": 81081,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:31 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-31-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81287,
+      "pid": 81288,
+      "ppid": 81287,
+      "rss_bytes": 148242432,
+      "started": "Tue Dec 8 17:52:57 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-31-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-31-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81287,
+      "pid": 81287,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:57 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80779,
+      "pid": 80780,
+      "ppid": 80779,
+      "rss_bytes": 168329216,
+      "started": "Tue Dec 8 17:51:47 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-11-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80779,
+      "pid": 80779,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:47 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-16-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80894,
+      "pid": 80895,
+      "ppid": 80894,
+      "rss_bytes": 377274368,
+      "started": "Tue Dec 8 17:52:05 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-16-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-16-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80894,
+      "pid": 80894,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:05 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-16-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80888,
+      "pid": 80889,
+      "ppid": 80888,
+      "rss_bytes": 155172864,
+      "started": "Tue Dec 8 17:52:04 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-16-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-16-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80888,
+      "pid": 80888,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:04 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-18-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80937,
+      "pid": 80938,
+      "ppid": 80937,
+      "rss_bytes": 147521536,
+      "started": "Tue Dec 8 17:52:11 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-18-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-18-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80937,
+      "pid": 80937,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:11 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-32-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81298,
+      "pid": 81299,
+      "ppid": 81298,
+      "rss_bytes": 161136640,
+      "started": "Tue Dec 8 17:52:58 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-32-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-32-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81298,
+      "pid": 81298,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:58 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-30-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81262,
+      "pid": 81263,
+      "ppid": 81262,
+      "rss_bytes": 225968128,
+      "started": "Tue Dec 8 17:52:53 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-30-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-30-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81262,
+      "pid": 81262,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:53 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-29-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81242,
+      "pid": 81243,
+      "ppid": 81242,
+      "rss_bytes": 147259392,
+      "started": "Tue Dec 8 17:52:50 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-29-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-29-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81242,
+      "pid": 81242,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:50 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-27-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81202,
+      "pid": 81203,
+      "ppid": 81202,
+      "rss_bytes": 164495360,
+      "started": "Tue Dec 8 17:52:43 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-27-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-27-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81202,
+      "pid": 81202,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:43 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-25-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81105,
+      "pid": 81106,
+      "ppid": 81105,
+      "rss_bytes": 377389056,
+      "started": "Tue Dec 8 17:52:34 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-25-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-25-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81105,
+      "pid": 81105,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:34 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-00-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80532,
+      "pid": 80533,
+      "ppid": 80532,
+      "rss_bytes": 159399936,
+      "started": "Tue Dec 8 17:51:10 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-00-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-00-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80532,
+      "pid": 80532,
+      "ppid": 80209,
+      "rss_bytes": 1064960,
+      "started": "Tue Dec 8 17:51:10 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-26-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81127,
+      "pid": 81128,
+      "ppid": 81127,
+      "rss_bytes": 158105600,
+      "started": "Tue Dec 8 17:52:38 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-26-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-26-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81127,
+      "pid": 81127,
+      "ppid": 80209,
+      "rss_bytes": 1064960,
+      "started": "Tue Dec 8 17:52:38 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-28-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81216,
+      "pid": 81217,
+      "ppid": 81216,
+      "rss_bytes": 172802048,
+      "started": "Tue Dec 8 17:52:45 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-28-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-28-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81216,
+      "pid": 81216,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:45 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-04-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80622,
+      "pid": 80623,
+      "ppid": 80622,
+      "rss_bytes": 296370176,
+      "started": "Tue Dec 8 17:51:24 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-04-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-04-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80622,
+      "pid": 80622,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:24 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-33-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81398,
+      "pid": 81399,
+      "ppid": 81398,
+      "rss_bytes": 159563776,
+      "started": "Tue Dec 8 17:53:04 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-33-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-33-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81398,
+      "pid": 81398,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:53:04 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-19-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80967,
+      "pid": 80969,
+      "ppid": 80967,
+      "rss_bytes": 160890880,
+      "started": "Tue Dec 8 17:52:16 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-19-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-19-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80967,
+      "pid": 80967,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:16 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-17-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80926,
+      "pid": 80927,
+      "ppid": 80926,
+      "rss_bytes": 147505152,
+      "started": "Tue Dec 8 17:52:10 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-17-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-17-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80926,
+      "pid": 80926,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:10 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-24-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81087,
+      "pid": 81088,
+      "ppid": 81087,
+      "rss_bytes": 377208832,
+      "started": "Tue Dec 8 17:52:32 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-24-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-24-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81087,
+      "pid": 81087,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:32 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-01-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80560,
+      "pid": 80561,
+      "ppid": 80560,
+      "rss_bytes": 161136640,
+      "started": "Tue Dec 8 17:51:16 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-01-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-01-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80560,
+      "pid": 80560,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:16 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-31-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81281,
+      "pid": 81282,
+      "ppid": 81281,
+      "rss_bytes": 139821056,
+      "started": "Tue Dec 8 17:52:55 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-31-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-31-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81281,
+      "pid": 81281,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:55 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-17-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80920,
+      "pid": 80921,
+      "ppid": 80920,
+      "rss_bytes": 377372672,
+      "started": "Tue Dec 8 17:52:08 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-17-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-17-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80920,
+      "pid": 80920,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:08 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-10-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80767,
+      "pid": 80768,
+      "ppid": 80767,
+      "rss_bytes": 151601152,
+      "started": "Tue Dec 8 17:51:45 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-10-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-10-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80767,
+      "pid": 80767,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:45 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-02-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80572,
+      "pid": 80573,
+      "ppid": 80572,
+      "rss_bytes": 148537344,
+      "started": "Tue Dec 8 17:51:17 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-02-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-02-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80572,
+      "pid": 80572,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:17 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-18-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80942,
+      "pid": 80943,
+      "ppid": 80942,
+      "rss_bytes": 284393472,
+      "started": "Tue Dec 8 17:52:12 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-18-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-18-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80942,
+      "pid": 80942,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:12 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-30-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81253,
+      "pid": 81254,
+      "ppid": 81253,
+      "rss_bytes": 170770432,
+      "started": "Tue Dec 8 17:52:51 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-30-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-30-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81253,
+      "pid": 81253,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:51 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-23-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81064,
+      "pid": 81065,
+      "ppid": 81064,
+      "rss_bytes": 152043520,
+      "started": "Tue Dec 8 17:52:28 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-23-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-23-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81064,
+      "pid": 81064,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:28 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-25-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81111,
+      "pid": 81112,
+      "ppid": 81111,
+      "rss_bytes": 158908416,
+      "started": "Tue Dec 8 17:52:37 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-25-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-25-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81111,
+      "pid": 81111,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:37 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-05-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80634,
+      "pid": 80635,
+      "ppid": 80634,
+      "rss_bytes": 377225216,
+      "started": "Tue Dec 8 17:51:27 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-05-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-05-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80634,
+      "pid": 80634,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:27 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-03-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80593,
+      "pid": 80594,
+      "ppid": 80593,
+      "rss_bytes": 141721600,
+      "started": "Tue Dec 8 17:51:20 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-03-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-03-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80593,
+      "pid": 80593,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:20 2026"
+    },
+    {
+      "command": "(swift-frontend)",
+      "pgid": 80240,
+      "pid": 80240,
+      "ppid": 80238,
+      "rss_bytes": 4718592,
+      "started": "Tue Dec 8 17:50:51 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/git clone -c core.symlinks=true -c core.fsmonitor=false -c core.longpaths=true --mirror https://github.com/swipt-automation/SwiptermKit.git /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/spm-cache/repositories/SwiptermKit-6a01125a --progress",
+      "pgid": 80260,
+      "pid": 80260,
+      "ppid": 80238,
+      "rss_bytes": 4833280,
+      "started": "Tue Dec 8 17:50:52 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git remote-https origin https://github.com/swipt-automation/SwiptermKit.git",
+      "pgid": 80260,
+      "pid": 80261,
+      "ppid": 80260,
+      "rss_bytes": 4046848,
+      "started": "Tue Dec 8 17:50:52 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git-remote-https origin https://github.com/swipt-automation/SwiptermKit.git",
+      "pgid": 80260,
+      "pid": 80262,
+      "ppid": 80261,
+      "rss_bytes": 8257536,
+      "started": "Tue Dec 8 17:50:52 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/tmp/TemporaryDirectory.y4g52m/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.2.0 -module-cache-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/swift-cache /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Package.swift -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/tmp/TemporaryDirectory.bYdtlm/swiptermkit-manifest",
+      "pgid": 80296,
+      "pid": 80296,
+      "ppid": 80238,
+      "rss_bytes": 4390912,
+      "started": "Tue Dec 8 17:50:53 2026"
+    },
+    {
+      "command": "unzip /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework.zip -d /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/artifacts/extract/swiptermkit/LibSwiptermKernel/93DB2CCD-EF01-4495-960B-3A7F4189342D",
+      "pgid": 80308,
+      "pid": 80308,
+      "ppid": 80238,
+      "rss_bytes": 2916352,
+      "started": "Tue Dec 8 17:50:54 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache",
+      "pgid": 80317,
+      "pid": 80317,
+      "ppid": 80238,
+      "rss_bytes": 24592384,
+      "started": "Tue Dec 8 17:50:55 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-pcm -module-name Darwin -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/Darwin-9ADSI3SF423G9LJW15UPN1MA5.pcm -direct-clang-cc1-module-build /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.modulemap -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos14.0 -clang-target arm64-apple-macos27.0 -Xcc -cc1 -Xcc -fansi-escape-codes -Xcc -ferror-limit -Xcc 19 -Xcc -fcolor-diagnostics -Xcc -fsystem-module -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/DarwinFoundation2.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/DarwinFoundation3.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/DarwinFoundation1.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang/include/module.modulemap -Xcc -disable-free -Xcc -finclude-tree-preserve-pch-path -Xcc -emit-module -Xcc -x -Xcc objective-c -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.modulemap -Xcc -target-abi -Xcc darwinpcs -Xcc -target-cpu -Xcc apple-m1 -Xcc -target-feature -Xcc +v8.5a -Xcc -target-feature -Xcc +aes -Xcc -target-feature -Xcc +altnzcv -Xcc -target-feature -Xcc +ccdp -Xcc -target-feature -Xcc +ccpp -Xcc -target-feature -Xcc +complxnum -Xcc -target-feature -Xcc +crc -Xcc -target-feature -Xcc +dotprod -Xcc -target-feature -Xcc +flagm -Xcc -target-feature -Xcc +fp-armv8 -Xcc -target-feature -Xcc +fp16fml -Xcc -target-feature -Xcc +fptoint -Xcc -target-feature -Xcc +fullfp16 -Xcc -target-feature -Xcc +jsconv -Xcc -target-feature -Xcc +lse -Xcc -target-feature -Xcc +neon -Xcc -target-feature -Xcc +pauth -Xcc -target-feature -Xcc +perfmon -Xcc -target-feature -Xcc +predres -Xcc -target-feature -Xcc +ras -Xcc -target-feature -Xcc +rcpc -Xcc -target-feature -Xcc +rdm -Xcc -target-feature -Xcc +sb -Xcc -target-feature -Xcc +sha2 -Xcc -target-feature -Xcc +sha3 -Xcc -target-feature -Xcc +specrestrict -Xcc -target-feature -Xcc +ssbs -Xcc -triple -Xcc arm64-apple-macosx27.0.0 -Xcc -target-linker-version -Xcc 1166.2 -Xcc -target-sdk-version=27.0 -Xcc -fmodules-validate-system-headers -Xcc -fno-modules-prune-non-affecting-module-map-files -Xcc -fno-modulemap-allow-subdirectory-search -Xcc -isysroot -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -Xcc -resource-dir -Xcc /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang -Xcc -fmodule-format=obj -Xcc -fmodule-file=_Builtin_inttypes=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_inttypes-5ABYEGUEBLLXPJI2GLZTLACO2.pcm -Xcc -fmodule-file=_Builtin_limits=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_limits-55HVAD863NREYCL2IZDOGT0W1.pcm -Xcc -fmodule-file=_Builtin_stdarg=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stdarg-62T5UXKEEXF5PDFKKCT4O6S39.pcm -Xcc -fmodule-file=_Builtin_stdbool=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stdbool-C7DEBKF551BZNZFJCR67HAII1.pcm -Xcc -fmodule-file=_Builtin_stddef=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stddef-VRO81VF8U8N9H2FWAEMW3VTX.pcm -Xcc -fmodule-file=_Builtin_stdint=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stdint-6E7MMEWSGSJ6SH2COFW12SUK5.pcm -Xcc -fmodule-file=_DarwinFoundation1=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_DarwinFoundation1-2H907171JTG32F8FJRB1WMM3T.pcm -Xcc -fmodule-file=_DarwinFoundation2=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_DarwinFoundation2-4IZ0AW8SNK0NUQH5FDS3KPY8I.pcm -Xcc -fmodule-file=_DarwinFoundation3=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_DarwinFoundation3-BN1X3N2RM3W9HHRD6Z0L86E4R.pcm -Xcc -isystem -Xcc /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang/include -Xcc -internal-externc-isystem -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fapinotes-swift-version=6 -Xcc -iapinotes-modules -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/lib/swift/apinotes -Xcc -iapinotes-modules -Xcc /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/apinotes -Xcc -std=gnu11 -Xcc -fexperimental-late-parse-attributes -Xcc -fapinotes-modules -Xcc -fexperimental-bounds-safety-attributes -Xcc -fexceptions -Xcc -fskip-odr-check-in-gmf -Xcc -fmodules -Xcc -fmodule-name=Darwin -Xcc -fmodules-search-all -Xcc -fno-implicit-modules -Xcc -fretain-comments-from-system-headers -Xcc -fobjc-exceptions -Xcc -fmax-type-align=16 -Xcc -fstack-check -Xcc -fmodule-feature -Xcc swift -Xcc -fno-odr-hash-protocols -Xcc -pic-level -Xcc 2 -Xcc -disable-objc-default-synthesize-properties -Xcc -stack-protector -Xcc 1 -Xcc -fbracket-depth -Xcc 256 -Xcc -fexperimental-max-bitint-width=128 -Xcc -fobjc-runtime=macosx-27.0.0 -Xcc -fobjc-arc -Xcc -fobjc-runtime-has-weak -Xcc -fobjc-weak -Xcc -fgnuc-version=4.2.1 -Xcc -fblocks -Xcc -fno-convergent-functions -Xcc -ffp-contract=off -Xcc -fclang-abi-compat=4.0 -Xcc -fno-experimental-relative-c++-abi-vtables -Xcc -fno-file-reproducible -Xcc -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -Xcc -clang-vendor-feature=+enableAggressiveVLAFolding -Xcc -clang-vendor-feature=+revert09abecef7bbf -Xcc -clang-vendor-feature=+thisNoAlignAttr -Xcc -clang-vendor-feature=+thisNoNullAttr -Xcc -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Xcc -O2 -Xcc -fcommon -Xcc -fdwarf2-cfi-asm -Xcc -fno-sanitize-address-use-odr-indicator -Xcc -fno-sanitize-memory-param-retval -Xcc -fmerge-all-constants -Xcc -fno-verbose-asm -Xcc -fregister-global-dtors-with-atexit -Xcc -fno-use-init-array -Xcc -funique-basic-block-section-names -Xcc -gno-structor-decl-linkage-names -Xcc -dwarf-version=5 -Xcc -debugger-tuning=lldb -Xcc -llvm-verify-each -Xcc -dwarf-ext-refs -Xcc -no-struct-path-tbaa -Xcc -fexperimental-assignment-tracking=disabled -Xcc -no-enable-noundef-analysis -Xcc -stack-protector-buffer-size -Xcc 0 -Xcc -finline-functions -Xcc -debug-info-kind=standalone -Xcc -Os -Xcc -fno-unroll-loops -Xcc -fno-loop-interchange -Xcc -save-temps=obj -Xcc -fdiagnostics-hotness-threshold=0 -Xcc -fdiagnostics-misexpect-tolerance=0 -Xcc -fno-split-cold-code -Xcc -D -Xcc SWIFT_CLASS_EXTRA= -Xcc -D -Xcc SWIFT_PACKAGE -Xcc -D -Xcc SWIFT_SDK_OVERLAY2_SCENEKIT_EPOCH=3 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_APPKIT_EPOCH=2 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_COREGRAPHICS_EPOCH=0 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_COREIMAGE_EPOCH=2 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_DISPATCH_EPOCH=2 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_FOUNDATION_EPOCH=8 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_GAMEPLAYKIT_EPOCH=1 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_PTHREAD_EPOCH=1 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_SPRITEKIT_EPOCH=1 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_UIKIT_EPOCH=2 -Xcc -D -Xcc _ISO646_H_ -Xcc -D -Xcc __ISO646_H -Xcc -D -Xcc __SWIFT_ATTR_SUPPORTS_SENDABLE_DECLS=1 -Xcc -D -Xcc __SWIFT_ATTR_SUPPORTS_SENDING=1 -Xcc -D -Xcc __SWIFT_COMPILER_VERSION=6004000034001 -Xcc -D -Xcc __swift__=60400 -Xcc -fdefine-target-os-macros -Xcc -module-file-deps=direct -Xcc -fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+      "pgid": 80354,
+      "pid": 80354,
+      "ppid": 80238,
+      "rss_bytes": 70057984,
+      "started": "Tue Dec 8 17:50:57 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-pcm -module-name Foundation -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/Foundation-1SKDDZMCYLQTJJLL80C5A40BE.pcm -direct-clang-cc1-module-build /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos14.0 -clang-target arm64-apple-macos27.0 -Xcc -cc1 -Xcc -fansi-escape-codes -Xcc -ferror-limit -Xcc 19 -Xcc -fcolor-diagnostics -Xcc -fsystem-module -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/CoreFoundation.framework/Modules/module.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/xpc.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/dispatch.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/ObjectiveC.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/Darwin.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/DarwinFoundation1.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang/include/module.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Security.framework/Modules/module.modulemap -Xcc -fmodule-map-file=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/CoreServices.framework/Modules/module.modulemap -Xcc -disable-free -Xcc -finclude-tree-preserve-pch-path -Xcc -emit-module -Xcc -x -Xcc objective-c -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap -Xcc -target-abi -Xcc darwinpcs -Xcc -target-cpu -Xcc apple-m1 -Xcc -target-feature -Xcc +v8.5a -Xcc -target-feature -Xcc +aes -Xcc -target-feature -Xcc +altnzcv -Xcc -target-feature -Xcc +ccdp -Xcc -target-feature -Xcc +ccpp -Xcc -target-feature -Xcc +complxnum -Xcc -target-feature -Xcc +crc -Xcc -target-feature -Xcc +dotprod -Xcc -target-feature -Xcc +flagm -Xcc -target-feature -Xcc +fp-armv8 -Xcc -target-feature -Xcc +fp16fml -Xcc -target-feature -Xcc +fptoint -Xcc -target-feature -Xcc +fullfp16 -Xcc -target-feature -Xcc +jsconv -Xcc -target-feature -Xcc +lse -Xcc -target-feature -Xcc +neon -Xcc -target-feature -Xcc +pauth -Xcc -target-feature -Xcc +perfmon -Xcc -target-feature -Xcc +predres -Xcc -target-feature -Xcc +ras -Xcc -target-feature -Xcc +rcpc -Xcc -target-feature -Xcc +rdm -Xcc -target-feature -Xcc +sb -Xcc -target-feature -Xcc +sha2 -Xcc -target-feature -Xcc +sha3 -Xcc -target-feature -Xcc +specrestrict -Xcc -target-feature -Xcc +ssbs -Xcc -triple -Xcc arm64-apple-macosx27.0.0 -Xcc -target-linker-version -Xcc 1166.2 -Xcc -target-sdk-version=27.0 -Xcc -fmodules-validate-system-headers -Xcc -fno-modules-prune-non-affecting-module-map-files -Xcc -fno-modulemap-allow-subdirectory-search -Xcc -isysroot -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -Xcc -resource-dir -Xcc /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang -Xcc -fmodule-format=obj -Xcc -fmodule-file=CoreFoundation=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/CoreFoundation-47OH8I26N89D2RJST72HKNERC.pcm -Xcc -fmodule-file=CoreServices=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/CoreServices-4QSRH1YRHMWK6OEG9ODIQHFND.pcm -Xcc -fmodule-file=Darwin=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/Darwin-9ADSI3SF423G9LJW15UPN1MA5.pcm -Xcc -fmodule-file=Dispatch=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/Dispatch-51UH5VEGD8I66OCUS5NPH167.pcm -Xcc -fmodule-file=ObjectiveC=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/ObjectiveC-9ND7RFYS0VOSAECVIPLDLR525.pcm -Xcc -fmodule-file=Security=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/Security-42KANGKEZDGOTV2F589Q4AAOF.pcm -Xcc -fmodule-file=XPC=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/XPC-3E6R2PQ8CKVKVSY4Q0A4ZEIGF.pcm -Xcc -fmodule-file=_Builtin_limits=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_limits-55HVAD863NREYCL2IZDOGT0W1.pcm -Xcc -fmodule-file=_Builtin_stdarg=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stdarg-62T5UXKEEXF5PDFKKCT4O6S39.pcm -Xcc -fmodule-file=_Builtin_stddef=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stddef-VRO81VF8U8N9H2FWAEMW3VTX.pcm -Xcc -fmodule-file=_Builtin_stdint=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_Builtin_stdint-6E7MMEWSGSJ6SH2COFW12SUK5.pcm -Xcc -fmodule-file=_DarwinFoundation1=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/_DarwinFoundation1-2H907171JTG32F8FJRB1WMM3T.pcm -Xcc -fmodule-file=ptrauth=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKExplicitPrecompiledModules/ptrauth-AOLGP5JYKL94KFQN1OE3PAL39.pcm -Xcc -isystem -Xcc /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang/include -Xcc -internal-externc-isystem -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include -Xcc -internal-iframework -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fapinotes-swift-version=6 -Xcc -iapinotes-modules -Xcc /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/lib/swift/apinotes -Xcc -iapinotes-modules -Xcc /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/apinotes -Xcc -std=gnu11 -Xcc -fexperimental-late-parse-attributes -Xcc -fapinotes-modules -Xcc -fexperimental-bounds-safety-attributes -Xcc -fexceptions -Xcc -fskip-odr-check-in-gmf -Xcc -fmodules -Xcc -fmodule-name=Foundation -Xcc -fmodules-search-all -Xcc -fno-implicit-modules -Xcc -fretain-comments-from-system-headers -Xcc -fobjc-exceptions -Xcc -fmax-type-align=16 -Xcc -fstack-check -Xcc -fmodule-feature -Xcc swift -Xcc -fno-odr-hash-protocols -Xcc -pic-level -Xcc 2 -Xcc -disable-objc-default-synthesize-properties -Xcc -stack-protector -Xcc 1 -Xcc -fbracket-depth -Xcc 256 -Xcc -fexperimental-max-bitint-width=128 -Xcc -fobjc-runtime=macosx-27.0.0 -Xcc -fobjc-arc -Xcc -fobjc-runtime-has-weak -Xcc -fobjc-weak -Xcc -fgnuc-version=4.2.1 -Xcc -fblocks -Xcc -fno-convergent-functions -Xcc -ffp-contract=off -Xcc -fclang-abi-compat=4.0 -Xcc -fno-experimental-relative-c++-abi-vtables -Xcc -fno-file-reproducible -Xcc -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -Xcc -clang-vendor-feature=+enableAggressiveVLAFolding -Xcc -clang-vendor-feature=+revert09abecef7bbf -Xcc -clang-vendor-feature=+thisNoAlignAttr -Xcc -clang-vendor-feature=+thisNoNullAttr -Xcc -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Xcc -O2 -Xcc -fcommon -Xcc -fdwarf2-cfi-asm -Xcc -fno-sanitize-address-use-odr-indicator -Xcc -fno-sanitize-memory-param-retval -Xcc -fmerge-all-constants -Xcc -fno-verbose-asm -Xcc -fregister-global-dtors-with-atexit -Xcc -fno-use-init-array -Xcc -funique-basic-block-section-names -Xcc -gno-structor-decl-linkage-names -Xcc -dwarf-version=5 -Xcc -debugger-tuning=lldb -Xcc -llvm-verify-each -Xcc -dwarf-ext-refs -Xcc -no-struct-path-tbaa -Xcc -fexperimental-assignment-tracking=disabled -Xcc -no-enable-noundef-analysis -Xcc -stack-protector-buffer-size -Xcc 0 -Xcc -finline-functions -Xcc -debug-info-kind=standalone -Xcc -Os -Xcc -fno-unroll-loops -Xcc -fno-loop-interchange -Xcc -save-temps=obj -Xcc -fdiagnostics-hotness-threshold=0 -Xcc -fdiagnostics-misexpect-tolerance=0 -Xcc -fno-split-cold-code -Xcc -D -Xcc SWIFT_CLASS_EXTRA= -Xcc -D -Xcc SWIFT_PACKAGE -Xcc -D -Xcc SWIFT_SDK_OVERLAY2_SCENEKIT_EPOCH=3 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_APPKIT_EPOCH=2 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_COREGRAPHICS_EPOCH=0 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_COREIMAGE_EPOCH=2 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_DISPATCH_EPOCH=2 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_FOUNDATION_EPOCH=8 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_GAMEPLAYKIT_EPOCH=1 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_PTHREAD_EPOCH=1 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_SPRITEKIT_EPOCH=1 -Xcc -D -Xcc SWIFT_SDK_OVERLAY_UIKIT_EPOCH=2 -Xcc -D -Xcc _ISO646_H_ -Xcc -D -Xcc __ISO646_H -Xcc -D -Xcc __SWIFT_ATTR_SUPPORTS_SENDABLE_DECLS=1 -Xcc -D -Xcc __SWIFT_ATTR_SUPPORTS_SENDING=1 -Xcc -D -Xcc __SWIFT_COMPILER_VERSION=6004000034001 -Xcc -D -Xcc __swift__=60400 -Xcc -fdefine-target-os-macros -Xcc -module-file-deps=direct -Xcc -fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+      "pgid": 80375,
+      "pid": 80375,
+      "ppid": 80238,
+      "rss_bytes": 108642304,
+      "started": "Tue Dec 8 17:50:58 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/HTTPClient.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/HostCommand.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxArchiveReader.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxCharacterDevice.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxClipboard.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxDisk.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxError.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxFileSystem.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxNativeKernel.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxNetwork.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxPipe.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxProcess.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxRootImage.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxRuntime.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxSignal.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/LinuxTerminal.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/OCIImageArchive.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/OCIRegistry.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/RuntimeCallbacks.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/RuntimeReadiness.swift /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/Sources/SwiptermKit/Support.swift -supplementary-output-file-map /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/supplementaryOutputs-1 -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/PackageFrameworks -F /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -g -debug-info-format=dwarf -dwarf-version=4 -suppress-warnings -swift-version 6 -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81 -file-compilation-dir /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81 -Xcc -fmodule-map-file=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/GeneratedModuleMaps/CSwiptermKit.modulemap -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval=86400 -Xcc -fmodules-prune-after=345600 -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/VMM/include/CSwiptermKit -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/include -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name SwiptermKit -package-name swiptermkit -const-gather-protocols-file /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -parse-as-library -num-threads 10 -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/HTTPClient.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/HostCommand.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxArchiveReader.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxCharacterDevice.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxClipboard.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxDisk.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxError.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxFileSystem.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxNativeKernel.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxNetwork.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxPipe.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxProcess.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxRootImage.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxRuntime.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxSignal.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxTerminal.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/OCIImageArchive.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/OCIRegistry.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/RuntimeCallbacks.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/RuntimeReadiness.o -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/Support.o -debug-module-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/SwiptermKit.swiftmodule -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/HTTPClient.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/HostCommand.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxArchiveReader.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxCharacterDevice.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxClipboard.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxDisk.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxError.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxFileSystem.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxNativeKernel.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxNetwork.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxPipe.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxProcess.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxRootImage.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxRuntime.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxSignal.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/LinuxTerminal.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/OCIImageArchive.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/OCIRegistry.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/RuntimeCallbacks.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/RuntimeReadiness.o -index-unit-output-path /SwiptermKit.build/Release/SwiptermKit-t.build/Objects-normal/arm64/Support.o",
+      "pgid": 80382,
+      "pid": 80382,
+      "ppid": 80238,
+      "rss_bytes": 245448704,
+      "started": "Tue Dec 8 17:50:58 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server",
+      "pgid": 80382,
+      "pid": 80391,
+      "ppid": 80382,
+      "rss_bytes": 9994240,
+      "started": "Tue Dec 8 17:50:58 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/Sources/HanlinLinuxVMMPOC/main.swift -emit-module-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC.swiftmodule -emit-module-doc-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC.swiftdoc -emit-module-source-info-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC.swiftsourceinfo -emit-dependencies-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC-primary.d -emit-const-values-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC-primary.swiftconstvalues -serialize-diagnostics-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC-primary.dia -emit-abi-descriptor-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC.abi.json -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/PackageFrameworks -F /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -g -debug-info-format=dwarf -dwarf-version=4 -swift-version 6 -O -D SWIFT_PACKAGE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81 -file-compilation-dir /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81 -Xcc -fmodule-map-file=/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/GeneratedModuleMaps/CSwiptermKit.modulemap -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval=86400 -Xcc -fmodules-prune-after=345600 -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/checkouts/SwiptermKit/VMM/include/CSwiptermKit -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/include -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name HanlinLinuxVMMPOC -package-name vmm_consumer -const-gather-protocols-file /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -parse-as-library -num-threads 10 -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/main.o -debug-module-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Intermediates.noindex/HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/HanlinLinuxVMMPOC.swiftmodule -index-unit-output-path /HanlinLinuxVMMPOC.build/Release/HanlinLinuxVMMPOC-p.build/Objects-normal/arm64/main.o",
+      "pgid": 80470,
+      "pid": 80470,
+      "ppid": 80238,
+      "rss_bytes": 198737920,
+      "started": "Tue Dec 8 17:51:03 2026"
+    },
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build --package-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer --scratch-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build --cache-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/spm-cache --config-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/spm-config --security-path /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/spm-security -c release -j 2 -Xlinker -map -Xlinker /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/receipts/vmm-link.map",
+      "pgid": 80238,
+      "pid": 80238,
+      "ppid": 80209,
+      "rss_bytes": 17760256,
+      "started": "Tue Dec 8 17:50:51 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-14-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80845,
+      "pid": 80846,
+      "ppid": 80845,
+      "rss_bytes": 159465472,
+      "started": "Tue Dec 8 17:51:57 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-14-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-14-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80845,
+      "pid": 80845,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:57 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-04-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80617,
+      "pid": 80618,
+      "ppid": 80617,
+      "rss_bytes": 161169408,
+      "started": "Tue Dec 8 17:51:23 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-04-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-04-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80617,
+      "pid": 80617,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:23 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-08-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80712,
+      "pid": 80713,
+      "ppid": 80712,
+      "rss_bytes": 142508032,
+      "started": "Tue Dec 8 17:51:38 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-08-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-08-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80712,
+      "pid": 80712,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:38 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-26-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81133,
+      "pid": 81134,
+      "ppid": 81133,
+      "rss_bytes": 377389056,
+      "started": "Tue Dec 8 17:52:39 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-26-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-26-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81133,
+      "pid": 81133,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:39 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-12-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80797,
+      "pid": 80798,
+      "ppid": 80797,
+      "rss_bytes": 147456000,
+      "started": "Tue Dec 8 17:51:51 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-12-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-12-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80797,
+      "pid": 80797,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:51 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-09-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80740,
+      "pid": 80741,
+      "ppid": 80740,
+      "rss_bytes": 159498240,
+      "started": "Tue Dec 8 17:51:43 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-09-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-09-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80740,
+      "pid": 80740,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:43 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-07-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80691,
+      "pid": 80692,
+      "ppid": 80691,
+      "rss_bytes": 147849216,
+      "started": "Tue Dec 8 17:51:36 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-07-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-07-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80691,
+      "pid": 80691,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:35 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-33-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81392,
+      "pid": 81393,
+      "ppid": 81392,
+      "rss_bytes": 377241600,
+      "started": "Tue Dec 8 17:53:02 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-33-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-33-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81392,
+      "pid": 81392,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:53:02 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-15-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80865,
+      "pid": 80866,
+      "ppid": 80865,
+      "rss_bytes": 144343040,
+      "started": "Tue Dec 8 17:52:01 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-15-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-15-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80865,
+      "pid": 80865,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:01 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-23-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81070,
+      "pid": 81071,
+      "ppid": 81070,
+      "rss_bytes": 170016768,
+      "started": "Tue Dec 8 17:52:30 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-23-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-23-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81070,
+      "pid": 81070,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:30 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80786,
+      "pid": 80787,
+      "ppid": 80786,
+      "rss_bytes": 161185792,
+      "started": "Tue Dec 8 17:51:50 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-11-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80786,
+      "pid": 80786,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:50 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-12-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80802,
+      "pid": 80804,
+      "ppid": 80802,
+      "rss_bytes": 292929536,
+      "started": "Tue Dec 8 17:51:52 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-12-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-12-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80802,
+      "pid": 80802,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:52 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-34-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81417,
+      "pid": 81418,
+      "ppid": 81417,
+      "rss_bytes": 324468736,
+      "started": "Tue Dec 8 17:53:06 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-34-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-34-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81417,
+      "pid": 81417,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:53:06 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-20-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80989,
+      "pid": 80990,
+      "ppid": 80989,
+      "rss_bytes": 158990336,
+      "started": "Tue Dec 8 17:52:18 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-20-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-20-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80989,
+      "pid": 80989,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:18 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-21-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81021,
+      "pid": 81022,
+      "ppid": 81021,
+      "rss_bytes": 271548416,
+      "started": "Tue Dec 8 17:52:21 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-21-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-21-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81021,
+      "pid": 81021,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:21 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-29-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81233,
+      "pid": 81234,
+      "ppid": 81233,
+      "rss_bytes": 377405440,
+      "started": "Tue Dec 8 17:52:48 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-29-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-29-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 81233,
+      "pid": 81233,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:52:48 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-07-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80683,
+      "pid": 80684,
+      "ppid": 80683,
+      "rss_bytes": 166100992,
+      "started": "Tue Dec 8 17:51:33 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-07-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-07-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80683,
+      "pid": 80683,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:33 2026"
+    },
+    {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-01-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80554,
+      "pid": 80555,
+      "ppid": 80554,
+      "rss_bytes": 377077760,
+      "started": "Tue Dec 8 17:51:13 2026"
+    },
+    {
+      "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-01-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-01-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80554,
+      "pid": 80554,
+      "ppid": 80209,
+      "rss_bytes": 1081344,
+      "started": "Tue Dec 8 17:51:13 2026"
+    }
+  ],
+  "physicalDeviceAcceptance": false,
+  "preparedTemplatesRetained": {
+    "native": {
+      "SDKMetadataSHA256": "1ef81c7be5291250164ce4f6c3a0892c549cc91cf139f00b556e6d3119f3b2f0",
+      "fileMetadata": [
+        {
+          "allocatedBytes": 4096,
+          "inode": 131170710,
+          "logicalBytes": 235,
+          "mode": 292,
+          "mtimeNs": 1796748669207003959,
+          "path": ".hanlin-benchmark-origin.json"
+        },
+        {
+          "allocatedBytes": 14319616,
+          "inode": 131170708,
+          "logicalBytes": 68719476736,
+          "mode": 292,
+          "mtimeNs": 1796748669198623400,
+          "path": "root.ext4"
+        },
+        {
+          "allocatedBytes": 4096,
+          "inode": 131170709,
+          "logicalBytes": 33,
+          "mode": 292,
+          "mtimeNs": 1796748669205513046,
+          "path": "swipterm.json"
+        }
+      ],
+      "imageContentHash": "NOT_COMPUTED; authenticated original archive/import and metadata are retained",
+      "origin": {
+        "purpose": "prepared template; clone into a unique writable root before each invocation",
+        "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334"
+      },
+      "originSHA256": "2118b8e9ccaa9882ad4816e8f8b03503cb0e4e9c6538af4e69eb33eabd550f91",
+      "runtimeStarted": false,
+      "storage": {
+        "allocatedBytes": 14327808,
+        "logicalBytes": 68719477004,
+        "regularFiles": 3
+      }
+    },
+    "vmm": {
+      "SDKMetadataSHA256": "1ef81c7be5291250164ce4f6c3a0892c549cc91cf139f00b556e6d3119f3b2f0",
+      "fileMetadata": [
+        {
+          "allocatedBytes": 4096,
+          "inode": 131170721,
+          "logicalBytes": 334,
+          "mode": 292,
+          "mtimeNs": 1796748669901839193,
+          "path": ".hanlin-benchmark-origin.json"
+        },
+        {
+          "allocatedBytes": 103710720,
+          "inode": 131170719,
+          "logicalBytes": 68719476736,
+          "mode": 292,
+          "mtimeNs": 1796748669884774326,
+          "path": "root.ext4"
+        },
+        {
+          "allocatedBytes": 4096,
+          "inode": 131170720,
+          "logicalBytes": 33,
+          "mode": 292,
+          "mtimeNs": 1796748669894680631,
+          "path": "swipterm.json"
+        }
+      ],
+      "imageContentHash": "NOT_COMPUTED; authenticated original archive/import and metadata are retained",
+      "origin": {
+        "kernel_apk_sha256": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad",
+        "kernel_release": "7.3.8-0-virt",
+        "purpose": "prepare-only VMM template; clone before each invocation",
+        "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+      },
+      "originSHA256": "c9e298454c6c5e2d0bbf0237fa49885c04a7ba135b8565bd07f28be1fa6d94d1",
+      "runtimeStarted": false,
+      "storage": {
+        "allocatedBytes": 103718912,
+        "logicalBytes": 68719477103,
+        "regularFiles": 3
+      }
+    }
+  },
+  "rawNativeLabels": [
+    "3ddefa0506f162e45c7191497f959726c9530334"
+  ],
+  "rawResourceSamples": 118,
+  "rawSuccessfulInvocations": 70,
+  "rawVMMLabels": [
+    "12384d711b95fce50da5ec43acba78e3be45c0b6"
+  ],
+  "remainingActiveRoots": [],
+  "remainingExactOwnedIdentities": [],
+  "schema": 1,
+  "sourceFilesSHA256": {
+    "Scripts/CI/analyze_performance_results.py": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+    "Scripts/Runtime/linux-poc/Fixtures/shell-sum.expected.txt": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+    "Scripts/Runtime/linux-poc/Fixtures/shell-sum.sh": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+    "Scripts/Runtime/linux-poc/benchmark-contract.json": "ee73fc5546400371375072548267616d2eafcf4baa3492db22ac8010b7970208",
+    "Scripts/Runtime/linux-poc/candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "Scripts/Runtime/linux-poc/run_poc.py": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+    "Scripts/Runtime/linux-poc/vmm/Package.swift": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7",
+    "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift": "4441659d2c73c8862e20835346cc2512b678839a880402c6f2b7e33e949c5e30",
+    "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb",
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "Scripts/Runtime/run_runtime_tooling_acceptance.py": "17370e385de5857650794b8b67ab9d5b11e3a444fdb710ec5959a65c6f31bbc1",
+    "Scripts/Runtime/runtime_benchmark_evidence.py": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51",
+    "docs/runtime/linux/benchmark-host-paired/commands/resume-same-host-benchmark.py": "78bc087ee8385018ec982b69b1cce8701581cb83d64e552632536b0cf6075eeb"
+  },
+  "sparseImageContentHashesComputed": false,
+  "status": "CLOSED_ORIGINAL_HOST_COMPARISON_VERIFIED",
+  "successfulRootsRetired": 70,
+  "summarySHA256": "d63104abb76b059592f42932668240229c74ae38296287ac5fd2b6fc4c9df294",
+  "thermal": "UNAVAILABLE in all35 raw pmset snapshots",
+  "timedPerRoute": 30,
+  "warmupsPerRoute": 5,
+  "watchdogsClosed": 71
+}
