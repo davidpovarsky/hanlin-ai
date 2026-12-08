@@ -444,6 +444,7 @@ jobs:
           node --test Scripts/Runtime/Tests/dependency-updates.test.mjs
           node --test Scripts/Runtime/Tests/upstream-source-monitor.test.mjs
           python3 Scripts/Runtime/Tests/test_linux_source_poc.py
+          python3 Scripts/Runtime/Tests/test_swipterm_source_smoke.py
           node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs
           node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs
           python3 Scripts/Runtime/Tests/test_upstream_proof_reader.py
@@ -738,6 +739,8 @@ jobs:
         env:
           PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
         run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage native --source swipterm-source --output evidence/native --outcome "$PRODUCER_OUTCOME"
+      - name: Execute canonical JIT-disabled POC against the freshly rebuilt frameworks
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py smoke --stage native --source swipterm-source --output evidence/native --workspace "$RUNNER_TEMP/swipterm-source-functional"
       - name: Retain raw source build evidence without publishing a release
         if: always()
         uses: actions/upload-artifact@v7.0.2

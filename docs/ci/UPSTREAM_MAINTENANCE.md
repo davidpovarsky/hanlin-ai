@@ -189,3 +189,30 @@ The execution owner publishes the reviewed workflow branch, verifies its exact
 head, and dispatches this existing workflow with operation `linux-source-poc`
 and a unique `dispatch_token`. That actual Actions run and its receipts are the
 native-source evidence. The portable receipt/routing tests are separate evidence.
+
+### Functional execution of freshly built frameworks
+
+The native source job now runs the canonical `linux-poc` harness after its producer
+receipt succeeds. It verifies that all six local framework binaries match the new
+ZIP archives and that the linker aliases select those exact bytes. The original
+upstream Package.swift must still use local Frameworks paths. A new private
+consumer package changes only its temporary dependency to that local source path;
+the tracked release manifest and Package.resolved remain untouched. The canonical
+main.swift and run_poc.py are read from the same immutable Hanlin workflow checkout.
+
+The wrapper reuses the canonical process-group timeout helper: 180 seconds for the
+Swift consumer build and 60 seconds for execution with phase `all`. It uses its
+own hash-verified Alpine archive, guest image and host-boundary fixtures. A pass
+requires all twelve completed functional checks, explicitly disabled/unprepared
+JIT, the native macOS kernel, and the eight-process readiness barrier. Missing,
+duplicate, failed or incomplete check output cannot pass. The retained
+`functional/summary.json` is separate from the source producer's `receipt.json`;
+`BUILT` does not imply a functional pass. Raw canonical G0/G1 wording is retained
+unchanged, including its generic incomplete-G1 message.
+
+Functional evidence includes the generated consumer manifest, unchanged harness
+and its hash, local framework hashes, linked executable hash, rootfs and fixture
+inputs, bounded build/runtime logs and JSON receipts, and the raw timing record.
+Licensing, physical-device, product and performance acceptance remain false even
+when this finite source-built functional POC succeeds. Portable wrapper tests use
+explicit mocked fixtures and cannot substitute for that actual hosted execution.

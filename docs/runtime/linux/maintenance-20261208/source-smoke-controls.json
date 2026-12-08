@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scope": "portable source-smoke wrapper controls only; no actual native execution",
+  "baseCommit": "441ffd75c6a042135bfc9c5720479d891ebd6bca",
+  "testsPassed": 10,
+  "testsFailed": 0,
+  "previousSuitesRerun": false,
+  "nativeProducerExecution": "NOT_RUN",
+  "rebuiltRuntimeFunctional": "NOT_RUN",
+  "canonicalManifestTransformReference": "da0e28942f597b22c5864c727c5e271edf43885d",
+  "actualHostedCanonicalSource": "same immutable Hanlin workflow checkout; no harness source pinned in this wrapper",
+  "inputs": {
+    "Scripts/Runtime/swipterm-source-poc.py": "2abb66be51c63bed3df57b772eb3cac2cf75df01cd7a18d0126b679f1b3f0ba6",
+    "Scripts/Runtime/Tests/test_swipterm_source_smoke.py": "3c2ad553799b1fa18a51da13eccbe2d393245ee2275af04102e65aa40ddb87c7",
+    ".github/workflows/check-runtime-dependency-updates.yml": "f04d84f0c68d9f08a493adf9d3c62e41ce3d845437b1091feec7f317d2de427c"
+  },
+  "rawLogSHA256": "c410d47677bd4c8c21ab782df7f3c04a14d8ae44ca73cbff9469803d1607edbe"
+}
