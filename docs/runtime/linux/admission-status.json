@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T20:39:02.688636+00:00",
+  "observedAtUTC": "2026-12-08T20:43:13.466633+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -1315,6 +1315,41 @@
       "physicalDeviceAcceptance": false,
       "productAcceptance": false,
       "distributionAllowed": false
+    },
+    "currentSourceOwnershipPublication": {
+      "status": "SCOPED_INCREMENTAL_FRESHNESS_RECONCILED",
+      "assessedRoot": "02812eef824d07d8def3fe8bf6d38008638d6e59",
+      "integratedSubsequentDeltaDocumentationOnly": true,
+      "sourceCommit": "a2665bbb967c8ccae9c226cf155d954b1eed99bc",
+      "observedWindowUTC": {
+        "coordination": "2026-12-08T20:28:17.109332+00:00 / 2026-12-08T20:31:26.880002+00:00",
+        "processes": "2026-12-08T20:33:22.309003+00:00 / 2026-12-08T20:33:27.016681+00:00",
+        "sourceComparison": "2026-12-08T20:35:04.513504+00:00",
+        "upstreamAndRefs": "2026-12-08T20:26:17.893825+00:00"
+      },
+      "miniApps": {
+        "allUnderEvidenceDirectory": true,
+        "changedPaths": 19,
+        "current": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+        "exactOverlapWithOurChangedPaths": [],
+        "previous": "3da0e66a167f84ffd72caf602e617022a3a50b7d"
+      },
+      "upstream": {
+        "applicationMainIsKitProducer": false,
+        "changedSincePreviousCheckpoint": false,
+        "kitMainAndProducer": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "packageCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+        "release": "0.2.2026120804",
+        "separateApplicationMain": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13"
+      },
+      "maintainedContractsEqual": 8,
+      "rootProtectedProductScopesPreserved": 5,
+      "resultSHA256": "13cc2758c53d00887bb7f18640cf4d85511f555c3e3ccf8d8f4e18b27e71ce43",
+      "manifestSHA256": "f2db5a681afbe94ab271c250dd141f0e7dce33575506c196085ab52f159fde2b",
+      "report": "freshness-publication-20261208/README.md",
+      "otherOwnerReleaseAcceptanceTransferred": false,
+      "newTests": 0,
+      "newNativeRuns": 0
     }
   }
 }

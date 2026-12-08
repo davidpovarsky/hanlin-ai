@@ -12,16 +12,13 @@ that POC rather than creating another production engine.
 
 ## Current source and ownership
 
-The published App160 branch was revalidated at
-`b597867b63772a6bf8e691348466bafaf7fbe5b6`. The current MiniApps response
-branch was revalidated at `d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51`, and the
-current Apple snapshot leaf at `4ddb6e7da458f265681043c8bdaeb6c837de94fd`.
+The [20:26–20:35 UTC source and ownership checkpoint](freshness-publication-20261208/README.md) revalidated App160 at
+`b597867b63772a6bf8e691348466bafaf7fbe5b6`, MiniApps at
+`289b78e94283d254d5403b5d3ed9c2db8f4f4010`, the Apple leaf at
+`4ddb6e7da458f265681043c8bdaeb6c837de94fd` and the other release integration at
+`a1fd228fa409348940cc2ce3d6c700127e7c2f4a`. Official Kit0804 and its source producer remain unchanged.
 
-`source-identity-20261208.json` records exact Git objects. The upstream
-scripts, performance analyzer, durable job store, Skill planner/registry and
-host broker are identical across these source points, including the latest15:14UTC observed MiniApps advance. Its new resolver/map changes are outside this admission's modified paths; see the [fresh source-object comparison](freshness-miniapps-1514-20261208/README.md). Other source
-areas differ, so this is a scoped identity proof, not an assertion that the
-applications or their complete tests are equivalent.
+The latest MiniApps delta adds19 evidence files with no product source change or exact overlap with this lane. All eight inspected original contract objects agree across the maintained owner heads. Our integration intentionally changes three POC/tooling contract objects and preserves five original contracts and all five protected product scopes; later root additions are documentation only. Four already known MiniApps NodeHost differences remain explicitly outside a whole-host equivalence claim. Earlier source-identity checkpoints remain historical records.
 
 The active application release belongs to
 `conv-8c41bf36fbf9486abf72060e38d617e3`. This work uses isolated Mac1
@@ -37,7 +34,7 @@ its simulator, rebuild its original runtimes or replace its signing inputs.
 
 ## Executed results and remaining acceptance
 
-This checkpoint records actual execution and source observations through 2026-12-08 at 20:31 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
+This checkpoint records actual execution and source observations through 2026-12-08 at 20:35 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
 
 | Work | Observed result | Evidence and limit |
 | --- | --- | --- |
@@ -230,3 +227,5 @@ The [actual original inventory and independent Git parity](final-original-invent
 The [56-package evidence projection](apk-runtime-sbom-20261208/README.md) passed independent text/Git review. Forty downloaded whole-APK hashes are linked to the later successful runtime receipt; the16 embedded packages retain rootfs custody and null per-APK hashes. Earlier NOT_DOWNLOADED metadata remains immutable. The report preserves22 declared license expressions,137 dependency tokens and40 origin/commit groups without introducing another resolver or inferring legal approval.
 
 Two exact recipe origins cover five installed packages in the referenced source evidence. The remaining38 groups/51 packages have a [bounded exact-revision recovery proposal](apk-source-recovery-proposal-20261208/README.md). Root authorized the first recipe-only unit after independent collector review; execution has not yet been observed in this checkpoint. Complete archives, support inputs, notices and build/toolchain closure remain separate evidence obligations.
+
+The [publication freshness record](freshness-publication-20261208/README.md) also preserves the original inbox and bounded active-owner observations. Mini13 build success remains an attributed report from its release owner; live unrelated VReader build processes were left untouched. These observations transfer no test, device, signing or TestFlight acceptance to this lane.

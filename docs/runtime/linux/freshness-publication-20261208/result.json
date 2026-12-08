@@ -1,0 +1,80 @@
+{
+  "assessedRoot": "02812eef824d07d8def3fe8bf6d38008638d6e59",
+  "ciDispatches": 0,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "deviceProbes": 0,
+  "distributionAllowed": false,
+  "inventoryRuns": 0,
+  "knownNodeHostChangedSinceCheckpoint": false,
+  "knownNodeHostDeltaPaths": 4,
+  "licenseClearance": false,
+  "loaderRuns": 0,
+  "maintainedOriginalContractsEqual": 8,
+  "miniApps": {
+    "allUnderEvidenceDirectory": true,
+    "changedPaths": 19,
+    "current": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+    "exactOverlapWithOurChangedPaths": [],
+    "previous": "3da0e66a167f84ffd72caf602e617022a3a50b7d"
+  },
+  "nativeRuns": 0,
+  "newBlockingSourceOverlapObserved": false,
+  "observedWindowUTC": {
+    "coordination": "2026-12-08T20:28:17.109332+00:00 / 2026-12-08T20:31:26.880002+00:00",
+    "processes": "2026-12-08T20:33:22.309003+00:00 / 2026-12-08T20:33:27.016681+00:00",
+    "sourceComparison": "2026-12-08T20:35:04.513504+00:00",
+    "upstreamAndRefs": "2026-12-08T20:26:17.893825+00:00"
+  },
+  "otherReleaseExactOverlapWithOurChangedPaths": [],
+  "otherReleaseHead": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+  "otherReleaseHeadChanged": false,
+  "otherReleasePreviouslyReviewedPathCount": 24,
+  "ourIncrementalPaths": 332,
+  "ourIncrementalSourcePaths": 7,
+  "ownerConclusions": [
+    "Other Hanlin release owner reports Mini13 BUILD_SUCCEEDED at20:25:53UTC, then evidence closure and Products/UI12; build report is not tests or TestFlight acceptance.",
+    "MiniApps owner reports published289b and its separate portable CI outcome; those attributed results are not revalidated or transferred to Linux gates.",
+    "Direct Mac1 process-name/cwd observation identifies a live xcodebuild in the VReader workspace; it was not changed or signalled.",
+    "Mac2 earlier reported release PIDs92631/92633 were absent from the bounded current process observation. This is not a capacity release or global inactivity claim.",
+    "Fresh and stale Heartbeat self-reports retain owner attribution; stale GSD status is not proof of inactivity.",
+    "No owner branch, release, lease, message, ACK, claim, process or service was altered."
+  ],
+  "physicalDeviceAcceptance": false,
+  "previousAssessedRoot": "8e10fc2e827a83d96d2db5a89dcf4af6495c183d",
+  "previousCheckpointCommit": "e1368ed81afc1c22e1cb77e63ce46648ce7e6d6c",
+  "productAcceptance": false,
+  "reviewer": "/root/mac2_inventory",
+  "rootIntentionalToolingContractChanges": 3,
+  "rootOriginalContractsPreserved": 5,
+  "rootProtectedProductionScopesPreserved": 5,
+  "schemaVersion": 1,
+  "scope": "Incremental source and ownership observation after the retained 19:42 checkpoint; no acceptance transfer",
+  "scopeLimits": [
+    "Point-in-time bounded published-ref and ownership observation; unpublished work is neither certified nor integrated.",
+    "The first broader Heartbeat response was truncated; selected complete inbox records and a later bounded Heartbeat read are retained with explicit limits.",
+    "Full process tables and full global Heartbeat data are not published; selected exact rows plus original byte counts and hashes are retained.",
+    "Process lstart strings are host-local raw values; the observation timestamps are UTC.",
+    "Root separately owns already completed original final inventory and CI183 review; neither was repeated here.",
+    "Existing G0/G1/G6 and distribution gates are not changed by this checkpoint."
+  ],
+  "securityClearance": false,
+  "sourceAcquisition": {
+    "allExistingHeadsUnchanged": true,
+    "checkout": false,
+    "ownedObservationRef": "refs/hanlin-observations/ff770f81/miniapps-20261208T2026",
+    "push": false,
+    "singleFetch": true,
+    "writeFetchHead": false
+  },
+  "status": "SCOPED_INCREMENTAL_FRESHNESS_RECONCILED",
+  "testRuns": 0,
+  "upstream": {
+    "applicationMainIsKitProducer": false,
+    "changedSincePreviousCheckpoint": false,
+    "kitMainAndProducer": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "packageCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "release": "0.2.2026120804",
+    "separateApplicationMain": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13"
+  },
+  "wholeHostEquivalenceClaimed": false
+}
