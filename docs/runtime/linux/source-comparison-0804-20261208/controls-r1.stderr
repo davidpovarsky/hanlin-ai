@@ -1,0 +1,26 @@
+test_duplicate_or_nonfinite_json_cannot_supply_provenance (test_framework_artifact_sections.BoundsControls) ... ok
+test_macho_header_command_and_section_bounds_remain_fail_closed (test_framework_artifact_sections.BoundsControls) ... ok
+test_malformed_recognized_object_remains_limited_not_compared (test_framework_artifact_sections.BoundsControls) ... ok
+test_original_zero_fill_types_keep_no_file_payload_and_retain_size (test_framework_artifact_sections.BoundsControls) ... ok
+test_truncated_ar_header_payload_padding_and_extended_name_rejected (test_framework_artifact_sections.BoundsControls) ... ok
+test_added_cstring_and_changed_classname_remain_explicit_differences (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_archive_member_order_mismatch_is_not_silently_rematched (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_duplicate_identity_is_ambiguous_even_when_both_objects_match (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_duplicate_identity_on_only_one_side_is_ambiguous (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_kernel_code_unwind_and_relocation_differences_are_preserved (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_non_macho_members_are_only_compared_as_raw_bytes (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_raw_relocations_are_not_normalized_when_section_contents_match (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_removed_section_is_reported_without_intersection_only_equality (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_reordering_matches_by_identity_and_preserves_original_ordinals (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_section_flags_and_header_changes_are_visible_with_same_payload (test_framework_artifact_sections.SectionIdentityControls) ... ok
+test_all_six_synthetic_slices_compare_and_inputs_remain_unchanged (test_framework_artifact_sections.SyntheticContainerControls) ... ok
+test_archive_hash_mismatch_rejected_before_comparison (test_framework_artifact_sections.SyntheticContainerControls) ... ok
+test_budget_failure_retains_only_completed_synthetic_rows (test_framework_artifact_sections.SyntheticContainerControls) ... ok
+test_duplicate_zip_member_is_rejected (test_framework_artifact_sections.SyntheticContainerControls) ... ok
+test_input_mutation_during_read_is_detected (test_framework_artifact_sections.SyntheticContainerControls) ... ok
+test_symlink_container_path_is_rejected (test_framework_artifact_sections.SyntheticContainerControls) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.013s
+
+OK

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "baseCommit": "c389d5d65ed5646a32e09d06f3adff5afa0732b5",
+  "files": [
+    {
+      "path": "Scripts/Runtime/compare_framework_artifact_sections.py",
+      "bytes": 20016,
+      "sha256": "65c58711b8d4db3266bad0382f45d854d707b1d405cc84f259417d84d7a96fda"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+      "bytes": 15131,
+      "sha256": "da03321dd7f439997f9b34e5eb24e7eb2c54481153a6e7e6e25c957d6b7e2030"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/IMPLEMENTATION.md",
+      "bytes": 3939,
+      "sha256": "f274809041ed835d10d63f45a6bec6305d70b5627f70fa16a1d37cf91fad9347"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r1.json",
+      "bytes": 1175,
+      "sha256": "2b86bd44b9dfeb6da4d4b366177993064a7428580dad8a0c0ca043d9a51f485d"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r1.stderr",
+      "bytes": 2718,
+      "sha256": "f2cdacc999984681f3edd5631a68ebdc1ee26d2a67da94054dd1d9abc5c1a4c9"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/controls-r1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/implementation-result.json",
+      "bytes": 690,
+      "sha256": "bfeac5e9e77b1c91423c03aa22cc0b648887a9405b82c3dcf18b0cbc6d932549"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/source-preservation.json",
+      "bytes": 2051,
+      "sha256": "d3f9897986d1d6c8e5bd8d9d7145293422351f143aada87c071172be169b3b56"
+    },
+    {
+      "path": "docs/runtime/linux/source-comparison-0804-20261208/validation-plan.json",
+      "bytes": 1174,
+      "sha256": "db798256a310628fa60e1b824f18aa8961dcdc6829882acd5920941aeeb46412"
+    }
+  ],
+  "scope": "Source and synthetic validation only; real containers remain unexecuted by the successor."
+}
