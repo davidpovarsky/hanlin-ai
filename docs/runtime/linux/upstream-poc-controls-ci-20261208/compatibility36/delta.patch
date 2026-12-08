@@ -1,0 +1,25 @@
+diff --git a/.github/workflows/check-runtime-dependency-updates.yml b/.github/workflows/check-runtime-dependency-updates.yml
+index 177761388..4fcd9a8f3 100644
+--- a/.github/workflows/check-runtime-dependency-updates.yml
++++ b/.github/workflows/check-runtime-dependency-updates.yml
+@@ -482 +482 @@ jobs:
+-              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 34),
++              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 36),
+diff --git a/Scripts/Runtime/Tests/test_updater_dispatcher.py b/Scripts/Runtime/Tests/test_updater_dispatcher.py
+index 21cdbbf62..b16afeae2 100644
+--- a/Scripts/Runtime/Tests/test_updater_dispatcher.py
++++ b/Scripts/Runtime/Tests/test_updater_dispatcher.py
+@@ -217 +217 @@ class ControlJobHarness:
+-                name, count = 'compatibility', 33 if self.mode == 'compatibility-undercount' else 34
++                name, count = 'compatibility', 35 if self.mode == 'compatibility-undercount' else 36
+@@ -273,2 +273,2 @@ class ControlJobTests(unittest.TestCase):
+-        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 34)
+-        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 34)
++        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 36)
++        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 36)
+@@ -324 +324 @@ class ControlJobTests(unittest.TestCase):
+-        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 33, 34))
++        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 35, 36))
+@@ -326 +326 @@ class ControlJobTests(unittest.TestCase):
+-        self.assertIn(b'Ran 33 tests', h.raw['compatibility.stderr.log'])
++        self.assertIn(b'Ran 35 tests', h.raw['compatibility.stderr.log'])
