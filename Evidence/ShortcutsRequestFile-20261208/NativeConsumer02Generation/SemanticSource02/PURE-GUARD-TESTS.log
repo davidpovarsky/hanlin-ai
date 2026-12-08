@@ -1,0 +1,11 @@
+test_actual_relative_path_shape_resolves_through_display_group (test_pbx_framework_identity.FrameworkReferenceGuardTests.test_actual_relative_path_shape_resolves_through_display_group) ... ok
+test_ambiguous_and_cyclic_group_ancestry_are_rejected (test_pbx_framework_identity.FrameworkReferenceGuardTests.test_ambiguous_and_cyclic_group_ancestry_are_rejected) ... ok
+test_escaped_existing_target_with_identical_bytes_is_rejected (test_pbx_framework_identity.FrameworkReferenceGuardTests.test_escaped_existing_target_with_identical_bytes_is_rejected) ... ok
+test_symbolic_link_and_binary_tampering_are_rejected (test_pbx_framework_identity.FrameworkReferenceGuardTests.test_symbolic_link_and_binary_tampering_are_rejected) ... ok
+test_wrong_bytes_and_unsupported_dynamic_source_tree_do_not_pass (test_pbx_framework_identity.FrameworkReferenceGuardTests.test_wrong_bytes_and_unsupported_dynamic_source_tree_do_not_pass) ... ok
+test_wrong_existing_sibling_with_identical_bytes_is_rejected (test_pbx_framework_identity.FrameworkReferenceGuardTests.test_wrong_existing_sibling_with_identical_bytes_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

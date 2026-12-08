@@ -1,0 +1,50 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "producerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "consumerRelative": "consumer-framework02",
+  "resultRelative": "execution-generate01/RESULT.json",
+  "resultSHA256": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+  "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+  "sourceControllerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "sourceConfigSHA256": "7e03ea8494f4a759f37c9641dc09b6fdf2189aa73df0edde9716f3dd8d627464",
+  "stageResultSHA256": "29cc294c11351c2858ad42c19594d99f627b5c9f769dd6be95db6fd6da9895f0",
+  "productInputsSHA256": "adfdf212d747443a8c8b8f05df08990d34f02aba2b84c44c90552dd388d31860",
+  "helperSHA256": "1b4c1e2f5dba70882b381fd28dad55db96cfea2f6f3177541c56dd9dbefe5d3c",
+  "frameworkSHA256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48",
+  "resourceProbeSHA256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+  "observerSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+  "outputRelative": "GENERATION01-SEMANTIC-QUALIFICATION01.json",
+  "generatedFiles": [
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38834,
+      "sha256": "782aaa6da14c572edb99390c043285f6a10fde349cb8a3ae3ea1bc66bff40f32"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "minimumPeerBytes": 1342177280,
+  "minimumAvailableBytes": 2684354560,
+  "maximumOwnRSSBytes": 2147483648,
+  "absoluteParentCapBytes": 4294967296,
+  "osMarginBytes": 4294967296,
+  "maximumIncrementBytes": 16777216,
+  "swapGrowthBytes": 67108864,
+  "probeSeconds": 4,
+  "plutilSeconds": 4,
+  "sourceAlarmSeconds": 30,
+  "outerToolSeconds": 45,
+  "nativeBuildAuthorized": false,
+  "signingAuthorized": false,
+  "runtimeAuthorized": false,
+  "scope": "Separate read-only semantic project-reference qualification; original failed controller result is immutable. Future original build full353/80 input guards remain required."
+}

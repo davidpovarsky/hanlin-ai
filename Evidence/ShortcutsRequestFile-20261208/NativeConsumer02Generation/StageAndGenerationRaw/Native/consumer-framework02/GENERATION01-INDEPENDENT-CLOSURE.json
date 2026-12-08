@@ -1,0 +1,69 @@
+{
+  "owner": "/root/miniapps_share",
+  "observedAtUTC": "2026-12-08T09:34:22.407374+00:00",
+  "resultSHA256": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+  "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+  "status": "PHASE_FAILED_OR_BLOCKED",
+  "errors": [
+    "Project generation postflight: AssertionError: "
+  ],
+  "knownPIDAndNumericGroupObservations": [
+    {
+      "id": 40478,
+      "group": false,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 40478,
+      "group": true,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 40502,
+      "group": false,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 40502,
+      "group": true,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 40503,
+      "group": false,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 40503,
+      "group": true,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "noSignalsSent": true,
+  "generatedFiles": [
+    {
+      "relative": "fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38834,
+      "sha256": "782aaa6da14c572edb99390c043285f6a10fde349cb8a3ae3ea1bc66bff40f32",
+      "mode": 420
+    },
+    {
+      "relative": "fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "mode": 420
+    },
+    {
+      "relative": "fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0",
+      "mode": 420
+    }
+  ],
+  "sourceControllerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "buildPhaseAbsent": true,
+  "buildDerivedAbsent": true
+}

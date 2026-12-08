@@ -1,0 +1,69 @@
+{
+  "resultSHA256": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+  "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "originalStatus": "PHASE_FAILED_OR_BLOCKED",
+  "originalErrors": [
+    "Project generation postflight: AssertionError: "
+  ],
+  "guardianResult": {
+    "owner": "/root/miniapps_share",
+    "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "phase": "generate",
+    "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+    "guardianPID": 40502,
+    "parentPID": 40478,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 409188.820421,
+    "startClock": 409158.820421,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 409158.852395,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 409158.932809,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 40503,
+    "targetPGID": 40503,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T09:32:51.025260+00:00",
+    "elapsedSeconds": 0.11244100000476465
+  },
+  "generatedFiles": [
+    {
+      "relative": "fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38834,
+      "sha256": "782aaa6da14c572edb99390c043285f6a10fde349cb8a3ae3ea1bc66bff40f32",
+      "mode": 420
+    },
+    {
+      "relative": "fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "mode": 420
+    },
+    {
+      "relative": "fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0",
+      "mode": 420
+    }
+  ],
+  "closureSHA256": "99c190c62985727ae026c62d20a11c71106e0858e5123737f84294f384c7d7b1",
+  "controllerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "allOriginalProductGuardsUnchanged": true
+}
