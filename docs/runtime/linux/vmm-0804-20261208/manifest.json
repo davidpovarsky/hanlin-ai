@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "scope": "Pre-execution VMM proposal, raw input qualification and pure control results only.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sizeBytes": 16,
+      "sha256": "3cacdde9d8c2edf1eba36178d8b0c211b10db5c0562fc9aaa4b15266fc4b26a4"
+    },
+    {
+      "path": "APKINDEX.tar.headers",
+      "sizeBytes": 644,
+      "sha256": "acfefdd59392bde23372dda841f1a46dd877d58cdc76f0b3fd321f8c3d06ba22"
+    },
+    {
+      "path": "PKGINFO.txt",
+      "sizeBytes": 506,
+      "sha256": "d0fc85fd4388cd5e54212dcdee297be361083f2082310c397411b2ff5db115f4"
+    },
+    {
+      "path": "PROPOSAL.md",
+      "sizeBytes": 7658,
+      "sha256": "b6f227ec27e0aebc0c28bc360f4b09df87ef57b0efc4e3f33a8d6c5285590163"
+    },
+    {
+      "path": "capacity-source-plan.json",
+      "sizeBytes": 1687,
+      "sha256": "c0985d6cea1cf43f4bf5423f6fc0f7083070e71d16387d3278bc61fc91eda1f3"
+    },
+    {
+      "path": "dry-run.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dry-run.stdout",
+      "sizeBytes": 1550,
+      "sha256": "7d6443f477758ff30d4eea1252b86374b94d5addea1bc1c0b67a302836452f78"
+    },
+    {
+      "path": "index-authentication.json",
+      "sizeBytes": 1707,
+      "sha256": "4b41880e7bd3c328b68ac70983aaa27b7dd6f6c75a3c8ff5856cabd1d44ca51f"
+    },
+    {
+      "path": "index-download.json",
+      "sizeBytes": 2158,
+      "sha256": "adf8b87c03ac0782fe3154c25528b6ca33afd68f0e5b933579d90b626cb54927"
+    },
+    {
+      "path": "linux-virt-7.3.8-r0.headers",
+      "sizeBytes": 649,
+      "sha256": "c20542afe2b51cf87c3d9152302b77c085b7a9c8b702c0473755a8305062d1a8"
+    },
+    {
+      "path": "package-authentication.json",
+      "sizeBytes": 6364,
+      "sha256": "b3764ce68ae6852fde1ec677722b178c07404c000ac7a03bb6c98f166166c640"
+    },
+    {
+      "path": "package-download.json",
+      "sizeBytes": 1368,
+      "sha256": "0d096bd285ef99ff62cad4b060d4d3e9845bc0e0cd8d0d597e61ed17a91dbe0d"
+    },
+    {
+      "path": "package-member-inventory.json",
+      "sizeBytes": 328471,
+      "sha256": "ac5191a68d21cb6478b2f653ef8b7e7d998910b895aff202914bd2029929f492"
+    },
+    {
+      "path": "private-inputs-manifest.json",
+      "sizeBytes": 3292,
+      "sha256": "4b82719c33c6de9835468c4e6d87bfdd5dd7f40fa3eee54b06853e67ade1b91a"
+    },
+    {
+      "path": "pure-controls-receipt.json",
+      "sizeBytes": 5055,
+      "sha256": "a82057aff8444940772393617d7c8bea671d8ed19809949d46300873c0f910f6"
+    },
+    {
+      "path": "pure-controls.stderr",
+      "sizeBytes": 2010,
+      "sha256": "100e03b084750614347c7dd8190e321e36f09369eaa2720874cf706063cb11a8"
+    },
+    {
+      "path": "pure-controls.stdout",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qualify_kernel.py",
+      "sizeBytes": 8770,
+      "sha256": "fb82209441bb5d791c475f922e954f92ea92f1f69a22becc8516966c8673cc24"
+    },
+    {
+      "path": "source-qualification.json",
+      "sizeBytes": 3400,
+      "sha256": "3c7553165a939faf30759c6a96b5cdb4b303b9fae0623073ad8adb1ea5414a8e"
+    },
+    {
+      "path": "vmm-spec.json",
+      "sizeBytes": 1964,
+      "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9"
+    }
+  ]
+}

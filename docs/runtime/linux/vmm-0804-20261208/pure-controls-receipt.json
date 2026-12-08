@@ -1,0 +1,42 @@
+{
+  "timeUTC": "2026-12-08T15:17:16Z",
+  "noNativeExecution": true,
+  "results": [
+    {
+      "label": "pure-controls",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_vmm"
+      ],
+      "rc": 0,
+      "seconds": 0.10131096839904785,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "100e03b084750614347c7dd8190e321e36f09369eaa2720874cf706063cb11a8",
+      "stdout": "",
+      "stderr": "test_child_new_session_is_still_owned (test_vmm.OwnershipControls) ... ok\ntest_failed_start_hook_kills_only_actual_launched_group (test_vmm.OwnershipControls) ... ok\ntest_foreign_owner_not_selected (test_vmm.OwnershipControls) ... ok\ntest_observed_reparented_child_remains_owned (test_vmm.OwnershipControls) ... ok\ntest_reused_pid_not_selected (test_vmm.OwnershipControls) ... ok\ntest_changed_exit_rejected (test_vmm.ReceiptControls) ... ok\ntest_changed_imported_image_rejected (test_vmm.ReceiptControls) ... ok\ntest_changed_raw_output_rejected (test_vmm.ReceiptControls) ... ok\ntest_changed_rootfs_rejected (test_vmm.ReceiptControls) ... ok\ntest_complete_synthetic_contract_only (test_vmm.ReceiptControls) ... ok\ntest_different_kernel_rejected (test_vmm.ReceiptControls) ... ok\ntest_duplicate_worker_rejected_even_with_recomputed_container_hash (test_vmm.ReceiptControls) ... ok\ntest_external_network_scope_rejected (test_vmm.ReceiptControls) ... ok\ntest_fabricated_metadata_scope_rejected (test_vmm.ReceiptControls) ... ok\ntest_failed_check_rejected (test_vmm.ReceiptControls) ... ok\ntest_file_payload_mismatch_rejected (test_vmm.ReceiptControls) ... ok\ntest_foreign_run_rejected (test_vmm.ReceiptControls) ... ok\ntest_jit_enabled_rejected (test_vmm.ReceiptControls) ... ok\ntest_missing_cancellation_readiness_rejected (test_vmm.ReceiptControls) ... ok\ntest_native_route_cannot_satisfy_vmm (test_vmm.ReceiptControls) ... ok\ntest_negative_duration_rejected (test_vmm.ReceiptControls) ... ok\ntest_no_barrier_readiness_rejected (test_vmm.ReceiptControls) ... ok\ntest_nonfinite_duration_rejected (test_vmm.ReceiptControls) ... ok\ntest_partial_checks_rejected (test_vmm.ReceiptControls) ... ok\ntest_physical_claim_rejected (test_vmm.ReceiptControls) ... ok\ntest_wrong_signal_rejected (test_vmm.ReceiptControls) ... ok\ntest_wrong_worker_output_rejected_even_with_recomputed_hashes (test_vmm.ReceiptControls) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "label": "dry-run",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "run_poc.py",
+        "--workspace",
+        "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1",
+        "--rootfs-archive",
+        "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+        "--vmm-spec",
+        "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-spec.json",
+        "--dry-run"
+      ],
+      "rc": 0,
+      "seconds": 0.056121110916137695,
+      "stdoutSha256": "7d6443f477758ff30d4eea1252b86374b94d5addea1bc1c0b67a302836452f78",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\n  \"schema\": 1,\n  \"purpose\": \"internal-original-vmm-0804\",\n  \"workspace\": \"/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1\",\n  \"one_explicit_runtime_boot\": true,\n  \"upstream_package\": \"12384d711b95fce50da5ec43acba78e3be45c0b6\",\n  \"producer\": \"3e36254af48c34214e739f5b5a0c09ae220a49ca\",\n  \"kernel_release\": \"7.3.8-0-virt\",\n  \"original_defaults_preserved\": {\n    \"virtual_guest_RAM\": \"half host physical RAM on macOS (8 GiB on measured 16 GiB host)\",\n    \"vcpus\": \"min(hw.activecpu,8); not represented as a 2-CPU runtime\"\n  },\n  \"network\": \"Explicit public GitHub identity/SwiftPM source access during preparation; authenticated ZIPs seeded locally. Guest commands request loopback only.\",\n  \"limits\": {\n    \"maximum_owned_allocated_bytes\": 2147483648,\n    \"maximum_owned_group_rss_bytes\": 4294967296,\n    \"minimum_host_free_disk_bytes\": 6442450944,\n    \"minimum_memory_pressure_free_percent\": 20,\n    \"maximum_raw_log_bytes\": 33554432,\n    \"sample_seconds\": 1,\n    \"build_deadline_seconds\": 180,\n    \"runtime_deadline_seconds\": 180,\n    \"build_jobs\": 2,\n    \"nice\": 19,\n    \"root_archive_reservation_bytes\": 0\n  },\n  \"minimum_start_free_bytes\": 8589934592,\n  \"required_checks\": [\n    \"jitless\",\n    \"rootfs_kernel_import\",\n    \"vmm_boot\",\n    \"guest_identity_exit\",\n    \"file_roundtrip\",\n    \"concurrent_process_barrier\",\n    \"host_mount_boundary\",\n    \"guest_loopback\",\n    \"cancel_process\",\n    \"suspend_resume\",\n    \"shutdown\",\n    \"vmm_poc\"\n  ],\n  \"automatic_retry\": false,\n  \"product_acceptance\": false,\n  \"distribution_allowed\": false\n}\n",
+      "stderr": ""
+    }
+  ]
+}
