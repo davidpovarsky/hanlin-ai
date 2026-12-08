@@ -1,0 +1,62 @@
+{
+  "actualNativeExecutionYet": false,
+  "adaptation": "Only fresh workspace, revision, spec-name and SHA identity strings in original R3 outer; non-string AST unchanged. Readiness-only operational change is inside separately reviewed R4 source.",
+  "approvedOuterSHA256": "1ee7a9c6f4f12b954388153d0185fdc9fad869dc083d303279f0e47430ee2c01",
+  "automaticRetry": false,
+  "cleanupGraceSeconds": [
+    10,
+    5
+  ],
+  "identitySubstitutions": [
+    {
+      "after": "-ff770f81-r4",
+      "before": "-ff770f81-r3",
+      "count": 4
+    },
+    {
+      "after": "dispatch-specification-r4.json",
+      "before": "dispatch-specification-r3.json",
+      "count": 3
+    },
+    {
+      "after": "57a2ec8de340277b0d59c32a4c14bfb1399d2b5a2e6620af5db5631c0fcbfb59",
+      "before": "efefb9d276cab89b81e48f31dbba2b45823d7413e21df88512d7abac10fefdb7",
+      "count": 1
+    },
+    {
+      "after": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991",
+      "before": "416f1be42b50d79c169b9be7a83ff598f4d84e19508a06cdf3e67c0643d0db28",
+      "count": 1
+    },
+    {
+      "after": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8",
+      "before": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128",
+      "count": 1
+    },
+    {
+      "after": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9",
+      "before": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7",
+      "count": 1
+    },
+    {
+      "after": "85366b34786cee4fb113a2591061fbfa842662d6",
+      "before": "aee75dca479b48f1f740c422e7271c1ea529002a",
+      "count": 1
+    },
+    {
+      "after": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+      "before": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+      "count": 2
+    }
+  ],
+  "innerResourceAndOriginalSandboxControlsPreserved": true,
+  "operationCount": 1,
+  "outerWaitSeconds": 650,
+  "preflightSHA256": "57a2ec8de340277b0d59c32a4c14bfb1399d2b5a2e6620af5db5631c0fcbfb59",
+  "priorOriginalOuterSHA256": "47d4ea6bed530d90694dd825b7b38432914d1ce78a915a56f953c51d324da649",
+  "schema": 1,
+  "sentinelTimeoutSeconds": 700,
+  "sourceController": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+  "sourceHead": "85366b34786cee4fb113a2591061fbfa842662d6",
+  "sourceReviewSHA256": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991"
+}

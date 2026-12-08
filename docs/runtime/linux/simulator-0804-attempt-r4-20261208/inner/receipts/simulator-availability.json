@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "list",
+    "-j"
+  ],
+  "exit": 0,
+  "finished_at": "2026-12-08T23:33:46.373749+00:00",
+  "owned_pid": 42770,
+  "seconds": 0.6334959170000003,
+  "started_at": "2026-12-08T23:33:45.740286+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d07bda06919d98b6935a2c99fef471967edbe7a7f16e390788df8c796b2fdd1c",
+  "timed_out": false
+}

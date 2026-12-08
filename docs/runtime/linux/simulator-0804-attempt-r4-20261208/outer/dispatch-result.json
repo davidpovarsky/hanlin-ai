@@ -1,0 +1,92 @@
+{
+  "automaticRetry": false,
+  "elapsedSeconds": 34.424701667,
+  "exitCode": 1,
+  "finishedUTC": "2026-12-08T23:34:15.895096+00:00",
+  "innerOutcome": {
+    "cleanup": {
+      "complete": true,
+      "delete_erase_or_restart_requested": false,
+      "errors": [],
+      "final_owned_device_allocated_bytes": 269488128,
+      "final_owned_device_state": "Shutdown",
+      "finished_at": "2026-12-08T23:34:15.862362+00:00",
+      "observed_owned_identities": [
+        {
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve",
+          "pgid": 42613,
+          "pid": 42613,
+          "ppid": 42466,
+          "rss_bytes": 18710528,
+          "started": "Wed Dec 9 00:33:42 2026"
+        },
+        {
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -print-target-info",
+          "pgid": 42615,
+          "pid": 42615,
+          "ppid": 42613,
+          "rss_bytes": 9207808,
+          "started": "Wed Dec 9 00:33:42 2026"
+        },
+        {
+          "command": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/tmp/TemporaryDirectory.9MwBVf/swiptermkit-manifest -fileno 4 -context {\"packageDirectory\":\"\\/\"}",
+          "pgid": 42685,
+          "pid": 42685,
+          "ppid": 42613,
+          "rss_bytes": 4161536,
+          "started": "Wed Dec 9 00:33:43 2026"
+        },
+        {
+          "command": "unzip -t /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework.zip",
+          "pgid": 42735,
+          "pid": 42735,
+          "ppid": 42613,
+          "rss_bytes": 2408448,
+          "started": "Wed Dec 9 00:33:44 2026"
+        },
+        {
+          "command": "<defunct>",
+          "pgid": 42736,
+          "pid": 42736,
+          "ppid": 42613,
+          "rss_bytes": 0,
+          "started": "Wed Dec 9 00:33:44 2026"
+        },
+        {
+          "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus 9796432D-E3C2-4C16-B93F-2924DC8F9C28 -b",
+          "pgid": 42800,
+          "pid": 42800,
+          "ppid": 42466,
+          "rss_bytes": 11042816,
+          "started": "Wed Dec 9 00:33:46 2026"
+        }
+      ],
+      "other_devices_targeted": false,
+      "owned_udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+      "remaining_matching_identities": [],
+      "started_at": "2026-12-08T23:34:09.533028+00:00"
+    },
+    "duration_seconds": 34.342066042,
+    "error": "RuntimeError: simulator-readiness failed: exit=-9, timed_out=False; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/receipts",
+    "executed_test": null,
+    "failed_phase": "single-owned-simulator-boot",
+    "owned_device": {
+      "name": "HanlinLinuxPOC-0804-ff770f81-18347fd41a48",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28"
+    },
+    "status": "FAILED"
+  },
+  "innerSummarySHA256": "b6459c1f311ca8a4ffd27a4ab67d32a5ed5f70685fb51c0dabcf29ba7d423442",
+  "outerTimedOut": false,
+  "ownedLeaderReaped": true,
+  "ownedPID": 42466,
+  "schema": 1,
+  "signalsSent": [],
+  "sourceSHA256After": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8",
+  "specSHA256After": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9",
+  "startedUTC": "2026-12-08T23:33:41.470290+00:00",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "7c31606d0a4e2a1dbd19b48f9b7d0f58b162b6808fa3ade7e3165856f5e91f0f"
+}
