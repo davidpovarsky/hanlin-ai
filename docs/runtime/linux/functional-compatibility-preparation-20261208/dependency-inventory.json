@@ -1,0 +1,5553 @@
+{
+  "downloadBytesFromMetadataExcludingConditionalPackages": 58661323,
+  "edges": [
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "git",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 365705,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ca-certificates-bundle",
+            "so:libbrotlidec.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcares.so.2",
+            "so:libcrypto.so.3",
+            "so:libidn2.so.0",
+            "so:libnghttp2.so.14",
+            "so:libpsl.so.5",
+            "so:libssl.so.3",
+            "so:libz.so.1",
+            "so:libzstd.so.1"
+          ],
+          "indexControlChecksum": "Q1fj86YuH3BjY0PnBciSjsMDaqOzE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 791931,
+          "licenseFromMetadata": "curl",
+          "name": "libcurl",
+          "originPackage": "curl",
+          "providerPriority": null,
+          "provides": [
+            "so:libcurl.so.4=4.8.0"
+          ],
+          "recordSha256": "219975136a48613ca6070fc312d8fecf07934f2ed7762b40894a97e1a77ab3f6",
+          "repository": "main",
+          "version": "8.23.0-r0"
+        }
+      ],
+      "dependency": "so:libcurl.so.4",
+      "from": "git",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 65801,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198392,
+          "licenseFromMetadata": "MIT",
+          "name": "libexpat",
+          "originPackage": "expat",
+          "providerPriority": null,
+          "provides": [
+            "so:libexpat.so.1=1.14.0"
+          ],
+          "recordSha256": "8c2736d1219cb0404d2175024bcd9ff68a2e4a0526da1c3ccb9025f83ee48b6c",
+          "repository": "main",
+          "version": "2.11.0-r0"
+        }
+      ],
+      "dependency": "so:libexpat.so.1",
+      "from": "git",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 320291,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q129qUBDbBx0hWFK0n6rvlIqAZ0rM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 855784,
+          "licenseFromMetadata": "BSD-3-Clause",
+          "name": "pcre2",
+          "originPackage": "pcre2",
+          "providerPriority": null,
+          "provides": [
+            "so:libpcre2-8.so.0=0.16.1",
+            "so:libpcre2-posix.so.3=3.0.9"
+          ],
+          "recordSha256": "292ca80de5a2061dd61bc48320894aac6b8c511008e8307d966957b40ae252d9",
+          "repository": "main",
+          "version": "10.49-r0"
+        }
+      ],
+      "dependency": "so:libpcre2-8.so.0",
+      "from": "git",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55053,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "Zlib",
+          "name": "zlib",
+          "originPackage": "zlib",
+          "providerPriority": null,
+          "provides": [
+            "so:libz.so.1=1.4"
+          ],
+          "recordSha256": "5e0eb1bbe3b7b87437330923cc0a0be0d17eda38b9dfec09f4abbecb80ef6e3b",
+          "repository": "installed-rootfs",
+          "version": "1.4-r0"
+        }
+      ],
+      "dependency": "so:libz.so.1",
+      "from": "git",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1544,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "busybox=1.38.0-r9"
+          ],
+          "indexControlChecksum": "Q1K3kjOU7amtLn4nzxufP07PFIggg=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1,
+          "licenseFromMetadata": "GPL-2.0-only",
+          "name": "busybox-binsh",
+          "originPackage": "busybox",
+          "providerPriority": "100",
+          "provides": [
+            "/bin/sh",
+            "cmd:sh=1.38.0-r9"
+          ],
+          "recordSha256": "2ab397f2a319390c7742a0533db8191692c56d2519d8579b322846550e54a2f9",
+          "repository": "installed-rootfs",
+          "version": "1.38.0-r9"
+        }
+      ],
+      "dependency": "/bin/sh",
+      "from": "bash",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "bash",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 129706,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libncursesw.so.6"
+          ],
+          "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 352692,
+          "licenseFromMetadata": "GPL-3.0-or-later",
+          "name": "readline",
+          "originPackage": "readline",
+          "providerPriority": null,
+          "provides": [
+            "so:libreadline.so.8=8.3"
+          ],
+          "recordSha256": "9f6f9ae23d52bfcef0a0b8945ded29e2bf392b30c7744def65afa86558777326",
+          "repository": "main",
+          "version": "8.3.3-r1"
+        }
+      ],
+      "dependency": "so:libreadline.so.8",
+      "from": "bash",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 374379,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libcrypto3=3.5.10-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3"
+          ],
+          "indexControlChecksum": "Q1B5XADnscYAor4OnHRLQfgw+Ks/k=",
+          "installIf": [],
+          "installedBytesFromMetadata": 868240,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libssl3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libssl.so.3=3"
+          ],
+          "recordSha256": "720c333d743a7af9fa564227dab0f882bffcb1e2e05abec331bfa8b18371f8cd",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "libssl3>=3.3.0",
+      "from": "python3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 65801,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198392,
+          "licenseFromMetadata": "MIT",
+          "name": "libexpat",
+          "originPackage": "expat",
+          "providerPriority": null,
+          "provides": [
+            "so:libexpat.so.1=1.14.0"
+          ],
+          "recordSha256": "8c2736d1219cb0404d2175024bcd9ff68a2e4a0526da1c3ccb9025f83ee48b6c",
+          "repository": "main",
+          "version": "2.11.0-r0"
+        }
+      ],
+      "dependency": "libexpat>=2.9.0",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 34259,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q14p2p7lLtDiIE0Teq2+XGbjgjpFA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 70320,
+          "licenseFromMetadata": "bzip2-1.0.6",
+          "name": "libbz2",
+          "originPackage": "bzip2",
+          "providerPriority": null,
+          "provides": [
+            "so:libbz2.so.1=1.0.8"
+          ],
+          "recordSha256": "51c5569b42cb7023c5e2cb10db0bb5092439d583d5ef99450d0b0e332a877abd",
+          "repository": "main",
+          "version": "1.0.8-r6"
+        }
+      ],
+      "dependency": "so:libbz2.so.1",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "python3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2288414,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 4961766,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libcrypto3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libcrypto.so.3=3"
+          ],
+          "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libcrypto.so.3",
+      "from": "python3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 65801,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198392,
+          "licenseFromMetadata": "MIT",
+          "name": "libexpat",
+          "originPackage": "expat",
+          "providerPriority": null,
+          "provides": [
+            "so:libexpat.so.1=1.14.0"
+          ],
+          "recordSha256": "8c2736d1219cb0404d2175024bcd9ff68a2e4a0526da1c3ccb9025f83ee48b6c",
+          "repository": "main",
+          "version": "2.11.0-r0"
+        }
+      ],
+      "dependency": "so:libexpat.so.1",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 19087,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67544,
+          "licenseFromMetadata": "MIT",
+          "name": "libffi",
+          "originPackage": "libffi",
+          "providerPriority": null,
+          "provides": [
+            "so:libffi.so.8=8.5.2"
+          ],
+          "recordSha256": "2a1d73bb8bda180e2653aee7345f6c2c3c9c775d8f24a2159996beb8768aa7ae",
+          "repository": "main",
+          "version": "3.8.2-r1"
+        }
+      ],
+      "dependency": "so:libffi.so.8",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 122000,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1gs5GLfM45O+wPL5IHfRYXSsmk1M=",
+          "installIf": [],
+          "installedBytesFromMetadata": 263928,
+          "licenseFromMetadata": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+          "name": "xz-libs",
+          "originPackage": "xz",
+          "providerPriority": null,
+          "provides": [
+            "so:liblzma.so.5=5.8.5"
+          ],
+          "recordSha256": "3929148f3bbbd297e3b67f92adaabf3b1eda2ef611db2a40564b9ccc0beddcb7",
+          "repository": "main",
+          "version": "5.8.5-r0"
+        }
+      ],
+      "dependency": "so:liblzma.so.5",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 81033,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "indexControlChecksum": "Q1RM3xMeJi9HDFZ2W56S/5mXD9MMQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 266272,
+          "licenseFromMetadata": "BSD-2-Clause",
+          "name": "mpdecimal",
+          "originPackage": "mpdecimal",
+          "providerPriority": null,
+          "provides": [
+            "so:libmpdec++.so.4=4.0.1",
+            "so:libmpdec.so.4=4.0.1"
+          ],
+          "recordSha256": "3547554ce11f614d46632787345906d28ae6b46f2eed6f74f65c73af04c0a73f",
+          "repository": "main",
+          "version": "4.0.1-r0"
+        }
+      ],
+      "dependency": "so:libmpdec.so.4",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 163842,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ncurses-terminfo-base=6.6_p20261114-r0",
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 396160,
+          "licenseFromMetadata": "X11",
+          "name": "libncursesw",
+          "originPackage": "ncurses",
+          "providerPriority": null,
+          "provides": [
+            "so:libncursesw.so.6=6.6"
+          ],
+          "recordSha256": "30ddc49c8d187f7b1a0d7dcb79f6c534653383799c1bdc90f677ac41a0588f72",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "dependency": "so:libncursesw.so.6",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 5899,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ncurses-terminfo-base=6.6_p20261114-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libncursesw.so.6"
+          ],
+          "indexControlChecksum": "Q1Ed4tpJqyeY9LnZJ3YVobH+jVdeI=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67168,
+          "licenseFromMetadata": "X11",
+          "name": "libpanelw",
+          "originPackage": "ncurses",
+          "providerPriority": null,
+          "provides": [
+            "so:libpanelw.so.6=6.6"
+          ],
+          "recordSha256": "f2c4f1d76b7b7a9c9dc179a488061d295bfb5e559daadb08dfb79d90545fd908",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "dependency": "so:libpanelw.so.6",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 129706,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libncursesw.so.6"
+          ],
+          "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 352692,
+          "licenseFromMetadata": "GPL-3.0-or-later",
+          "name": "readline",
+          "originPackage": "readline",
+          "providerPriority": null,
+          "provides": [
+            "so:libreadline.so.8=8.3"
+          ],
+          "recordSha256": "9f6f9ae23d52bfcef0a0b8945ded29e2bf392b30c7744def65afa86558777326",
+          "repository": "main",
+          "version": "8.3.3-r1"
+        }
+      ],
+      "dependency": "so:libreadline.so.8",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 866489,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1591920,
+          "licenseFromMetadata": "blessing",
+          "name": "sqlite-libs",
+          "originPackage": "sqlite",
+          "providerPriority": null,
+          "provides": [
+            "so:libsqlite3.so.0=3.54.1"
+          ],
+          "recordSha256": "b8e25c5745de05d4e1896a4b5689fe6857aefb8047369978a2b11b589a752351",
+          "repository": "main",
+          "version": "3.54.1-r0"
+        }
+      ],
+      "dependency": "so:libsqlite3.so.0",
+      "from": "python3",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 374379,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libcrypto3=3.5.10-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3"
+          ],
+          "indexControlChecksum": "Q1B5XADnscYAor4OnHRLQfgw+Ks/k=",
+          "installIf": [],
+          "installedBytesFromMetadata": 868240,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libssl3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libssl.so.3=3"
+          ],
+          "recordSha256": "720c333d743a7af9fa564227dab0f882bffcb1e2e05abec331bfa8b18371f8cd",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libssl.so.3",
+      "from": "python3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55053,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "Zlib",
+          "name": "zlib",
+          "originPackage": "zlib",
+          "providerPriority": null,
+          "provides": [
+            "so:libz.so.1=1.4"
+          ],
+          "recordSha256": "5e0eb1bbe3b7b87437330923cc0a0be0d17eda38b9dfec09f4abbecb80ef6e3b",
+          "repository": "installed-rootfs",
+          "version": "1.4-r0"
+        }
+      ],
+      "dependency": "so:libz.so.1",
+      "from": "python3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 130930,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "/bin/sh",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3"
+          ],
+          "indexControlChecksum": "Q1ur8DN7z5G8Vq5thONYF6oFZbnT8=",
+          "installIf": [],
+          "installedBytesFromMetadata": 318601,
+          "licenseFromMetadata": "MPL-2.0 AND MIT",
+          "name": "ca-certificates",
+          "originPackage": "ca-certificates",
+          "providerPriority": null,
+          "provides": [
+            "cmd:c_rehash=20261020-r0",
+            "cmd:update-ca-certificates=20261020-r0"
+          ],
+          "recordSha256": "1872d1510334191476d82c7fd178e75aeffb38538294d64157875d037a13e98a",
+          "repository": "main",
+          "version": "20261020-r0"
+        }
+      ],
+      "dependency": "ca-certificates",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1544,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "busybox=1.38.0-r9"
+          ],
+          "indexControlChecksum": "Q1K3kjOU7amtLn4nzxufP07PFIggg=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1,
+          "licenseFromMetadata": "GPL-2.0-only",
+          "name": "busybox-binsh",
+          "originPackage": "busybox",
+          "providerPriority": "100",
+          "provides": [
+            "/bin/sh",
+            "cmd:sh=1.38.0-r9"
+          ],
+          "recordSha256": "2ab397f2a319390c7742a0533db8191692c56d2519d8579b322846550e54a2f9",
+          "repository": "installed-rootfs",
+          "version": "1.38.0-r9"
+        }
+      ],
+      "dependency": "/bin/sh",
+      "from": "nodejs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 280275,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "indexControlChecksum": "Q17qeH4v2ai+3OT7w/Akh9MDobhuk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 658520,
+          "licenseFromMetadata": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+          "name": "ada-libs",
+          "originPackage": "ada",
+          "providerPriority": null,
+          "provides": [
+            "so:libada.so.4=4.1.1"
+          ],
+          "recordSha256": "eecea06da627779252ac3cc216efffbd0fcd5a295e6cc837a0850126f2b3c041",
+          "repository": "main",
+          "version": "4.1.1-r0"
+        }
+      ],
+      "dependency": "so:libada.so.4",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 424996,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 988752,
+          "licenseFromMetadata": "MIT",
+          "name": "brotli-libs",
+          "originPackage": "brotli",
+          "providerPriority": null,
+          "provides": [
+            "so:libbrotlicommon.so.1=1.2.1",
+            "so:libbrotlidec.so.1=1.2.1",
+            "so:libbrotlienc.so.1=1.2.1"
+          ],
+          "recordSha256": "c4fab969755d9f98ec94722f55bf70e26089262f82a1a4fdb7250a0124c8f7b9",
+          "repository": "main",
+          "version": "1.2.1-r0"
+        }
+      ],
+      "dependency": "so:libbrotlidec.so.1",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 424996,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 988752,
+          "licenseFromMetadata": "MIT",
+          "name": "brotli-libs",
+          "originPackage": "brotli",
+          "providerPriority": null,
+          "provides": [
+            "so:libbrotlicommon.so.1=1.2.1",
+            "so:libbrotlidec.so.1=1.2.1",
+            "so:libbrotlienc.so.1=1.2.1"
+          ],
+          "recordSha256": "c4fab969755d9f98ec94722f55bf70e26089262f82a1a4fdb7250a0124c8f7b9",
+          "repository": "main",
+          "version": "1.2.1-r0"
+        }
+      ],
+      "dependency": "so:libbrotlienc.so.1",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "nodejs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 111043,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+          "installIf": [],
+          "installedBytesFromMetadata": 263952,
+          "licenseFromMetadata": "MIT",
+          "name": "c-ares",
+          "originPackage": "c-ares",
+          "providerPriority": null,
+          "provides": [
+            "so:libcares.so.2=2.19.8"
+          ],
+          "recordSha256": "03480e6ab1caa16b5b5ea4c39d5f073552c9ee8760893db543aef25c1e6ec255",
+          "repository": "main",
+          "version": "1.34.9-r0"
+        }
+      ],
+      "dependency": "so:libcares.so.2",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2288414,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 4961766,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libcrypto3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libcrypto.so.3=3"
+          ],
+          "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libcrypto.so.3",
+      "from": "nodejs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 19087,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67544,
+          "licenseFromMetadata": "MIT",
+          "name": "libffi",
+          "originPackage": "libffi",
+          "providerPriority": null,
+          "provides": [
+            "so:libffi.so.8=8.5.2"
+          ],
+          "recordSha256": "2a1d73bb8bda180e2653aee7345f6c2c3c9c775d8f24a2159996beb8768aa7ae",
+          "repository": "main",
+          "version": "3.8.2-r1"
+        }
+      ],
+      "dependency": "so:libffi.so.8",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 24032,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libz.so.1"
+          ],
+          "indexControlChecksum": "Q1ouviD8B7JDgIiHPRKx5bFIfGwnM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67400,
+          "licenseFromMetadata": "BSD-2-Clause",
+          "name": "hdrhistogram-c",
+          "originPackage": "hdrhistogram-c",
+          "providerPriority": null,
+          "provides": [
+            "so:libhdr_histogram.so.6=6.5.4"
+          ],
+          "recordSha256": "6322b55d5a9d8e9f25feaa91bc95c2bc76cbea9eccaa572ae6ce8db9620d9601",
+          "repository": "main",
+          "version": "0.12.1-r0"
+        }
+      ],
+      "dependency": "so:libhdr_histogram.so.6",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1957353,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "icu-data=78.3-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 5184720,
+          "licenseFromMetadata": "ICU",
+          "name": "icu-libs",
+          "originPackage": "icu",
+          "providerPriority": null,
+          "provides": [
+            "so:libicudata.so.78=78.3",
+            "so:libicui18n.so.78=78.3",
+            "so:libicuio.so.78=78.3",
+            "so:libicuuc.so.78=78.3"
+          ],
+          "recordSha256": "db32cd4d1ccc4684dfd61ae43a1cb0bfd8a7acf51faa8a29f2430040905abfcf",
+          "repository": "main",
+          "version": "78.3-r0"
+        }
+      ],
+      "dependency": "so:libicui18n.so.78",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1957353,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "icu-data=78.3-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 5184720,
+          "licenseFromMetadata": "ICU",
+          "name": "icu-libs",
+          "originPackage": "icu",
+          "providerPriority": null,
+          "provides": [
+            "so:libicudata.so.78=78.3",
+            "so:libicui18n.so.78=78.3",
+            "so:libicuio.so.78=78.3",
+            "so:libicuuc.so.78=78.3"
+          ],
+          "recordSha256": "db32cd4d1ccc4684dfd61ae43a1cb0bfd8a7acf51faa8a29f2430040905abfcf",
+          "repository": "main",
+          "version": "78.3-r0"
+        }
+      ],
+      "dependency": "so:libicuuc.so.78",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 22646,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1Ok0XIDLbPEqBd3KIMoH5C+B93y0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67240,
+          "licenseFromMetadata": "MIT",
+          "name": "llhttp",
+          "originPackage": "llhttp",
+          "providerPriority": null,
+          "provides": [
+            "so:libllhttp.so.9.4=9.4.4"
+          ],
+          "recordSha256": "517d55053e888b5e0b6feef3b6ac025d60abb0498666f1051df459e5039490d9",
+          "repository": "main",
+          "version": "9.4.4-r0"
+        }
+      ],
+      "dependency": "so:libllhttp.so.9.4",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 63970,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198456,
+          "licenseFromMetadata": "MIT",
+          "name": "nghttp2-libs",
+          "originPackage": "nghttp2",
+          "providerPriority": null,
+          "provides": [
+            "so:libnghttp2.so.14=14.30.0"
+          ],
+          "recordSha256": "8000a354e63758082411993aa5924419653e32b181954b63b9c0ba97f7b15c02",
+          "repository": "main",
+          "version": "1.71.0-r0"
+        }
+      ],
+      "dependency": "so:libnghttp2.so.14",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 111185,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "indexControlChecksum": "Q19PO74yqBHq9gGne6/Ae37xkPE/E=",
+          "installIf": [],
+          "installedBytesFromMetadata": 264200,
+          "licenseFromMetadata": "Apache-2.0 OR MIT",
+          "name": "simdjson",
+          "originPackage": "simdjson",
+          "providerPriority": null,
+          "provides": [
+            "so:libsimdjson.so.37=37.0.0"
+          ],
+          "recordSha256": "7552e76967d385cead8af636b8acd46456ebaad10de5cc5e34d561893985c028",
+          "repository": "main",
+          "version": "5.2.0-r0"
+        }
+      ],
+      "dependency": "so:libsimdjson.so.37",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 135558,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "indexControlChecksum": "Q1XcPKiDzGqfQNivFGxiBqUfvLqyQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 395264,
+          "licenseFromMetadata": "Apache-2.0 OR MIT",
+          "name": "simdutf",
+          "originPackage": "simdutf",
+          "providerPriority": null,
+          "provides": [
+            "so:libsimdutf.so.38=38.0.0"
+          ],
+          "recordSha256": "bd80b0bb08b3710a342ba34ddf0ae39fa36192da85633000fa501a7185dc5218",
+          "repository": "main",
+          "version": "9.4.0-r0"
+        }
+      ],
+      "dependency": "so:libsimdutf.so.38",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 866489,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1591920,
+          "licenseFromMetadata": "blessing",
+          "name": "sqlite-libs",
+          "originPackage": "sqlite",
+          "providerPriority": null,
+          "provides": [
+            "so:libsqlite3.so.0=3.54.1"
+          ],
+          "recordSha256": "b8e25c5745de05d4e1896a4b5689fe6857aefb8047369978a2b11b589a752351",
+          "repository": "main",
+          "version": "3.54.1-r0"
+        }
+      ],
+      "dependency": "so:libsqlite3.so.0",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 374379,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libcrypto3=3.5.10-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3"
+          ],
+          "indexControlChecksum": "Q1B5XADnscYAor4OnHRLQfgw+Ks/k=",
+          "installIf": [],
+          "installedBytesFromMetadata": 868240,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libssl3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libssl.so.3=3"
+          ],
+          "recordSha256": "720c333d743a7af9fa564227dab0f882bffcb1e2e05abec331bfa8b18371f8cd",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libssl.so.3",
+      "from": "nodejs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libstdc++.so.6",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55053,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "Zlib",
+          "name": "zlib",
+          "originPackage": "zlib",
+          "providerPriority": null,
+          "provides": [
+            "so:libz.so.1=1.4"
+          ],
+          "recordSha256": "5e0eb1bbe3b7b87437330923cc0a0be0d17eda38b9dfec09f4abbecb80ef6e3b",
+          "repository": "installed-rootfs",
+          "version": "1.4-r0"
+        }
+      ],
+      "dependency": "so:libz.so.1",
+      "from": "nodejs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 339016,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+          "installIf": [],
+          "installedBytesFromMetadata": 591800,
+          "licenseFromMetadata": "BSD-3-Clause OR GPL-2.0-or-later",
+          "name": "zstd-libs",
+          "originPackage": "zstd",
+          "providerPriority": null,
+          "provides": [
+            "so:libzstd.so.1=1.6.0"
+          ],
+          "recordSha256": "59a6722d42a928753429f6a197c88d5abb9128b05e95fcdaa306d726f8fca8fe",
+          "repository": "main",
+          "version": "1.6.0-r1"
+        }
+      ],
+      "dependency": "so:libzstd.so.1",
+      "from": "nodejs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 21441791,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ca-certificates",
+            "/bin/sh",
+            "so:libada.so.4",
+            "so:libbrotlidec.so.1",
+            "so:libbrotlienc.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcares.so.2",
+            "so:libcrypto.so.3",
+            "so:libffi.so.8",
+            "so:libgcc_s.so.1",
+            "so:libhdr_histogram.so.6",
+            "so:libicui18n.so.78",
+            "so:libicuuc.so.78",
+            "so:libllhttp.so.9.4",
+            "so:libnghttp2.so.14",
+            "so:libsimdjson.so.37",
+            "so:libsimdutf.so.38",
+            "so:libsqlite3.so.0",
+            "so:libssl.so.3",
+            "so:libstdc++.so.6",
+            "so:libz.so.1",
+            "so:libzstd.so.1"
+          ],
+          "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+          "installIf": [],
+          "installedBytesFromMetadata": 58153648,
+          "licenseFromMetadata": "MIT",
+          "name": "nodejs",
+          "originPackage": "nodejs",
+          "providerPriority": "100",
+          "provides": [
+            "nodejs-lts=26.13.1-r1",
+            "cmd:node=26.13.1-r1"
+          ],
+          "recordSha256": "058ca0138db066f785bce979b9ec74a92f778f0d8b679712561483d4faa8421b",
+          "repository": "main",
+          "version": "26.13.1-r1"
+        }
+      ],
+      "dependency": "nodejs",
+      "from": "npm",
+      "selectionAssumption": "explicit proposed package constraint",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 8394781,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libssl3>=3.3.0",
+            "libexpat>=2.9.0",
+            "so:libbz2.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3",
+            "so:libexpat.so.1",
+            "so:libffi.so.8",
+            "so:liblzma.so.5",
+            "so:libmpdec.so.4",
+            "so:libncursesw.so.6",
+            "so:libpanelw.so.6",
+            "so:libreadline.so.8",
+            "so:libsqlite3.so.0",
+            "so:libssl.so.3",
+            "so:libz.so.1"
+          ],
+          "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 26403910,
+          "licenseFromMetadata": "PSF-2.0",
+          "name": "python3",
+          "originPackage": "python3",
+          "providerPriority": null,
+          "provides": [
+            "pythonispython3=3.14.10-r1",
+            "cmd:pydoc3.14=3.14.10-r1",
+            "cmd:pydoc3=3.14.10-r1",
+            "cmd:python3.14=3.14.10-r1",
+            "cmd:python3=3.14.10-r1",
+            "cmd:python=3.14.10-r1",
+            "so:libpython3.14.so.1.0=1.0",
+            "so:libpython3.so=0"
+          ],
+          "recordSha256": "2f773780270d9e94bef9220a537bc47f2994b00d7216fab9d2df792359de5015",
+          "repository": "main",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "dependency": "python3",
+      "from": "py3-pip",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 8394781,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libssl3>=3.3.0",
+            "libexpat>=2.9.0",
+            "so:libbz2.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3",
+            "so:libexpat.so.1",
+            "so:libffi.so.8",
+            "so:liblzma.so.5",
+            "so:libmpdec.so.4",
+            "so:libncursesw.so.6",
+            "so:libpanelw.so.6",
+            "so:libreadline.so.8",
+            "so:libsqlite3.so.0",
+            "so:libssl.so.3",
+            "so:libz.so.1"
+          ],
+          "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 26403910,
+          "licenseFromMetadata": "PSF-2.0",
+          "name": "python3",
+          "originPackage": "python3",
+          "providerPriority": null,
+          "provides": [
+            "pythonispython3=3.14.10-r1",
+            "cmd:pydoc3.14=3.14.10-r1",
+            "cmd:pydoc3=3.14.10-r1",
+            "cmd:python3.14=3.14.10-r1",
+            "cmd:python3=3.14.10-r1",
+            "cmd:python=3.14.10-r1",
+            "so:libpython3.14.so.1.0=1.0",
+            "so:libpython3.so=0"
+          ],
+          "recordSha256": "2f773780270d9e94bef9220a537bc47f2994b00d7216fab9d2df792359de5015",
+          "repository": "main",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "dependency": "python3~3.14",
+      "from": "py3-pip",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 107102,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1p/78xCaxIu0cvRqAoLSRsJP/x7M=",
+          "installIf": [],
+          "installedBytesFromMetadata": 178791,
+          "licenseFromMetadata": "MPL-2.0 AND MIT",
+          "name": "ca-certificates-bundle",
+          "originPackage": "ca-certificates",
+          "providerPriority": null,
+          "provides": [
+            "ca-certificates-cacert=20261020-r0"
+          ],
+          "recordSha256": "33c3330dbe66b8849cf0cd2d986edc7c95cec50aedadf632734a831dfb0d924b",
+          "repository": "installed-rootfs",
+          "version": "20261020-r0"
+        }
+      ],
+      "dependency": "ca-certificates-bundle",
+      "from": "libcurl",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 424996,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 988752,
+          "licenseFromMetadata": "MIT",
+          "name": "brotli-libs",
+          "originPackage": "brotli",
+          "providerPriority": null,
+          "provides": [
+            "so:libbrotlicommon.so.1=1.2.1",
+            "so:libbrotlidec.so.1=1.2.1",
+            "so:libbrotlienc.so.1=1.2.1"
+          ],
+          "recordSha256": "c4fab969755d9f98ec94722f55bf70e26089262f82a1a4fdb7250a0124c8f7b9",
+          "repository": "main",
+          "version": "1.2.1-r0"
+        }
+      ],
+      "dependency": "so:libbrotlidec.so.1",
+      "from": "libcurl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libcurl",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 111043,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+          "installIf": [],
+          "installedBytesFromMetadata": 263952,
+          "licenseFromMetadata": "MIT",
+          "name": "c-ares",
+          "originPackage": "c-ares",
+          "providerPriority": null,
+          "provides": [
+            "so:libcares.so.2=2.19.8"
+          ],
+          "recordSha256": "03480e6ab1caa16b5b5ea4c39d5f073552c9ee8760893db543aef25c1e6ec255",
+          "repository": "main",
+          "version": "1.34.9-r0"
+        }
+      ],
+      "dependency": "so:libcares.so.2",
+      "from": "libcurl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2288414,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 4961766,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libcrypto3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libcrypto.so.3=3"
+          ],
+          "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libcrypto.so.3",
+      "from": "libcurl",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 105432,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libunistring.so.5"
+          ],
+          "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198640,
+          "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "originPackage": "libidn2",
+          "providerPriority": null,
+          "provides": [
+            "so:libidn2.so.0=0.4.0"
+          ],
+          "recordSha256": "859f59c827a7e8a98a1816c952add37b458dddda7a38720de326bdd98b5d6e4b",
+          "repository": "main",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "dependency": "so:libidn2.so.0",
+      "from": "libcurl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 63970,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198456,
+          "licenseFromMetadata": "MIT",
+          "name": "nghttp2-libs",
+          "originPackage": "nghttp2",
+          "providerPriority": null,
+          "provides": [
+            "so:libnghttp2.so.14=14.30.0"
+          ],
+          "recordSha256": "8000a354e63758082411993aa5924419653e32b181954b63b9c0ba97f7b15c02",
+          "repository": "main",
+          "version": "1.71.0-r0"
+        }
+      ],
+      "dependency": "so:libnghttp2.so.14",
+      "from": "libcurl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55304,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libidn2.so.0",
+            "so:libunistring.so.5"
+          ],
+          "indexControlChecksum": "Q1UBqIdMGSg6JpxKJhM8mOxwxL4vA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 132936,
+          "licenseFromMetadata": "MIT",
+          "name": "libpsl",
+          "originPackage": "libpsl",
+          "providerPriority": null,
+          "provides": [
+            "so:libpsl.so.5=5.3.5"
+          ],
+          "recordSha256": "9a0fccbce6ef12ff92da31d0656c73b0cc7b17fa071d7e4e9eb29fc7facfdcfb",
+          "repository": "main",
+          "version": "0.21.5-r3"
+        }
+      ],
+      "dependency": "so:libpsl.so.5",
+      "from": "libcurl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 374379,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libcrypto3=3.5.10-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3"
+          ],
+          "indexControlChecksum": "Q1B5XADnscYAor4OnHRLQfgw+Ks/k=",
+          "installIf": [],
+          "installedBytesFromMetadata": 868240,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libssl3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libssl.so.3=3"
+          ],
+          "recordSha256": "720c333d743a7af9fa564227dab0f882bffcb1e2e05abec331bfa8b18371f8cd",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libssl.so.3",
+      "from": "libcurl",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55053,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "Zlib",
+          "name": "zlib",
+          "originPackage": "zlib",
+          "providerPriority": null,
+          "provides": [
+            "so:libz.so.1=1.4"
+          ],
+          "recordSha256": "5e0eb1bbe3b7b87437330923cc0a0be0d17eda38b9dfec09f4abbecb80ef6e3b",
+          "repository": "installed-rootfs",
+          "version": "1.4-r0"
+        }
+      ],
+      "dependency": "so:libz.so.1",
+      "from": "libcurl",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 339016,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+          "installIf": [],
+          "installedBytesFromMetadata": 591800,
+          "licenseFromMetadata": "BSD-3-Clause OR GPL-2.0-or-later",
+          "name": "zstd-libs",
+          "originPackage": "zstd",
+          "providerPriority": null,
+          "provides": [
+            "so:libzstd.so.1=1.6.0"
+          ],
+          "recordSha256": "59a6722d42a928753429f6a197c88d5abb9128b05e95fcdaa306d726f8fca8fe",
+          "repository": "main",
+          "version": "1.6.0-r1"
+        }
+      ],
+      "dependency": "so:libzstd.so.1",
+      "from": "libcurl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libexpat",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "pcre2",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "zlib",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 527912,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1eXkFWb5gienklJKM9x36Se975vU=",
+          "installIf": [],
+          "installedBytesFromMetadata": 928228,
+          "licenseFromMetadata": "GPL-2.0-only",
+          "name": "busybox",
+          "originPackage": "busybox",
+          "providerPriority": null,
+          "provides": [
+            "cmd:busybox=1.38.0-r9"
+          ],
+          "recordSha256": "b25b77d8d5049972ff2e1ab4195bfb804674eef68597decbf9269e059448e1be",
+          "repository": "installed-rootfs",
+          "version": "1.38.0-r9"
+        }
+      ],
+      "dependency": "busybox=1.38.0-r9",
+      "from": "busybox-binsh",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "readline",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 163842,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ncurses-terminfo-base=6.6_p20261114-r0",
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 396160,
+          "licenseFromMetadata": "X11",
+          "name": "libncursesw",
+          "originPackage": "ncurses",
+          "providerPriority": null,
+          "provides": [
+            "so:libncursesw.so.6=6.6"
+          ],
+          "recordSha256": "30ddc49c8d187f7b1a0d7dcb79f6c534653383799c1bdc90f677ac41a0588f72",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "dependency": "so:libncursesw.so.6",
+      "from": "readline",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2288414,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 4961766,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libcrypto3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libcrypto.so.3=3"
+          ],
+          "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "libcrypto3=3.5.10-r0",
+      "from": "libssl3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libssl3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2288414,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 4961766,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libcrypto3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libcrypto.so.3=3"
+          ],
+          "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libcrypto.so.3",
+      "from": "libssl3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libbz2",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libcrypto3",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libffi",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "xz-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "mpdecimal",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "mpdecimal",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libstdc++.so.6",
+      "from": "mpdecimal",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 22566,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+          "installIf": [],
+          "installedBytesFromMetadata": 106044,
+          "licenseFromMetadata": "X11",
+          "name": "ncurses-terminfo-base",
+          "originPackage": "ncurses",
+          "providerPriority": null,
+          "provides": [],
+          "recordSha256": "00638af6309a0156545638ff3385c792d1c797a7eced20b4480029c51803cf3e",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "dependency": "ncurses-terminfo-base=6.6_p20261114-r0",
+      "from": "libncursesw",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libncursesw",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 22566,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+          "installIf": [],
+          "installedBytesFromMetadata": 106044,
+          "licenseFromMetadata": "X11",
+          "name": "ncurses-terminfo-base",
+          "originPackage": "ncurses",
+          "providerPriority": null,
+          "provides": [],
+          "recordSha256": "00638af6309a0156545638ff3385c792d1c797a7eced20b4480029c51803cf3e",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "dependency": "ncurses-terminfo-base=6.6_p20261114-r0",
+      "from": "libpanelw",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libpanelw",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 163842,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ncurses-terminfo-base=6.6_p20261114-r0",
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 396160,
+          "licenseFromMetadata": "X11",
+          "name": "libncursesw",
+          "originPackage": "ncurses",
+          "providerPriority": null,
+          "provides": [
+            "so:libncursesw.so.6=6.6"
+          ],
+          "recordSha256": "30ddc49c8d187f7b1a0d7dcb79f6c534653383799c1bdc90f677ac41a0588f72",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "dependency": "so:libncursesw.so.6",
+      "from": "libpanelw",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "sqlite-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1544,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "busybox=1.38.0-r9"
+          ],
+          "indexControlChecksum": "Q1K3kjOU7amtLn4nzxufP07PFIggg=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1,
+          "licenseFromMetadata": "GPL-2.0-only",
+          "name": "busybox-binsh",
+          "originPackage": "busybox",
+          "providerPriority": "100",
+          "provides": [
+            "/bin/sh",
+            "cmd:sh=1.38.0-r9"
+          ],
+          "recordSha256": "2ab397f2a319390c7742a0533db8191692c56d2519d8579b322846550e54a2f9",
+          "repository": "installed-rootfs",
+          "version": "1.38.0-r9"
+        }
+      ],
+      "dependency": "/bin/sh",
+      "from": "ca-certificates",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "ca-certificates",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2288414,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 4961766,
+          "licenseFromMetadata": "Apache-2.0",
+          "name": "libcrypto3",
+          "originPackage": "openssl",
+          "providerPriority": "100",
+          "provides": [
+            "so:libcrypto.so.3=3"
+          ],
+          "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+          "repository": "installed-rootfs",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "dependency": "so:libcrypto.so.3",
+      "from": "ca-certificates",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "ada-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "ada-libs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libstdc++.so.6",
+      "from": "ada-libs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "brotli-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "c-ares",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libgcc",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "hdrhistogram-c",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55053,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "Zlib",
+          "name": "zlib",
+          "originPackage": "zlib",
+          "providerPriority": null,
+          "provides": [
+            "so:libz.so.1=1.4"
+          ],
+          "recordSha256": "5e0eb1bbe3b7b87437330923cc0a0be0d17eda38b9dfec09f4abbecb80ef6e3b",
+          "repository": "installed-rootfs",
+          "version": "1.4-r0"
+        }
+      ],
+      "dependency": "so:libz.so.1",
+      "from": "hdrhistogram-c",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 12731144,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+          "installIf": [],
+          "installedBytesFromMetadata": 33107232,
+          "licenseFromMetadata": "ICU",
+          "name": "icu-data-full",
+          "originPackage": "icu",
+          "providerPriority": "10",
+          "provides": [
+            "icu-data=78.3-r0"
+          ],
+          "recordSha256": "4bcac703c156d70eef61b05715ed161fdb6b9b41eee29fa82ec4240024434c53",
+          "repository": "main",
+          "version": "78.3-r0"
+        }
+      ],
+      "dependency": "icu-data=78.3-r0",
+      "from": "icu-libs",
+      "selectionAssumption": "explicit proposed package constraint",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "icu-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "icu-libs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libstdc++.so.6",
+      "from": "icu-libs",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "llhttp",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "nghttp2-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "simdjson",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "simdjson",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libstdc++.so.6",
+      "from": "simdjson",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "simdutf",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "simdutf",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libstdc++.so.6",
+      "from": "simdutf",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libstdc++",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "dependency": "so:libgcc_s.so.1",
+      "from": "libstdc++",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "zstd-libs",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libidn2",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 746257,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1967944,
+          "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libunistring",
+          "originPackage": "libunistring",
+          "providerPriority": null,
+          "provides": [
+            "so:libunistring.so.5=5.2.1"
+          ],
+          "recordSha256": "4e93453d3d8132925e773ad10ac00c5de1ecad85cd550da1b71e95ed027303fe",
+          "repository": "main",
+          "version": "1.4.2-r0"
+        }
+      ],
+      "dependency": "so:libunistring.so.5",
+      "from": "libidn2",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libpsl",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 105432,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libunistring.so.5"
+          ],
+          "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198640,
+          "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "originPackage": "libidn2",
+          "providerPriority": null,
+          "provides": [
+            "so:libidn2.so.0=0.4.0"
+          ],
+          "recordSha256": "859f59c827a7e8a98a1816c952add37b458dddda7a38720de326bdd98b5d6e4b",
+          "repository": "main",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "dependency": "so:libidn2.so.0",
+      "from": "libpsl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 746257,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1967944,
+          "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libunistring",
+          "originPackage": "libunistring",
+          "providerPriority": null,
+          "provides": [
+            "so:libunistring.so.5=5.2.1"
+          ],
+          "recordSha256": "4e93453d3d8132925e773ad10ac00c5de1ecad85cd550da1b71e95ed027303fe",
+          "repository": "main",
+          "version": "1.4.2-r0"
+        }
+      ],
+      "dependency": "so:libunistring.so.5",
+      "from": "libpsl",
+      "selectionAssumption": "available index provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "busybox",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    },
+    {
+      "candidateProviders": [
+        {
+          "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 417720,
+          "archiveSha256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 723480,
+          "licenseFromMetadata": "MIT",
+          "name": "musl",
+          "originPackage": "musl",
+          "providerPriority": null,
+          "provides": [
+            "so:libc.musl-aarch64.so.1=1"
+          ],
+          "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+          "repository": "installed-rootfs",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "dependency": "so:libc.musl-aarch64.so.1",
+      "from": "libunistring",
+      "selectionAssumption": "already installed provider",
+      "versionConstraintEvaluatedByApk": false
+    }
+  ],
+  "explicitProposedConstraints": [
+    "git=2.56.1-r0",
+    "bash=5.3.9-r2",
+    "python3=3.14.10-r1",
+    "nodejs=26.13.1-r1",
+    "npm=12.2.3-r0",
+    "py3-pip=26.2.1-r1",
+    "icu-data-full=78.3-r0"
+  ],
+  "installedBytesFromMetadataExcludingConditionalPackages": 162601852,
+  "limits": [
+    "Version constraints and conflicts have not been evaluated by apk.",
+    "Conditional install_if packages are recorded as candidates, not automatically admitted.",
+    "Metadata license fields are retained verbatim; this is not complete bundled-source license review or legal distribution clearance.",
+    "APKINDEX C is an original package control checksum, not a whole-archive SHA-256.",
+    "All package payloads are NOT_DOWNLOADED."
+  ],
+  "newPackageCountExcludingConditionalPackages": 35,
+  "potentialInstallIfRecords": [
+    {
+      "aportsCommit": "cdd3ce01ff79a74ae2e87c50ecdc5bbb358d4df6",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2076,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "faenza-icon-theme=1.3.1-r6"
+      ],
+      "indexControlChecksum": "Q1iwQnDcKW74wp+OS/CYA6hcKP7Zw=",
+      "installIf": [
+        "faenza-icon-theme=1.3.1-r6",
+        "bash"
+      ],
+      "installedBytesFromMetadata": 1,
+      "licenseFromMetadata": "GPL-3.0-or-later",
+      "name": "faenza-icon-theme-bash",
+      "originPackage": "faenza-icon-theme",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "9e277df8205dce17037bbb9962dd32c0dd87ba5cc0b92e1f9c59bf3f196ef3b2",
+      "repository": "community",
+      "version": "1.3.1-r6"
+    },
+    {
+      "aportsCommit": "4f92195a389d90df0583b98873076b33d4677d82",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 10636,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "perl"
+      ],
+      "indexControlChecksum": "Q1sM//HLQ9+BYi5QsuCZhQC/5R6ek=",
+      "installIf": [
+        "fzf=0.75.0-r0",
+        "bash"
+      ],
+      "installedBytesFromMetadata": 29026,
+      "licenseFromMetadata": "MIT",
+      "name": "fzf-bash-plugin",
+      "originPackage": "fzf",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "2a3df03ddcbec6061359b5a6539c82bbd76198adc708bf6632043666f8f8c3a9",
+      "repository": "community",
+      "version": "0.75.0-r0"
+    },
+    {
+      "aportsCommit": "b8cc928f6d6e84f31a088e89daa17c3be7ded205",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 3983,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "lfortran=0.61.0-r0",
+        "python3"
+      ],
+      "indexControlChecksum": "Q1jhDo8M2Iz+mVVefbTwL4fHGIuZk=",
+      "installIf": [
+        "lfortran=0.61.0-r0",
+        "python3"
+      ],
+      "installedBytesFromMetadata": 7339,
+      "licenseFromMetadata": "BSD-3-Clause",
+      "name": "lfortran-scripts",
+      "originPackage": "lfortran",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "388a927e6c71635257bf75ee7bae19a88a9c84e0d0d6b2daf7a2a6669d9019a7",
+      "repository": "community",
+      "version": "0.61.0-r0"
+    },
+    {
+      "aportsCommit": "d9ca729084c577bbe140956b2ac22466fcc1842f",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2084,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1H63LS4KMOkpdW/gaH4eNSYaTKEk=",
+      "installIf": [
+        "navi=2.24.0-r0",
+        "bash"
+      ],
+      "installedBytesFromMetadata": 908,
+      "licenseFromMetadata": "Apache-2.0",
+      "name": "navi-bash-plugin",
+      "originPackage": "navi",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "c75e45acbbf67cc645045a984d066498e64930ed9cfb705a1b197f8e189190fd",
+      "repository": "community",
+      "version": "2.24.0-r0"
+    },
+    {
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2240,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1QQh7NEcIOwrwPvVM1przeZlxczw=",
+      "installIf": [
+        "npm=12.2.3-r0",
+        "bash-completion"
+      ],
+      "installedBytesFromMetadata": 1898,
+      "licenseFromMetadata": "Artistic-2.0",
+      "name": "npm-bash-completion",
+      "originPackage": "npm",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "696698648c7a385b47bf129111f6da8435f79bf3efa9c1f82c24f6ef7685fa92",
+      "repository": "community",
+      "version": "12.2.3-r0"
+    },
+    {
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 250218,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1RLO9KdhFbJJDby2zrmFe7+MFQZc=",
+      "installIf": [
+        "docs",
+        "npm=12.2.3-r0"
+      ],
+      "installedBytesFromMetadata": 259484,
+      "licenseFromMetadata": "Artistic-2.0",
+      "name": "npm-doc",
+      "originPackage": "npm",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "86f067c7f0b55c84a0961785593c5179736b95102659691f3fdde76661dfb75a",
+      "repository": "community",
+      "version": "12.2.3-r0"
+    },
+    {
+      "aportsCommit": "e1a0ce67c9843fe4fec3aeef4b2b64a1bd1fe200",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 149434,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "py3-pybind11",
+        "python3~3.14",
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libre2.so.11",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1Amw+hF7YJGtAz0hzYjoqv0DANM4=",
+      "installIf": [
+        "re2=2025.11.05-r5",
+        "python3"
+      ],
+      "installedBytesFromMetadata": 352698,
+      "licenseFromMetadata": "BSD-3-Clause",
+      "name": "py3-re2",
+      "originPackage": "re2",
+      "providerPriority": null,
+      "provides": [
+        "py3.14:re2=2025.11.05-r5"
+      ],
+      "recordSha256": "6e08e578622b3b361b7c6dab9290e224d6349c68c062a5d1d747838341211915",
+      "repository": "community",
+      "version": "2025.11.05-r5"
+    },
+    {
+      "aportsCommit": "ce2f14f3762f594eef721401382ff54397795403",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 6928,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1fOYftlDYoSVZb1P1CBsojW8U9SM=",
+      "installIf": [
+        "skim=0.20.5-r0",
+        "bash"
+      ],
+      "installedBytesFromMetadata": 21184,
+      "licenseFromMetadata": "MIT",
+      "name": "skim-bash-plugin",
+      "originPackage": "skim",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "6a77615ed2676ffe1691cb3e7e7fb7d83341701fbb8dba0ca14d0af5665ca2c5",
+      "repository": "community",
+      "version": "0.20.5-r0"
+    },
+    {
+      "aportsCommit": "dcfcde74ae32e1b40811cf880bea0f05a89a31d1",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 31959,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libcairo.so.2",
+        "so:libexo-2.so.0",
+        "so:libgdk-3.so.0",
+        "so:libglib-2.0.so.0",
+        "so:libgobject-2.0.so.0",
+        "so:libgtk-3.so.0",
+        "so:libxfce4util.so.7"
+      ],
+      "indexControlChecksum": "Q1OwX0Jfjvq5k4DJhKuHOj/m20s0k=",
+      "installIf": [
+        "thunar-vcs-plugin=0.4.0-r0",
+        "git"
+      ],
+      "installedBytesFromMetadata": 133768,
+      "licenseFromMetadata": "GPL-2.0-or-later",
+      "name": "thunar-vcs-plugin-git",
+      "originPackage": "thunar-vcs-plugin",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "9973e835b6baa3f00ac0f38b8adedfb0650affee9e3f4ac858f8a631f1bf6f86",
+      "repository": "community",
+      "version": "0.4.0-r0"
+    },
+    {
+      "aportsCommit": "791dedb9de55100d94a93c70c6856db1ba4ff2e3",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 3295,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "mpv=0.42.0-r0",
+        "python3"
+      ],
+      "indexControlChecksum": "Q1nAsmOHjfjmFJTXcpEvBUlNJsimQ=",
+      "installIf": [
+        "mpv=0.42.0-r0",
+        "python3"
+      ],
+      "installedBytesFromMetadata": 3845,
+      "licenseFromMetadata": "GPL-2.0-or-later",
+      "name": "umpv",
+      "originPackage": "mpv",
+      "providerPriority": null,
+      "provides": [
+        "cmd:umpv=0.42.0-r0"
+      ],
+      "recordSha256": "67e8a9497b4853eed8b642a3ad485243a7c63e022f7700b2d526d1e987ad0eb9",
+      "repository": "community",
+      "version": "0.42.0-r0"
+    },
+    {
+      "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 812631,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1trx9CxY60379OV5hfLktCJkTnug=",
+      "installIf": [
+        "docs",
+        "bash=5.3.9-r2"
+      ],
+      "installedBytesFromMetadata": 2969066,
+      "licenseFromMetadata": "GPL-3.0-or-later",
+      "name": "bash-doc",
+      "originPackage": "bash",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "707f1765fa167f5c675758a8d139317766cb8a142b228b07f5a48ffa72f700f0",
+      "repository": "main",
+      "version": "5.3.9-r2"
+    },
+    {
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 47143,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1RIu8a6vZV6pc1rKOjNuW68LdS4s=",
+      "installIf": [
+        "docs",
+        "busybox=1.38.0-r9"
+      ],
+      "installedBytesFromMetadata": 47663,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "busybox-doc",
+      "originPackage": "busybox",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "8419f2d9b9b4c4ce2c541fd07353a67adb5cb32fa778858f6e469faf0200a828",
+      "repository": "main",
+      "version": "1.38.0-r9"
+    },
+    {
+      "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 97627,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q15X6itqs2FlrT+a8wj+ORk8BfxJ4=",
+      "installIf": [
+        "docs",
+        "c-ares=1.34.9-r0"
+      ],
+      "installedBytesFromMetadata": 95398,
+      "licenseFromMetadata": "MIT",
+      "name": "c-ares-doc",
+      "originPackage": "c-ares",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "28068674db0fbf3cc1112ddcd185b971e5e8dc11d8df07c7edc3007a1055e185",
+      "repository": "main",
+      "version": "1.34.9-r0"
+    },
+    {
+      "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2810,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1m/bFeikizVK1S1lc6c2NakNqZIQ=",
+      "installIf": [
+        "docs",
+        "ca-certificates=20261020-r0"
+      ],
+      "installedBytesFromMetadata": 1029,
+      "licenseFromMetadata": "MPL-2.0 AND MIT",
+      "name": "ca-certificates-doc",
+      "originPackage": "ca-certificates",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "94e2474a07aae62f5e9b36477a4214d795ae02ca9c1b1281d419e59dabd949dd",
+      "repository": "main",
+      "version": "20261020-r0"
+    },
+    {
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 27704,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1UX1Wv7WafK9IdOvzW+g+w5+eUSg=",
+      "installIf": [
+        "git=2.56.1-r0",
+        "bash-completion"
+      ],
+      "installedBytesFromMetadata": 96261,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "git-bash-completion",
+      "originPackage": "git",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "cdc38b006845e225654b85890e6a8ed8738df05547e21b7df6de2a69576170a5",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1299569,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1lr4H4Mv0a2Is23J9xz4YWc9G5OM=",
+      "installIf": [
+        "docs",
+        "git=2.56.1-r0"
+      ],
+      "installedBytesFromMetadata": 1277098,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "git-doc",
+      "originPackage": "git",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "5b16c597cf52182e942e7e9e77e170497220081d135736d82182d4f91ec59a29",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 10813,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q17VIM6ndC/CQje5GrUa4JCMhfUWs=",
+      "installIf": [
+        "git=2.56.1-r0"
+      ],
+      "installedBytesFromMetadata": 22490,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "git-init-template",
+      "originPackage": "git",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "9935e97b271b93c503123ca796d0e9728d405a57d57c3fe116ef9c42e0e1206a",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 15290,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "git=2.56.1-r0",
+        "perl-git=2.56.1-r0",
+        "perl"
+      ],
+      "indexControlChecksum": "Q1aZt2M1cC6zDdqr0n6f2C6CBaImo=",
+      "installIf": [
+        "git=2.56.1-r0",
+        "perl"
+      ],
+      "installedBytesFromMetadata": 41628,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "git-perl",
+      "originPackage": "git",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "dc778d6fcedca1460a887c5bca3145c84c70b236982df7c0273ec7c1b77b4b13",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 54679,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "yash-completion"
+      ],
+      "indexControlChecksum": "Q1QY36TI3A5/s137dNrgwsk/vibWo=",
+      "installIf": [
+        "yash-completion=2.61-r0",
+        "git"
+      ],
+      "installedBytesFromMetadata": 293819,
+      "licenseFromMetadata": "GPL-2.0-or-later",
+      "name": "git-yash-completion",
+      "originPackage": "yash",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "817489089008dea0f2d39847c3532f2a96f177a5da19fe7e45af82bc18ea4d83",
+      "repository": "main",
+      "version": "2.61-r0"
+    },
+    {
+      "aportsCommit": "042df21ba3e64f45187608f86f8aa83ef6db92d0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 113738,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1AcojmVWDSzScTFhfJID/Uof8NTc=",
+      "installIf": [
+        "zsh=5.9.2-r0",
+        "git"
+      ],
+      "installedBytesFromMetadata": 428110,
+      "licenseFromMetadata": "MIT-Modern-Variant AND GPL-2.0-only",
+      "name": "git-zsh-completion",
+      "originPackage": "zsh",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "5f20624120caad509b485a5b8ada36718da06db8ef73272a8dfd41fbd497bc07",
+      "repository": "main",
+      "version": "5.9.2-r0"
+    },
+    {
+      "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 19144,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1hh085MLSFESyMAzxFHPF8Fzh23E=",
+      "installIf": [
+        "docs",
+        "libffi=3.8.2-r1"
+      ],
+      "installedBytesFromMetadata": 51395,
+      "licenseFromMetadata": "MIT",
+      "name": "libffi-doc",
+      "originPackage": "libffi",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "321c7b92d03bb345185276114697dd6b7c4f71eb231afa3a2f66ac4e52d576ab",
+      "repository": "main",
+      "version": "3.8.2-r1"
+    },
+    {
+      "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 32835,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1KurnAxWGGKHe3nQKwfHAHUrkwNQ=",
+      "installIf": [
+        "docs",
+        "libidn2=2.3.8-r0"
+      ],
+      "installedBytesFromMetadata": 50194,
+      "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "name": "libidn2-doc",
+      "originPackage": "libidn2",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "781ff541c24f8cf5355ca9f2bd47cfc055b03bee0b0c89fd0e355f5c16de54da",
+      "repository": "main",
+      "version": "2.3.8-r0"
+    },
+    {
+      "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 3793,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1JfQZcpqQ9CTGCWyvDQE9A5xWeRI=",
+      "installIf": [
+        "docs",
+        "libpsl=0.21.5-r3"
+      ],
+      "installedBytesFromMetadata": 1950,
+      "licenseFromMetadata": "MIT",
+      "name": "libpsl-doc",
+      "originPackage": "libpsl",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "dfb5eefc0691d4c3dab3c3d2ccaf426506cfbc17a07ae1f2d47cd0125077d223",
+      "repository": "main",
+      "version": "0.21.5-r3"
+    },
+    {
+      "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 156194,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1q25KYT8VxxQ+YYehfTcoWWgMasc=",
+      "installIf": [
+        "docs",
+        "libunistring=1.4.2-r0"
+      ],
+      "installedBytesFromMetadata": 950084,
+      "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "name": "libunistring-doc",
+      "originPackage": "libunistring",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "133f2ec61837799a221fde6331c084ef63d5265850b89fd9836a3eb84cb34de3",
+      "repository": "main",
+      "version": "1.4.2-r0"
+    },
+    {
+      "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2264,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1zlOohlNEwCYKcVk3gambkXjJHkI=",
+      "installIf": [
+        "docs",
+        "llhttp=9.4.4-r0"
+      ],
+      "installedBytesFromMetadata": 1069,
+      "licenseFromMetadata": "MIT",
+      "name": "llhttp-doc",
+      "originPackage": "llhttp",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "d42e08cb991cebf7d5692b4436020724f17a254e87b872605128d9ee3a5fc715",
+      "repository": "main",
+      "version": "9.4.4-r0"
+    },
+    {
+      "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 4785,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1aRUcGFHZ11oLsY/GtHlyIi5fxbk=",
+      "installIf": [
+        "docs",
+        "mpdecimal=4.0.1-r0"
+      ],
+      "installedBytesFromMetadata": 4520,
+      "licenseFromMetadata": "BSD-2-Clause",
+      "name": "mpdecimal-doc",
+      "originPackage": "mpdecimal",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "977737f709375e711d37faa4131d23fba8dc932da157972d9d9a8784da590e15",
+      "repository": "main",
+      "version": "4.0.1-r0"
+    },
+    {
+      "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 44294,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1xiuEN71A08F99Kq3TJZLMHez4Io=",
+      "installIf": [
+        "docs",
+        "nodejs=26.13.1-r1"
+      ],
+      "installedBytesFromMetadata": 67655,
+      "licenseFromMetadata": "MIT",
+      "name": "nodejs-doc",
+      "originPackage": "nodejs",
+      "providerPriority": "100",
+      "provides": [],
+      "recordSha256": "7bf043b9b43272f620c9ab60f3632bcb0b128075e8a9811a0e5dff82127bd07a",
+      "repository": "main",
+      "version": "26.13.1-r1"
+    },
+    {
+      "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 929425,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q12Qq1KldMBxldFwXMAFIzCBc9U2g=",
+      "installIf": [
+        "docs",
+        "pcre2=10.49-r0"
+      ],
+      "installedBytesFromMetadata": 2437437,
+      "licenseFromMetadata": "BSD-3-Clause",
+      "name": "pcre2-doc",
+      "originPackage": "pcre2",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "3c9da6a04ede565905a4ae3bba94a0b48d54b39fc7c389e34881ad02fd9722a8",
+      "repository": "main",
+      "version": "10.49-r0"
+    },
+    {
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1766,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1pKfPcmKxMa5l1Hbh+COSpssFtRk=",
+      "installIf": [
+        "py3-pip=26.2.1-r1",
+        "bash-completion"
+      ],
+      "installedBytesFromMetadata": 299,
+      "licenseFromMetadata": "MIT",
+      "name": "py3-pip-bash-completion",
+      "originPackage": "py3-pip",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "1fec7d56987780aa538a748a2c049d9cddba99f1faede1b9ec1367997d9e2dfc",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 27773,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1oPyutM52nHzqnCIzxWbzfQxUU2U=",
+      "installIf": [
+        "docs",
+        "py3-pip=26.2.1-r1"
+      ],
+      "installedBytesFromMetadata": 24675,
+      "licenseFromMetadata": "MIT",
+      "name": "py3-pip-doc",
+      "originPackage": "py3-pip",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "dd4374fe946cbc0bf2f963b837a57481c4087e5ae1715aac9dac7664e852a681",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2265211,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "python3~3.14"
+      ],
+      "indexControlChecksum": "Q1GbffRfzxr4aqwsqwR7Kfz1JOzNQ=",
+      "installIf": [
+        "py3-pip=26.2.1-r1",
+        "pyc"
+      ],
+      "installedBytesFromMetadata": 5781899,
+      "licenseFromMetadata": "MIT",
+      "name": "py3-pip-pyc",
+      "originPackage": "py3-pip",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "5cc4a7bb924d47ae7f7f96557a2a73c72d4fae247a886ffab4f08ad18dc7870a",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1882,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1eBsPmmUpHKA7aHs6QnEZzJLNJKA=",
+      "installIf": [
+        "py3-pip=26.2.1-r1",
+        "zsh"
+      ],
+      "installedBytesFromMetadata": 434,
+      "licenseFromMetadata": "MIT",
+      "name": "py3-pip-zsh-completion",
+      "originPackage": "py3-pip",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "90ac2fbcb33d549fc59062ce35fca23065e2f50e759d82953ab0ab1fcc770ed9",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 15826,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1V1xzfS+AWW9keBDI4C3sONKTRRM=",
+      "installIf": [
+        "docs",
+        "python3=3.14.10-r1"
+      ],
+      "installedBytesFromMetadata": 22598,
+      "licenseFromMetadata": "PSF-2.0",
+      "name": "python3-doc",
+      "originPackage": "python3",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "ef65ec88c5fb21ebd4eb6cb76372a9b51c8f9bf5fd1b64c75ce9c155c0883e51",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1317,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "python3-pycache-pyc0=3.14.10-r1",
+        "pyc"
+      ],
+      "indexControlChecksum": "Q1blORY5uPDjD2WtpOB6EeLvOgzQE=",
+      "installIf": [
+        "python3=3.14.10-r1"
+      ],
+      "installedBytesFromMetadata": 0,
+      "licenseFromMetadata": "PSF-2.0",
+      "name": "python3-pyc",
+      "originPackage": "python3",
+      "providerPriority": null,
+      "provides": [
+        "python3-tkinter-pyc=3.14.10-r1"
+      ],
+      "recordSha256": "da94ad93626c4970b254eac49c04796cad0f86739118d21a49c39309700f499e",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 306129,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1Sz2pVhUm0QNKuFQHbc6XkVGH54Q=",
+      "installIf": [
+        "docs",
+        "readline=8.3.3-r1"
+      ],
+      "installedBytesFromMetadata": 1312298,
+      "licenseFromMetadata": "GPL-3.0-or-later",
+      "name": "readline-doc",
+      "originPackage": "readline",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "1d44ccdf510f23601705718131eb26eb7132cb74379ce964b2bb82413d2313d7",
+      "repository": "main",
+      "version": "8.3.3-r1"
+    },
+    {
+      "aportsCommit": "ef8ecef70ea1956c4e3b2c7e4418ca670ecd1ab9",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 31692,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "rsyslog=8.2610.0-r1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3",
+        "so:libssl.so.3"
+      ],
+      "indexControlChecksum": "Q1ti2rPwwxzRm3ujxu5fkil7gR+uU=",
+      "installIf": [
+        "rsyslog=8.2610.0-r1",
+        "libssl3"
+      ],
+      "installedBytesFromMetadata": 135448,
+      "licenseFromMetadata": "Apache-2.0 AND GPL-3.0-or-later AND LGPL-3.0-or-later",
+      "name": "rsyslog-openssl",
+      "originPackage": "rsyslog",
+      "providerPriority": null,
+      "provides": [
+        "rsyslog-tls=8.2610.0-r1",
+        "rsyslog-lmnsd_ossl=8.2610.0-r1"
+      ],
+      "recordSha256": "f3cc0e383aa5ad6dff8eba6fa08f0b5bc1bc12bcc018b6398063f0ae7b6a363f",
+      "repository": "main",
+      "version": "8.2610.0-r1"
+    },
+    {
+      "aportsCommit": "ef8ecef70ea1956c4e3b2c7e4418ca670ecd1ab9",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 4999,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "rsyslog=8.2610.0-r1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libzstd.so.1"
+      ],
+      "indexControlChecksum": "Q1yg33mYGY2QSYjwRgIzbGh6MEV38=",
+      "installIf": [
+        "rsyslog=8.2610.0-r1",
+        "zstd-libs"
+      ],
+      "installedBytesFromMetadata": 67368,
+      "licenseFromMetadata": "Apache-2.0 AND GPL-3.0-or-later AND LGPL-3.0-or-later",
+      "name": "rsyslog-zstd",
+      "originPackage": "rsyslog",
+      "providerPriority": null,
+      "provides": [
+        "rsyslog-lmzstdw=8.2610.0-r1"
+      ],
+      "recordSha256": "c9e5d6d599764684b4b1bb5842766d08b657cf92543f1b4a1671c072feb7108e",
+      "repository": "main",
+      "version": "8.2610.0-r1"
+    },
+    {
+      "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 5144,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1huvNtQ/u4WE+FKEnFgCNHPX8jvU=",
+      "installIf": [
+        "docs",
+        "simdutf=9.4.0-r0"
+      ],
+      "installedBytesFromMetadata": 3312,
+      "licenseFromMetadata": "Apache-2.0 OR MIT",
+      "name": "simdutf-doc",
+      "originPackage": "simdutf",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "1edf644bd3d3b66d0d45c46aebeb7064111b4f98752b624c3531862b85d265a8",
+      "repository": "main",
+      "version": "9.4.0-r0"
+    },
+    {
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 5073,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3",
+        "so:libssl.so.3"
+      ],
+      "indexControlChecksum": "Q1Tuem1GrB1JBlCJXKYNYQkoX1d5s=",
+      "installIf": [
+        "busybox=1.38.0-r9",
+        "libssl3"
+      ],
+      "installedBytesFromMetadata": 67472,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "ssl_client",
+      "originPackage": "busybox",
+      "providerPriority": null,
+      "provides": [
+        "cmd:ssl_client=1.38.0-r9"
+      ],
+      "recordSha256": "57a0ce054347ecdc7a4dbdf931b956aadbf33958be80c4760ca89482c4e20fcf",
+      "repository": "main",
+      "version": "1.38.0-r9"
+    },
+    {
+      "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 3814,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1+e+EOePceLmRNVQ1VMiDlUigBJw=",
+      "installIf": [
+        "docs",
+        "zlib=1.4-r0"
+      ],
+      "installedBytesFromMetadata": 2077,
+      "licenseFromMetadata": "Zlib",
+      "name": "zlib-doc",
+      "originPackage": "zlib",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "53f6bff5fa82c257520aa2d0cc221e6f75979d3bb7957f05ecc15ecc3347c486",
+      "repository": "main",
+      "version": "1.4-r0"
+    }
+  ],
+  "providerAlternatives": {
+    "icu-data": [
+      {
+        "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 1026114,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "/bin/sh"
+        ],
+        "indexControlChecksum": "Q1X3M+oD4oukyhykFMAkd5aHy0abk=",
+        "installIf": [],
+        "installedBytesFromMetadata": 3022464,
+        "licenseFromMetadata": "ICU",
+        "name": "icu-data-en",
+        "originPackage": "icu",
+        "providerPriority": "100",
+        "provides": [
+          "icu-data=78.3-r0"
+        ],
+        "recordSha256": "38c2b6449fd35cf7f9bab0ce467c00f974d306bdc8cc67db648edbbaf41e9d42",
+        "repository": "main",
+        "version": "78.3-r0"
+      },
+      {
+        "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 12731144,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [],
+        "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+        "installIf": [],
+        "installedBytesFromMetadata": 33107232,
+        "licenseFromMetadata": "ICU",
+        "name": "icu-data-full",
+        "originPackage": "icu",
+        "providerPriority": "10",
+        "provides": [
+          "icu-data=78.3-r0"
+        ],
+        "recordSha256": "4bcac703c156d70eef61b05715ed161fdb6b9b41eee29fa82ec4240024434c53",
+        "repository": "main",
+        "version": "78.3-r0"
+      }
+    ],
+    "nodejs": [
+      {
+        "aportsCommit": "2d63fb178b4bc39edc384b38d8b18581c8fe3f96",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 26388741,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "ca-certificates",
+          "so:libada.so.4",
+          "so:libbrotlidec.so.1",
+          "so:libbrotlienc.so.1",
+          "so:libc.musl-aarch64.so.1",
+          "so:libcares.so.2",
+          "so:libcrypto.so.3",
+          "so:libffi.so.8",
+          "so:libgcc_s.so.1",
+          "so:libhdr_histogram.so.6",
+          "so:libicui18n.so.78",
+          "so:libicuuc.so.78",
+          "so:libllhttp.so.9.4",
+          "so:libnghttp2.so.14",
+          "so:libsimdjson.so.37",
+          "so:libsqlite3.so.0",
+          "so:libssl.so.3",
+          "so:libstdc++.so.6",
+          "so:libuv.so.1",
+          "so:libz.so.1",
+          "so:libzstd.so.1"
+        ],
+        "indexControlChecksum": "Q1uML3gXqCu7+Aw/bDgd7mYiKr+wM=",
+        "installIf": [],
+        "installedBytesFromMetadata": 72068976,
+        "licenseFromMetadata": "MIT",
+        "name": "nodejs-current",
+        "originPackage": "nodejs-current",
+        "providerPriority": "10",
+        "provides": [
+          "nodejs",
+          "cmd:node=26.13.1-r2"
+        ],
+        "recordSha256": "f84b8b816428568fcd549041156c47a1f20e07bd3d7e79d9761c8f0c297caf5f",
+        "repository": "community",
+        "version": "26.13.1-r2"
+      },
+      {
+        "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 21441791,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "ca-certificates",
+          "/bin/sh",
+          "so:libada.so.4",
+          "so:libbrotlidec.so.1",
+          "so:libbrotlienc.so.1",
+          "so:libc.musl-aarch64.so.1",
+          "so:libcares.so.2",
+          "so:libcrypto.so.3",
+          "so:libffi.so.8",
+          "so:libgcc_s.so.1",
+          "so:libhdr_histogram.so.6",
+          "so:libicui18n.so.78",
+          "so:libicuuc.so.78",
+          "so:libllhttp.so.9.4",
+          "so:libnghttp2.so.14",
+          "so:libsimdjson.so.37",
+          "so:libsimdutf.so.38",
+          "so:libsqlite3.so.0",
+          "so:libssl.so.3",
+          "so:libstdc++.so.6",
+          "so:libz.so.1",
+          "so:libzstd.so.1"
+        ],
+        "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+        "installIf": [],
+        "installedBytesFromMetadata": 58153648,
+        "licenseFromMetadata": "MIT",
+        "name": "nodejs",
+        "originPackage": "nodejs",
+        "providerPriority": "100",
+        "provides": [
+          "nodejs-lts=26.13.1-r1",
+          "cmd:node=26.13.1-r1"
+        ],
+        "recordSha256": "058ca0138db066f785bce979b9ec74a92f778f0d8b679712561483d4faa8421b",
+        "repository": "main",
+        "version": "26.13.1-r1"
+      }
+    ]
+  },
+  "records": [
+    {
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2428162,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "nodejs"
+      ],
+      "indexControlChecksum": "Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=",
+      "installIf": [],
+      "installedBytesFromMetadata": 8833979,
+      "licenseFromMetadata": "Artistic-2.0",
+      "name": "npm",
+      "originPackage": "npm",
+      "providerPriority": null,
+      "provides": [
+        "cmd:node-gyp=12.2.3-r0",
+        "cmd:npm=12.2.3-r0",
+        "cmd:npx=12.2.3-r0"
+      ],
+      "recordSha256": "f97b0f4397f640406af785fb9d2dce2919513dfccf97a4e61f2a5361d50d0a0b",
+      "repository": "community",
+      "version": "12.2.3-r0"
+    },
+    {
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 527912,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1eXkFWb5gienklJKM9x36Se975vU=",
+      "installIf": [],
+      "installedBytesFromMetadata": 928228,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "busybox",
+      "originPackage": "busybox",
+      "providerPriority": null,
+      "provides": [
+        "cmd:busybox=1.38.0-r9"
+      ],
+      "recordSha256": "b25b77d8d5049972ff2e1ab4195bfb804674eef68597decbf9269e059448e1be",
+      "repository": "installed-rootfs",
+      "version": "1.38.0-r9"
+    },
+    {
+      "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1544,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "busybox=1.38.0-r9"
+      ],
+      "indexControlChecksum": "Q1K3kjOU7amtLn4nzxufP07PFIggg=",
+      "installIf": [],
+      "installedBytesFromMetadata": 1,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "busybox-binsh",
+      "originPackage": "busybox",
+      "providerPriority": "100",
+      "provides": [
+        "/bin/sh",
+        "cmd:sh=1.38.0-r9"
+      ],
+      "recordSha256": "2ab397f2a319390c7742a0533db8191692c56d2519d8579b322846550e54a2f9",
+      "repository": "installed-rootfs",
+      "version": "1.38.0-r9"
+    },
+    {
+      "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 107102,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1p/78xCaxIu0cvRqAoLSRsJP/x7M=",
+      "installIf": [],
+      "installedBytesFromMetadata": 178791,
+      "licenseFromMetadata": "MPL-2.0 AND MIT",
+      "name": "ca-certificates-bundle",
+      "originPackage": "ca-certificates",
+      "providerPriority": null,
+      "provides": [
+        "ca-certificates-cacert=20261020-r0"
+      ],
+      "recordSha256": "33c3330dbe66b8849cf0cd2d986edc7c95cec50aedadf632734a831dfb0d924b",
+      "repository": "installed-rootfs",
+      "version": "20261020-r0"
+    },
+    {
+      "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2288414,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 4961766,
+      "licenseFromMetadata": "Apache-2.0",
+      "name": "libcrypto3",
+      "originPackage": "openssl",
+      "providerPriority": "100",
+      "provides": [
+        "so:libcrypto.so.3=3"
+      ],
+      "recordSha256": "51d02bc319cff85af2c0a0da0ad7de1fa7c20dd7798ccf2a05fe72fbb475a787",
+      "repository": "installed-rootfs",
+      "version": "3.5.10-r0"
+    },
+    {
+      "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 374379,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "libcrypto3=3.5.10-r0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3"
+      ],
+      "indexControlChecksum": "Q1B5XADnscYAor4OnHRLQfgw+Ks/k=",
+      "installIf": [],
+      "installedBytesFromMetadata": 868240,
+      "licenseFromMetadata": "Apache-2.0",
+      "name": "libssl3",
+      "originPackage": "openssl",
+      "providerPriority": "100",
+      "provides": [
+        "so:libssl.so.3=3"
+      ],
+      "recordSha256": "720c333d743a7af9fa564227dab0f882bffcb1e2e05abec331bfa8b18371f8cd",
+      "repository": "installed-rootfs",
+      "version": "3.5.10-r0"
+    },
+    {
+      "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 417720,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 723480,
+      "licenseFromMetadata": "MIT",
+      "name": "musl",
+      "originPackage": "musl",
+      "providerPriority": null,
+      "provides": [
+        "so:libc.musl-aarch64.so.1=1"
+      ],
+      "recordSha256": "47599fe4e04d97f7c4c29a9cd19c8a4682e7886adb2bda5b4e580c98d0463418",
+      "repository": "installed-rootfs",
+      "version": "1.2.6-r7"
+    },
+    {
+      "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 55053,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+      "installIf": [],
+      "installedBytesFromMetadata": 133008,
+      "licenseFromMetadata": "Zlib",
+      "name": "zlib",
+      "originPackage": "zlib",
+      "providerPriority": null,
+      "provides": [
+        "so:libz.so.1=1.4"
+      ],
+      "recordSha256": "5e0eb1bbe3b7b87437330923cc0a0be0d17eda38b9dfec09f4abbecb80ef6e3b",
+      "repository": "installed-rootfs",
+      "version": "1.4-r0"
+    },
+    {
+      "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 280275,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q17qeH4v2ai+3OT7w/Akh9MDobhuk=",
+      "installIf": [],
+      "installedBytesFromMetadata": 658520,
+      "licenseFromMetadata": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "name": "ada-libs",
+      "originPackage": "ada",
+      "providerPriority": null,
+      "provides": [
+        "so:libada.so.4=4.1.1"
+      ],
+      "recordSha256": "eecea06da627779252ac3cc216efffbd0fcd5a295e6cc837a0850126f2b3c041",
+      "repository": "main",
+      "version": "4.1.1-r0"
+    },
+    {
+      "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 542094,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "/bin/sh",
+        "so:libc.musl-aarch64.so.1",
+        "so:libreadline.so.8"
+      ],
+      "indexControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 3563731,
+      "licenseFromMetadata": "GPL-3.0-or-later",
+      "name": "bash",
+      "originPackage": "bash",
+      "providerPriority": null,
+      "provides": [
+        "cmd:bash=5.3.9-r2"
+      ],
+      "recordSha256": "e0c6068ffe0077e9474f948982a10ad5a4d7f837c9af0f143e08a95b05b993c5",
+      "repository": "main",
+      "version": "5.3.9-r2"
+    },
+    {
+      "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 424996,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 988752,
+      "licenseFromMetadata": "MIT",
+      "name": "brotli-libs",
+      "originPackage": "brotli",
+      "providerPriority": null,
+      "provides": [
+        "so:libbrotlicommon.so.1=1.2.1",
+        "so:libbrotlidec.so.1=1.2.1",
+        "so:libbrotlienc.so.1=1.2.1"
+      ],
+      "recordSha256": "c4fab969755d9f98ec94722f55bf70e26089262f82a1a4fdb7250a0124c8f7b9",
+      "repository": "main",
+      "version": "1.2.1-r0"
+    },
+    {
+      "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 111043,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+      "installIf": [],
+      "installedBytesFromMetadata": 263952,
+      "licenseFromMetadata": "MIT",
+      "name": "c-ares",
+      "originPackage": "c-ares",
+      "providerPriority": null,
+      "provides": [
+        "so:libcares.so.2=2.19.8"
+      ],
+      "recordSha256": "03480e6ab1caa16b5b5ea4c39d5f073552c9ee8760893db543aef25c1e6ec255",
+      "repository": "main",
+      "version": "1.34.9-r0"
+    },
+    {
+      "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 130930,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "/bin/sh",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3"
+      ],
+      "indexControlChecksum": "Q1ur8DN7z5G8Vq5thONYF6oFZbnT8=",
+      "installIf": [],
+      "installedBytesFromMetadata": 318601,
+      "licenseFromMetadata": "MPL-2.0 AND MIT",
+      "name": "ca-certificates",
+      "originPackage": "ca-certificates",
+      "providerPriority": null,
+      "provides": [
+        "cmd:c_rehash=20261020-r0",
+        "cmd:update-ca-certificates=20261020-r0"
+      ],
+      "recordSha256": "1872d1510334191476d82c7fd178e75aeffb38538294d64157875d037a13e98a",
+      "repository": "main",
+      "version": "20261020-r0"
+    },
+    {
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 3771020,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libcurl.so.4",
+        "so:libexpat.so.1",
+        "so:libpcre2-8.so.0",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=",
+      "installIf": [],
+      "installedBytesFromMetadata": 7592096,
+      "licenseFromMetadata": "GPL-2.0-only",
+      "name": "git",
+      "originPackage": "git",
+      "providerPriority": null,
+      "provides": [
+        "cmd:git-receive-pack=2.56.1-r0",
+        "cmd:git-shell=2.56.1-r0",
+        "cmd:git-upload-archive=2.56.1-r0",
+        "cmd:git-upload-pack=2.56.1-r0",
+        "cmd:git=2.56.1-r0"
+      ],
+      "recordSha256": "189f103d6160054ca71acc5b877457241b8a30e4c10d16b7f4a02be21ece1d28",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 24032,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1ouviD8B7JDgIiHPRKx5bFIfGwnM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67400,
+      "licenseFromMetadata": "BSD-2-Clause",
+      "name": "hdrhistogram-c",
+      "originPackage": "hdrhistogram-c",
+      "providerPriority": null,
+      "provides": [
+        "so:libhdr_histogram.so.6=6.5.4"
+      ],
+      "recordSha256": "6322b55d5a9d8e9f25feaa91bc95c2bc76cbea9eccaa572ae6ce8db9620d9601",
+      "repository": "main",
+      "version": "0.12.1-r0"
+    },
+    {
+      "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 12731144,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+      "installIf": [],
+      "installedBytesFromMetadata": 33107232,
+      "licenseFromMetadata": "ICU",
+      "name": "icu-data-full",
+      "originPackage": "icu",
+      "providerPriority": "10",
+      "provides": [
+        "icu-data=78.3-r0"
+      ],
+      "recordSha256": "4bcac703c156d70eef61b05715ed161fdb6b9b41eee29fa82ec4240024434c53",
+      "repository": "main",
+      "version": "78.3-r0"
+    },
+    {
+      "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1957353,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "icu-data=78.3-r0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 5184720,
+      "licenseFromMetadata": "ICU",
+      "name": "icu-libs",
+      "originPackage": "icu",
+      "providerPriority": null,
+      "provides": [
+        "so:libicudata.so.78=78.3",
+        "so:libicui18n.so.78=78.3",
+        "so:libicuio.so.78=78.3",
+        "so:libicuuc.so.78=78.3"
+      ],
+      "recordSha256": "db32cd4d1ccc4684dfd61ae43a1cb0bfd8a7acf51faa8a29f2430040905abfcf",
+      "repository": "main",
+      "version": "78.3-r0"
+    },
+    {
+      "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 34259,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q14p2p7lLtDiIE0Teq2+XGbjgjpFA=",
+      "installIf": [],
+      "installedBytesFromMetadata": 70320,
+      "licenseFromMetadata": "bzip2-1.0.6",
+      "name": "libbz2",
+      "originPackage": "bzip2",
+      "providerPriority": null,
+      "provides": [
+        "so:libbz2.so.1=1.0.8"
+      ],
+      "recordSha256": "51c5569b42cb7023c5e2cb10db0bb5092439d583d5ef99450d0b0e332a877abd",
+      "repository": "main",
+      "version": "1.0.8-r6"
+    },
+    {
+      "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 365705,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "ca-certificates-bundle",
+        "so:libbrotlidec.so.1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcares.so.2",
+        "so:libcrypto.so.3",
+        "so:libidn2.so.0",
+        "so:libnghttp2.so.14",
+        "so:libpsl.so.5",
+        "so:libssl.so.3",
+        "so:libz.so.1",
+        "so:libzstd.so.1"
+      ],
+      "indexControlChecksum": "Q1fj86YuH3BjY0PnBciSjsMDaqOzE=",
+      "installIf": [],
+      "installedBytesFromMetadata": 791931,
+      "licenseFromMetadata": "curl",
+      "name": "libcurl",
+      "originPackage": "curl",
+      "providerPriority": null,
+      "provides": [
+        "so:libcurl.so.4=4.8.0"
+      ],
+      "recordSha256": "219975136a48613ca6070fc312d8fecf07934f2ed7762b40894a97e1a77ab3f6",
+      "repository": "main",
+      "version": "8.23.0-r0"
+    },
+    {
+      "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 65801,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+      "installIf": [],
+      "installedBytesFromMetadata": 198392,
+      "licenseFromMetadata": "MIT",
+      "name": "libexpat",
+      "originPackage": "expat",
+      "providerPriority": null,
+      "provides": [
+        "so:libexpat.so.1=1.14.0"
+      ],
+      "recordSha256": "8c2736d1219cb0404d2175024bcd9ff68a2e4a0526da1c3ccb9025f83ee48b6c",
+      "repository": "main",
+      "version": "2.11.0-r0"
+    },
+    {
+      "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 19087,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67544,
+      "licenseFromMetadata": "MIT",
+      "name": "libffi",
+      "originPackage": "libffi",
+      "providerPriority": null,
+      "provides": [
+        "so:libffi.so.8=8.5.2"
+      ],
+      "recordSha256": "2a1d73bb8bda180e2653aee7345f6c2c3c9c775d8f24a2159996beb8768aa7ae",
+      "repository": "main",
+      "version": "3.8.2-r1"
+    },
+    {
+      "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 66314,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+      "installIf": [],
+      "installedBytesFromMetadata": 133008,
+      "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "name": "libgcc",
+      "originPackage": "gcc",
+      "providerPriority": null,
+      "provides": [
+        "so:libgcc_s.so.1=1"
+      ],
+      "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+      "repository": "main",
+      "version": "15.2.0-r9"
+    },
+    {
+      "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 105432,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libunistring.so.5"
+      ],
+      "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 198640,
+      "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "name": "libidn2",
+      "originPackage": "libidn2",
+      "providerPriority": null,
+      "provides": [
+        "so:libidn2.so.0=0.4.0"
+      ],
+      "recordSha256": "859f59c827a7e8a98a1816c952add37b458dddda7a38720de326bdd98b5d6e4b",
+      "repository": "main",
+      "version": "2.3.8-r0"
+    },
+    {
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 163842,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "ncurses-terminfo-base=6.6_p20261114-r0",
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 396160,
+      "licenseFromMetadata": "X11",
+      "name": "libncursesw",
+      "originPackage": "ncurses",
+      "providerPriority": null,
+      "provides": [
+        "so:libncursesw.so.6=6.6"
+      ],
+      "recordSha256": "30ddc49c8d187f7b1a0d7dcb79f6c534653383799c1bdc90f677ac41a0588f72",
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 5899,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "ncurses-terminfo-base=6.6_p20261114-r0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libncursesw.so.6"
+      ],
+      "indexControlChecksum": "Q1Ed4tpJqyeY9LnZJ3YVobH+jVdeI=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67168,
+      "licenseFromMetadata": "X11",
+      "name": "libpanelw",
+      "originPackage": "ncurses",
+      "providerPriority": null,
+      "provides": [
+        "so:libpanelw.so.6=6.6"
+      ],
+      "recordSha256": "f2c4f1d76b7b7a9c9dc179a488061d295bfb5e559daadb08dfb79d90545fd908",
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 55304,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libidn2.so.0",
+        "so:libunistring.so.5"
+      ],
+      "indexControlChecksum": "Q1UBqIdMGSg6JpxKJhM8mOxwxL4vA=",
+      "installIf": [],
+      "installedBytesFromMetadata": 132936,
+      "licenseFromMetadata": "MIT",
+      "name": "libpsl",
+      "originPackage": "libpsl",
+      "providerPriority": null,
+      "provides": [
+        "so:libpsl.so.5=5.3.5"
+      ],
+      "recordSha256": "9a0fccbce6ef12ff92da31d0656c73b0cc7b17fa071d7e4e9eb29fc7facfdcfb",
+      "repository": "main",
+      "version": "0.21.5-r3"
+    },
+    {
+      "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 908698,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1"
+      ],
+      "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+      "installIf": [],
+      "installedBytesFromMetadata": 2820600,
+      "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "name": "libstdc++",
+      "originPackage": "gcc",
+      "providerPriority": null,
+      "provides": [
+        "so:libstdc++.so.6=6.0.34"
+      ],
+      "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+      "repository": "main",
+      "version": "15.2.0-r9"
+    },
+    {
+      "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 746257,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 1967944,
+      "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "name": "libunistring",
+      "originPackage": "libunistring",
+      "providerPriority": null,
+      "provides": [
+        "so:libunistring.so.5=5.2.1"
+      ],
+      "recordSha256": "4e93453d3d8132925e773ad10ac00c5de1ecad85cd550da1b71e95ed027303fe",
+      "repository": "main",
+      "version": "1.4.2-r0"
+    },
+    {
+      "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 22646,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1Ok0XIDLbPEqBd3KIMoH5C+B93y0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67240,
+      "licenseFromMetadata": "MIT",
+      "name": "llhttp",
+      "originPackage": "llhttp",
+      "providerPriority": null,
+      "provides": [
+        "so:libllhttp.so.9.4=9.4.4"
+      ],
+      "recordSha256": "517d55053e888b5e0b6feef3b6ac025d60abb0498666f1051df459e5039490d9",
+      "repository": "main",
+      "version": "9.4.4-r0"
+    },
+    {
+      "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 81033,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1RM3xMeJi9HDFZ2W56S/5mXD9MMQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 266272,
+      "licenseFromMetadata": "BSD-2-Clause",
+      "name": "mpdecimal",
+      "originPackage": "mpdecimal",
+      "providerPriority": null,
+      "provides": [
+        "so:libmpdec++.so.4=4.0.1",
+        "so:libmpdec.so.4=4.0.1"
+      ],
+      "recordSha256": "3547554ce11f614d46632787345906d28ae6b46f2eed6f74f65c73af04c0a73f",
+      "repository": "main",
+      "version": "4.0.1-r0"
+    },
+    {
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 22566,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [],
+      "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+      "installIf": [],
+      "installedBytesFromMetadata": 106044,
+      "licenseFromMetadata": "X11",
+      "name": "ncurses-terminfo-base",
+      "originPackage": "ncurses",
+      "providerPriority": null,
+      "provides": [],
+      "recordSha256": "00638af6309a0156545638ff3385c792d1c797a7eced20b4480029c51803cf3e",
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 63970,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+      "installIf": [],
+      "installedBytesFromMetadata": 198456,
+      "licenseFromMetadata": "MIT",
+      "name": "nghttp2-libs",
+      "originPackage": "nghttp2",
+      "providerPriority": null,
+      "provides": [
+        "so:libnghttp2.so.14=14.30.0"
+      ],
+      "recordSha256": "8000a354e63758082411993aa5924419653e32b181954b63b9c0ba97f7b15c02",
+      "repository": "main",
+      "version": "1.71.0-r0"
+    },
+    {
+      "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 21441791,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "ca-certificates",
+        "/bin/sh",
+        "so:libada.so.4",
+        "so:libbrotlidec.so.1",
+        "so:libbrotlienc.so.1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcares.so.2",
+        "so:libcrypto.so.3",
+        "so:libffi.so.8",
+        "so:libgcc_s.so.1",
+        "so:libhdr_histogram.so.6",
+        "so:libicui18n.so.78",
+        "so:libicuuc.so.78",
+        "so:libllhttp.so.9.4",
+        "so:libnghttp2.so.14",
+        "so:libsimdjson.so.37",
+        "so:libsimdutf.so.38",
+        "so:libsqlite3.so.0",
+        "so:libssl.so.3",
+        "so:libstdc++.so.6",
+        "so:libz.so.1",
+        "so:libzstd.so.1"
+      ],
+      "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+      "installIf": [],
+      "installedBytesFromMetadata": 58153648,
+      "licenseFromMetadata": "MIT",
+      "name": "nodejs",
+      "originPackage": "nodejs",
+      "providerPriority": "100",
+      "provides": [
+        "nodejs-lts=26.13.1-r1",
+        "cmd:node=26.13.1-r1"
+      ],
+      "recordSha256": "058ca0138db066f785bce979b9ec74a92f778f0d8b679712561483d4faa8421b",
+      "repository": "main",
+      "version": "26.13.1-r1"
+    },
+    {
+      "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 320291,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q129qUBDbBx0hWFK0n6rvlIqAZ0rM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 855784,
+      "licenseFromMetadata": "BSD-3-Clause",
+      "name": "pcre2",
+      "originPackage": "pcre2",
+      "providerPriority": null,
+      "provides": [
+        "so:libpcre2-8.so.0=0.16.1",
+        "so:libpcre2-posix.so.3=3.0.9"
+      ],
+      "recordSha256": "292ca80de5a2061dd61bc48320894aac6b8c511008e8307d966957b40ae252d9",
+      "repository": "main",
+      "version": "10.49-r0"
+    },
+    {
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1672644,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "python3",
+        "python3~3.14"
+      ],
+      "indexControlChecksum": "Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=",
+      "installIf": [],
+      "installedBytesFromMetadata": 5667068,
+      "licenseFromMetadata": "MIT",
+      "name": "py3-pip",
+      "originPackage": "py3-pip",
+      "providerPriority": null,
+      "provides": [
+        "py-pip=26.2.1-r1",
+        "cmd:pip3=26.2.1-r1",
+        "cmd:pip=26.2.1-r1",
+        "py3.14:pip=26.2.1-r1"
+      ],
+      "recordSha256": "2fb0a7688c59d945003a2fd56bf9f69c18d77f352068af55950ff08a98fda473",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 8394781,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "libssl3>=3.3.0",
+        "libexpat>=2.9.0",
+        "so:libbz2.so.1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3",
+        "so:libexpat.so.1",
+        "so:libffi.so.8",
+        "so:liblzma.so.5",
+        "so:libmpdec.so.4",
+        "so:libncursesw.so.6",
+        "so:libpanelw.so.6",
+        "so:libreadline.so.8",
+        "so:libsqlite3.so.0",
+        "so:libssl.so.3",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 26403910,
+      "licenseFromMetadata": "PSF-2.0",
+      "name": "python3",
+      "originPackage": "python3",
+      "providerPriority": null,
+      "provides": [
+        "pythonispython3=3.14.10-r1",
+        "cmd:pydoc3.14=3.14.10-r1",
+        "cmd:pydoc3=3.14.10-r1",
+        "cmd:python3.14=3.14.10-r1",
+        "cmd:python3=3.14.10-r1",
+        "cmd:python=3.14.10-r1",
+        "so:libpython3.14.so.1.0=1.0",
+        "so:libpython3.so=0"
+      ],
+      "recordSha256": "2f773780270d9e94bef9220a537bc47f2994b00d7216fab9d2df792359de5015",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 129706,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libncursesw.so.6"
+      ],
+      "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 352692,
+      "licenseFromMetadata": "GPL-3.0-or-later",
+      "name": "readline",
+      "originPackage": "readline",
+      "providerPriority": null,
+      "provides": [
+        "so:libreadline.so.8=8.3"
+      ],
+      "recordSha256": "9f6f9ae23d52bfcef0a0b8945ded29e2bf392b30c7744def65afa86558777326",
+      "repository": "main",
+      "version": "8.3.3-r1"
+    },
+    {
+      "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 111185,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q19PO74yqBHq9gGne6/Ae37xkPE/E=",
+      "installIf": [],
+      "installedBytesFromMetadata": 264200,
+      "licenseFromMetadata": "Apache-2.0 OR MIT",
+      "name": "simdjson",
+      "originPackage": "simdjson",
+      "providerPriority": null,
+      "provides": [
+        "so:libsimdjson.so.37=37.0.0"
+      ],
+      "recordSha256": "7552e76967d385cead8af636b8acd46456ebaad10de5cc5e34d561893985c028",
+      "repository": "main",
+      "version": "5.2.0-r0"
+    },
+    {
+      "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 135558,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1XcPKiDzGqfQNivFGxiBqUfvLqyQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 395264,
+      "licenseFromMetadata": "Apache-2.0 OR MIT",
+      "name": "simdutf",
+      "originPackage": "simdutf",
+      "providerPriority": null,
+      "provides": [
+        "so:libsimdutf.so.38=38.0.0"
+      ],
+      "recordSha256": "bd80b0bb08b3710a342ba34ddf0ae39fa36192da85633000fa501a7185dc5218",
+      "repository": "main",
+      "version": "9.4.0-r0"
+    },
+    {
+      "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 866489,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+      "installIf": [],
+      "installedBytesFromMetadata": 1591920,
+      "licenseFromMetadata": "blessing",
+      "name": "sqlite-libs",
+      "originPackage": "sqlite",
+      "providerPriority": null,
+      "provides": [
+        "so:libsqlite3.so.0=3.54.1"
+      ],
+      "recordSha256": "b8e25c5745de05d4e1896a4b5689fe6857aefb8047369978a2b11b589a752351",
+      "repository": "main",
+      "version": "3.54.1-r0"
+    },
+    {
+      "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 122000,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1gs5GLfM45O+wPL5IHfRYXSsmk1M=",
+      "installIf": [],
+      "installedBytesFromMetadata": 263928,
+      "licenseFromMetadata": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "name": "xz-libs",
+      "originPackage": "xz",
+      "providerPriority": null,
+      "provides": [
+        "so:liblzma.so.5=5.8.5"
+      ],
+      "recordSha256": "3929148f3bbbd297e3b67f92adaabf3b1eda2ef611db2a40564b9ccc0beddcb7",
+      "repository": "main",
+      "version": "5.8.5-r0"
+    },
+    {
+      "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 339016,
+      "archiveSha256": "NOT_DOWNLOADED",
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+      "installIf": [],
+      "installedBytesFromMetadata": 591800,
+      "licenseFromMetadata": "BSD-3-Clause OR GPL-2.0-or-later",
+      "name": "zstd-libs",
+      "originPackage": "zstd",
+      "providerPriority": null,
+      "provides": [
+        "so:libzstd.so.1=1.6.0"
+      ],
+      "recordSha256": "59a6722d42a928753429f6a197c88d5abb9128b05e95fcdaa306d726f8fca8fe",
+      "repository": "main",
+      "version": "1.6.0-r1"
+    }
+  ],
+  "status": "READ_ONLY_METADATA_INVENTORY_NOT_A_SOLVER_RESULT",
+  "unresolved": []
+}

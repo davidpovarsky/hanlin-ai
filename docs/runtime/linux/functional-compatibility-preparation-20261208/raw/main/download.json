@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "--disable",
+    "--fail",
+    "--silent",
+    "--show-error",
+    "--location",
+    "--max-redirs",
+    "3",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--connect-timeout",
+    "10",
+    "--max-time",
+    "25",
+    "--max-filesize",
+    "8388608",
+    "--dump-header",
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/http.headers",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX.tar.gz",
+    "--write-out",
+    "%{http_code}\n%{url_effective}\n%{size_download}\n",
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz"
+  ],
+  "environmentNames": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH"
+  ],
+  "exitCode": 0,
+  "file": {
+    "bytes": 539859,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX.tar.gz",
+    "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+  },
+  "finishedUTC": "2026-12-08T16:40:46.601816+00:00",
+  "headers": {
+    "bytes": 643,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/http.headers",
+    "sha256": "d5d0384d5de17a6dfca52fd4626035adc7b87306525fde616126cb2dbed68f81"
+  },
+  "httpStatus": "200",
+  "payloadType": "APKINDEX only",
+  "singleAttempt": true,
+  "startedUTC": "2026-12-08T16:40:46.574773+00:00",
+  "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz"
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "scope": "ordinary original guest apk and tool compatibility only",
+  "status": "METADATA_AUTHENTICATED_EXECUTION_NOT_RUN_PENDING_REVIEW",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "owner": "/root/upstream_gate",
+  "rootfs": {
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "bytes": 4043683,
+    "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
+  },
+  "upstream": {
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "producerReceiptSha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "publishedVersion": "0.2.2026120804",
+    "jit": false,
+    "originalKernelMode": "native",
+    "distributionApproved": false
+  },
+  "metadata": {
+    "inputRoot": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81",
+    "summarySha256": "a1a890d6cc89659d708140da2b1240dbe297e16b84d956cb078fee4b61646020",
+    "mainIndexSha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191",
+    "communityIndexSha256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948",
+    "rootfsTrustedKeySha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+    "snapshotIsAtomic": false,
+    "apkSolverRun": false,
+    "packagePayloadHashes": "NOT_DOWNLOADED"
+  },
+  "proposedConstraints": [
+    "git=2.56.1-r0",
+    "bash=5.3.9-r2",
+    "python3=3.14.10-r1",
+    "nodejs=26.13.1-r1",
+    "npm=12.2.3-r0",
+    "py3-pip=26.2.1-r1",
+    "icu-data-full=78.3-r0"
+  ],
+  "proposedLimits": {
+    "maximumNewPackages": 64,
+    "maximumAggregateApkArchiveBytes": 104857600,
+    "maximumInstalledSizeMetadataBytes": 314572800,
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "oneTimeConsumerBuildSeconds": 180,
+    "consumerBuildJobs": 2,
+    "nice": 19,
+    "rootAndBootSeconds": 45,
+    "packageTransactionSeconds": 180,
+    "toolChecksAndCloseoutSeconds": 90,
+    "outerTimeoutSecondsIncludingCleanupGrace": 540,
+    "maxRuntimeInvocations": 1,
+    "automaticRetries": 0
+  },
+  "proposedNetwork": {
+    "repositoryUrls": [
+      "https://dl-cdn.alpinelinux.org/alpine/v3.25/main",
+      "https://dl-cdn.alpinelinux.org/alpine/v3.25/community"
+    ],
+    "npmRegistry": "NOT_USED",
+    "pythonPackageIndex": "NOT_USED",
+    "claimsNetworkFirewallIsolation": false
+  },
+  "proposedWorkloads": [
+    {"tool": "sh", "checks": ["fixed arithmetic", "short pipeline", "UTF-8 file round trip"], "expectedExit": 0},
+    {"tool": "git", "checks": ["version", "local repository initialization", "one local commit", "exact git show file round trip"], "remoteOperations": false, "expectedExit": 0},
+    {"tool": "bash", "checks": ["version", "five-element array", "fixed sum", "file round trip"], "expectedExit": 0},
+    {"tool": "python3", "checks": ["version", "sum 1..100 equals 5050", "JSON round trip", "UTF-8 file round trip and SHA-256"], "expectedExit": 0},
+    {"tool": "node", "checks": ["version", "fixed arithmetic", "JSON round trip", "built-in fs and crypto file round trip"], "automaticJitOptionFallback": false, "expectedExit": 0},
+    {"tool": "npm", "checks": ["version", "offline pack/install of owned local package with lifecycle scripts disabled", "installed-file identity"], "registryDownloads": false, "expectedExit": 0},
+    {"tool": "pip", "checks": ["version", "no-index no-dependencies install of owned local wheel into private target", "import and installed-file identity"], "globalPythonModification": false, "expectedExit": 0}
+  ],
+  "harnessProposal": {
+    "implementation": "small explicit ordinary-compatibility mode in same canonical POC using original SDK command/filesystem APIs and shared guarded launcher",
+    "reason": "retain variable apk solver, transfer, and hash transcripts without suppressing them or relabeling strict benchmark output mismatch",
+    "sourceOwnershipBaseAssigned": false,
+    "sourceWritten": false,
+    "consumerCompiled": false,
+    "nativeLibrariesRebuilt": false,
+    "benchmarkOwnedVmmSourceChanges": false,
+    "closedBenchmarkMetadataPolicy": "If reused, preserve original historical 0801 revision fields and bind actual 0804 executable externally. No raw metadata rewriting."
+  },
+  "requiredEvidenceBeforeAcceptance": [
+    "frozen reviewed source/specification and fresh resource preflight",
+    "exact original apk help/version and supported CLI syntax",
+    "cached original signed index bytes match the frozen pair",
+    "real original apk solver output and admitted package set",
+    "whole-APK SHA-256 and original signed control/data integrity evidence",
+    "full installation stdout/stderr and before/after original database/world",
+    "exact benign fixture bytes, per-case output/error/exit identities",
+    "original SDK root export and owned-process cleanup receipt"
+  ],
+  "currentCounters": {
+    "authorizedIndexDownloads": 2,
+    "packagePayloadDownloads": 0,
+    "packageInstallations": 0,
+    "guestRuntimeInvocations": 0,
+    "nativeBuilds": 0,
+    "compatibilityPassesClaimed": 0
+  }
+}
