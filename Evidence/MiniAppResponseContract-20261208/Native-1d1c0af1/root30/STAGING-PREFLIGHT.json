@@ -1,0 +1,39 @@
+{
+  "atUTC": "2026-12-08T04:29:29.969287+00:00",
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "planSHA256": "4062f202f7fc671f4ebb6662d163b087db6ed34238debfebedbcab740b84475e",
+  "reference": "Actual parent collaboration admission of v2 staging/native25 first and separate root30 after terminal closure",
+  "namespaceAbsenceVerifiedBeforeCreation": true,
+  "roots": [
+    "/Users/m1/builds/hanlin-broker-schema-1d1c0af1-3be487f3",
+    "/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3"
+  ],
+  "pre": {
+    "atUTC": "2026-12-08T04:29:28.930809+00:00",
+    "freeBytes": 29027516416,
+    "pressure": 1,
+    "availablePageEstimateBytes": 5005787136,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5127.\nPages active:                                 300899.\nPages inactive:                               299479.\nPages speculative:                               923.\nPages throttled:                                   0.\nPages wired down:                             203675.\nPages purgeable:                                 328.\n\"Translation faults\":                    53117631470.\nPages copy-on-write:                      1556865584.\nPages zero filled:                       22415382368.\nPages reactivated:                        3157515855.\nPages purged:                              179584378.\nFile-backed pages:                            430352.\nAnonymous pages:                              170949.\nPages stored in compressor:                   597496.\nPages occupied by compressor:                 204945.\nDecompressions:                           2880341066.\nCompressions:                             4199794019.\nPageins:                                  2601225857.\nPageouts:                                   10851847.\nSwapins:                                    42402937.\nSwapouts:                                   51074441.\n",
+    "swap": "total = 2048.00M  used = 1192.62M  free = 855.38M  (encrypted)"
+  },
+  "fresh": {
+    "atUTC": "2026-12-08T04:29:29.955442+00:00",
+    "freeBytes": 29027516416,
+    "pressure": 1,
+    "availablePageEstimateBytes": 5007278080,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5186.\nPages active:                                 300785.\nPages inactive:                               299511.\nPages speculative:                               923.\nPages throttled:                                   0.\nPages wired down:                             203698.\nPages purgeable:                                 328.\n\"Translation faults\":                    53117634761.\nPages copy-on-write:                      1556866161.\nPages zero filled:                       22415383917.\nPages reactivated:                        3157515855.\nPages purged:                              179584378.\nFile-backed pages:                            430352.\nAnonymous pages:                              170867.\nPages stored in compressor:                   597495.\nPages occupied by compressor:                 204945.\nDecompressions:                           2880341068.\nCompressions:                             4199794019.\nPageins:                                  2601225861.\nPageouts:                                   10851847.\nSwapins:                                    42402937.\nSwapouts:                                   51074441.\n",
+    "swap": "total = 2048.00M  used = 1192.62M  free = 855.38M  (encrypted)"
+  },
+  "peerForecastBytes": 15032385536,
+  "OSMarginBytes": 4294967296,
+  "combinedOwnCeilingBytes": 1207959552,
+  "processCountsDiagnosticOnly": true,
+  "nativeLaunched": false,
+  "stageID": "3621bdeb-32c4-44c5-831c-20776e0e04d1"
+}

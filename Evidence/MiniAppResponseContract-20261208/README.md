@@ -20,7 +20,7 @@ The canonical application product definition now declares HanlinSchemaValidation
 
 The original AppIntents resource check exposed two pre-existing result-error strings in the generated host table that were absent from its canonical localization source and key selection. Their exact existing English, Hebrew and Chinese entries are now in HanlinLocalization and selected by the original resource generator. All 82 host-table entries remain byte-for-byte unchanged at SHA256 85b97653ade061d87e1a962bfd6ae250fc4a28bd75678675f96565665747d54f.
 
-regenerate_graph.py loads only the unchanged verification/input-loading prefix of the earlier replay; its historical output writes are excluded. It invokes the original generator and updater, checks exact graph deltas and idempotence, and records the source hashes. The prior native root dump is reused only for unchanged reachability and C++ import settings, with its exact recorded source-root prefix relocated. A fresh native evaluation of the new root remains required.
+regenerate_graph.py loads only the unchanged verification/input-loading prefix of the earlier replay; its historical output writes are excluded. It invokes the original generator and updater, checks exact graph deltas and idempotence, and records the source hashes. The prior native root dump is reused only for unchanged reachability and C++ import settings, with its exact recorded source-root prefix relocated. The exact original native root evaluation subsequently passed on 1d1c0af1. All 29 evaluated source inputs are identical at successor 371cb45a; that declaration result is reused only for those identical inputs.
 
 ## Actual verification
 
@@ -30,7 +30,8 @@ regenerate_graph.py loads only the unchanged verification/input-loading prefix o
 - Focused peer source review: the missing original register signature and task-cleanup findings were corrected. The exact review receipt is retained here.
 - Native attempt01 on 1d1c0af1: compilation failed before any tests or XML were emitted. Swift6 rejected the test-only partial reference to the actor-isolated legacy register method. The successor calls that exact original overload directly with explicit labels; all test attributes, assertions and other case bodies are unchanged. Native successor tests: NOT_RUN. See TestCallSiteCorrection.json; the failed raw log and result are preserved.
 - Proposed focused native set: 13 new broker cases, one existing broker case, three original request-lifetime cases and eight original schema cases; execution owner must reconcile the exact selection before running.
-- New root native manifest evaluation, product compilation, full app integration and Apple Shortcuts UI: NOT_RUN.
+- Actual native root declaration evaluation: PASS, 133 targets, 60 products and 28 dependencies, including the direct AI_Hanlin to HanlinSchemaValidation edge. The child exited 0 and all owned groups closed. All 29 evaluated inputs are byte-identical at successor 371cb45a. See Native-1d1c0af1/ROOT-INTAKE.json and the unmodified native output.
+- Full application compilation, full app integration and Apple Shortcuts UI: NOT_RUN.
 - Existing native8/native17, RC51 and earlier graph results retain their original scope and are not assigned to this candidate.
 - No main merge, signing, archive, export, TestFlight or physical-device acceptance is claimed.
 
@@ -44,4 +45,4 @@ The proposed native work remains subject to fresh host, ownership, source, resou
 
 ## Test call-site correction after actual native attempt01
 
-The original public overload remains unchanged. Its direct actor-isolated invocation is the supported Swift6 client call. Replacing the invalid partial reference changes no product code, validation rule, case selection, timeout or assertion. The 13 new expanded cases and the complete original 25-case selection still require actual execution. The failed compiler run is not counted as a test pass. The source owner separately completed the exact original root-manifest evaluation; that scoped receipt is being integrated independently.
+The original public overload remains unchanged. Its direct actor-isolated invocation is the supported Swift6 client call. Replacing the invalid partial reference changes no product code, validation rule, case selection, timeout or assertion. The 13 new expanded cases and the complete original 25-case selection still require actual execution. The failed compiler run is not counted as a test pass. The exact original root-manifest evaluation and the failed test compilation are both retained under Native-1d1c0af1, with all 34 raw payloads unchanged. The failed result remains a failure; it is not replaced by the successor outcome.

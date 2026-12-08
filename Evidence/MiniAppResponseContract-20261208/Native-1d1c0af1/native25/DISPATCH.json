@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-08T04:35:35.986613+00:00",
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "phase": "native25",
+  "controllerPID": 90408,
+  "controllerPGID": 90408,
+  "uid": 501,
+  "euid": 501,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-broker-schema-1d1c0af1-3be487f3/controller/run_native.py",
+    "--phase",
+    "test",
+    "--peer-reserve-bytes",
+    "15032385536"
+  ],
+  "runnerSHA256": "a52db2ac546830ff08c4eb7055edceb019945299699bc12d58324e393c9be3bb",
+  "stageReceiptSHA256": "e8adb11fa74c4f3282d6f5cb8cb1418f95b43ba54a9afc8aa318227270e5a8ff",
+  "reference": "Actual parent v2 native25-first admission; original180/177; resource predicates remain inside immutable controller",
+  "phaseResult": "PENDING"
+}
