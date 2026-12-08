@@ -1,0 +1,135 @@
+Starting Phase 1 (UNIT): 8 selector(s)...
+Phase 1 (UNIT) completed with code 0 in 1.5s
+Starting Phase 2 (UI): 8 selector(s)...
+Phase 2 (UI) completed with code 0 in 1.5s
+[FAILED] tool-contracts: 0/7
+[FAILED] runtime-host-services: 0/16
+[FAILED] packages: 0/8
+[FAILED] files-sqlite-capabilities: 0/11
+[FAILED] miniapp-engines: 0/7
+[FAILED] agent-e2e: 0/12
+[FAILED] agent-skills: 0/22
+[FAILED] runtime-ui: 0/13
+# Runtime / Tooling Acceptance
+
+- Commit: `abc1234`
+- Branch: `main`
+- Xcode: `Xcode 16.0`
+- Simulator: `iPad Pro` / `iOS 18.0`
+- Result: **FAIL**
+- Cases: 96 total, 0 passed (0 reused), 96 failed, 0 crashed
+
+## Groups
+
+| Group | Status | Passed | Reused | Failed | Crashed | Duration |
+|---|---:|---:|---:|---:|---:|---:|
+| tool-contracts | FAILED | 0 | 0 | 7 | 0 | 1.5s |
+| runtime-host-services | FAILED | 0 | 0 | 16 | 0 | 1.5s |
+| packages | FAILED | 0 | 0 | 8 | 0 | 1.5s |
+| files-sqlite-capabilities | FAILED | 0 | 0 | 11 | 0 | 1.5s |
+| miniapp-engines | FAILED | 0 | 0 | 7 | 0 | 1.5s |
+| agent-e2e | FAILED | 0 | 0 | 12 | 0 | 1.5s |
+| agent-skills | FAILED | 0 | 0 | 22 | 0 | 1.5s |
+| runtime-ui | FAILED | 0 | 0 | 13 | 0 | 1.5s |
+
+## Cases
+
+| Case ID | Group | Expected | Actual | Reused |
+|---|---|---|---|---|
+| `schema.all-tools.unique-routed-valid` | tool-contracts | pass | missing | false |
+| `schema.python.local-remote-unambiguous` | tool-contracts | pass | missing | false |
+| `schema.shell.structured-enum` | tool-contracts | pass | missing | false |
+| `schema.runtime.parameters-match` | tool-contracts | pass | missing | false |
+| `schema.runtime.malformed-rejection` | tool-contracts | rejection | missing | false |
+| `runtime.jsc.value-preserved` | tool-contracts | pass | missing | false |
+| `diagnostics.semantic-failure-count` | tool-contracts | pass | missing | false |
+| `host.agent.context` | runtime-host-services | pass | missing | false |
+| `host.agent.adapter-context` | runtime-host-services | pass | missing | false |
+| `host.agent.session-isolation` | runtime-host-services | pass | missing | false |
+| `runtime.permissions.python-grantless` | runtime-host-services | pass | missing | false |
+| `runtime.jsc.basic` | runtime-host-services | pass | missing | false |
+| `runtime.node.basic` | runtime-host-services | pass | missing | false |
+| `runtime.python.basic` | runtime-host-services | pass | missing | false |
+| `runtime.typescript.execute` | runtime-host-services | pass | missing | false |
+| `runtime.shell.structured` | runtime-host-services | pass | missing | false |
+| `runtime.shell.all-23-and-policy` | runtime-host-services | pass | missing | false |
+| `runtime.availability.tool-outcome` | runtime-host-services | rejection | missing | false |
+| `runtime.python.full-contract` | runtime-host-services | pass | missing | false |
+| `runtime.javascript.backends-full-contract` | runtime-host-services | pass | missing | false |
+| `runtime.typescript.full-contract` | runtime-host-services | pass | missing | false |
+| `runtime.shell.rejection-matrix` | runtime-host-services | rejection | missing | false |
+| `runtime.permissions.legacy-grant-revocation-does-not-disable` | runtime-host-services | pass | missing | false |
+| `packages.npm.install-import-typescript-esm-uninstall` | packages | pass | missing | false |
+| `packages.npm.invalid-rollback` | packages | rejection | missing | false |
+| `packages.python.install-dependencies-import-uninstall` | packages | pass | missing | false |
+| `packages.python.native-wheel-invalid-reject` | packages | rejection | missing | false |
+| `packages.npm.ui-invalid` | packages | rejection | missing | false |
+| `packages.npm.ui-persistence` | packages | pass | missing | false |
+| `packages.python.ui-invalid` | packages | rejection | missing | false |
+| `packages.python.ui-persistence` | packages | pass | missing | false |
+| `runtime.availability.broker-auto-start` | files-sqlite-capabilities | pass | missing | false |
+| `capability.grant-revoke` | files-sqlite-capabilities | pass | missing | false |
+| `capability.legacy-package-metadata-grantless-network` | files-sqlite-capabilities | pass | missing | false |
+| `host.concurrent-callers` | files-sqlite-capabilities | pass | missing | false |
+| `files.app-isolation` | files-sqlite-capabilities | pass | missing | false |
+| `files.ordinary-grantless-access` | files-sqlite-capabilities | pass | missing | false |
+| `files.scopes-delete-symlink-shared` | files-sqlite-capabilities | pass | missing | false |
+| `sqlite.path-bound-parameters` | files-sqlite-capabilities | pass | missing | false |
+| `sqlite.crud-transaction-fk-types-concurrency-scopes` | files-sqlite-capabilities | pass | missing | false |
+| `engine.nativescript.session-binding` | files-sqlite-capabilities | pass | missing | false |
+| `engine.expo.app-context-binding` | files-sqlite-capabilities | pass | missing | false |
+| `engine.swift.catalog` | miniapp-engines | pass | missing | false |
+| `engine.scriptui.runtime-bridge` | miniapp-engines | pass | missing | false |
+| `engine.cross-engine.capability` | miniapp-engines | pass | missing | false |
+| `engine.storage.path-protection` | miniapp-engines | pass | missing | false |
+| `engine.entrypoint.isolation` | miniapp-engines | pass | missing | false |
+| `engine.four-providers.registered` | miniapp-engines | pass | missing | false |
+| `engine.nativescript.active-container` | miniapp-engines | pass | missing | false |
+| `agent.conversation.runtime-sequence` | agent-e2e | pass | missing | false |
+| `agent.conversation.failure-recovery` | agent-e2e | rejection | missing | false |
+| `agent.conversation.parameters` | agent-e2e | pass | missing | false |
+| `agent.conversation.malformed-recovery` | agent-e2e | rejection | missing | false |
+| `agent.conversation.code-skill-local-python` | agent-e2e | pass | missing | false |
+| `agent.conversation.tool-failure-card` | agent-e2e | rejection | missing | false |
+| `agent.conversation.cancel-stops-tools` | agent-e2e | pass | missing | false |
+| `agent.conversation.new-run-cancels-old` | agent-e2e | pass | missing | false |
+| `agent.conversation.terminal-immutable` | agent-e2e | pass | missing | false |
+| `agent.conversation.unexpected-stream-end` | agent-e2e | rejection | missing | false |
+| `agent.conversation.exact-step-order` | agent-e2e | pass | missing | false |
+| `agent.conversation.continuation-diagnostics` | agent-e2e | pass | missing | false |
+| `skills.system.code-prefers-local-python` | agent-skills | pass | missing | false |
+| `skills.system.code-local-only` | agent-skills | pass | missing | false |
+| `skills.system.tool-integrity` | agent-skills | pass | missing | false |
+| `skills.system.canonical-aliases` | agent-skills | pass | missing | false |
+| `skills.system.disabled-domain-hidden` | agent-skills | pass | missing | false |
+| `skills.system.discoverable-by-alias` | agent-skills | pass | missing | false |
+| `skills.catalog.collision-override-required` | agent-skills | rejection | missing | false |
+| `skills.catalog.package-tracks-generation` | agent-skills | pass | missing | false |
+| `skills.catalog.package-disable-uninstall-immediate` | agent-skills | pass | missing | false |
+| `skills.store.markdown-parser-roundtrip` | agent-skills | pass | missing | false |
+| `skills.store.custom-lifecycle` | agent-skills | pass | missing | false |
+| `skills.store.override-precedence-reset` | agent-skills | pass | missing | false |
+| `skills.store.path-traversal-rejection` | agent-skills | rejection | missing | false |
+| `skills.store.direct-markdown` | agent-skills | pass | missing | false |
+| `skills.store.atomic-replacement-failure-preserves-old` | agent-skills | pass | missing | false |
+| `skills.importer.reject-non-https` | agent-skills | rejection | missing | false |
+| `skills.archive.allows-without-script-json` | agent-skills | pass | missing | false |
+| `skills.archive.security-rejections` | agent-skills | rejection | missing | false |
+| `skills.resource.contract-and-bounds` | agent-skills | pass | missing | false |
+| `skills.resource.symlink-escape-rejection` | agent-skills | rejection | missing | false |
+| `skills.resource.python-read-not-executed` | agent-skills | pass | missing | false |
+| `skills.downloader.network-limits` | agent-skills | rejection | missing | false |
+| `ui.runtime-center.smoke-relaunch` | runtime-ui | pass | missing | false |
+| `ui.runtime.commands-coherence` | runtime-ui | pass | missing | false |
+| `ui.runtime.session-restart-persistence` | runtime-ui | pass | missing | false |
+| `ui.chat.real-agent-tool-loop` | runtime-ui | pass | missing | false |
+| `ui.skill-center.navigation-and-interaction` | runtime-ui | pass | missing | false |
+| `ui.skill-center.settings-entry` | runtime-ui | pass | missing | false |
+| `ui.skill-center.custom-crud-lifecycle` | runtime-ui | pass | missing | false |
+| `ui.skill-center.override-and-reset` | runtime-ui | pass | missing | false |
+| `ui.skill-center.import-preview-install` | runtime-ui | pass | missing | false |
+| `ui.skill-center.install-from-url` | runtime-ui | pass | missing | false |
+| `ui.skill-center.installed-skill-next-chat-run` | runtime-ui | pass | missing | false |
+| `ui.chat.code-skill-no-nudge` | runtime-ui | pass | missing | false |
+| `ui.chat.stop-no-ghost-work` | runtime-ui | pass | missing | false |
+

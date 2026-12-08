@@ -1,0 +1,21 @@
+test_analyze_records_all_canonical_flows_present (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_hard_gate_failure (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_informational_pass (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_missing_canonical_flows_fails_hard_gate (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_compute_statistics_empty (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_compute_statistics_values (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_conflicting_units_cannot_be_aggregated (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_empty_campaign_is_not_a_successful_gate (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_empty_metric_cannot_satisfy_a_required_flow (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_environment_report_does_not_invent_platform_configuration_or_count (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_malformed_log_sample_cannot_disappear_behind_valid_samples (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_parse_log_files (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_render_markdown_report (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_statistics_include_nearest_rank_p95_and_sample_variance (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_supplied_environment_is_reported_without_a_hardcoded_substitute (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.004s
+
+OK
