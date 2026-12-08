@@ -12,18 +12,18 @@
     {
       "path": "packages/expo-modules-jsi/apple/scripts/build-xcframework.sh",
       "beforeSHA256": "2551dc6457f370cf9fefe184f030ddf85d2899f3bcc0eef4d6ef135b04f25678",
-      "afterSHA256": "10e42a6ee8a4b0525b476abd9b4f5fa7c4674aa5764675c2b7c6342d04af64f4",
+      "afterSHA256": "864d02bbcb0bbed4e45cb1236b023791521f20869b6f1ec6a128b7d2918e5e7c",
       "patch": "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch",
-      "patchSHA256": "1ff893822d2fe93196a0f719ea203a98a7f46ee12c15047d1bd67f9cfa666e43",
-      "change": "Preserve the original Hanlin unsigned-vendor settings and unchanged upstream __ObjC(.|::) interface cleanup; add actual extension compiler checking inside the original nested Xcode invocation."
+      "patchSHA256": "9dd067a28ad445a0805e4003873c23bf7f0e6de5e84b81700f06f985c970f3e0",
+      "change": "Retain original unsigned vendor and all factory settings; avoid Xcode27 synthetic Swift-product link injection of Clang-only -fapplication-extension. Mandatory language-specific compile and final-link checks are retained explicitly in the original package target settings."
     },
     {
       "path": "packages/expo-modules-jsi/apple/Package.swift",
       "beforeSHA256": "79f046c9cf2a9045bf6d6b61f4628a4dfd35693d4d102394e30c145bc03490c4",
-      "afterSHA256": "79492050aefb08f9a08f8c7fe1d82f92cb1984d1c3a8c7eb816279e3aa759592",
+      "afterSHA256": "74a35409e807ded7c4204ad62d795168f201cd729df751b5d99f827be760cb9c",
       "patch": "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch",
-      "patchSHA256": "1ff893822d2fe93196a0f719ea203a98a7f46ee12c15047d1bd67f9cfa666e43",
-      "change": "Propagate extension-safe linkage through the original dynamic SwiftPM target, keeping the complete original host-owned unresolved-symbol contract and all source/test targets."
+      "patchSHA256": "9dd067a28ad445a0805e4003873c23bf7f0e6de5e84b81700f06f985c970f3e0",
+      "change": "Apply Swift -application-extension and Cxx -fapplication-extension to their actual original production targets; preserve final -Xlinker -application_extension and complete original host-owned unresolved-symbol contract. No source, test target, optimization or interface change."
     }
   ],
   "preservedOriginalHanlinProducerSHA256": "864d02bbcb0bbed4e45cb1236b023791521f20869b6f1ec6a128b7d2918e5e7c",
@@ -80,5 +80,19 @@
     "Original component verification and later complete host/SDK consumer, runtime/data and distribution gates; no qualification solely from undefined dynamic_lookup link success."
   ],
   "custody": "Use new owned transformed source and original output/cache paths. Retain original source and every50b/05 receipt. Do not run clean over retained products or introduce a parallel duplicate JSI build.",
-  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED"
+  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED",
+  "extension_safety_driver_routing": {
+    "originalFailure": "Xcode27.2 passed -fapplication-extension directly to swiftc for the synthetic product link; native compiler tasks had already run.",
+    "failedNativeResultSHA256": "cc74d8c9ac1f1c1f7fceaf00df14f8e57f175224aa6375ec8a74f4bf11043a2b",
+    "failedLinkCommandSHA256": "d6d315b83a7ea037a64dc7c7408b231aeea605bbbf47290812b71dcdd55ac46c",
+    "swiftProductionTarget": "ExpoModulesJSI",
+    "swiftCompileFlag": "-application-extension",
+    "cxxProductionTarget": "ExpoModulesJSI-Cxx",
+    "cxxCompileFlag": "-fapplication-extension",
+    "finalLinkerFlags": [
+      "-Xlinker",
+      "-application_extension"
+    ],
+    "safetyRequirement": "Every genuine production Swift/Cxx compiler invocation must enforce the same restriction, and every final architecture must carry MH_APP_EXTENSION_SAFE. This source correction grants no native or runtime acceptance."
+  }
 }
