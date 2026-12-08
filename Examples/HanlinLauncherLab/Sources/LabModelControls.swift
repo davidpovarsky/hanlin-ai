@@ -122,7 +122,6 @@ struct LabOriginalModelControl: View {
                 temporaryRecord:false, ifToolUse:!store.selected.isEmpty,
                 ifThink:store.thinkingEnabled, ifAudio:false, showsCloseButton:false)
         }
-        .fixedSize(horizontal:true,vertical:false)
         .frame(height:HanlinMorphStyle.inputControlHitSize)
     }
 }
