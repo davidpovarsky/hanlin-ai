@@ -10,17 +10,21 @@ The original Linux POC remains
 [ISH-ARM64-07](https://app.asana.com/0/0/1220546608369952); these results extend
 that POC rather than creating another production engine.
 
-## Current execution checkpoint — source custody and Simulator setup
+## Current execution checkpoint — R4 cohort
 
-The [R2 actual outcome](simulator-0804-attempt-r2-20261208/ROOT-INTAKE.md) is independently closed: wrapper exit 0 carried controller/resolver exit 1. The original manifest compiled and linked with the original SwiftPM sandbox enabled; resolution then stopped on an invalid copied Git repository. No target/library build, device creation or XCTest occurred. The [separate bounded diagnosis](simulator-0804-r2-cache-diagnosis-20261208/README.md) found required empty Git directories omitted by the existing file-only copy. A minimal correction to that stage is being prepared for a fresh R3 workspace. R1 and R2 remain unchanged; no successor success is assumed.
+The current0804 Simulator campaign remains **unaccepted**. [R3](simulator-0804-attempt-r3-20261208/README.md) and [R4](simulator-0804-attempt-r4-20261208/REVIEW-CLOSED.md) each admitted all three original Git caches, resolved the exact original Swift package with its sandbox enabled, generated an authenticated lock and admitted both original Simulator slices. Both stopped before target build or XCTest. R3 reached its120-second readiness deadline. R4 stopped after22.018 seconds of readiness because the original runtime device-allocation probe exceeded its3-second allowance; its240-second readiness deadline was not reached. Wrapper exit0 is not controller success: both controller exits are1. Their owned cleanup and unchanged30-input records are retained, with independent actual-result reviews.
 
-Original [zlib](zlib-source-unit4-20261208/execution/README.md) and [musl](musl-source-unit5-20261208/ROOT-INTAKE.md) source archives each passed their original recipe SHA512 in one actual request, with independently reviewed retained records. The original 266-row source ledger is unchanged; additive custody now covers 78 rows, leaving 188 without referenced custody. Fourteen local musl recipe inputs are the next separate unit and have not been requested. These observations do not establish complete corresponding source, notices, build reproduction or legal/security clearance.
+The [separate R4 diagnosis](simulator-0804-r4-measurement-diagnosis-20261208/README.md) records the observed callback exception and the limits of its retained diagnostics. A later successful shutdown probe does not establish the earlier failure's cause. R5 is a separately frozen source-only proposal outside this cohort and has not executed. Earlier failures remain immutable, with no automatic retry or acceptance transfer.
 
-[Fresh 22:34 device listings](device-readiness-late-20261208/README.md) found seven and twenty-three explicitly simulated rows on the two Macs and zero physical or unknown-reality rows. Physical connection, trust and unlock readiness were not observed. [Official 22:47 metadata](current-candidate-pre-r3-20261208/README.md) confirms current Kit0804, its exact package/producer and both original asset identities unchanged. The last full other-owner source snapshot below remains attributed to its own observation time.
+Source custody now includes [UNIT6's14 original musl local inputs](musl-local-inputs-unit6-20261208/ROOT-INTAKE.md) and [UNIT7's original readline8.3 archive](readline-source-unit7-20261208/ROOT-INTAKE.md), each authenticated against the exact original recipe and independently reviewed. Additive custody covers **93 of266 lexical checksum rows**, leaving173 without referenced custody; the original76-row snapshot remains unchanged. The installed readline version is8.3.3-r1 and five recipe inputs remain outside UNIT7. Source was not compiled or patches applied by these collection units. Four further archive profiles are source-only work and add no accepted custody yet.
 
-Eighteen distinct source/evidence objects now have verified private copies on both Macs, totaling 2,295,981,132 payload bytes per full replica set; [latest musl transfer](archive-musl-source-replica-20261208/README.md). The cloud write failure remains unresolved. G0/G1/G6 and downstream product/distribution gates stay open. The 1,925-manifest inventory below is historical; actual newly retained Package.swift inputs will be included in one fresh original inventory before the next publication checkpoint.
+One [fresh original inventory and independent Git-parity verification](r4-cohort-original-inventory-20261208/README.md) passed on7af662dc: **1,932 manifests plus the native lock**, including genuine R1-R4 package/lock paths, with zero working-tree overrides and1,884 sparse Git blob reads. The historical1,925 report remains intact. The earlier hosted183 passing controls are reused only for their [39 unchanged consumed files](r4-cohort-publication-20261208/ci183-scoped-reuse.json); they do not establish R3/R4 native coverage.
 
-## Source and ownership checkpoint — 20:26–20:35 UTC
+[Current source ownership at23:49 UTC](freshness-publication-r4-final-20261208/README.md) observes MiniApps7b71827e, Apple leaf4ddb6e7d and release integrationa1fd228f. The MiniApps increment has76 paths/seven source paths and zero exact overlap with this lane. All eight inspected original contract objects agree across maintained owner refs; protected root product objects remain equal to App160. Four known NodeHost differences are still outside a whole-host equivalence claim. [Official metadata captured at23:42:19 UTC](current-candidate-publication-r4-20261208/README.md) confirms unchanged Kit0804 package, producer and asset identities; no archive body was downloaded.
+
+**Nineteen distinct source/evidence objects** have verified private copies on both Macs, totaling2,299,400,774 payload bytes per full replica set; the [readline transfer](archive-readline-source-replica-20261208/README.md) preserved source identity before and after transfer. The cloud quota403 remains unresolved. Latest physical-device observations are still the [22:34 listings](device-readiness-late-20261208/README.md): zero physical/unknown-reality rows; trust/unlock readiness was not observed. G0/G1/G6 and downstream product/distribution gates remain open.
+
+## Historical source and ownership checkpoint — 20:26–20:35 UTC
 
 The [20:26–20:35 UTC source and ownership checkpoint](freshness-publication-20261208/README.md) revalidated App160 at
 `b597867b63772a6bf8e691348466bafaf7fbe5b6`, MiniApps at
@@ -28,7 +32,7 @@ The [20:26–20:35 UTC source and ownership checkpoint](freshness-publication-20
 `4ddb6e7da458f265681043c8bdaeb6c837de94fd` and the other release integration at
 `a1fd228fa409348940cc2ce3d6c700127e7c2f4a`. Official Kit0804 and its source producer remain unchanged.
 
-The latest MiniApps delta adds19 evidence files with no product source change or exact overlap with this lane. All eight inspected original contract objects agree across the maintained owner heads. Our integration intentionally changes three POC/tooling contract objects and preserves five original contracts and all five protected product scopes; later root additions are documentation only. Four already known MiniApps NodeHost differences remain explicitly outside a whole-host equivalence claim. Earlier source-identity checkpoints remain historical records.
+At that historical checkpoint, the MiniApps delta added19 evidence files with no product source change or exact overlap with this lane. All eight inspected original contract objects agree across the maintained owner heads. Our integration intentionally changes three POC/tooling contract objects and preserves five original contracts and all five protected product scopes; the additions assessed at that historical checkpoint were documentation only. The current cohort also contains the owned candidate0804 source described above. Four already known MiniApps NodeHost differences remain explicitly outside a whole-host equivalence claim. Earlier source-identity checkpoints remain historical records.
 
 The active application release belongs to
 `conv-8c41bf36fbf9486abf72060e38d617e3`. This work uses isolated Mac1
@@ -44,7 +48,7 @@ its simulator, rebuild its original runtimes or replace its signing inputs.
 
 ## Executed results and remaining acceptance
 
-This checkpoint records actual execution and source observations through 2026-12-08 at 20:35 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
+The following table preserves the historical execution and source observations through 2026-12-08 at20:35 UTC; the current R4 cohort is described above. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
 
 | Work | Observed result | Evidence and limit |
 | --- | --- | --- |
