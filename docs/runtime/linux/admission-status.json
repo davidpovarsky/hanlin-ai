@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:15:10.183475+00:00",
+  "observedAtUTC": "2026-12-08T18:23:04.963623+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -360,13 +360,16 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 1974473704,
+      "pendingVerifiedReplicaBytes": 2002554117,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 9,
+      "pendingVerifiedReplicaObjects": 10,
       "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
-      "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7"
+      "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7",
+      "compatibilityR2CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "compatibilityR2ReplicaReport": "archive-compatibility-r2-replica-20261208/README.md",
+      "compatibilityR2ReplicaSHA256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -858,8 +861,10 @@
           "observedIdentityRecords": 72,
           "privateArchiveBytes": 28080413,
           "privateArchiveSHA256": "4553196b94e4f8181f25e37fca5ecf629ffea0d02856cc9f71fe499db620b2b8",
-          "privateSecondHostCopy": "PENDING",
-          "afterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+          "privateSecondHostCopy": "VERIFIED",
+          "afterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+          "privateSecondHostCopyReceiptSHA256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da",
+          "privateSecondHostCopyReport": "archive-compatibility-r2-replica-20261208/README.md"
         }
       ],
       "originalSourceUnchanged": true,
@@ -913,6 +918,16 @@
       "overlapWithOwnedChanges": [],
       "byteIdenticalRuntimeContracts": 8,
       "releaseBranchMutations": false
+    },
+    "publishedAdmission1818": {
+      "head": "78c02c977cd34a7534c4a750001648684dc178f5",
+      "report": "publication-1818-20261208/README.md",
+      "readbackAtUTC": "2026-12-08T18:18:27.549681+00:00",
+      "draft": true,
+      "firstWrapperStatus": "FAILED_STALE_PATCH_HEAD_ASSERTION_AFTER_SUCCESSFUL_WRITES",
+      "separateReadOnlyConfirmation": "PASS",
+      "repeatedWrites": 0,
+      "ciAcceptance": false
     }
   }
 }
