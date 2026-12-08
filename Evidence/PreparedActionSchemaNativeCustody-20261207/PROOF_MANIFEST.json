@@ -1,0 +1,143 @@
+{
+  "utc": "2026-12-07T23:59:09.964938+00:00",
+  "sourceCommit": "f3d9e159caf131310a0e3a0e10831e8b6dc15986",
+  "sourceNativeEvidenceCommit": "f045ca9730feef4b21aabace0660988c2d0e9185",
+  "files": [
+    {
+      "path": "ARCHIVE_INPUT_TREE.json",
+      "bytes": 103629,
+      "sha256": "7fa4e03617bfc0ee948a4a274ac5dc7e5f0263e396541af34402ceeff3dfba94"
+    },
+    {
+      "path": "COPY_COMMANDS.json",
+      "bytes": 5126,
+      "sha256": "584779dd32a3647aaad6f3a7ca4c8385a6406ba008fc03209f1018f1b3a191c6"
+    },
+    {
+      "path": "COPY_COMPARISON.json",
+      "bytes": 56,
+      "sha256": "b354c5d0420572c50ae3fe347490898c09439a32dd8678d46921bef7a9b0b8d6"
+    },
+    {
+      "path": "EXTRACTION.json",
+      "bytes": 413,
+      "sha256": "52c919251f83e96b03c5d9b76c110e43f38ae0db2494df9763dc597371ea2a01"
+    },
+    {
+      "path": "GET_RESULT.json",
+      "bytes": 2105,
+      "sha256": "265874a24d669300595d827dd7e9f794dee8d90a277e775756140712d40ad90a"
+    },
+    {
+      "path": "GET_RUNNING.json",
+      "bytes": 832,
+      "sha256": "973eb49b9cb4a31cb485784b7e240f3806071a67cc6d74b142665d5974788815"
+    },
+    {
+      "path": "INSTALLED_APPLE_RUNTIME_INVENTORY.json",
+      "bytes": 28743,
+      "sha256": "25312aa746259367352c3d1792ea005cefdc1202f0441a8fbff31efd4274533d"
+    },
+    {
+      "path": "ORIGINAL_FINAL_COMPARISON.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "ORIGINAL_PRODUCT_CLOSURE.json",
+      "bytes": 31499,
+      "sha256": "f4b776161406842bd17186a2373961efb39e2ed92528bff459eadeafb3f3a57a"
+    },
+    {
+      "path": "ORIGINAL_TREE_AFTER.json",
+      "bytes": 99158,
+      "sha256": "a4bfa343a9f3c9011fe91a48dbb9e96664234667d944a7a92293355b1de27e5f"
+    },
+    {
+      "path": "ORIGINAL_TREE_BEFORE.json",
+      "bytes": 99158,
+      "sha256": "8ca23060664060d476e4f96ebb9a2ec9e9abdb6038a90c5b0ffa666846346942"
+    },
+    {
+      "path": "PACK_COMMAND.json",
+      "bytes": 492,
+      "sha256": "952e8599647019526c9b138bb1a7833dfed3e0b148992443df2ef5fa6f3f06fb"
+    },
+    {
+      "path": "PREPARATION_RESULT.json",
+      "bytes": 2739,
+      "sha256": "31c68a777e76b407e2068bc39739159a70c053ca67fbd2e16873ea082aa4f592"
+    },
+    {
+      "path": "PUT_RESULT.json",
+      "bytes": 2205,
+      "sha256": "e04ad782f14eda36f0e04247f6259adc23dadce49240939d0b2ecdc796c87b3b"
+    },
+    {
+      "path": "PUT_RUNNING.json",
+      "bytes": 750,
+      "sha256": "1392dc57f2f8baa8461f50e5a0e46afc52c6868d842ca4943c35390f0a236d8f"
+    },
+    {
+      "path": "RESTORED_CODESIGN.json",
+      "bytes": 2364,
+      "sha256": "33d58ddd7f9042fbd59bf5cf3142b086e63f625fa46b512a49989dda8e4cd364"
+    },
+    {
+      "path": "RESTORED_PRODUCT_CLOSURE.json",
+      "bytes": 31849,
+      "sha256": "26470a8c97057ea6095ab6f370e397c4c493642f9e8c0ab885a5c620874953fd"
+    },
+    {
+      "path": "RESTORED_TREE.json",
+      "bytes": 102341,
+      "sha256": "ee4123dcccfe6bad9ce5cbd5a1b51b9303cd3f6ce0ebcde96c0acd15fb627678"
+    },
+    {
+      "path": "RESTORE_RESULT.json",
+      "bytes": 1358,
+      "sha256": "22a7f916d444a4b55e1f6c9d51d90c011d383720afe45c8b0f3021baf1d6fab1"
+    },
+    {
+      "path": "RESTORE_STABLE_COMPARISON.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "RESTORE_TIMESTAMP_COMPARISON.json",
+      "bytes": 126666,
+      "sha256": "424d2a438c66054261b570b988eb62ae869d7c5882850969d3dc97dd23553b39"
+    },
+    {
+      "path": "STAGED_ORIGINAL_TREE.json",
+      "bytes": 99152,
+      "sha256": "049ef5064d71b790976c7359762eef6e321a610d956035e95efff88abe0421bb"
+    },
+    {
+      "path": "custody.py",
+      "bytes": 8305,
+      "sha256": "2762cd7d55778f7ba94444f3ff2d674fe4332d6bbb317861f724caff478fa58e"
+    },
+    {
+      "path": "get.log",
+      "bytes": 748,
+      "sha256": "6cb1305efcefee636cd4d602799823325d6908d119575d077731b1989fdb2508"
+    },
+    {
+      "path": "put.log",
+      "bytes": 1043,
+      "sha256": "502ca41b9215120d22e1e05447bdc0fe61a8a676e38c44388d2f3432a2c6977c"
+    },
+    {
+      "path": "restore-once.py",
+      "bytes": 2994,
+      "sha256": "75cf666214de5ae46b630763282a7b29ffc71f0dae4386bb45ff4ce31c2b8c57"
+    },
+    {
+      "path": "transfer-once.py",
+      "bytes": 4357,
+      "sha256": "59f10450d8b4e51cca55b1805ef066b518e1b001be3b8b80b843822aa7ece1d3"
+    }
+  ],
+  "supplement": "Adds read-only installed original Apple runtime identities; encrypted archive and all put/get/restore receipts unchanged. No new upload."
+}

@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-07T23:49:58.972402+00:00",
+  "sourceCommit": "f3d9e159caf131310a0e3a0e10831e8b6dc15986",
+  "sourceManifestSHA256": "6fea93db6940a3f1476cc8296cf62031fee6f549b4886af2f70b66253419bf8a",
+  "originalCompactProofSHA256": "18856af1d03235754e08a915ba8599889053a84494a2d9fb0bcd840444e33e90",
+  "originalCompactProofBytes": 20061,
+  "selection": [
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/source",
+      "archivePath": "source"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/harness",
+      "archivePath": "harness"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/execution01",
+      "archivePath": "execution01"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/PREPARATION.json",
+      "archivePath": "PREPARATION.json"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/SOURCE_MANIFEST.json",
+      "archivePath": "SOURCE_MANIFEST.json"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/OWNER.json",
+      "archivePath": "OWNER.json"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/native-runner.py",
+      "archivePath": "native-runner.py"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/compact-proof.zip",
+      "archivePath": "compact-proof.zip"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/spm/out/Products/Debug/HanlinScriptStoreTests.xctest",
+      "archivePath": "Products/HanlinScriptStoreTests.xctest"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/spm/out/Products/Debug/HanlinPlatform_HanlinPlatformContracts.bundle",
+      "archivePath": "Products/HanlinPlatform_HanlinPlatformContracts.bundle"
+    },
+    {
+      "source": "/Users/m1/builds/hanlin-action-schema-3be487f3/spm/out/Products/Debug/HanlinPlatform_HanlinScriptContracts.bundle",
+      "archivePath": "Products/HanlinPlatform_HanlinScriptContracts.bundle"
+    }
+  ],
+  "sourceEntries": 214,
+  "stableMetadataCopyMatch": true,
+  "originalInputsUnchanged": true,
+  "nativeTestsRerun": false,
+  "originalsRetained": true,
+  "archivePath": "/Users/m1/builds/hanlin-action-schema-3be487f3/custody01/action-schema-f3d9e159-custody.zip",
+  "archiveBytes": 3166049,
+  "archiveSHA256": "23888c9cdcabf2f737180002c3c054ac0c33abfecc6361d4c4f862a735fd00de",
+  "archiveInputTreeSHA256": "7fa4e03617bfc0ee948a4a274ac5dc7e5f0263e396541af34402ceeff3dfba94",
+  "fullTreeEntries": 225,
+  "zip": {
+    "entries": 225,
+    "expandedBytes": 13271930
+  },
+  "ownAllocatedBytes": 17289216,
+  "freeBytesAfter": 66191613952,
+  "status": "LOCAL_CUSTODY_READY",
+  "remoteUpload": "NOT_RUN"
+}
