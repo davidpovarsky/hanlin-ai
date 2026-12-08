@@ -1,0 +1,66 @@
+{
+  "entries": [
+    {
+      "bytes": 3842,
+      "path": "README.md",
+      "sha256": "7a49bc809d8d0bb24300848a067db18ad031cafb62fcf0f0f15b7bc51fc7b2e4"
+    },
+    {
+      "bytes": 10845,
+      "path": "dispatcher-r1-to-r2.diff",
+      "sha256": "5445e2385304e6b3ce7afde1d8e6cebe090a5e191f45fc58aae0a31cb485c4b8"
+    },
+    {
+      "bytes": 1282,
+      "path": "help/control-qualification.json",
+      "sha256": "c7086cae90a4ebfaa5ef84404bd173ba5e34e1f97cb62b0711422379c74f6466"
+    },
+    {
+      "bytes": 1363,
+      "path": "help/custody-history.json",
+      "sha256": "9bccbbe1a0582ee5c782e0c1949fe6e265d5ee36b11c6e44cadb0f7924043422"
+    },
+    {
+      "bytes": 1084,
+      "path": "help/new-global/observation.json",
+      "sha256": "498eabb91d04eb2c2cb0db156552b41544d35c93ceba417c50900e2fcd1de131"
+    },
+    {
+      "bytes": 0,
+      "path": "help/new-global/swift-package-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11572,
+      "path": "help/new-global/swift-package-help.stdout",
+      "sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e"
+    },
+    {
+      "bytes": 726,
+      "path": "help/retained-resolve/retention.json",
+      "sha256": "1bf50f844345dd0793bc74df9bb636b5fb19f4a1d8b5e4c9360ed45431ba1959"
+    },
+    {
+      "bytes": 0,
+      "path": "help/retained-resolve/swift-package-resolve-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 488,
+      "path": "help/retained-resolve/swift-package-resolve-help.stdout",
+      "sha256": "7a9bbfa325eb2c1d91c5a93a38e2ad6d54458995839315a296cbacbb26d19e9b"
+    },
+    {
+      "bytes": 1503,
+      "path": "source-preparation-history.json",
+      "sha256": "d119bc7f91f8ca586208272a20eead1dfb90016950698a9355750657324eda29"
+    },
+    {
+      "bytes": 2661,
+      "path": "source-qualification.json",
+      "sha256": "cfce5bf85cab2305c44949e666d4eb84c649ed50b5469b8ae439f8a1cf7267c3"
+    }
+  ],
+  "schema": 1,
+  "scope": "R2 source/documentation evidence, no native execution or R1 peer duplication"
+}
