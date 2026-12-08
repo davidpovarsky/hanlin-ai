@@ -37,7 +37,7 @@ its simulator, rebuild its original runtimes or replace its signing inputs.
 
 ## Executed results and remaining acceptance
 
-This checkpoint records actual execution on 2026-12-08 at 15:14 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
+This checkpoint records actual execution and source observations through 2026-12-08 at 18:12 UTC. It remains an internal admission tranche: G0/G1 have not passed and neither shipping application has a Linux provider registered.
 
 | Work | Observed result | Evidence and limit |
 | --- | --- | --- |
@@ -133,6 +133,18 @@ production registration and runtime routing are unchanged by this admission
 tranche. Node Mobile, CPython, TypeScript, ios_system, JSC, QuickJS,
 Expo/Hermes, NativeScript, WASM and remote Piston remain under their existing
 owners and contracts.
+
+## Compatibility and CI checkpoint — 18:12 UTC
+
+The first ordinary compatibility attempt built and booted the original0804 native consumer, then failed on an incorrect harness assumption about `apk --help`: the original CLI intentionally returns1. Its unchanged failure and independent review are retained in [R1 evidence](functional-compatibility-run-r1-20261208/README.md). The corrected source permits1 only for five exact read-only help ID/argv pairs; every normal command still requires0.
+
+The separately authorized second attempt built once, booted with JIT disabled, passed actual CLI qualification and completed original `apk update` in2.031seconds. It then stopped on the intended index-drift gate: community changed from the frozen release-88 index to release-89. The watchdog's explicit cancellation explains exit-9; this is not an observed engine crash. No solver, package payload, install or seven-tool fixture ran. The retained new signed metadata is under separate source-only review; there is no automatic retry or pin substitution.
+
+The existing upstream workflow now contains a scoped `linux-poc-controls` operation requiring24 dispatcher,91 POC,24 artifact-comparator and34 compatibility controls,173 total. Its first hosted execution is still pending the final corrected source snapshot. The [count correction](upstream-poc-controls-ci-20261208/compatibility34/README.md) passed its two affected receipt controls; that is not a hosted173-test result.
+
+The [R1 private replica](archive-compatibility-r1-replica-20261208/README.md) was copied and SHA-256 verified on both Macs. Nine listed pending bundles total1,974,473,704bytes; the original encrypted-archive write403 remains unresolved. Native binaries and third-party package payloads are not published to this public repository.
+
+At18:09UTC, the latest official SwiptermKit release remained0804. At18:10UTC, the other release owner's integration branch advanced to `a1fd228fa409348940cc2ce3d6c700127e7c2f4a`; its24 changed paths have no overlap with this lane and all8 inspected original contracts match current App160. See [fresh source and release observations](freshness-1810-20261208/README.md). G0/G1 and downstream product/distribution gates remain open.
 
 ## Gates
 

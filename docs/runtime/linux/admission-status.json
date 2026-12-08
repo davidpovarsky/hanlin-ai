@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12checks and original datafixture19rows PASS. Actual local0804 original producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacityfailure remains. Original comparisonLIMITED is immutable; separate supplemental analysis covers all340members/6slices with actual non-DWARF differences, no equivalence or reproducibility. Original VMM12/12 and Swift-option native pairing8/8 pass within scoped fixtures, with closed raw evidence. Source advisory call traces, full security/license/CPython/product/physical acceptance and ordinary package compatibility remain open.",
+      "reason": "Published0804 canonical12checks and original datafixture19rows PASS. Actual local0804 original producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacityfailure remains. Original comparisonLIMITED is immutable; separate supplemental analysis covers all340members/6slices with actual non-DWARF differences, no equivalence or reproducibility. Original VMM12/12 and Swift-option native pairing8/8 pass within scoped fixtures, with closed raw evidence. Source advisory call traces, full security/license/CPython/product/physical acceptance and ordinary package compatibility remain open. Ordinary compatibility r1 failed its harness help convention; separately reviewed r2 passed actual CLI and original index update, then correctly rejected changed community metadata before solver/payload/install. Complete package/tool result remains open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved.",
+      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved. Existing workflow173-control operation is prepared and focused controller checks passed; first full hosted execution remains NOT_RUN.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T17:36:11.879748+00:00",
+  "observedAtUTC": "2026-12-08T18:13:00.146448+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -360,10 +360,13 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 1957006125,
+      "pendingVerifiedReplicaBytes": 1974473704,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 8
+      "pendingVerifiedReplicaObjects": 9,
+      "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
+      "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -407,7 +410,7 @@
     },
     "originalUpdateRollbackFixture": {
       "status": "EXECUTED_PASS",
-      "path": "0801→0804→0801",
+      "path": "0801\u21920804\u21920801",
       "fixtureRows": 19,
       "canonicalBoots": 1,
       "rehearsalBoots": 3,
@@ -796,13 +799,110 @@
       "report": "source-comparison-0804-20261208/object-provenance/RESULT.md"
     },
     "latestOfficialMetadataRefresh": {
-      "observedAtUTC": "2026-12-08T17:31:50.185334+00:00",
+      "observedAtUTC": "2026-12-08T18:09:31.525022+00:00",
       "swiptermKitLatest": "0.2.2026120804",
       "officialReleaseImmutable": false,
       "publishedPR48Head": "acf2bfb8577b0da4037b71f0abfa55d11babd58d",
       "prDraft": true,
-      "report": "freshness-1735-20261208/README.md",
+      "report": "freshness-1810-20261208/README.md",
       "ciAcceptance": false
+    },
+    "ordinaryCompatibility0804": {
+      "status": "FAILED_CLOSED_ATTEMPTS_SUCCESSOR_METADATA_UNDER_REVIEW",
+      "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
+      "attempts": [
+        {
+          "runID": "compatibility-0804-ff770f81-r1",
+          "jobID": "job_77731285f61f",
+          "controllerRevision": "181dd383930693f38ac7d0f995324f30c1f72f63",
+          "status": "FAILED_HELP_EXIT_ASSUMPTION",
+          "consumerBuild": "PASS",
+          "nativeBootJITDisabled": "PASS",
+          "cliAdmission": "NOT_REACHED",
+          "packagePayloadDownload": "NOT_RUN",
+          "installation": "NOT_RUN",
+          "toolFixtures": "NOT_RUN",
+          "summarySHA256": "89b8559bfc51eceedbfdcc745649817382e3578262ef626e83fee879cc2d0e2f",
+          "independentReviewSHA256": "bca1c56fc7dd630aa0b35ba234704945e0b563062803cd7a2b44bcbeab0d4f1d",
+          "report": "functional-compatibility-run-r1-20261208/README.md"
+        },
+        {
+          "runID": "compatibility-0804-ff770f81-r2",
+          "jobID": "job_199b97e11f73",
+          "controllerRevision": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+          "specSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b",
+          "status": "FAILED_REPOSITORY_INDEX_DRIFT",
+          "consumerBuild": "PASS",
+          "buildSeconds": 23.522544042,
+          "nativeBootJITDisabled": "PASS",
+          "cliAdmission": "PASS",
+          "knownHelpCommandsPassed": 5,
+          "originalApkUpdate": "PASS",
+          "originalApkUpdateSeconds": 2.031462167,
+          "indexAdmission": "REJECTED",
+          "solver": "NOT_RUN",
+          "packagePayloadDownload": "NOT_RUN",
+          "installation": "NOT_RUN",
+          "toolFixtures": "NOT_RUN",
+          "rawSummarySHA256": "2c08781d957cf77560ab254fe8889875a3767e0c3517d0185d6cc441aaad23c5",
+          "watchdogSummarySHA256": "fd9cf9fa9e932033823a19006a0eefaea32c8a6eb74df6158004c6d75e77ff2a",
+          "runtimeExit": -9,
+          "terminationReason": "Explicit original watchdog callback rejected changed index, not an observed guest crash",
+          "independentResultClosure": "IN_PROGRESS",
+          "automaticRetry": false
+        }
+      ],
+      "originalSourceUnchanged": true,
+      "fullCompatibilityPassed": false,
+      "securityAccepted": false,
+      "physicalDeviceAcceptance": false,
+      "distributionAllowed": false,
+      "successorMetadataStatus": "ALREADY_DOWNLOADED_METADATA_AUTHENTICATED_SEPARATE_REVIEW_PENDING"
+    },
+    "originalUpstreamPocControlsCI": {
+      "status": "SOURCE_FROZEN_HOSTED_NOT_RUN",
+      "workflow": ".github/workflows/check-runtime-dependency-updates.yml",
+      "operation": "linux-poc-controls",
+      "workflowSHA256": "4abe0c31fef7e8c942efd7f3a74a9bb7d78b70dd8127e553547abc65f76e9809",
+      "requiredSuiteMinimums": {
+        "dispatcher": 24,
+        "poc": 91,
+        "frameworkIdentity": 24,
+        "compatibility": 34
+      },
+      "totalMinimum": 173,
+      "sourcePaths": 38,
+      "runtimeAcceptance": false,
+      "sourceReport": "upstream-poc-controls-ci-20261208/README.md",
+      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility34/README.md",
+      "focusedCountControls": 2,
+      "focusedCountControlsStatus": "PASS",
+      "fullHostedSuiteExecuted": false
+    },
+    "hostedToolchainFeasibility": {
+      "status": "DOCUMENTED_IMAGE_MATCH_ONLY_NOT_ALLOCATED_OR_EXECUTED",
+      "report": "hosted-toolchain-feasibility-20261208/README.md",
+      "assessmentSHA256": "6ec773b26148fa74353f42d8594efb9942dcc311f086aaf42aa8fb54a18eb76d",
+      "originalNativeRunnerLabel": "macos-26",
+      "documentedXcode": "26.6",
+      "documentedSDK": "26.5",
+      "compilerBuild2100_1_1_101Observed": false,
+      "exactToolchainEquivalence": false,
+      "binaryPublicationApproved": false
+    },
+    "currentSourceOwnership1810": {
+      "observedAtUTC": "2026-12-08T18:10:21.673091+00:00",
+      "report": "freshness-1810-20261208/README.md",
+      "heads": {
+        "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+        "miniapps": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+        "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+        "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+      },
+      "otherOwnerChangedPaths": 24,
+      "overlapWithOwnedChanges": [],
+      "byteIdenticalRuntimeContracts": 8,
+      "releaseBranchMutations": false
     }
   }
 }
