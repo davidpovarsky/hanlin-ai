@@ -231,3 +231,11 @@ The frozen projection originally referenced two exact recipe origins/five instal
 The [publication freshness record](freshness-publication-20261208/README.md) also preserves the original inbox and bounded active-owner observations. Mini13 build success remains an attributed report from its release owner; live unrelated VReader build processes were left untouched. These observations transfer no test, device, signing or TestFlight acceptance to this lane.
 
 The latest source-custody results do not grant G0 or product acceptance. Root is also preparing a distinct continuation of the original Simulator fixture for current0804; the historical0801 Simulator run remains its own unchanged execution. No new0804 Simulator test has run at this checkpoint.
+
+## Closed ordinary BusyBox support and corresponding-source ledger
+
+The single UNIT2 operation completed21:16:55-21:17:08UTC: all30official exact-commit API requests and original recipe SHA512 checks passed, retaining53,429decoded source bytes. Independent review and root Git-blob intake preserve original raw captures, terminal events, cleanup, and the separate documentation-staging timeout without replay. No fetched source was executed. [Actual evidence and limits](busybox-support-unit2-20261208/execution/README.md).
+
+The [additive original source ledger](apk-runtime-sbom-20261208/source-recovery-ledger/README.md) maps40origins/all56installed packages. It records266literal checksum rows:76with referenced custody and190without. Those rows include conditional/unselected declarations; they do not prove a complete source graph, notices, reproduction or legal clearance. Its proposed next zlib1.4 archive is not yet fetched. The original APK projection remains unchanged.
+
+[Official21:26-21:27metadata](current-candidate-2127-20261208/README.md) still binds latest0804 to the same exact package, producer and original artifact IDs/digests; ownPR48 remains published202fb until a separately verified later publication.

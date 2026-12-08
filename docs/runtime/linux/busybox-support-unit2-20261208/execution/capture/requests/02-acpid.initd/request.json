@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "expectedPath": "main/busybox/acpid.initd",
+  "expectedRecipeSHA512": "fcb532233fd7ba8cad302d037b88cff00ee8b96b37c90b34fc823479208cf7cdda48818c972ce2c4703b7283fd58e99ba8a724818f884f3b09eaa7e2d6ffad21",
+  "method": "GET",
+  "number": 2,
+  "origin": "busybox",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T21:16:57.104641+00:00",
+  "startedMonotonic": 1.393673625,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Facpid.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+}

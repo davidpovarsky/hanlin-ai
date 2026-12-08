@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "expectedPath": "main/busybox/dnsd.initd",
+  "expectedRecipeSHA512": "8af4a5652c418274c3f9ea2698d5026ebea78cd6cbd78e7779125d039aa5807fe92a44e70062b53fe6b830c3fe479f0e6d6ee4a61f37cf4814e895cf1b6ea215",
+  "method": "GET",
+  "number": 10,
+  "origin": "busybox",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T21:17:01.562135+00:00",
+  "startedMonotonic": 5.851188791,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fdnsd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "expectedPath": "main/busybox/syslog.initd",
+  "expectedRecipeSHA512": "a13a6add6f7fb10a3a2563391b6f8b68161249147e9f50e6d857c5689123f6d974368ce4f13b8d93312fa38d05f604d67c4c976d8a7eef301af50a3a6ad50c23",
+  "method": "GET",
+  "number": 26,
+  "origin": "busybox",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T21:17:06.496792+00:00",
+  "startedMonotonic": 10.785872208,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fsyslog.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+}

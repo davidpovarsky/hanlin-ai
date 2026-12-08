@@ -1,0 +1,56 @@
+{
+  "entries": [
+    {
+      "bytes": 964,
+      "gitBlobID": "ecc9454d0f5e3ffd82da4451f62a4006c7d934c1",
+      "path": "busybox-unit2-source-observations/derived-review-r1-failure.json",
+      "sha256": "f92f98596fc78af85a4ce3b1c9834f3c457f2ff4ec167e8de10f8395577fa032"
+    },
+    {
+      "bytes": 10633,
+      "gitBlobID": "fc6884d65615943ee5a3012b8fe96ab7c13f2343",
+      "path": "busybox-unit2-source-observations/derived-scope-and-reuse-bindings.json",
+      "sha256": "6c9403b6bbffbf6f2788b5c80ab99ae4f5c0ca7dd3a28f1df8ea836c82341ca2"
+    },
+    {
+      "bytes": 59533,
+      "gitBlobID": "ea329565621a858c889d86d661e2a96eaae9c28f",
+      "path": "busybox-unit2-source-observations/frozen-0c3a-successor.json",
+      "sha256": "a7391e1762dd4173156e00867eeaa4b8e561eea5ced5c145dbc01b07811d8d41"
+    },
+    {
+      "bytes": 34573,
+      "gitBlobID": "e766c6c48cec2ffd082f1edaeadad58c265c38d7",
+      "path": "busybox-unit2-source-observations/frozen-c9b8-code.json",
+      "sha256": "5ec426dddb4f76931daa35689a4014ffad2e8dae4e18b06fb759409575082ee8"
+    },
+    {
+      "bytes": 22485,
+      "gitBlobID": "6856861ef74243b53de8aa3a397b08e2db5137fd",
+      "path": "busybox-unit2-source-observations/frozen-c9b8-spec.json",
+      "sha256": "6cc4ad6c4e5500fbe5a0cac226e8ab145f91379ed2db76e089cf137455282b47"
+    },
+    {
+      "bytes": 9468,
+      "gitBlobID": "ade3c3a168e0b88b2f0097eb40a52cd67767ce3e",
+      "path": "busybox-unit2-source-observations/frozen-successor-metadata-and-parity.json",
+      "sha256": "885bfbec03953b4c43b51c23c91ea93267ccf3123fc7d204bd57207e9130196e"
+    },
+    {
+      "bytes": 1486,
+      "gitBlobID": "a5463bec6bb8670e3a8c47a3280a6cb0c8d60cea",
+      "path": "review-manifest.json",
+      "sha256": "f39b1e9f05d6753a8fbfe902060076f387f3bb5361c55d6e4b84d2bf3d31ee37"
+    },
+    {
+      "bytes": 8516,
+      "gitBlobID": "aa1939fdf639d2ca782b5358fa0df5155381cf5c",
+      "path": "review.json",
+      "sha256": "f0bbf5821006beb1d1d75dcb1ea212c9355c358b6c88acf89cd9ea6e19b612fe"
+    }
+  ],
+  "excludes": "retention-manifest.json itself",
+  "reviewedSource": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+  "schema": 1,
+  "sourceAndSpecUnchanged": true
+}

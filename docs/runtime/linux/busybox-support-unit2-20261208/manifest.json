@@ -1,0 +1,56 @@
+{
+  "entries": [
+    {
+      "bytes": 4349,
+      "gitBlobID": "d59e0528f81963f278e267bfb529acbd5ba284a7",
+      "path": "README.md",
+      "sha256": "21804d1c54bed674a823e6b2aa7c2e7e6e430e9e52b21cedb4e892561d4f89f5"
+    },
+    {
+      "bytes": 27626,
+      "gitBlobID": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
+      "path": "collect_support.py",
+      "sha256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4"
+    },
+    {
+      "bytes": 2274,
+      "gitBlobID": "0346a776becadc44fbbe8e67aec09d4e4b66da1d",
+      "path": "decoded-bound-correction.diff",
+      "sha256": "e4e8859e5417716c4f81d7f35c5437fd36dc755667699ffaf4c375208d2b0372"
+    },
+    {
+      "bytes": 1374,
+      "gitBlobID": "dde61ed509da6cfcccc5142c7c29342fe6eee2b9",
+      "path": "decoded-bound-correction.json",
+      "sha256": "784d854ed358f89c32389c4fdcc0ab13377c2a9fe384e201fa53e92548f7775b"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "94c878c4abadd88453d807fae3155cb7da24822c",
+      "path": "formatting-check.json",
+      "sha256": "b541ca4deba698fe756720bfd55fcb82fc1b62301365ddbf98fb4446b1ce8c05"
+    },
+    {
+      "bytes": 1514,
+      "gitBlobID": "4125f4d9637b1e8a51abf67c11fc1140b91d5eeb",
+      "path": "preparation.json",
+      "sha256": "9ba2fd2d80b31dce9ba3feae58a26ec088e8f827cdbde2732488ba9b0b28a25c"
+    },
+    {
+      "bytes": 1341,
+      "gitBlobID": "2365925cd3cb72aef14fc811cc9b1099c54be8a3",
+      "path": "reuse-analysis.json",
+      "sha256": "ca315f4c24dabe8b1d5e0ebdb7fd03f0a7e0acd17ae4ded52c6064c8915e2a19"
+    },
+    {
+      "bytes": 16363,
+      "gitBlobID": "b04da4a8059b94cfb6feceaa04aacc23f6e6a346",
+      "path": "specification.json",
+      "sha256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee"
+    }
+  ],
+  "excludes": "manifest.json itself",
+  "previousFreezeCommit": "c9b8ea0d81e8e3dfc0d8669610229e47ad84a4c6",
+  "schema": 1,
+  "state": "PRE_EXECUTION_SOURCE_FREEZE"
+}

@@ -1,0 +1,61 @@
+{
+  "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+  "archiveBytesKnown": null,
+  "authenticationReceipt": {
+    "bytes": 1329,
+    "gitBlob": "0285a3d53ccb2890e74aed7b62e4ce502f24cf0b",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/authenticated-source.json",
+    "sha256": "c3ed6d8e8c1cbeed31562bd6e8aceaef943f73e4312fda57770f5ffa1cfe7c24"
+  },
+  "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+  "distributionAllowed": false,
+  "exactRecipe": {
+    "bytes": 989,
+    "gitBlob": "0a564069962027b16ec48ec2efd4747623be2642",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/APKBUILD",
+    "sha256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b"
+  },
+  "expandedBytesKnown": null,
+  "filename": "zlib-1.4.tar.gz",
+  "installedPackage": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Zlib",
+      "name": "zlib",
+      "version": "1.4-r0"
+    }
+  ],
+  "literalExpansion": {
+    "method": "one documented direct literal substitution; no shell evaluation",
+    "pkgver": "1.4"
+  },
+  "productAcceptance": false,
+  "proposedCapsNotMeasuredSizes": {
+    "alternateURLs": 0,
+    "campaignSeconds": 600,
+    "compressedBytes": 8388608,
+    "expandedBytesIncludingHeaders": 67108864,
+    "members": 10000,
+    "ownedStorageBytes": 100663296,
+    "redirects": 0,
+    "retries": 0,
+    "singleHTTPSRequests": 1
+  },
+  "rawSourceStatement": "source=\"https://zlib.net/fossils/zlib-$pkgver.tar.gz\"",
+  "remainingLimits": [
+    "No archive has been fetched or inspected for this proposal.",
+    "A single source archive does not establish build-toolchain, reproduction or legal/distribution closure."
+  ],
+  "reuse": "Reviewed UNIT3 single-request/hash-first/bounded non-extracting tar custody helpers, with original zlib identity only.",
+  "schema": 1,
+  "status": "SOURCE_ONLY_NO_NETWORK_AUTHORIZED",
+  "successEvidence": [
+    "Exact original recipe SHA512 checked before tar parsing; retain actual complete SHA256 and size.",
+    "Bounded member inventory and actual original license/notice member bytes/hashes if present.",
+    "Private archive custody and explicit limits; no Git PAX revision is required or inferred."
+  ],
+  "unit": "NEXT_ZLIB_1_4_ORIGINAL_ARCHIVE",
+  "url": "https://zlib.net/fossils/zlib-1.4.tar.gz"
+}

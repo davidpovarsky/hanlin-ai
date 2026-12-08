@@ -1,0 +1,240 @@
+{
+  "actualOutcome": {
+    "alternateRequests": 0,
+    "authenticatedInputs": 30,
+    "collectorDurationSeconds": 12.229373666,
+    "collectorStderrBytes": 0,
+    "collectorStdoutEvents": 31,
+    "collectorWindowUTC": [
+      "2026-12-08T21:16:55.953412+00:00",
+      "2026-12-08T21:17:08.182731+00:00"
+    ],
+    "decodedSourceBytes": 53429,
+    "dispatcherDurationSeconds": 12.631548375,
+    "dispatcherWindowUTC": [
+      "2026-12-08T21:16:55.677440+00:00",
+      "2026-12-08T21:17:08.309774+00:00"
+    ],
+    "firstFailure": null,
+    "http200Responses": 30,
+    "inputsNotStarted": [],
+    "jobID": "job_bee1035a6764",
+    "layeredLimits": {
+      "collectorCampaignSeconds": 600,
+      "collectorCloseoutReserveSeconds": 30,
+      "collectorWorkSeconds": 570,
+      "dispatcherWaitSeconds": 600,
+      "requestSeconds": 20,
+      "sentinelSupervisorSeconds": 640,
+      "unusedKillGraceSeconds": 5,
+      "unusedTerminationGraceSeconds": 10
+    },
+    "maximumDecodedFileBytes": 38346,
+    "maximumRawResponseBytes": 51584,
+    "maximumRequestSeconds": 1.495071792,
+    "rawResponseBytes": 84409,
+    "redirects": 0,
+    "requestsStarted": 30,
+    "retries": 0,
+    "sentinelDurationSeconds": 13.39,
+    "sentinelWindowUTC": [
+      "2026-12-08T21:16:54.942910+00:00",
+      "2026-12-08T21:17:08.330018+00:00"
+    ],
+    "sourceAndSpecificationUnchanged": true,
+    "status": "ALL_30_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "timingScope": "Source-custody operation duration; not an engine performance result."
+  },
+  "blockingFindings": [],
+  "checks": [
+    {
+      "check": "Exact consumed source and immutable scope",
+      "detail": "Captured collector.py and specification.json match exact reviewed 0c3a Git bytes. Start marker, summary, dispatcher and closure bind those same hashes and executed docs-retention HEAD e36af9fa. The prior attributed source review is retained byte-exact and bound before dispatch; controller retention commit is not mislabeled as the reviewed source commit.",
+      "result": "PASS"
+    },
+    {
+      "check": "All 30 actual API and recipe identities",
+      "detail": "Read the newly retained raw response bodies and inert decoded files once for independent review. For every ordered input, strict JSON/base64/size/API content SHA256/Git-blob/ref/path and present identity-header bindings match the retained request/response/identity/summary. Each decoded SHA512 equals its exact immutable recipe declaration bound by the previously reviewed spec. The independent observations retain all 30 per-file hashes. No signature or API request was replayed.",
+      "result": "PASS"
+    },
+    {
+      "check": "Complete original capture custody",
+      "detail": "All 154 files declared by the original capture manifest were independently read and SHA256-checked, totaling 346,614 bytes. Including that original manifest, the collector produced 155 files/373,926 bytes. The later 113-byte ownership marker is separately classified and does not inflate original collector output.",
+      "result": "PASS"
+    },
+    {
+      "check": "Frozen public result mapping",
+      "detail": "All 167 public manifest entries match the exact size/SHA mappings of independently read raw originals and directly read frozen top-level Git records. The result comprises 168 files/500,507 bytes including the public manifest. The reviewer did not independently reopen every capture Git blob; complete capture-to-committed-blob parity remains the owner-retained observation. No raw receipt or historical manifest was normalized or rewritten.",
+      "result": "PASS_WITH_EXPLICIT_READ_SCOPE"
+    },
+    {
+      "check": "Actual event/terminal chain",
+      "detail": "All 30 support_file_closed events match ordered input names and every cumulative raw/decoded byte total; event 31 binds the actual summary SHA. Retained Sentinel job output structurally equals the dispatcher result. Both report exit 0, no timeout, no retry, no truncation or actions. Explicit environment has no credential variables; argv is exact reviewed collector, expected retention commit and spec hash, nice 19.",
+      "result": "PASS"
+    },
+    {
+      "check": "Single owned process and cleanup",
+      "detail": "Dispatcher reaped owned PID/PGID 40554 with exit 0. Later retained ps observation at 21:18:56.548622 UTC reports that PID absent (exit 1, empty stdout/stderr), empty private temporary directory and no signals. This is a source-custody leader observation, not a claim about the entire machine or other owners.",
+      "result": "PASS_FOR_RECORDED_OWNER"
+    },
+    {
+      "check": "Private custody mapping and attribution",
+      "detail": "All 156 capture entries and eight substantive dispatch entries match independently read records. The remaining 88-byte dispatch ownership marker is only the owner-retained custody declaration; it was not independently reopened. All 165 declared entries sum to 399,642 logical bytes before the custody manifest. The 868,352 allocated bytes value is an owner-retained measurement, not a reviewer remeasurement.",
+      "result": "PASS_WITH_ONE_DECLARED_ONLY_MARKER"
+    },
+    {
+      "check": "Budgets, cleanup margin and no replay",
+      "detail": "Each actual request finished within 20 seconds and the collector completed within its 570-second work allocation. Collector budget is 600 seconds including 30-second closeout reserve; dispatcher wait is 600 seconds with unused 10/5-second termination/kill grace; actual Sentinel supervisor was 640 seconds. All layered bounds are recorded distinctly. One later 25-second documentation-staging tool call timed out; the same bytes were staged in a batch without collector or network replay.",
+      "result": "PASS_FOR_ACTUAL_OPERATION"
+    },
+    {
+      "check": "Truthful admission limits",
+      "detail": "README and closure describe custody of the 30 enumerated ordinary support/config files only. G0, distribution, legal, security and product flags remain false. No complete corresponding-source, original subpackage/build applicability, original binary reconstruction or new runtime acceptance is inferred.",
+      "result": "PASS"
+    }
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "custody": {
+    "cleanup": {
+      "bytes": 453,
+      "sha256": "c42915ce5e9ab186d963ffdb88c32eb586abc08be6052f895fc5a03230284378"
+    },
+    "closure": {
+      "bytes": 2533,
+      "sha256": "9e227ab9eb9e653ac94cd9297d694ab52dea2308c2b05db91cbfed135b6eb2be"
+    },
+    "derivedBindings": {
+      "bytes": 3296,
+      "path": "../busybox-unit2-result-observations/derived-terminal-manifest-bindings.json",
+      "sha256": "7c53655cf3a844d0efd9646398f5d1bfd12654997c492808a1655b357e460cd5"
+    },
+    "originalCaptureManifest": {
+      "bytes": 27312,
+      "sha256": "13542d8b1f6c3234a38bef67376ff258acefe0069c34053a1ec121714cf8c176"
+    },
+    "privateCustodyManifest": {
+      "bytes": 53834,
+      "sha256": "27de6ddb4365359ee7e90474fbc1eeaf158fc5deac14b149cce981d4402d266d"
+    },
+    "publicResultManifest": {
+      "bytes": 41112,
+      "sha256": "57ebca44681e02df2a24f59aaef077c9e603dd99e9d8bc49b6ec48613165433b"
+    },
+    "summary": {
+      "bytes": 28996,
+      "sha256": "7fcd708b872601295bde4b6a64ca3edaa03825114e2e276f0dd1e0bd1f312ade"
+    }
+  },
+  "disposition": "RETAINED_UNIT2_EXECUTION_EVIDENCE_CONSISTENT",
+  "documentationRetentionObservation": {
+    "bytes": 552,
+    "classification": "Post-success documentation staging timeout; same retained bytes staged in a batch, no execution retry.",
+    "sha256": "32502b2fe970cb5711f1d003e412a450f31f64a8430a94b18ca4b11df4599ff4"
+  },
+  "frozenIdentity": {
+    "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "collectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+    "dispatchRoot": "/Users/m1/builds/hanlin-linux-busybox-support-unit2-dispatch-ff770f81",
+    "executedRetentionCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+    "independentSourceReviewSHA256": "f0bbf5821006beb1d1d75dcb1ea212c9355c358b6c88acf89cd9ea6e19b612fe",
+    "rawRoot": "/Users/m1/builds/hanlin-linux-busybox-support-ff770f81-r1",
+    "recipeGitBlob": "3f293eaee4a0dd8af2c30242f17fd08c6985d2a1",
+    "recipeSHA256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff",
+    "resultCommit": "f5d14b95f455c9ce60b30e404dafee34d3447e6c",
+    "resultDirectory": "docs/runtime/linux/busybox-support-unit2-20261208/execution",
+    "reviewedSourceCommit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+    "sourceWorktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "specificationSHA256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee"
+  },
+  "observations": [
+    {
+      "bytes": 35826,
+      "path": "../busybox-unit2-result-observations/all-30-raw-identities-and-custody-corrected.json",
+      "sha256": "93eb9327ae2abe7c35c8d1b944a00df7d7f3eca52636a48f54d186533e505d2e"
+    },
+    {
+      "bytes": 9442,
+      "path": "../busybox-unit2-result-observations/all-30-raw-identities-and-custody.json",
+      "sha256": "5e0ab0b139b26c28bff8b102a10941ffd50a13ab3ecc2c140c2e641652312dee"
+    },
+    {
+      "bytes": 12239,
+      "path": "../busybox-unit2-result-observations/derive-result-bindings-r2.py",
+      "sha256": "db6d33f677c5d07ab3e79eceaf05a94e715f6aa55365d8e3443be1e8d3252b15"
+    },
+    {
+      "bytes": 12169,
+      "path": "../busybox-unit2-result-observations/derive-result-bindings.py",
+      "sha256": "4b96af6772153b65a2c9f4bb94fe90f465972b197411ba328e21c2742a6e47b1"
+    },
+    {
+      "bytes": 916,
+      "path": "../busybox-unit2-result-observations/derived-terminal-bindings-reader-r1-failure.json",
+      "sha256": "8f0813722154c3f4ff7e1020d3a16760201dd12398c7cf82ef5badee70a92e87"
+    },
+    {
+      "bytes": 426,
+      "path": "../busybox-unit2-result-observations/derived-terminal-bindings-reader-r2-result.json",
+      "sha256": "0ab6cab780fa77acac5b0bfd65d341b26e0d79e352fc2e88a7ca2caa7e3b8d81"
+    },
+    {
+      "bytes": 3296,
+      "path": "../busybox-unit2-result-observations/derived-terminal-manifest-bindings.json",
+      "sha256": "7c53655cf3a844d0efd9646398f5d1bfd12654997c492808a1655b357e460cd5"
+    },
+    {
+      "bytes": 60639,
+      "path": "../busybox-unit2-result-observations/frozen-custody-and-source-review.json",
+      "sha256": "5335d031735930580a038f8d91069f3622434cefde3be8f58770fa2e1b1b7a04"
+    },
+    {
+      "bytes": 5205,
+      "path": "../busybox-unit2-result-observations/frozen-result-inventory.json",
+      "sha256": "a8eaf21f4d8b4d9509696b8ccffb4aafe6066cef282ca3f57dd86129f127eec4"
+    },
+    {
+      "bytes": 67428,
+      "path": "../busybox-unit2-result-observations/frozen-terminal-and-result.json",
+      "sha256": "3ad85c2d77d8906e318276071bd02f25068807fd66098b587d4b7cbdcd21445d"
+    },
+    {
+      "bytes": 56438,
+      "path": "../busybox-unit2-result-observations/raw-summary-manifest.json",
+      "sha256": "6d6b46df39fa788c5a29bacb33a776efe30553171ded6185b01412ec9e28ece6"
+    }
+  ],
+  "owner": "/root/mac2_inventory",
+  "reviewedAtUTC": "2026-12-08T21:30:35.350274+00:00",
+  "reviewer": "/root/quality_upstream",
+  "reviewerReadFailures": [
+    {
+      "classification": "Reviewer-only metadata-format assumption",
+      "detail": "First raw reader incorrectly attempted JSON parsing of a later plain-text ownership marker. Corrected reader retains its exact UTF-8 text and separates it from the original manifest; original collection had already succeeded. Failure and first reader are unchanged.",
+      "observation": {
+        "bytes": 9442,
+        "path": "../busybox-unit2-result-observations/all-30-raw-identities-and-custody.json",
+        "sha256": "5e0ab0b139b26c28bff8b102a10941ffd50a13ab3ecc2c140c2e641652312dee"
+      }
+    },
+    {
+      "classification": "Reviewer-only exact type assumption",
+      "detail": "First local derived reader grouped integer sourceArchivesFetched=0 with Boolean admission flags. Successor checks exact integer zero separately; original summary and all underlying evidence remained unchanged. Both reader sources and failure are retained.",
+      "observation": {
+        "bytes": 916,
+        "path": "../busybox-unit2-result-observations/derived-terminal-bindings-reader-r1-failure.json",
+        "sha256": "8f0813722154c3f4ff7e1020d3a16760201dd12398c7cf82ef5badee70a92e87"
+      }
+    }
+  ],
+  "schema": 1,
+  "scope": "Independent read-only review of the one completed ordinary BusyBox support/config source-custody operation and its frozen additive result. No collector, network request, test, source evaluation, archive, signature, index, native, guest or runtime operation was executed or repeated by this reviewer.",
+  "scopeLimits": [
+    "The result closes custody of the 30 exact enumerated ordinary BusyBox support/config files at aports 670c4c33 only.",
+    "No source shell evaluation, source/archive compilation, package installation, source archive download or prior archive rehash occurred in this review.",
+    "No signature verification, full-index scan, advisory/reproducer, stopped AWK, native/guest/device, test or collector operation was performed by the reviewer.",
+    "Existing original build, subpackage applicability, complete corresponding-source, notices, toolchain and licensing obligations are not discharged by source-file hashes alone.",
+    "No general host process, network confinement, binary equivalence, product integration, security clearance, physical-device or distribution acceptance is claimed.",
+    "Historical CI183 covers its unchanged 39 explicit source inputs only. This result does not extend it to later Simulator candidate files or the changed broader Scripts/Runtime tree.",
+    "Root alone retains archive, publication and further execution ownership."
+  ]
+}
