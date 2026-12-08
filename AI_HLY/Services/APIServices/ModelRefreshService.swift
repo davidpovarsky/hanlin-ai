@@ -42,11 +42,30 @@ struct APIModelResponse: Decodable {
     var canonical_slug: String? = nil
     var catalogSource: String? = nil
 
+    // Provenance belongs to the completed request, never to provider JSON.
+    private enum CodingKeys: String, CodingKey {
+        case id, object, created, owned_by, architecture, pricing
+        case supported_parameters, canonical_slug
+    }
+
     var catalogMetadata: ProviderModelCatalogMetadata? {
-        guard let catalogSource, URL(string: catalogSource)?.host == "openrouter.ai" else { return nil }
-        return ProviderModelCatalogMetadata(modelID: id, canonicalSlug: canonical_slug, source: catalogSource,
+        guard let catalogSource else { return nil }
+        let metadata = ProviderModelCatalogMetadata(modelID: id, canonicalSlug: canonical_slug, source: catalogSource,
             pricing: pricing?.compactMapValues(\.flatRate), architecture: architecture,
             parameters: supported_parameters, hasUnresolvedPricing: pricing?.values.contains { $0.flatRate == nil })
+        guard metadata.applies(toModelName: id, providerName: "OPENROUTER") else { return nil }
+        return metadata
+    }
+
+    mutating func bindCatalogSource(requestURL: URL, responseURL: URL?) {
+        catalogSource = nil
+        guard let responseURL else { return }
+        var requested = self
+        requested.catalogSource = requestURL.absoluteString
+        var received = self
+        received.catalogSource = responseURL.absoluteString
+        guard requested.catalogMetadata != nil, received.catalogMetadata != nil else { return }
+        catalogSource = responseURL.absoluteString
     }
 }
 
@@ -188,7 +207,7 @@ class ModelRefreshService {
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             let entries = try JSONDecoder().decode(OpenAIModelsResponse.self, from: data).data
             for var entry in entries {
-                entry.catalogSource = url.absoluteString
+                entry.bindCatalogSource(requestURL: url, responseURL: response.url)
                 if let metadata = entry.catalogMetadata {
                     for model in targets { applyCatalogMetadata(metadata, to: model) }
                 }
@@ -279,7 +298,9 @@ class ModelRefreshService {
         let modelsResponse = try decoder.decode(OpenAIModelsResponse.self, from: data)
         return modelsResponse.data.map { model in
             var model = model
-            if company == "OPENROUTER", url.host == "openrouter.ai" { model.catalogSource = url.absoluteString }
+            if company == "OPENROUTER" {
+                model.bindCatalogSource(requestURL: url, responseURL: httpResponse.url)
+            }
             return model
         }
     }
@@ -1361,8 +1382,8 @@ class ModelRefreshService {
     }
 
     static func applyCatalogMetadata(_ metadata: ProviderModelCatalogMetadata, to model: AllModels) {
-        guard model.company?.uppercased() == metadata.provider,
-              model.name == metadata.modelID || model.name == metadata.modelID + "_repeat_" + (model.company ?? "") else { return }
+        guard metadata.applies(toModelName: model.name, providerName: model.company),
+              metadata.isFresh else { return }
         guard let data = try? JSONEncoder().encode(metadata), let json = String(data: data, encoding: .utf8) else { return }
         model.catalogMetadataJSON = json
         model.price = metadata.priceStatus == .free ? 0 : metadata.priceStatus == .paid ? 4 : -1
