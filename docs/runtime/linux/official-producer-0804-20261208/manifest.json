@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-08T15:09:32.909414+00:00",
+  "scope": "Bounded read-only official GitHub workflow/run/job/log and exact digest attestation review; no runtime or binary reproduction",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6633,
+      "sha256": "925c0db0f1aa3c3e182c2a15979d16ba4aad54562b2b43593fa566b5c01ff195"
+    },
+    {
+      "path": "api-collection.json",
+      "bytes": 3031,
+      "sha256": "897ac236fe3f4160dd35c3e3856f26332d839e8e09f459f06c26931c835c5b76"
+    },
+    {
+      "path": "attestations-kernel-public-request.json",
+      "bytes": 1774,
+      "sha256": "16499d83565ad1d51715ab107c33b0c49a749cdccca923548d066fafac3ca6e1"
+    },
+    {
+      "path": "attestations-kernel-public.body.json",
+      "bytes": 126,
+      "sha256": "8ecae33333826db91507fbc9512eabf6e8e7c9be3c43f6681ca70bff4c028a6d"
+    },
+    {
+      "path": "attestations-kernel-request.json",
+      "bytes": 600,
+      "sha256": "0d834acd8a28ba9d9ea4520b508651bc7b7aa8ef4b7daf4a0848ce76a4e1f18b"
+    },
+    {
+      "path": "attestations-kernel.http",
+      "bytes": 1367,
+      "sha256": "3353a2c8308fab55642cc7b09d065e05cebd8f631d8d2b2dab9dbcf9dec70ae3"
+    },
+    {
+      "path": "attestations-kernel.stderr",
+      "bytes": 25,
+      "sha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6"
+    },
+    {
+      "path": "attestations-libswipterm-public-request.json",
+      "bytes": 1774,
+      "sha256": "566eb341272ada8b4bade07db0bea0ec01067a8e839b2991d9a3d6d7c9f1a350"
+    },
+    {
+      "path": "attestations-libswipterm-public.body.json",
+      "bytes": 126,
+      "sha256": "8ecae33333826db91507fbc9512eabf6e8e7c9be3c43f6681ca70bff4c028a6d"
+    },
+    {
+      "path": "attestations-libswipterm-request.json",
+      "bytes": 605,
+      "sha256": "9b9e96df3a3eb42e5d99a9d0b5039052af8ef5b987b6057556d75a2582bc55e6"
+    },
+    {
+      "path": "attestations-libswipterm.http",
+      "bytes": 1369,
+      "sha256": "23f0bb41d2b24c527f4a67610d07b635684cbbb9b0b57241dceb29d2a65b5c3d"
+    },
+    {
+      "path": "attestations-libswipterm.stderr",
+      "bytes": 25,
+      "sha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6"
+    },
+    {
+      "path": "collect-authenticated-api.py",
+      "bytes": 3141,
+      "sha256": "9a6c2586cd1b4e6725ae78afd797adb4e3c02cbcb677697d1df093521a5b85a0"
+    },
+    {
+      "path": "connector-job-api-rejection.json",
+      "bytes": 166,
+      "sha256": "87af17e69a22bbb00512bddcaa53aa02a3abb0c320c9feca494439ed28b70f94"
+    },
+    {
+      "path": "connector-sources.json",
+      "bytes": 1141,
+      "sha256": "b527cc908c172727406dae4f7ca9d47990da0a4eaded9c4b6dd39b7132b218ca"
+    },
+    {
+      "path": "existing-authenticated-assets.json",
+      "bytes": 6944,
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2"
+    },
+    {
+      "path": "official-jobs.json",
+      "bytes": 3720,
+      "sha256": "4427508caded0f2e4a4f9286ac390af9b31d0059df4189e1978812008bdfaeda"
+    },
+    {
+      "path": "official-producer-provenance.json",
+      "bytes": 4927,
+      "sha256": "b7b21712a35b5bf95ede0a89b63c668ce8055e4489206826e6e1af25ec03cd8a"
+    },
+    {
+      "path": "official-release.log",
+      "bytes": 33405,
+      "sha256": "35c08f3897b1423978ef68aaf789774ca29dacae153009c1610f4d86ea88c26b"
+    },
+    {
+      "path": "official-resolve.log",
+      "bytes": 17267,
+      "sha256": "c23a27db508c5e1838846c1150399f0a802d30ac87ad5be241d6f88769a44bf8"
+    },
+    {
+      "path": "official-run.json",
+      "bytes": 13045,
+      "sha256": "a9364e6a029acd993df515e5538c5da0cb1da1158d13cf3d60ad9676b4592ae7"
+    },
+    {
+      "path": "original-LICENSE",
+      "bytes": 776,
+      "sha256": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb"
+    },
+    {
+      "path": "original-native-producer.go",
+      "bytes": 17271,
+      "sha256": "afd68996621dba1ac11a09b74a2a88194ad83e66297fb8f9e50c631856f95d9d"
+    },
+    {
+      "path": "original-release.yml",
+      "bytes": 7834,
+      "sha256": "bb496f627d8838a23cbd696e28af6e81c9dbaede57140f0990c037aa9ac4fd1b"
+    },
+    {
+      "path": "release-job-request.json",
+      "bytes": 532,
+      "sha256": "04cc35bbfc7e94a689d9861c0256e3f4ccb6ba02ce723f05f387cff2bda673a1"
+    },
+    {
+      "path": "release-job.http",
+      "bytes": 4317,
+      "sha256": "8d63356b06a54f85166a8e2b86e5551990defbd07ee272c42b61237bc5aa3d0e"
+    },
+    {
+      "path": "release-job.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runner-image-readme.md",
+      "bytes": 17920,
+      "sha256": "9ace65622e45c3a362761e7092766eebf3f78bf3a2917ba83b171a444116a6e3"
+    }
+  ]
+}
