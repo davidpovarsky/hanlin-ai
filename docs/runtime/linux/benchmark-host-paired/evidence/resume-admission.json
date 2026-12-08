@@ -1,0 +1,26 @@
+{
+  "verifiedCompletedInvocations": 30,
+  "firstUnexecutedRound": 15,
+  "originalFailure": {
+    "path": "evidence/paired-host-failure.json",
+    "bytes": 217,
+    "sha256": "7a8740c8ebcc93d6aeee9f08b403e814bdc548fada833039d4b911665dacf481"
+  },
+  "previousSamples": [
+    {
+      "path": "evidence/pre-resume-ish-samples.jsonl",
+      "bytes": 47601,
+      "sha256": "c98af329634ebd3ec39490ca2fb9551ca11187474c7727ed533e6559ccc87e99"
+    },
+    {
+      "path": "evidence/pre-resume-swipterm-samples.jsonl",
+      "bytes": 73644,
+      "sha256": "c72dcdc335404451878ae2bd527bc2d592436b2ef16c0193ed052c8ce8332016"
+    }
+  ],
+  "noDiscardedSamples": true,
+  "noRepeatedInvocations": true,
+  "noRepeatedWarmups": true,
+  "change": "Read-only telemetry timeout becomes explicit unavailable; engine execution/timing unchanged",
+  "recordedAt": "2026-12-08T11:06:57.939683+00:00"
+}

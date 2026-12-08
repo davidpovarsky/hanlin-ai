@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-u",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/commands/resume-same-host-benchmark.py"
+  ],
+  "startedAt": "2026-12-08T11:06:57.878902+00:00",
+  "durationSeconds": 42.081654375,
+  "exitCode": 0,
+  "scope": "Only original planned rounds15through34; no replay of first30invocations",
+  "stdout": {
+    "path": "evidence/paired-resume.stdout.log",
+    "bytes": 4896,
+    "sha256": "c3cff0845e6a41e865e9d54818f99cbeda4e685e090330ba31776446e3ad7a5a"
+  },
+  "stderr": {
+    "path": "evidence/paired-resume.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

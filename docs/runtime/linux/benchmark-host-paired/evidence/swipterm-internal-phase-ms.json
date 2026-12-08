@@ -1,0 +1,73 @@
+{
+  "scope": "Original POC internal phases only; no matching iSH phase API, no direct phase ranking",
+  "timedCount": 30,
+  "units": "milliseconds",
+  "phases": {
+    "boot_seconds": {
+      "count": 30,
+      "mean": 234.10404026666666,
+      "median": 240.26208350000002,
+      "min": 123.987041,
+      "max": 353.937417,
+      "std_dev": 52.06249296075129,
+      "cv_percent": 22.239040770696306,
+      "p95": 305.512875,
+      "variance": 2710.5031732882776
+    },
+    "terminal_setup_seconds": {
+      "count": 30,
+      "mean": 0.6052625666666667,
+      "median": 0.46372899999999995,
+      "min": 0.212708,
+      "max": 2.537292,
+      "std_dev": 0.46298092273155,
+      "cv_percent": 76.49257499622065,
+      "p95": 1.263584,
+      "variance": 0.2143513348133575
+    },
+    "process_seconds": {
+      "count": 30,
+      "mean": 1070.2149041999999,
+      "median": 729.6192085,
+      "min": 672.9210410000001,
+      "max": 10752.647334000001,
+      "std_dev": 1829.2096180378521,
+      "cv_percent": 170.91984150652536,
+      "p95": 873.786125,
+      "variance": 3346007.826722185
+    },
+    "output_drain_seconds": {
+      "count": 30,
+      "mean": 0.7005846666666666,
+      "median": 0.159646,
+      "min": 0.1175,
+      "max": 9.075875,
+      "std_dev": 1.9952229423718515,
+      "cv_percent": 284.79397813043556,
+      "p95": 6.832666000000001,
+      "variance": 3.980914589766989
+    },
+    "shutdown_seconds": {
+      "count": 30,
+      "mean": 12.60313886666666,
+      "median": 10.5786455,
+      "min": 8.52675,
+      "max": 53.658958,
+      "std_dev": 8.019248941018796,
+      "cv_percent": 63.62898184220172,
+      "p95": 17.210416,
+      "variance": 64.30835357803107
+    },
+    "total_runtime_seconds": {
+      "count": 30,
+      "mean": 1318.233616666667,
+      "median": 983.27075,
+      "min": 806.762167,
+      "max": 11016.44575,
+      "std_dev": 1832.894724730894,
+      "cv_percent": 139.04172231365314,
+      "p95": 1166.258167,
+      "variance": 3359503.0719463397
+    }
+  }
+}
