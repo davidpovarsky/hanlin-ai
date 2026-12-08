@@ -1,0 +1,162 @@
+[
+  {
+    "P": "alpine-baselayout",
+    "V": "3.8.0-r0",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "alpine-baselayout",
+    "c": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+    "T": "Alpine base dir structure and init scripts",
+    "U": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout"
+  },
+  {
+    "P": "alpine-baselayout-data",
+    "V": "3.8.0-r0",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "alpine-baselayout",
+    "c": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+    "T": "Alpine base dir structure and init scripts",
+    "U": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout"
+  },
+  {
+    "P": "alpine-keys",
+    "V": "2.6-r0",
+    "A": "aarch64",
+    "L": "MIT",
+    "o": "alpine-keys",
+    "c": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+    "T": "Public keys for Alpine Linux packages",
+    "U": "https://alpinelinux.org"
+  },
+  {
+    "P": "alpine-release",
+    "V": "3.25.0-r0",
+    "A": "aarch64",
+    "L": "MIT",
+    "o": "alpine-base",
+    "c": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+    "T": "Alpine release data",
+    "U": "https://alpinelinux.org"
+  },
+  {
+    "P": "apk-tools",
+    "V": "3.0.11-r0",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "apk-tools",
+    "c": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+    "T": "Alpine Package Keeper - package manager for alpine",
+    "U": "https://gitlab.alpinelinux.org/alpine/apk-tools"
+  },
+  {
+    "P": "busybox",
+    "V": "1.38.0-r9",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "busybox",
+    "c": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "T": "Size optimized toolbox of many common UNIX utilities",
+    "U": "https://busybox.net/"
+  },
+  {
+    "P": "busybox-binsh",
+    "V": "1.38.0-r9",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "busybox",
+    "c": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "T": "busybox ash /bin/sh",
+    "U": "https://busybox.net/"
+  },
+  {
+    "P": "ca-certificates-bundle",
+    "V": "20261020-r0",
+    "A": "aarch64",
+    "L": "MPL-2.0 AND MIT",
+    "o": "ca-certificates",
+    "c": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+    "T": "Pre generated bundle of Mozilla certificates",
+    "U": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/"
+  },
+  {
+    "P": "libapk",
+    "V": "3.0.11-r0",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "apk-tools",
+    "c": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+    "T": "Alpine Package Keeper - package manager for alpine",
+    "U": "https://gitlab.alpinelinux.org/alpine/apk-tools"
+  },
+  {
+    "P": "libcrypto3",
+    "V": "3.5.10-r0",
+    "A": "aarch64",
+    "L": "Apache-2.0",
+    "o": "openssl",
+    "c": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "T": "Crypto library from openssl",
+    "U": "https://www.openssl.org/"
+  },
+  {
+    "P": "libssl3",
+    "V": "3.5.10-r0",
+    "A": "aarch64",
+    "L": "Apache-2.0",
+    "o": "openssl",
+    "c": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "T": "SSL shared libraries",
+    "U": "https://www.openssl.org/"
+  },
+  {
+    "P": "musl",
+    "V": "1.2.6-r7",
+    "A": "aarch64",
+    "L": "MIT",
+    "o": "musl",
+    "c": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "T": "the musl c library (libc) implementation",
+    "U": "https://musl.libc.org/"
+  },
+  {
+    "P": "musl-utils",
+    "V": "1.2.6-r7",
+    "A": "aarch64",
+    "L": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+    "o": "musl",
+    "c": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "T": "the musl c library (libc) implementation",
+    "U": "https://musl.libc.org/"
+  },
+  {
+    "P": "scanelf",
+    "V": "1.3.11-r0",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "pax-utils",
+    "c": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+    "T": "Scan ELF binaries for stuff",
+    "U": "https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities"
+  },
+  {
+    "P": "ssl_client",
+    "V": "1.38.0-r9",
+    "A": "aarch64",
+    "L": "GPL-2.0-only",
+    "o": "busybox",
+    "c": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "T": "External ssl_client for busybox wget",
+    "U": "https://busybox.net/"
+  },
+  {
+    "P": "zlib",
+    "V": "1.4-r0",
+    "A": "aarch64",
+    "L": "Zlib",
+    "o": "zlib",
+    "c": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+    "T": "A compression/decompression Library",
+    "U": "https://zlib.net/"
+  }
+]

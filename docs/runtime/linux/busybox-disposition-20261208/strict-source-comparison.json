@@ -1,0 +1,234 @@
+{
+  "advisory_hunks": [
+    {
+      "advisory_reference": "CVE-2026-38753",
+      "all_new_hunks_absent": true,
+      "all_old_hunks_uniquely_present": true,
+      "hunks": [
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            2555
+          ],
+          "header": "@@ -2555,6 +2555,7 @@ static char *awk_printf(node *n, size_t *len)",
+          "new_line_count": 7,
+          "new_sha256": "04b21ace059c2e1262e4c5194ab34232d0ebb02153fbc9a1e5bbf76fad35f018",
+          "old_line_count": 6,
+          "old_sha256": "1be28427bcca41871b4ad904c4a051b314a79e8ee09a340b26f5042da970b21e"
+        },
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            2572
+          ],
+          "header": "@@ -2572,7 +2573,9 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,in",
+          "new_line_count": 9,
+          "new_sha256": "4cd56c13788dfc3320322bc79c7eb6f2d4297451879fbbeba8c3294b433a3752",
+          "old_line_count": 7,
+          "old_sha256": "6cd5e756fa30336f348da74dc938a755002dfb624ec6a8d8510f871ee466e546"
+        },
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            2667
+          ],
+          "header": "@@ -2662,6 +2665,7 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,in",
+          "new_line_count": 7,
+          "new_sha256": "475f55a318012a6808b8dee72f32f29974e232a03a8a29eeceb9ab6f162c58ec",
+          "old_line_count": 6,
+          "old_sha256": "10fbee269fd0351699555ad18c1ee327aa880444f5d5887b03ad051346c6d929"
+        }
+      ],
+      "source_file": "editors/awk.c"
+    },
+    {
+      "advisory_reference": "CVE-2026-38755",
+      "all_new_hunks_absent": true,
+      "all_old_hunks_uniquely_present": true,
+      "hunks": [
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            489
+          ],
+          "header": "@@ -481,6 +481,7 @@ struct globals_misc {",
+          "new_line_count": 7,
+          "new_sha256": "426759d3ce8b3be41ad164f6ee238f72051cfe6be49d2733048d0ed7a39ef511",
+          "old_line_count": 6,
+          "old_sha256": "c3071bf3a19036ad86e679847dfd8e3043325adc65f06f871c79b988d4e6f220"
+        },
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            596
+          ],
+          "header": "@@ -588,6 +589,7 @@ extern struct globals_misc *BB_GLOBAL_CONST ash_ptr_to_globals_misc;",
+          "new_line_count": 7,
+          "new_sha256": "3a0ad986ba7da98c77ef3a1b3edf3d97a916e457e378ab37c6395226a23cdb06",
+          "old_line_count": 6,
+          "old_sha256": "087c2db10807b463224b5779dca4d29a33ecaf62d1d8cd7738799cc0da7c0f4a"
+        },
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            10326
+          ],
+          "header": "@@ -10321,6 +10323,10 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)",
+          "new_line_count": 10,
+          "new_sha256": "bde3191aa4b9dd06d2e40fc1b3f201cf18766d7ea91d984a6dddd2fc75dc4c7b",
+          "old_line_count": 6,
+          "old_sha256": "eb75ad0f3871f93f8cbe1baf96956ba730dd3df8bd8eb7cfbf6b64148fc09813"
+        },
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            10344
+          ],
+          "header": "@@ -10339,6 +10345,7 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)",
+          "new_line_count": 7,
+          "new_sha256": "aa44c0baa87409b184492934558050f074ac56c13a0faeb4f56334df78d9a5a9",
+          "old_line_count": 6,
+          "old_sha256": "5c9fbda6c875cacd217ba4bd18f95157d73f8057d55ad4e239280af7d9614885"
+        },
+        {
+          "exact_new_match_lines": [],
+          "exact_old_match_lines": [
+            10365
+          ],
+          "header": "@@ -10360,6 +10367,7 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)",
+          "new_line_count": 7,
+          "new_sha256": "9ab3fb3e2ae17bd951932bab1761b061e42445c3b9f9b35d3fc3510e55888fcc",
+          "old_line_count": 6,
+          "old_sha256": "9af2079fb2705d941b4995cd292ff3274687f40dae3df4f01717ae1ffc1ff890"
+        }
+      ],
+      "source_file": "shell/ash.c"
+    }
+  ],
+  "binary_exploit_proof": false,
+  "method": "Strict exact-line hunk reconstruction and matching; no shell/native/guest execution, fuzzy context, or automatic reversal",
+  "packaged_source_files": [
+    {
+      "bytes": 100839,
+      "path": "editors/awk.c",
+      "sha256": "ca0065fb2beffc0936aa33c7a7d16bad75174ebfc5271481fd43314b119f3ba5",
+      "strict_text_model_equals_patch_tool_output": true
+    },
+    {
+      "bytes": 353524,
+      "path": "shell/ash.c",
+      "sha256": "fe4abd14526a85956abd8320fad8dd2104d07f12070eb4f563b93d2ab29245d4",
+      "strict_text_model_equals_patch_tool_output": true
+    }
+  ],
+  "reconstruction_hunks": [
+    {
+      "applied_at_current_line": 6164,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -6164,6 +6164,8 @@ tryexec_applet(int applet_no, const char *cmd, char **argv, char **envp)",
+      "hunk_index": 0,
+      "patch": "0001-ash-exec-busybox.static.patch"
+    },
+    {
+      "applied_at_current_line": 2630,
+      "exact_old_match_count": 1,
+      "file": "editors/awk.c",
+      "fuzz": 0,
+      "header": "@@ -2630,8 +2630,13 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,in",
+      "hunk_index": 0,
+      "patch": "0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch"
+    },
+    {
+      "applied_at_current_line": 175,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -175,6 +175,14 @@",
+      "hunk_index": 0,
+      "patch": "0011-ash-add-built-in-BB_ASH_VERSION-variable.patch"
+    },
+    {
+      "applied_at_current_line": 2315,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -2307,6 +2315,9 @@ static const struct {",
+      "hunk_index": 1,
+      "patch": "0011-ash-add-built-in-BB_ASH_VERSION-variable.patch"
+    },
+    {
+      "applied_at_current_line": 2377,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -2366,19 +2377,20 @@ extern struct globals_var *BB_GLOBAL_CONST ash_ptr_to_globals_var;",
+      "hunk_index": 2,
+      "patch": "0011-ash-add-built-in-BB_ASH_VERSION-variable.patch"
+    },
+    {
+      "applied_at_current_line": 1228,
+      "exact_old_match_count": 1,
+      "file": "editors/awk.c",
+      "fuzz": 0,
+      "header": "@@ -1228,9 +1228,11 @@ static uint32_t next_token(uint32_t expected)",
+      "hunk_index": 0,
+      "patch": "0033-awk.c-fix-CVE-2023-42366-bug-15874.patch"
+    },
+    {
+      "applied_at_current_line": 9622,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -9608,6 +9608,9 @@ dotrap(void)",
+      "hunk_index": 0,
+      "patch": "0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch"
+    },
+    {
+      "applied_at_current_line": 5586,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -5574,6 +5574,7 @@ write2pipe(int pip[2], const char *p, size_t len)",
+      "hunk_index": 0,
+      "patch": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch"
+    },
+    {
+      "applied_at_current_line": 6011,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -5998,6 +5999,17 @@ redirect(union node *redir, int flags)",
+      "hunk_index": 1,
+      "patch": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch"
+    },
+    {
+      "applied_at_current_line": 6037,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -6013,9 +6025,7 @@ redirectsafe(union node *redir, int flags)",
+      "hunk_index": 2,
+      "patch": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch"
+    },
+    {
+      "applied_at_current_line": 9819,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -9792,9 +9802,7 @@ evaltree(union node *n, int flags)",
+      "hunk_index": 3,
+      "patch": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch"
+    },
+    {
+      "applied_at_current_line": 14034,
+      "exact_old_match_count": 1,
+      "file": "shell/ash.c",
+      "fuzz": 0,
+      "header": "@@ -14009,9 +14017,7 @@ expandstr(const char *ps, int syntax_type)",
+      "hunk_index": 4,
+      "patch": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch"
+    }
+  ]
+}

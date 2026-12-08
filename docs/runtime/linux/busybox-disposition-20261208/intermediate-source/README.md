@@ -1,0 +1,1 @@
+Original patch-tool backup retained with an explicit evidence name. This is ash.c immediately before applying Alpine patch 0040, not the final reconstructed file. The authoritative final source is packaged/shell/ash.c.

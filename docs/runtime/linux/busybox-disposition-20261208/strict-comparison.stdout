@@ -1,0 +1,31 @@
+{
+  "strict_reconstruction_hunks": 12,
+  "source_files": [
+    {
+      "path": "editors/awk.c",
+      "bytes": 100839,
+      "sha256": "ca0065fb2beffc0936aa33c7a7d16bad75174ebfc5271481fd43314b119f3ba5",
+      "strict_text_model_equals_patch_tool_output": true
+    },
+    {
+      "path": "shell/ash.c",
+      "bytes": 353524,
+      "sha256": "fe4abd14526a85956abd8320fad8dd2104d07f12070eb4f563b93d2ab29245d4",
+      "strict_text_model_equals_patch_tool_output": true
+    }
+  ],
+  "advisories": [
+    {
+      "id": "CVE-2026-38753",
+      "hunks": 3,
+      "all_old_hunks_uniquely_present": true,
+      "all_new_hunks_absent": true
+    },
+    {
+      "id": "CVE-2026-38755",
+      "hunks": 5,
+      "all_old_hunks_uniquely_present": true,
+      "all_new_hunks_absent": true
+    }
+  ]
+}
