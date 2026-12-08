@@ -1,0 +1,127 @@
+{
+  "atUTC": "2026-12-08T01:59:47.478550+00:00",
+  "owner": "/root",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "312c9f355a9def55bffa2783bae22ad4bc81c88b",
+  "integrationBase": "3bc25bf43e0c4a8b19af9e3f25f27f1c2e875cf2",
+  "cherryPickCommit": "0b5a159b1ea40481c206e85196445c6a5db0f005",
+  "sourcePeerReceiptSHA256": "dfd55f455f3bbef77d086c038ad92f84209946348da93a6b0ea89858230ca603",
+  "all21IncomingFilesByteIdentical": true,
+  "sourceAndNonDiffWhitespaceCheckExit": 0,
+  "rawDiffContextBytesPreserved": true,
+  "review": "Root reviewed candidate01 and narrow02/03 deltas: pre-read, writer existing-file read and post-read all bound to expected data.count; public legacy nil-limit behavior preserved. Original store lock, artifact authority, writer, nofollow reader and metadata only.",
+  "scope": "New unique prepared API artifacts per installed package across generations. Generic/legacy files and whole-device allocation are outside the budget. Requires preserved accounting metadata; no deletion, automatic reset, erasure or power-loss durability claim.",
+  "newNativeMethods": 14,
+  "newNativeExpandedCases": 27,
+  "nativeStatus": "NOT_RUN",
+  "raceRuntimeStatus": "NOT_RUN",
+  "af437Native11": "Separate frozen gate, no new PASS",
+  "intakePublication": "Original cherry-pick succeeded; receipt initially needed its own sparse evidence parent materialized. No cherry-pick was repeated.",
+  "files": [
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/FINAL-SOURCE-REVIEW.json",
+      "bytes": 2504,
+      "sha256": "55abac6449a2102b132fc4527e621472ef5cdfacb90a4e5f6792e66315b575a7"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PEER-REVIEW-01.json",
+      "bytes": 3927,
+      "sha256": "20bf2129d1a46813ed3efe5eb759eacc1f46f31f1983d36fd5fa900ce75929a1"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PEER-REVIEW-02.json",
+      "bytes": 2470,
+      "sha256": "df2f857e3be2004000fc759b9b468adf3c621372b6726f36caf716f995815d96"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PEER-REVIEW-03.json",
+      "bytes": 3260,
+      "sha256": "dfd55f455f3bbef77d086c038ad92f84209946348da93a6b0ea89858230ca603"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PROPOSAL.json",
+      "bytes": 5474,
+      "sha256": "8a72318c6ec8bd35bc13d5c0bf0e023a6dd5a9968140b105e562c7b992da139b"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PROPOSAL02.json",
+      "bytes": 5931,
+      "sha256": "bafefe26cc6efed3ea2065f771ee2ce9325d0d6bb1de6def1a0ef8a836c585e6"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PROPOSAL03.json",
+      "bytes": 6125,
+      "sha256": "9c905f45f9850caf04a679c72a653cd091e23c79e78173f54be71fe4ffffed76"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/PUBLICATION-CHECK.json",
+      "bytes": 6084,
+      "sha256": "96a2d1e3fa4dae232c632c8e35527b1ba82ee9451a2715db171527abc304ef67"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/README.candidate01.md",
+      "bytes": 3484,
+      "sha256": "6c64eadad68a3761f0d2f3f012b1858914af680128407b81fa1b85dc2bcc4eff"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/README.candidate02.md",
+      "bytes": 4250,
+      "sha256": "0b117c9ce9a4aa27cdbce93002a9ceed016520c4e6f0f0039de683bc9c3ae8f9"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/README.md",
+      "bytes": 4997,
+      "sha256": "71f75db9cf52a6891f2674eed25c92f2d236b63b108b236672c1d24022762722"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/SOURCE-CALL-PATH-03.json",
+      "bytes": 2166,
+      "sha256": "69cf1be2ed1ac1050c5ec65277fa7596063961661888772df3ea6f83344a62f7"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01-to02.diff",
+      "bytes": 4692,
+      "sha256": "a7c855d8983b2b49542e75fe2ed0402a57b4864677bd98a55ee024a5f5e8b1e9"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01.diff",
+      "bytes": 42798,
+      "sha256": "62993e73a636c06e2482803381e9c24a76da19e0b6b927c729b18d5378af4668"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02-to03.diff",
+      "bytes": 3034,
+      "sha256": "716e077a83f686aaa64af797744d6f81b1ef83fe9b1f0047e29b9d7347843118"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02.diff",
+      "bytes": 45986,
+      "sha256": "4d728e1bcaf0cf1705500d82c8fa3b76f37f8f00ed5377b95b9c40ab39e0745b"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate03.diff",
+      "bytes": 48182,
+      "sha256": "a9415fef6ebfd41b3907d04c91f14797dd2891b8d00e3230d068dda7408173da"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "bytes": 1255,
+      "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71525,
+      "sha256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 25095,
+      "sha256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8"
+    }
+  ]
+}
