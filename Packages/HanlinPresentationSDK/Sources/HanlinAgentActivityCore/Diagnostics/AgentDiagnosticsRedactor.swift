@@ -67,7 +67,15 @@ public enum AgentDiagnosticsRedactor {
         if let array = value as? [Any] { return array.map { redactKnownCredentials(in: $0, credentials: credentials) } }
         if var text = value as? String {
             for secret in credentials.sorted(by: { $0.count > $1.count }) where !secret.isEmpty {
-                if secret.count < 4 {
+                if let ranges = credentialRangesInJSON(text, secret: secret) {
+                    if !ranges.isEmpty {
+                        let redacted = NSMutableString(string: text)
+                        for range in ranges.sorted(by: { $0.location > $1.location }) {
+                            redacted.replaceCharacters(in: range, with: "<redacted>")
+                        }
+                        text = redacted as String
+                    }
+                } else if secret.count < 4 {
                     text = text.replacingOccurrences(of: "(?<![\\p{L}\\p{N}_])" + NSRegularExpression.escapedPattern(for: secret) + "(?![\\p{L}\\p{N}_])",
                         with: "<redacted>", options: .regularExpression)
                 } else { text = text.replacingOccurrences(of: secret, with: "<redacted>") }
@@ -76,6 +84,87 @@ public enum AgentDiagnosticsRedactor {
         }
         return value
     }
+    /// Match decoded JSON string contents, but edit only their original encoded
+    /// spans. Re-encoding a whole record would change unrelated diagnostic text
+    /// and could turn an unchanged protected input into a false positive.
+    private static func credentialRangesInJSON(_ text: String, secret: String) -> [NSRange]? {
+        func isJSONText(_ value: String) -> Bool {
+            guard let data = value.data(using: .utf8),
+                  let object = try? JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) else { return false }
+            return object is [String: Any] || object is [Any] || object is String
+        }
+        guard isJSONText(text) else { return nil }
+        var pending: [(text: String, offsets: [Int], knownJSON: Bool)] = [
+            (text, Array(0...text.utf16.count), true)
+        ]
+        var result: [NSRange] = []
+        // An iterative worklist avoids recursive call-stack growth. Each child
+        // is a strictly shorter decoded string inside one disjoint JSON token.
+        while let current = pending.popLast() {
+            let literalRanges = credentialRanges(in: current.text, secret: secret)
+            if literalRanges.contains(where: { $0.location == 0 && $0.length == current.text.utf16.count }) {
+                let lower = current.offsets[0]
+                let upper = current.offsets[current.text.utf16.count]
+                result.append(NSRange(location: lower, length: upper - lower))
+                continue
+            }
+            if !current.knownJSON && !isJSONText(current.text) {
+                for range in literalRanges {
+                    let lower = current.offsets[range.location]
+                    let upper = current.offsets[NSMaxRange(range)]
+                    result.append(NSRange(location: lower, length: upper - lower))
+                }
+                continue
+            }
+            let units = Array(current.text.utf16)
+            let encoded = current.text as NSString
+            var cursor = 0
+            while cursor < units.count {
+                guard units[cursor] == 0x22 else { cursor += 1; continue }
+                let start = cursor
+                cursor += 1
+                var offsets = [current.offsets[cursor]]
+                while cursor < units.count, units[cursor] != 0x22 {
+                    if units[cursor] == 0x5C {
+                        guard cursor + 1 < units.count else { return nil }
+                        cursor += units[cursor + 1] == 0x75 ? 6 : 2
+                    } else {
+                        cursor += 1
+                    }
+                    guard cursor < units.count else { return nil }
+                    offsets.append(current.offsets[cursor])
+                }
+                guard cursor < units.count else { return nil }
+                cursor += 1
+                let token = encoded.substring(with: NSRange(location: start, length: cursor - start))
+                guard let data = token.data(using: .utf8),
+                      let decoded = (try? JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])) as? String,
+                      offsets.count == decoded.utf16.count + 1,
+                      decoded.utf16.count < units.count else { return nil }
+                pending.append((decoded, offsets, false))
+            }
+        }
+        return result
+    }
+
+    private static func credentialRanges(in text: String, secret: String) -> [NSRange] {
+        if secret.count < 4 {
+            let pattern = "(?<![\\p{L}\\p{N}_])" + NSRegularExpression.escapedPattern(for: secret) + "(?![\\p{L}\\p{N}_])"
+            guard let expression = try? NSRegularExpression(pattern: pattern) else { return [] }
+            return expression.matches(in: text, range: NSRange(text.startIndex..., in: text)).map(\.range)
+        }
+        let value = text as NSString
+        var result: [NSRange] = []
+        var offset = 0
+        while offset < value.length {
+            let range = value.range(of: secret, options: [], range: NSRange(location: offset, length: value.length - offset))
+            guard range.location != NSNotFound else { break }
+            result.append(range)
+            offset = NSMaxRange(range)
+        }
+        return result
+    }
+
     private static let secretKeyNames: Set<String> = [
         "access_token", "accesstoken", "refresh_token", "refreshtoken",
         "api_key", "apikey", "x_api_key", "authorization", "proxy_authorization",
