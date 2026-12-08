@@ -63,6 +63,20 @@ INPUTS = (
     "Scripts/Expo/build-original-widget-runtime.mjs",
     "Scripts/Expo/package-lock.json", "Scripts/Expo/babel.config.cjs",
 
+    # Exact original source and bounded producer overlays for this native cohort.
+    "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.json",
+    "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+    "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.json",
+    "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch",
+    "Scripts/Expo/OriginalSources/hermes-260318099.0.5-extension-safe.json",
+    "Scripts/Expo/OriginalSources/hermes-260318099.0.5-extension-safe.patch",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-link.json",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-link.patch",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-safe.json",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-safe.patch",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.json",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
+
     "Scripts/ExpoNativeAPI/dependency-lock.json",
     "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
     "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
