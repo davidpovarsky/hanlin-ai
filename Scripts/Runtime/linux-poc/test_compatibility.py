@@ -391,6 +391,53 @@ class FinalOutcomeTests(unittest.TestCase):
         original = original.replace('        if args.count > 1 && args[1] == "compatibility" { try await compatibility(args); return }\n','')
         self.assertEqual(c.sha(original.encode()),'4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8')
 
+    def test_generated_phase_matches_swift_fixed_command_shape(self):
+        import ast
+        import re
+        source = (ROOT/'Sources/HanlinLinuxUpstreamPOC/main.swift').read_text()
+        generated = list(c.fixed_commands(CATALOG).values())
+        driver_tree = ast.parse((ROOT/'compatibility_driver.py').read_text())
+        dynamic_calls = sorted((node for node in ast.walk(driver_tree)
+            if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute)
+            and isinstance(node.func.value,ast.Name) and node.func.value.id == 'c'
+            and node.func.attr == 'command'),key=lambda node:(node.lineno,node.col_offset))
+        dynamic_ids = [node.args[0].value for node in dynamic_calls]
+
+        def check(swift,commands):
+            body = swift.split('static func compatibility(_ args: [String]) async throws {',1)[1]
+            initial = body.split('let fetch = try await compatibilityGate("fetch"',1)[0]
+            counts = re.findall(r'plan\.commands\.count == (\d+)',initial)
+            self.assertEqual(len(counts),1)
+            ids = [command['id'] for command in commands]
+            self.assertEqual(int(counts[0]),len(ids))
+            self.assertEqual(len(ids),len(set(ids)))
+            help_loop = re.search(r'for id in (\[[^\n]+\]) \{ try await runCommand\(id, runtime: runtime\) \}',initial)
+            self.assertIsNotNone(help_loop)
+            help_ids = json.loads(help_loop.group(1))
+            initial_calls = re.findall(r'try await runCommand\("([^"]+)", runtime: runtime\)',initial)
+            tool_order = json.loads(re.search(r'plan\.tool_order == (\[[^\n]+\])',initial).group(1))
+            self.assertEqual(tool_order,list(c.TOOLS))
+            self.assertRegex(body,r'for tool in plan\.tool_order \{\s*try await runCommand\("tool-" \+ tool, runtime: runtime\)')
+            self.assertEqual(ids,help_ids+initial_calls+['tool-'+tool for tool in tool_order])
+            self.assertRegex(initial,r'for item in plan\.commands \{\s*try require\(commands\[item\.id\] == nil,')
+            allowed = re.search(r'try require\((\[[^\n]+\])\.contains\(item\.id\) &&\s*commands\[item\.id\] == nil && item\.argv\.first == "/sbin/apk"',initial)
+            self.assertIsNotNone(allowed)
+            self.assertEqual(json.loads(allowed.group(1)),dynamic_ids)
+            self.assertFalse(set(ids)&set(dynamic_ids))
+            later = body.split('let fetch = try await compatibilityGate("fetch"',1)[1]
+            self.assertEqual(re.findall(r'try await runCommand\("([^"]+)", runtime: runtime\)',later),dynamic_ids)
+            self.assertEqual(re.findall(r'compatibilityGate\("([^"]+)"',body),list(c.STAGES))
+            self.assertEqual(int(re.search(r'plan\.fixtures\.count == (\d+)',initial).group(1)),len(FIXTURES['files']))
+            for key in ('root_and_boot_seconds','package_seconds','tools_seconds'):
+                self.assertEqual(int(re.search(r'plan\.limits\["'+key+r'"\] == (\d+)',initial).group(1)),c.LIMITS[key])
+
+        check(source,generated)
+        rejected = [source.replace('plan.commands.count == 17','plan.commands.count == 16'),
+                    source.replace('        try await runCommand("apk-installed-before", runtime: runtime)\n','')]
+        for changed in rejected:
+            with self.subTest(change=c.sha(changed.encode())),self.assertRaises(AssertionError): check(changed,generated)
+        with self.assertRaises(AssertionError): check(source,generated[:-1]+[generated[0]])
+
     def test_explicit_launcher_conflict_is_rejected_before_execution(self):
         result = subprocess.run([sys.executable,str(ROOT/'run_poc.py'),'--workspace','/nonexistent-owned-fixture',
             '--compatibility-spec','/not-read','--pairing-spec','/not-read'],capture_output=True,text=True,timeout=10)
