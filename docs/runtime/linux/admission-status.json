@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12checks and original datafixture19rows PASS. Actual local0804 original producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacityfailure remains. Original comparisonLIMITED is immutable; separate supplemental analysis covers all340members/6slices with actual non-DWARF differences, no equivalence or reproducibility. Original VMM12/12 and Swift-option native pairing8/8 pass within scoped fixtures, with closed raw evidence. Source advisory call traces, full security/license/CPython/product/physical acceptance and ordinary package compatibility remain open. Ordinary compatibility failures R1–R4 remain immutable. R3 executed discovery but rejected installed-only status field scope; R4 built successfully then rejected17 generated commands against an unchanged Swift16-count guard before guest construction or any APK command. Independent closure confirms13 observed owned PIDs absent and unchanged original inputs. R5 is a source-only harness count/protocol correction; complete package/tool acceptance remains open.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Actual local0804 producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacity failure remains. Supplemental comparison covers all340members/6slices with actual non-DWARF differences, no equivalence/reproducibility claim. Original VMM12/12 and native pairing8/8 PASS. Ordinary package R6 now actually passed all6 gates,40 authenticated downloads,56 installed and all7 sh/git/bash/Python/Node/npm/pip fixtures; independent closure retained. Earlier R1–R5 failures remain immutable and there was no automatic retry. Full source/build closure, advisory/security assessment, complete Apple CPython/application coexistence, physical-device and product acceptance remain open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved. Existing workflow176-control operation is prepared and focused controller checks passed; first full hosted execution remains NOT_RUN.",
+      "reason": "Original updater has reviewed immutable0804 source profile and frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS with4 boots and independently restored prior snapshot. Existing linux-poc-controls workflow actually passed183 pure controls on d5a4d784 in run48150539677 attempt1 with zero skipped tests; authenticated artifact and independent review retained. Full product update PR/migration/crash recovery, protected credentials and final original inventory remain open; no shipping runtime pin or duplicate updater.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T20:04:35.332424+00:00",
+  "observedAtUTC": "2026-12-08T20:27:53.120939+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -360,10 +360,10 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 2064274939,
+      "pendingVerifiedReplicaBytes": 2292975755,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 13,
+      "pendingVerifiedReplicaObjects": 14,
       "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
       "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7",
@@ -378,7 +378,10 @@
       "compatibilityR4ReplicaSHA256": "733583782b8aecdba2a2318bd63a62bc37c3459b26b11acd607fcbe32569c6ba",
       "compatibilityR5CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR5ReplicaReport": "archive-compatibility-r5-replica-20261208/README.md",
-      "compatibilityR5ReplicaSHA256": "5dad222b062a331869803d1989a56a338ed4ed8d0a95254ed3ffc319a48991d8"
+      "compatibilityR5ReplicaSHA256": "5dad222b062a331869803d1989a56a338ed4ed8d0a95254ed3ffc319a48991d8",
+      "compatibilityR6CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "compatibilityR6ReplicaReport": "archive-compatibility-r6-replica-20261208/README.md",
+      "compatibilityR6ReplicaSHA256": "8cbf7df88d244b1613d62e8d5cc709058af4fb34612e1bcf48e6ee7cb642d82e"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -822,7 +825,7 @@
       "kitImmutable": false
     },
     "ordinaryCompatibility0804": {
-      "status": "R6_SEPARATELY_AUTHORIZED_DISPATCHED_RESULT_PENDING",
+      "status": "ORDINARY_PACKAGE_AND_SEVEN_TOOL_FIXTURE_EXECUTED_PASS",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -1029,6 +1032,82 @@
           "privateSecondHostCopyReport": "archive-compatibility-r5-replica-20261208/README.md",
           "distributionAllowed": false,
           "productAcceptance": false
+        },
+        {
+          "runID": "compatibility-0804-ff770f81-r6",
+          "status": "EXECUTED_PASS_WITH_INDEPENDENT_RESULT_REVIEW",
+          "executionStatus": "CLOSED_SCOPED_PASS",
+          "runtimeAuthorized": true,
+          "metadataUniqueness": "ALL40_UNIQUE_DIRECT_NAMES_IN28524_RECORDS",
+          "independentObservationSHA256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
+          "zeroFieldDispositionSHA256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9",
+          "alternateProvider": "Only nodejs-current providing nodejs; excluded by original nonrecursive exact-name check",
+          "remaining": "Full product, physical device, security and distribution acceptance remain open",
+          "originalAPKChanged": false,
+          "productAcceptance": false,
+          "distributionAllowed": false,
+          "sourceRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
+          "specSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+          "testModuleMethods": 44,
+          "testModuleSHA256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
+          "focusedControlsPassed": 11,
+          "sourceReport": "functional-compatibility-source-20261208/fetch-binding-r6/README.md",
+          "sourceManifestSHA256": "9d67d5419a72f285edde898253e7eeeecfd663f3e77cdc108affcd41979bec1a",
+          "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+          "sourceInputCount": 12,
+          "runtimeAuthorizationScope": "One internal original R6 compatibility fixture only; no product or distribution acceptance",
+          "jobID": "job_c81fb48d6e58",
+          "docsOnlyHeadAtDispatch": "6bc5618a2d97490d2f78b2fb8620fb5bf03eb772",
+          "sourceReviewSHA256": "9e2628f2d128b2cd79c1e13a7510f9c97d5882c894c1489c6510bd53373657ae",
+          "preflightSHA256": "14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14",
+          "reviewRetentionManifestSHA256": "b8b77d627c8f26742078e67fb83c6e727627937e775654742a99cfc6d5bdc4cb",
+          "automaticRetry": false,
+          "startedAtUTC": "2026-12-08T20:02:10.360914+00:00",
+          "finishedAtUTC": "2026-12-08T20:04:07.350738+00:00",
+          "totalSeconds": 116.98996725,
+          "consumerBuildSeconds": 22.874378,
+          "nativeRuntimeSeconds": 92.189486333,
+          "actualCommands": 22,
+          "normalCommandsExit0": 17,
+          "qualifiedHelpCommandsExit1": 5,
+          "allSixGatesPassed": true,
+          "downloadedPackages": 40,
+          "downloadedBytes": 65581656,
+          "originalSignatureVerificationsOK": 40,
+          "initialEmbeddedPackages": 16,
+          "installedPackages": 56,
+          "allSevenToolFixturesPassed": true,
+          "toolFixtures": [
+            "sh",
+            "git",
+            "bash",
+            "python3",
+            "node",
+            "npm",
+            "pip"
+          ],
+          "originalEngineJITEnabled": false,
+          "guestLanguageDefaults": "Ordinary package defaults; no all-language JITless claim",
+          "runtimePeakRSSBytes": 1122435072,
+          "runtimePeakOwnedAllocationBytes": 728379392,
+          "minimumFreeBytes": 11822137344,
+          "rawSummarySHA256": "f56957342c9747aec6ec4d28dbeb5fa7621873baf4d08115fa1ef1d05a768716",
+          "actualBinarySHA256": "ada06f6934b2fe30c3b68294ff55bbf28f7fa4ecbc31b1ee1c2b2eba47a2e7ab",
+          "summarySHA256": "ba4c58ce8b339bf22ef3c27d78bdb6707aa6b0a99f074d5c9ccfd4edf3e26b82",
+          "manifestSHA256": "0d4699f1cee9ab109d88f41a875357662290e6458ac37632e193ac4f3658c922",
+          "independentReviewSHA256": "5978165544573ada2246b6f22975bc1debd30ba6d2bdb30e58e48f159eab7346",
+          "independentFindings": [],
+          "closureRevision": "e059cdf1c69c176b98938e343053ac49380461c9",
+          "report": "functional-compatibility-run-r6-20261208/README.md",
+          "ownedDistinctPIDsAbsent": 14,
+          "observedIdentityRecords": 141,
+          "afterSuccessOriginalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+          "privateArchiveBytes": 228700816,
+          "privateArchiveSHA256": "75ad38e3b69d165132ae2ed4a189d99eee5b3b63b5edf65687b27dc2f13f6be5",
+          "privateSecondHostCopy": "VERIFIED",
+          "privateSecondHostCopyJob": "job_68f1420fe207",
+          "privateSecondHostCopyReceiptSHA256": "8cbf7df88d244b1613d62e8d5cc709058af4fb34612e1bcf48e6ee7cb642d82e",
+          "privateSecondHostCopyReport": "archive-compatibility-r6-replica-20261208/README.md"
         }
       ],
       "originalSourceUnchanged": true,
@@ -1037,39 +1116,12 @@
       "physicalDeviceAcceptance": false,
       "distributionAllowed": false,
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
-      "preparedSuccessor": {
-        "runID": "compatibility-0804-ff770f81-r6",
-        "status": "DISPATCHED_PENDING_ACTUAL_OUTCOME",
-        "executionStatus": "DISPATCHED_RESULT_PENDING_REVIEW",
-        "runtimeAuthorized": true,
-        "metadataUniqueness": "ALL40_UNIQUE_DIRECT_NAMES_IN28524_RECORDS",
-        "independentObservationSHA256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
-        "zeroFieldDispositionSHA256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9",
-        "alternateProvider": "Only nodejs-current providing nodejs; excluded by original nonrecursive exact-name check",
-        "remaining": "Actual original runtime result and independent outcome review",
-        "originalAPKChanged": false,
-        "productAcceptance": false,
-        "distributionAllowed": false,
-        "sourceRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
-        "specSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
-        "testModuleMethods": 44,
-        "testModuleSHA256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
-        "focusedControlsPassed": 11,
-        "sourceReport": "functional-compatibility-source-20261208/fetch-binding-r6/README.md",
-        "sourceManifestSHA256": "9d67d5419a72f285edde898253e7eeeecfd663f3e77cdc108affcd41979bec1a",
-        "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
-        "sourceInputCount": 12,
-        "runtimeAuthorizationScope": "One internal original R6 compatibility fixture only; no product or distribution acceptance",
-        "jobID": "job_c81fb48d6e58",
-        "docsOnlyHeadAtDispatch": "6bc5618a2d97490d2f78b2fb8620fb5bf03eb772",
-        "sourceReviewSHA256": "9e2628f2d128b2cd79c1e13a7510f9c97d5882c894c1489c6510bd53373657ae",
-        "preflightSHA256": "14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14",
-        "reviewRetentionManifestSHA256": "b8b77d627c8f26742078e67fb83c6e727627937e775654742a99cfc6d5bdc4cb",
-        "automaticRetry": false
-      }
+      "preparedSuccessor": null,
+      "ordinaryPackageAndSevenToolFixturePassed": true,
+      "fullCompatibilityScope": "The full product, physical-device and all-engine compatibility matrix remains unaccepted; the finite R6 ordinary package/seven-tool fixture passed."
     },
     "originalUpstreamPocControlsCI": {
-      "status": "SOURCE_FROZEN_HOSTED_NOT_RUN",
+      "status": "HOSTED_EXECUTED_PASS_INDEPENDENTLY_REVIEWED",
       "workflow": ".github/workflows/check-runtime-dependency-updates.yml",
       "operation": "linux-poc-controls",
       "workflowSHA256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b",
@@ -1086,10 +1138,31 @@
       "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility44/README.md",
       "focusedCountControls": 3,
       "focusedCountControlsStatus": "PASS",
-      "fullHostedSuiteExecuted": false,
+      "fullHostedSuiteExecuted": true,
       "sourceRevision": "890b0e4283e5b05aa8395582d4fdf72d62a07187",
       "sourceBindingSHA256": "34e6ad8bc76d282d087ab3c4bba919e43ac553e3b2be6e2fdaa7c7d421f48f45",
-      "mandatoryFetchBinding": true
+      "mandatoryFetchBinding": true,
+      "runID": 48150539677,
+      "attempt": 1,
+      "testedHead": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+      "actualPassed": {
+        "dispatcher": 24,
+        "poc": 91,
+        "frameworkIdentity": 24,
+        "compatibility": 44
+      },
+      "actualPassedTotal": 183,
+      "actualSkippedTests": 0,
+      "unrelatedWorkflowJobsSkipped": 6,
+      "artifactID": 16209602656,
+      "artifactBytes": 8780,
+      "artifactSHA256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68",
+      "receiptSHA256": "8d873bf81e00dbf92cb8a65767086816fc7b516ae7252df25c4f280b17ffc8f3",
+      "independentReviewSHA256": "06bb046b9774b8bf3e24827060e6063181fda9a4b7ff87ad25a832d267e59bb9",
+      "report": "upstream-poc-controls-ci-20261208/hosted183/README.md",
+      "retentionManifestSHA256": "64d6d4b4e84e2375163bc1bcfbfd9552adf3a023827b02515ed49055f5df57bc",
+      "laterDocumentationHeadsExecuted": false,
+      "distributionAllowed": false
     },
     "hostedToolchainFeasibility": {
       "status": "DOCUMENTED_IMAGE_MATCH_ONLY_NOT_ALLOCATED_OR_EXECUTED",
@@ -1182,6 +1255,15 @@
       "secretValuesRead": false,
       "credentialMutation": false,
       "scope": "Repository secret-name inventory only"
+    },
+    "publishedAdmission2009": {
+      "head": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+      "status": "PUBLISHED_HEAD_AND_EXACT_BODY_CONFIRMED",
+      "draft": true,
+      "merged": false,
+      "readbackAtUTC": "2026-12-08T20:09:28.319730+00:00",
+      "readbackSHA256": "5c1d43369c2e773dce3a2c328398c51df4064bbc0512f6859786b7a33fd5ec14",
+      "report": "publication-2009-20261208/README.md"
     }
   }
 }
