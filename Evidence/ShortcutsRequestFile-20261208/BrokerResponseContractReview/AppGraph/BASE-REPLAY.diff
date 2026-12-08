@@ -1,0 +1,23 @@
+--- helper-c33b323e
++++ helper-c3bcb9c6
+@@ -4,9 +4,10 @@
+ import ast, copy, datetime, hashlib, json, subprocess, sys
+ ROOT = Path(__file__).resolve().parents[2]
+ PROOF = Path(__file__).resolve().parent
++BASE = "95c90952ba69ecacea5617266016484dbbdc0613"
+ def sha(data): return hashlib.sha256(data).hexdigest()
+ def git(path):
+-    return subprocess.run(["git", "-C", str(ROOT), "show", "HEAD:" + path],
++    return subprocess.run(["git", "-C", str(ROOT), "show", BASE + ":" + path],
+                           capture_output=True, check=True, timeout=20).stdout
+ replay = ROOT / "Evidence/NativeOutputSchema-20261208/Graph/replay_original_generator.py"
+ raw = replay.read_bytes()
+@@ -82,7 +83,7 @@
+          "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings"]
+ result = {
+     "atUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+-    "sourceBase": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(),
++    "sourceBase": BASE,
+     "nativeManifestInputs": 27, "newNativeEvaluations": 0,
+     "originalReplaySHA256": sha(raw), "reusedOriginalNativeRootDumpSHA256": sha(native_raw),
+     "scopeOfRootDumpReuse": "Existing application reachability and C++ import settings only; exact nativeSourceRoot relocated, new direct edge requires fresh root native validation.",

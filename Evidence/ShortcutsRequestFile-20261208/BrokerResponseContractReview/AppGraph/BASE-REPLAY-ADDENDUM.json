@@ -1,0 +1,18 @@
+{
+  "status": "NARROW_BASE_BINDING_ADDENDUM_SOURCE_ONLY",
+  "owner": "/root/miniapps_share",
+  "priorReview": "950b9042115f90a2eb44b2b89d487a31d5200f14954f36d2e04f0984a21a67f7",
+  "previousHelper": "c33b323e81c865d6062120fe19b4939b9fd2327be79a94f1c43bc6467625ac59",
+  "currentHelper": "c3bcb9c63b54116189478a42516876d82828ec9212356bbb38bec8a16ce95aac",
+  "previousGenerationReceipt": "e5d338d19f0f841327095386b2dd789b7ba92b7e9087fcb23d9a5e768f0933ee",
+  "currentGenerationReceipt": "7cd46fe3a3fbdc58ad253baa2df351b2b8fa30afd9e619f8c14bf341734fa9c9",
+  "change": "Helper now uses an explicit immutable BASE95c90952 for historical Git reads and sourceBase instead of moving HEAD. Only the actual atUTC field changes between generation receipts.",
+  "verified": {
+    "nineSourceAndOutputHashesIdentical": true,
+    "twentySevenNativeInputBindingsIdentical": true,
+    "currentFilesMatchReceipt": true,
+    "allPreviousScopeAndNOT_RUNFieldsRetained": true
+  },
+  "assessment": "No new source blocker. The fixed historical base makes post-commit replay compare against its intended source. Existing product/output review remains scoped to unchanged hashes. No generator, native compiler or tests were executed by this reviewer.",
+  "reviewedAtUTC": "2026-12-08T04:11:28.420892+00:00"
+}
