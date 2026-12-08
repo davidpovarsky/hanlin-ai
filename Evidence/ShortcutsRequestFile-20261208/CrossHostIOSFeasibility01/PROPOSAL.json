@@ -1,0 +1,86 @@
+{
+  "atUTC": "2026-12-08T05:20:16.121824+00:00",
+  "status": "SOURCE_ONLY_FEASIBILITY_NO_TRANSFER_NO_NATIVE",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "target": "arm64-apple-ios27.0-simulator",
+  "sdk": "iPhoneSimulator27.2.sdk",
+  "proposedDestinationRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/mac1-reuse-attempt01",
+  "destinationAbsentNotYetObserved": true,
+  "mac1Toolchain": {
+    "verificationOwner": "/root/presentation_sdk",
+    "reportedObservedUTC": "2026-12-08T05:13:59Z",
+    "xcode": "27.2 / 27B52",
+    "swift": "6.4.2.1.9",
+    "frontendSHA256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f",
+    "rawReceiptPendingFromOwner": true
+  },
+  "uniquePayload": {
+    "fileCount": 32,
+    "logicalBytes": 18995779,
+    "wholeObjects": 5,
+    "moduleParts": 20,
+    "compiledResourceFiles": 7,
+    "compiledResourceBytes": 34266,
+    "manifestSHA256": "4e719f2b2a65287b481094482b9a20a04e00f4db3e052f7d774c6f0ca87716e7",
+    "originalSourceTrees": {
+      "HanlinPlatformContracts": "1b61dc9f97daec57b9fe40a9897b3c7d816f648c",
+      "HanlinScriptContracts": "effdac058c1349bd186693d26f0136e64a4e1a48",
+      "HanlinScriptCompiler": "7d03aa739e3a2ea61ba3505fb8a16e5ef57e027e",
+      "HanlinScriptStore": "4ee17e9149c1ceb61f7694345faf677fe32fe44d",
+      "HanlinLegacyWidgetStoreFixture": "4f3982a24fa35fc94490583ccb684e4a5e627956"
+    }
+  },
+  "commonClosure": {
+    "owner": "/root/presentation_sdk",
+    "noIndependentDuplicateCopy": true,
+    "retainedModuleFiles": 321,
+    "retainedModuleBytes": 83049817,
+    "archiveMembers": 113,
+    "archiveSHA256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+    "archiveBytesPendingOwnerExactReceipt": true,
+    "resourcesAndClangReactPaths": "Need full exact common closure/modes/pins/source ownership mapping;80 external headers alone are not a proof of complete Clang import closure",
+    "plannedCommonDestination": "Not assigned; one owner must freeze exact source and destination before copy"
+  },
+  "sourceFixture": {
+    "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+    "originalSwiftFiles": 147,
+    "freshWholeScriptExtensionsSwiftFiles": 87,
+    "wholeRequestFileTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+    "selectedMethods": 9,
+    "selectedExpandedCases": 11,
+    "productionAndTestsRemainUnchanged": true,
+    "existingIOSFixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8"
+  },
+  "requiredScopedAdaptation": [
+    "Preserve existing Mac2 failures/controls/copies verbatim; do not turn attempted04 into Mac1 execution",
+    "New task-local Mac1 namespace and identity-binding receipts; all production/test bytes remain af437",
+    "Freeze raw Mac2 producer provenance unchanged; derive explicit imported path mapping including origin host/path/hash/mode and authenticated transfer receipt; never pretend imported files were produced on Mac1",
+    "Relocate only reviewed private compiler lookup prefixes and own caches/build paths; retain actual SDK target, original package identity/semantic flags, complete target and no stale module shadowing",
+    "Keep original113 archive plus exact five whole objects linked only once through one private anchor image; do not link lower19 framework8358 or include old ScriptExtensions object/module",
+    "Keep original resource bundles and verify actual consumer bundle paths after linking",
+    "Adapt original preparation importer to authenticated relocated bytes; preserve original source/provenance checks, not fabricated successful PREPARED output",
+    "Only after root-reviewed bounded transfer and fresh resource/storage ownership: materialize, prepare, originalXcodeGen, then separate build/link/signing/test lifecycle gate"
+  ],
+  "remainingBlockingEvidence": [
+    "Exact common closure transfer inventory and private destination",
+    "Fresh source32 bytes/modes and original producer proof closure",
+    "Raw matching toolchain/SDK receipt and original target compatibility",
+    "Fresh Mac1 capacity/current remaining peer allocations and managed storage reference",
+    "Cross-host importer/controller delta with real deadlines/cleanup/source fences",
+    "Real linked app/test image/resources/codesign and separate owned simulator lifecycle"
+  ],
+  "rejectedAlternatives": [
+    "No macOS conversion of these eleven",
+    "No Core25 module substitution",
+    "No iOS compiled dependency reused as macOS",
+    "No transfer of framework8358 alongside fresh87",
+    "No new cache/service/queue/catalog/store",
+    "No fake original-path directory or symlink to silence missing input"
+  ],
+  "nativeBuildAuthorized": false,
+  "transferAuthorized": false,
+  "deviceActionsAuthorized": false,
+  "actualNewTests": 0,
+  "notes": "Existing353 destination bytes/modes are a04:45 Mac2 observation, not current cross-host custody or Mac1 product acceptance. Counts and source equivalence do not by themselves prove binary compatibility."
+}
