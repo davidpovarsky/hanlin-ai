@@ -1,0 +1,38 @@
+{
+  "reviewedAtUTC": "2026-12-08T03:33:42.908661+00:00",
+  "status": "SOURCE_CASE_MAPPING_VERIFIED_RUNTIME_NOT_RUN",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "sourcePath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+  "sourceSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "caseMapSHA256": "4e2ec084bdd016b9148f30a1f762be3aa40da729f12115fe31046b5dfda48167",
+  "actualOriginalTestMethodNames": [
+    "draftResumesWithoutReplacingEditsAndSessionsStayIsolated",
+    "exactResultAndNullUseOriginalDurableConfirmation",
+    "staleCallbackCannotOverwriteNewerDraft",
+    "profileChangeWithoutGenerationChangeInvalidatesExistingRenderer",
+    "cancellationBeforeMountPreventsLatePreparation",
+    "cancellationAfterDraftFencesAcknowledgementAndConfirmation",
+    "resultSelectionDoesNotNormalizeUnicodeKeys",
+    "snippetCannotConsumeShareOnlyRichProgram",
+    "removedInstallationAndBinaryDraftAreRejected",
+    "unchangedDraftKeepsItsAcknowledgedRevision",
+    "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+    "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable",
+    "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+    "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+    "exactActionSchemaAndGenuineLegacyPresentationRemainDistinct"
+  ],
+  "actualOriginalParameterizedAnnotations": {
+    "schemaBindingUsesContentsInsteadOfTheClaimedHash": "arguments: [false, true]",
+    "declaredActionAuthorityMismatchCannotRemoveItsSchema": "arguments: [false, true], [false, true]"
+  },
+  "authoredMethods": 15,
+  "authoredExpandedCases": 19,
+  "executedCases": 0,
+  "invariants": [
+    "All original annotated method names are represented exactly.",
+    "Both original Boolean argument products are represented without omissions or extras.",
+    "Future acceptance must reconcile actual named cases and argument values, not aggregate exit status.",
+    "No production/test source, runtime artifact, resource predicate, or historical receipt changed."
+  ]
+}

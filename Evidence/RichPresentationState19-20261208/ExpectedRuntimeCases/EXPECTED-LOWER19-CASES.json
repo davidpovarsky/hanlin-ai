@@ -1,0 +1,104 @@
+{
+  "atUTC": "2026-12-08T03:15:18.009554+00:00",
+  "status": "EXPECTED_FROM_EXACT_ORIGINAL_SOURCE_NOT_EXECUTED",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "sourceSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "suite": "HanlinRichPresentationStateTests",
+  "methods": 15,
+  "expandedCases": 19,
+  "cases": [
+    {
+      "method": "draftResumesWithoutReplacingEditsAndSessionsStayIsolated",
+      "arguments": {}
+    },
+    {
+      "method": "exactResultAndNullUseOriginalDurableConfirmation",
+      "arguments": {}
+    },
+    {
+      "method": "staleCallbackCannotOverwriteNewerDraft",
+      "arguments": {}
+    },
+    {
+      "method": "profileChangeWithoutGenerationChangeInvalidatesExistingRenderer",
+      "arguments": {}
+    },
+    {
+      "method": "cancellationBeforeMountPreventsLatePreparation",
+      "arguments": {}
+    },
+    {
+      "method": "cancellationAfterDraftFencesAcknowledgementAndConfirmation",
+      "arguments": {}
+    },
+    {
+      "method": "resultSelectionDoesNotNormalizeUnicodeKeys",
+      "arguments": {}
+    },
+    {
+      "method": "snippetCannotConsumeShareOnlyRichProgram",
+      "arguments": {}
+    },
+    {
+      "method": "removedInstallationAndBinaryDraftAreRejected",
+      "arguments": {}
+    },
+    {
+      "method": "unchangedDraftKeepsItsAcknowledgedRevision",
+      "arguments": {}
+    },
+    {
+      "method": "declaredSchemaRequiresAValidatorBeforeTheTerminalWrite",
+      "arguments": {}
+    },
+    {
+      "method": "rejectedOutputRemainsCorrectableAndTheCommittedWinnerIsDurable",
+      "arguments": {}
+    },
+    {
+      "method": "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+      "arguments": {
+        "changedContent": false
+      }
+    },
+    {
+      "method": "schemaBindingUsesContentsInsteadOfTheClaimedHash",
+      "arguments": {
+        "changedContent": true
+      }
+    },
+    {
+      "method": "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+      "arguments": {
+        "hasOutputSchema": false,
+        "handlerMismatch": false
+      }
+    },
+    {
+      "method": "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+      "arguments": {
+        "hasOutputSchema": false,
+        "handlerMismatch": true
+      }
+    },
+    {
+      "method": "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+      "arguments": {
+        "hasOutputSchema": true,
+        "handlerMismatch": false
+      }
+    },
+    {
+      "method": "declaredActionAuthorityMismatchCannotRemoveItsSchema",
+      "arguments": {
+        "hasOutputSchema": true,
+        "handlerMismatch": true
+      }
+    },
+    {
+      "method": "exactActionSchemaAndGenuineLegacyPresentationRemainDistinct",
+      "arguments": {}
+    }
+  ],
+  "acceptance": "Require actual named-method and Boolean argument coverage, no failures/skips; build exit or zero discovered tests is insufficient. Separate app/guardian/device closure and unchanged input checks remain required."
+}
