@@ -810,7 +810,7 @@ struct NativeOpenUINode: View {
         return Text(value.displayText)
     }
     private func markdown(_ source: String) -> Text {
-        guard configuration.policy == .localPreview else { return Text(.init(source)) }
+        guard configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly else { return Text(.init(source)) }
         return Text(Self.previewMarkdown(source))
     }
 
@@ -825,10 +825,12 @@ struct NativeOpenUINode: View {
     @ViewBuilder private func image(url: String, alt: String,
                                    previewIdentifier: String? = nil,
                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
-        if configuration.policy == .localPreview {
-            // Exact allowlisted local asset, owned by the host. No network/file
-            // acquisition based on model-supplied URLs is enabled here.
-            if let local = configuration.bundledPreviewImage?(url) {
+        if configuration.mediaPolicy == .bundledOnly || configuration.policy == .localPreview {
+            // Live restricted input keeps the original commit scope. Media is
+            // supplied by the trusted host, never acquired from a model URL.
+            let local = configuration.mediaPolicy == .bundledOnly
+                ? configuration.bundledImages[url] : configuration.bundledPreviewImage?(url)
+            if let local {
                 RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
                     .overlay { local.resizable().scaledToFit() }

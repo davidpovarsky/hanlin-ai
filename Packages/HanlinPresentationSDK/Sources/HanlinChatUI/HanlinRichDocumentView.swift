@@ -15,6 +15,8 @@ import UIKit
 @MainActor
 public struct HanlinRichDocumentView: View {
     public let document: HanlinRichDocument
+    public let configuration: OpenUIRendererConfiguration
+    @Environment(\.openURL) private var inheritedOpenURL
     public let onChange: @MainActor (HanlinRichDocument) -> Void
     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let suppliedController: HanlinRichDocumentController?
@@ -25,11 +27,19 @@ public struct HanlinRichDocumentView: View {
 
     public init(document: HanlinRichDocument,
                 controller: HanlinRichDocumentController? = nil,
+                configuration: OpenUIRendererConfiguration = .bundled,
                 onChange: @escaping @MainActor (HanlinRichDocument) -> Void,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.document = document; self.onChange = onChange; self.perform = perform
+        self.configuration = configuration
         self.suppliedController = controller
         _session = State(initialValue: HanlinRichDocumentSession(document: document))
+    }
+
+    private static func markdown(_ text: String, mediaPolicy: OpenUIMediaPolicy) -> AttributedString {
+        var value = (try? AttributedString(markdown: text)) ?? AttributedString(text)
+        if mediaPolicy == .bundledOnly { value.imageURL = nil; value.link = nil }
+        return value
     }
 
     public var body: some View {
@@ -44,13 +54,13 @@ public struct HanlinRichDocumentView: View {
                     switch part.payload {
                     case .markdown(let text):
                         #if canImport(UIKit)
-                        HanlinMarkdownView(text: text)
+                        HanlinMarkdownView(text: text, mediaPolicy: configuration.mediaPolicy)
                         #else
-                        Text((try? AttributedString(markdown: text)) ?? AttributedString(text)).textSelection(.enabled)
+                        Text(Self.markdown(text, mediaPolicy: configuration.mediaPolicy)).textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         #endif
                     case .openUI:
-                        OpenUIBlock(part: part, state: session.state, commitScope: controller.inputScope,
+                        OpenUIBlock(part: part, state: session.state, configuration: configuration, commitScope: controller.inputScope,
                             validateState: session.validateRendererSnapshot, perform: perform)
                     }
                 }
@@ -64,6 +74,8 @@ public struct HanlinRichDocumentView: View {
         .hanlinRichDocumentInputHost(controller)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-rich-document")
+        .environment(\.openURL, configuration.mediaPolicy == .bundledOnly
+            ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
         .allowsHitTesting(!controller.isCommitting)
         .onAppear { controller.attach(session); session.onChange = onChange; session.receive(document) }
         .onDisappear { controller.detach(session) }
@@ -137,6 +149,7 @@ final class HanlinRichDocumentSession {
 public struct HanlinRichDocumentEditor: View {
     @Binding private var document: HanlinRichDocument
     private let actions: [HanlinRichDocumentAction]
+    private let configuration: OpenUIRendererConfiguration
     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let suppliedController: HanlinRichDocumentController?
     @State private var ownedController = HanlinRichDocumentController()
@@ -150,9 +163,11 @@ public struct HanlinRichDocumentEditor: View {
     private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
 
     public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
+                configuration: OpenUIRendererConfiguration = .bundled,
                 actions: [HanlinRichDocumentAction] = [],
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         _document = document; self.actions = actions; self.perform = perform
+        self.configuration = configuration
         self.suppliedController = controller
     }
 
@@ -197,7 +212,7 @@ public struct HanlinRichDocumentEditor: View {
                     Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
                 } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
             } else {
-                HanlinRichDocumentView(document: document, controller: controller, onChange: { document = $0 }, perform: perform)
+                HanlinRichDocumentView(document: document, controller: controller, configuration: configuration, onChange: { document = $0 }, perform: perform)
             }
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }

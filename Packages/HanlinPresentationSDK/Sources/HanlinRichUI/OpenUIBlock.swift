@@ -113,6 +113,8 @@ public struct OpenUIBlock: View {
             onRendererLifecycle: onRendererLifecycle,
             onActionCompleted: onActionCompleted, perform: perform)
             .id(configuration.resourceDirectory?.standardizedFileURL)
+            // A restrictive policy must never reuse a permissive loaded page.
+            .id(configuration.mediaPolicy)
     }
 
     public var body: some View {
@@ -163,7 +165,7 @@ public struct OpenUIBlock: View {
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("hanlin-openui-\(target.rawValue)-\(part.streamOrder)")
-                .environment(\.openURL, configuration.policy == .localPreview
+                .environment(\.openURL, configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly
                     ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
             } else {
                 Text(String(localized: "Preview unavailable", table: "AgentPresentation", bundle: HanlinLocalization.bundle))
@@ -185,12 +187,14 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     var treePart: MessageRichPart?
     var treeOwner: ObjectIdentifier?
     var treePolicy: OpenUIRendererPolicy?
+    var treeMediaPolicy: OpenUIMediaPolicy?
     var treeDirectory: URL?
     var treeAllowsPreviewAction = false
     func visibleTree(for part: MessageRichPart, state: MessageOpenUIStateStore,
                      configuration: OpenUIRendererConfiguration) -> PresentationValue? {
         guard let treePart, treeOwner == ObjectIdentifier(state),
               treePolicy == configuration.policy,
+              treeMediaPolicy == configuration.mediaPolicy,
               treeDirectory == configuration.resourceDirectory?.standardizedFileURL,
               treeAllowsPreviewAction == configuration.allowsPreviewAction,
               OpenUIStreamContinuity.retainsRenderer(from: treePart, to: part) else { return nil }
@@ -201,6 +205,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     var error: String? { didSet { commitScope?.refresh() } }
     var nativeInput = OpenUINativeInputState()
     @ObservationIgnored weak var webView: WKWebView?
+    @ObservationIgnored var documentPageName = "index.html"
     @ObservationIgnored private var commandTail: Task<Void, Never>?
     @ObservationIgnored private var commandID: UUID?
     @ObservationIgnored private weak var commitScope: OpenUICommitScope?
@@ -257,6 +262,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         treePart = nil
         treeOwner = nil
         treePolicy = nil
+        treeMediaPolicy = nil
         treeDirectory = nil
         treeAllowsPreviewAction = false
         editorialProjection = nil
@@ -326,7 +332,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     func reloadDocument(from directory: URL) -> Bool {
         guard hasDocumentFailure, let webView, directory.isFileURL else { return false }
         hasDocumentFailure = false
-        guard webView.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory) != nil else {
+        guard webView.loadFileURL(directory.appending(path: documentPageName), allowingReadAccessTo: directory) != nil else {
             hasDocumentFailure = true
             return false
         }
@@ -451,10 +457,11 @@ private struct OpenUIWebRuntime {
         // any delegate or script message from the old document can return.
         runtime.documentWillLoad()
         runtime.webView = view
+        runtime.documentPageName = self.configuration.documentPageName
         runtime.onRendererLifecycle = onRendererLifecycle
         runtime.attach(commitScope, part: part)
         if let directory = self.configuration.resourceDirectory {
-            view.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
+            view.loadFileURL(directory.appending(path: self.configuration.documentPageName), allowingReadAccessTo: directory)
         } else { runtime.error = "OpenUI assets are unavailable." }
         return view
     }
@@ -482,6 +489,7 @@ private struct OpenUIWebRuntime {
         var sourcePart: MessageRichPart?
         var sourceState: ObjectIdentifier?
         var sourcePolicy: OpenUIRendererPolicy?
+        var sourceMediaPolicy: OpenUIMediaPolicy?
         var sourceAllowsPreviewAction: Bool?
         var updateSequence = 0
         private var streamFlush: Task<Void, Never>?
@@ -517,6 +525,7 @@ private struct OpenUIWebRuntime {
         func update(_ view: WKWebView) {
             guard !invalidated, parent.runtime.webView === view, ready else { return }
             let policyChanged = sourcePolicy != parent.configuration.policy ||
+                sourceMediaPolicy != parent.configuration.mediaPolicy ||
                 sourceAllowsPreviewAction != parent.configuration.allowsPreviewAction
             let sameStream = sourcePart.map {
                 OpenUIStreamContinuity.retainsRenderer(from: $0, to: parent.part)
@@ -536,6 +545,7 @@ private struct OpenUIWebRuntime {
             sourcePart = parent.part
             sourceState = ObjectIdentifier(parent.state)
             sourcePolicy = parent.configuration.policy
+            sourceMediaPolicy = parent.configuration.mediaPolicy
             sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
             // Only incomplete native chat blocks are coalesced. Explicit
             // commit surfaces, completed controls, initial mount and the
@@ -637,12 +647,14 @@ private struct OpenUIWebRuntime {
                             parent.runtime.treePart = parent.part
                             parent.runtime.treeOwner = ObjectIdentifier(parent.state)
                             parent.runtime.treePolicy = parent.configuration.policy
+                            parent.runtime.treeMediaPolicy = parent.configuration.mediaPolicy
                             parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
                             parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
                         } else if parent.runtime.treePart == nil, next != nil {
                             parent.runtime.treePart = parent.part
                             parent.runtime.treeOwner = ObjectIdentifier(parent.state)
                             parent.runtime.treePolicy = parent.configuration.policy
+                            parent.runtime.treeMediaPolicy = parent.configuration.mediaPolicy
                             parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
                             parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
                         }
@@ -889,6 +901,14 @@ private struct OpenUIWebRuntime {
                     }
                 }
                 decisionHandler(.cancel)
+            } else if parent.configuration.mediaPolicy == .bundledOnly {
+                // Permit only the exact original restricted entry point. A file
+                // navigation to the permissive sibling page must not drop CSP.
+                let expected = parent.configuration.resourceDirectory?
+                    .appending(path: parent.configuration.documentPageName).standardizedFileURL
+                let requested = navigationAction.request.url?.standardizedFileURL
+                decisionHandler(navigationAction.targetFrame?.isMainFrame == true &&
+                    requested != nil && requested == expected ? .allow : .cancel)
             } else { decisionHandler(navigationAction.request.url?.isFileURL == true ? .allow : .cancel) }
         }
     }

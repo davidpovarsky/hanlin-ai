@@ -3,6 +3,7 @@ import SwiftUI
 import UIKit
 import SwiftStreamingMarkdown
 import HanlinPresentationKit
+import HanlinRichUI
 
 /// The original Hanlin paragraph, code, LaTeX, media and selection renderer.
 /// Host persistence/navigation stays in callbacks and the original renderer's
@@ -20,6 +21,7 @@ public struct HanlinMarkdownView: View {
     @Environment(\.scenePhase) private var scene
     @Environment(\.hanlinActivityBranchVisible) private var branchVisible
     private let imageConfig: ImageConfig
+    private let mediaPolicy: OpenUIMediaPolicy
     private let documentParts: [MarkdownDocumentPart]?
     private let citationGroups: [HanlinCitationGroup]
     private let contextMenuItems: [TextContextMenuItem]
@@ -38,10 +40,11 @@ public struct HanlinMarkdownView: View {
                 onRendered: (@MainActor @Sendable () -> Void)? = nil,
                 onSelectionAction: (@MainActor @Sendable (String, MarkdownTextSelection) -> Void)? = nil,
                 documentParts: [MarkdownDocumentPart]? = nil, isStreaming: Bool = false, isLiveResponse: Bool? = nil,
-                retentionID: String? = nil) {
+                retentionID: String? = nil, mediaPolicy: OpenUIMediaPolicy = .inherited) {
         self.text = text; self.imageConfig = imageConfig; self.isStreaming = isStreaming
         self.isLiveResponse = isLiveResponse ?? isStreaming
         self.retentionID = retentionID
+        self.mediaPolicy = mediaPolicy
         self.documentParts = documentParts
         self.citationGroups = citationGroups; self.contextMenuItems = contextMenuItems
         self.onRendered = onRendered; self.onSelectionAction = onSelectionAction
@@ -52,6 +55,7 @@ public struct HanlinMarkdownView: View {
         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts,
             retentionID: retentionID, retainsCompletedDocument: !isLiveResponse)
+            .id(mediaPolicy)
             .markdownParagraphLayout(.interface)
             .markdownLiveParagraphRenderer(liveParagraphRenderer)
             .transaction { if responseMotion.streaming == .wordReveal { $0.animation = nil } }
@@ -134,17 +138,21 @@ public struct HanlinMarkdownView: View {
                 codeTextColor: inline.codeTextColor, codeBackgroundColor: inline.codeBackgroundColor,
                 codeUnderlineColor: inline.codeUnderlineColor))
         }
-        // The existing host configuration hook remains the final authority.
-        return configurationTransform(original)
+        // Apply the acquisition boundary after the host style hook; a style
+        // transform may not silently re-enable network media for an embedded note.
+        let configured = configurationTransform(original)
+        return configured.withImageConfig(Self.permittedImageConfiguration(configured.imageConfig, policy: mediaPolicy))
     }
 
     private var citationIconURLs: [URL] {
+        guard mediaPolicy == .inherited else { return [] }
         var seen = Set<URL>()
         return Array(citationGroups.compactMap { $0.sources.first?.iconURL }
             .filter { $0.scheme == "https" && seen.insert($0).inserted }.prefix(24))
     }
 
     private var iconsByCitationURL: [String: Data] {
+        guard mediaPolicy == .inherited else { return [:] }
         var result: [String: Data] = [:]
         for group in citationGroups {
             if let url = group.sources.first?.iconURL, let data = citationIcons[url] {
@@ -152,6 +160,18 @@ public struct HanlinMarkdownView: View {
             }
         }
         return result
+    }
+
+    static func permittedImageConfiguration(_ image: ImageConfig, policy: OpenUIMediaPolicy) -> ImageConfig {
+        guard policy == .bundledOnly else { return image }
+        // These are the original Markdown renderer's bundled-only resolvers.
+        // They reject arbitrary file/data/http paths and do not acquire URLs.
+        return ImageConfig(enabled: image.enabled, allowedImageTypes: image.allowedImageTypes.filter {
+            switch $0 {
+            case .assetCatalog, .bundledResource: true
+            case .remote: false
+            }
+        }, fullscreenViewerEnabled: image.fullscreenViewerEnabled)
     }
 
     private func loadCitationIcons() async {
