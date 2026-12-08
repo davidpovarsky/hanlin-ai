@@ -1,0 +1,55 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_compatibility.SolverAdmissionTests.test_broken_initial_package_is_rejected",
+    "test_compatibility.SolverAdmissionTests.test_wrong_node_provider_or_metadata_cannot_be_admitted",
+    "test_compatibility.EvidenceAdmissionTests.test_discovery_and_installed_queries_use_separate_original_field_scopes",
+    "test_compatibility.EvidenceAdmissionTests.test_initial_installed_status_failure_cannot_admit_fetch",
+    "test_compatibility.EvidenceAdmissionTests.test_failed_original_simulation_prevents_any_fetch_admission",
+    "test_compatibility.EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request",
+    "test_compatibility.EvidenceAdmissionTests.test_simulation_mutation_or_early_payload_prevents_fetch",
+    "test_compatibility.EvidenceAdmissionTests.test_help_exit_exception_rejects_relabelled_argv_and_unknown_id",
+    "test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact",
+    "test_pairing.SpecificationTests.test_canonical_workload_bytes_remain_exact"
+  ],
+  "compatibility_module_test_count": 36,
+  "duration_seconds": 0.19870290999824647,
+  "finished_at": "2026-12-08T18:39:42.965685+00:00",
+  "full_module_executed": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "returncode": 0,
+  "scope": "Focused pure R4 query field-scope/admission controls; no guest, compiler, network, signature replay or package operation",
+  "selected_count": 10,
+  "source_after": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "2c5c50ca46d15149f966e265e24ee77bb7836afe671fa8ddbd58a3c63b1166fc",
+    "compatibility_contract.py": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+    "compatibility_driver.py": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "test_compatibility.py": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+    "test_pairing.py": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "source_before": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "2c5c50ca46d15149f966e265e24ee77bb7836afe671fa8ddbd58a3c63b1166fc",
+    "compatibility_contract.py": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+    "compatibility_driver.py": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "test_compatibility.py": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+    "test_pairing.py": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "source_unchanged": true,
+  "started_at": "2026-12-08T18:39:42.782526+00:00",
+  "stderr": {
+    "bytes": 1736,
+    "sha256": "a3f78eb67ff3337c186f9326ae4ef27d0074eb5d55781a6422d4fd762e1d590f"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

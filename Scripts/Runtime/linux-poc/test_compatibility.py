@@ -29,12 +29,15 @@ def solver_rows(catalog=CATALOG):
             row['file-size'] = p['archiveBytesFromMetadata']
         if p['installedBytesFromMetadata']:
             row['installed-size'] = p['installedBytesFromMetadata']
-        if name in catalog['installed_names']:
-            row['status'] = ['installed']
-        else:
+        if name not in catalog['installed_names']:
             row['download-url'] = 'https://dl-cdn.alpinelinux.org/alpine/v3.25/'+p['repository']+'/aarch64/'+name+'-'+p['version']+'.apk'
         rows.append(row)
     return rows
+
+
+def initial_status_rows():
+    return [dict(name=name,version=CATALOG['records'][name]['version'],status=['installed'])
+            for name in sorted(CATALOG['installed_names'])]
 
 
 def database(catalog=CATALOG, names=None):
@@ -116,8 +119,8 @@ class SolverAdmissionTests(unittest.TestCase):
             with self.subTest(raw=raw),self.assertRaises((ValueError,RuntimeError)): c.qualify_solver(raw,CATALOG)
 
     def test_broken_initial_package_is_rejected(self):
-        rows = solver_rows();next(r for r in rows if r['name']=='busybox')['status'] = ['installed','broken-script']
-        with self.assertRaisesRegex(RuntimeError,'intact'): c.qualify_solver(json.dumps(rows).encode(),CATALOG)
+        rows = initial_status_rows();next(r for r in rows if r['name']=='busybox')['status'] = ['installed','broken-script']
+        with self.assertRaisesRegex(RuntimeError,'broken'): c.qualify_installed_query(json.dumps(rows).encode(),CATALOG,{'packages':[]})
 
 
 class EvidenceAdmissionTests(unittest.TestCase):
@@ -158,7 +161,7 @@ class EvidenceAdmissionTests(unittest.TestCase):
                  c.command('apk-help-extra',['/sbin/apk','--help'])]
         for item in cases:
             with self.subTest(item=item),self.assertRaises(RuntimeError): c.expected_exit(item)
-        for cid in ('apk-version','apk-update','apk-query','apk-simulate',*['tool-'+n for n in c.TOOLS]):
+        for cid in ('apk-version','apk-update','apk-installed-before','apk-query','apk-simulate',*['tool-'+n for n in c.TOOLS]):
             item = self.commands[cid];row = command_row(self.root,item)
             row.update(termination='exited(1)',shell_exit=1)
             (self.root/'raw'/(cid+'.command.json')).write_text(json.dumps(row))
@@ -243,6 +246,7 @@ class EvidenceAdmissionTests(unittest.TestCase):
         phase = dict(run_id=RUN,commands=list(c.fixed_commands(CATALOG).values()))
         admission = driver.Admission(self.root,phase,CATALOG,FIXTURES,'1'*64,lambda:None)
         admission.done = ['cli','indexes']
+        command_row(self.root,admission.commands['apk-installed-before'],json.dumps(initial_status_rows()).encode())
         command_row(self.root,admission.commands['apk-query'],json.dumps(query or solver_rows()).encode())
         row = command_row(self.root,admission.commands['apk-simulate'])
         row['shell_exit'] = simulate_exit;(self.root/'raw/apk-simulate.command.json').write_text(json.dumps(row))
@@ -255,6 +259,36 @@ class EvidenceAdmissionTests(unittest.TestCase):
 
     def test_failed_original_simulation_prevents_any_fetch_admission(self):
         admission,expected = self.fetch_gate(simulate_exit=1)
+        with mock.patch.object(c,'INDEXES',expected),self.assertRaises(RuntimeError): admission()
+        self.assertFalse((self.root/'gates/fetch.admission.json').exists())
+        self.assertNotIn('apk-fetch',admission.commands)
+
+    def test_discovery_and_installed_queries_use_separate_original_field_scopes(self):
+        discovery = self.commands['apk-query']['argv']
+        installed = self.commands['apk-installed-before']['argv']
+        self.assertNotIn('status',discovery[discovery.index('--fields')+1].split(','))
+        self.assertIn('--world',discovery)
+        self.assertNotIn('--no-network',discovery)
+        self.assertIn('status',installed[installed.index('--fields')+1].split(','))
+        self.assertIn('--installed',installed)
+        self.assertIn('--no-network',installed)
+        self.assertNotIn('--world',installed)
+        self.assertEqual(installed[installed.index('--fields')+2:],sorted(CATALOG['installed_names']))
+        for cid in ('apk-query','apk-installed-before'):
+            self.assertEqual(c.expected_exit(self.commands[cid]),0)
+
+    def test_initial_installed_status_failure_cannot_admit_fetch(self):
+        admission,expected = self.fetch_gate()
+        item = admission.commands['apk-installed-before']
+        cases = [initial_status_rows()[:-1],initial_status_rows()+[dict(name='extra',version='1',status=['installed'])]]
+        broken = initial_status_rows();broken[0]['status'] = ['installed','broken-files'];cases.append(broken)
+        for rows in cases:
+            command_row(self.root,item,json.dumps(rows).encode())
+            with self.subTest(rows=len(rows)),mock.patch.object(c,'INDEXES',expected),self.assertRaises(RuntimeError): admission()
+            self.assertFalse((self.root/'gates/fetch.admission.json').exists())
+        row = command_row(self.root,item,json.dumps(initial_status_rows()).encode())
+        row.update(termination='exited(1)',shell_exit=1)
+        (self.root/'raw/apk-installed-before.command.json').write_text(json.dumps(row))
         with mock.patch.object(c,'INDEXES',expected),self.assertRaises(RuntimeError): admission()
         self.assertFalse((self.root/'gates/fetch.admission.json').exists())
         self.assertNotIn('apk-fetch',admission.commands)

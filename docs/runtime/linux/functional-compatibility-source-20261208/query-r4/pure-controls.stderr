@@ -1,0 +1,15 @@
+test_broken_initial_package_is_rejected (test_compatibility.SolverAdmissionTests.test_broken_initial_package_is_rejected) ... ok
+test_wrong_node_provider_or_metadata_cannot_be_admitted (test_compatibility.SolverAdmissionTests.test_wrong_node_provider_or_metadata_cannot_be_admitted) ... ok
+test_discovery_and_installed_queries_use_separate_original_field_scopes (test_compatibility.EvidenceAdmissionTests.test_discovery_and_installed_queries_use_separate_original_field_scopes) ... ok
+test_initial_installed_status_failure_cannot_admit_fetch (test_compatibility.EvidenceAdmissionTests.test_initial_installed_status_failure_cannot_admit_fetch) ... ok
+test_failed_original_simulation_prevents_any_fetch_admission (test_compatibility.EvidenceAdmissionTests.test_failed_original_simulation_prevents_any_fetch_admission) ... ok
+test_successful_admission_is_bound_once_to_actual_request (test_compatibility.EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request) ... ok
+test_simulation_mutation_or_early_payload_prevents_fetch (test_compatibility.EvidenceAdmissionTests.test_simulation_mutation_or_early_payload_prevents_fetch) ... ok
+test_help_exit_exception_rejects_relabelled_argv_and_unknown_id (test_compatibility.EvidenceAdmissionTests.test_help_exit_exception_rejects_relabelled_argv_and_unknown_id) ... ok
+test_shared_guard_and_original_canonical_modes_remain_byte_exact (test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact) ... ok
+test_canonical_workload_bytes_remain_exact (test_pairing.SpecificationTests.test_canonical_workload_bytes_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.028s
+
+OK

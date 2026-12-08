@@ -37,7 +37,8 @@ LIMITS = dict(maximum_new_packages=64, maximum_archive_bytes=100*1024**2,
               outer_seconds=540, stream_bytes=4*1024**2)
 TOOLS = ('sh', 'git', 'bash', 'python', 'node', 'npm', 'pip')
 STAGES = ('cli', 'indexes', 'fetch', 'install', 'tools', 'complete')
-FIELDS = 'name,version,arch,license,origin,commit,file-size,installed-size,download-url,status'
+DISCOVERY_FIELDS = 'name,version,arch,license,origin,commit,file-size,installed-size,download-url'
+FIELDS = DISCOVERY_FIELDS+',status'
 SAFE = re.compile(r'[A-Za-z0-9_+.-]+\Z')
 REPOSITORIES = b'v2 https://dl-cdn.alpinelinux.org/alpine/v3.25/main\nv2 https://dl-cdn.alpinelinux.org/alpine/v3.25/community\n'
 GUEST_ENVIRONMENT = {'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','HOME':GUEST+'/home','LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
@@ -148,7 +149,8 @@ def fixed_commands(catalog):
     result = [command('apk-version', ['/sbin/apk','--version']), command('apk-help', ['/sbin/apk','--help'])]
     result += [command('apk-help-'+name, ['/sbin/apk',name,'--help']) for name in ('add','query','fetch','verify')]
     result += [command('apk-update', apk(['update'], offline=False, update=True), 45),
-               command('apk-query', apk(['query','--world','--format','json','--fields',FIELDS,*catalog['constraints']],offline=False)),
+               command('apk-installed-before', apk(['query','--installed','--format','json','--fields',FIELDS,*sorted(catalog['installed_names'])])),
+               command('apk-query', apk(['query','--world','--format','json','--fields',DISCOVERY_FIELDS,*catalog['constraints']],offline=False)),
                command('apk-simulate', apk(['--simulate','add',*catalog['constraints']],offline=False))]
     interpreters = dict(sh='/bin/sh',git='/bin/sh',bash='/bin/bash',python='/usr/bin/python3',node='/usr/bin/node',npm='/bin/sh',pip='/bin/sh')
     suffixes = dict(python='py',node='js')
@@ -263,10 +265,12 @@ def qualify_solver(data, catalog):
         for field,key in [('file-size','archiveBytesFromMetadata'),('installed-size','installedBytesFromMetadata')]:
             value = row.get(field,0)  # Original serializer omits numeric zero.
             require(type(value) is int and value >= 0 and value == expected[key], 'solver size differs: '+name)
+        # Original apk treats status as installed-only and returns1 when it is
+        # requested for a new package. The separate original --installed query
+        # must verify all initial statuses before this solution can admit fetch.
+        require('status' not in row, 'discovery contains an unrequested installed-only status field')
         if name in catalog['installed_names']:
-            require(row.get('status') == ['installed'], 'initial package is not intact in original solution')
             continue
-        require(row.get('status',[]) == [], 'new package is unexpectedly installed or broken')
         url = 'https://dl-cdn.alpinelinux.org/alpine/v3.25/'+expected['repository']+'/aarch64/'+name+'-'+expected['version']+'.apk'
         require(row.get('download-url') == url, 'unqualified package download location')
         new.append(expected)
