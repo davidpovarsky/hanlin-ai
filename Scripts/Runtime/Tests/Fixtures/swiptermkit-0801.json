@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-runtime-monitor",
+  "repository": "https://github.com/swipt-automation/SwiptermKit",
+  "sourceRevision": "fa890771f27f9d64760afdaa8b8926522be621ea",
+  "mode": "monitor-only",
+  "productDependency": false,
+  "automaticPromotion": false,
+  "otaCodeUpdates": false,
+  "release": {
+    "tag": "0.2.2026120801",
+    "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+    "binaryTag": "binary.2efe5362f42b",
+    "binaryTagRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+    "immutable": false
+  },
+  "components": [
+    {
+      "id": "runtime-library",
+      "kind": "archive",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwipterm.xcframework.zip",
+      "sha256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
+      "sizeBytes": 24403537,
+      "license": "GPL-3.0-or-later; complete dependency closure requires review",
+      "checksumOrigin": "Official release Package.swift and GitHub asset digest; exact bytes independently checked in the internal POC lane"
+    },
+    {
+      "id": "kernel-framework",
+      "kind": "archive",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwiptermKernel.xcframework.zip",
+      "sha256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
+      "sizeBytes": 30842711,
+      "license": "Kernel and bundled components retain original licenses; linking review open",
+      "checksumOrigin": "Official release Package.swift and GitHub asset digest; exact bytes independently checked in the internal POC lane"
+    },
+    {
+      "id": "kernel-source",
+      "kind": "git",
+      "repository": "https://github.com/swipt-automation/swipterm-kernel",
+      "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+      "version": "6.12.120",
+      "license": "GPL-2.0-only WITH Linux-syscall-note",
+      "note": "Pin verified in exact official binary producer05619decd1b7af167232d589cbd9081931d2ad51; this is not proof of published binary correspondence."
+    },
+    {
+      "id": "e2fsprogs",
+      "kind": "unresolved",
+      "version": "1.47.4",
+      "sha256": null,
+      "revision": null,
+      "license": "Dependency license closure NOT_RUN",
+      "reason": "Official1.47.4 archive independently SHA/signature verified in POC evidence, but complete native dependency licensing/source-build admission is pending. No product pin admitted."
+    },
+    {
+      "id": "rootfs",
+      "kind": "unresolved",
+      "sha256": null,
+      "revision": null,
+      "license": "Guest image/package license inventory NOT_RUN",
+      "reason": "No immutable audited rootfs image and complete package manifest admitted for either Hanlin consumer"
+    }
+  ],
+  "gates": {
+    "license": {
+      "status": "BLOCKED",
+      "reason": "No compatible distribution model or alternate grant established; kernel/wrapper linking and trademark conditions require review"
+    },
+    "sourceToBinary": {
+      "status": "IN_PROGRESS",
+      "reason": "Exact original producer source and authenticated e2fsprogs input identified; isolated producer operation prepared in existing CI. Actual source build receipt remains pending."
+    },
+    "nativePOC": {
+      "status": "EXECUTED_PASS",
+      "reason": "Canonical original macOS JITless native-kernel probe passed all11 concrete checks plus completion on exact R4 source/binary. This observation does not pass physical-device, distribution or Hanlin consumer acceptance.",
+      "evidencePath": "Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json",
+      "evidenceSHA256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e"
+    },
+    "guestBoundaries": {
+      "status": "IN_PROGRESS",
+      "reason": "Controlled readonly mount/path-escape fixtures and guest loopback passed in canonical POC. Full hostile guest, outbound-network, resource and two-consumer boundary acceptance remain open."
+    },
+    "physicalDevice": {
+      "status": "NOT_RUN",
+      "reason": "Both Mac inventories contain simulated records only; physical iPhone/iPad execution has not occurred."
+    },
+    "updateRollback": {
+      "status": "NOT_RUN",
+      "reason": "A source-metadata rollback fixture is not native binary/guest-data update and rollback acceptance"
+    }
+  },
+  "task": "https://app.asana.com/0/0/1221274717712143",
+  "master": "https://app.asana.com/0/0/1221274717260888"
+}

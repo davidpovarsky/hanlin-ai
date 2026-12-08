@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -10,8 +11,11 @@ import { dependencyImpact, evaluateUpdate } from '../dependency-update-policy.mj
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const sourceInventory = JSON.parse(await readFile(new URL('../upstream-sources.json', import.meta.url), 'utf8'));
-const source = sourceInventory.sources.find(s => s.repository === 'https://github.com/swipt-automation/SwiptermKit');
-const original = JSON.parse(await readFile(new URL('../UpstreamCandidates/swiptermkit.json', import.meta.url), 'utf8'));
+const registrySource = sourceInventory.sources.find(s => s.repository === 'https://github.com/swipt-automation/SwiptermKit');
+const registryCandidate = JSON.parse(await readFile(new URL('../UpstreamCandidates/swiptermkit.json', import.meta.url), 'utf8'));
+// This historical candidate and its original R5 receipt must not follow the latest registry revision.
+const original = JSON.parse(await readFile(new URL('./Fixtures/swiptermkit-0801.json', import.meta.url), 'utf8'));
+const source = {...registrySource, revision: original.sourceRevision};
 const candidatePath = 'Scripts/Runtime/UpstreamCandidates/swiptermkit.json';
 
 async function fixture(t, src=source, manifest=original) {
@@ -20,8 +24,10 @@ async function fixture(t, src=source, manifest=original) {
   await mkdir(join(root, dirname(candidatePath)), {recursive:true});
   await writeFile(join(root, 'Scripts/Runtime/upstream-sources.json'), JSON.stringify({schemaVersion:1,sources:[src]}));
   await writeFile(join(root, candidatePath), JSON.stringify(manifest));
-  for (const gate of Object.values(original.gates)) {
+  for (const gate of Object.values(manifest.gates)) {
     if (!gate.evidencePath) continue;
+    if (!/^[A-Za-z0-9_./-]+$/.test(gate.evidencePath)
+        || gate.evidencePath.split('/').some(p => !p || p === '.' || p === '..')) continue;
     await mkdir(join(root, dirname(gate.evidencePath)), {recursive:true});
     await writeFile(join(root, gate.evidencePath), await readFile(join(repoRoot, gate.evidencePath)));
   }
@@ -36,7 +42,11 @@ test('original registry exposes one monitor and never claims native/distribution
   assert.equal(r.monitors[0].distributionAllowed, false);
   assert.equal(r.monitors[0].nativeAcceptanceVerified, false);
   assert.match(r.monitors[0].manifestSHA256, /^[a-f0-9]{64}$/);
-  assert.equal(original.components.find(c => c.id === 'rootfs').kind, 'unresolved');
+  assert.equal(registryCandidate.components.find(c => c.id === 'rootfs').kind, 'unresolved');
+  assert.equal(r.monitors[0].reportedGates.nativePOC.status, registryCandidate.gates.nativePOC.status);
+  if (registryCandidate.gates.nativePOC.status === 'NOT_RUN') {
+    assert.ok(r.monitors[0].evidenceChecks.every(check => check.gate !== 'nativePOC'));
+  }
 });
 
 test('original four non-native source records retain their existing metadata', async t => {
@@ -154,13 +164,103 @@ test('a real isolated metadata update fails on drift then rolls back exact origi
 });
 
 
-test('reported native observation has exact retained content without promoting acceptance', async () => {
-  const monitor = (await loadUpstreamSourceMonitors(repoRoot)).monitors[0];
+test('historical 0801 native observation is bound to its exact R5 release without promoting acceptance', async t => {
+  const root = await fixture(t);
+  const monitor = (await loadUpstreamSourceMonitors(root)).monitors[0];
   assert.equal(monitor.reportedGates.nativePOC.status, 'EXECUTED_PASS');
   assert.equal(monitor.evidenceChecks.length, 1);
-  assert.equal(monitor.evidenceChecks[0].result, 'CONTENT_HASH_VERIFIED');
+  assert.equal(monitor.evidenceChecks[0].result, 'CONTENT_HASH_AND_RELEASE_VERIFIED');
+  assert.equal(monitor.evidenceChecks[0].releaseRevision, original.release.revision);
+  assert.notEqual(monitor.sourceRevision, monitor.evidenceChecks[0].releaseRevision);
   assert.equal(monitor.distributionAllowed, false);
   assert.equal(monitor.nativeAcceptanceVerified, false);
+  assert.equal(monitor.automaticPromotion, false);
+  assert.equal(monitor.productDependency, false);
+});
+
+for (const status of ['EXECUTED_PASS', 'REUSED_VERIFIED_PASS']) {
+  test('0802 cannot inherit hash-valid 0801 R5 evidence as ' + status, async t => {
+    const changed = structuredClone(original);
+    changed.release.tag = '0.2.2026120802';
+    // Synthetic distinct identity: this test makes no claim about the current official 0802 ref.
+    changed.release.revision = 'a'.repeat(40);
+    changed.gates.nativePOC.status = status;
+    const root = await fixture(t, source, changed);
+    const bytes = await readFile(join(root, changed.gates.nativePOC.evidencePath));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), changed.gates.nativePOC.evidenceSHA256);
+    assert.equal(JSON.parse(bytes).upstream_revision, original.release.revision);
+    await assert.rejects(loadUpstreamSourceMonitors(root), /native POC evidence release revision mismatch/);
+  });
+}
+
+test('reused native observation requires the same explicit release identity and never grants acceptance', async t => {
+  const changed = structuredClone(original);
+  changed.gates.nativePOC.status = 'REUSED_VERIFIED_PASS';
+  const root = await fixture(t, source, changed);
+  const monitor = (await loadUpstreamSourceMonitors(root)).monitors[0];
+  assert.equal(monitor.evidenceChecks[0].releaseRevision, original.release.revision);
+  assert.equal(monitor.evidenceChecks[0].result, 'CONTENT_HASH_AND_RELEASE_VERIFIED');
+  assert.equal(monitor.nativeAcceptanceVerified, false);
+  assert.equal(monitor.distributionAllowed, false);
+  assert.equal(monitor.automaticPromotion, false);
+  assert.equal(monitor.productDependency, false);
+});
+
+test('an opaque reused observation is refused without a supported release-bound receipt schema', async t => {
+  const changed = structuredClone(original);
+  changed.gates.physicalDevice = {...changed.gates.nativePOC, status: 'REUSED_VERIFIED_PASS'};
+  const root = await fixture(t, source, changed);
+  await assert.rejects(loadUpstreamSourceMonitors(root), /reused observation requires a supported release-bound receipt: physicalDevice/);
+});
+
+for (const [label, change, error] of [
+  ['unknown receipt schema', r => r.schema_version = 2, /canonical executed pass/],
+  ['failed receipt status', r => r.status = 'FAILED', /canonical executed pass/],
+  ['unexecuted receipt status', r => r.status = 'NOT_RUN', /canonical executed pass/],
+  ['noncanonical native result', r => r.canonical_full_native_probe_passed = false, /canonical executed pass/],
+  ['truthy native result', r => r.canonical_full_native_probe_passed = 'true', /canonical executed pass/],
+  ['missing canonical result', r => delete r.canonical_full_native_probe_passed, /canonical executed pass/],
+  ['missing release identity', r => delete r.upstream_revision, /release revision mismatch/],
+  ['monitor head used as release identity', r => r.upstream_revision = source.revision, /release revision mismatch/]
+]) test('hash-valid native evidence rejects ' + label, async t => {
+  const changed = structuredClone(original);
+  const gate = changed.gates.nativePOC;
+  const receipt = JSON.parse(await readFile(join(repoRoot, gate.evidencePath), 'utf8'));
+  change(receipt);
+  const bytes = JSON.stringify(receipt);
+  gate.evidenceSHA256 = createHash('sha256').update(bytes).digest('hex');
+  const root = await fixture(t, source, changed);
+  await writeFile(join(root, gate.evidencePath), bytes);
+  await assert.rejects(loadUpstreamSourceMonitors(root), error);
+});
+
+test('hash-valid native evidence must parse as a canonical JSON receipt', async t => {
+  const changed = structuredClone(original);
+  const gate = changed.gates.nativePOC, bytes = 'not a JSON receipt';
+  gate.evidenceSHA256 = createHash('sha256').update(bytes).digest('hex');
+  const root = await fixture(t, source, changed);
+  await writeFile(join(root, gate.evidencePath), bytes);
+  await assert.rejects(loadUpstreamSourceMonitors(root), /native POC evidence must be a JSON receipt/);
+});
+
+test('a latest candidate with NOT_RUN gates loads without borrowing the historical receipt', async t => {
+  const latest = structuredClone(original);
+  latest.sourceRevision = 'b'.repeat(40);
+  latest.release.tag = '0.2.2026120802';
+  latest.release.revision = 'c'.repeat(40);
+  for (const [key, gate] of Object.entries(latest.gates)) {
+    if (key !== 'license') gate.status = 'NOT_RUN';
+    delete gate.evidencePath;
+    delete gate.evidenceSHA256;
+  }
+  const root = await fixture(t, {...source, revision: latest.sourceRevision}, latest);
+  await assert.rejects(readFile(join(root, original.gates.nativePOC.evidencePath)), /ENOENT/);
+  const monitor = (await loadUpstreamSourceMonitors(root)).monitors[0];
+  assert.equal(monitor.reportedGates.nativePOC.status, 'NOT_RUN');
+  assert.deepEqual(monitor.evidenceChecks, []);
+  assert.equal(monitor.nativeAcceptanceVerified, false);
+  assert.equal(monitor.distributionAllowed, false);
+  assert.equal(monitor.automaticPromotion, false);
 });
 
 test('reported pass cannot reference a missing retained receipt', async t => {

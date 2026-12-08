@@ -65,11 +65,14 @@ export function validateNativeMonitor(source, manifest) {
 }
 
 
-async function verifyReportedGateEvidence(root, gates) {
+async function verifyReportedGateEvidence(root, gates, release) {
   const checks = [];
   const canonicalRoot = await realpath(resolve(root));
   for (const [key, gate] of Object.entries(gates)) {
     if (!['EXECUTED_PASS', 'REUSED_VERIFIED_PASS'].includes(gate.status)) continue;
+    if (gate.status === 'REUSED_VERIFIED_PASS' && key !== 'nativePOC') {
+      fail('reused observation requires a supported release-bound receipt: ' + key);
+    }
     const name = gate.evidencePath;
     if (typeof name !== 'string' || !/^[A-Za-z0-9_./-]+$/.test(name)
         || isAbsolute(name) || name.split('/').some(p => !p || p === '.' || p === '..')) fail('unsafe gate evidence path: ' + key);
@@ -81,19 +84,37 @@ async function verifyReportedGateEvidence(root, gates) {
     if (!info.isFile() || info.isSymbolicLink() || info.size < 1 || info.size > limit) fail('gate evidence must be a bounded regular file: ' + key);
     const handle = await open(path, 'r');
     const hash = createHash('sha256');
+    const chunks = key === 'nativePOC' ? [] : null;
     let total = 0;
     try {
       for await (const chunk of handle.createReadStream({ autoClose: false, highWaterMark: 65536 })) {
         total += chunk.length;
         if (total > limit || total > info.size) fail('gate evidence grew during read: ' + key);
         hash.update(chunk);
+        chunks?.push(chunk);
       }
     } finally {
       await handle.close();
     }
     if (total !== info.size || hash.digest('hex') !== gate.evidenceSHA256) fail('gate evidence hash or size mismatch: ' + key);
+    let releaseRevision;
+    if (chunks) {
+      let receipt;
+      try { receipt = JSON.parse(Buffer.concat(chunks, total).toString('utf8')); }
+      catch { fail('native POC evidence must be a JSON receipt'); }
+      if (receipt?.schema_version !== 1 || receipt.status !== 'EXECUTED_PASS'
+          || receipt.canonical_full_native_probe_passed !== true) {
+        fail('native POC evidence must report a canonical executed pass');
+      }
+      if (receipt.upstream_revision !== release.revision) fail('native POC evidence release revision mismatch');
+      releaseRevision = receipt.upstream_revision;
+    }
     checks.push({ gate: key, path: name, sha256: gate.evidenceSHA256, bytes: total,
-      result: 'CONTENT_HASH_VERIFIED', limitation: 'Content binding only; no independent issuer or product admission is inferred.' });
+      result: releaseRevision ? 'CONTENT_HASH_AND_RELEASE_VERIFIED' : 'CONTENT_HASH_VERIFIED',
+      ...(releaseRevision ? { releaseRevision } : {}),
+      limitation: releaseRevision
+        ? 'Content and declared release identity only; no independent issuer, binary equivalence or product admission is inferred.'
+        : 'Content binding only; no independent issuer or product admission is inferred.' });
   }
   return checks;
 }
@@ -119,7 +140,7 @@ export async function loadUpstreamSourceMonitors(root = process.cwd()) {
     if (isAbsolute(child) || child.startsWith('..') || child.split(sep).join('/') !== source.candidateManifest) fail('candidate escaped its source directory');
     const bytes = await readFile(path);
     const monitor = validateNativeMonitor(source, JSON.parse(bytes));
-    const evidenceChecks = await verifyReportedGateEvidence(root, monitor.reportedGates);
+    const evidenceChecks = await verifyReportedGateEvidence(root, monitor.reportedGates, monitor.release);
     monitors.push({ ...monitor, evidenceChecks, manifestPath: source.candidateManifest,
       manifestSHA256: createHash('sha256').update(bytes).digest('hex') });
   }
