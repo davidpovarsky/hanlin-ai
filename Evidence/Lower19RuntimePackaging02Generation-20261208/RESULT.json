@@ -1,0 +1,223 @@
+{
+  "runtimePackagingNamespace": "runtime-packaging02",
+  "fixturePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "runtimePackagingBindingSHA256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+  "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+  "projectOnlyGeneration": true,
+  "generationPostflightPassed": true,
+  "generatedProjectFiles": [
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "mode": 420,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "mode": 420,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "mode": 420,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "buildGenerationResultSHA256": null,
+  "buildGenerationRunUUID": null,
+  "buildProjectFiles": null,
+  "buildPostflightPassed": true,
+  "postflightResourcePassed": true,
+  "unsignedBuild06ProductsUnchanged": true,
+  "purpose": "Original Xcode adhoc runtime packaging; tests and device actions zero",
+  "cachedInputsUnchanged": true,
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixtureManifestSHA256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+  "phase": "generate",
+  "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+  "argv": [
+    "/opt/homebrew/bin/xcodegen",
+    "generate",
+    "--spec",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host/project.yml",
+    "--project",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 402715.792766,
+  "finishedAtUTC": "2026-12-08T07:45:28.535689+00:00",
+  "elapsedSeconds": 0.6506949999602512,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/presentation_sdk",
+    "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+    "phase": "generate",
+    "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+    "guardianPID": 99747,
+    "parentPID": 99713,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 402745.792766,
+    "startClock": 402715.792766,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 402715.856437,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 402715.931429,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 99748,
+    "targetPGID": 99748,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T07:45:28.023881+00:00",
+    "elapsedSeconds": 0.13872199994511902
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "privateSpecRemoved": true,
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+      "atUTC": "2026-12-08T07:45:27.943993+00:00",
+      "clock": 402715.85183,
+      "deadlineClock": 402745.792766,
+      "guardianPID": 99747
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+      "atUTC": "2026-12-08T07:45:27.948730+00:00",
+      "clock": 402715.856361,
+      "pid": 99748,
+      "pgid": 99748
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+      "atUTC": "2026-12-08T07:45:28.023899+00:00",
+      "clock": 402715.931494,
+      "report": {
+        "owner": "/root/presentation_sdk",
+        "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+        "phase": "generate",
+        "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+        "guardianPID": 99747,
+        "parentPID": 99713,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 402745.792766,
+        "startClock": 402715.792766,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 402715.856437,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 402715.931429,
+            "childReturnCode": 0
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 99748,
+        "targetPGID": 99748,
+        "childReturnCode": 0,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T07:45:28.023881+00:00",
+        "elapsedSeconds": 0.13872199994511902
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T07:45:28.030799+00:00",
+      "ownAllocatedBytes": 673939456,
+      "ownFiles": 2052,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 11302281216,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4901.81M  free = 1242.19M  (encrypted)",
+      "swapouts": 23868480,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5368.\nPages active:                                 265857.\nPages inactive:                               264594.\nPages speculative:                               236.\nPages throttled:                                   0.\nPages wired down:                             290086.\nPages purgeable:                                3682.\n\"Translation faults\":                    24890507921.\nPages copy-on-write:                       591523855.\nPages zero filled:                       15041126003.\nPages reactivated:                         968637980.\nPages purged:                               64150434.\nFile-backed pages:                            215919.\nAnonymous pages:                              314768.\nPages stored in compressor:                   578087.\nPages occupied by compressor:                 188907.\nDecompressions:                           1012797153.\nCompressions:                             1423618852.\nPageins:                                   799418984.\nPageouts:                                    3107883.\nSwapins:                                    19607664.\nSwapouts:                                   23868480.\n",
+      "uid": 501,
+      "uidProcesses": 1913,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 753,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4423057408,
+      "globalProcesses": 2131,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1869,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates.",
+      "boundedProbeProgress": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":6e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.034141}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.034169}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.034185}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.034191}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.036976}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.037025}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.039444}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.039482}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.041814}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.042271}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.044546}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.04459}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.08831}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.088345}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.091121}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.091172}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.101453}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.1017}\n"
+    },
+    {
+      "utc": "2026-12-08T07:45:28.475563+00:00",
+      "ownAllocatedBytes": 673988608,
+      "ownFiles": 2058,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 11302285312,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4901.81M  free = 1242.19M  (encrypted)",
+      "swapouts": 23868480,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5561.\nPages active:                                 265770.\nPages inactive:                               264629.\nPages speculative:                               236.\nPages throttled:                                   0.\nPages wired down:                             289949.\nPages purgeable:                                3683.\n\"Translation faults\":                    24890522279.\nPages copy-on-write:                       591525211.\nPages zero filled:                       15041129835.\nPages reactivated:                         968637980.\nPages purged:                               64150434.\nFile-backed pages:                            215924.\nAnonymous pages:                              314711.\nPages stored in compressor:                   578047.\nPages occupied by compressor:                 188903.\nDecompressions:                           1012797193.\nCompressions:                             1423618852.\nPageins:                                   799419007.\nPageouts:                                    3107883.\nSwapins:                                    19607664.\nSwapouts:                                   23868480.\n",
+      "uid": 501,
+      "uidProcesses": 1910,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 756,
+      "ownGroupID": 99748,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4426792960,
+      "globalProcesses": 2128,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1872,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates.",
+      "boundedProbeProgress": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":3e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.02695}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.026963}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.026977}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.026983}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.029714}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.029757}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.031917}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.031943}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.033978}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.034364}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.036532}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.036567}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.079371}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.079397}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.082031}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.082067}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.089951}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.090197}\n"
+    }
+  ],
+  "errors": [],
+  "originalSourceUnchanged": true,
+  "nativeTestsExecuted": 0,
+  "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
+}

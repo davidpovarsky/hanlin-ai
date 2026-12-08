@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "stageScriptSHA256": "5c8d488fa977cc28099f131ff0651b4991d16987a03ede44c64d4278970d6fa9",
+  "stageTemplateSHA256": "d21df432b3182be2801441eca52a75437922d8c44c29a175ff2642bd1d4ea21c",
+  "packetSHA256": "1a1cebd6fd0f1abea7ce1e62c7505e24b546a43a6ea654737f345d744781c205",
+  "stagePeerReserveBytes": 4294967296,
+  "stageTemplateMaterialization": "Replace only the two explicit template placeholders using this exact compressed packet base64 and the recorded peer reserve. The packet contains reviewed controller/overlay metadata;174 unchanged fixture files are verified and copied from the original local fixture.",
+  "originalSourceRows": 159,
+  "fullFixturePayloads": 175,
+  "reusedProductCopies": 0,
+  "actualGeneratorCommand": [
+    "/opt/homebrew/bin/xcodegen",
+    "generate",
+    "--spec",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host/project.yml",
+    "--project",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host"
+  ],
+  "testOrDeviceActions": 0
+}

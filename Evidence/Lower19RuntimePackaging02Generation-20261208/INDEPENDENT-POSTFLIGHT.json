@@ -1,0 +1,72 @@
+{
+  "utc": "2026-12-08T07:47:04.181538+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "ACTUAL_ORIGINAL_GENERATION_COMPLETE_BUILD_REMAINS_LOCKED",
+  "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+  "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+  "postflightResourceSHA256": "a0252e96fa8ebe25f029830a4d619159ef1435674b1bd279fe808861d4c7e211",
+  "originalSourceRows": 159,
+  "fixturePayloadsVerified": 175,
+  "cachedReusedAndLookupAndUnsignedProductsUnchanged": true,
+  "generatedProjectFiles": [
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "mode": 420,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "mode": 420,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "mode": 420,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "sameAsOldUnsignedProject": true,
+  "closures": [
+    {
+      "pid": 99486,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 99713,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 99747,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 99748,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    }
+  ],
+  "privateSpecAbsent": true,
+  "newDerivedDataAbsent": true,
+  "buildAuthorized": false,
+  "testsExecuted": 0,
+  "deviceActions": 0,
+  "nativeSeconds": 0.13872199994511902,
+  "controllerSeconds": 0.6506949999602512,
+  "retainedFinalResource": {
+    "utc": "2026-12-08T07:45:28.475563+00:00",
+    "freeBytes": 11302285312,
+    "ownAllocatedBytes": 673988608,
+    "pressure": 1,
+    "availablePagesEstimateBytes": 4426792960,
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "observedOwnCompilerPIDs": [],
+    "swapouts": 23868480
+  }
+}

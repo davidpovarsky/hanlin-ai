@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "owner": "/root",
+  "status": "CONDITIONAL_ONE_GENERATION_PHASE_ADMISSION_NOT_A_RESULT",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "scope": "One immutable packaging02 staging and one original XcodeGen generation only. Build remains false until the actual generation result and three-file project are independently reviewed.",
+  "reviewedRunnerSHA256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0",
+  "frozenConfigSHA256": "f740a81d7875a3794eb4eb527fea4903f0d5c0bb1aadbe64f579844cf865c740",
+  "planSHA256": "1f70ee19d34b305ff32679ca0b788dad48df63c10b6968dd61c122627b1d5c9c",
+  "peerReviewSHA256": "f80f216e1721bd8833c6fd98aeb2ac030fa32c39f0f25c1e75daa5481e547734",
+  "focusedSourceChecksSHA256": "ce9f8674e13afafd271b9fd8880a9461fb2208757c0561d42b66682333421328",
+  "focusedSourceMethods": 6,
+  "focus": "Generation flag and accepted actual RESULT plus exact three-file pre/post fence; no original native tests repeated.",
+  "failedPackaging01": {
+    "resultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+    "rootClosureSHA256": "241db105113df2eccdbcdf471ec7d20c61da48818dd19d662c9c578ed3d05932",
+    "git": "7cc4de6881202a865960fcb1533c9b1e48837e36",
+    "preserved": true
+  },
+  "allowedConfigChanges": {
+    "nativeGenerationAuthorized": true,
+    "nativeBuildAuthorized": false,
+    "acceptedGeneration": "Must remain null/null/empty; actual generation cannot be fabricated",
+    "purpose": "May identify this exact one-phase admission; controller/source hashes unchanged"
+  },
+  "sourceControls": {
+    "originalSourceFiles": 159,
+    "fixturePayloads": 175,
+    "fixtureManifest": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+    "resourceHelper": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb",
+    "protectedUnsignedProducts": 40,
+    "reusedProducts": 57,
+    "lookupHeaders": 80,
+    "preserveOldFixtureAndFailedOutputs": true
+  },
+  "resources": {
+    "nativeSeconds": 30,
+    "ownAbsoluteNamespaceCeilingBytes": 2147483648,
+    "phaseForecastBytes": 2147483648,
+    "forecastQualification": "Conservative full existing controller envelope for this short phase, not measured new allocation; no additional Lower build reserved.",
+    "osMarginBytes": 4294967296,
+    "peerFloorBytes": 4294967296,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "ownRSSCeilingBytes": 2147483648,
+    "maximumNewSwapoutBytes": 67108864,
+    "pressureRequired": 1,
+    "pairedOriginalProbeAndMonitoringStillRequired": true
+  },
+  "peers": {
+    "observedSource": "Original inbox read at boundary following 07:33 paired capacity observation.",
+    "floorBasis": "Cherri next original BFT1GiB + Lorvex next original Interaction2GiB +1GiB contingency, prospective not reported active.",
+    "closed": [
+      "Cherri retention88fac; original Core retention envelope released",
+      "GSD restore e6ad reported closed by94b6; next native4GiB last reported unadmitted",
+      "VReader Mac2 zero per6eb876; Mac1 pack belongs to another host",
+      "Our Share stage02 failed before copy/native28bc and process closure6366; allocation0",
+      "Our Lower packaging01 closedca167; previous build/packaging growth released"
+    ],
+    "newAdmissions": "Add any newly reported actual peer envelope to the fresh CLI reserve before dispatch; no count-based idle-host gate.",
+    "otherOwnPhases": "Share stage03/build01 and source59 Mac phases remain unadmitted until this short generation closes. This is sequencing of our own allocations, not a host reservation."
+  },
+  "observation": {
+    "scope": "Read-only capacity observation, no native/staging authorization",
+    "utc": "2026-12-08T07:33:31.021823+00:00",
+    "samples": [
+      {
+        "utc": "2026-12-08T07:33:31.022015+00:00",
+        "disk": {
+          "total": 494384795648,
+          "used": 482819694592,
+          "free": 11565101056
+        },
+        "pressure": {
+          "code": 0,
+          "out": "1\n"
+        },
+        "vm": {
+          "code": 0,
+          "out": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4309.\nPages active:                                 311319.\nPages inactive:                               231851.\nPages speculative:                               610.\nPages throttled:                                   0.\nPages wired down:                             296898.\nPages purgeable:                                4445.\n\"Translation faults\":                    24867966779.\nPages copy-on-write:                       590915523.\nPages zero filled:                       15032039586.\nPages reactivated:                         967719525.\nPages purged:                               64038033.\nFile-backed pages:                            165561.\nAnonymous pages:                              378219.\nPages stored in compressor:                   523118.\nPages occupied by compressor:                 170061.\nDecompressions:                           1011907148.\nCompressions:                             1422084848.\nPageins:                                   798652960.\nPageouts:                                    3105694.\nSwapins:                                    19607021.\nSwapouts:                                   23868480.\n"
+        },
+        "swap": {
+          "code": 0,
+          "out": "vm.swapusage: total = 6144.00M  used = 4917.81M  free = 1226.19M  (encrypted)\n"
+        }
+      },
+      {
+        "utc": "2026-12-08T07:33:32.075923+00:00",
+        "disk": {
+          "total": 494384795648,
+          "used": 482819760128,
+          "free": 11565035520
+        },
+        "pressure": {
+          "code": 0,
+          "out": "1\n"
+        },
+        "vm": {
+          "code": 0,
+          "out": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4993.\nPages active:                                 308940.\nPages inactive:                               233757.\nPages speculative:                               511.\nPages throttled:                                   0.\nPages wired down:                             296795.\nPages purgeable:                                4445.\n\"Translation faults\":                    24867993135.\nPages copy-on-write:                       590916820.\nPages zero filled:                       15032043605.\nPages reactivated:                         967719525.\nPages purged:                               64038037.\nFile-backed pages:                            165060.\nAnonymous pages:                              378148.\nPages stored in compressor:                   523098.\nPages occupied by compressor:                 170052.\nDecompressions:                           1011907161.\nCompressions:                             1422084848.\nPageins:                                   798652963.\nPageouts:                                    3105694.\nSwapins:                                    19607021.\nSwapouts:                                   23868480.\n"
+        },
+        "swap": {
+          "code": 0,
+          "out": "vm.swapusage: total = 6144.00M  used = 4917.81M  free = 1226.19M  (encrypted)\n"
+        }
+      }
+    ]
+  },
+  "conditions": [
+    "Preserve all original source, products, failed receipts and old controller namespaces.",
+    "Stage only into new owned fixture-runtime-packaging02 and controller-runtime-packaging02 with exact manifest and explicitly recorded mode mapping.",
+    "Fresh original resource probes, exact source/cache/product/codeSign hash guards and latest original inbox determine actual dispatch; this observation is not reused as future capacity.",
+    "On failure retain evidence and close all own workers; no automatic retry.",
+    "Return complete actual generation RESULT, exact generated three-file bytes/modes/hashes, source unchanged checks and strict PID/PGID closure before any build activation."
+  ],
+  "nativeTestsExecuted": 0,
+  "simulatorActionsAuthorized": false,
+  "signingOrBuildAuthorized": false,
+  "automaticRetry": false,
+  "recordedAtUTC": "2026-12-08T07:35:59.319458+00:00"
+}

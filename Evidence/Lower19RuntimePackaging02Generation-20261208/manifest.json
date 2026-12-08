@@ -1,0 +1,159 @@
+{
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T07:54:16.592869+00:00",
+  "status": "ACTUAL_GENERATION_ONLY_NO_BUILD_OR_RUNTIME_CLAIM",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "branchParent": "ad5f6132c07eb605353882d0c7be61979cb07dc6",
+  "files": [
+    {
+      "path": "CONFIG-ADMISSION.patch",
+      "bytes": 1688,
+      "mode": 420,
+      "sha256": "94b8e81896416c25af339d4d5a8df4c185af552ca491f806d30ea6946db54f09",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-generation-admission01/CONFIG-ADMISSION.patch"
+    },
+    {
+      "path": "CONFIG-REVIEW.json",
+      "bytes": 723,
+      "mode": 420,
+      "sha256": "f4f3a1cf0ce37679a3a835ae3c33c5a92af11dcbef691b4e9c598735403c4175",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-generation-admission01/CONFIG-REVIEW.json"
+    },
+    {
+      "path": "DISPATCH.py",
+      "bytes": 1516,
+      "mode": 420,
+      "sha256": "32a4d2d883e6f1bc284eab677653fece343a123c54cc2e5565eedebf19f7dc94",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/DISPATCH.py"
+    },
+    {
+      "path": "EXECUTION-RECIPE.json",
+      "bytes": 1146,
+      "mode": 420,
+      "sha256": "6dd51511eddc897f41ddf9d9a3a8aa6bac1b5178b91a978e9a5a9a3501f0ba59",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/EXECUTION-RECIPE.json"
+    },
+    {
+      "path": "GENERATION-RUN-CONFIG.json",
+      "bytes": 4085,
+      "mode": 420,
+      "sha256": "2658fdae9071cabc7edcfcecb3541fdcd6023f1a2dec5a8b9e6fd111852b848e",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/controller-runtime-packaging02/RUN_CONFIG.json"
+    },
+    {
+      "path": "INDEPENDENT-POSTFLIGHT.json",
+      "bytes": 2281,
+      "mode": 420,
+      "sha256": "d669bec9ee7781a49d2c7a2829887a91e20c3da871301e7008ebfbefc690b880",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/PACKAGING02-GENERATION-POSTFLIGHT.json"
+    },
+    {
+      "path": "INTAKE.json",
+      "bytes": 652,
+      "mode": 420,
+      "sha256": "10966ce1f500f5269f21c12d6884b3b368da9672f701225f8acdfab0e4db0899",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/INTAKE.json"
+    },
+    {
+      "path": "NATIVE-MANIFEST.json",
+      "bytes": 5957,
+      "mode": 420,
+      "sha256": "6f536a5ca49f30be1a7a138a49c2363fb1572b99364f98c4ec892ee60a707be3",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/manifest.json"
+    },
+    {
+      "path": "OWNER-STAGE-SNAPSHOT.json",
+      "bytes": 8634,
+      "mode": 420,
+      "sha256": "a6a6b53bb034bf33dae7a5b7e2bb6fe33265e51b78e79f9e33f2c27011da0348",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-generation-admission01/OWNER-STAGE-SNAPSHOT.json"
+    },
+    {
+      "path": "POSTFLIGHT-RESOURCE.json",
+      "bytes": 4029,
+      "mode": 420,
+      "sha256": "a0252e96fa8ebe25f029830a4d619159ef1435674b1bd279fe808861d4c7e211",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/POSTFLIGHT-RESOURCE.json"
+    },
+    {
+      "path": "RAW-SENTINEL-JOB.json",
+      "bytes": 2042,
+      "mode": 420,
+      "sha256": "6d9aef1ea60a7755ee7a33bcc257c1c0aec0a326a992507456524cd7a7cf8cf1",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/RAW-SENTINEL-JOB.json"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1881,
+      "mode": 436,
+      "sha256": "373e7e85159f54f749f3c26e10047bc8c8015fff3193ac52555f3457cc383d7a",
+      "sourcePath": "authored acceptance scope"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 13914,
+      "mode": 420,
+      "sha256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/RESULT.json"
+    },
+    {
+      "path": "STAGE-TEMPLATE.py",
+      "bytes": 9634,
+      "mode": 420,
+      "sha256": "d21df432b3182be2801441eca52a75437922d8c44c29a175ff2642bd1d4ea21c",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/STAGE-TEMPLATE.py"
+    },
+    {
+      "path": "STAGE.json",
+      "bytes": 79757,
+      "mode": 420,
+      "sha256": "aaa64ef95b1f11ebba56bf115534d22b05fae229dfc75c228938de036ffe1146",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/STAGE-RUNTIME-PACKAGING02.json"
+    },
+    {
+      "path": "compact-proof.zip",
+      "bytes": 114974,
+      "mode": 420,
+      "sha256": "40cbff0fad92dd2370586f5c49f2993bb32c0cd8efa67bdd8e0775193766ca08",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/compact-proof.zip"
+    },
+    {
+      "path": "native.log",
+      "bytes": 240,
+      "mode": 420,
+      "sha256": "ac600b70490bceba3750e9fdd1282c62ec0c2c4cb8e81b608c23d4c624d1452c",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-generation01/Native/execution-runtime-packaging02-generate/native.log"
+    },
+    {
+      "path": "root-review/LOWER19-GENERATION-PEER-RECONCILIATION.json",
+      "bytes": 7428,
+      "mode": 436,
+      "sha256": "b9865909e4560dfb93a7db9a25cdc66806bcae2ee9764eb40d587320915c4aed",
+      "sourcePath": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/NativePhaseAdmission-20261208/LOWER19-GENERATION-PEER-RECONCILIATION.json"
+    },
+    {
+      "path": "root-review/LOWER19-GENERATION-ROOT-INTAKE.json",
+      "bytes": 2133,
+      "mode": 436,
+      "sha256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+      "sourcePath": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/NativePhaseAdmission-20261208/LOWER19-GENERATION-ROOT-INTAKE.json"
+    },
+    {
+      "path": "root-review/LOWER19-PACKAGING02-GENERATION-ADMISSION.json",
+      "bytes": 8191,
+      "mode": 436,
+      "sha256": "8e4fa8fdd7b1279067596a62db6142cd09f546f7ce7b8dadc7d2ad1e591796e4",
+      "sourcePath": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-GENERATION-ADMISSION.json"
+    },
+    {
+      "path": "source-packet.json.gz",
+      "bytes": 61302,
+      "mode": 420,
+      "sha256": "1a1cebd6fd0f1abea7ce1e62c7505e24b546a43a6ea654737f345d744781c205",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-generation-admission01/source-packet.json.gz"
+    }
+  ],
+  "nativeArchivePayloads": 27,
+  "runtimeTestsExecuted": 0,
+  "deviceActions": 0
+}

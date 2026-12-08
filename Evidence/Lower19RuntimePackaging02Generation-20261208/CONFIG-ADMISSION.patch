@@ -1,0 +1,26 @@
+--- f740/RUN_CONFIG.json
++++ generation-admission01/RUN_CONFIG.json
+@@ -73,17 +73,21 @@
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+   "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+-  "purpose": "SOURCE_ONLY_NOT_ADMITTED: separate explicit XcodeGen admission; build additionally requires an accepted actual generation receipt and exact three-file pre/post inventory. No tests or device actions.",
++  "purpose": "ROOT_ADMITTED_ONE_GENERATE30_ONLY: packaging02 exact project generation; build/test/device remain locked pending actual receipt and project review.",
+   "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+   "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+   "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+   "runtimePackagingBindingSHA256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+   "originalLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+-  "nativeGenerationAuthorized": false,
++  "nativeGenerationAuthorized": true,
+   "acceptedGeneration": {
+     "requiredResult": "execution-runtime-packaging02-generate/RESULT.json",
+     "resultSHA256": null,
+     "runUUID": null,
+     "generatedProjectFiles": []
++  },
++  "generationAdmissionReference": {
++    "sha256": "8e4fa8fdd7b1279067596a62db6142cd09f546f7ce7b8dadc7d2ad1e591796e4",
++    "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-GENERATION-ADMISSION.json"
+   }
+ }

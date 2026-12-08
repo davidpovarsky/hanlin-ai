@@ -1,0 +1,173 @@
+{
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T07:48:05.962202+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "CLOSED_ORIGINAL_XCODEGEN_ONLY_NO_BUILD_OR_TEST",
+  "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+  "files": [
+    {
+      "path": "PACKAGING02-GENERATION-POSTFLIGHT.json",
+      "bytes": 2281,
+      "mode": 420,
+      "sha256": "d669bec9ee7781a49d2c7a2829887a91e20c3da871301e7008ebfbefc690b880"
+    },
+    {
+      "path": "PREPARED_CONSUMER_BINDING.json",
+      "bytes": 32861,
+      "mode": 420,
+      "sha256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50"
+    },
+    {
+      "path": "PREPARED_INPUTS.json",
+      "bytes": 149325,
+      "mode": 420,
+      "sha256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5"
+    },
+    {
+      "path": "PREPARED_LOOKUP02_BINDING.json",
+      "bytes": 2320,
+      "mode": 420,
+      "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99"
+    },
+    {
+      "path": "PREPARED_RUNTIME_PACKAGING02_BINDING.json",
+      "bytes": 1478,
+      "mode": 420,
+      "sha256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3"
+    },
+    {
+      "path": "STAGE-RUNTIME-PACKAGING02.json",
+      "bytes": 79757,
+      "mode": 420,
+      "sha256": "aaa64ef95b1f11ebba56bf115534d22b05fae229dfc75c228938de036ffe1146"
+    },
+    {
+      "path": "controller-runtime-packaging02/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "mode": 420,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "controller-runtime-packaging02/RUN_CONFIG.json",
+      "bytes": 4085,
+      "mode": 420,
+      "sha256": "2658fdae9071cabc7edcfcecb3541fdcd6023f1a2dec5a8b9e6fd111852b848e"
+    },
+    {
+      "path": "controller-runtime-packaging02/owned_workers.py",
+      "bytes": 8541,
+      "mode": 420,
+      "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40"
+    },
+    {
+      "path": "controller-runtime-packaging02/phase_guard.py",
+      "bytes": 7287,
+      "mode": 420,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "controller-runtime-packaging02/prepare_native.py",
+      "bytes": 3089,
+      "mode": 420,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "controller-runtime-packaging02/resource_probe.py",
+      "bytes": 4643,
+      "mode": 420,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "controller-runtime-packaging02/run_phase.py",
+      "bytes": 23911,
+      "mode": 420,
+      "sha256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0"
+    },
+    {
+      "path": "execution-runtime-packaging02-generate/POSTFLIGHT-RESOURCE.json",
+      "bytes": 4029,
+      "mode": 420,
+      "sha256": "a0252e96fa8ebe25f029830a4d619159ef1435674b1bd279fe808861d4c7e211"
+    },
+    {
+      "path": "execution-runtime-packaging02-generate/PREFLIGHT.json",
+      "bytes": 8331,
+      "mode": 420,
+      "sha256": "89fb0cd4a20839346db8e45077bed4b88aa840be61db37b9c2f2c8636a6f78a0"
+    },
+    {
+      "path": "execution-runtime-packaging02-generate/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 4026,
+      "mode": 420,
+      "sha256": "e875c046ec6920877216011f50dd1dfa81003d9699d70901da0b6f0444a31c07"
+    },
+    {
+      "path": "execution-runtime-packaging02-generate/RESOURCE-ADMISSION-SECOND.json",
+      "bytes": 4031,
+      "mode": 420,
+      "sha256": "ff901089eae96409a8213c8ad8fdf66fc64102db67be3b3c19e553bde7b04be0"
+    },
+    {
+      "path": "execution-runtime-packaging02-generate/RESULT.json",
+      "bytes": 13914,
+      "mode": 420,
+      "sha256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d"
+    },
+    {
+      "path": "execution-runtime-packaging02-generate/native.log",
+      "bytes": 240,
+      "mode": 420,
+      "sha256": "ac600b70490bceba3750e9fdd1282c62ec0c2c4cb8e81b608c23d4c624d1452c"
+    },
+    {
+      "path": "fixture-runtime-packaging02/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40040,
+      "mode": 420,
+      "sha256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd"
+    },
+    {
+      "path": "fixture-runtime-packaging02/SOURCE_MANIFEST.json",
+      "bytes": 57261,
+      "mode": 420,
+      "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5"
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "mode": 420,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "mode": 420,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "mode": 420,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/OriginalResources.json",
+      "bytes": 3215,
+      "mode": 420,
+      "sha256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55"
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/copy_original_resources.py",
+      "bytes": 743,
+      "mode": 420,
+      "sha256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb"
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/project.yml",
+      "bytes": 10947,
+      "mode": 420,
+      "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2"
+    }
+  ],
+  "runtimeTestsExecuted": 0,
+  "deviceActions": 0
+}
