@@ -191,7 +191,11 @@ def build() -> dict:
     ref("nativeOpenUIRenderTarget", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "guard resolved.renderTargets.contains(.swiftui)")
     ref("nativeOpenUIRenderer", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "OpenUIBlock(")
     ref("nativeOpenUIDurableDraft", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)")
-    ref("nativeOpenUIInputACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "try await inputScope.commitPendingChanges(for: [part])")
+    ref("nativeOpenUIInputACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)")
+    ref("nativeOpenUIFormRules", "Scripts/OpenUI/native-runtime.mjs", "validateFormRules(formName)")
+    ref("nativeOpenUIFormACK", "Scripts/OpenUI/bridge.jsx", "formsValid = native.validateFormRules()")
+    ref("nativeOpenUIFormCommit", "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift", "throw OpenUICommitError.formValidationFailed")
+    ref("nativeOpenUIFormChecks", "Scripts/OpenUI/native-input-order.test.mjs", "Share Done validates an untouched required Form after ACK and allows repair without reload")
     ref("nativeOpenUIResultKey", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift", "$0.key.utf8.elementsEqual(resultStateKey.utf8)")
     ref("nativeOpenUIFinalConfirmation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "let values = try await richPresentation.acknowledgedValues(endingInput: endingInput)")
     ref("nativeOpenUIActionPolicy", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "func rejectHostAction(")
@@ -374,15 +378,18 @@ def build() -> dict:
                                      "nativeOpenUIShareOnly", "nativeOpenUICatalog", "nativeOpenUIProfile",
                                      "nativeOpenUIRenderTarget", "nativeOpenUIRenderer", "nativeOpenUIPrepare",
                                      "nativeOpenUIStage", "nativeOpenUIValidate", "nativeOpenUIDurableDraft",
-                                     "nativeOpenUIInputACK", "nativeOpenUIResultKey", "nativeOpenUIFinalConfirmation",
+                                     "nativeOpenUIInputACK", "nativeOpenUIFormRules", "nativeOpenUIFormACK",
+                                     "nativeOpenUIFormCommit", "nativeOpenUIFormChecks",
+                                     "nativeOpenUIResultKey", "nativeOpenUIFinalConfirmation",
                                      "nativeOpenUIActionPolicy", "nativeOpenUIRetirement", "nativeOutputSchemaAuthority",
                                      "nativeOutputSchemaBeforeTerminal", "nativeOutputSchemaValidation", "nativeOpenUIAuthoring"],
                             "admission": "Explicit contentType openUI names a bounded original UTF-8 program, pinned profile ID/version and exact raw resultStateKey in the same installed action namespace. Original OpenUICatalogs and ProfileResolver must admit the pinned profile with the host's filtered capabilities and a swiftui render target. HanlinRichUI.OpenUIBlock owns rendering; no second catalog, renderer or widget-engine identity is introduced.",
                             "input": "Only a new original session seeds $input from request.parameters and $inputText from request.inputText. Resume restores accepted edits. Plain JSON conversion uses the original canonical limits and JavaScript binary64 boundary; unsupported native values or distinct UTF-8 keys that collide in the destination dictionary fail closed.",
                             "stateAndResult": "The original throwing validateState callback stages accepted drafts through stageRich CAS before renderer acknowledgement and updates the prepared revision. Original input commit ACK, current mount/renderer and live session/artifact/profile checks precede explicit Done. Done selects only resultStateKey by exact UTF-8 bytes: missing output is unavailable, while an explicitly present null is a value. It stages the final values and uses the same original confirm/receipt coordinator. Rejected validation preserves the accepted draft; cancellation retires the mount and obsolete callbacks cannot revive it.",
+                            "formRules": "Share Done opts into the original native interpreter's Form validation after the forced input ACK, with the same generation, edit sequence and acknowledged state. It validates every named Form using the original lang-core rules and native field/default semantics: required, min/max, minLength/maxLength, email, url, numeric and pattern. Invalid fields remain editable and retryable; the ACK may already have persisted that draft, but failed rules prevent Done confirmation. No submit action, tool or mutation is invoked. Standalone fields retain their original edit semantics; other ACK-only commit callers are unchanged and an opted-in unsupported renderer cannot authorize Done.",
                             "outputSchema": "The exact declared action authority binds its outputSchema. The existing bounded offline HanlinSchemaValidation adapter validates the selected output before the original terminal write. Missing validator, unsupported schema and rejected output fail closed; a genuinely undeclared legacy action may retain no schema. This is separate from OpenUI Form submission rules.",
                             "actions": "Original local Set/Reset remain local. ToAssistant (including default buttons), tools, URLs and other host actions are rejected by this Share adapter; no implicit AI, query/mutation or foreground route is granted.",
-                            "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Done does not automatically run Form submission rules, and no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence."}
+                            "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Form submission rules apply to the named Forms supported by the original native interpreter; no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence."}
                     }},
                 "exactResultLookup": {
                     "action": "Get MiniApp Result", "intentRef": "nativeGetResult",
@@ -525,7 +532,7 @@ def markdown(value: dict) -> str:
                         variant_links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
                     lines += [f"### {result_route['action']}: {name}", "",
                               "Allowed local surface kinds: " + ", ".join(variant["allowedKinds"]) + ". Source wiring only; realSurfaceE2E is false.", ""]
-                    for key in ["admission", "input", "stateAndResult", "outputSchema", "actions", "limitations"]:
+                    for key in ["admission", "input", "stateAndResult", "formRules", "outputSchema", "actions", "limitations"]:
                         if key in variant:
                             lines += [variant[key], ""]
                     lines += ["Sources: " + ", ".join(variant_links) + ".", ""]

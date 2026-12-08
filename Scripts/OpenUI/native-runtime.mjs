@@ -202,6 +202,24 @@ export class NativeRuntime {
     }
   }
 
+  // The explicit host Done boundary and the original primary Form button use
+  // the same field frontier and lang-core validators. This only updates the
+  // existing field errors and schedules their normal projection. It does not
+  // render to refresh fields, change values or invoke actions.
+  // Without a form name, validate every named Form in this mounted part.
+  validateFormRules(formName) {
+    if (this.disposed || this.stream) return null;
+    let valid = true;
+    for (const [fieldID, field] of this.fields) {
+      if (!field.formName || (formName !== undefined && field.formName !== formName) || !field.rules?.length) continue;
+      const error = validate(validationValue(field, field.value, true), field.rules);
+      if (error) { this.errors.set(fieldID, error); valid = false; }
+      else this.errors.delete(fieldID);
+    }
+    this.schedule();
+    return valid;
+  }
+
   // Classify the complete plan produced by the original evaluator before its
   // first step. A mixed Set/OpenUrl or Set/Run plan must not partly mutate state.
   permitsAction(action) {
@@ -235,15 +253,7 @@ export class NativeRuntime {
       step.type === 'continue_conversation' || step.type === 'custom_action' ||
       (step.type === 'run' && step.refType === 'mutation'));
     if (formName && entry.primaryButton && needsValidation) {
-      let valid = true;
-      for (const [fieldID, field] of this.fields) {
-        if (field.formName !== formName || !field.rules?.length) continue;
-        const error = validate(validationValue(field, field.value, true), field.rules);
-        if (error) { this.errors.set(fieldID, error); valid = false; }
-        else this.errors.delete(fieldID);
-      }
-      this.schedule();
-      if (!valid) return;
+      if (!this.validateFormRules(formName)) return;
     }
     const formPayload = () => {
       const form = formName ? this.store.get(formName) : undefined;

@@ -1,0 +1,34 @@
+{
+  "project": "ספרית פעולות קיצורי הדרך",
+  "task": "Share OpenUI Form Done validation",
+  "owner": "/root/miniapps_share",
+  "reviewer": "/root/presentation_sdk",
+  "branch": "hanlin/share-form-validation-20261208-3be487f3",
+  "baseCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "publicAPI": {
+    "unchanged": "OpenUICommitScope.commitPendingChanges(for:validating:) remains ACK-only",
+    "added": "OpenUICommitScope.commitPendingChanges(for:validatingFormRules:validating:)",
+    "availability": "Existing HanlinRichUI Apple platform conditional; explicit native Form opt-in; unsupported result fails closed"
+  },
+  "dependencyDelta": "None: same locked lang-core1.1.1, native interpreter, original ACK and validationValue/validate rules",
+  "ownerDelta": {
+    "HanlinRichUI": "Original interpreter/commit scope exposes opt-in without state authority",
+    "HanlinMiniAppShareUI": "Only existing Done caller opts in; original mount/session/CAS/cancel/confirm owners unchanged",
+    "catalog": "Original reachability producer and coherent reviewed asset tuple updated; no new registry"
+  },
+  "ordering": [
+    "Existing input ACK may persist editable draft",
+    "Exact generation/edit/state checked after forcedACK",
+    "Original Form validation returns Boolean or unavailable",
+    "Host rechecks live original mount/profile/invocation and selects exact result key",
+    "Existing session stages then schema-validates and confirms terminal winner"
+  ],
+  "constraints": [
+    "No host submit/action/tool/mutation during validation",
+    "No new renderer/parser/rule engine/store/queue",
+    "Standalone fields and ordinary non-rich Share unchanged",
+    "Default ACK-only React unchanged; opted-in React cannot authorize Form Done",
+    "No Snippet source/localization files edited",
+    "Native/device/E2E acceptance NOT_RUN"
+  ]
+}

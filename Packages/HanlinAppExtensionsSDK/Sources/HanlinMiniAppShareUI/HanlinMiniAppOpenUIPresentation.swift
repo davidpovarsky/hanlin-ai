@@ -176,7 +176,7 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
         try Task.checkCancellation()
         try requireCurrent(lease, renderer: expectedRenderer)
         try endingInput()
-        try await inputScope.commitPendingChanges(for: [part]) { [weak self] in
+        try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true) { [weak self] in
             guard let self else { throw HanlinNativePresentationError.staleAction }
             try self.requireCurrent(lease, renderer: expectedRenderer)
         }

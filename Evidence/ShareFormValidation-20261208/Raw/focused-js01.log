@@ -1,0 +1,81 @@
+✔ upstream bindings update separate controls and summary programs in both directions (120.391919ms)
+✔ local actions use upstream plans; ToAssistant retains form state (30.972259ms)
+✔ partial streaming does not dispatch queries or actions (76.027618ms)
+✔ the host handles original Query without a new network transport (15.277791ms)
+✔ the original required-field validator prevents submission until the user repairs the form (15.041468ms)
+✔ native list item actions preserve the original action and item title (12.998994ms)
+✔ original DatePicker range values survive native edits, JSON persistence and React rehydration (11.594721ms)
+✔ bundled bridge.js uses automatic JSX runtime without unbound createElement in render (51.192704ms)
+✔ a delayed Swift snapshot cannot roll back a newer native Input edit (10234.092788ms)
+✔ burst ASCII, Hebrew and composed Unicode survive delayed echoes and duplicate commands (162.170337ms)
+✔ latest state includes both fields and a current host echo can add a sibling value (45.115067ms)
+✔ a new state-store/source generation deliberately replaces state and fences old work (113.459946ms)
+✔ a rejected action from a replaced generation cannot report an error on the new content (206.463694ms)
+✔ immediate Save waits for the full native snapshot to reach the host (229.972174ms)
+✔ replacement during a pending Save cannot acknowledge the old generation (154.238759ms)
+✔ host rejection of an input snapshot cannot produce a successful Save (87.596954ms)
+✔ an immediate action sees the full field state only after its host acknowledgement (179.289125ms)
+✔ Share Done validates an untouched required Form after ACK and allows repair without reload (404.252878ms)
+▶ Share Done uses original min/max and length rules without changing value types
+  ✔ number 1 {"min":2,"max":4} (173.048856ms)
+  ✔ number 2 {"min":2,"max":4} (124.26791ms)
+  ✔ number 4 {"min":2,"max":4} (250.104077ms)
+  ✔ number 5 {"min":2,"max":4} (350.289637ms)
+  ✔ string "1" {"min":2,"max":4} (312.255136ms)
+  ✔ string "2" {"min":2,"max":4} (678.686691ms)
+  ✔ string "4" {"min":2,"max":4} (276.657322ms)
+  ✔ string "5" {"min":2,"max":4} (211.226841ms)
+  ✔ string "a" {"minLength":2,"maxLength":4} (256.770988ms)
+  ✔ string "ab" {"minLength":2,"maxLength":4} (219.424127ms)
+  ✔ string "abcd" {"minLength":2,"maxLength":4} (249.2981ms)
+  ✔ string "abcde" {"minLength":2,"maxLength":4} (554.84155ms)
+✔ Share Done uses original min/max and length rules without changing value types (3689.357087ms)
+✔ ordinary commit remains ACK-only even when a Form declares required rules (267.12679ms)
+✖ Share Done validates each named Form without requiring or invoking a submit action (132.417844ms)
+▶ Share Done cannot validate a changed edit, replacement or disposed mount after a delayed ACK
+  ✔ edit (210.218727ms)
+  ✔ replacement (148.342893ms)
+  ✔ dispose (182.574536ms)
+✔ Share Done cannot validate a changed edit, replacement or disposed mount after a delayed ACK (546.074772ms)
+✔ Share Done rejects a changed acknowledged state even with the same generation and edit sequence (337.282712ms)
+✔ Share Done leaves standalone fields unchanged and original local Set repair remains available (226.124955ms)
+✔ the original catalog already declares all six names and native advertisement is exact (2.448948ms)
+✔ the original helper oracle distinguishes null, empty, scalar and array defaults (1.921325ms)
+✔ untouched selection defaults hydrate the original form store without a persistence or Host callback (71.898438ms)
+✔ a real changed declaration still emits original state when local selection defaults exist (15.077547ms)
+✔ streaming leaves defaults unhydrated and controls disabled until the actual final program (11.800931ms)
+✔ original form namespaces, existing selections and scalar/array wrappers remain intact (10.964764ms)
+✔ explicit null is distinct from missing default hydration and required empty selection uses original validators (13.205659ms)
+✔ single clear re-applies its source default locally while a field without a default stays empty (22.569203ms)
+✔ partial and completed original chart evaluation preserves supplied labels, series and zero values (8.624158ms)
+✔ shipping bridge preserves delayed native selection echoes and rejects an old generation command (86.844589ms)
+✔ shipping bridge sends actual hydrated defaults only with the explicit canonical action (40.875771ms)
+✔ new selection children stay on the original preview policy and image node path (30.514129ms)
+✔ the exact authored original-app and SDK image fixtures use the original positional schema (71.523323ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 51
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38689.921266
+
+✖ failing tests:
+
+test at native-input-order.test.mjs:338:1
+✖ Share Done validates each named Form without requiring or invoking a submit action (132.417844ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/native-input-order.test.mjs:348:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

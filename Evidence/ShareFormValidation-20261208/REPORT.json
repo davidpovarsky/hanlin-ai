@@ -1,0 +1,57 @@
+{
+  "status": "SOURCE_IMPLEMENTED_NATIVE_ACCEPTANCE_NOT_RUN",
+  "requirementEvidence": {
+    "shareTask": "1220374076182161",
+    "miniAppsShortcutsTask": "1220917834401761",
+    "studioTask": "1221078484607767",
+    "architectureTask": "1221233946586333",
+    "audit": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/next-source-work-audit01/REPORT.json",
+    "auditSHA256": "2825b18fa2dc343f8bb69da23ac1daf9d9e58fc9e9c7c0df2cf815159b867eb9"
+  },
+  "baseCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "branch": "hanlin/share-form-validation-20261208-3be487f3",
+  "changedSourceFiles": 19,
+  "newSourceBehavior": "Explicit Share Done opts into existing native Form rules only after input ACK for exact generation/edit/state. Invalid rules reject terminal confirmation and retain retryable draft/readiness.",
+  "unchangedAuthorities": [
+    "NativeRuntime parser/fields/validationValue/validate",
+    "Original OpenUICommitScope15s/current membership/host action guards",
+    "Original mounted MessageOpenUIStateStore and acknowledged durable draft",
+    "Original Share mount/profile/invocation/artifact/revision fences",
+    "Original session stageRich/outputSchema/confirm/cancel winner",
+    "Ordinary ACK-only callers and non-rich Share"
+  ],
+  "tested": {
+    "baseline": "Original289b lacks formsValid; bounded second baseline failed naturally, no native execution",
+    "focusedJS": "51/52 initial run; invalid new fixture corrected with original Buttons([]), same case1PASS; new bundle original check1PASS; source-reuse witness supports52 reported-case coverage without fresh whole-suite replay",
+    "catalog": "3 directly affected original source-audit testsPASS; original reachability generation and --checkPASS;104 SDK source hashes verified unchanged",
+    "assetBuild": "Original node build.mjsPASS; only bridge.js/catalog-manifest changed;7 other resources exact; original lock/amendment/prompt/schema identities retained",
+    "format": "git diff --checkPASS"
+  },
+  "preservedFailures": [
+    "Initial baseline setup timeout20s with no emitted test result; raw0B and generated program retained, no causal inference",
+    "Original-source baseline assertion failure",
+    "Initial multi-Form fixture failure, diagnosed original Buttons-required rejection and corrected without accepting invalid product input",
+    "New Swift test error-value matcher lacked Equatable; source-only successor uses exact original catch pattern; native tests never executed",
+    "Peer found stale26/37 present-tense native-suite count. Candidate03 qualifies it as historical and refreshes only the original authoring-source hash; all17 other files stay exact and no tests replayed."
+  ],
+  "notRun": [
+    "Swift package compilation/typechecking",
+    "New or existing native WKWebView/UIKit cases",
+    "Native Share/Shortcuts return/next-action integration",
+    "Physical or signed-device acceptance"
+  ],
+  "futureAcceptance": "Execute existing authored native test targets through the original admitted package/fixture workflow. Do not attribute existing af437/Source59/Lower native receipts to these new source bytes.",
+  "review": {
+    "status": "SOURCE_REVIEW_COMPLETE_NO_BLOCKING_FINDING",
+    "reviewer": "/root/presentation_sdk",
+    "receipt": "PEER-REVIEW.json",
+    "sha256": "2e193878dffb7d6bbb4a2bba653fb43487bc4835c3e26b445383fb3356010a1d",
+    "closedFindings": [
+      "NON_EQUATABLE_ERROR_ASSERTION",
+      "HISTORICAL_NATIVE_TEST_COUNTS"
+    ],
+    "nativeExecution": false
+  },
+  "integration": "Owned isolated branch only; no main merge/release/SDK consumer pin change",
+  "frozenCandidateManifestSHA256": "bf8cedea0006f7b2003dc4a6788789749d184238de90c3a57f18c8b4970fc544"
+}

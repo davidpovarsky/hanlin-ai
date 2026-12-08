@@ -1,8 +1,17 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "Docs/SDK/MiniAppOpenUIShare.md",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "Scripts/OpenUI/bridge.jsx",
+    "Scripts/OpenUI/native-input-order.test.mjs",
+    "Scripts/OpenUI/native-runtime.mjs",
+    "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -1053,7 +1062,7 @@
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "4c8e8381b8fe52ab34268cf62bec5d02548a6a2355d17fb3b98551dfede886a4"
+      "sha256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -1209,7 +1218,7 @@
       "file": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
       "line": 60,
       "anchor": "## Confirmed native Snippet and interactive Share",
-      "sha256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805"
+      "sha256": "bf4860f656cc3c877b72102132121a5b3016d7764736cb23cd981b4d2582091d"
     },
     "nativeShareRequestFile": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
@@ -1263,37 +1272,61 @@
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 60,
       "anchor": "let original = try OpenUICatalogs.host(appID: appID)",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOpenUIProfile": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 68,
       "anchor": "let resolved = try ProfileResolver.resolve(",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOpenUIRenderTarget": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 72,
       "anchor": "guard resolved.renderTargets.contains(.swiftui)",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOpenUIRenderer": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 217,
       "anchor": "OpenUIBlock(",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOpenUIDurableDraft": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 147,
       "anchor": "prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOpenUIInputACK": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 179,
-      "anchor": "try await inputScope.commitPendingChanges(for: [part])",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "anchor": "try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)",
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
+    },
+    "nativeOpenUIFormRules": {
+      "file": "Scripts/OpenUI/native-runtime.mjs",
+      "line": 210,
+      "anchor": "validateFormRules(formName)",
+      "sha256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e"
+    },
+    "nativeOpenUIFormACK": {
+      "file": "Scripts/OpenUI/bridge.jsx",
+      "line": 186,
+      "anchor": "formsValid = native.validateFormRules()",
+      "sha256": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e"
+    },
+    "nativeOpenUIFormCommit": {
+      "file": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "line": 346,
+      "anchor": "throw OpenUICommitError.formValidationFailed",
+      "sha256": "f5adca4139fea016f8c5b971aaa9f64b35977ad0adc86ec5c933ff26f05a574b"
+    },
+    "nativeOpenUIFormChecks": {
+      "file": "Scripts/OpenUI/native-input-order.test.mjs",
+      "line": 267,
+      "anchor": "Share Done validates an untouched required Form after ACK and allows repair without reload",
+      "sha256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4"
     },
     "nativeOpenUIResultKey": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
@@ -1311,13 +1344,13 @@
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 150,
       "anchor": "func rejectHostAction(",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOpenUIRetirement": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
       "line": 100,
       "anchor": "func retireMount()",
-      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
     },
     "nativeOutputSchemaAuthority": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
@@ -1341,7 +1374,7 @@
       "file": "Docs/SDK/MiniAppOpenUIShare.md",
       "line": 25,
       "anchor": "## Capabilities and limits",
-      "sha256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362"
+      "sha256": "ee08b723b2cb006840c49b7eb1319ec8d24efebf72df983a31e2e7046ec94f7f"
     },
     "nativeTranslation": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
@@ -5553,6 +5586,10 @@
                 "nativeOpenUIValidate",
                 "nativeOpenUIDurableDraft",
                 "nativeOpenUIInputACK",
+                "nativeOpenUIFormRules",
+                "nativeOpenUIFormACK",
+                "nativeOpenUIFormCommit",
+                "nativeOpenUIFormChecks",
                 "nativeOpenUIResultKey",
                 "nativeOpenUIFinalConfirmation",
                 "nativeOpenUIActionPolicy",
@@ -5565,9 +5602,10 @@
               "admission": "Explicit contentType openUI names a bounded original UTF-8 program, pinned profile ID/version and exact raw resultStateKey in the same installed action namespace. Original OpenUICatalogs and ProfileResolver must admit the pinned profile with the host's filtered capabilities and a swiftui render target. HanlinRichUI.OpenUIBlock owns rendering; no second catalog, renderer or widget-engine identity is introduced.",
               "input": "Only a new original session seeds $input from request.parameters and $inputText from request.inputText. Resume restores accepted edits. Plain JSON conversion uses the original canonical limits and JavaScript binary64 boundary; unsupported native values or distinct UTF-8 keys that collide in the destination dictionary fail closed.",
               "stateAndResult": "The original throwing validateState callback stages accepted drafts through stageRich CAS before renderer acknowledgement and updates the prepared revision. Original input commit ACK, current mount/renderer and live session/artifact/profile checks precede explicit Done. Done selects only resultStateKey by exact UTF-8 bytes: missing output is unavailable, while an explicitly present null is a value. It stages the final values and uses the same original confirm/receipt coordinator. Rejected validation preserves the accepted draft; cancellation retires the mount and obsolete callbacks cannot revive it.",
+              "formRules": "Share Done opts into the original native interpreter's Form validation after the forced input ACK, with the same generation, edit sequence and acknowledged state. It validates every named Form using the original lang-core rules and native field/default semantics: required, min/max, minLength/maxLength, email, url, numeric and pattern. Invalid fields remain editable and retryable; the ACK may already have persisted that draft, but failed rules prevent Done confirmation. No submit action, tool or mutation is invoked. Standalone fields retain their original edit semantics; other ACK-only commit callers are unchanged and an opted-in unsupported renderer cannot authorize Done.",
               "outputSchema": "The exact declared action authority binds its outputSchema. The existing bounded offline HanlinSchemaValidation adapter validates the selected output before the original terminal write. Missing validator, unsupported schema and rejected output fail closed; a genuinely undeclared legacy action may retain no schema. This is separate from OpenUI Form submission rules.",
               "actions": "Original local Set/Reset remain local. ToAssistant (including default buttons), tools, URLs and other host actions are rejected by this Share adapter; no implicit AI, query/mutation or foreground route is granted.",
-              "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Done does not automatically run Form submission rules, and no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence.",
+              "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Form submission rules apply to the named Forms supported by the original native interpreter; no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence.",
               "status": "source-wired",
               "canonicalHostRuntimePassthroughEstablished": false,
               "realSurfaceE2E": false,

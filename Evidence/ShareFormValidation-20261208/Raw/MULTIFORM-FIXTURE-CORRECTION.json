@@ -1,0 +1,8 @@
+{
+  "actualFailure": "focused-js01: 51 passed /1 failed",
+  "cause": "New multiple-Form test used null for the original required Buttons parameter; original parser reported null-required and removed both forms. Product source was not changed to accept it.",
+  "correction": "Use original Buttons([]) in the new JS and native fixture; assert original parser emits no error before checking Form validity.",
+  "historicalLog": "focused-js01.log",
+  "diagnostic": "multiform-fixture-diagnostic.log",
+  "nativeExecution": false
+}

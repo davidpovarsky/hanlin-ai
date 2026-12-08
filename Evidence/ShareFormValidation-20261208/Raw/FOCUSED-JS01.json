@@ -1,0 +1,26 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "native-input-order.test.mjs",
+    "bridge.test.mjs",
+    "native-selection-chart.test.mjs"
+  ],
+  "pid": 3195818,
+  "pgid": 3195818,
+  "exitCode": 1,
+  "timedOut": false,
+  "duration": 38.79263287701178,
+  "scope": "Original shipping bridge/native runtime and directly affected form/ACK/selection controls",
+  "source": {
+    "bridge.jsx": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+    "native-runtime.mjs": "c8c9c36017c8dfc5db4b94e83fdbe4c6800e16e54c31c2cff6e33efa6d6e2c83",
+    "native-input-order.test.mjs": "d400015d7c0ba91065c2841d795f928c0aa22e87340af3560a24261a56894a57",
+    "bridge.test.mjs": "2d2ab20154b7d582c7e9f625c070659dcdb5f4e61cbd5c8558e98a68d59d330a",
+    "native-selection-chart.test.mjs": "915a77a6962679a0ea3f2f52339fa32981a1612e934ef129edeb6b017d87b4ee",
+    "package-lock.json": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9"
+  },
+  "nativeExecution": false,
+  "logSHA256": "fbefa2218d75f728ef4df387dbac1ada3e1807561d0319264a0d1b33734f5e32"
+}

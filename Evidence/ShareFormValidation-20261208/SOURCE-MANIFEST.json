@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_FOR_INDEPENDENT_SOURCE_REVIEW",
+  "baseCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "branch": "hanlin/share-form-validation-20261208-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3",
+  "sourceFiles": [
+    {
+      "path": "Docs/SDK/MiniAppOpenUIShare.md",
+      "sha256": "ee08b723b2cb006840c49b7eb1319ec8d24efebf72df983a31e2e7046ec94f7f",
+      "bytes": 12203,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362",
+      "baseBytes": 10118
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292",
+      "bytes": 11073,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+      "baseBytes": 11046
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+      "sha256": "b948b5398ccadffeb71fa5bb21e16467b438ac8a677e144b56dfff101764f4c1",
+      "bytes": 42465,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "8fedf00eaed827bfab811425d210d4bdd080f51857236fc75731d2a4b4c2bc38",
+      "baseBytes": 39713
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+      "bytes": 5035,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898",
+      "baseBytes": 3948
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "sha256": "f5adca4139fea016f8c5b971aaa9f64b35977ad0adc86ec5c933ff26f05a574b",
+      "bytes": 44620,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b",
+      "baseBytes": 44008
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+      "bytes": 13824,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+      "baseBytes": 12515
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "sha256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3",
+      "bytes": 18172,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "74e6f108a15c9a167ee2b7396e1d4d37c2ecf37a47b3c53af1e76fce55240905",
+      "baseBytes": 17751
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "sha256": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510",
+      "bytes": 3590188,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9",
+      "baseBytes": 3589746
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "sha256": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+      "bytes": 7006,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30",
+      "baseBytes": 7006
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+      "sha256": "35ec914b48e2f49091d19967f8f118f675cb41846c03efa82da2c85144276a45",
+      "bytes": 19719,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "8f227b359b447dacdf3cf06b30a0f3f9d24b7e88b3d29317042ed92947cb4696",
+      "baseBytes": 17039
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "sha256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a",
+      "bytes": 12747,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "3f792e6cd3e21a0683b38293963ae38dd45c92cf9da8f7e9a21c129edd51f24f",
+      "baseBytes": 11663
+    },
+    {
+      "path": "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+      "sha256": "1f6936668f4ffefa09de3123d3983071b5dbb05d93f6e67484fa229d2cf63e0a",
+      "bytes": 11201,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "6d5b3371de60a52a4f8f988dc71b93e1923589aa7ed08fbb245f43c8b0b11234",
+      "baseBytes": 9911
+    },
+    {
+      "path": "Scripts/Audit/audit_miniapp_reachability.py",
+      "sha256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+      "bytes": 78912,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "4c8e8381b8fe52ab34268cf62bec5d02548a6a2355d17fb3b98551dfede886a4",
+      "baseBytes": 77406
+    },
+    {
+      "path": "Scripts/OpenUI/bridge.jsx",
+      "sha256": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+      "bytes": 11360,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "f769b1ecc43f3109a83d440c54c373522c2e1002739bee2f583a2d5931d86d46",
+      "baseBytes": 10483
+    },
+    {
+      "path": "Scripts/OpenUI/native-input-order.test.mjs",
+      "sha256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4",
+      "bytes": 21550,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "d626d631c4beba1ee5724f71cc41c999bf0cbfe1e1a9faeaaadcde2060c4b104",
+      "baseBytes": 12321
+    },
+    {
+      "path": "Scripts/OpenUI/native-runtime.mjs",
+      "sha256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+      "bytes": 15375,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "34b2b3a727872501e85b4108be59ff8d91583cbcc4b63b8f081f063300ce5a45",
+      "baseBytes": 14840
+    },
+    {
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "sha256": "bf4860f656cc3c877b72102132121a5b3016d7764736cb23cd981b4d2582091d",
+      "bytes": 30658,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805",
+      "baseBytes": 29975
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "sha256": "7a30d513e3bbf343c0129dfd4fbd4b50067e0b5153155c923175a15a2ed241ea",
+      "bytes": 245199,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "e2de54e14904442a5c98da7c1bd256b3ca656d63b5f779d40a996610ea230767",
+      "baseBytes": 242734
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "sha256": "ed9c97319389107c138871368daede984e15ddaefcba51a0d4db49bb422c76b9",
+      "bytes": 57099,
+      "observedMode": "0o664",
+      "gitMode": "100644",
+      "baseSHA256": "9abce2fc5cc7b65b77121d3c3bc9e46654774a88ea80d4123f543281c69a772a",
+      "baseBytes": 56062
+    }
+  ],
+  "rawEvidence": [
+    {
+      "path": "Evidence/ASSET-BUILD01.json",
+      "sha256": "44316a0d9e4955f8b336b935308f2cac323d7a1bacb53400e4130bfcbdad4f8f",
+      "bytes": 3970
+    },
+    {
+      "path": "Evidence/BASELINE-SETUP-DIAGNOSTIC.json",
+      "sha256": "bbe8bc31dbd1d9997c92a27fcede3501647ed30dfaa58629087eda596d2231cd",
+      "bytes": 282
+    },
+    {
+      "path": "Evidence/BASELINE01-TIMEOUT.json",
+      "sha256": "c57139bc869652644d7c644ea48bd50b8b2f30aef952c95cd091b3810b74746a",
+      "bytes": 396
+    },
+    {
+      "path": "Evidence/BASELINE02.json",
+      "sha256": "11f3447a089016af0e29e2a0383ed5bbf8841e2432b5ae7f9886bbcc1b45a673",
+      "bytes": 492
+    },
+    {
+      "path": "Evidence/BUNDLED-BRIDGE02.json",
+      "sha256": "726a51983fa3c03017c6b61428d9cf692a3b8527b43b8f23f54e27162831d061",
+      "bytes": 632
+    },
+    {
+      "path": "Evidence/DEPENDENCIES.json",
+      "sha256": "41b53b5cf32f0b7b34c702613d378172f60472026962a9622c9ea2b721c98793",
+      "bytes": 451
+    },
+    {
+      "path": "Evidence/DIFF-CHECK01.json",
+      "sha256": "687b12af6d6c40eb88f7db8c14db03f9fde3298cbe155b99bc4bc23c9b136def",
+      "bytes": 488
+    },
+    {
+      "path": "Evidence/FINAL-COVERAGE-WITNESS.json",
+      "sha256": "d8d72214c1d95e17862ce01c6e890f8ef975a59f765c59f8802da43a67f04c9d",
+      "bytes": 1368
+    },
+    {
+      "path": "Evidence/FOCUSED-JS01.json",
+      "sha256": "af1e999ee0144295a4d291274ccdfc29ffc3d741d7554ca003ab9bc8b45f4183",
+      "bytes": 1088
+    },
+    {
+      "path": "Evidence/MULTIFORM-CORRECTED02.json",
+      "sha256": "bcf3aacdeecab14281189d3717eabf755989a7238ccb31ca0131cfa1b33c08ba",
+      "bytes": 684
+    },
+    {
+      "path": "Evidence/MULTIFORM-FIXTURE-CORRECTION.json",
+      "sha256": "285265c379a7d803f84b0f48568bed8a86d25dcdf2be8dd4aa03d28ea301989f",
+      "bytes": 525
+    },
+    {
+      "path": "Evidence/REACHABILITY-CHECK01.json",
+      "sha256": "a97be2c88ca8fed1813af254325eadb02e968ebb91ceba0092783cdb54797e6f",
+      "bytes": 540
+    },
+    {
+      "path": "Evidence/REACHABILITY-FOCUSED01.json",
+      "sha256": "b1c34f9552e32e15d5f0f66263692e84d5c14350087dcd90c28bf67f9716013a",
+      "bytes": 1018
+    },
+    {
+      "path": "Evidence/REACHABILITY-GENERATE01.json",
+      "sha256": "70731c39f450388aa0948996242c20836c16dfb845e32f8cacd5502c9aa359df",
+      "bytes": 665
+    },
+    {
+      "path": "Evidence/REACHABILITY-TRANSPORT-REFUSAL.json",
+      "sha256": "0a38beecdbc2673aed8d87522f5780ccfba7603ba08f0f15c603e700d7e4d554",
+      "bytes": 241
+    },
+    {
+      "path": "Evidence/asset-build01.log",
+      "sha256": "176744505946b07911667583da673b0e8f68d09cedf6010d8bd8c1fab139b15b",
+      "bytes": 198
+    },
+    {
+      "path": "Evidence/baseline-form-rules.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "Evidence/baseline-setup-diagnostic.log",
+      "sha256": "4122e3b40bb111705bf8971ee84adb6fa475cf2172e69299f3db42caab9e9ef3",
+      "bytes": 54
+    },
+    {
+      "path": "Evidence/baseline01-timeout.generated.mjs",
+      "sha256": "9d65ccf5faf6d5498c3e0a30df6719cd4b237fa8c1e701152dae4c5c6c9ee7fb",
+      "bytes": 29732
+    },
+    {
+      "path": "Evidence/baseline02-form-rules.log",
+      "sha256": "25e7108c91b55430b7cdde50ff09ba9e38599db72c6bf054301c0364d278deec",
+      "bytes": 14057
+    },
+    {
+      "path": "Evidence/bundled-bridge02.log",
+      "sha256": "edcab648d94705bae74d757c876e59c6bf0cff7862de96d6966d19093d645ac7",
+      "bytes": 219
+    },
+    {
+      "path": "Evidence/diff-check01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "Evidence/focused-js01.log",
+      "sha256": "fbefa2218d75f728ef4df387dbac1ada3e1807561d0319264a0d1b33734f5e32",
+      "bytes": 5533
+    },
+    {
+      "path": "Evidence/multiform-corrected02.log",
+      "sha256": "721bb074a8a815feb7e22190e7267fb9e46e9b816ca5de8ee5f1c57e8ddf5a7c",
+      "bytes": 219
+    },
+    {
+      "path": "Evidence/multiform-fixture-diagnostic.log",
+      "sha256": "f6187fa932be8f7122b1abccb2eb27e1ed9b26404ce024cdfd98a15e33e3f4ec",
+      "bytes": 835
+    },
+    {
+      "path": "Evidence/npm-ci.log",
+      "sha256": "9992f8f428cbc7b68a532ccec07900625d6488c45a87f3d4b36ca55ea42b3802",
+      "bytes": 236
+    },
+    {
+      "path": "Evidence/reachability-check01.log",
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "bytes": 73
+    },
+    {
+      "path": "Evidence/reachability-focused01.log",
+      "sha256": "35ecaf3f5c0596352106e4b0e3b8e7f86301b8bfa3593ff37675d48137147375",
+      "bytes": 102
+    },
+    {
+      "path": "Evidence/reachability-generate01.log",
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "bytes": 146
+    },
+    {
+      "path": "Evidence/REACHABILITY-GENERATE03.json",
+      "sha256": "c3102cefdd42cb13816d77bf7227236c0bcffb82dd048e85fae8b7f83edb6fcd",
+      "bytes": 607
+    },
+    {
+      "path": "Evidence/REACHABILITY-CHECK03.json",
+      "sha256": "def984c5dca36643003c6f81e95b86bccdd528d8923404223372a7d9bf6279a6",
+      "bytes": 622
+    },
+    {
+      "path": "Evidence/reachability-generate03.log",
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "bytes": 146
+    },
+    {
+      "path": "Evidence/reachability-check03.log",
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "bytes": 73
+    },
+    {
+      "path": "Evidence/DOC-COHORT-CORRECTION.patch",
+      "sha256": "3ed1eea993c3496aca99b01e9847447da07a63c70a91a2c4848a98ec94fbee1a",
+      "bytes": 4545
+    }
+  ],
+  "fullPatch": {
+    "path": "FULL.patch",
+    "sha256": "ee8c457f90945b6d444b14a12d5e3b9e8125652a980f1d726038b85e1a8deb06",
+    "bytes": 7132893
+  },
+  "authoredPatch": {
+    "path": "AUTHORED.patch",
+    "sha256": "562dd97c458e63e143ea4f0f07cccc7d09c2f1c74fd78021b6080cfa5b629a57",
+    "bytes": 62973
+  },
+  "archDeltaSHA256": "62ff590626110e2bc20e943802d6841c926d383c3ac9b493700a3d2cf1e8f317",
+  "tests": {
+    "reportedTestCases": 52,
+    "reuseFromOriginalFocusedRun": 50,
+    "freshCorrectedMultiForm": 1,
+    "freshGeneratedBundleCheck": 1
+  },
+  "nativeExecution": false,
+  "commitPublished": false,
+  "predecessor": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-form-validation-source01/candidate01",
+    "manifestSHA256": "7af841fbfade9292bd3a0e1491aecb4fc9fdc5e9d26147ed561b37fb4c99f2f9",
+    "correction": "Only new Swift test assertion: non-Equatable error value macro replaced with exact existing enum catch pattern; all product/JS/assets/catalogs unchanged"
+  },
+  "sourceCorrection": {
+    "path": "SOURCE01-CORRECTION.json",
+    "sha256": "40068d942a50d03ef2e271c4736384619816aba7c4d283c2852dbaf28c7f8519"
+  },
+  "predecessor02": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-form-validation-source01/candidate02",
+    "manifestSHA256": "8e76fc594b0d461345ff98fb8906f59652b347a976e966f15b46de7a227f22bf",
+    "correction": "Two historical26/37 mentions qualified in authoring doc; generated reachability sourceRefs.nativeOpenUIAuthoring.sha256 only. Remaining17 source files exact, including all product/tests/assets; no test replay."
+  },
+  "docCorrection": {
+    "path": "SOURCE02-DOC-CORRECTION.json",
+    "sha256": "0a5c1b1014cafefad24a5e0ef10397a71c7f3d04aa4e11f6348b9dc0b862f1ed"
+  }
+}

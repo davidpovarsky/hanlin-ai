@@ -251,3 +251,185 @@ test('an immediate action sees the full field state only after its host acknowle
     h.api.dispose();
   }
 });
+
+const shareFormProgram = (value, rules) => `$answer = ${JSON.stringify(value)}
+field = Input("answer", "Answer", "text", ${JSON.stringify(rules)}, $answer)
+submit = Button("Submit", @ToAssistant("Use this answer"))
+root = Form("response", Buttons([submit]), [FormControl("Answer", field)])`;
+async function shareFormBridge(value, rules, onState) {
+  const h = await bridge(undefined, onState);
+  h.api.update({ ...h.input, program: shareFormProgram(value, rules),
+    generation: 2, updateSequence: 1, state: {} });
+  await settle();
+  return h;
+}
+
+test('Share Done validates an untouched required Form after ACK and allows repair without reload', async () => {
+  let pause = false, waiting = [];
+  const h = await shareFormBridge('', { required: true }, () => pause
+    ? new Promise(resolve => waiting.push(resolve)) : Promise.resolve(null));
+  try {
+    pause = true;
+    let returned = false;
+    const committing = h.api.commit(2, 0, true).then(value => { returned = true; return value; });
+    await settle();
+    assert.equal(returned, false, 'Form submission must await the original state ACK');
+    assert.equal(h.field('answer').props.validationError, null, 'Rules run after the ACK');
+    pause = false;
+    for (const release of waiting.splice(0)) release(null);
+    const rejected = await committing;
+    await settle();
+    assert.equal(rejected.formsValid, false, 'An untouched required field blocks Done');
+    assert.equal(typeof h.field('answer').props.validationError, 'string');
+    assert.equal(h.state().$answer, '');
+    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
+    h.api.field(h.field('answer').id, 'דוד Cohen', 2, 1);
+    await settle();
+    const accepted = await h.api.commit(2, 1, true);
+    await settle();
+    assert.equal(accepted.formsValid, true);
+    assert.equal(h.field('answer').props.validationError, null);
+    assert.equal(h.state().$answer, 'דוד Cohen');
+    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
+  } finally {
+    for (const release of waiting.splice(0)) release(null);
+    h.api.dispose();
+  }
+});
+
+test('Share Done uses original min/max and length rules without changing value types', async t => {
+  const cases = [
+    { value: 1, rules: { min: 2, max: 4 }, valid: false },
+    { value: 2, rules: { min: 2, max: 4 }, valid: true },
+    { value: 4, rules: { min: 2, max: 4 }, valid: true },
+    { value: 5, rules: { min: 2, max: 4 }, valid: false },
+    { value: '1', rules: { min: 2, max: 4 }, valid: false },
+    { value: '2', rules: { min: 2, max: 4 }, valid: true },
+    { value: '4', rules: { min: 2, max: 4 }, valid: true },
+    { value: '5', rules: { min: 2, max: 4 }, valid: false },
+    { value: 'a', rules: { minLength: 2, maxLength: 4 }, valid: false },
+    { value: 'ab', rules: { minLength: 2, maxLength: 4 }, valid: true },
+    { value: 'abcd', rules: { minLength: 2, maxLength: 4 }, valid: true },
+    { value: 'abcde', rules: { minLength: 2, maxLength: 4 }, valid: false },
+  ];
+  for (const item of cases) await t.test(`${typeof item.value} ${JSON.stringify(item.value)} ${JSON.stringify(item.rules)}`, async () => {
+    const h = await shareFormBridge(item.value, item.rules);
+    try {
+      const result = await h.api.commit(2, 0, true);
+      await settle();
+      assert.equal(result.formsValid, item.valid);
+      assert.deepEqual(h.state().$answer, item.value, 'Validation must not coerce the acknowledged result');
+      assert.equal(h.field('answer').props.validationError === null, item.valid);
+      assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
+    } finally { h.api.dispose(); }
+  });
+});
+
+test('ordinary commit remains ACK-only even when a Form declares required rules', async () => {
+  const h = await shareFormBridge('', { required: true });
+  try {
+    assert.deepEqual(await h.api.commit(2, 0), { generation: 2, editSequence: 0 });
+    await settle();
+    assert.equal(h.field('answer').props.validationError, null);
+    assert.equal(h.state().$answer, '');
+  } finally { h.api.dispose(); }
+});
+
+test('Share Done validates each named Form without requiring or invoking a submit action', async () => {
+  const h = await bridge();
+  try {
+    const program = `$one = "Ready"
+$two = ""
+first = Input("one", "First", "text", {required: true}, $one)
+second = Input("two", "Second", "text", {required: true}, $two)
+root = Stack([Form("first", Buttons([]), [FormControl("First", first)]), Form("second", Buttons([]), [FormControl("Second", second)])])`;
+    h.api.update({ ...h.input, program, generation: 2, updateSequence: 1, state: {} });
+    await settle();
+    assert.equal(h.messages.filter(m => m.kind === 'error').length, 0, 'The program must be valid in the original catalog');
+    assert.equal((await h.api.commit(2, 0, true)).formsValid, false);
+    await settle();
+    assert.equal(h.field('one').props.validationError, null);
+    assert.equal(typeof h.field('two').props.validationError, 'string');
+    h.api.field(h.field('two').id, 'Also ready', 2, 1);
+    await settle();
+    assert.equal((await h.api.commit(2, 1, true)).formsValid, true);
+    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
+  } finally { h.api.dispose(); }
+});
+
+test('Share Done cannot validate a changed edit, replacement or disposed mount after a delayed ACK', async t => {
+  for (const boundary of ['edit', 'replacement', 'dispose']) await t.test(boundary, async () => {
+    let pause = false, waiting = [];
+    const h = await shareFormBridge('Valid', { required: true }, () => pause
+      ? new Promise(resolve => waiting.push(resolve)) : Promise.resolve(null));
+    try {
+      pause = true;
+      const outcome = h.api.commit(2, 0, true).then(value => ({ value }), error => ({ error }));
+      await settle();
+      if (boundary === 'edit') h.api.field(h.field('answer').id, 'New edit', 2, 1);
+      if (boundary === 'replacement') h.api.update({ ...h.input, program: shareFormProgram('', { required: true }),
+        generation: 3, updateSequence: 1, state: {} });
+      if (boundary === 'dispose') h.api.dispose();
+      pause = false;
+      for (const release of waiting.splice(0)) release(null);
+      const result = await outcome;
+      assert.ok(result.error, 'A stale ACK must never authorize submission');
+      assert.match(String(result.error), /replaced|changed/i);
+      if (boundary === 'replacement') {
+        await settle();
+        assert.equal(h.field('answer').props.currentValue, '');
+        assert.equal(h.field('answer').props.validationError, null, 'Old validation cannot affect the replacement');
+      }
+      assert.equal(h.messages.filter(m => ['action', 'tool'].includes(m.kind)).length, 0);
+    } finally {
+      for (const release of waiting.splice(0)) release(null);
+      h.api.dispose();
+    }
+  });
+});
+
+test('Share Done rejects a changed acknowledged state even with the same generation and edit sequence', async () => {
+  let pause = false, waiting = [];
+  const h = await shareFormBridge('Accepted draft', { required: true }, () => pause
+    ? new Promise(resolve => waiting.push(resolve)) : Promise.resolve(null));
+  try {
+    pause = true;
+    const outcome = h.api.commit(2, 0, true).then(value => ({ value }), error => ({ error }));
+    await settle();
+    h.api.update({ ...h.input, program: shareFormProgram('Accepted draft', { required: true }),
+      generation: 2, updateSequence: 2, acknowledgedEditSequence: 0, state: { $answer: 'New host state' } });
+    pause = false;
+    for (const release of waiting.splice(0)) release(null);
+    const result = await outcome;
+    assert.ok(result.error, 'State equality is required in addition to the edit sequence');
+    assert.match(String(result.error), /state changed/i);
+    assert.equal(h.field('answer').props.currentValue, 'New host state');
+  } finally {
+    for (const release of waiting.splice(0)) release(null);
+    h.api.dispose();
+  }
+});
+
+test('Share Done leaves standalone fields unchanged and original local Set repair remains available', async () => {
+  const h = await bridge();
+  try {
+    const program = `$answer = ""
+$outside = ""
+inside = Input("answer", "Answer", "text", {required: true}, $answer)
+outside = Input("outside", "Outside", "text", {required: true}, $outside)
+repair = Button("Repair", @Set($answer, "Fixed"))
+root = Stack([outside, Form("response", Buttons([repair]), [FormControl("Answer", inside)])])`;
+    h.api.update({ ...h.input, program, generation: 2, updateSequence: 1, state: {} });
+    await settle();
+    assert.equal((await h.api.commit(2, 0, true)).formsValid, false);
+    await settle();
+    assert.equal(h.field('outside').props.validationError, null);
+    const repair = nodes(h.messages.findLast(m => m.kind === 'tree').tree).find(n => n.props?.label === 'Repair');
+    h.api.action(repair.id, 2);
+    await settle();
+    assert.equal((await h.api.commit(2, 0, true)).formsValid, true);
+    assert.equal(h.state().$answer, 'Fixed');
+    assert.equal(h.state().$outside, '');
+    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
+  } finally { h.api.dispose(); }
+});
