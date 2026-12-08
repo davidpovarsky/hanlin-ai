@@ -8,6 +8,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
     case openUIMotionOriginal, openUI, openUIBusiness, openUITravel, openUIComparison, openUIBudget, openUIProject, openUIStudy
+    case editorialSolar, editorialWater, editorialApollo
     case a2uiForm, reasoningOnly, timingOnly, workPlan
     case activityWebSearch, activityComputer, activityTerminal, activityParallel,
          activityDelegation, activityApproval, activityFailure, activityCancellation, activityCreative, activityAll
@@ -33,6 +34,9 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         switch self {
         case .workPlan: "תוכנית עבודה · Work plan"
         case .openUIMotionOriginal: "OpenUI · Original Motion Library"
+        case .editorialSolar: "תשובה עשירה · מערכת השמש"
+        case .editorialWater: "תשובה עשירה · המים בכדור הארץ"
+        case .editorialApollo: "תשובה עשירה · אפולו 11"
         case .openUI: "OpenUI · native interactive tabs"
         case .openUIBusiness: "OpenUI · דשבורד עסקי"
         case .openUITravel: "OpenUI · תכנון חופשה"
@@ -72,6 +76,9 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
         switch self {
         case .workPlan: "This local demonstration shows a public work plan. Each status changes only when the corresponding presentation phase actually happens. No external model or tool is connected."
         case .openUIMotionOriginal: LabMotionPrograms.answer
+        case .editorialSolar: LabEditorialFixtures.editorialSolar
+        case .editorialWater: LabEditorialFixtures.editorialWater
+        case .editorialApollo: LabEditorialFixtures.editorialApollo
         case .openUI: LabRichFixtures.openUIAnswer
         case .openUIBusiness: LabRichFixtures.businessDashboard
         case .openUITravel: LabRichFixtures.tripPlanner
@@ -106,9 +113,13 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
             activityScenario?.answer ?? ""
         }
     }
+    static let editorialCases: [Self] = [.editorialSolar, .editorialWater, .editorialApollo]
     static let richOpenUICases: [Self] = [.openUIBusiness,.openUITravel,.openUIComparison,.openUIBudget,.openUIProject,.openUIStudy]
     var userPrompt: String {
         switch self {
+        case .editorialSolar: "תסביר לי על מערכת השמש בצורה מפורטת, עם תמונות והשוואות בין כוכבי הלכת."
+        case .editorialWater: "כמה מים יש בכדור הארץ, וכמה מהם מים מתוקים? תסביר בצורה ברורה ומפורטת."
+        case .editorialApollo: "איך אפולו 11 הגיעה לירח וחזרה? תסביר לי את השלבים ואת חלוקת התפקידים."
         case .openUIBusiness: "תכין לי סקירה עסקית עם כל הנתונים, מגמות וגרפים."
         case .openUITravel: "תכנן לנו חופשה משפחתית בצפון איטליה כולל מסלול ותקציב."
         case .openUIComparison: "Compare three workstations for my design studio and help me choose."
@@ -121,7 +132,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     var includesImages: Bool { self == .images || self == .imagesOnly }
     var defaults: (ChunkStyle, Double, Double) {
         switch self {
-        case .openUIMotionOriginal, .openUIBusiness, .openUITravel, .openUIComparison, .openUIBudget, .openUIProject, .openUIStudy:
+        case .editorialSolar, .editorialWater, .editorialApollo, .openUIMotionOriginal, .openUIBusiness, .openUITravel, .openUIComparison, .openUIBudget, .openUIProject, .openUIStudy:
             return (.bursts, 15, 0.8)
         case .rapidBursts: return (.bursts, 20, 0.5)
         case .slowStream: return (.words, 450, 0.5)
@@ -181,6 +192,16 @@ struct LabResponseControls: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Menu {
+                    Section("תשובות עשירות · Editorial answers") {
+                        ForEach(ResponseFixture.editorialCases) { fixture in
+                            Button {
+                                session.selectFixture(fixture)
+                            } label: {
+                                if session.fixture == fixture { Label(fixture.title, systemImage: "checkmark") }
+                                else { Text(fixture.title) }
+                            }
+                        }
+                    }
                     Section("OpenUI · Rich conversations") {
                         ForEach(ResponseFixture.richOpenUICases) { fixture in
                             Button {
@@ -191,7 +212,7 @@ struct LabResponseControls: View {
                             }
                         }
                     }
-                    ForEach(ResponseFixture.allCases.filter { !ResponseFixture.richOpenUICases.contains($0) }) { fixture in
+                    ForEach(ResponseFixture.allCases.filter { !ResponseFixture.richOpenUICases.contains($0) && !ResponseFixture.editorialCases.contains($0) }) { fixture in
                         Button {
                             session.selectFixture(fixture)
                         } label: {

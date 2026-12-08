@@ -4,7 +4,7 @@ import Testing
 import UIKit
 import WebKit
 import HanlinPresentationKit
-import HanlinRichUI
+@testable import HanlinRichUI
 @testable import HanlinLauncherLab
 
 @MainActor @Suite("Rich OpenUI conversation fixtures", .serialized)
@@ -16,6 +16,36 @@ struct LabRichConversationTests {
         let state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: profile))
         return (state, OpenUIInlineParts.split(fixture.text, identity: identity,
             catalogs: profile.catalogs.map(\.reference), isStreaming: false))
+    }
+
+    @Test func editorialRetentionIsExactAndInertOnly() throws {
+        let host = try OpenUICatalogs.host(appID: "hanlin.launcher.lab")
+        let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
+        let profile = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID)
+        let state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: profile))
+        let config = OpenUIRendererConfiguration(policy: .localPreview, editorialStyle: true)
+        let parts = OpenUIInlineParts.split(ResponseFixture.editorialSolar.text, identity: identity,
+            catalogs: profile.catalogs.map(\.reference), isStreaming: false)
+        let part = try #require(parts.first { if case .openUI = $0.payload { return true }; return false })
+        let key = try #require(HanlinEditorialProjectionKey.admit(part: part, state: state,
+            configuration: config, locale: "he", isRTL: true))
+        let tree: PresentationValue = .object(["typeName": .string("Stack"), "props": .object([
+            "children": .array([.object(["typeName": .string("TextContent"),
+                "props": .object(["text": .string("Read only")])])])])])
+        #expect(HanlinEditorialProjectionCache.isInert(tree))
+        HanlinEditorialProjectionCache.store(.init(key: key, tree: tree))
+        #expect(HanlinEditorialProjectionCache.value(for: key) == tree)
+        let changedLocale = try #require(HanlinEditorialProjectionKey.admit(part: part, state: state,
+            configuration: config, locale: "en", isRTL: false))
+        #expect(HanlinEditorialProjectionCache.value(for: changedLocale) == nil)
+        let interactive: PresentationValue = .object(["typeName": .string("Stack"),"props": .object([
+            "children": .array([.object(["typeName": .string("Button"),"props": .object(["hasAction": .bool(true)])])])])])
+        #expect(!HanlinEditorialProjectionCache.isInert(interactive))
+        let incomplete = MessageRichPart(id: part.id, identity: identity, streamOrder: part.streamOrder,
+            catalogVersions: part.catalogVersions, payload: part.payload, isComplete: false)
+        #expect(HanlinEditorialProjectionKey.admit(part: incomplete,state: state,configuration: config,locale: "he",isRTL: true) == nil)
+        state.set(.number(1), for: "$changed")
+        #expect(HanlinEditorialProjectionKey.admit(part: part,state: state,configuration: config,locale: "he",isRTL: true) == nil)
     }
 
     @Test func sixConversationsContainThirteenNativeBlocks() throws {

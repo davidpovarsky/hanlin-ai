@@ -111,7 +111,13 @@ export class NativeRuntime {
     }
     this.fields.clear(); this.actions.clear();
     const root = evaluateRoot(this.result, this.evalContext);
-    this.onTree?.(this.visit(root, 'root', null));
+    const tree = this.visit(root, 'root', null);
+    const readOnly = !this.stream && !this.fields.size && !this.actions.size &&
+      !Object.keys(this.result.stateDeclarations ?? {}).length &&
+      !this.result.queryStatements?.length && !this.result.mutationStatements?.length;
+    this.onTree?.(tree, {
+      complete: !this.stream, valid: !(this.result.meta.errors?.length), readOnly,
+    });
     if (!this.stream && this.result.meta.errors?.length) this.onError?.(this.result.meta.errors.map(e => e.message).join('\n'));
   }
 
