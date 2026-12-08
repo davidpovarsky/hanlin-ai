@@ -1,0 +1,47 @@
+{
+  "status": "GCP_PREPARATION_ONLY_NO_MAC_MATERIALIZATION_OR_NATIVE",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "originalFrozenPlan": "af437518-attempt01",
+  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "originalSourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "freshWholeTarget": "HanlinScriptExtensions",
+  "freshProductionSwiftFiles": 87,
+  "reusedOriginalTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "reusedInputFiles": 32,
+  "reusedBytes": 18995779,
+  "selectedMethods": 9,
+  "selectedCases": 11,
+  "nativeStatus": "NOT_RUN",
+  "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966",
+  "controllerConfigSHA256": "75b812d0e465d9f0d69d7012c38d2871a41880dffcbdfa176ba485963993fcab",
+  "controllerOrigin": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller",
+  "controllerRuntimeQualification": "SOURCE_REVIEW_ONLY; no timeout/drain runtime proof inherited",
+  "oldPreparationDefectFixed": "copy_original_resources.py allowed prefix corrected from original lower19 producer to own new xcode-derived; old fixture was never executed",
+  "nextGates": [
+    "Root review of projection and controller diff",
+    "Fresh capacity and ownership before one prepare phase",
+    "One original full87-source build",
+    "Exact module lookup/link/image/resource verification",
+    "Explicit device handoff and own-host lifecycle review",
+    "Original selected11 execution"
+  ],
+  "unchangedSwiftFilesCompared": 151,
+  "originalSwiftSourceInputsPreserved": 147,
+  "additionalPrivateHarnessSwiftFilesPreserved": 4,
+  "preDispatchReviewCorrection": "Module copy destination is derived under the owned RetainedModules root for both relative and absolute original provenance paths; no foreign cache writes.",
+  "peerForecastCorrection": {
+    "at": "2026-12-08T01:59:56.253466+00:00",
+    "rootInstruction": "Minimum known current peer forecast is at least13GiB; raise stale8GiB floor before any staging/admission and require greater actual owner forecasts when present.",
+    "oldMinimumBytes": 8589934592,
+    "newMinimumBytes": 13958643712,
+    "preservedPlan": "PLAN.peer8GiB.json",
+    "preservedConfig": "controller/RUN_CONFIG.peer8GiB.json",
+    "nativeBuildAuthorized": false
+  }
+}

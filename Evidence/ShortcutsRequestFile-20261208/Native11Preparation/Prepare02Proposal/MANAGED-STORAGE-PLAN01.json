@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_cb151ad453394cf6871c14b2a32e7aa0/script.py"
+  ],
+  "output": "{\"atUTC\": \"2026-12-08T03:02:30.923893+00:00\", \"argv\": [\"/Users/m1/.local/bin/mac-storage\", \"plan\", \"--workspace\", \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/fixture/host\", \"--project\", \"hanlin-ai\", \"--profile\", \"request-file-af437518-ios27.2-arm64-Debug\", \"--dependency-file\", \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/fixture/provenance/OriginalHanlinPlatformPackage.resolved\"], \"code\": 2, \"stdout\": \"\", \"stderr\": \"mac-storage: ValueError dependency file must be in workspace\\n\", \"scope\": \"MANAGED_STORAGE_PLAN_ONLY_NO_BUILD\"}",
+  "duration": 0.53,
+  "returncode": 0
+}

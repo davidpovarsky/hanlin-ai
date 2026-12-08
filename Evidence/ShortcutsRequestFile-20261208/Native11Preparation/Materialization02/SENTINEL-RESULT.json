@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_74f2a5b70db043e39f98ba3f32d22802/script.py"
+  ],
+  "output": "{\"status\": \"MATERIALIZED_SOURCE_ONLY_FULL_HASH_MODE_MATCH\", \"receipt\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/MATERIALIZATION.json\", \"receiptSHA256\": \"9c1bc7ccfb980fd61d98c355e1df4ba92ddec403bf8384f08d2f7fb48bbcd1b7\", \"allocatedBytes\": 2719744, \"verifiedFiles\": 193, \"all192\": true, \"configSHA256\": \"75b812d0e465d9f0d69d7012c38d2871a41880dffcbdfa176ba485963993fcab\", \"rootReviewSHA256\": \"b3d9d11d5e47730dc8b8660109cfe4d2e2ab3783182c1ed4258144911ced6985\", \"elapsedSeconds\": 1.547759375, \"nativeBuildAuthorized\": false, \"prepareExecuted\": false, \"compileExecuted\": false, \"testsExecuted\": 0, \"error\": null}",
+  "duration": 1.66,
+  "returncode": 0
+}

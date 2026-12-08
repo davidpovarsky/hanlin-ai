@@ -1,0 +1,70 @@
+{
+  "status": "SOURCE_ONLY_NOT_INSTALLED_NOT_EXECUTED",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "nativeBuildAuthorized": false,
+  "originalSourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "priorFixtureSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966",
+  "successorFixtureSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "originalProductionAndTestsUnchanged": true,
+  "originalSwiftInputs": 147,
+  "freshWholeScriptExtensionsSwiftInputs": 87,
+  "selectedOriginalMethods": 9,
+  "selectedOriginalCases": 11,
+  "lookupRelocations": [
+    {
+      "path": "fixture/packages/HanlinPlatform/Package.swift",
+      "prefixOccurrences": 14
+    },
+    {
+      "path": "fixture/packages/HanlinRequestFileNativeHost/Package.swift",
+      "prefixOccurrences": 14
+    },
+    {
+      "path": "fixture/host/project.yml",
+      "prefixOccurrences": 14
+    }
+  ],
+  "externalInputFiles": 80,
+  "files": [
+    {
+      "path": "fixture/packages/HanlinPlatform/Package.swift",
+      "bytes": 9574,
+      "sha256": "58a69216c3972464c0e3aaad65b62526da7b4fbff92e0e0424c04f415c492ebc"
+    },
+    {
+      "path": "fixture/packages/HanlinRequestFileNativeHost/Package.swift",
+      "bytes": 10423,
+      "sha256": "8adc387ab3bd96c397975dff2749ffaa8e593e3daaf01db98f35fd9f8ce4ae9c"
+    },
+    {
+      "path": "fixture/host/project.yml",
+      "bytes": 11219,
+      "sha256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293"
+    },
+    {
+      "path": "fixture/provenance/EXTERNAL_LOOKUP_IDENTITY.json",
+      "bytes": 32433,
+      "sha256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd"
+    },
+    {
+      "path": "fixture/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40248,
+      "sha256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8"
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "bytes": 8555,
+      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3"
+    },
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 12972,
+      "sha256": "7d7345065bd42d02bb75180a6124ce64dfc3710e4cc6ec4fb6cdfe940fdbc8b8"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 2618,
+      "sha256": "6ed78e62270224b34f86d139dbfac8090bc6c58b72db5c6b0377966b6d7566c8"
+    }
+  ]
+}

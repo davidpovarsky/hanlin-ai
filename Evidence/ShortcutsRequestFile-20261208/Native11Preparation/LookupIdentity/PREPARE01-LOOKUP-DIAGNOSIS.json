@@ -1,0 +1,615 @@
+{
+  "atUTC": "2026-12-08T02:53:47.864042+00:00",
+  "status": "READ_ONLY_PARTIAL_PREPARATION_DIAGNOSIS",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "lookupPaths": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath/module.modulemap",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "file"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "file"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "file"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include/module.modulemap",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "file"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "file"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "file"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+      "exists": true,
+      "isSymlink": true,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter/lib/include",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter-bash/bindings/swift",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/module-cache",
+      "exists": false,
+      "isSymlink": false,
+      "kind": "missing"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "exists": true,
+      "isSymlink": false,
+      "kind": "directory"
+    }
+  ],
+  "copiedOriginalFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinPlatformContracts.o",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.o",
+      "kind": "originalWholeTargetObject",
+      "expectedBytes": 8839328,
+      "expectedSHA256": "48e82b07bf7e8272204fe8aac8e06bc04a4c31354e26430e65675978dd7dc88c",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 149,
+      "expectedSHA256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 2374728,
+      "expectedSHA256": "06e183a3c317f31ef9deb948d196f545f363ce6f68749f9a4762ba0d1963425d",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 50344,
+      "expectedSHA256": "5c8842cfce828c65bd5b360720b9e3f3acbeb5738e877f9639192ddf7d562334",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 370720,
+      "expectedSHA256": "b8ea360c4654348963013287134585b9a519dcc88f565aafb68fd469b0fec62b",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptContracts.o",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.o",
+      "kind": "originalWholeTargetObject",
+      "expectedBytes": 1915640,
+      "expectedSHA256": "155c6e804376202c5ae0dc56034cfac6d6250fc9548012a19038b521040543a6",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 149,
+      "expectedSHA256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 484172,
+      "expectedSHA256": "733b610f84e0ac1bcdd779ffd9be1589f9c8e191a698db915737ef256c8d2223",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 6144,
+      "expectedSHA256": "42aa91b664282b155cce296b23c268666a18f5f10cdb1bd712a85dc131c2aac6",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 77268,
+      "expectedSHA256": "fef8480d8034130f6536dc202338a27952cd4df3b4a797ff8c631345d91d04f3",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptCompiler.o",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.o",
+      "kind": "originalWholeTargetObject",
+      "expectedBytes": 1514080,
+      "expectedSHA256": "d1dad9a52b95cf65b6206b1fde1c2d3040158d05c76fecaf2fc41d2beb47ed3f",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 149,
+      "expectedSHA256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 316228,
+      "expectedSHA256": "ba36be71a1a667b10e4842d24c497f8ab65f292ae05d61e8effa1492f37ff32b",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 3864,
+      "expectedSHA256": "f8a1595d9efe6d33697717f6f1c2011af1aca2699df45e5d92cbeb5d44fabd68",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 35680,
+      "expectedSHA256": "f2a5d7aa37e05a62e38a038892cb29e5b38e9f4126781bb7fce686f22f61392e",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinScriptStore.o",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.o",
+      "kind": "originalWholeTargetObject",
+      "expectedBytes": 1657440,
+      "expectedSHA256": "6fb844d059c4c9b7aa049109ee498604bf3947eea44fff9efc88b19c9b0d2bf3",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 149,
+      "expectedSHA256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 307052,
+      "expectedSHA256": "406c780c0fce2ca41fcd2521ef4a2b4b1992c9593b864649528c17791b46a27b",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 9300,
+      "expectedSHA256": "64443f23e69c0a9c887c8214915248e980d6c7ee6f4b30639b291029acb70ed6",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinScriptStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 43356,
+      "expectedSHA256": "70f6a86ed84cfeec0b72eb0165835fcc19974989da32d1170a6b5d1f539ab92b",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalTargets/HanlinLegacyWidgetStoreFixture.o",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.o",
+      "kind": "originalWholeTargetObject",
+      "expectedBytes": 708928,
+      "expectedSHA256": "25f79ec1fc96c4ad1f5dbf71596aa3f82933aaf5ce15a24cfb4a96d96150b22b",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 149,
+      "expectedSHA256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 223272,
+      "expectedSHA256": "90dcfe7d42c2182a6f6309b86ba328d25f7c98daac902819b3631da40fb55663",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 424,
+      "expectedSHA256": "70146ea278be9b1a23683ef07e60376714132d45a0c36a40b659126273016816",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "expectedBytes": 22800,
+      "expectedSHA256": "14ecbb570f526a577db153f9a6cf956cadff0486621621a8cbaec48ec7dd6255",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 26766,
+      "expectedSHA256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 702,
+      "expectedSHA256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 696,
+      "expectedSHA256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 629,
+      "expectedSHA256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 3936,
+      "expectedSHA256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 839,
+      "expectedSHA256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "kind": "originalCompiledResource",
+      "expectedBytes": 698,
+      "expectedSHA256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f",
+      "copiedExists": true,
+      "copiedMatches": true,
+      "producerMatches": true
+    }
+  ],
+  "all32CopiedFilesMatch": true,
+  "preparedReceiptExists": false,
+  "noGenerate": true,
+  "nativeBuildAuthorized": false
+}

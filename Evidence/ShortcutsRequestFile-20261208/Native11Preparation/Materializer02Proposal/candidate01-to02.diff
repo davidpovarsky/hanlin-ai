@@ -1,0 +1,30 @@
+--- MATERIALIZER01.py
++++ MATERIALIZER02.py
+@@ -83,7 +83,14 @@
+   assert sha(blobs["ROOT-SOURCE-REVIEW.json"][0])=="b3d9d11d5e47730dc8b8660109cfe4d2e2ab3783182c1ed4258144911ced6985"
+   assert sha(blobs["fixture/FIXTURE_COMPLETE_MANIFEST.json"][0])=="737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
+   assert sha(blobs["fixture/SOURCE_MANIFEST.json"][0])=="943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727"
+-  assert sum(1 for x in rows if x["path"].endswith(".swift"))==151
++  swift_paths={x["path"] for x in rows if x["path"].endswith(".swift")}
++  source_rows=json.loads(blobs["fixture/SOURCE_MANIFEST.json"][0])["sourceFiles"]
++  original_swift={"fixture/"+x["path"] for x in source_rows if x["path"].endswith(".swift") and not x["path"].startswith("provenance/")}
++  private_swift={"fixture/host/Sources/HanlinRequestFileHost.swift","fixture/host/Sources/NativeLinkIdentity.swift","fixture/packages/HanlinRequestFileNativeHost/Sources/HanlinRequestFileNativeHost/NativeHost.swift"}
++  projected_manifests={"fixture/packages/HanlinPlatform/Package.swift","fixture/packages/HanlinRequestFileNativeHost/Package.swift"}
++  original_manifest={"fixture/provenance/OriginalHanlinPlatformPackage.swift"}
++  assert len(original_swift)==147 and len(swift_paths)==153,"Swift source/manifest count"
++  assert swift_paths==original_swift|private_swift|projected_manifests|original_manifest,"Exact original/private/manifest Swift paths"
+   assert not any(x["path"].endswith((".o",".swiftmodule")) for x in rows)
+   assert not ROOT.exists() and not ROOT.parent.exists()
+   ROOT.parent.mkdir(mode=0o755);parent_created=True
+@@ -103,7 +110,10 @@
+   assert sha(UPLOAD.read_bytes())==ARCHIVE_SHA
+  result["all192FilesBytesHashesModesMatch"]=True
+  result["additionalPayloadManifestVerified"]=verified==193
+- result["sourceSwiftFilesInSnapshot"]=151
++ result["swiftFilesIncludingManifestsAndProvenance"]=153
++ result["privateHarnessSwiftFiles"]=3
++ result["projectedPackageManifests"]=2
++ result["originalPackageManifestProvenanceFiles"]=1
+  result["originalSwiftFilesBoundBySourceManifest"]=147
+  result["originalSourceEntriesBoundByRootReview"]=161
+  result["freshWholeScriptExtensionsSwiftCount"]=87

@@ -1,0 +1,69 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "expectedOriginalSwiftInputs": 147,
+  "expectedMethods": 9,
+  "expectedExpandedCases": 11,
+  "originalTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+  "nativeBuildAuthorized": false,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 600,
+    "test": 240
+  },
+  "minimumPeerReserveBytes": 13958643712,
+  "minimumAvailablePagesEstimateBytes": 2684354560,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 4294967296,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.requestfile.unit11.conv3be487f3",
+  "deviceID": null,
+  "guardScope": "Original reviewed direct-parent guardian plus exact own-output compiler PID/UID/start identity; one fresh87-source target, five verified compiled targets. Test/device lifecycle requires separate handoff. No simulator use during preparation/build.",
+  "controllerFiles": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7290,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 8555,
+      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2912,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 12972,
+      "sha256": "7d7345065bd42d02bb75180a6124ce64dfc3710e4cc6ec4fb6cdfe940fdbc8b8"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "freshWholeTargets": [
+    "HanlinScriptExtensions"
+  ],
+  "reusedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "preparationResumeFrom": {
+    "path": "execution-prepare01/RESULT.json",
+    "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c",
+    "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
+  }
+}

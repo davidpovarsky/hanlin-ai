@@ -1,0 +1,30 @@
+{
+  "atUTC": "2026-12-08T03:06:48.446715+00:00",
+  "scope": "PORTABLE_GCP_CONTROLLER_COPY_HELPER_IO_PROBES_ONLY",
+  "sourceSHA256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3",
+  "actualCases": [
+    {
+      "case": "existing identical bytes and mode",
+      "result": "PASS",
+      "inodeAndMtimeUnchanged": true
+    },
+    {
+      "case": "existing mismatched bytes",
+      "result": "PASS",
+      "rejectedAndPreserved": true
+    },
+    {
+      "case": "existing mismatched mode",
+      "result": "PASS",
+      "rejectedAndPreserved": true
+    },
+    {
+      "case": "missing exact destination",
+      "result": "PASS",
+      "copiedExactBytesAndMode": true
+    }
+  ],
+  "originalSwiftTestsExecuted": 0,
+  "nativeBuildExecuted": false,
+  "macMutation": false
+}

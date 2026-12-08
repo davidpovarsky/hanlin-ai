@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3ee0dbf2646f41078275fdbe65deb439/script.py"
+  ],
+  "output": "{\"utc\": \"2026-12-08T02:41:44.716033+00:00\", \"scope\": \"READ_ONLY_STAGE_ASSERTION_DIAGNOSIS\", \"targetExists\": false, \"parentExists\": false, \"archiveSHA256\": \"682c5c96a2030007a785301b1b7343a16914110e50dca4164204222c38636ff7\", \"archiveBytes\": 378168, \"entryCount\": 193, \"uniqueNames\": 193, \"casefoldUnique\": 193, \"invalidEntries\": [], \"manifestSHA256\": \"1bcbcc3e13cd2e8e81ba4c1991829f83aa293d23c2f2e1037747e534908b4a64\", \"manifestHeader\": {\"status\": \"GCP_SOURCE_PAYLOAD_ONLY_NO_MAC_DISPATCH\", \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"rootReviewSHA256\": \"b3d9d11d5e47730dc8b8660109cfe4d2e2ab3783182c1ed4258144911ced6985\", \"fileCount\": 192, \"totalBytes\": 1860879, \"nativeBuildAuthorized\": false, \"minimumPeerReserveBaselineBytes\": 13958643712, \"latestKnownPeerForecast\": {\"source\": \"Parent authenticated owner coordination + root source review, snapshot only\", \"atUTC\": \"2026-12-08T02:05:15Z\", \"bytes\": 33554432000, \"notAdmission\": true}, \"phaseAdmission\": \"Fresh actual forecast may exceed the baseline; explicit --peer-reserve-bytes required. No materialization, build/test or device authorization is included.\"}, \"rows\": 192, \"nameMismatch\": [], \"sumBytes\": 1860879, \"swiftCount\": 153, \"compiledPaths\": [], \"rowMismatches\": [], \"controller/RUN_CONFIG.json\": {\"sha256\": \"75b812d0e465d9f0d69d7012c38d2871a41880dffcbdfa176ba485963993fcab\", \"bytes\": 2395, \"nativeBuildAuthorized\": false}, \"ROOT-SOURCE-REVIEW.json\": {\"sha256\": \"b3d9d11d5e47730dc8b8660109cfe4d2e2ab3783182c1ed4258144911ced6985\", \"bytes\": 3168}, \"fixture/FIXTURE_COMPLETE_MANIFEST.json\": {\"sha256\": \"737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966\", \"bytes\": 40072}, \"fixture/SOURCE_MANIFEST.json\": {\"sha256\": \"943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727\", \"bytes\": 57938}}",
+  "duration": 8.6,
+  "returncode": 0
+}

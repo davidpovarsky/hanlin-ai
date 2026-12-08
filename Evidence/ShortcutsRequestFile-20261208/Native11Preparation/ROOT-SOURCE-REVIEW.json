@@ -1,0 +1,53 @@
+{
+  "atUTC": "2026-12-08T02:07:13.867469+00:00",
+  "owner": "/root",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "producerCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966",
+  "controllerConfigSHA256": "75b812d0e465d9f0d69d7012c38d2871a41880dffcbdfa176ba485963993fcab",
+  "all161SourceEntriesMatchGit": true,
+  "all175FixtureEntriesMatchManifest": true,
+  "originalSwiftSourceCount": 147,
+  "freshWholeScriptExtensionsSwiftCount": 87,
+  "reusedWholeSourceTrees": [
+    {
+      "module": "HanlinPlatformContracts",
+      "originalPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "gitTree": "1b61dc9f97daec57b9fe40a9897b3c7d816f648c",
+      "sourceEntries": 35
+    },
+    {
+      "module": "HanlinScriptContracts",
+      "originalPath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "gitTree": "effdac058c1349bd186693d26f0136e64a4e1a48",
+      "sourceEntries": 10
+    },
+    {
+      "module": "HanlinScriptCompiler",
+      "originalPath": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+      "gitTree": "7d03aa739e3a2ea61ba3505fb8a16e5ef57e027e",
+      "sourceEntries": 9
+    },
+    {
+      "module": "HanlinScriptStore",
+      "originalPath": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+      "gitTree": "4ee17e9149c1ceb61f7694345faf677fe32fe44d",
+      "sourceEntries": 6
+    },
+    {
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "originalPath": "Packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore",
+      "gitTree": "4f3982a24fa35fc94490583ccb684e4a5e627956",
+      "sourceEntries": 3
+    }
+  ],
+  "originalWholeTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+  "selectedMethods": 9,
+  "selectedExpandedCases": 11,
+  "nativeStatus": "NOT_RUN",
+  "sourceProjectionReview": "Original HanlinPlatform identity; one full87-source target;5 unchanged original compiled target objects/modules through private anchor, excluding old ScriptExtensions module/object and old lower19 framework. Original113archive separately hash-bound. App embeds anchor; test links without embedding. Original resource-copy destinations restricted to owned derived output.",
+  "reviewCorrection": "Initial reviewer lookup incorrectly assumed every reused target lived under Sources. Original Package.swift explicitly maps HanlinLegacyWidgetStoreFixture to Tests/Fixtures/LegacyWidgetStore; full161source verification and all5originalGit trees pass using that declared path. No product/test/controller change.",
+  "liveResourceForecast": "Mac2 Otzaria23GiB is now actually compiling. Known31GiB plus VReader<=256MiB independent local pack means at least31.25GiB at that snapshot; later actual owner forecasts dominate baseline13. This is not phase admission.",
+  "authorization": "Source preparation review only. No Mac materialization/build/test/device admission. Requires fresh original producer/reused bytes, phase receipts, real link/image/resources/signing and actual11."
+}

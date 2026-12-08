@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_28751247c10d49b1aacbefd33bb548f0/script.py"
+  ],
+  "output": "{\"atUTC\": \"2026-12-08T02:57:20.731713+00:00\", \"scope\": \"EXACT_OWN_READ_SCRIPT_TERMINAL_OBSERVATION\", \"script\": \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_65fbf53506504a3cbbd899a225e8b392/script.py\", \"matches\": [], \"signals\": []}",
+  "duration": 0.09,
+  "returncode": 0
+}

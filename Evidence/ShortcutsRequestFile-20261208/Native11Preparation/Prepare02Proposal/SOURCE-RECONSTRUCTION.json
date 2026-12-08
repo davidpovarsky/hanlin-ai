@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_ONLY_EXACT_RECONSTRUCTION",
+  "privatePaths": [
+    {
+      "path": "fixture/packages/HanlinPlatform/Package.swift",
+      "oldSHA256": "345648d27d63ac9d90ddd00076e06ec3153209e28302cef718d49e148b4b7db4",
+      "newSHA256": "58a69216c3972464c0e3aaad65b62526da7b4fbff92e0e0424c04f415c492ebc",
+      "oldPrefixCount": 14,
+      "newPrefixCount": 14,
+      "reverseRelocationExactlyRestoresOriginal": true
+    },
+    {
+      "path": "fixture/packages/HanlinRequestFileNativeHost/Package.swift",
+      "oldSHA256": "3980334a34528a25a09b6c673a4c5c4cf99f45ccefd1a6b691194177bd1bb64b",
+      "newSHA256": "8adc387ab3bd96c397975dff2749ffaa8e593e3daaf01db98f35fd9f8ce4ae9c",
+      "oldPrefixCount": 14,
+      "newPrefixCount": 14,
+      "reverseRelocationExactlyRestoresOriginal": true
+    },
+    {
+      "path": "fixture/host/project.yml",
+      "oldSHA256": "6aeb69c3e41a3cef69fbdf293bd851ce753770c5f890a70b339691fa5cc8c8f9",
+      "newSHA256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293",
+      "oldPrefixCount": 14,
+      "newPrefixCount": 14,
+      "reverseRelocationExactlyRestoresOriginal": true
+    }
+  ],
+  "fixtureRowsChanged": [
+    "host/project.yml",
+    "packages/HanlinPlatform/Package.swift",
+    "packages/HanlinRequestFileNativeHost/Package.swift"
+  ],
+  "fixtureRowsAdded": [
+    "provenance/EXTERNAL_LOOKUP_IDENTITY.json"
+  ],
+  "allOther172FixtureRowsUnchanged": true,
+  "all147OriginalSourceTestInputsUnchanged": true,
+  "noMacMutation": true
+}

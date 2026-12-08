@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_ONLY_POLICY_DELTA_NOT_INSTALLED",
+  "authority": [
+    {
+      "path": "/mnt/development/projects/AGENTS.md",
+      "sha256": "406b584600a72b8a7e4a8f3c4234ef9b2e6a44a1c801a68d8b2c054737234510"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/AGENTS.md",
+      "sha256": "62673228f9b05e6f590fd45db443887c437a456da4f9cc37e7bccebbb315ddd4"
+    }
+  ],
+  "section": "mac-process-admission-policy-20261202",
+  "removedNumericAdmissionAssertions": 6,
+  "removedLines": [
+    "assert pre[\"uidProcessHeadroom\"]>=cfg[\"minimumUIDProcessHeadroom\"],\"Insufficient actual per-UID process headroom\"",
+    "assert pre[\"globalProcessHeadroom\"]>=128,\"Insufficient actual global process headroom\"",
+    "assert fresh[\"uidProcessHeadroom\"]>=cfg[\"minimumUIDProcessHeadroom\"],\"Second admission process headroom\"",
+    "assert fresh[\"globalProcessHeadroom\"]>=128,\"Second admission global process headroom\"",
+    "assert measure[\"uidProcessHeadroom\"]>=32,\"PROCESS_HEADROOM\"",
+    "assert measure[\"globalProcessHeadroom\"]>=32,\"GLOBAL_PROCESS_HEADROOM\""
+  ],
+  "diagnosticProbeUnchanged": true,
+  "unchanged": [
+    "actual OS process enforcement",
+    "source/fixture/dependency hashes",
+    "isolated ownership",
+    "memory pressure",
+    "available-memory estimate",
+    "swap growth",
+    "disk and own allocation",
+    "own RSS",
+    "deadlines and descendant cleanup",
+    "test assertions",
+    "nativeBuildAuthorized=false"
+  ],
+  "phase01FailedCause": "missing original cached CAtomic modulemap, unrelated to numerical process headroom",
+  "noMacInstall": true,
+  "noNativeRetry": true
+}

@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_07a4c17fd2f843328a0d041a5e17eb4e/script.py\"],\"output\":\"{\\\"scope\\\": \\\"SOURCE_MATERIALIZATION_ONLY\\\", \\\"sourceCommit\\\": \\\"af437518b474f38bacec7325d0fc888d1b79483c\\\", \\\"owner\\\": \\\"/root/miniapps_share\\\", \\\"agentID\\\": \\\"agent-9c293c1cf55e4140a146da3aff2a16c1\\\", \\\"conversationID\\\": \\\"conv-3be487f363704f81bcec61339386b15f\\\", \\\"startedAtUTC\\\": \\\"2026-12-08T02:37:57.903427+00:00\\\", \\\"pid\\\": 81680, \\\"uid\\\": 501, \\\"root\\\": \\\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\\\", \\\"upload\\\": \\\"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/native11-stage01/source-payload-682c5c96.tar.gz\\\", \\\"archiveSHA256\\\": \\\"682c5c96a2030007a785301b1b7343a16914110e50dca4164204222c38636ff7\\\", \\\"stageCapBytes\\\": 16777216, \\\"peerReserveBytes\\\": 36507222016, \\\"osMarginBytes\\\": 4294967296, \\\"prepareExecuted\\\": false, \\\"producerObjectsCopied\\\": false, \\\"compileExecuted\\\": false, \\\"testsExecuted\\\": 0, \\\"deviceAction\\\": false, \\\"nativeBuildAuthorized\\\": false, \\\"admission\\\": {\\\"first\\\": {\\\"utc\\\": \\\"2026-12-08T02:37:57.911943+00:00\\\", \\\"freeBytes\\\": 56690978816, \\\"pressure\\\": 1, \\\"availableBytes\\\": 3895181312, \\\"swapouts\\\": 23418496, \\\"pageSize\\\": 16384}, \\\"second\\\": {\\\"utc\\\": \\\"2026-12-08T02:37:58.928846+00:00\\\", \\\"freeBytes\\\": 56751124480, \\\"pressure\\\": 1, \\\"availableBytes\\\": 3468738560, \\\"swapouts\\\": 23418496, \\\"pageSize\\\": 16384}, \\\"uidHeadroom\\\": 540, \\\"globalHeadroom\\\": 1692, \\\"requiredFreeBytes\\\": 40818966528}, \\\"status\\\": \\\"STAGE_FAILED_OR_BLOCKED\\\", \\\"error\\\": \\\"AssertionError: \\\", \\\"finishedAtUTC\\\": \\\"2026-12-08T02:37:59.718325+00:00\\\", \\\"elapsedSeconds\\\": 1.815047916, \\\"targetCreated\\\": false, \\\"parentCreated\\\": false, \\\"verifiedWrittenFiles\\\": 0, \\\"observedPeakAllocatedBytes\\\": 0}\",\"duration\":2.01,\"returncode\":1,\"hub_request_id\":\"hreq_08604975e4b0455b\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_07a4c17fd2f843328a0d041a5e17eb4e/script.py"
+    ],
+    "output": "{\"scope\": \"SOURCE_MATERIALIZATION_ONLY\", \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"owner\": \"/root/miniapps_share\", \"agentID\": \"agent-9c293c1cf55e4140a146da3aff2a16c1\", \"conversationID\": \"conv-3be487f363704f81bcec61339386b15f\", \"startedAtUTC\": \"2026-12-08T02:37:57.903427+00:00\", \"pid\": 81680, \"uid\": 501, \"root\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\", \"upload\": \"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/native11-stage01/source-payload-682c5c96.tar.gz\", \"archiveSHA256\": \"682c5c96a2030007a785301b1b7343a16914110e50dca4164204222c38636ff7\", \"stageCapBytes\": 16777216, \"peerReserveBytes\": 36507222016, \"osMarginBytes\": 4294967296, \"prepareExecuted\": false, \"producerObjectsCopied\": false, \"compileExecuted\": false, \"testsExecuted\": 0, \"deviceAction\": false, \"nativeBuildAuthorized\": false, \"admission\": {\"first\": {\"utc\": \"2026-12-08T02:37:57.911943+00:00\", \"freeBytes\": 56690978816, \"pressure\": 1, \"availableBytes\": 3895181312, \"swapouts\": 23418496, \"pageSize\": 16384}, \"second\": {\"utc\": \"2026-12-08T02:37:58.928846+00:00\", \"freeBytes\": 56751124480, \"pressure\": 1, \"availableBytes\": 3468738560, \"swapouts\": 23418496, \"pageSize\": 16384}, \"uidHeadroom\": 540, \"globalHeadroom\": 1692, \"requiredFreeBytes\": 40818966528}, \"status\": \"STAGE_FAILED_OR_BLOCKED\", \"error\": \"AssertionError: \", \"finishedAtUTC\": \"2026-12-08T02:37:59.718325+00:00\", \"elapsedSeconds\": 1.815047916, \"targetCreated\": false, \"parentCreated\": false, \"verifiedWrittenFiles\": 0, \"observedPeakAllocatedBytes\": 0}",
+    "duration": 2.01,
+    "returncode": 1,
+    "hub_request_id": "hreq_08604975e4b0455b"
+  },
+  "isError": false
+}

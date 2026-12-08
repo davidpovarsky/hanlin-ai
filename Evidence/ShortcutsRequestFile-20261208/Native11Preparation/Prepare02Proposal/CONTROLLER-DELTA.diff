@@ -1,0 +1,219 @@
+--- original/controller/run_phase.py
++++ successor/controller/run_phase.py
+@@ -8,6 +8,7 @@
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap.add_argument("--attempt",choices=["01","02"],default="01")
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="af437518b474f38bacec7325d0fc888d1b79483c" and cfg["owner"]=="/root/miniapps_share"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+@@ -16,7 +17,20 @@
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+ for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+  p=fixture/row["path"];assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
++def verify_external_inputs():
++ identity=json.loads((fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json").read_text())
++ assert identity["consumerSourceCommit"]==cfg["sourceCommit"]
++ for dependency in identity["dependencies"]:
++  directory=Path(dependency["root"])
++  expected={row["path"] for row in dependency["files"]}
++  actual={path.relative_to(directory).as_posix() for scope in dependency["scopes"] for path in (directory/scope).rglob("*") if path.is_file()}
++  if actual!=expected:return False
++  for row in dependency["files"]:
++   path=directory/row["path"]
++   if not path.is_file() or path.is_symlink() or path.stat().st_size!=row["bytes"] or sha(path)!=row["sha256"]:return False
++ return True
+ def verify_cached_inputs():
++ if not verify_external_inputs():return False
+  if not (root/"PREPARED_INPUTS.json").exists():return args.phase=="prepare"
+  prepared=json.loads((root/"PREPARED_INPUTS.json").read_text())
+  def stream_sha(path):
+@@ -32,7 +46,7 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/("execution-"+args.phase+"01");phase.mkdir(exist_ok=False)
++phase=root/("execution-"+args.phase+args.attempt);phase.mkdir(exist_ok=False)
+ child_pgid=None
+ def probe():
+  command=[sys.executable,str(controller/"resource_probe.py"),str(root)]
+@@ -46,16 +60,12 @@
+ assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+-assert pre["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Insufficient actual per-UID process headroom"
+-assert pre["globalProcessHeadroom"]>=128,"Insufficient actual global process headroom"
+ time.sleep(1)
+ fresh=probe()
+ assert fresh["ownAllocatedBytes"]<own_cap
+ assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+-assert fresh["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Second admission process headroom"
+-assert fresh["globalProcessHeadroom"]>=128,"Second admission global process headroom"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+@@ -112,9 +122,7 @@
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+-    assert measure["uidProcessHeadroom"]>=32,"PROCESS_HEADROOM"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+-    assert measure["globalProcessHeadroom"]>=32,"GLOBAL_PROCESS_HEADROOM"
+     assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"ACTIVE_SWAPOUT_GROWTH"
+    except BaseException as exc:
+     errors.append(type(exc).__name__+": "+str(exc))
+@@ -149,7 +157,7 @@
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- final={"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+  final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+--- original/controller/prepare_native.py
++++ successor/controller/prepare_native.py
+@@ -1,5 +1,5 @@
+ from pathlib import Path
+-import json,hashlib,re,datetime,struct,shutil
++import json,hashlib,re,datetime,struct,shutil,stat
+ root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
+ fixture=root/"fixture";cfg=json.loads((root/"controller/RUN_CONFIG.json").read_text())
+ old=Path("/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01")
+@@ -20,7 +20,44 @@
+ fresh=set(projection["freshWholeTargets"])
+ retained_source=old/"RetainedModules"
+ retained=root/"RetainedModules"
+-retained.mkdir(exist_ok=False)
++resume=cfg["preparationResumeFrom"]
++prior_failure=root/resume["path"]
++assert sha(prior_failure)==resume["sha256"],"Prior preparation receipt changed"
++failure=json.loads(prior_failure.read_text())
++assert failure["sourceCommit"]==cfg["sourceCommit"] and failure["phase"]=="prepare"
++assert failure["fixtureManifestSHA256"]==resume["fixtureManifestSHA256"]
++assert failure["status"]=="PHASE_FAILED_OR_BLOCKED" and failure["originalSourceUnchanged"] is True
++assert failure["guardianResult"]["finalGroupState"]=="ABSENT_ESRCH" and failure["ownGroupObserved"]=="ABSENT_ESRCH"
++assert not (root/"PREPARED_INPUTS.json").exists()
++reuse=json.loads((fixture/"provenance/REUSED_ORIGINAL_TARGETS.json").read_text())
++expected_destinations={root/row["destination"] for row in reuse["files"]}
++for row in previous["moduleFileHashes"]:
++ source_path=Path(row["path"])
++ if not source_path.is_absolute():source_path=retained_source/source_path
++ assert source_path.is_relative_to(retained_source) and ".." not in source_path.parts
++ expected_destinations.add(retained/source_path.relative_to(retained_source))
++for directory in [retained,root/"ReusedOriginalTargets",root/"ReusedOriginalResources"]:
++ if directory.exists():
++  assert directory.is_dir() and not directory.is_symlink() and directory.resolve()==directory
++  for path in directory.rglob("*"):
++   assert not path.is_symlink(),str(path)
++   if path.is_file():assert path in expected_destinations,("Unexpected partial file",str(path))
++retained.mkdir(exist_ok=True)
++copy_actions=[]
++def copy_exact(source,destination,size,digest):
++ assert source.is_file() and not source.is_symlink()
++ assert source.stat().st_size==size and sha(source)==digest,str(source)
++ if destination.exists():
++  assert destination.is_file() and not destination.is_symlink()
++  assert destination.stat().st_size==size and sha(destination)==digest,str(destination)
++  assert stat.S_IMODE(destination.stat().st_mode)==stat.S_IMODE(source.stat().st_mode),str(destination)
++  action="REUSED_EXISTING_IDENTICAL"
++ else:
++  destination.parent.mkdir(parents=True,exist_ok=True)
++  shutil.copy2(source,destination)
++  assert destination.stat().st_size==size and sha(destination)==digest,str(destination)
++  action="COPIED_NEW"
++ copy_actions.append({"path":str(destination),"sha256":digest,"action":action})
+ assert not any((retained/(name+".swiftmodule")).exists() for name in fresh)
+ module_rows=[]
+ for row in previous["moduleFileHashes"]:
+@@ -29,9 +66,8 @@
+  assert p.is_relative_to(retained_source) and ".." not in p.parts
+  assert p.is_file() and p.stat().st_size==row["bytes"] and sha(p)==row["sha256"],row["path"]
+  destination=retained/p.relative_to(retained_source)
+- assert destination.is_relative_to(retained) and not destination.exists()
+- destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,destination)
+- assert sha(destination)==row["sha256"]
++ assert destination.is_relative_to(retained)
++ copy_exact(p,destination,row["bytes"],row["sha256"])
+  module_rows.append({"path":str(destination),"bytes":row["bytes"],"sha256":row["sha256"]})
+ reuse=json.loads((fixture/"provenance/REUSED_ORIGINAL_TARGETS.json").read_text())
+ assert reuse["consumerSource"]==cfg["sourceCommit"]
+@@ -43,10 +79,9 @@
+  assert source.is_relative_to(producer)
+  assert source.stat().st_size==row["bytes"] and sha(source)==row["sha256"],str(source)
+  destination=root/row["destination"]
+- assert destination.is_relative_to(root) and ".." not in destination.parts and not destination.exists()
++ assert destination.is_relative_to(root) and ".." not in destination.parts
+  assert row.get("module")!="HanlinScriptExtensions"
+- destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,destination)
+- assert destination.stat().st_size==row["bytes"] and sha(destination)==row["sha256"]
++ copy_exact(source,destination,row["bytes"],row["sha256"])
+  copied={"path":str(destination),"producerPath":str(source),"bytes":row["bytes"],"sha256":row["sha256"],"kind":row["kind"]}
+  reused_rows.append(copied)
+  if row["kind"]=="originalWholeTargetModule":module_rows.append(copied)
+@@ -99,7 +134,8 @@
+   path=Path(directory)/name;assert sha(path)==expected
+   resource_rows.append({"path":str(path),"bytes":path.stat().st_size,"sha256":expected})
+ verify()
+-out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER","sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"freshOriginalSwiftFiles":87,"sourceOriginalSwiftFilesPresent":147,"reusedWholeTargets":list(reuse["unchangedSourceTrees"]),"reusedInputFiles":reused_rows,"moduleFileHashes":module_rows,"moduleCount":previous["moduleCount"]+len(reuse["unchangedSourceTrees"]),"retainedArchive":{"path":str(archive),"bytes":archive.stat().st_size,"sha256":sha(archive)},"retainedObjects":objects,"originalResourceFiles":resource_rows,"activeLookupPaths":paths,"originalCacheMutations":0,"nativeTestsExecuted":0}
++assert len(reused_rows)==32
++out={"sourceManifestSHA256":cfg["sourceManifestSHA256"],"producerSourceCommit":cfg["producerSourceCommit"],"preparationResumeFrom":resume,"copyActions":copy_actions,"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER","sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"freshOriginalSwiftFiles":87,"sourceOriginalSwiftFilesPresent":147,"reusedWholeTargets":list(reuse["unchangedSourceTrees"]),"reusedInputFiles":reused_rows,"moduleFileHashes":module_rows,"moduleCount":previous["moduleCount"]+len(reuse["unchangedSourceTrees"]),"retainedArchive":{"path":str(archive),"bytes":archive.stat().st_size,"sha256":sha(archive)},"retainedObjects":objects,"originalResourceFiles":resource_rows,"activeLookupPaths":paths,"originalCacheMutations":0,"nativeTestsExecuted":0}
+ assert not (root/"PREPARED_INPUTS.json").exists()
+ (root/"PREPARED_INPUTS.json").write_text(json.dumps(out,indent=2)+"\n")
+ print(json.dumps({k:v for k,v in out.items() if k not in {"moduleFileHashes","retainedObjects","originalResourceFiles","activeLookupPaths"}}),flush=True)
+--- original/controller/RUN_CONFIG.json
++++ successor/controller/RUN_CONFIG.json
+@@ -2,7 +2,7 @@
+   "owner": "/root/miniapps_share",
+   "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+   "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+-  "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966",
++  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+   "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+   "expectedOriginalSwiftInputs": 147,
+   "expectedMethods": 9,
+@@ -17,7 +17,6 @@
+   },
+   "minimumPeerReserveBytes": 13958643712,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+-  "minimumUIDProcessHeadroom": 128,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 4294967296,
+   "osPeerDiskMarginBytes": 4294967296,
+@@ -37,8 +36,8 @@
+     },
+     {
+       "path": "prepare_native.py",
+-      "bytes": 6342,
+-      "sha256": "a309e5a52785f82e0f866e5457030058830f39679e4c2638f176eccecba34b79"
++      "bytes": 8555,
++      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3"
+     },
+     {
+       "path": "resource_probe.py",
+@@ -47,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 12521,
+-      "sha256": "7c6b71f65c97ca0a3550b5573e7729ee2a30b144a060c1c93c9a9db38a77f481"
++      "bytes": 12972,
++      "sha256": "7d7345065bd42d02bb75180a6124ce64dfc3710e4cc6ec4fb6cdfe940fdbc8b8"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+@@ -61,5 +60,10 @@
+     "HanlinScriptCompiler",
+     "HanlinScriptStore",
+     "HanlinLegacyWidgetStoreFixture"
+-  ]
++  ],
++  "preparationResumeFrom": {
++    "path": "execution-prepare01/RESULT.json",
++    "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c",
++    "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
++  }
+ }

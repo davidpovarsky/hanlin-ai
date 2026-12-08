@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_536b942e86b4",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796698239.732614,
+    "started_at": "2026-12-08T02:50:39.779796+00:00",
+    "finished_at": "2026-12-08T02:50:42.816475+00:00",
+    "duration_s": 3.04,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"DISPATCH_ORIGINAL_PREPARE_ONLY\", \"utc\": \"2026-12-08T02:50:39.881292+00:00\", \"pid\": 86683, \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"peerReserveBytes\": 34359738368, \"nativeBuildAuthorized\": false, \"phaseBudgetSeconds\": 90}\n{\"phase\": \"prepare\", \"status\": \"PHASE_FAILED_OR_BLOCKED\", \"resultPath\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/execution-prepare01/RESULT.json\", \"resultSHA256\": \"9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c\", \"guardianResult\": {\"owner\": \"/root/miniapps_share\", \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"phase\": \"prepare\", \"runUUID\": \"930a52ec-f6ab-4eb0-b6d3-0594c6d08d9f\", \"guardianPID\": 86703, \"parentPID\": 86683, \"uid\": 501, \"euid\": 501, \"deadlineClock\": 385119.97818, \"startClock\": 385029.97818, \"signals\": [], \"closureObservations\": [{\"state\": \"PRESENT\", \"clock\": 385030.007229, \"childReturnCode\": null}, {\"state\": \"ABSENT_ESRCH\", \"clock\": 385030.704185, \"childReturnCode\": 1}], \"status\": \"CHILD_FINISHED_GROUP_ABSENT\", \"targetPID\": 86704, \"targetPGID\": 86704, \"childReturnCode\": 1, \"groupState\": \"ABSENT_ESRCH\", \"terminationReason\": null, \"finalGroupState\": \"ABSENT_ESRCH\", \"finishedAtUTC\": \"2026-12-08T02:50:42.796712+00:00\", \"elapsedSeconds\": 0.7261489999946207}, \"errors\": []}"
+  }
+}

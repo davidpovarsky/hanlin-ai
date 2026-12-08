@@ -1,0 +1,27 @@
+{
+  "scope": "SOURCE_ONLY_MATERIALIZER_ASSERTION_CORRECTION_NOT_EXECUTED",
+  "originalMaterializerSHA256": "c076ae4758377ec0643c187e3c52bcc2aa0d01ef9c8a696c4ac5da87f5d14272",
+  "immutableArchiveSHA256": "682c5c96a2030007a785301b1b7343a16914110e50dca4164204222c38636ff7",
+  "exactFailure": "The suffix-based count included two projected Package.swift manifests. Actual is153, not151. The147 original production/test Swift files remain unchanged. Nonliteral Package.swift suffix files also include one provenance OriginalHanlinPlatformPackage.swift and three private harness sources.",
+  "proof": "Mac read-only archive inspection:193 regular entries; all192 manifest rows match bytes/SHA256/modes, config75b8/rootreviewb3d9 exact; target and parent absent. No omitted or modified product/test/fixture files.",
+  "correction": "Replace ambiguous count with exact set partition147 original source/test +3 named private harness +2 named projected manifests +1 original manifest provenance =153; update result fields to state those distinct categories.",
+  "unchanged": [
+    "archive bytes",
+    "all192 hash/mode checks",
+    "source af437518",
+    "original11 test assertions",
+    "16MiB stage allocation cap",
+    "34GiB peers plus4GiB OS",
+    "30s materialization deadline",
+    "fresh pressure/swap/process ownership guards",
+    "exclusive target creation",
+    "nativeBuildAuthorized=false"
+  ],
+  "target": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "noMacRerun": true,
+  "prepareExecuted": false,
+  "producerObjectsCopied": false,
+  "compileExecuted": false,
+  "testsExecuted": 0,
+  "deviceAction": false
+}

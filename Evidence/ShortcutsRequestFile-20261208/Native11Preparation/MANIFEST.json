@@ -1,0 +1,241 @@
+{
+  "scope": "NATIVE11_PREPARATION_EVIDENCE_ONLY",
+  "atUTC": "2026-12-08T03:08:31.416528+00:00",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "files": [
+    {
+      "path": "LookupIdentity/E355-HEADER-GIT-IDENTITY.json",
+      "bytes": 25144,
+      "sha256": "3e5273c3cd39dc467b31df349c566d91f9072e8c15111ed253f4955a773736b5"
+    },
+    {
+      "path": "LookupIdentity/EXACT-PIN-TREE-PATH-MAP.json",
+      "bytes": 14681,
+      "sha256": "ab0edebc9227e8e6bea708a225dbc9349b683c9810fbb039027a171e9b6310c6"
+    },
+    {
+      "path": "LookupIdentity/PREPARE01-LOOKUP-DIAGNOSIS.json",
+      "bytes": 31952,
+      "sha256": "8129e471836f119e31e404ae90410811af364c3b05897f2c05e0296c74deab81"
+    },
+    {
+      "path": "LookupIdentity/READ-ONLY-PIN-SCAN-CLOSURE.json",
+      "bytes": 562,
+      "sha256": "5465170cd5698def4c332491e34a55304cbefc01359af8c6db5ddde7a5cd116b"
+    },
+    {
+      "path": "Materialization01/MATERIALIZER.py",
+      "bytes": 8661,
+      "sha256": "c076ae4758377ec0643c187e3c52bcc2aa0d01ef9c8a696c4ac5da87f5d14272"
+    },
+    {
+      "path": "Materialization01/SENTINEL-RESULT.json",
+      "bytes": 4379,
+      "sha256": "19d058d050f962e22a7fe9859507e9cf9c903d002ac9a860412586dfaf172e7d"
+    },
+    {
+      "path": "Materialization01/UPLOAD-RECEIPT.json",
+      "bytes": 690,
+      "sha256": "6db4078d8985d0e356c58d86c4bc0c3bc8f5b30aad9c829af5e4ebea2e339041"
+    },
+    {
+      "path": "Materialization02/MATERIALIZATION.json",
+      "bytes": 2557,
+      "sha256": "9c1bc7ccfb980fd61d98c355e1df4ba92ddec403bf8384f08d2f7fb48bbcd1b7"
+    },
+    {
+      "path": "Materialization02/READBACK.json",
+      "bytes": 494,
+      "sha256": "e95acbf8a66d70fb726a4d28025e9680841becc2d05555d152696f0fd9aced38"
+    },
+    {
+      "path": "Materialization02/SENTINEL-RESULT.json",
+      "bytes": 975,
+      "sha256": "223a73840744a1f6af128c7264dbaaf41bc83799335031cb342bb42e0de1e842"
+    },
+    {
+      "path": "Materializer02Proposal/EXACT-SWIFT-CATEGORIES.json",
+      "bytes": 879,
+      "sha256": "ef625952dd615b57dc405ef2a5df11bc856dc461d81bc923d55adcc119a7f739"
+    },
+    {
+      "path": "Materializer02Proposal/MAC-READONLY-DIAGNOSIS.json",
+      "bytes": 2197,
+      "sha256": "29686258d4bd28fee65b1f8997b02b20b466bf26b4354357d233dd16d1687858"
+    },
+    {
+      "path": "Materializer02Proposal/MATERIALIZER02.py",
+      "bytes": 9683,
+      "sha256": "664a38f2268eaa9d7c817d133cb5fcd56b101deffc525b177dc3b587c68f045c"
+    },
+    {
+      "path": "Materializer02Proposal/PROPOSAL02.json",
+      "bytes": 1654,
+      "sha256": "012609868f7750872164e40ab03fbb71b5fc4598ab07155618e677577fc89e88"
+    },
+    {
+      "path": "Materializer02Proposal/SOURCE-CHECK.json",
+      "bytes": 302,
+      "sha256": "6b0abd4f00fd2e72ec556736cc7953d6090bbc61d0d840cbfebf6a9ab9b348f2"
+    },
+    {
+      "path": "Materializer02Proposal/candidate01-to02.diff",
+      "bytes": 2221,
+      "sha256": "5b7bf5b49fdaa11eead7d919485b1ace371bb5c8d537a01e4cf52e246c1e0564"
+    },
+    {
+      "path": "ORIGINAL-PLAN.json",
+      "bytes": 2510,
+      "sha256": "dbacbe2759e6d913a09e7e6a91021e5db459361b47b18137e3998f37f838fdee"
+    },
+    {
+      "path": "Prepare01/DISPATCH.py",
+      "bytes": 1524,
+      "sha256": "1eb697969fd41053beb7df57a030adaea016cd135538d02254b8be494891bdc4"
+    },
+    {
+      "path": "Prepare01/PREFLIGHT.json",
+      "bytes": 4541,
+      "sha256": "92cd85a32a0de31e07261d9c7e12c1d488ff22bb7ee0419bf83d2f4797d66616"
+    },
+    {
+      "path": "Prepare01/READBACK.json",
+      "bytes": 505,
+      "sha256": "67bced67db51dbf2a20549ed9833dc789b529b066068b017c961671ecb1aff1a"
+    },
+    {
+      "path": "Prepare01/RESULT.json",
+      "bytes": 5964,
+      "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c"
+    },
+    {
+      "path": "Prepare01/SENTINEL-NOTIFICATION.json",
+      "bytes": 2074,
+      "sha256": "82dfeadd8873679146fef64582796051e300f3072912eb9dff863d3fdc7d3bce"
+    },
+    {
+      "path": "Prepare01/native.log",
+      "bytes": 347,
+      "sha256": "dbcbece92e015e03be692ad01e00ee629422b6333053d485e5619a9783292c21"
+    },
+    {
+      "path": "Prepare02Proposal/CONTROLLER-DELTA.diff",
+      "bytes": 16167,
+      "sha256": "22b9385aac4bdbca7bd77f519cb0abc756b58bb3947d9b27ae732f9c395baa76"
+    },
+    {
+      "path": "Prepare02Proposal/COPY-REUSE-PROBES.json",
+      "bytes": 787,
+      "sha256": "f1bbe32d4b16004e722c6a1b035926e78825a5ed6736c213df72785c033adaeb"
+    },
+    {
+      "path": "Prepare02Proposal/MANAGED-STORAGE-PLAN01.json",
+      "bytes": 934,
+      "sha256": "2263e6b9c00b2138d00449bf77707f3e53ef76139ae498ff986e4dc5e7801e82"
+    },
+    {
+      "path": "Prepare02Proposal/MANAGED-STORAGE-PLAN02.json",
+      "bytes": 1548,
+      "sha256": "a594634c593310d84435bf18deef4a3236e49bba318c600788e14aa7f450cbd3"
+    },
+    {
+      "path": "Prepare02Proposal/PROPOSAL.md",
+      "bytes": 2764,
+      "sha256": "848b37a8942a17bfccd67b7da66b77d82b1f14ee5079d15834ecdc195d57a566"
+    },
+    {
+      "path": "Prepare02Proposal/SOURCE-DELTA.diff",
+      "bytes": 104026,
+      "sha256": "6bbf1e0b79e704703372d522c2812bfc05a2f52081ca8333a5b260c24ee51e76"
+    },
+    {
+      "path": "Prepare02Proposal/SOURCE-RECONSTRUCTION.json",
+      "bytes": 1502,
+      "sha256": "eb261c99c208a6234657efa11b8afdb6139c29a1a2f10722104472626d700371"
+    },
+    {
+      "path": "Prepare02Proposal/SUCCESSOR-MANIFEST.json",
+      "bytes": 2389,
+      "sha256": "19c14a755ee5f2ef429025fc4cd67fface10355f1d5b84d23a992e65377cfe4c"
+    },
+    {
+      "path": "Prepare02Proposal/controller/RUN_CONFIG.json",
+      "bytes": 2618,
+      "sha256": "6ed78e62270224b34f86d139dbfac8090bc6c58b72db5c6b0377966b6d7566c8"
+    },
+    {
+      "path": "Prepare02Proposal/controller/prepare_native.py",
+      "bytes": 8555,
+      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3"
+    },
+    {
+      "path": "Prepare02Proposal/controller/run_phase.py",
+      "bytes": 12972,
+      "sha256": "7d7345065bd42d02bb75180a6124ce64dfc3710e4cc6ec4fb6cdfe940fdbc8b8"
+    },
+    {
+      "path": "Prepare02Proposal/fixture/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40248,
+      "sha256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8"
+    },
+    {
+      "path": "Prepare02Proposal/fixture/host/project.yml",
+      "bytes": 11219,
+      "sha256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293"
+    },
+    {
+      "path": "Prepare02Proposal/fixture/packages/HanlinPlatform/Package.swift",
+      "bytes": 9574,
+      "sha256": "58a69216c3972464c0e3aaad65b62526da7b4fbff92e0e0424c04f415c492ebc"
+    },
+    {
+      "path": "Prepare02Proposal/fixture/packages/HanlinRequestFileNativeHost/Package.swift",
+      "bytes": 10423,
+      "sha256": "8adc387ab3bd96c397975dff2749ffaa8e593e3daaf01db98f35fd9f8ce4ae9c"
+    },
+    {
+      "path": "Prepare02Proposal/fixture/provenance/EXTERNAL_LOOKUP_IDENTITY.json",
+      "bytes": 32433,
+      "sha256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd"
+    },
+    {
+      "path": "ProcessPolicyCandidate01/PROPOSAL.json",
+      "bytes": 1636,
+      "sha256": "b3c9862eff967cc59aec64f7cfeb796b47072e7928fb2d0b71354ece29633b20"
+    },
+    {
+      "path": "ProcessPolicyCandidate01/RUN_CONFIG.json",
+      "bytes": 2359,
+      "sha256": "a73583fb390020bd08cf0a0c19825d8a633287fc8254b67866d89c98accc6732"
+    },
+    {
+      "path": "ProcessPolicyCandidate01/controller.diff",
+      "bytes": 2906,
+      "sha256": "194166ef5561c52dbe6206ff70440ee02a14e0f05c44b9187cb0b0285c031e21"
+    },
+    {
+      "path": "ProcessPolicyCandidate01/run_phase.py",
+      "bytes": 11991,
+      "sha256": "5c7331501d7b653e3430ef54dad4fa717ea063c72cbcabfb4b28c950cdccd6af"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3781,
+      "sha256": "b4bf0045977c6a6afb6cebed9e16ad02c5572b8f1d90114274cf5d2ca2bfeb0b"
+    },
+    {
+      "path": "ROOT-SOURCE-REVIEW.json",
+      "bytes": 3168,
+      "sha256": "b3d9d11d5e47730dc8b8660109cfe4d2e2ab3783182c1ed4258144911ced6985"
+    },
+    {
+      "path": "SOURCE-PAYLOAD-MANIFEST.json",
+      "bytes": 48621,
+      "sha256": "1bcbcc3e13cd2e8e81ba4c1991829f83aa293d23c2f2e1037747e534908b4a64"
+    }
+  ],
+  "productChanges": 0,
+  "swiftTestCasesExecuted": 0,
+  "nativeBuildAuthorized": false,
+  "proposedSuccessorInstalled": false
+}

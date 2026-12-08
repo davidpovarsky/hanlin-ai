@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_0f5ca0f7372e4d70bf47ded3ccfb8b60/script.py"
+  ],
+  "output": "{\"atUTC\": \"2026-12-08T03:02:47.535328+00:00\", \"argv\": [\"/Users/m1/.local/bin/mac-storage\", \"plan\", \"--workspace\", \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\", \"--project\", \"hanlin-ai\", \"--profile\", \"request-file-af437518-ios27.2-arm64-Debug\", \"--dependency-file\", \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/fixture/provenance/OriginalHanlinPlatformPackage.resolved\"], \"code\": 0, \"stdout\": \"{\\n  \\\"workspace\\\": \\\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\\\",\\n  \\\"workspace_lock_key\\\": \\\"26a825988688bb4a19b7d306.workspace.lock\\\",\\n  \\\"project\\\": \\\"hanlin-ai\\\",\\n  \\\"profile\\\": \\\"request-file-af437518-ios27.2-arm64-Debug\\\",\\n  \\\"job_key\\\": \\\"bba938775687af1c72eebaca\\\",\\n  \\\"package_key\\\": \\\"455f4e55b45b90326f53031d\\\",\\n  \\\"derived\\\": \\\"/Users/m1/caches/managed/derived/bba938775687af1c72eebaca\\\",\\n  \\\"sources\\\": \\\"/Users/m1/caches/managed/sources/bba938775687af1c72eebaca\\\",\\n  \\\"packages\\\": \\\"/Users/m1/caches/managed/packages/455f4e55b45b90326f53031d\\\"\\n}\\n\", \"stderr\": \"\", \"scope\": \"MANAGED_STORAGE_PLAN_ONLY_NO_BUILD\"}",
+  "duration": 0.24,
+  "returncode": 0
+}

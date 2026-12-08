@@ -1,0 +1,50 @@
+--- original/run_phase.py
++++ policy/run_phase.py
+@@ -46,16 +46,12 @@
+ assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+-assert pre["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Insufficient actual per-UID process headroom"
+-assert pre["globalProcessHeadroom"]>=128,"Insufficient actual global process headroom"
+ time.sleep(1)
+ fresh=probe()
+ assert fresh["ownAllocatedBytes"]<own_cap
+ assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+-assert fresh["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Second admission process headroom"
+-assert fresh["globalProcessHeadroom"]>=128,"Second admission global process headroom"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+@@ -112,9 +108,7 @@
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+-    assert measure["uidProcessHeadroom"]>=32,"PROCESS_HEADROOM"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+-    assert measure["globalProcessHeadroom"]>=32,"GLOBAL_PROCESS_HEADROOM"
+     assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"ACTIVE_SWAPOUT_GROWTH"
+    except BaseException as exc:
+     errors.append(type(exc).__name__+": "+str(exc))
+--- original/RUN_CONFIG.json
++++ policy/RUN_CONFIG.json
+@@ -17,7 +17,6 @@
+   },
+   "minimumPeerReserveBytes": 13958643712,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+-  "minimumUIDProcessHeadroom": 128,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 4294967296,
+   "osPeerDiskMarginBytes": 4294967296,
+@@ -47,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 12521,
+-      "sha256": "7c6b71f65c97ca0a3550b5573e7729ee2a30b144a060c1c93c9a9db38a77f481"
++      "bytes": 11991,
++      "sha256": "5c7331501d7b653e3430ef54dad4fa717ea063c72cbcabfb4b28c950cdccd6af"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",

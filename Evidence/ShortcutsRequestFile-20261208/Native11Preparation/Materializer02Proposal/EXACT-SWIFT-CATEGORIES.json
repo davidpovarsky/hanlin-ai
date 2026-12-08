@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bb66442c5089441fafc0e1c4ac05fc19/script.py"
+  ],
+  "output": "{\"swiftTotal\": 153, \"originalSwiftIncludingProvenance\": 148, \"projectedManifests\": [\"fixture/packages/HanlinPlatform/Package.swift\", \"fixture/packages/HanlinRequestFileNativeHost/Package.swift\"], \"privateHarnessSwift\": [\"fixture/host/Sources/HanlinRequestFileHost.swift\", \"fixture/host/Sources/NativeLinkIdentity.swift\", \"fixture/packages/HanlinRequestFileNativeHost/Sources/HanlinRequestFileNativeHost/NativeHost.swift\"]}",
+  "duration": 0.16,
+  "returncode": 0,
+  "_notice": "You have 13 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+}
