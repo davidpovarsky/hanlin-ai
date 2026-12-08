@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "10108",
+    "-o",
+    "pid=",
+    "-o",
+    "ppid=",
+    "-o",
+    "pgid=",
+    "-o",
+    "lstart=",
+    "-o",
+    "comm="
+  ],
+  "dispatcherActions": [],
+  "dispatcherReportedNormalReap": true,
+  "exitCode": 1,
+  "expectedOwnedPID": 10108,
+  "finishedUTC": "2026-12-08T23:01:10.186955+00:00",
+  "identityDisposition": "ABSENT_AT_OBSERVATION",
+  "pidPresentAtObservation": false,
+  "schema": 1,
+  "scope": "One targeted post-terminal PID/start observation only; no requery, signal or broader process claim.",
+  "signalsSent": 0,
+  "startedUTC": "2026-12-08T23:01:10.183618+00:00",
+  "stderr": "",
+  "stdout": "",
+  "temporaryDirectoryEntries": [],
+  "unit": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+}
