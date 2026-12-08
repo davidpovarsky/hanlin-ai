@@ -1,0 +1,66 @@
+{
+  "MacActions": 0,
+  "atUTC": "2026-12-08T06:52:36.784842+00:00",
+  "cases": [
+    {
+      "actualGrowthRejection": null,
+      "actualRemainingIncrementBytes": 1610612736,
+      "case": "baseline",
+      "expectedGrowthRejection": false,
+      "expectedRemainingIncrementBytes": 1610612736,
+      "ownAllocatedBytes": 106864640,
+      "passed": true
+    },
+    {
+      "actualGrowthRejection": null,
+      "actualRemainingIncrementBytes": 1073741824,
+      "case": "512MiB growth",
+      "expectedGrowthRejection": false,
+      "expectedRemainingIncrementBytes": 1073741824,
+      "ownAllocatedBytes": 643735552,
+      "passed": true
+    },
+    {
+      "actualGrowthRejection": null,
+      "actualRemainingIncrementBytes": 0,
+      "case": "exact1.5GiB cap",
+      "expectedGrowthRejection": false,
+      "expectedRemainingIncrementBytes": 0,
+      "ownAllocatedBytes": 1717477376,
+      "passed": true
+    },
+    {
+      "actualGrowthRejection": "COMPONENT_BUILD_INCREMENT_CAP",
+      "actualRemainingIncrementBytes": 0,
+      "case": "one byte above cap",
+      "expectedGrowthRejection": true,
+      "expectedRemainingIncrementBytes": 0,
+      "ownAllocatedBytes": 1717477377,
+      "passed": true
+    },
+    {
+      "actualGrowthRejection": null,
+      "actualRemainingIncrementBytes": 1610612736,
+      "case": "reclaimed owned bytes do not expand increment",
+      "expectedGrowthRejection": false,
+      "expectedRemainingIncrementBytes": 1610612736,
+      "ownAllocatedBytes": 106864639,
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Only actual new increment helper boundaries were executed with explicit synthetic samples.",
+    "No resource probe, OS process monitoring, guardian timeout/drain, compiler, file writes during a phase, native tests or true instantaneous allocation bound is qualified.",
+    "The candidate remains source-only, nativeBuildAuthorized=false."
+  ],
+  "methods": [
+    "remaining_phase_increment",
+    "verify_metadata_growth"
+  ],
+  "nativeExecutions": 0,
+  "onlyActualFunctionASTExecuted": true,
+  "owner": "/root/miniapps_share",
+  "rootControllerLaunched": false,
+  "sourceSHA256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+  "status": "PORTABLE_ACTUAL_CONTROL_HELPER_BOUNDARIES_PASS"
+}

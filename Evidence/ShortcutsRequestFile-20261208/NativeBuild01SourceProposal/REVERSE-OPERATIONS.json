@@ -1,0 +1,77 @@
+[
+  {
+    "label": "owned immutable directory",
+    "newText": "controller=root/\"controller-build01\";fixture=root/\"fixture\"",
+    "oldText": "controller=root/\"controller-metadata04-generation01\";fixture=root/\"fixture\""
+  },
+  {
+    "label": "build-only CLI",
+    "newText": "ap=argparse.ArgumentParser();ap.add_argument(\"--phase\",choices=[\"build\"],required=True);ap.add_argument(\"--peer-reserve-bytes\",type=int,required=True);ap.add_argument(\"--device-id\")\nap.add_argument(\"--attempt\",choices=[\"01\"],default=\"01\")\nap.add_argument(\"--prepare-result-sha256\",required=True)\nap.add_argument(\"--generation-result-sha256\",required=True)",
+    "oldText": "ap=argparse.ArgumentParser();ap.add_argument(\"--phase\",choices=[\"prepare\",\"generate\"],required=True);ap.add_argument(\"--peer-reserve-bytes\",type=int,required=True);ap.add_argument(\"--device-id\")\nap.add_argument(\"--attempt\",choices=[\"01\",\"02\",\"03\",\"04\"],default=\"01\")\nap.add_argument(\"--prepare-result-sha256\")"
+  },
+  {
+    "label": "build-only scope lock",
+    "newText": "assert (args.phase,args.attempt)==(\"build\",\"01\"),\"Only build01 is in this controller scope\"\nassert cfg[\"nativeBuildAuthorized\"] is True,\"Source-only build proposal remains unadmitted\"",
+    "oldText": "assert (args.phase,args.attempt) in {(\"prepare\",\"04\"),(\"generate\",\"01\")},\"Only prepare04 or generate01 is in this controller scope\""
+  },
+  {
+    "label": "reuse metadata inventory for build",
+    "newText": "component_build=args.phase==\"build\" and args.attempt==\"01\"\nmetadata_policy=cfg.get(\"metadataOnlyPreparation\") if metadata_prepare or project_generate or component_build else None\ngeneration_policy=cfg.get(\"projectOnlyGeneration\") if project_generate else None\nbuild_policy=cfg.get(\"componentBuild\") if component_build else None",
+    "oldText": "metadata_policy=cfg.get(\"metadataOnlyPreparation\") if metadata_prepare or project_generate else None\ngeneration_policy=cfg.get(\"projectOnlyGeneration\") if project_generate else None"
+  },
+  {
+    "label": "same353 copy verification",
+    "newText": "if not (metadata_prepare or project_generate or component_build):return True",
+    "oldText": "if not (metadata_prepare or project_generate):return True"
+  },
+  {
+    "label": "shared accepted preparation validation",
+    "newText": "generation_preparation_sha=None;generation_prepared_sha=None\nbuild_generation_sha=None;build_project_rows=None\nif project_generate or component_build:\n if project_generate:\n  assert generation_policy[\"phase\"]==\"generate\" and generation_policy[\"attempt\"]==\"01\"\n  assert generation_policy[\"maximumIncrementBytes\"]==16*1024**2\n  required_preparation_result=generation_policy[\"requiredPreparationResult\"]\n else:\n  assert build_policy[\"phase\"]==\"build\" and build_policy[\"attempt\"]==\"01\"\n  assert build_policy[\"maximumIncrementBytes\"]==3*1024**3//2\n  assert args.prepare_result_sha256==build_policy[\"preparationResultSHA256\"]\n  required_preparation_result=build_policy[\"requiredPreparationResult\"]\n assert required_preparation_result==\"execution-prepare04/RESULT.json\"",
+    "oldText": "generation_preparation_sha=None;generation_prepared_sha=None\nif project_generate:\n assert generation_policy[\"phase\"]==\"generate\" and generation_policy[\"attempt\"]==\"01\"\n assert generation_policy[\"maximumIncrementBytes\"]==16*1024**2\n assert generation_policy[\"requiredPreparationResult\"]==\"execution-prepare04/RESULT.json\""
+  },
+  {
+    "label": "shared preparation path",
+    "newText": "preparation_path=root/required_preparation_result",
+    "oldText": "preparation_path=root/generation_policy[\"requiredPreparationResult\"]"
+  },
+  {
+    "label": "preserve generated project before build",
+    "newText": " if project_generate:assert not generation_project.exists() and not generation_project.is_symlink(),\"First generated project must be absent\"\n generation_preparation_sha=sha(preparation_path);generation_prepared_sha=sha(prepared_path)\nif component_build:\n assert generation_prepared_sha==build_policy[\"preparedInputsSHA256\"]\n assert re.fullmatch(r\"[0-9a-f]{64}\",args.generation_result_sha256)\n assert args.generation_result_sha256==build_policy[\"generationResultSHA256\"]\n generation_path=root/build_policy[\"requiredGenerationResult\"]\n assert build_policy[\"requiredGenerationResult\"]==\"execution-generate01/RESULT.json\"\n assert generation_path.is_file() and not generation_path.is_symlink()\n assert sha(generation_path)==args.generation_result_sha256\n generation=json.loads(generation_path.read_text())\n assert generation[\"owner\"]==cfg[\"owner\"] and generation[\"sourceCommit\"]==cfg[\"sourceCommit\"]\n assert generation[\"phase\"]==\"generate\" and generation[\"attempt\"]==\"01\"\n assert generation[\"status\"]==\"PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW\"\n assert generation[\"sourceManifestSHA256\"]==cfg[\"sourceManifestSHA256\"]\n assert generation[\"fixtureManifestSHA256\"]==cfg[\"fixtureManifestSHA256\"]\n assert generation[\"originalSourceUnchanged\"] is True and generation[\"cachedInputsUnchanged\"] is True\n assert generation[\"projectOnlyGeneration\"] is True and generation[\"generationPostflightPassed\"] is True\n assert generation[\"generationIncrementCapBytes\"]==16*1024**2\n assert generation[\"generationPreparationResultSHA256\"]==generation_preparation_sha\n assert generation[\"generationPreparedInputsSHA256\"]==generation_prepared_sha\n assert generation[\"guardianExit\"]==0 and generation[\"ownGroupObserved\"]==\"ABSENT_ESRCH\"\n assert generation[\"guardianGroupObserved\"]==\"ABSENT_ESRCH\" and generation[\"privateSpecRemoved\"] is True\n assert not generation[\"errors\"] and generation[\"nativeTestsExecuted\"]==0\n guard=generation[\"guardianResult\"]\n for key in (\"owner\",\"sourceCommit\",\"phase\",\"runUUID\"):assert guard[key]==generation[key],key\n assert guard[\"childReturnCode\"]==0 and guard[\"status\"]==\"CHILD_FINISHED_GROUP_ABSENT\"\n assert guard[\"finalGroupState\"]==\"ABSENT_ESRCH\" and guard.get(\"terminationReason\") is None\n assert not guard.get(\"signals\") and not guard.get(\"error\")\n assert generation[\"generatedProjectFiles\"]==build_policy[\"generatedProjectFiles\"]\n build_generation_sha=sha(generation_path);build_project_rows=generation[\"generatedProjectFiles\"]\n assert not (root/\"xcode-derived\").exists() and not (root/\"xcode-derived\").is_symlink(),\"The first original build must use absent owned derived data\"\ndef verify_build_inputs():\n if not component_build:return True\n assert verify_existing_prepare_copies()\n assert sha(root/build_policy[\"requiredPreparationResult\"])==generation_preparation_sha\n assert sha(root/\"PREPARED_INPUTS.json\")==generation_prepared_sha\n assert sha(root/build_policy[\"requiredGenerationResult\"])==build_generation_sha\n assert generation_project.is_dir() and not generation_project.is_symlink()\n paths=list(generation_project.rglob(\"*\"))\n assert all(not path.is_symlink() for path in paths),\"Generated project must not contain links\"\n files=[path for path in paths if path.is_file()]\n assert {path.relative_to(fixture).as_posix() for path in files}=={row[\"path\"] for row in build_project_rows}\n for row in build_project_rows:\n  path=fixture/row[\"path\"]\n  assert path.is_relative_to(generation_project) and \"..\" not in path.parts\n  assert path.stat().st_size==row[\"bytes\"] and sha(path)==row[\"sha256\"]\n return True\nassert verify_build_inputs()\nphase=root/(\"execution-\"+args.phase+args.attempt);phase.mkdir(exist_ok=False)",
+    "oldText": " assert not generation_project.exists() and not generation_project.is_symlink(),\"First generated project must be absent\"\n generation_preparation_sha=sha(preparation_path);generation_prepared_sha=sha(prepared_path)\nphase=root/(\"execution-\"+args.phase+args.attempt);phase.mkdir(exist_ok=False)"
+  },
+  {
+    "label": "build increment baseline",
+    "newText": "generation_increment_bytes=generation_policy[\"maximumIncrementBytes\"] if project_generate else None\nbuild_baseline_bytes=pre[\"ownAllocatedBytes\"] if component_build else None\nbuild_increment_bytes=build_policy[\"maximumIncrementBytes\"] if component_build else None\ndef remaining_phase_increment(sample):\n if component_build:return max(0,build_increment_bytes-max(0,sample[\"ownAllocatedBytes\"]-build_baseline_bytes))",
+    "oldText": "generation_increment_bytes=generation_policy[\"maximumIncrementBytes\"] if project_generate else None\ndef remaining_phase_increment(sample):"
+  },
+  {
+    "label": "sampled build cap",
+    "newText": " if project_generate:assert sample[\"ownAllocatedBytes\"]-generation_baseline_bytes<=generation_increment_bytes,\"PROJECT_GENERATE_16_MIB_GROWTH_CAP\"\n if component_build:assert sample[\"ownAllocatedBytes\"]-build_baseline_bytes<=build_increment_bytes,\"COMPONENT_BUILD_INCREMENT_CAP\"",
+    "oldText": " if project_generate:assert sample[\"ownAllocatedBytes\"]-generation_baseline_bytes<=generation_increment_bytes,\"PROJECT_GENERATE_16_MIB_GROWTH_CAP\""
+  },
+  {
+    "label": "build preflight receipt",
+    "newText": "\"generationPreparedInputsSHA256\":generation_prepared_sha,\"componentBuild\":component_build,\"buildBaselineBytes\":build_baseline_bytes,\"buildIncrementCapBytes\":build_increment_bytes,\"buildGenerationResultSHA256\":build_generation_sha},indent=2)+\"\\n\")",
+    "oldText": "\"generationPreparedInputsSHA256\":generation_prepared_sha},indent=2)+\"\\n\")"
+  },
+  {
+    "label": "remaining build increment margin",
+    "newText": "if metadata_prepare or project_generate or component_build:assert measure[\"freeBytes\"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,\"BOUNDED_PHASE_REMAINING_INCREMENT_MARGIN\"",
+    "oldText": "if metadata_prepare or project_generate:assert measure[\"freeBytes\"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,\"BOUNDED_PHASE_REMAINING_INCREMENT_MARGIN\""
+  },
+  {
+    "label": "build final original inputs and resource guards",
+    "newText": "  except BaseException as exc:errors.append(\"Project generation postflight: \"+type(exc).__name__+\": \"+str(exc))\n build_postflight_ok=not component_build\n if component_build:\n  try:\n   assert verify_build_inputs()\n   post=probe();resources.append(post)\n   assert post[\"ownAllocatedBytes\"]<=own_cap,\"POSTFLIGHT_OWN_ALLOCATION_CAP\"\n   verify_metadata_growth(post)\n   assert post[\"freeBytes\"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,\"POSTFLIGHT_BUILD_MARGIN\"\n   assert post[\"pressure\"]==1,\"POSTFLIGHT_MEMORY_PRESSURE\"\n   assert post[\"availablePagesEstimateBytes\"]>=cfg[\"minimumAvailablePagesEstimateBytes\"],\"POSTFLIGHT_AVAILABLE_RAM\"\n   assert post[\"observedOwnCompilerAndGroupRSSBytes\"]<=cfg[\"maximumObservedOwnGroupRSSBytes\"],\"POSTFLIGHT_OWN_RSS_CAP\"\n   assert (post[\"swapouts\"]-fresh[\"swapouts\"])*post[\"pageSize\"]<=64*1024**2,\"POSTFLIGHT_SWAPOUT_GROWTH\"\n   build_postflight_ok=True\n  except BaseException as exc:errors.append(\"Component build postflight: \"+type(exc).__name__+\": \"+str(exc))\n final=",
+    "oldText": "  except BaseException as exc:errors.append(\"Project generation postflight: \"+type(exc).__name__+\": \"+str(exc))\n final="
+  },
+  {
+    "label": "build result binding",
+    "newText": "\"generatedProjectFiles\":generation_output_rows,\"componentBuild\":component_build,\"buildBaselineBytes\":build_baseline_bytes,\"buildIncrementCapBytes\":build_increment_bytes,\"buildGenerationResultSHA256\":build_generation_sha,\"buildProjectFiles\":build_project_rows,\"buildPostflightPassed\":build_postflight_ok,\"events\":records",
+    "oldText": "\"generatedProjectFiles\":generation_output_rows,\"events\":records"
+  },
+  {
+    "label": "build postflight required for pass",
+    "newText": "and metadata_postflight_ok and generation_postflight_ok and build_postflight_ok and not errors else",
+    "oldText": "and metadata_postflight_ok and generation_postflight_ok and not errors else"
+  }
+]

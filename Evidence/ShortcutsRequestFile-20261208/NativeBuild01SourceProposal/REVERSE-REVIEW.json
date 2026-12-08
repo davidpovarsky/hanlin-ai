@@ -1,0 +1,24 @@
+{
+  "atUTC": "2026-12-08T06:50:55.249214+00:00",
+  "changeGroups": 15,
+  "guardianObserverResourceProbePrepareBytesAndModesUnchanged": true,
+  "macMutations": 0,
+  "nativeCommandAndEnvironmentSpanBytesEqualOriginal": true,
+  "nativeExecutions": 0,
+  "newConfigSHA256": "831513250fa030ae8f57afb929b1bd6e54508115dfc3caf0b4e03bf89538972c",
+  "newRunnerSHA256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+  "notProved": [
+    "Native compilation or tests",
+    "Watcher timeout/cleanup behavior",
+    "Positive current compiler discovery",
+    "Instantaneous filesystem growth ceiling",
+    "Fresh build peer resource ledger"
+  ],
+  "originalConfigSHA256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+  "originalRunnerSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "owner": "/root/miniapps_share",
+  "pythonASTParsed": true,
+  "reversedConfigBytesEqualOriginal": true,
+  "reversedRunnerBytesEqualOriginal": true,
+  "status": "SOURCE_ONLY_REVERSE_AND_AST_CHECK"
+}

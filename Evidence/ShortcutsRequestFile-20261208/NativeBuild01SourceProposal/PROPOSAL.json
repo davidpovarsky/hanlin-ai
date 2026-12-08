@@ -1,0 +1,42 @@
+{
+  "OSMarginBytes": 4294967296,
+  "absoluteOwnNamespaceCapBytes": 4294967296,
+  "atUTC": "2026-12-08T06:50:55.249926+00:00",
+  "configSHA256": "831513250fa030ae8f57afb929b1bd6e54508115dfc3caf0b4e03bf89538972c",
+  "controllerDirectory": "controller-build01",
+  "controllerSHA256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+  "expectedRuntimeCasesNOT_RUN": 11,
+  "forecastPlanSHA256": "153bcfb0e2b043f6af250d5b3420b2bbcd4b179b67d776a8b17ea07a0e88c467",
+  "limitations": [
+    "The1.5GiB increment is proposed historical-cost margin, not measured peak for af437.",
+    "Periodic growth guard is not instantaneous filesystem quota.",
+    "Current7GiB peer floor remains unchanged; a fresh actual owner ledger is still required before admission.",
+    "Neither normal project generation nor old lower06 build qualifies whole87 current compile or unit11."
+  ],
+  "maximumIncrementBytes": 1610612736,
+  "measuredBasisSHA256": "43f8183670cf49e3813ec3af6f4f20da3f591408899985b91531149728b89e2a",
+  "minimumAvailablePagesEstimateBytes": 2684354560,
+  "minimumPeerReserveBytes": 7516192768,
+  "nativeBuildAuthorized": false,
+  "nativeTestAuthorized": false,
+  "originalBudgetSeconds": 600,
+  "originalControllerSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "originalImmutableDirectoryRetained": "controller-metadata04-generation01",
+  "originalJobs": 1,
+  "owner": "/root/miniapps_share",
+  "reviewRequiredBeforeMacStage": true,
+  "sameOriginalHelpers": 4,
+  "sameOriginalNativeCommand": true,
+  "scope": [
+    "Only build01 is reachable by CLI; source-only config fails before any phase mkdir or producer launch.",
+    "Accepted prepare and generation receipts are hash-bound with original identity/closure fields and immutable original project bytes.",
+    "All353 original destination/source bytes and modes plus original80header verification remain before/after.",
+    "First own derivedData must be absent; no metadata/project regeneration or package updating is introduced.",
+    "Build baseline uses actual first resource sample; periodic and final growth guard supplements original absolute4GiB, OS4GiB, pressure1, RAM2.5GiB, ownRSS2GiB and64MiB swap predicates.",
+    "Original command, semantic compiler flags, task-local determinism and guard/observer/prepare/resource helpers remain unchanged.",
+    "No simulator, runtime test, signing, product source, stored user input or shared cache mutation."
+  ],
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "status": "SOURCE_ONLY_BUILD01_PROPOSAL_UNADMITTED",
+  "wholeFreshOriginalSwiftFiles": 87
+}
