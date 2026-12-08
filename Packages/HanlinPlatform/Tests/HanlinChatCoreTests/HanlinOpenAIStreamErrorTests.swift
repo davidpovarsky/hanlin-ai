@@ -50,7 +50,7 @@ struct HanlinOpenAIStreamErrorTests {
         let endpoint = OpenAIErrorProtocol.register(fixture)
         defer { OpenAIErrorProtocol.remove(endpoint) }
         let stream = try await Self.engine().stream(messages: [.user("Synthetic request")],
-            configuration: Self.model(endpoint))
+            configuration: Self.model(endpoint.appendingPathComponent("chat/completions")))
         let result = await Self.collect(stream)
 
         let failure = try #require(result.error as? HanlinOpenAIStreamError)

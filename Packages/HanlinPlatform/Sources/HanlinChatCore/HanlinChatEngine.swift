@@ -235,7 +235,7 @@ public actor HanlinChatEngine {
                         publish(event)
                     }
                 }
-                if let tail = parser.finish() {
+                if let tail = parser.finishLive() {
                     try Task.checkCancellation()
                     publish(tail)
                 }

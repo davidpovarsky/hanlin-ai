@@ -102,6 +102,9 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
     private var pendingReasoning: [PendingReasoningFragment] = []
     private var anthropicToolBlocks: [Int: (id: String, name: String)] = [:]
     private var anthropicUsageSnapshot: [String: Any] = [:]
+    // A Gemini candidate can be followed by usage or a provider error.
+    // Only the live transport defers its success marker until normal EOF.
+    private var pendingGeminiCompletion: HanlinChatStreamEvent?
 
     public init(apiType: String? = "OpenAI") {
         self.apiType = (apiType ?? "OpenAI").lowercased()
@@ -149,6 +152,17 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
                     providerMessage: detail["message"] as? String
                 )
             }
+            guard var event = parse(line: line) else { return nil }
+            if event.isDone {
+                if pendingGeminiCompletion == nil {
+                    pendingGeminiCompletion = HanlinChatStreamEvent(
+                        finishReason: event.finishReason, isDone: true
+                    )
+                }
+                event.finishReason = nil
+                event.isDone = false
+            }
+            return event
         }
         guard apiType == "anthropic" else { return parse(line: line) }
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -164,6 +178,18 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             )
         }
         return parse(line: line)
+    }
+
+    /// Drains a live parser and publishes any deferred Gemini completion.
+    /// Gemini reaches this boundary only after a normal transport EOF.
+    func finishLive() -> HanlinChatStreamEvent? {
+        guard var completion = pendingGeminiCompletion else { return finish() }
+        pendingGeminiCompletion = nil
+        if let tail = finish() {
+            completion.content = tail.content
+            completion.reasoning = tail.reasoning
+        }
+        return completion
     }
 
     /// Parses a single SSE line into an optional HanlinChatStreamEvent.
