@@ -1,0 +1,11 @@
+--- observer03-generation/RUN_CONFIG.json
++++ observer03-build-only/RUN_CONFIG.json
+@@ -8,7 +8,7 @@
+   "expectedMethods": 15,
+   "expectedExpandedCases": 19,
+   "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+-  "nativeBuildAuthorized": false,
++  "nativeBuildAuthorized": true,
+   "phases": {
+     "prepare": 90,
+     "generate": 30,
