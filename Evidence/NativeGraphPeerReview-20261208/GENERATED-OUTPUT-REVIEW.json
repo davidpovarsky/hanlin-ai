@@ -1,0 +1,70 @@
+{
+  "atUTC": "2026-12-08T02:15:56.899586+00:00",
+  "reviewer": "/root/miniapps_share",
+  "status": "GENERATED_GRAPH_SOURCE_SCOPE_VERIFIED",
+  "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+  "files": [
+    {
+      "path": "Package.swift",
+      "bytes": 105803,
+      "sha256": "06c1ac430ed7f8e40377004249fb1794ef949dfc6f96fae9af5599b0b3fd0d5d"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 7409,
+      "sha256": "7a24f8f25b9ad6282980f43ad09f5e030f394a2a7ef13d105cdd93ff110d40d0"
+    },
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/Graph/GENERATION.json",
+      "bytes": 8409,
+      "sha256": "5f65f3e756ddd7bb210f625e8f3e15f448f3cb7abb9f8e654b8935567ca57ed4"
+    },
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/Graph/SchemaValidationOnly.swift",
+      "bytes": 1405,
+      "sha256": "8c6e2223a2938baafd86f0518c823b456ba2f0f131571c1b101d585fb2362cb1"
+    },
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/Graph/schema-validation-only-manifest.json",
+      "bytes": 2960,
+      "sha256": "f30ea106665fde33ca5efc400c0df8e988f1976f7bc4fc4c294056c66691279c"
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303"
+    }
+  ],
+  "exactFiveChangeReversalRestoresOriginalRootManifestBytes": true,
+  "receiptChangesLimitedToProductTargetCountAndTwoManifestHashes": true,
+  "unchangedApplicationSourceCount": 761,
+  "all27CurrentManifestInputHashesVerified": true,
+  "changedManifestInputs": [
+    "Packages/HanlinAgentSDK/Package.swift",
+    "Packages/HanlinAppExtensionsSDK/Package.swift"
+  ],
+  "originalNativeInputs": 27,
+  "reusedNativeEvaluations": 25,
+  "newNativeEvaluations": 2,
+  "actualPrefixRelocations": 104,
+  "schemaOnly": {
+    "products": [
+      "HanlinSchemaValidation"
+    ],
+    "targets": 4,
+    "packages": 0,
+    "application": null,
+    "preservedDraftResource": true,
+    "sourcePaths": [
+      "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON",
+      "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime",
+      "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema",
+      "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation"
+    ]
+  },
+  "generatorExecutionByReviewer": false,
+  "nativeRootEvaluation": "NOT_RUN",
+  "nativeCompilation": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "scope": "Read-only output comparison after root's actual original generator run. Not a product build or test acceptance."
+}
