@@ -1,0 +1,28 @@
+{
+  "observed_at": "2026-12-08T10:27:12.504341+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "architecture": "arm64",
+  "free_bytes": 8436670464,
+  "tools": {
+    "go": null,
+    "docker": null,
+    "meson": null,
+    "ninja": null,
+    "make": "/usr/bin/make",
+    "git": "/usr/bin/git",
+    "python3": "/usr/bin/python3",
+    "clang": "/usr/bin/clang",
+    "gpg": null
+  },
+  "xcode": {
+    "exit": 0,
+    "stdout": "Xcode 27.0\nBuild version 27A266a",
+    "stderr": ""
+  },
+  "swift": {
+    "exit": 0,
+    "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "stderr": "swift-driver version: 1.168.6"
+  },
+  "poc_disk_kib": "359284"
+}
