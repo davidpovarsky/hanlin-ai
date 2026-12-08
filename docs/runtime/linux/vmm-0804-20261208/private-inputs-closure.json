@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "closedAt": "2026-12-08T15:19:56Z",
+  "scope": "Own already-authenticated local VMM inputs only; no shared source/rootfs/framework files changed.",
+  "files": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.gz",
+      "sizeBytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.headers",
+      "sizeBytes": 644,
+      "sha256": "acfefdd59392bde23372dda841f1a46dd877d58cdc76f0b3fd321f8c3d06ba22",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signature",
+      "sizeBytes": 512,
+      "sha256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signed.gz",
+      "sizeBytes": 539110,
+      "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/linux-virt-7.3.8-r0.apk",
+      "sizeBytes": 43258262,
+      "sha256": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/linux-virt-7.3.8-r0.headers",
+      "sizeBytes": 649,
+      "sha256": "c20542afe2b51cf87c3d9152302b77c085b7a9c8b702c0473755a8305062d1a8",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sizeBytes": 451,
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "sizeBytes": 800,
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-spec.json",
+      "sizeBytes": 1964,
+      "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/index-download.json",
+      "sizeBytes": 2158,
+      "sha256": "adf8b87c03ac0782fe3154c25528b6ca33afd68f0e5b933579d90b626cb54927",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/index-authentication.json",
+      "sizeBytes": 1707,
+      "sha256": "4b41880e7bd3c328b68ac70983aaa27b7dd6f6c75a3c8ff5856cabd1d44ca51f",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/package-download.json",
+      "sizeBytes": 1368,
+      "sha256": "0d096bd285ef99ff62cad4b060d4d3e9845bc0e0cd8d0d597e61ed17a91dbe0d",
+      "mode": "0444"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/package-authentication.json",
+      "sizeBytes": 6364,
+      "sha256": "b3764ce68ae6852fde1ec677722b178c07404c000ac7a03bb6c98f166166c640",
+      "mode": "0444"
+    }
+  ]
+}
