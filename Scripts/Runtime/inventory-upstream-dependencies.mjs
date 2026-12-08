@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
+import { loadUpstreamSourceMonitors } from './upstream-source-monitor.mjs';
 
 const output = process.argv[2] ?? 'build/upstream-updates/inventory.json';
 const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
@@ -38,7 +39,7 @@ for (const path of tracked.filter(path => !excluded(path) && /(?:^|\/)(?:Package
 }
 const native = JSON.parse(await readFile('RuntimeDependencies.lock.json', 'utf8'));
 const report = { schemaVersion: 1, sourceSHA: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
-  nodeTool: process.version, manifests, nativeLock: native,
+  nodeTool: process.version, manifests, nativeLock: native, sourceMonitoring: await loadUpstreamSourceMonitors(),
   distinction: 'Automation Node is independent of the embedded ABI. An upstream release never changes an installed IPA.' };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ path: output, manifests: manifests.length, sourceSHA: report.sourceSHA }));

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-runtime-monitor",
+  "repository": "https://github.com/swipt-automation/SwiptermKit",
+  "sourceRevision": "fa890771f27f9d64760afdaa8b8926522be621ea",
+  "mode": "monitor-only",
+  "productDependency": false,
+  "automaticPromotion": false,
+  "otaCodeUpdates": false,
+  "release": {
+    "tag": "0.2.2026120801",
+    "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+    "binaryTag": "binary.2efe5362f42b",
+    "binaryTagRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+    "immutable": false
+  },
+  "components": [
+    {
+      "id": "runtime-library",
+      "kind": "archive",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwipterm.xcframework.zip",
+      "sha256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
+      "sizeBytes": 24403537,
+      "license": "GPL-3.0-or-later; complete dependency closure requires review",
+      "checksumOrigin": "Official release Package.swift and GitHub asset digest; exact bytes independently checked in the internal POC lane"
+    },
+    {
+      "id": "kernel-framework",
+      "kind": "archive",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwiptermKernel.xcframework.zip",
+      "sha256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
+      "sizeBytes": 30842711,
+      "license": "Kernel and bundled components retain original licenses; linking review open",
+      "checksumOrigin": "Official release Package.swift and GitHub asset digest; exact bytes independently checked in the internal POC lane"
+    },
+    {
+      "id": "kernel-source",
+      "kind": "git",
+      "repository": "https://github.com/swipt-automation/swipterm-kernel",
+      "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+      "version": "6.12.120",
+      "license": "GPL-2.0-only WITH Linux-syscall-note",
+      "note": "Observed main build-script pin; not proof of correspondence with the separately published binary tag"
+    },
+    {
+      "id": "e2fsprogs",
+      "kind": "unresolved",
+      "version": "1.47.4",
+      "sha256": null,
+      "revision": null,
+      "license": "Dependency license closure NOT_RUN",
+      "reason": "Upstream build recipe names a version/source URL without an authenticated expected archive hash"
+    },
+    {
+      "id": "rootfs",
+      "kind": "unresolved",
+      "sha256": null,
+      "revision": null,
+      "license": "Guest image/package license inventory NOT_RUN",
+      "reason": "No immutable audited rootfs image and complete package manifest admitted for either Hanlin consumer"
+    }
+  ],
+  "gates": {
+    "license": {
+      "status": "BLOCKED",
+      "reason": "No compatible distribution model or alternate grant established; kernel/wrapper linking and trademark conditions require review"
+    },
+    "sourceToBinary": {
+      "status": "NOT_RUN",
+      "reason": "Published binary digests are separate from reproducing source/toolchain/dependency correspondence"
+    },
+    "nativePOC": {
+      "status": "NOT_RUN",
+      "reason": "Original upstream native POC results are owned by HANLIN-LINUX-01 and must be supplied with their immutable evidence"
+    },
+    "guestBoundaries": {
+      "status": "NOT_RUN",
+      "reason": "Guest filesystem, network and lifecycle boundaries not accepted"
+    },
+    "physicalDevice": {
+      "status": "NOT_RUN",
+      "reason": "Signed physical-device comparison and both consumer acceptance not supplied"
+    },
+    "updateRollback": {
+      "status": "NOT_RUN",
+      "reason": "A source-metadata rollback fixture is not native binary/guest-data update and rollback acceptance"
+    }
+  },
+  "task": "https://app.asana.com/0/0/1221274717712143",
+  "master": "https://app.asana.com/0/0/1221274717260888"
+}
