@@ -1,0 +1,20 @@
+{
+  "name": "dependency-query",
+  "argv": [
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/pkg-config",
+    "--modversion",
+    "sqlite3",
+    "libarchive"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:40:30.066899+00:00",
+  "durationSeconds": 0.02282770800000833,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "dependency-query.stdout.log",
+  "stderr": "dependency-query.stderr.log",
+  "stdoutSHA256": "b3ffbf86e94a5d44c375b635f7fd0b1999e783ac474494ff4d47e0d5d2943033",
+  "stdoutBytes": 14,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}

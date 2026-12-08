@@ -1,0 +1,24 @@
+{
+  "name": "ish-build-local-dependency-paths",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/ninja",
+    "-C",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build",
+    "-j2",
+    "ish",
+    "tools/fakefsify"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:42:22.851037+00:00",
+  "durationSeconds": 3.002416416000001,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "ish-build-local-dependency-paths.stdout.log",
+  "stderr": "ish-build-local-dependency-paths.stderr.log",
+  "stdoutSHA256": "e43349e1f17676fb8f76830308aef3b3bd11f70f99d10596333206de52ca610c",
+  "stdoutBytes": 298,
+  "stderrSHA256": "ffbf0034200c243d7df775a72c6b5838b32cb9c3f6c59c8307ca76171590995b",
+  "stderrBytes": 777
+}

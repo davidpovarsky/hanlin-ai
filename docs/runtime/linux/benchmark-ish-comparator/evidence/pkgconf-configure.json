@@ -1,0 +1,20 @@
+{
+  "name": "pkgconf-configure",
+  "argv": [
+    "./configure",
+    "--prefix=/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools",
+    "--disable-shared",
+    "--enable-static"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tool-src/pkgconf-3.0.11",
+  "startedAt": "2026-12-08T10:39:25.167070+00:00",
+  "durationSeconds": 14.849405166999999,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "pkgconf-configure.stdout.log",
+  "stderr": "pkgconf-configure.stderr.log",
+  "stdoutSHA256": "17ba66755ac4dbd48d40e7bfca1388114aa0ae38191b38021e7b113ec259dbdb",
+  "stdoutBytes": 7035,
+  "stderrSHA256": "4b6c674b9f9b00647c52e6a4a273fe2766dc54eadde1a015726022f99fec5fc6",
+  "stderrBytes": 603
+}

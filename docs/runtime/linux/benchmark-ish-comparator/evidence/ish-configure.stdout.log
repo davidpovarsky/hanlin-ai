@@ -1,0 +1,35 @@
+The Meson build system
+Version: 1.7.2
+Source dir: /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source
+Build dir: /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build
+Build type: native build
+Project name: ish
+Project version: undefined
+C compiler for the host machine: cc (clang 21.0.0 "Apple clang version 21.0.0 (clang-2100.3.34.2)")
+C linker for the host machine: cc ld64 27037.1
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Run-time dependency threads found: YES
+Library rt found: NO
+Library m found: YES
+Library dl found: YES
+Library sqlite3 found: YES
+Program clang found: YES (/usr/bin/clang)
+Program ./check-cc-arm64.sh found: YES (/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/vdso/arm64/./check-cc-arm64.sh)
+Program tools/staticdefine.sh found: YES (/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/tools/staticdefine.sh)
+Library unicorn found: NO
+Found pkg-config: YES (/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/pkg-config) 3.0.11
+Run-time dependency libarchive found: YES 3.8.11
+Program tests/e2e/e2e.bash found: YES (/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/tests/e2e/e2e.bash)
+Build targets in project: 9
+
+ish undefined
+
+  User defined options
+    buildtype : release
+    engine    : asbestos
+    guest_arch: arm64
+    jit       : false
+    kernel    : ish
+
+Found ninja-1.11.1.git.kitware.jobserver-1 at /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/ninja

@@ -1,0 +1,20 @@
+{
+  "name": "dependency-query-explicit-paths",
+  "argv": [
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/pkg-config",
+    "--cflags",
+    "--libs",
+    "libarchive"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:42:12.799939+00:00",
+  "durationSeconds": 0.02817975000000003,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "dependency-query-explicit-paths.stdout.log",
+  "stderr": "dependency-query-explicit-paths.stderr.log",
+  "stdoutSHA256": "aed2d5168bc3a457030ad439ee06b2202bed3d930119d952c61dc08ae6daa5c5",
+  "stdoutBytes": 146,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}
