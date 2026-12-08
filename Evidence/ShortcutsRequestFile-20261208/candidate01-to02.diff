@@ -1,0 +1,47 @@
+--- candidate01/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
++++ candidate02/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
+@@ -12,6 +12,7 @@
+         now: Date = .now,
+         limits: HanlinValueLimits = .canonical
+     ) throws -> IntentFile {
++        try Task.checkCancellation()
+         _ = try request.validatedPresentation(in: store, now: now, limits: limits)
+         let bytes = try request.encoded(limits: limits)
+         let resources = try store.materializeResources(
+--- candidate01/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift
++++ candidate02/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift
+@@ -37,6 +37,34 @@
+         #expect(originalURLs[HanlinSharedMiniAppRequest.filename] == url)
+         #expect(try reopened.pendingCommands().isEmpty)
+         #expect(try reopened.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test func anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "must not persist a cancelled request")
++        let store = fixture.store
++        let now = fixture.now
++        let before = try files(in: fixture.root)
++        let previousBytes = try before.map { ($0, try Data(contentsOf: URL(filePath: $0))) }
++
++        await #expect(throws: CancellationError.self) {
++            try await withThrowingTaskGroup(of: Void.self) { group in
++                group.cancelAll()
++                group.addTask {
++                    #expect(Task.isCancelled)
++                    _ = try HanlinSharedMiniAppRequestFile.make(request, store: store, now: now)
++                }
++                try await group.waitForAll()
++            }
++        }
++
++        #expect(try files(in: fixture.root) == before)
++        for (path, bytes) in previousBytes {
++            #expect(try Data(contentsOf: URL(filePath: path)) == bytes)
++        }
++        #expect(try store.pendingCommands().isEmpty)
++        #expect(try store.receipt(for: request.invocationID) == nil)
+     }
+ 
+     @Test func concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes() async throws {

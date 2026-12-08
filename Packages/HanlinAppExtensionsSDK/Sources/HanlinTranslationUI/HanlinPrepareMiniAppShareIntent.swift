@@ -29,13 +29,13 @@ public struct HanlinPrepareMiniAppShareIntent: AppIntent {
         let parameters = try HanlinShortcutValueCodec.decode(
             parametersJSON, as: .json, limits: .canonical)
         let now = Date.now
+        let store = try HanlinScriptExtensionStore()
         let request = try HanlinSharedMiniAppRequest.prepare(
             identity: miniApp.identity, actionID: miniApp.actionName,
             inputText: text, parameters: parameters,
-            store: HanlinScriptExtensionStore(), now: now,
+            store: store, now: now,
             expiresAt: now.addingTimeInterval(1_800))
-        return .result(value: IntentFile(
-            data: try request.encoded(), filename: HanlinSharedMiniAppRequest.filename, type: .json))
+        return .result(value: try HanlinSharedMiniAppRequestFile.make(request, store: store))
     }
 }
 

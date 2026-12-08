@@ -1,0 +1,48 @@
+{
+  "base": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "branch": "hanlin/shortcuts-request-file-20261208-3be487f3",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "sha256": "0c617553f0c0176fb70c0b38cf69947035b16f53e29b3e8896339d812217a6a0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
+    }
+  ],
+  "authoredMethods": 9,
+  "authoredExpandedCases": 11,
+  "native": "NOT_RUN",
+  "typeAxis": "Unchanged public.json and filename; no generic .data claim",
+  "lifetimeAxis": "Original materializeResources/storeArtifact content-addressed verified URL; removedOnCompletion=false",
+  "originalQueue": "No prepare admission; original extension admission unchanged",
+  "concurrency": "Different UUID/input encoded bytes have distinct original hash URLs; same public name is only returned map key",
+  "retention": "Each request remains an original content-addressed generation artifact; expiry rejects execution but does not erase input bytes. No original artifact TTL/pruning path exists in reviewed ScriptExtensionStore. This candidate adds no cleanup service and does not claim bounded storage growth or ephemeral retention. A separate explicit retention policy remains open before broad release.",
+  "physical": "NOT_RUN",
+  "actualShortcutsAfterFix": "NOT_RUN",
+  "priorFailure": {
+    "invocationID": "8F728DCE-0056-418F-931A-43131F56E7D7",
+    "phase": "Apple WFShareAction prewarm, before any MiniApps Inbox/queue",
+    "observed": "WFFileRepresentation deleted temporary file; Cocoa260/POSIX2; dictionary prewarm NSInvalidArgumentException data parameter is nil",
+    "rawLog": "system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/SHORTCUTSUI-POSTALLOW-LOG.json",
+    "allowOnceResultSHA256": "ee58fea5d6de1bc7b25131092c1f40d40b0b8766896b436933acb07fea8ce011",
+    "exactInvocationStateSHA256": "73ae810bc3c05d1c6f3f4d9b293ca903276777bbebf09f18cfee831089d5d9a7"
+  },
+  "originalAPI": {
+    "store": "HanlinScriptExtensionStore.swift:711-750,769-812,882-903",
+    "appleSDK": "Xcode27.2 iPhoneSimulator27.2 arm64 AppIntents.swiftinterface",
+    "appleInterfaceSHA256": "373c3c78d301e5a4a5cafb4a54c0d2f45125c43d46ccb90e0ce59505c9b6a2aa",
+    "docs": [
+      "https://developer.apple.com/documentation/appintents/intentfile",
+      "https://developer.apple.com/documentation/appintents/intentfile/removedoncompletion"
+    ]
+  },
+  "nextGate": "Peer source review; original full production module and focused11 native; actual Prepare producer metadata; fresh real Shortcuts invocation with same signed workflow. No assertion or permission changes.",
+  "revision": 2,
+  "preCancelled": "Explicit initial Task.checkCancellation before validation/encoding. Original resolve already checked before materialization; no claim that candidate01 persisted a pre-cancelled request. New real-store case starts a child in an already-cancelled group, requires CancellationError and unchanged exact existing file bytes/no new files/queue/receipt. Mid-write rollback not claimed."
+}

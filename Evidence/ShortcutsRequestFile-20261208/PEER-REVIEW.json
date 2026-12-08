@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/shortcuts_source",
+  "execution": "Actual independent built-in subagent source review; no native execution",
+  "candidate01": {
+    "helperSHA256": "d15c6aa80ecf54598a9ed880ad7aec19bdf428f61d8f7f16575750a2a1fe6923",
+    "testsSHA256": "d9b79b7a523198e0f364395051bee34ac83c4c295a9d3bd89eb494609e509623",
+    "callsiteSHA256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
+  },
+  "candidate02": {
+    "helperSHA256": "0c617553f0c0176fb70c0b38cf69947035b16f53e29b3e8896339d812217a6a0",
+    "testsSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+    "deltaSHA256": "bc1767c3018afcd70b3f8d2d16b8ca39e01b0391fc19be01a51d70891ff23951"
+  },
+  "reviewResult": "No source-level API/access/Sendable/content-binding blocker found. Initial cancellation is the only product delta from candidate01; original10 assertions retained. New cancelled child asserts Task.isCancelled, CancellationError, unchanged file set and all existing bytes, and no queue or receipt.",
+  "precision": "Original validatedPresentation -> resolve already checks cancellation before artifact materialization. Entry guard is a defensive direct API contract, not proof of a former write-on-cancel defect. Mid-write cancellation rollback and OS IntentFile completion lifetime remain untested.",
+  "retention": "Each unique request retains original input bytes in generation artifacts. Expiry rejects execution but does not erase bytes; no original artifact TTL/prune is present, so no ephemeral cleanup or bounded-growth claim.",
+  "native": "NOT_RUN",
+  "methods": 9,
+  "expandedCases": 11,
+  "documentationCorrection": "Reviewer noticed nextGate focused10; corrected to focused11 before publication."
+}

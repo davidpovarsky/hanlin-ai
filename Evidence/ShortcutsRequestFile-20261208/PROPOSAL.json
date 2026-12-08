@@ -1,0 +1,46 @@
+{
+  "base": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "branch": "hanlin/shortcuts-request-file-20261208-3be487f3",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "sha256": "d15c6aa80ecf54598a9ed880ad7aec19bdf428f61d8f7f16575750a2a1fe6923"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "sha256": "d9b79b7a523198e0f364395051bee34ac83c4c295a9d3bd89eb494609e509623"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
+    }
+  ],
+  "authoredMethods": 8,
+  "authoredExpandedCases": 10,
+  "native": "NOT_RUN",
+  "typeAxis": "Unchanged public.json and filename; no generic .data claim",
+  "lifetimeAxis": "Original materializeResources/storeArtifact content-addressed verified URL; removedOnCompletion=false",
+  "originalQueue": "No prepare admission; original extension admission unchanged",
+  "concurrency": "Different UUID/input encoded bytes have distinct original hash URLs; same public name is only returned map key",
+  "retention": "Original ScriptExtensionStore has no artifact-pruning path. Snapshot recovery removes only snapshot-v1/pending. Upper platform artifactRoot is unique import staging and not this generation store. Requests remain original artifacts until existing installation/storage lifecycle removes them; this patch adds no retention service. Pending invocation expiry remains enforced at admission.",
+  "physical": "NOT_RUN",
+  "actualShortcutsAfterFix": "NOT_RUN",
+  "priorFailure": {
+    "invocationID": "8F728DCE-0056-418F-931A-43131F56E7D7",
+    "phase": "Apple WFShareAction prewarm, before any MiniApps Inbox/queue",
+    "observed": "WFFileRepresentation deleted temporary file; Cocoa260/POSIX2; dictionary prewarm NSInvalidArgumentException data parameter is nil",
+    "rawLog": "system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/SHORTCUTSUI-POSTALLOW-LOG.json",
+    "allowOnceResultSHA256": "ee58fea5d6de1bc7b25131092c1f40d40b0b8766896b436933acb07fea8ce011",
+    "exactInvocationStateSHA256": "73ae810bc3c05d1c6f3f4d9b293ca903276777bbebf09f18cfee831089d5d9a7"
+  },
+  "originalAPI": {
+    "store": "HanlinScriptExtensionStore.swift:711-750,769-812,882-903",
+    "appleSDK": "Xcode27.2 iPhoneSimulator27.2 arm64 AppIntents.swiftinterface",
+    "appleInterfaceSHA256": "373c3c78d301e5a4a5cafb4a54c0d2f45125c43d46ccb90e0ce59505c9b6a2aa",
+    "docs": [
+      "https://developer.apple.com/documentation/appintents/intentfile",
+      "https://developer.apple.com/documentation/appintents/intentfile/removedoncompletion"
+    ]
+  },
+  "nextGate": "Peer source review; original full production module and focused10 native; actual Prepare producer metadata; fresh real Shortcuts invocation with same signed workflow. No assertion or permission changes."
+}
