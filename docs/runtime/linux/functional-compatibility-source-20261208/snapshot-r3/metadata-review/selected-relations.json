@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "scope": "Static metadata relation only; not an original solver run",
+  "changedNamesIntersectCatalog": [],
+  "changedProvidedCapabilitiesIntersectSelectedDependencies": [],
+  "changedCapabilities": [
+    "cmd:firecracker",
+    "cmd:jailer",
+    "cmd:rebase-snap",
+    "cmd:seccompiler-bin"
+  ]
+}
