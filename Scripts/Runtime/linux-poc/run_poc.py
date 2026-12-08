@@ -243,8 +243,14 @@ def main():
     parser.add_argument("--soak-seconds", type=int, help="Soak only: 1800 through 3600 seconds of one live runtime; defaults to 1800")
     parser.add_argument("--dry-run", action="store_true", help="Print the execution plan without writing, downloading, building, or running")
     parser.add_argument("--vmm-spec", type=Path, help="One explicit internal original VMM probe; separate kernel package and SwiptermKit-only consumer")
+    parser.add_argument("--pairing-spec", type=Path, help="Explicit original local0804 loopback TCP fixture; no canonical-suite replay")
     parser.add_argument("--rehearsal-spec", type=Path, help="Explicit internal 0801-to-0804-to-0801 fixture export/import rehearsal; no product update")
     args = parser.parse_args()
+    if args.pairing_spec is not None:
+        if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None or args.rehearsal_spec is not None or args.vmm_spec is not None:
+            parser.error("pairing cannot be combined with candidate, soak, rehearsal, VMM or other POC phases")
+        import pairing_driver
+        return pairing_driver.run(args, Path(__file__).resolve().parent)
     if args.vmm_spec is not None:
         if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None or args.rehearsal_spec is not None:
             parser.error("VMM cannot be combined with candidate, soak, rehearsal or other POC phases")

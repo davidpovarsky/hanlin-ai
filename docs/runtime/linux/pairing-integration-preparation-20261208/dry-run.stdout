@@ -1,0 +1,42 @@
+{
+  "purpose": "internal-original0804-pairing-network",
+  "workspace": "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81",
+  "specification": {
+    "fixture_bind_address": "127.0.0.1",
+    "guest_destination": "100.115.92.1",
+    "option_sequence": [
+      false,
+      true
+    ],
+    "ports": [
+      49151,
+      49152
+    ],
+    "purpose": "internal-original0804-pairing-network",
+    "run_id": "pairing-0804-ff770f81-r1",
+    "schema": 1,
+    "source_files_sha256": {
+      "Sources/HanlinLinuxUpstreamPOC/main.swift": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+      "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+      "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "run_poc.py": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+      "vmm_driver.py": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+    },
+    "source_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "watchdog_limits": {
+      "maximum_owned_allocated_bytes": 1073741824,
+      "maximum_owned_group_rss_bytes": 2147483648,
+      "minimum_host_free_disk_bytes": 6442450944
+    }
+  },
+  "builds": 1,
+  "fresh_native_processes": 2,
+  "runtime_mode": "original native JITless",
+  "integration_cases": 8,
+  "canonical_suite_replays": 0,
+  "downloads": 0,
+  "original_library_builds": 0,
+  "fixture_only": true
+}
