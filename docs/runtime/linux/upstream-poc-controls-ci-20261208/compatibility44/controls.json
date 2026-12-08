@@ -1,0 +1,70 @@
+{
+  "actualExecutedTestMethods": 3,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "-v",
+    "ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence",
+    "ControlJobTests.test_missing_required_control_is_a_recorded_failure_without_execution",
+    "ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted"
+  ],
+  "baseCommit": "155cb5ba3d3fcde0f6ad255520f0b6dce8f1719e",
+  "compatibilityCommit": "a57e71263429906c7dd95b1124313a82b0833cab",
+  "compatibilitySource": {
+    "bytes": 40352,
+    "changedExistingMethodASTs": [
+      "EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request"
+    ],
+    "gitBlobID": "ae9fabee125f6dde905f86ff4a7efec6d394b700",
+    "newTestMethods": [
+      "EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate",
+      "EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields",
+      "EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes",
+      "EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures"
+    ],
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
+    "testMethodCount": 44,
+    "unchangedExistingMethodASTCount": 36
+  },
+  "dispatcherMethodCount": 24,
+  "distributionAllowed": false,
+  "durationSeconds": 0.17991308299999997,
+  "exitCode": 0,
+  "finishedUTC": "2026-12-08T19:50:06.223425+00:00",
+  "hostedCIExecuted": false,
+  "newMetadataFixture": {
+    "bytes": 28884,
+    "gitBlobID": "eed40c5c2b085b8f4de70d676a5adde16be4bef5",
+    "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+    "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+  },
+  "physicalDeviceAcceptance": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "requiredInputCount": 39,
+  "requiredMinimums": {
+    "compatibility": 44,
+    "dispatcher": 24,
+    "frameworkIdentity": 24,
+    "poc": 91
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "scope": "Only three affected receipt-controller methods with synthetic suite processes.44 accepted;43 with exit-zero OK rejected; skipped controls rejected; missing required metadata fixture stops before any child suite. No owner compatibility, POC, comparator, full dispatcher, hostedCI or native execution.",
+  "sourceBindingSHA256": "34e6ad8bc76d282d087ab3c4bba919e43ac553e3b2be6e2fdaa7c7d421f48f45",
+  "sourceSHA256": {
+    ".github/workflows/check-runtime-dependency-updates.yml": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7"
+  },
+  "startedUTC": "2026-12-08T19:50:06.042958+00:00",
+  "stderrSHA256": "6cd65969cbaf2258e891dbab74c20a0e3ed4e7bb27539f6015810ecf2de0e136",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "suiteCount": 4,
+  "totalMinimum": 183,
+  "unchangedGuestFixtureFileCount": 11,
+  "unchangedOtherTestMethodASTs": 21,
+  "workflowDeltaExactlyOneRequiredPathAndOneMinimumInteger": true
+}

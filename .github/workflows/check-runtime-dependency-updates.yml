@@ -446,6 +446,7 @@ jobs:
               'Scripts/Runtime/linux-poc/compatibility_contract.py',
               'Scripts/Runtime/linux-poc/compatibility_driver.py',
               'Scripts/Runtime/linux-poc/compatibility/catalog.json',
+              'Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json',
               'Scripts/Runtime/linux-poc/compatibility/fixtures.json',
               'Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db',
               'Scripts/Runtime/linux-poc/compatibility/author_fixtures.py',
@@ -479,7 +480,7 @@ jobs:
               ('poc', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v',
                                                'test_vmm', 'test_vmm_benchmark', 'test_pairing'], 91),
               ('framework-identity', '.', [sys.executable, 'Scripts/Runtime/Tests/test_framework_artifact_sections.py'], 24),
-              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 37),
+              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 44),
           )
 
           def require(value, why):

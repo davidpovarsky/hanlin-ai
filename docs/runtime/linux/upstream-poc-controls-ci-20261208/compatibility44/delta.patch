@@ -1,0 +1,85 @@
+diff --git a/.github/workflows/check-runtime-dependency-updates.yml b/.github/workflows/check-runtime-dependency-updates.yml
+index cd66cb985..ae68606b9 100644
+--- a/.github/workflows/check-runtime-dependency-updates.yml
++++ b/.github/workflows/check-runtime-dependency-updates.yml
+@@ -446,6 +446,7 @@ jobs:
+               'Scripts/Runtime/linux-poc/compatibility_contract.py',
+               'Scripts/Runtime/linux-poc/compatibility_driver.py',
+               'Scripts/Runtime/linux-poc/compatibility/catalog.json',
++              'Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json',
+               'Scripts/Runtime/linux-poc/compatibility/fixtures.json',
+               'Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db',
+               'Scripts/Runtime/linux-poc/compatibility/author_fixtures.py',
+@@ -479,7 +480,7 @@ jobs:
+               ('poc', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v',
+                                                'test_vmm', 'test_vmm_benchmark', 'test_pairing'], 91),
+               ('framework-identity', '.', [sys.executable, 'Scripts/Runtime/Tests/test_framework_artifact_sections.py'], 24),
+-              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 37),
++              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 44),
+           )
+ 
+           def require(value, why):
+diff --git a/Scripts/Runtime/Tests/test_updater_dispatcher.py b/Scripts/Runtime/Tests/test_updater_dispatcher.py
+index dd0466366..30445a66e 100644
+--- a/Scripts/Runtime/Tests/test_updater_dispatcher.py
++++ b/Scripts/Runtime/Tests/test_updater_dispatcher.py
+@@ -214,7 +214,7 @@ class ControlJobHarness:
+             elif argv[-1] == 'Scripts/Runtime/Tests/test_framework_artifact_sections.py':
+                 name, count = 'framework-identity', 24
+             elif argv[1:] == ['-m', 'unittest', '-v', 'test_compatibility']:
+-                name, count = 'compatibility', 36 if self.mode == 'compatibility-undercount' else 37
++                name, count = 'compatibility', 43 if self.mode == 'compatibility-undercount' else 44
+             else:
+                 raise AssertionError('Unexpected configured child: ' + repr(argv))
+             assert kwargs['timeout'] == 120 and kwargs['check'] is False
+@@ -230,6 +230,8 @@ class ControlJobHarness:
+             for name in required:
+                 if self.mode == 'missing' and name.endswith('/test_compatibility.py'):
+                     continue
++                if self.mode == 'missing-fetch-binding' and name.endswith('/fetch-name-bindings.json'):
++                    continue
+                 path = root / name; path.parent.mkdir(parents=True, exist_ok=True)
+                 path.write_text(source if name == '.github/workflows/check-runtime-dependency-updates.yml' else
+                                 'synthetic input for receipt-controller test\n')
+@@ -270,8 +272,12 @@ class ControlJobTests(unittest.TestCase):
+         h = ControlJobHarness(); h.execute()
+         self.assertEqual(h.calls, ['dispatcher', 'poc', 'framework-identity', 'compatibility'])
+         self.assertEqual(h.receipt['status'], 'PASS')
+-        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 37)
+-        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 37)
++        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 44)
++        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 44)
++        self.assertEqual(h.receipt['sourceFilesSHA256'][
++            'Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json'],
++            hashlib.sha256(b'synthetic input for receipt-controller test\n').hexdigest())
++        self.assertEqual(len(h.receipt['sourceFilesSHA256']), 39)
+         self.assertEqual(h.receipt['sourceSHA'], HEAD)
+         self.assertEqual((h.receipt['runID'], h.receipt['runAttempt']), ('54321', '2'))
+         self.assertIs(h.receipt['runtimeAcceptance'], False)
+@@ -302,6 +308,14 @@ class ControlJobTests(unittest.TestCase):
+         self.assertIn('Required control input missing', h.receipt['error'])
+         self.assertEqual(h.receipt['executedSuites'], [])
+ 
++        h = ControlJobHarness('missing-fetch-binding')
++        with self.assertRaises(SystemExit): h.execute()
++        self.assertEqual(h.calls, [])
++        self.assertEqual(h.receipt['status'], 'FAILED')
++        self.assertIn('Required control input missing', h.receipt['error'])
++        self.assertIn('fetch-name-bindings.json', h.receipt['error'])
++        self.assertEqual(h.receipt['executedSuites'], [])
++
+     def test_changed_source_head_cannot_enter_controls(self):
+         h = ControlJobHarness('moved')
+         with self.assertRaises(SystemExit): h.execute()
+@@ -321,9 +335,9 @@ class ControlJobTests(unittest.TestCase):
+         self.assertEqual(h.calls, ['dispatcher', 'poc', 'framework-identity', 'compatibility'])
+         self.assertEqual(h.receipt['status'], 'FAILED')
+         row = h.receipt['executedSuites'][-1]
+-        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 36, 37))
++        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 43, 44))
+         self.assertEqual(row['status'], 'FAILED')
+-        self.assertIn(b'Ran 36 tests', h.raw['compatibility.stderr.log'])
++        self.assertIn(b'Ran 43 tests', h.raw['compatibility.stderr.log'])
+ 
+ 
+ class DispatcherTests(unittest.TestCase):
