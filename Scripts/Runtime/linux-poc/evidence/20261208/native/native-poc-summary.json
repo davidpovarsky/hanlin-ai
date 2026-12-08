@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "EXECUTED_PASS",
-  "scope": "Standalone original-runtime macOS host phase observations; final R4 concurrency phase passed",
+  "scope": "Canonical R5 standalone original-runtime macOS native probe phase all; all recorded checks executed and passed",
   "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
   "agent": "/root/upstream_gate",
   "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334",
@@ -11,7 +11,6 @@
   "distributionApproved": false,
   "fullSourceRebuildVerified": false,
   "physicalDeviceVerified": false,
-  "same_run_full_final_suite_passed": false,
   "final_source_sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
   "final_binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
   "runs": [
@@ -280,6 +279,123 @@
           "status": "passed"
         }
       ]
+    },
+    {
+      "run": "R5",
+      "phase": "all",
+      "native_exit": 0,
+      "timed_out": false,
+      "binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+      "receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/runtime-r5-canonical-result.json",
+      "receipt_sha256": "90dbc847dd3e435d1e074c53ca2cb5a66485517240ef11dfe0ba0e27741e0f35",
+      "exact_source_snapshot_sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
+      "exact_source_snapshot_retained": true,
+      "checks": [
+        {
+          "at": "2026-12-08T10:48:32Z",
+          "check": "jitless",
+          "enabled": false,
+          "prepared": false,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:32Z",
+          "check": "rootfs",
+          "seconds": 0.000902541,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:32Z",
+          "check": "native_boot",
+          "device_kind": "macOS_host_not_iOS",
+          "kernel_mode": "native",
+          "seconds": 0.284841166,
+          "status": "passed"
+        },
+        {
+          "all_ready_before_release": true,
+          "at": "2026-12-08T10:48:33Z",
+          "check": "concurrent_process_barrier",
+          "count": 8,
+          "output": [
+            "CONCURRENT_0_OK\r\n",
+            "CONCURRENT_1_OK\r\n",
+            "CONCURRENT_2_OK\r\n",
+            "CONCURRENT_3_OK\r\n",
+            "CONCURRENT_4_OK\r\n",
+            "CONCURRENT_5_OK\r\n",
+            "CONCURRENT_6_OK\r\n",
+            "CONCURRENT_7_OK\r\n"
+          ],
+          "scope": "one_native_runtime_eight_guest_processes",
+          "seconds": 0.212198125,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:33Z",
+          "check": "process_pty_exit",
+          "output": "HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n",
+          "seconds": 0.211662,
+          "status": "passed",
+          "streams": "combined_pty_not_separate",
+          "termination": "exited(7)"
+        },
+        {
+          "at": "2026-12-08T10:48:33Z",
+          "bytes": 29,
+          "check": "file_roundtrip",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:33Z",
+          "check": "host_mount_boundary",
+          "output": "HANLIN_ALLOWED_FIXTURE\r\n/bin/sh: line 2: can't create /mnt/host-fixture/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "guest_loopback",
+          "host_forwarding_enabled": false,
+          "output": "LOOPBACK_OK\r\n",
+          "status": "passed",
+          "termination": "exited(0)"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "cancel_process",
+          "mechanism": "upstream_process_signal_not_task_cancel",
+          "seconds": 0.000373583,
+          "status": "passed",
+          "termination": "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "suspend_resume",
+          "seconds": 0.13009725,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "shutdown",
+          "seconds": 0.02087075,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "poc",
+          "g0": "blocked_external_license_model",
+          "g1": "incomplete_physical_device_and_rebuild",
+          "not_claimed": [
+            "Hanlin integration",
+            "iOS device acceptance",
+            "source rebuild reproducibility",
+            "performance comparison",
+            "separate stdout stderr",
+            "outbound network policy"
+          ],
+          "status": "passed"
+        }
+      ]
     }
   ],
   "interpretation": [
@@ -289,6 +405,10 @@
     "No earlier case relabeled as fresh execution or verified reuse at final source",
     "R2 exact full source snapshot not retained; raw execution receipt and binary digest retained",
     "Physical-device and full producer rebuild gates remain separate",
-    "Host timing/RSS are diagnostic measurements, not a fair engine or energy benchmark"
-  ]
+    "Host timing/RSS are diagnostic measurements, not a fair engine or energy benchmark",
+    "R5 freshly executes every concrete canonical probe check in one invocation of unchanged R4 binary/source; it closes the combined-run and cancellation source-provenance gap without asserting G0/G1 acceptance"
+  ],
+  "canonical_full_native_probe_passed": true,
+  "canonical_run": "R5",
+  "canonical_source_snapshot": "Scripts/Runtime/linux-poc/evidence/20261208/native/harness-r4.swift"
 }

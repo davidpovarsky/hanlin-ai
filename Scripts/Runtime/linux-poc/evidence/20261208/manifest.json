@@ -17,13 +17,17 @@
       "sha256": "bfb9b772d2eddb1173b6a060ea3bfa260230338bd1bcbd20e93ad11d0efbeb4d",
       "bytes": 7730
     },
+    "native/harness-r4.swift": {
+      "sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
+      "bytes": 10200
+    },
     "native/host-toolchain.json": {
       "sha256": "e7567a7966666476b7bfdc2e9015f245dcde810ba171f0954ac9b7aceec64f7f",
       "bytes": 709
     },
     "native/native-poc-summary.json": {
-      "sha256": "431f4cd4a631a129549b175030d0407731c8788aa2b225eeb1994b92ff21470b",
-      "bytes": 10119
+      "sha256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e",
+      "bytes": 14362
     },
     "native/physical-device-availability.json": {
       "sha256": "6da65b0cedba8b349cabf8aa166358b810557903c5129df64898403077d659c1",
@@ -104,6 +108,22 @@
     "native/runtime-r4.jsonl": {
       "sha256": "21760a1b94395f090f6e8a4dfe6aae9e9c844f40cedf54b1b90908cae62626c0",
       "bytes": 1156
+    },
+    "native/runtime-r5-canonical-result.json": {
+      "sha256": "90dbc847dd3e435d1e074c53ca2cb5a66485517240ef11dfe0ba0e27741e0f35",
+      "bytes": 4210
+    },
+    "native/runtime-r5-canonical-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/runtime-r5-canonical-time.log": {
+      "sha256": "3bde6d3052a3a5993b8d54911a1e4a3d2c4514d3a2d30acf18ef87b3bbe3196f",
+      "bytes": 777
+    },
+    "native/runtime-r5-canonical.jsonl": {
+      "sha256": "32a5485e51fa1563c2d32038181489afdb1788cfd652aac8b76de86b8746c4c7",
+      "bytes": 2181
     },
     "native/swift-build-r2.log": {
       "sha256": "a3c092226660ff4c827f05db8db19b3f795c684bd1fc580d0dfc1c732b6ab1e8",
