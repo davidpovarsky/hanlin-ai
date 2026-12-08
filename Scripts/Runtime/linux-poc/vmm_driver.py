@@ -115,6 +115,19 @@ def processes(timeout=3):
     return result
 
 
+def process_identity(pid, timeout=0.5):
+    """Independent small lookup used when a full process-table snapshot fails."""
+    value = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "pid=,lstart="],
+                           capture_output=True, text=True, timeout=timeout,
+                           env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
+    if value.returncode == 1 and not value.stdout.strip():
+        return None
+    fields = value.stdout.split()
+    require(value.returncode == 0 and len(fields) == 6 and int(fields[0]) == pid,
+            "targeted cleanup identity lookup unavailable")
+    return {"pid": pid, "started": " ".join(fields[1:])}
+
+
 def memory_pressure():
     command = ["/usr/bin/memory_pressure"]
     value = subprocess.run(command, capture_output=True, text=True, timeout=5)
@@ -147,9 +160,11 @@ def owned_descendants(table, owner, known):
 
 def cleanup_owned(process, owner, known):
     """Freeze observed owned ancestry, terminate it, and retain a bounded recheck."""
-    report = {"started_at": poc.utc_now(), "signals": [], "errors": [], "remaining": [], "complete": False}
+    report = {"started_at": poc.utc_now(), "signals": [], "errors": [], "remaining": [], "complete": False,
+              "primary_deadline_seconds": 8, "frozen_fallback_deadline_seconds": 4}
     deadline = time.monotonic() + 8
     observed = dict(known)
+    frozen = {}
 
     def snapshot():
         remaining = deadline - time.monotonic()
@@ -180,6 +195,8 @@ def cleanup_owned(process, owner, known):
         try:
             os.kill(item["pid"], number)
             report["signals"].append({"pid": item["pid"], "started": item["started"], "signal": number})
+            if number == signal.SIGSTOP:
+                frozen[item["pid"]] = item
         except ProcessLookupError:
             pass
         except OSError as error:
@@ -202,7 +219,7 @@ def cleanup_owned(process, owner, known):
                 if identities == previous:
                     break
                 previous = identities
-    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report["errors"].append("freeze discovery: " + str(error))
     finally:
         # This always executes, even if telemetry disappears during cleanup.
@@ -222,8 +239,38 @@ def cleanup_owned(process, owner, known):
                     report["complete"] = not report["errors"]
                     break
                 time.sleep(min(0.1, max(0, deadline - time.monotonic())))
-    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report["errors"].append("post-signal verification: " + str(error))
+    # A later full-table failure/deadline must not skip successfully frozen
+    # cross-session descendants. Preserve their identities outside that snapshot
+    # path and use separately bounded targeted lookups before any fallback signal.
+    fallback_deadline = time.monotonic() + 4
+    fallback = []
+    for item in frozen.values():
+        record = {"pid": item["pid"], "started": item["started"], "status": "UNVERIFIED"}
+        fallback.append(record)
+        try:
+            remaining = fallback_deadline - time.monotonic()
+            require(remaining > 0, "frozen-descendant cleanup deadline reached")
+            current = process_identity(item["pid"], timeout=min(0.5, remaining))
+            if current is None or current["started"] != item["started"]:
+                record["status"] = "ORIGINAL_IDENTITY_GONE"
+                continue
+            individual_signal(item, signal.SIGKILL)
+            while True:
+                remaining = fallback_deadline - time.monotonic()
+                require(remaining > 0, "frozen-descendant recheck deadline reached")
+                current = process_identity(item["pid"], timeout=min(0.5, remaining))
+                if current is None or current["started"] != item["started"]:
+                    record["status"] = "TERMINATED_RECHECKED"
+                    break
+                time.sleep(min(0.1, remaining))
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+            record["error"] = str(error)
+            report["errors"].append("frozen identity cleanup: " + str(error))
+    report["frozen_cleanup"] = fallback
+    report["unresolved_frozen"] = [item for item in fallback if item["status"] == "UNVERIFIED"]
+    report["complete"] = report["complete"] and not report["errors"] and not report["unresolved_frozen"]
     report["finished_at"] = poc.utc_now()
     report["observed_identities"] = list(observed.values())
     return report
@@ -316,7 +363,7 @@ def guarded_invoke(command, work, env, timeout, stem, *, limits=None):
                             on_start=lambda process: launched.__setitem__("process", process))
     finally:
         stopped.set()
-        thread.join(timeout=12)
+        thread.join(timeout=16)
         state["thread_closed"] = not thread.is_alive()
         try:
             if state["thread_closed"] and state["owned_identity"]:

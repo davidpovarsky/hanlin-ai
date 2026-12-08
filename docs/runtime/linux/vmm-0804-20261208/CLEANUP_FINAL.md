@@ -1,0 +1,11 @@
+# Final cleanup failure-path correction
+
+This successor changes only the reviewed cleanup path and its focused controls. A successful SIGSTOP now retains the exact PID/start identity independently of all later full process-table snapshots. A separately bounded targeted PID/start-time lookup path runs for those frozen identities even if a full-table snapshot or the primary deadline fails. Only a matching identity is eligible for SIGKILL. Each fallback signal is followed by a bounded identity recheck. A missing or replaced PID is recorded as the original identity gone; an unavailable identity lookup is explicitly UNVERIFIED, never a guessed signal or a clean result.
+
+Cleanup retains the primary8s deadline, an independent4s frozen-identity fallback budget and a16s watcher join ceiling. A full-table telemetry error stays an error even when the known frozen child is subsequently verified terminated. If both full-table and targeted identity observations are unavailable, the exact unresolved frozen identities are retained and acceptance fails; unmatched/uncertain processes are not signalled.
+
+Ten affected CleanupControls actually executed and passed. They include leader disappearance, persistent descendants, PID reuse, stricter caller caps, full-table failure after SIGSTOP, fallback PID reuse, unavailable targeted lookup and targeted identity parsing. All process tables, Popen objects and signals in these controls are synthetic mocks; no host process was signalled and no VMM was built/run.
+
+Twenty-five unchanged ReceiptControls passes are reused fromff3f6a945e8daeb9420e07ba45ea136774772ce7, and five OwnershipControls passes remain reused from9ddd2787ba3d44c125b6605688e036793a3b6888. Exact test/helper/validator definition equivalence is recorded in cleanup-final-controls.json. Total distinct controls:40. Prior raw receipts remain intact. The VMM Swift consumer, original native default files, original identity helper, two-asset authentication and input specification are unchanged.
+
+The preceding source-native0804 launcher reference was read only at SHAa1a1a333de21a364484119f20635a4053b3a28b32e6536b35d700e31725e64c5; its matching PID/start-time and freeze-before-final-snapshot principles are preserved. No old execution receipt is promoted to this VMM route.
