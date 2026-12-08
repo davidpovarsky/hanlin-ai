@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "utc": "2026-12-08T11:03:40.241707+00:00",
+  "baseCommit": "5e323606b46b986656056c5cabbe5a911f542ce9",
+  "status": "EXACT_PREPARATION_AND_MISSING_DEVICE_PROOF_INTAKE",
+  "sourceCollections": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-lifecycle-stage01-refusal",
+      "destination": "Stage01Refusal",
+      "manifestSHA256": "4cbd0fa76ebbe169e18579fed0d357a7e0881a2a714c3dabbb8f3141e72c400c",
+      "manifestRows": 9,
+      "copiedFiles": 10
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-lifecycle-stage02-device-missing",
+      "destination": "Stage02DeviceMissing",
+      "manifestSHA256": "1eef69a4797d99916d948569e8aecf48733ca3586da48160335db8303499b685",
+      "manifestRows": 14,
+      "copiedFiles": 16
+    }
+  ],
+  "rootActualMacReadback": {
+    "utc": "2026-12-08T10:56:09.828957+00:00",
+    "stage02SHA256": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2",
+    "status": "EIGHT_TEST_CONTROLLER_FILES_STAGED_LIFECYCLE_LOCKED",
+    "changedFiles": 8,
+    "sourceCacheProductsAndGenerationUnchanged": true,
+    "newControllerAllocatedBytes": 114688
+  },
+  "rootReview": {
+    "originalStage02DeltaReversedToStage01": true,
+    "fullMissingDeviceAndClosureReceiptsRead": true,
+    "originalManifestsBytesModesVerified": true,
+    "allCopiedBytesExact": true,
+    "failureAndHistoricalDeviceEvidenceRetained": true
+  },
+  "runtimeTests": "19 NOT_RUN",
+  "productSourceMutation": false,
+  "deviceActions": 0,
+  "causeOfMissingDevice": "UNKNOWN"
+}

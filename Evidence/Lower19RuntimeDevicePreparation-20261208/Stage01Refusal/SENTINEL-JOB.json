@@ -1,0 +1,24 @@
+{
+  "id": "job_56acd7678e9a",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796726398.7990746,
+  "started_at": "2026-12-08T10:39:58.860528+00:00",
+  "finished_at": "2026-12-08T10:40:00.684131+00:00",
+  "duration_s": 1.82,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 45,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"path\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER01.json\", \"sha256\": \"0781ce4f9db777bd0dee1e8bbc3a498285d9e2e43e15c32d063fe5a3a4109714\", \"status\": \"STAGE_REFUSED_OR_FAILED\", \"pid\": 99504, \"pgid\": 99504, \"changedFiles\": 0}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6f3c28cabf52449789e12907651bd0f3/script.py\", line 103, in <module>\n    gate(sample)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6f3c28cabf52449789e12907651bd0f3/script.py\", line 77, in gate\n    assert sample['availablePagesEstimateBytes']>=cfg['minimumAvailablePagesEstimateBytes'],'AVAILABLE_RAM'\nAssertionError: AVAILABLE_RAM"
+}

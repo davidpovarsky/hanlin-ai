@@ -1,0 +1,34 @@
+{
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T10:57:47.394890+00:00",
+  "status": "ORIGINAL_HANDOFF_BYTES_RETAINED_DEVICE_ABSENT_RUNTIME_LOCKED",
+  "originalHandoffRows": [
+    {
+      "path": "OWNED-DEVICE-SHUTDOWN.json",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/OWNED-DEVICE-SHUTDOWN.json",
+      "bytes": 870,
+      "mode": 420,
+      "sha256": "4629dc152280d75738fe523915af0be844621b0c938ca88e8070dafbdeb9688a"
+    },
+    {
+      "path": "DEVICE-HANDOFF-LOWER19.json",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/DEVICE-HANDOFF-LOWER19.json",
+      "bytes": 1301,
+      "mode": 420,
+      "sha256": "7b78d0ad918b0d20a9ec2c78e20603d421530c5f388fe4b933ce63c235657e74"
+    }
+  ],
+  "stage02ReceiptSHA256": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2",
+  "originalPrePostSourceCacheProductsAndGenerationBinding": "Passed inside actual stage02; no later source/Products write operations were issued",
+  "currentEightControllerFilesExact": true,
+  "wholeProductQualifierReplayed": false,
+  "lockedPathsAbsent": [
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/PACKAGING03-LIFECYCLE-ADMISSION.json",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/PACKAGING03-DEVICE-HANDOFF.json",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-test-packaging03-01"
+  ],
+  "deviceObservationSHA256": "1891355fc8c521a87ed9d31f680181b4e4d330e8d7a4ed8531b7a6445a77893c",
+  "resourceProbeRetries": 0,
+  "nativeOrDeviceActions": 0,
+  "cause": "Unknown; no attribution"
+}

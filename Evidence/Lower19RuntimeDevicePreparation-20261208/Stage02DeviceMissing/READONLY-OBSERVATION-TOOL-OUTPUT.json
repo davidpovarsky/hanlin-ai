@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "returncode": 1,
+  "output": "{\"closurePath\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/LIFECYCLE-STAGE02-INDEPENDENT-CLOSURE.json\", \"closureSHA256\": \"86da98f0431efa26b0eff2e390f61c986230c40285bdf9919dc5f34bbf3680f5\", \"stagePassed\": true, \"groupAndPID\": \"ABSENT_ESRCH\", \"controllerFiles\": 8, \"locked\": true}\n{\"path\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/LIFECYCLE-PACKAGING03-PREACTIVATION-READONLY01.json\", \"sha256\": \"9a82623fef2c4f0933ba69af04100338b1719bab319cfdd15009fdd9ce0d8e1b\", \"status\": \"READONLY_OBSERVATION_FAILED\", \"sampleCount\": 0, \"resource\": null, \"device\": null, \"requiredRuntimeFreeBytesAtPeer10GiB\": null, \"observationPID\": 51292, \"observationPGID\": 51292}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e2ae71c5359749948f32a53a25c44a55/script.py\", line 46, in <module>\n    assert child.returncode==0,stderr\nAssertionError: Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-test-packaging03-source01/resource_probe.py\", line 23, in <module>\n    assert device_root.is_dir()\nAssertionError",
+  "duration": 0.24
+}

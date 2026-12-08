@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_STAGE_REFUSED_BEFORE_WRITES_RUNTIME19_NOT_RUN",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "job": "job_56acd7678e9a",
+  "stageSHA256": "698be7d3913f41dec0cbfeab1351592bbf55de8d0070772c62a61f18f07755b5",
+  "rootStageAdmissionSHA256": "5c428a8921c0561eab38e606a00e7cd60820c996cbf6ca5bd0e6ec5a32ea60cb",
+  "rawReceipt": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER01.json",
+    "sha256": "0781ce4f9db777bd0dee1e8bbc3a498285d9e2e43e15c32d063fe5a3a4109714"
+  },
+  "closure": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/LIFECYCLE-STAGE01-INDEPENDENT-CLOSURE.json",
+    "sha256": "2585d512bb4fc2d6fa064a554d39c4e8a8703a243be3ee1564a8ad80ee5a804b"
+  },
+  "observedFailure": "AssertionError('AVAILABLE_RAM')",
+  "successfulResourceSamples": 1,
+  "availableBytes": 2678865920,
+  "requiredBytes": 2684354560,
+  "deficitBytes": 5488640,
+  "pressure": 1,
+  "changedFiles": 0,
+  "newControllerAllocatedBytes": 0,
+  "ownPIDAndPGID": 99504,
+  "independentClosure": "ABSENT_ESRCH",
+  "peerCLIBytes": 6442450944,
+  "peerReconciliation": "Root3GiB plus fresh admitted Cherri3GiB; no product/resource predicate changed",
+  "inputFences": "Preflight source checks completed before the first resource sample; postflight was not reached",
+  "absentAtIndependentClosure": [
+    "controller-test-packaging03-source01",
+    "PACKAGING03-LIFECYCLE-ADMISSION.json",
+    "PACKAGING03-DEVICE-HANDOFF.json",
+    "execution-test-packaging03-01"
+  ],
+  "limits": [
+    "No second sample or native/runtime/device action",
+    "No pressure2/timeout or causal attribution to another owner",
+    "No automatic retry; source-only successor requires new root admission"
+  ],
+  "rawLogScope": "sentinel-job-output.log is the unchanged notification output string; SENTINEL-JOB.json serializes the supplied structured notification"
+}

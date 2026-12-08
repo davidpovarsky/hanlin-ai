@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T10:55:40.190737+00:00",
+  "stagePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER02.json",
+  "stageSHA256": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2",
+  "stageStatus": "EIGHT_TEST_CONTROLLER_FILES_STAGED_LIFECYCLE_LOCKED",
+  "pid": 50882,
+  "pgid": 50882,
+  "pidState": "ABSENT_ESRCH",
+  "pgidState": "ABSENT_ESRCH",
+  "targetedPS": {
+    "argv": [
+      "/bin/ps",
+      "-p",
+      "50882",
+      "-o",
+      "uid=,pid=,ppid=,pgid=,lstart=,command="
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "exactControllerFiles": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "mode": 420,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 10535,
+      "mode": 420,
+      "sha256": "9e968ae76918ecadad4e5587a7dece18e9575b837aa7b8a9d97984296bedc5b9"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "mode": 420,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 21634,
+      "mode": 420,
+      "sha256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "mode": 420,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 3470,
+      "mode": 420,
+      "sha256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 27730,
+      "mode": 420,
+      "sha256": "d497913bcd5ff2f4b6476b741f9f1a6f31e3e11b7be27e7caa0194b254244db6"
+    },
+    {
+      "path": "test_app_identity.py",
+      "bytes": 10319,
+      "mode": 420,
+      "sha256": "6e9fbbe8fc077e8e40cbc2d9dd09fc95be140d177a562e8eb429b3e270008190"
+    }
+  ],
+  "lockedPathsAbsent": [
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/PACKAGING03-LIFECYCLE-ADMISSION.json",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/PACKAGING03-DEVICE-HANDOFF.json",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-test-packaging03-01"
+  ],
+  "nativeTests": 0,
+  "deviceActions": 0
+}

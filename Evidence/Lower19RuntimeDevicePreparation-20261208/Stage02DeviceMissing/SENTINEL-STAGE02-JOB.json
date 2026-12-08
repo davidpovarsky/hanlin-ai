@@ -1,0 +1,24 @@
+{
+  "id": "job_cf9a271dc8d1",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796727247.0443375,
+  "started_at": "2026-12-08T10:54:07.101746+00:00",
+  "finished_at": "2026-12-08T10:54:09.836479+00:00",
+  "duration_s": 2.73,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 45,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"path\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER02.json\", \"sha256\": \"baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2\", \"status\": \"EIGHT_TEST_CONTROLLER_FILES_STAGED_LIFECYCLE_LOCKED\", \"pid\": 50882, \"pgid\": 50882, \"changedFiles\": 8}"
+}

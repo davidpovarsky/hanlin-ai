@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T10:55:40.191710+00:00",
+  "status": "READONLY_OBSERVATION_FAILED",
+  "stageSHA256": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2",
+  "closureSHA256": "86da98f0431efa26b0eff2e390f61c986230c40285bdf9919dc5f34bbf3680f5",
+  "probeSHA256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743",
+  "sampleCount": 0,
+  "nativeActions": 0,
+  "deviceActions": 0,
+  "peerReserveBytesForCost": 10737418240,
+  "observationScriptPID": 51292,
+  "observationScriptPGID": 51292,
+  "probePID": 51294,
+  "probePGID": 51292,
+  "probe": {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+      "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-test-packaging03-source01/resource_probe.py",
+      "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+      "none",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-test-packaging03-source01/resource_probe.py\", line 23, in <module>\n    assert device_root.is_dir()\nAssertionError\n",
+    "elapsedSeconds": 0.13380499999038875,
+    "reaped": true,
+    "pidState": "ABSENT_ESRCH"
+  },
+  "error": "AssertionError('Traceback (most recent call last):\\n  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-test-packaging03-source01/resource_probe.py\", line 23, in <module>\\n    assert device_root.is_dir()\\nAssertionError\\n')",
+  "finishedAtUTC": "2026-12-08T10:55:40.325710+00:00"
+}

@@ -1,0 +1,7 @@
+{"path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER01.json", "sha256": "0781ce4f9db777bd0dee1e8bbc3a498285d9e2e43e15c32d063fe5a3a4109714", "status": "STAGE_REFUSED_OR_FAILED", "pid": 99504, "pgid": 99504, "changedFiles": 0}
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6f3c28cabf52449789e12907651bd0f3/script.py", line 103, in <module>
+    gate(sample)
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6f3c28cabf52449789e12907651bd0f3/script.py", line 77, in gate
+    assert sample['availablePagesEstimateBytes']>=cfg['minimumAvailablePagesEstimateBytes'],'AVAILABLE_RAM'
+AssertionError: AVAILABLE_RAM

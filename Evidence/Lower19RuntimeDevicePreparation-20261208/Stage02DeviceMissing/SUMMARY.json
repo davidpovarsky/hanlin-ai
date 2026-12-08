@@ -1,0 +1,30 @@
+{
+  "owner": "/root/presentation_sdk",
+  "status": "STAGE02_PASS_DEVICE_ABSENT_RUNTIME19_NOT_RUN",
+  "actualStage": {
+    "job": "job_cf9a271dc8d1",
+    "receipt": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2",
+    "closed": "86da98f0431efa26b0eff2e390f61c986230c40285bdf9919dc5f34bbf3680f5",
+    "changedFiles": 8
+  },
+  "oneResourceObservation": {
+    "receipt": "9a82623fef2c4f0933ba69af04100338b1719bab319cfdd15009fdd9ce0d8e1b",
+    "samples": 0,
+    "failure": "Exact original device path is not a directory"
+  },
+  "oneExactPublicDeviceQuery": {
+    "receipt": "1891355fc8c521a87ed9d31f680181b4e4d330e8d7a4ed8531b7a6445a77893c",
+    "exit": 0,
+    "matches": 0,
+    "exactDirectory": "ENOENT"
+  },
+  "historicalObservation": "c2b4b6290c869ab4a837a01a18164dd508bdf162e98ac0158a92de1ebb8477c3",
+  "handoffReceiptsRetained": [
+    "4629dc152280d75738fe523915af0be844621b0c938ca88e8070dafbdeb9688a",
+    "7b78d0ad918b0d20a9ec2c78e20603d421530c5f388fe4b933ce63c235657e74"
+  ],
+  "nativeTests": 0,
+  "deviceMutations": 0,
+  "probeRetries": 0,
+  "cause": "Unknown; no attribution. No fresh device or adoption is accepted by these receipts."
+}
