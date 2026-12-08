@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    {
+      "name": "ReactNativeHeaders",
+      "sha256": "1384b6afda12915177c50449f7191e8470bbc263d23c34b252e615533c79ca3d",
+      "sourceBuildReceiptSHA256": "460b320b9dfaff51a1a3191f988eb2389daeb04a7024cfc32c7efb21840eb36e",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework"
+    },
+    {
+      "name": "React",
+      "sha256": "299e3dc6c053ec28c03fa0f9e68b7336e10f629d2a9b01acf2bfe7085effc0b4",
+      "sourceBuildReceiptSHA256": "546a20a422cc7d755239614ed0f0da14c6a9e1a0b1d0945e56509bad1d03ee99",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework"
+    },
+    {
+      "name": "ReactNativeDependencies",
+      "sha256": "381a65cbf0f933af1c808e60de000ed7f2c9aa885dc32cbee43913e3af399178",
+      "sourceBuildReceiptSHA256": "970b6a56b8e958bacbba398ae2a09da11be5e49f3f597642a737bbe7c71add2a",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework"
+    },
+    {
+      "name": "hermesvm",
+      "sha256": "e1d6893d15d3c94782a12a694878ae703c11fc25e4d80a94ae808c56d5de0916",
+      "sourceBuildReceiptSHA256": "9f1edba62f970891a971cd827d178b63b3852d4811eda1f9ecf16e6db7f04ed9",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework"
+    },
+    {
+      "name": "ExpoModulesJSI",
+      "sha256": "a417b3e40d77f9354bfee05a8b0f8b73bc35cf1854ce285d64142f46dadfc539",
+      "sourceBuildReceiptSHA256": "ec25976c9ca27a8e79054de5e2e4d6be442edcd736cb3ad91c64ea78efd4c7c7",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework"
+    },
+    {
+      "name": "ExpoModulesCore",
+      "sha256": "e9081a0309ee48ed72d0dfa1a37ea8cdfc5f1ca5017c07efd939f14cc8ebd10e",
+      "sourceBuildReceiptSHA256": "8b8f7d71695adf0301ba555ea9a4042d1d6fa5baa2d6a14a2f6a2d6a77f2b50d",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework"
+    },
+    {
+      "name": "ExpoModulesWorklets",
+      "sha256": "a6451a0f730b9b5adf0966f38cf3b71f54d24c0145064e8162e5157f590e7ef9",
+      "sourceBuildReceiptSHA256": "edc4dc8a4d3da78e68d287251e84076cc120107cd9ca4d86e78c3b6eb663934d",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework"
+    },
+    {
+      "name": "ExpoUI",
+      "sha256": "559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c",
+      "sourceBuildReceiptSHA256": "8e63e7a1843b6b256177600c3ef92593dc733d70c37bf1b36bd6a5d2f8139598",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework"
+    },
+    {
+      "name": "ExpoAsset",
+      "sha256": "2bfbb115da9111702530e5df550eac7e2a074aa12b6297fcc332744767623126",
+      "sourceBuildReceiptSHA256": "b29c231bceb88913fc356004761e9c92ccbd19af1c53367b053bffc8aca8d575",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework"
+    },
+    {
+      "name": "ExpoBrownfield",
+      "sha256": "c5eb26731f6f75d8a78c52c213a0c6869fc63ffecc202274dc374b2cc09bd6da",
+      "sourceBuildReceiptSHA256": "821c442b274796feb6b5743fdc4b847a12f16393fa1d514188854cc2398f51a2",
+      "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework"
+    }
+  ],
+  "provenance": "Authenticated actual original native output manifests; no upstream binary relabelling",
+  "sourceCommit": "f6c7bf772ca971e1ed81c526fd0ef60278ecec9e"
+}

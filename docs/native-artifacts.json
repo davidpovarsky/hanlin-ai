@@ -7,8 +7,8 @@
   "artifacts": [
     {
       "archive": "ReactNativeHeaders.xcframework.zip",
-      "bytes": 2220185,
-      "checksum": "07308f1396b99af3869dfddae0ab0b5e516e003b1139e99712d7df579fa4dbbb",
+      "bytes": 2221028,
+      "checksum": "c833f3bd6163f998c4cd5a14a8a0479820f1c31b7686e9a4770da585edb96a03",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework",
       "kind": "xcframework",
       "libraries": [
@@ -17,7 +17,7 @@
             "arm64"
           ],
           "binary": "ios-arm64/libReactNativeHeaders-ios.a",
-          "binarySHA256": "770c9bd74f4c398ba46c307536f26ca51ae5c50b668ab076c8f38077484df068",
+          "binarySHA256": "9132d9481c5d9c35e5b36fa6692a9d7c6205d0a7c958634ca9180ce1a263ebac",
           "identifier": "ios-arm64",
           "platform": "ios",
           "variant": null
@@ -28,7 +28,7 @@
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a",
-          "binarySHA256": "dacca1290ec6b34f1f9820068f2e3fa00dfe31e9d57408e970de742a77638920",
+          "binarySHA256": "2705165416f2c3de7adc2e205b5a503fd7ed87d89a67f47b4db2d9e26a661403",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
@@ -36,12 +36,12 @@
       ],
       "root": "ReactNativeHeaders.xcframework",
       "target": "ReactNativeHeaders",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ReactNativeHeaders.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ReactNativeHeaders.xcframework.zip"
     },
     {
       "archive": "React.xcframework.zip",
-      "bytes": 21788220,
-      "checksum": "49f1c6e2afaf34d96199b292da71b4d17368e38843ff4e2e4f332fa72e728a6a",
+      "bytes": 21238966,
+      "checksum": "345781303c9b355d4a71dc3c76f607737c85edf63515633049b0adc5cf0a27ac",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework",
       "kind": "xcframework",
       "libraries": [
@@ -51,7 +51,7 @@
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/React.framework/React",
-          "binarySHA256": "b14f9d4a824d6919d13de0db204195f2caba856fde2f8a2ea4cddf9f3ceff27b",
+          "binarySHA256": "223ef42887d52357c279a617e74e20d83647fcf23ded2ef4e53b5c58b01960f5",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
@@ -61,7 +61,7 @@
             "arm64"
           ],
           "binary": "ios-arm64/React.framework/React",
-          "binarySHA256": "553c55df62d1472bafa9483317f193469864c4953c5e2b3ce5f673fc2a6cd3e8",
+          "binarySHA256": "640fb3a1626406151a503c328c861c135f5b3808783370413d4dd2f5dbd189fe",
           "identifier": "ios-arm64",
           "platform": "ios",
           "variant": null
@@ -69,45 +69,45 @@
       ],
       "root": "React.xcframework",
       "target": "React",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/React.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/React.xcframework.zip"
     },
     {
       "archive": "ReactNativeDependencies.xcframework.zip",
-      "bytes": 4839521,
-      "checksum": "504cc21eafccbc670002ae099cc0eca6d9dac04e576fe2e1446ea3df6e0a43e3",
+      "bytes": 4773401,
+      "checksum": "0f9aefbd3543692d061f593ca91485a80474fcd247c71b83f89644500e6a3e48",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework",
       "kind": "xcframework",
       "libraries": [
-        {
-          "architectures": [
-            "arm64"
-          ],
-          "binary": "ios-arm64/ReactNativeDependencies.framework/ReactNativeDependencies",
-          "binarySHA256": "5c612c23ad6904b9b771ccbab0b4221a0b74cda384c151235c8cf91a43fe2b91",
-          "identifier": "ios-arm64",
-          "platform": "ios",
-          "variant": null
-        },
         {
           "architectures": [
             "arm64",
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ReactNativeDependencies.framework/ReactNativeDependencies",
-          "binarySHA256": "41eb01ffcbcad6ddf93ce5cf4eac65b87e14f18257b1ee0f313f7eceb5843ac7",
+          "binarySHA256": "32e7f43d955af0a6f3a29c1cbec55fdff1f158deefc1702c5303799cd917f030",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
+        },
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "binary": "ios-arm64/ReactNativeDependencies.framework/ReactNativeDependencies",
+          "binarySHA256": "6de5976764ae0bf32d6b8f17b2370258e5761e2a8ee40eeaef6aa0b7222fd967",
+          "identifier": "ios-arm64",
+          "platform": "ios",
+          "variant": null
         }
       ],
       "root": "ReactNativeDependencies.xcframework",
       "target": "ReactNativeDependencies",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ReactNativeDependencies.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ReactNativeDependencies.xcframework.zip"
     },
     {
       "archive": "hermesvm.xcframework.zip",
-      "bytes": 5311162,
-      "checksum": "12568d390897d770570c10abfff9a6502c14912457742d6aafe2eb52bfadd841",
+      "bytes": 4631337,
+      "checksum": "74729e426809e2b157917279990c61bdb9165f617c23e93048216fb3e79d4056",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
       "kind": "xcframework",
       "libraries": [
@@ -117,7 +117,7 @@
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/hermesvm.framework/hermesvm",
-          "binarySHA256": "effde4b7c515ca4b95e8e1f7ee93983d12dbe675281362e147644eec657f947c",
+          "binarySHA256": "bd3046d99d8c7fbd4eb5fc408bd0350940fc693a3d7218045ef185b5d3a38a46",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
@@ -127,7 +127,7 @@
             "arm64"
           ],
           "binary": "ios-arm64/hermesvm.framework/hermesvm",
-          "binarySHA256": "b1476b4a43dabab8ed267283d279f3b67db5e72d1e5670b834bb3aedd662f136",
+          "binarySHA256": "a236b1cf98236ec71ea1a269cde15526a192ec911eacd739221f8765defbd7aa",
           "identifier": "ios-arm64",
           "platform": "ios",
           "variant": null
@@ -135,12 +135,12 @@
       ],
       "root": "hermesvm.xcframework",
       "target": "hermesvm",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/hermesvm.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/hermesvm.xcframework.zip"
     },
     {
       "archive": "ExpoModulesJSI.xcframework.zip",
-      "bytes": 7973546,
-      "checksum": "1a033aceb040823f53b663f90911a046eef13119cb82cb4335edcdcbe68b2f62",
+      "bytes": 7975737,
+      "checksum": "f6d2e4d728e03f9081ffd473dc6a88bfa5deb0b415a3402c41f547cfea9bff69",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework",
       "kind": "xcframework",
       "libraries": [
@@ -149,7 +149,7 @@
             "arm64"
           ],
           "binary": "ios-arm64/ExpoModulesJSI.framework/ExpoModulesJSI",
-          "binarySHA256": "bf958d94e823167c6d179b239f95be1357866feed639c59af9106e28d6486cf5",
+          "binarySHA256": "e9dbe6fc58cccc55b7d36e8948e41bc7518609051f64a3ffd75b323ea1591f91",
           "identifier": "ios-arm64",
           "platform": "ios",
           "variant": null
@@ -160,7 +160,7 @@
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ExpoModulesJSI.framework/ExpoModulesJSI",
-          "binarySHA256": "baeb8fb146e8210235d36ebcee205f604c2547d65a8b0f2a42c0b821d4473f7e",
+          "binarySHA256": "b3cc931075503696c9c45f95cc8837b67ace07e3a4e9849ceee573e32d307b93",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
@@ -168,45 +168,45 @@
       ],
       "root": "ExpoModulesJSI.xcframework",
       "target": "ExpoModulesJSI",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoModulesJSI.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ExpoModulesJSI.xcframework.zip"
     },
     {
       "archive": "ExpoModulesCore.xcframework.zip",
-      "bytes": 14697438,
-      "checksum": "acf96f9b56acd1e379a71afd07296b5cd8e580cc783538d932c1a75519eb5b8a",
+      "bytes": 11956179,
+      "checksum": "119de62bc5d65932d81b31c3cbae1becf28c9fb99e5c74a02ce75e39f8fb3c1a",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework",
       "kind": "xcframework",
       "libraries": [
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "binary": "ios-arm64/ExpoModulesCore.framework/ExpoModulesCore",
+          "binarySHA256": "99f463520a1288b35cc35f44363b2dac7bb033945f23a7526e4238b1ff16f049",
+          "identifier": "ios-arm64",
+          "platform": "ios",
+          "variant": null
+        },
         {
           "architectures": [
             "arm64",
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ExpoModulesCore.framework/ExpoModulesCore",
-          "binarySHA256": "7825f81ffec8d42676554af4e2e7efbaf171f276a467cffcf9e74a4c8b3ec906",
+          "binarySHA256": "f28a3eda6707254ebf10c9d838249d63aeca3670fa9a4dc16b4f17040819a2fd",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
-        },
-        {
-          "architectures": [
-            "arm64"
-          ],
-          "binary": "ios-arm64/ExpoModulesCore.framework/ExpoModulesCore",
-          "binarySHA256": "4b4b8a271c2394083fecb55afa4514767ff99d432916353e038c01870961d64c",
-          "identifier": "ios-arm64",
-          "platform": "ios",
-          "variant": null
         }
       ],
       "root": "ExpoModulesCore.xcframework",
       "target": "ExpoModulesCore",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoModulesCore.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ExpoModulesCore.xcframework.zip"
     },
     {
       "archive": "ExpoModulesWorklets.xcframework.zip",
-      "bytes": 1061338,
-      "checksum": "582112403a03c294edb1ec280c6efb650da3a82372789a81cf32a1cd6b76ac54",
+      "bytes": 221772,
+      "checksum": "450e8b9f3b9ddd60fce0a0ace8575241a6383b8eec38c4ab60a83adbf377c3f6",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework",
       "kind": "xcframework",
       "libraries": [
@@ -215,7 +215,7 @@
             "arm64"
           ],
           "binary": "ios-arm64/ExpoModulesWorklets.framework/ExpoModulesWorklets",
-          "binarySHA256": "f6e9c5e3829e41031e08ef466d3f6ec8199fa6aba03b4644f3cd937f5a1ffcf8",
+          "binarySHA256": "126e6646bff0fd8fde461b9d351dd3c135dbe372d447a4146744b24b7d81a925",
           "identifier": "ios-arm64",
           "platform": "ios",
           "variant": null
@@ -226,7 +226,7 @@
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ExpoModulesWorklets.framework/ExpoModulesWorklets",
-          "binarySHA256": "a0fddc922b70655a68f4d99da9328c77f52f989c444980f87962cc4df55295e1",
+          "binarySHA256": "ab695fdf821c43c9fea182f74975cb8c7f54ecf272dc0f38a21a0a991472d850",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
@@ -234,106 +234,106 @@
       ],
       "root": "ExpoModulesWorklets.xcframework",
       "target": "ExpoModulesWorklets",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoModulesWorklets.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ExpoModulesWorklets.xcframework.zip"
     },
     {
       "archive": "ExpoUI.xcframework.zip",
-      "bytes": 20072687,
-      "checksum": "aa68e83fd39ff406d06d1a4053b39526a08b0caaf491dda989433e7218e5fc28",
+      "bytes": 20240360,
+      "checksum": "ce46ab64b8a74bed3cb7fb76a029fd3578f9c33271166b4b005375b536774e18",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
       "kind": "xcframework",
       "libraries": [
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "binary": "ios-arm64/ExpoUI.framework/ExpoUI",
+          "binarySHA256": "7666b8bc8c8b7881d28bca89652e24bcd8936dbdcc4eb5bb5ef420a39bb491c8",
+          "identifier": "ios-arm64",
+          "platform": "ios",
+          "variant": null
+        },
         {
           "architectures": [
             "arm64",
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ExpoUI.framework/ExpoUI",
-          "binarySHA256": "97a9a642187cf17d725881420bf27a4970176d654582b77d6722d3bf506fb340",
+          "binarySHA256": "481380d24524f9a7b20f8476cdfd88def9c8556598c6b63f75023c4e95fc6878",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
-        },
-        {
-          "architectures": [
-            "arm64"
-          ],
-          "binary": "ios-arm64/ExpoUI.framework/ExpoUI",
-          "binarySHA256": "59cf30cd554ed59514ab01eccb6c519727ced1a4379e4fd21331ca43bc87e4bb",
-          "identifier": "ios-arm64",
-          "platform": "ios",
-          "variant": null
         }
       ],
       "root": "ExpoUI.xcframework",
       "target": "ExpoUI",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoUI.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ExpoUI.xcframework.zip"
     },
     {
       "archive": "ExpoAsset.xcframework.zip",
-      "bytes": 236279,
-      "checksum": "05188704c6e50707c901e6d6f771741d4e3f36f0c5c190f5be238eeb7e0818b8",
+      "bytes": 240354,
+      "checksum": "dc2fe256790d9a390d0502fa22608a86477b7dd59eb26dd3d211116da948c5cf",
       "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework",
       "kind": "xcframework",
       "libraries": [
-        {
-          "architectures": [
-            "arm64"
-          ],
-          "binary": "ios-arm64/ExpoAsset.framework/ExpoAsset",
-          "binarySHA256": "0889179eeb14b033325e66b3018db2df3f1d00bfdc8ef2e0ff5346678a731be9",
-          "identifier": "ios-arm64",
-          "platform": "ios",
-          "variant": null
-        },
         {
           "architectures": [
             "arm64",
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset",
-          "binarySHA256": "173f1da5bd50b18e3787652e2daa55296cbf2d632c61536fedb395b7de390862",
+          "binarySHA256": "bfead570c0e011cce910417437f778f6baeaf803b8dc4e5b07f1f24ea7c5e9fd",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
-        }
-      ],
-      "root": "ExpoAsset.xcframework",
-      "target": "ExpoAsset",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoAsset.xcframework.zip"
-    },
-    {
-      "archive": "ExpoBrownfield.xcframework.zip",
-      "bytes": 1177660,
-      "checksum": "caaf34abf0d81eb8f490f0b575cb0c1a9ff003e7049396d9af0032fd5d21d5d8",
-      "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
-      "kind": "xcframework",
-      "libraries": [
+        },
         {
           "architectures": [
             "arm64"
           ],
-          "binary": "ios-arm64/ExpoBrownfield.framework/ExpoBrownfield",
-          "binarySHA256": "fb08be09caafea6790641e3f5de1607834a0a5180f0cf56551a84053d40802ce",
+          "binary": "ios-arm64/ExpoAsset.framework/ExpoAsset",
+          "binarySHA256": "26a463c1cb5e36b4fa7358162b626aaecfb699edd599cd091552ac17647f51a3",
           "identifier": "ios-arm64",
           "platform": "ios",
           "variant": null
-        },
+        }
+      ],
+      "root": "ExpoAsset.xcframework",
+      "target": "ExpoAsset",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ExpoAsset.xcframework.zip"
+    },
+    {
+      "archive": "ExpoBrownfield.xcframework.zip",
+      "bytes": 326592,
+      "checksum": "9d4f10fd12eb178e8ce128bd3f50b7ddd5cd692a1a295e99957d0b6b97185a8f",
+      "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
+      "kind": "xcframework",
+      "libraries": [
         {
           "architectures": [
             "arm64",
             "x86_64"
           ],
           "binary": "ios-arm64_x86_64-simulator/ExpoBrownfield.framework/ExpoBrownfield",
-          "binarySHA256": "77e6bbb2ce166391c590647655c813b0505e968352f993cf2a28a7034cf33076",
+          "binarySHA256": "66b3cb375c96df67193921c2bc4ee96a780519a17f20fce6b1f90f40db0ca1e7",
           "identifier": "ios-arm64_x86_64-simulator",
           "platform": "ios",
           "variant": "simulator"
+        },
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "binary": "ios-arm64/ExpoBrownfield.framework/ExpoBrownfield",
+          "binarySHA256": "0fe4f89be3e0d26772f19c764f70e34f7bd465f4b145690324737c57d3d75e52",
+          "identifier": "ios-arm64",
+          "platform": "ios",
+          "variant": null
         }
       ],
       "root": "ExpoBrownfield.xcframework",
       "target": "ExpoBrownfield",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoBrownfield.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/ExpoBrownfield.xcframework.zip"
     },
     {
       "archive": "Libffi.xcframework.zip",
@@ -366,7 +366,7 @@
       ],
       "root": "Libffi.xcframework",
       "target": "Libffi",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/Libffi.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/Libffi.xcframework.zip"
     },
     {
       "archive": "TNSWidgets.xcframework.zip",
@@ -431,7 +431,7 @@
       ],
       "root": "TNSWidgets.xcframework",
       "target": "TNSWidgets",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/TNSWidgets.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/TNSWidgets.xcframework.zip"
     },
     {
       "archive": "NSCWinterTC.xcframework.zip",
@@ -496,7 +496,7 @@
       ],
       "root": "NSCWinterTC.xcframework",
       "target": "NSCWinterTC",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/NSCWinterTC.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/NSCWinterTC.xcframework.zip"
     },
     {
       "archive": "NodeMobile.xcframework.zip",
@@ -528,7 +528,7 @@
       ],
       "root": "NodeMobile.xcframework",
       "target": "NodeMobile",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/NodeMobile.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/NodeMobile.xcframework.zip"
     },
     {
       "archive": "Python.xcframework.zip",
@@ -561,18 +561,33 @@
       ],
       "root": "Python.xcframework",
       "target": "Python",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/Python.xcframework.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/Python.xcframework.zip"
     }
   ],
-  "contentSHA256": "25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+  "contentSHA256": "2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1",
   "inputSHA256": {
     "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+    "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.json": "b8300d6b532533c187ca8a50bab7e39248b8d33b425204f66dc92b39d04a7cf0",
+    "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch": "06ae7e3404e53c5c073967ff89c38dfbc2299ea5ecce37bb2fe2cc0a356bf4f2",
+    "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.json": "ce136b7bb1b3c13f25a696a82f0739211fdfc579a9c43e7e7ca293c8555e29d0",
+    "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch": "9dd067a28ad445a0805e4003873c23bf7f0e6de5e84b81700f06f985c970f3e0",
+    "Scripts/Expo/OriginalSources/expo-ui-58.0.29-extension-safe.json": "f87fb94d7efc6138b49274ea99cafa74e28128b1fcaedc9e2ff997b518ffa264",
+    "Scripts/Expo/OriginalSources/expo-ui-58.0.29-extension-safe.patch": "e473720741dedd15c4cdd301624abf1358148a0dc9769e48afa441b68def8177",
+    "Scripts/Expo/OriginalSources/hermes-260318099.0.5-extension-safe.json": "c9eb4c190a669ce73b44a2eaeaa9fd5986b526450c6bc64fadc8d238efb0f79d",
+    "Scripts/Expo/OriginalSources/hermes-260318099.0.5-extension-safe.patch": "2ebdea51395de43f5b47f0cba0e678abdfe8a75ac7badf83e48ebb61baea2729",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-link.json": "fb882589c89723e04e43cd125de873277ecdb20218fae55ee5da3ff090178dc5",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-link.patch": "692ba59b2723003455981e1492d3b0411053063273f5144d8b2692d6d3c63cf9",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-safe.json": "89f0c1c5a097a44a9a098b488a3a64ea8a80cac9efdbfd86abedc75f5ec5e3c6",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-safe.patch": "52bbb949bfca8013736fff9d4d7dca5e8a333ae90db882c8ea4b8299e99479e4",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.json": "c4011e93b9b2c827bc9f989c5fb05fea3b19e5816e86b96eff1c4b4686100623",
+    "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433",
     "Scripts/Expo/babel.config.cjs": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
-    "Scripts/Expo/build-original-expo-source.mjs": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+    "Scripts/Expo/build-original-expo-source.mjs": "f9424494b87a6c857a559b432c2314313893f7b3bbecd9745d098b1ab376556a",
     "Scripts/Expo/build-original-widget-runtime.mjs": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
     "Scripts/Expo/dependency-lock.json": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+    "Scripts/Expo/original-jsi-pod-input.rb": "79919bbb6327052e926a92dad96b3c1621d6f1327d37a7eca85575afe91649d3",
     "Scripts/Expo/package-lock.json": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
-    "Scripts/Expo/prepare-ios-dependencies.mjs": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+    "Scripts/Expo/prepare-ios-dependencies.mjs": "c036739e3dd9b2cd7fea598e8411e5e88db3b93642d6cd958da95b3553aee851",
     "Scripts/ExpoNativeAPI/dependency-lock.json": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
     "Scripts/ExpoNativeAPI/multiscene-patch.mjs": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
     "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
@@ -584,7 +599,7 @@
     "Scripts/Runtime/prepare-runtime-core.sh": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
   },
   "missingTargets": [],
-  "releaseTag": "sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+  "releaseTag": "sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1",
   "repository": "davidpovarsky/hanlin-ai",
   "requiredTargets": [
     "ReactNativeHeaders",
@@ -605,7 +620,7 @@
   ],
   "schemaVersion": 1,
   "scope": "full",
-  "sourceCommit": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "sourceCommit": "f6c7bf772ca971e1ed81c526fd0ef60278ecec9e",
   "state": "published",
   "supportArtifacts": [
     {
@@ -633,7 +648,7 @@
       ],
       "root": "HanlinExpoHeaderSupport",
       "target": "HanlinExpoHeaderSupport",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinExpoHeaderSupport.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/HanlinExpoHeaderSupport.zip"
     },
     {
       "archive": "HanlinExpoWidgetRuntimeSupport.zip",
@@ -651,7 +666,7 @@
       ],
       "root": "HanlinExpoWidgetRuntimeSupport",
       "target": "HanlinExpoWidgetRuntimeSupport",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinExpoWidgetRuntimeSupport.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/HanlinExpoWidgetRuntimeSupport.zip"
     },
     {
       "archive": "HanlinNativeScriptHostSupport.zip",
@@ -688,7 +703,7 @@
       ],
       "root": "HanlinNativeScriptHostSupport",
       "target": "HanlinNativeScriptHostSupport",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinNativeScriptHostSupport.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/HanlinNativeScriptHostSupport.zip"
     },
     {
       "archive": "HanlinNodeHostSupport.zip",
@@ -704,7 +719,7 @@
       ],
       "root": "HanlinNodeHostSupport",
       "target": "HanlinNodeHostSupport",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinNodeHostSupport.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/HanlinNodeHostSupport.zip"
     },
     {
       "archive": "HanlinPythonHostSupport.zip",
@@ -720,7 +735,7 @@
       ],
       "root": "HanlinPythonHostSupport",
       "target": "HanlinPythonHostSupport",
-      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinPythonHostSupport.zip"
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/HanlinPythonHostSupport.zip"
     }
   ]
 }
