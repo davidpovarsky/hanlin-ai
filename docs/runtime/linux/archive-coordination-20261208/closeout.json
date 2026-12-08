@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUTC": "2026-12-08T14:23:29.321182+00:00",
+  "summarySHA256": "ebb9cb491a080b77c910ac07b9b9abf45c7ef9610a6bec7ab69e97c338f24795",
+  "finalStatus": "STOPPED_ON_FIRST_ERROR",
+  "verifiedOffloadAndRestoreObjects": 2,
+  "unverifiedUploadObjects": [
+    "node0802"
+  ],
+  "notAttemptedObjects": [
+    "source0801local",
+    "updateRollback0804"
+  ],
+  "noFurtherObjectsAttemptedAfter403": true,
+  "ownedArchiveProcessesObserved": [],
+  "allFiveSourceHashesReverified": true,
+  "localSourcesDeleted": false,
+  "credentialOrQuotaConfigurationChanged": false,
+  "availableStorageKnown": false,
+  "observations": [
+    {
+      "name": "soak0801",
+      "sourceRetainedAndHashVerified": true,
+      "remoteOffloadVerified": true,
+      "explicitRestoreVerified": true,
+      "independentClosedRestoreHashVerified": true
+    },
+    {
+      "name": "published0802",
+      "sourceRetainedAndHashVerified": true,
+      "remoteOffloadVerified": true,
+      "explicitRestoreVerified": true,
+      "independentClosedRestoreHashVerified": true
+    },
+    {
+      "name": "node0802",
+      "sourceRetainedAndHashVerified": true,
+      "remoteOffloadVerified": false,
+      "explicitRestoreVerified": false
+    },
+    {
+      "name": "source0801local",
+      "sourceRetainedAndHashVerified": true,
+      "remoteOffloadVerified": false,
+      "explicitRestoreVerified": false
+    },
+    {
+      "name": "updateRollback0804",
+      "sourceRetainedAndHashVerified": true,
+      "remoteOffloadVerified": false,
+      "explicitRestoreVerified": false
+    }
+  ]
+}

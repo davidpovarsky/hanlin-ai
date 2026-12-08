@@ -296,11 +296,17 @@
       "soakPutAttempts": 2,
       "soakPutStatus": "FAILED_DRIVE_QUOTA_403",
       "candidateAndCoexistence": "CLOSED_PINNED_NO_UPLOAD_CLAIM",
-      "coordinatedAttempt": "FIVE_OBJECT_SEQUENTIAL_ATTEMPT_STARTED_1413",
+      "coordinatedAttempt": "STOPPED_ON_FIRST_ERROR_AFTER_TWO_VERIFIED_RESTORES",
       "sourceNative": "CLOSED_PINNED_596110475_BYTES",
       "backendDiagnosis": "Shared OAuth project per-minute API request quota403 RATE_LIMIT_EXCEEDED",
       "availableStorageKnown": false,
-      "published0804AndRollback": "CLOSED_PINNED_157302379_BYTES"
+      "published0804AndRollback": "CLOSED_PINNED_157302379_BYTES",
+      "coordinatedReport": "archive-coordination-20261208/README.md",
+      "soakCurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE",
+      "published0802CurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE",
+      "coexistenceCurrentRetention": "FAILED_FIRST_COPY_403_SOURCE_RETAINED",
+      "sourceNativeCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
+      "published0804RollbackCurrentRetention": "NOT_ATTEMPTED_AFTER_403"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
