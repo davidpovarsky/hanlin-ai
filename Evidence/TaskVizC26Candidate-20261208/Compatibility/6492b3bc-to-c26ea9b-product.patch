@@ -1,0 +1,318 @@
+diff --git a/Sources/TaskVisualizationKit/TaskGraphOverlayGeometry.swift b/Sources/TaskVisualizationKit/TaskGraphOverlayGeometry.swift
+index 976f83988f066729433812606d7450e992ca48d2..d7607bd283273cd7aab1092b03d3050bd6267938 100644
+--- a/Sources/TaskVisualizationKit/TaskGraphOverlayGeometry.swift
++++ b/Sources/TaskVisualizationKit/TaskGraphOverlayGeometry.swift
+@@ -15,18 +15,48 @@ enum TaskGraphOverlayGeometry {
+         )
+     }
+ 
++    static func horizontalInset(
++        size: CGSize, in canvas: CGRect, minimumClearance: CGFloat
++    ) -> CGFloat {
++        guard frame(size: size, in: canvas, corner: .left) != nil else { return 0 }
++        return boundedClearance(minimumClearance, available: canvas.width - size.width)
++    }
++
+     static func bottomInset(
+-        size: CGSize, in canvas: CGRect, corner: Corner, avoiding exclusion: CGRect?
++        size: CGSize, in canvas: CGRect, corner: Corner, avoiding exclusion: CGRect?,
++        minimumClearance: CGFloat = 0
+     ) -> CGFloat {
++        guard let original = frame(size: size, in: canvas, corner: corner) else { return 0 }
++        let available = max(0, canvas.height - size.height)
++        // A rendered or accessibility coordinate can round across an exactly
++        // touching boundary. The original view supplies one physical pixel.
++        // Share limited free space between the top and bottom rather than
++        // shrinking the original component or pushing it outside the canvas.
++        let clearance = boundedClearance(minimumClearance, available: available)
++        let horizontal = horizontalInset(
++            size: size, in: canvas, minimumClearance: minimumClearance
++        )
++        let positioned = original.offsetBy(dx: corner == .left ? horizontal : -horizontal, dy: 0)
++        let maximumInset = available - clearance
++        // The baseline inward move can meet an obstruction just above the
++        // original component. Include that swept region before deciding that
++        // no extra bottom inset is needed.
++        let occupied = positioned.union(positioned.offsetBy(dx: 0, dy: -clearance))
+         guard let exclusion, valid(exclusion),
+-              let original = frame(size: size, in: canvas, corner: corner),
+-              valid(original.intersection(exclusion)) else { return 0 }
+-        // Retain the original component's own internal margin. Do not move it
+-        // beyond the canvas if a host obstruction leaves too little room.
+-        return min(canvas.maxY - exclusion.minY, max(0, canvas.height - size.height))
++              valid(occupied.intersection(exclusion)) else { return clearance }
++        // Keep the component's existing internal margin and an explicit gap to
++        // the host obstruction. An obstruction covering the canvas remains real.
++        return min(canvas.maxY - exclusion.minY + clearance, maximumInset)
++    }
++
++    private static func boundedClearance(_ requested: CGFloat, available: CGFloat) -> CGFloat {
++        guard requested.isFinite else { return 0 }
++        return min(max(0, requested), max(0, available) / 2)
+     }
+ 
+     private static func valid(_ rect: CGRect) -> Bool {
++        // Core Graphics represents CGRect.infinite with finite sentinel coordinates.
++        !rect.isNull && !rect.isInfinite &&
+         rect.minX.isFinite && rect.minY.isFinite &&
+         rect.maxX.isFinite && rect.maxY.isFinite &&
+         rect.width.isFinite && rect.height.isFinite &&
+diff --git a/Sources/TaskVisualizationKit/TaskGraphView.swift b/Sources/TaskVisualizationKit/TaskGraphView.swift
+index 411fd6a474b65086f625c803253ce742a98e4bd1..96022efd90afc2891c3ee108334e3ae346ae12bd 100644
+--- a/Sources/TaskVisualizationKit/TaskGraphView.swift
++++ b/Sources/TaskVisualizationKit/TaskGraphView.swift
+@@ -11,6 +11,7 @@ struct TaskGraphView: View {
+ 
+     @Environment(\.layoutDirection) private var layoutDirection
+     @Environment(\.colorScheme) private var colorScheme
++    @Environment(\.pixelLength) private var pixelLength
+     #if os(iOS)
+     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+     #endif
+@@ -317,11 +318,13 @@ struct TaskGraphView: View {
+                 .fixedSize()
+                 .taskWorkspaceActionFrame("task-workspace.graph.controls", in: accessibilityFrameSpace)
+                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
++                .padding(.leading, bottomOverlayHorizontalInset("task-workspace.graph.controls"))
+                 .padding(.bottom, bottomOverlayInset("task-workspace.graph.controls", corner: .left))
+             MiniMap(width: 112, height: 76, position: .bottomRight)
+                 .fixedSize()
+                 .taskWorkspaceActionFrame("task-workspace.graph.minimap", in: accessibilityFrameSpace)
+                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
++                .padding(.trailing, bottomOverlayHorizontalInset("task-workspace.graph.minimap"))
+                 .padding(.bottom, bottomOverlayInset("task-workspace.graph.minimap", corner: .right))
+             Panel(position: .topRight) {
+                 HStack(spacing: 8) {
+@@ -380,14 +383,13 @@ struct TaskGraphView: View {
+         // The layout algorithm and handle sides are explicitly mirrored for RTL.
+         .environment(\.layoutDirection, .leftToRight)
+         .coordinateSpace(name: accessibilityFrameSpace)
+-        .background {
+-            GeometryReader { geometry in
+-                Color.clear.preference(
+-                    key: TaskGraphCanvasGlobalFrameKey.self, value: geometry.frame(in: .global)
+-                )
+-            }
++        // Observe the original canvas directly. A preference relay can retain a
++        // zero frame even while its original overlay frames are being delivered.
++        .onGeometryChange(for: CGRect.self) { geometry in
++            geometry.frame(in: .global)
++        } action: { frame in
++            canvasGlobalFrame = frame
+         }
+-        .onPreferenceChange(TaskGraphCanvasGlobalFrameKey.self) { canvasGlobalFrame = $0 }
+         .onPreferenceChange(TaskWorkspaceActionFrameKey.self) { accessibilityFrames = $0 }
+         #if os(iOS)
+         .highPriorityGesture(canvasPinch, including: .all)
+@@ -449,12 +451,20 @@ struct TaskGraphView: View {
+     }
+     #endif
+ 
++    private func bottomOverlayHorizontalInset(_ identifier: String) -> CGFloat {
++        TaskGraphOverlayGeometry.horizontalInset(
++            size: accessibilityFrames[identifier]?.size ?? .zero,
++            in: canvasGlobalFrame, minimumClearance: pixelLength
++        )
++    }
++
+     private func bottomOverlayInset(
+         _ identifier: String, corner: TaskGraphOverlayGeometry.Corner
+     ) -> CGFloat {
+         TaskGraphOverlayGeometry.bottomInset(
+             size: accessibilityFrames[identifier]?.size ?? .zero,
+-            in: canvasGlobalFrame, corner: corner, avoiding: bottomOverlayExclusionFrame
++            in: canvasGlobalFrame, corner: corner, avoiding: bottomOverlayExclusionFrame,
++            minimumClearance: pixelLength
+         )
+     }
+ 
+@@ -506,6 +516,16 @@ struct TaskGraphView: View {
+             accessibleControl("task-workspace.graph.arrange", title: "Arrange flow", action: arrange)
+             accessibleControl("task-workspace.graph.focus", title: "Focus active tasks") { focusAfterLayout() }
+             accessibleViewportControl
++            // Describe the already measured original Controls without replacing
++            // their native touch handling or inventing a second control action.
++            if let frame = accessibilityFrames["task-workspace.graph.controls"] {
++                Rectangle().fill(.clear)
++                    .frame(width: frame.width, height: frame.height)
++                    .accessibilityElement(children: .ignore)
++                    .accessibilityLabel(Text("Flow controls", bundle: .module))
++                    .accessibilityIdentifier("task-workspace.graph.controls")
++                    .position(x: frame.midX, y: frame.midY)
++            }
+             if let frame = accessibilityFrames["task-workspace.graph.minimap"] {
+                 Rectangle().fill(.clear)
+                     .frame(width: frame.width, height: frame.height)
+@@ -1048,11 +1068,3 @@ struct TaskGraphView: View {
+         }
+     }
+ }
+-
+-private struct TaskGraphCanvasGlobalFrameKey: PreferenceKey {
+-    static let defaultValue: CGRect = .zero
+-
+-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+-        value = nextValue()
+-    }
+-}
+diff --git a/Tests/TaskVisualizationKitTests/TaskGraphOverlayGeometryTests.swift b/Tests/TaskVisualizationKitTests/TaskGraphOverlayGeometryTests.swift
+index c342274e5aa52039c3c8976e061fccdddd52c54c..450666117a64cb3dbee11edfedba932bcc7fe278 100644
+--- a/Tests/TaskVisualizationKitTests/TaskGraphOverlayGeometryTests.swift
++++ b/Tests/TaskVisualizationKitTests/TaskGraphOverlayGeometryTests.swift
+@@ -101,4 +101,156 @@ final class TaskGraphOverlayGeometryTests: XCTestCase {
+             in: canvas, corner: .right, avoiding: canvas
+         ), 0)
+     }
++    func testPhysicalPixelClearanceContainsObservedFractionalBoundaryFrames() {
++        // Actual post-deadline AX frames from GSD8612/7ef on the 11-inch iPad.
++        let measuredCanvas = CGRect(x: 0, y: 248.5, width: 1210, height: 531)
++        let launcher = CGRect(x: 1047, y: 742, width: 145, height: 48)
++        let observed: [(TaskGraphOverlayGeometry.Corner, CGRect)] = [
++            (.left, CGRect(x: 320, y: 634.034423828125, width: 56, height: 145.5)),
++            (.right, CGRect(x: 1074, y: 642.034423828125, width: 136, height: 100))
++        ]
++        XCTAssertFalse(measuredCanvas.contains(observed[0].1))
++        XCTAssertFalse(observed[1].1.intersection(launcher).isEmpty)
++        for scale: CGFloat in [1, 2, 3] {
++            for (corner, measuredFrame) in observed {
++                let previousInset = TaskGraphOverlayGeometry.bottomInset(
++                    size: measuredFrame.size, in: measuredCanvas, corner: corner,
++                    avoiding: launcher
++                )
++                let inset = TaskGraphOverlayGeometry.bottomInset(
++                    size: measuredFrame.size, in: measuredCanvas, corner: corner,
++                    avoiding: launcher, minimumClearance: 1 / scale
++                )
++                let horizontal = TaskGraphOverlayGeometry.horizontalInset(
++                    size: measuredFrame.size, in: measuredCanvas, minimumClearance: 1 / scale
++                )
++                let moved = measuredFrame.offsetBy(
++                    dx: corner == .left ? horizontal : -horizontal,
++                    dy: -(inset - previousInset)
++                )
++                XCTAssertEqual(moved.size, measuredFrame.size)
++                XCTAssertTrue(measuredCanvas.contains(moved))
++                XCTAssertTrue(moved.intersection(launcher).isEmpty)
++            }
++        }
++    }
++
++    func testPixelClearancePreservesPhysicalCornersWhenMirroredAndResized() throws {
++        let pixel: CGFloat = 0.5
++        for resized in [
++            CGRect(x: 320, y: 248.5, width: 890, height: 531),
++            CGRect(x: 20.25, y: 150.125, width: 350, height: 240)
++        ] {
++            let launcher = CGRect(
++                x: resized.minX + 18, y: resized.maxY - 37.5, width: 145, height: 48
++            )
++            let left = try XCTUnwrap(TaskGraphOverlayGeometry.frame(
++                size: controlsSize, in: resized, corner: .left
++            ))
++            let leftInset = TaskGraphOverlayGeometry.bottomInset(
++                size: controlsSize, in: resized, corner: .left, avoiding: launcher,
++                minimumClearance: pixel
++            )
++            let moved = left.offsetBy(dx: pixel, dy: -leftInset)
++            XCTAssertEqual(moved.minX, resized.minX + pixel)
++            XCTAssertEqual(moved.size, controlsSize)
++            XCTAssertTrue(resized.contains(moved))
++            XCTAssertGreaterThanOrEqual(launcher.minY - moved.maxY, pixel)
++            XCTAssertTrue(moved.intersection(launcher).isEmpty)
++            XCTAssertEqual(TaskGraphOverlayGeometry.bottomInset(
++                size: mapSize, in: resized, corner: .right, avoiding: launcher,
++                minimumClearance: pixel
++            ), pixel)
++            XCTAssertEqual(TaskGraphOverlayGeometry.bottomInset(
++                size: mapSize, in: resized, corner: .right, avoiding: nil,
++                minimumClearance: pixel
++            ), pixel)
++        }
++    }
++
++    func testPixelClearanceKeepsFullSizeWhenTheObstructionCannotBeAvoided() throws {
++        let compact = CGRect(x: 0, y: 100, width: 350, height: 200)
++        let obstruction = CGRect(x: 0, y: 120, width: 350, height: 180)
++        let inset = TaskGraphOverlayGeometry.bottomInset(
++            size: controlsSize, in: compact, corner: .left, avoiding: obstruction,
++            minimumClearance: 0.5
++        )
++        let original = try XCTUnwrap(TaskGraphOverlayGeometry.frame(
++            size: controlsSize, in: compact, corner: .left
++        ))
++        let moved = original.offsetBy(dx: 0, dy: -inset)
++        XCTAssertEqual(moved.size, controlsSize)
++        XCTAssertEqual(moved.minY, compact.minY + 0.5)
++        XCTAssertTrue(compact.contains(moved))
++        XCTAssertFalse(moved.intersection(obstruction).isEmpty)
++
++        let tight = CGRect(x: 0, y: 100, width: 350, height: controlsSize.height + 0.25)
++        let tightInset = TaskGraphOverlayGeometry.bottomInset(
++            size: controlsSize, in: tight, corner: .left, avoiding: nil,
++            minimumClearance: 0.5
++        )
++        let tightFrame = try XCTUnwrap(TaskGraphOverlayGeometry.frame(
++            size: controlsSize, in: tight, corner: .left
++        )).offsetBy(dx: 0, dy: -tightInset)
++        XCTAssertEqual(tightFrame.size, controlsSize)
++        XCTAssertTrue(tight.contains(tightFrame))
++        XCTAssertEqual(tightFrame.minY - tight.minY, tight.maxY - tightFrame.maxY)
++    }
++
++    func testHorizontalClearanceIsIncludedWhenDetectingANearbyObstruction() throws {
++        let bounds = CGRect(x: 0, y: 100, width: 350, height: 300)
++        let nearLeftEdge = CGRect(x: 64.25, y: 350, width: 10, height: 48)
++        let original = try XCTUnwrap(TaskGraphOverlayGeometry.frame(
++            size: controlsSize, in: bounds, corner: .left
++        ))
++        XCTAssertTrue(original.intersection(nearLeftEdge).isEmpty)
++        let horizontal = TaskGraphOverlayGeometry.horizontalInset(
++            size: controlsSize, in: bounds, minimumClearance: 0.5
++        )
++        XCTAssertFalse(original.offsetBy(dx: horizontal, dy: 0).intersection(nearLeftEdge).isEmpty)
++        let bottom = TaskGraphOverlayGeometry.bottomInset(
++            size: controlsSize, in: bounds, corner: .left, avoiding: nearLeftEdge,
++            minimumClearance: 0.5
++        )
++        let moved = original.offsetBy(dx: horizontal, dy: -bottom)
++        XCTAssertEqual(moved.size, original.size)
++        XCTAssertTrue(bounds.contains(moved))
++        XCTAssertTrue(moved.intersection(nearLeftEdge).isEmpty)
++        XCTAssertGreaterThanOrEqual(nearLeftEdge.minY - moved.maxY, 0.5)
++
++        for invalid in [CGFloat.nan, CGFloat.infinity, -1] {
++            XCTAssertEqual(TaskGraphOverlayGeometry.horizontalInset(
++                size: controlsSize, in: bounds, minimumClearance: invalid
++            ), 0)
++            XCTAssertEqual(TaskGraphOverlayGeometry.bottomInset(
++                size: controlsSize, in: bounds, corner: .left, avoiding: nearLeftEdge,
++                minimumClearance: invalid
++            ), 0)
++        }
++    }
++
++    func testBaselineVerticalClearanceCannotIntroduceAnOverlap() throws {
++        let bounds = CGRect(x: 0, y: 0, width: 350, height: 600)
++        let above = CGRect(x: 18, y: 395.75, width: 145, height: 48)
++        let original = try XCTUnwrap(TaskGraphOverlayGeometry.frame(
++            size: controlsSize, in: bounds, corner: .left
++        ))
++        XCTAssertTrue(original.intersection(above).isEmpty)
++        let horizontal = TaskGraphOverlayGeometry.horizontalInset(
++            size: controlsSize, in: bounds, minimumClearance: 0.5
++        )
++        let baseline = original.offsetBy(dx: horizontal, dy: -0.5)
++        XCTAssertFalse(baseline.intersection(above).isEmpty)
++        let inset = TaskGraphOverlayGeometry.bottomInset(
++            size: controlsSize, in: bounds, corner: .left, avoiding: above,
++            minimumClearance: 0.5
++        )
++        let moved = original.offsetBy(dx: horizontal, dy: -inset)
++        XCTAssertEqual(inset, 204.75)
++        XCTAssertEqual(moved.size, controlsSize)
++        XCTAssertTrue(bounds.contains(moved))
++        XCTAssertTrue(moved.intersection(above).isEmpty)
++        XCTAssertEqual(above.minY - moved.maxY, 0.5)
++    }
++
+ }

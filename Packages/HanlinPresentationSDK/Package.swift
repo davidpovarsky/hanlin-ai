@@ -27,7 +27,7 @@ let package = Package(
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/davidpovarsky/task-visualization-kit",
-                 revision: "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0"),
+                 revision: "c26ea9b07345e0950d2849830bb6e8883016d626"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
                  revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
         .package(url: "https://github.com/e-suiss/uim-swift",
