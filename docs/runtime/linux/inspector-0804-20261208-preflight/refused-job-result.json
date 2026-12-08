@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796739286.1275916,
+    "duration_s": 0.09,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-08T14:14:46.272969+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_643caf875ba0",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3433ff9a350741f2a89c05c89051d418/script.py\", line 7, in <module>\n    p={'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'competingCompilerProcesses':active,'freeDiskBytes':shutil.disk_usage(root).free};(root/'launch-preflight.json').write_text(json.dumps(p,indent=2)+'\\n');assert not active, 'Competing compiler observed; no inspector launch'\nAssertionError: Competing compiler observed; no inspector launch",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T14:14:46.185517+00:00",
+    "status": "failed",
+    "timeout_s": 300,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

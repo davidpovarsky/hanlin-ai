@@ -93,7 +93,7 @@ def execute(label, argv, cwd, environment, work, watchdog, remaining):
     try:
         require(remaining > 0, "Whole inspector execution budget exhausted before launch")
         with output.open("xb") as stdout, error.open("xb") as stderr:
-            process = subprocess.Popen(["/usr/bin/nice", "-n", "10", *argv], cwd=cwd, env=environment,
+            process = subprocess.Popen(["/usr/bin/nice", "-n", "19", *argv], cwd=cwd, env=environment,
                                        stdout=stdout, stderr=stderr, start_new_session=True)
             result["pid"] = process.pid
             while process.poll() is None:
@@ -161,7 +161,7 @@ def main():
                "productAcceptance": False, "physicalDeviceAcceptance": False, "distributionAllowed": False}
     environment = {"HOME": os.environ["HOME"], "PATH": str(native / "toolchain/go/bin") + ":/usr/bin:/bin:/usr/sbin:/sbin",
         "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8", "GOTOOLCHAIN": "local", "GOENV": "off", "GOWORK": "off",
-        "GOFLAGS": "-mod=readonly -p=2", "GOMAXPROCS": "2", "GOAUTH": "off", "GOPROXY": "off", "GOSUMDB": "off",
+        "GOFLAGS": "-mod=readonly -p=1", "GOMAXPROCS": "1", "GOAUTH": "off", "GOPROXY": "off", "GOSUMDB": "off",
         "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_TERMINAL_PROMPT": "0"}
     for key, path in {"GOPATH": "go", "GOMODCACHE": "modules", "GOCACHE": "go-build", "TMPDIR": "tmp", "XDG_CACHE_HOME": "cache"}.items():
         (work / path).mkdir()
@@ -169,7 +169,7 @@ def main():
     environment["DEVELOPER_DIR"] = subprocess.check_output(["xcode-select", "-p"], text=True, timeout=10).strip()
     signal.signal(signal.SIGTERM, lambda signum, frame: (_ for _ in ()).throw(KeyboardInterrupt("Inspector terminated")))
     try:
-        pressure = subprocess.check_output(["memory_pressure"], text=True, timeout=5)
+        pressure = subprocess.check_output(["memory_pressure", "-Q"], text=True, timeout=5)
         free = int(re.search(r"System-wide memory free percentage: (\d+)%", pressure).group(1))
         require(free >= 30 and shutil.disk_usage(work).free >= 12*1024**3, "Fresh host resource preflight failed")
         summary["preflight"] = {"memoryFreePercent": free, "freeDiskBytes": shutil.disk_usage(work).free,
@@ -177,7 +177,7 @@ def main():
         write(receipts / "environment.json", {"allowlistedChildEnvironment": environment,
               "credentialVariablesPassed": [], "homeUnchanged": environment["HOME"] == os.environ["HOME"],
               "networkDependencyFetchAllowed": False, "wholeExecutionSeconds": 240,
-              "testTimeoutSeconds": 20, "goParallelism": 2, "ownershipHelperSHA256": WATCHDOG_SHA})
+              "testTimeoutSeconds": 20, "goParallelism": 1, "niceLevel": 19, "ownershipHelperSHA256": WATCHDOG_SHA})
         archive = native / "toolchain/go1.26.8.darwin-arm64.tar.gz"
         require(archive.stat().st_size == GO_ARCHIVE_BYTES and sha(archive) == GO_ARCHIVE_SHA, "Original Go archive changed")
         tools = {}
