@@ -1,0 +1,50 @@
+{
+  "purpose": "Original SDK component gate with a real application UIWindowScene; no product/full-app acceptance",
+  "fixture": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj",
+  "fixture_sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+  "host_loading": "Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
+  "platform": "iOS Simulator 27, arm64, Debug, Swift 6, original package manifests unchanged",
+  "production_source_route": "Local original HanlinPresentationSDK, unmodified original SPM graph/resources",
+  "test_sources": [
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "target": "HanlinMediaPolicyNativeHost"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sha256": "9077fa5a2f8298705d7b48a82c3f4e74ed7106fd85ae4ae2edbeb13fc00008c0",
+      "target": "HanlinMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "target": "HanlinMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "target": "HanlinMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+      "target": "HanlinMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+      "target": "HanlinMediaPolicyNativeTests"
+    }
+  ],
+  "selected_suites": [
+    "OpenUILocalPreviewTests",
+    "HanlinRichDocumentMountedInputTests",
+    "OpenUIInputCommitPublicTests",
+    "OpenUIActionCompletionTests",
+    "OpenUIToolInvocationWebKitTests"
+  ],
+  "package_manifest_sha256": "9d0355a2ec563850c489d57ceeabbd0d3dab521abe119f2f463f93e563e8d04a",
+  "generated_graph_sha256": "5652c1b2d98cb67b632d9a2a5913d414531190fafab4c0e3cbb823025f9a8f47",
+  "test_status": "NOT_RUN"
+}

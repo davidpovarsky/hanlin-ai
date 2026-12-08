@@ -1,0 +1,297 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+	};
+	"objectVersion" = "60";
+	"objects" = {
+		"F68DEBDD6216F911A08986EA" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "HanlinMediaPolicyNativeHost.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"A570ED30370378FFC80E1708" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "HanlinMediaPolicyNativeTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"D9BC1009DDE452F6AD62EA02" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"sourceTree" = "<group>";
+			"children" = ("F68DEBDD6216F911A08986EA", "A570ED30370378FFC80E1708", );
+		};
+		"666F879E68988691200878B3" = {
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+			"children" = ("D9BC1009DDE452F6AD62EA02", "996E65FC66E658528BBC1D75", "2666257D68A6A4F735AD4547", "B08FAE1B6C02942F6141B6F2", "600ACF969F6823F97DEA552B", "20828D682EF4349377EFEB02", "8F72453CF634D8F47A90A7D1", );
+		};
+		"194619D628CA79D487189DE2" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SDKROOT" = "iphonesimulator";
+				"SUPPORTED_PLATFORMS" = "iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG Xcode $(inherited)";
+				"ENABLE_TESTABILITY" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CODE_SIGNING_ALLOWED" = "NO";
+				"CODE_SIGNING_REQUIRED" = "NO";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"GCC_PREPROCESSOR_DEFINITIONS" = ("DEBUG=1", "$(inherited)", );
+				"PRODUCT_NAME" = "HanlinMediaPolicyNativeHost";
+				"PRODUCT_MODULE_NAME" = "HanlinMediaPolicyNativeHost";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.hanlin.media-policy-native";
+				"DEFINES_MODULE" = "YES";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+			};
+		};
+		"05D363D511BE89CCDE4181D9" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("194619D628CA79D487189DE2", );
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+		};
+		"0F87EC19AD32BB993F3BD01F" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"files" = ("0986ACF9FA003D4440608FFF", );
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"9F5992FB396899AF3B2658FB" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"AD99C9E9EC5F737465532A1E" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"08F329FA9267432CDC84D3F7" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "HanlinMediaPolicyNativeHost";
+			"productName" = "HanlinMediaPolicyNativeHost";
+			"productType" = "com.apple.product-type.application";
+			"productReference" = "F68DEBDD6216F911A08986EA";
+			"buildConfigurationList" = "05D363D511BE89CCDE4181D9";
+			"buildPhases" = ("0F87EC19AD32BB993F3BD01F", "9F5992FB396899AF3B2658FB", "AD99C9E9EC5F737465532A1E", );
+			"buildRules" = ();
+			"dependencies" = ();
+			"packageProductDependencies" = ();
+		};
+		"A9DF212D01931F9D4DFAEDD4" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "56F912F481BAD379E976B790";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "08F329FA9267432CDC84D3F7";
+			"remoteInfo" = "HanlinMediaPolicyNativeHost";
+		};
+		"F5FD4C62B05D55CB32C25449" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "08F329FA9267432CDC84D3F7";
+			"targetProxy" = "A9DF212D01931F9D4DFAEDD4";
+		};
+		"15D7EB404E45DB4BCCD461B8" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SDKROOT" = "iphonesimulator";
+				"SUPPORTED_PLATFORMS" = "iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "27.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG Xcode $(inherited)";
+				"ENABLE_TESTABILITY" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CODE_SIGNING_ALLOWED" = "NO";
+				"CODE_SIGNING_REQUIRED" = "NO";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"GCC_PREPROCESSOR_DEFINITIONS" = ("DEBUG=1", "$(inherited)", );
+				"PRODUCT_NAME" = "HanlinMediaPolicyNativeTests";
+				"PRODUCT_MODULE_NAME" = "HanlinMediaPolicyNativeTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.hanlin.media-policy-native.tests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
+			};
+		};
+		"A6A07A58203B002F35019378" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("15D7EB404E45DB4BCCD461B8", );
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+		};
+		"239ED9F1100473188CB9BCA5" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"files" = ("FDC057011D8E62DC2691043E", "6DACF6D02E0E0D1BDE788E59", "94A35D7566F05EF6ABA92407", "BD1DD632C4529CB71F4AAEEF", "3065A5BF6D5BDEDC551D1441", );
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"B315B6E5F1BC7903C14050E8" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"files" = ("6FE9C4F21F40CB71A79773B1", "3C29241AE80A03ECDE72C32C", "9B57BED9AF391A112FCDFBCC", );
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"F2FC19551BBC7CA6FE83B789" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"EA26C42B1F5380EB1E3D7D52" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "HanlinMediaPolicyNativeTests";
+			"productName" = "HanlinMediaPolicyNativeTests";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"productReference" = "A570ED30370378FFC80E1708";
+			"buildConfigurationList" = "A6A07A58203B002F35019378";
+			"buildPhases" = ("239ED9F1100473188CB9BCA5", "B315B6E5F1BC7903C14050E8", "F2FC19551BBC7CA6FE83B789", );
+			"buildRules" = ();
+			"dependencies" = ("F5FD4C62B05D55CB32C25449", );
+			"packageProductDependencies" = ("4A2F83C66CE40A95B7C78C3A", "91F856F404E5B3ECAE2930FC", "1DF305649A7EE25B111633D8", );
+		};
+		"C12F05D3BD8A1117455DBC7D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+			};
+		};
+		"FA1BA3D37ECD8D7290FD1A77" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("C12F05D3BD8A1117455DBC7D", );
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+		};
+		"56F912F481BAD379E976B790" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "2700";
+				"TargetAttributes" = {
+					"08F329FA9267432CDC84D3F7" = {
+						"CreatedOnToolsVersion" = "27.2";
+					};
+					"EA26C42B1F5380EB1E3D7D52" = {
+						"CreatedOnToolsVersion" = "27.2";
+						"TestTargetID" = "08F329FA9267432CDC84D3F7";
+					};
+				};
+			};
+			"buildConfigurationList" = "FA1BA3D37ECD8D7290FD1A77";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"knownRegions" = ("en", "he", );
+			"mainGroup" = "666F879E68988691200878B3";
+			"productRefGroup" = "D9BC1009DDE452F6AD62EA02";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("08F329FA9267432CDC84D3F7", "EA26C42B1F5380EB1E3D7D52", );
+			"packageReferences" = ("6CC89996AB2103A0BCBA6B18", );
+		};
+		"996E65FC66E658528BBC1D75" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../../../Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0986ACF9FA003D4440608FFF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "996E65FC66E658528BBC1D75";
+		};
+		"2666257D68A6A4F735AD4547" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"FDC057011D8E62DC2691043E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "2666257D68A6A4F735AD4547";
+		};
+		"B08FAE1B6C02942F6141B6F2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6DACF6D02E0E0D1BDE788E59" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B08FAE1B6C02942F6141B6F2";
+		};
+		"600ACF969F6823F97DEA552B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"94A35D7566F05EF6ABA92407" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "600ACF969F6823F97DEA552B";
+		};
+		"20828D682EF4349377EFEB02" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"BD1DD632C4529CB71F4AAEEF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "20828D682EF4349377EFEB02";
+		};
+		"8F72453CF634D8F47A90A7D1" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../../../Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"3065A5BF6D5BDEDC551D1441" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8F72453CF634D8F47A90A7D1";
+		};
+		"6CC89996AB2103A0BCBA6B18" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "../..";
+		};
+		"4A2F83C66CE40A95B7C78C3A" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "6CC89996AB2103A0BCBA6B18";
+			"productName" = "HanlinChatUI";
+		};
+		"6FE9C4F21F40CB71A79773B1" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "4A2F83C66CE40A95B7C78C3A";
+		};
+		"91F856F404E5B3ECAE2930FC" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "6CC89996AB2103A0BCBA6B18";
+			"productName" = "HanlinPresentationKit";
+		};
+		"3C29241AE80A03ECDE72C32C" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "91F856F404E5B3ECAE2930FC";
+		};
+		"1DF305649A7EE25B111633D8" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "6CC89996AB2103A0BCBA6B18";
+			"productName" = "HanlinRichUI";
+		};
+		"9B57BED9AF391A112FCDFBCC" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "1DF305649A7EE25B111633D8";
+		};
+	};
+	"rootObject" = "56F912F481BAD379E976B790";
+}
