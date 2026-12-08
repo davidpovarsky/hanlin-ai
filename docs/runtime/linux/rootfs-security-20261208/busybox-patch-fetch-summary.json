@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+    "method": "GET",
+    "started_at": "2026-12-08T12:14:18.096944+00:00",
+    "request_headers": {
+      "Accept": "text/plain,text/html;q=0.8",
+      "Accept-Encoding": "identity"
+    },
+    "max_body_bytes": 1048576,
+    "http_status": 200,
+    "final_url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+    "headers": {
+      "Connection": "close",
+      "Content-Length": "5333",
+      "Cache-Control": "max-age=300",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+      "Content-Type": "text/plain; charset=utf-8",
+      "ETag": "\"9289f678e6599afb10a1daea3b0cc75ec2986a7cd224955a8c1faa2a452bec85\"",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "deny",
+      "X-XSS-Protection": "1; mode=block",
+      "X-GitHub-Request-Id": "0F9E:15FF:9F4A27:A85FA5:6B17F499",
+      "x-github-edge-region": "fra",
+      "Accept-Ranges": "bytes",
+      "Date": "Tue, 08 Dec 2026 12:14:18 GMT",
+      "Via": "1.1 varnish",
+      "X-Served-By": "cache-par-lfpg1960097-PAR",
+      "X-Cache": "MISS",
+      "X-Cache-Hits": "0",
+      "X-Timer": "S1796732058.117501,VS0,VE158",
+      "Vary": "Authorization,Accept-Encoding",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
+      "X-Fastly-Request-ID": "9ec38a49a623c5363b7ca9bbfec2c69b8c294b8d",
+      "Expires": "Tue, 08 Dec 2026 12:19:18 GMT",
+      "Source-Age": "0"
+    },
+    "body_path": "http/busybox-pinned-ifsbreakup-patch.body",
+    "body_bytes": 5333,
+    "body_sha256": "c6ca6ab957e3dd77242b82dd1f6b1a06a48a671f0631d7dd867a82706867e521",
+    "status": "FETCHED",
+    "finished_at": "2026-12-08T12:14:18.281744+00:00"
+  },
+  {
+    "url": "https://lists.busybox.net/pipermail/busybox/2026-June/092360.html",
+    "method": "GET",
+    "started_at": "2026-12-08T12:14:18.097314+00:00",
+    "request_headers": {
+      "Accept": "text/plain,text/html;q=0.8",
+      "Accept-Encoding": "identity"
+    },
+    "max_body_bytes": 1048576,
+    "http_status": 200,
+    "final_url": "https://lists.busybox.net/pipermail/busybox/2026-June/092360.html",
+    "headers": {
+      "date": "Tue, 08 Dec 2026 12:14:18 GMT",
+      "server": "Apache",
+      "last-modified": "Sun, 21 Jun 2026 11:50:30 GMT",
+      "etag": "\"160a-654c221f3b8c0\"",
+      "accept-ranges": "bytes",
+      "content-length": "5642",
+      "content-type": "text/html",
+      "connection": "close"
+    },
+    "body_path": "http/busybox-38754-followup.body",
+    "body_bytes": 5642,
+    "body_sha256": "b56e4aebec10a05d28978b8bd4883bc6faf28eb7d0e0478092fa1d0f0a1550ce",
+    "status": "FETCHED",
+    "finished_at": "2026-12-08T12:14:18.968188+00:00"
+  }
+]

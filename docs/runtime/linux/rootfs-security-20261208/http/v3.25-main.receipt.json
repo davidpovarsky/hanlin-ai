@@ -1,0 +1,25 @@
+{
+  "url": "https://secdb.alpinelinux.org/v3.25/main.json",
+  "started_at": "2026-12-08T12:06:26.105798+00:00",
+  "method": "GET",
+  "max_body_bytes": 2097152,
+  "timeout_seconds": 20,
+  "TLS": "system certificate verification enabled",
+  "redirect_policy": "HTTPS official Alpine domains only",
+  "http_status": 200,
+  "final_url": "https://secdb.alpinelinux.org/v3.25/main.json",
+  "headers": {
+    "Content-Length": "101357",
+    "Content-Type": "application/json",
+    "Date": "Tue, 08 Dec 2026 12:06:26 GMT",
+    "Etag": "\"6b12afd8-18bed\"",
+    "Last-Modified": "Fri, 04 Dec 2026 12:19:36 GMT",
+    "Server": "nginx/1.29.0"
+  },
+  "body_path": "http/v3.25-main.body",
+  "body_bytes": 101357,
+  "body_sha256": "ed72d46e92e142bd7f981ea0aaafbde55b0e1b98a3e334df448bc53eb03976c7",
+  "status": "FETCHED",
+  "finished_at": "2026-12-08T12:06:26.213045+00:00",
+  "elapsed_seconds": 0.107242833
+}

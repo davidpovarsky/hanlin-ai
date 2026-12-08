@@ -1,0 +1,251 @@
+{
+  "files": [
+    {
+      "bytes": 43,
+      "path": "docs/runtime/linux/rootfs-security-20261208/.gitattributes",
+      "sha256": "7a2bb49c03b321019d2ac52641794ba66c26e9c17e4738fff3aa6f90a498557a"
+    },
+    {
+      "bytes": 4365,
+      "path": "docs/runtime/linux/rootfs-security-20261208/alpine-rootfs-sbom.json",
+      "sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b"
+    },
+    {
+      "bytes": 227,
+      "path": "docs/runtime/linux/rootfs-security-20261208/analysis-execution.json",
+      "sha256": "4070e956d6586e30874e07f59417b525e014665368c772b478338e3a136afaa8"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/rootfs-security-20261208/analysis.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 254,
+      "path": "docs/runtime/linux/rootfs-security-20261208/analysis.stdout",
+      "sha256": "97284ded320792ffc454140d17ef47ecfef4db6c240113a1852c5454c9be02b1"
+    },
+    {
+      "bytes": 11658,
+      "path": "docs/runtime/linux/rootfs-security-20261208/analyze_rootfs_vendor.py",
+      "sha256": "1da2f1f7ec032fa7bff695007620191c06e832bb6df252b687b9d621656897f1"
+    },
+    {
+      "bytes": 22172,
+      "path": "docs/runtime/linux/rootfs-security-20261208/assessment.json",
+      "sha256": "3ffa651caea99d5b5a704e164b3aa166426f7e56297ecb3b2d224fe24a3bc56c"
+    },
+    {
+      "bytes": 1633,
+      "path": "docs/runtime/linux/rootfs-security-20261208/busybox-advisory-reference.normalized.diff",
+      "sha256": "a40f8dd15ed94b763f57be962e2790daebff3c0f71ea924d5f93a6e825642a34"
+    },
+    {
+      "bytes": 948,
+      "path": "docs/runtime/linux/rootfs-security-20261208/busybox-backport-check.json",
+      "sha256": "8401b1a03ca7dc6e7212caf9c3ceef70736faffab31c2aedd63cec0b2706773d"
+    },
+    {
+      "bytes": 3017,
+      "path": "docs/runtime/linux/rootfs-security-20261208/busybox-patch-fetch-summary.json",
+      "sha256": "271655d43973d332a7f66126175735bbb0ab50f12179f9c943a797e1a0a28db5"
+    },
+    {
+      "bytes": 1633,
+      "path": "docs/runtime/linux/rootfs-security-20261208/busybox-pinned-patch.normalized.diff",
+      "sha256": "a40f8dd15ed94b763f57be962e2790daebff3c0f71ea924d5f93a6e825642a34"
+    },
+    {
+      "bytes": 6635,
+      "path": "docs/runtime/linux/rootfs-security-20261208/fetch-summary.json",
+      "sha256": "ad9e0ff016a72cb12c2c35f81d4368edda852fb0e5ab465e8c981aed3aae3ba8"
+    },
+    {
+      "bytes": 14,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/apk-version-documentation.body",
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+    },
+    {
+      "bytes": 1672,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/apk-version-documentation.receipt.json",
+      "sha256": "ea29a4a3f0f9c2d47366dde10c7cfb5d941ac9771cc7f11c29b2984926fa784e"
+    },
+    {
+      "bytes": 5642,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-38754-followup.body",
+      "sha256": "b56e4aebec10a05d28978b8bd4883bc6faf28eb7d0e0478092fa1d0f0a1550ce"
+    },
+    {
+      "bytes": 927,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-38754-followup.receipt.json",
+      "sha256": "62375dc411cf3aa4aec208d48a734e063d3558ee32258554191bce7ee612dd84"
+    },
+    {
+      "bytes": 24336,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-apkbuild.body",
+      "sha256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff"
+    },
+    {
+      "bytes": 1853,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-apkbuild.receipt.json",
+      "sha256": "d5dd7de649b99432b9025f0066452c38cba4aa6002b1e4f65eabef469a65e78f"
+    },
+    {
+      "bytes": 32018,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-config.body",
+      "sha256": "850ba29236b8535c0336351ac6a3259e2009a3cb15b7755687f0d4b57b6faec2"
+    },
+    {
+      "bytes": 1860,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-config.receipt.json",
+      "sha256": "1aaaea0729fa7be889b97330f08b71dabd92c2a2f709a88788147b4200d468af"
+    },
+    {
+      "bytes": 5333,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-ifsbreakup-patch.body",
+      "sha256": "c6ca6ab957e3dd77242b82dd1f6b1a06a48a671f0631d7dd867a82706867e521"
+    },
+    {
+      "bytes": 1943,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-ifsbreakup-patch.receipt.json",
+      "sha256": "6d01ac09496b5300abee4105308ad2a13370f4f0e3a085301f99033e6d39bd1c"
+    },
+    {
+      "bytes": 34766,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/release-support.body",
+      "sha256": "e266f52aa2386cff285ce61f3a0b848e8f7be88d27f2bb52940e9c25186c5dd5"
+    },
+    {
+      "bytes": 867,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/release-support.receipt.json",
+      "sha256": "3e928f9515e8fc79ddde74faedc1bccfe51a65f36e3e5b412ae3087aa2056a67"
+    },
+    {
+      "bytes": 2809,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/secdb-index.body",
+      "sha256": "87b2b68ce44ba9713ba731e90c07add347b41f7e8e1b96227a4af876cf42a08b"
+    },
+    {
+      "bytes": 745,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/secdb-index.receipt.json",
+      "sha256": "4aa5c914b8a4e1e27ecf13bb6182f3c684e6fb29d1277daa188e759a9eb5ee66"
+    },
+    {
+      "bytes": 20138,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/secdb-license.body",
+      "sha256": "3b2890eacd851373001c4a14623458e3adaf1b1967939aa9c38a318e28d61c00"
+    },
+    {
+      "bytes": 881,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/secdb-license.receipt.json",
+      "sha256": "154af13dd3348c5413364a4cd5196a945c4c61cfb22104cb1d426c63da2f3c81"
+    },
+    {
+      "bytes": 21289,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/secfixes-zero-explanation.body",
+      "sha256": "82c1cda5af85d71f8dc499d562877f90c2508dca2378490f7ac17a0587129428"
+    },
+    {
+      "bytes": 1265,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/secfixes-zero-explanation.receipt.json",
+      "sha256": "aa48f52cfc5d19dacf8636ad262821f83f946a0c8fac2d30d55afb4f47d78958"
+    },
+    {
+      "bytes": 359,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/security-tracker.body",
+      "sha256": "7b24e3e99f0042a3e38fa869b79baa2feb127488529fbc96027bb92e4fb8953c"
+    },
+    {
+      "bytes": 775,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/security-tracker.receipt.json",
+      "sha256": "b1b2be1ae6280acc8b4dc3c1c829ce3c015248e58217349042b36efcee16b97b"
+    },
+    {
+      "bytes": 714,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/tracker-community-head.receipt.json",
+      "sha256": "15ab18165e8e48819e6fc3afd5f787db4b31efe848f40b237b319a0595ef8e88"
+    },
+    {
+      "bytes": 468,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/tracker-community-jsonld.receipt.json",
+      "sha256": "312a9cf2185242a2ee7a04b12b2aab569c4e201c78e6d53c417bac813d18396c"
+    },
+    {
+      "bytes": 2677,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/tracker-home-jsonld.body",
+      "sha256": "28e4432c2fa452cd39f3a5ee8279744731ce0bc847746eeb44d9835131ce6563"
+    },
+    {
+      "bytes": 775,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/tracker-home-jsonld.receipt.json",
+      "sha256": "6a3bc8d05ebaf2e3c305b40ab1ade218b2e6df9af17c3e2b6f7020ffe456e15b"
+    },
+    {
+      "bytes": 1301810,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/tracker-main-jsonld.body",
+      "sha256": "107a022d48a6ed26010533de92468254924fe1125311dca63ca3aca2e74808e1"
+    },
+    {
+      "bytes": 813,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/tracker-main-jsonld.receipt.json",
+      "sha256": "802ead59c157ee60bc570765b36ff39aace4076bf366bc682fb47a1f5f4cc67f"
+    },
+    {
+      "bytes": 187027,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/v3.25-community.body",
+      "sha256": "f886db0bcbc0cd3ca5d0e1e7f94afef07be4ad7a8888871d2e5cce323e7e389b"
+    },
+    {
+      "bytes": 918,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/v3.25-community.receipt.json",
+      "sha256": "58b0976afacb0874bb174bb08abc74028432374253545dcb1297c2b7fc39dc12"
+    },
+    {
+      "bytes": 565,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/v3.25-index.body",
+      "sha256": "27fb9ead939b37312c467b1837d4f2b5285db161110f48a45152058468be9521"
+    },
+    {
+      "bytes": 748,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/v3.25-index.receipt.json",
+      "sha256": "0815f076178cc64f4dd182038b56037a5987436d6937f9ae15ac5fb7eed5e80f"
+    },
+    {
+      "bytes": 101357,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/v3.25-main.body",
+      "sha256": "ed72d46e92e142bd7f981ea0aaafbde55b0e1b98a3e334df448bc53eb03976c7"
+    },
+    {
+      "bytes": 895,
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/v3.25-main.receipt.json",
+      "sha256": "06c83bed5c8f4a148c0532c2facf04cdda5de579c8520978cd042931c10a051b"
+    },
+    {
+      "bytes": 6975,
+      "path": "docs/runtime/linux/rootfs-security-20261208/method-fetch-summary.json",
+      "sha256": "399310a4fb2664b01a93164bedee806b020ad81fd2a297d87d0ab140a77d881d"
+    },
+    {
+      "bytes": 434,
+      "path": "docs/runtime/linux/rootfs-security-20261208/source-sbom-identity.json",
+      "sha256": "c3ff2a491d80aa3f9fae3d458865d7566e0cfbd1db0b920451cbde3a599e14c3"
+    },
+    {
+      "bytes": 29419,
+      "path": "docs/runtime/linux/rootfs-security-20261208/target-records.json",
+      "sha256": "2ef05e0131ef8d28a40b89f9c73b62785a11f6f7f6e5db11bff9ffbc87253fc5"
+    },
+    {
+      "bytes": 2182,
+      "path": "docs/runtime/linux/rootfs-security-20261208/tracker-fetch-summary.json",
+      "sha256": "d130c60924ba67d3661a629481bd7398c48767e865fc5c4905bd4fa5060176b9"
+    },
+    {
+      "bytes": 12585,
+      "path": "docs/runtime/linux/rootfs-security-20261208.md",
+      "sha256": "367e29ddbd8c61f3edd88b41881227cdfc8feebdea1aa8c4cc7dfcc6b4fc9a3b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Alpine vendor rootfs coverage snapshot; security and distribution acceptance false"
+}

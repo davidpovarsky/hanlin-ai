@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [PATCH v3] ash: fix out-of-bounds read in ifsbreakup()
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:busybox%40busybox.net?Subject=Re:%20Re%3A%20%5BPATCH%20v3%5D%20ash%3A%20fix%20out-of-bounds%20read%20in%20ifsbreakup%28%29&In-Reply-To=%3C20260618080421.1635751-2-sanghyun.park.cnu%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="092357.html">
+   <LINK REL="Next"  HREF="092361.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[PATCH v3] ash: fix out-of-bounds read in ifsbreakup()</H1>
+    <B>Sanghyun Park</B> 
+    <A HREF="mailto:busybox%40busybox.net?Subject=Re:%20Re%3A%20%5BPATCH%20v3%5D%20ash%3A%20fix%20out-of-bounds%20read%20in%20ifsbreakup%28%29&In-Reply-To=%3C20260618080421.1635751-2-sanghyun.park.cnu%40gmail.com%3E"
+       TITLE="[PATCH v3] ash: fix out-of-bounds read in ifsbreakup()">sanghyun.park.cnu at gmail.com
+       </A><BR>
+    <I>Thu Jun 18 08:04:20 UTC 2026</I>
+    <P><UL>
+        <LI>Previous message (by thread): <A HREF="092357.html">[PATCH v2] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+        <LI>Next message (by thread): <A HREF="092361.html">[PATCH] svlogd: fix buffer overrun
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#92360">[ date ]</a>
+              <a href="thread.html#92360">[ thread ]</a>
+              <a href="subject.html#92360">[ subject ]</a>
+              <a href="author.html#92360">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>ifsfree() does not only release allocated ifsregion nodes; it also clears
+the global IFS region state used by ifsbreakup(). If argstr() raises an
+error while expanding an argument, ash longjmps out of expandarg() before
+that cleanup runs, leaving stale IFS split offsets behind.
+
+A later expansion can reuse the stack for a shorter string. ifsbreakup()
+then sees the stale IFS state, trusts the old offsets, and can walk past
+the current stack block before dereferencing p.
+
+Follow dash's root-cause fix: when an expansion-related handler catches
+EXERROR and continues, restore the handler and call ifsfree(). Apply 
+the cleanup to redirectsafe(), expandstr(), and evaltree().
+
+Signed-off-by: Sanghyun Park &lt;<A HREF="https://lists.busybox.net/mailman/listinfo/busybox">sanghyun.park.cnu at gmail.com</A>&gt;
+---
+v3:
+- Replace the v2 ifsbreakup() bounds check with dash-style ifsfree() cleanup.
+- Cover redirectsafe(), expandstr(), and evaltree().
+v2: <A HREF="https://lists.busybox.net/pipermail/busybox/2026-June/092357.html">https://lists.busybox.net/pipermail/busybox/2026-June/092357.html</A>
+v1: <A HREF="https://lists.busybox.net/pipermail/busybox/2026-June/092353.html">https://lists.busybox.net/pipermail/busybox/2026-June/092353.html</A>
+
+ shell/ash.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/shell/ash.c b/shell/ash.c
+index fb887f3..b8ff67b 100644
+--- a/shell/ash.c
++++ b/shell/ash.c
+@@ -5574,6 +5574,7 @@ write2pipe(int pip[2], const char *p, size_t len)
+
+ /* openhere needs this forward reference */
+ static void expandhere(union node *arg);
++static void ifsfree(void);
+ static int
+ openhere(union node *redir)
+ {
+@@ -5998,6 +5999,17 @@ redirect(union node *redir, int flags)
+ 	//	preverrout_fd = copied_fd2;
+ }
+
++static void
++restore_handler_expandarg(struct jmploc *savehandler, int err)
++{
++	exception_handler = savehandler;
++	if (err) {
++		if (exception_type != EXERROR)
++			longjmp(exception_handler-&gt;loc, 1);
++		ifsfree();
++	}
++}
++
+ static int
+ redirectsafe(union node *redir, int flags)
+ {
+@@ -6013,9 +6025,7 @@ redirectsafe(union node *redir, int flags)
+ 		exception_handler = &jmploc;
+ 		redirect(redir, flags);
+ 	}
+-	exception_handler = savehandler;
+-	if (err &amp;&amp; exception_type != EXERROR)
+-		longjmp(exception_handler-&gt;loc, 1);
++	restore_handler_expandarg(savehandler, err);
+ 	RESTORE_INT(saveint);
+ 	return err;
+ }
+@@ -9792,9 +9802,7 @@ evaltree(union node *n, int flags)
+ 			trap_depth--;
+ 			in_trap_ERR = 0;
+
+-			exception_handler = savehandler;
+-			if (err &amp;&amp; exception_type != EXERROR)
+-				longjmp(exception_handler-&gt;loc, 1);
++			restore_handler_expandarg(savehandler, err);
+
+ 			exitstatus = savestatus;
+ 		}
+@@ -14009,9 +14017,7 @@ expandstr(const char *ps, int syntax_type)
+ 	result = stackblock();
+
+ out:
+-	exception_handler = savehandler;
+-	if (err &amp;&amp; exception_type != EXERROR)
+-		longjmp(exception_handler-&gt;loc, 1);
++	restore_handler_expandarg(savehandler, err);
+
+ 	doprompt = saveprompt;
+ 	/* Try: PS1='`xxx(`' */
+--
+2.48.1
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message (by thread): <A HREF="092357.html">[PATCH v2] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+	<LI>Next message (by thread): <A HREF="092361.html">[PATCH] svlogd: fix buffer overrun
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#92360">[ date ]</a>
+              <a href="thread.html#92360">[ thread ]</a>
+              <a href="subject.html#92360">[ subject ]</a>
+              <a href="author.html#92360">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.busybox.net/mailman/listinfo/busybox">More information about the busybox
+mailing list</a><br>
+</body></html>
