@@ -1,0 +1,157 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "rawProofScope": "Original native25 source371 actual execution, full raw log/XML/controllers/source map and selected complete original test sources; product binaries and all176 original source files retained in native namespace. No remote encrypted archive claim.",
+  "files": [
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 60952,
+      "sha256": "e5becef29a29695dc5346b27550c89e5c43848e9537f33cf90d497ff38d82362",
+      "mode": 420
+    },
+    {
+      "path": "STAGING-RESULT.json",
+      "bytes": 4109,
+      "sha256": "939d157fe768f6d9d03fad56dd04b1cc1c7e95a7f692e709b046628e283b238b",
+      "mode": 420
+    },
+    {
+      "path": "DISPATCH.json",
+      "bytes": 924,
+      "sha256": "30a478336e69c6a773b7de9f41920fd10077fb42055356db5d8c02021375f1ba",
+      "mode": 420
+    },
+    {
+      "path": "START-OBSERVATION.json",
+      "bytes": 5668,
+      "sha256": "6071257d7a543da3d9cdf45242d3433525053eda8d1598ce1d6443298e7f1a57",
+      "mode": 420
+    },
+    {
+      "path": "NATIVE-TERMINAL-INSPECTION.json",
+      "bytes": 17397,
+      "sha256": "befd1207405aa2b0f3e0355327cd0e7491f4c3b6763e9d0cef0fe72a585e50eb",
+      "mode": 420
+    },
+    {
+      "path": "RECONCILIATION.json",
+      "bytes": 16429,
+      "sha256": "8775dc421d53008e96971e8460f5142e14256f721d7a2e65c46bed14729c154f",
+      "mode": 420
+    },
+    {
+      "path": "NATIVE-PRODUCT-IDENTITY.json",
+      "bytes": 128,
+      "sha256": "59241ccf928dbfe2805fdb071c208e1d669f0b7ce77b3c9babb63ff901fb2137",
+      "mode": 420
+    },
+    {
+      "path": "NATIVE-PRODUCT-IDENTITY02.json",
+      "bytes": 290,
+      "sha256": "a1c007f24b4027ad5e89fca4aae6dadd7ab0570622b5887c1b1f40b9ad0b2fcf",
+      "mode": 420
+    },
+    {
+      "path": "NATIVE-PRODUCT-IDENTITY03.json",
+      "bytes": 4742,
+      "sha256": "b66aa886a2b8f6187b5c1cd4b5605dc878a62339b184921698cf2f4effe036b1",
+      "mode": 420
+    },
+    {
+      "path": "DELTA-TRANSFER-MANIFEST.json",
+      "bytes": 1468,
+      "sha256": "3d816e470d927166e77345f47a39fa8c089e7b0abf26c47ccd2bbf44c2edad41",
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 730,
+      "sha256": "44e5ccc6241c4a764bc7901fb3aee96a7fd41295aeb40f750f42627d8b0f0d5a",
+      "mode": 420
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 5441,
+      "sha256": "a169bdc3a6ce92596012124481bd98f14b91d0a5e2fa6316c05f15d00a4e6d44",
+      "mode": 420
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 1490,
+      "sha256": "0c8e932ed92ba3f8a6f23050ec8323f51c72479463380136e8c549800d803e2b",
+      "mode": 420
+    },
+    {
+      "path": "controller/run_native.py",
+      "bytes": 11484,
+      "sha256": "91263a5c172ad13b421df76e889bc7414dabc63385b900b96a2dd181255f9334",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/PREFLIGHT-FIRST.json",
+      "bytes": 1634,
+      "sha256": "85078463d5f7ec6d3a3e93d49bfb8b905b93ad19edb2239e5bd2f074cc78ab82",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/PREFLIGHT-SECOND.json",
+      "bytes": 1634,
+      "sha256": "0f75b903d4aea8d0341116119e41bd68ecab7039754a50ea2d15415ed109f17e",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/PREFLIGHT.json",
+      "bytes": 3471,
+      "sha256": "8dfb5331aa7e98dde7653984ff1c4c6c91c0de3b83960734ea7767a86a8e3498",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/RESULT.json",
+      "bytes": 124503,
+      "sha256": "eb9bb299f78dd99dbf2361014dc34ac6daf15dc0fb7b3667984d2acccb9f8beb",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/native.log",
+      "bytes": 267406,
+      "sha256": "0d08a876219aca98e7daabf8b12ab8c05e71ccd17b80f8648a97c4a32b497169",
+      "mode": 420
+    },
+    {
+      "path": "execution-test01/tests-swift-testing.xml",
+      "bytes": 3128,
+      "sha256": "0b2d9bf4c44b763dc952883754e78f388c36fb3dd984981da7aa8faa23daf61f",
+      "mode": 420
+    },
+    {
+      "path": "source/Package.swift",
+      "bytes": 2576,
+      "sha256": "c7b6d0b03eb7586c158ee754faf48959d757b64ffa0827968f5f77a502357336",
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4",
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppRequestLifetimeTests.swift",
+      "bytes": 4540,
+      "sha256": "c45b65971304d9279edbe71212d58a79257fa1613481d07c28e2bbc4d14b6c1e",
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "bytes": 2933,
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf",
+      "mode": 420
+    }
+  ]
+}

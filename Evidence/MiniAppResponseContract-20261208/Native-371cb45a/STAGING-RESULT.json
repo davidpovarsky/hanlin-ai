@@ -1,0 +1,42 @@
+{
+  "changedOriginalFiles": [
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift"
+  ],
+  "copiedIndependentFiles": 176,
+  "correctedPacketSHA256": "662ccc4f0d22261a643f8df218c8bdedc9b0c3cf7a487367c169a9514ef64b3f",
+  "nativeInvocations": 0,
+  "newFilesAreNotHardlinks": true,
+  "newRoot": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3",
+  "oldRoot": "/Users/m1/builds/hanlin-broker-schema-1d1c0af1-3be487f3",
+  "oldSourceFilesVerifiedAfter": 176,
+  "ownAllocatedBytes": 2441216,
+  "owner": "/root/shortcuts_source",
+  "priorFailedPacketRetained": true,
+  "resourceSamples": [
+    {
+      "availablePageEstimateBytes": 7918698496,
+      "freeBytes": 25430839296,
+      "pageSize": 16384,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1192.62M  free = 855.38M  (encrypted)",
+      "swapouts": 51074441,
+      "utc": "2026-12-08T04:56:03.847591+00:00",
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    10768.\nPages active:                                 255758.\nPages inactive:                               467440.\nPages speculative:                              5111.\nPages throttled:                                   0.\nPages wired down:                             161890.\nPages purgeable:                                 532.\n\"Translation faults\":                    53166804765.\nPages copy-on-write:                      1564234292.\nPages zero filled:                       22427933606.\nPages reactivated:                        3157552162.\nPages purged:                              179588949.\nFile-backed pages:                            626554.\nAnonymous pages:                              101755.\nPages stored in compressor:                   401779.\nPages occupied by compressor:                 114081.\nDecompressions:                           2880402782.\nCompressions:                             4199825459.\nPageins:                                  2602669497.\nPageouts:                                   10851874.\nSwapins:                                    42403019.\nSwapouts:                                   51074441.\n"
+    },
+    {
+      "availablePageEstimateBytes": 7920779264,
+      "freeBytes": 25430839296,
+      "pageSize": 16384,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1192.62M  free = 855.38M  (encrypted)",
+      "swapouts": 51074441,
+      "utc": "2026-12-08T04:56:05.015443+00:00",
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    10895.\nPages active:                                 255672.\nPages inactive:                               467440.\nPages speculative:                              5111.\nPages throttled:                                   0.\nPages wired down:                             161849.\nPages purgeable:                                 532.\n\"Translation faults\":                    53166806378.\nPages copy-on-write:                      1564234719.\nPages zero filled:                       22427933823.\nPages reactivated:                        3157552162.\nPages purged:                              179588949.\nFile-backed pages:                            626554.\nAnonymous pages:                              101669.\nPages stored in compressor:                   401779.\nPages occupied by compressor:                 114081.\nDecompressions:                           2880402782.\nCompressions:                             4199825459.\nPageins:                                  2602669500.\nPageouts:                                   10851874.\nSwapins:                                    42403019.\nSwapouts:                                   51074441.\n"
+    }
+  ],
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "sourceFiles": 176,
+  "sourceManifestSHA256": "e5becef29a29695dc5346b27550c89e5c43848e9537f33cf90d497ff38d82362",
+  "status": "SUCCESSOR176_SOURCE_BYTES_MODES_EXACT_OLD176_PRESERVED",
+  "utc": "2026-12-08T04:56:05.114237+00:00"
+}

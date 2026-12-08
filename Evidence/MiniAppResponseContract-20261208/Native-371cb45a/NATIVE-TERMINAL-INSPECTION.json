@@ -1,0 +1,337 @@
+{
+  "utc": "2026-12-08T04:59:09.079062+00:00",
+  "status": "NATIVE_TEST_PHASE_COMPLETED_REQUIRES_RECORD_RECONCILIATION",
+  "resultSHA256": "eb9bb299f78dd99dbf2361014dc34ac6daf15dc0fb7b3667984d2acccb9f8beb",
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "originalSourceUnchanged": true,
+  "sourceFiles": 176,
+  "guardianResult": {
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+    "phase": "test",
+    "runUUID": "3dfed76f-25c6-4a14-8800-3b7584d38a7e",
+    "guardianPID": 35757,
+    "parentPID": 35745,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 1189809.407193,
+    "startClock": 1189629.407193,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 1189629.435506,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 1189700.652886,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 35758,
+    "targetPGID": 35758,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T04:58:11.816531+00:00",
+    "elapsedSeconds": 71.24632799997926
+  },
+  "errors": [],
+  "guardianExit": 0,
+  "elapsedSeconds": 71.41214499995112,
+  "independentClosure": [
+    {
+      "pid": 35745,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 35757,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 35758,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 35760,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 35869,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "log": {
+    "sha256": "0d08a876219aca98e7daabf8b12ab8c05e71ccd17b80f8648a97c4a32b497169",
+    "bytes": 267406
+  },
+  "xml": [
+    {
+      "path": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/execution-test01/tests-swift-testing.xml",
+      "sha256": "0b2d9bf4c44b763dc952883754e78f388c36fb3dd984981da7aa8faa23daf61f",
+      "bytes": 3128,
+      "root": "testsuites",
+      "attributes": {},
+      "suites": [
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "5",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.885336416"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "12",
+          "failures": "0",
+          "skipped": "0",
+          "time": "16.636815167"
+        }
+      ],
+      "testcases": [
+        {
+          "attributes": {
+            "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+            "name": "originalByteLimitsRemainOnBothDocuments()",
+            "time": "0.574228"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+            "name": "exactNumbersAndOriginalAssertionsRemainExact()",
+            "time": "0.884867667"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+            "name": "invalidResultsFailTheOriginalAssertions(json:)",
+            "time": "0.582012041"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+            "name": "originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)",
+            "time": "0.164873959"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+            "name": "cancellationCannotProduceAValidationVerdict()",
+            "time": "0.574639167"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests",
+            "name": "actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline()",
+            "time": "16.635855624999998"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests",
+            "name": "explicitlyRequestedDeadlinesAndSizeBudgetsAreStillEnforced()",
+            "time": "0.117405292"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests",
+            "name": "uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled()",
+            "time": "0.002115333"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppCoreTests",
+            "name": "broker()",
+            "time": "0.002124625"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "rejectedResponseCannotReturnOrRecordSuccess(timed:)",
+            "time": "0.002176542"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "legacyAndValidatedResponsesKeepExactIdentity(timed:)",
+            "time": "0.002081708"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "routeReplacementCannotChangeAnInflightResultContract()",
+            "time": "0.002003833"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "authorizationPrecedesPlanPreparation()",
+            "time": "0.002048083"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "invalidPlanCannotStartTheHandler(timed:)",
+            "time": "0.002081667"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "responseSizeGuardPrecedesValidation(timed:)",
+            "time": "0.002198875"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)",
+            "time": "0.0021345"
+          },
+          "children": []
+        },
+        {
+          "attributes": {
+            "classname": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+            "name": "cancelledInvocationDoesNotPoisonThePublishedRoute()",
+            "time": "0.000913917"
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "limitsObserved": {
+    "maxAllocatedBytes": 259436544,
+    "minAvailablePageEstimateBytes": 6633488384,
+    "minFreeBytes": 24788664320,
+    "pressureValues": [
+      1
+    ],
+    "swapoutValues": [
+      51074441
+    ]
+  },
+  "timeMetrics": [
+    "71.17 real        51.73 user         7.18 sys",
+    "1062010880  maximum resident set size",
+    "57873049246  instructions retired",
+    "219497720  peak memory footprint"
+  ],
+  "rawTestLines": [
+    "\u25c7 Test run started.",
+    "\u25c7 Suite \"Original bounded schema plan without the agent runtime\" (aka 'HanlinSchemaValidationTests') started.",
+    "\u25c7 Test invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u25c7 Test cancellationCannotProduceAValidationVerdict() started.",
+    "\u25c7 Test originalByteLimitsRemainOnBothDocuments() started.",
+    "\u25c7 Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+    "\u25c7 Test exactNumbersAndOriginalAssertionsRemainExact() started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.095 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.164 seconds.",
+    "\u2714 Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) with 2 test cases passed after 0.164 seconds.",
+    "\u2714 Test originalByteLimitsRemainOnBothDocuments() passed after 0.574 seconds.",
+    "\u2714 Test cancellationCannotProduceAValidationVerdict() passed after 0.574 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.579 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.580 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.581 seconds.",
+    "\u2714 Test invalidResultsFailTheOriginalAssertions(json:) with 3 test cases passed after 0.582 seconds.",
+    "\u2714 Test exactNumbersAndOriginalAssertionsRemainExact() passed after 0.884 seconds.",
+    "\u2714 Suite \"Original bounded schema plan without the agent runtime\" (aka 'HanlinSchemaValidationTests') passed after 0.885 seconds.",
+    "\u2714 Test run with 5 tests in 1 suite passed after 0.885 seconds.",
+    "\u25c7 Test run started.",
+    "\u25c7 Suite \"Canonical Mini App core\" (aka 'HanlinMiniAppCoreTests') started.",
+    "\u25c7 Suite \"Original MiniApp broker response contracts\" (aka 'HanlinMiniAppResponseValidationTests') started.",
+    "\u25c7 Suite \"Personal Host action lifetime\" (aka 'HanlinMiniAppRequestLifetimeTests') started.",
+    "\u25c7 Test \"Inter-app requests enforce routes, capability, authorization, size, and timeout\" (aka 'broker()') started.",
+    "\u25c7 Test cancelledInvocationDoesNotPoisonThePublishedRoute() started.",
+    "\u25c7 Test invalidPlanCannotStartTheHandler(timed:) started.",
+    "\u25c7 Test cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started.",
+    "\u25c7 Test responseSizeGuardPrecedesValidation(timed:) started.",
+    "\u25c7 Test authorizationPrecedesPlanPreparation() started.",
+    "\u25c7 Test rejectedResponseCannotReturnOrRecordSuccess(timed:) started.",
+    "\u25c7 Test legacyAndValidatedResponsesKeepExactIdentity(timed:) started.",
+    "\u25c7 Test routeReplacementCannotChangeAnInflightResultContract() started.",
+    "\u25c7 Test explicitlyRequestedDeadlinesAndSizeBudgetsAreStillEnforced() started.",
+    "\u25c7 Test uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled() started.",
+    "\u25c7 Test actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline() started.",
+    "\u25c7 Test case passing 1 argument duringPreparation \u2192 true (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started.",
+    "\u25c7 Test case passing 1 argument duringPreparation \u2192 false (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 false (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 true (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 false (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 true (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 false (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 false (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 true (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) started.",
+    "\u25c7 Test case passing 1 argument timed \u2192 true (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) started.",
+    "\u2714 Test case passing 1 argument timed \u2192 false (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) passed after 0.001 seconds.",
+    "\u2714 Test cancelledInvocationDoesNotPoisonThePublishedRoute() passed after 0.001 seconds.",
+    "\u2714 Test case passing 1 argument duringPreparation \u2192 true (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) passed after 0.001 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 false (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) passed after 0.001 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 true (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) passed after 0.001 seconds.",
+    "\u2714 Test authorizationPrecedesPlanPreparation() passed after 0.002 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 false (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) passed after 0.001 seconds.",
+    "\u2714 Test case passing 1 argument duringPreparation \u2192 false (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) passed after 0.001 seconds.",
+    "\u2714 Test invalidPlanCannotStartTheHandler(timed:) with 2 test cases passed after 0.002 seconds.",
+    "\u2714 Test routeReplacementCannotChangeAnInflightResultContract() passed after 0.002 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 true (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) passed after 0.001 seconds.",
+    "\u2714 Test \"Inter-app requests enforce routes, capability, authorization, size, and timeout\" (aka 'broker()') passed after 0.002 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 true (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) passed after 0.001 seconds.",
+    "\u2714 Test cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) with 2 test cases passed after 0.002 seconds.",
+    "\u2714 Test legacyAndValidatedResponsesKeepExactIdentity(timed:) with 2 test cases passed after 0.002 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 false (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) passed after 0.002 seconds.",
+    "\u2714 Test case passing 1 argument timed \u2192 true (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) passed after 0.001 seconds.",
+    "\u2714 Test responseSizeGuardPrecedesValidation(timed:) with 2 test cases passed after 0.002 seconds.",
+    "\u2714 Suite \"Canonical Mini App core\" (aka 'HanlinMiniAppCoreTests') passed after 0.002 seconds.",
+    "\u2714 Test uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled() passed after 0.002 seconds.",
+    "\u2714 Test rejectedResponseCannotReturnOrRecordSuccess(timed:) with 2 test cases passed after 0.002 seconds.",
+    "\u2714 Suite \"Original MiniApp broker response contracts\" (aka 'HanlinMiniAppResponseValidationTests') passed after 0.002 seconds.",
+    "\u2714 Test explicitlyRequestedDeadlinesAndSizeBudgetsAreStillEnforced() passed after 0.117 seconds.",
+    "\u2714 Test actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline() passed after 16.635 seconds.",
+    "\u2714 Suite \"Personal Host action lifetime\" (aka 'HanlinMiniAppRequestLifetimeTests') passed after 16.636 seconds.",
+    "\u2714 Test run with 12 tests in 3 suites passed after 16.636 seconds."
+  ],
+  "privateSpecRetained": false
+}

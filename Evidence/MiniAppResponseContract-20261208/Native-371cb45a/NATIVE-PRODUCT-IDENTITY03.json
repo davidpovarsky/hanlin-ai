@@ -1,0 +1,93 @@
+{
+  "utc": "2026-12-08T05:01:26.346954+00:00",
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "discovery": "Exact own scratch *.xctest inventory; earlier conventional-layout/depth-limited inspections were incomplete and are retained.",
+  "bundles": [
+    "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest",
+    "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest"
+  ],
+  "products": [
+    {
+      "bundle": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest",
+      "executable": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest/Contents/MacOS/HanlinMiniAppCoreTests",
+      "sha256": "06e8b076a4904dfcf425aabcaf0263652fb00021a1c4ee8633e830f838aa8a3e",
+      "bytes": 8959312,
+      "mode": 493,
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/file",
+            "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest/Contents/MacOS/HanlinMiniAppCoreTests"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest/Contents/MacOS/HanlinMiniAppCoreTests: Mach-O 64-bit bundle arm64\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/xcrun",
+            "vtool",
+            "-show-build",
+            "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest/Contents/MacOS/HanlinMiniAppCoreTests"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest/Contents/MacOS/HanlinMiniAppCoreTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--deep",
+            "--strict",
+            "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinMiniAppCoreTests.xctest"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "bundle": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest",
+      "executable": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests",
+      "sha256": "b43cbb43f4bd1d4848e781a39f9ad7016bee648eb49d5f0c2801fe51cccf6ecf",
+      "bytes": 4590704,
+      "mode": 493,
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/file",
+            "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests: Mach-O 64-bit bundle arm64\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/xcrun",
+            "vtool",
+            "-show-build",
+            "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--deep",
+            "--strict",
+            "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/scratch/HanlinSDK/out/Products/Debug/HanlinSchemaValidationTests.xctest"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}
