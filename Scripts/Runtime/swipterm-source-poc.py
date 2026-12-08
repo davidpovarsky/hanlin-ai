@@ -985,7 +985,8 @@ def record(stage, source, output, outcome):
         else:
             inputs = read_json(output / "verified-inputs.json")
             validate_profile(inputs)
-            if inputs.get("execution") != identity() or set(inputs.get("inputs", {})) != set(OUTPUTS["guest"] + OUTPUTS["kernel"]):
+            if (inputs.get("sourceRevision") != SOURCE or inputs.get("execution") != identity() or
+                    set(inputs.get("inputs", {})) != set(OUTPUTS["guest"] + OUTPUTS["kernel"])):
                 raise EvidenceError("Native producer did not receive all four authenticated stage outputs")
             if LOCAL_CONTEXT is not None and (inputs.get("originExecution") != LOCAL_CONTEXT["originExecution"] or
                     inputs.get("originAuthentication") != LOCAL_CONTEXT["authentication"]):

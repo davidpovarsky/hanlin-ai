@@ -619,8 +619,20 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: hanlin
-          sparse-checkout: Scripts/Runtime
+          sparse-checkout: |
+            Scripts/Runtime
+            .github/workflows
           persist-credentials: false
+      - name: Validate source identity controls and canonical rehearsal once
+        if: matrix.stage == 'guest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/Tests/test_linux_source_poc.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_local_continuation.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_profiles.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_smoke.py
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_rehearsal)
       - name: Select and receipt the immutable source profile before upstream checkout
         id: source-profile
         shell: bash

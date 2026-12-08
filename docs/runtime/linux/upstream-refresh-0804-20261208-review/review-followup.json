@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "reviewedBase": "721fbe8ae797133bcff1d94e62ea88fabffb543b",
+  "reviewer": "/root/mac2_inventory",
+  "finding": "Native record guard did not independently compare verified-inputs.sourceRevision against selected producer, including default-profile legacy-shaped receipts.",
+  "correction": "Require exact sourceRevision before admitting native stage inputs.",
+  "focusedControl": {
+    "name": "test_legacy_native_record_cannot_mask_changed_staged_source_revision",
+    "executed": 1,
+    "passed": 1,
+    "toolChunk": "cecf0b",
+    "raw": "focused-control.txt"
+  },
+  "newControllerSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+  "workflowAddition": "Run four source-control suites and18pure rehearsal controls once in the existing Linux guest matrix entry; include workflow source in that checkout. Kernel entry does not duplicate them. Combined dispatch requires integrated frozen rehearsal sources.",
+  "runtimeOrBuildExecuted": false
+}
