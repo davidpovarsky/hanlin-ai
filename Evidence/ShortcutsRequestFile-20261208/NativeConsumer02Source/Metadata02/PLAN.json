@@ -1,0 +1,73 @@
+{
+  "recordedAtUTC": "2026-12-08T09:08:51.882833+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_PENDING_ROOT_WRAPPER_REVIEW",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "producerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "consumerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02",
+  "wrapperSHA256": "1452905ec433d63ef1c12343b165bad1816eae5db52a6e03df974671e8b38435",
+  "wrapperBaseSHA256": "276e7263692b4a02a395a335bdea30229f479c5b8eb33b323f4275e78d1a286f",
+  "sourcePacket": {
+    "bytes": 623994,
+    "sha256": "9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14",
+    "expandedJSONBytes": 2667744
+  },
+  "sourceFiles": 185,
+  "sourceBytes": 1933014,
+  "fixtureManifestSHA256": "db280b7704ccdbad360944a6eba610f69f8fb7a1052f83456efde3d2e67be455",
+  "generationConfigSHA256": "7e03ea8494f4a759f37c9641dc09b6fdf2189aa73df0edde9716f3dd8d627464",
+  "sourceConfigSHA256": "56e7cbfac4e77a63eec50f8e1567cc0689f37d4b96513a94bb62d91e4f75f05b",
+  "stageScope": "Only185 source files into absent childconsumerroot. Original actualStage03 sha/probe/gate/hash/mode method plus original source materialization30s alarm. No process signals except ownstage alarm; no deletion or overwrite, no generator invoked. Pre/post353+80+176source+14products/fourtrees+producerrawproof remain unchanged.",
+  "phaseLimits": {
+    "outerSourceToolSeconds": 45,
+    "sourceStageAlarmSeconds": 30,
+    "sourceStageIncrementBytes": 16777216,
+    "separateGeneratorSeconds": 30,
+    "separateGeneratorIncrementBytes": 16777216,
+    "combinedMetadataIncrementBytes": 33554432,
+    "wholeParentAbsoluteBytes": 4294967296,
+    "osMarginBytes": 4294967296,
+    "peerMinimumBytes": 1342177280,
+    "minimumAvailableBytes": 2684354560,
+    "maximumOwnRSSBytes": 2147483648,
+    "maximumNewSwapoutBytes": 67108864,
+    "pressure": 1
+  },
+  "sourceModeNormalizations": [],
+  "generationOnlyAuthorizationFlags": {
+    "generateAuthorized": true,
+    "nativeBuildAuthorized": false,
+    "localSimulatorSigningAuthorized": false,
+    "runtimeAuthorized": false
+  },
+  "freshAdmissionRequired": true,
+  "actualAdmissionRecordSHA256": "REQUIRED_AS_WRAPPER_ARGUMENT_AFTER_ROOT_REVIEW",
+  "currentPeerLedgerReference": "REQUIRED_AS_WRAPPER_ARGUMENT_AND_REFRESH_BEFORE_DISPATCH",
+  "proposedMacUpload": "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/consumer-framework02-stage01/source-payload-9eb0cf17.json.gz",
+  "proposedStageReceipt": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01.json",
+  "separateGenerationArgv": [
+    "python3",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/controller-consumer02/run_phase.py",
+    "--phase",
+    "generate",
+    "--attempt",
+    "01",
+    "--peer-reserve-bytes",
+    "CURRENT_AT_LEAST_1342177280",
+    "--prepare-result-sha256",
+    "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714"
+  ],
+  "generationAllowedOnlyAfter": "Strict actualstagePASS/currentoriginalinputreadback+closure and freshinbox/pairedguards; rootconcreteadmission required. No automaticretry.",
+  "futureBuildIncrementAllocated": false,
+  "MacActions": 0,
+  "wrapperExecuted": false,
+  "nativeRuntimeTestsExecuted": 0,
+  "limitations": [
+    "SIGALRM bounds source-body to30s; receipt accounting cancelsalarm as inoriginalsource-stage mechanism and stillrequiresouter45. This is source review, not timeout/cleanup qualification.",
+    "Historical producer FAIL remains FAIL; only exactproducedframework/sourceclosureisreused.",
+    "ActualgeneratedPBX, Xcodecopy/sign, finalimage/resources and original11runtime gate remainopen."
+  ],
+  "wrapperPredecessorSHA256": "f149f83fdfd69667eac4b6d5aa5535bbdcedf7c7ee2b6cb0e7dc9441bbd02a0f",
+  "peerLedgerSHA256": "ce3412130d478cb0dbb547408a07bf69ae295de036ffe94b003de094e538bc8d",
+  "sourceDeltaScope": "Only current peer remaining-growth provenance/floor1.25GiB plus dependent packet hashes/bytes and corrected source04 text. All memory,swap,RSS,OS,16+16MiB,absolute4,deadlines,source/cache/mode/producerFAIL fences unchanged."
+}

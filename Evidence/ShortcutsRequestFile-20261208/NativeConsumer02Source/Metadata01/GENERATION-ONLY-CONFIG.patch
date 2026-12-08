@@ -1,0 +1,73 @@
+--- source56e7/RUN_CONFIG.json
++++ generation-only-proposal/RUN_CONFIG.json
+@@ -13,7 +13,7 @@
+     "generate": 30,
+     "build": 600
+   },
+-  "minimumPeerReserveBytes": 7516192768,
++  "minimumPeerReserveBytes": 3221225472,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 4294967296,
+@@ -83,9 +83,19 @@
+     "scope": "Only new consumer XcodeGen generation01 from exact source03, after accepted producer prepare04 and produced-framework fences; compiler/signing/device not authorized by generation."
+   },
+   "peerReserveForecast": {
+-    "minimumBytes": 7516192768,
++    "minimumBytes": 3221225472,
+     "basisOwner": "/root",
+-    "scope": "Conservative unchanged7GiB source-proposal floor only. Not current allocation or a host reservation; actual peer ledger and reviewed config admission are required before any phase."
++    "componentsGiB": {
++      "VReaderTransfer": 2,
++      "CherriBFT": 1
++    },
++    "scope": "Root reviewed remaining-growth forecast at08:46UTC; observed original inbox at08:50 confirms GSD0, Notes0, VReader nexttransfer2 and Cherri committedBFT1. Fresh inbox and original paired guards still required; raise if any new commitment. No host reservation.",
++    "evidenceRefs": [
++      "msg-7e499460ba5a48cfa13bff175c5ab301",
++      "msg-4a4a7b2d67d0438fbac02592a9e2c339",
++      "msg-64d441af459d4079be835f0f8510a21d",
++      "msg-d27d03be291340cf84124c79fc513377"
++    ]
+   },
+   "controllerScope": {
+     "directory": "controller-consumer02",
+@@ -93,15 +103,11 @@
+       [
+         "generate",
+         "01"
+-      ],
+-      [
+-        "build",
+-        "02"
+       ]
+     ],
+     "priorInstalledControllersRetained": true,
+     "nativeBuildAuthorized": false,
+-    "generateAuthorized": false,
++    "generateAuthorized": true,
+     "localSimulatorSigningAuthorized": false
+   },
+   "componentBuild": {
+@@ -122,7 +128,7 @@
+   "producerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+   "producerFixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+   "consumerProductInputsManifestSHA256": "adfdf212d747443a8c8b8f05df08990d34f02aba2b84c44c90552dd388d31860",
+-  "generateAuthorized": false,
++  "generateAuthorized": true,
+   "localSimulatorSigningAuthorized": false,
+   "runtimeAuthorized": false,
+   "producedFramework": {
+@@ -190,5 +196,12 @@
+     "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-source-proposal/controller/run_phase.py",
+     "sha256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b",
+     "scope": "Four original1900/Lower e33 simulator ad-hoc flags only; ourjobs1/600s remain."
+-  }
++  },
++  "metadataStageAndGenerationEnvelope": {
++    "stageIncrementBytes": 16777216,
++    "generationIncrementBytes": 16777216,
++    "combinedMaximumIncrementBytes": 33554432,
++    "scope": "Two bounded metadata phases only; future1.5GiB build is unadmitted and not allocated. Original absolute4GiB parent scope/OS4/RAM2.5/RSS2/swap64MiB/pressure1 unchanged."
++  },
++  "admissionPurpose": "PROPOSED_GENERATION_ONLY_AWAITING_ROOT_WRAPPER_REVIEW; no build/signing/runtime/device admission."
+ }

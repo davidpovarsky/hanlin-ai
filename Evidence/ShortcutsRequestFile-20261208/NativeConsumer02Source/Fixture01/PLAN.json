@@ -1,0 +1,83 @@
+{
+  "recordedAtUTC": "2026-12-08T08:12:22.000176+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_PENDING_REVIEW_AND_PHASE_ADMISSION",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "actualBuilderFailure": "df21c527c37507293a78c8a047730ed8d1e35d36",
+  "originalConsumerPattern": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-build-observer06/Native/fixture-lookup02/host/project.yml",
+    "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+    "scope": "existing direct-framework consumer after original module production, no package dependency/unsafe linker flag propagation"
+  },
+  "sourceChanges": [
+    {
+      "path": "host/OriginalResources.json",
+      "oldSHA256": "87ae2c127c04fb1edc1c9be75e8dcb2c564091aec29eefee6f3506bd57fdd204",
+      "newSHA256": "da1b9b609880e7a4860e256f6d09351bc6dd5a4f825c7db6019b114a987d908e",
+      "oldBytes": 2751,
+      "newBytes": 3318
+    },
+    {
+      "path": "host/copy_original_resources.py",
+      "oldSHA256": "93eb07c51356007bfa083577d39a665e7a8623bad797af88cd65470a6ea7951c",
+      "newSHA256": "dc2a5b2c616129998368babd438cd0378f73c5ea22438f04fb3588bb15d101b8",
+      "oldBytes": 736,
+      "newBytes": 757
+    },
+    {
+      "path": "host/project.yml",
+      "oldSHA256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293",
+      "newSHA256": "60d13d44b00848b76fb09419629d837b353646e6541e17655b3618b26035993c",
+      "oldBytes": 11219,
+      "newBytes": 11443
+    }
+  ],
+  "futureRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02",
+  "producerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "futureFramework": {
+    "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework",
+    "binarySHA256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48",
+    "bytes": 83345656,
+    "architecture": "arm64",
+    "productionSourceFiles": 87,
+    "old8358Allowed": false
+  },
+  "linkRequirements": [
+    "Only the exact produced framework may define original shared Hanlin types.",
+    "No direct/transitive reused .o or retained archive path in app/test actual linker argv, filelists or object tables.",
+    "No private SwiftPM package edge in the consumer YAML/generated PBX; the original producer package files are retained as provenance.",
+    "Both app and test load the same framework; framework object table remains twofresh+fiveoriginal+22retained members.",
+    "Keep all original compiler lookup/ABI flags; only task-local output cache paths move. Original modules read from the frozen producer products/RetainedModules."
+  ],
+  "resourceRequirements": [
+    "Seven existing OriginalResources maps byte-identical; append the four-file produced HanlinPlatform_HanlinScriptExtensions.bundle because SwiftPM will no longer copy it transitively.",
+    "Original resource copier body unchanged except exact allowed output root; destination is only new consumer-derived app.",
+    "Before/after verify all14 new product input files and every original353+80 input; producer/failed result/log/project stay immutable.",
+    "Verify exact eight resource bundles in built app, including real generated Info.plist and original resource payload hashes."
+  ],
+  "futureController": "Reuse reviewed original a598 phase/guardian machinery with a separate immutable config/source adaptation; no runner replacement. Controller/stage not yet authored/admitted by this proposal.",
+  "futureNativeBudgetProposal": {
+    "nativeSeconds": 600,
+    "jobs": 1,
+    "phaseIncrementBytes": 1610612736,
+    "absoluteOwnBytes": 4294967296,
+    "osMarginBytes": 4294967296,
+    "minimumAvailableBytes": 2684354560,
+    "ownRSSBytes": 2147483648,
+    "maximumNewSwapoutBytes": 67108864,
+    "pressure": 1,
+    "peerFloorBytes": null,
+    "note": "All original resource predicates preserved; actual peer ledger and source stage/generation/build receipts required. No active allocation."
+  },
+  "futureRuntime": [
+    "Only original11 selected cases after actual build/link/resource/signing/lifecycle admission; unselected whole fixture test file remains unchanged.",
+    "Runtime identity/dyld observation still required; static source/link proof alone is not one-image runtime acceptance."
+  ],
+  "stageAuthorized": false,
+  "generateAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "runtimeAuthorized": false,
+  "signingOrDeviceAuthorized": false,
+  "source59Modified": false,
+  "MacActions": 0
+}

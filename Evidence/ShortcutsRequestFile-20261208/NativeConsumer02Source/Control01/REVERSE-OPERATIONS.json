@@ -1,0 +1,152 @@
+{
+  "originalSHA256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+  "successorSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "operations": [
+    {
+      "old": "root=Path(\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\")\ncontroller=root/\"controller-build01\";fixture=root/\"fixture\"",
+      "new": "producer_root=Path(\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01\")\nroot=producer_root/\"consumer-framework02\"\ncontroller=root/\"controller-consumer02\";fixture=root/\"fixture\"",
+      "count": 1
+    },
+    {
+      "old": "ap=argparse.ArgumentParser();ap.add_argument(\"--phase\",choices=[\"build\"],required=True);ap.add_argument(\"--peer-reserve-bytes\",type=int,required=True);ap.add_argument(\"--device-id\")",
+      "new": "ap=argparse.ArgumentParser();ap.add_argument(\"--phase\",choices=[\"generate\",\"build\"],required=True);ap.add_argument(\"--peer-reserve-bytes\",type=int,required=True)",
+      "count": 1
+    },
+    {
+      "old": "ap.add_argument(\"--attempt\",choices=[\"01\"],default=\"01\")",
+      "new": "ap.add_argument(\"--attempt\",choices=[\"01\",\"02\"],required=True)",
+      "count": 1
+    },
+    {
+      "old": "ap.add_argument(\"--generation-result-sha256\",required=True)",
+      "new": "ap.add_argument(\"--generation-result-sha256\")",
+      "count": 1
+    },
+    {
+      "old": "assert (args.phase,args.attempt)==(\"build\",\"01\"),\"Only build01 is in this controller scope\"\nassert cfg[\"nativeBuildAuthorized\"] is True,\"Source-only build proposal remains unadmitted\"",
+      "new": "assert (args.phase,args.attempt) in {(\"generate\",\"01\"),(\"build\",\"02\")},\"Only consumer generation01 and build02 are in this controller scope\"\nassert cfg[\"root\"]==str(root) and cfg[\"producerRoot\"]==str(producer_root)\nif args.phase==\"generate\":assert cfg[\"generateAuthorized\"] is True,\"Consumer generation remains unadmitted\"\nif args.phase==\"build\":assert cfg[\"nativeBuildAuthorized\"] is True and cfg[\"localSimulatorSigningAuthorized\"] is True,\"Consumer simulator build/signing remains unadmitted\"",
+      "count": 1
+    },
+    {
+      "old": "FIXTURE_COMPLETE_MANIFEST.json",
+      "new": "CONSUMER_FIXTURE_MANIFEST.json",
+      "count": 4
+    },
+    {
+      "old": "def verify_cached_inputs():",
+      "new": "def verify_producer_inputs():\n manifest=fixture/\"provenance/CONSUMER_PRODUCT_INPUTS.json\"\n assert sha(manifest)==cfg[\"consumerProductInputsManifestSHA256\"]\n inputs=json.loads(manifest.read_text())\n assert inputs[\"producerSourceCommit\"]==cfg[\"sourceCommit\"] and inputs[\"producerOverallStatus\"]==\"FAILED_TEST_LINK\"\n assert inputs[\"producerResultSHA256\"]==cfg[\"producedFramework\"][\"producerResultSHA256\"]\n original_manifest=producer_root/\"fixture/FIXTURE_COMPLETE_MANIFEST.json\"\n assert sha(original_manifest)==cfg[\"producerFixtureManifestSHA256\"]\n for row in json.loads(original_manifest.read_text())[\"files\"]:\n  path=producer_root/\"fixture\"/row[\"path\"]\n  assert path.is_file() and not path.is_symlink() and path.stat().st_size==row[\"bytes\"] and sha(path)==row[\"sha256\"]\n for row in cfg[\"producerEvidenceFiles\"]:\n  path=producer_root/row[\"path\"]\n  assert path.is_relative_to(producer_root) and \"..\" not in path.parts\n  assert path.is_file() and not path.is_symlink() and path.stat().st_size==row[\"bytes\"] and sha(path)==row[\"sha256\"]\n result=json.loads((producer_root/\"execution-build01/RESULT.json\").read_text())\n assert result[\"status\"]==\"PHASE_FAILED_OR_BLOCKED\" and result[\"phase\"]==\"build\" and result[\"attempt\"]==\"01\"\n assert result[\"owner\"]==cfg[\"owner\"] and result[\"sourceCommit\"]==cfg[\"sourceCommit\"] and result[\"guardianResult\"][\"childReturnCode\"]==65\n assert result[\"originalSourceUnchanged\"] is True and result[\"cachedInputsUnchanged\"] is True and result[\"nativeTestsExecuted\"]==0\n closure=json.loads((producer_root/\"BUILD01-INDEPENDENT-CLOSURE01.json\").read_text())\n assert closure[\"resultSHA256\"]==inputs[\"producerResultSHA256\"] and closure[\"allKnownAbsent\"] is True\n assert closure[\"knownPIDCount\"]==43 and closure[\"knownPGIDCount\"]==38 and all(row[\"state\"]==\"ESRCH\" for row in closure[\"states\"])\n products=inputs[\"products\"];assert len(products)==14\n product_root=producer_root/\"xcode-derived/Build/Products/Debug-iphonesimulator\"\n assert len({row[\"path\"] for row in products})==14\n for row in products:\n  path=Path(row[\"path\"])\n  assert path.is_relative_to(product_root) and \"..\" not in path.parts and row[\"symlink\"] is False\n  assert path.is_file() and not path.is_symlink() and path.stat().st_size==row[\"bytes\"]\n  assert path.stat().st_mode & 0o777==row[\"mode\"] and sha(path)==row[\"sha256\"]\n for relative in cfg[\"producedFramework\"][\"productRoots\"]:\n  directory=product_root/relative;assert directory.is_dir() and not directory.is_symlink()\n  children=list(directory.rglob(\"*\"));assert all(not p.is_symlink() for p in children)\n  actual={p.as_posix() for p in children if p.is_file()}\n  expected={row[\"path\"] for row in products if Path(row[\"path\"]).is_relative_to(directory)}\n  assert actual==expected and expected,\"Unexpected producer product file set\"\n return True\ndef verify_cached_inputs():",
+      "count": 1
+    },
+    {
+      "old": "root/\"PREPARED_INPUTS.json\"",
+      "new": "producer_root/\"PREPARED_INPUTS.json\"",
+      "count": 9
+    },
+    {
+      "old": "return prepared[\"sourceCommit\"]==cfg[\"sourceCommit\"]",
+      "new": "return prepared[\"sourceCommit\"]==cfg[\"sourceCommit\"] and verify_producer_inputs()",
+      "count": 1
+    },
+    {
+      "old": "metadata_prepare=args.phase==\"prepare\" and args.attempt==\"04\"",
+      "new": "metadata_prepare=False # The accepted producer preparation is read-only; this consumer has no prepare phase.",
+      "count": 1
+    },
+    {
+      "old": "component_build=args.phase==\"build\" and args.attempt==\"01\"",
+      "new": "component_build=args.phase==\"build\" and args.attempt==\"02\"",
+      "count": 1
+    },
+    {
+      "old": "inventory_path=root/metadata_policy[\"inventoryPath\"]",
+      "new": "inventory_path=producer_root/metadata_policy[\"inventoryPath\"]",
+      "count": 1
+    },
+    {
+      "old": "destination.is_relative_to(root)",
+      "new": "destination.is_relative_to(producer_root)",
+      "count": 1
+    },
+    {
+      "old": "assert build_policy[\"phase\"]==\"build\" and build_policy[\"attempt\"]==\"01\"",
+      "new": "assert build_policy[\"phase\"]==\"build\" and build_policy[\"attempt\"]==\"02\"",
+      "count": 1
+    },
+    {
+      "old": "preparation_path=root/required_preparation_result",
+      "new": "preparation_path=producer_root/required_preparation_result",
+      "count": 1
+    },
+    {
+      "old": "assert preparation[\"fixtureManifestSHA256\"]==cfg[\"fixtureManifestSHA256\"]",
+      "new": "assert preparation[\"fixtureManifestSHA256\"]==cfg[\"producerFixtureManifestSHA256\"]",
+      "count": 1
+    },
+    {
+      "old": "assert prepared[\"fixtureManifestSHA256\"]==cfg[\"fixtureManifestSHA256\"]",
+      "new": "assert prepared[\"fixtureManifestSHA256\"]==cfg[\"producerFixtureManifestSHA256\"]",
+      "count": 1
+    },
+    {
+      "old": "assert args.generation_result_sha256==build_policy[\"generationResultSHA256\"]",
+      "new": "assert args.generation_result_sha256==build_policy[\"generationResultSHA256\"],\"Build requires independently reviewed current consumer generation receipt\"",
+      "count": 1
+    },
+    {
+      "old": "assert generation[\"originalSourceUnchanged\"] is True and generation[\"cachedInputsUnchanged\"] is True",
+      "new": "assert generation[\"originalSourceUnchanged\"] is True and generation[\"cachedInputsUnchanged\"] is True\n assert generation[\"consumerProductInputsUnchanged\"] is True and generation[\"producerOverallBuildAcceptedAsPASS\"] is False",
+      "count": 1
+    },
+    {
+      "old": " prepared_derived=root/\"xcode-derived\"\n assert prepared_derived.is_dir() and not prepared_derived.is_symlink(),\"Original prepare-derived directory must remain\"\n expected_derived_dirs={\"Build\",\"Build/Products\",\"Build/Products/Debug-iphonesimulator\"}\n derived_entries=list(prepared_derived.rglob(\"*\"))\n assert {path.relative_to(prepared_derived).as_posix() for path in derived_entries}==expected_derived_dirs,\"Only the original empty prepared derived skeleton is allowed\"\n assert all(path.is_dir() and not path.is_symlink() for path in derived_entries),\"No prior build files or links in prepared derived skeleton\"\n",
+      "new": " consumer_derived=root/\"xcode-derived\"\n assert not consumer_derived.exists() and not consumer_derived.is_symlink(),\"New consumer build output must be absent; producer-derived outputs remain immutable\"\n",
+      "count": 1
+    },
+    {
+      "old": "def verify_build_inputs():",
+      "new": "def verify_consumer_project():\n pbx=(generation_project/\"project.pbxproj\").read_text()\n assert cfg[\"producedFramework\"][\"frameworkPath\"] in pbx\n assert \"CodeSignOnCopy\" in pbx,\"Original embedded framework copy must request Xcode signing\"\n assert \"XCLocalSwiftPackageReference\" not in pbx and \"XCSwiftPackageProductDependency\" not in pbx\n assert \"ReusedOriginalObjects/\" not in pbx and \"RetainedOriginalDependencies-113.a\" not in pbx\n assert \"HanlinRichStateNativeHost\" not in pbx\n return True\ndef verify_build_inputs():",
+      "count": 1
+    },
+    {
+      "old": "assert sha(root/build_policy[\"requiredPreparationResult\"])==generation_preparation_sha",
+      "new": "assert sha(producer_root/build_policy[\"requiredPreparationResult\"])==generation_preparation_sha",
+      "count": 1
+    },
+    {
+      "old": "return True\nassert verify_build_inputs()",
+      "new": "return verify_consumer_project()\nassert verify_build_inputs()",
+      "count": 1
+    },
+    {
+      "old": "str(controller/\"resource_probe.py\"),str(root)",
+      "new": "str(controller/\"resource_probe.py\"),str(producer_root)",
+      "count": 1
+    },
+    {
+      "old": "\"CODE_SIGNING_ALLOWED=NO\"",
+      "new": "\"CODE_SIGNING_ALLOWED=YES\",\"CODE_SIGN_IDENTITY=-\",\"CODE_SIGNING_REQUIRED=NO\",\"DEVELOPMENT_TEAM=\"",
+      "count": 1
+    },
+    {
+      "old": "if args.phase==\"prepare\":argv=[sys.executable,str(controller/\"prepare_native.py\")];cwd=root;budget=90\nelif args.phase==\"generate\":\n assert (producer_root/\"PREPARED_INPUTS.json\").exists()\n argv=[\"/opt/homebrew/bin/xcodegen\",\"generate\",\"--spec\",str(fixture/\"host/project.yml\"),\"--project\",str(fixture/\"host\")];cwd=fixture/\"host\";budget=30\nelif args.phase==\"build\":\n assert cfg[\"nativeBuildAuthorized\"] is True,\"Native build remains unadmitted\"\n assert (producer_root/\"PREPARED_INPUTS.json\").exists() and (fixture/\"host/HanlinRequestFileLab.xcodeproj\").exists()\n argv=[common[0],\"build-for-testing\",*common[1:],\"-sdk\",\"iphonesimulator\",\"-destination\",\"generic/platform=iOS Simulator\",\"-resultBundlePath\",str(phase/\"Build.xcresult\")];cwd=fixture/\"host\";budget=600\nelse:\n assert cfg[\"nativeBuildAuthorized\"] is True,\"Native test remains unadmitted\"\n assert args.device_id,\"No implicit device ownership\"\n lease=json.loads((root/\"DEVICE_HANDOFF.json\").read_text())\n assert lease[\"owner\"]==cfg[\"owner\"] and lease[\"deviceID\"]==args.device_id and lease[\"approved\"] is True\n assert lease.get(\"postTestLifecycleApproved\") is True,\"No test phase until explicit own test-host termination/retention review\"\n gate=json.loads((root/\"BUILD_ADMISSION.json\").read_text())\n assert gate[\"sourceCommit\"]==cfg[\"sourceCommit\"] and gate[\"packageIdentitiesVerified\"] and gate[\"singleImageLinkMapsVerified\"] and gate[\"resourcesVerified\"]\n argv=[common[0],\"test-without-building\",*common[1:],\"-destination\",\"platform=iOS Simulator,id=\"+args.device_id,\"-resultBundlePath\",str(phase/\"Tests.xcresult\"),\"-parallel-testing-enabled\",\"NO\",\"-maximum-concurrent-test-simulator-destinations\",\"1\",\"-only-testing:HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests\"];cwd=fixture/\"host\";budget=240\n",
+      "new": "if args.phase==\"generate\":\n assert (producer_root/\"PREPARED_INPUTS.json\").exists()\n argv=[\"/opt/homebrew/bin/xcodegen\",\"generate\",\"--spec\",str(fixture/\"host/project.yml\"),\"--project\",str(fixture/\"host\")];cwd=fixture/\"host\";budget=30\nelif args.phase==\"build\":\n assert cfg[\"nativeBuildAuthorized\"] is True and cfg[\"localSimulatorSigningAuthorized\"] is True,\"Consumer build/signing remains unadmitted\"\n assert (producer_root/\"PREPARED_INPUTS.json\").exists() and (fixture/\"host/HanlinRequestFileLab.xcodeproj\").exists()\n argv=[common[0],\"build-for-testing\",*common[1:],\"-sdk\",\"iphonesimulator\",\"-destination\",\"generic/platform=iOS Simulator\",\"-resultBundlePath\",str(phase/\"Build.xcresult\")];cwd=fixture/\"host\";budget=600\nelse:raise AssertionError(\"No prepare/test/device phase in this consumer controller\")\n",
+      "count": 1
+    },
+    {
+      "old": "assert sha(root/generation_policy[\"requiredPreparationResult\"])==generation_preparation_sha",
+      "new": "assert sha(producer_root/generation_policy[\"requiredPreparationResult\"])==generation_preparation_sha",
+      "count": 1
+    },
+    {
+      "old": "generation_output_rows=[{\"path\":path.relative_to(fixture).as_posix(),\"bytes\":path.stat().st_size,\"sha256\":sha(path)} for path in sorted(files)]",
+      "new": "generation_output_rows=[{\"path\":path.relative_to(fixture).as_posix(),\"bytes\":path.stat().st_size,\"sha256\":sha(path)} for path in sorted(files)]\n   assert verify_consumer_project()",
+      "count": 1
+    },
+    {
+      "old": " (phase/\"RESULT.json\").write_text(json.dumps(final,indent=2)+\"\\n\")",
+      "new": " final[\"consumerProductInputsUnchanged\"]=cached_ok\n final[\"producerOverallBuildAcceptedAsPASS\"]=False\n final[\"producedFrameworkInputSHA256\"]=cfg[\"producedFramework\"][\"binarySHA256\"]\n final[\"producerResultSHA256\"]=cfg[\"producedFramework\"][\"producerResultSHA256\"]\n final[\"allocationRoot\"]=str(producer_root)\n final[\"consumerProductRoots\"]=cfg[\"producedFramework\"][\"productRoots\"]\n final[\"localSimulatorSigningRequested\"]=component_build\n final[\"freshProductionCompilePlanned\"]=0\n (phase/\"RESULT.json\").write_text(json.dumps(final,indent=2)+\"\\n\")",
+      "count": 1
+    }
+  ],
+  "reverseByteExact": true
+}

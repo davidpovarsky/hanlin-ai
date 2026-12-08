@@ -1,0 +1,11 @@
+--- candidate01/fixture/host/project.yml
++++ candidate02/fixture/host/project.yml
+@@ -22,7 +22,7 @@
+     dependencies:
+       - framework: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework
+         embed: true
+-        codeSign: false
++        codeSign: true
+     postBuildScripts:
+       - name: Copy verified retained original cached resources
+         basedOnDependencyAnalysis: false

@@ -1,0 +1,207 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02",
+  "fixtureManifestSHA256": "db280b7704ccdbad360944a6eba610f69f8fb7a1052f83456efde3d2e67be455",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "expectedOriginalSwiftInputs": 147,
+  "expectedMethods": 9,
+  "expectedExpandedCases": 11,
+  "originalTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+  "nativeBuildAuthorized": false,
+  "phases": {
+    "generate": 30,
+    "build": 600
+  },
+  "minimumPeerReserveBytes": 3221225472,
+  "minimumAvailablePagesEstimateBytes": 2684354560,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 4294967296,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.requestfile.unit11.conv3be487f3",
+  "deviceID": null,
+  "guardScope": "Original a598 direct-parent guardian and exact own-output compiler identity, unchanged helpers. Read-only producer af437 whole87 framework; this consumer compiles original app/whole tests only. Absolute4GiB measured over original producer parent plus consumer. No prepare/test/device phase.",
+  "controllerFiles": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7290,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 8579,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2912,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 35706,
+      "sha256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "freshWholeTargets": [],
+  "reusedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "preparationResumeFrom": {
+    "path": "execution-prepare01/RESULT.json",
+    "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c",
+    "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
+  },
+  "metadataOnlyPreparation": {
+    "phase": "prepare",
+    "attempt": "04",
+    "maximumIncrementBytes": 16777216,
+    "inventoryPath": "PREPARE03-REMAINING-COPY-INVENTORY.json",
+    "inventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+    "expectedFiles": 353,
+    "expectedExistingBytes": 102045596,
+    "requiredNewCopyBytes": 0,
+    "scope": "Metadata-only original prepare04 after all source/destination bytes and modes revalidate; future build4GiB is not allocated by this phase."
+  },
+  "projectOnlyGeneration": {
+    "phase": "generate",
+    "attempt": "01",
+    "maximumIncrementBytes": 16777216,
+    "requiredPreparationResult": "execution-prepare04/RESULT.json",
+    "measuredBasisSHA256": "bdc3e488b7b1d25d3ef87b90444b34960b6abccdd1d5ce3cbd0a2a53169be44c",
+    "historicalOriginalGeneratorResultSHA256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+    "scope": "Only new consumer XcodeGen generation01 from exact source03, after accepted producer prepare04 and produced-framework fences; compiler/signing/device not authorized by generation."
+  },
+  "peerReserveForecast": {
+    "minimumBytes": 3221225472,
+    "basisOwner": "/root",
+    "componentsGiB": {
+      "VReaderTransfer": 2,
+      "CherriBFT": 1
+    },
+    "scope": "Root reviewed remaining-growth forecast at08:46UTC; observed original inbox at08:50 confirms GSD0, Notes0, VReader nexttransfer2 and Cherri committedBFT1. Fresh inbox and original paired guards still required; raise if any new commitment. No host reservation.",
+    "evidenceRefs": [
+      "msg-7e499460ba5a48cfa13bff175c5ab301",
+      "msg-4a4a7b2d67d0438fbac02592a9e2c339",
+      "msg-64d441af459d4079be835f0f8510a21d",
+      "msg-d27d03be291340cf84124c79fc513377"
+    ]
+  },
+  "controllerScope": {
+    "directory": "controller-consumer02",
+    "allowedPhaseAttempts": [
+      [
+        "generate",
+        "01"
+      ]
+    ],
+    "priorInstalledControllersRetained": true,
+    "nativeBuildAuthorized": false,
+    "generateAuthorized": true,
+    "localSimulatorSigningAuthorized": false
+  },
+  "componentBuild": {
+    "phase": "build",
+    "attempt": "02",
+    "maximumIncrementBytes": 1610612736,
+    "requiredPreparationResult": "execution-prepare04/RESULT.json",
+    "preparationResultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+    "preparedInputsSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+    "requiredGenerationResult": "execution-generate01/RESULT.json",
+    "generationResultSHA256": null,
+    "generatedProjectFiles": [],
+    "forecastPlanSHA256": "153bcfb0e2b043f6af250d5b3420b2bbcd4b179b67d776a8b17ea07a0e88c467",
+    "measuredBasisSHA256": "43f8183670cf49e3813ec3af6f4f20da3f591408899985b91531149728b89e2a",
+    "scope": "One original app/whole-test consumer build-for-testing with original simulator ad-hoc flags, against immutable already-produced a13b framework. No production compile, package resolution, runtime, device, manual signing or old8358. Actual generation receipt/project hashes must be bound after independent review.",
+    "producerBuildResultSHA256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca"
+  },
+  "producerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "producerFixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "consumerProductInputsManifestSHA256": "adfdf212d747443a8c8b8f05df08990d34f02aba2b84c44c90552dd388d31860",
+  "generateAuthorized": true,
+  "localSimulatorSigningAuthorized": false,
+  "runtimeAuthorized": false,
+  "producedFramework": {
+    "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "producerResultSHA256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca",
+    "binarySHA256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48",
+    "frameworkPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework",
+    "productRoots": [
+      "PackageFrameworks/HanlinRequestFileNativeHost.framework",
+      "HanlinScriptExtensions.swiftmodule",
+      "HanlinRequestFileNativeHost.swiftmodule",
+      "HanlinPlatform_HanlinScriptExtensions.bundle"
+    ],
+    "freshProductionSourceCompilePlanned": 0
+  },
+  "producerEvidenceFiles": [
+    {
+      "path": "execution-build01/RESULT.json",
+      "bytes": 2388392,
+      "sha256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca"
+    },
+    {
+      "path": "execution-build01/native.log",
+      "bytes": 3338949,
+      "sha256": "e90a2926c5afc6db2bd157074f6cca298dea9d125f67e918476ca165dde23f44"
+    },
+    {
+      "path": "BUILD01-INDEPENDENT-CLOSURE01.json",
+      "bytes": 9319,
+      "sha256": "0c1a93f221dcbe95dfed8408d85da5e8c6d7670bcb76afaa764426389d3e8bd6"
+    },
+    {
+      "path": "BUILD01-PRODUCT-REUSE-REVIEW.json",
+      "bytes": 51615,
+      "sha256": "b284f94c1d7bf650b82a1eeba1a3a1376422ca3587a148f2136741d561cd4c38"
+    },
+    {
+      "path": "xcode-derived/Build/Intermediates.noindex/HanlinRequestFileNativeHost.build/Debug-iphonesimulator/HanlinRequestFileNativeHost-product-t.build/HanlinRequestFileNativeHost-LinkMap-normal-arm64.txt",
+      "bytes": 52984047,
+      "sha256": "c07f074d476cada0fdf69af389dddfa9669d3f3c01ee7e359ed710c20c31d0c6"
+    },
+    {
+      "path": "fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38547,
+      "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+    },
+    {
+      "path": "fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "simulatorSigningArgv": [
+    "CODE_SIGNING_ALLOWED=YES",
+    "CODE_SIGN_IDENTITY=-",
+    "CODE_SIGNING_REQUIRED=NO",
+    "DEVELOPMENT_TEAM="
+  ],
+  "simulatorSigningSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-source-proposal/controller/run_phase.py",
+    "sha256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b",
+    "scope": "Four original1900/Lower e33 simulator ad-hoc flags only; ourjobs1/600s remain."
+  },
+  "metadataStageAndGenerationEnvelope": {
+    "stageIncrementBytes": 16777216,
+    "generationIncrementBytes": 16777216,
+    "combinedMaximumIncrementBytes": 33554432,
+    "scope": "Two bounded metadata phases only; future1.5GiB build is unadmitted and not allocated. Original absolute4GiB parent scope/OS4/RAM2.5/RSS2/swap64MiB/pressure1 unchanged."
+  },
+  "admissionPurpose": "PROPOSED_GENERATION_ONLY_AWAITING_ROOT_WRAPPER_REVIEW; no build/signing/runtime/device admission."
+}

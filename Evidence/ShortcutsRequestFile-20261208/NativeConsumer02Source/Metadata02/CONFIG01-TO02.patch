@@ -1,0 +1,54 @@
+--- source01/RUN_CONFIG.json
++++ source02/RUN_CONFIG.json
+@@ -13,7 +13,7 @@
+     "generate": 30,
+     "build": 600
+   },
+-  "minimumPeerReserveBytes": 3221225472,
++  "minimumPeerReserveBytes": 1342177280,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 4294967296,
+@@ -80,22 +80,24 @@
+     "requiredPreparationResult": "execution-prepare04/RESULT.json",
+     "measuredBasisSHA256": "bdc3e488b7b1d25d3ef87b90444b34960b6abccdd1d5ce3cbd0a2a53169be44c",
+     "historicalOriginalGeneratorResultSHA256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+-    "scope": "Only new consumer XcodeGen generation01 from exact source03, after accepted producer prepare04 and produced-framework fences; compiler/signing/device not authorized by generation."
++    "scope": "Only new consumer XcodeGen generation01 from exact source04, after accepted producer prepare04 and produced-framework fences; compiler/signing/device not authorized by generation."
+   },
+   "peerReserveForecast": {
+-    "minimumBytes": 3221225472,
++    "minimumBytes": 1342177280,
+     "basisOwner": "/root",
+     "componentsGiB": {
+-      "VReaderTransfer": 2,
+-      "CherriBFT": 1
+-    },
+-    "scope": "Root reviewed remaining-growth forecast at08:46UTC; observed original inbox at08:50 confirms GSD0, Notes0, VReader nexttransfer2 and Cherri committedBFT1. Fresh inbox and original paired guards still required; raise if any new commitment. No host reservation.",
++      "VReaderNextUI": 1,
++      "ConservativeBufferIncludingRootArchive": 0.25
++    },
++    "scope": "Root reconciliation09:05UTC, independently read original inbox09:07:15UTC. VReader transfer2 closed98ca; nextUI1. Cherri Native09/Notes and Lorvex source closed; GSD Mac2=0. Includes root archive2MiB within0.25GiB buffer. Fresh inbox/paired guards required; add new actual remaining commitments, no host reservation.",
+     "evidenceRefs": [
+-      "msg-7e499460ba5a48cfa13bff175c5ab301",
+-      "msg-4a4a7b2d67d0438fbac02592a9e2c339",
+-      "msg-64d441af459d4079be835f0f8510a21d",
+-      "msg-d27d03be291340cf84124c79fc513377"
+-    ]
++      "msg-8913d8fb8d78441299ab74d96d6fe08e",
++      "msg-2936b556d42d43fda8fbc28ef31fe638",
++      "msg-250ad63809dd41b99f4059a5f3ef19a6",
++      "msg-88257f45952c4abfa806650f0562a22d",
++      "msg-4aa62f726c0b4b148c0bfcbe2d7fcab1"
++    ],
++    "ledgerSHA256": "ce3412130d478cb0dbb547408a07bf69ae295de036ffe94b003de094e538bc8d"
+   },
+   "controllerScope": {
+     "directory": "controller-consumer02",
+@@ -203,5 +205,5 @@
+     "combinedMaximumIncrementBytes": 33554432,
+     "scope": "Two bounded metadata phases only; future1.5GiB build is unadmitted and not allocated. Original absolute4GiB parent scope/OS4/RAM2.5/RSS2/swap64MiB/pressure1 unchanged."
+   },
+-  "admissionPurpose": "PROPOSED_GENERATION_ONLY_AWAITING_ROOT_WRAPPER_REVIEW; no build/signing/runtime/device admission."
++  "admissionPurpose": "PROPOSED_GENERATION_ONLY_AWAITING_ROOT_WRAPPER_REVIEW; current ledger1.25GiB; no build/signing/runtime/device admission."
+ }

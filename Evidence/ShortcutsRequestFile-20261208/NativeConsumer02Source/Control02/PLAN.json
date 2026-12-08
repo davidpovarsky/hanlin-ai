@@ -1,0 +1,90 @@
+{
+  "recordedAtUTC": "2026-12-08T08:43:58.433759+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NO_ADMISSION",
+  "fixtureProposal": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-source04",
+  "fixtureManifestSHA256": "db280b7704ccdbad360944a6eba610f69f8fb7a1052f83456efde3d2e67be455",
+  "consumerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02",
+  "producerRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "originalRunnerSHA256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+  "runnerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "configSHA256": "56e7cbfac4e77a63eec50f8e1567cc0689f37d4b96513a94bb62d91e4f75f05b",
+  "reverseByteExact": true,
+  "unchangedHelpers": [
+    {
+      "path": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "prepare_native.py",
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "path": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    }
+  ],
+  "guardianArmMonitorFinallySpanByteExact": true,
+  "guardianSpanSHA256": "89d601fbe0b58d5e0b9c42414f0aa526a02230bb627a1b3039db12ed8956369e",
+  "phases": [
+    {
+      "phase": "generate",
+      "attempt": "01",
+      "seconds": 30,
+      "incrementBytes": 16777216
+    },
+    {
+      "phase": "build",
+      "attempt": "02",
+      "seconds": 600,
+      "jobs": 1,
+      "incrementBytes": 1610612736,
+      "signedSimulatorPackaging": true
+    }
+  ],
+  "limits": {
+    "absoluteOwnBytes": 4294967296,
+    "allocationRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+    "osMarginBytes": 4294967296,
+    "minimumAvailableBytes": 2684354560,
+    "maximumObservedOwnRSSBytes": 2147483648,
+    "maximumNewSwapoutBytes": 67108864,
+    "pressure": 1,
+    "peerFloorBytes": 7516192768,
+    "peerFloorIsPendingLedger": true
+  },
+  "inputFences": [
+    "Exact original producer prepare04 f307 and PREPARED09eee; current same353 bytes/modes and external80 source scopes.",
+    "Original producer176 source rows, failed-build result3a79/loge90/independentclosure0c1a/productreviewb284/frameworklinkmapc07f/originalproject3 remain immutable. Historical producer overall FAIL is never accepted as buildPASS.",
+    "Exact14 product files and four complete product-root file sets pre/post, includinga13b/Info/currentmodules/newresourcebundle.",
+    "New consumer178 source rows/modes staged separately; no package edge; actual generatedPBX must includeCodeSignOnCopy and exclude rawobject/archive/privatepackage linkage.",
+    "Generation actualresult+3project hashes must be independently reviewed and bound before build02.",
+    "Actual app/test linker argv/maps, all8resources, allCodeSign actions and strict nestedframework/app/test verification remain independent postbuild gates; no runtime inference."
+  ],
+  "simulatorSigningArgv": [
+    "CODE_SIGNING_ALLOWED=YES",
+    "CODE_SIGN_IDENTITY=-",
+    "CODE_SIGNING_REQUIRED=NO",
+    "DEVELOPMENT_TEAM="
+  ],
+  "sourceChecks": [
+    "AST parse only; controller not executed.",
+    "Exact reverse reconstructs originala598.",
+    "Original guard/monitor/finally span and all4helpers byteidentical."
+  ],
+  "stageAuthorized": false,
+  "generateAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "runtimeAuthorized": false,
+  "MacActions": 0,
+  "sourceSuccessor": {
+    "baseControllerPlanSHA256": "5c61ba4a05d7700c97ad3b1c4b5f7687dd113b9ab13b6ffc5225217653449121",
+    "delta": "Config fixtureManifestSHA256 only; runner/4helpers unchanged. Actual host-only test-support setting is bound by the new fixture and must be checked in generated PBX before build admission.",
+    "oldConfigSHA256": "f65477912d56f8c00546dfc32b064dc55ada2730de2642a1d4d9b8e4b8b599d3",
+    "newConfigSHA256": "56e7cbfac4e77a63eec50f8e1567cc0689f37d4b96513a94bb62d91e4f75f05b"
+  }
+}

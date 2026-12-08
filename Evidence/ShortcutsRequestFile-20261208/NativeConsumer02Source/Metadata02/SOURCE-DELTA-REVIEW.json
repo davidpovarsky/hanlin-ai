@@ -1,0 +1,65 @@
+{
+  "recordedAtUTC": "2026-12-08T09:08:51.883700+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "wrapperPredecessorSHA256": "f149f83fdfd69667eac4b6d5aa5535bbdcedf7c7ee2b6cb0e7dc9441bbd02a0f",
+  "wrapperSHA256": "1452905ec433d63ef1c12343b165bad1816eae5db52a6e03df974671e8b38435",
+  "exactWrapperReverseToPredecessor": true,
+  "wrapperReplacements": [
+    [
+      "args.peer_reserve_bytes>=3*1024**3",
+      "args.peer_reserve_bytes>=1342177280"
+    ],
+    [
+      "cfg['minimumPeerReserveBytes']==3*1024**3",
+      "cfg['minimumPeerReserveBytes']==1342177280"
+    ],
+    [
+      "source-payload-5e662c40.json.gz",
+      "source-payload-9eb0cf17.json.gz"
+    ],
+    [
+      "5e662c4029bddfef80523b819e8ecd4341d7af465344ef96d0a93d74062058f4",
+      "9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14"
+    ],
+    [
+      "26cc500c37adc785eed8db5bcf2e00d7f78b8daa5aa3514cb771897e1d3daec9",
+      "7e03ea8494f4a759f37c9641dc09b6fdf2189aa73df0edde9716f3dd8d627464"
+    ],
+    [
+      "packet.stat().st_size==623766",
+      "packet.stat().st_size==623994"
+    ],
+    [
+      "data['totalBytes']==1932770",
+      "data['totalBytes']==1933014"
+    ],
+    [
+      "sum(map(len,decoded.values()))==1932770",
+      "sum(map(len,decoded.values()))==1933014"
+    ]
+  ],
+  "configReverseTo26ccExact": true,
+  "unchangedSourcePayloadRows": 184,
+  "changedConfigOnly": true,
+  "wholeOriginalSwiftSourcesUnchanged": true,
+  "ASTOnly": true,
+  "wrapperExecuted": false,
+  "MacActions": 0,
+  "runtimeTestsExecuted": 0,
+  "fixedLimits": {
+    "outerSourceToolSeconds": 45,
+    "sourceStageAlarmSeconds": 30,
+    "sourceStageIncrementBytes": 16777216,
+    "separateGeneratorSeconds": 30,
+    "separateGeneratorIncrementBytes": 16777216,
+    "combinedMetadataIncrementBytes": 33554432,
+    "wholeParentAbsoluteBytes": 4294967296,
+    "osMarginBytes": 4294967296,
+    "peerMinimumBytes": 1342177280,
+    "minimumAvailableBytes": 2684354560,
+    "maximumOwnRSSBytes": 2147483648,
+    "maximumNewSwapoutBytes": 67108864,
+    "pressure": 1
+  }
+}

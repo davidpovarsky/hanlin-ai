@@ -1,0 +1,10 @@
+--- candidate03/fixture/host/project.yml
++++ candidate04/fixture/host/project.yml
+@@ -35,6 +35,7 @@
+         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+         ENABLE_TESTABILITY: YES
++        SKIP_COPYING_TEST_FRAMEWORKS: NO
+   HanlinScriptExtensionsTests:
+     type: bundle.unit-test
+     platform: iOS

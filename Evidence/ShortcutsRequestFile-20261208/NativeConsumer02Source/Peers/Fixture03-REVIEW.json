@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "status": "SOURCE_REVIEW_CLEAR_FOR_SEPARATE_PHASE_REVIEW_NOT_NATIVE_ADMISSION",
+  "owner": "/root/miniapps_share",
+  "root": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-source03",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "inputs": {
+    "plan": "a2a0c63148b27680718a71366408b026525290ccf62fc0f3d268e8b40c9a102f",
+    "fixtureManifest": "620de52e7abef895a0b176428068e8c02f7ded456fc401030115d31a8ada9976",
+    "yaml": "d1a167a09e22566bb7461193e32d2bc4c6b55c43fd70b8d14749572ca48bd2d0",
+    "resources": "da1b9b609880e7a4860e256f6d09351bc6dd5a4f825c7db6019b114a987d908e",
+    "copier": "dc2a5b2c616129998368babd438cd0378f73c5ea22438f04fb3588bb15d101b8",
+    "productInputs": "adfdf212d747443a8c8b8f05df08990d34f02aba2b84c44c90552dd388d31860",
+    "sourceManifest": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+    "originalProducerFixture": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+    "originalLowerPattern": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2"
+  },
+  "verification": {
+    "payloadCount": 178,
+    "allPayloadBytesHashesModesVerified": true,
+    "payloadRowsUnchanged02to03": true,
+    "producerToConsumer": {
+      "originalCount": 176,
+      "newCount": 178,
+      "removed": [],
+      "added": [
+        "provenance/CONSUMER_PRODUCT_INPUTS.json",
+        "provenance/PRODUCER_FIXTURE_COMPLETE_MANIFEST.json"
+      ],
+      "hashChanged": [
+        "host/OriginalResources.json",
+        "host/copy_original_resources.py",
+        "host/project.yml"
+      ]
+    },
+    "wholeScriptExtensionsSwiftFiles": 87,
+    "originalSourcesAndWholeHostTestsUnchanged": true,
+    "oldMapsCount": 7,
+    "currentMapsCount": 8,
+    "oldMapsIdentical": true,
+    "newBundleHasFourHashesBoundToProductInputs": true,
+    "swiftFlagCount": 136,
+    "originalCopierReverseExact": true,
+    "independentFiveOriginalToCandidateYAMLOperationsByteExact": true,
+    "originalLowerTopologyMatches": true
+  },
+  "conclusions": [
+    "Removing the private SwiftPM package graph from both app and test removes the source route propagating its raw object and retained archive linker arguments. The consumer now references one identical a13b framework path; app embeds it and tests link without embedding.",
+    "All87 original production Swift files and both whole original test files remain unchanged. No original production module rebuild is planned in this consumer source proposal.",
+    "The previous seven resource maps are unchanged. Four actual produced ScriptExtensions resource files are added, preserving their individual hashes and Info.plist identity.",
+    "The original resource copier changes only its exact permitted output-root literal. Producer products remain inputs; the consumer uses its own cache/output paths.",
+    "codeSign:true requests original Xcode CodeSignOnCopy for the embedded copy only. This is source intent, not observed signing; producer a13b must remain hash-identical and signed-copy identities must be recorded separately."
+  ],
+  "findings": [
+    {
+      "id": "stale-modifiedOriginalFiles-yaml-summary",
+      "foundIn": "candidate02 manifest939a0043",
+      "state": "CLOSED_AT_SOURCE_CANDIDATE03",
+      "detail": "files[] and actual YAML were d1a/11442, but modifiedOriginalFiles summary still identified candidate01 60d/11443. Candidate03 changes exactly the two summary fields; all178 payloads remain identical.",
+      "correctionPatch": "3e0217f0c5314030c136d10ad6f3f59938fc407473640745e5a760db6ab5152b"
+    }
+  ],
+  "remainingGates": [
+    "Concrete original controller/stage/generation/build source and resource admission are separate; no future flags have been executed by this review.",
+    "Actual generated PBX must have no package edge and must contain CodeSignOnCopy for the app framework copy.",
+    "Actual app/test linker argv, object tables and link maps must exclude the raw reused .o/retained archive duplication and bind the exact produced framework.",
+    "Verify original353+80 producer inputs and the14 new product inputs before/after; signed embedded framework copy, app and test require strict actual code verification.",
+    "Observe one-image runtime identity and run the original11 cases only after lifecycle admission. No runtime PASS is inferred.",
+    "Missing XCTestBundleInject path remains an unresolved preparation detail until original Xcode evidence; no guessed Apple-library copying."
+  ],
+  "excluded": [
+    "No Mac read, copy, generation, compiler, signing or simulator action",
+    "No repeated native11 build diagnosis or source-unit test replay",
+    "No source59 changes or admission; inherited source59 linker topology remains frozen separately"
+  ],
+  "diagnosticNote": "An intermediate metadata query counted38 top-level ScriptExtensions Swift files; recursive source inventory is87. No source or acceptance count was changed.",
+  "observedAtUTC": "2026-12-08T08:26:29.776609+00:00"
+}

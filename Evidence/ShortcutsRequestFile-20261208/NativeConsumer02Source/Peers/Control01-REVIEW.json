@@ -1,0 +1,76 @@
+{
+  "recordedAtUTC": "2026-12-08T08:39:33.426675+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "scope": "Source-only independent complete runner/config/plan read. No controller, generator, compiler, signing or simulator executed.",
+  "status": "SOURCE_REVIEW_NO_NEW_BLOCKER",
+  "runnerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "configSHA256": "f65477912d56f8c00546dfc32b064dc55ada2730de2642a1d4d9b8e4b8b599d3",
+  "planSHA256": "5c61ba4a05d7700c97ad3b1c4b5f7687dd113b9ab13b6ffc5225217653449121",
+  "reverseOperations": 29,
+  "independentReverseSHA256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+  "monitorFinallySpanUnchanged": true,
+  "monitorFinallySpanSHA256": "50f7d3d53eb17587ec8b8eb072542ce7301a53b4ff7697c6a36199674b34eb82",
+  "controllerFilesVerified": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7290,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 8579,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2912,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 35706,
+      "sha256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c"
+    }
+  ],
+  "findings": [],
+  "acceptedSourceProperties": [
+    "Only separate consumer generate01/build02 are callable; all authorizations remain false. Original phase budgets30/600, jobs1 and native guard/monitor/finally bytes retained.",
+    "Accepted producer prepare04/source353 and external80 inputs remain pre/post bound; consumer178 and14produced files/four complete product roots remain separately identified.",
+    "Historical producer build01 status PHASE_FAILED_OR_BLOCKED/exit65 is required, not relabeled PASS. Independent historical closure receipt and hashes retained.",
+    "New build requires independently reviewed consumer generation result, run/owner/source identity, no errors/signals, strict group closure, unchanged prepare hashes, and exact three generated project files pre/post.",
+    "Resource sampling/postflight includes old producer parent plus new consumer; separate16MiB generation/1.5GiB build incremental cap and original4GiB absolute cap, fresh RAM/pressure/swap/peer predicates preserved.",
+    "Only original four simulator ad-hoc signing flags were adopted; existing fixture requests CodeSignOnCopy for embedded framework. No manual source framework mutation is authorized."
+  ],
+  "remainingAcceptanceGates": [
+    "Current peer ledger and resource admission;7GiB is a historical proposal floor, not current allocation.",
+    "Actual generator result/PBX target graph must be inspected and three output hashes bound before build.",
+    "Actual consumer app and test linker argv/maps must show no repeated raw object/archive input or duplicate loaded host image; text PBX tests alone do not prove this.",
+    "Actual source framework pre/post immutability, embedded copy/app/test strict signature validation and8resources are independent postbuild gates.",
+    "Hosted XCTest injection timing remains unqualified for this actual fixture; no runtime qualification follows generation or build."
+  ],
+  "expectedRuntimeCases": 11,
+  "actualRuntimeCases": 0,
+  "nativeActions": 0,
+  "reviewToolHistory": [
+    {
+      "attempt": 1,
+      "status": "PYTHON_PARSE_FAILED_BEFORE_EXECUTION",
+      "reason": "Unmatched parenthesis in reviewer reverse-check script; no file or product action."
+    },
+    {
+      "attempt": 2,
+      "status": "REVIEW_SPAN_LOOKUP_FAILED",
+      "reason": "Reviewer assumed two leading spaces at source_ok; reverse/hash/helper checks had completed, no files or native actions."
+    },
+    {
+      "attempt": 3,
+      "status": "SOURCE_INSPECTION_ONLY",
+      "correction": "Locate source_ok identifier without assuming whitespace; candidate unchanged."
+    }
+  ]
+}

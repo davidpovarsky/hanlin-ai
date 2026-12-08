@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-08T08:46:09.300448+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "status": "SOURCE_DELTA_NO_BLOCKER",
+  "parentControlReviewSHA256": "759a8ed98d3e063c29b82a4c8cb4a426c15bfc1b8cf584f81bd4dafdacb594f0",
+  "newYAMLSHA256": "cf4db62984b77c5ecf7d2c3085f38bab171498bf2db54fb0b99381f8a201f58f",
+  "newManifestSHA256": "db280b7704ccdbad360944a6eba610f69f8fb7a1052f83456efde3d2e67be455",
+  "newConfigSHA256": "56e7cbfac4e77a63eec50f8e1567cc0689f37d4b96513a94bb62d91e4f75f05b",
+  "runnerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "yamlReverseByteExact": true,
+  "configReverseByteExact": true,
+  "other177FixtureEntriesUnchanged": true,
+  "actualPriorShareHostLog": {
+    "sha256": "e90a2926c5afc6db2bd157074f6cca298dea9d125f67e918476ca165dde23f44",
+    "observedLines": {
+      "1325": "PhaseScriptExecution Copy\\ verified\\ retained\\ original\\ cached\\ resources /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Script-13FF4AB3B6AB702B99DD5F6D.sh (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')",
+      "1450": "    export DEPLOYMENT_LOCATION\\=NO",
+      "1794": "    export SKIP_COPYING_TEST_FRAMEWORKS\\=YES"
+    }
+  },
+  "primarySource": {
+    "repository": "swiftlang/swift-build",
+    "commit": "780625808918e4384ed16ea091954dd2364d5397",
+    "producerSHA256": "1f16aa33115b530b7da791a10b522e5c7e0c239d3897726d6649863ea18fe56f",
+    "testSHA256": "7e61693598e1e271c441a999bc1787408cbe4574fbabaefd9ea901ff4be59955",
+    "productPlanSHA256": "607ef2637743fa6cd95b9fafadb4b0b24119a63a8e986998c60f1ae79c5a1bab",
+    "readRanges": {
+      "producer": "300-480",
+      "test": "950-1010",
+      "productPlan": "380-465"
+    },
+    "sourceInterpretation": "Original source maps TEST_HOST to a host product, and creates testing-library copy tasks including BundleInject when SKIP_COPYING_TEST_FRAMEWORKS and DEPLOYMENT_LOCATION are false. The original macOS construction test explicitly opts in with NO. This supports the narrow host-level build setting, not an installed-Xcode equality or iOS outcome claim."
+  },
+  "sourceScope": "Only host-level opt-in; existing CodeSignOnCopy true retained. No product source, test body, runtime timeout, guard or signing command change. Generation/build/runtime flags remain false.",
+  "remaining": [
+    "Actual generated host setting and TEST_HOST/product mapping",
+    "Actual original Xcode copy/sign tasks and output descriptor support closure",
+    "Strict copied framework/app/test signature verification and source input preservation",
+    "Actual runtime11 and exact result identities; no source inspection can substitute"
+  ],
+  "nativeActions": 0,
+  "testExecutions": 0
+}

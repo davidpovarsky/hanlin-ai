@@ -1,0 +1,317 @@
+--- original-a598/run_phase.py
++++ consumer-source01/run_phase.py
+@@ -1,25 +1,28 @@
+ """Frozen original component gate; explicit one-shot phases, no implicit simulator use."""
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+-root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-build01";fixture=root/"fixture"
++producer_root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
++root=producer_root/"consumer-framework02"
++controller=root/"controller-consumer02";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+-ap.add_argument("--attempt",choices=["01"],default="01")
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["generate","build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True)
++ap.add_argument("--attempt",choices=["01","02"],required=True)
+ ap.add_argument("--prepare-result-sha256",required=True)
+-ap.add_argument("--generation-result-sha256",required=True)
++ap.add_argument("--generation-result-sha256")
+ args=ap.parse_args()
+-assert (args.phase,args.attempt)==("build","01"),"Only build01 is in this controller scope"
+-assert cfg["nativeBuildAuthorized"] is True,"Source-only build proposal remains unadmitted"
++assert (args.phase,args.attempt) in {("generate","01"),("build","02")},"Only consumer generation01 and build02 are in this controller scope"
++assert cfg["root"]==str(root) and cfg["producerRoot"]==str(producer_root)
++if args.phase=="generate":assert cfg["generateAuthorized"] is True,"Consumer generation remains unadmitted"
++if args.phase=="build":assert cfg["nativeBuildAuthorized"] is True and cfg["localSimulatorSigningAuthorized"] is True,"Consumer simulator build/signing remains unadmitted"
+ assert cfg["sourceCommit"]=="af437518b474f38bacec7325d0fc888d1b79483c" and cfg["owner"]=="/root/miniapps_share"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+ for row in cfg["controllerFiles"]:
+  assert sha(controller/row["path"])==row["sha256"],row["path"]
+-assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+-for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
++assert sha(fixture/"CONSUMER_FIXTURE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
++for row in json.loads((fixture/"CONSUMER_FIXTURE_MANIFEST.json").read_text())["files"]:
+  p=fixture/row["path"];assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
+ def verify_external_inputs():
+  identity=json.loads((fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json").read_text())
+@@ -33,10 +36,47 @@
+    path=directory/row["path"]
+    if not path.is_file() or path.is_symlink() or path.stat().st_size!=row["bytes"] or sha(path)!=row["sha256"]:return False
+  return True
++def verify_producer_inputs():
++ manifest=fixture/"provenance/CONSUMER_PRODUCT_INPUTS.json"
++ assert sha(manifest)==cfg["consumerProductInputsManifestSHA256"]
++ inputs=json.loads(manifest.read_text())
++ assert inputs["producerSourceCommit"]==cfg["sourceCommit"] and inputs["producerOverallStatus"]=="FAILED_TEST_LINK"
++ assert inputs["producerResultSHA256"]==cfg["producedFramework"]["producerResultSHA256"]
++ original_manifest=producer_root/"fixture/FIXTURE_COMPLETE_MANIFEST.json"
++ assert sha(original_manifest)==cfg["producerFixtureManifestSHA256"]
++ for row in json.loads(original_manifest.read_text())["files"]:
++  path=producer_root/"fixture"/row["path"]
++  assert path.is_file() and not path.is_symlink() and path.stat().st_size==row["bytes"] and sha(path)==row["sha256"]
++ for row in cfg["producerEvidenceFiles"]:
++  path=producer_root/row["path"]
++  assert path.is_relative_to(producer_root) and ".." not in path.parts
++  assert path.is_file() and not path.is_symlink() and path.stat().st_size==row["bytes"] and sha(path)==row["sha256"]
++ result=json.loads((producer_root/"execution-build01/RESULT.json").read_text())
++ assert result["status"]=="PHASE_FAILED_OR_BLOCKED" and result["phase"]=="build" and result["attempt"]=="01"
++ assert result["owner"]==cfg["owner"] and result["sourceCommit"]==cfg["sourceCommit"] and result["guardianResult"]["childReturnCode"]==65
++ assert result["originalSourceUnchanged"] is True and result["cachedInputsUnchanged"] is True and result["nativeTestsExecuted"]==0
++ closure=json.loads((producer_root/"BUILD01-INDEPENDENT-CLOSURE01.json").read_text())
++ assert closure["resultSHA256"]==inputs["producerResultSHA256"] and closure["allKnownAbsent"] is True
++ assert closure["knownPIDCount"]==43 and closure["knownPGIDCount"]==38 and all(row["state"]=="ESRCH" for row in closure["states"])
++ products=inputs["products"];assert len(products)==14
++ product_root=producer_root/"xcode-derived/Build/Products/Debug-iphonesimulator"
++ assert len({row["path"] for row in products})==14
++ for row in products:
++  path=Path(row["path"])
++  assert path.is_relative_to(product_root) and ".." not in path.parts and row["symlink"] is False
++  assert path.is_file() and not path.is_symlink() and path.stat().st_size==row["bytes"]
++  assert path.stat().st_mode & 0o777==row["mode"] and sha(path)==row["sha256"]
++ for relative in cfg["producedFramework"]["productRoots"]:
++  directory=product_root/relative;assert directory.is_dir() and not directory.is_symlink()
++  children=list(directory.rglob("*"));assert all(not p.is_symlink() for p in children)
++  actual={p.as_posix() for p in children if p.is_file()}
++  expected={row["path"] for row in products if Path(row["path"]).is_relative_to(directory)}
++  assert actual==expected and expected,"Unexpected producer product file set"
++ return True
+ def verify_cached_inputs():
+  if not verify_external_inputs():return False
+- if not (root/"PREPARED_INPUTS.json").exists():return args.phase=="prepare"
+- prepared=json.loads((root/"PREPARED_INPUTS.json").read_text())
++ if not (producer_root/"PREPARED_INPUTS.json").exists():return args.phase=="prepare"
++ prepared=json.loads((producer_root/"PREPARED_INPUTS.json").read_text())
+  def stream_sha(path):
+   digest=hashlib.sha256()
+   with Path(path).open("rb") as f:
+@@ -48,12 +88,12 @@
+   if stream_sha(row["path"])!=row["sha256"] or Path(row["path"]).stat().st_size!=row["bytes"]:return False
+  for row in prepared["reusedInputFiles"]:
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+- return prepared["sourceCommit"]==cfg["sourceCommit"]
++ return prepared["sourceCommit"]==cfg["sourceCommit"] and verify_producer_inputs()
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-metadata_prepare=args.phase=="prepare" and args.attempt=="04"
++metadata_prepare=False # The accepted producer preparation is read-only; this consumer has no prepare phase.
+ project_generate=args.phase=="generate" and args.attempt=="01"
+ if args.phase=="generate":assert project_generate,"Only the reviewed first project-generation attempt is admitted"
+-component_build=args.phase=="build" and args.attempt=="01"
++component_build=args.phase=="build" and args.attempt=="02"
+ metadata_policy=cfg.get("metadataOnlyPreparation") if metadata_prepare or project_generate or component_build else None
+ generation_policy=cfg.get("projectOnlyGeneration") if project_generate else None
+ build_policy=cfg.get("componentBuild") if component_build else None
+@@ -62,7 +102,7 @@
+  if not (metadata_prepare or project_generate or component_build):return True
+  assert metadata_policy["phase"]=="prepare" and metadata_policy["attempt"]=="04"
+  assert metadata_policy["maximumIncrementBytes"]==16*1024**2
+- inventory_path=root/metadata_policy["inventoryPath"]
++ inventory_path=producer_root/metadata_policy["inventoryPath"]
+  assert not inventory_path.is_symlink() and sha(inventory_path)==metadata_policy["inventorySHA256"]
+  inventory=json.loads(inventory_path.read_text())
+  assert inventory["sourceCommit"]==cfg["sourceCommit"] and inventory["owner"]==cfg["owner"]
+@@ -74,7 +114,7 @@
+  for row in rows:
+   assert row["state"]=="EXISTING_BYTE_MODE_IDENTICAL" and row["destinationExists"] is True
+   destination=Path(row["destination"]);source=Path(row["source"])
+-  assert destination.is_relative_to(root) and ".." not in destination.parts
++  assert destination.is_relative_to(producer_root) and ".." not in destination.parts
+   for path in (source,destination):
+    assert path.is_file() and not path.is_symlink() and path.stat().st_size==row["bytes"]
+    assert path.stat().st_mode & 0o777==row["sourceMode"]
+@@ -89,13 +129,13 @@
+   assert generation_policy["maximumIncrementBytes"]==16*1024**2
+   required_preparation_result=generation_policy["requiredPreparationResult"]
+  else:
+-  assert build_policy["phase"]=="build" and build_policy["attempt"]=="01"
++  assert build_policy["phase"]=="build" and build_policy["attempt"]=="02"
+   assert build_policy["maximumIncrementBytes"]==3*1024**3//2
+   assert args.prepare_result_sha256==build_policy["preparationResultSHA256"]
+   required_preparation_result=build_policy["requiredPreparationResult"]
+  assert required_preparation_result=="execution-prepare04/RESULT.json"
+  assert re.fullmatch(r"[0-9a-f]{64}",args.prepare_result_sha256 or ""),"An exact accepted preparation receipt hash is required"
+- preparation_path=root/required_preparation_result
++ preparation_path=producer_root/required_preparation_result
+  assert preparation_path.is_file() and not preparation_path.is_symlink()
+  assert sha(preparation_path)==args.prepare_result_sha256,"Preparation receipt changed"
+  preparation=json.loads(preparation_path.read_text())
+@@ -103,7 +143,7 @@
+  assert preparation["phase"]=="prepare" and preparation["attempt"]=="04"
+  assert preparation["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
+  assert preparation["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
+- assert preparation["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
++ assert preparation["fixtureManifestSHA256"]==cfg["producerFixtureManifestSHA256"]
+  assert preparation["originalSourceUnchanged"] is True and preparation["cachedInputsUnchanged"] is True
+  assert preparation["metadataOnlyPreparation"] is True and preparation["metadataPostflightPassed"] is True
+  assert preparation["metadataIncrementCapBytes"]==16*1024**2 and preparation["metadataReusedCopyCount"]==353
+@@ -115,14 +155,14 @@
+  assert guard["childReturnCode"]==0 and guard["status"]=="CHILD_FINISHED_GROUP_ABSENT"
+  assert guard["finalGroupState"]=="ABSENT_ESRCH" and guard.get("terminationReason") is None
+  assert not guard.get("signals") and not guard.get("error")
+- prepared_path=root/"PREPARED_INPUTS.json"
++ prepared_path=producer_root/"PREPARED_INPUTS.json"
+  assert prepared_path.is_file() and not prepared_path.is_symlink()
+  assert sha(prepared_path)==preparation["metadataPreparedInputsSHA256"]
+  prepared=json.loads(prepared_path.read_text())
+  assert prepared["status"]=="EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER"
+  assert prepared["sourceCommit"]==cfg["sourceCommit"] and prepared["producerSourceCommit"]==cfg["producerSourceCommit"]
+  assert prepared["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
+- assert prepared["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
++ assert prepared["fixtureManifestSHA256"]==cfg["producerFixtureManifestSHA256"]
+  assert prepared["freshOriginalSwiftFiles"]==87 and prepared["sourceOriginalSwiftFilesPresent"]==147
+  assert len(prepared["reusedInputFiles"])==32 and len(prepared["copyActions"])==353
+  if project_generate:assert not generation_project.exists() and not generation_project.is_symlink(),"First generated project must be absent"
+@@ -130,7 +170,7 @@
+ if component_build:
+  assert generation_prepared_sha==build_policy["preparedInputsSHA256"]
+  assert re.fullmatch(r"[0-9a-f]{64}",args.generation_result_sha256)
+- assert args.generation_result_sha256==build_policy["generationResultSHA256"]
++ assert args.generation_result_sha256==build_policy["generationResultSHA256"],"Build requires independently reviewed current consumer generation receipt"
+  generation_path=root/build_policy["requiredGenerationResult"]
+  assert build_policy["requiredGenerationResult"]=="execution-generate01/RESULT.json"
+  assert generation_path.is_file() and not generation_path.is_symlink()
+@@ -142,6 +182,7 @@
+  assert generation["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
+  assert generation["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
+  assert generation["originalSourceUnchanged"] is True and generation["cachedInputsUnchanged"] is True
++ assert generation["consumerProductInputsUnchanged"] is True and generation["producerOverallBuildAcceptedAsPASS"] is False
+  assert generation["projectOnlyGeneration"] is True and generation["generationPostflightPassed"] is True
+  assert generation["generationIncrementCapBytes"]==16*1024**2
+  assert generation["generationPreparationResultSHA256"]==generation_preparation_sha
+@@ -156,17 +197,21 @@
+  assert not guard.get("signals") and not guard.get("error")
+  assert generation["generatedProjectFiles"]==build_policy["generatedProjectFiles"]
+  build_generation_sha=sha(generation_path);build_project_rows=generation["generatedProjectFiles"]
+- prepared_derived=root/"xcode-derived"
+- assert prepared_derived.is_dir() and not prepared_derived.is_symlink(),"Original prepare-derived directory must remain"
+- expected_derived_dirs={"Build","Build/Products","Build/Products/Debug-iphonesimulator"}
+- derived_entries=list(prepared_derived.rglob("*"))
+- assert {path.relative_to(prepared_derived).as_posix() for path in derived_entries}==expected_derived_dirs,"Only the original empty prepared derived skeleton is allowed"
+- assert all(path.is_dir() and not path.is_symlink() for path in derived_entries),"No prior build files or links in prepared derived skeleton"
++ consumer_derived=root/"xcode-derived"
++ assert not consumer_derived.exists() and not consumer_derived.is_symlink(),"New consumer build output must be absent; producer-derived outputs remain immutable"
++def verify_consumer_project():
++ pbx=(generation_project/"project.pbxproj").read_text()
++ assert cfg["producedFramework"]["frameworkPath"] in pbx
++ assert "CodeSignOnCopy" in pbx,"Original embedded framework copy must request Xcode signing"
++ assert "XCLocalSwiftPackageReference" not in pbx and "XCSwiftPackageProductDependency" not in pbx
++ assert "ReusedOriginalObjects/" not in pbx and "RetainedOriginalDependencies-113.a" not in pbx
++ assert "HanlinRichStateNativeHost" not in pbx
++ return True
+ def verify_build_inputs():
+  if not component_build:return True
+  assert verify_existing_prepare_copies()
+- assert sha(root/build_policy["requiredPreparationResult"])==generation_preparation_sha
+- assert sha(root/"PREPARED_INPUTS.json")==generation_prepared_sha
++ assert sha(producer_root/build_policy["requiredPreparationResult"])==generation_preparation_sha
++ assert sha(producer_root/"PREPARED_INPUTS.json")==generation_prepared_sha
+  assert sha(root/build_policy["requiredGenerationResult"])==build_generation_sha
+  assert generation_project.is_dir() and not generation_project.is_symlink()
+  paths=list(generation_project.rglob("*"))
+@@ -177,12 +222,12 @@
+   path=fixture/row["path"]
+   assert path.is_relative_to(generation_project) and ".." not in path.parts
+   assert path.stat().st_size==row["bytes"] and sha(path)==row["sha256"]
+- return True
++ return verify_consumer_project()
+ assert verify_build_inputs()
+ phase=root/("execution-"+args.phase+args.attempt);phase.mkdir(exist_ok=False)
+ child_pgid=None
+ def probe():
+- command=[sys.executable,str(controller/"resource_probe.py"),str(root)]
++ command=[sys.executable,str(controller/"resource_probe.py"),str(producer_root)]
+  if child_pgid is not None:command.append(str(child_pgid))
+  p=subprocess.run(command,text=True,capture_output=True,timeout=4)
+  assert p.returncode==0,p.stderr
+@@ -231,24 +276,15 @@
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"metadataOnlyPreparation":metadata_prepare,"metadataBaselineBytes":metadata_baseline_bytes,"metadataIncrementCapBytes":metadata_increment_bytes,"admittedRemainingIncrementBytes":remaining_phase_increment(fresh),"projectOnlyGeneration":project_generate,"generationBaselineBytes":generation_baseline_bytes,"generationIncrementCapBytes":generation_increment_bytes,"generationPreparationResultSHA256":generation_preparation_sha,"generationPreparedInputsSHA256":generation_prepared_sha,"componentBuild":component_build,"buildBaselineBytes":build_baseline_bytes,"buildIncrementCapBytes":build_increment_bytes,"buildGenerationResultSHA256":build_generation_sha},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+-common=[xcode,"-project",str(fixture/"host/HanlinRequestFileLab.xcodeproj"),"-scheme","HanlinRequestFileLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","1","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+-if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+-elif args.phase=="generate":
+- assert (root/"PREPARED_INPUTS.json").exists()
++common=[xcode,"-project",str(fixture/"host/HanlinRequestFileLab.xcodeproj"),"-scheme","HanlinRequestFileLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","1","CODE_SIGNING_ALLOWED=YES","CODE_SIGN_IDENTITY=-","CODE_SIGNING_REQUIRED=NO","DEVELOPMENT_TEAM=","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
++if args.phase=="generate":
++ assert (producer_root/"PREPARED_INPUTS.json").exists()
+  argv=["/opt/homebrew/bin/xcodegen","generate","--spec",str(fixture/"host/project.yml"),"--project",str(fixture/"host")];cwd=fixture/"host";budget=30
+ elif args.phase=="build":
+- assert cfg["nativeBuildAuthorized"] is True,"Native build remains unadmitted"
+- assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRequestFileLab.xcodeproj").exists()
++ assert cfg["nativeBuildAuthorized"] is True and cfg["localSimulatorSigningAuthorized"] is True,"Consumer build/signing remains unadmitted"
++ assert (producer_root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRequestFileLab.xcodeproj").exists()
+  argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=600
+-else:
+- assert cfg["nativeBuildAuthorized"] is True,"Native test remains unadmitted"
+- assert args.device_id,"No implicit device ownership"
+- lease=json.loads((root/"DEVICE_HANDOFF.json").read_text())
+- assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True
+- assert lease.get("postTestLifecycleApproved") is True,"No test phase until explicit own test-host termination/retention review"
+- gate=json.loads((root/"BUILD_ADMISSION.json").read_text())
+- assert gate["sourceCommit"]==cfg["sourceCommit"] and gate["packageIdentitiesVerified"] and gate["singleImageLinkMapsVerified"] and gate["resourcesVerified"]
+- argv=[common[0],"test-without-building",*common[1:],"-destination","platform=iOS Simulator,id="+args.device_id,"-resultBundlePath",str(phase/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1","-only-testing:HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests"];cwd=fixture/"host";budget=240
++else:raise AssertionError("No prepare/test/device phase in this consumer controller")
+ env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode_27.2.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"
+ run=str(uuid.uuid4());start=clock()
+ spec={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"phase":args.phase,"runUUID":run,"argv":argv,"cwd":str(cwd),"logPath":str(phase/"native.log"),"env":env,"budgetSeconds":budget,"startClock":start,"deadlineClock":start+budget}
+@@ -328,11 +364,11 @@
+   try:specpath.unlink();spec_removed=True
+   except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
+  else:errors.append("Private environment spec retained: guardian/native/worker closure not proven")
+- source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+- for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
++ source_ok=sha(fixture/"CONSUMER_FIXTURE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
++ for row in json.loads((fixture/"CONSUMER_FIXTURE_MANIFEST.json").read_text())["files"]:
+   p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"]
+  cached_ok=False
+- try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
++ try:cached_ok=(producer_root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+  metadata_postflight_ok=not metadata_prepare
+  metadata_prepared_sha=None;metadata_reused_copy_count=None
+@@ -341,7 +377,7 @@
+    assert verify_existing_prepare_copies()
+    inventory=json.loads((root/metadata_policy["inventoryPath"]).read_text())
+    expected={row["destination"]:row["sha256"] for row in inventory["records"]}
+-   prepared_path=root/"PREPARED_INPUTS.json"
++   prepared_path=producer_root/"PREPARED_INPUTS.json"
+    prepared=json.loads(prepared_path.read_text())
+    actions=prepared["copyActions"]
+    assert len(actions)==len(expected)==353
+@@ -365,8 +401,8 @@
+  if project_generate:
+   try:
+    assert verify_existing_prepare_copies()
+-   assert sha(root/generation_policy["requiredPreparationResult"])==generation_preparation_sha
+-   assert sha(root/"PREPARED_INPUTS.json")==generation_prepared_sha
++   assert sha(producer_root/generation_policy["requiredPreparationResult"])==generation_preparation_sha
++   assert sha(producer_root/"PREPARED_INPUTS.json")==generation_prepared_sha
+    assert generation_project.is_dir() and not generation_project.is_symlink()
+    expected={"project.pbxproj","project.xcworkspace/contents.xcworkspacedata","xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme"}
+    paths=list(generation_project.rglob("*"))
+@@ -375,6 +411,7 @@
+    assert {path.relative_to(generation_project).as_posix() for path in files}==expected,"Unexpected generated project file set"
+    assert sum(path.stat().st_size for path in files)<=generation_increment_bytes,"Generated files exceed the phase budget"
+    generation_output_rows=[{"path":path.relative_to(fixture).as_posix(),"bytes":path.stat().st_size,"sha256":sha(path)} for path in sorted(files)]
++   assert verify_consumer_project()
+    post=probe();resources.append(post)
+    assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
+    verify_metadata_growth(post)
+@@ -401,6 +438,14 @@
+   except BaseException as exc:errors.append("Component build postflight: "+type(exc).__name__+": "+str(exc))
+  final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"metadataOnlyPreparation":metadata_prepare,"metadataBaselineBytes":metadata_baseline_bytes,"metadataIncrementCapBytes":metadata_increment_bytes,"metadataPostflightPassed":metadata_postflight_ok,"metadataPreparedInputsSHA256":metadata_prepared_sha,"metadataReusedCopyCount":metadata_reused_copy_count,"projectOnlyGeneration":project_generate,"generationBaselineBytes":generation_baseline_bytes,"generationIncrementCapBytes":generation_increment_bytes,"generationPreparationResultSHA256":generation_preparation_sha,"generationPreparedInputsSHA256":generation_prepared_sha,"generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"componentBuild":component_build,"buildBaselineBytes":build_baseline_bytes,"buildIncrementCapBytes":build_increment_bytes,"buildGenerationResultSHA256":build_generation_sha,"buildProjectFiles":build_project_rows,"buildPostflightPassed":build_postflight_ok,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+  final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and metadata_postflight_ok and generation_postflight_ok and build_postflight_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ final["consumerProductInputsUnchanged"]=cached_ok
++ final["producerOverallBuildAcceptedAsPASS"]=False
++ final["producedFrameworkInputSHA256"]=cfg["producedFramework"]["binarySHA256"]
++ final["producerResultSHA256"]=cfg["producedFramework"]["producerResultSHA256"]
++ final["allocationRoot"]=str(producer_root)
++ final["consumerProductRoots"]=cfg["producedFramework"]["productRoots"]
++ final["localSimulatorSigningRequested"]=component_build
++ final["freshProductionCompilePlanned"]=0
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)

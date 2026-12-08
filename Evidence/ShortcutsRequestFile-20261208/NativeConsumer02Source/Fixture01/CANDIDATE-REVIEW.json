@@ -1,0 +1,37 @@
+{
+  "sourceOnly": true,
+  "originalRowsVerified": 176,
+  "changedFiles": [
+    {
+      "path": "host/OriginalResources.json",
+      "oldSHA256": "87ae2c127c04fb1edc1c9be75e8dcb2c564091aec29eefee6f3506bd57fdd204",
+      "newSHA256": "da1b9b609880e7a4860e256f6d09351bc6dd5a4f825c7db6019b114a987d908e",
+      "oldBytes": 2751,
+      "newBytes": 3318
+    },
+    {
+      "path": "host/copy_original_resources.py",
+      "oldSHA256": "93eb07c51356007bfa083577d39a665e7a8623bad797af88cd65470a6ea7951c",
+      "newSHA256": "dc2a5b2c616129998368babd438cd0378f73c5ea22438f04fb3588bb15d101b8",
+      "oldBytes": 736,
+      "newBytes": 757
+    },
+    {
+      "path": "host/project.yml",
+      "oldSHA256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293",
+      "newSHA256": "60d13d44b00848b76fb09419629d837b353646e6541e17655b3618b26035993c",
+      "oldBytes": 11219,
+      "newBytes": 11443
+    }
+  ],
+  "wholeProductionAndHostTestsChanged": 0,
+  "resourceMapsBefore": 7,
+  "resourceMapsAfter": 8,
+  "allOriginalSourceBytesPreserved": true,
+  "YAMLReverseExact": true,
+  "noPackageDependency": true,
+  "noObjectOrArchiveLinkInputsInYAML": true,
+  "no8358": true,
+  "allSourceOutputsInGCP": true,
+  "nativeExecuted": false
+}

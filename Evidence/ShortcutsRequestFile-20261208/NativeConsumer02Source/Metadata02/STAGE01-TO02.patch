@@ -1,0 +1,55 @@
+--- source01/stage_consumer.py
++++ source02/stage_consumer.py
+@@ -2,14 +2,14 @@
+ import json,hashlib,subprocess,sys,os,time,datetime,stat,gzip,base64,traceback,argparse,re,signal
+ root=Path('/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01')
+ old=root/'controller-build01';new=root/'consumer-framework02';receipt=root/'CONSUMER-FRAMEWORK02-STAGE01.json'
+-packet=Path('/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/consumer-framework02-stage01/source-payload-5e662c40.json.gz')
++packet=Path('/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/consumer-framework02-stage01/source-payload-9eb0cf17.json.gz')
+ ap=argparse.ArgumentParser()
+ ap.add_argument('--root-admission-sha256',required=True)
+ ap.add_argument('--peer-ledger-reference',required=True)
+ ap.add_argument('--peer-reserve-bytes',type=int,required=True)
+ args=ap.parse_args()
+ assert re.fullmatch(r'[0-9a-f]{64}',args.root_admission_sha256)
+-assert args.peer_ledger_reference and args.peer_reserve_bytes>=3*1024**3
++assert args.peer_ledger_reference and args.peer_reserve_bytes>=1342177280
+ assert not receipt.exists() and not receipt.is_symlink()
+ start=time.monotonic();peer=args.peer_reserve_bytes;increment=32*1024**2;stage_cap=16*1024**2;first=None;written=0
+ record={'owner':'/root/miniapps_share','scope':'185_SOURCE_FILES_ONLY_THEN_SEPARATE_GENERATION_NO_BUILD','startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),'rootAdmissionSHA256':args.root_admission_sha256,'peerLedgerReference':args.peer_ledger_reference,'peerReserveBytes':peer,'stageIncrementCapBytes':stage_cap,'combinedStageGenerationEnvelopeBytes':increment,'futureBuildIncrementAllocated':False,'sourceCopies':[],'nativeBuildStarted':False,'generatorStarted':False,'signingStarted':False,'testsExecuted':0,'deviceAction':False}
+@@ -110,14 +110,14 @@
+  assert os.getuid()==501
+  assert root.is_dir() and not root.is_symlink() and root.resolve()==root and root.stat().st_uid==501
+  assert not new.exists() and not new.is_symlink(),'Consumer root must be absent'
+- assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==623766
+- assert sha(packet)=='5e662c4029bddfef80523b819e8ecd4341d7af465344ef96d0a93d74062058f4'
++ assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==623994
++ assert sha(packet)=='9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14'
+  data=json.loads(gzip.decompress(packet.read_bytes()))
+  assert data['owner']==record['owner'] and data['sourceCommit']=='af437518b474f38bacec7325d0fc888d1b79483c'
+  assert data['producerRoot']==str(root) and data['consumerRoot']==str(new)
+  assert data['sourceConfigSHA256']=='56e7cbfac4e77a63eec50f8e1567cc0689f37d4b96513a94bb62d91e4f75f05b'
+- assert data['generationConfigSHA256']=='26cc500c37adc785eed8db5bcf2e00d7f78b8daa5aa3514cb771897e1d3daec9'
+- assert data['fileCount']==185 and len(data['files'])==185 and data['totalBytes']==1932770
++ assert data['generationConfigSHA256']=='7e03ea8494f4a759f37c9641dc09b6fdf2189aa73df0edde9716f3dd8d627464'
++ assert data['fileCount']==185 and len(data['files'])==185 and data['totalBytes']==1933014
+  assert all(data[k] is False for k in ['nativeBuildAuthorized','localSimulatorSigningAuthorized','runtimeAuthorized','deviceAction','prepareExecuted','originalProducerInputsCopied'])
+  decoded={};modes={}
+  for row in data['files']:
+@@ -128,14 +128,14 @@
+   b=base64.b64decode(row['contentBase64'],validate=True)
+   assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']
+   decoded[name]=b;modes[name]=row['mode']
+- assert len({name.casefold() for name in decoded})==185 and sum(map(len,decoded.values()))==1932770
++ assert len({name.casefold() for name in decoded})==185 and sum(map(len,decoded.values()))==1933014
+  cfg=json.loads(decoded['controller-consumer02/RUN_CONFIG.json'])
+  assert hashlib.sha256(decoded['controller-consumer02/RUN_CONFIG.json']).hexdigest()==data['generationConfigSHA256']
+  assert cfg['generateAuthorized'] is True and cfg['controllerScope']['generateAuthorized'] is True
+  assert cfg['controllerScope']['allowedPhaseAttempts']==[['generate','01']]
+  assert all(cfg[k] is False for k in ['nativeBuildAuthorized','localSimulatorSigningAuthorized','runtimeAuthorized'])
+  assert cfg['controllerScope']['nativeBuildAuthorized'] is False and cfg['controllerScope']['localSimulatorSigningAuthorized'] is False
+- assert cfg['minimumPeerReserveBytes']==3*1024**3 and cfg['projectOnlyGeneration']['maximumIncrementBytes']==stage_cap
++ assert cfg['minimumPeerReserveBytes']==1342177280 and cfg['projectOnlyGeneration']['maximumIncrementBytes']==stage_cap
+  assert cfg['metadataStageAndGenerationEnvelope']['combinedMaximumIncrementBytes']==increment
+  assert cfg['componentBuild']['generationResultSHA256'] is None and cfg['componentBuild']['generatedProjectFiles']==[]
+  control_names={'RUN_CONFIG.json','owned_workers.py','phase_guard.py','prepare_native.py','resource_probe.py','run_phase.py'}

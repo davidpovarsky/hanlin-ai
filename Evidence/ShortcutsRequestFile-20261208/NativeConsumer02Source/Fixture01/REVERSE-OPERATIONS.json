@@ -1,0 +1,34 @@
+{
+  "projectYAMLOperations": [
+    {
+      "old": "packages:\n  HanlinRequestFileNativeHost:\n    path: ../packages/HanlinRequestFileNativeHost\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "      - package: HanlinRequestFileNativeHost\n        product: HanlinRequestFileNativeHost\n        embed: true",
+      "new": "      - framework: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework\n        embed: true\n        codeSign: false",
+      "count": 1
+    },
+    {
+      "old": "      - package: HanlinRequestFileNativeHost\n        product: HanlinRequestFileNativeHost\n        embed: false",
+      "new": "      - framework: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework\n        embed: false",
+      "count": 1
+    },
+    {
+      "old": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/clang-module-cache",
+      "new": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/clang-module-cache",
+      "count": 1
+    },
+    {
+      "old": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/module-cache",
+      "new": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/module-cache",
+      "count": 2
+    }
+  ],
+  "projectReverseByteExact": true,
+  "resourceMapReverseByteExact": true,
+  "resourceCopyScriptReverseByteExact": true,
+  "sourceFilesUnchanged": 173,
+  "originalSwiftAndTestsChanged": 0
+}
