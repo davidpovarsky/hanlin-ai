@@ -3,6 +3,7 @@
 No engine implementation, external networking, downloads or original-library build.
 The shared reviewed POC watchdog is imported only when execution is requested.
 """
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -11,6 +12,7 @@ from pathlib import Path, PurePosixPath
 import platform
 import re
 import shutil
+import signal
 import socket
 import stat
 import subprocess
@@ -35,9 +37,10 @@ FORWARD = b"RPPairing"
 XML = b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist'
 SAFE_ID = re.compile(r"[a-z0-9_-]{8,80}\Z")
 MAX_CAPTURE = 4096
-# The final specification binds the reviewed shared watchdog's exact cap keys.
-PAIRING_CAPS = {"max_rss_bytes": 2 * 1024**3, "max_allocated_bytes": 1024**3,
-                "min_free_bytes": 6 * 1024**3}
+# Only stricter overrides of the reviewed shared POC watchdog's limits.
+PAIRING_CAPS = {"maximum_owned_group_rss_bytes": 2 * 1024**3,
+                "maximum_owned_allocated_bytes": 1024**3,
+                "minimum_host_free_disk_bytes": 6 * 1024**3}
 
 
 def require(condition, message):
@@ -55,6 +58,21 @@ def save(path, value):
         output.write(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
+@contextmanager
+def owned_interrupts():
+    """Unwind the shared owned-child watchdog and socket context on SIGTERM."""
+    previous = signal.getsignal(signal.SIGTERM)
+
+    def interrupted(number, frame):
+        raise KeyboardInterrupt("owned pairing operation terminated")
+
+    signal.signal(signal.SIGTERM, interrupted)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
 def read_spec(path, source):
     info = path.lstat()
     require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= 65536,
@@ -66,12 +84,15 @@ def read_spec(path, source):
             spec.get("source_receipt_sha256") == SOURCE_RECEIPT_SHA,
             "only the authenticated original local0804 profile is allowed")
     require(SAFE_ID.fullmatch(spec.get("run_id", "")) is not None, "invalid run ID")
-    require(spec.get("option_sequence") == [False, True], "exactly two option processes required")
+    sequence = spec.get("option_sequence")
+    require(sequence == [False, True] and all(type(value) is bool for value in sequence),
+            "exactly two boolean option processes required")
     require(spec.get("fixture_bind_address") == "127.0.0.1" and
             spec.get("guest_destination") == "100.115.92.1" and
             spec.get("ports") == [49151, 49152], "owned loopback boundary only")
     require(spec.get("watchdog_limits") == PAIRING_CAPS, "resource bounds changed")
     expected_files = {"pairing_driver.py", "run_poc.py", "vmm_driver.py",
+                      "candidate_identity.py", "rehearsal_driver.py",
                       "Sources/HanlinLinuxUpstreamPOC/main.swift"}
     hashes = spec.get("source_files_sha256", {})
     require(set(hashes) == expected_files, "all source/controller files must be frozen")
@@ -307,9 +328,13 @@ class Fixtures:
                 record.update(received_hex=received.hex(), received_sha256=sha(received),
                               sent_hex=sent.hex(), sent_sha256=sha(sent))
                 record.update(finished_at=poc.utc_now(), elapsed_seconds=time.monotonic() - begin)
-                with self.lock:
-                    self.records[case["case_id"]] = record
-                save(self.receipts / "host" / (case["case_id"] + ".json"), record)
+                self.publish(record)
+
+    def publish(self, record):
+        # The acceptance reader must never observe data that failed to persist.
+        save(self.receipts / "host" / (record["case_id"] + ".json"), record)
+        with self.lock:
+            self.records[record["case_id"]] = record
 
     def record_for(self, case_id):
         # Guest EOF may race the host thread's final receipt by a few milliseconds.
@@ -320,6 +345,23 @@ class Fixtures:
                     return self.records[case_id]
             time.sleep(0.02)
         raise RuntimeError("Pairing fixture host receipt missing: " + case_id)
+
+
+def validate_netcat(case, guest, captured, errors):
+    """Classify only exact retained BusyBox nc_110 -n -vv EOF/reset output.
+
+    In this original source, an inactivity timeout ALSO returns zero. Its verbose
+    'net timeout' line is therefore forbidden, as are absent verbose diagnostics,
+    signals, failed connections, incomplete writes and every unknown error.
+    """
+    expected_open = f"100.115.92.1 (100.115.92.1:{case['port']}) open\n".encode()
+    expected_counts = f"sent {len(bytes.fromhex(case['request_hex']))}, rcvd {len(captured)}\n".encode()
+    eof = expected_open + expected_counts
+    reset = expected_open + b"nc: net read: Connection reset by peer\n" + expected_counts
+    require(guest.get("netcat_exit") == 0 and type(guest.get("netcat_exit")) is int and
+            errors in (eof, reset),
+            "netcat lacks exact verbose EOF/reset evidence; timeout or transport failure is not a block")
+    return "eof" if errors == eof else "reset"
 
 
 def validate_case(case, host, guest):
@@ -344,20 +386,23 @@ def validate_case(case, host, guest):
     require(host.get("received_sha256") == sha(received) and host.get("sent_sha256") == sha(sent) and
             guest.get("received_sha256") == sha(captured) and guest.get("stderr_sha256") == sha(errors),
             "endpoint byte capture digest mismatch")
+    network_end = validate_netcat(case, guest, captured, errors)
+    greeting = bytes.fromhex(case["greeting_hex"])
+    require(guest.get("greeting_ready") is bool(greeting) and
+            guest.get("greeting_sha256") == sha(greeting), "guest greeting barrier identity mismatch")
     marker = bytes.fromhex(case["marker_hex"])
     blocked = case["blocks_device_pairing"] and case["kind"] in ("high-forward", "high-reverse")
     if not blocked:
         require(received == bytes.fromhex(case["request_hex"]) and
                 sent == captured == bytes.fromhex(case["reply_hex"]) and
                 host["request_complete"] is True and host["reply_complete"] is True and
-                marker in captured and guest["netcat_exit"] == 0 and not errors,
+                marker in captured and network_end == "eof",
                 "positive control did not transfer exact complete bytes")
     elif case["kind"] == "high-forward":
-        greeting = bytes.fromhex(case["greeting_hex"])
         require(len(received) < len(FORWARD) and FORWARD.startswith(received) and
                 marker not in received and marker not in captured and
                 host["request_complete"] is False and host["reply_complete"] is False and
-                host["read_end"] in ("eof", "reset") and sent == greeting and greeting.startswith(captured),
+                host["read_end"] in ("eof", "reset") and sent == captured == greeting and greeting,
                 "forward block lacks qualified prefix/disconnection evidence")
     else:
         head = bytes.fromhex(case["response_head_hex"])
@@ -368,7 +413,8 @@ def validate_case(case, host, guest):
     return {"case_id": case["case_id"], "kind": case["kind"], "port": case["port"],
             "blocks_device_pairing": case["blocks_device_pairing"], "expected_block": blocked,
             "observed_host_bytes": len(received), "observed_guest_bytes": len(captured),
-            "partial_prefix_allowed": blocked, "status": "passed"}
+            "partial_prefix_allowed": blocked, "guest_connection_end": network_end,
+            "guest_complete_write_bytes": len(bytes.fromhex(case["request_hex"])), "status": "passed"}
 
 
 def validate_rows(rows, plan):
@@ -407,6 +453,11 @@ def minimal_environment(work):
 
 
 def run(args, source):
+    with owned_interrupts():
+        return run_owned(args, source)
+
+
+def run_owned(args, source):
     spec = read_spec(args.pairing_spec, source)
     work = args.workspace.expanduser().absolute()
     plan = {"purpose": PURPOSE, "workspace": str(work), "specification": spec,
@@ -464,7 +515,7 @@ def run(args, source):
                          "source_revision": SOURCE_REVISION, "source_receipt_sha256": SOURCE_RECEIPT_SHA,
                          "blocks_device_pairing": blocked, "rootfs": str(rootfs),
                          "rootfs_sha256": poc.ROOTFS_SHA256, "root": str(work / ("guest-root-" + label)),
-                         "cases": [{k: c[k] for k in ("case_id", "kind", "port", "request_hex")} for c in phase_cases]}
+                         "cases": [{k: c[k] for k in ("case_id", "kind", "port", "request_hex", "greeting_hex")} for c in phase_cases]}
                 phase_path = work / ("pairing-" + label + ".json")
                 save(phase_path, phase)
                 stem = "pairing-" + label

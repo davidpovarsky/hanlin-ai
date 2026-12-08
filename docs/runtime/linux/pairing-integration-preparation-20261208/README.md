@@ -1,4 +1,8 @@
-# Pairing mode source review checkpoint
+# Current pairing fixture preparation
+
+The corrected source, frozen specification and 19 focused controls are described in [REVIEW_CORRECTIONS.md](REVIEW_CORRECTIONS.md). No Swift build, socket bind or guest execution has occurred. The initial checkpoint below is retained as historical preparation context.
+
+# Initial pairing mode source review checkpoint (aab2edad6)
 
 **Code prepared; no Swift compilation, native runtime, socket fixture, or network connection has run.**
 

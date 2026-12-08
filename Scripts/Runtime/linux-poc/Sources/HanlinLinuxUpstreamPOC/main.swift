@@ -720,6 +720,7 @@ private struct PairingNetworkCase: Decodable {
     let kind: String
     let port: UInt16
     let request_hex: String
+    let greeting_hex: String
 }
 
 private struct PairingNetworkPlan: Decodable {
@@ -825,27 +826,66 @@ extension HanlinLinuxUpstreamPOC {
             try require(item.case_id.range(of: "^[a-z0-9_-]{8,100}$", options: .regularExpression) != nil,
                         "pairing case ID is not a bounded safe identifier")
             let request = try pairingBytes(item.request_hex)
+            let greeting = try pairingBytes(item.greeting_hex)
             try require(!request.isEmpty && request.count <= 512, "pairing request is empty or too large")
+            try require(greeting.count <= 256 && item.kind.hasSuffix("forward") == !greeting.isEmpty,
+                        "pairing greeting does not match the forward-only barrier")
             let escaped = request.map { String(format: "\\%03o", Int($0)) }.joined()
-            // A short feeder delay allows the owned loopback fixture to record the
-            // accepted connection before the signature. This is fixture overhead.
+            // The FIFO delays the forward signature until the exact case greeting
+            // is visible. Reverse/normal controls deliberately have no greeting.
+            // Original nc -vv distinguishes its zero-exit timeout from EOF/reset.
             let script = """
             set -u
+            export LC_ALL=C LANG=C
             out=/tmp/hanlin-pairing-\(index).out
             err=/tmp/hanlin-pairing-\(index).err
-            writer=/tmp/hanlin-pairing-\(index).writer
-            rm -f "$out" "$err" "$writer"
-            (
-                sleep 0.2
-                printf '\(escaped)'
-                wrote=$?
-                printf '%s\\n' "$wrote" > "$writer"
-                sleep 0.2
-            ) | busybox nc -w 2 100.115.92.1 \(item.port) > "$out" 2> "$err"
+            fifo=/tmp/hanlin-pairing-\(index).fifo
+            network_pid=''
+            cleanup() {
+                if [ -n "$network_pid" ]; then
+                    kill "$network_pid" 2>/dev/null || :
+                    wait "$network_pid" 2>/dev/null || :
+                fi
+                rm -f "$fifo"
+            }
+            trap cleanup EXIT
+            trap 'exit 97' HUP INT TERM
+            rm -f "$fifo"
+            : > "$out"
+            : > "$err"
+            busybox mkfifo "$fifo" || exit 90
+            busybox nc -n -vv -w 2 100.115.92.1 \(item.port) < "$fifo" > "$out" 2> "$err" &
+            network_pid=$!
+            exec 3> "$fifo"
+            greeting_ready=0
+            if [ -n '\(item.greeting_hex)' ]; then
+                remaining=100
+                while [ "$remaining" -gt 0 ]; do
+                    observed=$(busybox od -An -v -tx1 "$out" | busybox tr -d ' \\n')
+                    if [ "$observed" = '\(item.greeting_hex)' ]; then
+                        greeting_ready=1
+                        break
+                    fi
+                    kill -0 "$network_pid" 2>/dev/null || break
+                    sleep 0.02
+                    remaining=$((remaining - 1))
+                done
+                if [ "$greeting_ready" -ne 1 ]; then
+                    printf 'HANLIN_GREETING_BARRIER_FAILED\\n'
+                    busybox od -An -v -tx1 "$out"
+                    busybox od -An -v -tx1 "$err"
+                    exit 94
+                fi
+            fi
+            printf '\(escaped)' >&3
+            wrote=$?
+            exec 3>&-
+            wait "$network_pid"
             network_rc=$?
-            test -f "$writer" || exit 91
+            network_pid=''
             printf 'HANLIN_NETWORK_RC=%s\\n' "$network_rc"
-            printf 'HANLIN_WRITER_RC=%s\\n' "$(cat "$writer")"
+            printf 'HANLIN_WRITER_RC=%s\\n' "$wrote"
+            printf 'HANLIN_GREETING_READY=%s\\n' "$greeting_ready"
             printf 'HANLIN_DATA_BEGIN\\n'
             busybox od -An -v -tx1 "$out" || exit 92
             printf 'HANLIN_DATA_END\\n'
@@ -863,10 +903,13 @@ extension HanlinLinuxUpstreamPOC {
             let errors = try pairingCapture(result.1, label: "ERROR")
             let networkCode = try pairingReturnCode(result.1, label: "NETWORK_RC")
             let writerCode = try pairingReturnCode(result.1, label: "WRITER_RC")
+            let greetingReady = try pairingReturnCode(result.1, label: "GREETING_READY")
             try require(writerCode == 0, "pairing client feeder did not write the complete input to netcat")
+            try require(greetingReady == (greeting.isEmpty ? 0 : 1), "pairing greeting barrier failed")
             emit("pairing_case", "observed", ["run_id": plan.run_id, "case_id": item.case_id,
                 "kind": item.kind, "port": item.port, "blocks_device_pairing": plan.blocks_device_pairing,
                 "request_hex": item.request_hex, "request_sha256": rehearsalHash(request),
+                "greeting_ready": greetingReady == 1, "greeting_sha256": rehearsalHash(greeting),
                 "received_hex": captured.map { String(format: "%02x", Int($0)) }.joined(),
                 "received_sha256": rehearsalHash(captured),
                 "stderr_hex": errors.map { String(format: "%02x", Int($0)) }.joined(),

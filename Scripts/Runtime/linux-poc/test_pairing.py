@@ -1,11 +1,29 @@
 """Negative controls for synthetic receipt admission; no sockets or engine runs."""
 import copy
+import contextlib
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import pairing_driver as pairing
+
+
+def diagnostics(case, captured, reset=False):
+    return (f"100.115.92.1 (100.115.92.1:{case['port']}) open\n".encode() +
+            (b"nc: net read: Connection reset by peer\n" if reset else b"") +
+            f"sent {len(bytes.fromhex(case['request_hex']))}, rcvd {len(captured)}\n".encode())
+
+
+def set_errors(guest, value):
+    guest.update(stderr_hex=value.hex(), stderr_sha256=pairing.sha(value))
+
+
+def set_capture(case, guest, value):
+    guest.update(received_hex=value.hex(), received_sha256=pairing.sha(value))
+    set_errors(guest, diagnostics(case, value))
 
 
 def observations(case, prefix_bytes=3):
@@ -26,10 +44,13 @@ def observations(case, prefix_bytes=3):
                 reply_complete=not (blocked and case["kind"] == "high-forward"),
                 read_end="reset" if blocked and case["kind"] == "high-forward" else "request-length-reached")
     guest = dict(identity, check="pairing_case", status="observed", writer_exit=0,
-                 netcat_exit=1 if blocked else 0, request_hex=case["request_hex"],
+                 netcat_exit=0, request_hex=case["request_hex"],
                  request_sha256=pairing.sha(bytes.fromhex(case["request_hex"])),
+                 greeting_ready=bool(case["greeting_hex"]),
+                 greeting_sha256=pairing.sha(bytes.fromhex(case["greeting_hex"])),
                  received_hex=captured.hex(), received_sha256=pairing.sha(captured),
                  stderr_hex="", stderr_sha256=pairing.sha(b""))
+    set_errors(guest, diagnostics(case, captured))
     return host, guest
 
 
@@ -54,7 +75,7 @@ class CaseAdmissionTests(unittest.TestCase):
         case = self.cases[6]
         host, guest = observations(case)
         leaked = bytes.fromhex(case["response_head_hex"])
-        guest.update(received_hex=leaked.hex(), received_sha256=pairing.sha(leaked))
+        set_capture(case, guest, leaked)
         with self.assertRaisesRegex(RuntimeError, "reverse block"):
             pairing.validate_case(case, host, guest)
 
@@ -63,6 +84,52 @@ class CaseAdmissionTests(unittest.TestCase):
         host, guest = observations(case, prefix_bytes=0)
         host["read_end"] = "timeout"
         with self.assertRaisesRegex(RuntimeError, "forward block"):
+            pairing.validate_case(case, host, guest)
+
+    def test_zero_exit_guest_timeout_cannot_satisfy_either_block(self):
+        for case in (self.cases[5], self.cases[6]):
+            with self.subTest(kind=case["kind"]):
+                host, guest = observations(case)
+                lines = bytes.fromhex(guest["stderr_hex"]).splitlines(keepends=True)
+                set_errors(guest, lines[0] + b"net timeout\n" + lines[-1])
+                self.assertEqual(guest["netcat_exit"], 0)
+                with self.assertRaisesRegex(RuntimeError, "netcat.*timeout"):
+                    pairing.validate_case(case, host, guest)
+
+    def test_missing_verbose_unknown_error_and_bad_counts_cannot_satisfy_block(self):
+        for case in (self.cases[5], self.cases[6]):
+            host, original = observations(case)
+            lines = bytes.fromhex(original["stderr_hex"]).splitlines(keepends=True)
+            failures = [b"", lines[0], lines[0] + b"punt!\n" + lines[-1],
+                        lines[0] + b"nc: net read: Operation timed out\n" + lines[-1],
+                        lines[0] + b"sent 0, rcvd 0\n"]
+            for errors in failures:
+                with self.subTest(kind=case["kind"], errors=errors):
+                    guest = dict(original)
+                    set_errors(guest, errors)
+                    with self.assertRaisesRegex(RuntimeError, "netcat"):
+                        pairing.validate_case(case, host, guest)
+
+    def test_exact_reset_is_qualified_but_nonzero_transport_exit_is_not(self):
+        for case in (self.cases[5], self.cases[6]):
+            host, guest = observations(case)
+            set_errors(guest, diagnostics(case, bytes.fromhex(guest["received_hex"]), reset=True))
+            self.assertEqual(pairing.validate_case(case, host, guest)["guest_connection_end"], "reset")
+            guest["netcat_exit"] = 1
+            with self.assertRaisesRegex(RuntimeError, "netcat"):
+                pairing.validate_case(case, host, guest)
+
+    def test_empty_or_partial_forward_greeting_and_missing_barrier_fail(self):
+        case = self.cases[5]
+        for value in (b"", bytes.fromhex(case["greeting_hex"])[:-1]):
+            with self.subTest(greeting=value):
+                host, guest = observations(case)
+                set_capture(case, guest, value)
+                with self.assertRaisesRegex(RuntimeError, "forward block"):
+                    pairing.validate_case(case, host, guest)
+        host, guest = observations(case)
+        guest["greeting_ready"] = False
+        with self.assertRaisesRegex(RuntimeError, "greeting barrier"):
             pairing.validate_case(case, host, guest)
 
     def test_missing_connection_cannot_satisfy_block(self):
@@ -76,7 +143,7 @@ class CaseAdmissionTests(unittest.TestCase):
         case = self.cases[7]
         host, guest = observations(case)
         partial = bytes.fromhex(guest["received_hex"])[:-1]
-        guest.update(received_hex=partial.hex(), received_sha256=pairing.sha(partial))
+        set_capture(case, guest, partial)
         with self.assertRaisesRegex(RuntimeError, "positive control"):
             pairing.validate_case(case, host, guest)
 
@@ -120,10 +187,19 @@ class CaseAdmissionTests(unittest.TestCase):
 
 
 class SpecificationTests(unittest.TestCase):
+    def test_pairing_cannot_select_an_existing_execution_mode(self):
+        for other in (["--vmm-spec", "x"], ["--rehearsal-spec", "x"],
+                      ["--candidate-spec", "x"], ["--phase", "soak"], ["--soak-seconds", "1800"]):
+            with self.subTest(other=other), mock.patch("sys.argv", ["run_poc.py", "--workspace", "/unused-pairing", "--pairing-spec", "unused-spec"] + other), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as result:
+                    pairing.poc.main()
+                self.assertEqual(result.exception.code, 2)
+
     def test_public_address_wrong_port_wrong_profile_and_missing_file_binding_fail(self):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary)
-            names = ["pairing_driver.py", "run_poc.py", "vmm_driver.py", "Sources/HanlinLinuxUpstreamPOC/main.swift"]
+            names = ["pairing_driver.py", "run_poc.py", "vmm_driver.py", "candidate_identity.py",
+                     "rehearsal_driver.py", "Sources/HanlinLinuxUpstreamPOC/main.swift"]
             hashes = {}
             for name in names:
                 path = source / name
@@ -141,7 +217,8 @@ class SpecificationTests(unittest.TestCase):
             changes = [{"fixture_bind_address": "0.0.0.0"}, {"guest_destination": "8.8.8.8"},
                        {"ports": [49150, 49152]}, {"source_revision": "05619"},
                        {"source_files_sha256": {k: v for k, v in hashes.items() if k != "run_poc.py"}},
-                       {"option_sequence": [True, True]}]
+                       {"option_sequence": [True, True]}, {"option_sequence": [0, 1]},
+                       {"watchdog_limits": dict(pairing.PAIRING_CAPS, maximum_owned_group_rss_bytes=4 * 1024**3)}]
             for change in changes:
                 with self.subTest(change=change):
                     altered = copy.deepcopy(spec)
@@ -159,6 +236,30 @@ class SpecificationTests(unittest.TestCase):
         self.assertTrue(added)
         original = prior.replace(dispatch, "").encode()
         self.assertEqual(pairing.sha(original), "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c")
+
+
+class CleanupAndPersistenceTests(unittest.TestCase):
+    def test_failed_raw_receipt_save_never_publishes_a_passing_record(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = pairing.Fixtures([], Path(temporary))
+            record = {"case_id": "pairing-ff770f81-false-0"}
+            with mock.patch.object(pairing, "save", side_effect=OSError("controlled persistence failure")):
+                with self.assertRaises(OSError):
+                    fixture.publish(record)
+            self.assertEqual(fixture.records, {})
+            fixture.publish(record)
+            self.assertEqual(json.loads((Path(temporary) / "host" / (record["case_id"] + ".json")).read_text()), record)
+            self.assertEqual(fixture.records[record["case_id"]], record)
+
+    def test_sigterm_handler_unwinds_and_restores_original_handler(self):
+        previous = object()
+        with mock.patch.object(pairing.signal, "getsignal", return_value=previous), \
+                mock.patch.object(pairing.signal, "signal") as install:
+            with self.assertRaisesRegex(KeyboardInterrupt, "owned pairing"):
+                with pairing.owned_interrupts():
+                    handler = install.call_args.args[1]
+                    handler(pairing.signal.SIGTERM, None)
+            self.assertIs(install.call_args.args[1], previous)
 
 
 if __name__ == "__main__":
