@@ -228,6 +228,7 @@ def main():
     parser.add_argument("--workspace", required=True, type=Path, help="New directory outside a production checkout; must not exist")
     parser.add_argument("--rootfs-archive", type=Path, help="Use already downloaded exact rootfs bytes instead of HTTPS download")
     parser.add_argument("--phase", choices=PHASES, default="all")
+    parser.add_argument("--candidate-spec", type=Path, help="Internal all-phase probe only: explicit immutable candidate input receipt; default baseline pin remains unchanged")
     parser.add_argument("--soak-seconds", type=int, help="Soak only: 1800 through 3600 seconds of one live runtime; defaults to 1800")
     parser.add_argument("--dry-run", action="store_true", help="Print the execution plan without writing, downloading, building, or running")
     args = parser.parse_args()
@@ -241,12 +242,19 @@ def main():
     workspace = args.workspace.expanduser().absolute()
     package = source / "Package.swift"
     swift_source = source / "Sources/HanlinLinuxUpstreamPOC/main.swift"
-    if UPSTREAM_REVISION not in package.read_text():
+    package_text = package.read_text()
+    if package_text.count(UPSTREAM_REVISION) != 1:
         raise RuntimeError("Package.swift no longer pins the audited upstream revision")
+    candidate = None
+    if args.candidate_spec:
+        import candidate_identity
+        candidate = candidate_identity.load_spec(args.candidate_spec, swift_source, args.phase)
+    selected_revision = candidate["revision"] if candidate else UPSTREAM_REVISION
+    consumer_package_text = package_text.replace(UPSTREAM_REVISION, selected_revision)
     plan = {
         "source": str(source),
         "workspace": str(workspace),
-        "upstream_revision": UPSTREAM_REVISION,
+        "upstream_revision": selected_revision,
         "rootfs_url": ROOTFS_URL,
         "rootfs_sha256": ROOTFS_SHA256,
         "phase": args.phase,
@@ -255,6 +263,13 @@ def main():
         "full_source_rebuild": False,
         "jit_enabled": False,
     }
+    if candidate:
+        plan.update(candidate_spec=candidate, candidate_spec_sha256=digest(args.candidate_spec),
+                    consumer_manifest_sha256=hashlib.sha256(consumer_package_text.encode()).hexdigest(),
+                    candidate_accepted_for_product=False, build_jobs=2,
+                    candidate_scope="exact candidate all-phase workload only; soak/benchmark identities remain baseline-specific")
+        for path in (Path(__file__).resolve(), source / "candidate_identity.py"):
+            plan["source_files_sha256"][path.name] = digest(path)
     if args.phase == "soak":
         plan.update(soak_seconds=args.soak_seconds, single_long_lived_runtime=True, concurrency_sequence=[1, 2, 4], cooldown_seconds=2, native_progress_deadline_seconds=45, max_process_rss_bytes=768 * 1024 * 1024, minimum_host_free_disk_bytes=2 * 1024 ** 3, build_jobs=2)
         plan["source_files_sha256"]["run_poc.py"] = digest(Path(__file__).resolve())
@@ -273,14 +288,17 @@ def main():
     receipts = workspace / "receipts"
     receipts.mkdir()
     (workspace / "Sources/HanlinLinuxUpstreamPOC").mkdir(parents=True)
-    shutil.copy2(package, workspace / "Package.swift")
+    (workspace / "Package.swift").write_text(consumer_package_text)
     shutil.copy2(swift_source, workspace / "Sources/HanlinLinuxUpstreamPOC/main.swift")
     resolved = source / "Package.resolved"
-    if resolved.exists():
+    if resolved.exists() and not candidate:
         shutil.copy2(resolved, workspace / "Package.resolved")
     write_json(workspace / ".storage-pin", {"owner": "hanlin-linux-poc", "created_at": utc_now(), "purpose": "retain native POC inputs, private build caches, and raw evidence"})
-    if args.phase == "soak":
+    if args.phase == "soak" or candidate:
         shutil.copy2(Path(__file__).resolve(), workspace / "run_poc.py")
+    if candidate:
+        shutil.copy2(source / "candidate_identity.py", workspace / "candidate_identity.py")
+        write_json(workspace / "candidate-spec.json", candidate)
     write_json(receipts / "plan.json", plan)
     host = {"observed_at": utc_now(), "platform": platform.platform(), "architecture": platform.machine(), "free_bytes_before": shutil.disk_usage(workspace).free}
     for label, command in (("xcode", ["xcodebuild", "-version"]), ("swift", ["xcrun", "swift", "--version"])):
@@ -306,13 +324,16 @@ def main():
     (fixture / "escape-link").symlink_to(workspace / "outside-fixture.txt")
     environment = dict(os.environ)
     environment.update(CLANG_MODULE_CACHE_PATH=str(workspace / "clang-module-cache"), SWIFTPM_MODULECACHE_OVERRIDE=str(workspace / "swift-module-cache"))
-    build = ["xcrun", "swift", "build", "--package-path", str(workspace), "--scratch-path", str(workspace / "build"), "--cache-path", str(workspace / "spm-cache"), "--config-path", str(workspace / "spm-config"), "--security-path", str(workspace / "spm-security"), "-c", "release", "-j", "2" if args.phase == "soak" else "4"]
+    if candidate:
+        candidate_identity.prepare(workspace, candidate)
+    build = ["xcrun", "swift", "build", "--package-path", str(workspace), "--scratch-path", str(workspace / "build"), "--cache-path", str(workspace / "spm-cache"), "--config-path", str(workspace / "spm-config"), "--security-path", str(workspace / "spm-security"), "-c", "release", "-j", "2" if args.phase == "soak" or candidate else "4"]
     invoke(build, workspace, environment, 180, "swift-build")
     # Ask the installed SwiftPM for its output directory; Swift 6.4 changed this layout.
     discovery = subprocess.run(build + ["--show-bin-path"], cwd=workspace, env=environment, capture_output=True, text=True, timeout=30, check=True)
     binary = Path(discovery.stdout.strip().splitlines()[-1]) / "HanlinLinuxUpstreamPOC"
     if not binary.is_file():
         raise RuntimeError("SwiftPM reported no executable at " + str(binary))
+    consumed_candidate = candidate_identity.verify_consumed(workspace, candidate, binary) if candidate else None
     if args.phase == "soak":
         binary_hash = digest(binary)
         result = invoke_soak([str(binary), "soak", str(rootfs), str(workspace / "guest-root"), str(args.soak_seconds)], workspace, environment, args.soak_seconds)
@@ -332,6 +353,16 @@ def main():
     result["scope"] = "macOS_host_not_iOS"
     result["g0"] = "not_accepted"
     result["g1"] = "incomplete_physical_device_and_full_producer_rebuild"
+    if candidate:
+        result.update(upstream_revision=selected_revision, candidate_spec_sha256=digest(args.candidate_spec),
+                      consumed_identity_sha256=digest(receipts / "candidate-consumed-identity.json"),
+                      candidate_identity_verified=False)
+        write_json(receipts / "runtime.json", result)
+        candidate_identity.verify_native_rows(rows)
+        if digest(binary) != consumed_candidate["binary_sha256"]:
+            raise RuntimeError("Candidate binary changed during the native run")
+        candidate_identity.remote_identity(workspace, candidate, "after-native")
+        result["candidate_identity_verified"] = True
     write_json(receipts / "runtime.json", result)
     if not rows or rows[-1].get("check") != "poc" or rows[-1].get("status") != "passed":
         raise RuntimeError("Native process did not publish the expected completed POC receipt")
