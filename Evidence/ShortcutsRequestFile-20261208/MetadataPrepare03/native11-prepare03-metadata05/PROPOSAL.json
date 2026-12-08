@@ -1,0 +1,34 @@
+{
+  "atUTC": "2026-12-08T04:49:18.702802+00:00",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_NATIVE",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "runnerSHA256": "4f95bca7e5fef26d1c6f6a980e061675204b9f9cf391415e5fdc9a6eabb699d6",
+  "configSHA256": "f0b17ebe8607d60a70d67b8b22e1b226c465004d15ccba45eb6d53a4d1bc72f0",
+  "patchSHA256": "1ae9657dd44f377aded00e3cddbe8719aae2a8f7de1ccf08d291d7deb2934c16",
+  "phase": "prepare03 only",
+  "incrementCapBytes": 16777216,
+  "absoluteOwnCapBytes": 4294967296,
+  "before353ByteModeInventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+  "originalPrepareScriptUnchanged": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3",
+  "sourceFixtureHeadersTestsUnchanged": true,
+  "originalRunnerReversalByteIdentical": true,
+  "originalConfigApartFromMetadataPolicyAndRunnerHashIdentical": true,
+  "scope": [
+    "New source precondition validates all353 original files against both producer and destination, including modes, before phase directory/admission",
+    "Admit only up to16MiB future metadata growth rather than an unallocated future4GiB build",
+    "Retain original4GiB absolute cap and all original memory/swap/RSS/deadline90/identity/source/cache/result predicates",
+    "Observe16MiB growth from first preflight baseline on second sample,every runtime sample,and postflight; reverify353 originalsource/destinations afterphase",
+    "Native build/test remainfalse/unadmitted; generate30 is unchanged and needs its own small explicit forecast plan if original4GiB admission cannot fit"
+  ],
+  "resources": {
+    "peerFloorBytes": 13958643712,
+    "minimumOSMarginBytes": 4294967296,
+    "rootSequencing": "metadata prepare -> separately qualified generation -> lower19 build2. Sharebuild4 not active or allocated in this window; actual additional peers still counted.",
+    "positiveBound": "Sampled growth cap, not an instantaneous filesystem quota. Fixed original prepare source and byte/mode-existing copies precondition prevent planned artifact recopy; concurrent corrupt/missing input fails closed."
+  },
+  "noRuntimeClaim": [
+    "No actualprepare,timeoutcleanup or testexecution fromthissourcechange",
+    "353 inventory is actual read-only proof, not a completedPREPARED_INPUTS record"
+  ]
+}

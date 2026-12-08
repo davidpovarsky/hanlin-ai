@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-08T04:58:29.964490+00:00",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "job": "job_4e8453317106",
+  "controllerPID": 17334,
+  "controllerState": "ABSENT_ESRCH",
+  "targetedPS": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "phaseFiles": [
+    {
+      "path": "ADMISSION-FIRST.json",
+      "sha256": "0fc1eda39ae26add3f24c64506ea910fd38e0c20ae785f526ced963c93b4afc7",
+      "bytes": 2503,
+      "text": "{\n  \"owner\": \"/root/miniapps_share\",\n  \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\",\n  \"phase\": \"prepare\",\n  \"attempt\": \"03\",\n  \"recordedAtUTC\": \"2026-12-08T04:56:59.739872+00:00\",\n  \"sample\": {\n    \"utc\": \"2026-12-08T04:56:59.663014+00:00\",\n    \"ownAllocatedBytes\": 106258432,\n    \"ownFiles\": 775,\n    \"concurrentDisappearedEntries\": 0,\n    \"freeBytes\": 19093573632,\n    \"pressure\": 1,\n    \"swap\": \"total = 6144.00M  used = 5351.25M  free = 792.75M  (encrypted)\",\n    \"swapouts\": 23685006,\n    \"pageSize\": 16384,\n    \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4221.\\nPages active:                                 216585.\\nPages inactive:                               209067.\\nPages speculative:                              6571.\\nPages throttled:                                   0.\\nPages wired down:                             336126.\\nPages purgeable:                                3789.\\n\\\"Translation faults\\\":                    24554125717.\\nPages copy-on-write:                       578642112.\\nPages zero filled:                       14913663197.\\nPages reactivated:                         955479363.\\nPages purged:                               62495141.\\nFile-backed pages:                            235150.\\nAnonymous pages:                              197073.\\nPages stored in compressor:                   671554.\\nPages occupied by compressor:                 242474.\\nDecompressions:                            996723171.\\nCompressions:                             1398676063.\\nPageins:                                   784331027.\\nPageouts:                                    3073781.\\nSwapins:                                    19445054.\\nSwapouts:                                   23685006.\\n\",\n    \"uid\": 501,\n    \"uidProcesses\": 2021,\n    \"uidProcessLimit\": 2666,\n    \"uidProcessHeadroom\": 645,\n    \"ownGroupID\": null,\n    \"ownGroupRSSBytes\": 0,\n    \"ownGroupPIDs\": [],\n    \"availablePagesEstimateBytes\": 3494510592,\n    \"globalProcesses\": 2225,\n    \"globalProcessLimit\": 4000,\n    \"globalProcessHeadroom\": 1775,\n    \"observedOwnCompilerPIDs\": [],\n    \"observedOwnCompilerAndGroupRSSBytes\": 0,\n    \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"\n  },\n  \"peerReserveBytes\": 13958643712,\n  \"ownCapBytes\": 4294967296,\n  \"minimumMarginBytes\": 4294967296\n}\n"
+    },
+    {
+      "path": "ADMISSION-SECOND.json",
+      "sha256": "0c452e997abde752f735d1bc0d954df06d3df48cfcaa380d59c6718f29337cf7",
+      "bytes": 2503,
+      "text": "{\n  \"owner\": \"/root/miniapps_share\",\n  \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\",\n  \"phase\": \"prepare\",\n  \"attempt\": \"03\",\n  \"recordedAtUTC\": \"2026-12-08T04:57:01.352689+00:00\",\n  \"sample\": {\n    \"utc\": \"2026-12-08T04:57:01.092704+00:00\",\n    \"ownAllocatedBytes\": 106262528,\n    \"ownFiles\": 776,\n    \"concurrentDisappearedEntries\": 0,\n    \"freeBytes\": 19093291008,\n    \"pressure\": 1,\n    \"swap\": \"total = 6144.00M  used = 5351.25M  free = 792.75M  (encrypted)\",\n    \"swapouts\": 23685006,\n    \"pageSize\": 16384,\n    \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4148.\\nPages active:                                 151559.\\nPages inactive:                               145003.\\nPages speculative:                              5570.\\nPages throttled:                                   0.\\nPages wired down:                             451826.\\nPages purgeable:                                2273.\\n\\\"Translation faults\\\":                    24554282110.\\nPages copy-on-write:                       578657425.\\nPages zero filled:                       14913790982.\\nPages reactivated:                         955513758.\\nPages purged:                               62495860.\\nFile-backed pages:                            164242.\\nAnonymous pages:                              137890.\\nPages stored in compressor:                   716163.\\nPages occupied by compressor:                 256876.\\nDecompressions:                            996799411.\\nCompressions:                             1398797231.\\nPageins:                                   784336424.\\nPageouts:                                    3073938.\\nSwapins:                                    19445054.\\nSwapouts:                                   23685006.\\n\",\n    \"uid\": 501,\n    \"uidProcesses\": 2026,\n    \"uidProcessLimit\": 2666,\n    \"uidProcessHeadroom\": 640,\n    \"ownGroupID\": null,\n    \"ownGroupRSSBytes\": 0,\n    \"ownGroupPIDs\": [],\n    \"availablePagesEstimateBytes\": 2443689984,\n    \"globalProcesses\": 2230,\n    \"globalProcessLimit\": 4000,\n    \"globalProcessHeadroom\": 1770,\n    \"observedOwnCompilerPIDs\": [],\n    \"observedOwnCompilerAndGroupRSSBytes\": 0,\n    \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"\n  },\n  \"peerReserveBytes\": 13958643712,\n  \"ownCapBytes\": 4294967296,\n  \"minimumMarginBytes\": 4294967296\n}\n"
+    }
+  ],
+  "preparedInputsExists": false,
+  "nativeLogExists": false,
+  "privateSpecExists": false,
+  "resultExists": false,
+  "nativePhase": "NOT_STARTED_PRECHILD_ADMISSION_RAM_REFUSAL",
+  "controls": {
+    "run_phase.py": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+    "RUN_CONFIG.json": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35",
+    "owned_workers.py": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+  }
+}

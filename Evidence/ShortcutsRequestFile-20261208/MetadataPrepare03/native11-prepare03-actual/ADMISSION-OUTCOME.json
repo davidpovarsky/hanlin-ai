@@ -1,0 +1,26 @@
+{
+  "recordKind": "Reviewer reconciliation of actual prechild admission, not a fabricated native RESULT",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "job": "job_4e8453317106",
+  "status": "PRECHILD_RAM_ADMISSION_BLOCKED",
+  "firstAvailableBytes": 3494510592,
+  "secondAvailableBytes": 2443689984,
+  "minimumAvailableBytes": 2684354560,
+  "pressure": [
+    1,
+    1
+  ],
+  "swapoutGrowthBytes": 0,
+  "secondFreeBytes": 19093291008,
+  "metadataIncrementCapBytes": 16777216,
+  "absoluteOwnCapBytes": 4294967296,
+  "peerReserveBytes": 13958643712,
+  "nativePrepareChildStarted": false,
+  "nativeCompilerStarted": false,
+  "testsExecuted": 0,
+  "preparedInputsExists": false,
+  "originalNativeRESULTExists": false,
+  "controllerPID": 17334,
+  "controllerState": "ABSENT_ESRCH",
+  "retry": "Not authorized or attempted; phase03 retained"
+}

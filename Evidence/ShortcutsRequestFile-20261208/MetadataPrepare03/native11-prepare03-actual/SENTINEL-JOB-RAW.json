@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_4e8453317106",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796705818.87871,
+    "started_at": "2026-12-08T04:56:58.924674+00:00",
+    "finished_at": "2026-12-08T04:57:01.366417+00:00",
+    "duration_s": 2.44,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"ORIGINAL_PREPARE03_CONTROLLER_DISPATCH\", \"owner\": \"/root/miniapps_share\", \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"controllerPID\": 17334, \"atUTC\": \"2026-12-08T04:56:58.961982+00:00\", \"nativeBudgetSeconds\": 90, \"metadataIncrementBytes\": 16777216, \"peerReserveBytes\": 13958643712, \"argv\": [\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/run_phase.py\", \"--phase\", \"prepare\", \"--attempt\", \"03\", \"--peer-reserve-bytes\", \"13958643712\"]}\nTraceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/run_phase.py\", line 113, in <module>\n    assert fresh[\"availablePagesEstimateBytes\"]>=cfg[\"minimumAvailablePagesEstimateBytes\"],\"Second admission available-page estimate\"\nAssertionError: Second admission available-page estimate"
+  }
+}

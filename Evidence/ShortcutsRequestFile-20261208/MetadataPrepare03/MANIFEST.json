@@ -1,0 +1,143 @@
+{
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "files": [
+    {
+      "path": "native11-copy-inventory/PREPARE03-REMAINING-COPY-INVENTORY.json",
+      "sha256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+      "bytes": 218271
+    },
+    {
+      "path": "native11-copy-inventory/TRANSFER.json",
+      "sha256": "47893411a48481bd6a817c450a54bcf2c1cc3001f79fbcd7f8e2656c3ddcf76d",
+      "bytes": 491
+    },
+    {
+      "path": "native11-copy-inventory/proof.json.gz",
+      "sha256": "a0944a8ce7d336067fe8e1f75dc4a91ae03d34b247fdf63ab861f70429c71115",
+      "bytes": 16532
+    },
+    {
+      "path": "native11-prepare03-metadata05/MANIFEST.json",
+      "sha256": "985f9320dc80243dc4c83c988620742c74b13aec5b7292553af641b1b26485ad",
+      "bytes": 1104
+    },
+    {
+      "path": "native11-prepare03-metadata05/METADATA05.patch",
+      "sha256": "1ae9657dd44f377aded00e3cddbe8719aae2a8f7de1ccf08d291d7deb2934c16",
+      "bytes": 12001
+    },
+    {
+      "path": "native11-prepare03-metadata05/PROPOSAL.json",
+      "sha256": "5bcd79c675405292c9939bbc2f735bc5e9cb1227d2a4b19d8763d8e9f26e9508",
+      "bytes": 2342
+    },
+    {
+      "path": "native11-prepare03-metadata05/baseline/RUN_CONFIG.json",
+      "sha256": "a0e0296eed377351400caffd1f0d43693e29157dbcf7567bc683e5b7ce99a84e",
+      "bytes": 2618
+    },
+    {
+      "path": "native11-prepare03-metadata05/baseline/run_phase.py",
+      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2",
+      "bytes": 15006
+    },
+    {
+      "path": "native11-prepare03-metadata05/controller/RUN_CONFIG.json",
+      "sha256": "f0b17ebe8607d60a70d67b8b22e1b226c465004d15ccba45eb6d53a4d1bc72f0",
+      "bytes": 3144
+    },
+    {
+      "path": "native11-prepare03-metadata05/controller/run_phase.py",
+      "sha256": "4f95bca7e5fef26d1c6f6a980e061675204b9f9cf391415e5fdc9a6eabb699d6",
+      "bytes": 18713
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/05-to05v2.patch",
+      "sha256": "a1f532c4864e51e74f0762d9d3ef183883600e5e4dca8ea9c45583001c3d5ec0",
+      "bytes": 4915
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/CONTROL-PACKET.json",
+      "sha256": "0f7f58cb24adedf5b39cf6bbdd12b0c50e86a43c224537f1d9d36635ef4dca39",
+      "bytes": 31207
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/CONTROL04-TO-METADATA05v2.patch",
+      "sha256": "039d5ea6c6b88f4b1078537b1fdcc2b0d6c978cf6e5da1360180150c6769be6a",
+      "bytes": 12843
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/MANIFEST.json",
+      "sha256": "34876ccb55642a3140a1354e9e9a6386c2980873dc82df177b6336abf591f77c",
+      "bytes": 934
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/MATERIALIZE-METADATA05.py",
+      "sha256": "e724af95d2b9bf847252a66c575edcb1de6d2d6a99667f561d951f1c0d9a0f84",
+      "bytes": 7426
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/PROPOSAL.json",
+      "sha256": "f79e3e45364ab7da7b5e41edef70125d808f595955322641dfa56b6acc265d5e",
+      "bytes": 2664
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/controller/RUN_CONFIG.json",
+      "sha256": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35",
+      "bytes": 3144
+    },
+    {
+      "path": "native11-prepare03-metadata05-v2/controller/run_phase.py",
+      "sha256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+      "bytes": 19537
+    },
+    {
+      "path": "native11-prepare03-actual/ADMISSION-FIRST.json",
+      "sha256": "0fc1eda39ae26add3f24c64506ea910fd38e0c20ae785f526ced963c93b4afc7",
+      "bytes": 2503
+    },
+    {
+      "path": "native11-prepare03-actual/ADMISSION-OUTCOME.json",
+      "sha256": "c3a4751f901a9a08ba75ed16d1cfb0e4958f0b4edd22001264ddcb68e0740d71",
+      "bytes": 855
+    },
+    {
+      "path": "native11-prepare03-actual/ADMISSION-SECOND.json",
+      "sha256": "0c452e997abde752f735d1bc0d954df06d3df48cfcaa380d59c6718f29337cf7",
+      "bytes": 2503
+    },
+    {
+      "path": "native11-prepare03-actual/COORDINATION.json",
+      "sha256": "9a155f936eb5a2320a70f40cdb43f8e351925b3a32c2b859d3ab4cfa5d4b70f4",
+      "bytes": 1141
+    },
+    {
+      "path": "native11-prepare03-actual/MANIFEST.json",
+      "sha256": "eeeb36bfb42999a184d2f50e6b8703a625d30e129db81739bfd9d642a19203e3",
+      "bytes": 1344
+    },
+    {
+      "path": "native11-prepare03-actual/MATERIALIZED-METADATA05.json",
+      "sha256": "8c089b1cfb010af0e3b0ac4e3c6627319871ad045d92720e5ba55ed0d6036d24",
+      "bytes": 4591
+    },
+    {
+      "path": "native11-prepare03-actual/PEER-SOURCE-REVIEW.json",
+      "sha256": "5ee77967f0defb9590b48c257092de0c6cc7efb3d25db7d3a66ca642652b53a8",
+      "bytes": 1977
+    },
+    {
+      "path": "native11-prepare03-actual/PREPARE03-ADMISSION-CLOSURE.json",
+      "sha256": "d5c9dbe27f5bb237cf2b26388822fd6682e3371ea29efc2337f1ef84cefb70ac",
+      "bytes": 6451
+    },
+    {
+      "path": "native11-prepare03-actual/SENTINEL-JOB-RAW.json",
+      "sha256": "dd96f84d6346230e102c9154755b26cd6be0edce24dfdbd84cc10f37bce34799",
+      "bytes": 1623
+    }
+  ],
+  "actualOutcome": "PRECHILD_RAM_ADMISSION_BLOCKED",
+  "nativeChildStarted": false,
+  "nativeTestsExecuted": 0
+}

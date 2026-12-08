@@ -1,0 +1,143 @@
+--- control04/run_phase.py
++++ metadata05-v2/run_phase.py
+@@ -46,6 +46,31 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
++metadata_prepare=args.phase=="prepare" and args.attempt=="03"
++metadata_policy=cfg.get("metadataOnlyPreparation") if metadata_prepare else None
++def verify_existing_prepare_copies():
++ if not metadata_prepare:return True
++ assert metadata_policy["phase"]=="prepare" and metadata_policy["attempt"]=="03"
++ assert metadata_policy["maximumIncrementBytes"]==16*1024**2
++ inventory_path=root/metadata_policy["inventoryPath"]
++ assert not inventory_path.is_symlink() and sha(inventory_path)==metadata_policy["inventorySHA256"]
++ inventory=json.loads(inventory_path.read_text())
++ assert inventory["sourceCommit"]==cfg["sourceCommit"] and inventory["owner"]==cfg["owner"]
++ assert inventory["nativePrepareStarted"] is False and inventory["newCopyBytesRequired"]==0
++ rows=inventory["records"]
++ assert len(rows)==metadata_policy["expectedFiles"]==353
++ assert sum(row["bytes"] for row in rows)==metadata_policy["expectedExistingBytes"]==102045596
++ assert len({row["destination"] for row in rows})==len(rows)
++ for row in rows:
++  assert row["state"]=="EXISTING_BYTE_MODE_IDENTICAL" and row["destinationExists"] is True
++  destination=Path(row["destination"]);source=Path(row["source"])
++  assert destination.is_relative_to(root) and ".." not in destination.parts
++  for path in (source,destination):
++   assert path.is_file() and not path.is_symlink() and path.stat().st_size==row["bytes"]
++   assert path.stat().st_mode & 0o777==row["sourceMode"]
++   assert sha(path)==row["sha256"]
++ return True
++assert verify_existing_prepare_copies(),"Prepared copy inventory changed; no metadata-only admission"
+ phase=root/("execution-"+args.phase+args.attempt);phase.mkdir(exist_ok=False)
+ child_pgid=None
+ def probe():
+@@ -62,8 +87,15 @@
+  "minimumMarginBytes":4*1024**3
+ },indent=2)+"\n")
+ own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
++metadata_baseline_bytes=pre["ownAllocatedBytes"] if metadata_prepare else None
++metadata_increment_bytes=metadata_policy["maximumIncrementBytes"] if metadata_prepare else None
++def remaining_phase_increment(sample):
++ if not metadata_prepare:return own_cap-sample["ownAllocatedBytes"]
++ return max(0,metadata_increment_bytes-max(0,sample["ownAllocatedBytes"]-metadata_baseline_bytes))
++def verify_metadata_growth(sample):
++ if metadata_prepare:assert sample["ownAllocatedBytes"]-metadata_baseline_bytes<=metadata_increment_bytes,"METADATA_PREPARE_16_MIB_GROWTH_CAP"
+ assert pre["ownAllocatedBytes"]<own_cap
+-assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++assert pre["freeBytes"] >= remaining_phase_increment(pre)+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+ time.sleep(1)
+@@ -75,12 +107,13 @@
+  "minimumMarginBytes":4*1024**3
+ },indent=2)+"\n")
+ assert fresh["ownAllocatedBytes"]<own_cap
+-assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++verify_metadata_growth(fresh)
++assert fresh["freeBytes"] >= remaining_phase_increment(fresh)+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+-(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
++(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"metadataOnlyPreparation":metadata_prepare,"metadataBaselineBytes":metadata_baseline_bytes,"metadataIncrementCapBytes":metadata_increment_bytes,"admittedRemainingIncrementBytes":remaining_phase_increment(fresh)},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+ common=[xcode,"-project",str(fixture/"host/HanlinRequestFileLab.xcodeproj"),"-scheme","HanlinRequestFileLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","1","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+ if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+@@ -132,6 +165,8 @@
+    try:
+     measure=probe();resources.append(measure)
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
++    verify_metadata_growth(measure)
++    if metadata_prepare:assert measure["freeBytes"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,"METADATA_REMAINING_INCREMENT_MARGIN"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+@@ -183,8 +218,34 @@
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ metadata_postflight_ok=not metadata_prepare
++ metadata_prepared_sha=None;metadata_reused_copy_count=None
++ if metadata_prepare:
++  try:
++   assert verify_existing_prepare_copies()
++   inventory=json.loads((root/metadata_policy["inventoryPath"]).read_text())
++   expected={row["destination"]:row["sha256"] for row in inventory["records"]}
++   prepared_path=root/"PREPARED_INPUTS.json"
++   prepared=json.loads(prepared_path.read_text())
++   actions=prepared["copyActions"]
++   assert len(actions)==len(expected)==353
++   assert {row["path"] for row in actions}==set(expected)
++   for action in actions:
++    assert action["action"]=="REUSED_EXISTING_IDENTICAL","Unexpected artifact copy in metadata-only phase"
++    assert action["sha256"]==expected[action["path"]]
++   metadata_prepared_sha=sha(prepared_path);metadata_reused_copy_count=len(actions)
++   post=probe();resources.append(post)
++   assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
++   verify_metadata_growth(post)
++   assert post["freeBytes"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,"POSTFLIGHT_METADATA_MARGIN"
++   assert post["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
++   assert post["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_RAM"
++   assert post["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"POSTFLIGHT_OWN_RSS_CAP"
++   assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=64*1024**2,"POSTFLIGHT_SWAPOUT_GROWTH"
++   metadata_postflight_ok=True
++  except BaseException as exc:errors.append("Metadata preparation postflight: "+type(exc).__name__+": "+str(exc))
++ final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"metadataOnlyPreparation":metadata_prepare,"metadataBaselineBytes":metadata_baseline_bytes,"metadataIncrementCapBytes":metadata_increment_bytes,"metadataPostflightPassed":metadata_postflight_ok,"metadataPreparedInputsSHA256":metadata_prepared_sha,"metadataReusedCopyCount":metadata_reused_copy_count,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and metadata_postflight_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)
+--- control04/RUN_CONFIG.json
++++ metadata05-v2/RUN_CONFIG.json
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 15006,
+-      "sha256": "786f0831a2a654d2502facbd387045c12b96638d02bef4c41dd1aeb2c67e42d2"
++      "bytes": 19537,
++      "sha256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+@@ -65,5 +65,16 @@
+     "path": "execution-prepare01/RESULT.json",
+     "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c",
+     "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
++  },
++  "metadataOnlyPreparation": {
++    "phase": "prepare",
++    "attempt": "03",
++    "maximumIncrementBytes": 16777216,
++    "inventoryPath": "PREPARE03-REMAINING-COPY-INVENTORY.json",
++    "inventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
++    "expectedFiles": 353,
++    "expectedExistingBytes": 102045596,
++    "requiredNewCopyBytes": 0,
++    "scope": "Metadata-only original prepare03 after all source/destination bytes and modes revalidate; future build4GiB is not allocated by this phase."
+   }
+ }

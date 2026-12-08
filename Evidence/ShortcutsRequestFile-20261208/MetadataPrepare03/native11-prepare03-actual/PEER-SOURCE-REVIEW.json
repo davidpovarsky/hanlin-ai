@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-08T04:52:29.432379+00:00",
+  "reviewer": "/root/presentation_sdk",
+  "status": "FOCUSED_SOURCE_REVIEW_NO_BLOCKING_DELTA_FINDING",
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-prepare03-metadata05-v2/CONTROL04-TO-METADATA05v2.patch",
+      "bytes": 12843,
+      "sha256": "039d5ea6c6b88f4b1078537b1fdcc2b0d6c978cf6e5da1360180150c6769be6a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-prepare03-metadata05-v2/PROPOSAL.json",
+      "bytes": 2664,
+      "sha256": "f79e3e45364ab7da7b5e41edef70125d808f595955322641dfa56b6acc265d5e"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-prepare03-metadata05-v2/controller/run_phase.py",
+      "bytes": 19537,
+      "sha256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-prepare03-metadata05-v2/controller/RUN_CONFIG.json",
+      "bytes": 3144,
+      "sha256": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35"
+    }
+  ],
+  "observations": [
+    "prepare03-only policy; every other phase retains original admission",
+    "All353 producer/destination files,bytes,modes,unique paths verified before/after",
+    "Original producer copyActions must have exact353 unique destination/hash set and REUSED_EXISTING_IDENTICAL actions",
+    "16MiB sampled incremental growth checked on second/runtime/postflight samples in addition to original4GiB hard ceiling",
+    "Original memory/swap/RSS/deadline/observer/guardian/source/test gates unchanged"
+  ],
+  "limits": [
+    "Source review only: no native execution, timeout, complete test or instantaneous-quota claim",
+    "Root retains live owner/capacity admission and the sequential metadata/generate/lower19 schedule"
+  ]
+}
