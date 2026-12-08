@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-08T06:58:31.862698+00:00",
+  "rootAdmissionSHA256": "82908a0573e2dc4ce628ad3ab3e1fd4c24aeb1f31bcea8ffdf23520053534dfe",
+  "oldConfigSHA256": "5294971d048a476d7e17e4e8eeb908e681e290bd675ca770ae4fada9592a96cc",
+  "newConfigSHA256": "8b3915914db5a152de8387047949d2d183f933860aa3fb6f8bdd1eaff5d9452f",
+  "changedKeys": [
+    "admissionReference",
+    "minimumPeerReserveBytes",
+    "nativeBuildAuthorized",
+    "purpose"
+  ],
+  "unchangedSourceHelpers": 6,
+  "nativeActions": 0,
+  "files": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "mode": 420,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 3815,
+      "mode": 420,
+      "sha256": "8b3915914db5a152de8387047949d2d183f933860aa3fb6f8bdd1eaff5d9452f"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 8541,
+      "mode": 420,
+      "sha256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "mode": 420,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "mode": 420,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4643,
+      "mode": 420,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 17216,
+      "mode": 420,
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d"
+    }
+  ]
+}
