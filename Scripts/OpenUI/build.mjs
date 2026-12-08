@@ -30,14 +30,20 @@ await writeFile(resolve(out, 'index.html'), `<!doctype html><html dir="auto"><he
 const { outputFiles } = await build({ entryPoints: [resolve(dir, 'catalogs.jsx')], bundle: true,
   write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic' });
 await writeFile(resolve(dir, '.catalogs.generated.mjs'), outputFiles[0].contents);
-const { openuiLibrary, torahLibrary, nativeComponentNames } = await import('./.catalogs.generated.mjs');
+const { openuiLibrary, torahLibrary, nativeComponentNames, motionLibrary, motionNames } = await import('./.catalogs.generated.mjs');
 const options = { inlineMode: true, bindings: true, builtinFunctions: true };
 const routing = `Use ordinary Markdown for prose and fenced openui-lang for rich UI. Add renderTarget=react or renderTarget=swiftui on each fence header. You choose each block's renderer. A whole response may be one OpenUI block. Every block in this message shares the same $variables and form state, even across renderers. React includes the complete original catalog. SwiftUI supports: ${nativeComponentNames.join(', ')}. Select React for other original components. Do not output JavaScript or JSX. Use only real tools supplied by the host. Query/Mutation and @ToAssistant use the existing host permissions.`;
 await writeFile(resolve(out, 'original-prompt.txt'), openuiLibrary.prompt({ ...options, preamble: routing }));
 await writeFile(resolve(out, 'torah-prompt.txt'), torahLibrary.prompt({ ...options, preamble: routing + '\nTorah native additions: Title, Paragraph, SourceQuote, Comparison, Conclusion, Sources, FollowUps. Cite only real references supplied in context.' }));
+await writeFile(resolve(out, 'motion-prompt.txt'), motionLibrary.prompt({ ...options,
+  preamble: 'Native Hanlin Motion catalog. Use renderTarget=swiftui only. Keep prose in ordinary Markdown. ' +
+    'Use the original MotionLibrary components with real supplied data or user-controlled local preview values. ' +
+    'Never fabricate progress or status. All actions and bindings use the original host permission checks. ' +
+    'The complete original React catalog remains a separate profile. Native motion types: ' + motionNames.join(', ') }));
 await writeFile(resolve(out, 'catalog-manifest.json'), JSON.stringify({
   original: { id: 'openui.original', version: 1, components: Object.keys(openuiLibrary.components) },
   native: nativeComponentNames,
+  motion: { id: 'hanlin.motion', version: 1, components: Object.keys(motionLibrary.components) },
   torah: { id: 'hanlin.torah', version: 1, components: Object.keys(torahLibrary.components) },
   packages: JSON.parse(await readFile(resolve(dir, 'package.json'), 'utf8')).dependencies,
   invocationMetadata: { ...amendment.provenance, bridgeSHA256, runtimeModules },

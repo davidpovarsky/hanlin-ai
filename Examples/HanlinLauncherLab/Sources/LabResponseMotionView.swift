@@ -7,7 +7,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     case shortHebrew, shortEnglish, mixedDirection, longAnswer, markdown, table, code, math,
          unicode, links, rapidBursts, slowStream, longThinking, activityPhases, images, imagesOnly,
          empty, cancellation, history, custom
-    case openUI, openUIBusiness, openUITravel, openUIComparison, openUIBudget, openUIProject, openUIStudy
+    case openUIMotionOriginal, openUI, openUIBusiness, openUITravel, openUIComparison, openUIBudget, openUIProject, openUIStudy
     case a2uiForm, reasoningOnly, timingOnly, workPlan
     case activityWebSearch, activityComputer, activityTerminal, activityParallel,
          activityDelegation, activityApproval, activityFailure, activityCancellation, activityCreative, activityAll
@@ -32,6 +32,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .workPlan: "תוכנית עבודה · Work plan"
+        case .openUIMotionOriginal: "OpenUI · Original Motion Library"
         case .openUI: "OpenUI · native interactive tabs"
         case .openUIBusiness: "OpenUI · דשבורד עסקי"
         case .openUITravel: "OpenUI · תכנון חופשה"
@@ -70,6 +71,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     var text: String {
         switch self {
         case .workPlan: "This local demonstration shows a public work plan. Each status changes only when the corresponding presentation phase actually happens. No external model or tool is connected."
+        case .openUIMotionOriginal: LabMotionPrograms.answer
         case .openUI: LabRichFixtures.openUIAnswer
         case .openUIBusiness: LabRichFixtures.businessDashboard
         case .openUITravel: LabRichFixtures.tripPlanner
@@ -119,7 +121,7 @@ enum ResponseFixture: String, CaseIterable, Identifiable {
     var includesImages: Bool { self == .images || self == .imagesOnly }
     var defaults: (ChunkStyle, Double, Double) {
         switch self {
-        case .openUIBusiness, .openUITravel, .openUIComparison, .openUIBudget, .openUIProject, .openUIStudy:
+        case .openUIMotionOriginal, .openUIBusiness, .openUITravel, .openUIComparison, .openUIBudget, .openUIProject, .openUIStudy:
             return (.bursts, 15, 0.8)
         case .rapidBursts: return (.bursts, 20, 0.5)
         case .slowStream: return (.words, 450, 0.5)

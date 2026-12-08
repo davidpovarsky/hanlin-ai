@@ -329,10 +329,10 @@ final class LabSession {
         messages[index].agentRun = run
     }
 
-    private func newActivityState(for messageID: UUID) -> MessageOpenUIStateStore? {
+    private func newActivityState(for messageID: UUID, motion: Bool = false) -> MessageOpenUIStateStore? {
         // This is the original catalog, profile resolution and per-message state
         // store. It survives Sheet/Inspector remounts with the session.
-        guard let host = try? OpenUICatalogs.host(appID: "hanlin.launcher.lab"),
+        guard let host = try? OpenUICatalogs.host(appID: "hanlin.launcher.lab", motion: motion),
               let profile = try? ProfileResolver.resolve(host: host, conversationID: conversationID) else { return nil }
         return MessageOpenUIStateStore(snapshot: .init(identity: .init(
             appID: host.appID, conversationID: conversationID, messageID: messageID), profile: profile))
@@ -535,7 +535,7 @@ final class LabSession {
             }
             if currentPlanRequested { LabActivityReceipts.publishSamplePlan(in: &run,hebrew: currentPlanHebrew,now: started) }
             response.agentRun = run
-            response.activityState = newActivityState(for: response.id)
+            response.activityState = newActivityState(for: response.id, motion: fixture == .openUIMotionOriginal)
         }
     }
 
@@ -930,6 +930,7 @@ private struct LabExperimentRoot: View {
     @State private var hebrew = true
     @State private var showsLauncherLab = false
     @State private var showsPluginCenter = false
+    @State private var showsMotionCatalog = false
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var compactColumn: NavigationSplitViewColumn = .detail
 
@@ -1044,6 +1045,10 @@ private struct LabExperimentRoot: View {
                             Label(hebrew ? "הדגמות" : "Demos", systemImage: "sparkles.rectangle.stack")
                         }
                         .accessibilityIdentifier("motion-toggle-controls")
+                        Button { showsMotionCatalog = true } label: {
+                            Label(hebrew ? "קטלוג SwiftUI מקורי" : "Original SwiftUI catalog", systemImage: "square.grid.3x3")
+                        }
+                        .accessibilityIdentifier("lab-motion-catalog")
                         Button { showsPluginCenter = true } label: {
                             Label("Plugin Center", systemImage: "square.grid.2x2")
                         }
@@ -1135,6 +1140,14 @@ private struct LabExperimentRoot: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) {
                     Button(hebrew ? "סגור" : "Done") { remotePreview = nil }
                 } }
+            }
+        }
+        .sheet(isPresented: $showsMotionCatalog) {
+            NavigationStack {
+                LabMotionCatalog(hebrew: hebrew)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) {
+                        Button(hebrew ? "סגור" : "Done") { showsMotionCatalog = false }
+                    } }
             }
         }
         .fullScreenCover(isPresented: $showsPluginCenter) {

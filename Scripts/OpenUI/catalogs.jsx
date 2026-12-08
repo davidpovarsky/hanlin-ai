@@ -2,6 +2,7 @@ import React from 'react';
 import { z } from 'zod';
 import { defineComponent, action, useTriggerAction, useIsStreaming } from '@openuidev/react-lang';
 import { openuiLibrary } from '@openuidev/react-ui';
+import { motionDefinitions, motionNames } from './motion-catalog.jsx';
 
 export const nativeComponentNames = [
   'Stack', 'Card', 'CardHeader', 'InlineHeader', 'TextContent', 'MarkDownRenderer',
@@ -40,5 +41,11 @@ const FollowUps = defineComponent({ name: 'FollowUps', description: 'Suggested n
 
 // Original upstream components are retained; host additions are versioned here.
 export const torahLibrary = openuiLibrary.extend({ components: { add: [Title, Paragraph, SourceQuote, Comparison, Conclusion, Sources, FollowUps] } });
-export const libraries = { 'openui.original@1': openuiLibrary, 'hanlin.torah@1': torahLibrary };
+// Separate opt-in native catalog. Preserve the original React and Torah libraries.
+export const motionLibrary = openuiLibrary.extend({ components: {
+  add: motionDefinitions,
+  remove: Object.keys(openuiLibrary.components).filter(name => !nativeComponentNames.includes(name) && name !== 'Icon'),
+} });
+export { motionNames };
+export const libraries = { 'openui.original@1': openuiLibrary, 'hanlin.torah@1': torahLibrary, 'hanlin.motion@1': motionLibrary };
 export { openuiLibrary };

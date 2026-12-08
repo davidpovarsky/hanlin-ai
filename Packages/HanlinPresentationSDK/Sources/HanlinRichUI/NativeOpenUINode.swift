@@ -130,7 +130,11 @@ struct NativeOpenUINode: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
         Group {
-            if configuration.policy == .live, let custom = configuration.nativeComponent?(
+            if HanlinMotionOriginalNode.names.contains(type) {
+                HanlinMotionOriginalNode(element: .init(id: id, typeName: type, properties: props, isEnabled: enabled),
+                    actions: .init(read: { runtime.value(for: id, fallback: $0) },
+                        write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) }))
+            } else if configuration.policy == .live, let custom = configuration.nativeComponent?(
                 .init(id: id, typeName: type, properties: props, isEnabled: enabled),
                 .init(read: { runtime.value(for: id, fallback: $0) },
                       write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) })) {

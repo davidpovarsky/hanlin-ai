@@ -133,7 +133,7 @@ export class NativeRuntime {
       for (const [key, prop] of Object.entries(el.props)) {
         if (key === 'action') {
           this.actions.set(id, { action: prop, formName: form, label: el.props.label ?? el.props.title ?? el.props.name ?? '',
-            primaryButton: el.typeName === 'Button' && (el.props.variant ?? 'primary') === 'primary' });
+            primaryButton: (el.typeName === 'Button' || el.typeName === 'MotionDownload') && (el.props.variant ?? 'primary') === 'primary' });
           props.hasAction = true; continue;
         }
         props[key] = this.visit(prop, `${id}/${key}`, form);
@@ -142,7 +142,7 @@ export class NativeRuntime {
         this.actions.set(id, { action: undefined, formName: form, label: el.props.label ?? '',
           primaryButton: (el.props.variant ?? 'primary') === 'primary' });
       }
-      const fieldTypes = ['Input', 'TextArea', 'Select', 'DatePicker', 'Slider', 'CheckBoxGroup', 'RadioGroup', 'SwitchGroup', 'Chips', 'OptionCards', 'EditableTable'];
+      const fieldTypes = ['Input', 'TextArea', 'Select', 'DatePicker', 'Slider', 'CheckBoxGroup', 'RadioGroup', 'SwitchGroup', 'Chips', 'OptionCards', 'EditableTable', 'MotionRating'];
       if (fieldTypes.includes(el.typeName)) {
         const field = resolveStateField(el.props.name ?? id, el.props.value, this.store, this.context,
           name => unwrap(form ? this.store.get(form)?.[name] : this.store.get(name)),

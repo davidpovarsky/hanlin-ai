@@ -544,3 +544,33 @@ message and completed part, and appends the canonical follow-up plus actual
 form state to the existing composer draft. It does not send, call a model,
 execute a tool or acquire data. All example data is fictional; the fixtures
 exercise the SwiftUI catalog, not the React-only or live-host tool features.
+
+
+### Original Motion Library OpenUI catalog (candidate)
+
+Select **Original SwiftUI catalog** in the top-bar actions. The source
+inventory includes all 251 entries from Motion Lab 1.9.1 build 15 and
+retains 36 original family labels, source identifiers, and file hashes.
+The inventory is not an admission list. Ten source entries currently
+provide eleven native OpenUI adapters. Unmapped entries, reference
+samples, and sources requiring redistribution review do not offer an
+active preview.
+
+The **OpenUI · Original Motion Library** fixture streams the same
+components inside the conversation. Each preview is an actual OpenUI
+program evaluated by the bundled original runtime and rendered by the
+source-backed SwiftUI views; local controls do not call external tools.
+
+Host opt-in: `OpenUICatalogs.host(appID: ..., motion: true)` selects
+`hanlin.motion@1`, native-only. Existing original/Torah profiles and
+their prompts are unchanged. The new schema uses the original component
+definition and reactive binding mechanisms. The child Icon type is
+retained because the original ChipItem schema depends on it; no new
+standalone Icon renderer is advertised.
+
+Source provenance and exact MIT license:
+`Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/motion-source-inventory.json`
+and `MotionLibrary-LICENSE.txt`. Source files are copied byte-for-byte
+from the verified Motion Lab package (including prior RTL adaptations
+recorded in its ledger). This is not a claim that all 251 previews are
+integrated or visually accepted.

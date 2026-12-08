@@ -7,6 +7,12 @@ public enum OpenUICatalogs {
     /// Explicit new Maps opt-in; native-rich@1 retains its published Rich/Charts admission.
     public static let nativeRichMapsProfileReference = PresentationReference("hanlin.native-rich", version: 2)
 
+    /// Explicit versioned native-only profile. Older hosts and stored profiles
+    /// retain the exact original React/SwiftUI catalog and admission rules.
+    public static let motionProfileReference = PresentationReference("hanlin.motion", version: 1)
+    public static func motion() throws -> ComponentCatalogDescriptor {
+        try catalog("motion", prompt: "motion-prompt")
+    }
     public static func original() throws -> ComponentCatalogDescriptor { try catalog("original", prompt: "original-prompt") }
     public static func torah() throws -> ComponentCatalogDescriptor { try catalog("torah", prompt: "torah-prompt") }
 
@@ -17,7 +23,7 @@ public enum OpenUICatalogs {
         try await OpenUIComponentMetadataBundleCache.shared.metadata(for: reference)
     }
 
-    public static func host(appID: String, research: Bool = false, capabilities: Set<String> = []) throws -> HostPresentationDescriptor {
+    public static func host(appID: String, research: Bool = false, capabilities: Set<String> = [], motion: Bool = false) throws -> HostPresentationDescriptor {
         let original = try original()
         let torah = try torah()
         let standard = PresentationProfile(id: "hanlin.standard", shellID: "hanlin.standard",
@@ -30,8 +36,17 @@ public enum OpenUICatalogs {
         let nativeRichMaps = PresentationProfile(id: nativeRichMapsProfileReference.id,
             version: nativeRichMapsProfileReference.version, shellID: "hanlin.standard",
             catalogIDs: [original.reference], capabilities: capabilities)
-        return .init(appID: appID, defaultProfile: research ? scholar.reference : standard.reference,
-            availableProfiles: [standard, scholar, nativeRich, nativeRichMaps], catalogProviders: [original, torah],
+        var profiles = [standard, scholar, nativeRich, nativeRichMaps]
+        var catalogs = [original, torah]
+        if motion {
+            let descriptor = try self.motion()
+            catalogs.append(descriptor)
+            profiles.append(PresentationProfile(id: motionProfileReference.id, version: motionProfileReference.version,
+                shellID: "hanlin.standard", catalogIDs: [descriptor.reference], capabilities: capabilities,
+                renderTargets: [.swiftui]))
+        }
+        return .init(appID: appID, defaultProfile: motion ? motionProfileReference : research ? scholar.reference : standard.reference,
+            availableProfiles: profiles, catalogProviders: catalogs,
             shells: [.init(id: "hanlin.standard", title: "Hanlin"),
                      .init(id: "hanlin.research", title: "Research", usesSourcesSidebar: true)],
             hostCapabilities: capabilities)
@@ -51,13 +66,20 @@ public enum OpenUICatalogs {
         guard let directory = resourceDirectory else { throw CocoaError(.fileNoSuchFile) }
         let data = try Data(contentsOf: directory.appending(path: "catalog-manifest.json"))
         let manifest = try JSONDecoder().decode(CatalogManifest.self, from: data)
-        let item = key == "torah" ? manifest.torah : manifest.original
+        let item: CatalogManifest.Catalog
+        switch key {
+        case "motion":
+            guard let motion = manifest.motion else { throw CocoaError(.fileNoSuchFile) }
+            item = motion
+        case "torah": item = manifest.torah
+        default: item = manifest.original
+        }
         let instructions = try String(contentsOf: directory.appending(path: prompt + ".txt"), encoding: .utf8)
-        return .init(reference: .init(item.id, version: item.version), renderTargets: [.react, .swiftui],
+        return .init(reference: .init(item.id, version: item.version), renderTargets: key == "motion" ? [.swiftui] : [.react, .swiftui],
                      componentNames: item.components, modelInstructions: instructions)
     }
     private struct CatalogManifest: Decodable {
         struct Catalog: Decodable { let id: String; let version: Int; let components: [String] }
-        let original: Catalog; let torah: Catalog
+        let original: Catalog; let torah: Catalog; let motion: Catalog?
     }
 }

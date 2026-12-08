@@ -132,6 +132,11 @@ window.hanlinOpenUI = {
     const key = input.catalogID ?? 'openui.original@1';
     const library = libraries[key];
     if (!library) { report(`Catalog unavailable: ${key}`); return; }
+    if (key === 'hanlin.motion@1' && input.target !== 'swiftui') {
+      native?.dispose(); native = undefined; nativeChannel = undefined;
+      mounted?.unmount(); mounted = undefined; reactChannel = undefined;
+      report('The Motion catalog requires its original native SwiftUI components'); return;
+    }
     if (input.target === 'swiftui') {
       reactChannel = undefined;
       updateNative(input, key, library);
