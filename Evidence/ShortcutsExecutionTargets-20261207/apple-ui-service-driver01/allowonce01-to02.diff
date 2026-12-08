@@ -1,0 +1,20 @@
+--- apple-ui-allowonce-controller01.py
++++ apple-ui-allowonce-controller02.py
+@@ -26,7 +26,7 @@
+ assert all(sha(products/p)==h for p,h in qualification["candidateFiles"].items())
+ test=base/"itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+ assert sha(test)=="0d2878a67c0270b443a80b610315e96b0ce001d3156326562f230c155e096f32"
+-admission=base/"APPLE-UI-ALLOWONCE-ADMISSION01.json"
++admission=base/"APPLE-UI-ALLOWONCE-ADMISSION02.json"
+ if not admission.exists():
+  assert a.get("coldInstall") is False and a.get("resumeRetainedEditor") is True
+  priorResult=base/"shortcuts-apple-ui-selection01/RESULT.json"
+@@ -43,7 +43,7 @@
+  requiredDisk=(1+2+8)*1024**3
+  admitted=not collision and own[0]["state"]=="Booted" and current["pressureLevel"] in [1,2] and growth["swapUsedBytes"]<=0 and growth["swapouts"]<=0 and current["reclaimableBytesConservative"]>=requiredMemory and current["freeBytes"]>=requiredDisk
+  started=time.time()
+- receipt={"owner":"/root/miniapps_share","sourceCut":qualification["sourceCut"],"coordination":a["coordination"],"before":before,"current":current,"growth":growth,"requiredMemoryBytes":requiredMemory,"requiredDiskBytes":requiredDisk,"scopeCollision":collision,"ownDevice":own[0],"processes":processes,"admitted":admitted,"maximumBurstSeconds":360,"controllerStart":started,"controllerDeadline":started+360,"noJobCountGate":True}
++ receipt={"owner":"/root/miniapps_share","sourceCut":qualification["sourceCut"],"coordination":a["coordination"],"before":before,"current":current,"growth":growth,"requiredMemoryBytes":requiredMemory,"requiredDiskBytes":requiredDisk,"scopeCollision":collision,"ownDevice":own[0],"processes":processes,"admitted":admitted,"maximumBurstSeconds":180,"controllerStart":started,"controllerDeadline":started+180,"noJobCountGate":True}
+  admission.write_text(json.dumps(receipt,indent=2)+"\n")
+  assert admitted,receipt
+ else:

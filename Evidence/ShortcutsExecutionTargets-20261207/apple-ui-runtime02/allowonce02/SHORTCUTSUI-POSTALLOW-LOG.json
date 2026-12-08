@@ -1,0 +1,353 @@
+[{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "XAM shared observer connecting to %{public}@",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.dt.automationmode",
+  "category" : "Default",
+  "personaType" : -1,
+  "threadID" : 30341821,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "44D3AB8E-6030-3AAC-915B-334E5BD44612",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 14960,
+        "imageUUID" : "44D3AB8E-6030-3AAC-915B-334E5BD44612"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/System\/Library\/PrivateFrameworks\/AutomationMode.framework\/AutomationMode",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:14.115958+0100",
+  "machTimestamp" : 9027078876593,
+  "personaName" : "",
+  "eventMessage" : "XAM shared observer connecting to com.apple.dt.automationmode.reader",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 95902358831108,
+  "processID" : 21045,
+  "senderProgramCounter" : 14960,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s Queuing a dialog request: %@ for running context: %@",
+  "userID" : 501,
+  "activityIdentifier" : 135453706,
+  "subsystem" : "com.apple.shortcuts",
+  "category" : "BannerManager",
+  "personaType" : -1,
+  "threadID" : 30343763,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 44740,
+        "imageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:22.100412+0100",
+  "machTimestamp" : 9027270503479,
+  "personaName" : "",
+  "eventMessage" : "-[WFBannerManager showDialogRequest:runningContext:completionHandler:]_block_invoke_2 Queuing a dialog request: <WFShowActionInterfaceDialogRequest: 0x1157f5ea0, actionClassName: WFShareAction, classNamesByType: {\n    AppKit = WFShareActionAppKitUserInterface;\n    UIKit = WFShareActionUIKitUserInterface;\n}> for running context: <WFWorkflowRunningContext: 0x1157a80a0, id: 3E97E6B2-7731-40F5-8570-DAE40F674556, workflow id: 5D257AB1-14C9-473A-B53C-49BEB68E748A>",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 758130480971780,
+  "processID" : 21045,
+  "senderProgramCounter" : 44740,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s Deleting file on deallocation: %@",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.shortcuts",
+  "category" : "FileRepresentation",
+  "personaType" : -1,
+  "threadID" : 28025373,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "F87DF2D3-5BEF-3DD6-B323-331632076075",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 360372,
+        "imageUUID" : "F87DF2D3-5BEF-3DD6-B323-331632076075"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/ContentKit.framework\/ContentKit",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:23.078222+0100",
+  "machTimestamp" : 9027293970928,
+  "personaName" : "",
+  "eventMessage" : "-[WFFileRepresentation dealloc] Deleting file on deallocation: file:\/\/\/var\/tmp\/com.apple.WorkflowKit.BackgroundShortcutRunner\/com.apple.WorkflowKit.BackgroundShortcutRunner\/MiniApp%20Request.hanlin-share.json",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 4910760358123405316,
+  "processID" : 21045,
+  "senderProgramCounter" : 360372,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s Revoking access to security scoped URL: %@",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.shortcuts",
+  "category" : "FileRepresentation",
+  "personaType" : -1,
+  "threadID" : 28025373,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "F87DF2D3-5BEF-3DD6-B323-331632076075",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 360536,
+        "imageUUID" : "F87DF2D3-5BEF-3DD6-B323-331632076075"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/ContentKit.framework\/ContentKit",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:23.080150+0100",
+  "machTimestamp" : 9027294017201,
+  "personaName" : "",
+  "eventMessage" : "-[WFFileRepresentation dealloc] Revoking access to security scoped URL: file:\/\/\/var\/tmp\/com.apple.WorkflowKit.BackgroundShortcutRunner\/com.apple.WorkflowKit.BackgroundShortcutRunner\/MiniApp%20Request.hanlin-share.json",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 4910760517020418052,
+  "processID" : 21045,
+  "senderProgramCounter" : 360536,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Error",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s Failed to read file: %{error}@",
+  "userID" : 501,
+  "activityIdentifier" : 135453706,
+  "subsystem" : "com.apple.shortcuts",
+  "category" : "FileRepresentation",
+  "personaType" : -1,
+  "threadID" : 30343763,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "F87DF2D3-5BEF-3DD6-B323-331632076075",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 360816,
+        "imageUUID" : "F87DF2D3-5BEF-3DD6-B323-331632076075"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/ContentKit.framework\/ContentKit",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:23.228999+0100",
+  "machTimestamp" : 9027297589574,
+  "personaName" : "",
+  "eventMessage" : "-[WFFileRepresentation data] Failed to read file: Error Domain=NSCocoaErrorDomain Code=260 \"The file “MiniApp Request.hanlin-share.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=\/var\/tmp\/com.apple.WorkflowKit.BackgroundShortcutRunner\/com.apple.WorkflowKit.BackgroundShortcutRunner\/MiniApp Request.hanlin-share.json, NSURL=file:\/\/\/var\/tmp\/com.apple.WorkflowKit.BackgroundShortcutRunner\/com.apple.WorkflowKit.BackgroundShortcutRunner\/MiniApp%20Request.hanlin-share.json, NSUnderlyingError=0x115428000 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 4910760714588983300,
+  "processID" : 21045,
+  "senderProgramCounter" : 360816,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Fault",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}@: Warning: Exception caught during invocation of selector %{public}s, dropping incoming message and invalidating the connection.\nException: %{public}@\n%{public}@",
+  "userID" : 501,
+  "activityIdentifier" : 144490048,
+  "subsystem" : "com.apple.Foundation",
+  "category" : "xpc.exceptions",
+  "personaType" : -1,
+  "threadID" : 30343763,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "CDDBF2AA-AEE1-3CE4-852F-304E1A7037FE",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 1986016,
+        "imageUUID" : "CDDBF2AA-AEE1-3CE4-852F-304E1A7037FE"
+      },
+      {
+        "imageOffset" : 1992444,
+        "imageUUID" : "CDDBF2AA-AEE1-3CE4-852F-304E1A7037FE"
+      },
+      {
+        "imageOffset" : 1989852,
+        "imageUUID" : "CDDBF2AA-AEE1-3CE4-852F-304E1A7037FE"
+      },
+      {
+        "imageOffset" : 72240,
+        "imageUUID" : "451BC623-2979-353A-835B-43E57806E2AB"
+      },
+      {
+        "imageOffset" : 79764,
+        "imageUUID" : "451BC623-2979-353A-835B-43E57806E2AB"
+      },
+      {
+        "imageOffset" : 114676,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 126080,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 41816,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 130364,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 41816,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 45256,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 90068,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 87836,
+        "imageUUID" : "D159819F-C0E6-3F2D-831B-596A68AC54C0"
+      },
+      {
+        "imageOffset" : 11388,
+        "imageUUID" : "08833BEC-E49C-31B7-85FD-6EF2BAC2B425"
+      },
+      {
+        "imageOffset" : 6780,
+        "imageUUID" : "08833BEC-E49C-31B7-85FD-6EF2BAC2B425"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/Foundation.framework\/Foundation",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:23.254856+0100",
+  "machTimestamp" : 9027298210134,
+  "personaName" : "",
+  "eventMessage" : "<NSXPCConnection: 0x1157a90e0> connection from pid 92197 on anonymousListener or serviceListener: Warning: Exception caught during invocation of selector showWithArchivedItems:isContentManaged:extensionBundleIdentifier:extensionPointIdentifier:completionHandler:, dropping incoming message and invalidating the connection.\nException: data parameter is nil\ndata parameter is nil\n(\n\t0   CoreFoundation                      0x00000001c02896e8 __exceptionPreprocess + 172\n\t1   libobjc.A.dylib                     0x00000001c008194c objc_exception_throw + 72\n\t2   Foundation                          0x00000001c06366d8 +[NSJSONSerialization writeJSONObject:toStream:options:error:] + 0\n\t3   ContentKit                          0x00000002040a4d34 -[WFDictionaryContentItem generateObjectRepresentationForClass:options:error:] + 652\n\t4   ContentKit                          0x000000020414a918 -[WFContentItem generateObjectRepresentationsForClass:options:error:] + 36\n\t5   ContentKit                          0x000000020414a820 -[WFContentItem generateRepresentationsForType:options:error:] + 188\n\t6   ContentKit                          0x0000000204149c90 -[WFContentItem _getRepresentationsForType:options:error:] + 280\n\t7   ContentKit                          0x0000000204149d94 -[WFContentItem getRepresentationsForType:options:error:] + 120\n\t8   ContentKit                          0x0000000204149f88 -[WFContentItem getRepresentationsForType:error:] + 72\n\t9   ContentKit                          0x00000002040a49e8 -[WFDictionaryContentItem dictionary] + 76\n\t10  ContentKit                          0x00000002040a4a44 -[WFDictionaryContentItem preferredFileType] + 28\n\t11  WorkflowUICore                      0x0000000100e75b50 -[WFContentItem(Previewing) prepareForPresentationWithCompletionHandler:] + 196\n\t12  ActionKitUI                         0x00000001010dc460 -[WFShareActionUIKitUserInterface prewarmInput:completion:] + 248\n\t13  ActionKitUI                         0x00000001010dc148 __143-[WFShareActionUIKitUserInterface showWithArchivedItems:isContentManaged:extensionBundleIdentifier:extensionPointIdentifier:completionHandler:]_block_invoke + 140\n\t14  ContentKit                          0x0000000204154adc __102+[NSKeyedUnarchiver(WFFileCoder) wf_securelyUnarchiveObjectWithData:allowedClasses:completionHandler:]_block_invoke + 56\n\t15  ContentKit                          0x0000000204154a08 +[NSKeyedUnarchiver(WFFileCoder) wf_securelyUnarchiveObjectWithData:allowedClasses:completionHandler:] + 336\n\t16  ActionKitUI                         0x00000001010dbf9c -[WFShareActionUIKitUserInterface showWithArchivedItems:isContentManaged:extensionBundleIdentifier:extensionPointIdentifier:completionHandler:] + 248\n\t17  CoreFoundation                      0x00000001c0290000 __invoking___ + 144\n\t18  CoreFoundation                      0x00000001c028d1d4 -[NSInvocation invoke] + 276\n\t19  Foundation                          0x00000001c069e040 __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT__ + 12\n\t20  Foundation                          0x00000001c069e558 -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1200\n\t21  Foundation                          0x00000001c06a06fc message_handler_message + 84\n\t22  Foundation                          0x00000001c069fcdc message_handler + 132\n\t23  libxpc.dylib                        0x00000001c0114a30 _xpc_connection_call_event_handler + 72\n\t24  libxpc.dylib                        0x00000001c0116794 _xpc_connection_mach_event + 1060\n\t25  libdispatch.dylib                   0x00000001e673fff4 _dispatch_client_callout4 + 12\n\t26  libdispatch.dylib                   0x00000001e6742c80 _dispatch_mach_msg_invoke + 608\n\t27  libdispatch.dylib                   0x00000001e672e358 _dispatch_lane_serial_drain + 304\n\t28  libdispatch.dylib                   0x00000001e6743d3c _dispatch_mach_invoke + 492\n\t29  libdispatch.dylib                   0x00000001e672e358 _dispatch_lane_serial_drain + 304\n\t30  libdispatch.dylib                   0x00000001e672f0c8 _dispatch_lane_invoke + 396\n\t31  libdispatch.dylib                   0x00000001e6739fd4 _dispatch_root_queue_drain_deferred_wlh + 288\n\t32  libdispatch.dylib                   0x00000001e673971c _dispatch_workloop_worker_thread + 692\n\t33  libsystem_pthread.dylib             0x0000000100c2ec7c _pthread_wqthread + 288\n\t34  libsystem_pthread.dylib             0x0000000100c2da7c start_wqthread + 8\n)",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 92021757879587076,
+  "processID" : 21045,
+  "senderProgramCounter" : 1986016,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s",
+  "userID" : 501,
+  "activityIdentifier" : 135453706,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 30343763,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "50D73769-A0A5-3256-8477-18B4323B5D09",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 1105668,
+        "imageUUID" : "50D73769-A0A5-3256-8477-18B4323B5D09"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/CoreFoundation",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:23.329871+0100",
+  "machTimestamp" : 9027300010496,
+  "personaName" : "",
+  "eventMessage" : "*** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: 'data parameter is nil'\n*** First throw call stack:\n(\n\t0   CoreFoundation                      0x00000001c02896e8 __exceptionPreprocess + 172\n\t1   libobjc.A.dylib                     0x00000001c008194c objc_exception_throw + 72\n\t2   Foundation                          0x00000001c06366d8 +[NSJSONSerialization writeJSONObject:toStream:options:error:] + 0\n\t3   ContentKit                          0x00000002040a4d34 -[WFDictionaryContentItem generateObjectRepresentationForClass:options:error:] + 652\n\t4   ContentKit                          0x000000020414a918 -[WFContentItem generateObjectRepresentationsForClass:options:error:] + 36\n\t5   ContentKit                          0x000000020414a820 -[WFContentItem generateRepresentationsForType:options:error:] + 188\n\t6   ContentKit                          0x0000000204149c90 -[WFContentItem _getRepresentationsForType:options:error:] + 280\n\t7   ContentKit                          0<…>",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 9233943858352816132,
+  "processID" : 21045,
+  "senderProgramCounter" : 1105668,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Consumed sandbox extension; path = [%s], handle = %lld",
+  "userID" : 501,
+  "activityIdentifier" : 144493504,
+  "subsystem" : "com.apple.containermanager",
+  "category" : "sandbox",
+  "personaType" : -1,
+  "threadID" : 30346318,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0B0FFBE2-A590-3280-89D9-746625617666",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 120612,
+        "imageUUID" : "0B0FFBE2-A590-3280-89D9-746625617666"
+      }
+    ]
+  },
+  "bootUUID" : "4FAF683E-6755-485D-ADF4-B670B69F9805",
+  "processImagePath" : "\/private\/var\/run\/com.apple.security.cryptexd\/mnt\/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/iOS 27.2.simruntime\/Contents\/Resources\/RuntimeRoot\/Applications\/ShortcutsUI.app\/ShortcutsUI",
+  "senderImagePath" : "\/usr\/lib\/system\/libsystem_containermanager.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-08 01:22:27.072335+0100",
+  "machTimestamp" : 9027389829629,
+  "personaName" : "",
+  "eventMessage" : "Consumed sandbox extension; path = [\/Users\/m1\/Library\/Developer\/CoreSimulator\/Devices\/1BD85C21-37D8-42FB-85A8-369C6D01FE63\/data\/Containers\/Shared\/AppGroup\/53F4B5F1-B8B3-4D61-99D0-B5E9C8DFCC02], handle = 0",
+  "processImageUUID" : "792BF44E-85AA-3A06-B65C-15360A22CB64",
+  "traceID" : 5943548049820549124,
+  "processID" : 22903,
+  "senderProgramCounter" : 120612,
+  "parentActivityIdentifier" : 0
+}]

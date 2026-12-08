@@ -1,0 +1,63 @@
+{
+  "at": 1796689124.4975832,
+  "foreignPreviousPIDs": {
+    "code": 1,
+    "out": "",
+    "err": ""
+  },
+  "ownedRunProcess": {
+    "code": 1,
+    "out": "",
+    "err": ""
+  },
+  "appleKnownProcesses": {
+    "code": 0,
+    "out": "21045  6785 21045 05:29:55 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/ShortcutsUI.app/ShortcutsUI\n28064  6785 28064 03:18:55 /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6fcOXU/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app/Shortcuts\n",
+    "err": ""
+  },
+  "before": {
+    "at": 1796689120.626274,
+    "pressureLevel": 1,
+    "swapUsedBytes": 7032012800.0,
+    "swapouts": 22853689,
+    "pageouts": 2872387,
+    "reclaimableBytesConservative": 2801696768,
+    "freeBytes": 34392309760
+  },
+  "current": {
+    "at": 1796689123.7031791,
+    "pressureLevel": 1,
+    "swapUsedBytes": 7032012800.0,
+    "swapouts": 22853689,
+    "pageouts": 2872496,
+    "reclaimableBytesConservative": 3844816896,
+    "freeBytes": 34176086016
+  },
+  "growth": {
+    "swapUsedBytes": 0.0,
+    "swapouts": 0,
+    "pageouts": 109
+  },
+  "uidCount": 2421,
+  "globalCount": 2617,
+  "limits": {
+    "kern.maxproc": 4000,
+    "kern.maxprocperuid": 2666
+  },
+  "headroomPass": false,
+  "resourcePass": true,
+  "ownDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+    "dataPathSize": 3647254528,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "lastUsedAt": "2026-12-07T15:48:24Z",
+    "isAvailable": true,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Shortcuts-3be487f3-native"
+  },
+  "expiry": 1796689626.047666,
+  "latest360WindowStart": 1796689266.047666,
+  "noNativeOrUIStarted": true
+}

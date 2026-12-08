@@ -1,0 +1,20 @@
+{
+  "at": 1796689535.924577,
+  "args": [
+    "xcrun",
+    "simctl",
+    "spawn",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "log",
+    "show",
+    "--last",
+    "6m",
+    "--style",
+    "json",
+    "--predicate",
+    "process == \"ShortcutsUI\" AND (eventMessage CONTAINS[c] \"exception\" OR eventMessage CONTAINS[c] \"abort\" OR eventMessage CONTAINS[c] \"share\" OR eventMessage CONTAINS[c] \"dictionary\")"
+  ],
+  "code": 0,
+  "stderr": "getpwuid_r did not find a match for uid 501\n",
+  "sha256": "2b3d69cdf2797a85a95866b4006d941212c52096f274696fa8287c152d313f4e"
+}

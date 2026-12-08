@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "label": "Actual AllowOnce02 permission and Apple Share prewarm failure; roundtrip NOT_COMPLETED",
+  "payloads": [
+    {
+      "path": "allowonce02/CURRENT-POSTALLOW.json",
+      "bytes": 990,
+      "mode": 420,
+      "sha256": "1eee1180bec4756da5f5aec4931f136c2bb5870d35821caa0abd29d8a7a8d9e4",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/CURRENT-POSTALLOW.json"
+    },
+    {
+      "path": "allowonce02/DEVICE-HANDOFF-LOWER19.json",
+      "bytes": 1301,
+      "mode": 420,
+      "sha256": "7b78d0ad918b0d20a9ec2c78e20603d421530c5f388fe4b933ce63c235657e74",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/DEVICE-HANDOFF-LOWER19.json"
+    },
+    {
+      "path": "allowonce02/EXACT-INVOCATION-STATE.json",
+      "bytes": 52347,
+      "mode": 420,
+      "sha256": "73ae810bc3c05d1c6f3f4d9b293ca903276777bbebf09f18cfee831089d5d9a7",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/EXACT-INVOCATION-STATE.json"
+    },
+    {
+      "path": "allowonce02/OWNED-DEVICE-SHUTDOWN.json",
+      "bytes": 870,
+      "mode": 420,
+      "sha256": "4629dc152280d75738fe523915af0be844621b0c938ca88e8070dafbdeb9688a",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/OWNED-DEVICE-SHUTDOWN.json"
+    },
+    {
+      "path": "allowonce02/PREPARATION.json",
+      "bytes": 206186,
+      "mode": 420,
+      "sha256": "69e37e75664d3ea905d501ba5397cae12e1f7cad5f9be50914e639760b009ff9",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/PREPARATION.json"
+    },
+    {
+      "path": "allowonce02/RECORDING-RUNNING.json",
+      "bytes": 420,
+      "mode": 420,
+      "sha256": "625680a13bedaa2b1f15190890d1a4776ded2ceec6f31b42ebe95e045d6d696e",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/RECORDING-RUNNING.json"
+    },
+    {
+      "path": "allowonce02/RECORDING.json",
+      "bytes": 634,
+      "mode": 420,
+      "sha256": "67cecccf7b0682589430a46c50751c1e0140a39b422a7861dfae7a642337ca5b",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/RECORDING.json"
+    },
+    {
+      "path": "allowonce02/RESULT.json",
+      "bytes": 5175,
+      "mode": 420,
+      "sha256": "ee58fea5d6de1bc7b25131092c1f40d40b0b8766896b436933acb07fea8ce011",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/RESULT.json"
+    },
+    {
+      "path": "allowonce02/RUNNING.json",
+      "bytes": 953,
+      "mode": 420,
+      "sha256": "1e23a3a644989bd64e87ebe55f9f0fc67816553f6c68151a101a47ae115dc75a",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/RUNNING.json"
+    },
+    {
+      "path": "allowonce02/SHORTCUTSUI-POSTALLOW-LOG-EXECUTION.json",
+      "bytes": 575,
+      "mode": 420,
+      "sha256": "16beb2ac3e11010a3f715b2b688d8ea217cc22cd794941fc0c0364a2586844af",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/SHORTCUTSUI-POSTALLOW-LOG-EXECUTION.json"
+    },
+    {
+      "path": "allowonce02/SHORTCUTSUI-POSTALLOW-LOG.json",
+      "bytes": 20830,
+      "mode": 420,
+      "sha256": "2b3d69cdf2797a85a95866b4006d941212c52096f274696fa8287c152d313f4e",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/SHORTCUTSUI-POSTALLOW-LOG.json"
+    },
+    {
+      "path": "allowonce02/SHUTDOWN-READINESS.json",
+      "bytes": 261,
+      "mode": 420,
+      "sha256": "1f050cd7c5980c69687172a2f769a80249eba51b224aa73b32bfc1b196ea4284",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/SHUTDOWN-READINESS.json"
+    },
+    {
+      "path": "allowonce02/SYSTEM-OPERATIONS.json",
+      "bytes": 448,
+      "mode": 420,
+      "sha256": "ba2712dbd26acfffdf25b4a5bf6149a7130f8074623f9e9b5a6b5ad83eccfc55",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/SYSTEM-OPERATIONS.json"
+    },
+    {
+      "path": "allowonce02/XCRESULT-SUMMARY-EXECUTION.json",
+      "bytes": 326,
+      "mode": 420,
+      "sha256": "af14ebf1d360b2d30edecad8490baa0f76888baa51b01c1ff3e9b8d173a56818",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/XCRESULT-SUMMARY-EXECUTION.json"
+    },
+    {
+      "path": "allowonce02/XCRESULT-SUMMARY.json",
+      "bytes": 1041,
+      "mode": 420,
+      "sha256": "9d9a2eed956cada56d1a9202af4b78d6eda102f6689f3b68d72200ce5005cca5",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/XCRESULT-SUMMARY.json"
+    },
+    {
+      "path": "allowonce02/attachments/1183BCEF-ACBF-434C-B435-C8EF6BD352E4.txt",
+      "bytes": 12557,
+      "mode": 420,
+      "sha256": "4de88bb26181a202d2d7ac1640a03bfe59cb41f9930fe3ced94e0227b3536da1",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/attachments/1183BCEF-ACBF-434C-B435-C8EF6BD352E4.txt"
+    },
+    {
+      "path": "allowonce02/attachments/133F7A9B-C2D0-4C66-B73E-F74BC53C41D6.txt",
+      "bytes": 30097,
+      "mode": 420,
+      "sha256": "eed96f00401e36e7c42a942342ebda14eebb3fa4a5247cc6980adad1d5a1efa6",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/attachments/133F7A9B-C2D0-4C66-B73E-F74BC53C41D6.txt"
+    },
+    {
+      "path": "allowonce02/attachments/7A3D98D4-75EB-49C9-90E3-AB89D2F74ECD.txt",
+      "bytes": 12624,
+      "mode": 420,
+      "sha256": "0f4aee7171cda0d35c68f41c066a70b536f8e7066c7073568e46fed6c3847bf2",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/attachments/7A3D98D4-75EB-49C9-90E3-AB89D2F74ECD.txt"
+    },
+    {
+      "path": "allowonce02/attachments/AA3FE2AD-1C1D-4BF4-A43F-A338B642C05F.txt",
+      "bytes": 7711,
+      "mode": 420,
+      "sha256": "a3a1a3c19e5d7c3e99d489e80544fb071c5cb3b7ff656f9ec46ac8268faf72a6",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/attachments/AA3FE2AD-1C1D-4BF4-A43F-A338B642C05F.txt"
+    },
+    {
+      "path": "allowonce02/attachments/manifest.json",
+      "bytes": 4084,
+      "mode": 420,
+      "sha256": "a941b247492a1dc94e94059f8ce3c3fbf53da7c92ccc73a7567c972e414af4f5",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/attachments/manifest.json"
+    },
+    {
+      "path": "allowonce02/recording.log",
+      "bytes": 343,
+      "mode": 420,
+      "sha256": "7b8e18aa936dd9fe2a5f0b916ac78c4cd5383a8a435b96b89ba71597ecdddf9a",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/recording.log"
+    },
+    {
+      "path": "allowonce02/runner.py",
+      "bytes": 15945,
+      "mode": 420,
+      "sha256": "d93bb730d6c0839b644914beb92c7820a16b6d6805c9aa93e37f9838fd2ebc41",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/runner.py"
+    },
+    {
+      "path": "allowonce02/test.log",
+      "bytes": 67542,
+      "mode": 420,
+      "sha256": "626483b0dd470c3c80264f14bb0fe64f716414faa7f0f71976bacab35f8b9879",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/test.log"
+    },
+    {
+      "path": "ALLOWONCE-LIVE-FENCES02.json",
+      "bytes": 704,
+      "mode": 420,
+      "sha256": "bf32cace6cfff2bd98bb4cf9e97d323fae964c9f0668d46ae3e45e6babe15007",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/ALLOWONCE-LIVE-FENCES02.json"
+    },
+    {
+      "path": "ALLOWONCE-READONLY-CHECKPOINT02.json",
+      "bytes": 2153,
+      "mode": 420,
+      "sha256": "ee462e28bc928ae74178735d7e3919b80f26ff54707e8ce478ac0404781d571d",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/ALLOWONCE-READONLY-CHECKPOINT02.json"
+    },
+    {
+      "path": "APPLE-UI-ALLOWONCE-ADMISSION02.json",
+      "bytes": 2686,
+      "mode": 420,
+      "sha256": "b22f2f9af6904ee3dafe190c33030d3a5bce02ce26f1c3a66c6be48b0083fbcd",
+      "source": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/APPLE-UI-ALLOWONCE-ADMISSION02.json"
+    },
+    {
+      "path": "RETAINED-MEDIA.json",
+      "bytes": 1523,
+      "mode": 420,
+      "sha256": "1806c84fc7aaf875616903a4ad0518e5d28d1fbfe55b70b800d90306690c1974",
+      "source": "inventory of retained original files; no restoration claim"
+    },
+    {
+      "path": "RETAINED-XCRESULT.json",
+      "bytes": 13122,
+      "mode": 420,
+      "sha256": "c183b0ca1043d311109c460719d5f1cd40f792ac5d6fd6a0f754c795c7fe9dd1",
+      "source": "inventory of retained original files; no restoration claim"
+    }
+  ],
+  "scope": "Text payloads transferred; original video/screens/xcresult retained only on Mac; no archive custody or restoration claimed"
+}
