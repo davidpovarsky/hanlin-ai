@@ -1,0 +1,21 @@
+{
+  "kind": "FROZEN_PRIOR_R2_DIAGNOSIS_METADATA",
+  "readerScript": "from pathlib import Path\nimport subprocess,json,hashlib\nroot=Path(\"/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81\");prefix=\"docs/runtime/linux/simulator-0804-r2-cache-diagnosis-20261208\"\ncommit=subprocess.run([\"git\",\"rev-parse\",\"f7a1c19c\"],cwd=str(root),capture_output=True,check=True,timeout=10).stdout.decode().strip()\nraw=subprocess.run([\"git\",\"ls-tree\",\"-r\",\"-z\",commit,\"--\",prefix],cwd=str(root),capture_output=True,check=True,timeout=10).stdout\nif len(raw)>16384:raise RuntimeError(\"tree bound\")\nrows=[]\nfor r in raw.split(b\"\\0\"):\n if not r:continue\n m,n=r.split(b\"\\t\",1);mode,kind,oid=m.decode().split();p=root/n.decode()\n if kind!=\"blob\" or mode not in (\"100644\",\"100755\") or p.is_symlink() or not p.is_file() or p.stat().st_size>262144:raise RuntimeError(\"file bound/type\")\n b=p.read_bytes()\n if hashlib.sha1((\"blob \"+str(len(b))+\"\\0\").encode()+b).hexdigest()!=oid:raise RuntimeError(\"frozen blob mismatch\")\n rows.append({\"path\":n.decode(),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"gitBlob\":oid})\nprint(json.dumps({\"schema\":1,\"commit\":commit,\"scope\":\"Frozen diagnosis text metadata only; no donor/owned cache probing or Git repository validation.\",\"files\":rows},sort_keys=True))",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_736ee6cfaaf14205ae4e69017c0be894/script.py"
+    ],
+    "output": "{\"commit\": \"f7a1c19c66dc5d0a4c5c8087b583cf03581bff29\", \"files\": [{\"bytes\": 1408, \"gitBlob\": \"2970a1f0d3094f5098fc8c07b9eec055760b52e7\", \"path\": \"docs/runtime/linux/simulator-0804-r2-cache-diagnosis-20261208/README.md\", \"sha256\": \"f0984ab34f108080c5058418d8e7a611b8a109ebf447969bc9f694aec908084c\"}, {\"bytes\": 7275, \"gitBlob\": \"576e6be240ab8666298b0be9101b786aec07bf7d\", \"path\": \"docs/runtime/linux/simulator-0804-r2-cache-diagnosis-20261208/analysis.json\", \"sha256\": \"9d3a767d81a6d8dcb992d9b51d6f4bd900173c90adce5f13d2ac9d3e5f211e3c\"}, {\"bytes\": 5418, \"gitBlob\": \"057b72a7a03306c1f8e8f24c0456607a4efd1348\", \"path\": \"docs/runtime/linux/simulator-0804-r2-cache-diagnosis-20261208/frozen-staging-source.json\", \"sha256\": \"0b1641b91cccd5159ee579b95c12f4ad0eae5131cf8e9ec2f2b71a511a5ca71e\"}, {\"bytes\": 777, \"gitBlob\": \"0dd352b5902b06dba6d6af9eea61ece940b7a418\", \"path\": \"docs/runtime/linux/simulator-0804-r2-cache-diagnosis-20261208/manifest.json\", \"sha256\": \"9763f20ce1cbfee45365ded7348a18d4d9f819c0c1b5c2f478d28cbe72cacfc6\"}, {\"bytes\": 27074, \"gitBlob\": \"52f14008ae229905153dc0effcb8334fe16dc477\", \"path\": \"docs/runtime/linux/simulator-0804-r2-cache-diagnosis-20261208/observation.json\", \"sha256\": \"9189ba849f76296f4f0785907bd9e98aaa40a1c5cc1f661003262488ed8872dc\"}], \"schema\": 1, \"scope\": \"Frozen diagnosis text metadata only; no donor/owned cache probing or Git repository validation.\"}",
+    "duration": 0.11,
+    "returncode": 0
+  }
+}
+
