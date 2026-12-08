@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_vmm_benchmark.DeadlineCleanupControls",
+    "test_vmm_benchmark.SharedCancellationControls"
+  ],
+  "controlsActuallyRun": 5,
+  "durationSeconds": 0.7077271249999999,
+  "exit": 0,
+  "nativeBuildOrExecution": false,
+  "previous27ControlsUnchangedAST": true,
+  "previousControlsNotRerun": true,
+  "schema": 1,
+  "sourceSHA256": {
+    "test_vmm_benchmark.py": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606",
+    "vmm_benchmark_driver.py": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "startedAt": "2026-12-08T16:43:29.433876+00:00",
+  "stderrSHA256": "24aa8d3d6fc9e2ee945c720771def35f49cb1492197b52203e58b50213a50edb",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

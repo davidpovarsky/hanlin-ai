@@ -3,9 +3,13 @@ import base64
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
+import threading
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 import vmm_benchmark_driver as b
 
@@ -210,6 +214,120 @@ class CampaignAndCustodyControls(unittest.TestCase):
             work, root, inode, owner, receipt = self.with_root(temp)
             (root / 'redirect').symlink_to(receipt)
             with self.assertRaises(RuntimeError): b.storage(root)
+
+
+class DeadlineCleanupControls(unittest.TestCase):
+    def test_campaign_alarm_during_shared_finally_preserves_cleanup_and_prevents_replay(self):
+        window = b.CampaignWindow(600, clock=lambda: 590)
+        events = []
+        def guarded(command, work, environment, timeout, stem, *, cancellation_requested):
+            self.assertEqual(timeout, 10)
+            self.assertIsNone(cancellation_requested())
+            try:
+                events.append('owned-call')
+            finally:
+                events.append('identity-cleanup-start')
+                window.alarm()
+                self.assertEqual(cancellation_requested(), 'campaign_deadline')
+                events.append('identity-cleanup-finished')
+            return {'exit': 0}
+        with self.assertRaises(b.CampaignDeadline):
+            window.invoke(guarded, [], None, {}, 45, 'injected-alarm')
+        self.assertEqual(events, ['owned-call', 'identity-cleanup-start', 'identity-cleanup-finished'])
+        self.assertTrue(window.expired)
+        self.assertFalse(window.inside_owned_call)
+        with self.assertRaises(b.CampaignDeadline):
+            window.invoke(guarded, [], None, {}, 45, 'forbidden-replacement')
+        self.assertEqual(len(events), 3)
+
+    def test_sigterm_during_shared_finally_preserves_cleanup_and_prevents_next_operation(self):
+        window = b.CampaignWindow(float('inf'), clock=lambda: 0)
+        events = []
+        def guarded(command, work, environment, timeout, stem, *, cancellation_requested):
+            self.assertEqual(timeout, 180)
+            self.assertIsNone(cancellation_requested())
+            try:
+                events.append('owned-build')
+            finally:
+                events.append('identity-cleanup-start')
+                window.terminate()
+                self.assertEqual(cancellation_requested(), 'SIGTERM')
+                events.append('identity-cleanup-finished')
+            raise RuntimeError('owned operation exited before a resource sample')
+        with self.assertRaises(KeyboardInterrupt):
+            window.invoke(guarded, [], None, {}, 180, 'injected-termination')
+        self.assertEqual(events, ['owned-build', 'identity-cleanup-start', 'identity-cleanup-finished'])
+        self.assertTrue(window.termination_requested)
+        self.assertFalse(window.inside_owned_call)
+        with self.assertRaises(KeyboardInterrupt):
+            window.invoke(guarded, [], None, {}, 180, 'forbidden-next-operation')
+        self.assertEqual(len(events), 3)
+
+
+class SharedCancellationControls(unittest.TestCase):
+    def guard_fixture(self, callback):
+        """Actual monitor logic; all process/telemetry/signalling endpoints are fakes."""
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp); (work / 'receipts').mkdir()
+            process = SimpleNamespace(pid=987654)
+            owner = {'pid': process.pid, 'ppid': os.getpid(), 'pgid': process.pid,
+                     'started': 'pure-control-start', 'rss_bytes': 1024, 'command': 'pure-control-no-process'}
+            table = {process.pid: owner}
+            observed, cleaned = threading.Event(), threading.Event()
+            def pressure():
+                observed.set()
+                return {'free_percent': 80}
+            def cleanup(launched, identity, known):
+                self.assertIs(launched, process)
+                self.assertEqual(identity, owner)
+                table.clear(); cleaned.set()
+                return {'complete': True, 'scope': 'pure fake endpoints; no process signals'}
+            def invoke(command, workspace, environment, timeout, stem, *, on_start):
+                (work / 'receipts' / (stem + '-running.json')).write_text(json.dumps({'owned_pid': process.pid}))
+                on_start(process)
+                if callback is not None:
+                    self.assertTrue(cleaned.wait(2), 'existing monitor did not promptly observe cancellation')
+                    raise RuntimeError('pure injected process cancellation')
+                self.assertTrue(observed.wait(2), 'default monitor did not sample')
+                table.clear()
+                return {'exit': 0}
+            with mock.patch.object(b.vmm, 'processes', side_effect=lambda **kwargs: dict(table)), \
+                 mock.patch.object(b.vmm, 'allocated_bytes', return_value=0), \
+                 mock.patch.object(b.vmm.shutil, 'disk_usage', return_value=SimpleNamespace(free=10 * b.vmm.GiB)), \
+                 mock.patch.object(b.vmm, 'memory_pressure', side_effect=pressure), \
+                 mock.patch.object(b.vmm, 'cleanup_owned', side_effect=cleanup) as cleanup_mock, \
+                 mock.patch.object(b.vmm.poc, 'invoke', side_effect=invoke):
+                if callback is None:
+                    result = b.vmm.guarded_invoke([], work, {}, 45, 'control')
+                    self.assertEqual(result, {'exit': 0})
+                    cleanup_mock.assert_not_called()
+                else:
+                    with self.assertRaisesRegex(RuntimeError, 'pure injected process cancellation'):
+                        b.vmm.guarded_invoke([], work, {}, 45, 'control', cancellation_requested=callback)
+                    cleanup_mock.assert_called_once()
+            return json.loads((work / 'receipts/control-resource-summary.json').read_text())
+
+    def test_monitor_observes_signal_request_and_uses_existing_owned_cleanup(self):
+        result = self.guard_fixture(lambda: 'SIGTERM')
+        self.assertEqual(result['reason'], 'caller_cancellation_requested')
+        self.assertEqual(result['caller_cancellation_request'], 'SIGTERM')
+        self.assertTrue(result['thread_closed'])
+        self.assertTrue(result['cleanup']['complete'])
+
+    def test_callback_error_fails_closed_through_existing_owned_cleanup(self):
+        def error():
+            raise ValueError('injected callback failure')
+        result = self.guard_fixture(error)
+        self.assertEqual(result['reason'], 'caller_cancellation_callback_error')
+        self.assertIn('injected callback failure', result['caller_cancellation_callback_error'])
+        self.assertTrue(result['cleanup']['complete'])
+
+    def test_default_none_preserves_original_monitor_without_caller_cancellation(self):
+        result = self.guard_fixture(None)
+        self.assertIsNone(result['reason'])
+        self.assertGreater(result['samples'], 0)
+        self.assertNotIn('caller_cancellation_request', result)
+        self.assertNotIn('caller_cancellation_callback_error', result)
 
 
 if __name__ == '__main__':

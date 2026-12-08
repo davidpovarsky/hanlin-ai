@@ -287,7 +287,7 @@ def effective_limits(overrides):
     return result
 
 
-def guarded_invoke(command, work, env, timeout, stem, *, limits=None):
+def guarded_invoke(command, work, env, timeout, stem, *, limits=None, cancellation_requested=None):
     """Reuse the original POC process launcher; monitor only its freshly owned group."""
     stopped = threading.Event()
     limits = effective_limits(limits)
@@ -342,6 +342,20 @@ def guarded_invoke(command, work, env, timeout, stem, *, limits=None):
                         next_memory = time.monotonic() + 5
                     failures = 0
                     state["samples"] += 1
+                    if cancellation_requested is not None:
+                        try:
+                            request = cancellation_requested()
+                            require(request is None or type(request) is bool or
+                                    (type(request) is str and request in ("SIGTERM", "campaign_deadline")),
+                                    "invalid caller cancellation callback result")
+                            if request:
+                                sample["caller_cancellation_request"] = request
+                                state["caller_cancellation_request"] = request
+                                state["reason"] = state["reason"] or "caller_cancellation_requested"
+                        except BaseException as error:
+                            sample["caller_cancellation_callback_error"] = type(error).__name__ + ": " + str(error)[:512]
+                            state["caller_cancellation_callback_error"] = sample["caller_cancellation_callback_error"]
+                            state["reason"] = state["reason"] or "caller_cancellation_callback_error"
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
                     failures += 1
                     sample["telemetry_error"] = str(error)

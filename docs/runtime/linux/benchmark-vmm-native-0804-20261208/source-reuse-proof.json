@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-08T16:27:38.095585+00:00",
+  "at": "2026-12-08T16:43:30.148376+00:00",
   "base": "b5f30ee16c386c267b7f773ef3abc9f64d1ef5f6",
+  "campaignWorkspaceStillAbsent": true,
+  "intentionallyExtendedSharedHelper": {
+    "afterSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "beforeSHA256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3",
+    "historicalExecutedWorktreesModified": false,
+    "ownerAuthorization": "Root explicitly authorized optional cancellation_requested callback on existing guarded_invoke; default None preserves prior callers",
+    "path": "Scripts/Runtime/linux-poc/vmm_driver.py"
+  },
   "originalVMMFunctionalBodyUnchangedSHA256": "f3eb7bcadb8247edb1c87d4eca8cb6edc2a8ad3f676baac20111e042cf909296",
   "protectedOriginalFiles": [
     {
@@ -16,11 +24,6 @@
     {
       "path": "Scripts/Runtime/linux-poc/run_poc.py",
       "sha256": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
-      "unchangedFromBase": true
-    },
-    {
-      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
-      "sha256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3",
       "unchangedFromBase": true
     },
     {
@@ -70,5 +73,5 @@
     }
   ],
   "sourceOnlyNoNativeBuild": true,
-  "campaignWorkspaceStillAbsent": true
+  "supersedesProofFromCommit": "8807072ebaa52fadb3258a45df51cdbd1a607fe5"
 }
