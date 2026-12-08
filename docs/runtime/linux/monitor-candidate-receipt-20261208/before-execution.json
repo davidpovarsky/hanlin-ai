@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=actual unmodified 0802 receipt|historical 0801 native observation",
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs"
+  ],
+  "started_at": "2026-12-08T13:00:55.751359+00:00",
+  "finished_at": "2026-12-08T13:00:55.928013+00:00",
+  "returncode": 1,
+  "expected_result": "Historical R5 accepted; real candidate0802 rejected by unsupported legacy-only schema",
+  "monitor_sha256": "a5548054dd206491003cfa6aec4df19ee8037132a76b035081597cfcd5c54348",
+  "test_sha256": "6e4281d7a9486e114bbb31f0acf6c248816600053d6b24e723b6e32b9b1e22c7",
+  "fixture_sha256": "023e6a9adc56e8b7ae712975575594bafea76487ae3e53788141cbaee5466ace",
+  "candidate_receipt_sha256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
+}

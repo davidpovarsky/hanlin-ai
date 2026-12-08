@@ -17,6 +17,9 @@ const registryCandidate = JSON.parse(await readFile(new URL('../UpstreamCandidat
 const original = JSON.parse(await readFile(new URL('./Fixtures/swiptermkit-0801.json', import.meta.url), 'utf8'));
 const source = {...registrySource, revision: original.sourceRevision};
 const candidatePath = 'Scripts/Runtime/UpstreamCandidates/swiptermkit.json';
+const native0802 = JSON.parse(await readFile(new URL('./Fixtures/swiptermkit-0802-native.json', import.meta.url), 'utf8'));
+const native0802Bytes = await readFile(join(repoRoot, native0802.gates.nativePOC.evidencePath));
+assert.equal(createHash('sha256').update(native0802Bytes).digest('hex'), native0802.gates.nativePOC.evidenceSHA256);
 
 async function fixture(t, src=source, manifest=original) {
   const root = await mkdtemp(join(tmpdir(), 'hanlin-upstream-monitor-'));
@@ -294,4 +297,154 @@ test('reported pass rejects oversized evidence before hashing', async t => {
   const root = await fixture(t);
   await writeFile(join(root, original.gates.nativePOC.evidencePath), ' '.repeat(1048577));
   await assert.rejects(loadUpstreamSourceMonitors(root), /bounded regular file/);
+});
+
+// Mutations below are confined to isolated test directories. The measured 0802
+// summary and the current registry manifest are never edited by these controls.
+async function candidate0802Fixture(t, changeReceipt, changeManifest) {
+  const manifest = structuredClone(native0802);
+  let bytes = native0802Bytes;
+  if (changeReceipt) {
+    const receipt = JSON.parse(bytes);
+    changeReceipt(receipt);
+    bytes = Buffer.from(JSON.stringify(receipt));
+  }
+  manifest.gates.nativePOC.evidenceSHA256 = createHash('sha256').update(bytes).digest('hex');
+  changeManifest?.(manifest);
+  const root = await fixture(t, {...registrySource, revision: manifest.sourceRevision}, manifest);
+  await writeFile(join(root, manifest.gates.nativePOC.evidencePath), bytes);
+  return root;
+}
+
+test('actual unmodified 0802 receipt binds release, producer and both assets without accepting the product', async t => {
+  const root = await candidate0802Fixture(t);
+  const monitor = (await loadUpstreamSourceMonitors(root)).monitors[0];
+  const check = monitor.evidenceChecks[0];
+  assert.equal(check.result, 'CONTENT_HASH_RELEASE_PRODUCER_AND_ASSETS_VERIFIED');
+  assert.equal(check.releaseRevision, native0802.release.revision);
+  assert.equal(check.producerRevision, native0802.sourceRevision);
+  assert.equal(check.receiptSchema, 'candidate-native-poc-v1');
+  assert.equal(check.validatedCheckCount, 12);
+  assert.equal(check.sha256, '44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d');
+  assert.deepEqual(check.assetChecks.map(row => row.component), ['runtime-library', 'kernel-framework']);
+  assert.equal(monitor.nativeAcceptanceVerified, false);
+  assert.equal(monitor.distributionAllowed, false);
+  assert.equal(monitor.automaticPromotion, false);
+  assert.equal(monitor.productDependency, false);
+  assert.equal(monitor.reportedGates.physicalDevice.status, 'NOT_RUN');
+  assert.deepEqual(await readFile(join(repoRoot, native0802.gates.nativePOC.evidencePath)), native0802Bytes);
+});
+
+test('actual 0802 executed receipt can be explicitly reused only with the same release, producer and assets', async t => {
+  const root = await candidate0802Fixture(t, null, manifest => manifest.gates.nativePOC.status = 'REUSED_VERIFIED_PASS');
+  const monitor = (await loadUpstreamSourceMonitors(root)).monitors[0];
+  assert.equal(monitor.evidenceChecks[0].producerRevision, native0802.sourceRevision);
+  assert.equal(monitor.distributionAllowed, false);
+  assert.equal(monitor.nativeAcceptanceVerified, false);
+});
+
+for (const [label, change, error] of [
+  ['unknown schema', r => r.schema = 2, /unknown or ambiguous native POC receipt schema/],
+  ['mixed schema markers', r => r.schema_version = 1, /unknown or ambiguous native POC receipt schema/],
+  ['added canonical truth flag', r => r.canonical_full_native_probe_passed = true, /unknown or ambiguous native POC receipt schema/],
+  ['borrowed R5 runs', r => r.runs = [], /unknown or ambiguous native POC receipt schema/],
+  ['unexecuted status', r => r.status = 'NOT_RUN', /candidate native POC must report an executed pass/],
+  ['reused receipt status', r => r.status = 'REUSED_VERIFIED_PASS', /candidate native POC must report an executed pass/],
+  ['wrong release revision', r => r.upstream_revision = original.release.revision, /release identity mismatch/],
+  ['wrong release tag', r => r.upstream_release = original.release.tag, /release identity mismatch/],
+  ['missing producer', r => delete r.producer_revision, /producer identity mismatch/],
+  ['wrong producer', r => r.producer_revision = 'a'.repeat(40), /producer identity mismatch/],
+  ['unverified consumed identity', r => r.consumed_identity_verified = false, /identity or source verification/],
+  ['truthy consumed identity', r => r.consumed_identity_verified = 'true', /identity or source verification/],
+  ['changed source', r => r.source_hashes_unchanged = false, /identity or source verification/],
+  ['missing source verification', r => delete r.source_hashes_unchanged, /identity or source verification/],
+  ['missing consumed identity digest', r => delete r.consumed_identity_sha256, /identity digest/],
+  ['missing runtime receipt digest', r => delete r.runtime_receipt_sha256, /identity digest/],
+  ['missing canonical source hash', r => delete r.source_files_sha256['Sources/HanlinLinuxUpstreamPOC/main.swift'], /source or consumed binary identity incomplete/],
+  ['rewritten native output', r => r.raw_native_output_rewritten = true, /identity or source verification/],
+  ['enabled top-level JIT', r => r.jit_enabled = true, /JIT must be disabled/],
+  ['prepared top-level JIT', r => r.jit_prepared = true, /JIT must be disabled/],
+  ['missing JIT declaration', r => delete r.jit_enabled, /JIT must be disabled/],
+  ['enabled row-level JIT', r => r.checks.find(x => x.check === 'jitless').enabled = true, /JIT must be disabled/],
+  ['prepared row-level JIT', r => r.checks.find(x => x.check === 'jitless').prepared = true, /JIT must be disabled/],
+  ['wrong declared count', r => r.check_count = 11, /twelve unique passed checks/],
+  ['nonzero failures', r => r.failed_checks = 1, /twelve unique passed checks/],
+  ['truthy zero failures', r => r.failed_checks = '0', /twelve unique passed checks/],
+  ['duplicate check replacing shutdown', r => r.checks[r.checks.findIndex(x => x.check === 'shutdown')] = structuredClone(r.checks[0]), /twelve unique passed checks/],
+  ['failed row with zero declared failures', r => r.checks.find(x => x.check === 'guest_loopback').status = 'failed', /twelve unique passed checks/],
+  ['contradictory passed row with error', r => r.checks.find(x => x.check === 'guest_loopback').error = 'failed', /twelve unique passed checks/],
+  ['unknown passed row', r => r.checks.find(x => x.check === 'shutdown').check = 'fixture-only', /twelve unique passed checks/],
+  ['null row', r => r.checks[0] = null, /twelve unique passed checks/],
+  ['substituted kernel mode', r => r.checks.find(x => x.check === 'native_boot').kernel_mode = 'mock', /native macOS host boot/],
+  ['device result relabel', r => r.checks.find(x => x.check === 'native_boot').device_kind = 'physical_iOS', /native macOS host boot/],
+  ['unreleased readiness barrier', r => r.checks.find(x => x.check === 'concurrent_process_barrier').all_ready_before_release = false, /eight-process readiness barrier/],
+  ['different barrier count', r => r.checks.find(x => x.check === 'concurrent_process_barrier').count = 4, /eight-process readiness barrier/],
+  ['different barrier scope', r => r.checks.find(x => x.check === 'concurrent_process_barrier').scope = 'eight_runtime_instances', /eight-process readiness barrier/],
+  ['missing worker output', r => r.checks.find(x => x.check === 'concurrent_process_barrier').output.pop(), /eight-process readiness barrier/],
+  ['duplicate worker output', r => r.checks.find(x => x.check === 'concurrent_process_barrier').output[7] = 'CONCURRENT_0_OK\r\n', /eight-process readiness barrier/],
+  ['missing asset inventory', r => delete r.assets, /candidate assets/],
+  ['unknown additional asset', r => r.assets.extra = structuredClone(r.assets.LibSwipterm), /candidate assets/],
+]) test('hash-valid 0802 receipt rejects ' + label, async t => {
+  const root = await candidate0802Fixture(t, change);
+  await assert.rejects(loadUpstreamSourceMonitors(root), error);
+});
+
+for (const name of ['jitless', 'rootfs', 'native_boot', 'concurrent_process_barrier', 'process_pty_exit',
+                    'file_roundtrip', 'host_mount_boundary', 'guest_loopback', 'cancel_process',
+                    'suspend_resume', 'shutdown', 'poc']) {
+  test('0802 cannot omit required native check ' + name, async t => {
+    const root = await candidate0802Fixture(t, r => r.checks = r.checks.filter(row => row.check !== name));
+    await assert.rejects(loadUpstreamSourceMonitors(root), /twelve unique passed checks/);
+  });
+}
+
+for (const asset of ['LibSwipterm', 'LibSwiptermKernel']) {
+  for (const [field, value] of [['url', 'https://github.com/unrelated/source/archive.zip'], ['sha256', 'a'.repeat(64)], ['bytes', 1]]) {
+    test('0802 receipt rejects mismatched ' + asset + ' ' + field, async t => {
+      const root = await candidate0802Fixture(t, r => r.assets[asset][field] = value);
+      await assert.rejects(loadUpstreamSourceMonitors(root), /candidate assets do not match manifest/);
+    });
+  }
+}
+
+for (const field of ['distribution_admitted', 'g0_accepted', 'g1_accepted', 'native_acceptance_verified',
+                     'physical_device_acceptance', 'production_integration', 'security_clearance']) {
+  test('0802 receipt cannot promote ' + field, async t => {
+    const root = await candidate0802Fixture(t, r => r[field] = true);
+    await assert.rejects(loadUpstreamSourceMonitors(root), /candidate receipt cannot authorize/);
+  });
+}
+
+test('hash-valid historical R5 cannot qualify the actual current 0802 manifest', async t => {
+  const m = structuredClone(native0802);
+  m.gates.nativePOC = structuredClone(original.gates.nativePOC);
+  const root = await fixture(t, {...registrySource, revision: m.sourceRevision}, m);
+  await assert.rejects(loadUpstreamSourceMonitors(root), /native POC evidence release revision mismatch/);
+});
+
+test('unchanged candidate receipt cannot follow a changed binary producer pin', async t => {
+  const root = await candidate0802Fixture(t, null, m => m.release.binaryTagRevision = 'f'.repeat(40));
+  await assert.rejects(loadUpstreamSourceMonitors(root), /producer identity mismatch/);
+});
+
+test('unchanged candidate receipt cannot follow a changed manifest artifact', async t => {
+  const root = await candidate0802Fixture(t, null, m => m.components.find(c => c.id === 'runtime-library').sha256 = 'f'.repeat(64));
+  await assert.rejects(loadUpstreamSourceMonitors(root), /candidate assets do not match manifest/);
+});
+
+test('candidate-native receipt still requires retained bytes to match the gate hash', async t => {
+  const root = await candidate0802Fixture(t);
+  await writeFile(join(root, native0802.gates.nativePOC.evidencePath), native0802Bytes.toString() + '\n');
+  await assert.rejects(loadUpstreamSourceMonitors(root), /gate evidence hash or size mismatch/);
+});
+
+test('R5 receipt with a candidate schema marker is ambiguous even if its R5 flag passes', async t => {
+  const m = structuredClone(original);
+  const receipt = JSON.parse(await readFile(join(repoRoot, m.gates.nativePOC.evidencePath), 'utf8'));
+  receipt.schema = 1;
+  const bytes = JSON.stringify(receipt);
+  m.gates.nativePOC.evidenceSHA256 = createHash('sha256').update(bytes).digest('hex');
+  const root = await fixture(t, source, m);
+  await writeFile(join(root, m.gates.nativePOC.evidencePath), bytes);
+  await assert.rejects(loadUpstreamSourceMonitors(root), /unknown or ambiguous native POC receipt schema/);
 });

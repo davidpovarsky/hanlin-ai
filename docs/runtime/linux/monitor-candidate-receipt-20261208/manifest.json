@@ -1,0 +1,122 @@
+{
+  "base_commit": "c435871397755257b0a515d49beb7c726c6208af",
+  "created_at": "2026-12-08T13:05:49.138183+00:00",
+  "file_count": 12,
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 5310,
+      "path": "README.md",
+      "sha256": "6f132427d291db38ddf40edc8617a0be295dc79f9981aea2e1d38b43f6bcd654"
+    },
+    {
+      "bytes": 2794,
+      "path": "after-execution.json",
+      "sha256": "50c9dc871fc11bac1f885b28bafe6edbadd6efc86ac1188b9a933fa006858b72"
+    },
+    {
+      "bytes": 1984,
+      "path": "after-initial-execution.json",
+      "sha256": "870f80e66068548b3ae6227bf515cb0b8b19646f73515204177c35b3ffa4838e"
+    },
+    {
+      "bytes": 0,
+      "path": "after-initial.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21992,
+      "path": "after-initial.stdout",
+      "sha256": "33c9a9275f8d2b2486e8dbcbc461d3b7923c654174730fd042ea3e742ac90b3f"
+    },
+    {
+      "bytes": 0,
+      "path": "after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21985,
+      "path": "after.stdout",
+      "sha256": "a223feffc8100581e2c733936b530b94c96ff19d5291dea58ab2506ec3e69b3c"
+    },
+    {
+      "bytes": 838,
+      "path": "before-execution.json",
+      "sha256": "21567bf846665eb37f484ae2025bfd2e8cc7894894492fb535057738d33e66f2"
+    },
+    {
+      "bytes": 0,
+      "path": "before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1668,
+      "path": "before.stdout",
+      "sha256": "28c0bafb22f41513b0f5f4bd015fdbeaca85f2bf4e2ecf428c3c67194ef7eaa7"
+    },
+    {
+      "bytes": 3534,
+      "path": "contract-and-results.json",
+      "sha256": "294eee743236b331aae1f1a7dcce8537925b033c7090774d37f7ad9c7a033435"
+    }
+  ],
+  "immutable_candidate_receipt": {
+    "bytes": 5997,
+    "modified": false,
+    "path": "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/candidate-poc-summary.json",
+    "producer_revision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+    "release": "0.2.2026120802",
+    "release_revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+    "schema": 1,
+    "sha256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
+  },
+  "payload_bytes": 60113,
+  "schema_version": 1,
+  "scope": "Existing upstream monitor receipt compatibility only; no engine execution or product admission",
+  "source_identities": [
+    {
+      "bytes": 15825,
+      "path": "Scripts/Runtime/upstream-source-monitor.mjs",
+      "sha256": "f330efd4acd61e8544f85dd63c26d369e64fd728b222114fb74f008051c37c9e"
+    },
+    {
+      "bytes": 28843,
+      "path": "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs",
+      "sha256": "12e5e1d8f78bd85c735fbd69f1a84b29b6c3ad98c32cd02316a8edb764e0411c"
+    },
+    {
+      "bytes": 4738,
+      "path": "Scripts/Runtime/Tests/Fixtures/swiptermkit-0802-native.json",
+      "sha256": "023e6a9adc56e8b7ae712975575594bafea76487ae3e53788141cbaee5466ace"
+    },
+    {
+      "bytes": 4477,
+      "path": "Scripts/Runtime/Tests/Fixtures/swiptermkit-0801.json",
+      "sha256": "ac71f7ed09454181755bf05e1729dc99126999b9a3d06952872df669d31e99d8"
+    },
+    {
+      "bytes": 4577,
+      "path": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json",
+      "sha256": "57dddb1822d2eacd43fefab062248aac1a70e9522c5e3c6b1e5523037831ee2a"
+    },
+    {
+      "bytes": 1833,
+      "path": "Scripts/Runtime/upstream-sources.json",
+      "sha256": "abf6dfa892fd2ab3abae4537447e8f6e3b2c73f0260f3326a64650e1f36feb25"
+    },
+    {
+      "bytes": 5997,
+      "path": "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/candidate-poc-summary.json",
+      "sha256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
+    },
+    {
+      "bytes": 14362,
+      "path": "Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json",
+      "sha256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e"
+    }
+  ]
+}

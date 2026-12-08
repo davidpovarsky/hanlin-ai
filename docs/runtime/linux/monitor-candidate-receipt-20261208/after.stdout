@@ -1,0 +1,730 @@
+TAP version 13
+# Subtest: original registry exposes one monitor and never claims native/distribution acceptance
+ok 1 - original registry exposes one monitor and never claims native/distribution acceptance
+  ---
+  duration_ms: 6.918416
+  type: 'test'
+  ...
+# Subtest: original four non-native source records retain their existing metadata
+ok 2 - original four non-native source records retain their existing metadata
+  ---
+  duration_ms: 5.716834
+  type: 'test'
+  ...
+# Subtest: monitor rejects product dependency
+ok 3 - monitor rejects product dependency
+  ---
+  duration_ms: 0.286375
+  type: 'test'
+  ...
+# Subtest: monitor rejects automatic promotion
+ok 4 - monitor rejects automatic promotion
+  ---
+  duration_ms: 0.065375
+  type: 'test'
+  ...
+# Subtest: monitor rejects OTA engine updates
+ok 5 - monitor rejects OTA engine updates
+  ---
+  duration_ms: 0.1095
+  type: 'test'
+  ...
+# Subtest: monitor rejects accepted mode
+ok 6 - monitor rejects accepted mode
+  ---
+  duration_ms: 0.049917
+  type: 'test'
+  ...
+# Subtest: monitor rejects drifted source
+ok 7 - monitor rejects drifted source
+  ---
+  duration_ms: 0.086084
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbound release
+ok 8 - monitor rejects unbound release
+  ---
+  duration_ms: 0.207542
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbound binary release
+ok 9 - monitor rejects unbound binary release
+  ---
+  duration_ms: 0.26875
+  type: 'test'
+  ...
+# Subtest: monitor rejects foreign binary repository
+ok 10 - monitor rejects foreign binary repository
+  ---
+  duration_ms: 0.214
+  type: 'test'
+  ...
+# Subtest: monitor rejects wrong binary tag
+ok 11 - monitor rejects wrong binary tag
+  ---
+  duration_ms: 0.101625
+  type: 'test'
+  ...
+# Subtest: monitor rejects missing kernel
+ok 12 - monitor rejects missing kernel
+  ---
+  duration_ms: 0.058167
+  type: 'test'
+  ...
+# Subtest: monitor rejects duplicate component
+ok 13 - monitor rejects duplicate component
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  ...
+# Subtest: monitor rejects missing archive digest
+ok 14 - monitor rejects missing archive digest
+  ---
+  duration_ms: 0.050917
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbounded archive size
+ok 15 - monitor rejects unbounded archive size
+  ---
+  duration_ms: 0.039459
+  type: 'test'
+  ...
+# Subtest: monitor rejects credential-bearing URL
+ok 16 - monitor rejects credential-bearing URL
+  ---
+  duration_ms: 0.039166
+  type: 'test'
+  ...
+# Subtest: monitor rejects unknown artifact host
+ok 17 - monitor rejects unknown artifact host
+  ---
+  duration_ms: 0.041083
+  type: 'test'
+  ...
+# Subtest: monitor rejects fabricated rootfs pin
+ok 18 - monitor rejects fabricated rootfs pin
+  ---
+  duration_ms: 0.177791
+  type: 'test'
+  ...
+# Subtest: monitor rejects unknown gate
+ok 19 - monitor rejects unknown gate
+  ---
+  duration_ms: 0.073
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbacked device pass
+ok 20 - monitor rejects unbacked device pass
+  ---
+  duration_ms: 0.434959
+  type: 'test'
+  ...
+# Subtest: even reported pass observations cannot promote monitor metadata
+ok 21 - even reported pass observations cannot promote monitor metadata
+  ---
+  duration_ms: 0.069084
+  type: 'test'
+  ...
+# Subtest: unsafe candidate paths fail before reading outside the repository
+ok 22 - unsafe candidate paths fail before reading outside the repository
+  ---
+  duration_ms: 12.005625
+  type: 'test'
+  ...
+# Subtest: candidate symlink and symlinked parent cannot escape source ownership
+ok 23 - candidate symlink and symlinked parent cannot escape source ownership
+  ---
+  duration_ms: 6.577125
+  type: 'test'
+  ...
+# Subtest: oversized metadata is rejected before parsing
+ok 24 - oversized metadata is rejected before parsing
+  ---
+  duration_ms: 3.560541
+  type: 'test'
+  ...
+# Subtest: duplicate tracked upstream identities are rejected
+ok 25 - duplicate tracked upstream identities are rejected
+  ---
+  duration_ms: 4.917208
+  type: 'test'
+  ...
+# Subtest: the original bot rejects broken monitor metadata before credentials or updater execution
+ok 26 - the original bot rejects broken monitor metadata before credentials or updater execution
+  ---
+  duration_ms: 70.524833
+  type: 'test'
+  ...
+# Subtest: existing merge policy still refuses a monitor/native candidate despite passing Host evidence
+ok 27 - existing merge policy still refuses a monitor/native candidate despite passing Host evidence
+  ---
+  duration_ms: 0.387625
+  type: 'test'
+  ...
+# Subtest: a real isolated metadata update fails on drift then rolls back exact original bytes
+ok 28 - a real isolated metadata update fails on drift then rolls back exact original bytes
+  ---
+  duration_ms: 80.10025
+  type: 'test'
+  ...
+# Subtest: historical 0801 native observation is bound to its exact R5 release without promoting acceptance
+ok 29 - historical 0801 native observation is bound to its exact R5 release without promoting acceptance
+  ---
+  duration_ms: 3.676208
+  type: 'test'
+  ...
+# Subtest: 0802 cannot inherit hash-valid 0801 R5 evidence as EXECUTED_PASS
+ok 30 - 0802 cannot inherit hash-valid 0801 R5 evidence as EXECUTED_PASS
+  ---
+  duration_ms: 3.805125
+  type: 'test'
+  ...
+# Subtest: 0802 cannot inherit hash-valid 0801 R5 evidence as REUSED_VERIFIED_PASS
+ok 31 - 0802 cannot inherit hash-valid 0801 R5 evidence as REUSED_VERIFIED_PASS
+  ---
+  duration_ms: 3.749416
+  type: 'test'
+  ...
+# Subtest: reused native observation requires the same explicit release identity and never grants acceptance
+ok 32 - reused native observation requires the same explicit release identity and never grants acceptance
+  ---
+  duration_ms: 3.23025
+  type: 'test'
+  ...
+# Subtest: an opaque reused observation is refused without a supported release-bound receipt schema
+ok 33 - an opaque reused observation is refused without a supported release-bound receipt schema
+  ---
+  duration_ms: 3.725041
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects unknown receipt schema
+ok 34 - hash-valid native evidence rejects unknown receipt schema
+  ---
+  duration_ms: 4.4935
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects failed receipt status
+ok 35 - hash-valid native evidence rejects failed receipt status
+  ---
+  duration_ms: 3.739084
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects unexecuted receipt status
+ok 36 - hash-valid native evidence rejects unexecuted receipt status
+  ---
+  duration_ms: 3.608625
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects noncanonical native result
+ok 37 - hash-valid native evidence rejects noncanonical native result
+  ---
+  duration_ms: 3.27975
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects truthy native result
+ok 38 - hash-valid native evidence rejects truthy native result
+  ---
+  duration_ms: 3.470875
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects missing canonical result
+ok 39 - hash-valid native evidence rejects missing canonical result
+  ---
+  duration_ms: 3.266334
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects missing release identity
+ok 40 - hash-valid native evidence rejects missing release identity
+  ---
+  duration_ms: 3.621833
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects monitor head used as release identity
+ok 41 - hash-valid native evidence rejects monitor head used as release identity
+  ---
+  duration_ms: 3.415875
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence must parse as a canonical JSON receipt
+ok 42 - hash-valid native evidence must parse as a canonical JSON receipt
+  ---
+  duration_ms: 3.726
+  type: 'test'
+  ...
+# Subtest: a latest candidate with NOT_RUN gates loads without borrowing the historical receipt
+ok 43 - a latest candidate with NOT_RUN gates loads without borrowing the historical receipt
+  ---
+  duration_ms: 1.939458
+  type: 'test'
+  ...
+# Subtest: reported pass cannot reference a missing retained receipt
+ok 44 - reported pass cannot reference a missing retained receipt
+  ---
+  duration_ms: 2.995542
+  type: 'test'
+  ...
+# Subtest: reported pass rejects changed receipt bytes
+ok 45 - reported pass rejects changed receipt bytes
+  ---
+  duration_ms: 3.225
+  type: 'test'
+  ...
+# Subtest: reported pass rejects symlink evidence
+ok 46 - reported pass rejects symlink evidence
+  ---
+  duration_ms: 5.730292
+  type: 'test'
+  ...
+# Subtest: reported pass rejects traversal evidence paths
+ok 47 - reported pass rejects traversal evidence paths
+  ---
+  duration_ms: 1.910333
+  type: 'test'
+  ...
+# Subtest: reported pass rejects oversized evidence before hashing
+ok 48 - reported pass rejects oversized evidence before hashing
+  ---
+  duration_ms: 4.4555
+  type: 'test'
+  ...
+# Subtest: actual unmodified 0802 receipt binds release, producer and both assets without accepting the product
+ok 49 - actual unmodified 0802 receipt binds release, producer and both assets without accepting the product
+  ---
+  duration_ms: 3.528208
+  type: 'test'
+  ...
+# Subtest: actual 0802 executed receipt can be explicitly reused only with the same release, producer and assets
+ok 50 - actual 0802 executed receipt can be explicitly reused only with the same release, producer and assets
+  ---
+  duration_ms: 3.508625
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects unknown schema
+ok 51 - hash-valid 0802 receipt rejects unknown schema
+  ---
+  duration_ms: 3.437084
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects mixed schema markers
+ok 52 - hash-valid 0802 receipt rejects mixed schema markers
+  ---
+  duration_ms: 4.337875
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects added canonical truth flag
+ok 53 - hash-valid 0802 receipt rejects added canonical truth flag
+  ---
+  duration_ms: 3.378167
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects borrowed R5 runs
+ok 54 - hash-valid 0802 receipt rejects borrowed R5 runs
+  ---
+  duration_ms: 3.228625
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects unexecuted status
+ok 55 - hash-valid 0802 receipt rejects unexecuted status
+  ---
+  duration_ms: 3.296958
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects reused receipt status
+ok 56 - hash-valid 0802 receipt rejects reused receipt status
+  ---
+  duration_ms: 3.27725
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects wrong release revision
+ok 57 - hash-valid 0802 receipt rejects wrong release revision
+  ---
+  duration_ms: 3.143375
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects wrong release tag
+ok 58 - hash-valid 0802 receipt rejects wrong release tag
+  ---
+  duration_ms: 3.962958
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing producer
+ok 59 - hash-valid 0802 receipt rejects missing producer
+  ---
+  duration_ms: 3.436125
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects wrong producer
+ok 60 - hash-valid 0802 receipt rejects wrong producer
+  ---
+  duration_ms: 3.384708
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects unverified consumed identity
+ok 61 - hash-valid 0802 receipt rejects unverified consumed identity
+  ---
+  duration_ms: 4.0855
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects truthy consumed identity
+ok 62 - hash-valid 0802 receipt rejects truthy consumed identity
+  ---
+  duration_ms: 3.102542
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects changed source
+ok 63 - hash-valid 0802 receipt rejects changed source
+  ---
+  duration_ms: 3.160375
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing source verification
+ok 64 - hash-valid 0802 receipt rejects missing source verification
+  ---
+  duration_ms: 3.260333
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing consumed identity digest
+ok 65 - hash-valid 0802 receipt rejects missing consumed identity digest
+  ---
+  duration_ms: 3.759542
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing runtime receipt digest
+ok 66 - hash-valid 0802 receipt rejects missing runtime receipt digest
+  ---
+  duration_ms: 3.314375
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing canonical source hash
+ok 67 - hash-valid 0802 receipt rejects missing canonical source hash
+  ---
+  duration_ms: 3.265458
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects rewritten native output
+ok 68 - hash-valid 0802 receipt rejects rewritten native output
+  ---
+  duration_ms: 3.515916
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects enabled top-level JIT
+ok 69 - hash-valid 0802 receipt rejects enabled top-level JIT
+  ---
+  duration_ms: 3.560833
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects prepared top-level JIT
+ok 70 - hash-valid 0802 receipt rejects prepared top-level JIT
+  ---
+  duration_ms: 3.880167
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing JIT declaration
+ok 71 - hash-valid 0802 receipt rejects missing JIT declaration
+  ---
+  duration_ms: 3.670541
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects enabled row-level JIT
+ok 72 - hash-valid 0802 receipt rejects enabled row-level JIT
+  ---
+  duration_ms: 3.375708
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects prepared row-level JIT
+ok 73 - hash-valid 0802 receipt rejects prepared row-level JIT
+  ---
+  duration_ms: 3.50375
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects wrong declared count
+ok 74 - hash-valid 0802 receipt rejects wrong declared count
+  ---
+  duration_ms: 3.471875
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects nonzero failures
+ok 75 - hash-valid 0802 receipt rejects nonzero failures
+  ---
+  duration_ms: 3.385709
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects truthy zero failures
+ok 76 - hash-valid 0802 receipt rejects truthy zero failures
+  ---
+  duration_ms: 3.257375
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects duplicate check replacing shutdown
+ok 77 - hash-valid 0802 receipt rejects duplicate check replacing shutdown
+  ---
+  duration_ms: 3.182875
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects failed row with zero declared failures
+ok 78 - hash-valid 0802 receipt rejects failed row with zero declared failures
+  ---
+  duration_ms: 3.408709
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects contradictory passed row with error
+ok 79 - hash-valid 0802 receipt rejects contradictory passed row with error
+  ---
+  duration_ms: 3.674958
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects unknown passed row
+ok 80 - hash-valid 0802 receipt rejects unknown passed row
+  ---
+  duration_ms: 3.300916
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects null row
+ok 81 - hash-valid 0802 receipt rejects null row
+  ---
+  duration_ms: 3.480417
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects substituted kernel mode
+ok 82 - hash-valid 0802 receipt rejects substituted kernel mode
+  ---
+  duration_ms: 3.224458
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects device result relabel
+ok 83 - hash-valid 0802 receipt rejects device result relabel
+  ---
+  duration_ms: 3.271542
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects unreleased readiness barrier
+ok 84 - hash-valid 0802 receipt rejects unreleased readiness barrier
+  ---
+  duration_ms: 3.572125
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects different barrier count
+ok 85 - hash-valid 0802 receipt rejects different barrier count
+  ---
+  duration_ms: 3.160875
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects different barrier scope
+ok 86 - hash-valid 0802 receipt rejects different barrier scope
+  ---
+  duration_ms: 3.574958
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing worker output
+ok 87 - hash-valid 0802 receipt rejects missing worker output
+  ---
+  duration_ms: 3.252458
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects duplicate worker output
+ok 88 - hash-valid 0802 receipt rejects duplicate worker output
+  ---
+  duration_ms: 3.660792
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects missing asset inventory
+ok 89 - hash-valid 0802 receipt rejects missing asset inventory
+  ---
+  duration_ms: 3.746667
+  type: 'test'
+  ...
+# Subtest: hash-valid 0802 receipt rejects unknown additional asset
+ok 90 - hash-valid 0802 receipt rejects unknown additional asset
+  ---
+  duration_ms: 3.251
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check jitless
+ok 91 - 0802 cannot omit required native check jitless
+  ---
+  duration_ms: 2.989959
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check rootfs
+ok 92 - 0802 cannot omit required native check rootfs
+  ---
+  duration_ms: 3.32325
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check native_boot
+ok 93 - 0802 cannot omit required native check native_boot
+  ---
+  duration_ms: 3.134334
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check concurrent_process_barrier
+ok 94 - 0802 cannot omit required native check concurrent_process_barrier
+  ---
+  duration_ms: 3.348
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check process_pty_exit
+ok 95 - 0802 cannot omit required native check process_pty_exit
+  ---
+  duration_ms: 3.256666
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check file_roundtrip
+ok 96 - 0802 cannot omit required native check file_roundtrip
+  ---
+  duration_ms: 3.270167
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check host_mount_boundary
+ok 97 - 0802 cannot omit required native check host_mount_boundary
+  ---
+  duration_ms: 3.651583
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check guest_loopback
+ok 98 - 0802 cannot omit required native check guest_loopback
+  ---
+  duration_ms: 2.989042
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check cancel_process
+ok 99 - 0802 cannot omit required native check cancel_process
+  ---
+  duration_ms: 2.925125
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check suspend_resume
+ok 100 - 0802 cannot omit required native check suspend_resume
+  ---
+  duration_ms: 2.901875
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check shutdown
+ok 101 - 0802 cannot omit required native check shutdown
+  ---
+  duration_ms: 3.305458
+  type: 'test'
+  ...
+# Subtest: 0802 cannot omit required native check poc
+ok 102 - 0802 cannot omit required native check poc
+  ---
+  duration_ms: 3.306958
+  type: 'test'
+  ...
+# Subtest: 0802 receipt rejects mismatched LibSwipterm url
+ok 103 - 0802 receipt rejects mismatched LibSwipterm url
+  ---
+  duration_ms: 3.32425
+  type: 'test'
+  ...
+# Subtest: 0802 receipt rejects mismatched LibSwipterm sha256
+ok 104 - 0802 receipt rejects mismatched LibSwipterm sha256
+  ---
+  duration_ms: 3.52525
+  type: 'test'
+  ...
+# Subtest: 0802 receipt rejects mismatched LibSwipterm bytes
+ok 105 - 0802 receipt rejects mismatched LibSwipterm bytes
+  ---
+  duration_ms: 3.284917
+  type: 'test'
+  ...
+# Subtest: 0802 receipt rejects mismatched LibSwiptermKernel url
+ok 106 - 0802 receipt rejects mismatched LibSwiptermKernel url
+  ---
+  duration_ms: 3.896
+  type: 'test'
+  ...
+# Subtest: 0802 receipt rejects mismatched LibSwiptermKernel sha256
+ok 107 - 0802 receipt rejects mismatched LibSwiptermKernel sha256
+  ---
+  duration_ms: 3.094417
+  type: 'test'
+  ...
+# Subtest: 0802 receipt rejects mismatched LibSwiptermKernel bytes
+ok 108 - 0802 receipt rejects mismatched LibSwiptermKernel bytes
+  ---
+  duration_ms: 3.141208
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote distribution_admitted
+ok 109 - 0802 receipt cannot promote distribution_admitted
+  ---
+  duration_ms: 3.204917
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote g0_accepted
+ok 110 - 0802 receipt cannot promote g0_accepted
+  ---
+  duration_ms: 3.153125
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote g1_accepted
+ok 111 - 0802 receipt cannot promote g1_accepted
+  ---
+  duration_ms: 3.222792
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote native_acceptance_verified
+ok 112 - 0802 receipt cannot promote native_acceptance_verified
+  ---
+  duration_ms: 3.481875
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote physical_device_acceptance
+ok 113 - 0802 receipt cannot promote physical_device_acceptance
+  ---
+  duration_ms: 3.392583
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote production_integration
+ok 114 - 0802 receipt cannot promote production_integration
+  ---
+  duration_ms: 3.472834
+  type: 'test'
+  ...
+# Subtest: 0802 receipt cannot promote security_clearance
+ok 115 - 0802 receipt cannot promote security_clearance
+  ---
+  duration_ms: 3.561334
+  type: 'test'
+  ...
+# Subtest: hash-valid historical R5 cannot qualify the actual current 0802 manifest
+ok 116 - hash-valid historical R5 cannot qualify the actual current 0802 manifest
+  ---
+  duration_ms: 3.403792
+  type: 'test'
+  ...
+# Subtest: unchanged candidate receipt cannot follow a changed binary producer pin
+ok 117 - unchanged candidate receipt cannot follow a changed binary producer pin
+  ---
+  duration_ms: 3.310292
+  type: 'test'
+  ...
+# Subtest: unchanged candidate receipt cannot follow a changed manifest artifact
+ok 118 - unchanged candidate receipt cannot follow a changed manifest artifact
+  ---
+  duration_ms: 3.257667
+  type: 'test'
+  ...
+# Subtest: candidate-native receipt still requires retained bytes to match the gate hash
+ok 119 - candidate-native receipt still requires retained bytes to match the gate hash
+  ---
+  duration_ms: 3.219375
+  type: 'test'
+  ...
+# Subtest: R5 receipt with a candidate schema marker is ambiguous even if its R5 flag passes
+ok 120 - R5 receipt with a candidate schema marker is ambiguous even if its R5 flag passes
+  ---
+  duration_ms: 3.561667
+  type: 'test'
+  ...
+1..120
+# tests 120
+# suites 0
+# pass 120
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 591.823333

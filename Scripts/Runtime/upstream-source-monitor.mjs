@@ -9,6 +9,11 @@ const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value
 const repository = value => typeof value === 'string' && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(value);
 const states = new Set(['NOT_RUN', 'BLOCKED', 'FAILED', 'IN_PROGRESS', 'EXECUTED_PASS', 'REUSED_VERIFIED_PASS']);
 const fail = message => { throw new Error('UPSTREAM_SOURCE_MONITOR: ' + message); };
+const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const canonicalChecks = ['jitless', 'rootfs', 'native_boot', 'concurrent_process_barrier',
+  'process_pty_exit', 'file_roundtrip', 'host_mount_boundary', 'guest_loopback',
+  'cancel_process', 'suspend_resume', 'shutdown', 'poc'];
+const candidateAssets = [['LibSwipterm', 'runtime-library'], ['LibSwiptermKernel', 'kernel-framework']];
 
 export function validateNativeMonitor(source, manifest) {
   if (manifest?.schemaVersion !== 1 || manifest?.kind !== 'native-runtime-monitor') fail('unknown monitor schema');
@@ -65,7 +70,91 @@ export function validateNativeMonitor(source, manifest) {
 }
 
 
-async function verifyReportedGateEvidence(root, gates, release) {
+function verifyCandidateNativeReceipt(receipt, manifest) {
+  if (receipt.status !== 'EXECUTED_PASS') fail('candidate native POC must report an executed pass');
+  if (receipt.upstream_revision !== manifest.release.revision || receipt.upstream_release !== manifest.release.tag) {
+    fail('candidate native POC release identity mismatch');
+  }
+  if (receipt.producer_revision !== manifest.sourceRevision
+      || receipt.producer_revision !== manifest.release.binaryTagRevision) fail('candidate native POC producer identity mismatch');
+  if (receipt.consumed_identity_verified !== true || receipt.source_hashes_unchanged !== true
+      || receipt.raw_native_output_rewritten !== false) fail('candidate native POC identity or source verification missing');
+  for (const key of ['consumed_identity_sha256', 'consumer_manifest_sha256', 'resolved_sha256',
+    'runtime_receipt_sha256', 'upstream_manifest_sha256', 'binary_sha256']) {
+    if (!digest(receipt[key])) fail('candidate native POC identity digest missing: ' + key);
+  }
+  if (!revision(receipt.source_commit) || !Number.isSafeInteger(receipt.binary_bytes) || receipt.binary_bytes < 1
+      || !Number.isSafeInteger(receipt.consumed_archive_members) || receipt.consumed_archive_members < 1
+      || !record(receipt.source_files_sha256) || Object.keys(receipt.source_files_sha256).length === 0
+      || ['Package.swift', 'Sources/HanlinLinuxUpstreamPOC/main.swift', 'candidate_identity.py', 'run_poc.py']
+        .some(path => !digest(receipt.source_files_sha256[path]))
+      || Object.values(receipt.source_files_sha256).some(value => !digest(value))) {
+    fail('candidate native POC source or consumed binary identity incomplete');
+  }
+  for (const key of ['distribution_admitted', 'g0_accepted', 'g1_accepted', 'native_acceptance_verified',
+    'physical_device_acceptance', 'production_integration', 'security_clearance', 'full_source_rebuild', 'performance_comparison']) {
+    if (receipt[key] !== false) fail('candidate receipt cannot authorize ' + key);
+  }
+  if (receipt.jit_enabled !== false || receipt.jit_prepared !== false) fail('candidate native POC JIT must be disabled and unprepared');
+  if (receipt.check_count !== canonicalChecks.length || receipt.failed_checks !== 0
+      || !Array.isArray(receipt.checks) || receipt.checks.length !== canonicalChecks.length) {
+    fail('candidate native POC requires twelve unique passed checks and zero failures');
+  }
+  const checks = new Map();
+  for (const row of receipt.checks) {
+    if (!record(row) || !canonicalChecks.includes(row.check) || checks.has(row.check)
+        || row.status !== 'passed' || Object.hasOwn(row, 'error')) {
+      fail('candidate native POC requires twelve unique passed checks and zero failures');
+    }
+    checks.set(row.check, row);
+  }
+  const jitless = checks.get('jitless');
+  if (jitless.enabled !== false || jitless.prepared !== false) fail('candidate native POC JIT must be disabled and unprepared');
+  const boot = checks.get('native_boot');
+  if (boot.kernel_mode !== 'native' || boot.device_kind !== 'macOS_host_not_iOS') fail('candidate receipt requires original native macOS host boot');
+  const barrier = checks.get('concurrent_process_barrier');
+  if (barrier.all_ready_before_release !== true || barrier.count !== 8
+      || barrier.scope !== 'one_native_runtime_eight_guest_processes'
+      || !Array.isArray(barrier.output) || barrier.output.length !== 8
+      || barrier.output.some((output, index) => output !== `CONCURRENT_${index}_OK\r\n`)) {
+    fail('candidate receipt requires the original eight-process readiness barrier and worker outputs');
+  }
+  if (!record(receipt.assets) || Object.keys(receipt.assets).length !== candidateAssets.length
+      || candidateAssets.some(([asset]) => !Object.hasOwn(receipt.assets, asset))) fail('candidate assets must contain exactly the runtime and kernel archives');
+  const assetChecks = candidateAssets.map(([asset, componentID]) => {
+    const observed = receipt.assets[asset], expected = manifest.components.find(component => component.id === componentID);
+    if (!record(observed) || expected?.kind !== 'archive' || observed.url !== expected.url
+        || observed.sha256 !== expected.sha256 || observed.bytes !== expected.sizeBytes) {
+      fail('candidate assets do not match manifest: ' + componentID);
+    }
+    return { component: componentID, url: observed.url, sha256: observed.sha256, bytes: observed.bytes };
+  });
+  return { result: 'CONTENT_HASH_RELEASE_PRODUCER_AND_ASSETS_VERIFIED', receiptSchema: 'candidate-native-poc-v1',
+    releaseRevision: receipt.upstream_revision, producerRevision: receipt.producer_revision,
+    validatedCheckCount: checks.size, assetChecks };
+}
+
+function verifyNativeReceipt(receipt, manifest) {
+  if (!record(receipt)) fail('unknown or ambiguous native POC receipt schema');
+  const r5 = Object.hasOwn(receipt, 'schema_version'), candidate = Object.hasOwn(receipt, 'schema');
+  if (r5 && !candidate) {
+    if (['assets', 'checks', 'producer_revision', 'consumed_identity_verified', 'source_hashes_unchanged']
+      .some(key => Object.hasOwn(receipt, key))) fail('unknown or ambiguous native POC receipt schema');
+    // Keep the historical R5 schema and its release binding separate. A newer
+    // candidate receipt must not gain compatibility by adding this truth flag.
+    if (receipt.schema_version !== 1 || receipt.status !== 'EXECUTED_PASS'
+        || receipt.canonical_full_native_probe_passed !== true) fail('native POC evidence must report a canonical executed pass');
+    if (receipt.upstream_revision !== manifest.release.revision) fail('native POC evidence release revision mismatch');
+    return { result: 'CONTENT_HASH_AND_RELEASE_VERIFIED', releaseRevision: receipt.upstream_revision };
+  }
+  if (candidate && !r5 && receipt.schema === 1
+      && !['canonical_full_native_probe_passed', 'canonical_run', 'runs'].some(key => Object.hasOwn(receipt, key))) {
+    return verifyCandidateNativeReceipt(receipt, manifest);
+  }
+  fail('unknown or ambiguous native POC receipt schema');
+}
+
+async function verifyReportedGateEvidence(root, gates, manifest) {
   const checks = [];
   const canonicalRoot = await realpath(resolve(root));
   for (const [key, gate] of Object.entries(gates)) {
@@ -97,23 +186,17 @@ async function verifyReportedGateEvidence(root, gates, release) {
       await handle.close();
     }
     if (total !== info.size || hash.digest('hex') !== gate.evidenceSHA256) fail('gate evidence hash or size mismatch: ' + key);
-    let releaseRevision;
+    let binding;
     if (chunks) {
       let receipt;
       try { receipt = JSON.parse(Buffer.concat(chunks, total).toString('utf8')); }
       catch { fail('native POC evidence must be a JSON receipt'); }
-      if (receipt?.schema_version !== 1 || receipt.status !== 'EXECUTED_PASS'
-          || receipt.canonical_full_native_probe_passed !== true) {
-        fail('native POC evidence must report a canonical executed pass');
-      }
-      if (receipt.upstream_revision !== release.revision) fail('native POC evidence release revision mismatch');
-      releaseRevision = receipt.upstream_revision;
+      binding = verifyNativeReceipt(receipt, manifest);
     }
     checks.push({ gate: key, path: name, sha256: gate.evidenceSHA256, bytes: total,
-      result: releaseRevision ? 'CONTENT_HASH_AND_RELEASE_VERIFIED' : 'CONTENT_HASH_VERIFIED',
-      ...(releaseRevision ? { releaseRevision } : {}),
-      limitation: releaseRevision
-        ? 'Content and declared release identity only; no independent issuer, binary equivalence or product admission is inferred.'
+      ...(binding ?? { result: 'CONTENT_HASH_VERIFIED' }),
+      limitation: binding
+        ? 'Bounded content and supported receipt declarations only; no independent issuer, binary equivalence, physical-device or product admission is inferred.'
         : 'Content binding only; no independent issuer or product admission is inferred.' });
   }
   return checks;
@@ -139,8 +222,9 @@ export async function loadUpstreamSourceMonitors(root = process.cwd()) {
     const child = relative(canonicalRoot, await realpath(path));
     if (isAbsolute(child) || child.startsWith('..') || child.split(sep).join('/') !== source.candidateManifest) fail('candidate escaped its source directory');
     const bytes = await readFile(path);
-    const monitor = validateNativeMonitor(source, JSON.parse(bytes));
-    const evidenceChecks = await verifyReportedGateEvidence(root, monitor.reportedGates, monitor.release);
+    const manifest = JSON.parse(bytes);
+    const monitor = validateNativeMonitor(source, manifest);
+    const evidenceChecks = await verifyReportedGateEvidence(root, monitor.reportedGates, manifest);
     monitors.push({ ...monitor, evidenceChecks, manifestPath: source.candidateManifest,
       manifestSHA256: createHash('sha256').update(bytes).digest('hex') });
   }
