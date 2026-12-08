@@ -1,0 +1,286 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/sbin/apk",
+        "--version"
+      ],
+      "id": "apk-version",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "--help"
+      ],
+      "id": "apk-help",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "add",
+        "--help"
+      ],
+      "id": "apk-help-add",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "query",
+        "--help"
+      ],
+      "id": "apk-help-query",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "fetch",
+        "--help"
+      ],
+      "id": "apk-help-fetch",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "verify",
+        "--help"
+      ],
+      "id": "apk-help-verify",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "0",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "update"
+      ],
+      "id": "apk-update",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "999999",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "query",
+        "--world",
+        "--format",
+        "json",
+        "--fields",
+        "name,version,arch,license,origin,commit,file-size,installed-size,download-url,status",
+        "git=2.56.1-r0",
+        "bash=5.3.9-r2",
+        "python3=3.14.10-r1",
+        "nodejs=26.13.1-r1",
+        "npm=12.2.3-r0",
+        "py3-pip=26.2.1-r1",
+        "icu-data-full=78.3-r0"
+      ],
+      "id": "apk-query",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "999999",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "--simulate",
+        "add",
+        "git=2.56.1-r0",
+        "bash=5.3.9-r2",
+        "python3=3.14.10-r1",
+        "nodejs=26.13.1-r1",
+        "npm=12.2.3-r0",
+        "py3-pip=26.2.1-r1",
+        "icu-data-full=78.3-r0"
+      ],
+      "id": "apk-simulate",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/work/hanlin-compat/fixtures/sh.sh"
+      ],
+      "id": "tool-sh",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/work/hanlin-compat/fixtures/git.sh"
+      ],
+      "id": "tool-git",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/work/hanlin-compat/fixtures/bash.sh"
+      ],
+      "id": "tool-bash",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/work/hanlin-compat/fixtures/python.py"
+      ],
+      "id": "tool-python",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/usr/bin/node",
+        "/work/hanlin-compat/fixtures/node.js"
+      ],
+      "id": "tool-node",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/work/hanlin-compat/fixtures/npm.sh"
+      ],
+      "id": "tool-npm",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/work/hanlin-compat/fixtures/pip.sh"
+      ],
+      "id": "tool-pip",
+      "timeout_seconds": 45
+    }
+  ],
+  "environment": {
+    "APK_CONFIG": "/work/hanlin-compat/apk.conf",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/work/hanlin-compat/home",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "PIP_CONFIG_FILE": "/dev/null",
+    "PIP_NO_INDEX": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "npm_config_ignore_scripts": "true",
+    "npm_config_offline": "true"
+  },
+  "fixtures": {
+    "bash.sh": {
+      "bytes": 304,
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+    },
+    "git.sh": {
+      "bytes": 590,
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+    },
+    "hanlin_compat_fixture-1.0.0-py3-none-any.whl": {
+      "bytes": 1207,
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+    },
+    "hello.txt": {
+      "bytes": 16,
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    "node.js": {
+      "bytes": 818,
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+    },
+    "npm-package/index.js": {
+      "bytes": 27,
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    "npm-package/package.json": {
+      "bytes": 175,
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    "npm.sh": {
+      "bytes": 734,
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+    },
+    "pip.sh": {
+      "bytes": 557,
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+    },
+    "python.py": {
+      "bytes": 649,
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+    },
+    "sh.sh": {
+      "bytes": 222,
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+    }
+  },
+  "limits": {
+    "build_seconds": 180,
+    "maximum_archive_bytes": 104857600,
+    "maximum_installed_bytes": 314572800,
+    "maximum_new_packages": 64,
+    "outer_seconds": 540,
+    "package_seconds": 180,
+    "root_and_boot_seconds": 45,
+    "stream_bytes": 4194304,
+    "tools_seconds": 90
+  },
+  "purpose": "internal-original0804-ordinary-compatibility",
+  "root": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/guest-root",
+  "rootfs": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+  "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "run_id": "compatibility-0804-ff770f81-r3",
+  "schema": 1,
+  "source_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "tool_order": [
+    "sh",
+    "git",
+    "bash",
+    "python",
+    "node",
+    "npm",
+    "pip"
+  ],
+  "trusted_keys": [
+    "alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub"
+  ],
+  "work": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3"
+}
