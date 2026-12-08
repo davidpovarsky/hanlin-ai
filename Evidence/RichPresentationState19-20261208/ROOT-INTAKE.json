@@ -1,0 +1,47 @@
+{
+  "atUTC": "2026-12-08T01:41:52.954778+00:00",
+  "incomingCommit": "e51e019bb1a9c493a85c17f05d1a7d2c88e24a1d",
+  "incomingManifestSHA256": "455496ced8f157b9ea47d6361cc264d95f852672d80c6bc39fd1d7fcb1642dc4",
+  "incomingFilesVerified": 14,
+  "compactRawPayloadsVerified": 22,
+  "rawLogSHA256": "fb6c75a18322d7630ca5c9ec23bb4064e8a671ca86b8f2d169155ab336908665",
+  "phaseResults": {
+    "prepare": {
+      "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+      "childReturnCode": 0,
+      "sourceUnchanged": true,
+      "cachedInputsUnchanged": true,
+      "ownGroupObserved": "ABSENT_ESRCH",
+      "errors": []
+    },
+    "generate": {
+      "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+      "childReturnCode": 0,
+      "sourceUnchanged": true,
+      "cachedInputsUnchanged": true,
+      "ownGroupObserved": "ABSENT_ESRCH",
+      "errors": []
+    },
+    "build": {
+      "status": "PHASE_FAILED_OR_BLOCKED",
+      "childReturnCode": 65,
+      "sourceUnchanged": true,
+      "cachedInputsUnchanged": true,
+      "ownGroupObserved": "ABSENT_ESRCH",
+      "errors": []
+    }
+  },
+  "compilerErrors": [
+    "macro expansion #expect:1:22: error: errors thrown from here are not handled",
+    "    |  |                      `- error: errors thrown from here are not handled"
+  ],
+  "fullRawInventoryFiles": 42,
+  "fullRawArchiveTransferred": false,
+  "nativeTestsExecuted": 0,
+  "sourceSuccessor": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "limits": [
+    "Completed production/link artifacts are reused only under exact-source identity; old build remains failed.",
+    "New successor prepare attempt later refused at resource preflight before any child; no native result assigned here.",
+    "Full raw link/nm/xcresult inventory retained on Mac and partialtransfer, not falsely qualified as copied."
+  ]
+}
