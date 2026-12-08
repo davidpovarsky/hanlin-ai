@@ -1,0 +1,487 @@
+{
+  "status": "SOURCE_PLAN_ONLY_ARCHIVE112_NOT_CREATED",
+  "originalArchive": {
+    "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a",
+    "bytes": 244651200,
+    "sha256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e"
+  },
+  "originalArchiveReceiptPath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/checkpoint01-native/PREPARED_INPUTS.json",
+  "originalArchiveReceiptSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "originalProjectionProducerSHA256": "8d3a1e0c3077b6b720e60c5d80464e6dc778c62f08546e726cb946527f096824",
+  "expectedRemovedObjects": [
+    "HanlinMiniAppCore.o"
+  ],
+  "expectedRetainedMembers": 112,
+  "expectedRetainedObjects": {
+    "A2UICore.o": {
+      "bytes": 3022192,
+      "sha256": "da1ab5667cdb7f07e7d5553e03b85c831a5ed3bd9f1d3d8f4523d4d8d3b809ec"
+    },
+    "A2UIJSON.o": {
+      "bytes": 151000,
+      "sha256": "79a035f33cf74f540e847b6f27f8c9b1794baa5177324da601ac6ca2191c7620"
+    },
+    "A2UISwiftUI.o": {
+      "bytes": 392488,
+      "sha256": "821f0c887e3a4d79fde59ae3c9c25aa32a5dedb8a650034559847426fd2555c4"
+    },
+    "AISDKJSONSchema.o": {
+      "bytes": 203576,
+      "sha256": "ab560317f73f1cae003706bb3ca9ff9c2f64db12147a23d69d66766eebdbdd15"
+    },
+    "AISDKProvider.o": {
+      "bytes": 5008720,
+      "sha256": "4f11575fcabf3b5d39eedcdc82928d4da6d4eadbdfa11035ed4a4e40245db152"
+    },
+    "AISDKProviderUtils.o": {
+      "bytes": 1933136,
+      "sha256": "5c5018d32f5a5318d41168483aa4fb1449e4dbe7e5f79f6207aa5fa6ae897364"
+    },
+    "AISDKZodAdapter.o": {
+      "bytes": 461088,
+      "sha256": "b69898211680474ca3f9834d77993ecd6e6bca84b5ebbc9561f198a063dad6b6"
+    },
+    "AnthropicProvider.o": {
+      "bytes": 3840088,
+      "sha256": "8dc4649875788829fccc2aac85a4be22c0b3f20cf8494b460355db501d744791"
+    },
+    "BasicCatalog.o": {
+      "bytes": 634328,
+      "sha256": "cb256681455bf73098cbd75d0c6004a7dfa352ed4ceff7ac40e7158713b4e089"
+    },
+    "BasicCatalogSwiftUI.o": {
+      "bytes": 1904640,
+      "sha256": "a7a9b4349d0ae5803c8732a4b9359b2ad198afcb1a104c24368b639cfa2fe880"
+    },
+    "BitByteData.o": {
+      "bytes": 139344,
+      "sha256": "c61a059bdf20dfec6b5537c87cf5a49d922f8288b07ba4a9bbac8fa9230e6d46"
+    },
+    "CAtomic.o": {
+      "bytes": 1272,
+      "sha256": "6594e7b264da69c5793fd33f5c12603ddf92bf43ee91703278d290f4e71f1d90"
+    },
+    "CQuickJS.o": {
+      "bytes": 1134792,
+      "sha256": "649c15e36c078a9d9b9c7f140eb24f0f3cf1eeaa8fb56e5895921a1c45a2c32d"
+    },
+    "CSystem.o": {
+      "bytes": 216,
+      "sha256": "d61b2366ddde38d5298d2d724a5ad0e9b1fdf150b1c3454aafe96d01025413ae"
+    },
+    "CYaml.o": {
+      "bytes": 128848,
+      "sha256": "afcc0701fd983a4caafe3e0194d342b89d51c02f709a43bffd7bd41593c11351"
+    },
+    "CoreXLSX.o": {
+      "bytes": 1639896,
+      "sha256": "c0f92e4b908fb89b3a809683df62bc5bfdabe6f6ad74937e8ae3da38a29de4c3"
+    },
+    "Equatable.o": {
+      "bytes": 8720,
+      "sha256": "09df912256a9943fc4f5813e04434e2cce83d99b351b64134507b50235399eb6"
+    },
+    "EsuissUI.o": {
+      "bytes": 34162152,
+      "sha256": "a15dc000b66d2a6c045abc0381cf52ece0fd040a8d3ddbefe80f41b6af7deb59"
+    },
+    "EventSource.o": {
+      "bytes": 176552,
+      "sha256": "90003fde9206ef53673b3a345e10292ed04ae43f9ab13bcb0c58362ed86ece9c"
+    },
+    "EventSourceParser.o": {
+      "bytes": 122616,
+      "sha256": "d8185364822be154e2c55352ef40d6e2d2cf468a0206f17d17f7f0b9a140d6c7"
+    },
+    "ExpoWidgets.o": {
+      "bytes": 1159624,
+      "sha256": "dbb5f269ae275d18b9a2cdf7f1c429873aad6b92dcdb67792f7648319cbbdc42"
+    },
+    "ExpoWidgetsHost.o": {
+      "bytes": 282824,
+      "sha256": "92a279a76f0e6d552f2308f0143ac4bae5157643f04c21d1239e72dd7f9adfc9"
+    },
+    "GatewayProvider.o": {
+      "bytes": 1176760,
+      "sha256": "51859a4b9587dc0d61800984270d7e90e6adcebd9d7c954514276d883a6420b2"
+    },
+    "GoogleProvider.o": {
+      "bytes": 1634448,
+      "sha256": "04c71f4fda7e875a7777a065a80d2c30cc55e4b9487a3a7598fcc73919980fdd"
+    },
+    "HTMLEntities.o": {
+      "bytes": 140216,
+      "sha256": "2db5af1887952fc66fd3a7a0139570ec3fda00d86593d265508b2a8099cbce4c"
+    },
+    "HanlinA2UI.o": {
+      "bytes": 2063352,
+      "sha256": "9c77d6ecc541d1b89ab36649a21065e1cd1f1d33230dc7087a782835f6d2b9cb"
+    },
+    "HanlinA2UIAgentPresentation.o": {
+      "bytes": 244792,
+      "sha256": "45cfd7864f91708277a83bfc4a9e7b3f353a4e8cf64752d71606410c891cc88e"
+    },
+    "HanlinAgentActivityCore.o": {
+      "bytes": 2353792,
+      "sha256": "c1f46d175726b7357e08648793ba6034d2e3300ef1573425649714f28a4d550d"
+    },
+    "HanlinAgentActivityUI.o": {
+      "bytes": 792960,
+      "sha256": "d0a6e163fde4fb81c8a47ca8a92c6e086070bc62f00b951e473696e219a3d0ba"
+    },
+    "HanlinAgentCore.o": {
+      "bytes": 4066648,
+      "sha256": "931e4dcfe6d979aaf07fb898494078c2aea6ec4fad722c52f15cb7c942a0b323"
+    },
+    "HanlinAgentTestingUI.o": {
+      "bytes": 1414800,
+      "sha256": "7fca2ef09f76d5298b8a4d873b7451532a400d2194a62bab57f6d40edd49f4e7"
+    },
+    "HanlinCameraCaptureUI.o": {
+      "bytes": 752400,
+      "sha256": "ac8de9f7a2500b2e58fed22d4daa7ce5cce01ed02af3f505182341b611c5ef8b"
+    },
+    "HanlinChatCore.o": {
+      "bytes": 2546032,
+      "sha256": "31a4248094661ecf6023f1af4fa2fec77efcc70a88c38ccf0459ce7546faf72a"
+    },
+    "HanlinChatPresentation.o": {
+      "bytes": 557104,
+      "sha256": "48fe63c376c2c3596a1bbf9adf992d0ce65ba0fe0dd9c81d24423645e2f8b151"
+    },
+    "HanlinChatUI.o": {
+      "bytes": 8662592,
+      "sha256": "a56dfb5812a9b89ec0f9327235e5f69ccbc0d6e867347f2a7793cfa8fa60e2f4"
+    },
+    "HanlinComponentKit.o": {
+      "bytes": 194304,
+      "sha256": "0eb57fe8f897b51d9afa264920a2e63052651703983922557aac0102a6f64e29"
+    },
+    "HanlinExactJSONSchema.o": {
+      "bytes": 1122288,
+      "sha256": "1a612976bc19d9628a9673e042bcc7a0b60208358226f47ef01197eb1ca46a08"
+    },
+    "HanlinExpoNativeAPI.o": {
+      "bytes": 30808,
+      "sha256": "bf39012eb3782d8102c97657586ae32cf31d893ed65ce76a4e99a2534c9cc2b5"
+    },
+    "HanlinExpoNativeAPICore.o": {
+      "bytes": 18614680,
+      "sha256": "0e80246c3dee4bf2bfd35e67143e6e22338865744f4b2752f6a581830dc721fd"
+    },
+    "HanlinExpoRuntime.o": {
+      "bytes": 3771216,
+      "sha256": "001f5dbe47e99f51efc1639284216d9f5b4892222eaead0936af8d2e98affeab"
+    },
+    "HanlinExpoWidgetSubset.o": {
+      "bytes": 6690320,
+      "sha256": "3de95f5d1aeaaad776b46d95855d6ffe78d83caac437205fe3da05b3972bded9"
+    },
+    "HanlinExpoWorklets.o": {
+      "bytes": 1957512,
+      "sha256": "8df9f70b6d3c222f19249b1651d4d78848859ec68f3efbd11b21bc55fc103730"
+    },
+    "HanlinExtensionContracts.o": {
+      "bytes": 53912,
+      "sha256": "55ee2f2b8c83f08d01a265486f7b56f13319d8d75d5fa0373209d731d1724dd0"
+    },
+    "HanlinExternalBridge.o": {
+      "bytes": 1151816,
+      "sha256": "3d2e51480da07861c6beac2e949c7d286b284a080eec3275b266ea0676ae7f87"
+    },
+    "HanlinExternalBridgeUI.o": {
+      "bytes": 781576,
+      "sha256": "0ff07fb21f0dd22e250db4af1f2587518225c975f6253e2283d9b2e395f57973"
+    },
+    "HanlinHostContracts.o": {
+      "bytes": 4869544,
+      "sha256": "5a340c68c1a71ca83ffac17afcb9330459cd657445e874b6ef9dcd053233ac1b"
+    },
+    "HanlinMiniAppsBridge.o": {
+      "bytes": 583272,
+      "sha256": "6b01c8f2165368eaed49a72cf5015c3c49f48d7c8839aef8ebff197c8ecf82b9"
+    },
+    "HanlinMiniAppsPicker.o": {
+      "bytes": 724376,
+      "sha256": "17777ecad1075f4c9d9f05d709f9445403b39cbb833043b23204c15c5a716a2a"
+    },
+    "HanlinMiniAppsUI.o": {
+      "bytes": 323360,
+      "sha256": "c4be46693d6110c58bf6dd9230e122ce7a2decb5260a2c9636e982428dbf6d00"
+    },
+    "HanlinNativeScriptCoreSupport.o": {
+      "bytes": 240064,
+      "sha256": "6455a77b2db02ba4df5d14b730b85cfceb50f26ce140f8b588202aee92f5dfe2"
+    },
+    "HanlinNativeScriptRuntime.o": {
+      "bytes": 357816,
+      "sha256": "e3d188b4424d6fbf42bb65fe91fafb00f2be8cd740aa34fe2b6033dfea88c6a1"
+    },
+    "HanlinNodeBridge.o": {
+      "bytes": 8880,
+      "sha256": "a74dc6346c38520213570d4d9d98da44e8239247468a6823a7d6849201e0cb89"
+    },
+    "HanlinNotificationExtension.o": {
+      "bytes": 100568,
+      "sha256": "4eeef0a61282a1fb5ea4b4f891590e305be8f55bc0690f55a3ddb479f14f2a17"
+    },
+    "HanlinParityMiniApp.o": {
+      "bytes": 263008,
+      "sha256": "8577d424aa8c6a5cdcbd334b5226d3b63251430ef9e63e081faa60295b11c0b6"
+    },
+    "HanlinPersistenceAdapters.o": {
+      "bytes": 797440,
+      "sha256": "531c5230b997749163bec0624b51c40442952a463255b24bb2ad26d4aaa5410f"
+    },
+    "HanlinProductSplit.o": {
+      "bytes": 998600,
+      "sha256": "8d0b47419dd100e379d8c861c24c7fcaa88a192789f11b437d7428e0047e15ec"
+    },
+    "HanlinPythonBridge.o": {
+      "bytes": 60992,
+      "sha256": "7663237216f5f631ea288aeee239d135a15d4774eef23924a0d1b7c272719c4f"
+    },
+    "HanlinScriptDeviceServices.o": {
+      "bytes": 30074272,
+      "sha256": "5d90d41a0a7da73b8a271635c82b6da82dea80ef12952ca14de46fe69f566495"
+    },
+    "HanlinScriptServices.o": {
+      "bytes": 299280,
+      "sha256": "3bca16e7b55e24253884305e85230f3be016779501442d19db7249c958518f4d"
+    },
+    "HanlinScriptUI.o": {
+      "bytes": 1726080,
+      "sha256": "ac4f81bd801051ead4c5f108efce740aba87e5a34f1a572547bcd804647f6663"
+    },
+    "HanlinScriptWidgetOriginal.o": {
+      "bytes": 6745824,
+      "sha256": "91734d082c0fad9534a9b87b8b90ece9dfa0cee482d54fd197159b24b71d2d6a"
+    },
+    "HanlinScriptingApplicationRuntime.o": {
+      "bytes": 1501232,
+      "sha256": "eeb40d5a64751e75116e64e58f88e03e52a83c9e416f5b3f20eee2fd324707c1"
+    },
+    "HanlinScriptingSDK.o": {
+      "bytes": 183224,
+      "sha256": "01a04a0eb5cc7ea49449999dfd077ef5ee20b4a3e51b0982e883dafb808d7d1f"
+    },
+    "HanlinScriptingWidgets.o": {
+      "bytes": 1559552,
+      "sha256": "eb31ac703abb7e155d4d72445c2b850ddf21332ee8053fb2b6fcf38fe025ad42"
+    },
+    "HanlinSefariaMiniApp.o": {
+      "bytes": 865088,
+      "sha256": "e4952da62770177fd7c239f8a185c44cf406b455ee4e75bfaedf636b0c48dc7c"
+    },
+    "HanlinSkillFormat.o": {
+      "bytes": 503816,
+      "sha256": "79a60678ec42ae7fe78c2407ffded4651405f84c04fc819f505edcdba9017d5f"
+    },
+    "HanlinTextStudioMiniApp.o": {
+      "bytes": 730752,
+      "sha256": "788e9ff2725ba08e9b114f3cc673c197ae652d4739b6b6d733a35ed50b5fa408"
+    },
+    "HanlinWidgetCompiler.o": {
+      "bytes": 270824,
+      "sha256": "dccd4fecf9ed36f99e19f71260adaf6b959acec60bcf55dd672b994fe02d40c5"
+    },
+    "HanlinWidgetUI.o": {
+      "bytes": 10792,
+      "sha256": "15cf6fb5a4ab3adcdc11e62ab4e88b995f31ed160d2fe8ebdd5a10ae746f69a3"
+    },
+    "HanlinWikipediaMiniApp.o": {
+      "bytes": 808648,
+      "sha256": "5a1bb4effa4014b44a96648df6bf534b5a78e33cafa0a8f1589417f786180b4a"
+    },
+    "HighlightSwift.o": {
+      "bytes": 390736,
+      "sha256": "ec36b1659d26080bbe814946a4931ea4cd182e303421a209c630511b71a0424b"
+    },
+    "IOSSystemLite.o": {
+      "bytes": 268840,
+      "sha256": "0a566c4d778ae25b2d068dba04efef674d797f53a01299fa182c5fd9f2e867c5"
+    },
+    "IOSSystemStreamBridge.o": {
+      "bytes": 2160,
+      "sha256": "e56b8574f3979fbef16a07591fa88d7a3a2e8dd54d43c0c76538704e9c5bcb71"
+    },
+    "InternalCollectionsUtilities.o": {
+      "bytes": 123856,
+      "sha256": "313ebdfbf9b849e590d171be2944a9b77a51282ef7e0d938940f5d92bda53504"
+    },
+    "JSON.o": {
+      "bytes": 1519832,
+      "sha256": "b0f6f24a429074432055ab416e1a8465fa1f1c1eca40a3edd8f03dc5a7956db0"
+    },
+    "JSONRegexRuntime.o": {
+      "bytes": 491520,
+      "sha256": "43a8c3e3fdd9653ff16536084e3e9385a3758653e1882261899ae595498ac385"
+    },
+    "JSONSchema.o": {
+      "bytes": 2079936,
+      "sha256": "7e408a7390864023074da2dcd020625fc0cfa1e8ac1803917cd792955761ab19"
+    },
+    "LLM.o": {
+      "bytes": 282568,
+      "sha256": "fdf1471aacfd025ae9a81c94f75e08a2617a99f4cf27360695f7ad607e38e19d"
+    },
+    "LRUCache.o": {
+      "bytes": 48672,
+      "sha256": "c3405321ff40f20cab452784e8f0de86f35b291c4e83faf2b01e0f9b7ae66c30"
+    },
+    "LaTeXSwiftUI.o": {
+      "bytes": 738664,
+      "sha256": "7a228d6d26a8f48deb00fec2ef9b5bf718408c8206e831253fb3e47260082326"
+    },
+    "Logging.o": {
+      "bytes": 252856,
+      "sha256": "082113dc2b4f685dca7687d1d39a02de091e6511639e19b764048f12765db880"
+    },
+    "MCP.o": {
+      "bytes": 5349280,
+      "sha256": "37d9ad39e18f1c2de0de1ce72f549350521ac970db60e32a5c27f3af406da8ad"
+    },
+    "Markdown.o": {
+      "bytes": 1837032,
+      "sha256": "508312426c976347c846f0c7c2099a6ff3ccfcb05ae1aa9df583df7fdbe9c4ec"
+    },
+    "MarkdownUI.o": {
+      "bytes": 2289720,
+      "sha256": "20c16d078bfebaa6be3450ffbc8378b6d561f23fe03a2d3ad8d413afa0e40e5c"
+    },
+    "MathJaxSwift.o": {
+      "bytes": 1643584,
+      "sha256": "f907eb1fe4997411ef46f77f418311afcd91531462958dfb8d11efc329f9beb8"
+    },
+    "NetworkImage.o": {
+      "bytes": 211928,
+      "sha256": "aa972f96391ee2dd14ad1501765d17ba7cb6beb219b40df41f667761c88fd788"
+    },
+    "OpenAICompatibleProvider.o": {
+      "bytes": 1920080,
+      "sha256": "7cc1b7def0a1cfbcfd7efbe730adcdfbc83a1e0887496dfce9f846f8f095b81d"
+    },
+    "OpenAIProvider.o": {
+      "bytes": 5087176,
+      "sha256": "37e16d70576c31af1a262076e0e9793a140f22a7a0c265a76e68886c3d8bd1d1"
+    },
+    "OpenTelemetryApi.o": {
+      "bytes": 3460808,
+      "sha256": "3e77e6d9ff0436c2bd887bb5d2fa560dd12eaf546a7ae4b74f41de8031ad5c31"
+    },
+    "OpenTelemetrySdk.o": {
+      "bytes": 2818280,
+      "sha256": "9cc84788fe85415c94e7ca3d0a536078cc4a9a5f3b1e5130734466d5965334cd"
+    },
+    "OrderedCollections.o": {
+      "bytes": 624800,
+      "sha256": "78a81aacb786b52768956be8cb92772298ecdf8e1667450118626460e486fc6f"
+    },
+    "OrderedJSON.o": {
+      "bytes": 192640,
+      "sha256": "a0b57da819c1071a3de51e798023af3ddba0fa6e50b294273dba2687d92adeab"
+    },
+    "PhosphorSwift.o": {
+      "bytes": 339168,
+      "sha256": "03009fd3879bdb547752c90ec9867a67a9cc468f7740dfc9db8d4c5f40fa272e"
+    },
+    "RichTextKit.o": {
+      "bytes": 2607768,
+      "sha256": "1630adab909f1c5a9ffe0ede3f1560f1670646f70b14eefa649396b5659807bf"
+    },
+    "SWCompression.o": {
+      "bytes": 1025504,
+      "sha256": "1746b633e5fdd0af8da3a5bdcc176c35d89b8923108338e5f584fa0c5ae18ab3"
+    },
+    "Shimmer.o": {
+      "bytes": 84744,
+      "sha256": "00131daff926b4c01fc340152ee09544f054431a4ee18ea784778a22aee297e3"
+    },
+    "SwiftAISDK.o": {
+      "bytes": 11992064,
+      "sha256": "2419e7f2a5285cf6653d08e2893f96e761a11ebb7f58c08632b25262191eb5b7"
+    },
+    "SwiftDraw.o": {
+      "bytes": 1790984,
+      "sha256": "7f0dee0ed5016145172cba127d518c9d3159faa7c966cb423f20ef69f83e89ac"
+    },
+    "SwiftSoup.o": {
+      "bytes": 2151840,
+      "sha256": "63cf5d1cb7d7cefda380d7563f23306ddcb195cbf06b70ad2b99982248d4e30f"
+    },
+    "SwiftStreamingMarkdown.o": {
+      "bytes": 3615936,
+      "sha256": "4efecafc9fb8e5d21b9f2d18744ed692e822105b18b7f924aa6c22ac750a8094"
+    },
+    "SwiftTreeSitter.o": {
+      "bytes": 475984,
+      "sha256": "ecdd627552dee02c57d02591ba932859293e56f54adf3645d1d59b24296820ca"
+    },
+    "SwiftyJSON.o": {
+      "bytes": 266640,
+      "sha256": "b1bf27b03811497b919c6ec3e2c1d8b4b0c5c6f94ccc2dab18b27a37739aed17"
+    },
+    "SystemPackage.o": {
+      "bytes": 535480,
+      "sha256": "2599d1fd3bb7b2391dd541d6dd8e95561e14918bb7106de364c4b4113b549b37"
+    },
+    "TorahLibraryKit.o": {
+      "bytes": 1234824,
+      "sha256": "f3d1c06477f27dc3ac20f71c383a78030562a44cb9efb3eaa4a5ef9d708303de"
+    },
+    "TreeSitter.o": {
+      "bytes": 244976,
+      "sha256": "3e90aa000fd18852cc9aca29d65401438acade8b50e8f7402d716e7dacd6a87c"
+    },
+    "TreeSitterBash.o": {
+      "bytes": 1397088,
+      "sha256": "ea2b7c01186925d45cd06b21cda5a7f1beb202c4e050ca9d64ab68055cc0e431"
+    },
+    "XMLCoder.o": {
+      "bytes": 1216744,
+      "sha256": "b6c8ee1a80a0fc3698aac0be2f7f6e58b99352501274c8ee8352457bac42f2ed"
+    },
+    "Yams.o": {
+      "bytes": 1378152,
+      "sha256": "cd6a1c7b4a80da35be6b83f2f21398f579360fc9beaf5c0bf7551a9618006fe4"
+    },
+    "ZIPFoundation.o": {
+      "bytes": 428744,
+      "sha256": "3c851179bf5fea588237ee16fd469ff1773295b77f5de0f3f9c341008ad434ae"
+    },
+    "cmark-gfm-extensions.o": {
+      "bytes": 47584,
+      "sha256": "977a48bbe446845293f737b18175053338a85a6e899c9235d18813578331b45f"
+    },
+    "cmark-gfm.o": {
+      "bytes": 356296,
+      "sha256": "8b5ef0790a4cbc1a588ba897d021c1edef95ad0a23f81a9a9b8a97674adc0b65"
+    },
+    "iosMath.o": {
+      "bytes": 677008,
+      "sha256": "d7155e59762d0cc03b14de5e381719d1001125a510671e70459c203c6f77f121"
+    }
+  },
+  "nativeRootManifestPath": "Evidence/TaskVizRootManifest-0b6c0738/execution-root01/dump-package.json",
+  "nativeRootManifestSHA256": "31da6658fd3f0c19dc761ab365baab9d43acc0ec9f8871b4eacc1444a16f16c2",
+  "forbiddenPulledRetainedCoreConsumers": [
+    "HanlinMiniAppsUI.o",
+    "HanlinNotificationExtension.o",
+    "HanlinParityMiniApp.o",
+    "HanlinProductSplit.o",
+    "HanlinScriptingApplicationRuntime.o",
+    "HanlinScriptingWidgets.o",
+    "HanlinSefariaMiniApp.o",
+    "HanlinTextStudioMiniApp.o",
+    "HanlinWidgetUI.o",
+    "HanlinWikipediaMiniApp.o"
+  ],
+  "acceptance": [
+    "Verify original113 bytes and each member against authenticated receipt before derivation; preserve and rehash original afterwards.",
+    "Derive a new task-private112 with only ar -d HanlinMiniAppCore.o and ranlib; compare every remaining member byte/hash.",
+    "Require actual native link maps: one original dynamic product, fresh Core/Store/Extensions objects, no duplicate old Core/Store/Extensions or duplicate contract metadata.",
+    "Reject admission if any forbidden retained Core consumer is actually pulled. This list comes from the actual native graph; an unexpected imported/local member also requires source ownership review, not an automatic exemption.",
+    "Require actual installed-image identity and current run UUID/PID when test lifecycle is separately authorized."
+  ],
+  "knownSourceOnlyLimit": "Archive membership alone does not prove object linkage. No old8358 dynamic product or iOS/macOS cross-toolchain reuse is admitted."
+}

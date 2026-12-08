@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4ca35901bc7a49c6933543b64b724791/script.py"
+  ],
+  "output": "{\"correction\": \"Initialize empty --no-checkout index from exact HEAD under sparse patterns\", \"exit\": 0, \"out\": \"\", \"err\": \"\"}\n{\"status\": \"SOURCE_WORKTREE_CLEAN\", \"source\": \"e16e1618d059975aafb97f210b173d04c41d9c43\", \"indexTree\": \"90d16fd59b209ce8c36d8303a5147b8a2a76b373\", \"trackedEntries\": 23496, \"materializedFiles\": [\".git\", \"PROJECT_AGENT_GUIDANCE.md\", \"PROJECT_BOARD.md\", \"AGENTS.md\", \"Scripts/SDK/generate_manifest.py\"], \"nativeCalls\": 0}",
+  "duration": 0.59,
+  "returncode": 0
+}

@@ -1,0 +1,318 @@
+{
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "selected": [
+    {
+      "file": "HanlinNativeSnippetConfirmationTests.swift",
+      "sourceSHA256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+      "methods": [
+        {
+          "name": "expoOutputRoundTrip",
+          "line": 9,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "displayedRevisionFencesCallbacks",
+          "line": 33,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "cancellationTombstone",
+          "line": 57,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "cancellationAfterInteraction",
+          "line": 75,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "explicitOutputOnly",
+          "line": 90,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "immutableSessionRequest",
+          "line": 108,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "backwardsCompatibleEncoding",
+          "line": 125,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "oldPersistedSessionMigration",
+          "line": 153,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "missingRevisionCannotInvokeConfirmedAction",
+          "line": 171,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "scriptWidgetOutput",
+          "line": 186,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "scriptWidgetRejectsNonJSON",
+          "line": 196,
+          "expectedCases": 5,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "shareUsesOriginalSession",
+          "line": 204,
+          "expectedCases": 2,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "shareOutputAdmission",
+          "line": 227,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "ordinaryOutputCodec",
+          "line": 240,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "legacy19-on-changed-product"
+        },
+        {
+          "name": "declaredSchemaKeepsRejectedDraftCorrectable",
+          "line": 268,
+          "expectedCases": 2,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "newNativeSchema13"
+        },
+        {
+          "name": "nativeSchemaChangesFenceDisplayedState",
+          "line": 319,
+          "expectedCases": 4,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "newNativeSchema13"
+        },
+        {
+          "name": "nativeSchemaOmissionRetainsLegacyDescriptor",
+          "line": 357,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "newNativeSchema13"
+        },
+        {
+          "name": "nativeActionAuthorityMismatchCannotDropSchema",
+          "line": 371,
+          "expectedCases": 4,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "newNativeSchema13"
+        },
+        {
+          "name": "nativeActionSchemaBindingUsesTheOriginalDeclaration",
+          "line": 386,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "newNativeSchema13"
+        },
+        {
+          "name": "nativeValidatorCancellationDoesNotCommit",
+          "line": 412,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "newNativeSchema13"
+        }
+      ],
+      "expectedMethods": 20,
+      "expectedExpandedCases": 32
+    },
+    {
+      "file": "HanlinPreparedRequestStorageBudgetTests.swift",
+      "sourceSHA256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8",
+      "methods": [
+        {
+          "name": "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+          "line": 14,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "invalidHostBudgetsAreRejected",
+          "line": 23,
+          "expectedCases": 3,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+          "line": 33,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+          "line": 70,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+          "line": 119,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+          "line": 147,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "changingGenerationDoesNotResetTheInstalledPackageBudget",
+          "line": 162,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+          "line": 184,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+          "line": 221,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+          "line": 237,
+          "expectedCases": 2,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+          "line": 281,
+          "expectedCases": 3,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+          "line": 301,
+          "expectedCases": 8,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+          "line": 342,
+          "expectedCases": 1,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        },
+        {
+          "name": "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+          "line": 382,
+          "expectedCases": 2,
+          "currentNativeStatus": "NOT_RUN",
+          "sourceCohort": "quota27"
+        }
+      ],
+      "expectedMethods": 14,
+      "expectedExpandedCases": 27
+    }
+  ],
+  "selectedMethods": 34,
+  "expectedExpandedCases": 59,
+  "actualNewExecutions": 0,
+  "compiledButUnselected": {
+    "file": "HanlinSharedMiniAppRequestTests.swift",
+    "sha256": "2dfbe168fa6e8d08af6618d396ba29d524d288359ed86f0c63fda11c4598ae9a",
+    "methods": 13,
+    "historicalCases": 24,
+    "reason": "Retain the whole original Fixture implementation. Its24 cases are not scheduled or claimed current-source PASS."
+  },
+  "nativeOutputSchemaMapping": {
+    "newNativeCoreMethods": 6,
+    "newNativeCoreCases": 13,
+    "legacyCoreMethods": 14,
+    "legacyCoreCases": 19,
+    "wholeNativeCoreMethods": 20,
+    "wholeNativeCoreCases": 32,
+    "newAdapterMethods": 3,
+    "newAdapterCases": 6,
+    "legacyAdapterMethods": 2,
+    "legacyAdapterCases": 2,
+    "wholeAdapterMethods": 5,
+    "wholeAdapterCases": 8,
+    "wholeOriginalFeatureMethods": 25,
+    "wholeOriginalFeatureCases": 40,
+    "newFeatureMethods": 9,
+    "newFeatureCases": 19
+  },
+  "separateNotRun": {
+    "adapter8": {
+      "source": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "sha256": "11f76d896640475de2f8aec643d0af0b40d9fead418b05155cd4928e63fc5c3f",
+      "closure": "Whole original HanlinTranslationUI and HanlinMiniAppShareUI with original HanlinSchemaValidation/JSON/JSONRegexRuntime/HanlinExactJSONSchema. Do not extract a stand-in adapter."
+    },
+    "system": [
+      "Actual Shortcuts Prepare/Share UI/native Snippet/action-query metadata",
+      "File URL lifetime through Apple extension IPC",
+      "Interactive mounted renderer, acknowledgement and exact result returned to the next shortcut action",
+      "Physical iPhone/iPad, notification association cold8 failures and whole consumer release gates"
+    ]
+  },
+  "noReplay": [
+    "Actual native25 at371: all175 original source/resource files verified unchanged here. No rerun and no iOS object reuse.",
+    "Actual original root0b6 native evaluation31da remains valid for unchanged root graph. No new dump-package/resolve.",
+    "Historical lower19, af43711 and SDK cohorts are not selected or pooled into59."
+  ],
+  "legacy19Decision": "The same14 legacy methods are rerun only as part of this32-case whole file because Native/Rich/Store production changed. Their historical19 PASS is not a current-source PASS.",
+  "quotaLimits": [
+    "Same-process concurrent calls across independent store instances; not a cross-process crash acceptance test.",
+    "Persisted partial/malformed accounting fixtures are real files, not injected live process crashes.",
+    "Real chmod write-denial case must execute unprivileged and retain the original oracle, without skips or simulated failure.",
+    "1MiB bounds newly admitted prepared-request artifacts per installed package across generations; not a whole-store quota or retention/GC guarantee.",
+    "No deterministic writer-race hook exists; static bounded read path proof is distinct from runtime race coverage."
+  ],
+  "nativeLimits": [
+    "Shared executor draft remains correctable after callback rejection; RunSnippet outer catch still cancels, so no same-session Apple UI retry claim.",
+    "Adapter numeric cases are separate; exact durable Int64 seed does not claim a JavaScript producer emitted Int64.max."
+  ]
+}

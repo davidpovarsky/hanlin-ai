@@ -1,0 +1,29 @@
+{
+  "status": "SOURCE_ONLY_RELOCATION",
+  "beforeSHA256": "87ae2c127c04fb1edc1c9be75e8dcb2c564091aec29eefee6f3506bd57fdd204",
+  "afterSHA256": "9e1ce97620a6877bdf909c7ecfa8dba10ec66f613abccdd075be580fd9e49bef",
+  "relocatedKeys": [
+    {
+      "before": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle",
+      "after": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle",
+      "payloadFileHashesUnchanged": true
+    },
+    {
+      "before": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle",
+      "after": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle",
+      "payloadFileHashesUnchanged": true
+    },
+    {
+      "before": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle",
+      "after": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle",
+      "payloadFileHashesUnchanged": true
+    }
+  ],
+  "unchangedForeignBundleKeys": [
+    "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+    "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptUI.bundle",
+    "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle",
+    "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle"
+  ],
+  "resourceBytesChanged": false
+}

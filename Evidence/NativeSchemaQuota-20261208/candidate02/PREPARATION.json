@@ -1,0 +1,47 @@
+{
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_RUN",
+  "sourceRows": 173,
+  "swiftCounts": {
+    "HanlinMiniAppCore": 10,
+    "HanlinPlatformContracts": 34,
+    "HanlinScriptCompiler": 8,
+    "HanlinScriptContracts": 8,
+    "HanlinScriptExtensions": 88,
+    "HanlinScriptStore": 6,
+    "tests": 6
+  },
+  "coreImports": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinProductTransfer.swift"
+  ],
+  "rootTargetCoreContexts": [
+    "\n            name: \"HanlinParityMiniApp\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\"), .target(name: \"HanlinScriptUI\")],\n            path: \"Packages/HanlinParityMiniApp/Sources/HanlinParityMiniApp\"\n        ),",
+    "\n            name: \"HanlinMiniAppCore\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\")],\n            path: \"Packages/HanlinPlatform/Sources/HanlinMiniAppCore\"\n        ),",
+    "\n            name: \"HanlinMiniAppCoreTests\",\n            dependencies: [.target(name: \"HanlinMiniAppCore\"), .target(name: \"HanlinPlatformContracts\")],\n            path: \"Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests\"\n        ),",
+    "\n            name: \"HanlinScriptStore\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinScriptContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinPlatform/Sources/HanlinScriptStore\"\n        ),",
+    "\n            name: \"HanlinScriptStoreTests\",\n            dependencies: [.target(name: \"HanlinScriptStore\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinPlatform/Tests/HanlinScriptStoreTests\"\n        ),",
+    "\n            name: \"HanlinScriptingApplicationRuntime\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinScriptUI\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime\",\n            linkerSettings: [.linkedFramework(\"JavaScriptCore\"), .linkedFra",
+    "\n            name: \"HanlinScriptingApplicationRuntimeTests\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\"), .target(name: \"HanlinScriptingApplicationRuntime\")],\n            path: \"Packages/HanlinPlatform/Tests/HanlinScriptingApplicationRuntimeTests\"\n        ),",
+    "\n            name: \"HanlinMiniAppsUI\",\n            dependencies: [.target(name: \"HanlinLocalization\"), .target(name: \"HanlinMiniAppCore\"), .target(name: \"HanlinPlatformContracts\")],\n            path: \"Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI\"\n        ),",
+    "\n            name: \"HanlinProductSplit\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinProductSplit/Sources/HanlinProductSplit\",\n            exclude: [\"SplitFixtureStore.swift\", \"SplitReceiverFixturePersistence.swif",
+    "\n            name: \"RegisteredIntegrationTests\",\n            dependencies: [.target(name: \"HanlinProductSplit\"), .target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinProductSplit/Tests/RegisteredIntegrationTests\"\n        ),",
+    "\n            name: \"HanlinSefariaMiniApp\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinSefariaMiniApp/Sources/HanlinSefariaMiniApp\"\n        ),",
+    "\n            name: \"HanlinTextStudioMiniApp\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp\"\n        ),",
+    "\n            name: \"HanlinWikipediaMiniApp\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinWikipediaMiniApp/Sources/HanlinWikipediaMiniApp\"\n        ),",
+    "name: \"AI_Hanlin\", dependencies: [\"HanlinPresentationKit\", \"HanlinRichUI\", \"HanlinComponentKit\", \"HanlinChatUI\", \"HanlinAgentTestingUI\", \"HanlinChatPresentation\", .product(name: \"A2UISwiftCore\", package: \"a2ui\"), .product(name: \"A2UISwiftUI\", package: \"a2ui\"), .product(name: \"BasicCatalog\", package: \"a2ui\"), .product(name: \"BasicCatalogSwiftUI\", package: \"a2ui\"), .product(name: \"SwiftTreeSitter\", package: \"swift-tree-sitter\"), .product(name: \"TreeSitter\", package: \"tree-sitter\"), .product(name: \"TreeSitterBash\", package: \"tree-sitter-bash\"), \"HanlinSkillFormat\", \"HanlinHostContracts\", \"HanlinAgentCore\", \"HanlinPersistenceAdapters\", \"HanlinParityMiniApp\", \"HanlinSefariaMiniApp\", \"TorahLibraryKit\", \"HanlinWikipediaMiniApp\", \"HanlinTextStudioMiniApp\", \"HanlinMiniAppCore\", \"HanlinSchemaValidation\", \"HanlinNativeScriptRuntime\", \"HanlinExpoRuntime\", \"HanlinExpoNativeAPI\", \"HanlinScriptDeviceServices\", \"HanlinScriptingApplicationRuntime\", \"HanlinScriptExtensions\", \"HanlinScriptingSDK\", \"HanlinScriptStore\", \"HanlinScriptCompiler\", \"HanlinScriptContracts\", \"CQuickJS\", \"HanlinPlatformContracts\", \"IOSSystemLite\", .product(name: \"MCP\", package: \"swift-sdk\"), .product(name: \"SWCompression\", package: \"SWCompression\"), .product(name: \"Logging\", package: \"swift-log\"), .product(name: \"CoreXLSX\", package: \"CoreXLSX\"), .product(name: \"RichTextKit\", package: \"RichTextKit\"), .product(name: \"LaTeXSwiftUI\", package: \"LaTeXSwiftUI\"), .product(name: \"ZIPFoundation\", package: \"ZIPFoundation\"), .product(name: \"MarkdownUI\", package: \"MarkdownUI\"), .product(name: \"SwiftStreamingMarkdown\", package: \"hanlin-streaming-markdown\"), .product(name: \"SwiftSoup\", package: \"SwiftSoup\"), .product(name: \"LLM\", package: \"LLM.swift\"), \"HanlinProductSplit\", \"HanlinA2UI\", \"HanlinLocalization\", \"HanlinExtensionContracts\", \"HanlinTranslationUI\", \"ExpoWidgets\", \"ExpoWidgetsHost\", .product(name: \"LRUCache\", package: \"LRUCache\"), \"HanlinCameraCaptureUI\", \"HanlinExternalBridge\", \"HanlinExternalBridgeUI\", .product(name: \"HanlinNodeBridge\", package: \"HanlinNodeBridge\"), \"HanlinPythonBridge\", \"HanlinAgentActivityCore\", \"HanlinAgentActivityUI\", \"HanlinWidgetUI\", \"HanlinMiniAppsUI\", \"HanlinMiniAppsBridge\", \"HanlinMiniAppsPicker\"],\n            path: \"AI_HLY\", exclude: [\"AI_HLY.swift\", \"AI_HLY.entitlements\", \"Assets.xcassets\", \"Base.lproj\", \"mul.lproj\"],\n            sources: [\"ChatView.swift\""
+  ],
+  "reuse": {
+    "modules": {
+      "HanlinPlatformContracts": "1b61dc9f97daec57b9fe40a9897b3c7d816f648c",
+      "HanlinScriptContracts": "effdac058c1349bd186693d26f0136e64a4e1a48",
+      "HanlinScriptCompiler": "7d03aa739e3a2ea61ba3505fb8a16e5ef57e027e",
+      "HanlinLegacyWidgetStoreFixture": "4f3982a24fa35fc94490583ccb684e4a5e627956"
+    },
+    "fileCount": 27,
+    "bytes": 16978482
+  },
+  "fixturePayloads": 190,
+  "fixtureManifestSHA256": "d73cf7f715001e1d4d95affa9a3d868b554782e296d6e30fc9cd5c65ae4b99ba",
+  "prepareSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+  "preparationASTParse": "PASS_NO_EXECUTION"
+}

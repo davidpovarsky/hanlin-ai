@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e6e5c39faeec408594b2a902db038e36/script.py"
+  ],
+  "output": "{\"status\": \"SOURCE_ONLY_FIXTURE_FROZEN_NO_NATIVE\", \"createdAt\": \"2026-12-08T05:59:45.460669+00:00\", \"sourceCommit\": \"e16e1618d059975aafb97f210b173d04c41d9c43\", \"fixturePath\": \"/mnt/development/projects/worktrees/hanlin-schema-quota-fixture-3be487f3/Evidence/NativeSchemaQuota-20261208/candidate01/fixture\", \"fixtureFileCount\": 190, \"fixtureBytes\": 1970709, \"fixtureManifestSHA256\": \"16c35984a487eb81a9c97c9299ac15f9ea2e444fd62a6fc092f111cfb0a961bb\", \"sourceManifestSHA256\": \"cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53\", \"freshWholeTargets\": {\"HanlinMiniAppCore\": 10, \"HanlinScriptStore\": 6, \"HanlinScriptExtensions\": 88}, \"originalSwiftFilesPreserved\": 160, \"selectedMethods\": 34, \"expectedExpandedCases\": 59, \"nativeTestsExecuted\": 0, \"macCopy\": false, \"compiler\": false, \"resolve\": false, \"simulator\": false}",
+  "duration": 1.18,
+  "returncode": 0
+}

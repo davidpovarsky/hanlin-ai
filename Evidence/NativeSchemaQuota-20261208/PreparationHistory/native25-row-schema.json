@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b198feee3d7b4a7bb45609d088266034/script.py"
+  ],
+  "output": "{\"rows\": 176, \"originalFilesField\": 175, \"origins\": {\"original-frozen-Git\": 175, \"unchanged-original-generator-product-selection-plus-original-target-renderer\": 1}, \"noGitBlob\": [{\"path\": \"Package.swift\", \"mode\": 420, \"bytes\": 2576, \"sha256\": \"c7b6d0b03eb7586c158ee754faf48959d757b64ffa0827968f5f77a502357336\", \"origin\": \"unchanged-original-generator-product-selection-plus-original-target-renderer\"}], \"packageRows\": [{\"path\": \"Package.swift\", \"mode\": 420, \"bytes\": 2576, \"sha256\": \"c7b6d0b03eb7586c158ee754faf48959d757b64ffa0827968f5f77a502357336\", \"origin\": \"unchanged-original-generator-product-selection-plus-original-target-renderer\"}]}",
+  "duration": 0.24,
+  "returncode": 0
+}

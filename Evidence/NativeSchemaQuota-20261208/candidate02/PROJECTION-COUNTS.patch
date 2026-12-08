@@ -1,0 +1,20 @@
+--- candidate01/PROJECTION.json
++++ candidate02/PROJECTION.json
+@@ -64,12 +64,15 @@
+   "scope": "Current whole Core10, ScriptStore6 and ScriptExtensions88; quota27 and NativeSnippetConfirmation32 only. Original SharedRequest whole file supplies its fixture but its24 cases are not selected. Adapter8, prior native25, lower19, af43711, Apple UI and physical tests are not selected.",
+   "compiledWholeTargetReuse": "provenance/REUSED_ORIGINAL_TARGETS.json",
+   "freshOriginalProductionSwiftFiles": 104,
+-  "retainedSourceUnchangedSwiftFiles": 58,
++  "retainedSourceUnchangedSwiftFiles": 53,
+   "sourceManifestPreserved": false,
+   "selectedSuites": [
+     "HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests",
+     "HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests"
+   ],
+   "fixtureOnlyUnselectedSuite": "HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests",
+-  "sourceOnlyAdmission": true
++  "sourceOnlyAdmission": true,
++  "originalSwiftFilesPresent": 160,
++  "preparationRecipe": "../controller/prepare_native.py",
++  "preparationRecipeSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d"
+ }

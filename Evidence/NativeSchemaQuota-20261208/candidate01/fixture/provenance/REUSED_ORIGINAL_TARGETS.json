@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "status": "SOURCE_ONLY_REUSE_CANDIDATE_NOT_NATIVE_READBACK",
+  "producerRoot": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01",
+  "producerSource": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "consumerSource": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "consumerRoot": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "producerOverallBuildPassed": false,
+  "producerTestCasesExecuted": 0,
+  "producerFailure": "Test macro closure throwing inference; retained target modules/objects completed and linked before that failure",
+  "producerProofs": [
+    {
+      "path": "execution-build01/RESULT.json",
+      "sha256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9"
+    },
+    {
+      "path": "execution-build01/native.log",
+      "sha256": "fb6c75a18322d7630ca5c9ec23bb4064e8a671ca86b8f2d169155ab336908665"
+    },
+    {
+      "path": "COMPLETED_PRODUCT_REUSE_REVIEW01.json",
+      "sha256": "22fc53d3b39ed791833bc5e3b2fe26738b81075a053b158c92c013c8e27c535d"
+    },
+    {
+      "path": "COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "sha256": "fdf52f3152f6b1d7285c778424a2d6901a798919edd83271db244942489b1cdd"
+    },
+    {
+      "path": "PREPARED_INPUTS.json",
+      "sha256": "5839d452d6010ba3dbacb0dba8773d3c29714a411a52326eab734667556cb8e5"
+    }
+  ],
+  "unchangedSourceTrees": {
+    "HanlinPlatformContracts": "1b61dc9f97daec57b9fe40a9897b3c7d816f648c",
+    "HanlinScriptContracts": "effdac058c1349bd186693d26f0136e64a4e1a48",
+    "HanlinScriptCompiler": "7d03aa739e3a2ea61ba3505fb8a16e5ef57e027e",
+    "HanlinLegacyWidgetStoreFixture": "4f3982a24fa35fc94490583ccb684e4a5e627956"
+  },
+  "excluded": [
+    "HanlinScriptExtensions.o",
+    "HanlinScriptExtensions.swiftmodule",
+    "HanlinRichStateNativeHost.framework",
+    "HanlinMiniAppCore.o",
+    "HanlinScriptStore.o"
+  ],
+  "compiledCommands": [
+    {
+      "module": "HanlinPlatformContracts",
+      "argvSHA256": "d5ddff0b02c1529706562b08b2e0afcbc9dfb3c9ae07ceea45723a2ff5a10cb1",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinPlatformContracts"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinPlatformContracts",
+      "argvSHA256": "2235a7af963d0841cf63cc837955861f7985302c2d103c587db6120f8c27cfcf",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinPlatformContracts"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptContracts",
+      "argvSHA256": "6e5bebbee79e4ebced382f76b1ecaeb61238be4a49bea407da5b8c33d66d2ef5",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptContracts"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinPlatformContracts",
+      "argvSHA256": "b1da51ee78eca6c09ff8fc4042e1f81187270af59335786de131e1936cdef1e3",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinPlatformContracts"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptContracts",
+      "argvSHA256": "ab4bba508ed274a1f8df1cc88a8b8f73b9a01bf9b2b9d3821c500f9c14e6d80b",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptContracts"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptStore",
+      "argvSHA256": "00dd10a66ced028163c1427009ea25e1f61788f7720d52e6286e4697b6df9084",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptStore"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptContracts",
+      "argvSHA256": "818b4d10800783b7e8883fc13675772a7443124b5bae9831f3d4ba241f126119",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptContracts"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptCompiler",
+      "argvSHA256": "3fc22ac34c549e94527b97386222b8f28e993a99a8428313a7f99eae3a17e869",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptCompiler"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptStore",
+      "argvSHA256": "33b963882287a8814b5531f3799e2ac2eaf6bfb0d0767dc0be44f89b5d720133",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptStore"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptCompiler",
+      "argvSHA256": "41b1d64568ca9e56e42e61eccb7df95f5e6acf5f5a8c01420f5a138a3d88e13c",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptCompiler"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptStore",
+      "argvSHA256": "68f6a026ae864c4aeabca23c2d5a17b017851042c3617a39919188c0c350ea60",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptStore"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "argvSHA256": "159a38c263a782a1e33708bd1642dee3aecea8f32021ad3046b82f7905535bea",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinLegacyWidgetStoreFixture"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinScriptCompiler",
+      "argvSHA256": "c1ca932e1f3a13649ec3dbbb0e3fbd145d080a0449e260874d247d179d8ca5c5",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinScriptCompiler"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "argvSHA256": "b1940c16ed1bea80f4f76c9e33ec8c585d3935dd77117722453cd6376d597ba2",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinLegacyWidgetStoreFixture"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    },
+    {
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "argvSHA256": "e1da1368cacec005e0621c7a54040dc12e4e6a90bc107ba1e21b52444469ee58",
+      "semanticFlags": {
+        "-module-name": [
+          "HanlinLegacyWidgetStoreFixture"
+        ],
+        "-I": [
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator"
+        ],
+        "-sdk": [
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+        ],
+        "-target": [
+          "arm64-apple-ios27.0-simulator",
+          "arm64-apple-ios27.0-simulator"
+        ],
+        "-swift-version": [
+          "6"
+        ],
+        "-F": [
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+          "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+          "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+          "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks"
+        ],
+        "-enable-experimental-feature": [
+          "DebugDescriptionMacro"
+        ],
+        "-Xfrontend": [
+          "-serialize-debugging-options"
+        ],
+        "-package-name": [
+          "hanlinplatform"
+        ]
+      },
+      "flags": [
+        "-parse-as-library",
+        "-Onone",
+        "-g",
+        "-enable-testing"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.o",
+      "destination": "ReusedOriginalTargets/HanlinPlatformContracts.o",
+      "kind": "originalWholeTargetObject",
+      "module": "HanlinPlatformContracts",
+      "bytes": 8839328,
+      "sha256": "48e82b07bf7e8272204fe8aac8e06bc04a4c31354e26430e65675978dd7dc88c"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "destination": "RetainedModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinPlatformContracts",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "destination": "RetainedModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinPlatformContracts",
+      "bytes": 2374728,
+      "sha256": "06e183a3c317f31ef9deb948d196f545f363ce6f68749f9a4762ba0d1963425d"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "destination": "RetainedModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinPlatformContracts",
+      "bytes": 50344,
+      "sha256": "5c8842cfce828c65bd5b360720b9e3f3acbeb5738e877f9639192ddf7d562334"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "destination": "RetainedModules/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinPlatformContracts",
+      "bytes": 370720,
+      "sha256": "b8ea360c4654348963013287134585b9a519dcc88f565aafb68fd469b0fec62b"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.o",
+      "destination": "ReusedOriginalTargets/HanlinScriptContracts.o",
+      "kind": "originalWholeTargetObject",
+      "module": "HanlinScriptContracts",
+      "bytes": 1915640,
+      "sha256": "155c6e804376202c5ae0dc56034cfac6d6250fc9548012a19038b521040543a6"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "destination": "RetainedModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptContracts",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "destination": "RetainedModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptContracts",
+      "bytes": 484172,
+      "sha256": "733b610f84e0ac1bcdd779ffd9be1589f9c8e191a698db915737ef256c8d2223"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "destination": "RetainedModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptContracts",
+      "bytes": 6144,
+      "sha256": "42aa91b664282b155cce296b23c268666a18f5f10cdb1bd712a85dc131c2aac6"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "destination": "RetainedModules/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptContracts",
+      "bytes": 77268,
+      "sha256": "fef8480d8034130f6536dc202338a27952cd4df3b4a797ff8c631345d91d04f3"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.o",
+      "destination": "ReusedOriginalTargets/HanlinScriptCompiler.o",
+      "kind": "originalWholeTargetObject",
+      "module": "HanlinScriptCompiler",
+      "bytes": 1514080,
+      "sha256": "d1dad9a52b95cf65b6206b1fde1c2d3040158d05c76fecaf2fc41d2beb47ed3f"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "destination": "RetainedModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptCompiler",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "destination": "RetainedModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptCompiler",
+      "bytes": 316228,
+      "sha256": "ba36be71a1a667b10e4842d24c497f8ab65f292ae05d61e8effa1492f37ff32b"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "destination": "RetainedModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptCompiler",
+      "bytes": 3864,
+      "sha256": "f8a1595d9efe6d33697717f6f1c2011af1aca2699df45e5d92cbeb5d44fabd68"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "destination": "RetainedModules/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinScriptCompiler",
+      "bytes": 35680,
+      "sha256": "f2a5d7aa37e05a62e38a038892cb29e5b38e9f4126781bb7fce686f22f61392e"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.o",
+      "destination": "ReusedOriginalTargets/HanlinLegacyWidgetStoreFixture.o",
+      "kind": "originalWholeTargetObject",
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "bytes": 708928,
+      "sha256": "25f79ec1fc96c4ad1f5dbf71596aa3f82933aaf5ce15a24cfb4a96d96150b22b"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "destination": "RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "destination": "RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "bytes": 223272,
+      "sha256": "90dcfe7d42c2182a6f6309b86ba328d25f7c98daac902819b3631da40fb55663"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "destination": "RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "bytes": 424,
+      "sha256": "70146ea278be9b1a23683ef07e60376714132d45a0c36a40b659126273016816"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "destination": "RetainedModules/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "kind": "originalWholeTargetModule",
+      "module": "HanlinLegacyWidgetStoreFixture",
+      "bytes": 22800,
+      "sha256": "14ecbb570f526a577db153f9a6cf956cadff0486621621a8cbaec48ec7dd6255"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "kind": "originalCompiledResource",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "kind": "originalCompiledResource",
+      "bytes": 702,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "kind": "originalCompiledResource",
+      "bytes": 696,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "kind": "originalCompiledResource",
+      "bytes": 629,
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "kind": "originalCompiledResource",
+      "bytes": 3936,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "kind": "originalCompiledResource",
+      "bytes": 839,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+    },
+    {
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "destination": "ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "kind": "originalCompiledResource",
+      "bytes": 698,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+    }
+  ],
+  "bytes": 16978482,
+  "freshWholeTargetExclusion": [
+    "HanlinMiniAppCore",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions"
+  ],
+  "baselineReceiptSHA256": "018e71478d37711cc98d607f5ef08539ade52280c7efcb4f7cf9bd001f5d078c",
+  "whyStoreFresh": "The current Core broker differs from the retained Core producer. ScriptStore is Core's direct consumer and is rebuilt with the current module despite unchanged Store source."
+}

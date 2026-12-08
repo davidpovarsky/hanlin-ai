@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_PACKET_CHECKS_PASS_NO_NATIVE",
+  "fixturePayloads": 190,
+  "originalSourceRows": 173,
+  "native25OriginalRowsUnchanged": 175,
+  "privatePackageVerifiedSeparately": {
+    "path": "Evidence/MiniAppResponseContract-20261208/Native-371cb45a/source/Package.swift",
+    "sha256": "c7b6d0b03eb7586c158ee754faf48959d757b64ffa0827968f5f77a502357336",
+    "bytes": 2576,
+    "origin": "unchanged-original-generator-product-selection-plus-original-target-renderer",
+    "note": "Actual original selected-target fixture, distinct from repository root Package.swift. Preserved byte-identically; not regenerated."
+  },
+  "expectedMethods": 34,
+  "expectedCases": 59,
+  "actualNativeExecutions": 0,
+  "prepareASTParsed": true,
+  "productionTrackedDiff": [],
+  "READMEsha256": "ec9b1ba3ce0c72f73eead7f5cd680974698064897b9c501a6c6d6fca78a2c768",
+  "worktreeStatus": "?? Evidence/NativeSchemaQuota-20261208/\n"
+}

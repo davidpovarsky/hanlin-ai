@@ -1,0 +1,38 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "fixtureManifestSHA256": "a1e848c288bb9c34d19b9739e0b72e7416300fafbbb384dd49026314ba566c4f",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "freshWholeTargets": [
+    "HanlinMiniAppCore",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions"
+  ],
+  "expectedOriginalSwiftInputs": 160,
+  "expectedFreshSwiftInputs": 104,
+  "expectedMethods": 34,
+  "expectedExpandedCases": 59,
+  "nativeBuildAuthorized": false,
+  "nativeTestAuthorized": false,
+  "dispatchable": false,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 600,
+    "test": 240
+  },
+  "ownAllocationCapBytes": 4294967296,
+  "minimumPeerReserveBytes": 15032385536,
+  "minimumAvailableBytes": 4294967296,
+  "minimumObservedAvailableBytes": 3221225472,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "minimumOSDiskMarginBytes": 4294967296,
+  "requirePressureLevel": 1,
+  "maximumNewSwapoutBytes": 0,
+  "processCounts": "DIAGNOSTIC_ONLY_PER_OWNER_406b5846_62673228",
+  "deviceID": null,
+  "hostBundleIdentifier": "com.hanlin.schemaquota.unit59.conv3be487f3",
+  "prepareNativeSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+  "controllerBinding": "Reuse the existing current parent-reviewed Presentation/Share guardian and observer; phase binding and device lifecycle remain unadmitted. This packet intentionally creates no new execution runner."
+}

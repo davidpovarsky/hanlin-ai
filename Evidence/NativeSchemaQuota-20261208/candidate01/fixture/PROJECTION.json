@@ -1,0 +1,75 @@
+{
+  "status": "SOURCE_ONLY_SUCCESSOR_NOT_STAGED_NOT_RUN",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "originalPackageIdentity": "HanlinPlatform",
+  "freshWholeTargets": [
+    "HanlinMiniAppCore",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions"
+  ],
+  "cachedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinLegacyWidgetStoreFixture",
+    "HanlinExtensionContracts",
+    "HanlinScriptWidgetOriginal",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptServices",
+    "HanlinScriptUI",
+    "HanlinChatCore",
+    "HanlinWidgetCompiler"
+  ],
+  "originalTestDependencies": [
+    "HanlinScriptExtensions",
+    "HanlinChatCore",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "projectedDependencyPolicy": "The source-faithful focused package declares fresh target edges. Cached internal/external original dependencies resolve through hash-bound module and archive inputs, not empty fake targets. Their original dependency graph remains recorded in COMPILED_DEPENDENCY_REVIEW. This is not a full shipping-package rebuild.",
+  "additionalBuildOrder": [
+    "HanlinMiniAppCore -> HanlinScriptStore -> HanlinScriptExtensions"
+  ],
+  "retainedArchive": {
+    "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/RetainedOriginalDependencies-112.a",
+    "sha256": null,
+    "status": "NOT_CREATED_SOURCE_PLAN_ONLY",
+    "sourcePath": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a",
+    "sourceSHA256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+    "sourceMembers": 113,
+    "members": 112,
+    "remove": [
+      "HanlinMiniAppCore.o"
+    ],
+    "linkedOnlyBy": "HanlinSchemaQuotaNativeHost",
+    "noForceLoad": true,
+    "freshModulesMustBeAbsent": [
+      "HanlinMiniAppCore",
+      "HanlinScriptStore",
+      "HanlinScriptExtensions",
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinLegacyWidgetStoreFixture"
+    ],
+    "originalProjectionRecipeSHA256": "8d3a1e0c3077b6b720e60c5d80464e6dc778c62f08546e726cb946527f096824"
+  },
+  "parentFixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "semanticFlags": "Preserve corrected v6 flags and original Swift6 target policy; no new global feature or package-name flags. Task-local driver determinism is a controller setting.",
+  "nativeTestsExecuted": 0,
+  "expectedMethods": 34,
+  "expectedExpandedCases": 59,
+  "UIAcceptanceClaim": false,
+  "scope": "Current whole Core10, ScriptStore6 and ScriptExtensions88; quota27 and NativeSnippetConfirmation32 only. Original SharedRequest whole file supplies its fixture but its24 cases are not selected. Adapter8, prior native25, lower19, af43711, Apple UI and physical tests are not selected.",
+  "compiledWholeTargetReuse": "provenance/REUSED_ORIGINAL_TARGETS.json",
+  "freshOriginalProductionSwiftFiles": 104,
+  "retainedSourceUnchangedSwiftFiles": 58,
+  "sourceManifestPreserved": false,
+  "selectedSuites": [
+    "HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests",
+    "HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests"
+  ],
+  "fixtureOnlyUnselectedSuite": "HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests",
+  "sourceOnlyAdmission": true
+}

@@ -1,0 +1,27 @@
+--- candidate03/provenance/EXTERNAL_LOOKUP_IDENTITY.json
++++ candidate04/provenance/EXTERNAL_LOOKUP_IDENTITY.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "consumerSourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
++  "consumerSourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+   "originalMainLockSHA256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+   "oldPrefix": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+   "newPrefix": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+@@ -852,5 +852,15 @@
+     }
+   ],
+   "observationUTC": "2026-12-08T02:58:16.321275+00:00",
+-  "scope": "Exact read-only original headers/modulemaps; no cache retention guarantee."
++  "scope": "Exact read-only original headers/modulemaps; no cache retention guarantee.",
++  "consumerBinding": {
++    "status": "SOURCE_ONLY_LIVE_REVALIDATION_REQUIRED",
++    "previousConsumerSourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
++    "originalReceiptSHA256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd",
++    "originalObservationUTC": "2026-12-08T02:58:16.321275+00:00",
++    "freshNativeObservation": false,
++    "verifierPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-generate-phase-control02/controller-metadata04-generation01/run_phase.py",
++    "verifierSourceSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
++    "verifierFunction": "verify_external_inputs via verify_cached_inputs before and after each phase"
++  }
+ }

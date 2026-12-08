@@ -1,0 +1,866 @@
+{
+  "schemaVersion": 1,
+  "consumerSourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "originalMainLockSHA256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+  "oldPrefix": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+  "newPrefix": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+  "pathMap": [
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter/lib/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter-bash/bindings/swift",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include"
+    }
+  ],
+  "dependencyIdentity": [
+    {
+      "name": "swift-markdown",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown",
+      "head": {
+        "code": 0,
+        "output": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "80eecf4b57a467e0ee5bfda6236c2c84e7f74c0b",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "iosMath",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath",
+      "head": {
+        "code": 0,
+        "output": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "f923c1b6def95e5ea8c22cba23a8a818612461f5",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Yams",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams",
+      "head": {
+        "code": 0,
+        "output": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "afa76be22517df34683a7b2e2c4ffc4cac2ba41d",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "swift-system",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system",
+      "head": {
+        "code": 0,
+        "output": "c8a44d836fe7913603e246acab7c528c2e780168",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "cfe49fe2fd14eaa36712237f638fd76d7c3a1a7d",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "swift-cmark",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark",
+      "head": {
+        "code": 0,
+        "output": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "15395b13f57670f7b99bf9c077f6294bc8b3ff74",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "tree-sitter",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter",
+      "head": {
+        "code": 0,
+        "output": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "25ee41dacf474af5043bc7a479cca55808a2f708",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "tree-sitter-bash",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash",
+      "head": {
+        "code": 0,
+        "output": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "af30bca0e56969365471adad71664d474194cdf6",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "swift-markdown",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown",
+      "scopes": [
+        "Sources/CAtomic/include"
+      ],
+      "fileCount": 2,
+      "totalBytes": 606,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "Sources/CAtomic/include/CAtomic.h",
+          "bytes": 555,
+          "sha256": "a50969310bb42f61b2a76bb9ca338401b52dd674488fc7152e013a0790f06e85",
+          "gitBlob": "db27b2b54b09ef60086131fdcae76b233abbed7f",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Sources/CAtomic/include/module.modulemap",
+          "bytes": 51,
+          "sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+          "gitBlob": "b8ff9bb74f223b3e7bc4dee0628dd37be757d334",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "name": "iosMath",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath",
+      "scopes": [
+        "iosMath"
+      ],
+      "fileCount": 41,
+      "totalBytes": 1475863,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "iosMath/fonts/GUST-FONT-LICENSE.txt",
+          "bytes": 1456,
+          "sha256": "2bd69affc3da00715116f713f57eab9707e96daf3562ad0215987b15b9c16f73",
+          "gitBlob": "60b55002ee60701a43c2523112770b400a2f0c55",
+          "gitMode": "100755"
+        },
+        {
+          "path": "iosMath/fonts/README-Latin-Modern-Math.txt",
+          "bytes": 4588,
+          "sha256": "e6fdd5fb44b656146fa988d191f58901c09a347d3f4fbaa3b45b24a6ad7ec30b",
+          "gitBlob": "30c8e602ee8087ce617fa43e0a540aad3913f053",
+          "gitMode": "100755"
+        },
+        {
+          "path": "iosMath/fonts/latinmodern-math.otf",
+          "bytes": 733736,
+          "sha256": "6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f",
+          "gitBlob": "0e4642e916c3e8206c8bf9c490c90eb3b20d9365",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/fonts/latinmodern-math.plist",
+          "bytes": 309222,
+          "sha256": "06258c04cf0d54116c0de1cfabcfc5100ba4c22146eab7d2ab1de61a5793f8b9",
+          "gitBlob": "9934f857b41f9adb18a9902837b1905af8363157",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/fonts/math_table_to_plist.py",
+          "bytes": 7851,
+          "sha256": "0e3711dfe2c82e46b2d9191d05e77317ac570272390d6fc1ecb35ea21774ea21",
+          "gitBlob": "4ad30cf00ebf7260b001f0095052ac7b04d921ae",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathAtomFactory.h",
+          "bytes": 10396,
+          "sha256": "cc100f5c597ee39854d87ab8b5db2f3c1fb967fe40bb2c19db169b33c584bee4",
+          "gitBlob": "abc9de32614932153b7b995ec02b498990dcd930",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathAtomFactory.m",
+          "bytes": 69490,
+          "sha256": "578442bf0132a189657c8144f25eb906e2040243d43839426e6449a5ce2a788d",
+          "gitBlob": "727d86ebdf6f4d886ce858100ba69b5e53877de9",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathList.h",
+          "bytes": 28349,
+          "sha256": "78154cd633a0a16cad414005e6a74f16a60670996ca3279f701505efdd04be6d",
+          "gitBlob": "49b45fa5c6ef0c3e05d7593b95559d118783187e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathList.m",
+          "bytes": 45781,
+          "sha256": "14be2755015b3905209e1f0f01cef9c7aeb7497d724592f4d3ecbd4dbe7dd5e2",
+          "gitBlob": "863fabecdd74b2fd90b2e2cbcdc82798de7d4ed4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathListBuilder.h",
+          "bytes": 3504,
+          "sha256": "9daa7fc9cbfe43226ad4d57ee9cdb98d203c8658a871d1f49907c8c9f135b449",
+          "gitBlob": "69a69e7224cd9844135dbb2f960cf38195073f84",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathListBuilder.m",
+          "bytes": 47210,
+          "sha256": "2ce738af750c674217c773d42325f7f1e7d8a38e94219767b7c19f5804edbad5",
+          "gitBlob": "e87288c5b5e5422c636e1bc50ac9cc5f20e8b4e3",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathListIndex.h",
+          "bytes": 5850,
+          "sha256": "71466537a30030711394264a3a266621e4a29ce6a5866921679de6a67c21d67a",
+          "gitBlob": "e71ac09fa707c73a8d8048574f68500d9e58d8ad",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTMathListIndex.m",
+          "bytes": 7163,
+          "sha256": "48813e15838fef1c82eb5c5c2c37bb825235f65fde071e806ee85587349d75c4",
+          "gitBlob": "bd134aada4a3959ec23d46006303a1045367b880",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTUnicode.h",
+          "bytes": 346,
+          "sha256": "1d7eb409da2700f2d56d794165db3694caa92dc913f64c18de7817e52f50e72e",
+          "gitBlob": "94a04143e27565837bfba2855dfc4c1d8ad2be04",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/lib/MTUnicode.m",
+          "bytes": 475,
+          "sha256": "78902d70c0c1586334a8f0b72d3cd021f721948012abdae520dc00ce3e18ff4b",
+          "gitBlob": "689409c91e232069e019710af4d0a487a8370565",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/module.modulemap",
+          "bytes": 676,
+          "sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551",
+          "gitBlob": "2f415206b9133e649a0e5e1f16eebcb0d3aa191f",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTConfig.h",
+          "bytes": 1464,
+          "sha256": "a36211b9452564ca02e267ab6dbea12fb0050c50d14e30e1ddedbeeed6739f67",
+          "gitBlob": "653430d443536e0a677525fb65bfb12cd0e6f988",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTFont.h",
+          "bytes": 674,
+          "sha256": "187329210150b51fc585a880baa10181d2b1d2b9b53df23e076b9f7b656c6fd4",
+          "gitBlob": "fec4d157d12dfb8171b12c4e6a612900f20eaf59",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTFont.m",
+          "bytes": 3569,
+          "sha256": "e4caa0d53740696acdfa70baea3869dec3174d995925999e7931069fd4e250d4",
+          "gitBlob": "aaf370822732cac86daad92936966167858a455b",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTFontManager.h",
+          "bytes": 2421,
+          "sha256": "5e95873076c13272d7ae1cbc162f0cec41aaecb408dae50c703572a9e7517d71",
+          "gitBlob": "7e93b2da7eb08f0c8cbb040d8b5482bba29db125",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTFontManager.m",
+          "bytes": 3017,
+          "sha256": "6c740ebdc4ce231e28617882cc35ccda7c562b0f0ee643581a2df5e1e2fd5988",
+          "gitBlob": "3fe269882c721680dfb384225590f3daad432819",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTLabel.h",
+          "bytes": 357,
+          "sha256": "a3b5a45b810d409199b293130821926325a222a4319948e77f9b51ee30d22261",
+          "gitBlob": "50d9e9bf5b5fca201449170d23a031a81e0eaded",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTLabel.m",
+          "bytes": 703,
+          "sha256": "8207d9aac7f6ca0de7f312e6f1c4417165665e6de80f59973f851a4cc66df03c",
+          "gitBlob": "231fc1cc8b632a46e4b84701d28a2853a43dc225",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTMathListDisplay.h",
+          "bytes": 7958,
+          "sha256": "d23e6d97513c8be30dbd3a4cc52503072053c3ef24d740de0eab612cf01690ba",
+          "gitBlob": "7e2fb0d27bc19576b61fd22d5f591b952729cbc1",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTMathListDisplay.m",
+          "bytes": 30271,
+          "sha256": "d72404382bef6d08088c7e8758a22d5c708a0c297bacffd0841ba84722fad775",
+          "gitBlob": "7266fc324e8038757aaaca63ed20e0415c9eb828",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTMathUILabel.h",
+          "bytes": 3905,
+          "sha256": "692f751e384b10e706e1bbdfb84bcbff351044aef00fd27c6796a312cdcf3d55",
+          "gitBlob": "2810e099a8e8dfc213b19487bc1c2d38d18d7f91",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/MTMathUILabel.m",
+          "bytes": 6130,
+          "sha256": "e1029779c858bb0f61b7932f8b2e16d38766c78d43b8bd203887047760783496",
+          "gitBlob": "05402daf4d87565e89fbb6febe1063c25cf05a3c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/NSBezierPath+addLineToPoint.h",
+          "bytes": 397,
+          "sha256": "bdefa4f8e52b65c473c4bfa2f7f229bdb1e1d54a81c776d22fe8ac8ff67babe6",
+          "gitBlob": "e2ce07d0955a9db37c0b2f038cfd4c50027a02a1",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/NSBezierPath+addLineToPoint.m",
+          "bytes": 418,
+          "sha256": "c3364d1751bdccf8386b77307a6588d75e255c85aa36b98ec39f7a4649c2bfbb",
+          "gitBlob": "6f2ce27a4034187e1870956819361b7706500723",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/NSColor+HexString.h",
+          "bytes": 272,
+          "sha256": "db4a8402fdd5536598858f367c5f766577683aeaae0d0823ee52b97d7c1f1d29",
+          "gitBlob": "230b23c2fdc90873e8fa5439168a095d601f0763",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/NSColor+HexString.m",
+          "bytes": 1275,
+          "sha256": "c82aabed2cb7c3bdad4d7c7a18f26d4f83360197c18291f207fb036b10627908",
+          "gitBlob": "28f0a31d4b787fdcf564f115280b3d097496028d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/NSView+backgroundColor.h",
+          "bytes": 393,
+          "sha256": "fb00361eb9e50c2fa2811a402e93e1ac1b3efca45053e583363107b6e5ba5e13",
+          "gitBlob": "8a3bb5ce4f3716ae0ebb56514634850214a25f65",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/NSView+backgroundColor.m",
+          "bytes": 653,
+          "sha256": "672d702dd2d693d25ce215531bd0570fe07b2b3371a14de2b28aef4d8d25bf19",
+          "gitBlob": "073bfa90315a981973e2ed18fe5ceafb9031fd47",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/UIColor+HexString.h",
+          "bytes": 270,
+          "sha256": "143d00138a9cba448aa2a3316c53cb783d99cd8fb413db8c75e7b29da65380e1",
+          "gitBlob": "7be95299da4577865f19407d21991d83f825b8ea",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/UIColor+HexString.m",
+          "bytes": 1092,
+          "sha256": "fda2887581714c06780fa7071513bd8f6cc248f92407b1b1482d936dab9512fd",
+          "gitBlob": "86404c4aea6436b1d1f72fb080450b43456cf255",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/internal/MTFont+Internal.h",
+          "bytes": 1120,
+          "sha256": "034379c3489308d31773da5e8eb04bcbd51b4c341c84e3ebd145e0c309b731d7",
+          "gitBlob": "c2c32ddacf5af1c59e87b1d705d10d8ee1e620a3",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/internal/MTFontMathTable.h",
+          "bytes": 9490,
+          "sha256": "67662fa4f254e7a8b8efa14db46b809dc7c191c53ff043f66fb3b6ec6b9c2c6c",
+          "gitBlob": "4eaba4cbd8c4f67306ace5317f64c774f4d16f2c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/internal/MTFontMathTable.m",
+          "bytes": 14938,
+          "sha256": "7cd2bd25e9d2470d82106a9a1e360d6bcef1cfd9bb9b8e46d48bb28fb8c7a478",
+          "gitBlob": "59cb1e0c4dbb90b4afe6b531fd4145c39c99d928",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/internal/MTMathListDisplayInternal.h",
+          "bytes": 5793,
+          "sha256": "66e59c3a22a9a668ac5823e05615a0eab2a05e38d6fd5949daf66e4fa9e32372",
+          "gitBlob": "76a09b57f04987685135a91c125b9cda70b7edca",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/internal/MTTypesetter.h",
+          "bytes": 596,
+          "sha256": "57d6d25e8b9f279e61a62731aee9804d4b8480ba29359c3507daa156e41682ab",
+          "gitBlob": "36ea3a3c895ecc73e6dacc07a135100e72e84405",
+          "gitMode": "100644"
+        },
+        {
+          "path": "iosMath/render/internal/MTTypesetter.m",
+          "bytes": 102594,
+          "sha256": "199b071f4bc7f6668f7043269fbc90068ee319f2d560e40985ab2145eae5f06b",
+          "gitBlob": "3cf72a178ea8297a5f9a3889103951bd4996b965",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "name": "Yams",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams",
+      "scopes": [
+        "Sources/CYaml/include"
+      ],
+      "fileCount": 3,
+      "totalBytes": 54816,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "Sources/CYaml/include/CYaml.h",
+          "bytes": 18,
+          "sha256": "1034b7397806523b3d6a6f8a631fe66a0a881dd429312e879dbe576b8c6c7040",
+          "gitBlob": "078dea58d7337c4c91a6c9f6933075cc48a8254e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Sources/CYaml/include/module.modulemap",
+          "bytes": 35,
+          "sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583",
+          "gitBlob": "f4642f45a2ee5d9da8e763066aa93331f99b3e3f",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Sources/CYaml/include/yaml.h",
+          "bytes": 54763,
+          "sha256": "e64f1da89c04ab728f828965a510dadd99d39778f4c48617d95cfbb9da069af8",
+          "gitBlob": "2fbcec98b39bbadf9ac02dee6e2aef0b31e193cf",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "name": "swift-system",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system",
+      "scopes": [
+        "Sources/CSystem/include"
+      ],
+      "fileCount": 4,
+      "totalBytes": 2225,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "Sources/CSystem/include/CSystemLinux.h",
+          "bytes": 560,
+          "sha256": "9a5142a138e4d336eac9eb618f7e2b90170f0869e24bb17ff06d7436c8278fba",
+          "gitBlob": "b172d658c8dd9774c14a3962645de744ee029cfb",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Sources/CSystem/include/CSystemWASI.h",
+          "bytes": 1170,
+          "sha256": "5e4e6e5cdf19a41dc7b067bfb6a06ab67d4985314d3d4c63676b13d19d155ab7",
+          "gitBlob": "9877853e724ec8b5caf1cc0fdd76d79d47fa541c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Sources/CSystem/include/CSystemWindows.h",
+          "bytes": 386,
+          "sha256": "1a6d9c03bf58db3dd8977bab8a1d009753d7fabf85b3c0e100e895c63663a97c",
+          "gitBlob": "7719be9e1ce697ac4c84c17d6654cb2f10c29870",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Sources/CSystem/include/module.modulemap",
+          "bytes": 109,
+          "sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9",
+          "gitBlob": "6e8b89e9d610a091325abc00500690e263235ccd",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "name": "swift-cmark",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark",
+      "scopes": [
+        "src/include",
+        "extensions/include"
+      ],
+      "fileCount": 27,
+      "totalBytes": 90046,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "extensions/include/cmark-gfm-core-extensions.h",
+          "bytes": 2691,
+          "sha256": "f80353e8c81df01c15eb6e3e27c7beb66763350443fb93862909680eaf12cd09",
+          "gitBlob": "54fd09ea6bd6a0d09a0c4f9d64a3b18868d2b5cc",
+          "gitMode": "100644"
+        },
+        {
+          "path": "extensions/include/module.modulemap",
+          "bytes": 73,
+          "sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+          "gitBlob": "7bb1bd79ac1c83f1e29af8c85e1d3270ba8f9ef6",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/buffer.h",
+          "bytes": 2758,
+          "sha256": "3686f08a83fe00e0e1038eeb7bd4b1d290f17d2d00acfc898243311213a5156f",
+          "gitBlob": "3926b65496e3aecd2c1ad5682101fecf9fb3e935",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/chunk.h",
+          "bytes": 3219,
+          "sha256": "f9d917447677c5d260c54214cfff40e8808be31b5a6f8874dd7a04ae14a97c03",
+          "gitBlob": "bc93a8753addae65b09faf4bd6b832c061bf93d7",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/cmark-gfm-extension_api.h",
+          "bytes": 27240,
+          "sha256": "3a69f68d60a1e14ba003c8a4f9dd32025b53e4c5aaf7279da06f386020c0a47f",
+          "gitBlob": "d12c50a2bdb4c98c75d7ce8c386204ee58a6fa89",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/cmark-gfm.h",
+          "bytes": 28954,
+          "sha256": "c061df42192328cdd57a1dcd93a7495ef78f18b3a087ed8b39b5a39bfccb2711",
+          "gitBlob": "ce2c3b113471fd0e596d40fe1ffeeeff540d9073",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/cmark-gfm_config.h",
+          "bytes": 577,
+          "sha256": "cf7855cdf55b4f073e1b42bddcd5fb20f49033ddd63bfaf27228928d583f8318",
+          "gitBlob": "4a17341f3cbb8423caf1b8c427ffd5d7160351c9",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/cmark-gfm_version.h",
+          "bytes": 181,
+          "sha256": "64d3fcaa338ce0767ee1782f5229b49906e10ef81a5c02aa6299581b3c8a550b",
+          "gitBlob": "cf4dfee03aa44ac9bbafcad11eac4d3a43593fd4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/cmark_ctype.h",
+          "bytes": 513,
+          "sha256": "8e2147baf68432d63f01c9e7ad17e096254ec4de4cd660bc713ddb393859819b",
+          "gitBlob": "26418702f7131e3c36bdcd9d3d2b0e83589d7141",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/export.h",
+          "bytes": 1157,
+          "sha256": "7d4d3bd057b27f1423379d85abf9a2b3f34d86a8515d92881199dc1b1d0716be",
+          "gitBlob": "61ea28cdb09571d835615af0e5a801159ac4dedd",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/footnotes.h",
+          "bytes": 450,
+          "sha256": "cd3137246058d58b3325969f96472b8e3c39ae2de93e0b07fddfb22bad952401",
+          "gitBlob": "64e2901e353bddcad21bcc83553d915fec7fb624",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/houdini.h",
+          "bytes": 1379,
+          "sha256": "b349fa2ece6692bc6c767a89d18bb0d92a2ac1739a0dcb6ed1361e6c9f29b376",
+          "gitBlob": "e55b77fd80e9a6a86c004250c0fcacdd75707417",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/html.h",
+          "bytes": 710,
+          "sha256": "a08818883616ed43aff04f2b6b2cd9a5632a16056952a080ac7b62d0e0afbf06",
+          "gitBlob": "fea9c67bf34113d2415b481815b9eb9a88eec4b9",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/inlines.h",
+          "bytes": 1264,
+          "sha256": "3e0c50c30528806792d3fbbfc347291a9aa61bc17dc8c9a3c2e7d2cb28f82718",
+          "gitBlob": "84090e89d7a261a880fcd8155ffea30159d17a6f",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/iterator.h",
+          "bytes": 348,
+          "sha256": "1d5918515c8988f40d2cc36b922cf642b5fcbd6fc6ff5318fdcfab7ed3d1068b",
+          "gitBlob": "39040a4cc8f1011d8174379fab1fe7b5af657958",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/map.h",
+          "bytes": 850,
+          "sha256": "5dbbada38f11efd95bf1da887b87a1e067eaf4e1bcd8df6e7f6fd1642fe46010",
+          "gitBlob": "cc9b1f30c36cbd6b9142458905f3d34ac5c8aef2",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/module.modulemap",
+          "bytes": 568,
+          "sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+          "gitBlob": "b8d9e8e80dfddeb6422a69fb922a5a2c96d184d8",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/mutex.h",
+          "bytes": 1974,
+          "sha256": "0749f23b1bd3149cd72bad3b9504aa5d6947ed9dd96a578643634852f2697cbc",
+          "gitBlob": "31933af68aaa8baab6825e7b28dbedac9375b2ac",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/node.h",
+          "bytes": 4101,
+          "sha256": "b29753bf772fae23afd5cc13f1a09e109a87f38961a4f972ce65422e4c29ea39",
+          "gitBlob": "292a724f57b18df3f7166ab4d89201135c12165e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/parser.h",
+          "bytes": 2093,
+          "sha256": "32c0ce4a0de51426bfb0a29d87a6dc37caeb97d7ae0dff64e7f72b4016c21ec4",
+          "gitBlob": "e524bf73e1f9081393d8b0f0ecb110a6734d06a7",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/plugin.h",
+          "bytes": 511,
+          "sha256": "b85a2ab01ec3901fb0f3f476f92278bf5636345c33a9d426df38e745380910ce",
+          "gitBlob": "75ef0b6c94ddeadd769545484920996038c894da",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/references.h",
+          "bytes": 696,
+          "sha256": "1509b3f8a9c83a04b8d154daa10be33356c99aea943e115e51e08396f26680c1",
+          "gitBlob": "03d985f82df499f5365720886e3f68f5026217a2",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/registry.h",
+          "bytes": 394,
+          "sha256": "11ca96b42f74da9df9df6af07948858aabb7be85e2fa1e636b47aa6fd342152f",
+          "gitBlob": "1a1ad6dd75594974c0bc1eca7e5703264be17f66",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/render.h",
+          "bytes": 1695,
+          "sha256": "7567a60ca76dac77af1dfd6ece062e63c31f80ca4c1f2675e03f9de052582f54",
+          "gitBlob": "9b15e78b2d2ff2f9788456cc30d4739ddca34af9",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/scanners.h",
+          "bytes": 3504,
+          "sha256": "c0cc707d1c3c0daaa78f79fa0ed47c625b25f6e6e9004f09be6d8979472bd630",
+          "gitBlob": "7e6a10aebdad3cbc23d7aa54fb10b1e2d51572dd",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/syntax_extension.h",
+          "bytes": 1419,
+          "sha256": "f5af7704c60d7892857c6cbcfb8339d79c614fd8064070de2e0fb24089cbb69e",
+          "gitBlob": "4ccb6ce3575c71382ff221a6ed9393d75098d063",
+          "gitMode": "100644"
+        },
+        {
+          "path": "src/include/utf8.h",
+          "bytes": 727,
+          "sha256": "34aa29b8756685437dd330ba8cbea4df97cce70bac9254bdbde093361dacc291",
+          "gitBlob": "04ec1611b8663bf2c3f7b787d992b86a3bb34dc4",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "name": "tree-sitter",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter",
+      "scopes": [
+        "lib/include"
+      ],
+      "fileCount": 1,
+      "totalBytes": 47452,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "lib/include/tree_sitter/api.h",
+          "bytes": 47452,
+          "sha256": "937c5389713f99318ac7adbdb3a95e9976bbd211e35e37ed5df878f29aa86c30",
+          "gitBlob": "2bbfe66ffe390dec0cc3aa4dee4ce028b06e8297",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "name": "tree-sitter-bash",
+      "root": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash",
+      "scopes": [
+        "bindings/swift"
+      ],
+      "fileCount": 2,
+      "totalBytes": 597,
+      "allCurrentBytesEqualGit": true,
+      "noUntrackedHeaderOrSourceFiles": true,
+      "files": [
+        {
+          "path": "bindings/swift/TreeSitterBash/bash.h",
+          "bytes": 238,
+          "sha256": "44704e34a3a119bca9ef28dba6d18643927e9f5ef6e90d44f4a5a87046231caf",
+          "gitBlob": "f879e18fe4d384181fa42c947495e8f667352d54",
+          "gitMode": "100644"
+        },
+        {
+          "path": "bindings/swift/TreeSitterBashTests/TreeSitterBashTests.swift",
+          "bytes": 359,
+          "sha256": "a56701265fd94a51fa00dd157ed95f595f70fd5b7fd9790736788562e83aa044",
+          "gitBlob": "f1549d6c0b8bd7b79227ff85042fc4da6316db75",
+          "gitMode": "100644"
+        }
+      ]
+    }
+  ],
+  "observationUTC": "2026-12-08T02:58:16.321275+00:00",
+  "scope": "Exact read-only original headers/modulemaps; no cache retention guarantee.",
+  "consumerBinding": {
+    "status": "SOURCE_ONLY_LIVE_REVALIDATION_REQUIRED",
+    "previousConsumerSourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "originalReceiptSHA256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd",
+    "originalObservationUTC": "2026-12-08T02:58:16.321275+00:00",
+    "freshNativeObservation": false,
+    "verifierPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-generate-phase-control02/controller-metadata04-generation01/run_phase.py",
+    "verifierSourceSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+    "verifierFunction": "verify_external_inputs via verify_cached_inputs before and after each phase"
+  }
+}

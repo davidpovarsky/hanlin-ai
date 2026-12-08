@@ -1,0 +1,127 @@
+{
+  "status": "SOURCE_ONLY_READY_FOR_REVIEW_NO_MAC_STAGE_OR_NATIVE_ADMISSION",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "baseFixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "fixtureManifestSHA256": "a1e848c288bb9c34d19b9739e0b72e7416300fafbbb384dd49026314ba566c4f",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "freshProductionSwiftFiles": 104,
+  "wholeTestFiles": 3,
+  "selectedMethods": 34,
+  "expectedExpandedCases": 59,
+  "originalPrepareSHA256": "a309e5a52785f82e0f866e5457030058830f39679e4c2638f176eccecba34b79",
+  "archiveProjectionRecipeSHA256": "8d3a1e0c3077b6b720e60c5d80464e6dc778c62f08546e726cb946527f096824",
+  "prepareSuccessorSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+  "originalCommandSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native-plan/af437518-reuse-attempt01/controller/run_phase.py",
+    "sha256": "7c6b71f65c97ca0a3550b5573e7729ee2a30b144a060c1c93c9a9db38a77f481",
+    "scope": "Command/phase lineage only. Its superseded numerical process gate and old lifecycle are not reused."
+  },
+  "toolchain": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "swiftVersion": "6.4.2",
+    "target": "arm64-apple-ios27.0-simulator",
+    "sdk": "iPhoneSimulator27.2.sdk",
+    "language": "Swift6 with original C++ default/gnu++20",
+    "hostAdmitted": false,
+    "requirement": "Use exact original cached toolchain/SDK identity. Mac1 feasibility or transfer is a distinct owned admission, not permission to import these objects with Swift6.4.0 or macOS."
+  },
+  "commands": {
+    "prepare": [
+      "python3",
+      "controller/prepare_native.py"
+    ],
+    "generate": [
+      "/opt/homebrew/bin/xcodegen",
+      "generate",
+      "--spec",
+      "fixture/host/project.yml",
+      "--project",
+      "fixture/host"
+    ],
+    "common": [
+      "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "-project",
+      "fixture/host/HanlinSchemaQuotaLab.xcodeproj",
+      "-scheme",
+      "HanlinSchemaQuotaLab",
+      "-configuration",
+      "Debug",
+      "-derivedDataPath",
+      "xcode-derived",
+      "-disableAutomaticPackageResolution",
+      "-skipPackageUpdates",
+      "-jobs",
+      "1",
+      "CODE_SIGNING_ALLOWED=NO",
+      "ENABLE_TESTABILITY=YES",
+      "COMPILER_INDEX_STORE_ENABLE=NO",
+      "LD_GENERATE_MAP_FILE=YES",
+      "ARCHS=arm64"
+    ],
+    "buildSuffix": [
+      "build-for-testing",
+      "-sdk",
+      "iphonesimulator",
+      "-destination",
+      "generic/platform=iOS Simulator"
+    ],
+    "testSuffix": [
+      "test-without-building",
+      "-destination",
+      "platform=iOS Simulator,id=<separately-owned-UUID>",
+      "-parallel-testing-enabled",
+      "NO",
+      "-maximum-concurrent-test-simulator-destinations",
+      "1",
+      "-only-testing:HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests",
+      "-only-testing:HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests"
+    ]
+  },
+  "resourceProposal": {
+    "sourcePayloadBytes": 1970882,
+    "originalArchiveBytes": 244651200,
+    "fourReusedTargetBytes": 16978482,
+    "ownWholeNamespaceCapBytes": 4294967296,
+    "peerForecastMinimumBytes": 15032385536,
+    "OSMarginBytes": 4294967296,
+    "availableMemoryAdmissionBytes": 4294967296,
+    "availableMemoryObservedFloorBytes": 3221225472,
+    "ownRSSCapBytes": 2147483648,
+    "requirePressureLevel": 1,
+    "maximumNewSwapoutBytes": 0,
+    "phaseSeconds": {
+      "prepare": 90,
+      "generate": 30,
+      "build": 600,
+      "test": 240
+    },
+    "note": "No capacity is reserved. Preserve current actual owner forecasts; paired live resource and allocated-block samples, including retained inputs, are required per admitted phase. Counts are diagnostic only. Actual Swift driver scheduling must be verified from argv/override evidence, not inferred from xcodebuild -jobs1."
+  },
+  "requiredStages": [
+    "Source-only review and immutable fixture/prepare/coverage freeze; no Mac copy now.",
+    "Select one original host with exact cached byte/toolchain inputs and live disk/memory/ownership admission. Bind the current existing guardian/observer, not a new runner.",
+    "One separately admitted original prepare90, deriving only own112; source/source113/module/resource verification before and after.",
+    "One original xcodegen30 then one build600 under phase admissions, with source/mode, effective driver, all own workers and strict closure receipts.",
+    "Read actual link maps and product/resource identity; reject any forbidden old Core consumer before authorizing tests.",
+    "One separate owned-device test240 using the two exact original suites; whole3 test files compiled. Original assertions remain unchanged.",
+    "Reconcile34 authored functions and59 expanded invocation records from actual XML/raw output; do not multiply source arguments as a runtime PASS claim. Preserve failure/NOT_RUN/control/product distinctions and exact source/input hashes."
+  ],
+  "acceptanceReferences": [
+    "COVERAGE.json",
+    "ARCHIVE-AND-LINK-ADMISSION.json",
+    "NATIVE25-CURRENT-SOURCE-EQUIVALENCE.json",
+    "CURRENT-SOURCE-VERIFICATION.json",
+    "RESOURCE-RELOCATION.json"
+  ],
+  "productMutations": 0,
+  "nativeExecutions": 0,
+  "resolveCalls": 0,
+  "simulatorCalls": 0,
+  "knownRemainingGates": [
+    "Adapter8 separate original UI closure",
+    "Real Shortcuts/Share/Snippet/result continuation",
+    "Cold notification original8 failures",
+    "Physical devices/full consumer build/signing/release"
+  ]
+}

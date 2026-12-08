@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_477ddc46d60f4920bdb0bbaae1be5888/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_477ddc46d60f4920bdb0bbaae1be5888/script.py\", line 8, in <module>\n    if hashlib.sha256(b).hexdigest()!=row['sha256']:diff.append({'path':row['path'],'oldSha256':row['sha256'],'currentSha256':hashlib.sha256(b).hexdigest(),'oldBlob':row['gitBlob'],'currentBlob':h[0]})\n                                                                                                                                                                      ~~~^^^^^^^^^^^\nKeyError: 'gitBlob'",
+  "duration": 0.43,
+  "returncode": 1,
+  "hub_request_id": "hreq_b2d44fd6af7c4292"
+}

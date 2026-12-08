@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9eb09f6d592f4db9a708d3750a43f022/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9eb09f6d592f4db9a708d3750a43f022/script.py\", line 62, in <module>\n    assert len(b)==row['bytes'] and sha(b)==row['sha256'] and cur['gitBlob']==row['gitBlob'] and tree[row['path']]['mode']==row['mode'],row['path']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Package.swift",
+  "duration": 1.02,
+  "returncode": 1,
+  "hub_request_id": "hreq_080b5f3c163c4345"
+}

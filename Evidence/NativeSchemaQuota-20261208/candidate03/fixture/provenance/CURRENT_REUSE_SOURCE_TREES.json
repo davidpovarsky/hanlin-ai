@@ -1,0 +1,71 @@
+{
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "producerSourceCommit": "7de4b7fd086e8278bfb1cd3de73205c2c20f019e",
+  "rows": [
+    {
+      "module": "HanlinExtensionContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+      "producerTree": "c4b3e0287b418559ffebd6ae0fef6987e0a8e87d",
+      "currentTree": "c4b3e0287b418559ffebd6ae0fef6987e0a8e87d",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    },
+    {
+      "module": "HanlinMiniAppCore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore",
+      "producerTree": "3a7e49e20006b6a21a18f7cc116465ee8eab85fc",
+      "currentTree": "655ed1c8e3c41a7d83f183d60f163776121130ae",
+      "sourceIdentical": false,
+      "action": "REBUILD_CURRENT_WHOLE_TARGET"
+    },
+    {
+      "module": "HanlinScriptWidgetOriginal",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "producerTree": "aa94c38256185ffbfd89b475b0843fda4f204177",
+      "currentTree": "aa94c38256185ffbfd89b475b0843fda4f204177",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    },
+    {
+      "module": "HanlinScriptDeviceServices",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices",
+      "producerTree": "e835f38f05ed6e828ee33c058d1d67fd4afbe890",
+      "currentTree": "e835f38f05ed6e828ee33c058d1d67fd4afbe890",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    },
+    {
+      "module": "HanlinScriptServices",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptServices",
+      "producerTree": "03f2c924dcf3bdd36019781a0d625b45d17f3e7b",
+      "currentTree": "03f2c924dcf3bdd36019781a0d625b45d17f3e7b",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    },
+    {
+      "module": "HanlinScriptUI",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptUI",
+      "producerTree": "824802158cb961d41107089e9b903dd712a753fc",
+      "currentTree": "824802158cb961d41107089e9b903dd712a753fc",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    },
+    {
+      "module": "HanlinChatCore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "producerTree": "204994865ef4c933520f42c23b773c2304cd9d8b",
+      "currentTree": "204994865ef4c933520f42c23b773c2304cd9d8b",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    },
+    {
+      "module": "HanlinWidgetCompiler",
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler",
+      "producerTree": "1bb8de6ea763903e6b60956a7c2c827ab076c249",
+      "currentTree": "1bb8de6ea763903e6b60956a7c2c827ab076c249",
+      "sourceIdentical": true,
+      "action": "REUSE_CANDIDATE_REQUIRES_LIVE_BYTES_AND_NATIVE_IMPORT_LINK"
+    }
+  ],
+  "nativeReadbackPerformed": false
+}

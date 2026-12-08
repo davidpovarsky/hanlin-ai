@@ -1,0 +1,302 @@
+{
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "nativeManifestPath": "Evidence/TaskVizRootManifest-0b6c0738/execution-root01/dump-package.json",
+  "nativeManifestSHA256": "31da6658fd3f0c19dc761ab365baab9d43acc0ec9f8871b4eacc1444a16f16c2",
+  "nativeManifestSourceCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+  "rootPackageUnchanged": true,
+  "rows": [
+    {
+      "name": "HanlinChatCore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinChatCore",
+      "dependencies": [
+        {
+          "product": [
+            "OpenTelemetryApi",
+            "opentelemetry-swift-core",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "OpenTelemetrySdk",
+            "opentelemetry-swift-core",
+            null,
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "product": [
+            "SwiftAISDK",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "AISDKProvider",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "AISDKProviderUtils",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "OpenAIProvider",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "AnthropicProvider",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "GoogleProvider",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        },
+        {
+          "product": [
+            "OpenAICompatibleProvider",
+            "swift-ai-sdk",
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinExtensionContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinExtensionContracts",
+      "dependencies": []
+    },
+    {
+      "name": "HanlinMiniAppCore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinPlatformContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "dependencies": []
+    },
+    {
+      "name": "HanlinScriptContracts",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptDeviceServices",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptServices",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptExtensions",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinScriptWidgetOriginal",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinExtensionContracts",
+            null
+          ]
+        },
+        {
+          "product": [
+            "SwiftyJSON",
+            "SwiftyJSON",
+            null,
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptStore",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptUI",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinChatCore",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptServices",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptServices",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptContracts",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptStore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinMiniAppCore",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptUI",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptUI",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinChatCore",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HanlinScriptWidgetOriginal",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "dependencies": [
+        {
+          "target": [
+            "HanlinExtensionContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinPlatformContracts",
+            null
+          ]
+        },
+        {
+          "target": [
+            "HanlinScriptDeviceServices",
+            null
+          ]
+        },
+        {
+          "product": [
+            "ZIPFoundation",
+            "ZIPFoundation",
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "coreDirectConsumersInClosure": [
+    "HanlinScriptStore"
+  ]
+}

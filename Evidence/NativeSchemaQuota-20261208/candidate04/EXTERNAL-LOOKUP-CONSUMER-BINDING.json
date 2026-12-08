@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_BINDING_ONLY_NOT_OBSERVATION",
+  "beforeSHA256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd",
+  "afterSHA256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "originalConsumerSourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "recordedDependencies": 7,
+  "recordedFiles": 80,
+  "recordedBytes": 1671605,
+  "allRecordedFileBytesHashesAndPinsUnchanged": true,
+  "reverseMetadataChangeByteExact": true,
+  "existingVerifier": {
+    "status": "SOURCE_ONLY_LIVE_REVALIDATION_REQUIRED",
+    "previousConsumerSourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "originalReceiptSHA256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd",
+    "originalObservationUTC": "2026-12-08T02:58:16.321275+00:00",
+    "freshNativeObservation": false,
+    "verifierPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-generate-phase-control02/controller-metadata04-generation01/run_phase.py",
+    "verifierSourceSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+    "verifierFunction": "verify_external_inputs via verify_cached_inputs before and after each phase"
+  },
+  "nativeExecutions": 0
+}

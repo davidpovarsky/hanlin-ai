@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_04b5514397d24d8bac900619ccbd19b7/script.py"
+  ],
+  "output": "\u23f1\ufe0f Timeout",
+  "duration": 15.04,
+  "returncode": -1,
+  "timed_out": true,
+  "guidance": "This operation timed out and the process was killed. For long-running work, retry with background=true: the call returns immediately with a job_id, the work runs asynchronously (ceiling 3600s), and the result lands in the notifications pool -- read it with notifications_check. Add notify_telegram=true (or notify_resend=true) to be pushed a message when it finishes. Do not simply retry with a longer timeout.",
+  "hub_request_id": "hreq_5294ccf65ba64b6c"
+}
