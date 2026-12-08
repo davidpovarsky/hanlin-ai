@@ -1,0 +1,162 @@
+{
+  "distributionAllowed": false,
+  "errors": [],
+  "execution": {
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "modules": [
+    {
+      "archive": "source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+      "contentH1Verified": true,
+      "goModSum": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "manifest": "source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod",
+      "manifestDigest": {
+        "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35",
+        "sizeBytes": 141
+      },
+      "path": "github.com/sagernet/gomobile",
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211,
+      "version": "v0.1.13"
+    },
+    {
+      "archive": "source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.zip",
+      "contentH1Verified": true,
+      "goModSum": "h1:rWI627Fq0DEoudcK+MBkNkCe0EetEaDSwJJkCcjpazc=",
+      "goSum": "h1:kb+q2PyFnEADO2IEF935ehFUXlWiNjJWtRNgBLSfbxQ=",
+      "manifest": "source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.mod",
+      "manifestDigest": {
+        "sha256": "b20d6c1f4b46742e6af828327160346aeb3e622ab1780ad51b80e1d67adfe95b",
+        "sizeBytes": 86
+      },
+      "path": "golang.org/x/mod",
+      "sha256": "19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c",
+      "sizeBytes": 172649,
+      "version": "v0.27.0"
+    },
+    {
+      "archive": "source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.zip",
+      "contentH1Verified": true,
+      "goModSum": "h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=",
+      "goSum": "h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=",
+      "manifest": "source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.mod",
+      "manifestDigest": {
+        "sha256": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "sizeBytes": 36
+      },
+      "path": "golang.org/x/sync",
+      "sha256": "ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd",
+      "sizeBytes": 25707,
+      "version": "v0.16.0"
+    },
+    {
+      "archive": "source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.zip",
+      "contentH1Verified": true,
+      "goModSum": "h1:WBDiHKJK8YgLHlcQPYQzNCkUxUypCaa5ZegCVutKm+s=",
+      "goSum": "h1:kWS0uv/zsvHEle1LbV5LE8QujrxB3wfQyxHfhOk0Qkg=",
+      "manifest": "source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.mod",
+      "manifestDigest": {
+        "sha256": "53792e623827ef40be8f1af36dcf12790e82780b3d33b4b0944f56a3584bc429",
+        "sizeBytes": 301
+      },
+      "path": "golang.org/x/tools",
+      "sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8",
+      "sizeBytes": 3553586,
+      "version": "v0.36.0"
+    }
+  ],
+  "scope": "Actual installed tool build metadata and its original declared module graph; not a target linked-package or license-clearance claim",
+  "sourceProfile": {
+    "binaryTag": "binary.b5c4478e10b3",
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "name": "original-0804",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+  },
+  "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "status": "COMPLETE",
+  "tools": {
+    "gobind": {
+      "binary": {
+        "sha256": "01c936af297290ff2a58816d0d21a5de31ff44d86a63ab1e984e31e05fa01469",
+        "sizeBytes": 8122354
+      },
+      "buildInfo": "source/gobind-build-info.log",
+      "buildInfoDigest": {
+        "sha256": "b610cc11f21abedfcc31ea10ad66956ca0d01d9cc33e3409670b20ccfbe84183",
+        "sizeBytes": 953
+      },
+      "selectedModules": [
+        {
+          "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+          "path": "github.com/sagernet/gomobile",
+          "version": "v0.1.13"
+        },
+        {
+          "goSum": "h1:kb+q2PyFnEADO2IEF935ehFUXlWiNjJWtRNgBLSfbxQ=",
+          "path": "golang.org/x/mod",
+          "version": "v0.27.0"
+        },
+        {
+          "goSum": "h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=",
+          "path": "golang.org/x/sync",
+          "version": "v0.16.0"
+        },
+        {
+          "goSum": "h1:kWS0uv/zsvHEle1LbV5LE8QujrxB3wfQyxHfhOk0Qkg=",
+          "path": "golang.org/x/tools",
+          "version": "v0.36.0"
+        }
+      ],
+      "status": "VERIFIED"
+    },
+    "gomobile": {
+      "binary": {
+        "sha256": "e0ccf533abb9beca5a0a75418c899d186d98f51e9773eb291a7bb4f3fca5ba54",
+        "sizeBytes": 11726242
+      },
+      "buildInfo": "source/gomobile-build-info.log",
+      "buildInfoDigest": {
+        "sha256": "161ca6945fefad881b7e24e3ea1a841ed1f0a03f704ef96bdd5b5d73a2d026bf",
+        "sizeBytes": 957
+      },
+      "selectedModules": [
+        {
+          "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+          "path": "github.com/sagernet/gomobile",
+          "version": "v0.1.13"
+        },
+        {
+          "goSum": "h1:kb+q2PyFnEADO2IEF935ehFUXlWiNjJWtRNgBLSfbxQ=",
+          "path": "golang.org/x/mod",
+          "version": "v0.27.0"
+        },
+        {
+          "goSum": "h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=",
+          "path": "golang.org/x/sync",
+          "version": "v0.16.0"
+        },
+        {
+          "goSum": "h1:kWS0uv/zsvHEle1LbV5LE8QujrxB3wfQyxHfhOk0Qkg=",
+          "path": "golang.org/x/tools",
+          "version": "v0.36.0"
+        }
+      ],
+      "status": "VERIFIED"
+    }
+  }
+}

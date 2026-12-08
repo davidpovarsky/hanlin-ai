@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "status": "CLOSED_NO_BLOCKING_FINDINGS_IN_SCOPED_READ_ONLY_REVIEW",
+  "reviewedAtUTC": "2026-12-08T14:46:33.393145+00:00",
+  "reviewer": "/root/mac2_inventory",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "scope": "Independent pre-dispatch review of the exact local0804 launcher/spec/profile/current-run provenance/resource delta against the previously executed original0801 launcher. This is not a native test result or a cryptographic signature.",
+  "controller": {
+    "base": "091dd4a154bbb278190870aea7f307a0f0362c41",
+    "revision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/source",
+    "cleanTrackedAndUntrackedStateObserved": true,
+    "changes": "Six new documentation/evidence files only; source helper and runtime code unchanged"
+  },
+  "baseline": {
+    "helperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "helperBytes": 75069,
+    "priorLauncherSHA256": "b4b7c1bae899de8340b7fdff4a77ec44cd5d152ade9b9a3dee75e7401d67fc75",
+    "priorLauncherBytes": 15625,
+    "priorExecutedOutcomeSHA256": "7624834b39aa24e8f9167ac7837f4bdecc9e0fd37fa608c1a8bf6110faa39607"
+  },
+  "candidate": {
+    "files": {
+      "execute-local-0804-r2.py": {
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804-r2.py",
+        "sizeBytes": 16580,
+        "sha256": "a1a1a333de21a364484119f20635a4053b3a28b32e6536b35d700e31725e64c5"
+      },
+      "local-spec-r2.json": {
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/local-spec-r2.json",
+        "sizeBytes": 1983,
+        "sha256": "91c0a90dc8030ab9ba722b7bd6311a6218d7d01e1c306d3c635a28860c2cc343"
+      },
+      "capacity-plan-r2.json": {
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/capacity-plan-r2.json",
+        "sizeBytes": 2141,
+        "sha256": "cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d"
+      },
+      "capacity-reserve-scope.json": {
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/capacity-reserve-scope.json",
+        "sizeBytes": 921,
+        "sha256": "8aac254d8619ff9823e8877051b1d954888b0860591af181a04cfa65d5b44d1f"
+      }
+    },
+    "helperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "authentication": {
+      "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/authentication.json",
+      "sizeBytes": 4294,
+      "sha256": "50275bd816f1846b8ac6ee2db7be7315c4728464b95ce21f0a974475d671bc0c"
+    },
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02",
+    "sourceProfile": {
+      "binaryTag": "binary.b5c4478e10b3",
+      "goVersion": "go1.26.8",
+      "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+      "name": "original-0804",
+      "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+      "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "publishedArchives": {
+        "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+      },
+      "release": "0.2.2026120804",
+      "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+    },
+    "origin": {
+      "attempt": 1,
+      "headSHA": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": 48077466209,
+      "workflowID": 423297153,
+      "workflowPath": ".github/workflows/check-runtime-dependency-updates.yml"
+    }
+  },
+  "findings": [],
+  "reviewConclusions": [
+    {
+      "id": "LOCAL_IDENTITY",
+      "status": "REVIEWED",
+      "evidence": "Exact executor host/localRunID/controller/helper/spec bound; no GITHUB_* execution variables or credentials supplied. Authentication and launcher explicitly retain originalGitHubWorkflowPassed=false."
+    },
+    {
+      "id": "CURRENT_INPUTS",
+      "status": "REVIEWED",
+      "evidence": "Only run48077466209 attempt1/head08eb5e7 guest16175291350 and kernel16177276171 are inputs; current artifact API ID/name/wholeZIP digest/bytes/source-run identity agree with exact source helper authentication. No480549/CI3 stage path in the launcher or spec. Previous Go1.26.8 toolchain is a private donor copy, reauthenticated before use, not reused stage evidence."
+    },
+    {
+      "id": "PRODUCER_PROFILE",
+      "status": "REVIEWED",
+      "evidence": "Every helper call carries --profile original-0804 --native-executor local. Source3e36254/tree12ca369/package12384d7/manifest442ebf1 bound. Original default0801/helper4dd unchanged. Direct Git metadata found official clean producer checkout and tree at review time."
+    },
+    {
+      "id": "AUTH_METADATA",
+      "status": "REVIEWED",
+      "evidence": "Seven explicit spec/origin/profile/controller/executor/local-run/helper equalities and five API-file hash bindings checked against frozen r2 authentication. Owner already executed original authentication; reviewer did not rerun helper authentication or rehash the large ZIP containers."
+    },
+    {
+      "id": "HOSTED_RESULT",
+      "status": "REVIEWED",
+      "evidence": "Retained API: both Linuxjobs success; hosted Apple job147525048601 cancelled, runner_id0, zero steps; fullworkflow conclusionfailure. Local results cannot relabel this GitHub run PASS."
+    },
+    {
+      "id": "ORIGINAL_EXECUTION",
+      "status": "REVIEWED",
+      "evidence": "Original go run ./internal/cmd/build_libswipterm command and canonical helper functional-smoke unchanged. No engine substitute, stub, new queue or alternate consumer added."
+    },
+    {
+      "id": "ENV_AND_WATCHDOG",
+      "status": "REVIEWED",
+      "evidence": "Allowlisted child environment unchanged except isolated path resolution. Seven functions including process_snapshot/owned_processes/terminate_owned/observe/interrupted match baseline AST exactly. execute differs only in progress output filename; helper differs in explicit profile/route flags. Original finite per-command and2400s global limits, PID/start-time lineage and owned-only cleanup preserved."
+    },
+    {
+      "id": "RESOURCE_DELTA",
+      "status": "REVIEWED",
+      "evidence": "Historical0801 allocation/RSS explicitly labeled estimate for changed0804 source. New3GiB owned-storage hard cap; unchanged6GiB aggregateRSS cap;3GiB projected additional own+2GiB knownpeer+6GiB reserve=>11GiB start budget.6GiB runtime residual interpreted as2GiB OS+4GiB other-owner growth cushion, not assertion peers have zero growth. No load/idle/job-count gate. Final live capacity is execution owner's next step, not certified by this source review."
+    },
+    {
+      "id": "PRIOR_AUTH_RETENTION",
+      "status": "REVIEWED",
+      "evidence": "r1 auth-only receipt6316d5ca remains distinct; r2 uses new spec/output/controller and authentication50275bd8. No native attempt had executed before review close."
+    }
+  ],
+  "dispatchScope": {
+    "appliesOnlyToFrozenHashes": true,
+    "singleExecutionOwner": "/root/quality_upstream",
+    "requiredNextOwnerAction": "Final live disk/memory/swap snapshot and exact hash binding before the already-authorized single dispatch; enforce unchanged owned-only stop/cleanup on actual limits.",
+    "nativeExecutionClaim": false,
+    "hostCapacityReservation": false
+  },
+  "acceptance": {
+    "githubWorkflowPassed": false,
+    "nativeBuildPassed": false,
+    "functionalSmokePassed": false,
+    "productIntegrationAccepted": false,
+    "physicalDeviceAccepted": false,
+    "distributionAllowed": false
+  },
+  "reviewerActions": {
+    "readOnlyGitAndTextReads": true,
+    "smallMetadataHashes": true,
+    "staticASTAndDiffInspection": true,
+    "nativeExecutions": 0,
+    "builds": 0,
+    "scannerExecutions": 0,
+    "controlSuites": 0,
+    "downloads": 0,
+    "otherOwnerMutations": 0
+  }
+}
