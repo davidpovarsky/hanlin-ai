@@ -234,7 +234,9 @@ class SpecificationTests(unittest.TestCase):
         self.assertEqual(full.count(dispatch), 1)
         prior, added = full.split("\n// Internal fixture mode. It uses the unchanged upstream network and native runtime.\n", 1)
         self.assertTrue(added)
-        original = prior.replace(dispatch, "").encode()
+        compatibility_dispatch = '        if args.count > 1 && args[1] == "compatibility" { try await compatibility(args); return }\n'
+        self.assertEqual(prior.count(compatibility_dispatch), 1)
+        original = prior.replace(dispatch, "").replace(compatibility_dispatch, "").encode()
         self.assertEqual(pairing.sha(original), "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c")
 
 

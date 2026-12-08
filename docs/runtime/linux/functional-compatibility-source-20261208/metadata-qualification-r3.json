@@ -1,0 +1,23 @@
+{
+  "startedUTC": "2026-12-08T17:26:02.250143+00:00",
+  "scope": "read-only exact-version metadata lookup qualification; no compile/package/network/guest",
+  "status": "QUALIFIED",
+  "catalogRecords": 56,
+  "proof": {
+    "input_closure_sha256": "e6bc35e50054bae9320ead11d1d723bd2957576d2f454c5975021950db86d5bf",
+    "initial_database_sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "index_archives": {
+      "main": {
+        "bytes": 539859,
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      },
+      "community": {
+        "bytes": 2498435,
+        "sha256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948"
+      }
+    },
+    "original_apk_solver_executed": false,
+    "package_payloads_downloaded": false
+  },
+  "finishedUTC": "2026-12-08T17:26:02.591229+00:00"
+}

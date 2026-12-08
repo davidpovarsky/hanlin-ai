@@ -58,6 +58,7 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
     }
     static func run() async throws {
         let args = CommandLine.arguments
+        if args.count > 1 && args[1] == "compatibility" { try await compatibility(args); return }
         if args.count > 1 && args[1] == "pairing-network" { try await pairingNetwork(args); return }
         if args.count > 1 && args[1] == "rehearsal" { try await rehearsal(args); return }
         if args.count > 1 && args[1] == "prepare" { try await prepareBenchmark(args); return }
@@ -922,5 +923,330 @@ extension HanlinLinuxUpstreamPOC {
             "host_acceptance_pending": true, "scope": "synthetic owned loopback TCP only",
             "security_clearance": false, "product_acceptance": false, "physical_device_acceptance": false,
             "distribution_allowed": false])
+    }
+}
+
+// Ordinary package/tool fixture only. Original apk solves and installs packages.
+// Six fixed host-side evidence gates have no arbitrary-command or service API.
+private struct CompatibilityCommand: Codable {
+    let id: String
+    let argv: [String]
+    let timeout_seconds: Int
+}
+private struct CompatibilityFixture: Decodable {
+    let bytes: Int
+    let sha256: String
+}
+private struct CompatibilityPlan: Decodable {
+    let schema: Int
+    let purpose: String
+    let run_id: String
+    let source_revision: String
+    let source_receipt_sha256: String
+    let rootfs: String
+    let rootfs_sha256: String
+    let root: String
+    let work: String
+    let limits: [String: Int]
+    let commands: [CompatibilityCommand]
+    let fixtures: [String: CompatibilityFixture]
+    let trusted_keys: [String]
+    let tool_order: [String]
+    let environment: [String: String]
+}
+private actor CompatibilityTimer {
+    private var expired = false
+    func mark() { expired = true }
+    func didExpire() -> Bool { expired }
+}
+
+extension HanlinLinuxUpstreamPOC {
+    private static func compatibilitySave(_ value: [String: Any], to url: URL) throws {
+        try require(!FileManager.default.fileExists(atPath: url.path), "compatibility receipt already exists")
+        let data = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .prettyPrinted])
+        try data.write(to: url, options: .atomic)
+    }
+
+    private static func compatibilityCopy(_ runtime: LinuxRuntime, guest: String, label: String,
+                                          work: URL, maximum: Int) async throws -> [String: Any] {
+        try require(label.range(of: "^[A-Za-z0-9_+.-]{1,140}$", options: .regularExpression) != nil,
+                    "unsafe compatibility file label")
+        guard case .regular = try await runtime.fileSystem.stat(guest) else {
+            throw ProbeError.failed("compatibility evidence is not a regular guest file")
+        }
+        // Original filesystem stat gives only a type. Original BusyBox supplies
+        // a bounded decimal size before the SDK's whole-file contents API reads.
+        let sizeResult = try await command(runtime, "/bin/busybox wc -c < " + rehearsalQuote(guest))
+        let sizeText = sizeResult.1.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard sizeResult.0 == .exited(0), let count = Int(sizeText), count >= 0, count <= maximum else {
+            throw ProbeError.failed("compatibility guest evidence size is unavailable or exceeds bound")
+        }
+        let data = try await runtime.fileSystem.contents(of: guest)
+        try require(data.count == count, "compatibility guest evidence changed during capture")
+        let relative = "raw/" + label
+        let target = work.appendingPathComponent(relative)
+        try require(!FileManager.default.fileExists(atPath: target.path), "compatibility evidence overwrite")
+        try data.write(to: target, options: .atomic)
+        return ["path": relative, "guest_path": guest, "bytes": data.count, "sha256": rehearsalHash(data)]
+    }
+
+    private static func compatibilityCommand(_ runtime: LinuxRuntime, _ item: CompatibilityCommand,
+                                             plan: CompatibilityPlan, work: URL) async throws {
+        try require(item.id.range(of: "^[a-z0-9-]{1,60}$", options: .regularExpression) != nil &&
+                    !item.argv.isEmpty && item.argv.count <= 90 && (1...90).contains(item.timeout_seconds),
+                    "compatibility command shape is outside bounds")
+        let prefix = "/work/hanlin-compat/logs/" + item.id
+        let script = """
+        set +e
+        "$@" > \(rehearsalQuote(prefix + ".stdout")) 2> \(rehearsalQuote(prefix + ".stderr"))
+        code=$?
+        printf '%s\\n' "$code" > \(rehearsalQuote(prefix + ".exit"))
+        exit "$code"
+        """
+        let started = ContinuousClock.now
+        let process = try await runtime.spawn(.init(executablePath: "/bin/sh",
+            arguments: ["-c", script, "hanlin-compat-command"] + item.argv,
+            environment: plan.environment,
+            workingDirectory: "/work/hanlin-compat", standardInput: .null,
+            standardOutput: .null, standardError: .null))
+        let timerState = CompatibilityTimer()
+        let timer = Task {
+            do { try await Task.sleep(for: .seconds(item.timeout_seconds)) }
+            catch { return }
+            await timerState.mark()
+            try? process.send(.kill)
+        }
+        let termination = await process.termination
+        timer.cancel()
+        let didExpire = await timerState.didExpire()
+        let duration = seconds(started)
+        let encodedCommand = try JSONSerialization.jsonObject(with: JSONEncoder().encode(item))
+        var receipt: [String: Any] = ["run_id": plan.run_id, "command": encodedCommand, "environment": plan.environment,
+            "seconds": duration, "termination": String(describing: termination), "timed_out": didExpire,
+            "status_scope": "original shell wait status for the named tool; not a reinterpreted child signal"]
+        var captureError: Error?
+        do {
+            receipt["stdout"] = try await compatibilityCopy(runtime, guest: prefix + ".stdout",
+                label: item.id + ".stdout", work: work, maximum: 4 * 1024 * 1024)
+            receipt["stderr"] = try await compatibilityCopy(runtime, guest: prefix + ".stderr",
+                label: item.id + ".stderr", work: work, maximum: 4 * 1024 * 1024)
+            let exitData = try await runtime.fileSystem.contents(of: prefix + ".exit")
+            try require(exitData.count <= 16, "compatibility shell exit capture exceeds bound")
+            guard let code = Int(String(decoding: exitData, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)),
+                  (0...255).contains(code) else { throw ProbeError.failed("invalid compatibility shell exit") }
+            receipt["shell_exit"] = code
+        } catch {
+            receipt["capture_error"] = String(describing: error)
+            captureError = error
+        }
+        try compatibilitySave(receipt, to: work.appendingPathComponent("raw/" + item.id + ".command.json"))
+        emit("compatibility_command", "observed", ["run_id": plan.run_id, "command_id": item.id,
+            "termination": String(describing: termination), "timed_out": didExpire, "seconds": duration])
+        if let captureError { throw captureError }
+        try require(!didExpire && termination == .exited(0) && receipt["shell_exit"] as? Int == 0,
+                    "ordinary compatibility command failed; no retry")
+    }
+
+    private static func compatibilityIndexes(_ runtime: LinuxRuntime, stage: String,
+                                             work: URL) async throws -> [[String: Any]] {
+        // The cache is created empty in the fresh guest. Enumerate actual names;
+        // no guessed apk cache key or cache filename implementation is used.
+        let listing = try await command(runtime,
+            "/bin/busybox find /work/hanlin-compat/cache -type f -print")
+        try require(listing.0 == .exited(0) && listing.1.utf8.count <= 8192, "cannot enumerate bounded apk cache")
+        let paths = listing.1.split(whereSeparator: { $0.isNewline }).map { String($0).trimmingCharacters(in: .whitespaces) }
+        try require((2...66).contains(paths.count) && Set(paths).count == paths.count,
+                    "apk cache file inventory is outside bounds")
+        var records = [[String: Any]]()
+        for (index, path) in paths.sorted().enumerated() {
+            let isIndex = URL(fileURLWithPath: path).lastPathComponent.hasPrefix("APKINDEX.") && path.hasSuffix(".tar.gz")
+            try require(path.hasPrefix("/work/hanlin-compat/cache/") && (isIndex || path.hasSuffix(".apk")) &&
+                        !path.contains("..") && !path.contains("\n"), "unexpected apk cache file")
+            records.append(try await compatibilityCopy(runtime, guest: path, label: "cache-\(stage)-\(index).bin",
+                work: work, maximum: (isIndex ? 8 : 100) * 1024 * 1024))
+        }
+        return records
+    }
+
+    private static func compatibilityGate(_ stage: String, values: [String: Any],
+                                          plan: CompatibilityPlan, work: URL, phaseHash: String) async throws -> [String: Any] {
+        var request = values
+        request.merge(["schema": 1, "stage": stage, "run_id": plan.run_id,
+                       "phase_spec_sha256": phaseHash]) { _, right in right }
+        let requestPath = work.appendingPathComponent("gates/" + stage + ".request.json")
+        try compatibilitySave(request, to: requestPath)
+        let requestHash = rehearsalHash(try Data(contentsOf: requestPath))
+        let admissionPath = work.appendingPathComponent("gates/" + stage + ".admission.json")
+        let waitStart = ContinuousClock.now
+        while !FileManager.default.fileExists(atPath: admissionPath.path) {
+            try require(seconds(waitStart) <= 30, "ordinary compatibility admission was not produced")
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let info = try admissionPath.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try require(info.isRegularFile == true && info.isSymbolicLink != true && (info.fileSize ?? 0) <= 131072,
+                    "invalid compatibility admission file")
+        let data = try Data(contentsOf: admissionPath)
+        guard let admission = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw ProbeError.failed("invalid compatibility admission JSON")
+        }
+        try require(admission["stage"] as? String == stage && admission["status"] as? String == "ADMITTED" &&
+                    admission["run_id"] as? String == plan.run_id && admission["request_sha256"] as? String == requestHash &&
+                    admission["phase_spec_sha256"] as? String == phaseHash,
+                    "compatibility admission is stale, partial, or bound to another request")
+        emit("compatibility_admission", "observed", ["run_id": plan.run_id, "stage": stage,
+            "request_sha256": requestHash, "admission_sha256": rehearsalHash(data)])
+        return admission
+    }
+
+    static func compatibility(_ args: [String]) async throws {
+        try require(args.count == 3, "compatibility requires one frozen phase specification")
+        let specification = URL(fileURLWithPath: args[2])
+        let info = try specification.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try require(info.isRegularFile == true && info.isSymbolicLink != true && (info.fileSize ?? 0) <= 65536,
+                    "bounded regular compatibility specification required")
+        let phaseBytes = try Data(contentsOf: specification)
+        let plan = try JSONDecoder().decode(CompatibilityPlan.self, from: phaseBytes)
+        let phaseHash = rehearsalHash(phaseBytes)
+        try require(plan.schema == 1 && plan.purpose == "internal-original0804-ordinary-compatibility" &&
+                    plan.source_revision == "3e36254af48c34214e739f5b5a0c09ae220a49ca" &&
+                    plan.source_receipt_sha256 == "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09" &&
+                    plan.run_id.range(of: "^[a-z0-9_-]{8,80}$", options: .regularExpression) != nil,
+                    "compatibility original source/run identity differs")
+        try require(plan.tool_order == ["sh", "git", "bash", "python", "node", "npm", "pip"] &&
+                    plan.fixtures.count == 11 && plan.commands.count == 16 &&
+                    plan.environment["APK_CONFIG"] == "/work/hanlin-compat/apk.conf" &&
+                    plan.limits["root_and_boot_seconds"] == 45 && plan.limits["package_seconds"] == 180 &&
+                    plan.limits["tools_seconds"] == 90, "compatibility phases or bounds differ")
+        let work = URL(fileURLWithPath: plan.work, isDirectory: true)
+        let root = URL(fileURLWithPath: plan.root, isDirectory: true)
+        try require(specification.deletingLastPathComponent().standardizedFileURL == work.standardizedFileURL &&
+                    root.deletingLastPathComponent().standardizedFileURL == work.standardizedFileURL &&
+                    !FileManager.default.fileExists(atPath: root.path), "compatibility requires one fresh owned root")
+        let archive = URL(fileURLWithPath: plan.rootfs)
+        let rootfs = try Data(contentsOf: archive)
+        try require(rootfs.count == 4043683 && plan.rootfs_sha256 == "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672" &&
+                    rehearsalHash(rootfs) == plan.rootfs_sha256, "compatibility original rootfs differs")
+        var commands = [String: CompatibilityCommand]()
+        for item in plan.commands {
+            try require(commands[item.id] == nil, "duplicate compatibility command")
+            commands[item.id] = item
+        }
+        func runCommand(_ id: String, runtime: LinuxRuntime) async throws {
+            guard let item = commands[id] else { throw ProbeError.failed("missing fixed compatibility command") }
+            try await compatibilityCommand(runtime, item, plan: plan, work: work)
+        }
+        func addCommands(_ admission: [String: Any]) throws {
+            guard let rows = admission["commands"] as? [[String: Any]] else { throw ProbeError.failed("missing admitted commands") }
+            let decoded = try JSONDecoder().decode([CompatibilityCommand].self,
+                from: JSONSerialization.data(withJSONObject: rows))
+            for item in decoded {
+                try require(["apk-fetch", "apk-verify", "apk-simulate-local", "apk-install", "apk-installed"].contains(item.id) &&
+                            commands[item.id] == nil && item.argv.first == "/sbin/apk", "invalid dynamically admitted apk command")
+                commands[item.id] = item
+            }
+        }
+        func markPhase(_ name: String) throws {
+            try compatibilitySave(["run_id": plan.run_id, "phase_spec_sha256": phaseHash, "phase": name],
+                to: work.appendingPathComponent("gates/" + name + ".phase.json"))
+        }
+        try markPhase("boot")
+        let bootStart = ContinuousClock.now
+        LinuxRuntime.isJITEnabled = false
+        try require(!LinuxRuntime.isJITPrepared && !LinuxRuntime.isJITEnabled, "compatibility backend JIT must be disabled")
+        let builder = try LinuxRootImageBuilder(root: root)
+        try await builder.add(.archive(at: archive)) { _ in }
+        try await builder.finish()
+        let runtime = try await LinuxRuntime.boot(.init(root: root, initMode: .managed,
+            kernel: .native(.swipterm), hostname: "hanlin-compat-fixture", forwarding: [:])) { _ in }
+        defer { runtime.shutdown() }
+        try require(seconds(bootStart) <= 45, "compatibility boot exceeded bound")
+        emit("compatibility_start", "observed", ["run_id": plan.run_id, "phase_spec_sha256": phaseHash,
+            "source_revision": plan.source_revision, "source_receipt_sha256": plan.source_receipt_sha256,
+            "fresh_root": true, "rootfs_sha256": plan.rootfs_sha256, "kernel_mode": "native",
+            "jit_enabled": false, "jit_prepared": false, "scope": "internal macOS ordinary guest compatibility"])
+        try markPhase("package")
+        let packageStart = ContinuousClock.now
+        for directory in ["", "fixtures", "fixtures/npm-package", "out", "logs", "cache", "payload", "home", "npm-cache"] {
+            try await runtime.fileSystem.createDirectory("/work/hanlin-compat/" + directory,
+                permissions: 0o750, withIntermediateDirectories: true)
+        }
+        for (name, expected) in plan.fixtures {
+            try require(!name.hasPrefix("/") && !name.contains(".."), "unsafe compatibility fixture path")
+            let input = work.appendingPathComponent("fixtures/" + name)
+            let data = try Data(contentsOf: input)
+            try require(data.count == expected.bytes && data.count <= 65536 && rehearsalHash(data) == expected.sha256,
+                        "owned fixture bytes changed")
+            try await runtime.fileSystem.writeFile("/work/hanlin-compat/fixtures/" + name, contents: data, permissions: 0o644)
+        }
+        try await runtime.fileSystem.writeFile("/work/hanlin-compat/apk.conf", contents: Data())
+        try await runtime.fileSystem.writeFile("/work/hanlin-compat/repositories", contents: Data(
+            "v2 https://dl-cdn.alpinelinux.org/alpine/v3.25/main\nv2 https://dl-cdn.alpinelinux.org/alpine/v3.25/community\n".utf8))
+        var initial = [String: Any]()
+        initial["initial-db"] = try await compatibilityCopy(runtime, guest: "/lib/apk/db/installed", label: "initial-db", work: work, maximum: 65536)
+        initial["initial-world"] = try await compatibilityCopy(runtime, guest: "/etc/apk/world", label: "initial-world", work: work, maximum: 65536)
+        initial["apk"] = try await compatibilityCopy(runtime, guest: "/sbin/apk", label: "original-apk", work: work, maximum: 256 * 1024)
+        initial["apk-config"] = try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/apk.conf", label: "apk-config", work: work, maximum: 4096)
+        initial["repositories"] = try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/repositories", label: "repositories", work: work, maximum: 4096)
+        for key in plan.trusted_keys {
+            initial[key] = try await compatibilityCopy(runtime, guest: "/etc/apk/keys/" + key, label: "key-" + key.replacingOccurrences(of: "@", with: "-"), work: work, maximum: 2048)
+        }
+        for id in ["apk-version", "apk-help", "apk-help-add", "apk-help-query", "apk-help-fetch", "apk-help-verify"] { try await runCommand(id, runtime: runtime) }
+        _ = try await compatibilityGate("cli", values: ["files": initial], plan: plan, work: work, phaseHash: phaseHash)
+        try await runCommand("apk-update", runtime: runtime)
+        _ = try await compatibilityGate("indexes", values: ["indexes": try await compatibilityIndexes(runtime, stage: "update", work: work)], plan: plan, work: work, phaseHash: phaseHash)
+        try await runCommand("apk-query", runtime: runtime)
+        try await runCommand("apk-simulate", runtime: runtime)
+        let simulatedDB = try await compatibilityCopy(runtime, guest: "/lib/apk/db/installed", label: "simulated-db", work: work, maximum: 65536)
+        let simulatedWorld = try await compatibilityCopy(runtime, guest: "/etc/apk/world", label: "simulated-world", work: work, maximum: 65536)
+        let payloadBefore = try await command(runtime, "/bin/busybox find /work/hanlin-compat/payload -type f -print")
+        try require(payloadBefore.0 == .exited(0) && payloadBefore.1.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                    "payload files appeared before original solver admission")
+        let fetch = try await compatibilityGate("fetch", values: ["indexes": try await compatibilityIndexes(runtime, stage: "before-fetch", work: work),
+            "files": ["simulated-db": simulatedDB, "simulated-world": simulatedWorld], "payload_files_before_fetch": [String]()],
+            plan: plan, work: work, phaseHash: phaseHash)
+        try addCommands(fetch)
+        try await runCommand("apk-fetch", runtime: runtime)
+        try await runCommand("apk-verify", runtime: runtime)
+        try await runCommand("apk-simulate-local", runtime: runtime)
+        guard let packages = fetch["packages"] as? [[String: Any]], (1...64).contains(packages.count) else { throw ProbeError.failed("missing admitted package closure") }
+        var payloads = [[String: Any]]()
+        for (index, package) in packages.enumerated() {
+            guard let name = package["name"] as? String, let version = package["version"] as? String,
+                  let size = package["bytes"] as? Int,
+                  (name + version).range(of: "^[A-Za-z0-9_+.-]+$", options: .regularExpression) != nil else {
+                throw ProbeError.failed("invalid admitted package filename")
+            }
+            payloads.append(try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/payload/" + name + "-" + version + ".apk",
+                label: "package-\(index).apk", work: work, maximum: size))
+        }
+        let install = try await compatibilityGate("install", values: ["payloads": payloads,
+            "indexes": try await compatibilityIndexes(runtime, stage: "before-install", work: work)], plan: plan, work: work, phaseHash: phaseHash)
+        try addCommands(install)
+        try await runCommand("apk-install", runtime: runtime)
+        try await runCommand("apk-installed", runtime: runtime)
+        let installedDB = try await compatibilityCopy(runtime, guest: "/lib/apk/db/installed", label: "installed-db", work: work, maximum: 8 * 1024 * 1024)
+        _ = try await compatibilityCopy(runtime, guest: "/etc/apk/world", label: "installed-world", work: work, maximum: 65536)
+        _ = try await compatibilityGate("tools", values: ["files": ["installed-db": installedDB],
+            "indexes": try await compatibilityIndexes(runtime, stage: "installed", work: work)], plan: plan, work: work, phaseHash: phaseHash)
+        try require(seconds(packageStart) <= 180, "original package transaction exceeded bound")
+        try markPhase("tools")
+        let toolsStart = ContinuousClock.now
+        var outputs = [String: Any]()
+        for tool in plan.tool_order {
+            try await runCommand("tool-" + tool, runtime: runtime)
+            outputs[tool] = try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/out/" + tool + ".txt", label: "tool-output-" + tool, work: work, maximum: 65536)
+        }
+        let finalDB = try await compatibilityCopy(runtime, guest: "/lib/apk/db/installed", label: "final-db", work: work, maximum: 8 * 1024 * 1024)
+        _ = try await compatibilityCopy(runtime, guest: "/etc/apk/world", label: "final-world", work: work, maximum: 65536)
+        _ = try await compatibilityGate("complete", values: ["outputs": outputs, "files": ["final-db": finalDB],
+            "indexes": try await compatibilityIndexes(runtime, stage: "final", work: work)], plan: plan, work: work, phaseHash: phaseHash)
+        try require(seconds(toolsStart) <= 90 && !LinuxRuntime.isJITEnabled && !LinuxRuntime.isJITPrepared,
+                    "ordinary tool budget or original backend JIT state changed")
+        runtime.shutdown()
+        emit("compatibility_finish", "completed", ["run_id": plan.run_id, "phase_spec_sha256": phaseHash,
+            "tool_count": 7, "original_apk_solver": true, "runtime_shutdown_requested": true,
+            "package_seconds": seconds(packageStart) - seconds(toolsStart), "tools_seconds": seconds(toolsStart),
+            "registry_downloads": false, "product_acceptance": false, "physical_device_acceptance": false,
+            "distribution_allowed": false, "scope": "bounded ordinary package/tool fixture; no product integration"])
     }
 }
