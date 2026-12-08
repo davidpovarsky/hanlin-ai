@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:13:00.146448+00:00",
+  "observedAtUTC": "2026-12-08T18:15:10.183475+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -831,7 +831,7 @@
           "jobID": "job_199b97e11f73",
           "controllerRevision": "6b4e6f3d34be115c8b59de741a201a50711451b0",
           "specSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b",
-          "status": "FAILED_REPOSITORY_INDEX_DRIFT",
+          "status": "FAILED_CLOSED_ON_AUTHENTICATED_INDEX_DRIFT",
           "consumerBuild": "PASS",
           "buildSeconds": 23.522544042,
           "nativeBootJITDisabled": "PASS",
@@ -848,8 +848,18 @@
           "watchdogSummarySHA256": "fd9cf9fa9e932033823a19006a0eefaea32c8a6eb74df6158004c6d75e77ff2a",
           "runtimeExit": -9,
           "terminationReason": "Explicit original watchdog callback rejected changed index, not an observed guest crash",
-          "independentResultClosure": "IN_PROGRESS",
-          "automaticRetry": false
+          "independentResultClosure": "FIRST_FAILURE_EVIDENCE_CONSISTENT",
+          "automaticRetry": false,
+          "independentReviewSHA256": "1b5ee4eb0f65893aee1092eb9dcce19045ee1f6e62d4ea0fc5a61ef38e129c33",
+          "summarySHA256": "e2d312cd635b5b6f3080135bd0b5b27a406ec0c37f6d7d46091c299c279e98f6",
+          "manifestSHA256": "66bf92a402c8f40be4abe2cf3f74477df3efcb37d8192c18679f4ad18f576b21",
+          "report": "functional-compatibility-run-r2-20261208/README.md",
+          "ownedDistinctPIDsAbsent": 15,
+          "observedIdentityRecords": 72,
+          "privateArchiveBytes": 28080413,
+          "privateArchiveSHA256": "4553196b94e4f8181f25e37fca5ecf629ffea0d02856cc9f71fe499db620b2b8",
+          "privateSecondHostCopy": "PENDING",
+          "afterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
         }
       ],
       "originalSourceUnchanged": true,
