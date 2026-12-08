@@ -1,0 +1,254 @@
+{
+  "accessRoute": "Original supported sudo read of latest.json and original agent_inbox.py list only.",
+  "actualSourceSchemaVersion": 3,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "createdUTC": "2026-12-08T23:52:30.712587+00:00",
+  "freshRelevantReporterRowsAtCapture": [
+    {
+      "ageSecondsAtCapture": 540.441,
+      "agent_id": "agent-a4b425662a294f3ca79451d7597b6ff7",
+      "agent_kind": "chatgpt",
+      "at": 1796773257,
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "evidence": "Root83377b02:93/266 source rows,19 dual-Mac objects. R4 resolver0,du3s callback timeout beforeXCTest,owned cleanupcomplete. G0/G1/G6open. Email23:40 sent.",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-2554058e46e5470c9b09d7cc67d7d734",
+      "stage": "R4 stopped by owned storage-probe timeout; closing actual result and original inventory/publication; UNIT7 reviewed",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 170.441,
+      "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+      "agent_kind": "chatgpt",
+      "at": 1796773627,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "H/peer-sdk-host-installer-file-kind01/REVIEW.json 41e3cb7c; B/share-package-ingress-reuse-source01/immutable02 ba0c5f70; no Mac/native allocation",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-2d21069b401a48239a489dcbb152a1fd",
+      "stage": "Share ingress/localization immutable02: independent FIFO peer complete; source publication assembly and original ingress peer pending",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 454.441,
+      "agent_id": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "agent_kind": "chatgpt",
+      "at": 1796773343,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "PR47 7b718 verified; CI plan12ec PASS not native; CAS f31 peer8386; cloud closure359ac; report65 sent verified",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+      "stage": "PR47 7b718 published; CAS03 admission; FIFO/A2UI/ingress peers",
+      "state": "working"
+    }
+  ],
+  "freshThresholdSeconds": 600,
+  "heartbeatCapture": {
+    "bytes": 1115071,
+    "finishedUTC": "2026-12-08T23:49:57.440634+00:00",
+    "priorUnprivilegedFailurePreservedInHistoricalCheckpoint": true,
+    "schema": 1,
+    "sha256": "87fada154e72ffb428242dc810a1be30ae38932f5e888bb199118db2c170fac0",
+    "sourceCollectedAt": 1796773723,
+    "sourcePath": "/var/lib/project-heartbeat/latest.json",
+    "sourceSchema": null,
+    "startedUTC": "2026-12-08T23:49:57.439538+00:00",
+    "sudoSupportedReadRoute": true,
+    "topKeys": [
+      "schema_version",
+      "collected_at",
+      "hosts",
+      "projects",
+      "conversations",
+      "unlinked_runs_count",
+      "github",
+      "asana",
+      "notes"
+    ]
+  },
+  "inbox": {
+    "command": {
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "list",
+        "--agent",
+        "/root/mac2_inventory",
+        "--conversation",
+        "conv-ff770f81be75451e8b0afb40f1d7e7da",
+        "--limit",
+        "50"
+      ],
+      "cliSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+      "exitCode": 0,
+      "failure": null,
+      "finishedUTC": "2026-12-08T23:49:57.586783+00:00",
+      "scope": "Read-only list; no send, acknowledgement, claim or clear.",
+      "startedUTC": "2026-12-08T23:49:57.478492+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 68994,
+        "sha256": "d9c1afaaca7cad0bf033d629462efe74e341f01a2f52ec41c6a4045cc4d0f116"
+      }
+    },
+    "incrementalAfterEpoch": 1796771232.624,
+    "listedCount": 50,
+    "privateRawPath": "/mnt/development/projects/evidence/hanlin-linux-freshness-r4-final-ff770f81/inbox.stdout",
+    "selectedIncrementalCount": 10,
+    "selectedMessageMetadata": [
+      {
+        "created_at": 1796773720,
+        "id": "msg-1b6c0a9e535f42a38ae492254a172683",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "Shortcuts CAS03 PASS physically closed;16MiB released, no resolution",
+        "type": null
+      },
+      {
+        "created_at": 1796773476,
+        "id": "msg-278aa61a24804a64996698b01a00062f",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "Shortcuts original CAS03 metadata16MiB committed; resolver still closed",
+        "type": null
+      },
+      {
+        "created_at": 1796772834,
+        "id": "msg-a2acd82a5254489e83da942a3af6ebf1",
+        "project": "iTorahShortcutsKit",
+        "reference": "1221233946586333,1220489442905796,1220636669052920",
+        "status": null,
+        "subject": "Presentation original A2UI package extraction source ownership",
+        "type": null
+      },
+      {
+        "created_at": 1796772136,
+        "id": "msg-d4b27ba3399d4fd483342ae6d745970c",
+        "project": "Hanlin",
+        "reference": "conv-c301f03200624144b2dfbfffdd80bc58",
+        "status": null,
+        "subject": "GSD Lorvex upstream consumer intake: latest Hanlin handoff requested",
+        "type": null
+      },
+      {
+        "created_at": 1796771986,
+        "id": "msg-5072f137a932454aaae8859d8a5f9559",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "Shortcuts CAS and resolver await current Mac1 capacity; GCP integration continues",
+        "type": null
+      },
+      {
+        "created_at": 1796771772,
+        "id": "msg-fa098e7a07cc4a6aa6c9b20128fb3b49",
+        "project": "iTorahShortcutsKit",
+        "reference": "1221152680456641/1220374076182161",
+        "status": null,
+        "subject": "Hanlin original Share package ingress reuse ownership; source-only",
+        "type": null
+      },
+      {
+        "created_at": 1796771458,
+        "id": "msg-02dd67ab78e3402f9df82318f04246ec",
+        "project": "iTorahShortcutsKit",
+        "reference": "cfeb6c757e50a5b23e320b42e764a44b68465642/1221233946586333",
+        "status": null,
+        "subject": "Hanlin Expo cancelled action source published; native acceptance remains open",
+        "type": null
+      },
+      {
+        "created_at": 1796771386,
+        "id": "msg-788b4465ac074ae38d1a6adf3414300a",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "Shortcuts controller03 inert stage PASS physically closed;16MiB released",
+        "type": null
+      },
+      {
+        "created_at": 1796771293,
+        "id": "msg-745c2f31a78045d097aef7e3104f9bc8",
+        "project": "iTorahShortcutsKit",
+        "reference": "1221233946586333,1220636669052920,1221071215513385,1220883442886052",
+        "status": null,
+        "subject": "Presentation original API/export audit \u2014 read-only ownership",
+        "type": null
+      },
+      {
+        "created_at": 1796771247,
+        "id": "msg-d54a829d410148258ffd93f3ad077800",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "Shortcuts inert controller03 stage16MiB committed; later resolver5GiB separate",
+        "type": null
+      }
+    ]
+  },
+  "limitations": [
+    "Freshness reflects explicit self-reports at the saved capture time only.",
+    "Stale/absent reports do not establish that a chat stopped.",
+    "Worker reports or CPU/CI activity do not establish an active ChatGPT conversation.",
+    "Other-owner statements are attributed reports, not transferred Linux gate evidence."
+  ],
+  "privateCustody": {
+    "directory": "/mnt/development/projects/evidence/hanlin-linux-freshness-r4-final-ff770f81",
+    "selectedBytes": 30326,
+    "selectedSHA256": "226416345c5335337e34ab2e7d488549a0c84a08d221959130ee716947d585fb"
+  },
+  "rawHeartbeatOrInboxPublished": false,
+  "relevantConversationsAtCapture": [
+    {
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "conversation_title": "iTorahShortcutsKit continuous completion \u2014 MiniApps Share",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796773627,
+      "projects": [
+        "iTorahShortcutsKit"
+      ],
+      "selectedSessionCount": 10,
+      "snapshotActiveAgentCount": 2,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 2
+    },
+    {
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "conversation_title": "HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796773257,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 1,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    },
+    {
+      "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation 20261206",
+      "freshChatGPTReporterAtCapture": false,
+      "last_report_at": 1796772898,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 4,
+      "snapshotActiveAgentCount": 0,
+      "snapshotFreshChatReport": false,
+      "uniqueFreshReportersAtCapture": 0
+    }
+  ],
+  "reviewer": "/root/mac2_inventory",
+  "schema": 1,
+  "sourceAgeSecondsAtCapture": 74.441,
+  "sourceOrOwnerMutation": false
+}
