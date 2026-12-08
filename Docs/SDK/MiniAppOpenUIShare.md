@@ -42,3 +42,18 @@ The adapter uses only public Presentation SDK APIs. Its local mount, renderer, i
 A source review of the first unexecuted candidate found cross-package references to `package`-scoped `OpenUICommitError`, non-Equatable error-value assertions, and a test call missing the public `validating:` argument. These are corrected in the owned adapter/test files without broadening original renderer visibility. Exact public-error pattern matchers preserve the expected stale-authority cause. The failed-reply test now requires its unique original WK exception message; the three renderer-rejection cases require the original public validator's exact localized reason, so unrelated timeout/readiness failures cannot satisfy them. Original state, input preservation and durable revision assertions remain.
 
 A flat single-package native wrapper would conceal package access-control failures. The pending native qualification must preserve the original HanlinPlatform, HanlinPresentationSDK, HanlinExpoRuntime and HanlinAppExtensionsSDK package identities, independently of the dynamic host's single-image link ownership. The 26 methods /37 expanded upper cases remain NOT_RUN at this source-review checkpoint.
+
+## Declared action output schema
+
+The installed action's optional output schema is checked after acknowledged values are staged
+and before the original confirmation operation writes a completed result. The existing Share
+adapter name delegates to the shared `HanlinNativePresentationOutputSchemaValidation.validate`
+in HanlinTranslationUI. It uses the original bounded offline schema engine and preserves the
+JavaScript Binary64 conversion policy. A declared schema without a usable validator fails
+closed; a rejected result remains a durable draft, and an already completed winner is retained.
+
+This output assertion is separate from the original Form submit rules described above. It
+does not trigger a Form submit or promise that every component-specific edit rule was run.
+The shared schema adapter adds no renderer, action dispatcher or state owner. See the
+[shared presentation contract](MiniAppShortcutsSurfaces.md#declared-output-schemas) and
+[exact new candidate evidence](../../Evidence/NativeOutputSchema-20261208/README.md).

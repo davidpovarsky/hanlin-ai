@@ -53,6 +53,47 @@ generations cannot replace a current confirmation candidate. A stale displayed r
 requires refresh before it can be confirmed. The transient Share coordinator owns UI
 readiness and continuation delivery only; it adds no persistent result registry or queue.
 
+## Declared output schemas
+
+The canonical installed action owns its optional output schema. Publication binds the same
+declaration to either the native or rich presentation descriptor, using the existing action ID,
+exported symbol and prepared-handler authority. A duplicate or mismatched declaration fails;
+it cannot silently become a presentation without a schema. A genuinely undeclared legacy
+presentation, or an authorized action without a schema, keeps its previous optional behavior.
+
+`HanlinNativePresentationDescriptor.outputSchema` is additive. Its initializer defaults to nil,
+and old descriptor/session encodings remain valid. `bindingActionOutputSchema` resolves the
+original action declaration; `bindingOutputSchema` revalidates the supplied document. A declared
+schema is bound to the displayed native session using its actual canonical content. Adding,
+changing or removing that schema invalidates an old confirmation even when the program and
+installed generation have not changed. A caller-supplied contentHash does not override this check.
+
+Confirmation validates the exact durable output under the original session lock before writing
+a completed result. The lower Platform API accepts its existing synchronous `validateOutput`
+callback and fails with `outputSchemaUnavailable` when a declared schema has no validator.
+HanlinTranslationUI supplies `HanlinNativePresentationOutputSchemaValidation`, a thin adapter
+over the existing bounded offline `HanlinSchemaValidation` product. Both Run MiniApp Snippet
+and the native Share coordinator use `validateNative`; rich Share retains `validate`.
+The existing Share helper name aliases that adapter. No extra renderer, schema engine, catalog
+or result store is added, and neither HanlinPlatform nor iTorahShortcutsKit acquires an
+AgentSDK dependency.
+
+Native validation uses the original exact JSON conversion, including Int64. Rich validation
+retains the original JavaScript Binary64 boundary. This distinction describes the typed
+confirmation/codec boundary; it does not make an unsafe integer lossless inside a JavaScript
+producer or renderer.
+
+A rejected or unsupported result does not write a successful terminal result. The shared
+confirmation core keeps the draft; Share can refresh and correct it. Run MiniApp Snippet's
+existing outer error handler cancels the session and throws on a confirmation error, so this
+entry point does **not** promise correction within that same system Snippet session.
+Cancellation and an already completed winning result retain their original behavior.
+
+This contract covers these presentation paths. It does not establish output-schema enforcement
+for every generic Run MiniApp Action runtime. The new source and pending regressions are
+recorded in [Native output-schema evidence](../../Evidence/NativeOutputSchema-20261208/README.md).
+An authored test or source review is not an Apple surface acceptance result.
+
 ## Admission and ordinary sharing
 
 The request has format hanlin-miniapp-share, schema version 1 and the original

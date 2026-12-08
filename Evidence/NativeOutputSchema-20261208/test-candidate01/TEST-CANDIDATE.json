@@ -1,0 +1,26 @@
+{
+  "base": "3610398804bfd72b99f0404561a3f86c4846960e",
+  "kind": "source-only-authored-regressions",
+  "nativeExecution": "NOT_RUN",
+  "tests": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "sha256": "2391bdfc38180e12fff002969d6d411bcf0c7dea3b358e4a1a7825a53b650405",
+      "bytes": 30434,
+      "addedTests": 6,
+      "allAuthoredTests": 20
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "sha256": "a327822d7b0d62a0d227f1808993331a0260f184635d16de4ec33a12696ffb10",
+      "bytes": 6785,
+      "addedTests": 3,
+      "allAuthoredTests": 5
+    }
+  ],
+  "limitations": [
+    "Shared-core retry is not same-session Apple Snippet retry; existing RunSnippet catch cancels on confirmation errors.",
+    "Int64 durable test seeds typed persisted output after original JS produced zero; it is not proof of a JS or Apple UI Int64 producer.",
+    "No generic non-presentation action-output schema claim."
+  ]
+}

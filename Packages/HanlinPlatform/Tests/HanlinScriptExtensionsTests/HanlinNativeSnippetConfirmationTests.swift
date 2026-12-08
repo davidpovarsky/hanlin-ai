@@ -264,6 +264,179 @@ struct HanlinNativeSnippetConfirmationTests {
         }
     }
 
+
+    @Test("Declared native schemas validate the exact draft before a terminal write",
+          arguments: [HanlinNativePresentationKind.snippet, .share])
+    func declaredSchemaKeepsRejectedDraftCorrectable(kind: HanlinNativePresentationKind) throws {
+        // This exercises the shared core. RunSnippet's outer error handler cancels
+        // its session, so it is not evidence of same-session retry in Apple UI.
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object","properties":{"count":{"const":2},"label":{"type":"string"}},"required":["count","label"],"additionalProperties":false}"#.utf8),
+            defaultDialect: .draft2020_12)
+        let fixture = try Fixture(kind: kind, outputSchema: schema)
+        defer { fixture.remove() }
+        let initial = try fixture.prepare()
+        let draft = try fixture.prepare(action: command(initial, nonce: "schema-draft"))
+        let retainedBytes = try fixture.stateData()
+        #expect(throws: HanlinNativePresentationError.outputSchemaUnavailable) {
+            try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: draft.revision, store: fixture.store)
+        }
+        #expect(try fixture.stateData() == retainedBytes)
+        #expect(throws: HanlinNativePresentationError.outputSchemaRejected) {
+            try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: draft.revision, store: fixture.store) { received, output in
+                let receivedJSON = try received.canonicalJSONData()
+                let expectedJSON = try schema.canonicalJSONData()
+                #expect(receivedJSON == expectedJSON)
+                #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
+                throw HanlinNativePresentationError.outputSchemaRejected
+            }
+        }
+        #expect(try fixture.stateData() == retainedBytes)
+        let reopened = try HanlinNativePresentationExecutor.prepare(fixture.request,
+            store: .init(root: fixture.root))
+        #expect(reopened.revision == draft.revision && reopened.hasOutput)
+        let corrected = try fixture.prepare(action: command(reopened, nonce: "schema-corrected"))
+        #expect(corrected.revision == draft.revision + 1)
+        let accepted = try HanlinNativePresentationExecutor.confirm(fixture.request,
+            revision: corrected.revision, store: .init(root: fixture.root)) { received, output in
+            let receivedJSON = try received.canonicalJSONData()
+            let expectedJSON = try schema.canonicalJSONData()
+            #expect(receivedJSON == expectedJSON)
+            #expect(output == .object(["count": .integer(2), "label": .string("שלום")]))
+        }
+        #expect(accepted == .object(["count": .integer(2), "label": .string("שלום")]))
+        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
+            revision: corrected.revision, store: fixture.store) == accepted)
+        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
+        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
+            revision: corrected.revision, store: fixture.store) == accepted)
+        let sibling = try HanlinNativePresentationExecutor.prepare(fixture.sibling(), store: fixture.store)
+        #expect(!sibling.hasOutput)
+    }
+
+    @Test("Native content binding tracks schema bytes, addition and removal",
+          arguments: ["content", "claimed-hash", "add", "remove"])
+    func nativeSchemaChangesFenceDisplayedState(change: String) throws {
+        let original = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
+            root: .object(["type": .string("object")]), contentHash: String(repeating: "0", count: 64))
+        let fixture = try Fixture(kind: .share, outputSchema: change == "add" ? nil : original)
+        defer { fixture.remove() }
+        let initial = try fixture.prepare()
+        let draft = try fixture.prepare(action: command(initial, nonce: "before-publication"))
+        let pending = try command(draft, nonce: "old-displayed-control")
+        let retainedBytes = try fixture.stateData()
+        let replacement = try HanlinJSONSchemaDocument(dialect: .draft2020_12,
+            root: .object(["type": .string(change == "content" ? "string" : "object")]),
+            contentHash: String(repeating: change == "claimed-hash" ? "1" : "0", count: 64))
+        try fixture.replaceOutputSchema(change == "remove" ? nil : replacement)
+        if change == "claimed-hash" {
+            let reopened = try fixture.prepare()
+            #expect(reopened.revision == draft.revision && reopened.hasOutput)
+            let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: draft.revision, store: fixture.store) { received, _ in
+                let actual = try received.canonicalJSONData()
+                let expected = try original.canonicalJSONData()
+                #expect(actual == expected)
+            }
+            #expect(output == .object(["count": .integer(1), "label": .string("שלום")]))
+        } else {
+            #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare() }
+            #expect(throws: HanlinNativePresentationError.staleProgram) { try fixture.prepare(action: pending) }
+            #expect(throws: HanlinNativePresentationError.staleProgram) {
+                try HanlinNativePresentationExecutor.confirm(fixture.request,
+                    revision: draft.revision, store: fixture.store)
+            }
+            #expect(try fixture.stateData() == retainedBytes)
+            // A newly identified invocation can use the current declaration.
+            _ = try HanlinNativePresentationExecutor.prepare(fixture.sibling(), store: fixture.store)
+        }
+    }
+
+    @Test("A native descriptor without a schema retains its original wire and state contract")
+    func nativeSchemaOmissionRetainsLegacyDescriptor() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let data = try JSONEncoder().encode(fixture.descriptor)
+        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["outputSchema"] == nil)
+        let decoded = try JSONDecoder().decode(HanlinNativePresentationDescriptor.self, from: data)
+        #expect(decoded == fixture.descriptor && decoded.outputSchema == nil)
+        _ = try fixture.prepare()
+        let state = try #require(JSONSerialization.jsonObject(with: fixture.stateData()) as? [String: Any])
+        #expect(state["contentBindingSHA256"] == nil)
+    }
+
+    @Test(arguments: [false, true], [false, true])
+    func nativeActionAuthorityMismatchCannotDropSchema(hasSchema: Bool, handlerMismatch: Bool) throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try declaredNativeAction(outputSchema: hasSchema ? schema : nil)
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        #expect(throws: HanlinNativePresentationError.invalidAction) {
+            try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
+                exportedSymbol: handlerMismatch ? "present" : "different.action",
+                requiredHandler: handlerMismatch ? "actions/different.json" : "actions/present.json",
+                declaredActions: [action])
+        }
+    }
+
+    @Test("Exact native action authority and legacy declarations remain distinct")
+    func nativeActionSchemaBindingUsesTheOriginalDeclaration() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try declaredNativeAction(outputSchema: schema)
+        let fixture = try Fixture(outputSchema: schema)
+        defer { fixture.remove() }
+        let bound = try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
+            exportedSymbol: "present", requiredHandler: "actions/present.json", declaredActions: [action])
+        let boundSchema = try #require(bound.outputSchema)
+        let boundJSON = try boundSchema.canonicalJSONData()
+        let expectedJSON = try schema.canonicalJSONData()
+        #expect(boundJSON == expectedJSON)
+        #expect(throws: HanlinNativePresentationError.invalidAction) {
+            try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
+                exportedSymbol: "present", requiredHandler: nil, declaredActions: [action, action])
+        }
+        let undeclared = try fixture.descriptor.bindingActionOutputSchema(actionID: "legacy",
+            exportedSymbol: "legacy", requiredHandler: nil, declaredActions: [action])
+        #expect(undeclared.outputSchema == nil)
+        let schemaLess = try declaredNativeAction(outputSchema: nil)
+        let omitted = try fixture.descriptor.bindingActionOutputSchema(actionID: "present",
+            exportedSymbol: "present", requiredHandler: "actions/present.json", declaredActions: [schemaLess])
+        #expect(omitted.outputSchema == nil)
+    }
+
+    @Test("Validator cancellation propagates without committing or discarding the native draft")
+    func nativeValidatorCancellationDoesNotCommit() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object"}"#.utf8), defaultDialect: .draft2020_12)
+        let fixture = try Fixture(outputSchema: schema)
+        defer { fixture.remove() }
+        let initial = try fixture.prepare()
+        let draft = try fixture.prepare(action: command(initial, nonce: "cancellable-schema"))
+        let bytes = try fixture.stateData()
+        #expect(throws: CancellationError.self) {
+            try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: draft.revision, store: fixture.store) { _, _ in throw CancellationError() }
+        }
+        #expect(try fixture.stateData() == bytes)
+        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
+        #expect(throws: HanlinNativePresentationError.sessionEnded) {
+            try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: draft.revision, store: fixture.store)
+        }
+    }
+
+    private func declaredNativeAction(outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinActionDescriptor {
+        try HanlinActionDescriptor(id: .init(validating: "present"),
+            title: .init(["en": "Present", "he": "הצגה"]),
+            inputSchema: .init(dialect: .draft2020_12, root: .object([:])),
+            outputSchema: outputSchema, handler: "actions/present.json", risk: .write)
+    }
+
     private func command(_ execution: HanlinNativePresentationExecution,
                          nonce: String) throws -> HanlinWidgetActionCommand {
         guard case let .expo(_, context) = execution.prepared else { throw HanlinNativePresentationError.invalidState }
@@ -275,9 +448,11 @@ struct HanlinNativeSnippetConfirmationTests {
         let root: URL
         let store: HanlinScriptExtensionStore
         let request: HanlinNativePresentationRequest
+        let descriptor: HanlinNativePresentationDescriptor
 
         init(output: String? = #"{count: count, label: "שלום"}"#,
-             confirmed: Bool = true, script: String? = nil, kind: HanlinNativePresentationKind = .snippet) throws {
+             confirmed: Bool = true, script: String? = nil, kind: HanlinNativePresentationKind = .snippet,
+             outputSchema: HanlinJSONSchemaDocument? = nil) throws {
             root = FileManager.default.temporaryDirectory.appending(path: "hanlin-snippet-confirmation-" + UUID().uuidString)
                 .resolvingSymlinksInPath()
             store = .init(root: root)
@@ -307,9 +482,26 @@ struct HanlinNativeSnippetConfirmationTests {
                 families: ["systemLarge"])
             let artifact = try store.storeArtifact(data: JSONEncoder().encode(program),
                 installedPackageID: identity.installedPackageID, generation: identity.generation)
+            descriptor = .init(engine: engine, programRef: artifact.ref, programSHA256: artifact.sha256,
+                outputSchema: outputSchema)
             try store.save(.init(schemaVersion: 2, generatedAt: .now,
                 intentEntities: [.init(identity: identity, id: "present", displayName: "Confirmed snippet",
-                    nativePresentation: .init(engine: engine, programRef: artifact.ref, programSHA256: artifact.sha256))]))
+                    nativePresentation: descriptor)]))
+        }
+
+
+        func replaceOutputSchema(_ schema: HanlinJSONSchemaDocument?) throws {
+            let bound = try descriptor.bindingOutputSchema(schema)
+            try store.save(.init(schemaVersion: 2, generatedAt: .now,
+                intentEntities: [.init(identity: request.identity, id: "present", displayName: "Confirmed snippet",
+                    nativePresentation: bound)]))
+        }
+
+        func stateData() throws -> Data {
+            let files = try #require(FileManager.default.enumerator(at: root,
+                includingPropertiesForKeys: nil)?.allObjects as? [URL])
+            let url = try #require(files.first { $0.lastPathComponent == request.sessionID.uuidString + ".json" })
+            return try Data(contentsOf: url)
         }
 
         func prepare(action: HanlinWidgetActionCommand? = nil) throws -> HanlinNativePresentationExecution {

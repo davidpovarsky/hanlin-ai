@@ -1,0 +1,117 @@
+{
+  "status": "NO_BLOCKING_SOURCE_FINDING_AFTER_CANDIDATE02_CORRECTIONS",
+  "reviewer": "/root/shortcuts_source",
+  "owner": "/root",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "base": "3610398804bfd72b99f0404561a3f86c4846960e",
+  "scope": "Complete two authored test files, all8 frozen production hashes, focused candidate01-to02 readback; source review only.",
+  "newNativeRuns": 0,
+  "correctionsVerified": [
+    "Added explicit HanlinScriptContracts import; original target dependency already exists.",
+    "Required nonnil bound schema and performed both throwing canonical encodings before #expect equality.",
+    "Moved nonfinite sample type onto array and retained all three values and error expectations."
+  ],
+  "authoredAddedCases": {
+    "native": {
+      "methods": 6,
+      "expanded": 13
+    },
+    "shareAdapter": {
+      "methods": 3,
+      "expanded": 6
+    }
+  },
+  "caseEvidence": "Counts derive from source argument sets; no case execution or compilation result inferred.",
+  "findings": [
+    "Same generation schema byte changes, add and removal fence prepare/action/confirm without replacing stored bytes; claimed metadata hash alone does not change canonical schema bytes.",
+    "Invalid/unavailable/injected cancellation confirmation leaves exact stored draft bytes unchanged; explicit cancellation then prevents confirmation.",
+    "Legacy nil schema descriptor and state omit added fields.",
+    "Exact action symbol/handler authority, duplicate declarations and absent/legacy schemas are covered.",
+    "Actual shared schema adapter preserves Int64.min, Int64.max and 9007199254740993 const values, rejects adjacent values, and retains existing rich binary64 policy.",
+    "Durable Int64 test explicitly seeds original tagged persistence after real ScriptWidget output0; no native UI/JS Int64 producer claim."
+  ],
+  "limitations": [
+    "Original 14 native and 2 Share test methods remain unchanged; their historical execution is not attributed to this new candidate.",
+    "Shared-core correction tests do not prove Apple RunSnippet same-session retry; unchanged outer catch cancels on confirmation error.",
+    "No native compilation, metadata, runtime, physical acceptance or full consumer validation was run in this review.",
+    "Injected cancellation is a callback propagation oracle, not proof of Swift task cancellation while the schema engine runs.",
+    "Typed durable Int64 seed is not an end-to-end producer test."
+  ],
+  "tests": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+      "bytes": 30563,
+      "allAuthoredTestMethodCount": 20
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "sha256": "11f76d896640475de2f8aec643d0af0b40d9fead418b05155cd4928e63fc5c3f",
+      "bytes": 6850,
+      "allAuthoredTestMethodCount": 5
+    }
+  ],
+  "production": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+      "bytes": 40618
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "sha256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+      "bytes": 6256
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sha256": "e06bb7c03e0a10845d7e82ac5cb1b818b604e7a453745f207e95d7c5beb31b9d",
+      "bytes": 197765
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c",
+      "bytes": 1644
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift",
+      "sha256": "46bf41242329d30541c9a078919ad7001d1d6a7d1af04dc3b7da74fbd09f75f8",
+      "bytes": 210
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "bytes": 4961
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79",
+      "bytes": 20645
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+      "bytes": 8946
+    }
+  ],
+  "originalTestBodies": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "originalTestMethodCount": 14,
+      "originalTestBodyPrefixUnchanged": true,
+      "baseSHA256": "fc470702f37b855dda54590919078b65cef1a2f0e447145427815c1aae34fd51"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "originalTestMethodCount": 2,
+      "originalTestBodyPrefixUnchanged": true,
+      "baseSHA256": "06be8f9826bb7b3a856aa2f9c3d19309fb9e86d96fb3f7c3088145b3ec58850e"
+    }
+  ],
+  "atUTC": "2026-12-08T01:35:51.657863+00:00",
+  "testManifestSHA256": "3ca5eda337efe21f73cb93170e1035b6cabcf795831bdd15a4d31b3dc43d20e5",
+  "countReceiptCorrection": {
+    "priorPath": "/mnt/development/projects/shortcuts-lab-native-3be487f3/peer-reviews/native-output-schema-tests-36103988/REVIEW-CANDIDATE02.json",
+    "priorSHA256": "1b20cdf761a6d6a5edcb45a6c28ee04753e4e04f6690f6858e5b92e9a3201f01",
+    "reason": "The review-only count regex accidentally escaped its word-boundary twice and reported0. Literal @Test count independently verifies14+2 original/20+5 current methods. Source prefixes and hashes were already correctly verified; no native execution or assertion changed."
+  }
+}

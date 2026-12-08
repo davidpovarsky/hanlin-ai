@@ -1,0 +1,48 @@
+{
+  "kind": "Whitespace check scope for raw review artifacts",
+  "atUTC": "2026-12-08T01:38:24.093811+00:00",
+  "initialAllBlobCheck": "Reported whitespace in raw unified-diff context lines; no commit occurred.",
+  "sourceAndDocumentationCheck": 0,
+  "checkedStagedFiles": [
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+    "Docs/SDK/MiniAppOpenUIShare.md",
+    "Docs/SDK/MiniAppShortcutsSurfaces.md",
+    "Evidence/NativeOutputSchema-20261208/FINAL-SOURCE-MANIFEST.json",
+    "Evidence/NativeOutputSchema-20261208/README.md",
+    "Evidence/NativeOutputSchema-20261208/SOURCE-CANDIDATE.json",
+    "Evidence/NativeOutputSchema-20261208/SOURCE-PEER-REVIEW.json",
+    "Evidence/NativeOutputSchema-20261208/TEST-CANDIDATE.json",
+    "Evidence/NativeOutputSchema-20261208/TEST-PEER-REVIEW.json",
+    "Evidence/NativeOutputSchema-20261208/test-candidate01/TEST-CANDIDATE.json",
+    "Packages/HanlinAppExtensionsSDK/Package.swift",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift"
+  ],
+  "unmodifiedRawDiffArtifacts": [
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/candidate-complete.diff",
+      "sha256": "7e65afef04451d1ca165f7419fefb538b0db8f22cd038a83723a088f0601d896"
+    },
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/candidate-tests.diff",
+      "sha256": "d3584760e86de6422f9c1b3c572ffec342cc0b3fafd6375e312c6bfc76601207"
+    },
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/candidate.diff",
+      "sha256": "a95fdc9595565403f7b387ca2b6b2dcdb5d82a22ef01d235ad660dd18af697b7"
+    },
+    {
+      "path": "Evidence/NativeOutputSchema-20261208/test-candidate01/candidate-tests.diff",
+      "sha256": "3b04396a470daa07730b8581817d5fdc9d8254bca477f88a3670a8718d2cd067"
+    }
+  ],
+  "reason": "A raw unified diff intentionally encodes an empty context line as a single space. Preserve exact review bytes; check all source, tests, documentation and JSON instead of treating patch syntax as Swift/Python whitespace.",
+  "nativeTestExecution": "NOT_RUN",
+  "sourceAssertionsChanged": false
+}
