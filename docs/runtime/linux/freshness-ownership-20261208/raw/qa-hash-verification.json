@@ -1,0 +1,133 @@
+{
+  "observedAtUTC": "2026-12-08T14:29:23.616967+00:00",
+  "scope": "Only byte hashing of the 18 existing text results listed by the other owner's receipt; no engine execution or correctness revalidation.",
+  "allMatched": true,
+  "files": [
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/heavy-r1/summary.json",
+      "sizeBytes": 7910,
+      "expectedSHA256": "67f5558323c826e5b5ddab9b3ed517ef3f68a0f1f2635232475e0ce6d42a4910",
+      "actualSHA256": "67f5558323c826e5b5ddab9b3ed517ef3f68a0f1f2635232475e0ce6d42a4910",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/heavy-r1/native-python-results.json",
+      "sizeBytes": 3825,
+      "expectedSHA256": "5ce7ac1f84ac0426e757e9c5aa3667e4396f452ad3b99bc8617581df5c59b009",
+      "actualSHA256": "5ce7ac1f84ac0426e757e9c5aa3667e4396f452ad3b99bc8617581df5c59b009",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/heavy-r1/native-node.json",
+      "sizeBytes": 3617,
+      "expectedSHA256": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0",
+      "actualSHA256": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/heavy-r1/guest.json",
+      "sizeBytes": 16607,
+      "expectedSHA256": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6",
+      "actualSHA256": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/jsc.json",
+      "sizeBytes": 1537,
+      "expectedSHA256": "95e1967fd15f6175d77843ee1bd5911a72bf18d171dfd58ecd69b551d942f3f2",
+      "actualSHA256": "95e1967fd15f6175d77843ee1bd5911a72bf18d171dfd58ecd69b551d942f3f2",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/quickjs.json",
+      "sizeBytes": 1585,
+      "expectedSHA256": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132",
+      "actualSHA256": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/native-typescript.json",
+      "sizeBytes": 874,
+      "expectedSHA256": "92022fb2236096e502ff7aec39e50740c5e4386bd8fdfecc3af641b82a197ba4",
+      "actualSHA256": "92022fb2236096e502ff7aec39e50740c5e4386bd8fdfecc3af641b82a197ba4",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/guest-typescript.json",
+      "sizeBytes": 2318,
+      "expectedSHA256": "5a2aba585715ff29a06b81a199459a68f5aa4dc038a6f8b744d0312484977167",
+      "actualSHA256": "5a2aba585715ff29a06b81a199459a68f5aa4dc038a6f8b744d0312484977167",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/native-wasm-single.json",
+      "sizeBytes": 186,
+      "expectedSHA256": "e90acf2581391c8f5d557f9a6b3fe0d48a5c4096e99f1ce718cef310e077abe4",
+      "actualSHA256": "e90acf2581391c8f5d557f9a6b3fe0d48a5c4096e99f1ce718cef310e077abe4",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/hermes-r1/build.log",
+      "sizeBytes": 798,
+      "expectedSHA256": "004c1f71f3c692576fddcb7ef7e11d4ca69acbc33601ecdee5e1ae94ceff5b1f",
+      "actualSHA256": "004c1f71f3c692576fddcb7ef7e11d4ca69acbc33601ecdee5e1ae94ceff5b1f",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/hermes-r2/hermes.json",
+      "sizeBytes": 1596,
+      "expectedSHA256": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff",
+      "actualSHA256": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/hermes-r2/inputs.sha256",
+      "sizeBytes": 953,
+      "expectedSHA256": "6488bd96aebc801d7b9a394b888a0ef2bc7a8bdf20a682f47a36654434f5827f",
+      "actualSHA256": "6488bd96aebc801d7b9a394b888a0ef2bc7a8bdf20a682f47a36654434f5827f",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/shell-r1/native-shell.json",
+      "sizeBytes": 148,
+      "expectedSHA256": "a709cedb1cae31b655008c58a1c3f10decd34ba54da28e3b9e24cbc371e200ad",
+      "actualSHA256": "a709cedb1cae31b655008c58a1c3f10decd34ba54da28e3b9e24cbc371e200ad",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/shell-r2/native-shell.json",
+      "sizeBytes": 43535,
+      "expectedSHA256": "a73266dd0eedf0cd5495a2b3d983ce9c215dae5a573669246f7fb9d1e07cd4d2",
+      "actualSHA256": "a73266dd0eedf0cd5495a2b3d983ce9c215dae5a573669246f7fb9d1e07cd4d2",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/linux-practical-r1/raw.jsonl",
+      "sizeBytes": 3411,
+      "expectedSHA256": "6d0e5dbb0c786b426d53f2ac96a8ebb340bda540dd65d6ff4464739e5a02c6a7",
+      "actualSHA256": "6d0e5dbb0c786b426d53f2ac96a8ebb340bda540dd65d6ff4464739e5a02c6a7",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/linux-practical-r1/followup-result.json",
+      "sizeBytes": 671,
+      "expectedSHA256": "69f93fe6302320737415b5a7f52bf9027f25660b0283ccde7ea31cf21c2fa02c",
+      "actualSHA256": "69f93fe6302320737415b5a7f52bf9027f25660b0283ccde7ea31cf21c2fa02c",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/fixture-hashes.txt",
+      "sizeBytes": 535,
+      "expectedSHA256": "ba2dfb8bde9b26eeb77022dd5d25561b5a5808aa5fca5a1ae71cabd2a78f612c",
+      "actualSHA256": "ba2dfb8bde9b26eeb77022dd5d25561b5a5808aa5fca5a1ae71cabd2a78f612c",
+      "matched": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/extra-r1/ts-fixtures.sha256",
+      "sizeBytes": 291,
+      "expectedSHA256": "4ed07043ab85b5a6b113a47e1d96bcf657f809a355bfaa51aaffb503473797e4",
+      "actualSHA256": "4ed07043ab85b5a6b113a47e1d96bcf657f809a355bfaa51aaffb503473797e4",
+      "matched": true
+    }
+  ]
+}

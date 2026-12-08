@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "createdAtUTC": "2026-12-08T14:35:12.941897+00:00",
+  "owner": "/root/mac2_inventory",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "baseCommit": "ba04abacd735acc0d675d8bbdea798cee8c25238",
+  "scope": "Read-only source and owner reconciliation; no runtime execution/admission or external publication",
+  "files": [
+    {
+      "path": "README.md",
+      "sizeBytes": 14888,
+      "sha256": "3d5eec048200d1fda0e3a82459377ac80b1ecd66f2b4cc7246f83b4b7f3f2768"
+    },
+    {
+      "path": "qa-supplemental-assessment.json",
+      "sizeBytes": 12375,
+      "sha256": "6f3a3a253fa4ad5b6c665c43f0da263f6450a0517d73187355c23133483a25bd"
+    },
+    {
+      "path": "raw/heartbeat-selected.json",
+      "sizeBytes": 12821,
+      "sha256": "c091281f5ecb77dbde21a32996c5291d627627ec90863dd92b18eb15b06c5b8c"
+    },
+    {
+      "path": "raw/host-state.json",
+      "sizeBytes": 897,
+      "sha256": "ef74537ff9aa0ec6db4dd209aef21d61a06cad1e58ef76ab461e9ada13ef57f7"
+    },
+    {
+      "path": "raw/lorvex-source-and-controller-binding.json",
+      "sizeBytes": 4403,
+      "sha256": "62a05415b6ba857067accb60e06dc5281e76b851f7b7d61fd20371f52b0c045e"
+    },
+    {
+      "path": "raw/mac1-memory-devices.txt",
+      "sizeBytes": 3943,
+      "sha256": "b65c65f3f5e479d76c213ff2df94229ffe2cbd2207c683d764c6621d60885139"
+    },
+    {
+      "path": "raw/mac1-processes-and-refs.txt",
+      "sizeBytes": 4572,
+      "sha256": "d3c13cbaccd1d6356ce127019868b375c992b962cde25b9095773d0c23046641"
+    },
+    {
+      "path": "raw/mac2-capacity-devices.txt",
+      "sizeBytes": 6160,
+      "sha256": "ceb5c2277a98ec075f79ba4587251bb399034c783b05df606b6dccd99c7c7594"
+    },
+    {
+      "path": "raw/mac2-followup-ownership-go.txt",
+      "sizeBytes": 1384,
+      "sha256": "333d0a1d61f32d1e628e77355f650b4ca1e28c4a6f9079fbeb3c2ae89c243c27"
+    },
+    {
+      "path": "raw/mac2-initial-probe-timeout.json",
+      "sizeBytes": 1731,
+      "sha256": "3fa265cabefd5fac9847db782c1738b8ff4ce632e53d9c9d15ce134fd4a5ade1"
+    },
+    {
+      "path": "raw/mailbox-selected.json",
+      "sizeBytes": 6558,
+      "sha256": "f4246e9bebb20365c71889ac4b17fa8f0a98aaf5141e36fec17b5eda6aad93da"
+    },
+    {
+      "path": "raw/other-owner-job-notifications.json",
+      "sizeBytes": 1670,
+      "sha256": "198ca6e31e9a77376d3bb1d7826df8d74f850ff019ac2349c5f7d797d8e450aa"
+    },
+    {
+      "path": "raw/qa-fixture-hashes.txt",
+      "sizeBytes": 535,
+      "sha256": "ba2dfb8bde9b26eeb77022dd5d25561b5a5808aa5fca5a1ae71cabd2a78f612c"
+    },
+    {
+      "path": "raw/qa-guest.json",
+      "sizeBytes": 16607,
+      "sha256": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6"
+    },
+    {
+      "path": "raw/qa-hash-verification.json",
+      "sizeBytes": 6279,
+      "sha256": "dbff25c51786019c25756e2653c83836ad81195bcc8c309e3e5cf8f942cec802"
+    },
+    {
+      "path": "raw/qa-heavy-campaign-receipt.json",
+      "sizeBytes": 20690,
+      "sha256": "d2c1f5b984df9cc0d8c0195f6908b7243a39a81b0f552bd6860f89c3acf00e24"
+    },
+    {
+      "path": "raw/qa-hermes.json",
+      "sizeBytes": 1596,
+      "sha256": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff"
+    },
+    {
+      "path": "raw/qa-job-log-binding.json",
+      "sizeBytes": 1386,
+      "sha256": "0873b6c9d51df397e7e01077a1d2fa991f3c0d67668a3930c5b5e0c5da3c0982"
+    },
+    {
+      "path": "raw/qa-native-app-provenance.json",
+      "sizeBytes": 344,
+      "sha256": "6288b787e3c449d34f9a9e9f97c1d01846c82541d273ee64fb70c659b9c51ad5"
+    },
+    {
+      "path": "raw/qa-native-node.json",
+      "sizeBytes": 3617,
+      "sha256": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0"
+    },
+    {
+      "path": "raw/qa-native-runtime-manifest.json",
+      "sizeBytes": 3763,
+      "sha256": "4960195c2901c1d2acfb8d7604fdaa5382b88aae9cfe9e95e6fa990d30ca2b63"
+    },
+    {
+      "path": "raw/qa-quickjs.json",
+      "sizeBytes": 1585,
+      "sha256": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132"
+    },
+    {
+      "path": "raw/qa-standalone-Package.resolved",
+      "sizeBytes": 2056,
+      "sha256": "1a098debebb2a57f7f304399a463ab73c9c1e468a984d7b172a33579c3d590d6"
+    },
+    {
+      "path": "raw/qa-standalone-app-receipt.json",
+      "sizeBytes": 5348,
+      "sha256": "b3406b0d9094764602290a305a8b816843c071e84c6f2bf3f0545f8c06e00ec6"
+    },
+    {
+      "path": "raw/qa-workload-and-wrapper-sources.json",
+      "sizeBytes": 17293,
+      "sha256": "d1b4094ff1cf3a343a2933d7380d8f884f27f24b08199e0358b00fd555ac23c1"
+    },
+    {
+      "path": "source-contracts.json",
+      "sizeBytes": 7675,
+      "sha256": "80f708d06d9075e074ec312ba24a6554af0fd792cf99ec47baeea5106ae41c21"
+    }
+  ]
+}
