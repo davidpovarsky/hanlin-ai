@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: original registry exposes one monitor and never claims native/distribution acceptance
+ok 1 - original registry exposes one monitor and never claims native/distribution acceptance
+  ---
+  duration_ms: 4.817583
+  type: 'test'
+  ...
+# Subtest: original four non-native source records retain their existing metadata
+ok 2 - original four non-native source records retain their existing metadata
+  ---
+  duration_ms: 4.1485
+  type: 'test'
+  ...
+# Subtest: monitor rejects product dependency
+ok 3 - monitor rejects product dependency
+  ---
+  duration_ms: 0.314584
+  type: 'test'
+  ...
+# Subtest: monitor rejects automatic promotion
+ok 4 - monitor rejects automatic promotion
+  ---
+  duration_ms: 0.07125
+  type: 'test'
+  ...
+# Subtest: monitor rejects OTA engine updates
+ok 5 - monitor rejects OTA engine updates
+  ---
+  duration_ms: 0.059625
+  type: 'test'
+  ...
+# Subtest: monitor rejects accepted mode
+ok 6 - monitor rejects accepted mode
+  ---
+  duration_ms: 0.095208
+  type: 'test'
+  ...
+# Subtest: monitor rejects drifted source
+ok 7 - monitor rejects drifted source
+  ---
+  duration_ms: 0.054542
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbound release
+ok 8 - monitor rejects unbound release
+  ---
+  duration_ms: 0.231583
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbound binary release
+ok 9 - monitor rejects unbound binary release
+  ---
+  duration_ms: 0.254458
+  type: 'test'
+  ...
+# Subtest: monitor rejects foreign binary repository
+ok 10 - monitor rejects foreign binary repository
+  ---
+  duration_ms: 0.233458
+  type: 'test'
+  ...
+# Subtest: monitor rejects wrong binary tag
+ok 11 - monitor rejects wrong binary tag
+  ---
+  duration_ms: 0.124458
+  type: 'test'
+  ...
+# Subtest: monitor rejects missing kernel
+ok 12 - monitor rejects missing kernel
+  ---
+  duration_ms: 0.072041
+  type: 'test'
+  ...
+# Subtest: monitor rejects duplicate component
+ok 13 - monitor rejects duplicate component
+  ---
+  duration_ms: 0.05875
+  type: 'test'
+  ...
+# Subtest: monitor rejects missing archive digest
+ok 14 - monitor rejects missing archive digest
+  ---
+  duration_ms: 0.04575
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbounded archive size
+ok 15 - monitor rejects unbounded archive size
+  ---
+  duration_ms: 0.048334
+  type: 'test'
+  ...
+# Subtest: monitor rejects credential-bearing URL
+ok 16 - monitor rejects credential-bearing URL
+  ---
+  duration_ms: 0.049542
+  type: 'test'
+  ...
+# Subtest: monitor rejects unknown artifact host
+ok 17 - monitor rejects unknown artifact host
+  ---
+  duration_ms: 0.044917
+  type: 'test'
+  ...
+# Subtest: monitor rejects fabricated rootfs pin
+ok 18 - monitor rejects fabricated rootfs pin
+  ---
+  duration_ms: 0.203958
+  type: 'test'
+  ...
+# Subtest: monitor rejects unknown gate
+ok 19 - monitor rejects unknown gate
+  ---
+  duration_ms: 0.086042
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbacked device pass
+ok 20 - monitor rejects unbacked device pass
+  ---
+  duration_ms: 0.061875
+  type: 'test'
+  ...
+# Subtest: even reported pass observations cannot promote monitor metadata
+ok 21 - even reported pass observations cannot promote monitor metadata
+  ---
+  duration_ms: 0.0675
+  type: 'test'
+  ...
+# Subtest: unsafe candidate paths fail before reading outside the repository
+ok 22 - unsafe candidate paths fail before reading outside the repository
+  ---
+  duration_ms: 9.427666
+  type: 'test'
+  ...
+# Subtest: candidate symlink and symlinked parent cannot escape source ownership
+ok 23 - candidate symlink and symlinked parent cannot escape source ownership
+  ---
+  duration_ms: 4.428916
+  type: 'test'
+  ...
+# Subtest: oversized metadata is rejected before parsing
+ok 24 - oversized metadata is rejected before parsing
+  ---
+  duration_ms: 3.526417
+  type: 'test'
+  ...
+# Subtest: duplicate tracked upstream identities are rejected
+ok 25 - duplicate tracked upstream identities are rejected
+  ---
+  duration_ms: 2.448291
+  type: 'test'
+  ...
+# Subtest: the original bot rejects broken monitor metadata before credentials or updater execution
+ok 26 - the original bot rejects broken monitor metadata before credentials or updater execution
+  ---
+  duration_ms: 73.466083
+  type: 'test'
+  ...
+# Subtest: existing merge policy still refuses a monitor/native candidate despite passing Host evidence
+ok 27 - existing merge policy still refuses a monitor/native candidate despite passing Host evidence
+  ---
+  duration_ms: 0.435
+  type: 'test'
+  ...
+# Subtest: a real isolated metadata update fails on drift then rolls back exact original bytes
+ok 28 - a real isolated metadata update fails on drift then rolls back exact original bytes
+  ---
+  duration_ms: 103.73825
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 294.891584

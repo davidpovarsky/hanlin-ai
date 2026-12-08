@@ -81,3 +81,54 @@ No Host149, SwiftPM20+20 or native/iOS CI was executed for this accounting corre
 Accounting correction validation:18 focused Node accounting controls passed521.1942ms,7 bounded ZIP-reader controls passed3.180s,33 affected policy controls passed1,167.131ms, and34 affected CI optimization regressions passed1.537s. The new capture/receipt schema2 pipeline itself has not been dispatched; no new149-case or native/SwiftPM run is claimed for it. This validates metadata classification and fail-closed consumer behavior, not a new full-CI pass.
 
 A read-only live audit using code4b34f3e3590a0b6961fa1d120d9356d9dc67f45b reauthenticated original run43754712044 and returned `consumerAccounting.status=UNKNOWN`, validationPassed=false/mergeEligible=false/exit1 under the new generic schema2 contract, because the immutable old schema1 artifact has no stage captures. This is an accounting-contract limit, not a failed historical Host test. Its actual native-origin149PASS/0FAIL/1SKIP remains separately authenticated in the correction above. The old2dec3a60 policy report is retained as an old-contract snapshot. No artifact was modified, no schema2 legacy receipt was manufactured, and no149-test rerun was requested. Evidence: host-accounting-legacy-contract-live.json and host-accounting-legacy-contract-identity.json.
+
+## SwiptermKit source monitoring — 8 December 2026
+
+The original Renovate source registry now includes
+`https://github.com/swipt-automation/SwiptermKit`. The existing Git-ref
+manager watches `main` against its recorded immutable revision. This is a
+monitoring input, not a product dependency. No engine, app package, existing
+runtime pin, schedule, credential, branch rule or release setting is replaced.
+
+`Scripts/Runtime/UpstreamCandidates/swiptermkit.json` keeps the observed
+source revision, release tag/revision, separate binary-tag identity and expected
+archive SHA-256/byte counts. It separately records the kernel source and unresolved
+rootfs/e2fsprogs provenance. Published binaries, current source and guest images
+must not be treated as one verified build merely because their names agree.
+
+Both the existing inventory and `run-upstream-bot.mjs` load this metadata
+through `upstream-source-monitor.mjs` before updater execution. The reader
+rejects source drift, incomplete archive identity, unsafe paths/symlinks,
+unknown gate states and attempted product/automatic/OTA promotion. Its output
+always states `MONITOR_ONLY`, `distributionAllowed=false` and
+`nativeAcceptanceVerified=false`. Even reported gate passes cannot turn
+metadata validation into native or licensing acceptance. The existing
+`dependencyImpact` and merge policy continue classifying these changes as
+native/unknown and require manual review.
+
+A Renovate digest PR changes the tracking revision; before it can be accepted,
+its reviewer must refresh the candidate manifest with the corresponding release,
+component provenance and actual evidence. An unchanged manifest fails the source
+binding check. No automatic native build/release is dispatched by the Host-only
+candidate path. RuntimeDependencies.lock.json remains the accepted native lock
+and is not populated with this unaccepted runtime.
+
+Read-only local metadata check:
+
+```bash
+node Scripts/Runtime/upstream-source-monitor.mjs
+```
+
+Original bot extraction/lookup still requires its pinned
+`Scripts/Runtime/DependencyUpdates` tooling and normal authorized credentials.
+Missing tooling fails before credential retrieval. A local metadata check is
+not an actual Renovate lookup, a created PR, a live CI pass or continuous
+maintenance acceptance.
+
+The focused tests exercise malformed metadata, existing merge-policy rejection,
+the real original-bot preflight, and update/reverse-apply restoration in an
+isolated Git fixture. That fixture proves exact **metadata** rollback only.
+Native binary replacement, guest data migration/rollback, source reproducibility,
+both app regressions, device measurements and the original protected CI
+demonstration remain separate open gates under HANLIN-LINUX-01/07/08. The
+original PRO-03 protection-read credential prerequisite remains with its owner.

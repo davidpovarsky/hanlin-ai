@@ -31,6 +31,14 @@
       "expectedConsumers": [
         "Packages/HanlinSkillFormat/Package.swift"
       ]
+    },
+    {
+      "repository": "https://github.com/swipt-automation/SwiptermKit",
+      "ref": "main",
+      "revision": "fa890771f27f9d64760afdaa8b8926522be621ea",
+      "license": "GPL-3.0-or-later; additional attribution/trademark and component conditions require review",
+      "purpose": "Monitor original upstream only; internal POC. No production dependency or release admission.",
+      "candidateManifest": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json"
     }
   ]
 }
