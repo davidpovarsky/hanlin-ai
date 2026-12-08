@@ -1,0 +1,68 @@
+{
+  "caller_cancellation_callback_error": "RuntimeError: Compatibility admission: repository index drift; no payload admission",
+  "cleanup": {
+    "complete": true,
+    "errors": [],
+    "finished_at": "2026-12-08T18:05:11.416266+00:00",
+    "frozen_cleanup": [
+      {
+        "pid": 49978,
+        "started": "Tue Dec 8 19:05:02 2026",
+        "status": "ORIGINAL_IDENTITY_GONE"
+      }
+    ],
+    "frozen_fallback_deadline_seconds": 4,
+    "last_recheck_at": "2026-12-08T18:05:11.411705+00:00",
+    "observed_identities": [],
+    "primary_deadline_seconds": 8,
+    "remaining": [],
+    "signals": [
+      {
+        "group": 49978,
+        "signal": 17
+      },
+      {
+        "pid": 49978,
+        "signal": 17,
+        "started": "Tue Dec 8 19:05:02 2026"
+      },
+      {
+        "pid": 49978,
+        "signal": 17,
+        "started": "Tue Dec 8 19:05:02 2026"
+      },
+      {
+        "group": 49978,
+        "signal": 9
+      }
+    ],
+    "started_at": "2026-12-08T18:05:11.235150+00:00",
+    "unresolved_frozen": []
+  },
+  "known_descendants": {},
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/build/out/Products/Release/HanlinLinuxUpstreamPOC compatibility /Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/compatibility-phase.json",
+    "pgid": 49978,
+    "pid": 49978,
+    "ppid": 48655,
+    "rss_bytes": 32768,
+    "started": "Tue Dec 8 19:05:02 2026"
+  },
+  "reason": "caller_cancellation_callback_error",
+  "samples": 8,
+  "samples_sha256": "6fb68b6f40ab2f35750d2bd882dd281d0f3fffedf20afbdded039c14b520f17a",
+  "thread_closed": true
+}
