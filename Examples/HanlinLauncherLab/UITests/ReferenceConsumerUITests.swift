@@ -553,13 +553,18 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(compose.exists, app.debugDescription)
         XCTAssertFalse(app.buttons["lab-top-plugin-center"].exists)
         more.tap()
-        XCTAssertTrue(app.buttons["lab-top-plugin-center"].waitForExistence(timeout: 5), app.debugDescription)
-        // Dismiss without choosing an action.
-        app.tapAtCoordinateForToolbarTest(x: 0.45, y: 0.48)
+        let pluginCenter = app.buttons["lab-top-plugin-center"]
+        XCTAssertTrue(pluginCenter.waitForExistence(timeout: 5), app.debugDescription)
+        pluginCenter.tap()
+        let close = app.buttons["plugin-library-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10), app.debugDescription)
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 10), app.debugDescription)
         let run = app.buttons.matching(NSPredicate(format: "identifier IN %@ AND label IN %@",
             ["motion-run", "motion-inline-controls"], ["Run", "הפעל"])).firstMatch
         XCTAssertTrue(run.waitForExistence(timeout: 10), app.debugDescription)
-        run.tap()
+        XCTAssertTrue(run.isHittable, app.debugDescription)
+        run.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let breathing = app.descendants(matching: .any)["hanlin-toolbar-orb-phase-3"].firstMatch
         XCTAssertTrue(breathing.waitForExistence(timeout: 8), app.debugDescription)
         let search = app.descendants(matching: .any)["hanlin-toolbar-orb-phase-0"].firstMatch
@@ -578,11 +583,5 @@ final class SelectedComponentsUITests: XCTestCase {
         XCTAssertTrue(root.exists)
         compose.tap()
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-toolbar-orb-idle"].firstMatch.waitForExistence(timeout: 6))
-    }
-}
-
-private extension XCUIApplication {
-    func tapAtCoordinateForToolbarTest(x: CGFloat, y: CGFloat) {
-        coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
     }
 }
