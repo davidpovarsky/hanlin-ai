@@ -1,0 +1,75 @@
+{
+  "utc": "2026-12-08T00:12:34.496794+00:00",
+  "reviewer": "/root/presentation_sdk",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceBaseCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "candidateState": "Uncommitted three-file authority followup, read-only source review; exact hashes reverified immediately before publication.",
+  "candidateFiles": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "sha256": "4dd886f639601dc5f353778dae2086e2586e508f1c7c83326526ec470acc0044",
+      "bytes": 5171
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sha256": "a3f641de8be0bea3dc0dfa204c17c9ab41ee36604ecd0d00fcd88c823d74c72f",
+      "bytes": 197001
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "sha256": "49ed0fca33a98b6caf7c6d48a00f03edcb23eb8c1bff9180be5fc019dad25760",
+      "bytes": 20187
+    }
+  ],
+  "supportingOriginalFiles": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+    }
+  ],
+  "diffSHA256": "f36358a5c2624489e5333c5188a51888878c95e4084b93cb32b71f418e625f0d",
+  "reviewedSourceBoundaries": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "lines": "58-110 and155-164",
+      "finding": "HanlinActionID uses the original bounded canonical ASCII identifier validation; declared ID comparison does not admit canonically-equivalent Unicode aliases."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "lines": "391-417",
+      "finding": "Original HanlinActionDescriptor exposes public outputSchema and optional handler; new public binding API uses this existing contract."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "lines": "29-71",
+      "finding": "Selection first finds declarations by action ID; duplicate declarations or exported-symbol/required-handler mismatch throw invalidAction before schema binding. Only an absent declaration retains nil-schema legacy behavior. Every returned descriptor still passes existing validate()."
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "lines": "2299-2358 and2427-2444",
+      "finding": "Both original native-presentation and collected-action publication routes use the helper. Failure occurs before appending the offending record and reaches the original publication diagnostic catch."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "lines": "248-293",
+      "finding": "Two authored methods expand to five cases: schema present/omitted crossed with symbol/handler mismatch, plus exact match, genuinely undeclared legacy, absent schema and duplicate declarations."
+    }
+  ],
+  "blockingFindings": [],
+  "sourceReview": "NO_BLOCKING_FINDING",
+  "swiftSourceReview": "Public type access, optional String handler equality, throwing validation and existing plain-enum error assertions are consistent with original contracts.",
+  "nativeExecutionsPerformedByReview": 0,
+  "newNativeAndFullPublisherAcceptance": "NOT_RUN",
+  "scopeLimits": [
+    "Source-only review does not execute the publisher, confirm output or establish app/extension acceptance.",
+    "The separately frozen c3e137 47-case fixture and existing native17/lean8 inputs were not modified or requalified."
+  ]
+}
