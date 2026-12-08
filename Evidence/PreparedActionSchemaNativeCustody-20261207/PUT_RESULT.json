@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-07T23:52:44.666324+00:00",
+  "phase": "put",
+  "command": [
+    "/usr/bin/python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "evidence",
+    "--subpath",
+    "iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/action-schema-f3d9e159",
+    "--source",
+    "/Users/m1/builds/hanlin-action-schema-3be487f3/custody01/action-schema-f3d9e159-custody.zip"
+  ],
+  "archiveSHA256": "23888c9cdcabf2f737180002c3c054ac0c33abfecc6361d4c4f862a735fd00de",
+  "archiveBytes": 3166049,
+  "remote": "evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/action-schema-f3d9e159/action-schema-f3d9e159-custody.zip",
+  "timeoutSeconds": 90,
+  "originalsRetained": true,
+  "noNativeTests": true,
+  "finishedUTC": "2026-12-07T23:52:53.944352+00:00",
+  "pid": 94123,
+  "pgid": 94123,
+  "exit": 0,
+  "finalGroupState": "ABSENT_ESRCH",
+  "signals": [],
+  "failure": null,
+  "accepted": true,
+  "logSHA256": "502ca41b9215120d22e1e05447bdc0fe61a8a676e38c44388d2f3432a2c6977c",
+  "log": "2026/12/08 00:52:44 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/08 00:52:50 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-07T23:52:53.901394+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/hanlin-action-schema-3be487f3/custody01/action-schema-f3d9e159-custody.zip\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f363704f81bcec61339386b15f/action-schema-f3d9e159/action-schema-f3d9e159-custody.zip\", \"bytes\": 3166049, \"sha256\": \"23888c9cdcabf2f737180002c3c054ac0c33abfecc6361d4c4f862a735fd00de\", \"local_deleted\": false}\n",
+  "sourceSHA256After": "23888c9cdcabf2f737180002c3c054ac0c33abfecc6361d4c4f862a735fd00de"
+}
