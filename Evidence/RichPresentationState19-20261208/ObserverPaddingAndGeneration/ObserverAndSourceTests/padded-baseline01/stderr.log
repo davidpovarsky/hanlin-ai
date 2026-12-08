@@ -1,0 +1,29 @@
+test_before_signal_rechecks_original_start_identity (__main__.ObserverIdentityTests.test_before_signal_rechecks_original_start_identity) ... ok
+test_each_query_uses_remaining_shared_one_second_budget (__main__.ObserverIdentityTests.test_each_query_uses_remaining_shared_one_second_budget) ... ok
+test_exhausted_shared_budget_prevents_second_query (__main__.ObserverIdentityTests.test_exhausted_shared_budget_prevents_second_query) ... ok
+test_installed_resolved_aliases_are_in_original_candidate_set (__main__.ObserverIdentityTests.test_installed_resolved_aliases_are_in_original_candidate_set) ... ok
+test_inventory_retains_all_rss_but_queries_only_exact_candidates (__main__.ObserverIdentityTests.test_inventory_retains_all_rss_but_queries_only_exact_candidates) ... ok
+test_known_identity_is_queried_even_if_accounting_name_changes (__main__.ObserverIdentityTests.test_known_identity_is_queried_even_if_accounting_name_changes) ... ok
+test_missing_candidate_present_or_eperm_is_not_silently_dropped (__main__.ObserverIdentityTests.test_missing_candidate_present_or_eperm_is_not_silently_dropped) ... ok
+test_pid_reuse_between_stages_is_rejected (__main__.ObserverIdentityTests.test_pid_reuse_between_stages_is_rejected) ... ok
+test_real_ps_right_padding_keeps_compiler_discovery_and_original_argv (__main__.ObserverIdentityTests.test_real_ps_right_padding_keeps_compiler_discovery_and_original_argv) ... FAIL
+test_truncated_accounting_name_cannot_itself_authorize_output (__main__.ObserverIdentityTests.test_truncated_accounting_name_cannot_itself_authorize_output) ... ok
+test_truncated_output_and_unavailable_arguments_are_rejected (__main__.ObserverIdentityTests.test_truncated_output_and_unavailable_arguments_are_rejected) ... ok
+test_uid_change_between_stages_is_rejected (__main__.ObserverIdentityTests.test_uid_change_between_stages_is_rejected) ... ok
+test_unexpected_or_duplicate_targeted_identity_is_rejected (__main__.ObserverIdentityTests.test_unexpected_or_duplicate_targeted_identity_is_rejected) ... ok
+test_vanished_candidate_requires_actual_esrch (__main__.ObserverIdentityTests.test_vanished_candidate_requires_actual_esrch) ... ok
+
+======================================================================
+FAIL: test_real_ps_right_padding_keeps_compiler_discovery_and_original_argv (__main__.ObserverIdentityTests.test_real_ps_right_padding_keeps_compiler_discovery_and_original_argv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/process-observer-proposal02/padded-baseline01/test_observer_identity.py", line 35, in test_real_ps_right_padding_keeps_compiler_discovery_and_original_argv
+    self.assertEqual({r["pid"] for r in rows if m.owned_output(r,ROOT)},{101,102})
+AssertionError: Items in the second set but not the first:
+101
+102
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.027s
+
+FAILED (failures=1)
