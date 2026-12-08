@@ -17,8 +17,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2512,
-      "sha256": "89e506ebe82000c667a718fda8daafe795d4128907b8e66a6215421a199686d5"
+      "bytes": 3026,
+      "sha256": "132e3e46f35ebc7bacdefe9e2a9f5bd07135ea3bf78ebb6f7ea2c4bf10d8a35d"
     },
     {
       "path": "audit01/RESULT.json",
@@ -101,6 +101,26 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "impact02/PLAN.json",
+      "bytes": 29461,
+      "sha256": "b439d4e73ac91f7bbea340c635fdb6faa9bbbf83f2d7a902c3cd3546f6879f98"
+    },
+    {
+      "path": "impact02/RESULT.json",
+      "bytes": 971,
+      "sha256": "12ec1ebc1b60b3bb87519c86dc686eababef44019d56c05506d50fdb3a427aff"
+    },
+    {
+      "path": "impact02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "impact02/stdout.log",
+      "bytes": 8711,
+      "sha256": "d03ae0ce5a07deb0e52728bfc8e0281837a9dbd382343cfc359850c3336d5485"
+    },
+    {
       "path": "routing-fix01/RESULT.json",
       "bytes": 2389,
       "sha256": "ddfc650976fe738f8c2e8a6830c6ae083a3ab9282a3654a3e78130df8c210be0"
@@ -131,6 +151,6 @@
       "sha256": "4d636333f9c7a8f40eaa7498f9e83a0212a978c98a86109f2fc6a7f17d5ec0ab"
     }
   ],
-  "count": 26,
-  "scope": "Root source integration and original planner guard evidence; no native acceptance"
+  "count": 30,
+  "scope": "Root source integration and original CI plan evidence; no native acceptance"
 }
