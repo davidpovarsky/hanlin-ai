@@ -60,6 +60,7 @@ INPUTS = (
     "RuntimeDependencies.lock.json", "Scripts/Expo/dependency-lock.json",
     "Scripts/Expo/prepare-ios-dependencies.mjs",
     "Scripts/Expo/build-original-expo-source.mjs",
+    "Scripts/Expo/original-jsi-pod-input.rb",
     "Scripts/Expo/build-original-widget-runtime.mjs",
     "Scripts/Expo/package-lock.json", "Scripts/Expo/babel.config.cjs",
 

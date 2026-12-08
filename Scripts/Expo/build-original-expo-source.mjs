@@ -32,11 +32,75 @@ async function firstFramework(root,name) {
   }
   return null;
 }
-export function sourceBuildIdentity(lock,packageLock,xcode,producer) {
-  return sha(JSON.stringify({schemaVersion:1,artifacts:lock.artifacts.filter(item=>item.source==='npm-source'),expo:lock.expo,packageLockSHA256:sha(packageLock),xcode,producerSHA256:sha(producer)}));
+// A source wrapper must be rebuilt when any native dependency changes, even
+// when the npm source version and Xcode identity remain the same.
+export function sourceBuildIdentity(lock,packageLock,xcode,producer,nativeCohort=null) {
+  return sha(JSON.stringify({schemaVersion:1,artifacts:lock.artifacts.filter(item=>item.source==='npm-source'),expo:lock.expo,packageLockSHA256:sha(packageLock),xcode,producerSHA256:sha(producer),...(nativeCohort?{nativeCohort}:{})}));
 }
-export async function buildOriginalExpoSource({root=path.resolve(here,'../..')}={}) {
+async function verifyOriginalNativeCohort(input,tooling,packageLock) {
+  if(!input)return null;
+  if(input.schemaVersion!==1||!path.isAbsolute(input.expoPrecompiledModulesPath))throw new Error('Invalid original native cohort input');
+  const names=['reactNative','reactNativeDependencies','hermes','ExpoModulesJSI','ExpoModulesCore','ExpoModulesWorklets','ExpoBrownfield'];
+  if(JSON.stringify(Object.keys(input.artifacts).sort())!==JSON.stringify([...names].sort()))throw new Error('Original native cohort must contain all seven runtime inputs');
+  async function verifyFile(item,label) {
+    if(!item||!path.isAbsolute(item.path)||!/^[a-f0-9]{64}$/.test(item.sha256)||sha(await readFile(item.path))!==item.sha256)throw new Error('Original native cohort differs: '+label);
+    return item.sha256;
+  }
+  const artifacts={};
+  for(const name of names)artifacts[name]=await verifyFile(input.artifacts[name],name);
+  for(const [name,packageName] of [['ExpoModulesCore','expo-modules-core'],['ExpoModulesWorklets','expo-modules-core'],['ExpoBrownfield','expo-brownfield']]) {
+    const expected=path.resolve(input.expoPrecompiledModulesPath,packageName,'output/release/xcframeworks',name+'.tar.gz');
+    if(path.resolve(input.artifacts[name].path)!==expected)throw new Error('Original Expo local artifact route differs: '+name);
+  }
+  const inventorySHA256=await verifyFile(input.jsiInventory,'JSI complete source-native inventory');
+  const inventory=await readJSON(input.jsiInventory.path),expectedInventory={};
+  for(const member of inventory) {
+    if(expectedInventory[member.path])throw new Error('Duplicate admitted JSI inventory path');
+    expectedInventory[member.path]=member.symlink!==undefined?{symlink:member.symlink}:{bytes:member.bytes,sha256:member.sha256};
+  }
+  const qualificationSHA256=await verifyFile(input.nativeQualification,'native qualification');
+  const qualification=await readJSON(input.nativeQualification.path);
+  if(qualification.status!=='PASS_ORIGINAL_EXPO_CORE_WORKLETS_BROWNFIELD_NATIVE_AND_EXTENSION_SAFETY')throw new Error('Original native cohort qualification is incomplete');
+  const compilerSHA256=await verifyFile(input.hermesCompiler,'original locked Hermes compiler');
+  const compilerPackage=packageLock.packages?.['node_modules/hermes-compiler'];
+  if(compilerPackage?.version!==input.hermesVersion)throw new Error('Original locked Hermes compiler/runtime version differs');
+  const compilerVersion=execFileSync(input.hermesCompiler.path,['-version'],{encoding:'utf8'});
+  if(!compilerVersion.includes('Hermes release version: '+input.hermesVersion))throw new Error('Actual original Hermes compiler version differs');
+  const originalPodspec=path.join(tooling,'node_modules/expo-modules-jsi/apple/ExpoModulesJSI.podspec');
+  const helper=path.join(tooling,'original-jsi-pod-input.rb');
+  const identity={schemaVersion:1,artifacts,jsiInventorySHA256:inventorySHA256,nativeQualificationSHA256:qualificationSHA256,jsiOriginalPodspecSHA256:sha(await readFile(originalPodspec)),jsiHelperSHA256:sha(await readFile(helper)),hermesCompiler:{sha256:compilerSHA256,version:compilerPackage.version,integrity:compilerPackage.integrity},extensionChecks:{clang:'-fapplication-extension',swift:'-application-extension',swiftClangImport:['-Xcc','-fapplication-extension']}};
+  return {input,identity,originalPodspec,helper,expectedInventory};
+}
+async function prepareOriginalNativePodInputs(cohort,staging) {
+  const input=cohort.input,root=path.join(staging,'native-inputs');
+  await mkdir(path.join(root,'hermes'),{recursive:true});
+  const members=execFileSync('tar',['-tzf',input.artifacts.hermes.path],{encoding:'utf8'}).trim().split('\n');
+  if(members.some(name=>path.isAbsolute(name)||name.split('/').includes('..')||!name.replace(/^\.\//,'').startsWith('destroot')))throw new Error('Original Hermes source export has an unexpected layout');
+  run('tar',['-xzf',input.artifacts.hermes.path,'-C',path.join(root,'hermes')]);
+  // CocoaPods' original local HTTP downloader flattens one outer directory.
+  // Retain destroot and every original runtime byte below a container, and
+  // supply the exact compiler from React Native's locked hermes-compiler package.
+  await mkdir(path.join(root,'hermes/destroot/bin'),{recursive:true});
+  await cp(input.hermesCompiler.path,path.join(root,'hermes/destroot/bin/hermesc'));
+  const hermesArchive=path.join(root,'hermes-pods.tar.gz');
+  run('tar',['-czf',hermesArchive,'-C',root,'hermes']);
+  return {hermesArchive,hermesArchiveSHA256:sha(await readFile(hermesArchive)),environment:{
+    EXPO_USE_PRECOMPILED_MODULES:'1',EXPO_PRECOMPILED_MODULES_PATH:input.expoPrecompiledModulesPath,EXPO_PRECOMPILED_FLAVOR:'release',
+    RCT_USE_PREBUILT_RNCORE:'1',RCT_TESTONLY_RNCORE_TARBALL_PATH:input.artifacts.reactNative.path,RCT_USE_LOCAL_RN_DEP:input.artifacts.reactNativeDependencies.path,
+    HERMES_ENGINE_TARBALL_PATH:hermesArchive,HERMES_CLI_PATH:input.hermesCompiler.path
+  }};
+}
+async function bindOriginalJSIPodInput(cohort,ios) {
+  const original={helper:cohort.helper,root:ios,original_podspec:cohort.originalPodspec,podspec_sha256:cohort.identity.jsiOriginalPodspecSHA256,archive:cohort.input.artifacts.ExpoModulesJSI.path,archive_sha256:cohort.identity.artifacts.ExpoModulesJSI,expected_inventory:cohort.expectedInventory,output:path.join(ios,'ExpoModulesJSI.original.podspec.json')};
+  await writeFile(path.join(ios,'original-jsi-input.json'),JSON.stringify(original,null,2)+'\n');
+  const file=path.join(ios,'Podfile'),text=await readFile(file,'utf8'),marker='post_install do |installer|';
+  if(text.split(marker).length!==2)throw new Error('Original Expo post-install hook changed');
+  const prefix="require 'json'\nhanlin_original_jsi = JSON.parse(File.read(File.join(__dir__, 'original-jsi-input.json')))\nrequire hanlin_original_jsi.delete('helper')\nHanlinOriginalJSIPodInput.configure!(**hanlin_original_jsi.transform_keys(&:to_sym))\n\n";
+  await writeFile(file,prefix+text.replace(marker,marker+'\n    HanlinOriginalJSIPodInput.verify_installed!(installer)'));
+}
+export async function buildOriginalExpoSource({root=path.resolve(here,'../..'),nativeCohort=null}={}) {
   const tooling=path.join(root,'Scripts/Expo');
+  if(!nativeCohort&&process.env.HANLIN_EXPO_NATIVE_COHORT_INPUT)nativeCohort=await readJSON(process.env.HANLIN_EXPO_NATIVE_COHORT_INPUT);
   const lock=await readJSON(path.join(tooling,'dependency-lock.json'));
   const selected=lock.artifacts.filter(item=>item.source==='npm-source'&&item.sourceBuild?.producer==='original-cocoapods');
   if(!selected.length)return;
@@ -44,7 +108,8 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..')}=
   const xcode=execFileSync('xcodebuild',['-version'],{encoding:'utf8'}).trim();
   const packageLockBytes=await readFile(path.join(tooling,'package-lock.json'));
   const packageLock=JSON.parse(packageLockBytes);
-  const input=sourceBuildIdentity(lock,packageLockBytes,xcode,await readFile(fileURLToPath(import.meta.url)));
+  const cohort=await verifyOriginalNativeCohort(nativeCohort,tooling,packageLock);
+  const input=sourceBuildIdentity(lock,packageLockBytes,xcode,await readFile(fileURLToPath(import.meta.url)),cohort?.identity);
   const pending=[];
   for(const item of selected) {
     const original=packageLock.packages?.['node_modules/'+item.package];
@@ -75,7 +140,8 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..')}=
   await writeFile(path.join(staging,'app.json'),JSON.stringify({expo:{name:'HanlinOriginalFrameworkProducer',slug:'hanlin-original-framework-producer',platforms:['ios'],ios:{bundleIdentifier:'app.hanlin.original-framework-producer'},newArchEnabled:true}},null,2)+'\n');
   await writeFile(path.join(staging,'index.js'),"import {registerRootComponent} from 'expo';\nimport React from 'react';\nregisterRootComponent(() => null);\n");
   await symlink(path.join(tooling,'node_modules'),path.join(staging,'node_modules'),'dir');
-  const env={...process.env,CI:'1',USE_FRAMEWORKS:'static',EXPO_NO_TELEMETRY:'1',RCT_NEW_ARCH_ENABLED:'1'};
+  const nativeInputs=cohort?await prepareOriginalNativePodInputs(cohort,staging):null;
+  const env={...process.env,CI:'1',USE_FRAMEWORKS:'static',EXPO_NO_TELEMETRY:'1',RCT_NEW_ARCH_ENABLED:'1',...nativeInputs?.environment};
   // This only generates the isolated producer project; Hanlin's real app targets
   // and their entitlements are never replaced by Expo prebuild.
   run(process.execPath,[path.join(tooling,'node_modules/expo/bin/cli'),'prebuild','--platform','ios','--no-install'],{cwd:staging,env});
@@ -83,6 +149,7 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..')}=
   const properties=existsSync(propertiesPath)?await readJSON(propertiesPath):{};
   properties['ios.deploymentTarget']='27.0';properties['ios.useFrameworks']='static';
   await writeFile(propertiesPath,JSON.stringify(properties,null,2)+'\n');
+  if(cohort)await bindOriginalJSIPodInput(cohort,ios);
   const cocoaPods=await originalCocoaPods();
   run(cocoaPods.command,['install','--project-directory='+ios],{cwd:staging,env});
   const project=path.join(ios,'Pods/Pods.xcodeproj');
@@ -95,7 +162,8 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..')}=
       const products=path.join(staging,'products',sdk),derived=path.join(staging,'derived',sdk);
       run('xcodebuild',['build','-project',project,'-scheme',name,'-configuration','Release','-sdk',sdk,'-destination',destination,'-derivedDataPath',derived,
         'CONFIGURATION_BUILD_DIR='+products,'BUILD_LIBRARY_FOR_DISTRIBUTION=NO','SKIP_INSTALL=NO','ONLY_ACTIVE_ARCH=NO','ARCHS='+architectures,
-        'CODE_SIGNING_ALLOWED=NO','CODE_SIGNING_REQUIRED=NO','CODE_SIGN_IDENTITY=','IPHONEOS_DEPLOYMENT_TARGET=27.0'],{cwd:staging,env});
+        'CODE_SIGNING_ALLOWED=NO','CODE_SIGNING_REQUIRED=NO','CODE_SIGN_IDENTITY=','IPHONEOS_DEPLOYMENT_TARGET=27.0',
+        ...(cohort?['OTHER_CFLAGS=$(inherited) -fapplication-extension','OTHER_CPLUSPLUSFLAGS=$(inherited) -fapplication-extension','OTHER_SWIFT_FLAGS=$(inherited) -application-extension -Xcc -fapplication-extension']:[])],{cwd:staging,env});
       const framework=await firstFramework(products,name);
       if(!framework)throw new Error('Original '+name+' did not emit an '+sdk+' framework at '+products);
       outputs.push(framework);
@@ -111,7 +179,7 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..')}=
     const slices=plist.AvailableLibraries??[];
     for(const simulator of [false,true])if(!slices.some(slice=>slice.SupportedPlatform==='ios'&&(slice.SupportedPlatformVariant==='simulator')===simulator&&slice.SupportedArchitectures?.includes('arm64')))throw new Error('Original '+name+' output is missing a required iOS device/simulator slice');
     await rm(target,{recursive:true,force:true});await mkdir(path.dirname(target),{recursive:true});await cp(output,target,{recursive:true,verbatimSymlinks:true});
-    const receipt={schemaVersion:1,inputSHA256:input,xcode,cocoaPods:cocoaPods.version,podLockSHA256:sha(await readFile(path.join(ios,'Podfile.lock'))),originalPackage:{name:item.package,version:item.version,sha256:item.sha256,integrity:item.sourceBuild.packageIntegrity},nativeBuild:'original Expo CLI prebuild + original CocoaPods podspec + Xcode device/simulator frameworks',swiftModuleDistribution:'same-Xcode internal build input; exact compiler identity is part of inputSHA256',slices};
+    const receipt={schemaVersion:1,inputSHA256:input,xcode,...(cohort?{nativeCohort:cohort.identity,originalHermesPodArchiveSHA256:nativeInputs.hermesArchiveSHA256}:{}),cocoaPods:cocoaPods.version,podLockSHA256:sha(await readFile(path.join(ios,'Podfile.lock'))),originalPackage:{name:item.package,version:item.version,sha256:item.sha256,integrity:item.sourceBuild.packageIntegrity},nativeBuild:'original Expo CLI prebuild + original CocoaPods podspec + Xcode device/simulator frameworks',swiftModuleDistribution:'same-Xcode internal build input; exact compiler identity is part of inputSHA256',slices};
     await writeFile(path.join(target,'.source-build-receipt.json'),JSON.stringify(receipt,null,2)+'\n');
     await writeFile(path.join(target,'.artifact-manifest.json'),JSON.stringify({name,version:item.version,sha256:item.sha256,sourceBuildInputSHA256:input},null,2)+'\n');
     console.log('[HanlinExpo] Built original current '+name+' for device and simulator: '+input);
