@@ -1,0 +1,95 @@
+[
+  {
+    "url": "https://busybox.net/downloads/busybox-1.38.0.tar.bz2",
+    "method": "GET",
+    "started_at": "2026-12-08T12:26:03.104069+00:00",
+    "timeout_seconds": 25,
+    "max_body_bytes": 8388608,
+    "request_headers": {
+      "Accept-Encoding": "identity"
+    },
+    "TLS": "system certificate verification enabled",
+    "http_status": 200,
+    "final_url": "https://busybox.net/downloads/busybox-1.38.0.tar.bz2",
+    "headers": {
+      "Date": "Tue, 08 Dec 2026 12:24:15 GMT",
+      "Server": "Apache",
+      "Strict-Transport-Security": "max-age=63072000",
+      "Last-Modified": "Wed, 13 May 2026 03:11:52 GMT",
+      "ETag": "\"29222b-651aa575b0b0b\"",
+      "Accept-Ranges": "bytes",
+      "Content-Length": "2695723",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-XSS-Protection": "1",
+      "Connection": "close",
+      "Content-Type": "application/x-bzip2"
+    },
+    "body_path": "busybox-1.38.0.tar.bz2",
+    "body_bytes": 2695723,
+    "body_sha256": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+    "body_sha512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+    "status": "FETCHED",
+    "expected_apkbuild_sha512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+    "apkbuild_sha512_verified": true,
+    "finished_at": "2026-12-08T12:26:04.990819+00:00"
+  },
+  {
+    "url": "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+    "method": "GET",
+    "started_at": "2026-12-08T12:26:03.104454+00:00",
+    "timeout_seconds": 25,
+    "max_body_bytes": 131072,
+    "request_headers": {
+      "Accept-Encoding": "identity"
+    },
+    "TLS": "system certificate verification enabled",
+    "http_status": 200,
+    "final_url": "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+    "headers": {
+      "date": "Tue, 08 Dec 2026 12:26:03 GMT",
+      "server": "Apache",
+      "last-modified": "Tue, 16 Jun 2026 03:19:22 GMT",
+      "etag": "\"ff9-6545668d2f074\"",
+      "accept-ranges": "bytes",
+      "content-length": "4089",
+      "content-type": "text/html",
+      "connection": "close"
+    },
+    "body_path": "http/advisory-38753.body",
+    "body_bytes": 4089,
+    "body_sha256": "61e603893b96aa58741a56a2a7d71b99c0824ad76539f415f8067c92a73bd1da",
+    "body_sha512": "b05c643e2e75b03b1e5f050f04801439f52ae574beae9c86d87e04c132c20fa45f97e54522e09412ced2b96fda253d2f4c308998a32bb0aef64088a8a3e9f48b",
+    "status": "FETCHED",
+    "finished_at": "2026-12-08T12:26:03.881393+00:00"
+  },
+  {
+    "url": "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+    "method": "GET",
+    "started_at": "2026-12-08T12:26:03.104585+00:00",
+    "timeout_seconds": 25,
+    "max_body_bytes": 131072,
+    "request_headers": {
+      "Accept-Encoding": "identity"
+    },
+    "TLS": "system certificate verification enabled",
+    "http_status": 200,
+    "final_url": "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+    "headers": {
+      "date": "Tue, 08 Dec 2026 12:26:03 GMT",
+      "server": "Apache",
+      "last-modified": "Thu, 18 Jun 2026 07:55:52 GMT",
+      "etag": "\"1220-654828151f499\"",
+      "accept-ranges": "bytes",
+      "content-length": "4640",
+      "content-type": "text/html",
+      "connection": "close"
+    },
+    "body_path": "http/advisory-38755.body",
+    "body_bytes": 4640,
+    "body_sha256": "e31b7b886733e5bfd8ae652691d14eb8fedd0882a1d7d7fd752e6a8d44f24dec",
+    "body_sha512": "4e0c588b2c1df13e8456a064ffd18079973409046bacee1bb3393e9ae8dee56b97f79a7dee8939ac89f12059b4f23877dc1bce9aa8a4a6516106e1c1a46b3bc1",
+    "status": "FETCHED",
+    "finished_at": "2026-12-08T12:26:03.881873+00:00"
+  }
+]

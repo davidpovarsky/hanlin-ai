@@ -1,0 +1,35 @@
+{
+  "url": "https://busybox.net/downloads/busybox-1.38.0.tar.bz2",
+  "method": "GET",
+  "started_at": "2026-12-08T12:26:03.104069+00:00",
+  "timeout_seconds": 25,
+  "max_body_bytes": 8388608,
+  "request_headers": {
+    "Accept-Encoding": "identity"
+  },
+  "TLS": "system certificate verification enabled",
+  "http_status": 200,
+  "final_url": "https://busybox.net/downloads/busybox-1.38.0.tar.bz2",
+  "headers": {
+    "Date": "Tue, 08 Dec 2026 12:24:15 GMT",
+    "Server": "Apache",
+    "Strict-Transport-Security": "max-age=63072000",
+    "Last-Modified": "Wed, 13 May 2026 03:11:52 GMT",
+    "ETag": "\"29222b-651aa575b0b0b\"",
+    "Accept-Ranges": "bytes",
+    "Content-Length": "2695723",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-XSS-Protection": "1",
+    "Connection": "close",
+    "Content-Type": "application/x-bzip2"
+  },
+  "body_path": "busybox-1.38.0.tar.bz2",
+  "body_bytes": 2695723,
+  "body_sha256": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+  "body_sha512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+  "status": "FETCHED",
+  "expected_apkbuild_sha512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+  "apkbuild_sha512_verified": true,
+  "finished_at": "2026-12-08T12:26:04.990819+00:00"
+}

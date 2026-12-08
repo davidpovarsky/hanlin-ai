@@ -1,0 +1,841 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 8741,
+      "path": "README.md",
+      "sha256": "95bac08fd43f34689dfb5c9aeb02b8abb86a4acdee2539cf3a7cfe0b3cdb3370"
+    },
+    {
+      "bytes": 449,
+      "path": "advisory-extraction-correction-execution.json",
+      "sha256": "a16d8e08b011820a0656d9a906d680dabe7414270da0cd1d7d06a849ca2cb591"
+    },
+    {
+      "bytes": 0,
+      "path": "advisory-extraction-correction.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 339,
+      "path": "advisory-extraction-correction.stdout",
+      "sha256": "6148ad90fb3519bcb3432b98dc72f1984b7572cc9265f8a2ea1ec7d1314ed630"
+    },
+    {
+      "bytes": 3015,
+      "path": "advisory-patch-applicability.json",
+      "sha256": "a45eb4d0af1acbc67b816e93b4ead3066d4bb725916554074d603095a5de4927"
+    },
+    {
+      "bytes": 945,
+      "path": "advisory-patches/CVE-2026-38753.patch",
+      "sha256": "744e2d821611f6e9cedd0570200594d42376c28d999e75f2152e74f192fb6343"
+    },
+    {
+      "bytes": 0,
+      "path": "advisory-patches/CVE-2026-38753.patch.forward.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "advisory-patches/CVE-2026-38753.patch.forward.stdout",
+      "sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    {
+      "bytes": 0,
+      "path": "advisory-patches/CVE-2026-38753.patch.reverse.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "advisory-patches/CVE-2026-38753.patch.reverse.stdout",
+      "sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    {
+      "bytes": 1497,
+      "path": "advisory-patches/CVE-2026-38755.patch",
+      "sha256": "467613365c18524a107ea17586220ab327e6b8140a47990df73fc3e5d0d0f973"
+    },
+    {
+      "bytes": 0,
+      "path": "advisory-patches/CVE-2026-38755.patch.forward.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "advisory-patches/CVE-2026-38755.patch.forward.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 0,
+      "path": "advisory-patches/CVE-2026-38755.patch.reverse.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "advisory-patches/CVE-2026-38755.patch.reverse.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 4403,
+      "path": "assessment.json",
+      "sha256": "73f4e907a5035d6eb13ccafcbcd3794dc78d1ebd032e9c6f0cd2cc42cb759817"
+    },
+    {
+      "bytes": 2695723,
+      "path": "busybox-1.38.0.tar.bz2",
+      "sha256": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2"
+    },
+    {
+      "bytes": 6024,
+      "path": "check_busybox_hunks.py",
+      "sha256": "025321dcc02e385983692e10e9e97083cc74ec4759c26973ff8307a5287352b5"
+    },
+    {
+      "bytes": 2174,
+      "path": "http/0001-ash-exec-busybox.static.patch.receipt.json",
+      "sha256": "f6c166a9b1216e5b23222a4c2f71bf79a2f13a0782f271c63b33d9af196209db"
+    },
+    {
+      "bytes": 2263,
+      "path": "http/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch.receipt.json",
+      "sha256": "12fc4556148ae5db64b89c596fca828f9a72c5118ab1a56f6400ee3149c17f9a"
+    },
+    {
+      "bytes": 2248,
+      "path": "http/0003-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch.receipt.json",
+      "sha256": "840552eb46d0404f7895df1fd2719b5909a0d4dce24db7a597a8e5ecdd925b5d"
+    },
+    {
+      "bytes": 2207,
+      "path": "http/0004-hexdump-fix-regression-with-n4-e-u.patch.receipt.json",
+      "sha256": "2001e4b174ec65df83f976a9242267634c1827fba0b771eb240809947b0d3240"
+    },
+    {
+      "bytes": 2236,
+      "path": "http/0005-init-add-support-for-separate-reboot-action.patch.receipt.json",
+      "sha256": "55b2021e37540c0e275b6710b9b4353bc5a52c73487a4ca66563c2f76930d673"
+    },
+    {
+      "bytes": 2242,
+      "path": "http/0006-mount-fix-parsing-proc-mounts-with-long-lines.patch.receipt.json",
+      "sha256": "02741a6ab13a5e3713ba6946f5ec4979068345dfc09dd37cb455e583accd9323"
+    },
+    {
+      "bytes": 2217,
+      "path": "http/0007-tar-fix-TOCTOU-symlink-race-condition.patch.receipt.json",
+      "sha256": "003f75a1989d3006d2f23c99aa80a2cd04aee8f39778b2d12fb61d71ebad072c"
+    },
+    {
+      "bytes": 2215,
+      "path": "http/0008-tunctl-fix-segfault-on-ioctl-failure.patch.receipt.json",
+      "sha256": "f00b7db335786a1100820da251305b8a6049005985ab31182044d944df15a1b7"
+    },
+    {
+      "bytes": 2173,
+      "path": "http/0009-wget-add-header-Accept.patch.receipt.json",
+      "sha256": "64c202552a43fa591081d2f5ca725a4f7b2bd13075a0c3352a1c07908143c904"
+    },
+    {
+      "bytes": 2261,
+      "path": "http/0010-adduser-default-to-sbin-nologin-as-shell-for-system-.patch.receipt.json",
+      "sha256": "3d9ad827b7a4fd9f0b4a5fca71066d5558cbef2723f7722dc685a0d193fb3633"
+    },
+    {
+      "bytes": 2227,
+      "path": "http/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch.receipt.json",
+      "sha256": "975e4150a91ce71c9b67f8e1abee53c5cf971fa6e4d9d756b9759e4435188a79"
+    },
+    {
+      "bytes": 2251,
+      "path": "http/0012-Avoid-redefined-warnings-when-buiding-with-utmps.patch.receipt.json",
+      "sha256": "ca785dea9e880256d4dc8f4e7acd641a8fbafabd5ea5a0ee763ef319e3a472cd"
+    },
+    {
+      "bytes": 2263,
+      "path": "http/0013-libbb-sockaddr2str-ensure-only-printable-characters-.patch.receipt.json",
+      "sha256": "3e9499d44d2f5d7633f9de94276358c02ffefacc7e47371b4adc9e0c6f05f8fa"
+    },
+    {
+      "bytes": 2223,
+      "path": "http/0014-modinfo-add-k-option-for-kernel-version.patch.receipt.json",
+      "sha256": "b130525bf868f6fc9be29ae0f897f3efd6ad5f24e15b9007ad5212921941701f"
+    },
+    {
+      "bytes": 2257,
+      "path": "http/0015-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch.receipt.json",
+      "sha256": "d92be0a12ad35c952fa20fefe0570f3d36a1ea44ae93cec1d0ec1c3813bc4316"
+    },
+    {
+      "bytes": 2261,
+      "path": "http/0016-pgrep-add-support-for-matching-against-UID-and-RUID.patch.receipt.json",
+      "sha256": "3e99c415c470f9dc0886b4eb2b4c9b8d45095aa09220c626db4eb0334e6fae54"
+    },
+    {
+      "bytes": 2200,
+      "path": "http/0017-properly-fix-wget-https-support.patch.receipt.json",
+      "sha256": "dffd2503fb48a3a51ced65a7afc8f30560be85624e6acc9edbbc908944daa731"
+    },
+    {
+      "bytes": 2233,
+      "path": "http/0018-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch.receipt.json",
+      "sha256": "3a31de493d405483cdcd39208243e60171c29f86d1531303651c08352e0d96f3"
+    },
+    {
+      "bytes": 2263,
+      "path": "http/0019-nslookup-sanitize-all-printed-strings-with-printable.patch.receipt.json",
+      "sha256": "8b881ba50ad9f92d8392055aace97334396d76829b76c7c24d33356ba58e4b61"
+    },
+    {
+      "bytes": 2209,
+      "path": "http/0020-app-location-for-cpio-vi-and-lspci.patch.receipt.json",
+      "sha256": "3968cacd9f5d0c7b3f68843218fc6257802cf5e54464d23497e5b8538cd0a0c7"
+    },
+    {
+      "bytes": 2228,
+      "path": "http/0021-udhcpc-set-default-discover-retries-to-5.patch.receipt.json",
+      "sha256": "56e599b694a1cd0bbbeb9f70ea825582abe28c1902cacd9e16907f8df7ebd85f"
+    },
+    {
+      "bytes": 2235,
+      "path": "http/0022-ping-make-ping-work-without-root-privileges.patch.receipt.json",
+      "sha256": "659b12a0bad59152e33447c75c6016d77bf35ee633acd33d39f60a3e73a40fe9"
+    },
+    {
+      "bytes": 2209,
+      "path": "http/0023-fbsplash-support-console-switching.patch.receipt.json",
+      "sha256": "7350e1838a4fe684f72d7dde32715d8ef491e6dd1966956df86a785c880d30e7"
+    },
+    {
+      "bytes": 2264,
+      "path": "http/0024-fbsplash-support-image-and-bar-alignment-and-positio.patch.receipt.json",
+      "sha256": "b1c9f5aa7999f5acf22d2685386ab854a83cb23e805e259c0292ae663c28f711"
+    },
+    {
+      "bytes": 2256,
+      "path": "http/0025-depmod-support-generating-kmod-binary-index-files.patch.receipt.json",
+      "sha256": "ca20d827f17ebce08b903b7c1213d06431f0ca4b909779357e0538300a0cce93"
+    },
+    {
+      "bytes": 2257,
+      "path": "http/0026-Add-flag-for-not-following-symlinks-when-recursing.patch.receipt.json",
+      "sha256": "359ddce8831e9fdb0e0303a5eb17ed37b9ff6bad286f622bb368362d1f925fb9"
+    },
+    {
+      "bytes": 2217,
+      "path": "http/0027-udhcpc-Don-t-background-if-n-is-given.patch.receipt.json",
+      "sha256": "399e90edfc1a678276604313333ae0a05499f1fabc08011fa54d645cbb711a59"
+    },
+    {
+      "bytes": 2185,
+      "path": "http/0028-tests-fix-tarball-creation.patch.receipt.json",
+      "sha256": "14ebc89a3d3237780e8c19d1377aa8c9907d8d3c5c900adfa2bb24f2f65f8a11"
+    },
+    {
+      "bytes": 2263,
+      "path": "http/0029-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch.receipt.json",
+      "sha256": "0d46a8ff8a8614de680dace685ce195a078b550eb9944e918e1c2ffeb0a45c62"
+    },
+    {
+      "bytes": 2263,
+      "path": "http/0030-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch.receipt.json",
+      "sha256": "86993797f64217ddb19fffeb38efd0482af1ffcfcb710e7a22cfd1cc980db7cb"
+    },
+    {
+      "bytes": 2263,
+      "path": "http/0031-umount-Implement-O-option-to-unmount-by-mount-option.patch.receipt.json",
+      "sha256": "8cfbb902d33558cf219a7d6f8e946fd538edfe6d4047a13cbab6b897c59b8c35"
+    },
+    {
+      "bytes": 2197,
+      "path": "http/0032-find-fix-xdev-depth-and-delete.patch.receipt.json",
+      "sha256": "3d088753e36f19e2e0a2c101c04a4ffd2c4b94e19167f3d0e5a39c9f24756a69"
+    },
+    {
+      "bytes": 2207,
+      "path": "http/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch.receipt.json",
+      "sha256": "3ed60fc309281ba306c99dd879e4f9bb8a9aef4cddd2cc395f3d08b3f4377803"
+    },
+    {
+      "bytes": 2262,
+      "path": "http/0034-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch.receipt.json",
+      "sha256": "767264f2eb67afc50bde356277bec26f033943280fa14f0c0e1e5a1b5dfc2a4f"
+    },
+    {
+      "bytes": 2242,
+      "path": "http/0035-syslogd-fix-wrong-OPT_locallog-flag-detection.patch.receipt.json",
+      "sha256": "a521de800f442e0a047709f3e319d1276d51b5259a0a30039b9d5f734f277b5c"
+    },
+    {
+      "bytes": 2262,
+      "path": "http/0036-Fix-CVE-2024-58251-sanitize-process-names-when-calli.patch.receipt.json",
+      "sha256": "55657289598cd2e36fe174310340c33bb0d474778582bc9258806c3b20ef0ba6"
+    },
+    {
+      "bytes": 2255,
+      "path": "http/0037-Skip-additional-hexdump-test-on-big-endian-systems.patch.receipt.json",
+      "sha256": "ef4dabc0a5ac2cf8c371113dee9ae1ed1b5be308c9b05fb6629224ab8ebcd231"
+    },
+    {
+      "bytes": 2254,
+      "path": "http/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch.receipt.json",
+      "sha256": "48035e0926ff221fbdefe9b3aabbb5db77b7ca25ed72f187d54a4a84ab8d7101"
+    },
+    {
+      "bytes": 2224,
+      "path": "http/0039-Install-lsblk-to-bin-instead-of-usr-bin.patch.receipt.json",
+      "sha256": "fb72b0deaee6c3dfd2df68d5f8d2e3a6768bb4ee4ac39b32e629aedae34b4cf8"
+    },
+    {
+      "bytes": 2182,
+      "path": "http/0041-less-Support-the-T-option.patch.receipt.json",
+      "sha256": "0d61cf65908837393cf683bd37506ebd26281333e0c2043b929cc647339b01ec"
+    },
+    {
+      "bytes": 2264,
+      "path": "http/0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch.receipt.json",
+      "sha256": "0505ac3f682c2011455fff9cde4704d3b1fa8f9e1ab3f4ba02e62c0904146dd2"
+    },
+    {
+      "bytes": 4089,
+      "path": "http/advisory-38753.body",
+      "sha256": "61e603893b96aa58741a56a2a7d71b99c0824ad76539f415f8067c92a73bd1da"
+    },
+    {
+      "bytes": 1099,
+      "path": "http/advisory-38753.receipt.json",
+      "sha256": "8647f1624d5d88c2ab5ea5cea162df11cf28e3b055bc6bef1c73498426d56a8c"
+    },
+    {
+      "bytes": 4640,
+      "path": "http/advisory-38755.body",
+      "sha256": "e31b7b886733e5bfd8ae652691d14eb8fedd0882a1d7d7fd752e6a8d44f24dec"
+    },
+    {
+      "bytes": 1100,
+      "path": "http/advisory-38755.receipt.json",
+      "sha256": "3c4a89b2ec12a49021f69b13b471de2ed481c22f2a0ed7d123fbf5ccb72ef3e9"
+    },
+    {
+      "bytes": 1443,
+      "path": "http/busybox-source.receipt.json",
+      "sha256": "865a96a67200bd35445f17d78e84f0639a8f8727f7e0087b2b85a25f5964df90"
+    },
+    {
+      "bytes": 3834,
+      "path": "initial-fetch-summary.json",
+      "sha256": "37171589e62f5a218db39c2c248a8dd6cde641c8b49228d9b399df108d0a21ea"
+    },
+    {
+      "bytes": 943,
+      "path": "initial-probes/CVE-2026-38753.patch",
+      "sha256": "b747e937e603cb1e8b316a04b007c03af69b42a19d6e65533c125d2ea799a97e"
+    },
+    {
+      "bytes": 0,
+      "path": "initial-probes/CVE-2026-38753.patch.forward.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "initial-probes/CVE-2026-38753.patch.forward.stdout",
+      "sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    {
+      "bytes": 0,
+      "path": "initial-probes/CVE-2026-38753.patch.reverse.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "initial-probes/CVE-2026-38753.patch.reverse.stdout",
+      "sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    {
+      "bytes": 1497,
+      "path": "initial-probes/CVE-2026-38755.patch",
+      "sha256": "467613365c18524a107ea17586220ab327e6b8140a47990df73fc3e5d0d0f973"
+    },
+    {
+      "bytes": 0,
+      "path": "initial-probes/CVE-2026-38755.patch.forward.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "initial-probes/CVE-2026-38755.patch.forward.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 0,
+      "path": "initial-probes/CVE-2026-38755.patch.reverse.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "initial-probes/CVE-2026-38755.patch.reverse.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 870,
+      "path": "initial-probes/README.md",
+      "sha256": "72a7d7f007a495e4c9d7084607983210d7f18d91b6c897439276f87456304b6f"
+    },
+    {
+      "bytes": 3479,
+      "path": "initial-probes/advisory-patch-applicability.json",
+      "sha256": "9e7f0ebe5fed12c9f39fb5d68b94c461add6fae049f26f3e54ca51908b264a56"
+    },
+    {
+      "bytes": 436,
+      "path": "initial-probes/strict-comparison-execution.json",
+      "sha256": "4c88f2c415756ef74d95f9a9047d1b3d3fd51e7877d477e5e648ac6fde857c37"
+    },
+    {
+      "bytes": 745,
+      "path": "initial-probes/strict-comparison.stderr",
+      "sha256": "902af391bf4c163aacd8c1e4fc889153dd6cf9b25bcedce768d096d2f5cfec52"
+    },
+    {
+      "bytes": 0,
+      "path": "initial-probes/strict-comparison.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24336,
+      "path": "inputs/APKBUILD",
+      "sha256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff"
+    },
+    {
+      "bytes": 4365,
+      "path": "inputs/alpine-rootfs-sbom.json",
+      "sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b"
+    },
+    {
+      "bytes": 32018,
+      "path": "inputs/busyboxconfig",
+      "sha256": "850ba29236b8535c0336351ac6a3259e2009a3cb15b7755687f0d4b57b6faec2"
+    },
+    {
+      "bytes": 12854,
+      "path": "inputs/checksums.json",
+      "sha256": "aa1d51e57fcc9a8e291e64c6c6d7ff321f9444aec6ce58c4c93e94a05dc76657"
+    },
+    {
+      "bytes": 18348,
+      "path": "inputs/upstream/LICENSE",
+      "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548"
+    },
+    {
+      "bytes": 100564,
+      "path": "inputs/upstream/editors/awk.c",
+      "sha256": "ec4dae0966161db0134ff7ec686e75dbc002a698f64d5116177be6eb19b6c17b"
+    },
+    {
+      "bytes": 352918,
+      "path": "inputs/upstream/shell/ash.c",
+      "sha256": "b057b9aff24e393c411672bb5c8338ffc83cefad221260d69f6aaf01b7083106"
+    },
+    {
+      "bytes": 29419,
+      "path": "inputs/vendor-target-records.json",
+      "sha256": "2ef05e0131ef8d28a40b89f9c73b62785a11f6f7f6e5db11bff9ffbc87253fc5"
+    },
+    {
+      "bytes": 219,
+      "path": "intermediate-source/README.md",
+      "sha256": "a3aaf401d2834faacc0cb84f7d04d2873832d0e17f9f2e0396d04328f001ef1b"
+    },
+    {
+      "bytes": 353482,
+      "path": "intermediate-source/ash-before-0040.c",
+      "sha256": "ccc43be7bf4e3170d88d932ecc3b24cf1b650ce2ba248f6c60eb0eb9e4b98f88"
+    },
+    {
+      "bytes": 100839,
+      "path": "packaged/editors/awk.c",
+      "sha256": "ca0065fb2beffc0936aa33c7a7d16bad75174ebfc5271481fd43314b119f3ba5"
+    },
+    {
+      "bytes": 353524,
+      "path": "packaged/shell/ash.c",
+      "sha256": "fe4abd14526a85956abd8320fad8dd2104d07f12070eb4f563b93d2ab29245d4"
+    },
+    {
+      "bytes": 20824,
+      "path": "patch-application.json",
+      "sha256": "7b2602c4a531e43737321962c55f9b4c854ad3aa1de5a338f4a385ac8fbe42c8"
+    },
+    {
+      "bytes": 95264,
+      "path": "patch-fetch-summary.json",
+      "sha256": "beb7097d11381d202e9b93f262fa23af09d72579349ca9ed742b95adef2c1710"
+    },
+    {
+      "bytes": 0,
+      "path": "patch-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22,
+      "path": "patch-version.stdout",
+      "sha256": "a0cfc3e117048cf79018ceac4d19a637901eac79de7d982b3d63f32ef4d566b0"
+    },
+    {
+      "bytes": 731,
+      "path": "patches/0001-ash-exec-busybox.static.patch",
+      "sha256": "b6a20c3c10e5cd0402a5a2e60dd3a62053fc5c9ce0b58e0c24a79cb5e52d0001"
+    },
+    {
+      "bytes": 2175,
+      "path": "patches/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+      "sha256": "64a9fbfc2d6b8c75196afda7128702f65f28a8d0bee9de8dbe933701ca0c17a2"
+    },
+    {
+      "bytes": 1088,
+      "path": "patches/0003-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+      "sha256": "e61a9eadbdc6a7c4154becccc65dbbb178ece34bb79dd56af475c69f4edb20ef"
+    },
+    {
+      "bytes": 907,
+      "path": "patches/0004-hexdump-fix-regression-with-n4-e-u.patch",
+      "sha256": "f1e27fb8e59e6172306766d163eb238836ff3e2135c90d636f38b994bb31801b"
+    },
+    {
+      "bytes": 7353,
+      "path": "patches/0005-init-add-support-for-separate-reboot-action.patch",
+      "sha256": "b5df4e08327cf7a0ea2efa19d5bc5591b40918afe5b5385369c2c3d7a5086694"
+    },
+    {
+      "bytes": 2086,
+      "path": "patches/0006-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+      "sha256": "6037320b731c4126134c3864c064bda585908316fd83e83e45acb9dceb8223e5"
+    },
+    {
+      "bytes": 1091,
+      "path": "patches/0007-tar-fix-TOCTOU-symlink-race-condition.patch",
+      "sha256": "5987a624819998cf22e6ad56fa1d6c8e7c6bf01b2d7715c92c617391c4efd1f0"
+    },
+    {
+      "bytes": 1375,
+      "path": "patches/0008-tunctl-fix-segfault-on-ioctl-failure.patch",
+      "sha256": "68b9417bee91f648d47592b080b7b4cdf6f59ea0c3a57c79cf6c982353ad7eff"
+    },
+    {
+      "bytes": 3068,
+      "path": "patches/0009-wget-add-header-Accept.patch",
+      "sha256": "981be74698c5fb92d6b0eea1b1c9135b907ce5068d6df5d7de8111de9bfa8dda"
+    },
+    {
+      "bytes": 789,
+      "path": "patches/0010-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+      "sha256": "4b75169c1c4362463fad09525333b842a9c80670aebb3bd13c7881754131bb01"
+    },
+    {
+      "bytes": 3333,
+      "path": "patches/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+      "sha256": "6207280492e21f4ac24868a2bc29db6be68c09d4f273e2912b33ae47a05ed1ac"
+    },
+    {
+      "bytes": 3136,
+      "path": "patches/0012-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+      "sha256": "ec516dc690f43aa1109fd50720fb8f83a457b54a713b2a1092c61b16d14769a1"
+    },
+    {
+      "bytes": 1313,
+      "path": "patches/0013-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+      "sha256": "1640d1b2b2a30d2b6936cb6415edce846c597fe5b1be32c6a12060e5d772dd3b"
+    },
+    {
+      "bytes": 4906,
+      "path": "patches/0014-modinfo-add-k-option-for-kernel-version.patch",
+      "sha256": "7b056523114a85394cdbdcd14b691fa1e0adedf191050e5fe575b5a8adfb0821"
+    },
+    {
+      "bytes": 1063,
+      "path": "patches/0015-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+      "sha256": "db1faf4360f46a44a65fad5df25f37ea6f2ef1e0a5f42f7c6e7451641dcc776b"
+    },
+    {
+      "bytes": 4614,
+      "path": "patches/0016-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+      "sha256": "8dded5dfce321d4e1bac3fb8501538c49f71f51914aef40ee33ee26a0c81d47e"
+    },
+    {
+      "bytes": 2470,
+      "path": "patches/0017-properly-fix-wget-https-support.patch",
+      "sha256": "cf0cdb5e0125ed586905948002754ce998f04078b0957f4ee0a9908a923ed2b1"
+    },
+    {
+      "bytes": 1896,
+      "path": "patches/0018-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+      "sha256": "24167c359e34443ed00f4903678b317800d46a0ca3a6a7f5c5e56d677b8c5cfc"
+    },
+    {
+      "bytes": 2322,
+      "path": "patches/0019-nslookup-sanitize-all-printed-strings-with-printable.patch",
+      "sha256": "adad195c4f3bda0b8824932375c45a2d65b285e8360224957f6855256d9e59fe"
+    },
+    {
+      "bytes": 1639,
+      "path": "patches/0020-app-location-for-cpio-vi-and-lspci.patch",
+      "sha256": "8a7804692e81f0fdbbb03e1237ebd2942d54b0445fc9dc4d47fc3b15d64637f1"
+    },
+    {
+      "bytes": 2374,
+      "path": "patches/0021-udhcpc-set-default-discover-retries-to-5.patch",
+      "sha256": "1e7417f0fb7856f0542879e4752c0e6fdc013870e3959c57bdccc425077ed40b"
+    },
+    {
+      "bytes": 6299,
+      "path": "patches/0022-ping-make-ping-work-without-root-privileges.patch",
+      "sha256": "49e609cb9b8a3fef8a03f15a21416800e4d7a7762fd4647bb32097339d7b9091"
+    },
+    {
+      "bytes": 5465,
+      "path": "patches/0023-fbsplash-support-console-switching.patch",
+      "sha256": "888f85dcb2236b3775ba6eecb4f47f1201e2c23f33ab70dcf1ff79d90fd41c3c"
+    },
+    {
+      "bytes": 5654,
+      "path": "patches/0024-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+      "sha256": "1a65d14229948ab8c45f7f570c43c7e8dd7c267c0d9ae107d46643bb8a604efc"
+    },
+    {
+      "bytes": 13859,
+      "path": "patches/0025-depmod-support-generating-kmod-binary-index-files.patch",
+      "sha256": "40f91f6c255799458f6791821da6fe490b2ee78f86a81ed6d127329e6d205377"
+    },
+    {
+      "bytes": 2470,
+      "path": "patches/0026-Add-flag-for-not-following-symlinks-when-recursing.patch",
+      "sha256": "2a5f27cf094214094a2c1e11b331b4f58f7fa718afbfe0674dd8e0e8070ee6ac"
+    },
+    {
+      "bytes": 3487,
+      "path": "patches/0027-udhcpc-Don-t-background-if-n-is-given.patch",
+      "sha256": "19d1b57c8211138cd06cd26ec0a15c025df5b54b4a95994cd6b226afae1e40bf"
+    },
+    {
+      "bytes": 1011,
+      "path": "patches/0028-tests-fix-tarball-creation.patch",
+      "sha256": "a80ab35251ce8f630d68824839de1079da874a39310b841efb81edba60990a81"
+    },
+    {
+      "bytes": 1258,
+      "path": "patches/0029-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+      "sha256": "0fd3ed05b434543c504603613576e389655dc724d7b88bf7c6b114b7d95aa635"
+    },
+    {
+      "bytes": 1661,
+      "path": "patches/0030-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+      "sha256": "4705cf2f479bf0fa3e182f55c12e43e77f9e289a9b887c8189a47e219ce69122"
+    },
+    {
+      "bytes": 6560,
+      "path": "patches/0031-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+      "sha256": "59ff9c3e018b6d4cd72c5dcbf2bb9608cb2789ef47534bc7698f7298c7afd1d7"
+    },
+    {
+      "bytes": 8082,
+      "path": "patches/0032-find-fix-xdev-depth-and-delete.patch",
+      "sha256": "9ffbdc73e4c620339e81da6b6b786cb7548b09b1294110cd270f374c8acc65bd"
+    },
+    {
+      "bytes": 926,
+      "path": "patches/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+      "sha256": "681cbf698f027b33476f9c426dbd4c8b1478f50f671dd555f7dd35417c7c83af"
+    },
+    {
+      "bytes": 1646,
+      "path": "patches/0034-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+      "sha256": "4ca5a433ce8ebacfdc687d5296dbed2fcd40893f730b746e8d1c3607d9bf56ca"
+    },
+    {
+      "bytes": 1225,
+      "path": "patches/0035-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+      "sha256": "048c50d97e2b3bf37fb2f7e74303d6d669351463f1299a0444a9d1154dafb05f"
+    },
+    {
+      "bytes": 1642,
+      "path": "patches/0036-Fix-CVE-2024-58251-sanitize-process-names-when-calli.patch",
+      "sha256": "e5e21d4528e62c0f3459ee77c091007381df901e1557e2039dfef9e20c5a9458"
+    },
+    {
+      "bytes": 708,
+      "path": "patches/0037-Skip-additional-hexdump-test-on-big-endian-systems.patch",
+      "sha256": "b8b065f1ef0ed63f6f86487a705bf74fb934bd175f8ad8430fab287fc29a3865"
+    },
+    {
+      "bytes": 1237,
+      "path": "patches/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch",
+      "sha256": "c94fb2ec3b1c844728dbb8946821518cf625768a5e9d76736004adbfaa1c0bc1"
+    },
+    {
+      "bytes": 1136,
+      "path": "patches/0039-Install-lsblk-to-bin-instead-of-usr-bin.patch",
+      "sha256": "8ac18fa35c332e2cab5dcf858d7d2e72655f553d6362680e449030035135aa3b"
+    },
+    {
+      "bytes": 5333,
+      "path": "patches/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+      "sha256": "c6ca6ab957e3dd77242b82dd1f6b1a06a48a671f0631d7dd867a82706867e521"
+    },
+    {
+      "bytes": 1484,
+      "path": "patches/0041-less-Support-the-T-option.patch",
+      "sha256": "75fff8bd00e0db824b60c594cf000870069700e12f2b9072b33a56b399f382b7"
+    },
+    {
+      "bytes": 4620,
+      "path": "patches/0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch",
+      "sha256": "6f8327fd1d7f0d8a88d51bff503121588990ead733f75d586a251466aab889ec"
+    },
+    {
+      "bytes": 3455,
+      "path": "prepare_busybox_advisory_patches.py",
+      "sha256": "b66cb98d62c3a8e5ee83c10c25e36782bb5a58b717212316cd4f294b733921f2"
+    },
+    {
+      "bytes": 6181,
+      "path": "reconstruct_busybox_sources.py",
+      "sha256": "1defa433dbb4f135cf22b00be1f3782f22663071b06d9b9641858bd51a4befbd"
+    },
+    {
+      "bytes": 559,
+      "path": "reconstructed-source-identities.json",
+      "sha256": "de52b723129b76f025dcf4c315aa1fe0f877a8d61602c30ef251b6dcc74026c9"
+    },
+    {
+      "bytes": 444,
+      "path": "reconstruction-execution.json",
+      "sha256": "2e615bbc1709cf7e6540f962a64dcca4c3bd7a7c9005ef76a30c3f64d06fea6c"
+    },
+    {
+      "bytes": 0,
+      "path": "reconstruction.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1088,
+      "path": "reconstruction.stdout",
+      "sha256": "8d290461f3848df867d1b3c61493650fd37171e0d1c9f673d50adf1ad5f7ba6f"
+    },
+    {
+      "bytes": 477,
+      "path": "selected-patches/0001-ash-exec-busybox.static.patch",
+      "sha256": "dfa26967cc3b1942b31b80035c99141c80b231cbd66cd92d1d907c51f38892c9"
+    },
+    {
+      "bytes": 0,
+      "path": "selected-patches/0001-ash-exec-busybox.static.patch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "selected-patches/0001-ash-exec-busybox.static.patch.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 672,
+      "path": "selected-patches/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+      "sha256": "6966c6cbb9bc5d72c154e095aa66201b1f106ab863e1255d87aee47f31a8b109"
+    },
+    {
+      "bytes": 0,
+      "path": "selected-patches/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "selected-patches/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch.stdout",
+      "sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    {
+      "bytes": 2265,
+      "path": "selected-patches/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+      "sha256": "df3d90d7b660cf763b3a0ccbfe11648f729a8e2e2b974a351341d1542e7a384a"
+    },
+    {
+      "bytes": 0,
+      "path": "selected-patches/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "selected-patches/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 463,
+      "path": "selected-patches/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+      "sha256": "b5102b293d98801e393d5a058fc04fc505bbbcc2924c1680bc7ab4479c5b57da"
+    },
+    {
+      "bytes": 0,
+      "path": "selected-patches/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "selected-patches/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch.stdout",
+      "sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    {
+      "bytes": 294,
+      "path": "selected-patches/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch",
+      "sha256": "826c3d0b51e39d395db0685ee9f91069c747a330c9f540b8e9e8c9628dc858f4"
+    },
+    {
+      "bytes": 0,
+      "path": "selected-patches/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "selected-patches/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 1673,
+      "path": "selected-patches/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+      "sha256": "50bf94241569d739c00599df936d293d51f3acfcc6634393a5c89cd70234f2db"
+    },
+    {
+      "bytes": 0,
+      "path": "selected-patches/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28,
+      "path": "selected-patches/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch.stdout",
+      "sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    {
+      "bytes": 436,
+      "path": "strict-comparison-execution.json",
+      "sha256": "b945a98b7a875912f9d24e9a5ad3c425608bf95ebdfa8e07d0c964ce62a63112"
+    },
+    {
+      "bytes": 0,
+      "path": "strict-comparison.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 784,
+      "path": "strict-comparison.stdout",
+      "sha256": "fc844208e77ae08f9a5397694949230eb2d92b4ef691fb2444029c9dd5499736"
+    },
+    {
+      "bytes": 8617,
+      "path": "strict-source-comparison.json",
+      "sha256": "c968ed80cec5297a31eeea6e99f29209cac1e5c47339c7c55d6460fb14a38622"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact BusyBox source disposition; security/distribution false; no binary execution"
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--forward",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38753.patch"
+    ],
+    "direction": "forward",
+    "exit_code": 0,
+    "id": "CVE-2026-38753",
+    "patch_sha256": "744e2d821611f6e9cedd0570200594d42376c28d999e75f2152e74f192fb6343",
+    "scope": "Corrected source-only dry-run probe; strict hunk matcher is authoritative for exact text presence",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+  },
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--reverse",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38753.patch"
+    ],
+    "direction": "reverse",
+    "exit_code": 0,
+    "id": "CVE-2026-38753",
+    "patch_sha256": "744e2d821611f6e9cedd0570200594d42376c28d999e75f2152e74f192fb6343",
+    "scope": "Corrected source-only dry-run probe; strict hunk matcher is authoritative for exact text presence",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+  },
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--forward",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38755.patch"
+    ],
+    "direction": "forward",
+    "exit_code": 0,
+    "id": "CVE-2026-38755",
+    "patch_sha256": "467613365c18524a107ea17586220ab327e6b8140a47990df73fc3e5d0d0f973",
+    "scope": "Corrected source-only dry-run probe; strict hunk matcher is authoritative for exact text presence",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+  },
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--reverse",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38755.patch"
+    ],
+    "direction": "reverse",
+    "exit_code": 0,
+    "id": "CVE-2026-38755",
+    "patch_sha256": "467613365c18524a107ea17586220ab327e6b8140a47990df73fc3e5d0d0f973",
+    "scope": "Corrected source-only dry-run probe; strict hunk matcher is authoritative for exact text presence",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+  }
+]

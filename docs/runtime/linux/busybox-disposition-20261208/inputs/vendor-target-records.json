@@ -1,0 +1,810 @@
+{
+  "secdb": {
+    "community": [],
+    "main": [
+      {
+        "name": "apk-tools",
+        "secfixes": {
+          "2.12.5-r0": [
+            "CVE-2021-30139"
+          ],
+          "2.12.6-r0": [
+            "CVE-2021-36159"
+          ]
+        }
+      },
+      {
+        "name": "busybox",
+        "secfixes": {
+          "0": [
+            "CVE-2021-42373",
+            "CVE-2021-42376",
+            "CVE-2021-42377"
+          ],
+          "1.27.2-r4": [
+            "CVE-2017-16544",
+            "CVE-2017-15873",
+            "CVE-2017-15874"
+          ],
+          "1.28.3-r2": [
+            "CVE-2018-1000500"
+          ],
+          "1.29.3-r10": [
+            "CVE-2018-20679"
+          ],
+          "1.30.1-r2": [
+            "CVE-2019-5747"
+          ],
+          "1.33.0-r5": [
+            "CVE-2021-28831"
+          ],
+          "1.34.0-r0": [
+            "CVE-2021-42374",
+            "CVE-2021-42375",
+            "CVE-2021-42378",
+            "CVE-2021-42379",
+            "CVE-2021-42380",
+            "CVE-2021-42381",
+            "CVE-2021-42382",
+            "CVE-2021-42383",
+            "CVE-2021-42384",
+            "CVE-2021-42385",
+            "CVE-2021-42386"
+          ],
+          "1.35.0-r17": [
+            "CVE-2022-30065"
+          ],
+          "1.35.0-r7": [
+            "ALPINE-13661",
+            "CVE-2022-28391"
+          ],
+          "1.36.1-r2": [
+            "CVE-2022-48174"
+          ],
+          "1.36.1-r25": [
+            "CVE-2023-42366"
+          ],
+          "1.36.1-r27": [
+            "CVE-2023-42363"
+          ],
+          "1.36.1-r30": [
+            "CVE-2023-42364",
+            "CVE-2023-42365"
+          ],
+          "1.37.0-r24": [
+            "CVE-2024-58251"
+          ],
+          "1.37.0-r27": [
+            "CVE-2025-46394"
+          ],
+          "1.38.0-r9": [
+            "CVE-2026-140044"
+          ]
+        }
+      },
+      {
+        "name": "musl",
+        "secfixes": {
+          "1.1.15-r4": [
+            "CVE-2016-8859"
+          ],
+          "1.1.23-r2": [
+            "CVE-2019-14697"
+          ],
+          "1.2.2_pre2-r0": [
+            "CVE-2020-28928"
+          ],
+          "1.2.5-r10": [
+            "CVE-2025-26519"
+          ],
+          "1.2.6-r1": [
+            "CVE-2026-6042"
+          ],
+          "1.2.6-r2": [
+            "CVE-2026-40200"
+          ],
+          "1.2.6-r6": [
+            "CVE-2026-107891"
+          ]
+        }
+      },
+      {
+        "name": "openssl",
+        "secfixes": {
+          "0": [
+            "CVE-2022-1292",
+            "CVE-2022-2068",
+            "CVE-2022-2274",
+            "CVE-2023-0466",
+            "CVE-2023-4807"
+          ],
+          "1.1.1a-r0": [
+            "CVE-2018-0734",
+            "CVE-2018-0735"
+          ],
+          "1.1.1b-r1": [
+            "CVE-2019-1543"
+          ],
+          "1.1.1d-r1": [
+            "CVE-2019-1547",
+            "CVE-2019-1549",
+            "CVE-2019-1563"
+          ],
+          "1.1.1d-r3": [
+            "CVE-2019-1551"
+          ],
+          "1.1.1g-r0": [
+            "CVE-2020-1967"
+          ],
+          "1.1.1i-r0": [
+            "CVE-2020-1971"
+          ],
+          "1.1.1j-r0": [
+            "CVE-2021-23841",
+            "CVE-2021-23840",
+            "CVE-2021-23839"
+          ],
+          "1.1.1k-r0": [
+            "CVE-2021-3449",
+            "CVE-2021-3450"
+          ],
+          "1.1.1l-r0": [
+            "CVE-2021-3711",
+            "CVE-2021-3712"
+          ],
+          "3.0.1-r0": [
+            "CVE-2021-4044"
+          ],
+          "3.0.2-r0": [
+            "CVE-2022-0778"
+          ],
+          "3.0.3-r0": [
+            "CVE-2022-1343",
+            "CVE-2022-1434",
+            "CVE-2022-1473"
+          ],
+          "3.0.5-r0": [
+            "CVE-2022-2097"
+          ],
+          "3.0.6-r0": [
+            "CVE-2022-3358"
+          ],
+          "3.0.7-r0": [
+            "CVE-2022-3786",
+            "CVE-2022-3602"
+          ],
+          "3.0.7-r2": [
+            "CVE-2022-3996"
+          ],
+          "3.0.8-r0": [
+            "CVE-2022-4203",
+            "CVE-2022-4304",
+            "CVE-2022-4450",
+            "CVE-2023-0215",
+            "CVE-2023-0216",
+            "CVE-2023-0217",
+            "CVE-2023-0286",
+            "CVE-2023-0401"
+          ],
+          "3.1.0-r1": [
+            "CVE-2023-0464"
+          ],
+          "3.1.0-r2": [
+            "CVE-2023-0465"
+          ],
+          "3.1.0-r4": [
+            "CVE-2023-1255"
+          ],
+          "3.1.1-r0": [
+            "CVE-2023-2650"
+          ],
+          "3.1.1-r2": [
+            "CVE-2023-2975"
+          ],
+          "3.1.1-r3": [
+            "CVE-2023-3446"
+          ],
+          "3.1.2-r0": [
+            "CVE-2023-3817"
+          ],
+          "3.1.4-r0": [
+            "CVE-2023-5363"
+          ],
+          "3.1.4-r1": [
+            "CVE-2023-5678"
+          ],
+          "3.1.4-r3": [
+            "CVE-2023-6129"
+          ],
+          "3.1.4-r4": [
+            "CVE-2023-6237"
+          ],
+          "3.1.4-r5": [
+            "CVE-2024-0727"
+          ],
+          "3.2.1-r2": [
+            "CVE-2024-2511"
+          ],
+          "3.3.0-r2": [
+            "CVE-2024-4603"
+          ],
+          "3.3.0-r3": [
+            "CVE-2024-4741"
+          ],
+          "3.3.1-r1": [
+            "CVE-2024-5535"
+          ],
+          "3.3.2-r0": [
+            "CVE-2024-6119"
+          ],
+          "3.3.2-r3": [
+            "CVE-2024-9143"
+          ],
+          "3.3.2-r5": [
+            "CVE-2024-13176"
+          ],
+          "3.3.3-r0": [
+            "CVE-2024-12797"
+          ],
+          "3.5.1-r0": [
+            "CVE-2025-4575"
+          ],
+          "3.5.10-r0": [
+            "CVE-2026-84785",
+            "CVE-2026-84786",
+            "CVE-2026-107494",
+            "CVE-2026-120666",
+            "CVE-2026-121482"
+          ],
+          "3.5.4-r0": [
+            "CVE-2025-9230",
+            "CVE-2025-9231",
+            "CVE-2025-9232"
+          ],
+          "3.5.5-r0": [
+            "CVE-2025-11187",
+            "CVE-2025-15467",
+            "CVE-2025-15468",
+            "CVE-2025-15469",
+            "CVE-2025-66199",
+            "CVE-2025-68160",
+            "CVE-2025-69418",
+            "CVE-2025-69419",
+            "CVE-2025-69420",
+            "CVE-2025-69421",
+            "CVE-2026-22795",
+            "CVE-2026-22796"
+          ],
+          "3.5.6-r0": [
+            "CVE-2026-2673",
+            "CVE-2026-28387",
+            "CVE-2026-28388",
+            "CVE-2026-28389",
+            "CVE-2026-28390",
+            "CVE-2026-31789",
+            "CVE-2026-31790"
+          ],
+          "3.5.7-r0": [
+            "CVE-2026-34180",
+            "CVE-2026-34181",
+            "CVE-2026-34182",
+            "CVE-2026-34183",
+            "CVE-2026-42764",
+            "CVE-2026-42766",
+            "CVE-2026-42767",
+            "CVE-2026-42768",
+            "CVE-2026-42769",
+            "CVE-2026-42770",
+            "CVE-2026-45445",
+            "CVE-2026-45446",
+            "CVE-2026-45447",
+            "CVE-2026-7383",
+            "CVE-2026-9076"
+          ],
+          "3.5.8-r0": [
+            "CVE-2026-14456",
+            "CVE-2026-14457",
+            "CVE-2026-18798",
+            "CVE-2026-54874",
+            "CVE-2026-63072",
+            "CVE-2026-63073",
+            "CVE-2026-63074",
+            "CVE-2026-63075",
+            "CVE-2026-63076",
+            "CVE-2026-75803"
+          ],
+          "3.5.9-r1": [
+            "CVE-2026-88822",
+            "CVE-2026-88823",
+            "CVE-2026-95691",
+            "CVE-2026-95692",
+            "CVE-2026-107496"
+          ],
+          "3.5.9-r2": [
+            "CVE-2026-107493",
+            "CVE-2026-124709"
+          ]
+        }
+      },
+      {
+        "name": "zlib",
+        "secfixes": {
+          "0": [
+            "CVE-2023-45853",
+            "CVE-2023-6992",
+            "CVE-2026-22184"
+          ],
+          "1.2.11-r4": [
+            "CVE-2018-25032"
+          ],
+          "1.2.12-r2": [
+            "CVE-2022-37434"
+          ],
+          "1.3.2-r0": [
+            "CVE-2026-22184",
+            "CVE-2026-27171"
+          ],
+          "1.3.2-r1": [
+            "CVE-2026-85091"
+          ],
+          "1.4-r0": [
+            "CVE-2026-4738"
+          ]
+        }
+      }
+    ]
+  },
+  "tracker": [
+    {
+      "@context": "https://security.alpinelinux.org/static/context.jsonld",
+      "cpeMatch": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "cpeUri": "cpe:2.3:a:busybox:busybox:1.38.0:*:*:*:*:*:*:*",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#cpeMatch/1699129",
+          "maximumVersion": "1.38.0",
+          "maximumVersionOp": "==",
+          "minimumVersion": null,
+          "minimumVersionOp": "==",
+          "package": "https://security.alpinelinux.org/srcpkg/busybox",
+          "type": "CPEMatch",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        }
+      ],
+      "cvss3": {
+        "score": 0.0,
+        "vector": null
+      },
+      "description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+      "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753",
+      "ref": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#ref/828555",
+          "referenceType": "Product",
+          "rel": "http://busybox.com",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#ref/828556",
+          "referenceType": "Mailing List",
+          "rel": "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#ref/833388",
+          "referenceType": "cve@mitre.org",
+          "rel": "https://busybox.net",
+          "type": "Reference"
+        }
+      ],
+      "state": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/693476",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/652510",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r8",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/610405",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r7",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/606435",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r6",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/603427",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r5",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/562885",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r4",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/562801",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r3",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/562467",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r2",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/560804",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r1",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/560801",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r0",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/708209",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+          "repo": "3.25-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+        }
+      ],
+      "type": "Vulnerability"
+    },
+    {
+      "@context": "https://security.alpinelinux.org/static/context.jsonld",
+      "cpeMatch": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "cpeUri": "cpe:2.3:a:busybox:busybox:1.38.0:*:*:*:*:*:*:*",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#cpeMatch/1699134",
+          "maximumVersion": "1.38.0",
+          "maximumVersionOp": "==",
+          "minimumVersion": null,
+          "minimumVersionOp": "==",
+          "package": "https://security.alpinelinux.org/srcpkg/busybox",
+          "type": "CPEMatch",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        }
+      ],
+      "cvss3": {
+        "score": 0.0,
+        "vector": null
+      },
+      "description": "A heap overflow in the ifsbreakup() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+      "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754",
+      "ref": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#ref/828616",
+          "referenceType": "Product",
+          "rel": "https://busybox.com",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#ref/828617",
+          "referenceType": "Mailing List",
+          "rel": "https://lists.busybox.net/pipermail/busybox/2026-June/092353.html",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#ref/833390",
+          "referenceType": "cve@mitre.org",
+          "rel": "https://busybox.net",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#ref/834369",
+          "referenceType": "cve@mitre.org",
+          "rel": "https://lists.busybox.net/pipermail/busybox/2026-June/092360.html",
+          "type": "Reference"
+        }
+      ],
+      "state": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/693477",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/652511",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r8",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/610406",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r7",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/606436",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r6",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/603428",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r5",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/562886",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r4",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/562802",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r3",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/562468",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r2",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/560805",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r1",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/560802",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r0",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/708210",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+          "repo": "3.25-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+        }
+      ],
+      "type": "Vulnerability"
+    },
+    {
+      "@context": "https://security.alpinelinux.org/static/context.jsonld",
+      "cpeMatch": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "cpeUri": "cpe:2.3:a:busybox:busybox:1.38.0:*:*:*:*:*:*:*",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#cpeMatch/1699135",
+          "maximumVersion": "1.38.0",
+          "maximumVersionOp": "==",
+          "minimumVersion": null,
+          "minimumVersionOp": "==",
+          "package": "https://security.alpinelinux.org/srcpkg/busybox",
+          "type": "CPEMatch",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        }
+      ],
+      "cvss3": {
+        "score": 0.0,
+        "vector": null
+      },
+      "description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+      "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755",
+      "ref": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#ref/828618",
+          "referenceType": "Product",
+          "rel": "https://busybox.com",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#ref/828619",
+          "referenceType": "Mailing List",
+          "rel": "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+          "type": "Reference"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#ref/833391",
+          "referenceType": "cve@mitre.org",
+          "rel": "https://busybox.net",
+          "type": "Reference"
+        }
+      ],
+      "state": [
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/693478",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/652512",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r8",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/610407",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r7",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/606437",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r6",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/603429",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r5",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/562887",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r4",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/562803",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r3",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/562469",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r2",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/560806",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r1",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/560803",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r0",
+          "repo": "edge-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        },
+        {
+          "@context": "https://security.alpinelinux.org/static/context.jsonld",
+          "fixed": false,
+          "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/708211",
+          "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+          "repo": "3.25-main",
+          "type": "VulnerabilityState",
+          "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+        }
+      ],
+      "type": "Vulnerability"
+    }
+  ]
+}
