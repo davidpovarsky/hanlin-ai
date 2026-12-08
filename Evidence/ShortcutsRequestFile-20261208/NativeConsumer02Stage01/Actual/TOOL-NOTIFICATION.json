@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_f16e35db216e",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796721742.9106998,
+    "started_at": "2026-12-08T09:22:22.980107+00:00",
+    "finished_at": "2026-12-08T09:22:30.291037+00:00",
+    "duration_s": 7.31,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 45,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"receiptPath\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01.json\", \"sha256\": \"7f6abdaeaa3488284429d888d87e319a5a1e87f0c3652d223e664300a70cfb71\", \"status\": \"STAGE_REFUSED_OR_PARTIAL_NOT_QUALIFIED\", \"writtenFiles\": 0, \"newSourceAllocatedBytes\": 0, \"elapsedSeconds\": 6.880247708, \"nativeBuildStarted\": false, \"generatorStarted\": false, \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_825a55bbd0ac4d4bb1c08488c6a4d3d2/script.py\\\", line 159, in <module>\\n    second=probe();record['second']=second;gate(second)\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_825a55bbd0ac4d4bb1c08488c6a4d3d2/script.py\\\", line 22, in probe\\n    try:p=subprocess.run([sys.executable,str(old/'resource_probe.py'),str(root)],capture_output=True,text=True,timeout=4)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 507, in run\\n    stdout, stderr = process.communicate(input, timeout=timeout)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1134, in communicate\\n    stdout, stderr = self._communicate(input, endtime, timeout)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1980, in _communicate\\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1178, in _check_timeout\\n    raise TimeoutExpired(\\nsubprocess.TimeoutExpired: Command '['/Applications/Xcode.app/Contents/Developer/usr/bin/python3', '/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/resource_probe.py', '/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01']' timed out after 4 seconds\\n\"}"
+  }
+}

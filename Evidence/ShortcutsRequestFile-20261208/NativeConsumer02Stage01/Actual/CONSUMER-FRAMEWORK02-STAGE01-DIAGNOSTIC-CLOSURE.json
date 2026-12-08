@@ -1,0 +1,41 @@
+{
+  "owner": "/root/miniapps_share",
+  "observedAtUTC": "2026-12-08T09:25:49.404190+00:00",
+  "known": [
+    {
+      "id": 35477,
+      "group": false,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 35477,
+      "group": true,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 36741,
+      "group": false,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 36741,
+      "group": true,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "id": 36742,
+      "group": false,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "consumerAbsent": true,
+  "noProcessSignalsSent": true,
+  "noResourceProbeRerun": true,
+  "stageReceiptSHA256": "7f6abdaeaa3488284429d888d87e319a5a1e87f0c3652d223e664300a70cfb71",
+  "diagnosticSHA256": "db774820f15b20832a9a794837151cc5077f4b60607eaf65462542df6ab920a9",
+  "historicalTimedOutProbePID": "NOT_RECORDED_BY_ORIGINAL_SUBPROCESS_RUN; no retrospective exact PID inferred",
+  "historicalProbeGroup": "Original subprocess.run inherits35477; resource_probe and owned_workers start no new process group, actual group35477 absent",
+  "nativeBuildStarted": false,
+  "generatorStarted": false,
+  "stageAttempt02Started": false
+}

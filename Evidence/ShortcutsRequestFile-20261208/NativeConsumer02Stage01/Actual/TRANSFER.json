@@ -1,0 +1,103 @@
+{
+  "owner": "/root/miniapps_share",
+  "recordedAtUTC": "2026-12-08T09:27:18.827445+00:00",
+  "nativeRawFiles": [
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01.json",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01.json",
+      "bytes": 7760,
+      "mode": 420,
+      "sha256": "7f6abdaeaa3488284429d888d87e319a5a1e87f0c3652d223e664300a70cfb71"
+    },
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01-CLOSURE.json",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01-CLOSURE.json",
+      "bytes": 2262,
+      "mode": 420,
+      "sha256": "8d0a0f3746c7d7884667f7d3779978c544c79a6024c5b965a06e8ef1b2f9df55"
+    },
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01-RESOURCE-DIAGNOSTIC.json",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01-RESOURCE-DIAGNOSTIC.json",
+      "bytes": 3390,
+      "mode": 420,
+      "sha256": "db774820f15b20832a9a794837151cc5077f4b60607eaf65462542df6ab920a9"
+    },
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01-DIAGNOSTIC-CLOSURE.json",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01-DIAGNOSTIC-CLOSURE.json",
+      "bytes": 1160,
+      "mode": 420,
+      "sha256": "09d58abf67839ebdce0b344d29822cdecf99cb9c6b1278cf94df0270d79b22df"
+    }
+  ],
+  "payloads": [
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01-CLOSURE.json",
+      "bytes": 2262,
+      "sha256": "8d0a0f3746c7d7884667f7d3779978c544c79a6024c5b965a06e8ef1b2f9df55",
+      "mode": 420
+    },
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01-DIAGNOSTIC-CLOSURE.json",
+      "bytes": 1160,
+      "sha256": "09d58abf67839ebdce0b344d29822cdecf99cb9c6b1278cf94df0270d79b22df",
+      "mode": 420
+    },
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01-RESOURCE-DIAGNOSTIC.json",
+      "bytes": 3390,
+      "sha256": "db774820f15b20832a9a794837151cc5077f4b60607eaf65462542df6ab920a9",
+      "mode": 420
+    },
+    {
+      "name": "CONSUMER-FRAMEWORK02-STAGE01.json",
+      "bytes": 7760,
+      "sha256": "7f6abdaeaa3488284429d888d87e319a5a1e87f0c3652d223e664300a70cfb71",
+      "mode": 420
+    },
+    {
+      "name": "DISPATCH.json",
+      "bytes": 498,
+      "sha256": "00d0a35b01342351e7707ba883d7027d0ba3cd24b96a4e3e06f6ed5a520ca914",
+      "mode": 420
+    },
+    {
+      "name": "FRESH-INBOX-BEFORE-STAGE.json",
+      "bytes": 8258,
+      "sha256": "e4826cc054b922291a40dbe803953591d01afe77ff1fdd4c8bb042125ff05cd1",
+      "mode": 420
+    },
+    {
+      "name": "PROBE-GROUP-SOURCE-CHECK.json",
+      "bytes": 1565,
+      "sha256": "7a401e1a6b4f3653fd2264b7c4fff55b9bc54d7075484afb495cfa4071de67b2",
+      "mode": 420
+    },
+    {
+      "name": "ROOT-ADMISSION.json",
+      "bytes": 20670,
+      "sha256": "04fe954d64b000a9f800fa51bec0fb49b549eb2da2f2dc5ec47a82e1070e3679",
+      "mode": 420
+    },
+    {
+      "name": "TOOL-NOTIFICATION.json",
+      "bytes": 2788,
+      "sha256": "c2dd0ee5ac5481d751b131e1fa9014da1d840e8b98f5343b0be1e1a4b28f6ba2",
+      "mode": 420
+    },
+    {
+      "name": "TRANSPORT.json",
+      "bytes": 1429,
+      "sha256": "f3ae7f1e2c3ea8603593f7073938059c34e49b4523c7d11d2264e5801fe58a88",
+      "mode": 420
+    },
+    {
+      "name": "stage_consumer01.py",
+      "bytes": 15755,
+      "sha256": "1452905ec433d63ef1c12343b165bad1816eae5db52a6e03df974671e8b38435",
+      "mode": 420
+    }
+  ],
+  "scope": "Actualstage01failedbeforewrites; diagnosticreadonlynormal, noactualstage02/generation"
+}

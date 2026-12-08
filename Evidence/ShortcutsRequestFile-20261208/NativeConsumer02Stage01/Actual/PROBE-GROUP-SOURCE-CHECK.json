@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_ONLY_GROUP_INHERITANCE_CHECK",
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-control-source02/controller-consumer02/resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "subprocessCalls": [
+        {
+          "function": "run",
+          "keywords": [
+            "text",
+            "capture_output",
+            "timeout"
+          ]
+        }
+      ],
+      "newProcessGroupRequestPresent": false
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-control-source02/controller-consumer02/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "subprocessCalls": [
+        {
+          "function": "run",
+          "keywords": [
+            "text",
+            "capture_output",
+            "timeout"
+          ]
+        },
+        {
+          "function": "run",
+          "keywords": [
+            "text",
+            "capture_output",
+            "timeout"
+          ]
+        }
+      ],
+      "newProcessGroupRequestPresent": false
+    }
+  ],
+  "historicalTimedOutProbePID": "NOT_RECORDED; group35477 actualABSENT_ESRCH",
+  "actualDiagnostic": {
+    "controllerPID": 36741,
+    "probePID": 36742,
+    "probePGID": 36741,
+    "closureSHA256": "09d58abf67839ebdce0b344d29822cdecf99cb9c6b1278cf94df0270d79b22df"
+  },
+  "noHistoricalChildPIDInvented": true
+}

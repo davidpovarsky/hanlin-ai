@@ -1,0 +1,32 @@
+{
+  "readOnlyChunkCollectionFailure": {
+    "cell": "g4:214",
+    "error": "Error: {\"index\":4}",
+    "fullRawResultUnavailable": true,
+    "MacMutation": false
+  },
+  "readOnlyFullReadTruncated": {
+    "outputCharacters": 124003,
+    "parseError": "Bad control character in string literal in JSON at position74378",
+    "MacMutation": false
+  },
+  "fileURLBlockedBeforeWrite": {
+    "ok": false,
+    "error": "fetch_blocked",
+    "message": "hostname 'raw.githubusercontent.com' isn't in security.trusted_fetch_hosts. Add it there in /Users/m1/sentinelx/config.yaml (operator approval), or send the bytes directly with content_base64 (inline) or the chunked upload path (upload_init/upload_chunk/upload_complete) instead of file_url.",
+    "details": {},
+    "hub_request_id": "hreq_81d3827992d8453d"
+  },
+  "actualInlineUpload": {
+    "ok": true,
+    "mode": "single",
+    "target_path": "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/consumer-framework02-stage01/source-payload-9eb0cf17.json.gz",
+    "size": 623994,
+    "sha256": "9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14",
+    "filename": null,
+    "_notice": "You have 2 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "trustedFetchHostsChanged": false,
+  "packetBytes": 623994,
+  "packetSHA256": "9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14"
+}

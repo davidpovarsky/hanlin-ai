@@ -1,0 +1,11 @@
+--- stage01-1452/stage_consumer.py
++++ stage02/stage_consumer.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path,PurePosixPath
+ import json,hashlib,subprocess,sys,os,time,datetime,stat,gzip,base64,traceback,argparse,re,signal
+ root=Path('/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01')
+-old=root/'controller-build01';new=root/'consumer-framework02';receipt=root/'CONSUMER-FRAMEWORK02-STAGE01.json'
++old=root/'controller-build01';new=root/'consumer-framework02';receipt=root/'CONSUMER-FRAMEWORK02-STAGE02.json'
+ packet=Path('/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/consumer-framework02-stage01/source-payload-9eb0cf17.json.gz')
+ ap=argparse.ArgumentParser()
+ ap.add_argument('--root-admission-sha256',required=True)

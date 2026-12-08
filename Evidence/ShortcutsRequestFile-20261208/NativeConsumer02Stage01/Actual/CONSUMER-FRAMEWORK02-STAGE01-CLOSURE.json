@@ -1,0 +1,62 @@
+{
+  "owner": "/root/miniapps_share",
+  "observedAtUTC": "2026-12-08T09:23:49.552989+00:00",
+  "stageReceiptSHA256": "7f6abdaeaa3488284429d888d87e319a5a1e87f0c3652d223e664300a70cfb71",
+  "stageStatus": "STAGE_REFUSED_OR_PARTIAL_NOT_QUALIFIED",
+  "pid": {
+    "id": 35477,
+    "state": "ABSENT_ESRCH"
+  },
+  "pgid": {
+    "id": 35477,
+    "state": "ABSENT_ESRCH"
+  },
+  "consumerAbsent": true,
+  "stageWrittenFiles": 0,
+  "sourceNewAllocatedBytes": 0,
+  "originalControllers": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/run_phase.py",
+      "bytes": 32437,
+      "mode": 420,
+      "sha256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/RUN_CONFIG.json",
+      "bytes": 7210,
+      "mode": 420,
+      "sha256": "b45ffa5489dab683cadb7b838489e82960276c5dd838595aff46535d7e8fa29c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/owned_workers.py",
+      "bytes": 7948,
+      "mode": 420,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/resource_probe.py",
+      "bytes": 2912,
+      "mode": 420,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/phase_guard.py",
+      "bytes": 7290,
+      "mode": 420,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/prepare_native.py",
+      "bytes": 8579,
+      "mode": 420,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    }
+  ],
+  "generatorStarted": false,
+  "nativeBuildStarted": false,
+  "signingStarted": false,
+  "testsExecuted": 0,
+  "deviceAction": false,
+  "probeRerun": false,
+  "noSignalsSent": true
+}

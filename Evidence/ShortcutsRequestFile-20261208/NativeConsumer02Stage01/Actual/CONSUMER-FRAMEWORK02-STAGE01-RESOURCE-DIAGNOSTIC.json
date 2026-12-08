@@ -1,0 +1,33 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "ONE_READ_ONLY_ORIGINAL_PROBE_SAME4S_BOUND",
+  "startedAtUTC": "2026-12-08T09:24:57.478575+00:00",
+  "controllerPID": 36741,
+  "controllerPGID": 36741,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-build01/resource_probe.py",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01"
+  ],
+  "probeSHA256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+  "observerSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+  "timeoutSeconds": 4,
+  "signals": [],
+  "stageAttempted": false,
+  "generatorAttempted": false,
+  "nativeAttempted": false,
+  "consumerAbsentBefore": true,
+  "timingImplementation": "mach_absolute_time()",
+  "probePID": 36742,
+  "probePGID": 36741,
+  "returncode": 0,
+  "stdout": "{\"utc\": \"2026-12-08T09:24:57.700441+00:00\", \"ownAllocatedBytes\": 695156736, \"ownFiles\": 2353, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 7917588480, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 4956.38M  free = 1187.62M  (encrypted)\", \"swapouts\": 23883236, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4036.\\nPages active:                                 192881.\\nPages inactive:                               178856.\\nPages speculative:                             12765.\\nPages throttled:                                   0.\\nPages wired down:                             351115.\\nPages purgeable:                                 361.\\n\\\"Translation faults\\\":                    25055205676.\\nPages copy-on-write:                       597166812.\\nPages zero filled:                       15102376687.\\nPages reactivated:                         975115383.\\nPages purged:                               64956861.\\nFile-backed pages:                            165968.\\nAnonymous pages:                              218534.\\nPages stored in compressor:                   782152.\\nPages occupied by compressor:                 275391.\\nDecompressions:                           1019949517.\\nCompressions:                             1436179850.\\nPageins:                                   808271763.\\nPageouts:                                    3152072.\\nSwapins:                                    19619190.\\nSwapouts:                                   23883236.\\n\", \"uid\": 501, \"uidProcesses\": 2167, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 499, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 2996502528, \"globalProcesses\": 2385, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1615, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+  "stderr": "",
+  "timedOut": false,
+  "finishedAtUTC": "2026-12-08T09:24:57.985586+00:00",
+  "elapsedSeconds": 0.506317416,
+  "consumerAbsentAfter": true,
+  "originalProbeUnchanged": true,
+  "originalObserverUnchanged": true,
+  "probePIDState": "ABSENT_ESRCH"
+}
