@@ -1,0 +1,22 @@
+{
+  "at": 1796689207.4726026,
+  "controllerSHA256": "d93bb730d6c0839b644914beb92c7820a16b6d6805c9aa93e37f9838fd2ebc41",
+  "parentControllerSHA256": "abfd23136a75aca6e2ade330674ded997333c4d5a9e15d3d68660414aff2b007",
+  "runName": "shortcuts-apple-ui-allowonce02",
+  "change": "Only distinct admission receipt path and smaller180s overallwindow; all seven original steps and all resource/ownership/source/installed-product assertions unchanged.",
+  "maximumBurstSeconds": 180,
+  "originalXCTestMaximumAllowanceSeconds": 180,
+  "actualParentWait": "Existing min(240, deadline-now-30), so narrower wait leaves cleanup allowance; a timeout is a failure, never PASS.",
+  "expiryEpoch": 1796689626.047666,
+  "latestStartEpoch": 1796689446.047666,
+  "noSecondPlay": true,
+  "noReseedOrInstall": true,
+  "guardThresholdsUnchanged": {
+    "memoryBytes": 1879048192,
+    "diskBytes": 11811160064,
+    "processHeadroom": 330,
+    "swapGrowth": "<=0 and swapouts<=0"
+  },
+  "currentBlocker": "Checkpoint02 resourcePASS but UID2421/2666 leaves245<330 processheadroom. No launch until new actual capacity admits.",
+  "nativeExecution": "NOT_RUN"
+}
