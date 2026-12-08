@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "govulncheck-binary.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "govulncheck-binary.stdout": {
+      "sha256": "ef1a6b7b125ec82e2aeda800e46e9c3a8da5e54512a6451f84ad62abf509d5d2",
+      "sizeBytes": 991163
+    },
+    "govulncheck-binary.time": {
+      "sha256": "2ef1664dc79fe380e75a0facb4ca61221604a6a61f3a4faec96899901116570e",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck",
+    "-mode=binary",
+    "-format=json",
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/HanlinLinuxUpstreamPOC"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 0.5053958750000014,
+  "finishedAtUTC": "2026-12-08T11:58:40.682564+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:58:40.177204+00:00",
+  "timedOut": false
+}
