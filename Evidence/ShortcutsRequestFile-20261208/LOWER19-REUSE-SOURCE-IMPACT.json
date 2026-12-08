@@ -1,0 +1,59 @@
+{
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "comparisonBase": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "sourceTargets": [
+    {
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+      "beforeTree": "1b61dc9f97daec57b9fe40a9897b3c7d816f648c",
+      "afterTree": "1b61dc9f97daec57b9fe40a9897b3c7d816f648c",
+      "sourceUnchanged": true,
+      "changedFiles": [],
+      "compiledReuse": "PENDING original lower19 successful build and actual module/object/toolchain/resource/flags/single-image proof"
+    },
+    {
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+      "beforeTree": "effdac058c1349bd186693d26f0136e64a4e1a48",
+      "afterTree": "effdac058c1349bd186693d26f0136e64a4e1a48",
+      "sourceUnchanged": true,
+      "changedFiles": [],
+      "compiledReuse": "PENDING original lower19 successful build and actual module/object/toolchain/resource/flags/single-image proof"
+    },
+    {
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+      "beforeTree": "7d03aa739e3a2ea61ba3505fb8a16e5ef57e027e",
+      "afterTree": "7d03aa739e3a2ea61ba3505fb8a16e5ef57e027e",
+      "sourceUnchanged": true,
+      "changedFiles": [],
+      "compiledReuse": "PENDING original lower19 successful build and actual module/object/toolchain/resource/flags/single-image proof"
+    },
+    {
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+      "beforeTree": "4ee17e9149c1ceb61f7694345faf677fe32fe44d",
+      "afterTree": "4ee17e9149c1ceb61f7694345faf677fe32fe44d",
+      "sourceUnchanged": true,
+      "changedFiles": [],
+      "compiledReuse": "PENDING original lower19 successful build and actual module/object/toolchain/resource/flags/single-image proof"
+    },
+    {
+      "targetPath": "Packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore",
+      "beforeTree": "4f3982a24fa35fc94490583ccb684e4a5e627956",
+      "afterTree": "4f3982a24fa35fc94490583ccb684e4a5e627956",
+      "sourceUnchanged": true,
+      "changedFiles": [],
+      "compiledReuse": "PENDING original lower19 successful build and actual module/object/toolchain/resource/flags/single-image proof"
+    },
+    {
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "beforeTree": "480827ba64e002e551dab055d5594bfde24d78af",
+      "afterTree": "1b3863919204b946c54b1c1c61e112229fa488ce",
+      "sourceUnchanged": false,
+      "changedFiles": [
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift"
+      ],
+      "compiledReuse": "PENDING original lower19 successful build and actual module/object/toolchain/resource/flags/single-image proof"
+    }
+  ],
+  "logicalReuseCandidate": "Five original target source trees unchanged. Rebuild full original HanlinScriptExtensions target including the new helper. Do not slice production source or insert a stub target. Any reuse must reference actual successful lower19 objects/modules, preserve original package identity and source/ABI/resource flags, remove replaced modules/objects from retained archive and produce one dynamic image.",
+  "nativeDispatch": "NONE",
+  "lower19CompiledResults": "NOT_YET_REVIEWED"
+}

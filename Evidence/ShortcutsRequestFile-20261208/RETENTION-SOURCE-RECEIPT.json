@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "reviewer": "/root/miniapps_share",
+  "scope": "READ_ONLY original artifact/installed/Inbox/receipt lifetime trace",
+  "sourceHashes": {
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "a3f641de8be0bea3dc0dfa204c17c9ab41ee36604ecd0d00fcd88c823d74c72f"
+  },
+  "findings": "No existing request artifact purge; separate installed-store uninstall and visibility-only Inbox removal do not erase artifact bytes. Generic artifact namespace and nonlocked storeArtifact require explicit ownership/publication fencing before deletion.",
+  "nativeTestsExecuted": 0,
+  "productionChanges": 0,
+  "noteSHA256": "80ec7bc626dc8630815f4d2ff023648fe6b1c9fb80c33e5e095c55be5462443f"
+}
