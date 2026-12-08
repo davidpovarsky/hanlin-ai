@@ -1,0 +1,12 @@
+{
+  "atUTC": "2026-12-08T02:24:40.627916+00:00",
+  "priorCheck": "Stopped before commit on the original generator's whitespace-only empty dependency-list line13 in nonshipping SchemaValidationOnly.swift.",
+  "preservedExactGeneratedBytes": true,
+  "selectedManifestSHA256": "8c6e2223a2938baafd86f0518c823b456ba2f0f131571c1b101d585fb2362cb1",
+  "formattingExemptions": [
+    "Raw unified-diff context bytes",
+    "Evidence/NativeOutputSchema-20261208/Graph/SchemaValidationOnly.swift line13: original generator emits indentation for empty dependencies"
+  ],
+  "checked": "Shipping root Package.swift, generated provenance JSON, source replay/control files, docs and JSON evidence. No source/assertion/native acceptance gate weakened.",
+  "rawNativeStderr": "Explicit force-add only the two required actual native stderr logs excluded by repository global log ignore."
+}

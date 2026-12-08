@@ -5,6 +5,7 @@
   "applicationSourceCount": 761,
   "selectedProducts": null,
   "products": [
+    "HanlinSchemaValidation",
     "HanlinHostContracts",
     "HanlinAgentCore",
     "HanlinPersistenceAdapters",
@@ -65,7 +66,7 @@
     "TorahLibraryKit",
     "HanlinApplication"
   ],
-  "targets": 131,
+  "targets": 133,
   "localPackageEdgesRemaining": 3,
   "localPackageEdgesInClosure": 5,
   "retainedPackages": [
@@ -141,8 +142,8 @@
     }
   ],
   "inputs": {
-    "Packages/HanlinAgentSDK/Package.swift": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
-    "Packages/HanlinAppExtensionsSDK/Package.swift": "fbf0df7814f21c111ee10c2d92da83458dd40a120ff3abb332dce48c9b006ae8",
+    "Packages/HanlinAgentSDK/Package.swift": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+    "Packages/HanlinAppExtensionsSDK/Package.swift": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
     "Packages/HanlinExpoNativeAPI/Package.swift": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
     "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
     "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",

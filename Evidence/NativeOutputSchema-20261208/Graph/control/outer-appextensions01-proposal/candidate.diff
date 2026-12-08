@@ -1,0 +1,40 @@
+--- outer-admission03/run.py
++++ outer-appextensions01/run.py
+@@ -3,8 +3,8 @@
+ controller=root/'controller/run_native.py'
+ assert os.getuid()==501 and os.geteuid()==501
+ assert hashlib.sha256(controller.read_bytes()).hexdigest()=='ded3af704779d5ade43db64270bc8c88aa04d9a85fc399a18235e23bd1cdff41'
+-launch=root/'AGENT01-LAUNCH.json';assert not launch.exists()
+-admission=root/'outer-admission03';admission.mkdir(exist_ok=False)
++launch=root/'APPEXTENSIONS01-LAUNCH.json';assert not launch.exists()
++admission=root/'outer-appextensions01';admission.mkdir(exist_ok=False)
+ helpers=[]
+ def read_command(argv):
+  record={'argv':argv,'startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'timeoutSeconds':3}
+@@ -57,13 +57,13 @@
+  pre['notReturnedByTargetedRead']=[r[0] for r in selected if r[0] not in seen]
+  # Missing selected rows do not prove peer closure; no foreign process is signalled.
+ pre['readHelpers']=helpers
+-(root/'AGENT01-PROCESS-ADMISSION.json').write_text(json.dumps(pre,indent=2)+'\n')
+-argv=['/usr/bin/python3',str(controller),'--phase','agent','--peer-reserve-bytes',str(14*1024**3)]
+-receipt={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'owner':'/root/shortcuts_source','phase':'agent01','sourceCommit':'61d240f80db8178e56202ef9827e338af687ec53','argv':argv,'controllerSHA256':hashlib.sha256(controller.read_bytes()).hexdigest(),'authorization':'Root admitted one agent01 only after exact source/control review; appextensions01 remains separate.','nativeProductBuild':False,'resolve':False,'simulator':False,'status':'LAUNCHING'}
++(root/'APPEXTENSIONS01-PROCESS-ADMISSION.json').write_text(json.dumps(pre,indent=2)+'\n')
++argv=['/usr/bin/python3',str(controller),'--phase','appextensions','--peer-reserve-bytes',str(14*1024**3)]
++receipt={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'owner':'/root/shortcuts_source','phase':'appextensions01','sourceCommit':'61d240f80db8178e56202ef9827e338af687ec53','argv':argv,'controllerSHA256':hashlib.sha256(controller.read_bytes()).hexdigest(),'authorization':'Root accepted agent01 evidence and admitted one appextensions01 after exact source/control review; no further phase is admitted.','nativeProductBuild':False,'resolve':False,'simulator':False,'status':'LAUNCHING'}
+ launch.write_text(json.dumps(receipt,indent=2)+'\n')
+ child=None;start=time.clock_gettime(time.CLOCK_MONOTONIC)
+ try:
+- with (root/'agent01-controller.stdout.log').open('xb') as out,(root/'agent01-controller.stderr.log').open('xb') as err:
++ with (root/'appextensions01-controller.stdout.log').open('xb') as out,(root/'appextensions01-controller.stderr.log').open('xb') as err:
+   child=subprocess.Popen(argv,cwd=root,stdout=out,stderr=err,start_new_session=True)
+   receipt['controllerPID']=child.pid;receipt['controllerPGID']=os.getpgid(child.pid);assert receipt['controllerPGID']==child.pid
+   launch.write_text(json.dumps(receipt,indent=2)+'\n')
+@@ -84,7 +84,7 @@
+   except OSError as e:receipt['controllerGroupState']='ABSENT_ESRCH' if e.errno==3 else 'INDETERMINATE_EPERM' if e.errno==1 else 'ERROR_'+str(e.errno)
+  receipt['finishedAtUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  receipt['elapsedSeconds']=time.clock_gettime(time.CLOCK_MONOTONIC)-start
+- result=root/'execution-agent01/RESULT.json'
++ result=root/'execution-appextensions01/RESULT.json'
+  if result.exists():
+   receipt['resultPath']=str(result);receipt['resultSHA256']=hashlib.sha256(result.read_bytes()).hexdigest();receipt['resultStatus']=json.loads(result.read_text()).get('status')
+  receipt['status']='TERMINAL_REQUIRES_RECEIPT_REVIEW'

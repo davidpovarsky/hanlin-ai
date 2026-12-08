@@ -1,0 +1,231 @@
+{
+  "atUTC": "2026-12-08T02:24:40.640304+00:00",
+  "scope": "Exact Git graph packet, excluding this self-manifest; two original package evaluations, no root/source native compilation or tests.",
+  "files": [
+    {
+      "path": "GENERATION.json",
+      "bytes": 8409,
+      "sha256": "5f65f3e756ddd7bb210f625e8f3e15f448f3cb7abb9f8e654b8935567ca57ed4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6269,
+      "sha256": "7efb03e74a3a06820b8d072972d3bfda11e289f8b881d9e266cdd03b6d2ae04f"
+    },
+    {
+      "path": "ROOT-REVIEW.json",
+      "bytes": 6052,
+      "sha256": "f0299e6d358b2d2aeb4ffe90f373bafc44e9a45546d16cff557f309d1a5f74c0"
+    },
+    {
+      "path": "SchemaValidationOnly.swift",
+      "bytes": 1405,
+      "sha256": "8c6e2223a2938baafd86f0518c823b456ba2f0f131571c1b101d585fb2362cb1"
+    },
+    {
+      "path": "VALIDATION-SCOPE.json",
+      "bytes": 869,
+      "sha256": "d2ae945caca39e16667690b7d3af5c8e683262429a06882fe57f39bd675e7e21"
+    },
+    {
+      "path": "control/PLAN.md",
+      "bytes": 5221,
+      "sha256": "c51566346edef5486cdb4bc8eb8969cfe3f093090fd58582960da29c291f8b70"
+    },
+    {
+      "path": "control/SOURCE-MANIFEST.json",
+      "bytes": 515,
+      "sha256": "abd8bc8be85ba36f61bd2fcc45c471d5f3e2956d6e3428689e75499171c36008"
+    },
+    {
+      "path": "control/native-controller/RUN_CONFIG.json",
+      "bytes": 673,
+      "sha256": "dc7433ed09d6b21ab247cfe0e6859fafee0344dcd6902fdbdef7a67b77970251"
+    },
+    {
+      "path": "control/native-controller/phase_guard.py",
+      "bytes": 5476,
+      "sha256": "3c86e829f53ed87cb8823a4a4d2d2dd3e93adf7573ee694c652ca015733d409c"
+    },
+    {
+      "path": "control/native-controller/resource_probe.py",
+      "bytes": 1496,
+      "sha256": "ac84021621eca5f1797f26ade8d0f21ecfb00537c55d922b5427252fab692934"
+    },
+    {
+      "path": "control/native-controller/run_native.py",
+      "bytes": 10534,
+      "sha256": "ded3af704779d5ade43db64270bc8c88aa04d9a85fc399a18235e23bd1cdff41"
+    },
+    {
+      "path": "control/outer-admission02-proposal/PLAN.md",
+      "bytes": 2001,
+      "sha256": "bd64bae60e71d864fd91513db5c16cd6e4c8cbb825ed71f8f2686f7991482061"
+    },
+    {
+      "path": "control/outer-admission02-proposal/PREPARATION.json",
+      "bytes": 1304,
+      "sha256": "4a64510d08b261bf5d2203d9ba4f877ba7a31dace40f19d02d89e5d83b7fffba"
+    },
+    {
+      "path": "control/outer-admission02-proposal/candidate.diff",
+      "bytes": 4851,
+      "sha256": "96e314a88ba2b9717e35962af3adf3b6c2f8ff2266505ed55367b03825e0c8dc"
+    },
+    {
+      "path": "control/outer-admission02-proposal/run.py",
+      "bytes": 5924,
+      "sha256": "e7d816b13335b10dd899825800bb5b99beb54aa5eda151601ead44db7eb8e39b"
+    },
+    {
+      "path": "control/outer-admission03-proposal/PLAN.md",
+      "bytes": 2276,
+      "sha256": "50e430c6fb27f8047818096d682274b278ca2c13f5793e7003d96dcd0e643c22"
+    },
+    {
+      "path": "control/outer-admission03-proposal/PREPARATION.json",
+      "bytes": 2230,
+      "sha256": "49231aa7b0cd6333065e6450d9d871d0d49aeef74b201797b276efdda7b66216"
+    },
+    {
+      "path": "control/outer-admission03-proposal/candidate.diff",
+      "bytes": 4117,
+      "sha256": "a9c2128b57b02d11af5d8f1e3cd1d0822eb9b3e07786c0c41f28ad8304f30b45"
+    },
+    {
+      "path": "control/outer-admission03-proposal/run.py",
+      "bytes": 6150,
+      "sha256": "624d1f16e623ad196adb2ccb6ad102bb622b0091b8b07cc078fabbfbb1bafe56"
+    },
+    {
+      "path": "control/outer-appextensions01-proposal/PLAN.md",
+      "bytes": 1214,
+      "sha256": "7ec10db15eabe37526c848c08b3579386be8fc2d9e887c220e7c564779ef4eb5"
+    },
+    {
+      "path": "control/outer-appextensions01-proposal/PREPARATION.json",
+      "bytes": 1600,
+      "sha256": "c23e169f4f48bfe896b90e30aa7e6b3a16ade98e3027cffb4426e3c5d51151bf"
+    },
+    {
+      "path": "control/outer-appextensions01-proposal/candidate.diff",
+      "bytes": 3624,
+      "sha256": "c84ed9e1239baa2ef8456e8a8afa61404eb0aea393305a2eaaeb076688183e07"
+    },
+    {
+      "path": "control/outer-appextensions01-proposal/run.py",
+      "bytes": 6239,
+      "sha256": "be32d8c49772d174c39c859479d179b57e6211fdb87544f0a8e17feee7f9675d"
+    },
+    {
+      "path": "native/agent01/PREFLIGHT.json",
+      "bytes": 3466,
+      "sha256": "59f97159a3b3f967ab6fcbb6ed4c7c0f8b4c50377f474b66f8915d910c9dcd9c"
+    },
+    {
+      "path": "native/agent01/RESULT.json",
+      "bytes": 8452,
+      "sha256": "3682b2c34f6319b4836c1169f44bb825784d5e65ecc7f38ebde81fdcd127e5fc"
+    },
+    {
+      "path": "native/agent01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5"
+    },
+    {
+      "path": "native/agent01/TRANSFER.json",
+      "bytes": 4115,
+      "sha256": "54d0cfa6c422f790f60d5900ef2b23a77ffb1fb2f806b8b56e7ef85a1a3ec0cb"
+    },
+    {
+      "path": "native/agent01/dump-package.json",
+      "bytes": 11778,
+      "sha256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e"
+    },
+    {
+      "path": "native/agent01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "848111c4917d70ba84b0da6a04395fd627dbaf69c2208d3fafb53ac2a175e966"
+    },
+    {
+      "path": "native/appextensions01/PREFLIGHT.json",
+      "bytes": 3468,
+      "sha256": "4da96ac30e5a22d7482ced204f6daf9ef99030972b3be33b8b3e055f1d4e0b61"
+    },
+    {
+      "path": "native/appextensions01/RESULT.json",
+      "bytes": 8512,
+      "sha256": "897ef85628a8ec61cc52be43ee70a599a39cb70b219e5cb55c7503606089b5d3"
+    },
+    {
+      "path": "native/appextensions01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5"
+    },
+    {
+      "path": "native/appextensions01/TRANSFER.json",
+      "bytes": 4331,
+      "sha256": "d9266c5c9e1b15d4d31099b721376d45df53c4d9a33728fead94ebb4da8f1692"
+    },
+    {
+      "path": "native/appextensions01/dump-package.json",
+      "bytes": 12548,
+      "sha256": "f6c757b73f0f9ba4f3d17bc3b19f43e3d3ff9df51bf5eb478afcd049acdf349f"
+    },
+    {
+      "path": "native/appextensions01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "9a022328d059be583a1b469c079c379adaa4096c42151864c127fd6df352511a"
+    },
+    {
+      "path": "peer-review/ACTUAL-NATIVE-INPUTS-02.json",
+      "bytes": 2285,
+      "sha256": "a782bdec58ecb5cbb27e8f4b4ddef1a95c4e3e88a85b6465e64453051d249ec3"
+    },
+    {
+      "path": "peer-review/GENERATED-OUTPUT-REVIEW.json",
+      "bytes": 2562,
+      "sha256": "63fa1ae56a2ac97895c39096a0c1908f4cfcf3dfc460b1ca775e271352074b70"
+    },
+    {
+      "path": "peer-review/ORIGINAL-NATIVE-INPUTS.json",
+      "bytes": 6394,
+      "sha256": "301fd95b0a615ab69ce3253aa65fa943c1dc6daace83151e8e2ab7296200ea98"
+    },
+    {
+      "path": "peer-review/READ-ONLY-AUDIT.json",
+      "bytes": 23561,
+      "sha256": "39e0c4826a31d2deabc0bba41cfa1a22d86bfe6c2e750feda6e4dc5baa91f7e5"
+    },
+    {
+      "path": "peer-review/REVIEW-7af60ad8.json",
+      "bytes": 4291,
+      "sha256": "60254611403b90d8acd9982225dafb221b14cc83e84c62329a8903eee0f4170c"
+    },
+    {
+      "path": "peer-review/REVIEW-d9983d39.json",
+      "bytes": 3926,
+      "sha256": "ed957a3f4624047f3bb5dd85e439b341d704c1383bb20d0cec3b1fe34a85168a"
+    },
+    {
+      "path": "replay_original_generator.py",
+      "bytes": 11742,
+      "sha256": "d9983d3929938f410766675e12d7cd786e3773773e3fce9d2b2eb0f04c2013b6"
+    },
+    {
+      "path": "review-candidates/candidate01-to02.diff",
+      "bytes": 979,
+      "sha256": "4039d530c0627d71243c49c432ee58d6bce9318b167b090e2c91bc1b4ece28c3"
+    },
+    {
+      "path": "review-candidates/replay-candidate01.py",
+      "bytes": 11526,
+      "sha256": "7af60ad8240fc603211e4e27559f339636c0e638a138060dcf3e583328f34f3a"
+    },
+    {
+      "path": "schema-validation-only-manifest.json",
+      "bytes": 2960,
+      "sha256": "f30ea106665fde33ca5efc400c0df8e988f1976f7bc4fc4c294056c66691279c"
+    }
+  ]
+}

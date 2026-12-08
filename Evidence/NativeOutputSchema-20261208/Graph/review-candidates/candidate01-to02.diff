@@ -1,0 +1,16 @@
+--- candidate01/replay.py
++++ candidate02/replay.py
+@@ -86,10 +86,13 @@
+     raw = (source / "dump-package.json").read_bytes()
+     value = json.loads(raw)
+     path = "Packages/" + package + "/Package.swift"
++    assert result["owner"] == "/root/shortcuts_source"
+     assert result["sourceCommit"] == COMMIT and result["phase"] == phase
+     assert result["status"] == "NATIVE_MANIFEST_DUMP_COMPLETED_REQUIRES_SCOPE_REVIEW"
+     assert result["guardianExit"] == 0 and not result["errors"] and result["originalSourceUnchanged"]
+     guard = result["guardianResult"]
++    for identity_field in ["owner", "sourceCommit", "phase", "runUUID"]:
++        assert guard[identity_field] == result[identity_field], (phase, identity_field)
+     assert guard["childReturnCode"] == 0 and guard["status"] == "CHILD_FINISHED_GROUP_ABSENT"
+     assert guard["finalGroupState"] == "ABSENT_ESRCH" and guard["terminationReason"] is None
+     assert not guard["signals"] and not guard.get("error")

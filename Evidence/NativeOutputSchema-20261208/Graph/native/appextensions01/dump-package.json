@@ -1,0 +1,681 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "defaultLocalization" : null,
+  "dependencies" : [
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinagentsdk",
+          "path" : "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinAgentSDK",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinplatform",
+          "path" : "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinPlatform",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinpresentationsdk",
+          "path" : "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinPresentationSDK",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinexporuntime",
+          "path" : "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinExpoRuntime",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name" : "HanlinAppExtensionsSDK",
+  "packageKind" : {
+    "root" : [
+      "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinAppExtensionsSDK"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+    {
+      "options" : [
+
+      ],
+      "platformName" : "ios",
+      "version" : "27.0"
+    },
+    {
+      "options" : [
+
+      ],
+      "platformName" : "macos",
+      "version" : "26.0"
+    }
+  ],
+  "products" : [
+    {
+      "name" : "HanlinShareExtensionUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinShareExtensionUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinMiniAppShareUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinMiniAppShareUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinNotificationExtension",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinNotificationExtension"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinTranslationUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinTranslationUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinKeyboardUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinKeyboardUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinNotificationContentUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinNotificationContentUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "HanlinCameraCaptureUI",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "HanlinCameraCaptureUI"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : [
+    "6"
+  ],
+  "targets" : [
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinNotificationExtension",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinNotificationExtensionTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinMiniAppShareUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinShareExtensionUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptStore",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptExtensions",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinRichUI",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPresentationKit",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinMiniAppShareUITests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinCameraCaptureUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinExtensionContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptStore",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinLocalization",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinShareExtensionUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinShareExtensionUI",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "HanlinTranslationUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinExtensionContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptStore",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptExtensions",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinLocalization",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinRichUI",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPresentationKit",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinMiniAppShareUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinExtensionContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptExtensions",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinNotificationExtension",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinTranslationUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptExtensions",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinExtensionContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinKeyboardUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "HanlinTranslationUI",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptExtensions",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinExtensionContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinNotificationContentUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinSchemaValidation",
+            "HanlinAgentSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinExpoWidgetNative",
+            "HanlinExpoRuntime",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinExtensionContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptExtensions",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinScriptUI",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinChatCore",
+            "HanlinPlatform",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinChatUI",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPresentationKit",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinLocalization",
+            "HanlinPresentationSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "HanlinTranslationUI",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "6.2.0"
+  },
+  "traits" : [
+
+  ]
+}

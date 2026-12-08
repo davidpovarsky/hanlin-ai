@@ -1,0 +1,94 @@
+{
+  "atUTC": "2026-12-08T02:08:10.712875+00:00",
+  "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+  "status": "ALL_12_BYTE_HASH_MODE_MATCH",
+  "compressedSHA256": "37a733b10d36ebd7416baed8edc526d1918d7b259e189f295087f37e52cbbce7",
+  "compressedBytes": 11228,
+  "privateEnvironmentSpecIncluded": false,
+  "files": [
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-agent01/PREFLIGHT.json",
+      "path": "execution-agent01/PREFLIGHT.json",
+      "bytes": 3466,
+      "sha256": "59f97159a3b3f967ab6fcbb6ed4c7c0f8b4c50377f474b66f8915d910c9dcd9c",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-agent01/RESULT.json",
+      "path": "execution-agent01/RESULT.json",
+      "bytes": 8452,
+      "sha256": "3682b2c34f6319b4836c1169f44bb825784d5e65ecc7f38ebde81fdcd127e5fc",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-agent01/TOOLCHAIN.json",
+      "path": "execution-agent01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-agent01/dump-package.json",
+      "path": "execution-agent01/dump-package.json",
+      "bytes": 11778,
+      "sha256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-agent01/dump-package.stderr.log",
+      "path": "execution-agent01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "848111c4917d70ba84b0da6a04395fd627dbaf69c2208d3fafb53ac2a175e966",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/AGENT01-LAUNCH.json",
+      "path": "execution-agent01/outer/AGENT01-LAUNCH.json",
+      "bytes": 1196,
+      "sha256": "e7fe4b1835d254bb08f6928a30c95ca0ddb55ee3bd82c877247fb42030859d23",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/AGENT01-PROCESS-ADMISSION.json",
+      "path": "execution-agent01/outer/AGENT01-PROCESS-ADMISSION.json",
+      "bytes": 2524,
+      "sha256": "1d5a7eaa427d1cba7912532289d20abc92d4f2d7a713cb3f788cdedcdb196006",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/agent01-controller.stdout.log",
+      "path": "execution-agent01/outer/agent01-controller.stdout.log",
+      "bytes": 1077,
+      "sha256": "b09a6f9eb9773ab3c1e89494962e61d1d257dcd89022e4c00e4d3f41cf989ea7",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/agent01-controller.stderr.log",
+      "path": "execution-agent01/outer/agent01-controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/outer-admission03/READ-HELPERS.json",
+      "path": "execution-agent01/outer/outer-admission03/READ-HELPERS.json",
+      "bytes": 1554,
+      "sha256": "8936801d8a48b12ec41ab55bfbfce4ac398ec47b70353a11783b6149b11f25c9",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/outer-admission03-proposal/STAGING.json",
+      "path": "execution-agent01/outer/outer-admission03-proposal/STAGING.json",
+      "bytes": 629,
+      "sha256": "a9b97c068e37f91dcee32dd7f28b8925d0fa55cbcc89752c2da7cc02de85bcdc",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/SOURCE-MANIFEST.json",
+      "path": "execution-agent01/outer/SOURCE-MANIFEST.json",
+      "bytes": 515,
+      "sha256": "abd8bc8be85ba36f61bd2fcc45c471d5f3e2956d6e3428689e75499171c36008",
+      "mode": 420
+    }
+  ]
+}
