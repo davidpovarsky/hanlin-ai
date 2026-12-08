@@ -1,0 +1,17 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE",
+  "source_commit": "414127e4b8eaa515632e709067eda7f593628fa0",
+  "scope": "closed canonical standalone POC executable, exact consumer source and raw evidence only",
+  "remote": "dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/canonical-414127e4b/closed-canonical-poc-414127e4b.zip",
+  "bytes": 16801273,
+  "sha256": "22569f11eedce5ecd607a69763d99e2871c847d6b8ede364b6685e989fe8cb22",
+  "restored_binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+  "initial_failure": "Google Drive403 RATE_LIMIT_EXCEEDED; one bounded immutable retry succeeded",
+  "local_deleted": false,
+  "source_snapshot": "/Users/m1/builds/hanlin-linux-poc-ff770f81/closed-canonical-poc-414127e4b",
+  "receipts": {
+    "archive-put-receipt.json": "87020e1abbce40a3a49172d0e3750778461e1136ca65869bf789f650d51046ae",
+    "archive-put-retry1-receipt.json": "1c9b38c413decfba842474e037d070e1b87623ca25fed6ea67caa60d8d3c214f",
+    "archive-restore-receipt.json": "8a3e5da986616b890916dd577ad25d079c445b48baa52c0b082f9b5400fef950"
+  }
+}
