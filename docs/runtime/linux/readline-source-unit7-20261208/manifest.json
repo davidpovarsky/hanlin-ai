@@ -1,0 +1,55 @@
+{
+  "actualSourceCollection": "NOT_RUN",
+  "fileCount": 9,
+  "files": [
+    {
+      "bytes": 3406,
+      "path": "README.md",
+      "sha256": "21b263c866cc667f4b94ebfb92b6cd7a2fed5acda8a22a587bfd18e8e52feec5"
+    },
+    {
+      "bytes": 26548,
+      "path": "adapt_unit5.py",
+      "sha256": "cadadd6a1d2e2def701fda124c2933bdf00c4bb1e9eef4ac2ce2466dedfdb138"
+    },
+    {
+      "bytes": 30028,
+      "path": "collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    {
+      "bytes": 11835,
+      "path": "collector-delta.patch",
+      "sha256": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+    },
+    {
+      "bytes": 7776,
+      "path": "plan.json",
+      "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+    },
+    {
+      "bytes": 570,
+      "path": "preparation-observation.json",
+      "sha256": "c8a3ac8869c3684d495f58b814485641c9252d28567c83ef781fb9d98c79bf83"
+    },
+    {
+      "bytes": 2787,
+      "path": "reference-bindings.json",
+      "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+    },
+    {
+      "bytes": 3521,
+      "path": "reuse-analysis.json",
+      "sha256": "895c2f302af98b0feedda1538432a7dd87eec43a95bf5b53d56ee8da00b13279"
+    },
+    {
+      "bytes": 4500,
+      "path": "source-scope.json",
+      "sha256": "c17566abfcbce51078f3903a133dbf4779c8591f1172b3765cc246b397957481"
+    }
+  ],
+  "networkRequests": 0,
+  "schema": 1,
+  "scope": "UNIT7 source preparation only; this manifest excludes itself.",
+  "totalBytes": 90971
+}
