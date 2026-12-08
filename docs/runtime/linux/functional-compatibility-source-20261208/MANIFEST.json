@@ -1,5 +1,6 @@
 {
   "base": "7faee0aa2602e6c4d00bfa0b3475799abd24bafe",
+  "codeFreezeCommit": "181dd383930693f38ac7d0f995324f30c1f72f63",
   "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
   "files": [
     {
@@ -73,6 +74,11 @@
       "sha256": "3f9aaba92c52b41d6ba1e74639ea7bce06536a0e27302093fe84fe7123b72068"
     },
     {
+      "bytes": 3996,
+      "path": "cli-references/identity-extraction-reference-receipts.json",
+      "sha256": "40da40ae589335862ea7111ca7522a1598f4e7b5f17063e62788fc57754de0d8"
+    },
+    {
       "bytes": 201,
       "path": "cli-references/initial-license-reference-404.json",
       "sha256": "6b15561ac830934f123369fc14e934d3c673ff808752901be7c9d299b13120f1"
@@ -128,6 +134,11 @@
       "sha256": "c3c62362e1629e4672d44529315cc90356c84184ebddbb01f550907ee076d94e"
     },
     {
+      "bytes": 2401,
+      "path": "cli-references/original/src/apk_extract.h",
+      "sha256": "2c1a940dfc5333e46f3b77601076b72c6d28fa876705b8e96d943f29ad9fa242"
+    },
+    {
       "bytes": 5607,
       "path": "cli-references/original/src/app_add.c",
       "sha256": "86783ad74977093c756311251296e456e0755625d9bb90cc11a974b081fd7509"
@@ -156,6 +167,11 @@
       "bytes": 106559,
       "path": "cli-references/original/src/database.c",
       "sha256": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4"
+    },
+    {
+      "bytes": 11980,
+      "path": "cli-references/original/src/extract_v2.c",
+      "sha256": "52e2bf1306cf45d55632742f5a6da96e8d2ede47cb92bee50aecb54df5625e90"
     },
     {
       "bytes": 5367,
@@ -223,6 +239,11 @@
       "sha256": "486790fa7691d216412c9af7735eaf980eb143f0d4c8d3c2806095e781d5e119"
     },
     {
+      "bytes": 3636,
+      "path": "cli-references/src__apk_extract.h.api.json",
+      "sha256": "1ab89e0e8232656f363851260464dd58b2538ddf00ec69bbc0c6065e80ff83ac"
+    },
+    {
       "bytes": 7900,
       "path": "cli-references/src__app_add.c.api.json",
       "sha256": "a40fe58ddd40276f2483d7cb6e386e520661caa9ca27146c3bcdde63b92bd175"
@@ -251,6 +272,11 @@
       "bytes": 142508,
       "path": "cli-references/src__database.c.api.json",
       "sha256": "15719f02c8ef73240c633390d099a14cd8a98c2bfcd946f4817448ce092010c1"
+    },
+    {
+      "bytes": 16407,
+      "path": "cli-references/src__extract_v2.c.api.json",
+      "sha256": "707d704b8f815f4bb42feab3263951e98e19665518c42511607a99c939151458"
     },
     {
       "bytes": 7596,
@@ -288,6 +314,11 @@
       "sha256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921"
     },
     {
+      "bytes": 1781,
+      "path": "launch-preflight-r1.json",
+      "sha256": "367185d0aa983777b0343b3ce0cc5523893d0bce77b9694234d8b2c75025c30e"
+    },
+    {
       "bytes": 987,
       "path": "metadata-qualification-final.json",
       "sha256": "37a0980ad9c2fa8e9726a17450861659ff753c198fca3b3e58b98a6701dd4c8f"
@@ -306,6 +337,61 @@
       "bytes": 862,
       "path": "metadata-qualification-r3.json",
       "sha256": "f536750d801cdea282c3e65ba841cf1b9c491eac254a11a8e964453c9305dd26"
+    },
+    {
+      "bytes": 1989,
+      "path": "peer-review/closed/frozen-review-manifest.json",
+      "sha256": "17490b7dc4129554373f4b5167ea75b25d16566664d02cb81c2564be1ad62442"
+    },
+    {
+      "bytes": 17398,
+      "path": "peer-review/closed/frozen-source-review.json",
+      "sha256": "c5ca8221f202339432db97d606542b548b3eb8f18f1a6fa8e8e116ae9511af3c"
+    },
+    {
+      "bytes": 2084,
+      "path": "peer-review/frozen-read-observations/apkVendorParity.json",
+      "sha256": "2600963a27f2d1ed3995dea5d71b70a495abba4b1a8cce882244092dd2f6b260"
+    },
+    {
+      "bytes": 28716,
+      "path": "peer-review/frozen-read-observations/compatFinalEvidence1.json",
+      "sha256": "f5e29b61ab812977dced794e6f5b0702143cdd5e75c3e99476703db829ecf736"
+    },
+    {
+      "bytes": 15123,
+      "path": "peer-review/frozen-read-observations/compatFinalReadGuard.json",
+      "sha256": "6f9886f9a432ae0c426b35a9575f2020e15b16af1218476fbd67cc92c2414385"
+    },
+    {
+      "bytes": 33192,
+      "path": "peer-review/frozen-read-observations/compatFixtureIdentityRead.json",
+      "sha256": "a1c902575cf2703ae000dc919c4e67ebe7f8e5e4f8cf63d6df994a327f0fe8e4"
+    },
+    {
+      "bytes": 16574,
+      "path": "peer-review/frozen-read-observations/compatFrozenBindings.json",
+      "sha256": "12350c60969b02e1f157f9abc35ac72bbe61ebb383cdd70d9e052b36ebcd68ae"
+    },
+    {
+      "bytes": 11576,
+      "path": "peer-review/frozen-read-observations/compatIdentityReferenceRead.json",
+      "sha256": "a8248e3a974d6643d580838096f10d6d782e9ba971c9368636b0ecabbbe6ae2b"
+    },
+    {
+      "bytes": 18795,
+      "path": "peer-review/frozen-read-observations/compatQueryFetchRead.json",
+      "sha256": "ab61ea49e6157e6ef2c115ec89cfe5909be146bfbb3fa5edffa18fd9b52a444e"
+    },
+    {
+      "bytes": 3829,
+      "path": "peer-review/frozen-read-observations/compatQueryWorldClosure.json",
+      "sha256": "4ee5570f32225bc0190003981ec7c3a707a4a110d014808e28abff460f81505a"
+    },
+    {
+      "bytes": 26421,
+      "path": "peer-review/frozen-read-observations/compatSwiftPreFreeze.json",
+      "sha256": "0ba4edbc04a3e59019b94b175706db38d61ddc133209ce4f9a8d3632f89d867d"
     },
     {
       "bytes": 1308,
@@ -331,5 +417,6 @@
   "owner": "upstream_gate",
   "schema": 1,
   "scope": "source-only ordinary package/tool fixture; no native execution or package download",
+  "supplementUTC": "2026-12-08T17:46:02.244398+00:00",
   "timeUTC": "2026-12-08T17:38:14.761828+00:00"
 }
