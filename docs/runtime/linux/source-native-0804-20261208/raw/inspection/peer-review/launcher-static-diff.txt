@@ -1,0 +1,118 @@
+{
+  "oldSHA256": "b4b7c1bae899de8340b7fdff4a77ec44cd5d152ade9b9a3dee75e7401d67fc75",
+  "newSHA256": "a1a1a333de21a364484119f20635a4053b3a28b32e6536b35d700e31725e64c5",
+  "unchangedFunctions": [
+    "utc",
+    "write",
+    "process_snapshot",
+    "owned_processes",
+    "terminate_owned",
+    "observe",
+    "interrupted"
+  ],
+  "changedFunctions": [
+    "execute",
+    "helper"
+  ]
+}
+--- proven0801
++++ frozen0804r2
+@@ -13,14 +13,16 @@
+ import tarfile
+ import time
+ 
+-ROOT = Path('/Users/m1/builds/hanlin-linux-native-ci3-ff770f81')
+-CONTROL = Path('/Users/m1/builds/hanlin-linux-native-continuation-source-ff770f81')
+-SOURCE, OUTPUT = ROOT / 'source', ROOT / 'evidence/native-r2'
++ROOT = Path('/Users/m1/builds/hanlin-linux-native-0804-ff770f81')
++CONTROL = ROOT / 'source'
++SOURCE, OUTPUT = ROOT / 'upstream-source', ROOT / 'evidence/native-r2'
+ HELPER = CONTROL / 'Scripts/Runtime/swipterm-source-poc.py'
+ SPEC = ROOT / 'local-spec-r2.json'
+ RSS_CAP = 6 * 1024**3
+-OWN_STORAGE_CAP = 6 * 1024**3
+-FREE_DISK_FLOOR = 12 * 1024**3
++OWN_STORAGE_CAP = 3 * 1024**3
++FREE_DISK_FLOOR = 6 * 1024**3
++CAPACITY_PLAN = ROOT / 'capacity-plan-r2.json'
++CAPACITY_PLAN_SHA256 = 'cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d'
+ START = time.monotonic()
+ ALL_LIMIT = 2400
+ 
+@@ -53,7 +55,7 @@
+     if name != 'AARCHMRS_DIR':
+         (ROOT / relative).mkdir(parents=True, exist_ok=True)
+ env['DEVELOPER_DIR'] = subprocess.check_output(['xcode-select', '-p'], text=True, timeout=10).strip()
+-write(ROOT / 'environment-r2.json', {
++write(ROOT / 'environment.json', {
+     'kind': 'local-native-continuation', 'allowlistedChildEnvironment': env,
+     'homeUnchanged': env['HOME'] == os.environ['HOME'],
+     'githubJobIdentityVariablesPassed': [], 'tokenCredentialVariablesPassed': [],
+@@ -206,7 +208,7 @@
+                        observations=observations, stdout=str(stdout_path), stderr=str(stderr_path))
+         write(OUTPUT / (label + '.execution.json'), receipt)
+         commands.append(receipt)
+-        write(ROOT / 'progress-r2.json', {'updatedAt': utc(), 'commands': commands})
++        write(ROOT / 'progress.json', {'updatedAt': utc(), 'commands': commands})
+     if receipt['status'] != 'PASS':
+         raise RuntimeError(receipt['error'])
+     return receipt
+@@ -220,16 +222,28 @@
+ 
+ 
+ def helper(operation, *extra):
+-    return ['python3', str(HELPER), operation, '--stage', 'native', '--source', str(SOURCE),
++    return ['python3', str(HELPER), operation, '--profile', 'original-0804', '--native-executor', 'local',
++            '--stage', 'native', '--source', str(SOURCE),
+             '--output', str(OUTPUT), '--local-spec', str(SPEC), *extra]
+ 
+ 
+-result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-ci3-ff770f81-20261208-r2',
+-          'sourceRevision': '05619decd1b7af167232d589cbd9081931d2ad51', 'executorID': 'host_4b47bdb65d00e49d',
++result = {'startedAt': utc(), 'status': 'FAILED', 'localRunID': 'hanlin-local-0804-ff770f81-20261208-02',
++          'sourceRevision': '3e36254af48c34214e739f5b5a0c09ae220a49ca', 'executorID': 'host_4b47bdb65d00e49d',
+           'executorKind': 'local-native-continuation', 'originalGitHubWorkflowPassed': False,
+           'distributionAllowed': False, 'productAcceptance': False, 'physicalDeviceAcceptance': False}
+ producer_outcome = 'not-run'
+ try:
++    capacity_bytes = CAPACITY_PLAN.read_bytes()
++    if len(capacity_bytes) > 65536 or hashlib.sha256(capacity_bytes).hexdigest() != CAPACITY_PLAN_SHA256:
++        raise RuntimeError('Frozen measured capacity plan changed before execution')
++    capacity = json.loads(capacity_bytes)
++    available = shutil.disk_usage(ROOT).free
++    if available < capacity['minimumStartFreeDiskBytes']:
++        raise RuntimeError('Measured own+peer growth and reserved disk budget unavailable')
++    write(ROOT / 'capacity-admission.json', {'at': utc(), 'status': 'ADMITTED',
++          'capacityPlanSHA256': CAPACITY_PLAN_SHA256, 'freeDiskBytes': available,
++          'minimumStartFreeDiskBytes': capacity['minimumStartFreeDiskBytes'],
++          'existingOwnerJobsExaminedAsCountGate': False, 'nativeExecutionStarted': False})
+     archive = ROOT / 'toolchain/go1.26.8.darwin-arm64.tar.gz'
+     if (archive.stat().st_size != 64626620 or hashlib.sha256(archive.read_bytes()).hexdigest() !=
+             'a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b'):
+@@ -247,7 +261,7 @@
+             if actual != expected:
+                 raise RuntimeError('Consumed Go tool differs from authenticated original archive: ' + name)
+             verified_tools[name] = {'sizeBytes': member.size, 'sha256': actual}
+-    write(ROOT / 'toolchain-consumed-r2.json', {'status': 'VERIFIED', 'tools': verified_tools,
++    write(ROOT / 'toolchain-consumed.json', {'status': 'VERIFIED', 'tools': verified_tools,
+           'archiveSHA256': 'a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b',
+           'archiveBytes': 64626620, 'sourceURL': 'https://go.dev/dl/go1.26.8.darwin-arm64.tar.gz',
+           'goEnvironment': subprocess.check_output(['go', 'env', 'GOROOT', 'GOTOOLDIR', 'GOVERSION'], env=env, text=True, timeout=10).splitlines()})
+@@ -261,7 +275,7 @@
+             for option in ('--show-sdk-path', '--show-sdk-version', '--show-sdk-build-version'):
+                 subprocess.run(['xcrun', '--sdk', sdk, option], env=env, stdout=log, stderr=subprocess.STDOUT, timeout=10, check=True)
+     execute('prepare', helper('prepare'), 240)
+-    execute('verify-inputs', helper('verify-inputs', '--incoming', '/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48054994062'), 90)
++    execute('verify-inputs', helper('verify-inputs', '--incoming', '/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts'), 90)
+     execute('go-mod-download', ['go', 'mod', 'download', '-json'], 240, OUTPUT / 'go-modules.json')
+     execute('go-mod-verify', ['go', 'mod', 'verify'], 120)
+     execute('original-module-diff', ['git', 'diff', '--exit-code', '--', 'go.mod', 'go.sum'], 30)
+@@ -285,6 +299,6 @@
+                   commands=commands, sourceControllerSHA256=hashlib.sha256(HELPER.read_bytes()).hexdigest(),
+                   launcherSHA256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                   localSpecificationSHA256=hashlib.sha256(SPEC.read_bytes()).hexdigest())
+-    write(ROOT / 'outcome-r2.json', result)
++    write(ROOT / 'outcome.json', result)
+ print(json.dumps({key: value for key, value in result.items() if key != 'commands'}))
+ raise SystemExit(0 if result['status'] == 'BUILT_AND_FUNCTIONALLY_EXECUTED' else 1)
+

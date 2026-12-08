@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "closedAt": "2026-12-08T14:57:26.605241+00:00",
+  "status": "ORIGINAL0804_LOCAL_SOURCE_BUILT_AND_CANONICAL_NATIVE_EXECUTED",
+  "sourceProfile": {
+    "binaryTag": "binary.b5c4478e10b3",
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "name": "original-0804",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+  },
+  "execution": {
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "originExecution": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48077466209",
+    "GITHUB_SHA": "08eb5e7c245fa31dfc2050c16def565f97a31599"
+  },
+  "hostedWorkflowConclusion": "failure",
+  "hostedNativeStatus": "cancelled; runner0; zero steps; capacity annotation",
+  "oneActualNativeExecution": true,
+  "initialSpecCorrectionWasAuthenticationOnly": true,
+  "startedAt": "2026-12-08T14:48:02.587112+00:00",
+  "completedAt": "2026-12-08T14:49:18.216371+00:00",
+  "totalSeconds": 75.6343885,
+  "originalProducerSeconds": 44.434253749999996,
+  "canonicalSwiftCompileSeconds": 16.913254207999998,
+  "canonicalRuntimeSeconds": 3.2114135000000026,
+  "functionalChecks": 12,
+  "allFunctionalChecksPassed": true,
+  "executedBinary": {
+    "path": "HanlinLinuxUpstreamPOC",
+    "sha256": "eb8572f5e29976a5162f50b865d260e7cfa1c11383b082347950b79d0e549c58",
+    "sizeBytes": 35142120
+  },
+  "requestedJitEnabled": false,
+  "observedJitEnabled": false,
+  "resources": {
+    "sampleCount": 21,
+    "maximumOwnedRSSBytes": 1255325696,
+    "maximumOwnedAllocatedStorageBytes": 2204315648,
+    "minimumMemoryFreePercent": 68,
+    "minimumFreeDiskBytes": 12370690048,
+    "unavailableSampleCount": 0,
+    "abortCount": 0
+  },
+  "postClosureOwnedProcesses": [],
+  "postClosureSourceTrackedFilesClean": true,
+  "sourceGoModuleCount": 24,
+  "bootstrapSourceCount": 4,
+  "sourceArtifacts": {
+    "build/LibSwipterm.xcframework.zip": {
+      "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757",
+      "sizeBytes": 24432993
+    },
+    "build/LibSwiptermKernel.xcframework.zip": {
+      "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b",
+      "sizeBytes": 30842556
+    }
+  },
+  "comparisonStatus": "LIMITED",
+  "byteReproducibility": "NOT_ESTABLISHED",
+  "physicalDeviceAcceptance": false,
+  "productAcceptance": false,
+  "distributionAllowed": false,
+  "securityAcceptance": false,
+  "fullLicenseClearance": false,
+  "evidenceRoot": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2",
+  "generatedTablesSupplement": "closure/generated-bytes-supplement.json",
+  "rootLicenseBinding": "license-binding/go-local-0804-license-binding.json",
+  "peerReview": "inspection/peer-review/review.json",
+  "limitations": [
+    "Hosted Apple stage did not execute; this is a separate explicit local continuation.",
+    "Canonical all-mode uses native macOS/JIT-off and generic raw G1 incomplete wording; no VMM/device/both-consumer acceptance.",
+    "Published vs rebuilt ZIPs and all six AR files differ; LibSwipterm parser stops at section layout differences, not a semantic-equivalence pass.",
+    "Actual compiler/SDK and local paths remain mutable; no hermetic or byte-reproducible build claim.",
+    "Six generated table bytes were supplemented after this run against its unchanged raw hashes; original helper retention gap remains for a separate future fix."
+  ]
+}

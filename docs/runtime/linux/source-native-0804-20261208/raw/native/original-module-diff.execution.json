@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "--",
+    "go.mod",
+    "go.sum"
+  ],
+  "completedAt": "2026-12-08T14:48:10.085212+00:00",
+  "durationSeconds": 0.20302395799999928,
+  "executorKind": "local-native-continuation",
+  "exitCode": 0,
+  "label": "original-module-diff",
+  "observations": [
+    {
+      "aggregatePCPU": 0,
+      "aggregateRSSBytes": 0,
+      "at": "2026-12-08T14:48:09.884084+00:00",
+      "elapsedSeconds": 0.0018800829999996438,
+      "freeDiskBytes": 13826650112,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 679145472,
+      "ownedProcesses": [],
+      "ownerProcessGroup": 53410
+    }
+  ],
+  "pid": 53410,
+  "startedAt": "2026-12-08T14:48:09.882219+00:00",
+  "status": "PASS",
+  "stderr": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-module-diff.stderr.log",
+  "stdout": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-module-diff.stdout.log",
+  "timeoutSeconds": 30
+}

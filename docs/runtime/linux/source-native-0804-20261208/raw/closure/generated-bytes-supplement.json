@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "CLOSED_GENERATED_BYTES_SUPPLEMENT",
+  "at": "2026-12-08T14:54:52.467346+00:00",
+  "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "execution": {
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "originalGeneratedReceipt": {
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/generated.json",
+    "sizeBytes": 1513,
+    "sha256": "3a0aa36a7be1b0d945de0c55d6b514bdffef5b8c155ad14a4fdc5cdd1e4f9aea"
+  },
+  "items": [
+    {
+      "name": "a64_decode.inc",
+      "originalPath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/build/generated/a64_decode.inc",
+      "retainedPath": "generated/a64_decode.inc",
+      "sha256": "6b771cabda9d4f98310c61f145b4bac809ef8dddc44bd6fad36fadf11dff5036",
+      "sizeBytes": 472141
+    },
+    {
+      "name": "a64_leaves.inc",
+      "originalPath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/build/generated/a64_leaves.inc",
+      "retainedPath": "generated/a64_leaves.inc",
+      "sha256": "346c7c89afcc30eb096219e65757c94a3873d8f4f3be9d5a18f814b4b69c56c2",
+      "sizeBytes": 381658
+    },
+    {
+      "name": "a64_passthrough.inc",
+      "originalPath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/build/generated/a64_passthrough.inc",
+      "retainedPath": "generated/a64_passthrough.inc",
+      "sha256": "57f4f90f2772b57c58d4615a8202e0b71122fe789ab867bd1630414bfb554acf",
+      "sizeBytes": 338037
+    },
+    {
+      "name": "a64_passthrough_code.inc",
+      "originalPath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/build/generated/a64_passthrough_code.inc",
+      "retainedPath": "generated/a64_passthrough_code.inc",
+      "sha256": "4ccc703cb846b0df1608a522cafffaa41d5497068d88e1b6d7dba72ff07bfe91",
+      "sizeBytes": 1051596
+    },
+    {
+      "name": "a64_passthrough_offsets.inc",
+      "originalPath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/build/generated/a64_passthrough_offsets.inc",
+      "retainedPath": "generated/a64_passthrough_offsets.inc",
+      "sha256": "c079e008863d03c661a22aeeb994a9b2ec70fdd9536e94bfd5d1e7101f397949",
+      "sizeBytes": 614560
+    },
+    {
+      "name": "a64_sysreg_gen.inc",
+      "originalPath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/build/generated/a64_sysreg_gen.inc",
+      "retainedPath": "generated/a64_sysreg_gen.inc",
+      "sha256": "2be15addd8a54c7cba3378216dbd2bf3f7abc09e6d4ebe4cf3342363b3c9c47f",
+      "sizeBytes": 12398
+    }
+  ],
+  "originalRawReceiptChanged": false,
+  "producerReexecuted": false,
+  "scope": "Verified post-execution copies of all six original generated table bytes. The executed helper recorded hashes but did not copy these into the native output; this supplements this closed local run and does not claim earlier hosted artifact retention."
+}
