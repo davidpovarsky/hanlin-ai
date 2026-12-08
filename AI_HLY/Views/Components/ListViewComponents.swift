@@ -91,6 +91,9 @@ enum HanlinConversationSidebarLayout {
 }
 
 struct ChatRowView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 22
+
     var record: ChatRecords
     var searchText: String
     var matchedSnippet: AttributedString?
@@ -108,30 +111,16 @@ struct ChatRowView: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
             Image(systemName: selectedIcon)
                 .font(HanlinTypography.body)
                 .foregroundStyle(selectedColor)
-                .frame(width: 22)
+                .frame(minWidth: iconWidth)
+                .fixedSize()
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
-                HStack {
-                    highlightedChatName()
-                        // Match the custom pale selection fill even while the
-                        // native sidebar supplies its focused selection style.
-                        .foregroundStyle(Color(uiColor: .label))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    
-                    Spacer()
-                    
-                    Text(formattedDate(record.lastEdited))
-                        .font(HanlinTypography.caption2)
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                }
+                conversationHeading
                 
                 // 如果存在匹配片段，则显示出来
                 if let snippet = matchedSnippet {
@@ -165,6 +154,45 @@ struct ChatRowView: View {
                     in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
     
+    @ViewBuilder
+    private var conversationHeading: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            // Give the full title the row's available width before the date.
+            VStack(alignment: .leading, spacing: 3) {
+                conversationTitle
+                    .lineLimit(nil)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                conversationDate
+                    .lineLimit(nil)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } else {
+            HStack {
+                conversationTitle
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer()
+                conversationDate
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+        }
+    }
+
+    private var conversationTitle: some View {
+        highlightedChatName()
+            // Keep the title legible over the custom pale selection fill.
+            .foregroundStyle(Color(uiColor: .label))
+    }
+
+    private var conversationDate: some View {
+        Text(formattedDate(record.lastEdited))
+            .font(HanlinTypography.caption2)
+            .foregroundStyle(Color(uiColor: .secondaryLabel))
+    }
+
     private func formattedDate(_ date: Date) -> String {
         let calendar = Calendar.current
         let dateFormatter = DateFormatter()
