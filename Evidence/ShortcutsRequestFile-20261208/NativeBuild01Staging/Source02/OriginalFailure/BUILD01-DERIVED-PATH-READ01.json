@@ -1,0 +1,46 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "READ_ONLY_EXISTING_PREPARED_DERIVED_INPUTS_NO_RETRY",
+  "atUTC": "2026-12-08T07:11:58.073312+00:00",
+  "failedStageSHA256": "72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d",
+  "paths": {
+    "xcode-derived": {
+      "exists": true,
+      "mode": "0o755",
+      "isDirectory": true,
+      "isSymlink": false,
+      "size": 96
+    },
+    "execution-build01": {
+      "exists": false
+    },
+    "controller-build01": {
+      "exists": false
+    }
+  },
+  "original353ExpectedDerivedFiles": 0,
+  "actualDerivedFiles": [],
+  "comparison": [],
+  "unexpectedActualPaths": [],
+  "missingExpectedPaths": [],
+  "symlinks": [],
+  "truncated": false,
+  "stagePID88394": "ABSENT_ESRCH",
+  "originalPrepareSHA256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+  "originalPrepareAnchors": [
+    {
+      "line": 113,
+      "text": "future={root/\"module-cache\",root/\"clang-module-cache\",root/\"xcode-derived/Build/Products/Debug-iphonesimulator\",retained}"
+    },
+    {
+      "line": 138,
+      "text": "out={\"sourceManifestSHA256\":cfg[\"sourceManifestSHA256\"],\"producerSourceCommit\":cfg[\"producerSourceCommit\"],\"preparationResumeFrom\":resume,\"copyActions\":copy_actions,\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER\",\"sourceCommit\":cfg[\"sourceCommit\"],\"fixtureManifestSHA256\":cfg[\"fixtureManifestSHA256\"],\"freshOriginalSwiftFiles\":87,\"sourceOriginalSwiftFilesPresent\":147,\"reusedWholeTargets\":list(reuse[\"unchangedSourceTrees\"]),\"reusedInputFiles\":reused_rows,\"moduleFileHashes\":module_rows,\"moduleCount\":previous[\"moduleCount\"]+len(reuse[\"unchangedSourceTrees\"]),\"retainedArchive\":{\"path\":str(archive),\"bytes\":archive.stat().st_size,\"sha256\":sha(archive)},\"retainedObjects\":objects,\"originalResourceFiles\":resource_rows,\"activeLookupPaths\":paths,\"originalCacheMutations\":0,\"nativeTestsExecuted\":0}"
+    },
+    {
+      "line": 141,
+      "text": "print(json.dumps({k:v for k,v in out.items() if k not in {\"moduleFileHashes\",\"retainedObjects\",\"originalResourceFiles\",\"activeLookupPaths\"}}),flush=True)"
+    }
+  ],
+  "nativeDispatches": 0,
+  "deletions": 0
+}

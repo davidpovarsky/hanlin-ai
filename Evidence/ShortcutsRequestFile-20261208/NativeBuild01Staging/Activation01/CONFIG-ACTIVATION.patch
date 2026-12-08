@@ -1,0 +1,41 @@
+--- source8315/RUN_CONFIG.json
++++ controller-build01/RUN_CONFIG.json
+@@ -8,14 +8,14 @@
+   "expectedMethods": 9,
+   "expectedExpandedCases": 11,
+   "originalTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+-  "nativeBuildAuthorized": false,
++  "nativeBuildAuthorized": true,
+   "phases": {
+     "prepare": 90,
+     "generate": 30,
+     "build": 600,
+     "test": 240
+   },
+-  "minimumPeerReserveBytes": 7516192768,
++  "minimumPeerReserveBytes": 4294967296,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 4294967296,
+@@ -109,7 +109,7 @@
+       ]
+     ],
+     "priorInstalledControllersRetained": true,
+-    "nativeBuildAuthorized": false
++    "nativeBuildAuthorized": true
+   },
+   "componentBuild": {
+     "phase": "build",
+@@ -140,5 +140,12 @@
+     "forecastPlanSHA256": "153bcfb0e2b043f6af250d5b3420b2bbcd4b179b67d776a8b17ea07a0e88c467",
+     "measuredBasisSHA256": "43f8183670cf49e3813ec3af6f4f20da3f591408899985b91531149728b89e2a",
+     "scope": "Source-only whole87 original component build proposal; no native admission or test/device/signing phase. Historical peer provenance is not a fresh owner ledger; unchanged7GiB floor must be reconciled or raised before admission."
++  },
++  "rootAdmissionReference": {
++    "sha256": "4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f",
++    "originalPath": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/NativePhaseAdmission-20261208/SHARE-BUILD01-ADMISSION.json",
++    "sourceConfigSHA256": "831513250fa030ae8f57afb929b1bd6e54508115dfc3caf0b4e03bf89538972c",
++    "purpose": "One original build01 only, after fresh paired stage/native guards. No test, boot, install or manual signing. Historical peerReserveForecast is retained as metadata provenance; the active floor is minimumPeerReserveBytes, plus fresh additional actual owner forecasts.",
++    "peerLedgerSHA256": "82908a0573e2dc4ce628ad3ab3e1fd4c24aeb1f31bcea8ffdf23520053534dfe"
+   }
+ }

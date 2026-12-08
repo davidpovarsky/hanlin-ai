@@ -1,0 +1,14 @@
+{
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fac098bb68174f00bc72de5093b30fb2/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.1,
+  "interpreter": "python3",
+  "ok": true,
+  "output": "{\"existingReceipt\": null, \"tree\": [{\"path\": \".\", \"directory\": true, \"symlink\": false, \"mode\": 493, \"inode\": 37927493}, {\"path\": \"Build\", \"directory\": true, \"symlink\": false, \"mode\": 493, \"inode\": 37927494}, {\"path\": \"Build/Products\", \"directory\": true, \"symlink\": false, \"mode\": 493, \"inode\": 37927495}, {\"path\": \"Build/Products/Debug-iphonesimulator\", \"directory\": true, \"symlink\": false, \"mode\": 493, \"inode\": 37927496}], \"originalPrepareLines\": [{\"line\": 108, \"text\": \"   objects[name]={\\\"bytes\\\":length,\\\"sha256\\\":digest.hexdigest()}\"}, {\"line\": 109, \"text\": \"  f.seek(start+size+(size%2))\"}, {\"line\": 110, \"text\": \"assert len(objects)==113 and objects==previous[\\\"retainedObjects\\\"]\"}, {\"line\": 111, \"text\": \"assert not any(name+\\\".o\\\" in objects for name in fresh | set(reuse[\\\"unchangedSourceTrees\\\"]))\"}, {\"line\": 112, \"text\": \"flags=json.loads(re.search(r\\\"let flags: \\\\[String\\\\] = (\\\\[.*\\\\])\\\\n\\\",(fixture/\\\"packages/HanlinPlatform/Package.swift\\\").read_text()).group(1))\"}, {\"line\": 113, \"text\": \"future={root/\\\"module-cache\\\",root/\\\"clang-module-cache\\\",root/\\\"xcode-derived/Build/Products/Debug-iphonesimulator\\\",retained}\"}, {\"line\": 114, \"text\": \"paths=[]\"}, {\"line\": 115, \"text\": \"for item in flags:\"}, {\"line\": 116, \"text\": \" if item.startswith(\\\"/\\\"):p=Path(item)\"}, {\"line\": 117, \"text\": \" elif item.startswith((\\\"-I/\\\",\\\"-F/\\\")):p=Path(item[2:])\"}, {\"line\": 118, \"text\": \" elif item.startswith(\\\"-fmodule-map-file=/\\\"):p=Path(item.split(\\\"=\\\",1)[1])\"}, {\"line\": 119, \"text\": \" else:continue\"}, {\"line\": 120, \"text\": \" if p in future:p.mkdir(parents=True,exist_ok=True)\"}, {\"line\": 121, \"text\": \" else:assert p.exists(),str(p)\"}, {\"line\": 122, \"text\": \" if p.is_relative_to(root):assert p in future,\\\"Unexpected own future lookup path; never create a modulemap as a directory\\\"\"}, {\"line\": 123, \"text\": \" paths.append(str(p))\"}, {\"line\": 124, \"text\": \"framework_roots=[]\"}, {\"line\": 125, \"text\": \"for index,item in enumerate(flags):\"}], \"noMutation\": true}",
+  "returncode": 0,
+  "sudo": false
+}

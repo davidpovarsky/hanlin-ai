@@ -1,0 +1,54 @@
+{
+  "MacStagePerformed": false,
+  "activatedConfigSHA256": "b45ffa5489dab683cadb7b838489e82960276c5dd838595aff46535d7e8fa29c",
+  "atUTC": "2026-12-08T07:19:18.160566+00:00",
+  "files": [
+    {
+      "bytes": 7210,
+      "mode": 420,
+      "name": "RUN_CONFIG.json",
+      "sha256": "b45ffa5489dab683cadb7b838489e82960276c5dd838595aff46535d7e8fa29c"
+    },
+    {
+      "bytes": 7948,
+      "mode": 420,
+      "name": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "bytes": 7290,
+      "mode": 420,
+      "name": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "bytes": 8579,
+      "mode": 420,
+      "name": "prepare_native.py",
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "bytes": 2912,
+      "mode": 420,
+      "name": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "bytes": 32437,
+      "mode": 420,
+      "name": "run_phase.py",
+      "sha256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60"
+    }
+  ],
+  "nativeDispatchPerformed": false,
+  "owner": "/root/miniapps_share",
+  "packetBytes": 31148,
+  "packetSHA256": "2fd29c17390d457efedc76b0789dd56489e74315a6e0734545b36c85a423ec1a",
+  "reverseRestoresOriginalConfigBytes": true,
+  "rootAdmissionSHA256": "4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f",
+  "runnerSHA256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceConfigSHA256": "584e16a6c6192019e957bd1f4337d79d2492fa9cd9cbcce808c5fbee41a1b880",
+  "successorReviewSHA256": "50051ee11fe4e6113881b0094af44d19cf8ee3b389bc985646e8737d93315d4b",
+  "unchangedControllerSources": 5
+}

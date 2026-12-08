@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-08T07:17:46.777962+00:00",
+  "reviewer": "/root",
+  "status": "EXACT_SOURCE_PRECONDITION_CORRECTION_REVIEWED",
+  "oldRunnerSHA256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+  "newRunnerSHA256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+  "sourceConfigSHA256": "584e16a6c6192019e957bd1f4337d79d2492fa9cd9cbcce808c5fbee41a1b880",
+  "runnerAndConfigReverseByteExact": true,
+  "originalPrepareSHA256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+  "allFourHelpersByteExact": true,
+  "originalExistingEmptySkeleton": [
+    "Build",
+    "Build/Products",
+    "Build/Products/Debug-iphonesimulator"
+  ],
+  "strictUnexpectedFilesLinksOrDirectoriesRejected": true,
+  "actualSkeletonReceiptSHA256": "5d172e0a72f06ab1bd8dc4f16ea3ebf17800e283d465887f408d31f8b2309343",
+  "preservedStage01FailureSHA256": "72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d",
+  "rootAuthorization": "Prior428617 admission applies to exactly this corrected runner/config successor for fresh stage02 and ONE previously unstarted build01, with same activation fields only, fresh owner/resource paired gates and no automatic retry.",
+  "guardChangesOutsideTheProvenIncorrectAbsencePremise": 0,
+  "nativeActions": 0
+}

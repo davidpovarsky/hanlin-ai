@@ -1,0 +1,73 @@
+{
+  "actualDerivedReadSHA256": "5d172e0a72f06ab1bd8dc4f16ea3ebf17800e283d465887f408d31f8b2309343",
+  "actualTree": [
+    {
+      "directory": true,
+      "inode": 37927493,
+      "mode": 493,
+      "path": ".",
+      "symlink": false
+    },
+    {
+      "directory": true,
+      "inode": 37927494,
+      "mode": 493,
+      "path": "Build",
+      "symlink": false
+    },
+    {
+      "directory": true,
+      "inode": 37927495,
+      "mode": 493,
+      "path": "Build/Products",
+      "symlink": false
+    },
+    {
+      "directory": true,
+      "inode": 37927496,
+      "mode": 493,
+      "path": "Build/Products/Debug-iphonesimulator",
+      "symlink": false
+    }
+  ],
+  "atUTC": "2026-12-08T07:15:17.547883+00:00",
+  "configReverseByteExact": true,
+  "expectedOriginalDirectorySkeleton": [
+    "Build",
+    "Build/Products",
+    "Build/Products/Debug-iphonesimulator"
+  ],
+  "nativeDispatches": 0,
+  "newConfigSHA256": "584e16a6c6192019e957bd1f4337d79d2492fa9cd9cbcce808c5fbee41a1b880",
+  "newRunnerSHA256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60",
+  "oldConfigSHA256": "831513250fa030ae8f57afb929b1bd6e54508115dfc3caf0b4e03bf89538972c",
+  "oldRunnerSHA256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+  "originalFailureSHA256": "72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d",
+  "originalPreparationReceiptSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "originalPrepareAnchors": [
+    {
+      "line": 113,
+      "text": "future={root/\"module-cache\",root/\"clang-module-cache\",root/\"xcode-derived/Build/Products/Debug-iphonesimulator\",retained}"
+    },
+    {
+      "line": 120,
+      "text": " if p in future:p.mkdir(parents=True,exist_ok=True)"
+    }
+  ],
+  "originalPrepareSHA256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+  "owner": "/root/miniapps_share",
+  "pureCasesRerun": 0,
+  "pythonASTParsed": true,
+  "runnerReverseByteExact": true,
+  "scope": "Replace only the incorrect first-derived-root absence premise with the exact original prepared empty directory skeleton. Fail on any file, symlink, missing or additional directory. Do not delete or recreate existing prepared paths. Stage01 failure is preserved; no new stage or native dispatch.",
+  "sourceProductEdits": 0,
+  "status": "SOURCE_PRECONDITION_CORRECTION_NO_NATIVE_ADMISSION",
+  "unchanged": [
+    "Accepted f307/09eee/eceac and3project byte bindings",
+    "All353 original copies/modes and80headers before/after",
+    "1.5GiB phase growth +4GiB absolute + OS4 + RAM2.5 + RSS2 + swap64MiB +600s/jobs1",
+    "Original guardian/observer/probe/prepare and native argv/environment",
+    "All87 production Swift and original whole tests",
+    "Source-only nativeBuildAuthorized=false / peer7 pending separate root activation"
+  ]
+}

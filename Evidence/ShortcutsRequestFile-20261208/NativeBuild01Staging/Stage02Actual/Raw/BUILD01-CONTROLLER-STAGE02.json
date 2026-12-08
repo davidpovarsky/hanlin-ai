@@ -1,0 +1,148 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "SIX_SOURCE_FILES_ONLY_NO_NATIVE_CHILD",
+  "startedAtUTC": "2026-12-08T07:23:23.379188+00:00",
+  "controllerPID": 93039,
+  "rootAdmissionSHA256": "4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f",
+  "successorReviewSHA256": "50051ee11fe4e6113881b0094af44d19cf8ee3b389bc985646e8737d93315d4b",
+  "priorStageFailureSHA256": "72410baf823b851e60a40c2a2872fa2018ccfcc175154c13a854e38b0fb87b8d",
+  "peerReserveBytes": 4294967296,
+  "buildForecastIncrementBytes": 1610612736,
+  "currentPeerEvidence": [
+    "root428617/ledger82908:conservative4GiBfloor",
+    "msg-d508a52e8dd043da80b977e9340ca48e:TodaymetadataClosedPASSb2b4;Cherri1closed88fac;Lorvexfuture2unadmitted",
+    "msg-94b6d02d059d448f916a17ec7115ab78:GSDartifact1GiBreleased",
+    "msg-376b430fb1b54ba3994a2eeb18415ed6:VReaderMac1buildOnly;Mac2zero"
+  ],
+  "sourceCopies": [],
+  "nativeBuildStarted": false,
+  "originalPreparedDerivedSkeletonVerified": [
+    "Build",
+    "Build/Products",
+    "Build/Products/Debug-iphonesimulator"
+  ],
+  "priorControllers": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/RUN_CONFIG.json",
+      "sha256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/prepare_native.py",
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/run_phase.py",
+      "sha256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/RUN_CONFIG.json",
+      "sha256": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/prepare_native.py",
+      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "mode": 420
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/run_phase.py",
+      "sha256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+      "mode": 420
+    }
+  ],
+  "wholeOriginalSwiftFiles": 87,
+  "fixtureFilesVerified": 176,
+  "reusedFilesVerified": 353,
+  "reusedBytesVerified": 102045596,
+  "retainedArchiveSHA256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+  "externalHeadersVerified": 80,
+  "generatedProjectFiles": [
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38547,
+      "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "rawProbeResults": [
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T07:23:24.011142+00:00\", \"ownAllocatedBytes\": 106897408, \"ownFiles\": 814, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 11794644992, \"pressure\": 2, \"swap\": \"total = 6144.00M  used = 4997.81M  free = 1146.19M  (encrypted)\", \"swapouts\": 23868480, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     7640.\\nPages active:                                 196747.\\nPages inactive:                               182260.\\nPages speculative:                             13737.\\nPages throttled:                                   0.\\nPages wired down:                             331073.\\nPages purgeable:                                   4.\\n\\\"Translation faults\\\":                    24850182887.\\nPages copy-on-write:                       590418095.\\nPages zero filled:                       15026860004.\\nPages reactivated:                         967010450.\\nPages purged:                               63956154.\\nFile-backed pages:                            217780.\\nAnonymous pages:                              174964.\\nPages stored in compressor:                   831906.\\nPages occupied by compressor:                 283589.\\nDecompressions:                           1010479782.\\nCompressions:                             1420219901.\\nPageins:                                   797517461.\\nPageouts:                                    3104766.\\nSwapins:                                    19601835.\\nSwapouts:                                   23868480.\\n\", \"uid\": 501, \"uidProcesses\": 2332, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 334, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 3111321600, \"globalProcesses\": 2535, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1465, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    }
+  ],
+  "first": {
+    "utc": "2026-12-08T07:23:24.011142+00:00",
+    "ownAllocatedBytes": 106897408,
+    "ownFiles": 814,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 11794644992,
+    "pressure": 2,
+    "swap": "total = 6144.00M  used = 4997.81M  free = 1146.19M  (encrypted)",
+    "swapouts": 23868480,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     7640.\nPages active:                                 196747.\nPages inactive:                               182260.\nPages speculative:                             13737.\nPages throttled:                                   0.\nPages wired down:                             331073.\nPages purgeable:                                   4.\n\"Translation faults\":                    24850182887.\nPages copy-on-write:                       590418095.\nPages zero filled:                       15026860004.\nPages reactivated:                         967010450.\nPages purged:                               63956154.\nFile-backed pages:                            217780.\nAnonymous pages:                              174964.\nPages stored in compressor:                   831906.\nPages occupied by compressor:                 283589.\nDecompressions:                           1010479782.\nCompressions:                             1420219901.\nPageins:                                   797517461.\nPageouts:                                    3104766.\nSwapins:                                    19601835.\nSwapouts:                                   23868480.\n",
+    "uid": 501,
+    "uidProcesses": 2332,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 334,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 3111321600,
+    "globalProcesses": 2535,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1465,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "status": "STAGE_REFUSED_OR_PARTIAL_NOT_QUALIFIED",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ec9d0967953f4db5aba736a273c0dbd1/script.py\", line 105, in <module>\n    first=probe();record['first']=first;gate(first)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ec9d0967953f4db5aba736a273c0dbd1/script.py\", line 19, in gate\n    assert s['pressure']==1,'MEMORY_PRESSURE'\nAssertionError: MEMORY_PRESSURE\n",
+  "finishedAtUTC": "2026-12-08T07:23:24.095604+00:00",
+  "elapsedSeconds": 0.716520834,
+  "newControllerExists": false,
+  "nativePhaseDirectoryExists": false
+}

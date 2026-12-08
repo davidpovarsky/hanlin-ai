@@ -1,0 +1,29 @@
+--- candidate01/run_phase.py
++++ candidate02/run_phase.py
+@@ -156,7 +156,12 @@
+  assert not guard.get("signals") and not guard.get("error")
+  assert generation["generatedProjectFiles"]==build_policy["generatedProjectFiles"]
+  build_generation_sha=sha(generation_path);build_project_rows=generation["generatedProjectFiles"]
+- assert not (root/"xcode-derived").exists() and not (root/"xcode-derived").is_symlink(),"The first original build must use absent owned derived data"
++ prepared_derived=root/"xcode-derived"
++ assert prepared_derived.is_dir() and not prepared_derived.is_symlink(),"Original prepare-derived directory must remain"
++ expected_derived_dirs={"Build","Build/Products","Build/Products/Debug-iphonesimulator"}
++ derived_entries=list(prepared_derived.rglob("*"))
++ assert {path.relative_to(prepared_derived).as_posix() for path in derived_entries}==expected_derived_dirs,"Only the original empty prepared derived skeleton is allowed"
++ assert all(path.is_dir() and not path.is_symlink() for path in derived_entries),"No prior build files or links in prepared derived skeleton"
+ def verify_build_inputs():
+  if not component_build:return True
+  assert verify_existing_prepare_copies()
+--- candidate01/RUN_CONFIG.json
++++ candidate02/RUN_CONFIG.json
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 31975,
+-      "sha256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac"
++      "bytes": 32437,
++      "sha256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",

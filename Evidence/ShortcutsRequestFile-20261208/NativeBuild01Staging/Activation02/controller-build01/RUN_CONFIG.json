@@ -1,0 +1,153 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "expectedOriginalSwiftInputs": 147,
+  "expectedMethods": 9,
+  "expectedExpandedCases": 11,
+  "originalTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+  "nativeBuildAuthorized": true,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 600,
+    "test": 240
+  },
+  "minimumPeerReserveBytes": 4294967296,
+  "minimumAvailablePagesEstimateBytes": 2684354560,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 4294967296,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.requestfile.unit11.conv3be487f3",
+  "deviceID": null,
+  "guardScope": "Original reviewed direct-parent guardian plus exact own-output compiler PID/UID/start identity; one fresh87-source target, five verified compiled targets. Test/device lifecycle requires separate handoff. No simulator use during preparation/build.",
+  "controllerFiles": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7290,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 8579,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2912,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 32437,
+      "sha256": "a59887f483caff73432d04d5f8578ca9b62f95521ce3480dffe2462ce4d1ae60"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "freshWholeTargets": [
+    "HanlinScriptExtensions"
+  ],
+  "reusedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "preparationResumeFrom": {
+    "path": "execution-prepare01/RESULT.json",
+    "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c",
+    "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
+  },
+  "metadataOnlyPreparation": {
+    "phase": "prepare",
+    "attempt": "04",
+    "maximumIncrementBytes": 16777216,
+    "inventoryPath": "PREPARE03-REMAINING-COPY-INVENTORY.json",
+    "inventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+    "expectedFiles": 353,
+    "expectedExistingBytes": 102045596,
+    "requiredNewCopyBytes": 0,
+    "scope": "Metadata-only original prepare04 after all source/destination bytes and modes revalidate; future build4GiB is not allocated by this phase."
+  },
+  "projectOnlyGeneration": {
+    "phase": "generate",
+    "attempt": "01",
+    "maximumIncrementBytes": 16777216,
+    "requiredPreparationResult": "execution-prepare04/RESULT.json",
+    "measuredBasisSHA256": "bdc3e488b7b1d25d3ef87b90444b34960b6abccdd1d5ce3cbd0a2a53169be44c",
+    "historicalOriginalGeneratorResultSHA256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+    "scope": "Only the original first XcodeGen project generation, after exact accepted prepare04 binding; no compiler or device permission."
+  },
+  "peerReserveForecast": {
+    "minimumBytes": 7516192768,
+    "basisOwner": "/root",
+    "componentsGiB": {
+      "GSD": 4,
+      "CherriSigning": 3
+    },
+    "scope": "Current GSD4GiB and Cherri signing3GiB prospective remaining growth, after original Today and VReader closures. Raise from fresh owner evidence; not a host reservation.",
+    "evidenceRefs": [
+      "Root coordination receipt cb8d167d",
+      "Original inbox msg-3243b2a5b1934222b45d7d472c11f084",
+      "Original inbox msg-172c229b872b409c9608e7c4b485b73e"
+    ]
+  },
+  "controllerScope": {
+    "directory": "controller-build01",
+    "allowedPhaseAttempts": [
+      [
+        "build",
+        "01"
+      ]
+    ],
+    "priorInstalledControllersRetained": true,
+    "nativeBuildAuthorized": true
+  },
+  "componentBuild": {
+    "phase": "build",
+    "attempt": "01",
+    "maximumIncrementBytes": 1610612736,
+    "requiredPreparationResult": "execution-prepare04/RESULT.json",
+    "preparationResultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+    "preparedInputsSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+    "requiredGenerationResult": "execution-generate01/RESULT.json",
+    "generationResultSHA256": "eceac5fa1224966cbfbe89e2b88ef313fab66525d11f7ba831f7c2ac7b13a7ea",
+    "generatedProjectFiles": [
+      {
+        "bytes": 38547,
+        "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+        "sha256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0"
+      },
+      {
+        "bytes": 135,
+        "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+      },
+      {
+        "bytes": 4973,
+        "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+        "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+      }
+    ],
+    "forecastPlanSHA256": "153bcfb0e2b043f6af250d5b3420b2bbcd4b179b67d776a8b17ea07a0e88c467",
+    "measuredBasisSHA256": "43f8183670cf49e3813ec3af6f4f20da3f591408899985b91531149728b89e2a",
+    "scope": "Source-only whole87 original component build proposal; no native admission or test/device/signing phase. Historical peer provenance is not a fresh owner ledger; unchanged7GiB floor must be reconciled or raised before admission."
+  },
+  "rootAdmissionReference": {
+    "sha256": "4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f",
+    "originalPath": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/NativePhaseAdmission-20261208/SHARE-BUILD01-ADMISSION.json",
+    "sourceSuccessorReviewSHA256": "50051ee11fe4e6113881b0094af44d19cf8ee3b389bc985646e8737d93315d4b",
+    "sourceSuccessorReviewPath": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/NativePhaseAdmission-20261208/SHARE-DERIVED-SKELETON-REVIEW.json",
+    "sourceConfigSHA256": "584e16a6c6192019e957bd1f4337d79d2492fa9cd9cbcce808c5fbee41a1b880",
+    "purpose": "One original previously unstarted build01 only, after exact original empty-directory skeleton and fresh paired stage/native guards. No test, boot, install or manual signing. Historical peerReserveForecast is metadata provenance; active floor is minimumPeerReserveBytes plus fresh additional actual owner forecasts.",
+    "peerLedgerSHA256": "82908a0573e2dc4ce628ad3ab3e1fd4c24aeb1f31bcea8ffdf23520053534dfe"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "SIX_SOURCE_FILES_ONLY_NO_NATIVE_CHILD",
+  "startedAtUTC": "2026-12-08T07:10:54.865245+00:00",
+  "controllerPID": 88394,
+  "rootAdmissionSHA256": "4286176041c85977bb0627eca01f34b3c8b3ca098aaa8496d2800f17fc37ef6f",
+  "peerReserveBytes": 4362076160,
+  "buildForecastIncrementBytes": 1610612736,
+  "currentPeerEvidence": [
+    "root428617/ledger82908:Cherri1+Lorvexfuture2+contingency1GiB",
+    "msg-91730599a2914a9585c82ed30382ec9b:Todaymetadata64MiBadditional"
+  ],
+  "sourceCopies": [],
+  "nativeBuildStarted": false,
+  "status": "STAGE_REFUSED_OR_PARTIAL_NOT_QUALIFIED",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d263212935f24f97a996ae86ab7540b6/script.py\", line 27, in <module>\n    assert not (root/'execution-build01').exists() and not (root/'xcode-derived').exists() and not (root/'xcode-derived').is_symlink()\nAssertionError\n",
+  "finishedAtUTC": "2026-12-08T07:10:54.865763+00:00",
+  "elapsedSeconds": 0.0005267090000000002,
+  "newControllerExists": false,
+  "nativePhaseDirectoryExists": false
+}
