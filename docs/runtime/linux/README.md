@@ -107,6 +107,8 @@ A later root-owned archive attempt at15:06UTC stopped on its first copy with the
 
 The newest MiniApps RequestFile host was checked against authenticated source/link-map records and still lacks the original CPython callback/full runtime graph. Four MiniApp-authoring/native-value Host source files also differ from the previously executed App160-based Host archive. The prior Node coexistence result remains bound to its actual inputs. [Scoped current-host assessment](latest-host-assessment-20261208/README.md).
 
+The16:13 source-ref and16:15 official-release refreshes retained the same reviewed source objects and0804 candidate; [raw refresh receipts](freshness-1613-20261208/README.md) are preserved. A later archive read-readiness check succeeded, but the one16:40 write attempt stopped on its first object with API quota403 and zero accepted new offloads/restores. The pairing closure now also has a verified second-Mac replica. All seven pending closed objects remain pinned on both Macs; [exact failure, transfer and local-retention evidence](archive-post-readiness-20261208/README.md).
+
 ## Reuse the existing execution contracts
 
 | Need | Authoritative existing implementation | Admission consequence |

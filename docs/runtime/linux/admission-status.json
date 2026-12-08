@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T16:29:44.667547+00:00",
+  "observedAtUTC": "2026-12-08T16:54:30.536213+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -349,12 +349,18 @@
       "current0804Attempt": "STOPPED_ON_FIRST_ERROR_WITH_ZERO_NEW_OFFLOADS_OR_RESTORES",
       "current0804ArchiveReport": "archive-current0804-20261208/README.md",
       "inspector0804CurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE_MAC2",
-      "sourceReachability0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
+      "sourceReachability0804CurrentRetention": "FAILED_FIRST_COPY403_1640_BOTH_MAC_COPIES_VERIFIED",
       "vmm0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
       "mac2RecoveryBatch": "STOPPED_FIRST_PUT_403_ZERO_ACCEPTED_NEW_OFFLOADS_OR_RESTORES",
       "mac2RecoveryReport": "archive-recovery-mac2-20261208/README.md",
       "lastReadOnlyCloseoutSHA256": "d8f789e72fb29794caf80eb78bb0acc77fe79c231941b4141a65691b49c1148a",
-      "pairing0804CurrentRetention": "CLOSED_LOCAL_NOT_ATTEMPTED_AFTER_403"
+      "pairing0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
+      "latestPostReadinessAttempt": "STOPPED_FIRST_PUT403_ZERO_ACCEPTED_NEW_OFFLOADS_OR_RESTORES",
+      "latestPostReadinessReport": "archive-post-readiness-20261208/README.md",
+      "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
+      "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
+      "readinessListingProvesWriteCapacity": false,
+      "pendingVerifiedReplicaBytes": 1825553585
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -558,6 +564,14 @@
       "fixtureListenersAfter": 0,
       "privateArchiveBytes": 18041779,
       "privateArchiveSHA256": "154d0977d39855a8e9a67264a02a7ef24bc07852f71eff0b0f4c0b3f0c486e88"
+    },
+    "sourceFreshness1613": {
+      "sourceRefsObservedAtUTC": "2026-12-08T16:13:03.868810+00:00",
+      "officialUpstreamObservedAtUTC": "2026-12-08T16:15:41.654399+00:00",
+      "refsChangedSinceReviewed1514": false,
+      "latestOfficialVersion": "0.2.2026120804",
+      "immutableRelease": false,
+      "report": "freshness-1613-20261208/README.md"
     }
   }
 }
