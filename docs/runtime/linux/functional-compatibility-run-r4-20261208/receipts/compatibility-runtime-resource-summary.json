@@ -1,0 +1,28 @@
+{
+  "known_descendants": {},
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r4/build/out/Products/Release/HanlinLinuxUpstreamPOC compatibility /Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r4/compatibility-phase.json",
+    "pgid": 27856,
+    "pid": 27856,
+    "ppid": 27291,
+    "rss_bytes": 32768,
+    "started": "Tue Dec 8 19:52:13 2026"
+  },
+  "reason": null,
+  "samples": 1,
+  "samples_sha256": "4830f034d557772e47602e19aaaef7775d16f2a8d4f77c8a241b64abfd624a03",
+  "thread_closed": true
+}

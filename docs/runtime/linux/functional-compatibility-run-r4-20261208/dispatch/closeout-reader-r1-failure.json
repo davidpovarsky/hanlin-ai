@@ -1,0 +1,7 @@
+{
+  "cause": "Memory pressure is sampled intermittently; first reader incorrectly expected the field in every existing resource row",
+  "correction": "Aggregate only available finite integer pressure observations and disclose omitted-row count",
+  "failure": "KeyError: memory_pressure",
+  "nativeReplay": false,
+  "scope": "Read-only post-run analysis; no workload or process command was executed by failed reader"
+}
