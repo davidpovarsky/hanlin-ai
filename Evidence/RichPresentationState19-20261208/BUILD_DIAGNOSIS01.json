@@ -1,0 +1,60 @@
+{
+  "contexts": [
+    {
+      "logLine": 2925,
+      "context": "\nCopy /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinPlatform_HanlinScriptCompiler.bundle /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinScriptCompiler.bundle (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')\n    cd /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/host\n    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinScriptCompiler.bundle /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest\n\nCopy /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinPlatform_HanlinPlatformContracts.bundle /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinPlatformContracts.bundle (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')\n    cd /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/host\n    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinPlatformContracts.bundle /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest\n\nProcessInfoPlistFile /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/empty-HanlinScriptExtensionsTests.plist (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')\n    cd /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/host\n    builtin-infoPlistUtility /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/empty-HanlinScriptExtensionsTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinPlatform_HanlinPlatformContracts.bundle -scanforprivacyfile /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinPlatform_HanlinScriptCompiler.bundle -scanforprivacyfile /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinPlatform_HanlinScriptContracts.bundle -scanforprivacyfile /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinPlatform_HanlinScriptExtensions.bundle -o /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist\n\nSwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/Testing-ZLO341MLN2UQ.swiftmodule\n\nSwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/_Testing_Foundation-210PIEVKA4TXH.swiftmodule\n\nSwiftCompile normal arm64 Compiling\\ HanlinRichPresentationStateTests.swift /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')\nmacro expansion #expect:1:22: error: errors thrown from here are not handled\n`- /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift:205:88: note: expanded code originates here\n203 |             let corrected = try HanlinNativePresentationExecutor.stageRich(retained, values: values, store: reopened)\n204 |             let output = try HanlinNativePresentationExecutor.confirm(request, revision: corrected.revision, store: reopened) { received, value in\n205 |                 #expect(try received.canonicalJSONData() == schema.canonicalJSONData())\n    |                 `- note: in expansion of macro 'expect' here\n    +--- macro expansion #expect ---------------------------------------\n    |1 | Testing.__checkValue(try received.canonicalJSONData() == schema.canonicalJSONData(),expression: .__fromSyntaxNode(\"try received.canonicalJSONData() == schema.canonicalJSONData()\"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()\n    |  |                      `- error: errors thrown from here are not handled\n    +-------------------------------------------------------------------\n206 |                 #expect(value == .string(\"approved\"))\n207 |             }\nFailed frontend command:\n\nSwiftCompile normal arm64 /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')\n    cd /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/host\n    builtin-SwiftPerFileCompile HanlinRichPresentationStateTests.swift\n"
+    }
+  ],
+  "sourceTestSHA256": "49ed0fca33a98b6caf7c6d48a00f03edcb23eb8c1bff9180be5fc019dad25760",
+  "freshModules": [
+    {
+      "name": "HanlinPlatformContracts",
+      "exists": true,
+      "bytes": 2374728,
+      "sha256": "06e183a3c317f31ef9deb948d196f545f363ce6f68749f9a4762ba0d1963425d"
+    },
+    {
+      "name": "HanlinScriptContracts",
+      "exists": true,
+      "bytes": 484172,
+      "sha256": "733b610f84e0ac1bcdd779ffd9be1589f9c8e191a698db915737ef256c8d2223"
+    },
+    {
+      "name": "HanlinScriptCompiler",
+      "exists": true,
+      "bytes": 316228,
+      "sha256": "ba36be71a1a667b10e4842d24c497f8ab65f292ae05d61e8effa1492f37ff32b"
+    },
+    {
+      "name": "HanlinScriptStore",
+      "exists": true,
+      "bytes": 307052,
+      "sha256": "406c780c0fce2ca41fcd2521ef4a2b4b1992c9593b864649528c17791b46a27b"
+    },
+    {
+      "name": "HanlinScriptExtensions",
+      "exists": true,
+      "bytes": 1660936,
+      "sha256": "751040112c05791dd793d650a848f1578a3d1aaed381e2d6146af347f5d86c41"
+    },
+    {
+      "name": "HanlinLegacyWidgetStoreFixture",
+      "exists": true,
+      "bytes": 223272,
+      "sha256": "90dcfe7d42c2182a6f6309b86ba328d25f7c98daac902819b3631da40fb55663"
+    }
+  ],
+  "hostLibraryArtifacts": [
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392,
+      "sha256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392,
+      "sha256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d"
+    }
+  ],
+  "scope": "Compiler artifacts only; overall native build FAIL and19 cases NOT_RUN"
+}

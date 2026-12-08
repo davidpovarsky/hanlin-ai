@@ -1,0 +1,85 @@
+{
+  "recordedAtUTC": "2026-12-08T01:36:03.215446+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "successorSourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "ORIGINAL_TEST_COMPILE_FAILURE_19_NOT_RUN",
+  "nativeTestsExecuted": 0,
+  "nativeEssentialsVerifiedPayloads": 22,
+  "fullRawFilesInventory": 42,
+  "fullRawArchiveTransferred": false,
+  "sourceAndControllerPacketsVerified": true,
+  "successorRootReviewCopied": true,
+  "files": [
+    {
+      "path": "7e906-test-only-reuse-source.zip",
+      "bytes": 490408,
+      "sha256": "85a87959613e9c519910481cc1cfbb100fd78f8dd42e1fb541d73dfcc2a99934"
+    },
+    {
+      "path": "BUILD_DIAGNOSIS01.json",
+      "bytes": 8832,
+      "sha256": "ea937e16915fb10c4ab631869cf7ac36a918c72d76aa74b62fe9a067f098eac4"
+    },
+    {
+      "path": "BUILD_TERMINAL_REVIEW01.json",
+      "bytes": 3911,
+      "sha256": "57805747e22e14b808a51d8aa0469919ffaa258e357dead551def67afd21b0b8"
+    },
+    {
+      "path": "COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "bytes": 6821,
+      "sha256": "fdf52f3152f6b1d7285c778424a2d6901a798919edd83271db244942489b1cdd"
+    },
+    {
+      "path": "ESSENTIALS_MANIFEST.json",
+      "bytes": 4192,
+      "sha256": "e296ffd258f75f437ebf32a7c1d6c11aaf9f7d09f03ffd5d2b47fd81c4da5902"
+    },
+    {
+      "path": "FULL_RAW_MANIFEST.json",
+      "bytes": 9214,
+      "sha256": "8331e5eed5c284cc085ceea1e7a7c616bc1290490858b2022ecaae0f6922ef7a"
+    },
+    {
+      "path": "LOWER19-SUCCESSOR-ROOT-REVIEW.json",
+      "bytes": 3335,
+      "sha256": "d5d7093ed67f69dfa30e56d832734e1f14da57bbc6ff51f8d0f692482cb8a994"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5076,
+      "sha256": "25e6c385cce3c14d3971d3a1930b278eec8b170b0d672c00d7028ace45122de5"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 51871,
+      "sha256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9"
+    },
+    {
+      "path": "SUCCESSOR-MAC2-METADATA-EXECUTABLE-IDENTITY.json",
+      "bytes": 24949,
+      "sha256": "09370be07bdf4c3231b12fbeeeff3d4e591a9b4f75bf9892722e7efb8695c879"
+    },
+    {
+      "path": "SUCCESSOR-PLAN.md",
+      "bytes": 5059,
+      "sha256": "3ef413fb67936c68b947abd4ef0987c566e875d597ef110f6c2872e0cc043237"
+    },
+    {
+      "path": "SUCCESSOR_INPUT_MANIFEST01.json",
+      "bytes": 26994,
+      "sha256": "00bc71aa9bcae60943176069b53f524da373ed74e73912cd28f47818d8655677"
+    },
+    {
+      "path": "d411-original-source-and-controller.zip",
+      "bytes": 464193,
+      "sha256": "c830a41ecbe867737095644ec14a7c2f925ff36d1f3c8ca8dd4c0214bd1f28ce"
+    },
+    {
+      "path": "native-failure-essentials.zip",
+      "bytes": 116439,
+      "sha256": "fa60ce49062859579aefe379803dfb98e1d06045090ecaba34d06cfb3d8ec1ac"
+    }
+  ]
+}

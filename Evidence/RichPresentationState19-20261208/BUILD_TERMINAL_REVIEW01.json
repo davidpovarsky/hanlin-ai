@@ -1,0 +1,106 @@
+{
+  "utc": "2026-12-08T01:01:03.582818+00:00",
+  "result": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/execution-build01/RESULT.json",
+  "resultSHA256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9",
+  "status": "PHASE_FAILED_OR_BLOCKED",
+  "guardianExit": 125,
+  "guardianResult": {
+    "owner": "/root/presentation_sdk",
+    "sourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+    "phase": "build",
+    "runUUID": "d3ca501b-e24b-48a1-8485-4875fb0980a2",
+    "guardianPID": 51698,
+    "parentPID": 51682,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 378863.390149,
+    "startClock": 378263.390149,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 378263.431801,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 378310.966101,
+        "childReturnCode": 65
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 51699,
+    "targetPGID": 51699,
+    "childReturnCode": 65,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T00:58:43.058860+00:00",
+    "elapsedSeconds": 47.57637500000419
+  },
+  "errors": [],
+  "sourceUnchanged": true,
+  "cachedInputsUnchanged": true,
+  "elapsedSeconds": 47.856165000004694,
+  "nativeTestsExecuted": 0,
+  "logSHA256": "fb6c75a18322d7630ca5c9ec23bb4064e8a671ca86b8f2d169155ab336908665",
+  "logBytes": 844490,
+  "errorsFromLog": [
+    "macro expansion #expect:1:22: error: errors thrown from here are not handled"
+  ],
+  "tail": [
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinPlatformContracts' from project 'HanlinPlatform')",
+    "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinLegacyWidgetStoreFixture' from project 'HanlinPlatform')",
+    "",
+    "Result bundle written to path:",
+    "\t/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/execution-build01/Build.xcresult",
+    "",
+    "** TEST BUILD FAILED **",
+    "",
+    "",
+    "The following build commands failed:",
+    "\tSwiftCompile normal arm64 /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')",
+    "\tSwiftCompile normal arm64 Compiling\\ HanlinRichPresentationStateTests.swift /Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/fixture/tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')",
+    "\tBuilding project HanlinRichStateLab for testing with scheme HanlinRichStateLab",
+    "(3 failures)"
+  ],
+  "resourceSummary": {
+    "samples": 23,
+    "peakOwnAllocatedBytes": 632889344,
+    "pressureLevels": [
+      1
+    ],
+    "peakObservedOwnGroupRSSBytes": 202670080,
+    "minimumFreeBytes": 26030247936
+  },
+  "knownPIDReadbacks": [
+    {
+      "pid": 51682,
+      "psCode": 1,
+      "row": ""
+    },
+    {
+      "pid": 51698,
+      "psCode": 1,
+      "row": ""
+    },
+    {
+      "pid": 51699,
+      "psCode": 1,
+      "row": ""
+    },
+    {
+      "pid": 52087,
+      "psCode": 1,
+      "row": ""
+    },
+    {
+      "pid": 52090,
+      "psCode": 1,
+      "row": ""
+    }
+  ],
+  "freshSourcePrefixIdentityReceipt": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/OWNED_COMPILER_IDENTITIES01.json",
+  "freshSourcePrefixMatchCount": 0
+}

@@ -1,0 +1,127 @@
+{
+  "fullRawManifestSHA256": "8331e5eed5c284cc085ceea1e7a7c616bc1290490858b2022ecaae0f6922ef7a",
+  "fullRawXZ": {
+    "path": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/compact-failure-proof01/lower19-d411-native-failure-proof.tar.xz",
+    "bytes": 5238816,
+    "sha256": "000331badaa452cd28a3847c69b0a617667c11ea7b9078c5779672d01d2d63e4"
+  },
+  "compactPayloads": [
+    {
+      "path": "BUILD_DIAGNOSIS01.json",
+      "bytes": 8832,
+      "sha256": "ea937e16915fb10c4ab631869cf7ac36a918c72d76aa74b62fe9a067f098eac4"
+    },
+    {
+      "path": "BUILD_TERMINAL_REVIEW01.json",
+      "bytes": 3911,
+      "sha256": "57805747e22e14b808a51d8aa0469919ffaa258e357dead551def67afd21b0b8"
+    },
+    {
+      "path": "COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "bytes": 6821,
+      "sha256": "fdf52f3152f6b1d7285c778424a2d6901a798919edd83271db244942489b1cdd"
+    },
+    {
+      "path": "CONTROLLER_V2_RESULT.json",
+      "bytes": 1159,
+      "sha256": "28afda836fc35225980ddb7714f3d3939de640c51ddbe59abafa048b5a861218"
+    },
+    {
+      "path": "DEVICE_HANDOFF.json",
+      "bytes": 775,
+      "sha256": "e8c53a2a5294eb5bfa5278f5959251d77f80053cf0408bc75b10b6de8d3e8c23"
+    },
+    {
+      "path": "MATERIALIZATION.json",
+      "bytes": 647,
+      "sha256": "87c4cfb7d302c96291e94999a30ff757feeab61e9b14da799d55d669d635375e"
+    },
+    {
+      "path": "OWNED_COMPILER_IDENTITIES01.json",
+      "bytes": 492,
+      "sha256": "1c9e2415cb3621822e746afda49a649e48ec88e63ddc4556a0cf5e371c6d7027"
+    },
+    {
+      "path": "PREDISPATCH_REVIEW01.json",
+      "bytes": 4569,
+      "sha256": "9901e744b6e8280afb82522001ff5c6163f161378a6a171cc8f886ef90b23e1d"
+    },
+    {
+      "path": "PREPARATION_RESULT.json",
+      "bytes": 2283,
+      "sha256": "521db5ec00387b223f9ad76ded6bda913e14aab321a745445936af442bb071d8"
+    },
+    {
+      "path": "PREPARED_INPUTS.json",
+      "bytes": 117731,
+      "sha256": "5839d452d6010ba3dbacb0dba8773d3c29714a411a52326eab734667556cb8e5"
+    },
+    {
+      "path": "RUNNING-OBSERVATION01.json",
+      "bytes": 6628,
+      "sha256": "4994c5dee4106e32554e27ffd0b66c9b2a2b590b8bdc72a09b872ccef7cb1c46"
+    },
+    {
+      "path": "STAGING_MANIFEST.json",
+      "bytes": 44442,
+      "sha256": "9a107eaa5fe296d6df81c764513a55a3132f9da799b698c3ef05697c80b3c73f"
+    },
+    {
+      "path": "SUCCESSOR_INPUT_MANIFEST01.json",
+      "bytes": 26994,
+      "sha256": "00bc71aa9bcae60943176069b53f524da373ed74e73912cd28f47818d8655677"
+    },
+    {
+      "path": "execution-build01/PREFLIGHT.json",
+      "bytes": 4129,
+      "sha256": "3d06fdff635c06f8dc8c7615f83637b5f2a28079e05a387108b36c2eb3d44e82"
+    },
+    {
+      "path": "execution-build01/RESULT.json",
+      "bytes": 51871,
+      "sha256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9"
+    },
+    {
+      "path": "execution-build01/native.log",
+      "bytes": 844490,
+      "sha256": "fb6c75a18322d7630ca5c9ec23bb4064e8a671ca86b8f2d169155ab336908665"
+    },
+    {
+      "path": "execution-generate01/PREFLIGHT.json",
+      "bytes": 4129,
+      "sha256": "33593da60fe1ad939ffdf525189c8d7a8f1fc4b03ff4f2634ae58d67090de690"
+    },
+    {
+      "path": "execution-generate01/RESULT.json",
+      "bytes": 5862,
+      "sha256": "63586188df00af2d43a28aa1bfdccc9c425a44f6880114d798d971bfd3b809ac"
+    },
+    {
+      "path": "execution-generate01/native.log",
+      "bytes": 213,
+      "sha256": "2ad61fe59b8ef793a5894a5c33d078b72726e59b0c937e1f473caed0153e1a54"
+    },
+    {
+      "path": "execution-prepare01/PREFLIGHT.json",
+      "bytes": 4129,
+      "sha256": "91678aff8ebad842789c9a1cec3c885709351134db6e517ee21255d7ba1ef431"
+    },
+    {
+      "path": "execution-prepare01/RESULT.json",
+      "bytes": 5759,
+      "sha256": "3d71d2841d39c7eeda6ab2503ff6b4b4bbb4853f53e79adcbfcaf481544fe195"
+    },
+    {
+      "path": "execution-prepare01/native.log",
+      "bytes": 607,
+      "sha256": "08de09f8cb2a08c01302ee9f5277970aa4d13e988c126fd4db14bd0dd30da6a2"
+    }
+  ],
+  "excludedPayloadsRemainInFullRawArchive": [
+    "Build.xcresult binary payloads",
+    "complete full-symbol link maps",
+    "full nm output",
+    "expanded object/symbol review"
+  ],
+  "nativeTestsExecuted": 0
+}

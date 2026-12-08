@@ -1,0 +1,60 @@
+{
+  "reviewedAtUTC": "2026-12-08T01:28:34.305088+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "owner": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "producerCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "originalSourcesComparedToGit": 159,
+  "mismatches": 0,
+  "unchangedProductionTrees": 6,
+  "completeOriginalSwiftInputs": 145,
+  "newCompilationInputs": 3,
+  "originalTestMethods": 15,
+  "expandedCases": 19,
+  "newMacRoot": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+  "reviewedControllerHashes": {
+    "run_phase.py": "3f8a2ab1de2fa1e73ca9345b67ee289dffcdbb0f09a32134b8a153b4c64f4cb1",
+    "phase_guard.py": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+    "owned_workers.py": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+    "resource_probe.py": "de616bdf6f9e9c71fca028eb840487ebf18719498e9ab711c3a707189225b49f",
+    "prepare_native.py": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+    "RUN_CONFIG.json": "bc709dda88a60c53c81086875dd90bd85da74552261d28ef12fc97f4e7406d60"
+  },
+  "fixtureSHA256": "a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "frameworkSHA256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+  "reusedFiles": 57,
+  "reusedBytes": 96313818,
+  "scope": "Stage new source namespace, then one prepare90 only. Explicit receipt review precedes generate30 and build180. No boot/test.",
+  "admission": {
+    "ownAllocationCapBytes": 2147483648,
+    "minimumPeerReserveBytes": 13958643712,
+    "osMarginBytes": 4294967296,
+    "freshGlobalAndUIDHeadroom": 128,
+    "pressure": 1,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "maximumSwapoutGrowthBytes": 67108864,
+    "maximumOwnGroupAndObservedCompilerRSSBytes": 2147483648,
+    "requireFreshOwnerForecasts": true
+  },
+  "reviewedBehavior": [
+    "Independent guardian starts native group and owns absolute monotonic deadline.",
+    "No per-worker pipe writes inside deadline loop; complete identity report emitted only after cleanup.",
+    "Compiler ownership requires original executable prefix, own write output path and UID/PID/start identity; search/import paths confer no ownership.",
+    "Never signal shared build service or a foreign compiler; unknown identities fail closure.",
+    "Final group ESRCH plus two fresh worker scans required; unchanged source/copied input/producer hashes required.",
+    "New app embeds one prebuilt framework, test links same dynamic image; no new static/archive link input.",
+    "Resource copy removes only copied bundle within new private derived output."
+  ],
+  "postBuildGates": [
+    "Actual link maps/symbols and single loaded framework policy",
+    "Embedded framework hash and all8 resource bundles",
+    "Expected xctestrun/target",
+    "Separate exact-device and CoreSimulator app-process lifecycle review"
+  ],
+  "limitations": [
+    "Controller source reviewed, not yet runtime or fault qualified.",
+    "Prior build failed in the original test macro and executed zero tests.",
+    "No whole application, Snippet, Share UI, physical device or shipping acceptance."
+  ]
+}

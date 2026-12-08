@@ -1,0 +1,214 @@
+{
+  "utc": "2026-12-08T01:09:08.078786+00:00",
+  "sourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "symbols": {
+    "framework": {
+      "command": [
+        "/usr/bin/nm",
+        "-gjU",
+        "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost"
+      ],
+      "rawSHA256": "5e5223ac476ae175f9d110ea5810116f25dec2095cc9313b2199ebf166ca2e2e",
+      "definedModuleCounts": {
+        "HanlinPlatformContracts": 5023,
+        "HanlinScriptContracts": 958,
+        "HanlinScriptCompiler": 451,
+        "HanlinScriptStore": 455,
+        "HanlinScriptExtensions": 4100,
+        "HanlinLegacyWidgetStoreFixture": 304
+      }
+    },
+    "hostDebug": {
+      "command": [
+        "/usr/bin/nm",
+        "-gjU",
+        "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib"
+      ],
+      "rawSHA256": "92fb55350a13e226f322c5e536b022bb787ba1f54f3ccb481433025e30afd84d",
+      "definedModuleCounts": {
+        "HanlinPlatformContracts": 0,
+        "HanlinScriptContracts": 0,
+        "HanlinScriptCompiler": 0,
+        "HanlinScriptStore": 0,
+        "HanlinScriptExtensions": 0,
+        "HanlinLegacyWidgetStoreFixture": 0
+      }
+    },
+    "hostExecutable": {
+      "command": [
+        "/usr/bin/nm",
+        "-gjU",
+        "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost"
+      ],
+      "rawSHA256": "0a81335373293c5394263dcd97e3372c4cd20801585c62b582d9f98e7d501241",
+      "definedModuleCounts": {
+        "HanlinPlatformContracts": 0,
+        "HanlinScriptContracts": 0,
+        "HanlinScriptCompiler": 0,
+        "HanlinScriptStore": 0,
+        "HanlinScriptExtensions": 0,
+        "HanlinLegacyWidgetStoreFixture": 0
+      }
+    }
+  },
+  "resources": [
+    {
+      "bundle": "HanlinPlatform_HanlinPlatformContracts.bundle",
+      "files": [
+        {
+          "path": "HanlinAppManifest.schema.json",
+          "bytes": 26766,
+          "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 702,
+          "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+        }
+      ],
+      "bytes": 27468
+    },
+    {
+      "bundle": "HanlinPlatform_HanlinScriptCompiler.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 696,
+          "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+        },
+        {
+          "path": "production-compiler-profile.json",
+          "bytes": 629,
+          "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+        }
+      ],
+      "bytes": 1325
+    },
+    {
+      "bundle": "HanlinPlatform_HanlinScriptContracts.bundle",
+      "files": [
+        {
+          "path": "HanlinExpoWidgetInteractions.js",
+          "bytes": 3936,
+          "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+        },
+        {
+          "path": "HanlinScriptingPackage.schema.json",
+          "bytes": 839,
+          "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 698,
+          "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+        }
+      ],
+      "bytes": 5473
+    },
+    {
+      "bundle": "HanlinPlatform_HanlinScriptExtensions.bundle",
+      "files": [
+        {
+          "path": "ExpoWidgets.bundle",
+          "bytes": 102063,
+          "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 700,
+          "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+        },
+        {
+          "path": "support.bundle/moment.min.js",
+          "bytes": 58862,
+          "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+        },
+        {
+          "path": "support.bundle/util.js",
+          "bytes": 1025,
+          "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+        }
+      ],
+      "bytes": 162650
+    },
+    {
+      "bundle": "HanlinSDK_HanlinScriptUI.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 707,
+          "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+        },
+        {
+          "path": "jsx-runtime.js",
+          "bytes": 1681,
+          "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+        }
+      ],
+      "bytes": 2388
+    },
+    {
+      "bundle": "HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 731,
+          "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+        },
+        {
+          "path": "support.bundle/core.js",
+          "bytes": 2805380,
+          "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+        },
+        {
+          "path": "support.bundle/moment.min.js",
+          "bytes": 58862,
+          "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+        },
+        {
+          "path": "support.bundle/util.js",
+          "bytes": 1025,
+          "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+        }
+      ],
+      "bytes": 2865998
+    },
+    {
+      "bundle": "HanlinSDK_HanlinWidgetCompiler.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 719,
+          "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+        },
+        {
+          "path": "core.js",
+          "bytes": 2805380,
+          "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+        },
+        {
+          "path": "prepare-widget.js",
+          "bytes": 11782,
+          "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+        }
+      ],
+      "bytes": 2817881
+    },
+    {
+      "bundle": "ZIPFoundation_ZIPFoundation.bundle",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 711,
+          "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+        },
+        {
+          "path": "PrivacyInfo.xcprivacy",
+          "bytes": 599,
+          "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+        }
+      ],
+      "bytes": 1310
+    }
+  ]
+}
