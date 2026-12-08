@@ -1,0 +1,14 @@
+{
+  "HeartbeatReadsRepeated": 0,
+  "cause": "The known four NodeHost delta map includes paths absent from App160; an added unconditional rev-parse of that baseline returned128.",
+  "correction": "The saved second reader records absent baseline paths explicitly, reuses all saved incremental path sets and saved ref/metadata observations, and does no live refresh.",
+  "failure": "source-comparison-r1.stderr",
+  "fetchesRepeated": 0,
+  "firstReader": "compare_incremental_sources.py",
+  "firstReaderOutcome": "FAILED_DERIVED_READ_ONLY_QUERY",
+  "liveQueriesRepeated": 0,
+  "schema": 1,
+  "secondReader": "compare_incremental_sources_r2.py",
+  "secondReaderExitCode": 0,
+  "testsOrSourceExecuted": 0
+}
