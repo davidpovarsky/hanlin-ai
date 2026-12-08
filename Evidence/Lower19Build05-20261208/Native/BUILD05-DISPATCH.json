@@ -1,0 +1,21 @@
+{
+  "atUTC": "2026-12-08T05:41:09.116191+00:00",
+  "status": "DISPATCHED_TO_ORIGINAL_GUARDED_ADMISSION_NOT_YET_NATIVE_CHILD",
+  "pid": 40594,
+  "pgid": 40594,
+  "uid": 501,
+  "argv": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-build-observer05/run_phase.py",
+    "--phase",
+    "build",
+    "--peer-reserve-bytes",
+    "7516192768"
+  ],
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "stagingSHA256": "e381eac5d84b0082f15137cedc956bd90de504b914df00954ea0f96d2a23934e",
+  "peerReserveBytes": 7516192768,
+  "nativeBuildMaximumSeconds": 180,
+  "ownAllocationCapBytes": 2147483648,
+  "testDeviceAuthorized": false
+}

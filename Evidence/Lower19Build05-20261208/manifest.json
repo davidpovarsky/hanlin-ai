@@ -1,0 +1,135 @@
+{
+  "createdAtUTC": "2026-12-08T05:51:44.513011+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "jobID": "job_f372bae7f145",
+  "files": [
+    {
+      "path": "ACCEPTANCE.md",
+      "bytes": 4282,
+      "sha256": "da9575905d624318bdc61613163fe869aefbc01d5f93edf23b4a0beecf334d77",
+      "mode": 436
+    },
+    {
+      "path": "NATIVE-INTAKE-MANIFEST.json",
+      "bytes": 3373,
+      "sha256": "67d7648819c35de619c85c3f3713e2c6520660c8b65afa890930ba7d2e0339c4",
+      "mode": 436
+    },
+    {
+      "path": "Native/BUILD05-ADMISSION-CLOSURE.json",
+      "bytes": 5858,
+      "sha256": "707847b2d930ff33382b6672b41cab83cbecf7277ebdca174ef190c733ed6161",
+      "mode": 420
+    },
+    {
+      "path": "Native/BUILD05-DISPATCH.json",
+      "bytes": 700,
+      "sha256": "be81730c51a29036e3f0d013e877dde1cd21a0f452329c0592c2326f22ca61bb",
+      "mode": 420
+    },
+    {
+      "path": "Native/BUILD05-SENTINEL-JOB.json",
+      "bytes": 1181,
+      "sha256": "47cabf41a7b0ff831b58403dfd1a4357e893a96a683e545bc7244d9722f37086",
+      "mode": 420
+    },
+    {
+      "path": "Native/BUILD05-SOURCE-POSTFLIGHT.json",
+      "bytes": 857,
+      "sha256": "1bc8281cce3e25a2ef215b8b42faa66e3164553481f4c26a432dd94d70bc6331",
+      "mode": 420
+    },
+    {
+      "path": "Native/BUILD05-STAGING.json",
+      "bytes": 3872,
+      "sha256": "e381eac5d84b0082f15137cedc956bd90de504b914df00954ea0f96d2a23934e",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/RUN_CONFIG.json",
+      "bytes": 2972,
+      "sha256": "6f50ba2eb1f72dda6a494fa67ff5a12e8d0225d3370cafa637edc781516373c6",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller-build-observer05/run_phase.py",
+      "bytes": 15351,
+      "sha256": "1b2c5904871bc2adeaa4a727dcffb588782d3c849457f1bcd975fb07f45512b4",
+      "mode": 420
+    },
+    {
+      "path": "Native/execution-build-observer05/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 4026,
+      "sha256": "114a8b818affa6f6e64b0ef2007a6e6a58dd26f6a176edca7d16ba2c62ccd1db",
+      "mode": 420
+    },
+    {
+      "path": "Proposal/BUILD04-TO-BUILD05.patch",
+      "bytes": 1865,
+      "sha256": "b12e6594811d6ffc439ee22fbceefeda40843b9d4bfb134f0ebb85479be1e304",
+      "mode": 420
+    },
+    {
+      "path": "Proposal/CAPACITY-OBSERVATION.json",
+      "bytes": 4383,
+      "sha256": "1f7035d6f33f0aff530ea391e192568f855b92dbeafee355bacf061c4e1cd02d",
+      "mode": 420
+    },
+    {
+      "path": "Proposal/OWNER-MESSAGES.json",
+      "bytes": 15133,
+      "sha256": "4b7cffc05b249b4b682474c9babb54f087b9cffbf0fedaaeae70de70b16f9d9c",
+      "mode": 420
+    },
+    {
+      "path": "Proposal/PREDISPATCH-INBOX-0538.json",
+      "bytes": 6545,
+      "sha256": "ae4f5532e140acb5e20e4cca4be944cc367ecb696f1c3fd231d0437e6b09181b",
+      "mode": 420
+    },
+    {
+      "path": "Proposal/REVIEW.json",
+      "bytes": 4054,
+      "sha256": "5be83d42101c3ec7781e5b73b2a068fe89a15ff2812b0c11772dbafbb724aef7",
+      "mode": 420
+    },
+    {
+      "path": "Proposal/TRANSFER-RECEIPT.json",
+      "bytes": 664,
+      "sha256": "37cf1b2d8c7dfa55879b14165a909917856efc2874a66e3264918a8483cda68c",
+      "mode": 420
+    }
+  ],
+  "nativeExecutions": 0,
+  "testExecutions": 0
+}

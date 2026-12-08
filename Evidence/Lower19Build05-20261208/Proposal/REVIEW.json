@@ -1,0 +1,100 @@
+{
+  "atUTC": "2026-12-08T05:34:54.043071+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NO_STAGE_NO_NATIVE",
+  "originalSource": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "expectedMethods": 15,
+  "expectedExpandedCases": 19,
+  "rawOriginalPreparedSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "derivedConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+  "fixtureSHA256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+  "generatedProjectSHA256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+  "changedFields": [
+    "run_phase.py two namespace literals only",
+    "minimumPeerReserveBytes 8GiB to7GiB based on current owner scopes",
+    "RUN_CONFIG controllerFiles run hash updated to exact new namespace source"
+  ],
+  "reversibleSourceEquality": true,
+  "configReversalEquality": true,
+  "unchangedControls": {
+    "RAM": 2684354560,
+    "ownAllocationCap": 2147483648,
+    "ownObservedRSSCap": 2147483648,
+    "OS": 4294967296,
+    "phases": {
+      "prepare": 90,
+      "generate": 30,
+      "build": 180,
+      "test": 240
+    },
+    "originalAssertionFile": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+    "peerUpdatePolicy": "7GiB fixed for first attempt even if Today subsequently closes; larger actual remaining allocations still require fresh reconciliation"
+  },
+  "currentPeerForecast": {
+    "TodayGiB": 2,
+    "TodayOriginalMessage": "msg-594ddd65400c46a9a698141eda49fcd7",
+    "VReaderGiB": 1,
+    "VReaderOriginalMessage": "msg-6a68103c0298499bae1a60b63bb49715",
+    "CherriGiB": 3,
+    "CherriOriginalMessage": "msg-d8d748b1c6fd4161b24ec6912da36b08",
+    "extraBufferGiB": 1,
+    "totalBytes": 7516192768,
+    "classification": "Declared current/next owner remaining envelopes plus buffer, not a claim all are executing",
+    "removedHistoricalAllocations": "GSD transfer, LorvexHE and prior VReader memory2 explicitly closed; Share build4 unadmitted and no producer; no Mac1 transfer"
+  },
+  "oneObservedCapacity": {
+    "atUTC": "2026-12-08T05:33:48.459634+00:00",
+    "freeBytes": 14163632128,
+    "availablePagesEstimateBytes": 5177491456,
+    "pressure": 1,
+    "swapouts": 23840670,
+    "ownAllocatedBytes": 103587840,
+    "requiredDiskBytesAtThisSample": 13855055872,
+    "diskMarginBytes": 308576256,
+    "observedOwnCompilerPIDs": [],
+    "notPairedAdmission": true
+  },
+  "newControllerFiles": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2972,
+      "sha256": "6f50ba2eb1f72dda6a494fa67ff5a12e8d0225d3370cafa637edc781516373c6"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 15351,
+      "sha256": "1b2c5904871bc2adeaa4a727dcffb588782d3c849457f1bcd975fb07f45512b4"
+    }
+  ],
+  "newMacNamespace": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-build-observer05",
+  "newEvidenceNamespace": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-build-observer05",
+  "preserved": "All controller03/04, old failed admissions, original fixture/project/prepared/binding/products/80header inputs untouched",
+  "testDevicePhaseAuthorized": false,
+  "sourceBodiesChanged": 0,
+  "nativeExecutions": 0
+}

@@ -1,0 +1,40 @@
+--- controller-build-observer04-proposal/run_phase.py
++++ controller-build-observer05-proposal/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-build-observer04";fixture=root/"fixture-lookup02"
++controller=root/"controller-build-observer05";fixture=root/"fixture-lookup02"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -51,7 +51,7 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"] and verify_lookup_inputs()
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/"execution-build-observer04";phase.mkdir(exist_ok=False)
++phase=root/"execution-build-observer05";phase.mkdir(exist_ok=False)
+ child_pgid=None
+ probe_sequence=0
+ def probe():
+--- controller-build-observer04-proposal/RUN_CONFIG.json
++++ controller-build-observer05-proposal/RUN_CONFIG.json
+@@ -15,7 +15,7 @@
+     "build": 180,
+     "test": 240
+   },
+-  "minimumPeerReserveBytes": 8589934592,
++  "minimumPeerReserveBytes": 7516192768,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 2147483648,
+@@ -47,7 +47,7 @@
+     {
+       "path": "run_phase.py",
+       "bytes": 15351,
+-      "sha256": "1d19695c8e133adbda3e5f61a1505de8f06ffb62a699b5002b330a2aa64c18b4"
++      "sha256": "1b2c5904871bc2adeaa4a727dcffb588782d3c849457f1bcd975fb07f45512b4"
+     },
+     {
+       "path": "LOOKUP_EXPECTED.json",

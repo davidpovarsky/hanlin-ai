@@ -1,0 +1,24 @@
+{
+  "id": "job_f372bae7f145",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796708468.9847589,
+  "started_at": "2026-12-08T05:41:09.036716+00:00",
+  "finished_at": "2026-12-08T05:41:09.744175+00:00",
+  "duration_s": 0.71,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 240,
+  "read": true,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"dispatch\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/BUILD05-DISPATCH.json\", \"sha256\": \"be81730c51a29036e3f0d013e877dde1cd21a0f452329c0592c2326f22ca61bb\", \"pid\": 40594, \"pgid\": 40594, \"status\": \"DISPATCHED_TO_ORIGINAL_GUARDED_ADMISSION_NOT_YET_NATIVE_CHILD\"}\nTraceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-build-observer05/run_phase.py\", line 80, in <module>\n    assert pre[\"freeBytes\"] >= (own_cap-pre[\"ownAllocatedBytes\"])+margin+args.peer_reserve_bytes\nAssertionError"
+}

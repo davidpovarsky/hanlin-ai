@@ -1,0 +1,92 @@
+{
+  "atUTC": "2026-12-08T05:40:37.564656+00:00",
+  "status": "SOURCE_CONTROLLER_STAGED_NO_NATIVE_DISPATCH",
+  "owner": "/root/presentation_sdk",
+  "pid": 40493,
+  "pgid": 40493,
+  "uid": 501,
+  "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-build-observer05",
+  "packetSHA256": "22a5a75ddbc3e845c32b849ff0350c7c534496947d42125583532388a809da45",
+  "files": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2972,
+      "sha256": "6f50ba2eb1f72dda6a494fa67ff5a12e8d0225d3370cafa637edc781516373c6",
+      "mode": 420
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "mode": 420
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "mode": 420
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 15351,
+      "sha256": "1b2c5904871bc2adeaa4a727dcffb588782d3c849457f1bcd975fb07f45512b4",
+      "mode": 420
+    }
+  ],
+  "sourceBytes": 60176,
+  "before": {
+    "fixtureFiles": 175,
+    "retainedModules": 321,
+    "reusedProductFiles": 57,
+    "originalResourceFiles": 11,
+    "headers": 80,
+    "archiveSHA256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+    "goldenHashes": {
+      "fixture-lookup02/FIXTURE_COMPLETE_MANIFEST.json": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+      "PREPARED_INPUTS.json": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+      "PREPARED_CONSUMER_BINDING.json": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+      "PREPARED_LOOKUP02_BINDING.json": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+      "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.pbxproj": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+      "controller-observer03/run_phase.py": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105",
+      "controller-observer03/RUN_CONFIG.json": "260b9407c69d34f52afe94768f60bca9b17856d1a2c23305c596493cb26e80cf"
+    }
+  },
+  "after": {
+    "fixtureFiles": 175,
+    "retainedModules": 321,
+    "reusedProductFiles": 57,
+    "originalResourceFiles": 11,
+    "headers": 80,
+    "archiveSHA256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+    "goldenHashes": {
+      "fixture-lookup02/FIXTURE_COMPLETE_MANIFEST.json": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+      "PREPARED_INPUTS.json": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+      "PREPARED_CONSUMER_BINDING.json": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+      "PREPARED_LOOKUP02_BINDING.json": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+      "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.pbxproj": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+      "controller-observer03/run_phase.py": "d204fd015e6e0e2d69ad884c5d80a531ba2b9e48c4cdbef7d4f00b53ca066105",
+      "controller-observer03/RUN_CONFIG.json": "260b9407c69d34f52afe94768f60bca9b17856d1a2c23305c596493cb26e80cf"
+    }
+  },
+  "peerReserveBytes": 7516192768,
+  "nativeExecutions": 0,
+  "deviceActions": 0
+}

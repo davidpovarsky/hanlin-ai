@@ -1,0 +1,91 @@
+{
+  "atUTC": "2026-12-08T05:47:08.776616+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "jobID": "job_f372bae7f145",
+  "result": "BEFORE_NATIVE_CHILD_FIRST_DISK_GUARD_REFUSAL",
+  "dispatch": {
+    "atUTC": "2026-12-08T05:41:09.116191+00:00",
+    "status": "DISPATCHED_TO_ORIGINAL_GUARDED_ADMISSION_NOT_YET_NATIVE_CHILD",
+    "pid": 40594,
+    "pgid": 40594,
+    "uid": 501,
+    "argv": [
+      "/usr/bin/python3",
+      "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-build-observer05/run_phase.py",
+      "--phase",
+      "build",
+      "--peer-reserve-bytes",
+      "7516192768"
+    ],
+    "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+    "stagingSHA256": "e381eac5d84b0082f15137cedc956bd90de504b914df00954ea0f96d2a23934e",
+    "peerReserveBytes": 7516192768,
+    "nativeBuildMaximumSeconds": 180,
+    "ownAllocationCapBytes": 2147483648,
+    "testDeviceAuthorized": false
+  },
+  "phaseFiles": [
+    {
+      "path": "execution-build-observer05/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 4026,
+      "sha256": "114a8b818affa6f6e64b0ef2007a6e6a58dd26f6a176edca7d16ba2c62ccd1db"
+    }
+  ],
+  "closure": [
+    {
+      "pid": 40493,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 40594,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "targetedPS": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "ownCompilerWorkers": [],
+  "privateSpecExists": false,
+  "nativeGuardianOrResultFiles": [],
+  "firstSample": {
+    "utc": "2026-12-08T05:41:09.680656+00:00",
+    "ownAllocatedBytes": 103665664,
+    "ownFiles": 681,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 13381574656,
+    "pressure": 1,
+    "swap": "total = 7168.00M  used = 5487.25M  free = 1680.75M  (encrypted)",
+    "swapouts": 23840670,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4131.\nPages active:                                 268971.\nPages inactive:                               271966.\nPages speculative:                              1432.\nPages throttled:                                   0.\nPages wired down:                             297645.\nPages purgeable:                                7707.\n\"Translation faults\":                    24665911964.\nPages copy-on-write:                       582225747.\nPages zero filled:                       14961115693.\nPages reactivated:                         960878816.\nPages purged:                               63065177.\nFile-backed pages:                            184501.\nAnonymous pages:                              357868.\nPages stored in compressor:                   507314.\nPages occupied by compressor:                 170903.\nDecompressions:                           1002598159.\nCompressions:                             1407837396.\nPageins:                                   789644338.\nPageouts:                                    3090599.\nSwapins:                                    19553977.\nSwapouts:                                   23840670.\n",
+    "uid": 501,
+    "uidProcesses": 1962,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 704,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4523573248,
+    "globalProcesses": 2153,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1847,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+    "probeDiagnosticEvents": 19,
+    "probeDiagnosticDroppedEvents": 0,
+    "probeDiagnosticSinkError": null,
+    "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates.",
+    "boundedProbeProgress": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":3e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.027052}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.027066}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.02708}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.027086}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.030288}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.030312}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.032366}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.03239}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.035526}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.035912}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.037963}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.037985}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.082704}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.082739}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.085184}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.085207}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.091609}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.091825}\n"
+  },
+  "requiredDiskBytesAtAdmission": 13854978048,
+  "diskDeficitBytes": 473403392,
+  "nativeExecutions": 0,
+  "testsExecuted": 0,
+  "deviceActions": 0
+}
