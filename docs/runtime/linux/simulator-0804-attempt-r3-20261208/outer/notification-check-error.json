@@ -1,0 +1,13 @@
+{
+  "atUTC": "2026-12-08T23:08:57.831156+00:00",
+  "scope": "One completion-notification transport failure, not native operation outcome",
+  "toolResult": {
+    "content": [
+      {
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.notifications_check`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}

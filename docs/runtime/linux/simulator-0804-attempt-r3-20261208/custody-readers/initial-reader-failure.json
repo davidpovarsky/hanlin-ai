@@ -1,0 +1,11 @@
+{
+  "error": "SyntaxError: Bad control character in string literal in JSON at position 74254 (line 1 column 74255)",
+  "native_failure_separate": true,
+  "original_response_raw_available_locally": false,
+  "recovery_scope": "Read smaller chunks from already saved snapshot transport only; no original workspace or job reread",
+  "response_truncation_or_framing_issue": "Observed invalid returned JSON; no claim of exact underlying transport cutoff",
+  "schema": 1,
+  "snapshot_saved_before_return": true,
+  "source": "functions.exec JSON.parse of the large Sentinel script output",
+  "stage": "Return of already saved post-terminal text snapshot"
+}
