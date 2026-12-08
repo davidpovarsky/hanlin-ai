@@ -402,102 +402,18 @@ async function downloadFile(url, destPath) {
   }
 }
 
-async function prepare() {
-  console.log('[HanlinExpo] Preparing iOS Expo and React Native dependencies...');
-  await mkdir(artifactsRoot, { recursive: true });
-  const lock = await readJSON(lockPath);
-  const tempDir = resolve(scriptRoot, '.tmp-download');
-  await rm(tempDir, { recursive: true, force: true });
-  await mkdir(tempDir, { recursive: true });
-
-  try {
-    for (const item of lock.artifacts) {
-      const targetDir = resolve(repositoryRoot, item.target);
-      const manifestPath = resolve(targetDir, '.artifact-manifest.json');
-      if (existsSync(targetDir)) {
-        let manifestValid = false;
-        try {
-          if (existsSync(manifestPath)) {
-            const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-            if (manifest.sha256 === item.sha256 && manifest.name === item.name) {
-              manifestValid = true;
-            }
-          }
-        } catch (_) {}
-
-        if (!manifestValid) {
-          console.warn(`[HanlinExpo] ${item.name} at ${item.target} missing or mismatched provenance manifest (expected SHA ${item.sha256}); re-extracting...`);
-          await rm(targetDir, { recursive: true, force: true });
-        } else {
-          try {
-            if (item.name === 'ReactNativeHeaders') {
-              await preserveOriginalReactNativeHeaderModulemaps(targetDir, item.sha256);
-            }
-            await cleanBundleMetadataAndSignatures(targetDir);
-            await pruneNonIOSSlicesFromXCFramework(targetDir);
-            const broken = await findBrokenSymlinks(targetDir);
-            if (broken.length === 0) {
-              console.log(`[HanlinExpo] ${item.name} already staged and verified at ${item.target}`);
-              continue;
-            }
-            console.warn(
-              `[HanlinExpo] ${item.name} at ${item.target} has ${broken.length} broken symlink(s); re-extracting...`
-            );
-          } catch (validationErr) {
-            console.warn(
-              `[HanlinExpo] ${item.name} at ${item.target} failed pre-check (${validationErr.message}); re-extracting...`
-            );
-          }
-          await rm(targetDir, { recursive: true, force: true });
-        }
-      }
-      if (item.source === 'npm-source') {
-        if (process.platform !== 'darwin') throw new Error(`[HanlinExpo] ${item.name}@${item.version} is source-only; the current original native artifact must be built with Xcode. An older binary is not compatible.`);
-        if (!['ExpoUI', 'ExpoAsset', 'ExpoModulesJSI'].includes(item.name)) throw new Error(`[HanlinExpo] Missing original source producer for ${item.name}`);
-        console.log(`[HanlinExpo] ${item.name}@${item.version} will be built from its original installed sources.`);
-        continue;
-      }
-      console.log(`[HanlinExpo] Fetching ${item.name}...`);
-      const downloadURL = item.tarball || item.url;
-      const fileName = basename(new URL(downloadURL).pathname);
-      const downloadedPath = resolve(tempDir, fileName);
-
-      if (!existsSync(downloadedPath)) {
-        await downloadFile(downloadURL, downloadedPath);
-      }
-      const bytes = await readFile(downloadedPath);
-      const digest = sha256(bytes);
-      console.log(`[HanlinExpo] ${item.name} SHA256: ${digest}`);
-      if (item.sha256 && digest !== item.sha256) {
-        throw new Error(`[HanlinExpo] Integrity mismatch for ${item.name}: got ${digest}, expected ${item.sha256}`);
-      }
-
-      if (item.source === 'npm') {
-        execSync(`tar -zxf "${downloadedPath}" -C "${tempDir}" "${item.subpath}"`);
-        const extractedSub = resolve(tempDir, item.subpath);
-        execSync(`tar -zxf "${extractedSub}" -C "${artifactsRoot}"`);
-      } else if (item.source === 'npm-extract' || item.source === 'maven') {
-        const unpackDir = resolve(tempDir, `unpack-${item.name}`);
-        await mkdir(unpackDir, { recursive: true });
-        execSync(`tar -zxf "${downloadedPath}" -C "${unpackDir}"`);
-        const sourcePath = resolve(unpackDir, item.subpath);
-        await cp(sourcePath, targetDir, { recursive: true, verbatimSymlinks: true });
-      }
-      await cleanBundleMetadataAndSignatures(targetDir);
-      await pruneNonIOSSlicesFromXCFramework(targetDir);
-      if (item.name === 'ReactNativeHeaders') {
-        await preserveOriginalReactNativeHeaderModulemaps(targetDir, item.sha256);
-      }
-      await writeFile(
-        manifestPath,
-        JSON.stringify({ name: item.name, version: item.version, sha256: item.sha256, stagedAt: new Date().toISOString() }, null, 2),
-        'utf8'
-      );
-      console.log(`[HanlinExpo] Staged ${item.name} -> ${item.target}`);
-    }
-    await buildOriginalExpoSource({ root: repositoryRoot });
-    console.log('[HanlinExpo] All dependencies staged successfully.');
-
+/**
+ * Apply the original header/modulemap normalization to a verified native cohort.
+ * The header identity is the actual new producer artifact SHA256.
+ */
+export async function stageOriginalExpoHeaderSupport(root, reactNativeHeadersArtifactSHA256) {
+  if (typeof root !== 'string' || root.length === 0 || resolve(root) !== root) {
+    throw new TypeError('Original Expo header support requires an absolute owned root');
+  }
+  if (typeof reactNativeHeadersArtifactSHA256 !== 'string' || !/^[a-f0-9]{64}$/.test(reactNativeHeadersArtifactSHA256)) {
+    throw new TypeError('Original React header artifact SHA256 is required');
+  }
+  const artifactsRoot = resolve(root, 'Packages', 'HanlinExpoRuntime', 'Artifacts');
     async function stageModularHeaders() {
       console.log('[HanlinExpo] Staging modular React and Cxx headers in ReactModularHeaders...');
       const modularHeadersRoot = resolve(artifactsRoot, 'ReactModularHeaders');
@@ -586,7 +502,7 @@ async function prepare() {
       const rnHeaders = resolve(artifactsRoot, 'ReactNativeHeaders.xcframework', slice, 'Headers');
       const originalSources = await preserveOriginalReactNativeHeaderModulemaps(
         resolve(artifactsRoot, 'ReactNativeHeaders.xcframework'),
-        lock.artifacts.find((item) => item.name === 'ReactNativeHeaders').sha256
+        reactNativeHeadersArtifactSHA256
       );
       const originalSource = originalSources[slice];
       if (!originalSource) throw new Error(`Missing original ReactNativeHeaders modulemap source for ${slice}`);
@@ -1197,6 +1113,183 @@ template <typename CharTransformT = fnv1a_identity>
       console.log('[HanlinExpo] ModularFrameworks nested fallback staged successfully.');
     }
     await stageModularFrameworks();
+}
+
+/**
+ * Apply the original interface, signature, Widget and host-support completion.
+ * Callers retain the original source/artifact admission and complete catalog gates.
+ */
+export async function finalizeOriginalExpoArtifacts(root, lock) {
+  if (typeof root !== 'string' || root.length === 0 || resolve(root) !== root) {
+    throw new TypeError('Original Expo completion requires an absolute owned root');
+  }
+  if (!lock || !Array.isArray(lock.artifacts)) {
+    throw new TypeError('Original Expo artifact lock is required');
+  }
+  const repositoryRoot = root;
+  const artifactsRoot = resolve(repositoryRoot, 'Packages', 'HanlinExpoRuntime', 'Artifacts');
+    async function cleanSwiftInterfaces(dir) {
+      if (!existsSync(dir)) return;
+      const entries = await readdir(dir, { withFileTypes: true });
+      for (const entry of entries) {
+        const fullPath = resolve(dir, entry.name);
+        if (entry.isDirectory()) {
+          await cleanSwiftInterfaces(fullPath);
+        } else if (entry.name.endsWith('.swiftinterface')) {
+          // ExpoModulesJSI is built freshly on macOS with its own verified swiftinterface cleanup;
+          // do not mutate its internal let/var bindings.
+          if (fullPath.includes('ExpoModulesJSI.xcframework')) {
+            continue;
+          }
+          let content = await readFile(fullPath, 'utf8');
+          let cleaned = content.replace(/^extension\s+__ObjC[\s\S]*?^}[^\S\r\n]*\r?\n?/gm, '');
+          cleaned = cleaned.replaceAll('(ExpoModulesCore.FunctionCallResult) ->', '(borrowing ExpoModulesCore.FunctionCallResult) ->');
+          cleaned = cleaned.replaceAll('(FunctionCallResult) ->', '(borrowing FunctionCallResult) ->');
+          // Only add borrowing to parameter declarations, never to local let or var bindings
+          cleaned = cleaned.replace(/(?<!\blet\s+\w+)(?<!\bvar\s+\w+):\s+((?:ExpoModulesJSI\.)?JavaScriptValue\b)/g, ': borrowing $1');
+          if (cleaned !== content) {
+            await writeFile(fullPath, cleaned, 'utf8');
+            console.log(`[HanlinExpo] Stripped unresolved __ObjC extension and added ownership to noncopyable Result/Value in ${entry.name}`);
+          }
+        }
+      }
+    }
+    await cleanSwiftInterfaces(artifactsRoot);
+
+    for (const item of lock.artifacts) {
+      const xcfPath = resolve(repositoryRoot, item.target);
+      await signAndVerifyXCFramework(xcfPath);
+      console.log(
+        `[HanlinExpo] Normalized${process.platform === 'darwin' ? ', signed,' : ''} and verified ${basename(xcfPath)}`
+      );
+    }
+
+    await buildOriginalWidgetRuntime({root: repositoryRoot});
+
+    const configXcconfigPath = resolve(repositoryRoot, 'Config.xcconfig');
+    if (existsSync(configXcconfigPath)) {
+      const existingConfig = await readFile(configXcconfigPath, 'utf8');
+      if (!existingConfig.includes('ModularFrameworks')) {
+        const repoRootPosix = repositoryRoot.replace(/\\/g, '/');
+        const expoXcconfigBlock = [
+          '',
+          'SWIFT_ENABLE_EXPLICIT_MODULES = NO',
+          'SWIFT_OBJC_INTEROP_MODE = objcxx',
+          `FRAMEWORK_SEARCH_PATHS = "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" "${repoRootPosix}/Artifacts/ModularFrameworks" "$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" "$(SRCROOT)/Artifacts/ModularFrameworks" $(inherited)`,
+          `HEADER_SEARCH_PATHS = "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" "${repoRootPosix}/Artifacts/ReactModularHeaders" "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers" "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react" "$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" "$(SRCROOT)/Artifacts/ReactModularHeaders" $(inherited) "$(BUILT_PRODUCTS_DIR)/React.framework/Headers" "$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers" "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers"`,
+          'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES',
+          'CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO',
+          'WARNING_CFLAGS = $(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module',
+          'OTHER_CFLAGS = $(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module',
+          `OTHER_SWIFT_FLAGS = -Xcc -F"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" -Xcc -F"${repoRootPosix}/Artifacts/ModularFrameworks" -Xcc -I"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" -Xcc -I"${repoRootPosix}/Artifacts/ReactModularHeaders" -Xcc -I"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers" -Xcc -I"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react" -Xcc -F"$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" -Xcc -F"$(SRCROOT)/Artifacts/ModularFrameworks" $(inherited) -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I"$(BUILT_PRODUCTS_DIR)/React.framework/Headers" -Xcc -I"$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers"`,
+          '',
+        ].join('\n');
+        await writeFile(configXcconfigPath, existingConfig + expoXcconfigBlock, 'utf8');
+        console.log('[HanlinExpo] Enriched Config.xcconfig with ModularFrameworks search paths and interop flags.');
+      }
+    }
+}
+
+async function prepare() {
+  console.log('[HanlinExpo] Preparing iOS Expo and React Native dependencies...');
+  await mkdir(artifactsRoot, { recursive: true });
+  const lock = await readJSON(lockPath);
+  const tempDir = resolve(scriptRoot, '.tmp-download');
+  await rm(tempDir, { recursive: true, force: true });
+  await mkdir(tempDir, { recursive: true });
+
+  try {
+    for (const item of lock.artifacts) {
+      const targetDir = resolve(repositoryRoot, item.target);
+      const manifestPath = resolve(targetDir, '.artifact-manifest.json');
+      if (existsSync(targetDir)) {
+        let manifestValid = false;
+        try {
+          if (existsSync(manifestPath)) {
+            const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+            if (manifest.sha256 === item.sha256 && manifest.name === item.name) {
+              manifestValid = true;
+            }
+          }
+        } catch (_) {}
+
+        if (!manifestValid) {
+          console.warn(`[HanlinExpo] ${item.name} at ${item.target} missing or mismatched provenance manifest (expected SHA ${item.sha256}); re-extracting...`);
+          await rm(targetDir, { recursive: true, force: true });
+        } else {
+          try {
+            if (item.name === 'ReactNativeHeaders') {
+              await preserveOriginalReactNativeHeaderModulemaps(targetDir, item.sha256);
+            }
+            await cleanBundleMetadataAndSignatures(targetDir);
+            await pruneNonIOSSlicesFromXCFramework(targetDir);
+            const broken = await findBrokenSymlinks(targetDir);
+            if (broken.length === 0) {
+              console.log(`[HanlinExpo] ${item.name} already staged and verified at ${item.target}`);
+              continue;
+            }
+            console.warn(
+              `[HanlinExpo] ${item.name} at ${item.target} has ${broken.length} broken symlink(s); re-extracting...`
+            );
+          } catch (validationErr) {
+            console.warn(
+              `[HanlinExpo] ${item.name} at ${item.target} failed pre-check (${validationErr.message}); re-extracting...`
+            );
+          }
+          await rm(targetDir, { recursive: true, force: true });
+        }
+      }
+      if (item.source === 'npm-source') {
+        if (process.platform !== 'darwin') throw new Error(`[HanlinExpo] ${item.name}@${item.version} is source-only; the current original native artifact must be built with Xcode. An older binary is not compatible.`);
+        if (!['ExpoUI', 'ExpoAsset', 'ExpoModulesJSI'].includes(item.name)) throw new Error(`[HanlinExpo] Missing original source producer for ${item.name}`);
+        console.log(`[HanlinExpo] ${item.name}@${item.version} will be built from its original installed sources.`);
+        continue;
+      }
+      console.log(`[HanlinExpo] Fetching ${item.name}...`);
+      const downloadURL = item.tarball || item.url;
+      const fileName = basename(new URL(downloadURL).pathname);
+      const downloadedPath = resolve(tempDir, fileName);
+
+      if (!existsSync(downloadedPath)) {
+        await downloadFile(downloadURL, downloadedPath);
+      }
+      const bytes = await readFile(downloadedPath);
+      const digest = sha256(bytes);
+      console.log(`[HanlinExpo] ${item.name} SHA256: ${digest}`);
+      if (item.sha256 && digest !== item.sha256) {
+        throw new Error(`[HanlinExpo] Integrity mismatch for ${item.name}: got ${digest}, expected ${item.sha256}`);
+      }
+
+      if (item.source === 'npm') {
+        execSync(`tar -zxf "${downloadedPath}" -C "${tempDir}" "${item.subpath}"`);
+        const extractedSub = resolve(tempDir, item.subpath);
+        execSync(`tar -zxf "${extractedSub}" -C "${artifactsRoot}"`);
+      } else if (item.source === 'npm-extract' || item.source === 'maven') {
+        const unpackDir = resolve(tempDir, `unpack-${item.name}`);
+        await mkdir(unpackDir, { recursive: true });
+        execSync(`tar -zxf "${downloadedPath}" -C "${unpackDir}"`);
+        const sourcePath = resolve(unpackDir, item.subpath);
+        await cp(sourcePath, targetDir, { recursive: true, verbatimSymlinks: true });
+      }
+      await cleanBundleMetadataAndSignatures(targetDir);
+      await pruneNonIOSSlicesFromXCFramework(targetDir);
+      if (item.name === 'ReactNativeHeaders') {
+        await preserveOriginalReactNativeHeaderModulemaps(targetDir, item.sha256);
+      }
+      await writeFile(
+        manifestPath,
+        JSON.stringify({ name: item.name, version: item.version, sha256: item.sha256, stagedAt: new Date().toISOString() }, null, 2),
+        'utf8'
+      );
+      console.log(`[HanlinExpo] Staged ${item.name} -> ${item.target}`);
+    }
+    await buildOriginalExpoSource({ root: repositoryRoot });
+    console.log('[HanlinExpo] All dependencies staged successfully.');
+
+    await stageOriginalExpoHeaderSupport(
+      repositoryRoot,
+      lock.artifacts.find((item) => item.name === 'ReactNativeHeaders').sha256
+    );
 
     if (process.platform === 'darwin') {
       console.log('[HanlinExpo] Building ExpoModulesJSI.xcframework for iOS device and simulator on macOS...');
@@ -1320,66 +1413,7 @@ template <typename CharTransformT = fnv1a_identity>
       }
     }
 
-    async function cleanSwiftInterfaces(dir) {
-      if (!existsSync(dir)) return;
-      const entries = await readdir(dir, { withFileTypes: true });
-      for (const entry of entries) {
-        const fullPath = resolve(dir, entry.name);
-        if (entry.isDirectory()) {
-          await cleanSwiftInterfaces(fullPath);
-        } else if (entry.name.endsWith('.swiftinterface')) {
-          // ExpoModulesJSI is built freshly on macOS with its own verified swiftinterface cleanup;
-          // do not mutate its internal let/var bindings.
-          if (fullPath.includes('ExpoModulesJSI.xcframework')) {
-            continue;
-          }
-          let content = await readFile(fullPath, 'utf8');
-          let cleaned = content.replace(/^extension\s+__ObjC[\s\S]*?^}[^\S\r\n]*\r?\n?/gm, '');
-          cleaned = cleaned.replaceAll('(ExpoModulesCore.FunctionCallResult) ->', '(borrowing ExpoModulesCore.FunctionCallResult) ->');
-          cleaned = cleaned.replaceAll('(FunctionCallResult) ->', '(borrowing FunctionCallResult) ->');
-          // Only add borrowing to parameter declarations, never to local let or var bindings
-          cleaned = cleaned.replace(/(?<!\blet\s+\w+)(?<!\bvar\s+\w+):\s+((?:ExpoModulesJSI\.)?JavaScriptValue\b)/g, ': borrowing $1');
-          if (cleaned !== content) {
-            await writeFile(fullPath, cleaned, 'utf8');
-            console.log(`[HanlinExpo] Stripped unresolved __ObjC extension and added ownership to noncopyable Result/Value in ${entry.name}`);
-          }
-        }
-      }
-    }
-    await cleanSwiftInterfaces(artifactsRoot);
-
-    for (const item of lock.artifacts) {
-      const xcfPath = resolve(repositoryRoot, item.target);
-      await signAndVerifyXCFramework(xcfPath);
-      console.log(
-        `[HanlinExpo] Normalized${process.platform === 'darwin' ? ', signed,' : ''} and verified ${basename(xcfPath)}`
-      );
-    }
-
-    await buildOriginalWidgetRuntime({root: repositoryRoot});
-
-    const configXcconfigPath = resolve(repositoryRoot, 'Config.xcconfig');
-    if (existsSync(configXcconfigPath)) {
-      const existingConfig = await readFile(configXcconfigPath, 'utf8');
-      if (!existingConfig.includes('ModularFrameworks')) {
-        const repoRootPosix = repositoryRoot.replace(/\\/g, '/');
-        const expoXcconfigBlock = [
-          '',
-          'SWIFT_ENABLE_EXPLICIT_MODULES = NO',
-          'SWIFT_OBJC_INTEROP_MODE = objcxx',
-          `FRAMEWORK_SEARCH_PATHS = "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" "${repoRootPosix}/Artifacts/ModularFrameworks" "$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" "$(SRCROOT)/Artifacts/ModularFrameworks" $(inherited)`,
-          `HEADER_SEARCH_PATHS = "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" "${repoRootPosix}/Artifacts/ReactModularHeaders" "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers" "${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react" "$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" "$(SRCROOT)/Artifacts/ReactModularHeaders" $(inherited) "$(BUILT_PRODUCTS_DIR)/React.framework/Headers" "$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers" "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers"`,
-          'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES',
-          'CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO',
-          'WARNING_CFLAGS = $(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module',
-          'OTHER_CFLAGS = $(inherited) -Wno-quoted-include-in-framework-header -Wno-non-modular-include-in-framework-module',
-          `OTHER_SWIFT_FLAGS = -Xcc -F"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" -Xcc -F"${repoRootPosix}/Artifacts/ModularFrameworks" -Xcc -I"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders" -Xcc -I"${repoRootPosix}/Artifacts/ReactModularHeaders" -Xcc -I"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers" -Xcc -I"${repoRootPosix}/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react" -Xcc -F"$(SRCROOT)/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks" -Xcc -F"$(SRCROOT)/Artifacts/ModularFrameworks" $(inherited) -Xcc -Wno-quoted-include-in-framework-header -Xcc -Wno-non-modular-include-in-framework-module -Xcc -I"$(BUILT_PRODUCTS_DIR)/React.framework/Headers" -Xcc -I"$(BUILT_PRODUCTS_DIR)/ExpoModulesCore.framework/Headers"`,
-          '',
-        ].join('\n');
-        await writeFile(configXcconfigPath, existingConfig + expoXcconfigBlock, 'utf8');
-        console.log('[HanlinExpo] Enriched Config.xcconfig with ModularFrameworks search paths and interop flags.');
-      }
-    }
+    await finalizeOriginalExpoArtifacts(repositoryRoot, lock);
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }
