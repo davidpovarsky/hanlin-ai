@@ -1,0 +1,362 @@
+{
+  "commit": "17e2de9662200df343665c0f8bb012cacb36bf60",
+  "parent": "ad5f6132c07eb605353882d0c7be61979cb07dc6",
+  "evidenceRoot": "Evidence/Lower19RuntimePackaging02Generation-20261208",
+  "manifest": {
+    "path": "manifest.json",
+    "sha256": "ae90d056071293e800eb7b8ec975c6456fa02875152470c15fe1a4c522b70923"
+  },
+  "verifiedGitPayloads": [
+    {
+      "path": "CONFIG-ADMISSION.patch",
+      "bytes": 1688,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "94b8e81896416c25af339d4d5a8df4c185af552ca491f806d30ea6946db54f09"
+    },
+    {
+      "path": "CONFIG-REVIEW.json",
+      "bytes": 723,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "f4f3a1cf0ce37679a3a835ae3c33c5a92af11dcbef691b4e9c598735403c4175"
+    },
+    {
+      "path": "DISPATCH.py",
+      "bytes": 1516,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "32a4d2d883e6f1bc284eab677653fece343a123c54cc2e5565eedebf19f7dc94"
+    },
+    {
+      "path": "EXECUTION-RECIPE.json",
+      "bytes": 1146,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "6dd51511eddc897f41ddf9d9a3a8aa6bac1b5178b91a978e9a5a9a3501f0ba59"
+    },
+    {
+      "path": "GENERATION-RUN-CONFIG.json",
+      "bytes": 4085,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "2658fdae9071cabc7edcfcecb3541fdcd6023f1a2dec5a8b9e6fd111852b848e"
+    },
+    {
+      "path": "INDEPENDENT-POSTFLIGHT.json",
+      "bytes": 2281,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "d669bec9ee7781a49d2c7a2829887a91e20c3da871301e7008ebfbefc690b880"
+    },
+    {
+      "path": "INTAKE.json",
+      "bytes": 652,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "10966ce1f500f5269f21c12d6884b3b368da9672f701225f8acdfab0e4db0899"
+    },
+    {
+      "path": "NATIVE-MANIFEST.json",
+      "bytes": 5957,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "6f536a5ca49f30be1a7a138a49c2363fb1572b99364f98c4ec892ee60a707be3"
+    },
+    {
+      "path": "OWNER-STAGE-SNAPSHOT.json",
+      "bytes": 8634,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "a6a6b53bb034bf33dae7a5b7e2bb6fe33265e51b78e79f9e33f2c27011da0348"
+    },
+    {
+      "path": "POSTFLIGHT-RESOURCE.json",
+      "bytes": 4029,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "a0252e96fa8ebe25f029830a4d619159ef1435674b1bd279fe808861d4c7e211"
+    },
+    {
+      "path": "RAW-SENTINEL-JOB.json",
+      "bytes": 2042,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "6d9aef1ea60a7755ee7a33bcc257c1c0aec0a326a992507456524cd7a7cf8cf1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1881,
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "sha256": "373e7e85159f54f749f3c26e10047bc8c8015fff3193ac52555f3457cc383d7a"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 13914,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d"
+    },
+    {
+      "path": "STAGE-TEMPLATE.py",
+      "bytes": 9634,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "d21df432b3182be2801441eca52a75437922d8c44c29a175ff2642bd1d4ea21c"
+    },
+    {
+      "path": "STAGE.json",
+      "bytes": 79757,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "aaa64ef95b1f11ebba56bf115534d22b05fae229dfc75c228938de036ffe1146"
+    },
+    {
+      "path": "compact-proof.zip",
+      "bytes": 114974,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "40cbff0fad92dd2370586f5c49f2993bb32c0cd8efa67bdd8e0775193766ca08"
+    },
+    {
+      "path": "native.log",
+      "bytes": 240,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "ac600b70490bceba3750e9fdd1282c62ec0c2c4cb8e81b608c23d4c624d1452c"
+    },
+    {
+      "path": "root-review/LOWER19-GENERATION-PEER-RECONCILIATION.json",
+      "bytes": 7428,
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "sha256": "b9865909e4560dfb93a7db9a25cdc66806bcae2ee9764eb40d587320915c4aed"
+    },
+    {
+      "path": "root-review/LOWER19-GENERATION-ROOT-INTAKE.json",
+      "bytes": 2133,
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "sha256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe"
+    },
+    {
+      "path": "root-review/LOWER19-PACKAGING02-GENERATION-ADMISSION.json",
+      "bytes": 8191,
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "sha256": "8e4fa8fdd7b1279067596a62db6142cd09f546f7ce7b8dadc7d2ad1e591796e4"
+    },
+    {
+      "path": "source-packet.json.gz",
+      "bytes": 61302,
+      "recordedFilesystemMode": 420,
+      "gitMode": 420,
+      "sha256": "1a1cebd6fd0f1abea7ce1e62c7505e24b546a43a6ea654737f345d744781c205"
+    }
+  ],
+  "totalPayloadBytes": 332207,
+  "priorTreeEntriesPreserved": 23096,
+  "exactAddedPaths": 22,
+  "explicitGitPermissionMappings": [
+    {
+      "path": "README.md",
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "reason": "Git stores only executable/nonexecutable mode, not group-writable permission bits."
+    },
+    {
+      "path": "root-review/LOWER19-GENERATION-PEER-RECONCILIATION.json",
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "reason": "Git stores only executable/nonexecutable mode, not group-writable permission bits."
+    },
+    {
+      "path": "root-review/LOWER19-GENERATION-ROOT-INTAKE.json",
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "reason": "Git stores only executable/nonexecutable mode, not group-writable permission bits."
+    },
+    {
+      "path": "root-review/LOWER19-PACKAGING02-GENERATION-ADMISSION.json",
+      "recordedFilesystemMode": 436,
+      "gitMode": 420,
+      "reason": "Git stores only executable/nonexecutable mode, not group-writable permission bits."
+    }
+  ],
+  "nativeTestsExecutedByReview": 0,
+  "verifiedAtUTC": "2026-12-08T08:11:16.649071+00:00",
+  "verifiedNativeArchive": {
+    "path": "compact-proof.zip",
+    "sha256": "40cbff0fad92dd2370586f5c49f2993bb32c0cd8efa67bdd8e0775193766ca08",
+    "files": [
+      {
+        "path": "PACKAGING02-GENERATION-POSTFLIGHT.json",
+        "bytes": 2281,
+        "mode": 420,
+        "sha256": "d669bec9ee7781a49d2c7a2829887a91e20c3da871301e7008ebfbefc690b880"
+      },
+      {
+        "path": "PREPARED_CONSUMER_BINDING.json",
+        "bytes": 32861,
+        "mode": 420,
+        "sha256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50"
+      },
+      {
+        "path": "PREPARED_INPUTS.json",
+        "bytes": 149325,
+        "mode": 420,
+        "sha256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5"
+      },
+      {
+        "path": "PREPARED_LOOKUP02_BINDING.json",
+        "bytes": 2320,
+        "mode": 420,
+        "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99"
+      },
+      {
+        "path": "PREPARED_RUNTIME_PACKAGING02_BINDING.json",
+        "bytes": 1478,
+        "mode": 420,
+        "sha256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3"
+      },
+      {
+        "path": "STAGE-RUNTIME-PACKAGING02.json",
+        "bytes": 79757,
+        "mode": 420,
+        "sha256": "aaa64ef95b1f11ebba56bf115534d22b05fae229dfc75c228938de036ffe1146"
+      },
+      {
+        "path": "controller-runtime-packaging02/LOOKUP_EXPECTED.json",
+        "bytes": 18886,
+        "mode": 420,
+        "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+      },
+      {
+        "path": "controller-runtime-packaging02/RUN_CONFIG.json",
+        "bytes": 4085,
+        "mode": 420,
+        "sha256": "2658fdae9071cabc7edcfcecb3541fdcd6023f1a2dec5a8b9e6fd111852b848e"
+      },
+      {
+        "path": "controller-runtime-packaging02/owned_workers.py",
+        "bytes": 8541,
+        "mode": 420,
+        "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40"
+      },
+      {
+        "path": "controller-runtime-packaging02/phase_guard.py",
+        "bytes": 7287,
+        "mode": 420,
+        "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+      },
+      {
+        "path": "controller-runtime-packaging02/prepare_native.py",
+        "bytes": 3089,
+        "mode": 420,
+        "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+      },
+      {
+        "path": "controller-runtime-packaging02/resource_probe.py",
+        "bytes": 4643,
+        "mode": 420,
+        "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+      },
+      {
+        "path": "controller-runtime-packaging02/run_phase.py",
+        "bytes": 23911,
+        "mode": 420,
+        "sha256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0"
+      },
+      {
+        "path": "execution-runtime-packaging02-generate/POSTFLIGHT-RESOURCE.json",
+        "bytes": 4029,
+        "mode": 420,
+        "sha256": "a0252e96fa8ebe25f029830a4d619159ef1435674b1bd279fe808861d4c7e211"
+      },
+      {
+        "path": "execution-runtime-packaging02-generate/PREFLIGHT.json",
+        "bytes": 8331,
+        "mode": 420,
+        "sha256": "89fb0cd4a20839346db8e45077bed4b88aa840be61db37b9c2f2c8636a6f78a0"
+      },
+      {
+        "path": "execution-runtime-packaging02-generate/RESOURCE-ADMISSION-FIRST.json",
+        "bytes": 4026,
+        "mode": 420,
+        "sha256": "e875c046ec6920877216011f50dd1dfa81003d9699d70901da0b6f0444a31c07"
+      },
+      {
+        "path": "execution-runtime-packaging02-generate/RESOURCE-ADMISSION-SECOND.json",
+        "bytes": 4031,
+        "mode": 420,
+        "sha256": "ff901089eae96409a8213c8ad8fdf66fc64102db67be3b3c19e553bde7b04be0"
+      },
+      {
+        "path": "execution-runtime-packaging02-generate/RESULT.json",
+        "bytes": 13914,
+        "mode": 420,
+        "sha256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d"
+      },
+      {
+        "path": "execution-runtime-packaging02-generate/native.log",
+        "bytes": 240,
+        "mode": 420,
+        "sha256": "ac600b70490bceba3750e9fdd1282c62ec0c2c4cb8e81b608c23d4c624d1452c"
+      },
+      {
+        "path": "fixture-runtime-packaging02/FIXTURE_COMPLETE_MANIFEST.json",
+        "bytes": 40040,
+        "mode": 420,
+        "sha256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd"
+      },
+      {
+        "path": "fixture-runtime-packaging02/SOURCE_MANIFEST.json",
+        "bytes": 57261,
+        "mode": 420,
+        "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+        "bytes": 37284,
+        "mode": 420,
+        "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+        "bytes": 135,
+        "mode": 420,
+        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+        "bytes": 4936,
+        "mode": 420,
+        "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/OriginalResources.json",
+        "bytes": 3215,
+        "mode": 420,
+        "sha256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/copy_original_resources.py",
+        "bytes": 743,
+        "mode": 420,
+        "sha256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/project.yml",
+        "bytes": 10947,
+        "mode": 420,
+        "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2"
+      }
+    ],
+    "totalBytes": 527596,
+    "archiveEntryCount": 28
+  },
+  "reviewer": "/root",
+  "status": "INDEPENDENT_EVIDENCE_CUSTODY_VERIFIED_NOT_NEW_RUNTIME_ACCEPTANCE",
+  "nativeTestsExecutedInThisReview": 0
+}
