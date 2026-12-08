@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-08T15:09:32.907659+00:00",
+  "status": "OFFICIAL_BUILD_AND_PUBLICATION_OBSERVED_ATTESTATION_UNVERIFIED",
+  "scope": "Bounded read-only official GitHub workflow/run/job/log and exact digest attestation review; no runtime or binary reproduction",
+  "packageRelease": "0.2.2026120804",
+  "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "producerTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f",
+  "binaryTag": "binary.b5c4478e10b3",
+  "workflow": {
+    "path": ".github/workflows/release.yml",
+    "sha256": "bb496f627d8838a23cbd696e28af6e81c9dbaede57140f0990c037aa9ac4fd1b",
+    "runId": 48064828297,
+    "attempt": 1,
+    "runNumber": 40,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "url": "https://github.com/swipt-automation/SwiptermKit/actions/runs/48064828297"
+  },
+  "nativeJob": {
+    "id": 147472243817,
+    "labels": [
+      "macos-26"
+    ],
+    "runnerId": 1000001958,
+    "runnerName": "GitHub Actions 1000001958",
+    "startedAt": "2026-12-08T13:07:03Z",
+    "completedAt": "2026-12-08T13:08:46Z",
+    "conclusion": "success"
+  },
+  "observedEnvironment": {
+    "os": "macOS26.7.2",
+    "osBuild": "25G332",
+    "runnerImage": "macos-26-arm64",
+    "runnerImageVersion": "20261130.0538.1",
+    "goVersion": "go1.26.8 darwin/arm64",
+    "xcodeImageDefault": {
+      "version": "26.6",
+      "build": "17F113",
+      "source": "runner-image-readme.md",
+      "classification": "IMAGE_DOCUMENTED_DEFAULT_NOT_PER_OBJECT_COMPILER_MEASUREMENT"
+    },
+    "explicitCompilerVersionInJobLog": false
+  },
+  "linuxInputs": {
+    "jobsExecutedInThisRun": false,
+    "guestTag": "guest.919cf88c6f1b",
+    "kernelTag": "kernel.72b4d3a7325d"
+  },
+  "nativeCache": {
+    "requestedKey": "libswipterm-macOS-ARM64-binary.b5c4478e10b3",
+    "restoredKey": "libswipterm-macOS-ARM64-binary.b3c675738a10",
+    "allObjectsFreshlyCompiledProved": false,
+    "perObjectOriginalCompilerKnown": false
+  },
+  "publicationBinding": {
+    "bothDigestStringsPresentInOfficialLog": true,
+    "previouslyAuthenticatedReceiptSha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "previousReceiptCopiedByteExact": true,
+    "assetDownloadsThisReview": 0,
+    "assets": [
+      {
+        "name": "LibSwipterm.xcframework.zip",
+        "asset_id": 850511066,
+        "bytes": 24422555,
+        "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+      },
+      {
+        "name": "LibSwiptermKernel.xcframework.zip",
+        "asset_id": 850511068,
+        "bytes": 30842714,
+        "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+        "download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+      }
+    ]
+  },
+  "attestations": {
+    "status": "NO_BUNDLE_RETURNED_OR_VERIFIED",
+    "existenceConclusion": "NOT_OBSERVED_IN_REVIEWED_WORKFLOW_AND_EXACT_SUBJECT_RESPONSES; GLOBAL_ABSENCE_NOT_PROVED",
+    "workflowGenerationStepObserved": false,
+    "queries": [
+      {
+        "asset": "libswipterm",
+        "authenticatedHttpStatus": 404,
+        "publicHttpStatus": 404,
+        "bundleReturned": false,
+        "cryptographicVerificationPerformed": false
+      },
+      {
+        "asset": "kernel",
+        "authenticatedHttpStatus": 404,
+        "publicHttpStatus": 404,
+        "bundleReturned": false,
+        "cryptographicVerificationPerformed": false
+      }
+    ],
+    "documentation": "https://docs.github.com/en/rest/repos/attestations"
+  },
+  "connectorLimit": {
+    "operation": "github_fetch individual workflow job",
+    "result": "connector400 INVALID_ARGUMENT",
+    "subsequentExistingGhJobGet": 200
+  },
+  "limits": [
+    "Upstream package tests are compile-only",
+    "Kernel and guest stage builds were skipped in this official run",
+    "Native cache restored prior binary revision; no per-object fresh-build proof",
+    "Image default supports Xcode26.6 inference but no explicit compiler-version capture",
+    "No returned cryptographically verified attestation",
+    "Local Xcode27 genuine non-DWARF kernel differences and Lib parser limitation remain; cause not resolved",
+    "Neither deterministic reproduction nor artifact equivalence established"
+  ],
+  "actions": {
+    "workflowDispatches": 0,
+    "nativeBuilds": 0,
+    "guestExecutions": 0,
+    "scannerRuns": 0,
+    "assetDownloads": 0,
+    "archiveUploads": 0
+  },
+  "promotion": {
+    "productAccepted": false,
+    "physicalDeviceAccepted": false,
+    "securityCleared": false,
+    "distributionAllowed": false,
+    "deterministicReproductionProved": false,
+    "artifactEquivalenceProved": false
+  }
+}
