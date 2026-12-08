@@ -1,0 +1,194 @@
+test_changed_source_head_cannot_enter_controls (__main__.ControlJobTests) ... FAIL
+test_exact_read_only_job_captures_source_run_and_raw_suite_evidence (__main__.ControlJobTests) ... FAIL
+test_failed_suite_retains_raw_failure_and_does_not_run_later_suites (__main__.ControlJobTests) ... FAIL
+test_missing_required_control_is_a_recorded_failure_without_execution (__main__.ControlJobTests) ... FAIL
+test_zero_exit_with_skipped_controls_is_not_accepted (__main__.ControlJobTests) ... FAIL
+test_ambiguous_run_is_not_accepted (__main__.DispatcherTests) ... ok
+test_api_failure_does_not_claim_a_successful_dispatch (__main__.DispatcherTests) ... ok
+test_candidate_operations_dispatch_validated_pr_head (__main__.DispatcherTests) ... ok
+test_candidate_requires_numeric_pr (__main__.DispatcherTests) ... ok
+test_closed_wrong_base_and_fork_candidates_cannot_dispatch (__main__.DispatcherTests) ... ok
+test_invalid_repository_base_or_origin_refuses_before_api (__main__.DispatcherTests) ... ok
+test_missing_correlated_run_has_bounded_observation (__main__.DispatcherTests) ... ok
+test_moved_branch_rejected_with_actual_head_receipt (__main__.DispatcherTests) ... ok
+test_non_candidate_operations_preserve_base_and_input_receipt (__main__.DispatcherTests) ... ok
+test_non_candidate_rejects_unexpected_pr (__main__.DispatcherTests) ... ok
+test_unreviewed_workflow_refuses_before_dispatch (__main__.DispatcherTests) ... ok
+test_branch_operations_select_exactly_one_original_producer (__main__.RoutingTests) ... ok
+test_branch_schedule_retains_original_upstream_path (__main__.RoutingTests) ... ok
+test_controls_cannot_route_a_foreign_repository (__main__.RoutingTests) ... ok
+test_controls_concurrency_is_separate_and_original_groups_are_unchanged (__main__.RoutingTests) ... ok
+test_explicit_controls_select_only_the_read_only_job_on_main_and_branches (__main__.RoutingTests) ... ok
+test_main_manual_operations_run_only_dispatch (__main__.RoutingTests) ... ok
+test_main_schedule_runs_only_dispatch (__main__.RoutingTests) ... ok
+test_original_source_executor_routing_is_preserved (__main__.RoutingTests) ... ok
+
+======================================================================
+FAIL: test_changed_source_head_cannot_enter_controls (__main__.ControlJobTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 301, in test_changed_source_head_cannot_enter_controls
+    with self.assertRaises(SystemExit): h.execute()
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 242, in execute
+    exec(compile(code, str(WORKFLOW) + ':linux-poc-controls', 'exec'), {'__name__': '__main__'})
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/.github/workflows/check-runtime-dependency-updates.yml:linux-poc-controls", line 51, in <module>
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 1215, in platform
+    system, node, release, version, machine, processor = uname()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 802, in __iter__
+    (self.processor,)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/functools.py", line 969, in __get__
+    val = self.func(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 797, in processor
+    return _unknown_as_blank(_Processor.get())
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 749, in get
+    return func() or ''
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 768, in from_subprocess
+    return subprocess.check_output(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 202, in git
+    self.assert_git_contract(argv, kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 252, in assert_git_contract
+    assert argv[0] == 'git' and kwargs['text'] is True and kwargs['timeout'] == 15
+AssertionError
+
+======================================================================
+FAIL: test_exact_read_only_job_captures_source_run_and_raw_suite_evidence (__main__.ControlJobTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 266, in test_exact_read_only_job_captures_source_run_and_raw_suite_evidence
+    h = ControlJobHarness(); h.execute()
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 242, in execute
+    exec(compile(code, str(WORKFLOW) + ':linux-poc-controls', 'exec'), {'__name__': '__main__'})
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/.github/workflows/check-runtime-dependency-updates.yml:linux-poc-controls", line 51, in <module>
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 1215, in platform
+    system, node, release, version, machine, processor = uname()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 802, in __iter__
+    (self.processor,)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/functools.py", line 969, in __get__
+    val = self.func(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 797, in processor
+    return _unknown_as_blank(_Processor.get())
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 749, in get
+    return func() or ''
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 768, in from_subprocess
+    return subprocess.check_output(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 202, in git
+    self.assert_git_contract(argv, kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 252, in assert_git_contract
+    assert argv[0] == 'git' and kwargs['text'] is True and kwargs['timeout'] == 15
+AssertionError
+
+======================================================================
+FAIL: test_failed_suite_retains_raw_failure_and_does_not_run_later_suites (__main__.ControlJobTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 283, in test_failed_suite_retains_raw_failure_and_does_not_run_later_suites
+    with self.assertRaises(SystemExit) as result: h.execute()
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 242, in execute
+    exec(compile(code, str(WORKFLOW) + ':linux-poc-controls', 'exec'), {'__name__': '__main__'})
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/.github/workflows/check-runtime-dependency-updates.yml:linux-poc-controls", line 51, in <module>
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 1215, in platform
+    system, node, release, version, machine, processor = uname()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 802, in __iter__
+    (self.processor,)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/functools.py", line 969, in __get__
+    val = self.func(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 797, in processor
+    return _unknown_as_blank(_Processor.get())
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 749, in get
+    return func() or ''
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 768, in from_subprocess
+    return subprocess.check_output(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 202, in git
+    self.assert_git_contract(argv, kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 252, in assert_git_contract
+    assert argv[0] == 'git' and kwargs['text'] is True and kwargs['timeout'] == 15
+AssertionError
+
+======================================================================
+FAIL: test_missing_required_control_is_a_recorded_failure_without_execution (__main__.ControlJobTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 293, in test_missing_required_control_is_a_recorded_failure_without_execution
+    with self.assertRaises(SystemExit): h.execute()
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 242, in execute
+    exec(compile(code, str(WORKFLOW) + ':linux-poc-controls', 'exec'), {'__name__': '__main__'})
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/.github/workflows/check-runtime-dependency-updates.yml:linux-poc-controls", line 51, in <module>
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 1215, in platform
+    system, node, release, version, machine, processor = uname()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 802, in __iter__
+    (self.processor,)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/functools.py", line 969, in __get__
+    val = self.func(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 797, in processor
+    return _unknown_as_blank(_Processor.get())
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 749, in get
+    return func() or ''
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 768, in from_subprocess
+    return subprocess.check_output(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 202, in git
+    self.assert_git_contract(argv, kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 252, in assert_git_contract
+    assert argv[0] == 'git' and kwargs['text'] is True and kwargs['timeout'] == 15
+AssertionError
+
+======================================================================
+FAIL: test_zero_exit_with_skipped_controls_is_not_accepted (__main__.ControlJobTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 308, in test_zero_exit_with_skipped_controls_is_not_accepted
+    with self.assertRaises(SystemExit): h.execute()
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 242, in execute
+    exec(compile(code, str(WORKFLOW) + ':linux-poc-controls', 'exec'), {'__name__': '__main__'})
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/.github/workflows/check-runtime-dependency-updates.yml:linux-poc-controls", line 51, in <module>
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 1215, in platform
+    system, node, release, version, machine, processor = uname()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 802, in __iter__
+    (self.processor,)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/functools.py", line 969, in __get__
+    val = self.func(instance)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 797, in processor
+    return _unknown_as_blank(_Processor.get())
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 749, in get
+    return func() or ''
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/platform.py", line 768, in from_subprocess
+    return subprocess.check_output(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 202, in git
+    self.assert_git_contract(argv, kwargs)
+  File "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py", line 252, in assert_git_contract
+    assert argv[0] == 'git' and kwargs['text'] is True and kwargs['timeout'] == 15
+AssertionError
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.113s
+
+FAILED (failures=5)

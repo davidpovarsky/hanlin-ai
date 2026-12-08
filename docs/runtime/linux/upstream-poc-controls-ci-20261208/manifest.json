@@ -1,0 +1,193 @@
+{
+  "baseCommit": "3249fce8570743688401efe39b93789e90bd996c",
+  "codeCommit": "fab64b47b19d7e1495eb3e3e02824f31a4dcd064",
+  "files": [
+    {
+      "bytes": 53715,
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "02c01bc3922c60f52cc261086ab7365f6411db4d4790a5852bcff80e74daa501"
+    },
+    {
+      "bytes": 21670,
+      "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+      "sha256": "7b32d55c836cc086d9bb12b0d4751b273225490252b56e692571db084cc6361e"
+    },
+    {
+      "bytes": 8,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 7704,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/README.md",
+      "sha256": "0b94092ae8598909efc04c019c437cb2280dc484789ef7ab6cc45907e8b64cfd"
+    },
+    {
+      "bytes": 422,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/case-path-retention.json",
+      "sha256": "7767ac9af2b20cf63afed764a046d894ecbcc4e4f95bc9fb1a361c7942659091"
+    },
+    {
+      "bytes": 1516,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/closeout.json",
+      "sha256": "d58d7ea65be175a94bee2b7f1adaac44a20e91596c8a3ef4c764e8ebd0b64c48"
+    },
+    {
+      "bytes": 892,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/commit-format-guard-r1.json",
+      "sha256": "29131a3cdd5eb07c38fb6c0ab2f046089a8a2378555a819682b120096b84ed6f"
+    },
+    {
+      "bytes": 361,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/commit-format-guard-r2.json",
+      "sha256": "0efb075ee2a7d0856aa43ccbadcf269f95eacf678c1a35c083e9644950af5ca0"
+    },
+    {
+      "bytes": 1005,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r1.json",
+      "sha256": "0965ecfba1ab87060080585dac6b6107658d7d8f5464fb6bd44eb9ae6d615005"
+    },
+    {
+      "bytes": 17481,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r1.stderr",
+      "sha256": "b25927c1951260dfeac311f199ccff865936c318290ee0fb58250309002b5a96"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1144,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r2.json",
+      "sha256": "255a172eeac3eaa3f047526fea52ac5fb3ec2c8da9928778f476ad9e3997d7c9"
+    },
+    {
+      "bytes": 574,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r2.stderr",
+      "sha256": "506895a04e1585529cbe316231f550df607d85ca97af6c469765b233d8cfb118"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1485,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r3.json",
+      "sha256": "51862d11d571a648650e763b868b3c2ff5d0b4d35e520834f3f2ed1dc742391e"
+    },
+    {
+      "bytes": 574,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r3.stderr",
+      "sha256": "d4ff8764ebb39a865a7ef7e581c9991be5edb31d4c380a6adb1d7c443ce7daa7"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/dispatcher-controls-r3.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3445,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/inspect_workflow_scope.py",
+      "sha256": "88928d9df57504633287177c02bcc10edf26c96979434f9c205b4f6375a5de2b"
+    },
+    {
+      "bytes": 923,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/post-test-text-correction.json",
+      "sha256": "b031f2171bbd9059a241ca425ba617bd3ed15f08bfe1231b2aabfb4adca0abc0"
+    },
+    {
+      "bytes": 9661,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/prerequisite-source-inventory.json",
+      "sha256": "301ffa1cce5e60c6d6f58af0ebf19db15e4926a423c9e45c29c065af426389b3"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/source-scope-r2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4781,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/source-scope-r2.stdout.json",
+      "sha256": "c1216319977810a488a8d8d46b0ea79b8b5ce297c25380a58694d3b19f153bdc"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/source-scope-r3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4781,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/source-scope-r3.stdout.json",
+      "sha256": "a47c2f8d4b8f1174988c3f53cdd18cf2908983655a15af8864e1259db5598540"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/source-scope.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4770,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/source-scope.stdout.json",
+      "sha256": "11e1869ec965aabd8cbb0ea088e4c60a9d27d8056f2053cd5458712f22ba5bd4"
+    },
+    {
+      "bytes": 21344,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/tested-source/test_updater_dispatcher-r1.py",
+      "sha256": "5ce5a3b9929df20020e424859372eb62499c9b9d4130ed0aee21b2f4d9cd87c3"
+    },
+    {
+      "bytes": 21527,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/tested-source/test_updater_dispatcher-r2.py",
+      "sha256": "5b0cbfd03f46bd4cd96867d1212d2a14b42ca631c354b0c32cf56fa5ce931034"
+    },
+    {
+      "bytes": 21671,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/tested-source/test_updater_dispatcher-r3.py",
+      "sha256": "187ee77addf0e3815c2eacb861f364c007b494e1c79d62e045bc13e9ebfb274b"
+    },
+    {
+      "bytes": 52091,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/tested-source/workflow-r1-r2.yml",
+      "sha256": "65ee3bf5e99fb5bfdbfdaed1b91197553de9c496117982118b1f2231b2ce1a94"
+    },
+    {
+      "bytes": 53776,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/tested-source/workflow-r3.yml",
+      "sha256": "9f8162803f338ff1b50cad5a23c82d73b05b7e05b761f7148e4194191a08057c"
+    },
+    {
+      "bytes": 24558,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/toolchain/mac1.stdout.json",
+      "sha256": "84c5a552a9a7d3d4e89962cf5c687ef0ecb91d1fbd1fd332b68deaa2b8f68c35"
+    },
+    {
+      "bytes": 184,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/toolchain/mac1.transport.json",
+      "sha256": "ec97f8894a1042430bda98e5e254ce96833c0cd3c187e758f38222093ddde940"
+    },
+    {
+      "bytes": 24558,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/toolchain/mac2.stdout.json",
+      "sha256": "592ebb0325a1ff32bc738f472fb2a0c8aaa9b5e9fb03eacd5c7a84f3a2422b39"
+    },
+    {
+      "bytes": 184,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/toolchain/mac2.transport.json",
+      "sha256": "6e0caee11fbcd39cd37170d685a3adc37c657b3262b30b6ac7ef3ab557a5d741"
+    },
+    {
+      "bytes": 2307,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/toolchain/requested-script.py",
+      "sha256": "96dcf3529b4e2d79302f1d4947e179a3ce3b2e78f12f8e75a4f8f45d0ea02872"
+    },
+    {
+      "bytes": 28146,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/workflow-and-controls.patch",
+      "sha256": "044f481e07b04eacb13f91e5dfe45f2ce2d156382df9fe819a115d2c322fffc7"
+    }
+  ],
+  "schema": 1,
+  "scope": "CI control extension and raw evidence, including failed first fixture/source/format observations; no hosted/engine run"
+}

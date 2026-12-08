@@ -1,0 +1,15 @@
+{
+  "afterTestSHA256": "7b32d55c836cc086d9bb12b0d4751b273225490252b56e692571db084cc6361e",
+  "afterWorkflowSHA256": "02c01bc3922c60f52cc261086ab7365f6411db4d4790a5852bcff80e74daa501",
+  "allOriginalProtectedBodiesNowEqual": true,
+  "beforeTestSHA256": "187ee77addf0e3815c2eacb861f364c007b494e1c79d62e045bc13e9ebfb274b",
+  "beforeWorkflowSHA256": "9f8162803f338ff1b50cad5a23c82d73b05b7e05b761f7148e4194191a08057c",
+  "controllerSHA256": "240c7c176179e6cc7fd9073c573495bf32049d388167a0e01c9256d754bd976c",
+  "exactExtractedControllerUnchanged": true,
+  "schema": 1,
+  "scope": "Removed one excess workflow EOF newline, six whitespace-only new-job blank lines, and one test EOF newline only; no command, guard, fixture or control rerun",
+  "sourceScopeFinal": "source-scope-r3.stdout.json",
+  "sourceScopeR1": "source-scope.stdout.json",
+  "testModuleASTUnchanged": true,
+  "testSourceDiffExactlyOneTrailingLFRemoved": true
+}

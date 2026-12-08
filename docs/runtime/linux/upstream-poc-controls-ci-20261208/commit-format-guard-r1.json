@@ -1,0 +1,5 @@
+{
+  "output": "Scripts/Runtime/Tests/test_updater_dispatcher.py:426: new blank line at EOF.\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_02aedefb516c483d809851873f36051e/script.py\", line 33, in <module>\n    subprocess.run(['git','diff','--check','--',wf,ts],cwd=root,check=True,timeout=15)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'diff', '--check', '--', '.github/workflows/check-runtime-dependency-updates.yml', 'Scripts/Runtime/Tests/test_updater_dispatcher.py']' returned non-zero exit status 2.",
+  "returncode": 1,
+  "scope": "Commit formatting guard failed before git add/commit; no tests/CI/runtime executed"
+}
