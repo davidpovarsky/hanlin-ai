@@ -60,10 +60,21 @@ def command_row(root,item,output=b'',errors=b''):
 
 
 def help_outputs():
-    return {'apk-version':(b'apk-tools 3.0.11, compiled for aarch64.\n',b''),
-        'apk-help':(b'--repositories-file --cache-dir --cache-max-age --timeout --[no-]progress --interactive --pretty-print --network --cache-predownload',b''),
-        'apk-help-add':(b'--simulate',b''), 'apk-help-query':(b'--world --format --fields --installed',b''),
-        'apk-help-fetch':(b'--output',b''), 'apk-help-verify':(b'verify',b'')}
+    version = b'apk-tools 3.0.11-r0, compiled for aarch64.\n'
+    top = version+b'\nUsage: apk [<GLOBAL OPTIONS>...] COMMAND [<OPTIONS>...] [<ARGUMENTS>...]\n'
+    top += b'  add        Add or modify constraints\n  update     Update indexes\n  query      Query packages\n'
+    top += b'  fetch      Download packages\n  verify     Verify package integrity and signature\nFor more information: man 8 apk\n'
+    outputs = {'apk-version':(version,b''),'apk-help':(top,b'')}
+    for name in ('add','query','fetch','verify'):
+        text = version+('\nUsage: apk '+name+' [<OPTIONS>...] ARGUMENTS...\n\nGlobal options:\n').encode()
+        if name == 'add':
+            text += b'  --repositories-file FILE\n  --cache-dir DIR\n  --cache-max-age AGE\n  --timeout TIME\n'
+            text += b'  --[no-]progress[=AUTO]\n  --interactive[=AUTO]\n  --pretty-print[=AUTO]\n  --network[=BOOL]\n'
+            text += b'  --cache-predownload[=BOOL]\n\nCommit options:\n  --simulate[=BOOL], -s\n'
+        elif name == 'query': text += b'Query options:\n  --world\n  --format FORMAT\n  --fields FIELDS\n  --installed\n'
+        elif name == 'fetch': text += b'Fetch options:\n  --output, -o DIR\n'
+        outputs['apk-help-'+name] = (text,b'')
+    return outputs
 
 
 class SolverAdmissionTests(unittest.TestCase):
@@ -123,8 +134,53 @@ class EvidenceAdmissionTests(unittest.TestCase):
 
     def test_qualified_help_and_original_version(self):
         c.qualify_help(help_outputs())
-        outputs = help_outputs();outputs['apk-version']=(b'apk-tools 3.0.11-r0, compiled for aarch64.\n',b'')
+        outputs = {cid:(out.replace(b'3.0.11-r0',b'3.0.11'),err) for cid,(out,err) in help_outputs().items()}
         c.qualify_help(outputs)
+
+    def test_exact_known_help_requires_one_and_rejects_other_statuses(self):
+        outputs = help_outputs()
+        for cid in ('apk-help','apk-help-add','apk-help-query','apk-help-fetch','apk-help-verify'):
+            item = self.commands[cid]
+            self.assertEqual(c.expected_exit(item),1)
+            row = command_row(self.root,item,*outputs[cid])
+            row.update(termination='exited(1)',shell_exit=1)
+            path = self.root/'raw'/(cid+'.command.json')
+            path.write_text(json.dumps(row))
+            self.assertEqual(c.command_evidence(self.root,cid,item,RUN),outputs[cid])
+            for field,value in [('shell_exit',0),('shell_exit',2),('termination','exited(0)'),('termination','signaled(9)'),('timed_out',True)]:
+                changed = copy.deepcopy(row);changed[field] = value;path.write_text(json.dumps(changed))
+                with self.subTest(cid=cid,field=field,value=value),self.assertRaises(RuntimeError):
+                    c.command_evidence(self.root,cid,item,RUN)
+
+    def test_help_exit_exception_rejects_relabelled_argv_and_unknown_id(self):
+        cases = [c.command('apk-help',['/sbin/apk','add','git']),
+                 c.command('apk-help-add',['/sbin/apk','--help','add']),
+                 c.command('apk-help-extra',['/sbin/apk','--help'])]
+        for item in cases:
+            with self.subTest(item=item),self.assertRaises(RuntimeError): c.expected_exit(item)
+        for cid in ('apk-version','apk-update','apk-query','apk-simulate',*['tool-'+n for n in c.TOOLS]):
+            item = self.commands[cid];row = command_row(self.root,item)
+            row.update(termination='exited(1)',shell_exit=1)
+            (self.root/'raw'/(cid+'.command.json')).write_text(json.dumps(row))
+            with self.subTest(cid=cid),self.assertRaises(RuntimeError): c.command_evidence(self.root,cid,item,RUN)
+
+    def test_help_groups_diagnostics_and_option_token_boundaries_are_qualified(self):
+        outputs = help_outputs()
+        self.assertNotIn(b'--cache-dir',outputs['apk-help'][0])
+        c.qualify_help(outputs)
+        for cid,old,new in [('apk-help-add',b'--cache-dir',b'--cache-directory'),
+                            ('apk-help-add',b'Commit options:',b'Other options:'),
+                            ('apk-help-query',b'Query options:',b'Other options:'),
+                            ('apk-help-fetch',b'Usage: apk fetch',b'Usage: apk add')]:
+            changed = copy.deepcopy(outputs);changed[cid] = (changed[cid][0].replace(old,new),b'')
+            with self.subTest(cid=cid,old=old),self.assertRaises(RuntimeError): c.qualify_help(changed)
+        changed = copy.deepcopy(outputs)
+        changed['apk-help-add'] = (changed['apk-help-add'][0].replace(b'  --cache-dir DIR\n',b''),b'')
+        changed['apk-help'] = (changed['apk-help'][0]+b'  --cache-dir DIR\n',b'')
+        with self.assertRaises(RuntimeError): c.qualify_help(changed)
+        for cid in outputs:
+            changed = copy.deepcopy(outputs);changed[cid] = (changed[cid][0],b'ERROR: unrelated failure\n')
+            with self.subTest(cid=cid),self.assertRaises(RuntimeError): c.qualify_help(changed)
 
     def test_unsupported_original_cli_fails_before_payload(self):
         for cid,substitute in [('apk-version',b'apk-tools 2.14.0 aarch64'),('apk-help',b'--timeout'),

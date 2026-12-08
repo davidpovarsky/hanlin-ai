@@ -995,6 +995,21 @@ extension HanlinLinuxUpstreamPOC {
         try require(item.id.range(of: "^[a-z0-9-]{1,60}$", options: .regularExpression) != nil &&
                     !item.argv.isEmpty && item.argv.count <= 90 && (1...90).contains(item.timeout_seconds),
                     "compatibility command shape is outside bounds")
+        // Original apk.c usage() returns1, and applet.c scopes help by applet.
+        // Only these exact read-only commands have a nonzero expected status.
+        let helpCommands: [String: [String]] = [
+            "apk-help": ["/sbin/apk", "--help"],
+            "apk-help-add": ["/sbin/apk", "add", "--help"],
+            "apk-help-query": ["/sbin/apk", "query", "--help"],
+            "apk-help-fetch": ["/sbin/apk", "fetch", "--help"],
+            "apk-help-verify": ["/sbin/apk", "verify", "--help"]]
+        var expectedExit: Int32 = 0
+        if let argv = helpCommands[item.id] {
+            try require(item.argv == argv, "help exception requires exact known argv")
+            expectedExit = 1
+        } else {
+            try require(!item.id.hasPrefix("apk-help"), "unknown help command is not qualified")
+        }
         let prefix = "/work/hanlin-compat/logs/" + item.id
         let script = """
         set +e
@@ -1043,7 +1058,7 @@ extension HanlinLinuxUpstreamPOC {
         emit("compatibility_command", "observed", ["run_id": plan.run_id, "command_id": item.id,
             "termination": String(describing: termination), "timed_out": didExpire, "seconds": duration])
         if let captureError { throw captureError }
-        try require(!didExpire && termination == .exited(0) && receipt["shell_exit"] as? Int == 0,
+        try require(!didExpire && termination == .exited(expectedExit) && receipt["shell_exit"] as? Int == Int(expectedExit),
                     "ordinary compatibility command failed; no retry")
     }
 

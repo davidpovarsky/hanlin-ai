@@ -156,13 +156,28 @@ def fixed_commands(catalog):
     return {row['id']:row for row in result}
 
 
+def expected_exit(item):
+    # Original apk.c usage() returns1. The exception is bound to both the
+    # fixed help ID and exact read-only argv, never to arbitrary exit1 output.
+    help_argv = {'apk-help': ['/sbin/apk','--help']}
+    help_argv.update({'apk-help-'+name: ['/sbin/apk',name,'--help']
+                      for name in ('add','query','fetch','verify')})
+    cid = item['id']
+    if cid in help_argv:
+        require(item['argv'] == help_argv[cid], 'help exception requires exact known argv')
+        return 1
+    require(not cid.startswith('apk-help'), 'unknown help command is not qualified')
+    return 0
+
+
 def command_evidence(root, cid, expected, run_id):
     row = json_bytes(bounded_file(root/'raw'/(cid+'.command.json'), 65536))
     require(row.get('run_id') == run_id and row.get('command') == expected, 'command/run identity differs: ' + cid)
     require(row.get('environment') == GUEST_ENVIRONMENT,'guest configuration environment differs')
     duration = row.get('seconds')
     require(type(duration) in (int,float) and math.isfinite(duration) and 0 <= duration <= expected['timeout_seconds']+5, 'invalid command duration')
-    require(row.get('timed_out') is False and row.get('termination') == 'exited(0)' and row.get('shell_exit') == 0,
+    code = expected_exit(expected)
+    require(row.get('timed_out') is False and row.get('termination') == 'exited('+str(code)+')' and row.get('shell_exit') == code,
             'command timeout, signal, or failure: ' + cid)
     for stream in ('stdout','stderr'):
         require(row[stream]['path'] == 'raw/'+cid+'.'+stream and row[stream]['guest_path'] == GUEST+'/logs/'+cid+'.'+stream,
@@ -175,18 +190,38 @@ def command_evidence(root, cid, expected, run_id):
 def qualify_help(outputs):
     version = outputs['apk-version'][0].decode('utf-8')
     require(re.search(r'\bapk-tools 3\.0\.11(?:-r0)?(?:,|\s|$)',version) is not None and 'aarch64' in version, 'unexpected original apk version/architecture')
+    require(outputs['apk-version'][1] == b'', 'version diagnostic is not qualified')
+    help_text = {}
+    for cid in ('apk-help','apk-help-add','apk-help-query','apk-help-fetch','apk-help-verify'):
+        output, errors = outputs[cid]
+        require(errors == b'', 'help diagnostic is not qualified: '+cid)
+        text = output.decode('utf-8')
+        require(text.startswith(version), 'help version/architecture prefix differs: '+cid)
+        help_text[cid] = text
+    # applet.c selects only APK for top-level help, independently of verbosity.
+    # A named applet selects its own group plus GLOBAL and enabled COMMIT/QUERY.
+    top = help_text['apk-help']
+    require('Usage: apk [<GLOBAL OPTIONS>...] COMMAND [<OPTIONS>...] [<ARGUMENTS>...]\n' in top and
+            'For more information: man 8 apk\n' in top and
+            all(re.search(r'^  '+name+r'\s+\S', top, re.MULTILINE) for name in ('add','update','query','fetch','verify')),
+            'top-level help does not qualify the command-list scope')
     required = {
-        'apk-help': ('--repositories-file','--cache-dir','--cache-max-age','--timeout','--progress','--interactive','--pretty-print','--network','--cache-predownload'),
-        'apk-help-add': ('--simulate',),
-        'apk-help-query': ('--world','--format','--fields','--installed'),
-        'apk-help-fetch': ('--output',),
-        'apk-help-verify': ('verify',),
+        'add': ('--repositories-file','--cache-dir','--cache-max-age','--timeout','--progress','--interactive','--pretty-print','--network','--cache-predownload','--simulate'),
+        'query': ('--world','--format','--fields','--installed'),
+        'fetch': ('--output',),
+        'verify': (),
     }
-    for cid, flags in required.items():
-        text = b'\n'.join(outputs[cid]).decode('utf-8')
+    for applet, flags in required.items():
+        cid = 'apk-help-'+applet
+        text = help_text[cid]
+        require(re.search(r'^Usage: apk '+applet+r'\s',text,re.MULTILINE) is not None and
+                'Global options:\n' in text, 'applet/global help scope differs: '+cid)
+        if applet in ('add','query'):
+            require(('Commit' if applet == 'add' else 'Query')+' options:\n' in text, 'missing original option group: '+cid)
         # The original bool help may display the documented --[no-]option form.
         normalized = text.replace('--[no-]','--').replace('--no-','--')
-        require(all(flag in normalized for flag in flags), 'original CLI does not qualify required syntax: ' + cid)
+        require(all(re.search(r'^  '+re.escape(flag)+r'(?:[\s,=\[]|$)',normalized,re.MULTILINE) for flag in flags),
+                'original CLI does not qualify required syntax: ' + cid)
 
 
 def qualify_indexes(rows, root, payloads=None):
