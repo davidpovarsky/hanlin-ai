@@ -1,0 +1,244 @@
+{
+  "G0Approved": false,
+  "HTTPStatus": 200,
+  "alternateURLs": 0,
+  "appendedSourceLoopEvaluated": false,
+  "archive": {
+    "bytes": 3419642,
+    "filename": "readline-8.3.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz",
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+    "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": null,
+  "archiveMembersExtracted": 0,
+  "archiveParserReplayedAtCloseout": false,
+  "cleanup": {
+    "normallyReaped": true,
+    "ownedPID": 35094,
+    "path": "dispatch/cleanup-observation.json",
+    "savedLaterPIDObservationAbsent": true,
+    "scope": "Original normal reap plus the already saved root-owned targeted observation; no second process query.",
+    "signalsSent": 0,
+    "temporaryDirectoryEmpty": true
+  },
+  "collectorElapsedSeconds": 1.560167208,
+  "collectorSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+  "completeCorrespondingSource": false,
+  "copiedTextEvidence": [
+    {
+      "bytes": 8458,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/custody-manifest.json",
+      "path": "capture/custody-manifest.json",
+      "sha256": "fe08b593af69834bad3df24d26cd05e4fcb216ef5bb2897eae539e60c90a0b47"
+    },
+    {
+      "bytes": 7776,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/frozen-plan.json",
+      "path": "capture/frozen-plan.json",
+      "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+    },
+    {
+      "bytes": 34601,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/members.jsonl",
+      "path": "capture/members.jsonl",
+      "sha256": "bd7378fdcbb83b6eec6035a3ebd2ae9f8613254930ca1088c085bea79cd6c296"
+    },
+    {
+      "bytes": 35147,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/notice-text/0000.txt",
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "bytes": 8146,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/notice-text/0001.txt",
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+    },
+    {
+      "bytes": 210,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/one-request-marker.json",
+      "path": "capture/one-request-marker.json",
+      "sha256": "c762cd3849f2a3eac6501bf775fdb762a7a9b16b9288f4a1af258dc2f96ab56b"
+    },
+    {
+      "bytes": 6714,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/receipt.json",
+      "path": "capture/receipt.json",
+      "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+    },
+    {
+      "bytes": 2787,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/reference-bindings.json",
+      "path": "capture/reference-bindings.json",
+      "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+    },
+    {
+      "bytes": 305,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/cleanup-observation.json",
+      "path": "dispatch/cleanup-observation.json",
+      "sha256": "1b6307c02bf5f03327b42d43e473a8a98143809bbb97a071af926b8d9d840c99"
+    },
+    {
+      "bytes": 22100,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/closeout-reader.py",
+      "path": "dispatch/closeout-reader.py",
+      "sha256": "779082305fa3d3588533f8dfae7fdd482ad33fc5317a68dcd0f1ceea0e48927a"
+    },
+    {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/collector.stderr",
+      "path": "dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5992,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/collector.stdout",
+      "path": "dispatch/collector.stdout",
+      "sha256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+    },
+    {
+      "bytes": 1946,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/dispatch-result.json",
+      "path": "dispatch/dispatch-result.json",
+      "sha256": "d251cbc927aaeaf5a08f81d62e0954ad6d1e45c57aebd1825afab25175897468"
+    },
+    {
+      "bytes": 1457,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/dispatch-start.json",
+      "path": "dispatch/dispatch-start.json",
+      "sha256": "29e9882f5568702ecdf1c44a047a9b601484130ac7aee75ce42c9ef5ea85dd2a"
+    },
+    {
+      "bytes": 4355,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/dispatch.py",
+      "path": "dispatch/dispatch.py",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 2562,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/sentinel-job.json",
+      "path": "dispatch/sentinel-job.json",
+      "sha256": "7ea6955e0b5a0d5beba401207c9fdfc0f18f4a43bb0595702f366238e84bd221"
+    },
+    {
+      "bytes": 4355,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/approved-dispatch.py",
+      "path": "root-review/approved-dispatch.py",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 3057,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/authorization.json",
+      "path": "root-review/authorization.json",
+      "sha256": "0fef93f5f9481fa8eb47d8f5363e7015cbf7e7f455c89e5771bf4c75ce8582ba"
+    },
+    {
+      "bytes": 9634,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/review_source.py",
+      "path": "root-review/review_source.py",
+      "sha256": "4e787580956cded033de2279af7815001fec77eb68564b0e3f2a9e79d649823d"
+    },
+    {
+      "bytes": 11835,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-delta.patch",
+      "path": "root-review/source-delta.patch",
+      "sha256": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+    },
+    {
+      "bytes": 8257,
+      "origin": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json",
+      "path": "root-review/source-review.json",
+      "sha256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+    }
+  ],
+  "dispatcherElapsedSeconds": 1.8836528339999998,
+  "distributionAllowed": false,
+  "expandedBytesIncludingHeaders": 8308224,
+  "extensionHeaders": 0,
+  "installedPackageVersion": "8.3.3-r1",
+  "jobID": "job_67ef132f6b60",
+  "legalClearance": false,
+  "links": 0,
+  "logicalMembers": 173,
+  "memberTypes": {
+    "0": 165,
+    "5": 8
+  },
+  "noticeBytes": 43293,
+  "noticeCandidates": [
+    {
+      "archivePath": "readline-8.3/COPYING",
+      "bytes": 35147,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "archivePath": "readline-8.3/README",
+      "bytes": 8146,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "packageOrNativeExecutions": 0,
+  "peakOwnedAllocatedBytes": 11829248,
+  "physicalHeaders": 173,
+  "planSHA256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+  "privateCustodyManifest": {
+    "allocatedBytesExcludingManifestItself": 3616768,
+    "bytes": 8458,
+    "filesExcludingManifestItself": 20,
+    "logicalBytesExcludingManifestItself": 3574012,
+    "path": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/custody-manifest.json",
+    "sha256": "fe08b593af69834bad3df24d26cd05e4fcb216ef5bb2897eae539e60c90a0b47"
+  },
+  "privateRootsReadOnlyAndPinned": [
+    "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+    "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81"
+  ],
+  "productAcceptance": false,
+  "rawArchivePublishedToGit": false,
+  "receiptSHA256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195",
+  "redirects": 0,
+  "remainingDeclaredInputs": 5,
+  "requestCount": 1,
+  "requestFinishedUTC": "2026-12-08T23:26:08.665679+00:00",
+  "requestStartedUTC": "2026-12-08T23:26:07.390294+00:00",
+  "retries": 0,
+  "reviewedAndExecutedControllerCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+  "rootAuthorization": {
+    "bytes": 3057,
+    "path": "root-review/authorization.json",
+    "sha256": "0fef93f5f9481fa8eb47d8f5363e7015cbf7e7f455c89e5771bf4c75ce8582ba"
+  },
+  "rootOwnsArchiveReplicationAndPublication": true,
+  "rootReviewDirectoryMutated": false,
+  "rootSourceReview": {
+    "path": "root-review/source-review.json",
+    "reviewer": "/root",
+    "sha256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+  },
+  "schema": 1,
+  "securityBehaviorOrReproducerExecuted": false,
+  "securityClearance": false,
+  "sentinelElapsedSeconds": 2.05,
+  "signatureVerifications": 0,
+  "sourceAndPlanUnchanged": true,
+  "sourcePatchesApplied": false,
+  "sourceShellEvaluated": false,
+  "sourceVersion": "8.3",
+  "status": "ONE_ORIGINAL_READLINE_SOURCE_CUSTODY_OPERATION_CLOSED",
+  "stdoutReceiptIdentityComparedSeparately": true,
+  "testsExecuted": 0,
+  "timeBudgetsSeconds": {
+    "collectorClosure": 30,
+    "collectorWork": 570,
+    "outerProcess": 600,
+    "sentinelMargin": 640
+  },
+  "timingScope": "Source-custody elapsed observations only; no runtime performance measurement.",
+  "unit": "UNIT7_READLINE_ORIGINAL_SOURCE"
+}

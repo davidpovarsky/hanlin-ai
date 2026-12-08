@@ -1,0 +1,181 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": null,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+  "controllerSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+  "distributionAllowed": false,
+  "elapsedSeconds": 1.560167208,
+  "expandedBytesIncludingHeadersAndPadding": 8308224,
+  "finalStorageObservation": {
+    "allocatedBytes": 3518464,
+    "logicalBytes": 3508309
+  },
+  "finishedUTC": "2026-12-08T23:26:08.711585+00:00",
+  "freeDiskBytesBefore": 25169920000,
+  "gzipStreamCRCAndLengthChecked": true,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "omittedHeaderNames": [
+      "Accept-Ranges",
+      "Connection",
+      "Content-Security-Policy",
+      "Server",
+      "Strict-Transport-Security",
+      "X-Content-Type-Options",
+      "X-Frame-Options"
+    ],
+    "reason": "OK",
+    "redirectsFollowed": 0,
+    "safeHeaders": [
+      [
+        "Date",
+        "Tue, 08 Dec 2026 23:26:07 GMT"
+      ],
+      [
+        "Last-Modified",
+        "Thu, 03 Jul 2025 20:00:14 GMT"
+      ],
+      [
+        "ETag",
+        "\"342dfa-6390bd36c46c0\""
+      ],
+      [
+        "Content-Length",
+        "3419642"
+      ],
+      [
+        "Content-Type",
+        "application/x-gzip"
+      ]
+    ],
+    "status": 200
+  },
+  "inventoryBytes": 34601,
+  "linksRecordedWithoutFollowing": 0,
+  "logicalMemberCount": 173,
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "noticeBytes": 43293,
+  "noticeFiles": [
+    {
+      "archivePath": "readline-8.3/COPYING",
+      "bytes": 35147,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "archivePath": "readline-8.3/README",
+      "bytes": 8146,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "noticeSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance",
+  "opensslVersion": "LibreSSL 2.8.3",
+  "outputCreatedByThisInvocation": true,
+  "packageInstallations": 0,
+  "peakStageStorageObservation": {
+    "allocatedBytes": 11829248,
+    "logicalBytes": 11816533
+  },
+  "physicalTar": {
+    "extensionHeaderCount": 0,
+    "physicalHeaderCountIncludingExtensions": 173
+  },
+  "planSHA256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+  "preexistingMemberComparisons": 0,
+  "productAcceptance": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "qualifiedArchive": {
+    "bytes": 3419642,
+    "filename": "readline-8.3.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz",
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+    "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 3419642,
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+    "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+  },
+  "recipeArchiveSHA512Verified": true,
+  "referenceAuthentication": {
+    "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+    "appendedSourceLoopEvaluated": false,
+    "appendedUpstreamPatchChecksumRowsNotCollected": [
+      "readline83-001.patch",
+      "readline83-002.patch",
+      "readline83-003.patch"
+    ],
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-3.0-or-later",
+        "name": "readline",
+        "version": "8.3.3-r1"
+      }
+    ],
+    "literalSubstitution": {
+      "derivedMyver": "8.3",
+      "originalAssignment": "_myver=${pkgver%.*}",
+      "pkgver": "8.3.3",
+      "resultURL": "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz",
+      "shellEvaluated": false
+    },
+    "officialRecipeResponseSHA256": "6c871902c64d0c74f896481e9c5dffd629216f17391904a59f8a9a916bc9584b",
+    "otherDeclaredInputCount": 5,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+        "filename": "fix-ncurses-underlinking.patch"
+      },
+      {
+        "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+        "filename": "inputrc"
+      },
+      {
+        "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+        "filename": "readline83-001.patch"
+      },
+      {
+        "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+        "filename": "readline83-002.patch"
+      },
+      {
+        "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+        "filename": "readline83-003.patch"
+      }
+    ],
+    "recipeGitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "8.3",
+    "staticLocalInputCount": 2,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-08T23:26:08.665679+00:00",
+  "requestStartedUTC": "2026-12-08T23:26:07.390294+00:00",
+  "responseBodyComplete": true,
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": true,
+  "sourceGitRevision": null,
+  "sourceVersion": "8.3",
+  "startedUTC": "2026-12-08T23:26:07.151430+00:00",
+  "status": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "substitutions": 0,
+  "unit": "UNIT7_READLINE_ORIGINAL_SOURCE",
+  "url": "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz",
+  "workElapsedSeconds": 1.559955625,
+  "workFinishedUTC": "2026-12-08T23:26:08.711371+00:00"
+}
