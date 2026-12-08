@@ -1,6 +1,6 @@
 {
   "atUTC": "2026-12-08T11:03:24.781387+00:00",
-  "observedRejection": "GitHubHTTP422 rejected runner.temp in job-level env; no workflow run started",
+  "observedRejection": "GitHub HTTP422 rejected runner.temp in job-level env; no producer job started. Push workflow validation created failed run48045568752 at1180b48a4b8f8524ff73156e28f6fef24858109b.",
   "fix": "Use runtime RUNNER_TEMP in first shell step and persist dedicated paths through GITHUB_ENV",
   "checks": {
     "linux-source": {

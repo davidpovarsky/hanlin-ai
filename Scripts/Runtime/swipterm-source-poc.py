@@ -226,6 +226,10 @@ def record(stage, source, output, outcome):
             raise EvidenceError("Preflight source identity drift")
         if outcome != "success":
             raise EvidenceError("Original producer did not succeed: " + outcome)
+        # Retain actual outputs even when later source/notice admission fails.
+        # A FAILED receipt remains ineligible for verify_inputs regardless of payloads.
+        for name in OUTPUTS[stage]:
+            receipt["outputs"][name] = copy_file(source / name, output / "payload" / name)
         if stage == "kernel":
             cache = Path(os.environ["XDG_CACHE_HOME"]) / "swipterm-kernel"
             if run(["git", "rev-parse", KERNEL], cache / "linux.git") != KERNEL:
@@ -240,7 +244,13 @@ def record(stage, source, output, outcome):
             cache = Path(os.environ["XDG_CACHE_HOME"]) / "swipterm-guest"
             if digest(cache / E2FS_NAME, E2FS_BYTES)["sha256"] != E2FS_SHA:
                 raise EvidenceError("e2fsprogs source changed during build")
-            copy_file(cache / "e2fsprogs-1.47.4/COPYING", output / "source/e2fsprogs-COPYING")
+            # The authenticated 1.47.4 tarball has NOTICE and lib/uuid/COPYING,
+            # not a top-level COPYING file. Preserve both original notice files.
+            receipt["e2fsprogsNotices"] = {
+                name: copy_file(cache / "e2fsprogs-1.47.4" / name,
+                                output / "source/e2fsprogs-notices" / name)
+                for name in ("NOTICE", "lib/uuid/COPYING")
+            }
         else:
             inputs = read_json(output / "verified-inputs.json")
             if inputs.get("execution") != identity() or set(inputs.get("inputs", {})) != set(OUTPUTS["guest"] + OUTPUTS["kernel"]):
@@ -249,8 +259,6 @@ def record(stage, source, output, outcome):
                 if digest(source / name) != expected:
                     raise EvidenceError("Native producer input changed: " + name)
             receipt["goModuleSourceCount"] = retain_modules(source, output)
-        for name in OUTPUTS[stage]:
-            receipt["outputs"][name] = copy_file(source / name, output / "payload" / name)
         if stage == "native":
             receipt["publishedArchiveEquality"] = {
                 name: {"publishedSHA256": expected, "identical": receipt["outputs"][name]["sha256"] == expected}

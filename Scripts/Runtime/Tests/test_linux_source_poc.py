@@ -142,6 +142,59 @@ class InputEvidenceTests(unittest.TestCase):
         self.assertEqual(receipt['outputs'], {})
         self.assertFalse(receipt['distributionAllowed'])
 
+    def prepare_guest_record_fixture(self):
+        poc.write_json(self.output / 'preflight.json', {
+            'stage': 'guest', 'sourceRevision': poc.SOURCE, 'execution': EXECUTION,
+            'distributionAllowed': False, 'physicalDeviceAcceptance': False,
+        })
+        artifact = self.source / 'build/initramfs.cpio.gz'
+        artifact.parent.mkdir()
+        artifact.write_bytes(b'producer output fixture')
+        cache = self.root / 'cache/swipterm-guest'
+        cache.mkdir(parents=True)
+        archive = cache / poc.E2FS_NAME
+        archive.write_bytes(b'authenticated archive fixture')
+        notices = cache / 'e2fsprogs-1.47.4'
+        (notices / 'lib/uuid').mkdir(parents=True)
+        (notices / 'NOTICE').write_bytes(b'upstream combined notice fixture')
+        (notices / 'lib/uuid/COPYING').write_bytes(b'upstream uuid notice fixture')
+        for context in (patch.dict(os.environ, {'XDG_CACHE_HOME': str(self.root / 'cache')}),
+                        patch.object(poc, 'E2FS_SHA', poc.digest(archive)['sha256'])):
+            context.start()
+            self.addCleanup(context.stop)
+        return notices
+
+    def test_guest_records_actual_e2fsprogs_notice_layout_without_top_level_copying(self):
+        notices = self.prepare_guest_record_fixture()
+        self.assertFalse((notices / 'COPYING').exists())
+        result = poc.record('guest', self.source, self.output, 'success')
+        self.assertEqual(result['status'], 'BUILT')
+        self.assertEqual(set(result['e2fsprogsNotices']), {'NOTICE', 'lib/uuid/COPYING'})
+        for name, expected in result['e2fsprogsNotices'].items():
+            self.assertEqual(poc.digest(self.output / 'source/e2fsprogs-notices' / name), expected)
+        self.assertFalse(result['distributionAllowed'])
+
+    def test_missing_notice_preserves_producer_output_but_cannot_qualify(self):
+        notices = self.prepare_guest_record_fixture()
+        (notices / 'NOTICE').unlink()
+        with self.assertRaises(poc.EvidenceError):
+            poc.record('guest', self.source, self.output, 'success')
+        receipt = json.loads((self.output / 'receipt.json').read_text())
+        self.assertEqual(receipt['status'], 'FAILED')
+        self.assertEqual(receipt['producerOutcome'], 'success')
+        self.assertEqual(receipt['outputs']['build/initramfs.cpio.gz'],
+                         poc.digest(self.output / 'payload/build/initramfs.cpio.gz'))
+        self.assertFalse(receipt['distributionAllowed'])
+
+    def test_missing_uuid_notice_is_not_covered_by_top_level_notice(self):
+        notices = self.prepare_guest_record_fixture()
+        (notices / 'lib/uuid/COPYING').unlink()
+        with self.assertRaises(poc.EvidenceError):
+            poc.record('guest', self.source, self.output, 'success')
+        receipt = json.loads((self.output / 'receipt.json').read_text())
+        self.assertEqual(receipt['status'], 'FAILED')
+        self.assertEqual(set(receipt['outputs']), {'build/initramfs.cpio.gz'})
+
     def test_missing_actual_run_identity_is_rejected(self):
         with patch.dict(os.environ, {'GITHUB_RUN_ID': ''}):
             with self.assertRaisesRegex(poc.EvidenceError, 'run identity'):
