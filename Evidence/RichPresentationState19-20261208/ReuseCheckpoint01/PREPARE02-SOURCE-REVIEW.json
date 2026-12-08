@@ -1,0 +1,73 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_REQUIRED",
+  "createdUTC": "2026-12-08T02:05:45.785503+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "owner": "/root/presentation_sdk",
+  "actualNativeInvocations": 0,
+  "oldControllerPreserved": true,
+  "oldFailurePreserved": true,
+  "rootNamespaceUnchanged": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+  "fixtureManifestSHA256": "a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933",
+  "allowedPhase": "prepare",
+  "phaseEvidenceDirectory": "execution-prepare02",
+  "unchangedImplementation": [
+    "phase_guard.py",
+    "owned_workers.py",
+    "prepare_native.py",
+    "resource_probe.py"
+  ],
+  "semanticDelta": [
+    "Controller source directory controller -> controller-prepare02",
+    "CLI accepts only prepare",
+    "Evidence execution-prepare01 -> execution-prepare02"
+  ],
+  "resourcePredicatesUnchanged": true,
+  "minimumActualPeerReserveForCurrentSnapshotBytes": 33285996544,
+  "files": [
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2174,
+      "sha256": "f6a9727d20a587bd4c8a85f36b1d999528f18ef46437b6926aa8b732a6b28b1a",
+      "unchangedFrom01": false
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+      "unchangedFrom01": true
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "unchangedFrom01": true
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "unchangedFrom01": true
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2907,
+      "sha256": "de616bdf6f9e9c71fca028eb840487ebf18719498e9ab711c3a707189225b49f",
+      "unchangedFrom01": true
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 12259,
+      "sha256": "52bc968df7f52ce87dbf8a930227e1932d7fdfddb55e9d4476b1d86c22be8b08",
+      "unchangedFrom01": false
+    }
+  ],
+  "patchSHA256": "66ed22624b66c580929b6e33607dab28b83c98bb670aaa773ebb22b33ab944ea",
+  "proposedCommand": [
+    "python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-prepare02/run_phase.py",
+    "--phase",
+    "prepare",
+    "--peer-reserve-bytes",
+    "33285996544"
+  ]
+}
