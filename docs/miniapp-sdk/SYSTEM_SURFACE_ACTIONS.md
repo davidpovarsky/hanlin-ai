@@ -416,11 +416,21 @@ projection.
 
 Accepted edits pass through the existing durable revision/CAS store before the
 original renderer acknowledges them. Done ends input in the extension's own
-view and waits for its actual commit acknowledgment before the original
-confirmation writes the terminal result. Cancellation retains the original
-terminal-winner rules and retires stale callbacks. An input acknowledgment is
-not an automatic Form-submit validation or output-schema validation promise.
-Form required/minimum rules and schema acceptance must be qualified separately.
+view and waits for its actual commit acknowledgment, then opts into the original
+native Form validator before the original confirmation writes the terminal
+result. Every named Form uses the existing required, min/max, minLength/maxLength,
+email, url, numeric and pattern rules with their original typed-value and
+selection-default semantics. Invalid fields stay editable and can be repaired
+without reloading; the acknowledged draft may already be durable, but it cannot
+be confirmed until these rules pass. Validation invokes no submit action, tool
+or mutation. Standalone fields and ordinary ACK-only commit callers retain
+their existing behavior. An opted-in unsupported renderer cannot authorize Done.
+
+The same renderer generation, edit sequence and state must survive the ACK.
+Cancellation retains the original terminal-winner rules and retires stale
+callbacks. The declared output schema is still a separate original validation
+step before the terminal write. These source capabilities do not establish
+native Share, Shortcuts return or physical acceptance.
 
 The Shortcuts sequence remains Prepare MiniApp Share → system Share → Get
 MiniApp Result using the exact invocation ID returned by Prepare →

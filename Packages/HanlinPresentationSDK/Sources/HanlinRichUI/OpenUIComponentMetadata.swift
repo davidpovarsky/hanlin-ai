@@ -87,6 +87,12 @@ enum OpenUIComponentMetadataSource {
             "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
             "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
             "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
+        ],
+        [
+            "catalog-manifest.json": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510"
         ]
     ]
 

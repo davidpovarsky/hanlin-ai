@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "Share Done|ordinary commit remains",
+    "native-input-order.test.mjs"
+  ],
+  "pid": 3193669,
+  "pgid": 3193669,
+  "exitCode": 1,
+  "timedOut": false,
+  "duration": 8.553125022910535,
+  "productSource": "UNCHANGED_289b",
+  "testSHA256": "60b0d2003621f505ab7e2eb4b0ac7aacfa0d5b4f6d5b07d0f917a66db149de73",
+  "nativeExecution": false,
+  "logSHA256": "25e7108c91b55430b7cdde50ff09ba9e38599db72c6bf054301c0364d278deec"
+}

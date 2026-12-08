@@ -115,7 +115,7 @@ class NativePresentationReachabilityTests(unittest.TestCase):
         upper = source("nativeOpenUIDurableDraft")
         self.assertIn("validateState: { try presentation.validateRendererState($0, lease: lease) }", upper)
         self.assertIn("prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)", upper)
-        self.assertIn("try await inputScope.commitPendingChanges(for: [part])", upper)
+        self.assertIn("try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)", upper)
         self.assertIn("try self.requireCurrent(lease, renderer: expectedRenderer)", upper)
         self.assertIn("guard !isRetired else { return lease }", upper)
         output = source("nativeOpenUIResultKey")
@@ -141,12 +141,32 @@ class NativePresentationReachabilityTests(unittest.TestCase):
         self.assertIn("explicitly present null is a value", rich["stateAndResult"])
         self.assertIn("before the original terminal write", rich["outputSchema"])
 
+    def test_share_form_validation_is_an_original_opt_in_before_confirmation(self):
+        rich = self.native["resultRoutes"]["interactiveShare"]["contentVariants"]["openUI"]
+        self.assertEqual(rich["allowedKinds"], ["share"])
+        self.assertIn("after the forced input ACK", rich["formRules"])
+        self.assertIn("every named Form", rich["formRules"])
+        self.assertIn("failed rules prevent Done confirmation", rich["formRules"])
+        self.assertIn("other ACK-only commit callers are unchanged", rich["formRules"])
+        self.assertIn(rich["formRules"], audit.markdown(self.value))
+        self.assertFalse(rich["realSurfaceE2E"])
+        self.assertIsNone(rich["onDeviceProof"])
+        sources = audit.TrackedSources(ROOT)
+        for key in ["nativeOpenUIFormRules", "nativeOpenUIFormACK",
+                    "nativeOpenUIFormCommit", "nativeOpenUIFormChecks"]:
+            self.assertIn(key, rich["refs"])
+            ref = self.value["sourceRefs"][key]
+            data = sources.read_bytes(ref["file"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), ref["sha256"])
+            self.assertIn(ref["anchor"], data.decode())
+
     def test_removed_native_intent_or_share_adapter_fails_source_admission(self):
         original = audit.TrackedSources.read_bytes
         for key in ["nativeSharePrepare", "nativeGetResult", "miniAppsSharePrincipal",
                     "nativeShareRequestFile", "nativeOpenUIDeclaration", "nativeOpenUIProfile",
                     "nativeOpenUIDurableDraft", "nativeOpenUIInputACK", "nativeOpenUIResultKey",
-                    "nativeOutputSchemaValidation"]:
+                    "nativeOutputSchemaValidation", "nativeOpenUIFormRules", "nativeOpenUIFormACK",
+                    "nativeOpenUIFormCommit"]:
             ref = self.value["sourceRefs"][key]
             expected = ref["anchor"].encode()
 

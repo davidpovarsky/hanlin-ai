@@ -131,6 +131,23 @@ struct OpenUIComponentMetadataTests {
                 prompt: promptDigest,
                 "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
             ]
+            let formCommitSuccessor = [
+                "catalog-manifest.json": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+                prompt: promptDigest,
+                "bridge.js": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510"
+            ]
+            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(formCommitSuccessor))
+            for earlier in [original, successor, tabsSuccessor] {
+                var mixedForm = earlier
+                mixedForm["bridge.js"] = formCommitSuccessor["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedForm))
+                mixedForm = formCommitSuccessor
+                mixedForm["bridge.js"] = earlier["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedForm))
+            }
+            var incompleteForm = formCommitSuccessor
+            incompleteForm.removeValue(forKey: "bridge.js")
+            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incompleteForm))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(original))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(successor))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(tabsSuccessor))

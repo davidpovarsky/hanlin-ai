@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "^bundled bridge.js uses automatic JSX",
+    "bridge.test.mjs"
+  ],
+  "pid": 3204046,
+  "exitCode": 0,
+  "timedOut": false,
+  "duration": 6.289513773052022,
+  "scope": "Only the original automatic-JSX bundle case rerun on newly generated asset; no old runtime case replay",
+  "sourceSHA256": "2d2ab20154b7d582c7e9f625c070659dcdb5f4e61cbd5c8558e98a68d59d330a",
+  "bridgeSHA256": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510",
+  "rawLogSHA256": "edcab648d94705bae74d757c876e59c6bf0cff7862de96d6966d19093d645ac7",
+  "nativeExecution": false
+}
