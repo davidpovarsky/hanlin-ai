@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-12-08T11:46:44.655068+00:00",
+  "owner": "/root/upstream_gate",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "source_commit": "ef392744cb03de38e44f01aa975d4436af22d94a",
+  "workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81",
+  "launch_directory": "/Users/m1/builds/hanlin-linux-soak-launch-ff770f81",
+  "rootfs_source": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+  "free_bytes": 61475471360,
+  "load": [
+    1.71630859375,
+    1.744140625,
+    2.36669921875
+  ],
+  "memory_pressure": {
+    "command": [
+      "memory_pressure",
+      "-Q"
+    ],
+    "exit": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 72%\n",
+    "stderr": ""
+  },
+  "free_memory_percentage": 72,
+  "active_native_processes": [],
+  "storage_plan": {
+    "command": [
+      "/opt/homebrew/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/hanlin-linux-soak-ff770f81",
+      "--project",
+      "HanlinLinuxSoakPOC",
+      "--dependency-file",
+      "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/Package.swift"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr": "mac-storage: ValueError workspace must be an existing isolated path under ~/builds\n"
+  },
+  "native_duration_seconds": 1800,
+  "compiler_jobs": 2,
+  "new_root": true,
+  "single_original_native_runtime": true,
+  "physical_device_acceptance": false,
+  "preflight_passed": false
+}

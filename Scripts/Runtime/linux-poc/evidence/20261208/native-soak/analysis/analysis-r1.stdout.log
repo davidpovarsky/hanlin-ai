@@ -1,0 +1,178 @@
+{
+  "average_native_process_cpu_percent_of_one_core": 53.44900735333999,
+  "binary_sha256": "c2108eb258bbc22b7a2ff9be381f710195cc7ac9ae10b2d7e32dc8d617a96275",
+  "cancel_seconds": {
+    "count": 590,
+    "maximum": 0.007597459,
+    "mean": 0.0004720054593220339,
+    "median": 0.000500875,
+    "minimum": 0.000132209,
+    "p95": 0.0006883349,
+    "p99": 0.0008770682600000005,
+    "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+  },
+  "cancellations_completed": 590,
+  "cycle_distributions_by_concurrency": {
+    "1": {
+      "cycle_wall_seconds": {
+        "count": 197,
+        "maximum": 1.184581583,
+        "mean": 1.003039061573604,
+        "median": 1.00071625,
+        "minimum": 0.835373625,
+        "p95": 1.1137659916,
+        "p99": 1.15255849728,
+        "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+      },
+      "process_cpu_seconds": {
+        "count": 197,
+        "maximum": 0.8241339999999582,
+        "mean": 0.6870560203045687,
+        "median": 0.6893869999999964,
+        "minimum": 0.6449599999999975,
+        "p95": 0.7068285999999944,
+        "p99": 0.7429958799999474,
+        "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+      }
+    },
+    "2": {
+      "cycle_wall_seconds": {
+        "count": 197,
+        "maximum": 1.222877792,
+        "mean": 1.0237770592741118,
+        "median": 1.021191875,
+        "minimum": 0.889290958,
+        "p95": 1.1160227999999999,
+        "p99": 1.1880110080399997,
+        "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+      },
+      "process_cpu_seconds": {
+        "count": 197,
+        "maximum": 1.4488129999999728,
+        "mean": 1.3879930152284263,
+        "median": 1.4055460000000721,
+        "minimum": 1.3048600000000192,
+        "p95": 1.4257767999999487,
+        "p99": 1.4354346400000377,
+        "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+      }
+    },
+    "4": {
+      "cycle_wall_seconds": {
+        "count": 196,
+        "maximum": 1.7392153750000001,
+        "mean": 1.0585473864642858,
+        "median": 1.044980812,
+        "minimum": 0.877919375,
+        "p95": 1.18793445825,
+        "p99": 1.3282960524000011,
+        "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+      },
+      "process_cpu_seconds": {
+        "count": 196,
+        "maximum": 3.3469390000000203,
+        "mean": 2.7946702551020355,
+        "median": 2.803217000000018,
+        "minimum": 2.609928000000001,
+        "p95": 2.9959742499999997,
+        "p99": 3.147504799999975,
+        "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+      }
+    }
+  },
+  "cycles_completed": 590,
+  "deliberate_nonzero_exit_checks": 786,
+  "evidence_input_sha256": {
+    "launch/dispatch-result.json": "69d08bb1c4fb0468894129388622bb9c88bd32443d0a9ff5bd2dbabefa016332",
+    "launch/source-freeze.json": "03624e45ff56f9ae9538666c97464aa340cccb350ec9e2c0289c3fc37382bf31",
+    "receipts/plan.json": "88b5f35f00d7e397567073a25c19ab8428ce511e0b5acf7d50733d2efcb1561d",
+    "receipts/soak-process.json": "4f7a696bb8bc1f6a78cf5d03a02894b5f65ced7ce72f891296678176991c0c40",
+    "receipts/soak.host-samples.jsonl": "efe6439913235b0d538f9da2d7e644782271f4319d09bb98f3114d2409fddecd",
+    "receipts/soak.json": "02f84f40f1257f13467b5f600a4e7653e012a4cdbe171468629d35b1591d57a7",
+    "receipts/soak.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipts/soak.stdout.log": "716f8dcec6d70e6453988b7cc4b80f16e36884ec9ef425dc7afcf2d96e411d7c"
+  },
+  "external_ps_percent_cpu_whole_process": {
+    "count": 330,
+    "maximum": 367.3,
+    "mean": 47.85939393939394,
+    "median": 8.2,
+    "minimum": 0.0,
+    "p95": 209.9400000000002,
+    "p99": 352.8019999999999,
+    "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+  },
+  "external_ps_rss_bytes_whole_process": {
+    "count": 330,
+    "maximum": 249167872,
+    "mean": 222854075.73333332,
+    "median": 222298112.0,
+    "minimum": 32768,
+    "p95": 246451404.8,
+    "p99": 247875665.92,
+    "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+  },
+  "final_process_rss_bytes": 247676928,
+  "finished_at": "2026-12-08T12:20:24Z",
+  "g0_accepted": false,
+  "g1_accepted": false,
+  "host_samples": 330,
+  "independent_cycle_start_rss_cap_check": "passed for every pre-cycle sample as well as every completion and available host sample",
+  "independent_final_rss_cap_check": "passed; required because frozen native/runner completion omits this final sample guard",
+  "independent_retained_byte_verification": {
+    "binary_sha256": "c2108eb258bbc22b7a2ff9be381f710195cc7ac9ae10b2d7e32dc8d617a96275",
+    "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "scope": "Actual retained local bytes rehashed after process completion and compared with frozen launch/outcome receipts; this does not prove deterministic source-to-binary reproduction.",
+    "source_files_sha256": {
+      "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+      "Sources/HanlinLinuxUpstreamPOC/main.swift": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+      "run_poc.py": "92ce511f6ce24c518698b8893e9f6a602ecc94d7633eb7d1f00d50b5cdbdad09"
+    }
+  },
+  "initial_process_rss_bytes": 177946624,
+  "native_cycle_rss_bytes": {
+    "count": 590,
+    "maximum": 249118720,
+    "mean": 223510861.2338983,
+    "median": 222314496.0,
+    "minimum": 195854336,
+    "p95": 246424371.2,
+    "p99": 247893524.48,
+    "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+  },
+  "native_pid": 3342,
+  "native_process_cpu_seconds_during_live_interval": 962.093836,
+  "performance_comparison": false,
+  "physical_device_acceptance": false,
+  "production_integration": false,
+  "rss_after_five_minutes_OLS_bytes_per_minute": 1700660.9846997925,
+  "rss_median_last_five_minutes_bytes": 245604352.0,
+  "rss_median_minutes_5_to_10_bytes": 210206720.0,
+  "rss_trend_caveat": "Observed sampled RSS/allocator behavior only; this analysis does not prove or disprove leaks.",
+  "run_id": "D578B36D-0518-4F91-A80F-0D575537A1BF",
+  "runtime_live_seconds": 1800.021896833,
+  "scope": "one original native JITless macOS runtime; standalone fixture; no product/device/performance-win claim",
+  "source_commit": "ee720a30da0a22fce85e33b772de40d8ae80d1de",
+  "source_files_sha256": {
+    "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+    "run_poc.py": "92ce511f6ce24c518698b8893e9f6a602ecc94d7633eb7d1f00d50b5cdbdad09"
+  },
+  "started_at": "2026-12-08T11:50:24Z",
+  "status": "EXECUTED_PASS_INDEPENDENT_RECEIPT_VALIDATION",
+  "system_load_one_minute": {
+    "count": 330,
+    "maximum": 5.62255859375,
+    "mean": 2.669443951231061,
+    "median": 2.453857421875,
+    "minimum": 1.634765625,
+    "p95": 3.8395751953125,
+    "p99": 5.400527343749999,
+    "percentile_method": "linear interpolation on sorted observations (n-1 rank)"
+  },
+  "timing_caveat": "Functional workload includes readiness barrier, 100 ms command drain, cancellation, plus 2 s between-cycle cooldown; no engine-comparison inference.",
+  "total_guest_operations": 1965,
+  "unavailable_host_samples": 0,
+  "unexpected_output_or_status_count": 0,
+  "workers_completed": 1375
+}

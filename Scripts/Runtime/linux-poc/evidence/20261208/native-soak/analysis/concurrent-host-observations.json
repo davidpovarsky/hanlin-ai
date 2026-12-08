@@ -1,0 +1,43 @@
+{
+  "scope": "Shared Mac1 host context during the isolated original SwiptermKit 0801 soak; no per-engine power attribution",
+  "native_run_id": "D578B36D-0518-4F91-A80F-0D575537A1BF",
+  "native_runtime_started_at": "2026-12-08T11:50:24Z",
+  "source_commit": "ee720a30da0a22fce85e33b772de40d8ae80d1de",
+  "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "concurrent_security_analysis": {
+    "owner": "/root/quality_upstream",
+    "workload": "Metadata/advisory inspection of a closed immutable R5 binary; no POC or engine execution",
+    "verified_go_download_window": ["2026-12-08T11:56:12Z", "2026-12-08T11:56:14Z"],
+    "corrected_analysis_window": ["2026-12-08T11:58:24.916Z", "2026-12-08T11:58:40.701Z"],
+    "scanner_compile_window": ["2026-12-08T11:58:28.737572Z", "2026-12-08T11:58:39.455257Z"],
+    "scanner_compile_wrapper_seconds": 10.718,
+    "scanner_compile_max_rss_bytes": 274415616,
+    "scanner_compile_user_seconds": 21.26,
+    "scanner_compile_system_seconds": 3.48,
+    "scanner_compile_swaps": 0,
+    "binary_scan_window": ["2026-12-08T11:58:40.177204Z", "2026-12-08T11:58:40.682564Z"],
+    "binary_scan_max_rss_bytes": 36913152,
+    "limits": {"nice": 10, "GOMAXPROCS": 2, "GOFLAGS": "-p=2"},
+    "source_of_window": "Owning agent's recorded closed-analysis receipt and coordination message; this soak lane did not independently rerun that workload"
+  },
+  "bounded_host_power_observation": {
+    "owner": "/root",
+    "window": ["2026-12-08T12:16:35.999Z", "2026-12-08T12:16:41.830Z"],
+    "command": ["/usr/bin/powermetrics", "--samplers", "cpu_power,thermal", "-i", "1000", "-n", "5", "-f", "text"],
+    "execution_context": "SentinelX sudo, read-only bounded sampling",
+    "exit": 0,
+    "cpu_power_milliwatts": [5695, 115, 2654, 96, 98],
+    "thermal_pressure_samples": ["Nominal", "Nominal", "Nominal", "Nominal", "Nominal"],
+    "raw_path_in_combined_repository": "docs/runtime/linux/host-power-20261208/power.stdout",
+    "raw_bytes": 22427,
+    "raw_sha256": "f4ae460a21a2ec71710cf12b66df93e2dc59921537f8996df26b1b6e762aaa3b",
+    "interpretation": "Five instantaneous shared-host observations only; not integrated 30-minute energy, not isolated engine attribution and not physical iOS device telemetry"
+  },
+  "other_observed_load": "The host is shared. Process RSS/CPU belong to the owned native PID; sampled system load and package power include other host work. No causal attribution of timing variation is made.",
+  "new_upstream_release_during_run": {
+    "release": "0.2.2026120802",
+    "later_observed_candidate_revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+    "measured_baseline_changed": false,
+    "candidate_acceptance_inferred_from_this_run": false
+  }
+}

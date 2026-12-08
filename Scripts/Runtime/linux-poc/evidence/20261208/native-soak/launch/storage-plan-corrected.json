@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-08T11:47:29.775765+00:00",
+  "command": [
+    "/opt/homebrew/bin/mac-storage",
+    "plan",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81",
+    "--project",
+    "HanlinLinuxSoakPOC",
+    "--dependency-file",
+    "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/Package.swift"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "mac-storage: ValueError dependency file must be in workspace\n",
+  "native_workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81/native",
+  "native_workspace_must_be_new": true,
+  "plan_scope": "Existing exclusive task container; all native child workspace and private caches remain inside this planned directory.",
+  "prior_failure": "mac-storage requires an existing isolated workspace; original non-existent leaf preflight preserved; no build or native test was dispatched."
+}
