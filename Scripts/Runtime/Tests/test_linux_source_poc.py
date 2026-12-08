@@ -420,9 +420,30 @@ class AarchmrsInputTests(unittest.TestCase):
         result = poc.record_aarchmrs(source, output, require_generated=True)
         self.assertEqual(result['status'], 'RECORDED')
         self.assertEqual(len(result['generated']), 6)
+        self.assertEqual(set(result['retainedArtifacts']), set(poc.AARCHMRS_TABLES))
+        for name, artifact in result['retainedArtifacts'].items():
+            self.assertEqual(poc.digest(output / artifact['path']), result['generated'][name])
         (self.destination / 'Instructions.json').write_bytes(b'changed')
         with self.assertRaisesRegex(poc.EvidenceError, 'input changed'):
             poc.record_aarchmrs(source, output, require_generated=True)
+
+
+    def test_copy_mutation_preserves_partial_receipt_without_recorded_success(self):
+        source, output = self.prepare_receipt()
+        (source / 'build/generated').mkdir(parents=True)
+        for name in poc.AARCHMRS_TABLES:
+            (source / 'build/generated' / name).write_bytes(('fixture ' + name).encode())
+        original_copy = poc.copy_file
+        def mutate_before_copy(original, target, maximum=poc.MAX_FILE):
+            original.write_bytes(b'changed after generator fingerprint')
+            return original_copy(original, target, maximum)
+        with patch.object(poc, 'copy_file', side_effect=mutate_before_copy):
+            with self.assertRaisesRegex(poc.EvidenceError, 'between observation and retention'):
+                poc.record_aarchmrs(source, output, require_generated=True)
+        row = poc.read_json(output / 'source/aarchmrs/generated.json')
+        self.assertEqual(row['status'], 'PARTIAL')
+        self.assertEqual(row['retainedArtifacts'], {})
+        self.assertFalse(row['distributionAllowed'])
 
 
 class GoInputRetentionTests(unittest.TestCase):
@@ -592,6 +613,73 @@ class GoInputRetentionTests(unittest.TestCase):
         self.assertEqual(receipt['bootstrapTools']['status'], 'COMPLETE')
         self.assertEqual(receipt['outputs'], {})
         self.assertEqual(receipt['goModuleSourceCount'], 1)
+
+
+class GeneratedTableRetentionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='hanlin-generated-retention-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.source, self.output = self.root / 'source', self.root / 'output'
+        self.generated = self.source / 'build/generated'
+        self.generated.mkdir(parents=True)
+        self.expected = {}
+        for name in poc.AARCHMRS_TABLES:
+            path = self.generated / name
+            path.write_bytes(('observed generator fixture ' + name).encode())
+            self.expected[name] = poc.digest(path)
+
+    def test_missing_last_observed_file_cannot_leave_partial_retention(self):
+        (self.generated / poc.AARCHMRS_TABLES[-1]).unlink()
+        with self.assertRaises(OSError):
+            poc.retain_aarchmrs_tables(self.source, self.output, self.expected)
+        self.assertFalse(self.output.exists())
+
+    def test_changed_source_between_observation_and_copy_is_not_qualified(self):
+        original_copy = poc.copy_file
+        def mutate_before_copy(source, target, maximum=poc.MAX_FILE):
+            source.write_bytes(b'changed after observed fingerprint')
+            return original_copy(source, target, maximum)
+        with patch.object(poc, 'copy_file', side_effect=mutate_before_copy):
+            with self.assertRaisesRegex(poc.EvidenceError, 'between observation and retention'):
+                poc.retain_aarchmrs_tables(self.source, self.output, self.expected)
+
+    def test_symlinked_source_and_destination_cannot_escape_owned_output(self):
+        name = poc.AARCHMRS_TABLES[0]
+        source = self.generated / name
+        outside = self.root / 'independent-source'
+        source.replace(outside)
+        source.symlink_to(outside)
+        with self.assertRaisesRegex(poc.EvidenceError, 'symlink or escape'):
+            poc.retain_aarchmrs_tables(self.source, self.output, self.expected)
+        source.unlink()
+        outside.replace(source)
+        unrelated = self.root / 'independent-output'
+        unrelated.mkdir()
+        parent = self.output / 'source/aarchmrs'
+        parent.mkdir(parents=True)
+        (parent / 'generated').symlink_to(unrelated, target_is_directory=True)
+        with self.assertRaisesRegex(poc.EvidenceError, 'symlink or escape'):
+            poc.retain_aarchmrs_tables(self.source, self.output, self.expected)
+        self.assertEqual(list(unrelated.iterdir()), [])
+
+    def test_existing_generated_evidence_is_never_overwritten(self):
+        target = self.output / 'source/aarchmrs/generated' / poc.AARCHMRS_TABLES[-1]
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b'earlier independent evidence')
+        with self.assertRaisesRegex(poc.EvidenceError, 'replace retained'):
+            poc.retain_aarchmrs_tables(self.source, self.output, self.expected)
+        self.assertEqual(target.read_bytes(), b'earlier independent evidence')
+        self.assertEqual(len(list(target.parent.iterdir())), 1)
+
+    def test_invalid_table_name_or_size_fails_before_copy(self):
+        for invalid in ({'../escape': self.expected[poc.AARCHMRS_TABLES[0]]},
+                        {poc.AARCHMRS_TABLES[0]: {'sizeBytes': True, 'sha256': '0' * 64}},
+                        {poc.AARCHMRS_TABLES[0]: {'sizeBytes': 64 * 1024 * 1024 + 1, 'sha256': '0' * 64}}):
+            with self.subTest(invalid=invalid), patch.object(poc, 'copy_file', side_effect=AssertionError('unbounded copy')):
+                with self.assertRaises(poc.EvidenceError):
+                    poc.retain_aarchmrs_tables(self.source, self.output, invalid)
+        self.assertFalse(self.output.exists())
 
 
 class ExecutedBinaryRetentionTests(unittest.TestCase):
