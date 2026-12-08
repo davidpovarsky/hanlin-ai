@@ -58,6 +58,7 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
     }
     static func run() async throws {
         let args = CommandLine.arguments
+        if args.count > 1 && args[1] == "pairing-network" { try await pairingNetwork(args); return }
         if args.count > 1 && args[1] == "rehearsal" { try await rehearsal(args); return }
         if args.count > 1 && args[1] == "prepare" { try await prepareBenchmark(args); return }
         if args.count > 1 && args[1] == "benchmark" { try await benchmark(args); return }
@@ -709,5 +710,174 @@ extension HanlinLinuxUpstreamPOC {
         emit("rehearsal_complete", "passed", ["role": plan.role, "run_id": plan.run_id,
             "fixture_only": true, "automatic_replay": false, "product_acceptance": false,
             "physical_device_acceptance": false, "distribution_allowed": false])
+    }
+}
+
+// Internal fixture mode. It uses the unchanged upstream network and native runtime.
+// Host/guest byte acceptance is decided by pairing_driver from both raw endpoints.
+private struct PairingNetworkCase: Decodable {
+    let case_id: String
+    let kind: String
+    let port: UInt16
+    let request_hex: String
+}
+
+private struct PairingNetworkPlan: Decodable {
+    let schema: Int
+    let purpose: String
+    let run_id: String
+    let source_revision: String
+    let source_receipt_sha256: String
+    let blocks_device_pairing: Bool
+    let rootfs: String
+    let rootfs_sha256: String
+    let root: String
+    let cases: [PairingNetworkCase]
+}
+
+extension HanlinLinuxUpstreamPOC {
+    private static func pairingBytes(_ hex: String) throws -> Data {
+        try require(hex.count.isMultiple(of: 2) && hex.count <= 8192,
+                    "pairing byte capture must be bounded even-length hex")
+        let characters = Array(hex.utf8)
+        var data = Data()
+        for index in stride(from: 0, to: characters.count, by: 2) {
+            let token = String(decoding: characters[index ..< index + 2], as: UTF8.self)
+            guard token.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+                  let byte = UInt8(token, radix: 16) else {
+                throw ProbeError.failed("invalid pairing hex")
+            }
+            data.append(byte)
+        }
+        return data
+    }
+
+    private static func pairingCapture(_ text: String, label: String) throws -> Data {
+        let normalized = text.replacingOccurrences(of: "\r\n", with: "\n")
+        let begin = "HANLIN_\(label)_BEGIN\n"
+        let end = "HANLIN_\(label)_END"
+        try require(normalized.components(separatedBy: begin).count == 2 &&
+                    normalized.components(separatedBy: end).count == 2,
+                    "pairing capture boundaries missing or repeated")
+        guard let start = normalized.range(of: begin),
+              let finish = normalized.range(of: end, range: start.upperBound..<normalized.endIndex) else {
+            throw ProbeError.failed("pairing capture boundaries out of order")
+        }
+        let parts = normalized[start.upperBound..<finish.lowerBound].split(whereSeparator: { $0.isWhitespace })
+        try require(parts.allSatisfy({ $0.count == 2 }), "invalid od byte token")
+        return try pairingBytes(parts.joined())
+    }
+
+    private static func pairingReturnCode(_ text: String, label: String) throws -> Int {
+        let lines = text.replacingOccurrences(of: "\r\n", with: "\n").split(separator: "\n")
+        let prefix = "HANLIN_\(label)="
+        let matches = lines.filter { $0.hasPrefix(prefix) }
+        try require(matches.count == 1, "pairing return code missing or repeated")
+        guard let code = Int(matches[0].dropFirst(prefix.count)), (0...255).contains(code) else {
+            throw ProbeError.failed("invalid pairing return code")
+        }
+        return code
+    }
+
+    static func pairingNetwork(_ args: [String]) async throws {
+        try require(args.count == 3, "pairing-network requires one frozen specification")
+        let specification = URL(fileURLWithPath: args[2])
+        let info = try specification.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try require(info.isRegularFile == true && info.isSymbolicLink != true &&
+                    (info.fileSize ?? 0) > 0 && (info.fileSize ?? 0) <= 65536,
+                    "pairing specification must be a bounded regular file")
+        let specBytes = try Data(contentsOf: specification)
+        let plan = try JSONDecoder().decode(PairingNetworkPlan.self, from: specBytes)
+        try require(plan.schema == 1 && plan.purpose == "internal-original0804-pairing-network",
+                    "pairing purpose mismatch")
+        try require(plan.source_revision == "3e36254af48c34214e739f5b5a0c09ae220a49ca" &&
+                    plan.source_receipt_sha256 == "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+                    "pairing original local-source identity mismatch")
+        try require(plan.run_id.range(of: "^[a-z0-9_-]{8,80}$", options: .regularExpression) != nil,
+                    "pairing run ID is not a bounded safe identifier")
+        try require(plan.cases.count == 4 && plan.cases.map(\.kind) == ["low-forward", "high-forward", "high-reverse", "high-normal"] &&
+                    plan.cases.map(\.port) == [49151, 49152, 49152, 49152],
+                    "pairing cases or loopback gateway ports changed")
+        let archive = URL(fileURLWithPath: plan.rootfs)
+        let archiveBytes = try Data(contentsOf: archive)
+        try require(archiveBytes.count == 4043683 && plan.rootfs_sha256 == "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672" &&
+                    rehearsalHash(archiveBytes) == plan.rootfs_sha256,
+                    "pairing rootfs differs from the existing authenticated archive")
+        let root = URL(fileURLWithPath: plan.root, isDirectory: true)
+        try require(!FileManager.default.fileExists(atPath: root.path), "pairing requires a fresh root; no replay")
+        LinuxRuntime.isJITEnabled = false
+        try require(!LinuxRuntime.isJITPrepared && !LinuxRuntime.isJITEnabled, "pairing JIT must remain disabled and unprepared")
+        let builder = try LinuxRootImageBuilder(root: root)
+        try await builder.add(.archive(at: archive)) { _ in }
+        try await builder.finish()
+        let runtime = try await LinuxRuntime.boot(.init(
+            root: root, initMode: .managed, kernel: .native(.swipterm), hostname: "hanlin-pairing-fixture",
+            forwarding: [:], blocksDevicePairing: plan.blocks_device_pairing
+        )) { _ in }
+        defer { runtime.shutdown() }
+        emit("pairing_start", "observed", ["run_id": plan.run_id,
+            "source_revision": plan.source_revision, "source_receipt_sha256": plan.source_receipt_sha256,
+            "phase_spec_sha256": rehearsalHash(specBytes), "blocks_device_pairing": plan.blocks_device_pairing,
+            "kernel_mode": "native", "jit_enabled": LinuxRuntime.isJITEnabled,
+            "jit_prepared": LinuxRuntime.isJITPrepared, "fresh_root": true,
+            "fixture_destination": "100.115.92.1", "scope": "macOS owned host-loopback fixture only"])
+        for (index, item) in plan.cases.enumerated() {
+            try require(item.case_id.range(of: "^[a-z0-9_-]{8,100}$", options: .regularExpression) != nil,
+                        "pairing case ID is not a bounded safe identifier")
+            let request = try pairingBytes(item.request_hex)
+            try require(!request.isEmpty && request.count <= 512, "pairing request is empty or too large")
+            let escaped = request.map { String(format: "\\%03o", Int($0)) }.joined()
+            // A short feeder delay allows the owned loopback fixture to record the
+            // accepted connection before the signature. This is fixture overhead.
+            let script = """
+            set -u
+            out=/tmp/hanlin-pairing-\(index).out
+            err=/tmp/hanlin-pairing-\(index).err
+            writer=/tmp/hanlin-pairing-\(index).writer
+            rm -f "$out" "$err" "$writer"
+            (
+                sleep 0.2
+                printf '\(escaped)'
+                wrote=$?
+                printf '%s\\n' "$wrote" > "$writer"
+                sleep 0.2
+            ) | busybox nc -w 2 100.115.92.1 \(item.port) > "$out" 2> "$err"
+            network_rc=$?
+            test -f "$writer" || exit 91
+            printf 'HANLIN_NETWORK_RC=%s\\n' "$network_rc"
+            printf 'HANLIN_WRITER_RC=%s\\n' "$(cat "$writer")"
+            printf 'HANLIN_DATA_BEGIN\\n'
+            busybox od -An -v -tx1 "$out" || exit 92
+            printf 'HANLIN_DATA_END\\n'
+            printf 'HANLIN_ERROR_BEGIN\\n'
+            busybox od -An -v -tx1 "$err" || exit 93
+            printf 'HANLIN_ERROR_END\\n'
+            """
+            let result = try await command(runtime, script)
+            emit("pairing_guest_command", "observed", ["run_id": plan.run_id, "case_id": item.case_id,
+                "kind": item.kind, "port": item.port, "blocks_device_pairing": plan.blocks_device_pairing,
+                "guest_script_sha256": rehearsalHash(Data(script.utf8)), "raw_output": result.1,
+                "termination": String(describing: result.0), "command_and_drain_seconds": result.2])
+            try require(result.0 == .exited(0), "pairing guest capture command failed")
+            let captured = try pairingCapture(result.1, label: "DATA")
+            let errors = try pairingCapture(result.1, label: "ERROR")
+            let networkCode = try pairingReturnCode(result.1, label: "NETWORK_RC")
+            let writerCode = try pairingReturnCode(result.1, label: "WRITER_RC")
+            try require(writerCode == 0, "pairing client feeder did not write the complete input to netcat")
+            emit("pairing_case", "observed", ["run_id": plan.run_id, "case_id": item.case_id,
+                "kind": item.kind, "port": item.port, "blocks_device_pairing": plan.blocks_device_pairing,
+                "request_hex": item.request_hex, "request_sha256": rehearsalHash(request),
+                "received_hex": captured.map { String(format: "%02x", Int($0)) }.joined(),
+                "received_sha256": rehearsalHash(captured),
+                "stderr_hex": errors.map { String(format: "%02x", Int($0)) }.joined(),
+                "stderr_sha256": rehearsalHash(errors), "netcat_exit": networkCode, "writer_exit": writerCode,
+                "acceptance_pending_host_byte_validation": true])
+        }
+        try require(!LinuxRuntime.isJITEnabled && !LinuxRuntime.isJITPrepared, "pairing changed JIT state")
+        emit("pairing_finish", "completed", ["run_id": plan.run_id,
+            "blocks_device_pairing": plan.blocks_device_pairing, "case_count": plan.cases.count,
+            "host_acceptance_pending": true, "scope": "synthetic owned loopback TCP only",
+            "security_clearance": false, "product_acceptance": false, "physical_device_acceptance": false,
+            "distribution_allowed": false])
     }
 }
