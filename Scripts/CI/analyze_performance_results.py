@@ -248,7 +248,11 @@ def render_markdown_report(summary: Dict[str, Any], xcode_version: str = "NOT_RE
         "",
     ]
 
-    if not summary["hard_gate_passed"]:
+    if summary.get("selection_status") == "NOT_SELECTED":
+        lines.append("> Performance measurements were not selected for this job: "
+                     + summary["selection_reason"]
+                     + ". No performance acceptance is claimed.\n")
+    elif not summary["hard_gate_passed"]:
         lines.append(
             "> [!CAUTION]\n"
             "> **HARD REGRESSION GATE FAILED**\n"
@@ -347,10 +351,17 @@ def main() -> int:
         help="Disable failure on missing canonical flows 1-16",
     )
 
+    parser.add_argument("--unselected-reason",
+                        help="Explicit affected-validation reason; allows only an empty non-canonical report to exit successfully")
     args = parser.parse_args()
+    if args.unselected_reason is not None and (not args.unselected_reason.strip() or args.require_canonical_flows):
+        parser.error("--unselected-reason requires a nonempty reason and --no-require-canonical-flows")
 
     raw_samples = parse_log_files(Path(args.log_dir))
     summary = analyze_records(raw_samples, require_canonical_flows=args.require_canonical_flows)
+    unselected_empty = bool(args.unselected_reason) and not raw_samples
+    summary["selection_status"] = "NOT_SELECTED" if unselected_empty else "SELECTED"
+    summary["selection_reason"] = args.unselected_reason if unselected_empty else None
     summary["environment"] = {"platform": args.platform, "configuration": args.configuration,
                               "xcode": args.xcode_version, "architecture": args.runner_arch}
     markdown = render_markdown_report(summary, xcode_version=args.xcode_version, runner_arch=args.runner_arch,
@@ -376,6 +387,8 @@ def main() -> int:
         with open(step_summary_path, "a", encoding="utf-8") as f:
             f.write(markdown + "\n")
 
+    if unselected_empty:
+        return 0
     if not summary["hard_gate_passed"]:
         sys.stderr.write("Performance validation failed on hard regression gates.\n")
         return 1

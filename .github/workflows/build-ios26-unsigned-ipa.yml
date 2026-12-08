@@ -3271,6 +3271,7 @@ jobs:
           perf_flags=()
           if [ "$RUN_FULL_VALIDATION" != "true" ] && [[ "${SIMULATOR_UI_FILTER:-}" != *"HanlinUIPerformanceUITests"* ]]; then
             perf_flags+=("--no-require-canonical-flows")
+            perf_flags+=("--unselected-reason" "Affected validation did not select the canonical performance suite")
           fi
           python3 Scripts/CI/analyze_performance_results.py \
             --log-dir "$LOG_DIR" \
@@ -3279,6 +3280,8 @@ jobs:
             --github-step-summary "$GITHUB_STEP_SUMMARY" \
             --xcode-version "${{ steps.simulator-toolchain.outputs.xcode-version }}" \
             --runner-arch "${{ steps.simulator-toolchain.outputs.runner-arch }}" \
+            --platform "iOS Simulator SDK ${{ steps.simulator-toolchain.outputs.simulator-sdk }}" \
+            --configuration "$CONFIGURATION" \
             "${perf_flags[@]+"${perf_flags[@]}"}"
 
       - name: Run full Runtime Tooling acceptance and collect every group

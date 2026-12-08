@@ -4,6 +4,8 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 
 SCRIPT_PATH = Path(__file__).parents[1] / "analyze_performance_results.py"
@@ -196,6 +198,41 @@ class AnalyzePerformanceResultsTests(unittest.TestCase):
         self.assertIn("iPad Performance & Regression Baseline Report", md)
         self.assertIn("Application Cold Launch", md)
         self.assertIn("Simulator vs. Physical iPad Limitation Notice", md)
+
+
+    def test_explicit_unselected_empty_reports_not_run_without_a_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            report = Path(tmpdir) / "report.json"
+            result = subprocess.run([sys.executable, str(SCRIPT_PATH), "--log-dir", tmpdir,
+                                     "--output-json", str(report), "--no-require-canonical-flows",
+                                     "--unselected-reason", "Affected validation did not request performance"],
+                                    text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            summary = json.loads(report.read_text())
+            self.assertEqual(summary["selection_status"], "NOT_SELECTED")
+            self.assertEqual(summary["measurement_status"], "NOT_RUN")
+            self.assertFalse(summary["hard_gate_passed"])
+            self.assertNotIn("invariants passed", result.stdout)
+
+    def test_empty_campaign_without_unselected_reason_still_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            result = subprocess.run([sys.executable, str(SCRIPT_PATH), "--log-dir", tmpdir,
+                                     "--no-require-canonical-flows"], text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 1)
+
+    def test_required_canonical_campaign_cannot_be_declared_unselected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            result = subprocess.run([sys.executable, str(SCRIPT_PATH), "--log-dir", tmpdir,
+                                     "--unselected-reason", "skip"], text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 2)
+
+    def test_unselected_reason_cannot_hide_malformed_samples(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            (Path(tmpdir) / "bad.log").write_text("HANLIN_PERF_SAMPLE: {bad\n")
+            result = subprocess.run([sys.executable, str(SCRIPT_PATH), "--log-dir", tmpdir,
+                                     "--no-require-canonical-flows", "--unselected-reason", "skip"],
+                                    text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 1)
 
 
 if __name__ == "__main__":

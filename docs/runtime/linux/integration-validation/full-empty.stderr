@@ -1,0 +1,4 @@
++ perf_flags=()
++ '[' true '!=' true ']'
++ python3 Scripts/CI/analyze_performance_results.py --log-dir /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-chei3lqm --output-json /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-chei3lqm/performance-summary.json --output-markdown /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-chei3lqm/performance-summary.md --github-step-summary /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-chei3lqm/step-summary.md --xcode-version WORKFLOW_FIXTURE --runner-arch WORKFLOW_FIXTURE --platform 'iOS Simulator SDK WORKFLOW_FIXTURE' --configuration Release
+Performance validation failed on hard regression gates.

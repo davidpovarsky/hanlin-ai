@@ -1,0 +1,25 @@
+test_analyze_records_all_canonical_flows_present (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_hard_gate_failure (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_informational_pass (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_missing_canonical_flows_fails_hard_gate (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_compute_statistics_empty (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_compute_statistics_values (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_conflicting_units_cannot_be_aggregated (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_empty_campaign_is_not_a_successful_gate (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_empty_campaign_without_unselected_reason_still_fails (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_empty_metric_cannot_satisfy_a_required_flow (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_environment_report_does_not_invent_platform_configuration_or_count (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_explicit_unselected_empty_reports_not_run_without_a_pass (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_malformed_log_sample_cannot_disappear_behind_valid_samples (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_nonfinite_and_boolean_samples_fail_closed (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_parse_log_files (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_render_markdown_report (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_required_canonical_campaign_cannot_be_declared_unselected (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_statistics_include_nearest_rank_p95_and_sample_variance (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_supplied_environment_is_reported_without_a_hardcoded_substitute (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_unselected_reason_cannot_hide_malformed_samples (Scripts.CI.Tests.test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.137s
+
+OK
