@@ -1,0 +1,15 @@
+test_caller_can_tighten_allocation_rss_caps (test_vmm.CleanupControls) ... ok
+test_caller_cannot_loosen_default_limits (test_vmm.CleanupControls) ... ok
+test_disappearing_leader_does_not_skip_cross_session_child (test_vmm.CleanupControls) ... ok
+test_fallback_reused_pid_is_not_killed (test_vmm.CleanupControls) ... ok
+test_full_snapshot_failure_still_cleans_frozen_cross_session_child (test_vmm.CleanupControls) ... ok
+test_persistent_matching_child_never_claims_cleanup (test_vmm.CleanupControls) ... ok
+test_pid_reuse_never_signalled_during_cleanup (test_vmm.CleanupControls) ... ok
+test_targeted_lookup_failure_is_explicit_incomplete_cleanup (test_vmm.CleanupControls) ... ok
+test_targeted_lookup_preserves_start_identity (test_vmm.CleanupControls) ... ok
+test_targeted_lookup_rejects_wrong_pid (test_vmm.CleanupControls) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+
+OK

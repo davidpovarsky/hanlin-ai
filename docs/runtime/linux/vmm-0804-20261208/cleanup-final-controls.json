@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-08T15:37:49Z",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_vmm.CleanupControls"
+  ],
+  "rc": 0,
+  "seconds": 0.11440420150756836,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "6c5da2b84cde0f105659be951b7ed5c3eb1ef693c823a24f022e30ba0d0882f2",
+  "sourceFiles": [
+    {
+      "path": "vmm_driver.py",
+      "sha256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+    },
+    {
+      "path": "test_vmm.py",
+      "sha256": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac"
+    },
+    {
+      "path": "run_poc.py",
+      "sha256": "006b858ad2f1795b7697b04c2763a4b1a7c807649da375a7045ff45e66c9467a"
+    },
+    {
+      "path": "vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+      "sha256": "cb61b05a60762cd5b7aa898449f98cb802e9d749066553ef85ffe3d301d39359"
+    }
+  ],
+  "reusedVerifiedPass": {
+    "groups": [
+      {
+        "name": "ReceiptControls",
+        "count": 25,
+        "receipt": "review-corrections-controls.stderr",
+        "source": "ff3f6a945e8daeb9420e07ba45ea136774772ce7"
+      },
+      {
+        "name": "OwnershipControls",
+        "count": 5,
+        "receipt": "pure-controls.stderr",
+        "source": "9ddd2787ba3d44c125b6605688e036793a3b6888"
+      }
+    ],
+    "unchangedDefinitions": [
+      {
+        "path": "test_vmm.py",
+        "definition": "ReceiptControls",
+        "unchangedAstSha256": "9328cec10aeee8d6770b164ce84e35376ee308c7b9dd5a19ad5b4e2e6047840d"
+      },
+      {
+        "path": "test_vmm.py",
+        "definition": "synthetic_rows",
+        "unchangedAstSha256": "e542ee8a0ab2808519d1564d77866b8c3ebf35afab82e9d578dc212fa8d8ee79"
+      },
+      {
+        "path": "test_vmm.py",
+        "definition": "output_row",
+        "unchangedAstSha256": "0bce463b77846af4561b1d2eede0bfdf538d739655d795e4ba4c4308986ec22b"
+      },
+      {
+        "path": "test_vmm.py",
+        "definition": "set_workers",
+        "unchangedAstSha256": "0df5cb6cf22655841f66d95dc0e6cf58be5874c6f20a46cce6cba69e9e0bce2d"
+      },
+      {
+        "path": "vmm_driver.py",
+        "definition": "verify_rows",
+        "unchangedAstSha256": "a4bd897c90217b1a15b74d244c35c6bdfb4fa25759e727428dba49362ebc7e6b"
+      },
+      {
+        "path": "test_vmm.py",
+        "definition": "OwnershipControls",
+        "unchangedAstSha256": "4d47b4544a6859eb2bbdbc10e5fe733c1c85905ee428a50e09a2d064f58d5d51"
+      },
+      {
+        "path": "test_vmm.py",
+        "definition": "process",
+        "unchangedAstSha256": "e99d09800144443312d2ab9fdd3e6eefbfd01c4d851ac9f178491fc41b45919c"
+      },
+      {
+        "path": "vmm_driver.py",
+        "definition": "owned_descendants",
+        "unchangedAstSha256": "c7e945263c21c5676390dd8149c998e706bd5768bcc6e76c31f97049aef68523"
+      },
+      {
+        "path": "run_poc.py",
+        "definition": "invoke",
+        "unchangedAstSha256": "94471bf7f7fb4ea2ebdb1e1b0f2a17a063aeb06c074ef38f75c51670d9e8f935"
+      }
+    ]
+  },
+  "noNativeExecution": true
+}
