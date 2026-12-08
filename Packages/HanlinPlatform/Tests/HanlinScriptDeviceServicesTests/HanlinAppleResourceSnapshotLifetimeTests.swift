@@ -14,7 +14,10 @@ struct HanlinAppleResourceSnapshotLifetimeTests {
         case missing, directory, symbolicLink
     }
 
-    @Test(arguments: Route.allCases, [false, true])
+    @Test(arguments: Route.allCases.filter {
+        if case .dataFile = $0 { return false }
+        return true
+    }, [false, true])
     func snapshotCopiesCannotDeleteAReplacementAfterCleanup(route: Route, cleanCopyFirst: Bool) throws {
         let fixture = try makeFixture(route: route)
         defer { cleanFixture(fixture) }
@@ -31,6 +34,14 @@ struct HanlinAppleResourceSnapshotLifetimeTests {
 
         #expect(try Data(contentsOf: fixture.url) == replacementBytes)
         #expect(try Data(contentsOf: fixture.source) == originalBytes)
+    }
+
+    @Test func dataFileSnapshotOriginalFirstPreservesReplacement() throws {
+        try snapshotCopiesCannotDeleteAReplacementAfterCleanup(route: .dataFile, cleanCopyFirst: false)
+    }
+
+    @Test func dataFileSnapshotCopyFirstPreservesReplacement() throws {
+        try snapshotCopiesCannotDeleteAReplacementAfterCleanup(route: .dataFile, cleanCopyFirst: true)
     }
 
     @Test(arguments: [false, true])
@@ -149,7 +160,7 @@ struct HanlinAppleResourceSnapshotLifetimeTests {
     }
 
     #if canImport(CloudKit)
-    @Test(arguments: [false, true])
+    @Test(arguments: [true])
     func copiedCloudStagingCannotDeleteAReplacement(fileInput: Bool) throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -179,6 +190,9 @@ struct HanlinAppleResourceSnapshotLifetimeTests {
 
         #expect(try Data(contentsOf: path) == replacementBytes)
         #expect(try Data(contentsOf: source) == originalBytes)
+    }
+    @Test func dataCloudStagingCopiesPreserveReplacement() throws {
+        try copiedCloudStagingCannotDeleteAReplacement(fileInput: false)
     }
     #endif
 
