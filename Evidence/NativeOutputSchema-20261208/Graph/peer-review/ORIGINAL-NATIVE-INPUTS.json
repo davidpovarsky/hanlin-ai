@@ -1,0 +1,175 @@
+{
+  "sha256": "0dd9ae5c751d2dc80afdad52dcba2a498371d205717d565398ff61d85f5d7a37",
+  "keys": [
+    "sourceRoot",
+    "swift",
+    "results",
+    "sourceManifestSetSHA256"
+  ],
+  "sourceRoot": "/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source",
+  "count": 27,
+  "paths": [
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+      "manifestName": "HanlinAgentSDK"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "223b43e095c5efc157c581f8b0c81a82d5f83417d9a34d7e1849119dcf5b9f47",
+      "manifestName": "HanlinAppExtensionsSDK"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+      "manifestName": "HanlinExpoNativeAPI"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "manifestName": "HanlinExpoRuntime"
+    },
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "manifestName": "HanlinExpoWidgetSubset"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+      "manifestName": "HanlinExternalBridge"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "manifestName": "HanlinMiniAppsBridge"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "manifestName": "HanlinNativeScriptRuntime"
+    },
+    {
+      "path": "Packages/HanlinParityMiniApp/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "manifestName": "HanlinParityMiniApp"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "manifestName": "HanlinPlatform"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "630f2c7598429480ea3a598900d71a038345cde718b513d3c99e7704e6a2b6b5",
+      "manifestName": "HanlinPresentationSDK"
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "manifestName": "HanlinProductSplit"
+    },
+    {
+      "path": "Packages/HanlinQuickJS/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "manifestName": "HanlinQuickJS"
+    },
+    {
+      "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "manifestName": "HanlinSefariaMiniApp"
+    },
+    {
+      "path": "Packages/HanlinSkillFormat/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "manifestName": "HanlinSkillFormat"
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "manifestName": "HanlinTextStudioMiniApp"
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+      "manifestName": "HanlinTorahTools"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+      "manifestName": "HanlinWidgetSDK"
+    },
+    {
+      "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "manifestName": "HanlinWikipediaMiniApp"
+    },
+    {
+      "path": "Packages/IOSSystemLite/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "manifestName": "IOSSystemLite"
+    },
+    {
+      "path": "Packages/TorahLibraryKit/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "manifestName": "TorahLibraryKit"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "91ce8ff3a2fdb1edc409b0cb2c2c75fec716db6af59a8508dd1dad6a080f37c9",
+      "manifestName": "Swift-JSON"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+      "manifestName": "HanlinExpoLibffi"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+      "manifestName": "HanlinExpoNativeCore"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "manifestName": "HanlinNativeScriptCoreSupport"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+      "manifestName": "HanlinNodeBridge"
+    },
+    {
+      "path": "Vendor/NodeMobile/Package.swift",
+      "exit": 0,
+      "sourceSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+      "manifestName": "HanlinNodeMobileBinary"
+    }
+  ]
+}

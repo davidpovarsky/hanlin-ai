@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_ONLY_NOT_DISPATCHED",
+  "mechanicalSubstitutionsOnly": true,
+  "ASTParse": true,
+  "oldSHA256": "624d1f16e623ad196adb2ccb6ad102bb622b0091b8b07cc078fabbfbb1bafe56",
+  "substitutions": [
+    [
+      "AGENT01",
+      "APPEXTENSIONS01"
+    ],
+    [
+      "agent01",
+      "appextensions01"
+    ],
+    [
+      "'--phase','agent'",
+      "'--phase','appextensions'"
+    ],
+    [
+      "outer-admission03",
+      "outer-appextensions01"
+    ],
+    [
+      "Root admitted one appextensions01 only after exact source/control review; appextensions01 remains separate.",
+      "Root accepted agent01 evidence and admitted one appextensions01 after exact source/control review; no further phase is admitted."
+    ]
+  ],
+  "files": [
+    {
+      "name": "run.py",
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/schema-manifests-61d240f8/outer-appextensions01-proposal/run.py",
+      "sha256": "be32d8c49772d174c39c859479d179b57e6211fdb87544f0a8e17feee7f9675d",
+      "bytes": 6239
+    },
+    {
+      "name": "PLAN.md",
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/schema-manifests-61d240f8/outer-appextensions01-proposal/PLAN.md",
+      "sha256": "7ec10db15eabe37526c848c08b3579386be8fc2d9e887c220e7c564779ef4eb5",
+      "bytes": 1214
+    },
+    {
+      "name": "candidate.diff",
+      "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/schema-manifests-61d240f8/outer-appextensions01-proposal/candidate.diff",
+      "sha256": "c84ed9e1239baa2ef8456e8a8afa61404eb0aea393305a2eaaeb076688183e07",
+      "bytes": 3624
+    }
+  ]
+}

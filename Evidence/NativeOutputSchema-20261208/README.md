@@ -17,7 +17,7 @@ through the same action/symbol/handler policy as the existing rich declaration.
 HanlinTranslationUI now owns the single thin surface schema adapter, using the existing
 HanlinSchemaValidation leaf product. HanlinMiniAppShareUI already depends on TranslationUI
 and retains its old internal adapter name as a type alias. The package dependency moves
-from the Share target to that existing shared UI target. There is no new package, target,
+from the Share target to that existing shared UI target. The adapter uses the existing package and shared UI target; there is no new
 schema engine, catalog or store. HanlinPlatform and iTorahShortcutsKit gain no AgentSDK
 dependency.
 
@@ -61,8 +61,11 @@ the new whole test files. Peer receipts distinguish source review from runtime q
 
 ## Generated consumer graph gate
 
-The inherited generated root Package.swift predates the HanlinSchemaValidation leaf
-introduced by35ebb151. It does not yet contain that product/target or the new shared
-TranslationUI dependency. Original-generator regeneration with exact native package
-evaluations is pending. This source commit is not a buildable-full-consumer or distribution
-claim; direct original package source and generated consumer graph are separate gates.
+The inherited generated root Package.swift predated the HanlinSchemaValidation leaf
+introduced by35ebb151. The original generator has now regenerated it using25 source-exact
+retained native evaluations plus2 newly accepted original package evaluations. The graph
+contains60 products/133 targets and the same761 application source paths. The original
+selected-product graph for HanlinSchemaValidation has4 targets and0 package dependencies.
+See Graph/README.md and Graph/GENERATION.json for raw evidence, provenance and peer review.
+Native root-manifest evaluation, source compilation, new tests and shipping acceptance
+remain separate NOT_RUN gates; graph generation alone does not establish them.

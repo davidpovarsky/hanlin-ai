@@ -1,0 +1,61 @@
+--- submitted-outer01.py
++++ outer02.py
+@@ -4,18 +4,53 @@
+ assert os.getuid()==501 and os.geteuid()==501
+ assert hashlib.sha256(controller.read_bytes()).hexdigest()=='ded3af704779d5ade43db64270bc8c88aa04d9a85fc399a18235e23bd1cdff41'
+ launch=root/'AGENT01-LAUNCH.json';assert not launch.exists()
+-p=subprocess.run(['/bin/ps','-axo','pid=,uid=,pgid=,command='],capture_output=True,text=True,timeout=3)
++admission=root/'outer-admission02';admission.mkdir(exist_ok=False)
++helpers=[]
++def read_command(argv):
++ record={'argv':argv,'startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'timeoutSeconds':3}
++ helpers.append(record)
++ try:
++  result=subprocess.run(argv,capture_output=True,text=True,timeout=3)
++  record.update({'exitCode':result.returncode,'stdoutSHA256':hashlib.sha256(result.stdout.encode()).hexdigest(),'stdoutBytes':len(result.stdout.encode()),'stderr':result.stderr})
++  assert result.returncode in [0,1],result.stderr
++  return result
++ except BaseException as exc:
++  record['error']=type(exc).__name__+': '+str(exc);raise
++ finally:
++  record['finishedAtUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat()
++  (admission/'READ-HELPERS.json').write_text(json.dumps(helpers,indent=2)+'\n')
++p=read_command(['/bin/ps','-axo','pid=,uid=,pgid=,comm='])
+ assert p.returncode==0
+ rows=[l.strip().split(None,3) for l in p.stdout.splitlines()]
+-rows=[r for r in rows if len(r)==4]
++assert all(len(r)==4 for r in rows)
++assert all(r[0].isdigit() and r[1].isdigit() and r[2].isdigit() for r in rows)
++(admission/'process-inventory.txt').write_text(p.stdout)
+ limits={}
+ for k in ['kern.maxproc','kern.maxprocperuid']:
+- q=subprocess.run(['/usr/sbin/sysctl','-n',k],capture_output=True,text=True,timeout=3)
++ q=read_command(['/usr/sbin/sysctl','-n',k])
+  assert q.returncode==0;limits[k]=int(q.stdout)
+ count=len(rows);uidcount=sum(1 for r in rows if r[1]=='501')
+-pre={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'processCount':count,'uid501ProcessCount':uidcount,'limits':limits,'globalFreeSlots':limits['kern.maxproc']-count,'uid501FreeSlots':limits['kern.maxprocperuid']-uidcount,'nativeOwners':[{'pid':int(r[0]),'uid':int(r[1]),'pgid':int(r[2]),'command':r[3][:1400]} for r in rows if any(s in r[3] for s in ['xcodebuild','swift-frontend','/swift-test','phase_guard.py','run_native.py'])]}
++pre={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'processCount':count,'uid501ProcessCount':uidcount,'limits':limits,'globalFreeSlots':limits['kern.maxproc']-count,'uid501FreeSlots':limits['kern.maxprocperuid']-uidcount,'nativeOwners':[]}
++assert pre['globalFreeSlots']>=330 and pre['uid501FreeSlots']>=330
++# Read long argv only for native tools or same-UID controller interpreters.
++native_names={'xcodebuild','swift','swift-package','swift-test','swift-frontend','swiftc','xctest','appintentsmetadataprocessor','time'}
++selected=[r for r in rows if pathlib.Path(r[3]).name in native_names or (r[1]=='501' and pathlib.Path(r[3]).name.lower().startswith('python'))]
++assert len(selected)<=48,'Relevant process set exceeds this bounded inspection plan'
++pre['selectedPIDCount']=len(selected)
++if selected:
++ detail=read_command(['/bin/ps','-p',','.join(r[0] for r in selected),'-o','pid=,uid=,pgid=,lstart=,command='])
++ seen=set();identities={r[0]:r for r in selected}
++ for line in detail.stdout.splitlines():
++  f=line.strip().split(None,8);assert len(f)==9
++  assert f[0] in identities and f[1:3]==identities[f[0]][1:3],'Process identity changed between samples'
++  seen.add(f[0])
++  item={'pid':int(f[0]),'uid':int(f[1]),'pgid':int(f[2]),'comm':identities[f[0]][3],'start': ' '.join(f[3:8]),'command':f[8]}
++  if pathlib.Path(item['comm']).name in native_names or any(s in item['command'] for s in ['phase_guard.py','run_native.py','native-runner.py','/builds/']):
++   pre['nativeOwners'].append(item)
++ pre['notReturnedByTargetedRead']=[int(r[0]) for r in selected if r[0] not in seen]
++ # Missing selected rows do not prove peer closure; no foreign process is signalled.
++pre['readHelpers']=helpers
+ (root/'AGENT01-PROCESS-ADMISSION.json').write_text(json.dumps(pre,indent=2)+'\n')
+-assert pre['globalFreeSlots']>=330 and pre['uid501FreeSlots']>=330
+ argv=['/usr/bin/python3',str(controller),'--phase','agent','--peer-reserve-bytes',str(14*1024**3)]
+ receipt={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'owner':'/root/shortcuts_source','phase':'agent01','sourceCommit':'61d240f80db8178e56202ef9827e338af687ec53','argv':argv,'controllerSHA256':hashlib.sha256(controller.read_bytes()).hexdigest(),'authorization':'Root admitted one agent01 only after exact source/control review; appextensions01 remains separate.','nativeProductBuild':False,'resolve':False,'simulator':False,'status':'LAUNCHING'}
+ launch.write_text(json.dumps(receipt,indent=2)+'\n')

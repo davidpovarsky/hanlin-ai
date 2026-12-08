@@ -1,0 +1,62 @@
+--- outer-admission02/run.py
++++ outer-admission03/run.py
+@@ -4,7 +4,7 @@
+ assert os.getuid()==501 and os.geteuid()==501
+ assert hashlib.sha256(controller.read_bytes()).hexdigest()=='ded3af704779d5ade43db64270bc8c88aa04d9a85fc399a18235e23bd1cdff41'
+ launch=root/'AGENT01-LAUNCH.json';assert not launch.exists()
+-admission=root/'outer-admission02';admission.mkdir(exist_ok=False)
++admission=root/'outer-admission03';admission.mkdir(exist_ok=False)
+ helpers=[]
+ def read_command(argv):
+  record={'argv':argv,'startedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'timeoutSeconds':3}
+@@ -21,33 +21,40 @@
+   (admission/'READ-HELPERS.json').write_text(json.dumps(helpers,indent=2)+'\n')
+ p=read_command(['/bin/ps','-axo','pid=,uid=,pgid=,comm='])
+ assert p.returncode==0
+-rows=[l.strip().split(None,3) for l in p.stdout.splitlines()]
+-assert all(len(r)==4 for r in rows)
+-assert all(r[0].isdigit() and r[1].isdigit() and r[2].isdigit() for r in rows)
+ (admission/'process-inventory.txt').write_text(p.stdout)
++raw_rows=[l.strip().split(None,3) for l in p.stdout.splitlines()]
++assert all(len(r)==4 for r in raw_rows)
++rows=[]
++for r in raw_rows:
++ pid,uid,pgid=map(int,r[:3])
++ assert pid>0 and pgid>=0
++ rows.append([pid,uid,pgid,r[3]])
++# macOS reports signed UIDs (observed distnoted UID -2); identity is numeric.
+ limits={}
+ for k in ['kern.maxproc','kern.maxprocperuid']:
+  q=read_command(['/usr/sbin/sysctl','-n',k])
+  assert q.returncode==0;limits[k]=int(q.stdout)
+-count=len(rows);uidcount=sum(1 for r in rows if r[1]=='501')
++count=len(rows);uidcount=sum(1 for r in rows if r[1]==501)
+ pre={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'processCount':count,'uid501ProcessCount':uidcount,'limits':limits,'globalFreeSlots':limits['kern.maxproc']-count,'uid501FreeSlots':limits['kern.maxprocperuid']-uidcount,'nativeOwners':[]}
+ assert pre['globalFreeSlots']>=330 and pre['uid501FreeSlots']>=330
+ # Read long argv only for native tools or same-UID controller interpreters.
+ native_names={'xcodebuild','swift','swift-package','swift-test','swift-frontend','swiftc','xctest','appintentsmetadataprocessor','time'}
+-selected=[r for r in rows if pathlib.Path(r[3]).name in native_names or (r[1]=='501' and pathlib.Path(r[3]).name.lower().startswith('python'))]
++selected=[r for r in rows if pathlib.Path(r[3]).name in native_names or (r[1]==501 and pathlib.Path(r[3]).name.lower().startswith('python'))]
+ assert len(selected)<=48,'Relevant process set exceeds this bounded inspection plan'
+ pre['selectedPIDCount']=len(selected)
+ if selected:
+- detail=read_command(['/bin/ps','-p',','.join(r[0] for r in selected),'-o','pid=,uid=,pgid=,lstart=,command='])
++ detail=read_command(['/bin/ps','-p',','.join(str(r[0]) for r in selected),'-o','pid=,uid=,pgid=,lstart=,command='])
++ (admission/'selected-process-detail.txt').write_text(detail.stdout)
+  seen=set();identities={r[0]:r for r in selected}
+  for line in detail.stdout.splitlines():
+   f=line.strip().split(None,8);assert len(f)==9
+-  assert f[0] in identities and f[1:3]==identities[f[0]][1:3],'Process identity changed between samples'
+-  seen.add(f[0])
+-  item={'pid':int(f[0]),'uid':int(f[1]),'pgid':int(f[2]),'comm':identities[f[0]][3],'start': ' '.join(f[3:8]),'command':f[8]}
++  pid,uid,pgid=map(int,f[:3]);assert pid>0 and pgid>=0
++  assert pid in identities and [uid,pgid]==identities[pid][1:3],'Process identity changed between samples'
++  seen.add(pid)
++  item={'pid':pid,'uid':uid,'pgid':pgid,'comm':identities[pid][3],'start': ' '.join(f[3:8]),'command':f[8]}
+   if pathlib.Path(item['comm']).name in native_names or any(s in item['command'] for s in ['phase_guard.py','run_native.py','native-runner.py','/builds/']):
+    pre['nativeOwners'].append(item)
+- pre['notReturnedByTargetedRead']=[int(r[0]) for r in selected if r[0] not in seen]
++ pre['notReturnedByTargetedRead']=[r[0] for r in selected if r[0] not in seen]
+  # Missing selected rows do not prove peer closure; no foreign process is signalled.
+ pre['readHelpers']=helpers
+ (root/'AGENT01-PROCESS-ADMISSION.json').write_text(json.dumps(pre,indent=2)+'\n')

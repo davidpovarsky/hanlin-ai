@@ -1,0 +1,60 @@
+{
+  "scope": "READ_ONLY_ACTUAL_NATIVE_MANIFEST_RECEIPTS_ONLY",
+  "results": [
+    {
+      "phase": "agent",
+      "resultSHA256": "3682b2c34f6319b4836c1169f44bb825784d5e65ecc7f38ebde81fdcd127e5fc",
+      "rawSHA256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e",
+      "bytes": 11778,
+      "sourceSHA256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+      "identityBindingsPass": true,
+      "terminalBindingsPass": true,
+      "sourceAndRawBindingsPass": true,
+      "prefixStringCount": 2,
+      "prefixSuffixAnomalies": 0,
+      "dump": {
+        "sha256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e",
+        "bytes": 11778,
+        "name": "HanlinAgentSDK",
+        "targets": 17,
+        "products": 6,
+        "dependencies": 2
+      },
+      "finishedAtUTC": "2026-12-08T02:06:11.665303+00:00",
+      "elapsedSeconds": 1.4403940001502633,
+      "nativeProductBuild": false,
+      "nativeTestsExecuted": 0,
+      "generatorRunByReviewer": false
+    },
+    {
+      "phase": "appextensions",
+      "resultSHA256": "897ef85628a8ec61cc52be43ee70a599a39cb70b219e5cb55c7503606089b5d3",
+      "rawSHA256": "f6c757b73f0f9ba4f3d17bc3b19f43e3d3ff9df51bf5eb478afcd049acdf349f",
+      "bytes": 12548,
+      "sourceSHA256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "runUUID": "dfcf7314-6121-4cca-bb4b-cb9e35b05f14",
+      "identityBindingsPass": true,
+      "terminalBindingsPass": true,
+      "sourceAndRawBindingsPass": true,
+      "prefixStringCount": 5,
+      "prefixSuffixAnomalies": 0,
+      "dump": {
+        "sha256": "f6c757b73f0f9ba4f3d17bc3b19f43e3d3ff9df51bf5eb478afcd049acdf349f",
+        "bytes": 12548,
+        "name": "HanlinAppExtensionsSDK",
+        "targets": 9,
+        "products": 7,
+        "dependencies": 4
+      },
+      "finishedAtUTC": "2026-12-08T02:09:42.618537+00:00",
+      "elapsedSeconds": 1.1244099999312311,
+      "nativeProductBuild": false,
+      "nativeTestsExecuted": 0,
+      "generatorRunByReviewer": false
+    }
+  ],
+  "atUTC": "2026-12-08T02:12:06.874437+00:00",
+  "reviewer": "/root/miniapps_share",
+  "replaySHA256": "d9983d3929938f410766675e12d7cd786e3773773e3fce9d2b2eb0f04c2013b6"
+}

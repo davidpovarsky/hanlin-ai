@@ -1,0 +1,94 @@
+{
+  "atUTC": "2026-12-08T02:10:31.986657+00:00",
+  "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+  "status": "ALL_12_BYTE_HASH_MODE_MATCH",
+  "compressedSHA256": "e50ca8b2e15d71744a4ad7120963a1f79360796089d947cc58666245f7ccfc38",
+  "compressedBytes": 11209,
+  "privateEnvironmentSpecIncluded": false,
+  "files": [
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-appextensions01/PREFLIGHT.json",
+      "path": "execution-appextensions01/PREFLIGHT.json",
+      "bytes": 3468,
+      "sha256": "4da96ac30e5a22d7482ced204f6daf9ef99030972b3be33b8b3e055f1d4e0b61",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-appextensions01/RESULT.json",
+      "path": "execution-appextensions01/RESULT.json",
+      "bytes": 8512,
+      "sha256": "897ef85628a8ec61cc52be43ee70a599a39cb70b219e5cb55c7503606089b5d3",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-appextensions01/TOOLCHAIN.json",
+      "path": "execution-appextensions01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-appextensions01/dump-package.json",
+      "path": "execution-appextensions01/dump-package.json",
+      "bytes": 12548,
+      "sha256": "f6c757b73f0f9ba4f3d17bc3b19f43e3d3ff9df51bf5eb478afcd049acdf349f",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/execution-appextensions01/dump-package.stderr.log",
+      "path": "execution-appextensions01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "9a022328d059be583a1b469c079c379adaa4096c42151864c127fd6df352511a",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/APPEXTENSIONS01-LAUNCH.json",
+      "path": "execution-appextensions01/outer/APPEXTENSIONS01-LAUNCH.json",
+      "bytes": 1250,
+      "sha256": "c5fe804c469ae36db1bd1216cad27a8d110db008730304208f786876e72af4a7",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/APPEXTENSIONS01-PROCESS-ADMISSION.json",
+      "path": "execution-appextensions01/outer/APPEXTENSIONS01-PROCESS-ADMISSION.json",
+      "bytes": 2528,
+      "sha256": "8c572a9c6b287eef3b6cb9966e1ba69f714043ae7de631cfb56bee899fcc53f7",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/appextensions01-controller.stdout.log",
+      "path": "execution-appextensions01/outer/appextensions01-controller.stdout.log",
+      "bytes": 1103,
+      "sha256": "8cbcc9f23389a426dd19307657eb63a3bbca932659f07da1ee007a5690336f88",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/appextensions01-controller.stderr.log",
+      "path": "execution-appextensions01/outer/appextensions01-controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/outer-appextensions01/READ-HELPERS.json",
+      "path": "execution-appextensions01/outer/outer-appextensions01/READ-HELPERS.json",
+      "bytes": 1554,
+      "sha256": "97062c5dc0c20a5a05c4ecbd77d512a3f21847674c6733de60d01b05cff2afe3",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/outer-appextensions01-proposal/STAGING.json",
+      "path": "execution-appextensions01/outer/outer-appextensions01-proposal/STAGING.json",
+      "bytes": 657,
+      "sha256": "ac6db7beaecd68034f18a227747f478965d962fc0ee0a9b29d90df5abd995349",
+      "mode": 420
+    },
+    {
+      "sourcePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/SOURCE-MANIFEST.json",
+      "path": "execution-appextensions01/outer/SOURCE-MANIFEST.json",
+      "bytes": 515,
+      "sha256": "abd8bc8be85ba36f61bd2fcc45c471d5f3e2956d6e3428689e75499171c36008",
+      "mode": 420
+    }
+  ]
+}

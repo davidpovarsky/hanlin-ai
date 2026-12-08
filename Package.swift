@@ -7,6 +7,7 @@ let package = Package(
     defaultLocalization: "zh-Hans",
     platforms: [.iOS("27.0"), .macOS(.v26)],
     products: [
+        .library(name: "HanlinSchemaValidation", targets: ["HanlinSchemaValidation"]),
         .library(name: "HanlinHostContracts", targets: ["HanlinHostContracts"]),
         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
         .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
@@ -114,13 +115,18 @@ let package = Package(
             resources: [.copy("Resources/Draft2020-12")]
         ),
         .target(
+            name: "HanlinSchemaValidation",
+            dependencies: [.target(name: "JSON"), .target(name: "HanlinExactJSONSchema")],
+            path: "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation"
+        ),
+        .target(
             name: "HanlinHostContracts",
             dependencies: [.target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinAgentSDK/Sources/HanlinHostContracts"
         ),
         .target(
             name: "HanlinAgentCore",
-            dependencies: [.target(name: "HanlinHostContracts"), .target(name: "HanlinChatCore"), .product(name: "AISDKProvider", package: "swift-ai-sdk"), .product(name: "SwiftAISDK", package: "swift-ai-sdk"), .target(name: "JSON"), .target(name: "HanlinExactJSONSchema")],
+            dependencies: [.target(name: "HanlinHostContracts"), .target(name: "HanlinChatCore"), .product(name: "AISDKProvider", package: "swift-ai-sdk"), .product(name: "SwiftAISDK", package: "swift-ai-sdk"), .target(name: "JSON"), .target(name: "HanlinSchemaValidation")],
             path: "Packages/HanlinAgentSDK/Sources/HanlinAgentCore"
         ),
         .systemLibrary(
@@ -152,6 +158,11 @@ let package = Package(
             name: "HanlinSharedStoreProcessProof",
             dependencies: [.target(name: "HanlinHostContracts"), .target(name: "HanlinPersistenceAdapters"), .target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinAgentSDK/Tests/SharedStoreProcessProof"
+        ),
+        .testTarget(
+            name: "HanlinSchemaValidationTests",
+            dependencies: [.target(name: "HanlinSchemaValidation")],
+            path: "Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests"
         ),
         .testTarget(
             name: "HanlinHostContractsTests",
@@ -215,7 +226,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinTranslationUI",
-            dependencies: [.target(name: "HanlinExpoWidgetNative"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinExtensionContracts"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptUI"), .target(name: "HanlinChatCore"), .target(name: "HanlinChatUI"), .target(name: "HanlinPresentationKit"), .target(name: "HanlinLocalization")],
+            dependencies: [.target(name: "HanlinSchemaValidation"), .target(name: "HanlinExpoWidgetNative"), .target(name: "HanlinScriptContracts"), .target(name: "HanlinExtensionContracts"), .target(name: "HanlinPlatformContracts"), .target(name: "HanlinScriptExtensions"), .target(name: "HanlinScriptUI"), .target(name: "HanlinChatCore"), .target(name: "HanlinChatUI"), .target(name: "HanlinPresentationKit"), .target(name: "HanlinLocalization")],
             path: "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI"
         ),
         .target(

@@ -1,0 +1,185 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+  "sourceManifestSHA256": "abd8bc8be85ba36f61bd2fcc45c471d5f3e2956d6e3428689e75499171c36008",
+  "nativeSourceRoot": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source",
+  "nativePackagePath": "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinAgentSDK",
+  "sourceFiles": [
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "bytes": 3867
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "bytes": 4961
+    }
+  ],
+  "phase": "agent",
+  "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/usr/bin/xcrun",
+    "swift",
+    "package",
+    "--package-path",
+    "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinAgentSDK",
+    "--scratch-path",
+    "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/scratch/HanlinAgentSDK",
+    "--cache-path",
+    "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/cache",
+    "--config-path",
+    "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/config",
+    "--security-path",
+    "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/security",
+    "dump-package"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 1179379.062029,
+  "finishedAtUTC": "2026-12-08T02:06:11.665303+00:00",
+  "elapsedSeconds": 1.4403940001502633,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+    "phase": "agent",
+    "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+    "guardianPID": 60266,
+    "parentPID": 60255,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 1179409.062029,
+    "startClock": 1179379.062029,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 1179379.089947,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 1179380.443398,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 60267,
+    "targetPGID": 60267,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T02:06:11.606508+00:00",
+    "elapsedSeconds": 1.38144400017336
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+      "atUTC": "2026-12-08T02:06:10.250246+00:00",
+      "clock": 1179379.087345,
+      "deadlineClock": 1179409.062029,
+      "guardianPID": 60266
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+      "atUTC": "2026-12-08T02:06:10.252918+00:00",
+      "clock": 1179379.089883,
+      "pid": 60267,
+      "pgid": 60267
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+      "atUTC": "2026-12-08T02:06:11.606531+00:00",
+      "clock": 1179380.443478,
+      "report": {
+        "owner": "/root/shortcuts_source",
+        "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+        "phase": "agent",
+        "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+        "guardianPID": 60266,
+        "parentPID": 60255,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 1179409.062029,
+        "startClock": 1179379.062029,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 1179379.089947,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 1179380.443398,
+            "childReturnCode": 0
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 60267,
+        "targetPGID": 60267,
+        "childReturnCode": 0,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T02:06:11.606508+00:00",
+        "elapsedSeconds": 1.38144400017336
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T02:06:10.282425+00:00",
+      "ownAllocatedBytes": 495616,
+      "ownFiles": 50,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 60652400640,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1211.19M  free = 836.81M  (encrypted)",
+      "swapouts": 51074093,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   122219.\nPages active:                                 210371.\nPages inactive:                               344150.\nPages speculative:                             16351.\nPages throttled:                                   0.\nPages wired down:                             181499.\nPages purgeable:                                 707.\n\"Translation faults\":                    52890666704.\nPages copy-on-write:                      1539782303.\nPages zero filled:                       22339090421.\nPages reactivated:                        3156125637.\nPages purged:                              179535324.\nFile-backed pages:                            477915.\nAnonymous pages:                               92957.\nPages stored in compressor:                   487925.\nPages occupied by compressor:                 140458.\nDecompressions:                           2879741098.\nCompressions:                             4198701201.\nPageins:                                  2574074266.\nPageouts:                                   10850531.\nSwapins:                                    42401336.\nSwapouts:                                   51074093.\n",
+      "availablePageEstimateBytes": 7908884480
+    },
+    {
+      "utc": "2026-12-08T02:06:11.662214+00:00",
+      "ownAllocatedBytes": 1261568,
+      "ownFiles": 73,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 60651794432,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1211.19M  free = 836.81M  (encrypted)",
+      "swapouts": 51074093,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   110688.\nPages active:                                 215184.\nPages inactive:                               348656.\nPages speculative:                             18544.\nPages throttled:                                   0.\nPages wired down:                             181628.\nPages purgeable:                                 707.\n\"Translation faults\":                    52890703576.\nPages copy-on-write:                      1539784615.\nPages zero filled:                       22339100680.\nPages reactivated:                        3156125639.\nPages purged:                              179535324.\nFile-backed pages:                            489574.\nAnonymous pages:                               92810.\nPages stored in compressor:                   487618.\nPages occupied by compressor:                 140348.\nDecompressions:                           2879741406.\nCompressions:                             4198701201.\nPageins:                                  2574083763.\nPageouts:                                   10850531.\nSwapins:                                    42401336.\nSwapouts:                                   51074093.\n",
+      "availablePageEstimateBytes": 7829716992
+    }
+  ],
+  "errors": [],
+  "originalSourceUnchanged": true,
+  "nativeProductBuild": false,
+  "nativeTestsExecuted": 0,
+  "resolve": false,
+  "simulator": false,
+  "dump": {
+    "sha256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e",
+    "bytes": 11778,
+    "name": "HanlinAgentSDK",
+    "targets": 17,
+    "products": 6,
+    "dependencies": 2
+  },
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "status": "NATIVE_MANIFEST_DUMP_COMPLETED_REQUIRES_SCOPE_REVIEW"
+}
