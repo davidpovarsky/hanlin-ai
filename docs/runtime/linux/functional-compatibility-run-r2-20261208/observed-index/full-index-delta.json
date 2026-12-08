@@ -1,0 +1,381 @@
+{
+  "added": [
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1+VmrXNHBZ0K0ieYFnuHIETELh78="
+      ],
+      "D": [
+        "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+      ],
+      "I": [
+        "3290744"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker"
+      ],
+      "S": [
+        "1623392"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r1"
+      ],
+      "c": [
+        "b6d503e8da29c5215d709714a656e9915b5a9461"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "p": [
+        "cmd:firecracker=1.18.0-r1 cmd:jailer=1.18.0-r1"
+      ],
+      "t": [
+        "1796748661"
+      ]
+    },
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q15K68V3McNTMpCGGaH1MXZJbRaUo="
+      ],
+      "I": [
+        "2317169"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker-doc"
+      ],
+      "S": [
+        "1657150"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing (documentation)"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r1"
+      ],
+      "c": [
+        "b6d503e8da29c5215d709714a656e9915b5a9461"
+      ],
+      "i": [
+        "docs firecracker=1.18.0-r1"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "t": [
+        "1796748661"
+      ]
+    },
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1YxsFgJbbnUnH0sOv6K+UKmk5O0w="
+      ],
+      "D": [
+        "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+      ],
+      "I": [
+        "332904"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker-rebase-snap"
+      ],
+      "S": [
+        "150770"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing - rebasing diff snapshot tool"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r1"
+      ],
+      "c": [
+        "b6d503e8da29c5215d709714a656e9915b5a9461"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "p": [
+        "cmd:rebase-snap=1.18.0-r1"
+      ],
+      "t": [
+        "1796748661"
+      ]
+    },
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1yisO91XNY4FL51EU2kRuljn7twY="
+      ],
+      "D": [
+        "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1 so:libseccomp.so.2"
+      ],
+      "I": [
+        "660960"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker-seccompiler"
+      ],
+      "S": [
+        "327269"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing - seccompiler"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r1"
+      ],
+      "c": [
+        "b6d503e8da29c5215d709714a656e9915b5a9461"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "p": [
+        "cmd:seccompiler-bin=1.18.0-r1"
+      ],
+      "t": [
+        "1796748661"
+      ]
+    }
+  ],
+  "changed": [],
+  "newPlainSHA256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86",
+  "oldPlainSHA256": "9f225c44cfc9dcc0cee976ab7249c78a42ad599a07ef0cb0a05268f701d14191",
+  "removed": [
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1Zw4lPdCXNY0tl333ulEksUbafNk="
+      ],
+      "D": [
+        "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+      ],
+      "I": [
+        "3225104"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker"
+      ],
+      "S": [
+        "1562663"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r0"
+      ],
+      "c": [
+        "e4673efbf65b45d56a9d3137875f66771f925f65"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "p": [
+        "cmd:firecracker=1.18.0-r0 cmd:jailer=1.18.0-r0"
+      ],
+      "t": [
+        "1794090777"
+      ]
+    },
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1Q4Z0CY4OpUuJmktzWNqmwvhUjQo="
+      ],
+      "I": [
+        "2317169"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker-doc"
+      ],
+      "S": [
+        "1657158"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing (documentation)"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r0"
+      ],
+      "c": [
+        "e4673efbf65b45d56a9d3137875f66771f925f65"
+      ],
+      "i": [
+        "docs firecracker=1.18.0-r0"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "t": [
+        "1794090777"
+      ]
+    },
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1zW0jJX8pNFX8CJLrYU3L2NhjGdY="
+      ],
+      "D": [
+        "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+      ],
+      "I": [
+        "332904"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker-rebase-snap"
+      ],
+      "S": [
+        "150837"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing - rebasing diff snapshot tool"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r0"
+      ],
+      "c": [
+        "e4673efbf65b45d56a9d3137875f66771f925f65"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "p": [
+        "cmd:rebase-snap=1.18.0-r0"
+      ],
+      "t": [
+        "1794090777"
+      ]
+    },
+    {
+      "A": [
+        "aarch64"
+      ],
+      "C": [
+        "Q1nEc4ZYJne52ns+qzyOuy21+3b2E="
+      ],
+      "D": [
+        "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1 so:libseccomp.so.2"
+      ],
+      "I": [
+        "660952"
+      ],
+      "L": [
+        "Apache-2.0"
+      ],
+      "P": [
+        "firecracker-seccompiler"
+      ],
+      "S": [
+        "327286"
+      ],
+      "T": [
+        "Secure and fast microVMs for serverless computing - seccompiler"
+      ],
+      "U": [
+        "https://github.com/firecracker-microvm/firecracker"
+      ],
+      "V": [
+        "1.18.0-r0"
+      ],
+      "c": [
+        "e4673efbf65b45d56a9d3137875f66771f925f65"
+      ],
+      "m": [
+        "omni <omni+alpine@hack.org>"
+      ],
+      "o": [
+        "firecracker"
+      ],
+      "p": [
+        "cmd:seccompiler-bin=1.18.0-r0"
+      ],
+      "t": [
+        "1794090777"
+      ]
+    }
+  ],
+  "schema": 1,
+  "scope": "full metadata records for every changed community identity; no package payloads"
+}
