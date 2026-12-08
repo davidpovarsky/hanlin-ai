@@ -443,6 +443,7 @@ jobs:
         run: |
           node --test Scripts/Runtime/Tests/dependency-updates.test.mjs
           node --test Scripts/Runtime/Tests/upstream-source-monitor.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-inventory.test.mjs
           python3 Scripts/Runtime/Tests/test_linux_source_poc.py
           python3 Scripts/Runtime/Tests/test_swipterm_source_smoke.py
           node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs

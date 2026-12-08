@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-08T11:15:40.520972+00:00",
+  "headSHA": "975b2a4e98998bf819fb153a76273a9212cd1726",
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "workflow",
+    "run",
+    "check-runtime-dependency-updates.yml",
+    "--repo",
+    "davidpovarsky/hanlin-ai",
+    "--ref",
+    "hanlin/linux-admission-20261208-ff770f81",
+    "-f",
+    "operation=linux-source-poc"
+  ],
+  "exitCode": 0,
+  "stdout": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48047989349\n",
+  "stderr": "",
+  "priorRun": 48045992874,
+  "priorKernelProducer": "BUILT",
+  "priorGuestProducer": "success; ancillary notice retention FAILED",
+  "reasonForCompleteNewRun": "Authenticated inputs require one workflow source/run/attempt; first guest payload was not retained. No cross-run substitution or provenance relaxation."
+}

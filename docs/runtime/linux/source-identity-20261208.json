@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-08T10:21:06.779537+00:00",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "masterTask": "1221274717260888",
+  "project": "davidpovarsky/hanlin-ai",
+  "executionKind": "READ_ONLY_SOURCE_IDENTITY",
+  "branches": {
+    "app160": "codex/hanlin-app160-original-host-20261208",
+    "miniapps": "hanlin/miniapp-response-contract-20261208-3be487f3",
+    "apple_leaf": "hanlin/apple-data-snapshot-failure-20261208-8c41bf36"
+  },
+  "identities": {
+    "app160": {
+      "commit": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "objects": {
+        "Scripts/Runtime": {
+          "status": "PRESENT",
+          "object": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+        },
+        "Scripts/CI/analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": {
+          "status": "PRESENT",
+          "object": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": {
+          "status": "PRESENT",
+          "object": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": {
+          "status": "PRESENT",
+          "object": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443"
+        },
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
+          "status": "PRESENT",
+          "object": "961ee060bb02d10835e5631b7009ee06e98caa85"
+        },
+        "RuntimeDependencies.lock.json": {
+          "status": "PRESENT",
+          "object": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+        },
+        "Scripts/CI/Tests/test_analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "31f615e6efa927b86816ab20a18df4c24b882f25"
+        }
+      }
+    },
+    "miniapps": {
+      "commit": "47b3db96c19146f05ff87190777635c3e410a7c2",
+      "objects": {
+        "Scripts/Runtime": {
+          "status": "PRESENT",
+          "object": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+        },
+        "Scripts/CI/analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": {
+          "status": "PRESENT",
+          "object": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": {
+          "status": "PRESENT",
+          "object": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": {
+          "status": "PRESENT",
+          "object": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443"
+        },
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
+          "status": "PRESENT",
+          "object": "961ee060bb02d10835e5631b7009ee06e98caa85"
+        },
+        "RuntimeDependencies.lock.json": {
+          "status": "PRESENT",
+          "object": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+        },
+        "Scripts/CI/Tests/test_analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "31f615e6efa927b86816ab20a18df4c24b882f25"
+        }
+      }
+    },
+    "apple_leaf": {
+      "commit": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+      "objects": {
+        "Scripts/Runtime": {
+          "status": "PRESENT",
+          "object": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+        },
+        "Scripts/CI/analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": {
+          "status": "PRESENT",
+          "object": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": {
+          "status": "PRESENT",
+          "object": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": {
+          "status": "PRESENT",
+          "object": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443"
+        },
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
+          "status": "PRESENT",
+          "object": "961ee060bb02d10835e5631b7009ee06e98caa85"
+        },
+        "RuntimeDependencies.lock.json": {
+          "status": "PRESENT",
+          "object": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+        },
+        "Scripts/CI/Tests/test_analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "31f615e6efa927b86816ab20a18df4c24b882f25"
+        }
+      }
+    },
+    "miniapps_revalidated": {
+      "commit": "5e323606b46b986656056c5cabbe5a911f542ce9",
+      "objects": {
+        "Scripts/Runtime": {
+          "status": "PRESENT",
+          "object": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+        },
+        "Scripts/CI/analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": {
+          "status": "PRESENT",
+          "object": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": {
+          "status": "PRESENT",
+          "object": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3"
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": {
+          "status": "PRESENT",
+          "object": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443"
+        },
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
+          "status": "PRESENT",
+          "object": "961ee060bb02d10835e5631b7009ee06e98caa85"
+        },
+        "RuntimeDependencies.lock.json": {
+          "status": "PRESENT",
+          "object": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+        },
+        "Scripts/CI/Tests/test_analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "31f615e6efa927b86816ab20a18df4c24b882f25"
+        }
+      }
+    },
+    "miniapps_latest": {
+      "commit": "65901ab12e170d140b6317a71a238f6a464bf895",
+      "objects": {
+        "Scripts/Runtime": {
+          "status": "PRESENT",
+          "object": "adad5e6efb69f0daab5b5729ccf18497016ca7f1",
+          "identicalToApp160Base": true
+        },
+        "Scripts/CI/analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+          "identicalToApp160Base": true
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": {
+          "status": "PRESENT",
+          "object": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+          "identicalToApp160Base": true
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": {
+          "status": "PRESENT",
+          "object": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+          "identicalToApp160Base": true
+        },
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": {
+          "status": "PRESENT",
+          "object": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+          "identicalToApp160Base": true
+        },
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
+          "status": "PRESENT",
+          "object": "961ee060bb02d10835e5631b7009ee06e98caa85",
+          "identicalToApp160Base": true
+        },
+        "RuntimeDependencies.lock.json": {
+          "status": "PRESENT",
+          "object": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+          "identicalToApp160Base": true
+        },
+        "Scripts/CI/Tests/test_analyze_performance_results.py": {
+          "status": "PRESENT",
+          "object": "31f615e6efa927b86816ab20a18df4c24b882f25",
+          "identicalToApp160Base": true
+        }
+      }
+    }
+  },
+  "runtimeAcceptanceClaimed": false,
+  "existingReleaseOwner": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "scope": "Preparatory admission, upstream monitoring and performance evidence; no production provider registered",
+  "correctedTestPathAtUTC": "2026-12-08T10:32:38.705986+00:00",
+  "lastRemoteValidationAtUTC": "2026-12-08T11:17:10.432223+00:00",
+  "miniappsAdvance": {
+    "from": "47b3db96c19146f05ff87190777635c3e410a7c2",
+    "to": "5e323606b46b986656056c5cabbe5a911f542ce9",
+    "changedPaths": [
+      "Evidence/Lower19RuntimePackaging03Build-20261208/CONTENTS.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/INTAKE.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-BUILD-DISPATCH.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-BUILD-INDEPENDENT-CLOSURE.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-BUILD-STAGE01-CLOSURE.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-BUILD-STAGE02-CLOSURE.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-GENERATION-DISPATCH.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-GENERATION-POSTFLIGHT.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-OWNED-DEVICE-READONLY.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PACKAGING03-STAGE-POSTFLIGHT.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PREPARED_CONSUMER_BINDING.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PREPARED_INPUTS.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PREPARED_LOOKUP02_BINDING.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/PREPARED_RUNTIME_PACKAGING03_BINDING.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/STAGE-RUNTIME-PACKAGING03-BUILD.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/STAGE-RUNTIME-PACKAGING03-BUILD02.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/STAGE-RUNTIME-PACKAGING03.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/LOOKUP_EXPECTED.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/RUN_CONFIG.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/owned_workers.py",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/phase_guard.py",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/prepare_native.py",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/resource_probe.py",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/controller-runtime-packaging03-build/run_phase.py",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03-generate/RESULT.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~gWoJh-5ldUkjWYpUBpdCNof0uMcqg4IaooFilIjegxgjytpgKvPxQf0PCCvPW7wKeIly8lryKi-Vvs1ylDEqXA==",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~lIQrhu_z_8HrNbQoKkEDu8rzRdtOR260Rpjwo_rVghA0X862Z5FRNPNQYZPQJcm-1bG2kYwqOeiQBxkpfe8_Nw==",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~vp_jo7LheE5py1XElum53Ns9lJv_V5luhH4bsgJ84TLI7UnA5QnzrF9lDw76FV2-rQsL9sDR-fvIDQeZwdSbow==",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~gWoJh-5ldUkjWYpUBpdCNof0uMcqg4IaooFilIjegxgjytpgKvPxQf0PCCvPW7wKeIly8lryKi-Vvs1ylDEqXA==",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~lIQrhu_z_8HrNbQoKkEDu8rzRdtOR260Rpjwo_rVghA0X862Z5FRNPNQYZPQJcm-1bG2kYwqOeiQBxkpfe8_Nw==",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~vp_jo7LheE5py1XElum53Ns9lJv_V5luhH4bsgJ84TLI7UnA5QnzrF9lDw76FV2-rQsL9sDR-fvIDQeZwdSbow==",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Info.plist",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/POSTFLIGHT-RESOURCE.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/PREFLIGHT.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/RESOURCE-ADMISSION-FIRST.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/RESOURCE-ADMISSION-SECOND.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/RESULT.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/native.log",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/FIXTURE_COMPLETE_MANIFEST.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/SOURCE_MANIFEST.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/host/copy_original_resources.py",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/fixture-runtime-packaging03/host/project.yml",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/manifest.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/packaging03-product-review/APPLE-SUPPORT-COPY-PROVENANCE.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/packaging03-product-review/LOADER-LINK-RESOURCE-REVIEW.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/packaging03-product-review/PRODUCT-SIGNATURE-SUPPORT-REVIEW.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/packaging03-product-review/RUNTIME-APP-MANIFEST.json",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/xcode-runtime-packaging03/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/xcode-runtime-packaging03/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Native/xcode-runtime-packaging03/Build/Products/HanlinRichStateLab_iphonesimulator27.2-arm64.xctestrun",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/README.md",
+      "Evidence/Lower19RuntimePackaging03Build-20261208/Root/ROOT-PACKAGING03-BUILD-READBACK.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/CUSTODY.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/PeerHelperReview.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/README.md",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/RootStage02Admission.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticQualificationRaw/GENERATION01-SEMANTIC-QUALIFICATION01-CLOSURE.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticQualificationRaw/GENERATION01-SEMANTIC-QUALIFICATION01.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticQualificationRaw/TRANSFER.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticQualificationRaw/notification.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticQualificationRaw/spec.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/ACTUAL-GENERATION-BINDING.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/PLAN.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/PURE-GUARD-TESTS.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/PURE-GUARD-TESTS.log",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/QUALIFICATION-CONFIG.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/pbx_framework_identity.py",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/qualify_existing_generation.py",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource01/test_pbx_framework_identity.py",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/ACTUAL-GENERATION-BINDING.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/PLAN.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/PROJECT-ROOT-BINDING.patch",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/PURE-GUARD-TESTS.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/PURE-GUARD-TESTS.log",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/QUALIFICATION-CONFIG.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/ROOT-ADMISSION.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/SOURCE-REVIEW.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/pbx_framework_identity.py",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/qualify_existing_generation.py",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/SemanticSource02/test_pbx_framework_identity.py",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/CONSUMER-FRAMEWORK02-STAGE02-CLOSURE.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/CONSUMER-FRAMEWORK02-STAGE02.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/GENERATION01-INDEPENDENT-CLOSURE.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/execution-generate01/ADMISSION-FIRST.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/execution-generate01/ADMISSION-SECOND.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/execution-generate01/PREFLIGHT.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/execution-generate01/RESULT.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/execution-generate01/native.log",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/Native/consumer-framework02/fixture/host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/TRANSFER.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/generation01-job-result.json",
+      "Evidence/ShortcutsRequestFile-20261208/NativeConsumer02Generation/StageAndGenerationRaw/stage02-job-result.json",
+      "Scripts/CI/affected-validation-map.json"
+    ]
+  },
+  "miniappsLatestAdvance": {
+    "from": "5e323606b46b986656056c5cabbe5a911f542ce9",
+    "to": "65901ab12e170d140b6317a71a238f6a464bf895",
+    "changedPaths": [
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/CONTENTS.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/README.md",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/ROOT-REVIEW.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/LIFECYCLE-STAGE01-INDEPENDENT-CLOSURE.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/MANIFEST.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/SENTINEL-JOB.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/SOURCE-PEER-REVIEW.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER01.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/SUMMARY.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/sentinel-job-output.log",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/stage01-ACTIVATION.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/stage01-STAGE.py",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage01Refusal/stage01-controller-packet-ACTIVATED.json.gz",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/DEVICE-HANDOFF-LOWER19.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/GCP-INTAKE.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/LIFECYCLE-MISSING-DEVICE-CUSTODY01.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/LIFECYCLE-PACKAGING03-EXACT-DEVICE-DIAGNOSIS01.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/LIFECYCLE-PACKAGING03-PREACTIVATION-READONLY01.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/LIFECYCLE-STAGE02-INDEPENDENT-CLOSURE.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/MANIFEST.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/OWNED-DEVICE-SHUTDOWN.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/PACKAGING03-OWNED-DEVICE-READONLY.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/READONLY-OBSERVATION-TOOL-OUTPUT.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/SENTINEL-STAGE02-JOB.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER02.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/SUMMARY.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/stage02-ACTIVATION.json",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/stage02-STAGE.py",
+      "Evidence/Lower19RuntimeDevicePreparation-20261208/Stage02DeviceMissing/stage02-job-output.log",
+      "Scripts/CI/affected-validation-map.json"
+    ]
+  }
+}

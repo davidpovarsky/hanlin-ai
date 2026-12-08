@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "masterTask": "1221274717260888",
+  "phase": "INTERNAL_POC_AND_ADMISSION",
+  "productionProviderRegistered": false,
+  "productionDependencyAdded": false,
+  "featureEnabledByDefault": false,
+  "distributionAllowed": false,
+  "automaticRoutingEnabled": false,
+  "gates": [
+    {
+      "id": "G0",
+      "status": "BLOCKED",
+      "reason": "No documented accepted combined-work distribution model or explicit alternate rightsholder license; full kernel/transitive graph and Apple review remain open.",
+      "tasks": [
+        "1221274730156742"
+      ]
+    },
+    {
+      "id": "G1",
+      "status": "IN_PROGRESS",
+      "reason": "Canonical original native macOS R5 executed PASS. Original guest/kernel producer commands succeeded in48045992874 but guest source-notice retention failed; corrected complete run48047989349 executing. Isolated simulator test in progress; zero physical devices. Full G1 not accepted.",
+      "tasks": [
+        "1221274730156742",
+        "1220546608369952"
+      ]
+    },
+    {
+      "id": "G2",
+      "status": "BLOCKED",
+      "reason": "Production adapter/environment implementation depends on GO G0/G1.",
+      "tasks": [
+        "1221274730156806",
+        "1221274721781946"
+      ]
+    },
+    {
+      "id": "G3",
+      "status": "BLOCKED",
+      "reason": "Hanlin AI/MiniApps production consumers depend on G2.",
+      "tasks": [
+        "1221274751978338",
+        "1221274829706106"
+      ]
+    },
+    {
+      "id": "G4",
+      "status": "IN_PROGRESS",
+      "reason": "Existing tooling corrected with57unique controlsPASS;70same-Mac2 reference invocations completed with contention/interruption disclosed. No physical/both-consumer or routing admission.",
+      "tasks": [
+        "1221274717703468"
+      ]
+    },
+    {
+      "id": "G5",
+      "status": "IN_PROGRESS",
+      "reason": "Original Renovate extraction,34monitor controls,10inventory controls and actual full1888-manifest inventory PASS. Source CI actually running. Protected activation credentials absent; update/consumer-regression/data-rollback acceptance pending.",
+      "tasks": [
+        "1221274717712143",
+        "1220546608370437"
+      ]
+    },
+    {
+      "id": "G6",
+      "status": "BLOCKED",
+      "reason": "Requires prior acceptance and licensed signed builds for both apps; no Swipterm TestFlight upload.",
+      "tasks": [
+        "1221274751977211"
+      ]
+    }
+  ],
+  "observedAtUTC": "2026-12-08T11:17:48.917885+00:00",
+  "executedObservations": {
+    "canonicalNativePOC": {
+      "status": "EXECUTED_PASS",
+      "physicalDevice": false,
+      "summarySHA256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e"
+    },
+    "firstSourceCI": {
+      "runID": 48045992874,
+      "guestProducer": "success",
+      "kernelStage": "BUILT",
+      "guestStage": "FAILED_SOURCE_NOTICE_RETENTION",
+      "nativeStage": "SKIPPED"
+    },
+    "currentSourceCI": {
+      "runID": 48047989349,
+      "workflowSource": "975b2a4e98998bf819fb153a76273a9212cd1726",
+      "status": "RUNNING"
+    },
+    "pairedHostReference": {
+      "actualInvocations": 70,
+      "timedPerEngine": 30,
+      "warmupsPerEngine": 5,
+      "physicalDeviceAcceptance": false,
+      "automaticRoutingEligible": false,
+      "collectorInterrupted": true
+    },
+    "iSHHostCLIExitStatus": {
+      "status": "FAILED",
+      "scope": "CLI harness nonzero guest status observed as host0; embedded API not established"
+    },
+    "physicalDeviceCount": 0,
+    "simulatorAcceptance": "NOT_YET_EXECUTED",
+    "originalInventory": {
+      "status": "EXECUTED_PASS",
+      "scopeSource": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
+      "manifests": 1888,
+      "sparseGitBlobReads": 1883,
+      "reportSHA256": "103b8d57d0daef6070b7744547db759cf2c0f275a5cd6ef5bf3c8f87dd36a779",
+      "combinedRootReceiptPending": true
+    }
+  }
+}
