@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Pre-execution VMM proposal, raw input qualification and pure control results only.",
+  "scope": "Corrected pre-execution VMM proposal, actual input qualification and pure controls only; no VMM build/boot yet.",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,13 @@
     },
     {
       "path": "PROPOSAL.md",
-      "sizeBytes": 7658,
-      "sha256": "b6f227ec27e0aebc0c28bc360f4b09df87ef57b0efc4e3f33a8d6c5285590163"
+      "sizeBytes": 7995,
+      "sha256": "985c1d56d24baf45e36d0c86336f562774a6cf800f292a2087885b0f5d7d0b0d"
+    },
+    {
+      "path": "REVIEW_CORRECTIONS.md",
+      "sizeBytes": 2903,
+      "sha256": "26c5f1957a79db0ed729189ce940ab3ca8a64c7419fa281266b43c3f2fef680f"
     },
     {
       "path": "capacity-source-plan.json",
@@ -68,6 +73,11 @@
       "sha256": "ac5191a68d21cb6478b2f653ef8b7e7d998910b895aff202914bd2029929f492"
     },
     {
+      "path": "private-inputs-closure.json",
+      "sizeBytes": 3323,
+      "sha256": "e9753f4cd530b264b07fbd433e95c987a76e230e673907472f9fd96eb9d3e738"
+    },
+    {
       "path": "private-inputs-manifest.json",
       "sizeBytes": 3292,
       "sha256": "4b82719c33c6de9835468c4e6d87bfdd5dd7f40fa3eee54b06853e67ade1b91a"
@@ -91,6 +101,21 @@
       "path": "qualify_kernel.py",
       "sizeBytes": 8770,
       "sha256": "fb82209441bb5d791c475f922e954f92ea92f1f69a22becc8516966c8673cc24"
+    },
+    {
+      "path": "review-corrections-controls.json",
+      "sizeBytes": 2275,
+      "sha256": "52007893c5b9a29afd9fb5012fe08575956c501566af24824826845bb947920b"
+    },
+    {
+      "path": "review-corrections-controls.stderr",
+      "sizeBytes": 2269,
+      "sha256": "0546199db3dc07cd481ff654e225ca0239d739834d7dfde094e75da4c803b312"
+    },
+    {
+      "path": "review-corrections-controls.stdout",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "source-qualification.json",

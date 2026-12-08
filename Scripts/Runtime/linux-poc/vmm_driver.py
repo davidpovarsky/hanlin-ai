@@ -102,9 +102,9 @@ def allocated_bytes(root):
     return total
 
 
-def processes():
+def processes(timeout=3):
     value = subprocess.run(["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss=,lstart=,command="],
-                           capture_output=True, text=True, timeout=3, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
+                           capture_output=True, text=True, timeout=timeout, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
     require(value.returncode == 0, "owned-process telemetry unavailable")
     result = {}
     for line in value.stdout.splitlines():
@@ -145,48 +145,120 @@ def owned_descendants(table, owner, known):
     return [table[pid] for pid in sorted(roots)]
 
 
-def guarded_invoke(command, work, env, timeout, stem):
+def cleanup_owned(process, owner, known):
+    """Freeze observed owned ancestry, terminate it, and retain a bounded recheck."""
+    report = {"started_at": poc.utc_now(), "signals": [], "errors": [], "remaining": [], "complete": False}
+    deadline = time.monotonic() + 8
+    observed = dict(known)
+
+    def snapshot():
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("bounded cleanup deadline reached")
+        return processes(timeout=min(2, remaining))
+
+    def leader_signal(number):
+        if process is None:
+            return
+        # poll/getpgid/signal all belong inside the race guard. A disappearing
+        # leader must never prevent independently observed child cleanup.
+        try:
+            if process.poll() is not None:
+                return
+            if os.getpgid(process.pid) == process.pid:
+                os.killpg(process.pid, number)
+                report["signals"].append({"group": process.pid, "signal": number})
+            else:
+                process.send_signal(number)
+                report["signals"].append({"actual_popen_pid": process.pid, "signal": number})
+        except ProcessLookupError:
+            report["leader_disappeared"] = True
+        except OSError as error:
+            report["errors"].append("leader signal: " + str(error))
+
+    def individual_signal(item, number):
+        try:
+            os.kill(item["pid"], number)
+            report["signals"].append({"pid": item["pid"], "started": item["started"], "signal": number})
+        except ProcessLookupError:
+            pass
+        except OSError as error:
+            report["errors"].append("descendant signal: " + str(error))
+
+    leader_signal(signal.SIGSTOP)
+    try:
+        if owner is None:
+            report["errors"].append("no verified ancestry sample; only the actual Popen group can be terminated")
+        else:
+            previous = set()
+            # Freeze discovered matching parents before taking the final ancestry
+            # snapshot, including observed descendants in independent sessions.
+            for _ in range(3):
+                table = snapshot()
+                current = owned_descendants(table, owner, observed)
+                identities = {(item["pid"], item["started"]) for item in current}
+                for item in current:
+                    individual_signal(item, signal.SIGSTOP)
+                if identities == previous:
+                    break
+                previous = identities
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        report["errors"].append("freeze discovery: " + str(error))
+    finally:
+        # This always executes, even if telemetry disappears during cleanup.
+        leader_signal(signal.SIGKILL)
+    try:
+        if owner is not None:
+            table = snapshot()
+            current = owned_descendants(table, owner, observed)
+            for item in current:
+                individual_signal(item, signal.SIGKILL)
+            # Never claim disappearance based solely on sending SIGKILL.
+            while True:
+                table = snapshot()
+                report["remaining"] = owned_descendants(table, owner, observed)
+                report["last_recheck_at"] = poc.utc_now()
+                if not report["remaining"]:
+                    report["complete"] = not report["errors"]
+                    break
+                time.sleep(min(0.1, max(0, deadline - time.monotonic())))
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        report["errors"].append("post-signal verification: " + str(error))
+    report["finished_at"] = poc.utc_now()
+    report["observed_identities"] = list(observed.values())
+    return report
+
+
+def effective_limits(overrides):
+    result = dict(LIMITS)
+    for key, value in (overrides or {}).items():
+        require(key in ("maximum_owned_allocated_bytes", "maximum_owned_group_rss_bytes", "minimum_host_free_disk_bytes") and
+                type(value) is int and value > 0, "unsupported resource override")
+        require(value >= LIMITS[key] if key.startswith("minimum_") else value <= LIMITS[key],
+                "caller can only tighten shared watchdog limits")
+        result[key] = value
+    return result
+
+
+def guarded_invoke(command, work, env, timeout, stem, *, limits=None):
     """Reuse the original POC process launcher; monitor only its freshly owned group."""
     stopped = threading.Event()
-    state = {"reason": None, "samples": 0, "owned_identity": None, "known_descendants": {}, "limits": LIMITS}
+    limits = effective_limits(limits)
+    state = {"reason": None, "samples": 0, "owned_identity": None, "known_descendants": {}, "limits": limits}
     launched = {"process": None}
     running = work / "receipts" / (stem + "-running.json")
     samples_path = work / "receipts" / (stem + "-resources.jsonl")
 
     def terminate_owned():
-        owner = state["owned_identity"]
-        process = launched["process"]
-        children = []
-        if owner is not None:
-            try:
-                children = owned_descendants(processes(), owner, state["known_descendants"])
-            except (OSError, RuntimeError, subprocess.SubprocessError) as error:
-                state["cleanup_discovery_error"] = str(error)
-        # This is the actual Popen instance returned by the unchanged launcher,
-        # never a PID supplied in the specification or by another owner.
-        if process is not None and process.poll() is None and os.getpgid(process.pid) == process.pid:
-            try:
-                os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-        if owner is None:
-            return
-        # A compiler descendant may have changed its process group/session. Only
-        # identities observed through our real ancestry are eligible for cleanup.
-        latest = processes()
-        for child in reversed(children):
-            current = latest.get(child["pid"])
-            if current and current["started"] == child["started"]:
-                try:
-                    os.kill(child["pid"], signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+        state["cleanup"] = cleanup_owned(launched["process"], state["owned_identity"], state["known_descendants"])
+        if not state["cleanup"]["complete"]:
+            state["reason"] = state["reason"] or "owned_cleanup_not_verified"
 
     def monitor():
         failures = 0
         next_memory = 0.0
         with samples_path.open("x") as output:
-            while not stopped.wait(0.1 if state["owned_identity"] is None else LIMITS["sample_seconds"]):
+            while not stopped.wait(0.1 if state["owned_identity"] is None else limits["sample_seconds"]):
                 sample = {"at": poc.utc_now()}
                 try:
                     if not running.exists():
@@ -208,17 +280,17 @@ def guarded_invoke(command, work, env, timeout, stem):
                                   owned_allocated_bytes=allocated_bytes(work), free_disk_bytes=shutil.disk_usage(work).free)
                     log_bytes = sum(p.stat().st_size for p in (work / "receipts").glob("*.log"))
                     sample["raw_log_bytes"] = log_bytes
-                    if sample["group_rss_bytes"] > LIMITS["maximum_owned_group_rss_bytes"]:
+                    if sample["group_rss_bytes"] > limits["maximum_owned_group_rss_bytes"]:
                         state["reason"] = "owned_group_RSS_limit"
-                    elif sample["owned_allocated_bytes"] > LIMITS["maximum_owned_allocated_bytes"]:
+                    elif sample["owned_allocated_bytes"] > limits["maximum_owned_allocated_bytes"]:
                         state["reason"] = "owned_allocated_storage_limit"
-                    elif sample["free_disk_bytes"] < LIMITS["minimum_host_free_disk_bytes"]:
+                    elif sample["free_disk_bytes"] < limits["minimum_host_free_disk_bytes"]:
                         state["reason"] = "host_free_disk_reserve"
-                    elif log_bytes > LIMITS["maximum_raw_log_bytes"]:
+                    elif log_bytes > limits["maximum_raw_log_bytes"]:
                         state["reason"] = "raw_log_size_limit"
                     if time.monotonic() >= next_memory:
                         sample["memory_pressure"] = memory_pressure()
-                        if sample["memory_pressure"]["free_percent"] < LIMITS["minimum_memory_pressure_free_percent"]:
+                        if sample["memory_pressure"]["free_percent"] < limits["minimum_memory_pressure_free_percent"]:
                             state["reason"] = "host_memory_pressure_reserve"
                         next_memory = time.monotonic() + 5
                     failures = 0
@@ -244,7 +316,7 @@ def guarded_invoke(command, work, env, timeout, stem):
                             on_start=lambda process: launched.__setitem__("process", process))
     finally:
         stopped.set()
-        thread.join(timeout=10)
+        thread.join(timeout=12)
         state["thread_closed"] = not thread.is_alive()
         try:
             if state["thread_closed"] and state["owned_identity"]:
@@ -252,15 +324,16 @@ def guarded_invoke(command, work, env, timeout, stem):
                 if remaining:
                     state["reason"] = state["reason"] or "owned_descendants_remaining_after_launcher_exit"
                     state["remaining_before_cleanup"] = remaining
-                    terminate_owned()
+                    if "cleanup" not in state:
+                        terminate_owned()
         except (OSError, RuntimeError, subprocess.SubprocessError) as error:
             state["reason"] = state["reason"] or "final_owned_process_telemetry_failed"
             state["cleanup_error"] = str(error)
         state["samples_sha256"] = poc.digest(samples_path)
         poc.write_json(work / "receipts" / (stem + "-resource-summary.json"), state)
     require(not state["reason"] and state["thread_closed"] and state["samples"] > 0, "resource watchdog did not close with available evidence")
-    require(allocated_bytes(work) <= LIMITS["maximum_owned_allocated_bytes"] and
-            shutil.disk_usage(work).free >= LIMITS["minimum_host_free_disk_bytes"], "final storage reserve exceeded")
+    require(allocated_bytes(work) <= limits["maximum_owned_allocated_bytes"] and
+            shutil.disk_usage(work).free >= limits["minimum_host_free_disk_bytes"], "final storage reserve exceeded")
     return result
 
 
@@ -325,10 +398,13 @@ def verify_rows(rows, run_id):
         require(raw.decode().replace("\r\n", "\n") == output and worker.get("normalized_output") == output and
                 hashlib.sha256(raw).hexdigest() == worker.get("raw_output_sha256") and
                 hashlib.sha256(output.encode()).hexdigest() == worker.get("normalized_output_sha256") and
-                worker.get("termination") == "exited(0)", "worker output/exit mismatch")
+                worker.get("termination") == "exited(0)" and type(worker.get("seconds")) in (int, float) and
+                math.isfinite(worker["seconds"]) and worker["seconds"] >= 0, "worker output/exit/timing mismatch")
     payload = "VMM-owned-fixture-שלום\x00🍎".encode()
     require(rows[4].get("bytes") == len(payload) and rows[4].get("sha256") == hashlib.sha256(payload).hexdigest(), "file roundtrip evidence differs")
-    require(rows[7].get("host_forwarding_enabled") is False and rows[7].get("external_network_requested") is False, "loopback-only scope changed")
+    require(rows[7].get("fixture_port_forwarding_enabled") is False and rows[7].get("fixture_port") == 38465 and
+            rows[7].get("fixture_port_transports") == ["tcp", "udp"] and rows[7].get("external_network_requested") is False and
+            rows[7].get("network_confinement_proven") is False, "fixture-port/loopback-only scope changed")
     require(rows[8].get("readiness_observed") is True and rows[8].get("termination_kind") == "signaled" and rows[8].get("signal") == 9,
             "cancellation receipt not the exact original SIGKILL result")
     require(all(rows[-1].get(key) is False for key in ("jit_enabled", "jit_prepared", "product_acceptance", "physical_device_acceptance",
@@ -398,7 +474,14 @@ def run(args, source):
         binary = Path(discovery["stdout"].strip().splitlines()[-1]) / "HanlinLinuxVMMPOC"
         require(binary.resolve().is_relative_to(work), "binary escaped the owned workspace")
         phase = "consumed-identity-and-link-proof"
-        state["consumed_identity"] = identity.verify_consumed(work, spec["upstream"], binary)
+        # Full original manifest and both ZIP containers were authenticated above.
+        # SwiftPM may omit unused binary-target extraction for this single product.
+        # Only the declared SwiptermKit closure is required as consumed. This does
+        # not change the unchanged full-native verifier or its existing callers.
+        consumed_spec = dict(spec["upstream"], assets={"LibSwipterm": spec["upstream"]["assets"]["LibSwipterm"]})
+        state["consumed_identity"] = identity.verify_consumed(work, consumed_spec, binary)
+        state["consumed_scope"] = {"declared_product": "SwiptermKit", "required_binary_target": "LibSwipterm",
+                                   "unused_target": "LibSwiptermKernel; exclusion requires the separate actual link proof"}
         state["link_proof"] = link_proof(work, binary)
         binary_hash = poc.digest(binary)
         fixture = work / "host-fixture"

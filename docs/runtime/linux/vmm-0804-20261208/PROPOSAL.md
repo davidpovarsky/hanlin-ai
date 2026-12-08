@@ -1,6 +1,6 @@
 # Original VMM 0804 qualification — frozen pre-execution proposal
 
-Status: source layout and signed inputs authenticated; 27 pure receipt/ownership controls passed. **VMM compilation and guest boot are NOT_RUN at this commit.** This is a bounded internal extension of the existing standalone POC, separate from product admission.
+Status: source layout and signed inputs authenticated; 35 distinct pure controls passed (30 affected controls executed after review, five unchanged ownership passes reused with source proof). See REVIEW_CORRECTIONS.md. **VMM compilation and guest boot are NOT_RUN at this commit.** This is a bounded internal extension of the existing standalone POC, separate from product admission.
 
 Owner: /root/mac2_inventory. Conversation: conv-ff770f81be75451e8b0afb40f1d7e7da. Base: e7f05565a9bc20bf11496e2e289af4d6e2ef970b. Root coordinates execution and archives; no other owner's branch, process, cache, release or source is changed.
 
@@ -25,9 +25,9 @@ Full APK/index/framework bytes stay at the exact private paths in private-inputs
 
 The finite consumer uses LinuxRootImageBuilder.add(.archive), addPackage and finish. Only original finish writes version2 root metadata and module indices. The original installed-kernel resolver must return exactly7.3.8-0-virt; the imported boot image must retain its signed hash. APK database registration and initramfs-generator installation are outside this probe: the original VMM constructs its boot initramfs from its own embedded init plus the resolved modules.
 
-The original runtime is booted once with .release("7.3.8-0-virt"), managed init, JIT disabled/unprepared, and no engine fallback. Exact checks cover root import, guest kernel/rootfs identity, combined PTY stdout/stderr with exit7, Unicode/NUL file roundtrip, eight ready-before-release guest processes with retained raw worker output, own read-only host mount boundaries, guest loopback, readiness-bound SIGKILL, suspend/resume and shutdown. The new prefix/scope does not transfer any old native receipt. Original native0801 package/main remain byte-identical.
+The original runtime is booted once with .release("7.3.8-0-virt"), managed init, JIT disabled/unprepared, and no engine fallback. Exact checks cover root import, guest kernel/rootfs identity, combined PTY stdout/stderr with exit7, Unicode/NUL file roundtrip, eight ready-before-release guest processes with retained raw worker output, own read-only host mount boundaries, guest loopback with only fixture port38465 TCP/UDP forwarding disabled (no network-confinement claim), readiness-bound SIGKILL, suspend/resume and shutdown. The new prefix/scope does not transfer any old native receipt. Original native0801 package/main remain byte-identical.
 
-Before a guest is started, the driver verifies consumed published source and every extracted framework member using the existing identity helper, then requires a real linker map and nm/otool evidence excluding LibSwiptermKernel objects, SwiptermKernel target objects and the swipterm_native_kernel accessor. Generic LinuxNativeKernel types and common native-support code in LibSwipterm may remain. The proof is scoped to this exact executable; it makes no license or distribution determination.
+Before a guest is started, the driver verifies consumed published source and every consumed LibSwipterm framework member using the unchanged existing identity helper (explicit declared-product projection after authenticating the full original two-asset manifest/containers), then requires a real linker map and nm/otool evidence excluding LibSwiptermKernel objects, SwiptermKernel target objects and the swipterm_native_kernel accessor. Generic LinuxNativeKernel types and common native-support code in LibSwipterm may remain. The proof is scoped to this exact executable; it makes no license or distribution determination.
 
 ## Capacity and cleanup
 

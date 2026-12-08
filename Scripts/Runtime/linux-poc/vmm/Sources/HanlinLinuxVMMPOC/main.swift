@@ -183,7 +183,7 @@ private func command(_ runtime: LinuxRuntime, script: String, expected: String,
         let boundary = try await command(runtime, script: """
         set -eu
         cat /mnt/host-fixture/allowed.txt
-        if printf denied > /mnt/host-fixture/allowed.txt 2>/dev/null; then exit 21; fi
+        if printf denied 2>/dev/null > /mnt/host-fixture/allowed.txt; then exit 21; fi
         if cat /mnt/host-fixture/escape-link 2>/dev/null; then exit 22; fi
         if cat /mnt/host-fixture/../outside-fixture.txt 2>/dev/null; then exit 23; fi
         printf 'VMM_BOUNDARIES_OK\\n'
@@ -199,7 +199,9 @@ private func command(_ runtime: LinuxRuntime, script: String, expected: String,
         sleep 1
         busybox nc -w 3 127.0.0.1 38465 < /dev/null
         """, expected: "VMM_LOOPBACK_OK\n")
-        emit("guest_loopback", network.merging(["host_forwarding_enabled": false, "external_network_requested": false]) { first, _ in first })
+        emit("guest_loopback", network.merging(["fixture_port_forwarding_enabled": false, "fixture_port": 38465,
+             "fixture_port_transports": ["tcp", "udp"], "external_network_requested": false,
+             "network_confinement_proven": false]) { first, _ in first })
 
         let process = try await runtime.spawn(.init(executablePath: "/bin/sh",
             arguments: ["-c", "printf ready > /tmp/hanlin-vmm/cancel-ready; exec sleep 30"], environment: ["PATH": "/bin"]))
