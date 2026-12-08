@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796741107.8015592,
+    "duration_s": 5.08,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T14:45:12.935938+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_7c2ae68712de",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"SOURCE_COMMAND_COMPLETED_NOT_SECURITY_CLEARANCE\", \"sourceScanInvocations\": 1, \"elapsedSeconds\": 4.925509875, \"error\": null, \"originalSourceUnchanged\": true}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T14:45:07.859858+00:00",
+    "status": "succeeded",
+    "timeout_s": 420,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
