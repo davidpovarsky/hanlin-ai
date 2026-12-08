@@ -1,0 +1,94 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "ReactNativeDependencies",
+  "original_source": {
+    "repository": "https://github.com/facebook/react-native.git",
+    "revision": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "tag": "v0.88.1",
+    "tagObject": "bac6007a74eae72398623dd4e17de4647bf78b5a"
+  },
+  "original_entrypoint": {
+    "path": "scripts/releases/prepare-ios-prebuilds.js",
+    "sha256": "5216f1747833134ed34f5f21ff310bece189f49c73230c80dcd5c8761ae70590"
+  },
+  "source_transforms": [
+    {
+      "path": "scripts/releases/ios-prebuild/build.js",
+      "beforeSHA256": "f5d8d13e6d44f259fd9edc8ec32b67784d51e38ed4230c52eab081f9cc20f6d5",
+      "afterSHA256": "8e5a86ed686383a0a3eb407df0299e0b54a5dc4960256afddcf7bb34a6f46822",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-safe.patch",
+      "patchSHA256": "52bbb949bfca8013736fff9d4d7dca5e8a333ae90db882c8ea4b8299e99479e4",
+      "change": "Pass APPLICATION_EXTENSION_API_ONLY=YES through the original dependency SwiftPM compiler command; no implementation, dependency list, optimization, platform, interface, export or signature change."
+    }
+  ],
+  "original_source_inputs": {
+    "scripts/releases/ios-prebuild/configuration.js": "b52a9850a992df25283f05c4449aae8c07361450d325eae694fac22f843148a9",
+    "scripts/releases/ios-prebuild/setupDependencies.js": "037b32814af3f3bc578141562abe824463508fb7ff90c67f3cba8d8514d863b8",
+    "scripts/releases/ios-prebuild/swift-package.js": "582b48fe35a61c8348a8a3b30000221c536ec2066b159c5263369852b6ab930f",
+    "scripts/releases/ios-prebuild/compose-framework.js": "b8b8a21e0741c8845e3e8f728a7f7e63daccfbf244ec2b2878384459e16e8655",
+    "scripts/releases/ios-prebuild/cli.js": "2580fc05cf98ae55ae86f5dfed9e5b42f49a44464f713c965705225d62cf1e83",
+    "scripts/shared/babelRegister.js": "a2853720b4f1efee443571b90da26cf41bc5f576c1e224f2a4dc6d1c9cec3725"
+  },
+  "command": [
+    "node",
+    "scripts/releases/prepare-ios-prebuilds.js",
+    "--platforms",
+    "ios",
+    "ios-simulator",
+    "--configuration",
+    "Release"
+  ],
+  "working_directory": "isolated transformed original React Native source root",
+  "node_resolution": {
+    "mechanism": "Frozen projection of the original RN source developer-tool dependencies; NODE_PATH points to that isolated tool installation.",
+    "originalPackageManager": "yarn@1.22.22",
+    "originalYarnLockSHA256": "3b8b7682b69055c9bdeef06c5dcd0828992918af63e625fd374c74c6659e043e",
+    "declaredDependencies": {
+      "metro-babel-register": {
+        "requirement": "^0.87.1",
+        "authority": "root package.json devDependencies"
+      },
+      "tinyglobby": {
+        "requirement": "^0.2.15",
+        "authority": "root package.json devDependencies"
+      },
+      "yargs": {
+        "requirement": "^17.6.2",
+        "authority": "packages/react-native/package.json dependencies"
+      }
+    },
+    "installCommand": [
+      "corepack",
+      "yarn",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--non-interactive"
+    ],
+    "unchangedOriginalLockRequired": true,
+    "fbsouce_environment": "FBSOURCE_ENV must not be1; this is the original public OSS route."
+  },
+  "expected_outputs": [
+    {
+      "path": "packages/react-native/third-party/ReactNativeDependencies.xcframework",
+      "type": "original dynamic aggregate",
+      "requiredPlatforms": [
+        "ios device arm64",
+        "ios simulator arm64"
+      ],
+      "requiredMachOFlag": "MH_APP_EXTENSION_SAFE"
+    },
+    {
+      "path": "packages/react-native/third-party/ReactNativeDependenciesHeaders.xcframework",
+      "type": "original header-only sidecar"
+    }
+  ],
+  "evidence_required": [
+    "Actual original setup source inventory and generated Package.swift hash.",
+    "Actual Xcode/SDK/architecture, native command and exit, logs and original composed output.",
+    "All emitted Mach-O images and dependency edges, device/simulator slice identities and extension-safe flag.",
+    "All original selected dependency versions, implementations, header layout and export checks remain; flag alone is not runtime or distribution acceptance."
+  ],
+  "custody": "Execute only in a fresh owned copy; original source, old50b, consumer DerivedData and prior failures remain untouched. Do not rerun setup over retained outputs.",
+  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED"
+}
