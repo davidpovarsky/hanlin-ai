@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-source-ff770f81/Scripts/Runtime/run_runtime_tooling_acceptance.py",
+    "--benchmark-evidence",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/benchmark-intake.json",
+    "--output-dir",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/intake",
+    "--commit",
+    "17ada23a476757a50d21fab56912ec35a18dd911"
+  ],
+  "owned_pid": 81427,
+  "owned_process_group": 81427,
+  "started_at": "2026-12-08T16:53:08.700322+00:00",
+  "timeout_seconds": 30
+}

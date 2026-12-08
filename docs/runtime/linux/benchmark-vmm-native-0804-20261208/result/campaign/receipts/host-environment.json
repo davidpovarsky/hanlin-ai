@@ -1,0 +1,47 @@
+{
+  "hardware": {
+    "argv": [
+      "/usr/sbin/sysctl",
+      "-n",
+      "hw.model"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "Mac14,12\n"
+  },
+  "hostname": {
+    "argv": [
+      "/bin/hostname"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "109bcd84-6a7a-475f-9c53-0cf427912d04\n"
+  },
+  "os": {
+    "argv": [
+      "/usr/bin/sw_vers"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n"
+  },
+  "swift": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "swift",
+      "--version"
+    ],
+    "exitCode": 0,
+    "stderr": "swift-driver version: 1.168.6 ",
+    "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+  },
+  "xcode": {
+    "argv": [
+      "/usr/bin/xcodebuild",
+      "-version"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "Xcode 27.0\nBuild version 27A266a\n"
+  }
+}

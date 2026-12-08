@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-08 16:46:32 UTC",
+  "reviewer": "/root/quality_upstream",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "scope": "Independent read-only source/spec/receipt review for one explicitly authorized exact0804 native/VMM host benchmark; no execution approval beyond parent authorization.",
+  "reviewedControllerCommit": "17ada23a476757a50d21fab56912ec35a18dd911",
+  "initialReviewedCommit": "8807072ebaa52fadb3258a45df51cdbd1a607fe5",
+  "baseCommit": "b5f30ee16c386c267b7f773ef3abc9f64d1ef5f6",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-benchmark-0804-source-ff770f81",
+  "sourceTrackedAndUntrackedStatus": "",
+  "sourceFiles": [
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+      "bytes": 43613,
+      "sha256": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 35819,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 24472,
+      "sha256": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm/Package.swift",
+      "bytes": 479,
+      "sha256": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+      "bytes": 21538,
+      "sha256": "4441659d2c73c8862e20835346cc2512b678839a880402c6f2b7e33e949c5e30",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/Fixtures/shell-sum.sh",
+      "bytes": 155,
+      "sha256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/Fixtures/shell-sum.expected.txt",
+      "bytes": 33,
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/benchmark-contract.json",
+      "bytes": 1221,
+      "sha256": "ee73fc5546400371375072548267616d2eafcf4baa3492db22ac8010b7970208",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-host-paired/commands/resume-same-host-benchmark.py",
+      "bytes": 19864,
+      "sha256": "78bc087ee8385018ec982b69b1cce8701581cb83d64e552632536b0cf6075eeb",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/runtime_benchmark_evidence.py",
+      "bytes": 22691,
+      "sha256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/Runtime/run_runtime_tooling_acceptance.py",
+      "bytes": 33736,
+      "sha256": "17370e385de5857650794b8b67ab9d5b11e3a444fdb710ec5959a65c6f31bbc1",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    },
+    {
+      "path": "Scripts/CI/analyze_performance_results.py",
+      "bytes": 19952,
+      "sha256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+      "expectedMatched": true,
+      "gitBlobMatched": true
+    }
+  ],
+  "spec": {
+    "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/spec.json",
+    "bytes": 1074,
+    "sha256": "2380866117d0e51e108c07e2887ea0d172318d7e3d0a6c4f6dcd4d85d91bdbdd"
+  },
+  "qualificationManifestSHA256": "15db4b2dde870ec07c77153fd693f47cbca9f6b67a1550934ec0c4fb9181b48d",
+  "sourceReuseProofSHA256": "87a2697a733ac739476c7b0868d0f8ee18dbdc51d0a325b8914eeab97c68f4f8",
+  "sourcePreservation": {
+    "originalVMMFunctionalBodyByteIdentical": true,
+    "canonicalNativeMainAndLauncherUnchanged": true,
+    "existingCollectorAndStatisticsUnchanged": true,
+    "protectedBaseFilesStillUnchanged": 12,
+    "sharedGuardParityException": "Only optional default-None cancellation_requested callback added for this new campaign; original executed historical worktrees/receipts are not relabeled.",
+    "requiredDependencyHashesIndependentlyCheckedAgainstFrozenGitBlobs": 14
+  },
+  "inputBinding": {
+    "nativeBinarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+    "nativeBinaryBytes": 35142200,
+    "nativeMainSHA256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "nativeConsumedReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "actualPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "nativeRawLiteral": "3ddefa0506f162e45c7191497f959726c9530334",
+    "rawLiteralSourceLines": [
+      201,
+      273,
+      377
+    ],
+    "rawLabelsRewritten": false,
+    "externalNativeBindingRequired": true,
+    "bothOriginalAssetContainersAndManifestQualified": true,
+    "consumedVMMTargetProjection": "LibSwipterm only; complete original two-target package and both containers remain qualified.",
+    "linkProofBeforeVMMRuntime": true,
+    "publishedCoreZIP": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+    "publishedKernelZIP": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+    "commonWorkloadSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+    "commonExpectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+    "samePublishedCoreNotSourceBuiltPairingCore": true
+  },
+  "campaign": {
+    "consumerBuilds": 1,
+    "originalEngineBuilds": 0,
+    "buildJobs": 2,
+    "buildTimeoutSeconds": 180,
+    "prepareOnlyInvocations": 2,
+    "prepareTimeoutEachSeconds": 45,
+    "prepareStartsGuestRuntime": false,
+    "pairedRounds": 35,
+    "warmupPairs": 5,
+    "timedPairs": 30,
+    "plannedRuntimeInvocations": 70,
+    "orders": "Alternating native/VMM; 15 of each order within 30 timed pairs.",
+    "campaignDeadlineSeconds": 600,
+    "invocationTimeoutUpperBoundSeconds": 45,
+    "perInvocationTimeoutCappedToRemainingCampaignBudget": true,
+    "automaticRetry": false,
+    "resumeEntryPoint": false,
+    "failedSampleReplacement": false,
+    "freshSingleUseRootAndNoInheritedSnapshotGuards": true,
+    "successfulCloneRetirement": "Requires owned parent/path/inode/owner marker, passed matching sample and unchanged retained stdout/stderr/time hashes; failed root retained.",
+    "cloneMechanism": "Existing Darwin clonefile(2), with no sparse-image full-copy fallback.",
+    "limits": "Existing 4GiB sampled owned RSS, 2GiB allocated workspace and 6GiB free-disk reserve; start 8GiB free/40 percent memory-pressure free, runtime20 percent; nice19.",
+    "prepareMeasurementScope": "Kernel-reported peak RSS and post-operation allocation/reserve checks, explicitly not continuous sampling.",
+    "fastInvocationPolicy": "Missing live resource sample stops campaign; no replacement. Historical Mac2/0801 timing is not a prediction for this Mac1/0804 run."
+  },
+  "resolvedFinding": {
+    "id": "benchmark-alarm-during-finally",
+    "status": "CLOSED_IN_17ada23a",
+    "originalRisk": "A new asynchronous CampaignDeadline or SIGTERM exception can arrive while unchanged guarded_invoke is already in finally, interrupting its owned descendant reconciliation and resource-summary closure. The adapter catches BaseException but has no secondary cleanup.",
+    "correction": "CampaignWindow defers SIGALRM/SIGTERM exceptions across existing guarded calls; original invoke timeout is capped to remaining budget. The optional existing monitor callback reads pending cancellation and uses the original owned PID/start-time cleanup. Pending cancellation is rethrown after shared finally, including guard errors/fast completion; no following invocation or retirement.",
+    "asynchronousSignalHandlerPerformsProcessDiscoveryOrSignals": false,
+    "defaultCallbackNonePreservesOldCallers": true,
+    "callbackInvalidReturnOrExceptionFailsClosed": true,
+    "latencyScope": "Normally next monitor pass (initial100ms, nominal1s thereafter), plus existing bounded telemetry/cleanup latency; no guarantee of instantaneous cancellation.",
+    "controlsReviewed": "Five actual owner-run pure controls, using fake process/telemetry/signalling endpoints, not native workloads."
+  },
+  "controls": {
+    "initial27ReceiptSHA256": "5b01db3d0edb340baa610a95b8951bbedc1fef1fec2304cfd86d6695603ea448",
+    "initial27NotRerun": true,
+    "initial27ASTIndependentlyEqual": true,
+    "successorActuallyRun": 5,
+    "successorReceiptSHA256": "dae607a04e6ac426668b682d60fefe66dfc330c231535c2c568f0da623b204b9",
+    "successorStderrSHA256": "24aa8d3d6fc9e2ee945c720771def35f49cb1492197b52203e58b50213a50edb",
+    "testSourceSHA256": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606",
+    "result": "Owner receipts report PASS; reviewer inspected source/receipts and AST equality without executing controls."
+  },
+  "collector": {
+    "entryPoint": "Scripts/Runtime/run_runtime_tooling_acceptance.py --benchmark-evidence",
+    "originalNativeAcceptancePathNotInvoked": true,
+    "existingStatistics": "Scripts/CI/analyze_performance_results.py compute_statistics",
+    "formalComparisons": [],
+    "eligibleToChangeRouting": false,
+    "physicalDeviceEvidence": false,
+    "requiresMeasuredRowsAnd5Warmup30TimedPerRoute": true,
+    "scope": "Descriptive host arithmetic measurements for different original kernel/route stacks; not intrinsic mechanism isolation, full engine matrix or physical-device ranking."
+  },
+  "dispatchGuard": {
+    "path": "/Users/m1/builds/hanlin-linux-benchmark-0804-qualification-ff770f81/dispatch_guard.py",
+    "bytes": 6310,
+    "sha256": "df4d0e32cb9fa33e8dfaada98084106bab355d6fd40f5a0f799e250421b58ab4",
+    "macAndSharedScratchBytesMatch": true,
+    "defaultReadOnlyQualification": true,
+    "explicitExecutionSwitch": "--execute-authorized-once",
+    "predicates": "Exact reviewed HEAD and clean worktree, all14 source files versus exact Git blobs, explicit main/driver/shared/spec hashes, original native receipt/binary and input hashes, absent owned campaign workspace and fresh capacity.",
+    "preflightReceiptSHA256": "34872c1f0c2c35bfe7cb97384e07d26a026e688d81d6d0810532e94503a4e90b",
+    "preflightAt": "2026-12-08T16:44:19.622572+00:00",
+    "preflightExecutionRequested": false,
+    "preflightOnlyHistoricalCapacityNotAuthorization": true,
+    "parentAuthorizationAndFreshLiveGuardStillRequired": true
+  },
+  "acceptance": {
+    "nativeCampaignExecutedByReviewer": false,
+    "product": false,
+    "physicalDevice": false,
+    "security": false,
+    "license": false,
+    "distribution": false,
+    "routing": false,
+    "energy": "UNAVAILABLE"
+  },
+  "reviewerOperations": {
+    "sourceAndReceiptReads": true,
+    "ASTParsingOnly": true,
+    "productionValidatorExecution": 0,
+    "tests": 0,
+    "consumerBuilds": 0,
+    "prepareCalls": 0,
+    "runtimeInvocations": 0,
+    "socketOperations": 0,
+    "archiveOperations": 0
+  },
+  "limits": [
+    "Source review is not execution evidence or a cryptographic signature.",
+    "Cancellation controls use fake endpoints; actual campaign must retain its raw operation/resource/cleanup receipts.",
+    "No claim that CPU/RSS/host energy results transfer to iOS/iPadOS.",
+    "The first failed or expired operation must remain failed with raw evidence and no implicit rerun."
+  ]
+}

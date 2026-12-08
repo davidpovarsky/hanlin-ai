@@ -1,0 +1,88 @@
+{
+  "native": {
+    "SDKMetadataSHA256": "1ef81c7be5291250164ce4f6c3a0892c549cc91cf139f00b556e6d3119f3b2f0",
+    "fileMetadata": [
+      {
+        "allocatedBytes": 4096,
+        "inode": 131170710,
+        "logicalBytes": 235,
+        "mode": 292,
+        "mtimeNs": 1796748669207003959,
+        "path": ".hanlin-benchmark-origin.json"
+      },
+      {
+        "allocatedBytes": 14319616,
+        "inode": 131170708,
+        "logicalBytes": 68719476736,
+        "mode": 292,
+        "mtimeNs": 1796748669198623400,
+        "path": "root.ext4"
+      },
+      {
+        "allocatedBytes": 4096,
+        "inode": 131170709,
+        "logicalBytes": 33,
+        "mode": 292,
+        "mtimeNs": 1796748669205513046,
+        "path": "swipterm.json"
+      }
+    ],
+    "imageContentHash": "NOT_COMPUTED; authenticated original archive/import and metadata are retained",
+    "origin": {
+      "purpose": "prepared template; clone into a unique writable root before each invocation",
+      "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334"
+    },
+    "originSHA256": "2118b8e9ccaa9882ad4816e8f8b03503cb0e4e9c6538af4e69eb33eabd550f91",
+    "runtimeStarted": false,
+    "storage": {
+      "allocatedBytes": 14327808,
+      "logicalBytes": 68719477004,
+      "regularFiles": 3
+    }
+  },
+  "vmm": {
+    "SDKMetadataSHA256": "1ef81c7be5291250164ce4f6c3a0892c549cc91cf139f00b556e6d3119f3b2f0",
+    "fileMetadata": [
+      {
+        "allocatedBytes": 4096,
+        "inode": 131170721,
+        "logicalBytes": 334,
+        "mode": 292,
+        "mtimeNs": 1796748669901839193,
+        "path": ".hanlin-benchmark-origin.json"
+      },
+      {
+        "allocatedBytes": 103710720,
+        "inode": 131170719,
+        "logicalBytes": 68719476736,
+        "mode": 292,
+        "mtimeNs": 1796748669884774326,
+        "path": "root.ext4"
+      },
+      {
+        "allocatedBytes": 4096,
+        "inode": 131170720,
+        "logicalBytes": 33,
+        "mode": 292,
+        "mtimeNs": 1796748669894680631,
+        "path": "swipterm.json"
+      }
+    ],
+    "imageContentHash": "NOT_COMPUTED; authenticated original archive/import and metadata are retained",
+    "origin": {
+      "kernel_apk_sha256": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad",
+      "kernel_release": "7.3.8-0-virt",
+      "purpose": "prepare-only VMM template; clone before each invocation",
+      "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+    },
+    "originSHA256": "c9e298454c6c5e2d0bbf0237fa49885c04a7ba135b8565bd07f28be1fa6d94d1",
+    "runtimeStarted": false,
+    "storage": {
+      "allocatedBytes": 103718912,
+      "logicalBytes": 68719477103,
+      "regularFiles": 3
+    }
+  }
+}

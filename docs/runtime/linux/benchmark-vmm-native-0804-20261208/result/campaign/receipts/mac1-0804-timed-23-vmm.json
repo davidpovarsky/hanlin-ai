@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-23-vmm.time.log",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC",
+    "benchmark",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-23-vmm",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt"
+  ],
+  "duration_seconds": 2.143681083000004,
+  "exit": 0,
+  "finished_at": "2026-12-08T16:52:30.303137+00:00",
+  "owned_pid": 81064,
+  "owned_process_group": 81064,
+  "started_at": "2026-12-08T16:52:28.159510+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "68a11d5f9aacb0fdbb2b9efc37f9c1b6f9b177c93d38bd61434e76fd1ebcaafe",
+  "timed_out": false,
+  "timeout_seconds": 45
+}

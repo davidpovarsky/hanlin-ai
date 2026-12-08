@@ -1,0 +1,9 @@
+{
+  "command": [
+    "/usr/bin/memory_pressure"
+  ],
+  "exit": 0,
+  "free_percent": 66,
+  "stderr": "",
+  "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 253481 \nPages purgeable: 534 \nPages purged: 179696631 \n\nSwap I/O:\nSwapins: 42407158 \nSwapouts: 51074441 \n\nPage Q counts:\nPages active: 142751 \nPages inactive: 272452 \nPages speculative: 10184 \nPages throttled: 0 \nPages wired down: 181689 \n\nCompressor Stats:\nPages used by compressor: 154491 \nPages decompressed: 2881258090 \nPages compressed: 4200925637 \n\nFile I/O:\nPageins: 2686436568 \nPageouts: 10854301 \n\nSystem-wide memory free percentage: 66%\n"
+}

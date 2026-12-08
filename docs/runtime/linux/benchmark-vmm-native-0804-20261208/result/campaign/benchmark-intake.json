@@ -1,0 +1,128 @@
+{
+  "campaignID": "hanlin-linux-benchmark-0804-ff770f81",
+  "comparisons": [],
+  "matrix": [
+    {
+      "cacheState": "warm",
+      "concurrency": 1,
+      "consumer": "swipterm-upstream",
+      "engineID": "swipterm-native",
+      "id": "native-0804-host-shell-sum10000",
+      "measurementClass": "short",
+      "variant": "upstream",
+      "workloadID": "shell-sum10000"
+    },
+    {
+      "cacheState": "warm",
+      "concurrency": 1,
+      "consumer": "swipterm-upstream",
+      "engineID": "swipterm-vmm",
+      "id": "vmm-0804-host-shell-sum10000",
+      "measurementClass": "short",
+      "variant": "upstream",
+      "workloadID": "shell-sum10000"
+    }
+  ],
+  "observations": [
+    {
+      "build": {
+        "artifactSHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+        "buildID": "published0804-native",
+        "configuration": "Release",
+        "product": "swipterm-upstream",
+        "sourceSHA": "7d3fe2d8068a13476256ff5cb82277572e157d56",
+        "variant": "upstream"
+      },
+      "clock": "monotonic",
+      "collector": "existing POC launcher + preserved paired helpers + time-l",
+      "engine": {
+        "binarySHA256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+        "id": "swipterm-native",
+        "kernelSHA256": "6ec3818bddc8e692ba7e4264375b3eea301c3fcabbe9cec1173f8538bd142eb1",
+        "kernelVersion": "6.12.120-swipterm",
+        "provenanceKind": "upstream-git",
+        "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "rootfsVersion": "Alpine3.25.0-aarch64",
+        "sourceSHA": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+        "sourceURL": "https://github.com/swipt-automation/SwiptermKit.git",
+        "version": "0.2.2026120804"
+      },
+      "environment": {
+        "architecture": "arm64",
+        "deviceIdentitySHA256": "ab406b9ec1196db19a733173a91cb9828521061c89dd4ecb576b7031a2eddb49",
+        "hardwareModel": "Mac14,12",
+        "kind": "host",
+        "osVersion": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+        "platform": "macOS",
+        "toolchain": "Xcode 27.0\nBuild version 27A266a\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+      },
+      "evidenceKind": "raw-execution",
+      "id": "native-0804-host-shell-sum10000",
+      "independentInvocations": true,
+      "rawSamples": {
+        "bytes": 172737,
+        "path": "receipts/native-samples.jsonl",
+        "sha256": "98d928987846bf7b0b3b263b247264d06001a555ceabc95bc1699e18fc510743"
+      },
+      "status": "EXECUTED",
+      "workload": {
+        "argumentsSHA256": "f691086ab2821ae21433323ee02c092daa7b103a76ac0e47fe2164f610ad8bf2",
+        "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+        "id": "shell-sum10000",
+        "inputSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+        "version": "existing-shared-contract-v1"
+      }
+    },
+    {
+      "build": {
+        "artifactSHA256": "ab8dcdef8ebbf70271b9da80bccc90b757aa690532f7aa0ee3d4587bedda7d53",
+        "buildID": "published0804-vmm",
+        "configuration": "Release",
+        "product": "swipterm-upstream",
+        "sourceSHA": "17ada23a476757a50d21fab56912ec35a18dd911",
+        "variant": "upstream"
+      },
+      "clock": "monotonic",
+      "collector": "existing POC launcher + preserved paired helpers + time-l",
+      "engine": {
+        "binarySHA256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+        "id": "swipterm-vmm",
+        "kernelSHA256": "d2d937d4a37ba0684f91a39432440c29e750eff4057fafe17985388820a114ea",
+        "kernelVersion": "7.3.8-0-virt",
+        "provenanceKind": "upstream-git",
+        "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "rootfsVersion": "Alpine3.25.0-aarch64",
+        "sourceSHA": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+        "sourceURL": "https://github.com/swipt-automation/SwiptermKit.git",
+        "version": "0.2.2026120804"
+      },
+      "environment": {
+        "architecture": "arm64",
+        "deviceIdentitySHA256": "ab406b9ec1196db19a733173a91cb9828521061c89dd4ecb576b7031a2eddb49",
+        "hardwareModel": "Mac14,12",
+        "kind": "host",
+        "osVersion": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+        "platform": "macOS",
+        "toolchain": "Xcode 27.0\nBuild version 27A266a\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+      },
+      "evidenceKind": "raw-execution",
+      "id": "vmm-0804-host-shell-sum10000",
+      "independentInvocations": true,
+      "rawSamples": {
+        "bytes": 181730,
+        "path": "receipts/vmm-samples.jsonl",
+        "sha256": "4dd3aa014dfb0de9d4caea78cc577dce66fc18aea974406d45020cf36fef47b2"
+      },
+      "status": "EXECUTED",
+      "workload": {
+        "argumentsSHA256": "f691086ab2821ae21433323ee02c092daa7b103a76ac0e47fe2164f610ad8bf2",
+        "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+        "id": "shell-sum10000",
+        "inputSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+        "version": "existing-shared-contract-v1"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceSHA": "17ada23a476757a50d21fab56912ec35a18dd911"
+}

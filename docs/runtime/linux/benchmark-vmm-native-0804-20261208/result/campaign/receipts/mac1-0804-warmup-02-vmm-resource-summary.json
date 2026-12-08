@@ -1,0 +1,37 @@
+{
+  "known_descendants": {
+    "80578": {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-02-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80577,
+      "pid": 80578,
+      "ppid": 80577,
+      "rss_bytes": 296910848,
+      "started": "Tue Dec 8 17:51:18 2026"
+    }
+  },
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-02-vmm.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-02-vmm /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+    "pgid": 80577,
+    "pid": 80577,
+    "ppid": 80209,
+    "rss_bytes": 1081344,
+    "started": "Tue Dec 8 17:51:18 2026"
+  },
+  "reason": null,
+  "samples": 2,
+  "samples_sha256": "7ce8740d6c1158cb40bb32b09b6f2375ba19af4f64044d81e6fee2dbf4d4bbc6",
+  "thread_closed": true
+}

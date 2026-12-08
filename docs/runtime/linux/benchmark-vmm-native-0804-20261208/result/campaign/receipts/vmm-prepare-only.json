@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/vmm-prepare-only.time.log",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC",
+    "prepare",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/inputs/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/inputs/linux-virt-7.3.8-r0.apk",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/templates/vmm"
+  ],
+  "duration_seconds": 0.696730542000001,
+  "exit": 0,
+  "finished_at": "2026-12-08T16:51:10.051022+00:00",
+  "owned_pid": 80518,
+  "owned_process_group": 80518,
+  "started_at": "2026-12-08T16:51:09.354324+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5858c74407197544b5e35a33c7be7fb81d5d7d60b784af8ba86fa917f444e244",
+  "timed_out": false,
+  "timeout_seconds": 45
+}

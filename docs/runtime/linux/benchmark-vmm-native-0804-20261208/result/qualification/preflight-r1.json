@@ -1,0 +1,92 @@
+{
+  "arbitraryJobCountOrIdleGate": false,
+  "at": "2026-12-08T16:44:19.622572+00:00",
+  "campaignWorkspaceAbsent": true,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-source-ff770f81/Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+    "--spec",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-source-ff770f81/docs/runtime/linux/benchmark-vmm-native-0804-20261208/spec.json",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81"
+  ],
+  "dispatchGuardSHA256": "df4d0e32cb9fa33e8dfaada98084106bab355d6fd40f5a0f799e250421b58ab4",
+  "eligibleToChangeRouting": false,
+  "executeAuthorizedOnceRequested": false,
+  "freeDiskBytes": 66195632128,
+  "inputFilesSHA256": {
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+    "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/linux-virt-7.3.8-r0.apk": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad"
+  },
+  "memoryPressure": {
+    "command": [
+      "/usr/bin/memory_pressure"
+    ],
+    "exit": 0,
+    "free_percent": 66,
+    "stderr": "",
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 339979 \nPages purgeable: 522 \nPages purged: 179696627 \n\nSwap I/O:\nSwapins: 42407146 \nSwapouts: 51074441 \n\nPage Q counts:\nPages active: 157926 \nPages inactive: 172475 \nPages speculative: 7602 \nPages throttled: 0 \nPages wired down: 181647 \n\nCompressor Stats:\nPages used by compressor: 155419 \nPages decompressed: 2881255405 \nPages compressed: 4200925637 \n\nFile I/O:\nPageins: 2686316392 \nPageouts: 10854301 \n\nSystem-wide memory free percentage: 66%\n"
+  },
+  "nativeIdentityBinding": {
+    "actualPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "actualProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "actualRelease": "0.2.2026120804",
+    "behavioralUseOfRevisionLiteral": false,
+    "binarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+    "consumedReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "historicalHarnessRevisionLiteral": "3ddefa0506f162e45c7191497f959726c9530334",
+    "literalDataflow": [
+      "prepare origin metadata only",
+      "benchmark result metadata only",
+      "separate soak result metadata; mode not invoked"
+    ],
+    "literalOccurrences": [
+      {
+        "line": 201,
+        "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+      },
+      {
+        "line": 273,
+        "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+      },
+      {
+        "line": 377,
+        "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+      }
+    ],
+    "mainSHA256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "rawLabelsRewritten": false,
+    "rootfsGuardPreserved": true,
+    "schema": 1,
+    "selection": "original .native(.swipterm); exact linked bytes, not the historical metadata label",
+    "singleUseRootGuardPreserved": true,
+    "status": "EXTERNALLY_AUTHENTICATED_0804_WITH_RETAINED_HISTORICAL_LABEL"
+  },
+  "nativeProcessesObserved": [],
+  "physicalDeviceAcceptance": false,
+  "processObservationExitCode": 0,
+  "qualificationActionsReadOnly": true,
+  "reviewedControllerCommit": "17ada23a476757a50d21fab56912ec35a18dd911",
+  "schema": 1,
+  "sourceDependencyCount": 14,
+  "sourceFilesSHA256": {
+    "Scripts/CI/analyze_performance_results.py": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+    "Scripts/Runtime/linux-poc/Fixtures/shell-sum.expected.txt": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+    "Scripts/Runtime/linux-poc/Fixtures/shell-sum.sh": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+    "Scripts/Runtime/linux-poc/benchmark-contract.json": "ee73fc5546400371375072548267616d2eafcf4baa3492db22ac8010b7970208",
+    "Scripts/Runtime/linux-poc/candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "Scripts/Runtime/linux-poc/run_poc.py": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+    "Scripts/Runtime/linux-poc/vmm/Package.swift": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7",
+    "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift": "4441659d2c73c8862e20835346cc2512b678839a880402c6f2b7e33e949c5e30",
+    "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb",
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "Scripts/Runtime/run_runtime_tooling_acceptance.py": "17370e385de5857650794b8b67ab9d5b11e3a444fdb710ec5959a65c6f31bbc1",
+    "Scripts/Runtime/runtime_benchmark_evidence.py": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51",
+    "docs/runtime/linux/benchmark-host-paired/commands/resume-same-host-benchmark.py": "78bc087ee8385018ec982b69b1cce8701581cb83d64e552632536b0cf6075eeb",
+    "docs/runtime/linux/benchmark-vmm-native-0804-20261208/spec.json": "2380866117d0e51e108c07e2887ea0d172318d7e3d0a6c4f6dcd4d85d91bdbdd"
+  },
+  "status": "READY_FOR_ROOT_AUTHORIZED_SINGLE_CAMPAIGN"
+}

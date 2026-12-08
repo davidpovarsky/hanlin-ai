@@ -1,0 +1,37 @@
+{
+  "known_descendants": {
+    "80787": {
+      "command": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+      "pgid": 80786,
+      "pid": 80787,
+      "ppid": 80786,
+      "rss_bytes": 161185792,
+      "started": "Tue Dec 8 17:51:50 2026"
+    }
+  },
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/usr/bin/time -l -o /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-11-native.time.log /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC benchmark /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-native /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh /Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt",
+    "pgid": 80786,
+    "pid": 80786,
+    "ppid": 80209,
+    "rss_bytes": 1081344,
+    "started": "Tue Dec 8 17:51:50 2026"
+  },
+  "reason": null,
+  "samples": 1,
+  "samples_sha256": "0ccba92029c7835caa7d00e51d0e8558ff3ad38219abcd926a08eb727369bb7e",
+  "thread_closed": true
+}
