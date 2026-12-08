@@ -418,7 +418,7 @@
   },
   "native_poc": {
     "status": "EXECUTED_PASS",
-    "scope": "Recorded original-runtime macOS host phases only; not full original POC acceptance",
+    "scope": "Canonical R5 standalone original-runtime macOS native probe phase all; all recorded checks executed and passed",
     "production_integrated": false,
     "nativeAcceptanceVerified": false,
     "distributionApproved": false,
@@ -431,15 +431,14 @@
       "xcode_build": "27A266a",
       "swift": "6.4"
     },
-    "final_phase": "concurrency_only",
+    "final_phase": "all",
     "final_binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
-    "final_run_seconds": 0.84274925,
-    "final_max_rss_bytes": 186564608,
-    "final_peak_footprint_bytes": 158663736,
+    "final_run_seconds": 2.42663375,
+    "final_max_rss_bytes": 195510272,
+    "final_peak_footprint_bytes": 167248952,
     "evidence_root": "Scripts/Runtime/linux-poc/evidence/20261208",
     "measurement_limit": "Short host-process diagnostic observations, not a controlled cross-engine or physical-device benchmark",
     "not_claimed": [
-      "full same-run final suite",
       "separate stdout stderr",
       "outbound network policy",
       "sustained load stability",
@@ -447,8 +446,11 @@
       "multiple native kernel instances",
       "complete producer reconstruction",
       "Hanlin integration",
-      "iOS physical acceptance"
-    ]
+      "iOS physical acceptance",
+      "full Hanlin/device acceptance"
+    ],
+    "canonical_run": "R5",
+    "canonical_full_native_probe_passed": true
   },
   "technical_constraints": {
     "global_native_runtime_limit": 1,
