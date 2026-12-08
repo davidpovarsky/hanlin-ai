@@ -1,0 +1,533 @@
+--- original1853/run_phase.py
++++ source59/controller/run_phase.py
+@@ -1,24 +1,31 @@
+ """Frozen original component gate; explicit one-shot phases, no implicit simulator use."""
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+-root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-metadata04-generation01";fixture=root/"fixture"
++root=Path("/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01")
++controller=root/"controller";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+-ap.add_argument("--attempt",choices=["01","02","03","04"],default="01")
++ap.add_argument("--attempt",choices=["01"],default="01")
+ ap.add_argument("--prepare-result-sha256")
+ args=ap.parse_args()
+-assert (args.phase,args.attempt) in {("prepare","04"),("generate","01")},"Only prepare04 or generate01 is in this controller scope"
+-assert cfg["sourceCommit"]=="af437518b474f38bacec7325d0fc888d1b79483c" and cfg["owner"]=="/root/miniapps_share"
++assert (args.phase,args.attempt) in {("prepare","01"),("generate","01")},"Only first original source preparation or generation is in scope"
++assert args.device_id is None,"No device phase is admitted"
++assert cfg["nativeBuildAuthorized"] is False and cfg["nativeTestAuthorized"] is False
++assert cfg["preparationAuthorized"] if args.phase=="prepare" else cfg["projectGenerationAuthorized"],"Source-only phase remains unadmitted"
++assert cfg["sourceCommit"]=="e16e1618d059975aafb97f210b173d04c41d9c43" and cfg["owner"]=="/root/shortcuts_source"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+ for row in cfg["controllerFiles"]:
+  assert sha(controller/row["path"])==row["sha256"],row["path"]
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+ for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+- p=fixture/row["path"];assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
++ p=fixture/row["path"]
++ assert p.is_relative_to(fixture) and ".." not in p.parts and p.is_file() and not p.is_symlink(),row["path"]
++ assert p.stat().st_mode & 0o777==int(row["mode"],8),row["path"]
++ assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
++assert sha(fixture/"SOURCE_MANIFEST.json")==cfg["sourceManifestSHA256"]
+ def verify_external_inputs():
+  identity=json.loads((fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json").read_text())
+  assert identity["consumerSourceCommit"]==cfg["sourceCommit"]
+@@ -48,71 +55,75 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-metadata_prepare=args.phase=="prepare" and args.attempt=="04"
+-project_generate=args.phase=="generate" and args.attempt=="01"
+-if args.phase=="generate":assert project_generate,"Only the reviewed first project-generation attempt is admitted"
+-metadata_policy=cfg.get("metadataOnlyPreparation") if metadata_prepare or project_generate else None
+-generation_policy=cfg.get("projectOnlyGeneration") if project_generate else None
+-generation_project=fixture/"host/HanlinRequestFileLab.xcodeproj"
+-def verify_existing_prepare_copies():
+- if not (metadata_prepare or project_generate):return True
+- assert metadata_policy["phase"]=="prepare" and metadata_policy["attempt"]=="04"
+- assert metadata_policy["maximumIncrementBytes"]==16*1024**2
+- inventory_path=root/metadata_policy["inventoryPath"]
+- assert not inventory_path.is_symlink() and sha(inventory_path)==metadata_policy["inventorySHA256"]
+- inventory=json.loads(inventory_path.read_text())
+- assert inventory["sourceCommit"]==cfg["sourceCommit"] and inventory["owner"]==cfg["owner"]
+- assert inventory["nativePrepareStarted"] is False and inventory["newCopyBytesRequired"]==0
+- rows=inventory["records"]
+- assert len(rows)==metadata_policy["expectedFiles"]==353
+- assert sum(row["bytes"] for row in rows)==metadata_policy["expectedExistingBytes"]==102045596
+- assert len({row["destination"] for row in rows})==len(rows)
+- for row in rows:
+-  assert row["state"]=="EXISTING_BYTE_MODE_IDENTICAL" and row["destinationExists"] is True
+-  destination=Path(row["destination"]);source=Path(row["source"])
+-  assert destination.is_relative_to(root) and ".." not in destination.parts
+-  for path in (source,destination):
+-   assert path.is_file() and not path.is_symlink() and path.stat().st_size==row["bytes"]
+-   assert path.stat().st_mode & 0o777==row["sourceMode"]
+-   assert sha(path)==row["sha256"]
+- return True
+-assert verify_existing_prepare_copies(),"Prepared copy inventory changed; no metadata-only admission"
++source_prepare=args.phase=="prepare"
++project_generate=args.phase=="generate"
++phase_policy=cfg["sourcePreparation"] if source_prepare else cfg["projectOnlyGeneration"]
++assert phase_policy["phase"]==args.phase and phase_policy["attempt"]=="01"
++assert phase_policy["maximumIncrementBytes"]==({"prepare":512*1024**2,"generate":16*1024**2}[args.phase])
++generation_project=fixture/"host/HanlinSchemaQuotaLab.xcodeproj"
++prepared_path=root/"PREPARED_INPUTS.json"
+ generation_preparation_sha=None;generation_prepared_sha=None
+-if project_generate:
+- assert generation_policy["phase"]=="generate" and generation_policy["attempt"]=="01"
+- assert generation_policy["maximumIncrementBytes"]==16*1024**2
+- assert generation_policy["requiredPreparationResult"]=="execution-prepare04/RESULT.json"
++projection=json.loads((fixture/"PROJECTION.json").read_text())
++reuse=json.loads((fixture/"provenance/REUSED_ORIGINAL_TARGETS.json").read_text())
++def verify_prepared_inputs():
++ assert prepared_path.is_file() and not prepared_path.is_symlink()
++ prepared=json.loads(prepared_path.read_text())
++ assert prepared["status"]=="EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER"
++ assert prepared["sourceCommit"]==cfg["sourceCommit"] and prepared["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
++ assert prepared["freshOriginalSwiftFiles"]==cfg["freshOriginalSwiftFiles"]==104
++ assert prepared["sourceOriginalSwiftFilesPresent"]==cfg["expectedOriginalSwiftInputs"]==160
++ assert set(prepared["reusedWholeTargets"])==set(cfg["reusedWholeTargets"])==set(reuse["unchangedSourceTrees"])
++ assert len(prepared["reusedInputFiles"])==cfg["expectedReusedInputFiles"]==27
++ assert prepared["originalCacheMutations"]==0 and prepared["nativeTestsExecuted"]==0
++ assert prepared["originalArchive"]==projection["retainedArchive"]
++ assert prepared["removedObjects"]==["HanlinMiniAppCore.o"]
++ producer_path=Path(cfg["originalPreparedInputsPath"])
++ assert producer_path.is_file() and not producer_path.is_symlink()
++ assert sha(producer_path)==cfg["originalPreparedInputsSHA256"]
++ producer=json.loads(producer_path.read_text())
++ expected={name:value for name,value in producer["retainedObjects"].items() if name!="HanlinMiniAppCore.o"}
++ assert len(producer["retainedObjects"])==113 and len(expected)==112
++ assert prepared["retainedObjects"]==expected
++ archive=prepared["retainedArchive"];archive_path=Path(archive["path"])
++ assert archive_path==root/"RetainedOriginalDependencies-112.a"
++ assert archive_path.is_file() and not archive_path.is_symlink()
++ assert archive_path.stat().st_size==archive["bytes"] and sha(archive_path)==archive["sha256"]
++ assert sha(Path(projection["retainedArchive"]["sourcePath"]))==projection["retainedArchive"]["sourceSHA256"]
++ assert {row["module"] for row in prepared["excludedFreshModuleFiles"]}=={"HanlinMiniAppCore"}
++ for name in cfg["freshWholeTargets"]:
++  assert not (root/"RetainedModules"/(name+".swiftmodule")).exists()
++  assert name+".o" not in prepared["retainedObjects"]
++ return prepared
++if source_prepare:
++ assert not prepared_path.exists() and not prepared_path.is_symlink(),"Preserve any previous preparation"
++ assert not (root/"RetainedModules").exists() and not (root/"RetainedModules").is_symlink()
++ assert not (root/"RetainedOriginalDependencies-112.a").exists() and not (root/"RetainedOriginalDependencies-112.a").is_symlink()
++ assert args.prepare_result_sha256 is None,"Preparation never consumes a fabricated successor receipt"
++else:
++ assert phase_policy["requiredPreparationResult"]=="execution-prepare01/RESULT.json"
+  assert re.fullmatch(r"[0-9a-f]{64}",args.prepare_result_sha256 or ""),"An exact accepted preparation receipt hash is required"
+- preparation_path=root/generation_policy["requiredPreparationResult"]
++ assert args.prepare_result_sha256==cfg["acceptedPreparationResultSHA256"],"Generation requires separately accepted actual preparation"
++ preparation_path=root/phase_policy["requiredPreparationResult"]
+  assert preparation_path.is_file() and not preparation_path.is_symlink()
+- assert sha(preparation_path)==args.prepare_result_sha256,"Preparation receipt changed"
++ assert sha(preparation_path)==args.prepare_result_sha256
+  preparation=json.loads(preparation_path.read_text())
+  assert preparation["owner"]==cfg["owner"] and preparation["sourceCommit"]==cfg["sourceCommit"]
+- assert preparation["phase"]=="prepare" and preparation["attempt"]=="04"
++ assert preparation["phase"]=="prepare" and preparation["attempt"]=="01"
+  assert preparation["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
+- assert preparation["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
+- assert preparation["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
++ assert preparation["sourceManifestSHA256"]==cfg["sourceManifestSHA256"] and preparation["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
+  assert preparation["originalSourceUnchanged"] is True and preparation["cachedInputsUnchanged"] is True
+- assert preparation["metadataOnlyPreparation"] is True and preparation["metadataPostflightPassed"] is True
+- assert preparation["metadataIncrementCapBytes"]==16*1024**2 and preparation["metadataReusedCopyCount"]==353
++ assert preparation["sourcePreparation"] is True and preparation["phasePostflightPassed"] is True
++ assert preparation["phaseIncrementCapBytes"]==512*1024**2
+  assert preparation["guardianExit"]==0 and preparation["ownGroupObserved"]=="ABSENT_ESRCH"
+  assert preparation["guardianGroupObserved"]=="ABSENT_ESRCH" and preparation["privateSpecRemoved"] is True
+- assert not preparation["errors"]
++ assert not preparation["errors"] and preparation["nativeTestsExecuted"]==0
+  guard=preparation["guardianResult"]
+  for key in ("owner","sourceCommit","phase","runUUID"):assert guard[key]==preparation[key],key
+  assert guard["childReturnCode"]==0 and guard["status"]=="CHILD_FINISHED_GROUP_ABSENT"
+  assert guard["finalGroupState"]=="ABSENT_ESRCH" and guard.get("terminationReason") is None
+  assert not guard.get("signals") and not guard.get("error")
+- prepared_path=root/"PREPARED_INPUTS.json"
+- assert prepared_path.is_file() and not prepared_path.is_symlink()
+- assert sha(prepared_path)==preparation["metadataPreparedInputsSHA256"]
+- prepared=json.loads(prepared_path.read_text())
+- assert prepared["status"]=="EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER"
+- assert prepared["sourceCommit"]==cfg["sourceCommit"] and prepared["producerSourceCommit"]==cfg["producerSourceCommit"]
+- assert prepared["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
+- assert prepared["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
+- assert prepared["freshOriginalSwiftFiles"]==87 and prepared["sourceOriginalSwiftFilesPresent"]==147
+- assert len(prepared["reusedInputFiles"])==32 and len(prepared["copyActions"])==353
++ assert sha(prepared_path)==preparation["preparedInputsSHA256"]
++ verify_prepared_inputs()
+  assert not generation_project.exists() and not generation_project.is_symlink(),"First generated project must be absent"
+  generation_preparation_sha=sha(preparation_path);generation_prepared_sha=sha(prepared_path)
+ phase=root/("execution-"+args.phase+args.attempt);phase.mkdir(exist_ok=False)
+@@ -131,17 +142,12 @@
+  "minimumMarginBytes":4*1024**3
+ },indent=2)+"\n")
+ own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
+-metadata_baseline_bytes=pre["ownAllocatedBytes"] if metadata_prepare else None
+-metadata_increment_bytes=metadata_policy["maximumIncrementBytes"] if metadata_prepare else None
+-generation_baseline_bytes=pre["ownAllocatedBytes"] if project_generate else None
+-generation_increment_bytes=generation_policy["maximumIncrementBytes"] if project_generate else None
++phase_baseline_bytes=pre["ownAllocatedBytes"]
++phase_increment_bytes=phase_policy["maximumIncrementBytes"]
+ def remaining_phase_increment(sample):
+- if project_generate:return max(0,generation_increment_bytes-max(0,sample["ownAllocatedBytes"]-generation_baseline_bytes))
+- if not metadata_prepare:return own_cap-sample["ownAllocatedBytes"]
+- return max(0,metadata_increment_bytes-max(0,sample["ownAllocatedBytes"]-metadata_baseline_bytes))
+-def verify_metadata_growth(sample):
+- if metadata_prepare:assert sample["ownAllocatedBytes"]-metadata_baseline_bytes<=metadata_increment_bytes,"METADATA_PREPARE_16_MIB_GROWTH_CAP"
+- if project_generate:assert sample["ownAllocatedBytes"]-generation_baseline_bytes<=generation_increment_bytes,"PROJECT_GENERATE_16_MIB_GROWTH_CAP"
++ return max(0,phase_increment_bytes-max(0,sample["ownAllocatedBytes"]-phase_baseline_bytes))
++def verify_phase_growth(sample):
++ assert sample["ownAllocatedBytes"]-phase_baseline_bytes<=phase_increment_bytes,"ORIGINAL_PHASE_INCREMENT_CAP"
+ assert pre["ownAllocatedBytes"]<own_cap
+ assert pre["freeBytes"] >= remaining_phase_increment(pre)+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+@@ -155,32 +161,18 @@
+  "minimumMarginBytes":4*1024**3
+ },indent=2)+"\n")
+ assert fresh["ownAllocatedBytes"]<own_cap
+-verify_metadata_growth(fresh)
++verify_phase_growth(fresh)
+ assert fresh["freeBytes"] >= remaining_phase_increment(fresh)+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+-assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+-(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"metadataOnlyPreparation":metadata_prepare,"metadataBaselineBytes":metadata_baseline_bytes,"metadataIncrementCapBytes":metadata_increment_bytes,"admittedRemainingIncrementBytes":remaining_phase_increment(fresh),"projectOnlyGeneration":project_generate,"generationBaselineBytes":generation_baseline_bytes,"generationIncrementCapBytes":generation_increment_bytes,"generationPreparationResultSHA256":generation_preparation_sha,"generationPreparedInputsSHA256":generation_prepared_sha},indent=2)+"\n")
+-xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+-common=[xcode,"-project",str(fixture/"host/HanlinRequestFileLab.xcodeproj"),"-scheme","HanlinRequestFileLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","1","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+-if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+-elif args.phase=="generate":
++assert swap_growth<=cfg["maximumNewSwapoutBytes"],"Active swap-out burst exceeds bounded admission"
++(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"sourcePreparation":source_prepare,"projectOnlyGeneration":project_generate,"phaseBaselineBytes":phase_baseline_bytes,"phaseIncrementCapBytes":phase_increment_bytes,"admittedRemainingIncrementBytes":remaining_phase_increment(fresh),"generationPreparationResultSHA256":generation_preparation_sha,"generationPreparedInputsSHA256":generation_prepared_sha},indent=2)+"\n")
++if args.phase=="prepare":
++ argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
++else:
+  assert (root/"PREPARED_INPUTS.json").exists()
+  argv=["/opt/homebrew/bin/xcodegen","generate","--spec",str(fixture/"host/project.yml"),"--project",str(fixture/"host")];cwd=fixture/"host";budget=30
+-elif args.phase=="build":
+- assert cfg["nativeBuildAuthorized"] is True,"Native build remains unadmitted"
+- assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRequestFileLab.xcodeproj").exists()
+- argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=600
+-else:
+- assert cfg["nativeBuildAuthorized"] is True,"Native test remains unadmitted"
+- assert args.device_id,"No implicit device ownership"
+- lease=json.loads((root/"DEVICE_HANDOFF.json").read_text())
+- assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True
+- assert lease.get("postTestLifecycleApproved") is True,"No test phase until explicit own test-host termination/retention review"
+- gate=json.loads((root/"BUILD_ADMISSION.json").read_text())
+- assert gate["sourceCommit"]==cfg["sourceCommit"] and gate["packageIdentitiesVerified"] and gate["singleImageLinkMapsVerified"] and gate["resourcesVerified"]
+- argv=[common[0],"test-without-building",*common[1:],"-destination","platform=iOS Simulator,id="+args.device_id,"-resultBundlePath",str(phase/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1","-only-testing:HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests"];cwd=fixture/"host";budget=240
+ env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode_27.2.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"
+ run=str(uuid.uuid4());start=clock()
+ spec={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"phase":args.phase,"runUUID":run,"argv":argv,"cwd":str(cwd),"logPath":str(phase/"native.log"),"env":env,"budgetSeconds":budget,"startClock":start,"deadlineClock":start+budget}
+@@ -213,12 +205,13 @@
+    try:
+     measure=probe();resources.append(measure)
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
+-    verify_metadata_growth(measure)
+-    if metadata_prepare or project_generate:assert measure["freeBytes"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,"BOUNDED_PHASE_REMAINING_INCREMENT_MARGIN"
++    verify_phase_growth(measure)
++    assert measure["freeBytes"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,"BOUNDED_PHASE_REMAINING_INCREMENT_MARGIN"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
++    assert measure["availablePagesEstimateBytes"]>=cfg["minimumObservedAvailablePagesEstimateBytes"],"OBSERVED_AVAILABLE_RAM"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+-    assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"ACTIVE_SWAPOUT_GROWTH"
++    assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=cfg["maximumNewSwapoutBytes"],"ACTIVE_SWAPOUT_GROWTH"
+    except BaseException as exc:
+     errors.append(type(exc).__name__+": "+str(exc))
+     if not abort_sent:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush();abort_sent=True
+@@ -262,63 +255,38 @@
+  else:errors.append("Private environment spec retained: guardian/native/worker closure not proven")
+  source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+  for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+-  p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"]
++  p=fixture/row["path"]
++  source_ok=source_ok and p.is_relative_to(fixture) and ".." not in p.parts and p.is_file() and not p.is_symlink() and p.stat().st_size==row["bytes"] and p.stat().st_mode & 0o777==int(row["mode"],8) and sha(p)==row["sha256"]
++ source_ok=source_ok and sha(fixture/"SOURCE_MANIFEST.json")==cfg["sourceManifestSHA256"]
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- metadata_postflight_ok=not metadata_prepare
+- metadata_prepared_sha=None;metadata_reused_copy_count=None
+- if metadata_prepare:
+-  try:
+-   assert verify_existing_prepare_copies()
+-   inventory=json.loads((root/metadata_policy["inventoryPath"]).read_text())
+-   expected={row["destination"]:row["sha256"] for row in inventory["records"]}
+-   prepared_path=root/"PREPARED_INPUTS.json"
+-   prepared=json.loads(prepared_path.read_text())
+-   actions=prepared["copyActions"]
+-   assert len(actions)==len(expected)==353
+-   assert {row["path"] for row in actions}==set(expected)
+-   for action in actions:
+-    assert action["action"]=="REUSED_EXISTING_IDENTICAL","Unexpected artifact copy in metadata-only phase"
+-    assert action["sha256"]==expected[action["path"]]
+-   metadata_prepared_sha=sha(prepared_path);metadata_reused_copy_count=len(actions)
+-   post=probe();resources.append(post)
+-   assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
+-   verify_metadata_growth(post)
+-   assert post["freeBytes"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,"POSTFLIGHT_METADATA_MARGIN"
+-   assert post["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
+-   assert post["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_RAM"
+-   assert post["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"POSTFLIGHT_OWN_RSS_CAP"
+-   assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=64*1024**2,"POSTFLIGHT_SWAPOUT_GROWTH"
+-   metadata_postflight_ok=True
+-  except BaseException as exc:errors.append("Metadata preparation postflight: "+type(exc).__name__+": "+str(exc))
+- generation_postflight_ok=not project_generate
+- generation_output_rows=None
+- if project_generate:
+-  try:
+-   assert verify_existing_prepare_copies()
+-   assert sha(root/generation_policy["requiredPreparationResult"])==generation_preparation_sha
+-   assert sha(root/"PREPARED_INPUTS.json")==generation_prepared_sha
++ phase_postflight_ok=False;prepared_sha=None;generation_output_rows=None
++ try:
++  prepared=verify_prepared_inputs();prepared_sha=sha(prepared_path)
++  if project_generate:
++   assert sha(root/phase_policy["requiredPreparationResult"])==generation_preparation_sha
++   assert prepared_sha==generation_prepared_sha
+    assert generation_project.is_dir() and not generation_project.is_symlink()
+-   expected={"project.pbxproj","project.xcworkspace/contents.xcworkspacedata","xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme"}
++   expected={"project.pbxproj","project.xcworkspace/contents.xcworkspacedata","xcshareddata/xcschemes/HanlinSchemaQuotaLab.xcscheme"}
+    paths=list(generation_project.rglob("*"))
+    assert all(not path.is_symlink() for path in paths),"Generated project must not contain links"
+    files=[path for path in paths if path.is_file()]
+-   assert {path.relative_to(generation_project).as_posix() for path in files}==expected,"Unexpected generated project file set"
+-   assert sum(path.stat().st_size for path in files)<=generation_increment_bytes,"Generated files exceed the phase budget"
++   assert {path.relative_to(generation_project).as_posix() for path in files}==expected
++   assert sum(path.stat().st_size for path in files)<=phase_increment_bytes
+    generation_output_rows=[{"path":path.relative_to(fixture).as_posix(),"bytes":path.stat().st_size,"sha256":sha(path)} for path in sorted(files)]
+-   post=probe();resources.append(post)
+-   assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
+-   verify_metadata_growth(post)
+-   assert post["freeBytes"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,"POSTFLIGHT_GENERATION_MARGIN"
+-   assert post["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
+-   assert post["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_RAM"
+-   assert post["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"POSTFLIGHT_OWN_RSS_CAP"
+-   assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=64*1024**2,"POSTFLIGHT_SWAPOUT_GROWTH"
+-   generation_postflight_ok=True
+-  except BaseException as exc:errors.append("Project generation postflight: "+type(exc).__name__+": "+str(exc))
+- final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"metadataOnlyPreparation":metadata_prepare,"metadataBaselineBytes":metadata_baseline_bytes,"metadataIncrementCapBytes":metadata_increment_bytes,"metadataPostflightPassed":metadata_postflight_ok,"metadataPreparedInputsSHA256":metadata_prepared_sha,"metadataReusedCopyCount":metadata_reused_copy_count,"projectOnlyGeneration":project_generate,"generationBaselineBytes":generation_baseline_bytes,"generationIncrementCapBytes":generation_increment_bytes,"generationPreparationResultSHA256":generation_preparation_sha,"generationPreparedInputsSHA256":generation_prepared_sha,"generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and metadata_postflight_ok and generation_postflight_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++  post=probe();resources.append(post)
++  assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
++  verify_phase_growth(post)
++  assert post["freeBytes"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,"POSTFLIGHT_PHASE_MARGIN"
++  assert post["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
++  assert post["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_RAM"
++  assert post["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"POSTFLIGHT_OWN_RSS_CAP"
++  assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=cfg["maximumNewSwapoutBytes"],"POSTFLIGHT_SWAPOUT_GROWTH"
++  phase_postflight_ok=True
++ except BaseException as exc:errors.append("Original source preparation/generation postflight: "+type(exc).__name__+": "+str(exc))
++ final={"attempt":args.attempt,"externalLookupIdentitySHA256":sha(fixture/"provenance/EXTERNAL_LOOKUP_IDENTITY.json"),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"sourcePreparation":source_prepare,"projectOnlyGeneration":project_generate,"phaseBaselineBytes":phase_baseline_bytes,"phaseIncrementCapBytes":phase_increment_bytes,"phasePostflightPassed":phase_postflight_ok,"preparedInputsSHA256":prepared_sha,"generationPreparationResultSHA256":generation_preparation_sha,"generationPreparedInputsSHA256":generation_prepared_sha,"generatedProjectFiles":generation_output_rows,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":0,"productCompilerInvocations":0,"growthGuardIsSampledNotFilesystemQuota":True}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and phase_postflight_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)
+--- original1853/RUN_CONFIG.json
++++ source59/controller/RUN_CONFIG.json
+@@ -1,13 +1,12 @@
+ {
+-  "owner": "/root/miniapps_share",
+-  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+-  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+-  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+-  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+-  "expectedOriginalSwiftInputs": 147,
+-  "expectedMethods": 9,
+-  "expectedExpandedCases": 11,
+-  "originalTestSHA256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
++  "owner": "/root/shortcuts_source",
++  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
++  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
++  "fixtureManifestSHA256": "07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240",
++  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
++  "expectedOriginalSwiftInputs": 160,
++  "expectedMethods": 34,
++  "expectedExpandedCases": 59,
+   "nativeBuildAuthorized": false,
+   "phases": {
+     "prepare": 90,
+@@ -15,14 +14,14 @@
+     "build": 600,
+     "test": 240
+   },
+-  "minimumPeerReserveBytes": 7516192768,
+-  "minimumAvailablePagesEstimateBytes": 2684354560,
++  "minimumPeerReserveBytes": 15032385536,
++  "minimumAvailablePagesEstimateBytes": 4294967296,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 4294967296,
+   "osPeerDiskMarginBytes": 4294967296,
+-  "hostBundleIdentifier": "com.hanlin.requestfile.unit11.conv3be487f3",
++  "hostBundleIdentifier": "com.hanlin.schemaquota.unit59.conv3be487f3",
+   "deviceID": null,
+-  "guardScope": "Original reviewed direct-parent guardian plus exact own-output compiler PID/UID/start identity; one fresh87-source target, five verified compiled targets. Test/device lifecycle requires separate handoff. No simulator use during preparation/build.",
++  "guardScope": "Original direct-parent guardian/observer lifecycle, source preparation90 then XcodeGen30 only. No Swift compilation, test, device or signing permission.",
+   "controllerFiles": [
+     {
+       "path": "owned_workers.py",
+@@ -31,88 +30,81 @@
+     },
+     {
+       "path": "phase_guard.py",
+-      "bytes": 7290,
+-      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
++      "bytes": 7271,
++      "sha256": "edf95e4c645a2570d663533ab75fb8977748a06410dbf06fa90ba11edbe2275a"
+     },
+     {
+       "path": "prepare_native.py",
+-      "bytes": 8579,
+-      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
++      "bytes": 8238,
++      "sha256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d"
+     },
+     {
+       "path": "resource_probe.py",
+-      "bytes": 2912,
+-      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
++      "bytes": 2906,
++      "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584"
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 26193,
+-      "sha256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa"
++      "bytes": 22861,
++      "sha256": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+   "freshWholeTargets": [
++    "HanlinMiniAppCore",
++    "HanlinScriptStore",
+     "HanlinScriptExtensions"
+   ],
+   "reusedWholeTargets": [
+     "HanlinPlatformContracts",
+     "HanlinScriptContracts",
+     "HanlinScriptCompiler",
+-    "HanlinScriptStore",
+     "HanlinLegacyWidgetStoreFixture"
+   ],
+-  "preparationResumeFrom": {
+-    "path": "execution-prepare01/RESULT.json",
+-    "sha256": "9c4c3d80590b500f2c453c6350145014c86ad9c660fd45753981a2abb3b0286c",
+-    "fixtureManifestSHA256": "737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966"
+-  },
+-  "metadataOnlyPreparation": {
+-    "phase": "prepare",
+-    "attempt": "04",
+-    "maximumIncrementBytes": 16777216,
+-    "inventoryPath": "PREPARE03-REMAINING-COPY-INVENTORY.json",
+-    "inventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+-    "expectedFiles": 353,
+-    "expectedExistingBytes": 102045596,
+-    "requiredNewCopyBytes": 0,
+-    "scope": "Metadata-only original prepare04 after all source/destination bytes and modes revalidate; future build4GiB is not allocated by this phase."
+-  },
+   "projectOnlyGeneration": {
+     "phase": "generate",
+     "attempt": "01",
+     "maximumIncrementBytes": 16777216,
+-    "requiredPreparationResult": "execution-prepare04/RESULT.json",
+-    "measuredBasisSHA256": "bdc3e488b7b1d25d3ef87b90444b34960b6abccdd1d5ce3cbd0a2a53169be44c",
+-    "historicalOriginalGeneratorResultSHA256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1",
+-    "scope": "Only the original first XcodeGen project generation, after exact accepted prepare04 binding; no compiler or device permission."
+-  },
+-  "peerReserveForecast": {
+-    "minimumBytes": 7516192768,
+-    "basisOwner": "/root",
+-    "componentsGiB": {
+-      "GSD": 4,
+-      "CherriSigning": 3
+-    },
+-    "scope": "Current GSD4GiB and Cherri signing3GiB prospective remaining growth, after original Today and VReader closures. Raise from fresh owner evidence; not a host reservation.",
+-    "evidenceRefs": [
+-      "Root coordination receipt cb8d167d",
+-      "Original inbox msg-3243b2a5b1934222b45d7d472c11f084",
+-      "Original inbox msg-172c229b872b409c9608e7c4b485b73e"
+-    ]
++    "requiredPreparationResult": "execution-prepare01/RESULT.json",
++    "scope": "Original XcodeGen only after accepted actual current preparation hash; no fake predecessor receipt."
+   },
+   "controllerScope": {
+-    "directory": "controller-metadata04-generation01",
++    "directory": "controller",
+     "allowedPhaseAttempts": [
+       [
+         "prepare",
+-        "04"
++        "01"
+       ],
+       [
+         "generate",
+         "01"
+       ]
+     ],
+-    "priorInstalledControllerRetained": true,
+-    "nativeBuildAuthorized": false
++    "priorInstalledControllersRetained": true,
++    "nativeBuildAuthorized": false,
++    "nativeTestAuthorized": false
++  },
++  "freshOriginalSwiftFiles": 104,
++  "expectedReusedInputFiles": 27,
++  "nativeTestAuthorized": false,
++  "preparationAuthorized": false,
++  "projectGenerationAuthorized": false,
++  "acceptedPreparationResultSHA256": null,
++  "minimumObservedAvailablePagesEstimateBytes": 3221225472,
++  "maximumNewSwapoutBytes": 0,
++  "originalPreparedInputsPath": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/PREPARED_INPUTS.json",
++  "originalPreparedInputsSHA256": "459d7df9bc5f5fcd1ab40cffb1937677f1b9556831fce16190c82ede6e90eadb",
++  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
++  "sourcePreparation": {
++    "phase": "prepare",
++    "attempt": "01",
++    "maximumIncrementBytes": 536870912,
++    "freshRecipeSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
++    "scope": "Fresh original preparea766; never claim af437 metadata04 reused-copy receipt applies."
++  },
++  "peerReserveForecast": {
++    "minimumBytes": 15032385536,
++    "currentOwnerLedgerRequired": true,
++    "scope": "Original source59 minimum only, not a current ownership or available-capacity claim."
+   }
+ }
+--- original1853/phase_guard.py
++++ source59/controller/phase_guard.py
+@@ -5,10 +5,10 @@
+ def clock(): return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ cfg=json.loads(Path(sys.argv[1]).read_text())
+-assert cfg["owner"]=="/root/miniapps_share" and cfg["sourceCommit"]=="af437518b474f38bacec7325d0fc888d1b79483c"
+-assert cfg["phase"] in {"prepare","generate","build","test"}
++assert cfg["owner"]=="/root/shortcuts_source" and cfg["sourceCommit"]=="e16e1618d059975aafb97f210b173d04c41d9c43"
++assert cfg["phase"] in {"prepare","generate"}
+ assert cfg["budgetSeconds"]=={"prepare":90,"generate":30,"build":600,"test":240}[cfg["phase"]]
+-root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
++root=Path("/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01")
+ assert Path(cfg["cwd"]).is_relative_to(root) and Path(cfg["logPath"]).is_relative_to(root)
+ assert cfg["deadlineClock"]-cfg["startClock"]==cfg["budgetSeconds"]
+ assert clock()<cfg["deadlineClock"]
+--- original1853/resource_probe.py
++++ source59/controller/resource_probe.py
+@@ -3,7 +3,7 @@
+ import os,sys,json,subprocess,datetime,re
+ root=Path(sys.argv[1]).resolve()
+ group=int(sys.argv[2]) if len(sys.argv)>2 else None
+-assert str(root)=="/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01"
++assert str(root)=="/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01"
+ allocated=0;files=0;disappeared=0
+ def traversal_error(error):
+  global disappeared

@@ -1,0 +1,47 @@
+{
+  "status": "SOURCE_ONLY_NO_NATIVE_ADMISSION",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "fixtureSource": "/mnt/development/projects/worktrees/hanlin-schema-quota-fixture-3be487f3/Evidence/NativeSchemaQuota-20261208/candidate04/fixture",
+  "fixtureManifestSHA256": "07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "files": [
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 3926,
+      "sha256": "91cfc7323b885592a6a1a6f9c932fcc7d43f9bf4957975e9b56bb668cbaa7376",
+      "mode": "0644"
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": "0644"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 7271,
+      "sha256": "edf95e4c645a2570d663533ab75fb8977748a06410dbf06fa90ba11edbe2275a",
+      "mode": "0644"
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "bytes": 8238,
+      "sha256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+      "mode": "0644"
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 2906,
+      "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584",
+      "mode": "0644"
+    },
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 22861,
+      "sha256": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27",
+      "mode": "0644"
+    }
+  ]
+}

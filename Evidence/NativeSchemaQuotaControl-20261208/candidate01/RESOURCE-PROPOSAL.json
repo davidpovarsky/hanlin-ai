@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_ONLY_FORECAST_NOT_MEASURED_PEAK",
+  "original113ArchiveBytes": 244651200,
+  "old353AllCopiesBytesConservativeUpperBound": 102045596,
+  "fixturePayloadBytes": 1971623,
+  "conservativeLogicalBytes": 348668419,
+  "proposedPrepareIncrementBytes": 536870912,
+  "remainingLogicalMarginBytes": 188202493,
+  "originalOldCopyReceipt": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "countBasis": "Four reused targets27files and retained modules omit old Core/Store; old353 all-copy bytes are a conservative bound, not a claim of353 new copies.",
+  "limits": [
+    "Logical payload accounting is not allocated blocks or measured peak.",
+    "Retain original4GiB whole-namespace ceiling and live OS4GiB/peer>=14GiB margins.",
+    "512MiB preparation and16MiB generation use sampled and postflight guards, not filesystem quotas.",
+    "Paired availableRAM4GiB, observed3GiB, pressure1 and zero new swap require actual future samples; no allocation exists."
+  ]
+}

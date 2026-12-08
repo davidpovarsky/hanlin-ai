@@ -1,0 +1,56 @@
+[
+  {
+    "key": "source59-control01-producer-result",
+    "result": {
+      "ok": false,
+      "interpreter": "python3",
+      "sudo": false,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a2869f876a4b4c3bba519cec04aa1f91/script.py"
+      ],
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a2869f876a4b4c3bba519cec04aa1f91/script.py\", line 172, in <module>\n    assert back.count(op[\"new\"])==op[\"count\"],op[\"label\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: published source59 zero new swap policy",
+      "duration": 0.26,
+      "returncode": 1,
+      "hub_request_id": "hreq_b34cf9e71e4f4cb2"
+    }
+  },
+  {
+    "key": "source59-control01-producer02-result",
+    "result": {
+      "ok": false,
+      "interpreter": "python3",
+      "sudo": false,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fbc0cc3efea04234a016de77021cf181/script.py"
+      ],
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fbc0cc3efea04234a016de77021cf181/script.py\", line 173, in <module>\n    assert back.count(op[\"new\"])==op[\"count\"],op[\"label\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: same remaining phase disk guard",
+      "duration": 0.21,
+      "returncode": 1,
+      "hub_request_id": "hreq_0de0e31d20544a22"
+    }
+  },
+  {
+    "key": "source59-control01-producer03-result",
+    "result": {
+      "ok": false,
+      "interpreter": "python3",
+      "sudo": false,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0bf12dfe840b49f8a0c9bf26bd9d04e1/script.py"
+      ],
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0bf12dfe840b49f8a0c9bf26bd9d04e1/script.py\", line 208, in <module>\n    assert source_payload_bytes==1970882\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "duration": 0.24,
+      "returncode": 1,
+      "hub_request_id": "hreq_f81e717d5dd04f90"
+    }
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "status": "SOURCE_ONLY_UNADMITTED",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "fixtureManifestSHA256": "07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "originalControllerSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "controllerDirectory": "controller",
+  "firstPhase": {
+    "name": "prepare01",
+    "budgetSeconds": 90,
+    "softSeconds": 87,
+    "incrementCapBytes": 536870912,
+    "argv": [
+      "python3",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/controller/run_phase.py",
+      "--phase",
+      "prepare",
+      "--attempt",
+      "01",
+      "--peer-reserve-bytes",
+      "<fresh actual forecast at least15032385536>"
+    ],
+    "admissionPending": true
+  },
+  "secondPhase": {
+    "name": "generate01",
+    "budgetSeconds": 30,
+    "softSeconds": 27,
+    "incrementCapBytes": 16777216,
+    "argv": [
+      "python3",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/controller/run_phase.py",
+      "--phase",
+      "generate",
+      "--attempt",
+      "01",
+      "--peer-reserve-bytes",
+      "<fresh actual forecast at least15032385536>",
+      "--prepare-result-sha256",
+      "<actual accepted prepare01 RESULT hash>"
+    ],
+    "admissionPending": true
+  },
+  "resourceProposal": "RESOURCE-PROPOSAL.json",
+  "accountingCorrection": "PAYLOAD-ACCOUNTING-CORRECTION.json",
+  "ownAbsoluteCapBytes": 4294967296,
+  "minimumPeerForecastBytes": 15032385536,
+  "OSMarginBytes": 4294967296,
+  "phaseAdmissionNotes": [
+    "No Mac source/copy/native permission is implied.",
+    "Current config rejects both phases before phase mutation: preparationAuthorized=false, projectGenerationAuthorized=false.",
+    "Use frozena766 actual PREPARED schema (104fresh/160originalSwift,4reusedtargets/27files,112members); absent producer/metadata-only fields are not invented.",
+    "Generation requires separately accepted actual current preparation hash in config and explicit argument, with original identity/closure/error conditions.",
+    "Original guardian loop/owner-only signals, independent CLOCK_MONOTONIC deadline,8s drain/spec retention are preserved. Counts stay diagnostic.",
+    "No build/test/simulator/signing phase is reachable. Native59 remainsNOT_RUN.",
+    "Actual original cache/toolchain identities and current owner forecasts require fresh admission; no active4GiB reservation."
+  ],
+  "sourceChanges": 0,
+  "fixtureChanges": 0,
+  "controllerBindingChanges": 19,
+  "successorRunnerSHA256": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27",
+  "configSHA256": "91cfc7323b885592a6a1a6f9c932fcc7d43f9bf4957975e9b56bb668cbaa7376",
+  "guardianSHA256": "edf95e4c645a2570d663533ab75fb8977748a06410dbf06fa90ba11edbe2275a",
+  "probeSHA256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584",
+  "observerSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+  "prepareSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+  "patchSHA256": "a88a5f348bec437008d8b3dfbb1796e1da714752fa55e17fbf2f0e8380bd193b",
+  "nativeExecutions": 0
+}

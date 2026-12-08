@@ -1,0 +1,110 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "fixtureManifestSHA256": "07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "expectedOriginalSwiftInputs": 160,
+  "expectedMethods": 34,
+  "expectedExpandedCases": 59,
+  "nativeBuildAuthorized": false,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 600,
+    "test": 240
+  },
+  "minimumPeerReserveBytes": 15032385536,
+  "minimumAvailablePagesEstimateBytes": 4294967296,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 4294967296,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.schemaquota.unit59.conv3be487f3",
+  "deviceID": null,
+  "guardScope": "Original direct-parent guardian/observer lifecycle, source preparation90 then XcodeGen30 only. No Swift compilation, test, device or signing permission.",
+  "controllerFiles": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7271,
+      "sha256": "edf95e4c645a2570d663533ab75fb8977748a06410dbf06fa90ba11edbe2275a"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 8238,
+      "sha256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2906,
+      "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 22861,
+      "sha256": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "freshWholeTargets": [
+    "HanlinMiniAppCore",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions"
+  ],
+  "reusedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "projectOnlyGeneration": {
+    "phase": "generate",
+    "attempt": "01",
+    "maximumIncrementBytes": 16777216,
+    "requiredPreparationResult": "execution-prepare01/RESULT.json",
+    "scope": "Original XcodeGen only after accepted actual current preparation hash; no fake predecessor receipt."
+  },
+  "controllerScope": {
+    "directory": "controller",
+    "allowedPhaseAttempts": [
+      [
+        "prepare",
+        "01"
+      ],
+      [
+        "generate",
+        "01"
+      ]
+    ],
+    "priorInstalledControllersRetained": true,
+    "nativeBuildAuthorized": false,
+    "nativeTestAuthorized": false
+  },
+  "freshOriginalSwiftFiles": 104,
+  "expectedReusedInputFiles": 27,
+  "nativeTestAuthorized": false,
+  "preparationAuthorized": false,
+  "projectGenerationAuthorized": false,
+  "acceptedPreparationResultSHA256": null,
+  "minimumObservedAvailablePagesEstimateBytes": 3221225472,
+  "maximumNewSwapoutBytes": 0,
+  "originalPreparedInputsPath": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/PREPARED_INPUTS.json",
+  "originalPreparedInputsSHA256": "459d7df9bc5f5fcd1ab40cffb1937677f1b9556831fce16190c82ede6e90eadb",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "sourcePreparation": {
+    "phase": "prepare",
+    "attempt": "01",
+    "maximumIncrementBytes": 536870912,
+    "freshRecipeSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+    "scope": "Fresh original preparea766; never claim af437 metadata04 reused-copy receipt applies."
+  },
+  "peerReserveForecast": {
+    "minimumBytes": 15032385536,
+    "currentOwnerLedgerRequired": true,
+    "scope": "Original source59 minimum only, not a current ownership or available-capacity claim."
+  }
+}

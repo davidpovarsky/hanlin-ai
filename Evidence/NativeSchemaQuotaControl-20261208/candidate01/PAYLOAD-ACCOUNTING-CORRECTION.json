@@ -1,0 +1,15 @@
+{
+  "status": "DOCUMENTATION_CORRECTION_ONLY",
+  "originalEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "originalCandidate04PlanSHA256": "1686e4ccab8c8c8a6656b90b54fa7fcdb2701c328e2f7edde81abee5eb8d84b1",
+  "originalPlanSourcePayloadBytes": 1970882,
+  "actualCandidate04ManifestSHA256": "07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240",
+  "actualCandidate04PayloadBytes": 1971623,
+  "deltaBytes": 741,
+  "changedRecordSizes": {
+    "provenance/EXTERNAL_LOOKUP_IDENTITY.json": 741
+  },
+  "cause": "Candidate04 consumer-binding provenance grew while its inherited candidate03 planning estimate remained stale. All190 manifest hashes and product/test bytes were correct.",
+  "originalPublishedEvidenceModified": false,
+  "nativeExecutions": 0
+}

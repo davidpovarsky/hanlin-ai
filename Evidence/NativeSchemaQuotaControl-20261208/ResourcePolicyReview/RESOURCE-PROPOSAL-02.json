@@ -1,0 +1,113 @@
+{
+  "status": "SOURCE_ONLY_RESOURCE_PROPOSAL_RECONCILIATION_NO_ADMISSION",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "scope": "Original prepare90 and XcodeGen30 only. No Swift compilation, test, signing, UI or device.",
+  "preservedCandidate01": {
+    "runnerSHA256": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27",
+    "configSHA256": "91cfc7323b885592a6a1a6f9c932fcc7d43f9bf4957975e9b56bb668cbaa7376",
+    "planSHA256": "14e5bfb00b9a7389bdd9303ec114d21991b396e86e2743bd6b9184a9a6e62051",
+    "resourceProposalSHA256": "72ccc40547a5a284bef5f2010580d1712998cc3967168af065f483de474aade6",
+    "flags": {
+      "preparationAuthorized": false,
+      "projectGenerationAuthorized": false
+    }
+  },
+  "basis": [
+    {
+      "field": "prepareIncrement",
+      "bytes": 536870912,
+      "source": "244651200B original archive113 + 102045596B old353 copies conservative upper bound + 1971623B current fixture =348668419B logical. Remaining188202493B is prospective margin, not measured allocation/peak.",
+      "evidence": "Original PREPARED archive459d/f307 copy receipt plus exact740 candidate04 manifest07ad."
+    },
+    {
+      "field": "generationIncrement",
+      "bytes": 16777216,
+      "source": "Original1853 projectOnlyGeneration policy16MiB retained for the same XcodeGen route. It is a bound for new small project files, not an authorized compiler footprint.",
+      "evidence": "Baseline1853 config1ddeac92 and original generation proposal/measured basis bdc3e488; new actual generated three-file receipt still pending."
+    },
+    {
+      "field": "minimumPeerReserveBytes",
+      "historicalCandidate01": 15032385536,
+      "original1853": 7516192768,
+      "source": "Candidate01 inherited14GiB from whole Native59 draft. Original1853's7GiB reflected then-active GSD4+Cherri3. Neither is a current workload observation nor a standing phase requirement.",
+      "decision": "Do not infer active peers, host occupancy or current reserve from either historical value. Before each separate admitted phase, Root supplies a current owner-ledger sum and exact config hash. Existing CLI value must cover that admitted sum; no process-count gate."
+    },
+    {
+      "field": "RAMAdmission",
+      "historicalCandidate01": 4294967296,
+      "original1853": 2684354560,
+      "source": "4GiB came from unexecuted full Native59 draft, not measured prepare512MiB/generate16MiB peak. Original1853 reads paired normal-pressure samples and requires2.5GiB available-pages estimate.",
+      "proposedForPrepareAndGenerate": 2684354560,
+      "qualification": "Source-only proposed reuse of original metadata route; Root can require a different phase-specific value based on actual memory margin before admission. No benchmark claim."
+    },
+    {
+      "field": "observedRAMFloor",
+      "historicalCandidate01": 3221225472,
+      "original1853": null,
+      "source": "Candidate01 additionally introduced an explicit3GiB floor during/postflight. Original1853 uses global pressure, ownRSS and swap guards; no equivalent per-sample field.",
+      "proposedForPrepareAndGenerate": 2684354560,
+      "qualification": "This is an explicit prospective2.5GiB guard, not a historical1853 behavior or measured minimum. It stays config-driven."
+    },
+    {
+      "field": "newSwapout",
+      "historicalCandidate01": 0,
+      "original1853": 67108864,
+      "source": "Zero growth was inherited from unexecuted whole Native59 draft. Original1853 permits at most64MiB for its bounded metadata phase, measured from fresh paired samples and the current phase baseline.",
+      "proposedForPrepareAndGenerate": 67108864,
+      "qualification": "Original64MiB threshold proposed for metadata-only phases; no altered timeout or product assertion. A different admitted value must be explicitly recorded in the new phase config."
+    },
+    {
+      "field": "wholeNamespaceCeiling",
+      "bytes": 4294967296,
+      "source": "Inherited absolute ceiling protects retained/source+future output accounting. Only512MiB or16MiB new incremental reserve is allocated for these phases; no4GiB job is reserved."
+    },
+    {
+      "field": "OSMargin",
+      "bytes": 4294967296,
+      "source": "Original1853 OS margin unchanged, independent of current peer reserve."
+    },
+    {
+      "field": "ownRSSCeiling",
+      "bytes": 2147483648,
+      "source": "Original1853 global group/verified compiler RSS maximum unchanged; prepare/generate do not create a compiler. No claim this is measured phase usage."
+    }
+  ],
+  "phaseAdmissionConfiguration": [
+    {
+      "phase": "prepare",
+      "budgetSeconds": 90,
+      "softSeconds": 87,
+      "incrementCapBytes": 536870912,
+      "proposedMinimumAvailablePagesEstimateBytes": 2684354560,
+      "proposedMinimumObservedAvailablePagesEstimateBytes": 2684354560,
+      "proposedMaximumNewSwapoutBytes": 67108864,
+      "currentOwnerLedger": null,
+      "admittedPeerReserveBytes": null,
+      "admission": false
+    },
+    {
+      "phase": "generate",
+      "budgetSeconds": 30,
+      "softSeconds": 27,
+      "incrementCapBytes": 16777216,
+      "proposedMinimumAvailablePagesEstimateBytes": 2684354560,
+      "proposedMinimumObservedAvailablePagesEstimateBytes": 2684354560,
+      "proposedMaximumNewSwapoutBytes": 67108864,
+      "currentOwnerLedger": null,
+      "admittedPeerReserveBytes": null,
+      "acceptedPreparationResultSHA256": null,
+      "admission": false
+    }
+  ],
+  "implementation": "Existing run_phase.py consumes these numerical config values anew for each phase. No new controller or owner-ledger engine is required. Before staging/admission, a separate reviewed exact config must bind the chosen phase values and current owner-ledger evidence; candidate01 remains immutable with both phase flags false. Generation additionally binds the accepted actual prepare RESULT. Any changed numerical fields require a documented config-only diff and new manifest before use.",
+  "notClaims": [
+    "No current host or peer allocation.",
+    "No physical allocated-block or RAM peak measurement for the new closure.",
+    "No retrospective validity of an old host capacity sample.",
+    "No native59/adapter8 acceptance.",
+    "No change to production sources, test assertions, original guardian, phase commands or deadlines."
+  ],
+  "nativeActions": 0,
+  "utc": "2026-12-08T07:24:28.295569+00:00"
+}

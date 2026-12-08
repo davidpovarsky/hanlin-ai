@@ -1,0 +1,184 @@
+{
+  "status": "SOURCE_ONLY_PROPOSAL_NO_MAC_NATIVE",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "files": [
+    {
+      "path": "PeerReview/SHARE-REVIEW.json",
+      "bytes": 5561,
+      "sha256": "f0c9c04c33d6cd6c9d32fa50745e09771ced8496687b5e3f6c1c4283d317670f",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "PreparationHistory/SOURCE-PRODUCER-FAILURES.json",
+      "bytes": 2342,
+      "sha256": "2f4370a57c471a101c18af0313144224280183776e65f51e335a0f9850133d5b",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "PreparationHistory/SOURCE-SELF-REVIEW-READBACK.json",
+      "bytes": 434,
+      "sha256": "cebac07e0a640704fe9d7ef426e37043ff5900b81a559b9fa6890f57213f7864",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "PreparationHistory/SOURCE59-GIT-INTAKE-PROOF.json",
+      "bytes": 2492,
+      "sha256": "6bb79e69a2a96b02a5961a2d7416d67859c7af07550c1736da94377cd629f032",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7029,
+      "sha256": "42823b6ccfe2cdb73a2c53cf90f8075ae461b9f01f2f993d9fe9f837341188c1",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "ResourcePolicyReview/RESOURCE-PROPOSAL-02.json",
+      "bytes": 6410,
+      "sha256": "649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/Baseline1853/RUN_CONFIG.json",
+      "bytes": 4521,
+      "sha256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/Baseline1853/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/Baseline1853/phase_guard.py",
+      "bytes": 7290,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/Baseline1853/resource_probe.py",
+      "bytes": 2912,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/Baseline1853/run_phase.py",
+      "bytes": 26193,
+      "sha256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/CONTROLLER-MANIFEST.json",
+      "bytes": 1677,
+      "sha256": "7e9f2ee885c80cc965bf5117b404fd1bb110eea624b227a72ee294dde0e40668",
+      "observedGCPMode": "0o644",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/CONTROLLER.patch",
+      "bytes": 40201,
+      "sha256": "a88a5f348bec437008d8b3dfbb1796e1da714752fa55e17fbf2f0e8380bd193b",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/PAYLOAD-ACCOUNTING-CORRECTION.json",
+      "bytes": 777,
+      "sha256": "fb50ed63ebc065702b1d136893b6b4910112d5f4af384e49eff8de0e854c70d5",
+      "observedGCPMode": "0o644",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/PLAN.json",
+      "bytes": 3453,
+      "sha256": "14e5bfb00b9a7389bdd9303ec114d21991b396e86e2743bd6b9184a9a6e62051",
+      "observedGCPMode": "0o644",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/RESOURCE-PROPOSAL.json",
+      "bytes": 996,
+      "sha256": "72ccc40547a5a284bef5f2010580d1712998cc3967168af065f483de474aade6",
+      "observedGCPMode": "0o644",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/REVERSE-OPERATIONS.json",
+      "bytes": 31471,
+      "sha256": "bacb0363f9d1887a88dc558c700b943f72f85867bcf49349dab8125be30e7fed",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/SOURCE-COMPLETION.py",
+      "bytes": 14243,
+      "sha256": "b581e9a152a763cbc1962966085d30870bcbe3070b3b2fa2eb6cdad4e141d742",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/SOURCE-REVIEW.json",
+      "bytes": 778,
+      "sha256": "860102d31f92f0bfe5bf20079c3cdb4194f860192144f6389fea971d8657eab1",
+      "observedGCPMode": "0o644",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/controller/RUN_CONFIG.json",
+      "bytes": 3926,
+      "sha256": "91cfc7323b885592a6a1a6f9c932fcc7d43f9bf4957975e9b56bb668cbaa7376",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/controller/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/controller/phase_guard.py",
+      "bytes": 7271,
+      "sha256": "edf95e4c645a2570d663533ab75fb8977748a06410dbf06fa90ba11edbe2275a",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/controller/prepare_native.py",
+      "bytes": 8238,
+      "sha256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/controller/resource_probe.py",
+      "bytes": 2906,
+      "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "candidate01/controller/run_phase.py",
+      "bytes": 22861,
+      "sha256": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27",
+      "observedGCPMode": "0o664",
+      "gitMode": "100644"
+    }
+  ],
+  "note": "Observed GCP bits are preserved here; Git tracks non-executable100644. Controller target staging0644 is a future explicitly verified phase, not claimed actual."
+}

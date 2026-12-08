@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_94637727dedf47a68457c861b3b8e748/script.py"
+  ],
+  "output": "{\"commit\": \"740af86799eef2d1ab527163363f7cfbf1c9d4e9\", \"base\": \"e16e1618d059975aafb97f210b173d04c41d9c43\", \"manifestPayloads\": 821, \"GitPaths\": 822, \"allManifestPayloadBytesAndHashesExact\": true, \"GitModes\": \"all100644; observed workspace0644/0664 recorded separately\", \"candidate04FixtureFiles\": 190, \"fixtureSHA256\": \"07ad77b01944ced3314b3167bb605ca0f1f3e83a398afbd0f892199f39192240\", \"allCandidate04PayloadsBound\": true, \"groups\": {\"BASELINE-FIXTURE.json\": 1, \"CHECKPOINT.json\": 1, \"CONTENTS.json\": 1, \"FIXTURE-ADAPTATION.patch\": 1, \"FIXTURE-DELTA.json\": 1, \"PREPARATION.json\": 1, \"PeerReview\": 6, \"PreparationHistory\": 13, \"README.md\": 1, \"candidate01\": 191, \"candidate02\": 196, \"candidate03\": 203, \"candidate04\": 206}, \"historicalOrPeerProofPaths\": [\"BASELINE-FIXTURE.json\", \"PeerReview/Share03/FIXTURE-BYTE-REVIEW.json\", \"PeerReview/Share03/INTAKE.json\", \"PeerReview/Share03/LEGACY-TREE-QUERY-CORRECTION.json\", \"PeerReview/Share03/REVIEW.json\", \"PeerReview/Share03/SOURCE-BYTE-REVIEW.json\", \"PeerReview/Share04/REVIEW.json\", \"PreparationHistory/README-candidate03.md\", \"PreparationHistory/candidate02-source-producer.py\", \"PreparationHistory/candidate03-completion-source-producer.py\", \"PreparationHistory/candidate03-initial-source-producer.py\", \"PreparationHistory/candidate03-native25-schema-refusal.json\", \"PreparationHistory/freeze01-postfailure-state.json\", \"PreparationHistory/freeze01-timeout.json\", \"PreparationHistory/freeze01.py\", \"PreparationHistory/freeze02-batch.py\", \"PreparationHistory/freeze02-source-result.json\", \"PreparationHistory/native25-diagnosis-gitblob-schema-refusal.json\", \"PreparationHistory/native25-row-schema.json\", \"PreparationHistory/worktree-index-correction.json\", \"candidate01/fixture/provenance/BASELINE_REUSED_ORIGINAL_TARGETS.json\", \"candidate02/fixture/provenance/BASELINE_REUSED_ORIGINAL_TARGETS.json\", \"candidate03/fixture/provenance/BASELINE_REUSED_ORIGINAL_TARGETS.json\", \"candidate04/BASELINE03-SOURCE-PACKET-REVIEW.json\", \"candidate04/fixture/provenance/BASELINE_REUSED_ORIGINAL_TARGETS.json\"], \"productChanges\": 0, \"nativeExecutions\": 0}",
+  "duration": 0.5,
+  "returncode": 0
+}
