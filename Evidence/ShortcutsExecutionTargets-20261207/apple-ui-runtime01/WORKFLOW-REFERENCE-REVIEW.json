@@ -1,0 +1,29 @@
+{
+  "at": 1796689019.9325101,
+  "sourceCommit": "252e209ee71c9860515ac72735674c1f37a85279",
+  "sourceSHA256": "298f9e415ec956239c270f19f910568ff56e469f4f79189d7d16d3e55f8cc46b",
+  "unsignedGraphSHA256": "853d4d1ece46fc5c5dc79c95e4baebd96ce100e8af68d979ef6426a67fd5aaef",
+  "actionCount": 14,
+  "shareReferencesOriginalPrepare": true,
+  "prepareOutputUUID": "33b76006-7f9e-52a6-8da8-d9cd75ddc05b",
+  "shareWFInput": {
+    "OutputName": "preparedRequest",
+    "OutputUUID": "33b76006-7f9e-52a6-8da8-d9cd75ddc05b",
+    "Type": "ActionOutput"
+  },
+  "getInvocationReference": {
+    "Value": {
+      "attachmentsByRange": {
+        "{0, 1}": {
+          "OutputName": "invocationID",
+          "OutputUUID": "9dbad3b4-be8f-52b6-b62b-9fc6d72c9de2",
+          "Type": "ActionOutput"
+        }
+      },
+      "string": "\ufffc"
+    },
+    "WFSerializationType": "WFTextTokenString"
+  },
+  "observedSystemPermission": "Allow share to share1dictionary; exact original envelope shown",
+  "inferenceLimit": "This wording alone does not show a graph bug or establish extension provider representation. Actual retained provider/batch ingress remains to be observed; no fixture changes."
+}

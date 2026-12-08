@@ -1,0 +1,24 @@
+{
+  "at": 1796689019.930607,
+  "mode": "READ_ONLY_SOURCE_REVIEW",
+  "reviewedCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "outcome": "Reported declared-action schema downgrade closed by original descriptor API",
+  "sourceHashes": {
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "a3f641de8be0bea3dc0dfa204c17c9ab41ee36604ecd0d00fcd88c823d74c72f",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift": "4dd886f639601dc5f353778dae2086e2586e508f1c7c83326526ec470acc0044",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift": "49ed0fca33a98b6caf7c6d48a00f03edcb23eb8c1bff9180be5fc019dad25760"
+  },
+  "findings": [
+    "ID selection now occurs before authority filters; a declared ID excluded by exportedSymbol or prepared handler cannot become nil schema.",
+    "Duplicate declared IDs fail closed via original HanlinNativePresentationError.invalidAction.",
+    "The app publisher calls the same original descriptor helper; no competing action catalog or validator was introduced.",
+    "Four mismatch cases cover schema-present/schema-absent crossed with exportedSymbol/handler mismatch; one additional method distinguishes correct schema, genuine undeclared legacy, declared nil schema, and duplicate IDs using exact oracles."
+  ],
+  "limits": {
+    "nativeExecutionByReviewer": "NOT_RUN",
+    "newExpandedCases": 5,
+    "fullHostPublisherExecution": "NOT_RUN",
+    "original47Fixture": "Unchanged by this review",
+    "runtime1900ShortcutsCohort": "Different immutable source; no aggregate reuse claim"
+  }
+}
