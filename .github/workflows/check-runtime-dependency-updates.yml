@@ -1,5 +1,5 @@
 name: Check RuntimeCore Dependency Updates
-run-name: ${{ github.ref_name == 'main' && format('Upstream dispatcher {0}', github.run_id) || format('Upstream {0} PR{1} {2}', inputs.operation || 'renovate', inputs.candidate_pr || 'none', inputs.dispatch_token || github.run_id) }}
+run-name: ${{ github.ref_name == 'main' && inputs.operation != 'linux-poc-controls' && format('Upstream dispatcher {0}', github.run_id) || format('Upstream {0} PR{1} {2}', inputs.operation || 'renovate', inputs.candidate_pr || 'none', inputs.dispatch_token || github.run_id) }}
 
 on:
   workflow_call:
@@ -35,7 +35,7 @@ on:
       operation:
         description: Scoped upstream operation; no merge or distribution
         type: choice
-        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc]
+        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc, linux-poc-controls]
         default: audit
       base_branch:
         description: Original maintained branch or isolated acceptance base
@@ -66,12 +66,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref)) }}
+  group: ${{ inputs.operation == 'linux-poc-controls' && format('linux-poc-controls-{0}', github.ref) || (inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref))) }}
   cancel-in-progress: false
 
 jobs:
   dispatch:
-    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc'
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -410,13 +410,170 @@ jobs:
           gh pr create --base "${{ github.ref_name }}" --head "$BRANCH" \
             --title 'Update pinned RuntimeCore dependencies' --body-file "$RUNNER_TEMP/pr-body.md"
 
+  linux-poc-controls:
+    name: Original Linux POC evidence controls
+    if: github.repository == 'davidpovarsky/hanlin-ai' && inputs.operation == 'linux-poc-controls'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact reviewed control sources
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            Scripts/Runtime
+            Scripts/CI
+            .github/workflows
+          persist-credentials: false
+      - name: Run required original controls and retain actual evidence
+        shell: python
+        run: |
+          import datetime, hashlib, json, os, pathlib, platform, re, subprocess, sys, time, traceback
+
+          ROOT = pathlib.Path.cwd()
+          OUTPUT = ROOT / 'build/upstream-updates/linux-poc-controls'
+          SOURCE_FILES = (
+              '.github/workflows/check-runtime-dependency-updates.yml',
+              'Scripts/Runtime/Tests/test_updater_dispatcher.py',
+              'Scripts/Runtime/Tests/test_framework_artifact_sections.py',
+              'Scripts/Runtime/compare_framework_artifact_sections.py',
+              'Scripts/Runtime/linux-poc/test_vmm.py',
+              'Scripts/Runtime/linux-poc/test_vmm_benchmark.py',
+              'Scripts/Runtime/linux-poc/test_pairing.py',
+              'Scripts/Runtime/linux-poc/test_compatibility.py',
+              'Scripts/Runtime/linux-poc/compatibility_contract.py',
+              'Scripts/Runtime/linux-poc/compatibility_driver.py',
+              'Scripts/Runtime/linux-poc/compatibility/catalog.json',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures.json',
+              'Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db',
+              'Scripts/Runtime/linux-poc/compatibility/author_fixtures.py',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/node.js',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/python.py',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh',
+              'Scripts/Runtime/linux-poc/vmm_driver.py',
+              'Scripts/Runtime/linux-poc/vmm_benchmark_driver.py',
+              'Scripts/Runtime/linux-poc/pairing_driver.py',
+              'Scripts/Runtime/linux-poc/run_poc.py',
+              'Scripts/Runtime/linux-poc/candidate_identity.py',
+              'Scripts/Runtime/linux-poc/rehearsal_driver.py',
+              'Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json',
+              'Scripts/Runtime/runtime_benchmark_evidence.py',
+              'Scripts/CI/analyze_performance_results.py',
+          )
+          SUITES = (
+              ('dispatcher', '.', [sys.executable, 'Scripts/Runtime/Tests/test_updater_dispatcher.py'], 24),
+              ('poc', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v',
+                                               'test_vmm', 'test_vmm_benchmark', 'test_pairing'], 91),
+              ('framework-identity', '.', [sys.executable, 'Scripts/Runtime/Tests/test_framework_artifact_sections.py'], 24),
+              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 31),
+          )
+
+          def require(value, why):
+              if not value:
+                  raise RuntimeError(why)
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], cwd=ROOT, text=True, timeout=15).strip()
+
+          OUTPUT.mkdir(parents=True, exist_ok=True)
+          report = {'schema': 1, 'status': 'RUNNING', 'operation': 'linux-poc-controls',
+                    'startedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    'sourceSHA': os.environ.get('GITHUB_SHA'), 'runID': os.environ.get('GITHUB_RUN_ID'),
+                    'runAttempt': os.environ.get('GITHUB_RUN_ATTEMPT'), 'ref': os.environ.get('GITHUB_REF'),
+                    'workflowRef': os.environ.get('GITHUB_WORKFLOW_REF'),
+                    'pythonVersion': sys.version, 'pythonExecutable': sys.executable,
+                    'platform': platform.platform(), 'architecture': platform.machine(),
+                    'plannedSuites': [{'id': name, 'cwd': cwd, 'argv': argv, 'minimumTests': minimum}
+                                      for name, cwd, argv, minimum in SUITES],
+                    'executedSuites': [], 'runtimeAcceptance': False, 'physicalDeviceAcceptance': False,
+                    'distributionAllowed': False, 'scope': 'Pure controls only; no producer/guest/simulator command is configured'}
+          def save():
+              (OUTPUT / 'receipt.json').write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + '\n')
+
+          save()
+          try:
+              require(sys.version_info >= (3, 9), 'Python3.9 or newer is required')
+              require(re.fullmatch(r'[0-9a-f]{40}', report['sourceSHA'] or ''), 'Missing exact source identity')
+              require(re.fullmatch(r'[1-9][0-9]*', report['runID'] or '') and
+                      re.fullmatch(r'[1-9][0-9]*', report['runAttempt'] or ''), 'Missing actual run/attempt identity')
+              require(git('rev-parse', 'HEAD') == report['sourceSHA'], 'Checkout is not the dispatched source SHA')
+              require(git('status', '--porcelain', '--untracked-files=no') == '', 'Tracked source is not pristine')
+              report['sourceTreeObjects'] = {name: git('rev-parse', 'HEAD:' + name)
+                                             for name in ('Scripts/Runtime', 'Scripts/CI', '.github/workflows/check-runtime-dependency-updates.yml')}
+              for name in SOURCE_FILES:
+                  require((ROOT / name).is_file() and not (ROOT / name).is_symlink(), 'Required control input missing: ' + name)
+              report['sourceFilesSHA256'] = {name: digest(ROOT / name) for name in SOURCE_FILES}
+              save()
+              for name, cwd, argv, minimum in SUITES:
+                  stdout = OUTPUT / (name + '.stdout.log'); stderr = OUTPUT / (name + '.stderr.log')
+                  row = {'id': name, 'argv': argv, 'cwd': cwd, 'minimumTests': minimum, 'status': 'RUNNING'}
+                  report['executedSuites'].append(row); save()
+                  started = time.monotonic()
+                  try:
+                      with stdout.open('wb') as out, stderr.open('wb') as err:
+                          result = subprocess.run(argv, cwd=ROOT / cwd, stdout=out, stderr=err, timeout=120, check=False)
+                      row['exitCode'] = result.returncode
+                      raw = stderr.read_text(errors='replace')
+                      match = re.search(r'\nRan (\d+) tests? in [^\n]+\n\nOK\n?\Z', raw)
+                      row['reportedTestCount'] = int(match[1]) if match else None
+                      require(result.returncode == 0 and match is not None and int(match[1]) >= minimum,
+                              'Required control suite failed, skipped tests or reported fewer tests: ' + name)
+                      row['status'] = 'PASS'
+                  except BaseException as error:
+                      row.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+                      raise
+                  finally:
+                      row['durationSeconds'] = time.monotonic() - started
+                      row['raw'] = {label: {'path': path.name, 'bytes': path.stat().st_size, 'sha256': digest(path)}
+                                    for label, path in (('stdout', stdout), ('stderr', stderr)) if path.is_file()}
+                      save()
+              require(git('status', '--porcelain', '--untracked-files=no') == '' and
+                      all(digest(ROOT / name) == value for name, value in report['sourceFilesSHA256'].items()),
+                      'Tracked control sources changed while running')
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              (OUTPUT / 'controller-error.log').write_text(traceback.format_exc())
+          finally:
+              report['finishedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              save()
+          print(json.dumps({'status': report['status'], 'sourceSHA': report['sourceSHA'],
+                            'executedSuites': len(report['executedSuites']), 'receipt': str(OUTPUT / 'receipt.json')}))
+          if report['status'] != 'PASS':
+              raise SystemExit(1)
+      - name: Retain exact control evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-poc-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/upstream-updates/linux-poc-controls
+          if-no-files-found: error
+          retention-days: 14
+
   upstream:
     permissions:
       actions: write
       contents: write
       pull-requests: write
     name: Hanlin upstream acceptance
-    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc')
+    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls')
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -460,6 +617,9 @@ jobs:
           node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs
           python3 Scripts/Runtime/Tests/test_upstream_proof_reader.py
           python3 Scripts/Runtime/Tests/test_updater_dispatcher.py
+          (cd Scripts/Runtime/linux-poc && python3 -m unittest -v test_vmm test_vmm_benchmark test_pairing)
+          python3 Scripts/Runtime/Tests/test_framework_artifact_sections.py
+          (cd Scripts/Runtime/linux-poc && python3 -m unittest -v test_compatibility)
       - name: Inventory actual tracked graphs
         run: node Scripts/Runtime/inventory-upstream-dependencies.mjs
       - name: Audit supported upstream releases without editing pins
@@ -621,6 +781,7 @@ jobs:
           path: hanlin
           sparse-checkout: |
             Scripts/Runtime
+            Scripts/CI
             .github/workflows
           persist-credentials: false
       - name: Validate source identity controls and canonical rehearsal once
@@ -632,7 +793,9 @@ jobs:
           python3 hanlin/Scripts/Runtime/Tests/test_swipterm_local_continuation.py
           python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_profiles.py
           python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_smoke.py
-          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_rehearsal)
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_rehearsal test_vmm test_vmm_benchmark test_pairing)
+          python3 hanlin/Scripts/Runtime/Tests/test_framework_artifact_sections.py
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_compatibility)
       - name: Select and receipt the immutable source profile before upstream checkout
         id: source-profile
         shell: bash
