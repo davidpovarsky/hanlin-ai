@@ -1,6 +1,6 @@
 {
   "sourceBase": "95c90952ba69ecacea5617266016484dbbdc0613",
-  "status": "SOURCE_CANDIDATE_NATIVE_NOT_RUN",
+  "status": "TEST_CALL_SITE_CORRECTED_NATIVE_SUCCESSOR_NOT_RUN",
   "files": [
     {
       "path": "AI_HLY.xcodeproj/project.pbxproj",
@@ -59,8 +59,9 @@
     },
     {
       "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
-      "bytes": 9564,
-      "sha256": "cf6a208bf2534f9c2bf6309d807ecc97731c1ae2e69bfec533fe061861c92858"
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4"
     }
-  ]
+  ],
+  "previousSourceCandidate": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1"
 }

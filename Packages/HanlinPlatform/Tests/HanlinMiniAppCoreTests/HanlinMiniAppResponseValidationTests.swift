@@ -49,8 +49,9 @@ struct HanlinMiniAppResponseValidationTests {
     func legacyAndValidatedResponsesKeepExactIdentity(timed: Bool) async throws {
         let broker = broker(timed: timed)
         let request = try request(.string("שלום🙂"))
-        let registerLegacy = broker.register(target:action:capability:handler:)
-        await registerLegacy(request.target, request.action, request.capability) { $0.payload }
+        await broker.register(target: request.target, action: request.action,
+                              capability: request.capability,
+                              handler: { $0.payload })
         let legacy = try await broker.request(request)
         #expect(legacy.requestID == request.id)
         #expect(legacy.value == request.payload)

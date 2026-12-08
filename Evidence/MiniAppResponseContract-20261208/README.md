@@ -12,7 +12,7 @@ HanlinScriptingPlatform compares the captured action descriptor and uniqueness b
 
 The original dispatcher routes prepared Expo and NativeScript actions through this broker. The standalone host's existing fallback routes also use it, covering their existing Expo session, live NativeScript, cold/native factory and legacy headless returns. The separate compiled-provider performIntent route and direct legacy JavaScript resume path do not pass through this broker and are not claimed as newly validated here. Existing native Snippet and Share confirmation validation retains its separate source and acceptance record.
 
-The 13 new expanded broker cases cover legacy method-reference compatibility, validated identity, rejected preparation, rejected output, response size, authorization, cancellation, a cancelled request followed by a valid request, and contract isolation during route replacement. The concurrency test drains its first task before rethrowing a second-request failure.
+The 13 new expanded broker cases cover legacy direct-call compatibility, validated identity, rejected preparation, rejected output, response size, authorization, cancellation, a cancelled request followed by a valid request, and contract isolation during route replacement. The concurrency test drains its first task before rethrowing a second-request failure.
 
 ## Original graph and localization fixes
 
@@ -28,7 +28,7 @@ regenerate_graph.py loads only the unchanged verification/input-loading prefix o
 - Original AppIntents generator --check: passed, 82 unchanged host entries.
 - Original graph generation, exact change scope and repeated generation checks: passed.
 - Focused peer source review: the missing original register signature and task-cleanup findings were corrected. The exact review receipt is retained here.
-- New broker tests: NOT_RUN.
+- Native attempt01 on 1d1c0af1: compilation failed before any tests or XML were emitted. Swift6 rejected the test-only partial reference to the actor-isolated legacy register method. The successor calls that exact original overload directly with explicit labels; all test attributes, assertions and other case bodies are unchanged. Native successor tests: NOT_RUN. See TestCallSiteCorrection.json; the failed raw log and result are preserved.
 - Proposed focused native set: 13 new broker cases, one existing broker case, three original request-lifetime cases and eight original schema cases; execution owner must reconcile the exact selection before running.
 - New root native manifest evaluation, product compilation, full app integration and Apple Shortcuts UI: NOT_RUN.
 - Existing native8/native17, RC51 and earlier graph results retain their original scope and are not assigned to this candidate.
@@ -41,3 +41,7 @@ graph-attempt01.log records the original resource-projection guard refusing the 
 graph-attempt03.log and its prefix diff/receipt preserve the rejected generated project with unrelocated historical Mac source-root flags. The eight unrelated build-setting changes were rejected. Only that task-owned generated file was restored to its exact original bytes, then the exact native source-root prefix was relocated using the original verified replay helper. graph-attempt04.log records the successful original generation with exactly four intended project objects and no changed compiler settings.
 
 The proposed native work remains subject to fresh host, ownership, source, resource and result-identity checks. No simulated test output is used as native evidence.
+
+## Test call-site correction after actual native attempt01
+
+The original public overload remains unchanged. Its direct actor-isolated invocation is the supported Swift6 client call. Replacing the invalid partial reference changes no product code, validation rule, case selection, timeout or assertion. The 13 new expanded cases and the complete original 25-case selection still require actual execution. The failed compiler run is not counted as a test pass. The source owner separately completed the exact original root-manifest evaluation; that scoped receipt is being integrated independently.

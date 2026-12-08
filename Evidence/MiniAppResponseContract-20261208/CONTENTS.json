@@ -1,5 +1,5 @@
 {
-  "scope": "Actual source/graph evidence; native product tests NOT_RUN",
+  "scope": "Source/graph evidence plus actual native attempt01 compile failure and source-only test call-site correction; successor native tests NOT_RUN",
   "files": [
     {
       "path": "APP-GRAPH-PEER-REVIEW.json",
@@ -18,13 +18,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 5746,
-      "sha256": "a8445775fa3b3a3a43279531559604fe88a44558a79db0e0b748c0496e08d0cd"
+      "bytes": 6753,
+      "sha256": "1f0fb5cd8871fa9b3b8896a620f9dbbccc1b3774a97598e6ff70047fef7b8118"
     },
     {
       "path": "SOURCE-MANIFEST.json",
-      "bytes": 2375,
-      "sha256": "3c382f0c34f5b127e30524f9e9834558a967b8e4b1d2f79bb1adf4582dce80a6"
+      "bytes": 2466,
+      "sha256": "3355986fa323bf3868bd37881d6fbc1738c1f1a73eb3526be4a49820c90a37a7"
+    },
+    {
+      "path": "TEST-CALLSITE-PEER-REVIEW.json",
+      "bytes": 1244,
+      "sha256": "48072eca4c50a4549689a0c04788ee709d0a44ae77d6061f97e8ea33ede4ea99"
+    },
+    {
+      "path": "TestCallSiteCorrection.json",
+      "bytes": 1731,
+      "sha256": "82b07401c612ac4e40954214709e88c34d86a58eaad5f26e9bda28cfcd4f40a4"
     },
     {
       "path": "graph-attempt01.log",
@@ -70,6 +80,11 @@
       "path": "regenerate_graph.py",
       "bytes": 6547,
       "sha256": "c3bcb9c63b54116189478a42516876d82828ec9212356bbb38bec8a16ce95aac"
+    },
+    {
+      "path": "test-call-site-correction.patch",
+      "bytes": 954,
+      "sha256": "2b7f03de25c4f9afb4f1ae51d6179e8d4c28e7a2a21e994181c34f1bb0946c3b"
     }
   ]
 }
