@@ -1,0 +1,300 @@
+{
+  "HTTPStatus": 200,
+  "acceptance": {
+    "G0": false,
+    "correspondingSourceComplete": false,
+    "distribution": false,
+    "legal": false,
+    "noticesComplete": false,
+    "product": false,
+    "security": false,
+    "sourceBinaryEquivalence": false
+  },
+  "actualJob": "job_67ef132f6b60",
+  "additiveLedger": {
+    "archiveFilenameHintsWithoutCustodyAfter": 36,
+    "archiveFilenameHintsWithoutCustodyBefore": 37,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 93,
+    "withReferencedCustodyBefore": 92,
+    "withoutReferencedCustodyAfter": 173,
+    "withoutReferencedCustodyBefore": 174
+  },
+  "allFrozenTextAndGitBlobParity": true,
+  "allRecordedExitCodesZero": true,
+  "allSevenReferencesBoundToRootReviewWithoutRereadingOriginalSource": true,
+  "archiveIdentityInheritedFromExecutedReceiptAndCustodyOnly": {
+    "bytes": 3419642,
+    "filename": "readline-8.3.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz",
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+    "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+  },
+  "archiveReopenedByReviewer": false,
+  "atUTC": "2026-12-08T23:35:48.899547+00:00",
+  "cleanup": {
+    "normallyReaped": true,
+    "observationUTC": "2026-12-08T23:27:36.037492+00:00",
+    "pid": 35094,
+    "savedTargetedObservationAbsent": true,
+    "scope": "Owned leader only; no new process observation or all-host claim.",
+    "signals": 0,
+    "temporaryDirectoryEmptyRecorded": true
+  },
+  "collectorSeconds": 1.560167208,
+  "extensionHeaders": 0,
+  "fullFrozenBytes": 200134,
+  "fullFrozenFileCount": 25,
+  "memberRecordCount": 173,
+  "memberTypes": {
+    "0": 165,
+    "5": 8
+  },
+  "noticeBytes": 43293,
+  "notices": [
+    {
+      "archivePath": "readline-8.3/COPYING",
+      "bytes": 35147,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "archivePath": "readline-8.3/README",
+      "bytes": 8146,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+    }
+  ],
+  "optionalDisplayAggregateNotUsed": {
+    "field": "savedDeclaredSizeTotal",
+    "reason": "The optional display aggregation used absent size instead of actual bytes. It is not a payload-size or expanded-size measurement and is excluded. The authoritative expansion value is the unchanged executed receipt; no archive or member parser is replayed.",
+    "returned": 0
+  },
+  "outerSeconds": 1.8836528339999998,
+  "physicalHeaders": 173,
+  "precedingDeltaBound": {
+    "bytes": 9468,
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+    "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+  },
+  "precedingUNIT6ReviewSHA256": "4be2cfa82863ad22c0ad39274c153a9d7785dc46a25eb2822fe701ecf14689dd",
+  "privateCustody": {
+    "allocatedBytes": 3616768,
+    "archiveOriginalCustodyStat": {
+      "bytes": 3419642,
+      "inode": 133523438,
+      "mtimeNanoseconds": 1796772368665581887
+    },
+    "filesExcludingManifest": 20,
+    "logicalBytes": 3574012,
+    "privateCustodyReadOrTransferRepeatedByReviewer": false,
+    "privateOnlyClassification": [
+      "one original archive",
+      "two owned storage markers"
+    ],
+    "privateOnlyCount": 3,
+    "publicMappedTextCount": 17,
+    "publicMappings": [
+      {
+        "bytes": 7776,
+        "privatePath": "capture/frozen-plan.json",
+        "publicPath": "capture/frozen-plan.json",
+        "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+      },
+      {
+        "bytes": 34601,
+        "privatePath": "capture/members.jsonl",
+        "publicPath": "capture/members.jsonl",
+        "sha256": "bd7378fdcbb83b6eec6035a3ebd2ae9f8613254930ca1088c085bea79cd6c296"
+      },
+      {
+        "bytes": 35147,
+        "privatePath": "capture/notice-text/0000.txt",
+        "publicPath": "capture/notice-text/0000.txt",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "bytes": 8146,
+        "privatePath": "capture/notice-text/0001.txt",
+        "publicPath": "capture/notice-text/0001.txt",
+        "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+      },
+      {
+        "bytes": 210,
+        "privatePath": "capture/one-request-marker.json",
+        "publicPath": "capture/one-request-marker.json",
+        "sha256": "c762cd3849f2a3eac6501bf775fdb762a7a9b16b9288f4a1af258dc2f96ab56b"
+      },
+      {
+        "bytes": 6714,
+        "privatePath": "capture/receipt.json",
+        "publicPath": "capture/receipt.json",
+        "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+      },
+      {
+        "bytes": 2787,
+        "privatePath": "capture/reference-bindings.json",
+        "publicPath": "capture/reference-bindings.json",
+        "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+      },
+      {
+        "bytes": 305,
+        "privatePath": "dispatch/cleanup-observation.json",
+        "publicPath": "dispatch/cleanup-observation.json",
+        "sha256": "1b6307c02bf5f03327b42d43e473a8a98143809bbb97a071af926b8d9d840c99"
+      },
+      {
+        "bytes": 22100,
+        "privatePath": "dispatch/closeout-reader.py",
+        "publicPath": "dispatch/closeout-reader.py",
+        "sha256": "779082305fa3d3588533f8dfae7fdd482ad33fc5317a68dcd0f1ceea0e48927a"
+      },
+      {
+        "bytes": 0,
+        "privatePath": "dispatch/collector.stderr",
+        "publicPath": "dispatch/collector.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 5992,
+        "privatePath": "dispatch/collector.stdout",
+        "publicPath": "dispatch/collector.stdout",
+        "sha256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+      },
+      {
+        "bytes": 1946,
+        "privatePath": "dispatch/dispatch-result.json",
+        "publicPath": "dispatch/dispatch-result.json",
+        "sha256": "d251cbc927aaeaf5a08f81d62e0954ad6d1e45c57aebd1825afab25175897468"
+      },
+      {
+        "bytes": 1457,
+        "privatePath": "dispatch/dispatch-start.json",
+        "publicPath": "dispatch/dispatch-start.json",
+        "sha256": "29e9882f5568702ecdf1c44a047a9b601484130ac7aee75ce42c9ef5ea85dd2a"
+      },
+      {
+        "bytes": 4355,
+        "privatePath": "dispatch/dispatch.py",
+        "publicPath": "dispatch/dispatch.py",
+        "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+      },
+      {
+        "bytes": 8257,
+        "privatePath": "dispatch/root-review.json",
+        "publicPath": "root-review/source-review.json",
+        "sha256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+      },
+      {
+        "bytes": 2562,
+        "privatePath": "dispatch/sentinel-job.json",
+        "publicPath": "dispatch/sentinel-job.json",
+        "sha256": "7ea6955e0b5a0d5beba401207c9fdfc0f18f4a43bb0595702f366238e84bd221"
+      },
+      {
+        "bytes": 11835,
+        "privatePath": "dispatch/source-delta.patch",
+        "publicPath": "root-review/source-delta.patch",
+        "sha256": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+      }
+    ],
+    "rootReviewReferences": 5
+  },
+  "publicManifestPayloadBytes": 195983,
+  "publicManifestPayloads": 24,
+  "recordedRequestCount": 1,
+  "remainingReadlineInputs": [
+    {
+      "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+      "filename": "fix-ncurses-underlinking.patch"
+    },
+    {
+      "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+      "filename": "inputrc"
+    },
+    {
+      "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch"
+    },
+    {
+      "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch"
+    },
+    {
+      "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch"
+    }
+  ],
+  "requestSecondsDerivedFromSavedTimestamps": 1.275385,
+  "resultCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+  "retriesRedirectsAlternates": 0,
+  "reviewedExecutedSource": "579a452ef1b8d75661f8226527f3373d410ff212",
+  "reviewerOperations": {
+    "archiveReadOrHash": 0,
+    "collectorImportOrExecution": 0,
+    "gzipTarParse": 0,
+    "jobQuery": 0,
+    "native": 0,
+    "processProbe": 0,
+    "request": 0,
+    "signature": 0,
+    "sourceStaticReanalysis": 0,
+    "test": 0
+  },
+  "schema": 1,
+  "sentinelSeconds": 2.05,
+  "signatureRepeatedByReviewer": false,
+  "sourcePlanApprovalAndActualDispatchIdentitiesMatch": true,
+  "sourceReviewReusedWithoutReanalysis": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+  "status": "RETAINED_UNIT7_ONE_REQUEST_SOURCE_CUSTODY_BINDINGS_CONSISTENT",
+  "stdoutParsedReceiptAndSeparateIdentityMatch": true,
+  "timeline": [
+    "2026-12-08T23:25:47.732125+00:00",
+    "2026-12-08T23:26:06.781520+00:00",
+    "2026-12-08T23:26:06.947849+00:00",
+    "2026-12-08T23:26:07.151430+00:00",
+    "2026-12-08T23:26:07.390294+00:00",
+    "2026-12-08T23:26:08.665679+00:00",
+    "2026-12-08T23:26:08.711585+00:00",
+    "2026-12-08T23:26:08.831662+00:00",
+    "2026-12-08T23:26:08.835905+00:00",
+    "2026-12-08T23:27:36.037492+00:00",
+    "2026-12-08T23:31:28.425388+00:00"
+  ],
+  "withinRecordedBounds": {
+    "compressedBytes": {
+      "cap": 8388608,
+      "observed": 3419642
+    },
+    "expandedBytesIncludingHeadersAndPadding": {
+      "cap": 67108864,
+      "observed": 8308224
+    },
+    "inventoryBytes": {
+      "cap": 8388608,
+      "observed": 34601
+    },
+    "logicalMembers": {
+      "cap": 10000,
+      "observed": 173
+    },
+    "noticeBytes": {
+      "cap": 4194304,
+      "observed": 43293
+    },
+    "noticeFiles": {
+      "cap": 32,
+      "observed": 2
+    },
+    "peakOwnedAllocatedBytes": {
+      "cap": 100663296,
+      "observed": 11829248
+    },
+    "physicalHeaders": {
+      "cap": 10000,
+      "observed": 173
+    }
+  }
+}

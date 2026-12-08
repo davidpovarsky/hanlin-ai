@@ -1,0 +1,77 @@
+{
+  "actualExecution": "NOT_RUN_AT_AUTHORIZATION",
+  "approvedOuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "authorizedUTC": "2026-12-08T23:25:47.732125+00:00",
+  "collectorSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "freeBytesAtPreflight": 22716895232,
+  "identitySubstitutions": [
+    {
+      "after": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "before": "docs/runtime/linux/musl-source-unit5-20261208/collect_musl_source.py",
+      "count": 1
+    },
+    {
+      "after": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "before": "9edf4c18acf78159debb52f1b7441cfd1e228cb1",
+      "count": 1
+    },
+    {
+      "after": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+      "before": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa",
+      "count": 1
+    },
+    {
+      "after": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+      "before": "195571473feb68b7c1eecb5526c88ff4f6f268c1390e1f1329ac3747a33169c7",
+      "count": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-musl-source-ff770f81-r1",
+      "count": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-musl-unit5-dispatch-ff770f81",
+      "count": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json",
+      "before": "/Users/m1/builds/hanlin-linux-musl-root-review-ff770f81/review.json",
+      "count": 1
+    },
+    {
+      "after": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+      "before": "527fac20ba6ea1d3a937b5092a0610ec9af8e7443a35a82689cc5426b84f95e8",
+      "count": 2
+    },
+    {
+      "after": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634",
+      "before": "df2ab3bff5acacbfb51ea5c7f931f1c22054834a44fadbc1ac61bd8c35b487b3",
+      "count": 1
+    },
+    {
+      "after": "UNIT7 source custody",
+      "before": "UNIT5 source custody",
+      "count": 1
+    },
+    {
+      "after": "UNIT7_READLINE_ORIGINAL_SOURCE",
+      "before": "UNIT5_MUSL_ORIGINAL_SOURCE",
+      "count": 1
+    }
+  ],
+  "independentReviewSHA256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+  "maximumRequests": 1,
+  "maximumSeconds": 600,
+  "nonStringASTUnchanged": true,
+  "originalOuterSHA256": "e4ed0c35a9992cfe72e8423167b288fd9c5025f58544487a658eccc3cc786178",
+  "planSHA256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+  "requiredFreeEnvelopeBytes": 167772160,
+  "retryCount": 0,
+  "rootController": true,
+  "schema": 1,
+  "scope": "One original recipe SHA512-bound readline8.3 source-custody request; no source/native/security-behavior execution or distribution.",
+  "sourceCommit": "579a452ef1b8d75661f8226527f3373d410ff212"
+}

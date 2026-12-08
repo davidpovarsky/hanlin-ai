@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796772930.4467356,
+    "duration_s": 11.45,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T23:35:41.926979+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_8d546e0f3e59",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"scope\": \"one new original source replica, original SCP3 controls unchanged\", \"originalSHA256\": \"86704af0eea376b3776d13c23c7e8bb5a3e22703bd3242cf015cba91b65d4a8e\", \"adaptedSHA256\": \"fbdb89ddbf6173535bcb30a70511ade3918ded477167af86d38b1edaca188b0d\", \"onlyIdentitySubstitutions\": true}\n{\"receipt\": \"/mnt/development/projects/hanlin-linux-archive-ff770f81/readline-source-transfer-20261208/receipt.json\", \"bytes\": 1388, \"sha256\": \"0defd2daa76dc423d35b346a1e9308c8cb6a5e90ea1634bf1f8b3ec5469b7116\", \"result\": {\"schema\": 1, \"conversationID\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\", \"startedAtUTC\": \"2026-12-08T23:35:30.641432+00:00\", \"source\": \"/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz\", \"destination\": \"/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz\", \"expected\": {\"bytes\": 3419642, \"sha256\": \"fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc\"}, \"cloudUploadAttempted\": false, \"status\": \"PASS_PRIVATE_REPLICA_HASH_VERIFIED\", \"sourceBefore\": {\"bytes\": 3419642, \"sha256\": \"fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc\", \"inode\": 133523438, \"mtime_ns\": 1796772368665581887}, \"destinationPreflight\": {\"freeBefore\": 24008122368, \"reservedNewExclusivePath\": \"/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz\"}, \"transferPID\": 3300915, \"transferExit\": 0, \"destinationAfter\": {\"bytes\": 3419642, \"sha256\": \"fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc\", \"inode\": 42548414, \"mtime_ns\": 1796772938536940813}, \"sourceAfter\": {\"bytes\": 3419642, \"sha256\": \"fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc\", \"inode\": 133523438, \"mtime_ns\": 1796772368665581887}, \"finishedAtUTC\": \"2026-12-08T23:35:41.866424+00:00\"}}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-08T23:35:30.481844+00:00",
+    "status": "succeeded",
+    "timeout_s": 300,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
