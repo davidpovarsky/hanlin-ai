@@ -18,6 +18,9 @@ public enum HanlinScriptExtensionStoreError: Error, Equatable, Sendable {
     case artifactTooLarge
     case storageBusy
     case invalidCommit
+    case invalidPreparedRequestBudget
+    case invalidPreparedRequestAccounting
+    case preparedRequestBudgetExceeded
 }
 
 private final class HanlinWidgetDiagnosticBuffer: @unchecked Sendable {
@@ -713,6 +716,16 @@ public struct HanlinScriptExtensionStore: Sendable {
         installedPackageID: HanlinInstalledPackageID,
         generation: UInt64
     ) throws -> (ref: String, sha256: String) {
+        try storeArtifact(data: data, installedPackageID: installedPackageID,
+                          generation: generation, maximumBytes: nil)
+    }
+
+    private func storeArtifact(
+        data: Data,
+        installedPackageID: HanlinInstalledPackageID,
+        generation: UInt64,
+        maximumBytes: Int?
+    ) throws -> (ref: String, sha256: String) {
         guard generation > 0 else {
             Self.recordDiagnostic(.init(
                 phase: .storeArtifact,
@@ -732,7 +745,15 @@ public struct HanlinScriptExtensionStore: Sendable {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         try rejectSymlinks(to: fileURL, phase: .storeArtifact)
         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
-            guard Self.digest(try Data(contentsOf: fileURL)) == hash else {
+            let existing: Data
+            if let maximumBytes {
+                // A file may appear after prepared admission's missing check.
+                // Bound that writer-side verification with the same nofollow reader.
+                existing = try readArtifactWithoutSymlinks(ref: relativePath, maximumBytes: maximumBytes)
+            } else {
+                existing = try Data(contentsOf: fileURL)
+            }
+            guard Self.digest(existing) == hash else {
                 Self.recordDiagnostic(.init(
                     phase: .storeArtifact,
                     decisionPoint: .digestMismatch,
@@ -769,6 +790,14 @@ public struct HanlinScriptExtensionStore: Sendable {
     public func loadVerifiedArtifact(
         ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID, generation: UInt64
     ) throws -> Data {
+        try loadVerifiedArtifact(ref: ref, sha256: sha256,
+            installedPackageID: installedPackageID, generation: generation, maximumBytes: nil)
+    }
+
+    private func loadVerifiedArtifact(
+        ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID,
+        generation: UInt64, maximumBytes: Int?
+    ) throws -> Data {
         guard generation > 0, Self.isDigest(sha256),
               ref == "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(sha256)" else {
             Self.recordDiagnostic(.init(
@@ -799,7 +828,7 @@ public struct HanlinScriptExtensionStore: Sendable {
             ))
             throw HanlinScriptExtensionStoreError.invalidArtifactReference
         }
-        let data = try readArtifactWithoutSymlinks(ref: ref)
+        let data = try readArtifactWithoutSymlinks(ref: ref, maximumBytes: maximumBytes)
         guard Self.digest(data) == sha256 else {
             Self.recordDiagnostic(.init(
                 phase: .storeArtifact,
@@ -814,7 +843,7 @@ public struct HanlinScriptExtensionStore: Sendable {
         return data
     }
 
-    private func readArtifactWithoutSymlinks(ref: String) throws -> Data {
+    private func readArtifactWithoutSymlinks(ref: String, maximumBytes: Int? = nil) throws -> Data {
 #if canImport(Darwin)
         var descriptors: [Int32] = []
         defer { descriptors.reversed().forEach { _ = Darwin.close($0) } }
@@ -864,6 +893,23 @@ public struct HanlinScriptExtensionStore: Sendable {
         guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFREG,
               info.st_size >= 0 else { throw HanlinScriptExtensionStoreError.invalidArtifactReference }
         let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: false)
+        if let maximumBytes {
+            guard maximumBytes >= 0, maximumBytes < Int.max,
+                  info.st_size <= Int64(maximumBytes) else {
+                throw HanlinScriptExtensionStoreError.artifactTooLarge
+            }
+            var data = Data()
+            while data.count <= maximumBytes {
+                let remaining = maximumBytes + 1 - data.count
+                guard let chunk = try handle.read(upToCount: min(65_536, remaining)),
+                      !chunk.isEmpty else { return data }
+                data.append(chunk)
+                guard data.count <= maximumBytes else {
+                    throw HanlinScriptExtensionStoreError.artifactTooLarge
+                }
+            }
+            throw HanlinScriptExtensionStoreError.artifactTooLarge
+        }
         return try handle.readToEnd() ?? Data()
 #else
         throw HanlinScriptExtensionStoreError.appGroupUnavailable
@@ -877,6 +923,213 @@ public struct HanlinScriptExtensionStore: Sendable {
     ) throws -> Data? {
         let relativePath = "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(hash)"
         return try loadArtifact(ref: relativePath)
+    }
+
+    /// Materializes one prepared-request artifact using this store's original
+    /// content-addressed writer and cross-process transaction lock.
+    ///
+    /// Reservations cover only new unique artifacts admitted by this API, per
+    /// installed package across generations. Generic artifact publishers and
+    /// verified artifacts predating admission are not charged. A successful
+    /// reservation is never refunded after a write failure or cancellation.
+    /// This bounds admitted growth; it neither deletes nor erases stored input.
+    func materializePreparedRequestArtifact(
+        data: Data,
+        identity: HanlinScriptExtensionIdentity,
+        budget: HanlinPreparedRequestStorageBudget
+    ) throws -> URL {
+        try Task.checkCancellation()
+        guard !data.isEmpty, identity.generation > 0 else {
+            throw HanlinScriptExtensionStoreError.invalidArtifactReference
+        }
+        let byteCount = Int64(data.count)
+        let hash = Self.digest(data)
+        let ref = "Packages/\(identity.installedPackageID.rawValue)/generations/\(identity.generation)/artifacts/\(hash)"
+        let url = root.appending(path: ref, directoryHint: .notDirectory)
+
+        return try withLock {
+            try Task.checkCancellation()
+            var reservations = try preparedRequestReservations(for: identity.installedPackageID)
+            let total = try checkedPreparedRequestBytes(reservations, installedPackageID: identity.installedPackageID)
+            if let reserved = reservations.artifacts[ref], reserved != byteCount {
+                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+            }
+
+            do {
+                let existing = try loadVerifiedArtifact(
+                    ref: ref, sha256: hash,
+                    installedPackageID: identity.installedPackageID, generation: identity.generation,
+                    maximumBytes: data.count)
+                guard existing == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
+                // Validate accounting first, even when identical bytes already exist.
+                // Reuse performs no write and is permitted under a reduced budget.
+                return url
+            } catch HanlinScriptExtensionStoreError.artifactMissing {
+                // Only an actually missing artifact can request new materialization.
+            }
+
+            if reservations.artifacts[ref] == nil {
+                let next = total.addingReportingOverflow(byteCount)
+                guard !next.overflow, next.partialValue <= budget.maximumStorageBytes,
+                      reservations.artifacts.count < budget.maximumArtifacts else {
+                    throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
+                }
+                reservations.artifacts[ref] = byteCount
+                try writePreparedRequestReservations(reservations, installedPackageID: identity.installedPackageID)
+            } else {
+                // A previous process may have stopped after reserving these exact
+                // bytes. The persisted charge remains; retry never double-charges.
+                guard total <= budget.maximumStorageBytes,
+                      reservations.artifacts.count <= budget.maximumArtifacts else {
+                    throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
+                }
+            }
+
+            try Task.checkCancellation()
+            let artifact = try storeArtifact(data: data,
+                installedPackageID: identity.installedPackageID, generation: identity.generation,
+                maximumBytes: data.count)
+            guard artifact.ref.utf8.elementsEqual(ref.utf8), artifact.sha256 == hash else {
+                throw HanlinScriptExtensionStoreError.integrityMismatch
+            }
+            let stored = try loadVerifiedArtifact(ref: artifact.ref, sha256: artifact.sha256,
+                installedPackageID: identity.installedPackageID, generation: identity.generation,
+                maximumBytes: data.count)
+            guard stored == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
+            return url
+        }
+    }
+
+    private struct PreparedRequestReservations: Codable {
+        let schemaVersion: UInt32
+        var artifacts: [String: Int64]
+    }
+
+    private struct PreparedRequestAdmissionMarker: Codable {
+        let schemaVersion: UInt32
+    }
+
+    private func preparedRequestAdmissionMarkerReference(for installedPackageID: HanlinInstalledPackageID) -> String {
+        "Packages/\(installedPackageID.rawValue)/prepared-share-admission-v1.json"
+    }
+
+    private func preparedRequestAdmissionDirectory(for installedPackageID: HanlinInstalledPackageID) -> URL {
+        root.appending(path: "Packages/\(installedPackageID.rawValue)/PreparedShareAdmission",
+                       directoryHint: .isDirectory)
+    }
+
+    private func preparedRequestReservations(for installedPackageID: HanlinInstalledPackageID) throws -> PreparedRequestReservations {
+        let directory = preparedRequestAdmissionDirectory(for: installedPackageID)
+        try rejectSymlinks(to: directory, phase: .storeLoad)
+        let markerRef = preparedRequestAdmissionMarkerReference(for: installedPackageID)
+        let markerURL = root.appending(path: markerRef, directoryHint: .notDirectory)
+        try rejectSymlinks(to: markerURL, phase: .storeLoad)
+        var isDirectory: ObjCBool = false
+        let hasDirectory = FileManager.default.fileExists(
+            atPath: directory.path(percentEncoded: false), isDirectory: &isDirectory)
+        let hasMarker = FileManager.default.fileExists(atPath: markerURL.path(percentEncoded: false))
+        if !hasDirectory && !hasMarker {
+            // Requires preservation of the original package's accounting metadata.
+            // Deleting BOTH witnesses externally is indistinguishable from first use.
+            return .init(schemaVersion: 1, artifacts: [:])
+        }
+        guard hasDirectory, hasMarker, isDirectory.boolValue else {
+            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+        }
+        let expectedMarker = try Self.encoded(PreparedRequestAdmissionMarker(schemaVersion: 1))
+        do {
+            let actualMarker = try readArtifactWithoutSymlinks(ref: markerRef, maximumBytes: expectedMarker.count)
+            guard actualMarker == expectedMarker else {
+                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+            }
+        } catch HanlinScriptExtensionStoreError.artifactTooLarge {
+            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+        }
+        let relative = "Packages/\(installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json"
+        let url = root.appending(path: relative, directoryHint: .notDirectory)
+        try rejectSymlinks(to: url, phase: .storeLoad)
+        guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else {
+            // A directory without its ledger may be an interrupted initialization
+            // or a removed ledger. Never silently reset previously reserved bytes.
+            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+        }
+
+        let data: Data
+        do {
+            data = try readArtifactWithoutSymlinks(
+                ref: relative, maximumBytes: HanlinValueLimits.canonical.maximumPayloadBytes)
+        } catch HanlinScriptExtensionStoreError.artifactTooLarge {
+            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+        }
+        do {
+            let value = try Self.decoded(PreparedRequestReservations.self, from: data)
+            // The original sorted-key encoder is the only ledger writer.
+            // Reject duplicate keys, unknown fields, or noncanonical rewrites.
+            guard try Self.encoded(value) == data else {
+                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+            }
+            _ = try checkedPreparedRequestBytes(value, installedPackageID: installedPackageID)
+            return value
+        } catch {
+            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+        }
+    }
+
+    private func checkedPreparedRequestBytes(
+        _ value: PreparedRequestReservations,
+        installedPackageID: HanlinInstalledPackageID
+    ) throws -> Int64 {
+        guard value.schemaVersion == 1,
+              value.artifacts.count <= HanlinValueLimits.canonical.maximumObjectMembers else {
+            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+        }
+        var total: Int64 = 0
+        for (ref, bytes) in value.artifacts {
+            let parts = ref.split(separator: "/", omittingEmptySubsequences: false)
+            guard parts.count == 6, let generation = UInt64(parts[3]), generation > 0,
+                  Self.isDigest(String(parts[5])), bytes > 0 else {
+                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+            }
+            let expected = "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(parts[5])"
+            guard ref.utf8.elementsEqual(expected.utf8) else {
+                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+            }
+            let next = total.addingReportingOverflow(bytes)
+            guard !next.overflow else {
+                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
+            }
+            total = next.partialValue
+        }
+        return total
+    }
+
+    private func writePreparedRequestReservations(
+        _ value: PreparedRequestReservations,
+        installedPackageID: HanlinInstalledPackageID
+    ) throws {
+        _ = try checkedPreparedRequestBytes(value, installedPackageID: installedPackageID)
+        let data = try Self.encoded(value)
+        guard data.count <= HanlinValueLimits.canonical.maximumPayloadBytes else {
+            throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
+        }
+        let directory = preparedRequestAdmissionDirectory(for: installedPackageID)
+        let url = directory.appending(path: "reservations-v1.json", directoryHint: .notDirectory)
+        let markerURL = root.appending(path: preparedRequestAdmissionMarkerReference(for: installedPackageID),
+                                       directoryHint: .notDirectory)
+        try rejectSymlinks(to: markerURL, phase: .storeSave)
+        try rejectSymlinks(to: url, phase: .storeSave)
+        if !FileManager.default.fileExists(atPath: markerURL.path(percentEncoded: false)) {
+            try FileManager.default.createDirectory(at: directory.deletingLastPathComponent(),
+                                                   withIntermediateDirectories: true)
+            try rejectSymlinks(to: markerURL, phase: .storeSave)
+            let marker = try Self.encoded(PreparedRequestAdmissionMarker(schemaVersion: 1))
+            try marker.write(to: markerURL, options: Self.writeOptions)
+        }
+        // A crash after the marker commits leaves a deliberate fail-closed state
+        // until a future explicit host reconciliation; no automatic reset or purge.
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try rejectSymlinks(to: url, phase: .storeSave)
+        try data.write(to: url, options: Self.writeOptions)
     }
 
     public func materializeResources(_ files: [String: Data], identity: HanlinScriptExtensionIdentity) throws -> [String: URL] {

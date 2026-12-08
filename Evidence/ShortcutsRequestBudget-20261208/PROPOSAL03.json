@@ -1,0 +1,97 @@
+{
+  "version": 3,
+  "status": "SOURCE_ONLY_NOT_NATIVE_RUN",
+  "owner": "/root/miniapps_share",
+  "project": "iTorahShortcutsKit",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "baseCommit": "09b326075545662d86cc073724fe221a4af9f368",
+  "originalProductCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "branch": "hanlin/shortcuts-request-budget-20261208-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-request-budget-3be487f3",
+  "scope": "Original HanlinScriptExtensionStore prepared-request admission metadata and helper overload; no new store, queue, receipt, catalog, runtime, cleanup service or deletion",
+  "scopeOfBudget": "New unique artifacts reserved/materialized through this API for a single installedPackageID across generations. Generic publishers and verified existing legacy artifacts remain outside the charged set.",
+  "defaults": {
+    "maximumStorageBytes": {
+      "value": 1048576,
+      "source": "HanlinScriptExecutionPolicy.standard(for: .appIntent).maximumStorageBytes"
+    },
+    "maximumArtifacts": {
+      "value": 4096,
+      "source": "HanlinValueLimits.canonical.maximumObjectMembers"
+    },
+    "maximumMetadataBytes": {
+      "value": 1048576,
+      "source": "HanlinValueLimits.canonical.maximumPayloadBytes"
+    }
+  },
+  "hostOverride": "Explicit HanlinPreparedRequestStorageBudget; bytes>=0, artifacts0...4096. No foreground policy substitution. Reuse does not add growth and can succeed under a reduced budget only if accounting is valid.",
+  "authority": {
+    "lock": "Original .transaction.lock / withLock",
+    "writer": "Original storeArtifact and loadVerifiedArtifact",
+    "metadata": "Original sorted-key encoded/decoded with canonical-byte roundtrip, original protected atomic write options",
+    "lifetime": "Reservations persist before artifact write and are not automatically refunded"
+  },
+  "marker": "Canonical schemaVersion-only sibling inside the same original installed package directory; marker plus directory plus ledger must agree. Missing one witness fails closed, including interrupted first initialization.",
+  "limitations": [
+    "Preserved canonical accounting metadata is a required assumption. Removing both initialization marker and the entire ledger directory externally is indistinguishable from first use; this is not tamper-proof quota.",
+    "Counted reservation bytes do not bound generic artifacts, filesystem allocation, existing legacy files, snapshots, inbox copies, receipts, all packages combined or all device storage.",
+    "No expiry deletion, input erasure, uninstall cleanup or recovery/purge is provided.",
+    "A crash/failure after marker but before initial ledger can require deliberate future host reconciliation; there is no automatic reset.",
+    "A completed atomic metadata write is the process-crash boundary; sudden power-loss durability is not established.",
+    "Concurrent generic storeArtifact publishing outside the lock may conservatively overcharge an identical artifact; it cannot make this API reserve uncharged new bytes."
+  ],
+  "nativeTests": {
+    "authoredMethods": 14,
+    "expandedCases": 27,
+    "status": "NOT_RUN",
+    "frozenAf437Native11Unchanged": true
+  },
+  "testCoverage": [
+    "Original policy defaults and invalid budgets",
+    "Cross-instance reuse with reduced budget, new growth denial and unrelated generic artifact preservation",
+    "Two distinct concurrent requests compete for one available admission",
+    "Two concurrent identical requests share one reservation",
+    "Verified legacy artifact reuse creates no accounting metadata",
+    "Generation changes keep the installed package's budget",
+    "Different installed packages have independent budgets",
+    "Count ceiling independently of byte ceiling",
+    "Missing ledger, directory or marker fails closed without deleting existing artifact",
+    "Duplicate/unknown-schema/foreign-ref/negative/overflow/oversized/wrong-count/noncanonical accounting rejection",
+    "Actual original artifact filesystem write failure retains reservation across store reopen and exact retry",
+    "Interrupted initialization marker-only/directory-only fixtures fail closed",
+    "Oversized expected-ref artifact before first accounting and after a prior charge rejects artifactTooLarge without creating/resetting reservation metadata"
+  ],
+  "acceptancePending": [
+    "Peer/root source review",
+    "Actual original full target compile and focused native execution",
+    "Existing af437 native11 remains its own gate",
+    "Original Prepare producer metadata",
+    "Real Apple Shortcuts Prepare\u2192Share\u2192Get\u2192next-action flow",
+    "Physical device acceptance"
+  ],
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71525,
+      "sha256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "bytes": 1255,
+      "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 25095,
+      "sha256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8"
+    }
+  ],
+  "priorCandidateProposalSHA256": "bafefe26cc6efed3ea2065f771ee2ce9325d0d6bb1de6def1a0ef8a836c585e6",
+  "sourceReviewDelta": "Private original-writer overload now bounds the existing-file race path with expected data.count; public writer and verifier retain nil-limit behavior. No new storage mechanism or injected race seam.",
+  "raceRuntimeClaim": "NOT_RUN; no deterministic original race injection hook was present. Static source call-path proof plus authored oversized fixtures only."
+}

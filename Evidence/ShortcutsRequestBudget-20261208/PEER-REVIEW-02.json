@@ -1,0 +1,40 @@
+{
+  "owner": "/root/miniapps_share",
+  "reviewer": "/root/shortcuts_source",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "base": "09b326075545662d86cc073724fe221a4af9f368",
+  "proposalSHA256": "bafefe26cc6efed3ea2065f771ee2ce9325d0d6bb1de6def1a0ef8a836c585e6",
+  "deltaSHA256": "a7c855d8983b2b49542e75fe2ed0402a57b4864677bd98a55ee024a5f5e8b1e9",
+  "status": "DELTA_SOURCE_CLEAR_WITH_REMAINING_WRITER_RACE_READ_BOUND_GAP",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 70713,
+      "sha256": "d635cd2cb3efcc44a38da290042514073ed6a250a47fbe79325762c48fba458e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "bytes": 1255,
+      "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 24661,
+      "sha256": "565dcfb4a172e32bd14931460dcfe4a580a0d10e8640f6f0ecb5bbac19cd2c9b"
+    }
+  ],
+  "deltaFindings": [
+    "Private verifier overload preserves public nil-limit behavior and original identity, symlink,regular-file,digest checks.",
+    "Both prepared-request pre/post verification reads now use expected data.count with existing bounded descriptor reader.",
+    "Two added existing-expected-ref oversized cases retain metadata/content and expect artifactTooLarge;14 methods/27 expansions are authored, NOT_RUN."
+  ],
+  "remainingGap": "Between initial missing-artifact observation and original storeArtifact, a newly appearing existing file still reaches original Data(contentsOf:) without a size limit. Thus this delta does not establish a bound for all prepared-path reads under an external filesystem race. Peer and root explicitly notified; no product edit by reviewer.",
+  "minimalFollowup": "If required, keep original public storeArtifact API and legacy behavior; add a private expected-read-bound path reusing the same existing descriptor reader for the prepared caller. No duplicate writer/parser.",
+  "newNativeRuns": 0,
+  "atUTC": "2026-12-08T01:47:33.259124+00:00"
+}

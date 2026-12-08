@@ -3,8 +3,8 @@ import Foundation
 import HanlinPlatformContracts
 import UniformTypeIdentifiers
 
-/// A Share request backed by the original, verified generation artifact store.
-/// Its public filename and JSON wire contract match the existing in-memory file.
+/// Uses the original verified artifact store so the returned file remains
+/// available after App Intents has released its in-memory result.
 public enum HanlinSharedMiniAppRequestFile {
     public nonisolated static func make(
         _ request: HanlinSharedMiniAppRequest,
@@ -13,20 +13,27 @@ public enum HanlinSharedMiniAppRequestFile {
         limits: HanlinValueLimits = .canonical
     ) throws -> IntentFile {
         try Task.checkCancellation()
+        return try make(request, store: store, now: now, limits: limits,
+                        storageBudget: .appIntent())
+    }
+
+    /// A host may explicitly choose a prepared-request admission budget.
+    /// The budget covers this installed package across generations; it is not
+    /// a quota for all generic artifacts or a promise of eventual input erasure.
+    public nonisolated static func make(
+        _ request: HanlinSharedMiniAppRequest,
+        store: HanlinScriptExtensionStore,
+        now: Date = .now,
+        limits: HanlinValueLimits = .canonical,
+        storageBudget: HanlinPreparedRequestStorageBudget
+    ) throws -> IntentFile {
+        try Task.checkCancellation()
         _ = try request.validatedPresentation(in: store, now: now, limits: limits)
         let bytes = try request.encoded(limits: limits)
-        let resources = try store.materializeResources(
-            [HanlinSharedMiniAppRequest.filename: bytes],
-            identity: request.command.invocation.identity)
-        guard let url = resources[HanlinSharedMiniAppRequest.filename] else {
-            throw HanlinScriptExtensionStoreError.artifactMissing
-        }
+        let url = try store.materializePreparedRequestArtifact(
+            data: bytes, identity: request.command.invocation.identity, budget: storageBudget)
         try Task.checkCancellation()
-        var file = IntentFile(fileURL: url,
-                              filename: HanlinSharedMiniAppRequest.filename,
-                              type: .json)
-        // The immutable artifact belongs to the original generation store, not
-        // to one IntentFile's lifetime. No queue entry or receipt is created.
+        var file = IntentFile(fileURL: url, filename: HanlinSharedMiniAppRequest.filename, type: .json)
         file.removedOnCompletion = false
         return file
     }

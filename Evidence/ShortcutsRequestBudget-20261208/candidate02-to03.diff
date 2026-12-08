@@ -1,0 +1,62 @@
+--- candidate02/Store.swift
++++ candidate03/Store.swift
+@@ -716,6 +716,16 @@
+         installedPackageID: HanlinInstalledPackageID,
+         generation: UInt64
+     ) throws -> (ref: String, sha256: String) {
++        try storeArtifact(data: data, installedPackageID: installedPackageID,
++                          generation: generation, maximumBytes: nil)
++    }
++
++    private func storeArtifact(
++        data: Data,
++        installedPackageID: HanlinInstalledPackageID,
++        generation: UInt64,
++        maximumBytes: Int?
++    ) throws -> (ref: String, sha256: String) {
+         guard generation > 0 else {
+             Self.recordDiagnostic(.init(
+                 phase: .storeArtifact,
+@@ -735,7 +745,15 @@
+         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+         try rejectSymlinks(to: fileURL, phase: .storeArtifact)
+         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
+-            guard Self.digest(try Data(contentsOf: fileURL)) == hash else {
++            let existing: Data
++            if let maximumBytes {
++                // A file may appear after prepared admission's missing check.
++                // Bound that writer-side verification with the same nofollow reader.
++                existing = try readArtifactWithoutSymlinks(ref: relativePath, maximumBytes: maximumBytes)
++            } else {
++                existing = try Data(contentsOf: fileURL)
++            }
++            guard Self.digest(existing) == hash else {
+                 Self.recordDiagnostic(.init(
+                     phase: .storeArtifact,
+                     decisionPoint: .digestMismatch,
+@@ -969,7 +987,8 @@
+ 
+             try Task.checkCancellation()
+             let artifact = try storeArtifact(data: data,
+-                installedPackageID: identity.installedPackageID, generation: identity.generation)
++                installedPackageID: identity.installedPackageID, generation: identity.generation,
++                maximumBytes: data.count)
+             guard artifact.ref.utf8.elementsEqual(ref.utf8), artifact.sha256 == hash else {
+                 throw HanlinScriptExtensionStoreError.integrityMismatch
+             }
+--- candidate02/Tests.swift
++++ candidate03/Tests.swift
+@@ -257,6 +257,13 @@
+         }
+         let oversized = Data(repeating: 0x61, count: expected.count + 1)
+         try oversized.write(to: url, options: .atomic)
++        // Public legacy behavior remains unbounded and reports digest mismatch.
++        // The new prepared path has the stricter expected-byte read bound.
++        #expect(throws: HanlinScriptExtensionStoreError.integrityMismatch) {
++            try fixture.store.storeArtifact(data: expected,
++                installedPackageID: fixture.identity.installedPackageID,
++                generation: fixture.identity.generation)
++        }
+         #expect(throws: HanlinScriptExtensionStoreError.artifactTooLarge) {
+             try make(request, fixture, budget: .appIntent())
+         }

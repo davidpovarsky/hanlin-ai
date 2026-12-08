@@ -1,0 +1,56 @@
+{
+  "owner": "/root/miniapps_share",
+  "reviewer": "/root/shortcuts_source",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "base": "09b326075545662d86cc073724fe221a4af9f368",
+  "proposalSHA256": "8a72318c6ec8bd35bc13d5c0bf0e023a6dd5a9968140b105e562c7b992da139b",
+  "diffSHA256": "62993e73a636c06e2482803381e9c24a76da19e0b6b927c729b18d5378af4668",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 70244,
+      "sha256": "f3dc3a424654989388fae2f21ec748fc78b418f0ee74a713fca62d72f64a4c46"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "bytes": 1255,
+      "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 22834,
+      "sha256": "a0c7c3ac48a4139ee2403513b053a0f8cf0993f55d4a5170723dc8ca1d22aadc"
+    }
+  ],
+  "status": "NO_BLOCKING_SOURCE_FINDING",
+  "reviewScope": "Complete candidate01 diff including26-line new budget type, changed helper, all404 test lines; original storeArtifact/loadVerifiedArtifact/withLock/encoded/decoded and original request Fixture inspected.",
+  "observations": [
+    "Original transaction lock spans ledger read, charged-byte sum, existing verified lookup, reservation write and original artifact write. Reader/storeArtifact do not acquire nested transaction locks.",
+    "Original flock uses separate opened file descriptions and nonblocking10s bounded contention. Test two independent store values do not bypass the shared path lock.",
+    "Canonical ledger encoded-byte roundtrip rejects duplicate/unknown/noncanonical fields; all references, positive counts, overflow and canonical4096 member cap checked. Metadata reads bound st_size and streaming growth before decode.",
+    "Sibling canonical marker plus ledger directory/file fail closed on partial initialization or single missing witness. All-witness external deletion remains explicitly outside detectable custody.",
+    "Persisted reservation precedes original protected atomic artifact write; exact retry retains one charge and no cancellation/failure refund is claimed.",
+    "Verified reuse still validates complete accounting and exact byte count first; legacy existing content-addressed artifacts remain uncharged with no admission metadata creation.",
+    "Real chmod fixture targets only original fixture artifact directory, checks concrete permission/underlyingEACCES failure, restores permission, verifies retained charge and exact original retry bytes.",
+    "No generic store quota, deletion, expiry cleanup, queue or result receipt mechanism added; original prepared filename/json/removedOnCompletion=false preserved."
+  ],
+  "authoredTests": {
+    "methods": 13,
+    "expandedCases": 25,
+    "nativeExecution": "NOT_RUN"
+  },
+  "limits": [
+    "Same-process independent-store task tests do not establish separate-process scheduling or crash behavior.",
+    "Marker/directory fixtures model interrupted initialization; no process crash was executed in this source review.",
+    "Original budget limit covers admitted prepared artifacts per installedPackageID across generations, not all disk use or generic publisher artifacts.",
+    "Native compilation and these25 executions remain pending; prior af437 native11 cannot be credited to this new product cut.",
+    "Power-loss durability and externally deleting all accounting witnesses are not established."
+  ],
+  "newNativeRuns": 0,
+  "atUTC": "2026-12-08T01:38:38.968873+00:00"
+}
