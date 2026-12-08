@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:26:47.463344+00:00",
+  "observedAtUTC": "2026-12-08T18:35:29.405670+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -811,7 +811,7 @@
       "ciAcceptance": false
     },
     "ordinaryCompatibility0804": {
-      "status": "R3_DISPATCHED_FIRST_TWO_FAILURES_PRESERVED",
+      "status": "R3_FIELD_SCOPE_FAILURE_RETAINED_R4_SOURCE_REPAIR_PENDING",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -876,11 +876,50 @@
           "sourceReviewSHA256": "5d06c8a9c8bff4585dc9dec41b613c8dbb85a0ae0d7be938bd17a0e26bbff156",
           "metadataReviewSHA256": "2e6b4c2a2bd591d6ad5c793ca91d5080c676e70bdc26739111c64947a4666787",
           "preflightSHA256": "24988a2107fc197b41502e74cbf42a6f4bec03368050ec26a4eb08b3d9db9a0c",
-          "status": "SEPARATELY_AUTHORIZED_AND_DISPATCHED_OUTCOME_PENDING",
+          "status": "FAILED_DISCOVERY_INSTALLED_ONLY_FIELD_SCOPE",
           "sourceReport": "functional-compatibility-source-20261208/snapshot-r3/README.md",
           "automaticRetry": false,
           "productAcceptance": false,
-          "distributionAllowed": false
+          "distributionAllowed": false,
+          "consumerBuild": "PASS",
+          "consumerBuildSeconds": 22.030615542,
+          "nativeBootJITDisabled": "PASS",
+          "cliAdmission": "PASS",
+          "signedIndexIdentityAdmission": "PASS",
+          "discoveryQuery": {
+            "exit": 1,
+            "jsonRows": 56,
+            "rowsWithInstalledStatus": 16,
+            "rowsWithoutStatus": 40,
+            "seconds": 1.53902125,
+            "status": "EXECUTED_EXIT1_NOT_ADMITTED",
+            "stderrBytes": 0,
+            "stdoutBytes": 20559,
+            "stdoutSHA256": "e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8",
+            "timeout": false
+          },
+          "strictAddSimulation": "NOT_RUN",
+          "packagePayloadDownload": "NOT_RUN",
+          "installation": "NOT_RUN",
+          "toolFixtures": "NOT_RUN",
+          "runtimeExit": 1,
+          "runtimeResourceStopReason": null,
+          "sourceDiagnosis": {
+            "apkQueryHeaderSHA256": "fe5227a3b368c6805ed85a12411162573c2e06966c4f865395f086b9329ee6fb",
+            "chain": "apk_query.h installed-only status bit -> query.c serializer returns1 for non-installed packages -> apk_query_run propagates1 while emitting array",
+            "originalRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+            "querySourceSHA256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+          },
+          "summarySHA256": "3a6e3f69fe16b30f1f520e34e80eea9452eb8ddda82bcf56f38f9f45a1e0c696",
+          "manifestSHA256": "e8b50895976571724d21d2a710c1b7e2bc3a444c20a7f427dab7e3fdf3a68e42",
+          "independentReviewSHA256": "f54de6848aaca859f57a80f350d7be54a47450c5f1260c7ed5d446a4a41e44b4",
+          "independentResultClosure": "FIRST_FAILURE_EVIDENCE_CONSISTENT",
+          "report": "functional-compatibility-run-r3-20261208/README.md",
+          "ownedDistinctPIDsAbsent": 15,
+          "observedIdentityRecords": 68,
+          "privateArchiveBytes": 20583010,
+          "privateArchiveSHA256": "3eb1bf5eb4b7ac87701b4f478f956eed29c54e0733674ba6a6b79b61efc31dac",
+          "privateSecondHostCopy": "PENDING"
         }
       ],
       "originalSourceUnchanged": true,
