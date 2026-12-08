@@ -1,0 +1,32 @@
+{
+  "status": "FULL_RAW_ARCHIVE_RETAINED_ON_MAC_TRANSFER_NOT_COMPLETED",
+  "archive": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/SOURCE-UPDATE02-RAW-PROOF.tar.gz",
+    "bytes": 2472503,
+    "sha256": "6c9ef5b831ebf231c64583bfd430744cd728ebe9b1f629c7925d2e221082a410",
+    "mode": 420,
+    "files": 37,
+    "uncompressedPayloadBytes": 22780572,
+    "contentsSHA256": "d08c70226729d1ba02a757f1c6ace41628bffd667f5a28eaa28eacb56992e978",
+    "observerPID": 286,
+    "observerPGID": 286,
+    "atUTC": "2026-12-08T13:32:02.383175+00:00",
+    "archiveVerified": true
+  },
+  "transfer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"error\":\"agent_offline\",\"message\":\"no connected host matches 'host_d9371d7904a92eba' (tried host_id, label, hostname) for user 017cd0e0-a782-42a0-8266-03dec0402d6a. Currently connected hosts: ['host_4b47bdb65d00e49d']. Use sentinel_list_hosts for details, or pass one of those host_ids.\",\"hub_request_id\":\"hreq_afbe4ebef9e84b2f\"}"
+      }
+    ],
+    "structuredContent": {
+      "ok": false,
+      "error": "agent_offline",
+      "message": "no connected host matches 'host_d9371d7904a92eba' (tried host_id, label, hostname) for user 017cd0e0-a782-42a0-8266-03dec0402d6a. Currently connected hosts: ['host_4b47bdb65d00e49d']. Use sentinel_list_hosts for details, or pass one of those host_ids.",
+      "hub_request_id": "hreq_afbe4ebef9e84b2f"
+    },
+    "isError": false
+  },
+  "scope": "One direct enrolled-host transfer attempted; source Mac1 link cannot address destination GCP host enrolled under the other linked account. No source/archive cleanup or transfer retry. Compact raw GCP packet remains independently verified."
+}

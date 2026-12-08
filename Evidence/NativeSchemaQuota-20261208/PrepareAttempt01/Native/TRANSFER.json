@@ -1,0 +1,25 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceRoot": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "scope": "Actual first resource admission refusal; no original prepare child, artifact copy, native compile or test",
+  "files": [
+    {
+      "path": "execution-prepare01/ADMISSION-FIRST.json",
+      "bytes": 2501,
+      "sha256": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+      "mode": 420
+    },
+    {
+      "path": "prepare01-readback01/POST-REFUSAL-CLOSURE.json",
+      "bytes": 3661,
+      "sha256": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+      "mode": 420
+    },
+    {
+      "path": "prepare01-readback01/OBSERVER-CLOSURE.json",
+      "bytes": 531,
+      "sha256": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4",
+      "mode": 420
+    }
+  ]
+}

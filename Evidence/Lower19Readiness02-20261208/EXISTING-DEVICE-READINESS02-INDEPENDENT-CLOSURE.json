@@ -1,0 +1,197 @@
+{
+  "utc": "2026-12-08T13:45:19.787399+00:00",
+  "owner": "/root/presentation_sdk",
+  "scope": "Independent closure after original cleanup recovery; not readiness acceptance",
+  "phaseResultSHA256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+  "preCleanupClosureSHA256": "3f3aba7998da76f340ab39908620259ff558b502cda5b5a04e42038f372496ea",
+  "preCleanupUTC": "2026-12-08T13:43:19.021683+00:00",
+  "cleanupResultSHA256": "be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9",
+  "ownershipSHA256": "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804",
+  "identityChecks": [
+    {
+      "kind": "PGID",
+      "id": 10673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10723,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10739,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10751,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10815,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10896,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12003,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12004,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12013,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12038,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10679,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10703,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10714,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10723,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10739,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10751,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10815,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10826,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10896,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10917,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10941,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12003,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12004,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12013,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12038,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "knownPIDCount": 18,
+  "knownGroupCount": 12,
+  "signalsSent": 0,
+  "resourceProbeReplay": false,
+  "runtimeReady": false,
+  "testsExecuted": 0,
+  "appInstalls": 0,
+  "failedReadinessPreserved": true,
+  "publicQuery": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "list",
+      "-j",
+      "devices",
+      "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"devices\" : {\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\" : [\n      {\n        \"dataPath\" : \"\\/Users\\/m1\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\\/data\",\n        \"dataPathSize\" : 3048046592,\n        \"logPath\" : \"\\/Users\\/m1\\/Library\\/Logs\\/CoreSimulator\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"udid\" : \"F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"lastUsedAt\" : \"2026-12-08T13:40:57Z\",\n        \"isAvailable\" : true,\n        \"logPathSize\" : 131072,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Hanlin-Lower19-7e906-3be487f3-20261208-01\"\n      }\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.watchOS-27-0\" : [\n\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\" : [\n\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  "exactDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/F240BF28-7B1A-45F1-9388-4D3065E2E15B/data",
+    "dataPathSize": 3048046592,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "udid": "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "lastUsedAt": "2026-12-08T13:40:57Z",
+    "isAvailable": true,
+    "logPathSize": 131072,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Shutdown",
+    "name": "Hanlin-Lower19-7e906-3be487f3-20261208-01",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+  },
+  "status": "ALL_KNOWN_OWNED_GROUPS_CLOSED_EXACT_DEVICE_SHUTDOWN"
+}

@@ -1,0 +1,73 @@
+{
+  "status": "S2_CONTROL_STAGE_ACCEPTED_INSTALL_NOT_EXECUTED",
+  "sourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "observedUTC": "2026-12-08T13:44:28.456190+00:00",
+  "materializationSHA256": "02fc8382f0397637707a7c4975b2dbf2c7be761c9ab3e9c7b41dcb6364fc1883",
+  "closureSHA256": "d8ec70d12cbe455b0eb157eb24c321dcd22d960f3fa8cb7d21d9d1a12d4a5f54",
+  "configSHA256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+  "payloads": [
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 4617,
+      "sha256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-UPDATE02-ACCEPTANCE.json",
+      "bytes": 6011,
+      "sha256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+      "mode": 420
+    },
+    {
+      "path": "install_artifacts.py",
+      "bytes": 16780,
+      "sha256": "6372493fa9a7af88dfa1c67dafd32a494001184bdf316eb92dde1d5773172af8",
+      "mode": 420
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 5460,
+      "sha256": "3d132b47e30307b5388facf884518b97e5d589be0bb60727f066c00ac289784c",
+      "mode": 420
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 1491,
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "mode": 420
+    },
+    {
+      "path": "run_artifacts.py",
+      "bytes": 14473,
+      "sha256": "1b4d5f84be3390dc30f777d05dfd0d3c452f8c35454d271493891b2d7fe0ee3f",
+      "mode": 420
+    }
+  ],
+  "flags": {
+    "sourceStageAuthorized": false,
+    "installAuthorized": false,
+    "resolveAuthorized": false,
+    "nativeBuildAuthorized": false,
+    "runtimeAuthorized": false
+  },
+  "absent": {
+    "execution-artifacts01": true,
+    "native-artifact-cache": true,
+    "source/.hanlin-sdk/native-artifacts-installed.json": true
+  },
+  "rootProcessChecks": [
+    {
+      "id": 2314,
+      "PID": "ABSENT_ESRCH",
+      "PGID": "ABSENT_ESRCH"
+    },
+    {
+      "id": 2608,
+      "PID": "ABSENT_ESRCH",
+      "PGID": "ABSENT_ESRCH"
+    }
+  ],
+  "rootReviewSHA256": "8291835ce0a023d3ca7fbc0ce7551c597866721733ff32c1e67fa2a7a0af2225",
+  "stageAdmissionSHA256": "d4d49106ed4a72df6accb0de196be8315c9513a612f91d33ad82722e7e6a8a27",
+  "scope": "Seven staged files only; no artifact install, resolve, native, device or test acceptance."
+}

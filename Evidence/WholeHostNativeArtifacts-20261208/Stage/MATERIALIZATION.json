@@ -1,0 +1,104 @@
+{
+  "scope": "ARTIFACT_CONTROL_MATERIALIZATION_ONLY",
+  "sourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "owner": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "rootAdmissionSHA256": "d4d49106ed4a72df6accb0de196be8315c9513a612f91d33ad82722e7e6a8a27",
+  "peerLedgerReference": "root d4d49106; fresh inbox7810b3 VReader128MiB, GSD2f00closed, Lorvexaec97closed, other Cherri/relay/Lower Mac2; owncommit msg-5f090ed7fe0f49b2845f62014003fd7d",
+  "startedAtUTC": "2026-12-08T13:42:47.744359+00:00",
+  "pid": 2314,
+  "pgid": 2314,
+  "uid": 501,
+  "root": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01",
+  "upload": "/Users/m1/sentinelx/uploads/shortcuts-native-artifacts85-3be487f3/stage01/SOURCE-CONTROL-PACKET.tar.gz",
+  "archiveSHA256": "8e9ad82f7feaa9f8bcfea2029e0ca1e7cd016eea1226d7854ed17fed03c8301d",
+  "stageCapBytes": 16777216,
+  "peerReserveBytes": 6073352192,
+  "osMarginBytes": 4294967296,
+  "gitInvocations": 0,
+  "install": false,
+  "resolve": false,
+  "compileExecuted": false,
+  "testsExecuted": 0,
+  "deviceAction": false,
+  "first": {
+    "utc": "2026-12-08T13:42:47.747952+00:00",
+    "freeBytes": 32310460416,
+    "pressure": 1,
+    "availableBytes": 6307889152,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    40727.\nPages active:                                 315980.\nPages inactive:                               344276.\nPages speculative:                             25323.\nPages throttled:                                   0.\nPages wired down:                             166754.\nPages purgeable:                                 471.\n\"Translation faults\":                    53825409696.\nPages copy-on-write:                      1664336934.\nPages zero filled:                       22596115638.\nPages reactivated:                        3159418960.\nPages purged:                              179666071.\nFile-backed pages:                            589618.\nAnonymous pages:                               95961.\nPages stored in compressor:                   438596.\nPages occupied by compressor:                 121988.\nDecompressions:                           2880725946.\nCompressions:                             4200240459.\nPageins:                                  2659559401.\nPageouts:                                   10853275.\nSwapins:                                    42406110.\nSwapouts:                                   51074441.\n"
+  },
+  "second": {
+    "utc": "2026-12-08T13:42:48.914066+00:00",
+    "freeBytes": 32310460416,
+    "pressure": 1,
+    "availableBytes": 6308675584,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    40775.\nPages active:                                 315960.\nPages inactive:                               344276.\nPages speculative:                             25323.\nPages throttled:                                   0.\nPages wired down:                             166731.\nPages purgeable:                                 471.\n\"Translation faults\":                    53825410753.\nPages copy-on-write:                      1664337207.\nPages zero filled:                       22596115775.\nPages reactivated:                        3159418960.\nPages purged:                              179666071.\nFile-backed pages:                            589618.\nAnonymous pages:                               95941.\nPages stored in compressor:                   438560.\nPages occupied by compressor:                 121983.\nDecompressions:                           2880725982.\nCompressions:                             4200240459.\nPageins:                                  2659559403.\nPageouts:                                   10853275.\nSwapins:                                    42406110.\nSwapouts:                                   51074441.\n"
+  },
+  "acceptedS1ProofUnchanged": true,
+  "acceptedSourceUpdate02ProofUnchanged": true,
+  "retainedFailedSource01ProofsUnchanged": true,
+  "installAuthorized": false,
+  "postflight": {
+    "utc": "2026-12-08T13:42:49.252635+00:00",
+    "freeBytes": 32310382592,
+    "pressure": 1,
+    "availableBytes": 6063308800,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    11019.\nPages active:                                 330932.\nPages inactive:                               359056.\nPages speculative:                             25323.\nPages throttled:                                   0.\nPages wired down:                             166736.\nPages purgeable:                                 471.\n\"Translation faults\":                    53825426869.\nPages copy-on-write:                      1664337488.\nPages zero filled:                       22596130925.\nPages reactivated:                        3159418960.\nPages purged:                              179666071.\nFile-backed pages:                            604398.\nAnonymous pages:                              110913.\nPages stored in compressor:                   438559.\nPages occupied by compressor:                 121982.\nDecompressions:                           2880725983.\nCompressions:                             4200240459.\nPageins:                                  2659574044.\nPageouts:                                   10853275.\nSwapins:                                    42406110.\nSwapouts:                                   51074441.\n"
+  },
+  "status": "ARTIFACT_CONTROL_STAGED_INSTALL_NOT_STARTED",
+  "payloadRowsExact": [
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 4617,
+      "sha256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-UPDATE02-ACCEPTANCE.json",
+      "bytes": 6011,
+      "sha256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+      "mode": 420
+    },
+    {
+      "path": "install_artifacts.py",
+      "bytes": 16780,
+      "sha256": "6372493fa9a7af88dfa1c67dafd32a494001184bdf316eb92dde1d5773172af8",
+      "mode": 420
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 5460,
+      "sha256": "3d132b47e30307b5388facf884518b97e5d589be0bb60727f066c00ac289784c",
+      "mode": 420
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 1491,
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "mode": 420
+    },
+    {
+      "path": "run_artifacts.py",
+      "bytes": 14473,
+      "sha256": "1b4d5f84be3390dc30f777d05dfd0d3c452f8c35454d271493891b2d7fe0ee3f",
+      "mode": 420
+    }
+  ],
+  "finishedAtUTC": "2026-12-08T13:42:49.254972+00:00",
+  "elapsedSeconds": 1.510644458,
+  "targetCreated": true,
+  "archiveMovedIntoOwnedRoot": true,
+  "verifiedWrittenFiles": 7,
+  "observedPeakAllocatedBytes": 86016,
+  "allocatedBytesBeforeReceipt": 86016,
+  "controllerConfigSHA256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+  "acceptedSourceDirectoryRetained": true
+}

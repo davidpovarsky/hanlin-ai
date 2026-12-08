@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_e460544fb07f",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796738298.4454374,
+    "started_at": "2026-12-08T13:58:18.502798+00:00",
+    "finished_at": "2026-12-08T13:58:20.250650+00:00",
+    "duration_s": 1.75,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 45,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"EXEC_EXACT_SOURCE59_CONFIG_CAS_ONLY\", \"utc\": \"2026-12-08T13:58:18.637739+00:00\", \"pid\": 26545, \"pgid\": 26545, \"argv\": [\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"-B\", \"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-prepare-activation01/activate_owned_config.py\", \"--root-admission-sha256\", \"283bec2af84e7c167ffe81eb0053598d8f7053c61d489d97e0d852639fe2b6fc\", \"--peer-ledger-reference\", \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-prepare-activation-actual01/CURRENT-OWNER-LEDGER.json#sha256=a596be127a572ba9a770ce7202936f3aabf93f9e2403fe695194bed0072339d2\", \"--peer-reserve-bytes\", \"7113539584\"], \"sourceSHA256\": \"403d689fccc4ac7ceb4b075788baa434084b6fd4263c787aba3a8209ee6d2d94\"}\n{\"receiptPath\": \"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/SOURCE-PREPARE-ACTIVATION01.json\", \"sha256\": \"fa30eead1537ad7a640fad55d758cae8b2a247f99c99892c30767d5e7b6acab1\", \"status\": \"OWN_CONFIG_ACTIVATED_PREPARATION_NOT_STARTED\", \"installed\": true, \"currentConfigSHA256\": \"fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e\", \"elapsedSeconds\": 1.525352875, \"preparationStarted\": false, \"traceback\": null, \"finalIntegrityError\": null}"
+  }
+}

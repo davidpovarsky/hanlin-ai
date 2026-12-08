@@ -1,0 +1,251 @@
+{
+  "status": "EXACT85_SOURCE_UPDATE_ACCEPTED_S2_NOT_ADMITTED",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "rootResultReadUTC": "2026-12-08T13:20:16.513897+00:00",
+  "rootClosureReadUTC": "2026-12-08T13:21:29.197798+00:00",
+  "sourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "sourceTree": "6b172faf59f1cf922cc68ddf1d0aab44dfdc97e8",
+  "runUUID": "1c4abed0-9ce1-43e1-9bf4-d162fd93d782",
+  "actualResult": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/RESULT.json",
+    "bytes": 14928,
+    "sha256": "525c2975421505b67ed7ecb295c18345c23227ea52de989b280df7d3829164dc"
+  },
+  "actualCustody": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/SOURCE-CUSTODY.json",
+    "bytes": 7633162,
+    "sha256": "02756b817ac9d8101c1df28079ca79fbcc2b27284011bfe64fe2706fd0c155b3"
+  },
+  "actualClosure": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/INDEPENDENT-CLOSURE.json",
+    "bytes": 14231,
+    "sha256": "713cc4394de262b47f0d826d287a1b1f0e8c8998f1f149fb6e5948aa5441fae7"
+  },
+  "sourceAcceptance": {
+    "files": 23846,
+    "logicalBlobBytes": 741727678,
+    "completeCheckout": true,
+    "exactIndexAndModes": true,
+    "fullStrictGitFsck": true,
+    "independentNonpromisorGit": true,
+    "cleanActualRootRead": true,
+    "commands": [
+      {
+        "label": "01-before-head",
+        "exit": 0,
+        "seconds": 0.01326050003990531,
+        "pid": 55620
+      },
+      {
+        "label": "02-before-tree",
+        "exit": 0,
+        "seconds": 0.012330834055319428,
+        "pid": 55621
+      },
+      {
+        "label": "03-before-index",
+        "exit": 0,
+        "seconds": 0.15910666715353727,
+        "pid": 55622
+      },
+      {
+        "label": "04-before-status",
+        "exit": 0,
+        "seconds": 0.2579630420077592,
+        "pid": 55623
+      },
+      {
+        "label": "05-fetch",
+        "exit": 0,
+        "seconds": 0.7456660410389304,
+        "pid": 55639
+      },
+      {
+        "label": "06-checkout",
+        "exit": 0,
+        "seconds": 0.11387458303943276,
+        "pid": 55647
+      },
+      {
+        "label": "07-head",
+        "exit": 0,
+        "seconds": 0.010875958018004894,
+        "pid": 55648
+      },
+      {
+        "label": "08-tree",
+        "exit": 0,
+        "seconds": 0.010802333010360599,
+        "pid": 55649
+      },
+      {
+        "label": "09-shallow",
+        "exit": 0,
+        "seconds": 0.009899792028591037,
+        "pid": 55650
+      },
+      {
+        "label": "10-history",
+        "exit": 0,
+        "seconds": 0.010498082963749766,
+        "pid": 55651
+      },
+      {
+        "label": "11-index",
+        "exit": 0,
+        "seconds": 0.15771470800973475,
+        "pid": 55652
+      },
+      {
+        "label": "12-fsck",
+        "exit": 0,
+        "seconds": 3.3001870829612017,
+        "pid": 55653
+      },
+      {
+        "label": "13-status",
+        "exit": 0,
+        "seconds": 0.3162609999999404,
+        "pid": 55673
+      }
+    ],
+    "retainedS1Proofs": 8,
+    "retainedFailedAttempt01Proofs": 15,
+    "allRetainedProofsUnchanged": true
+  },
+  "resources": {
+    "baselineBytes": 1379692544,
+    "maximumObservedAllocationBytes": 1409331200,
+    "sampledIncrementBytes": 29638656,
+    "originalCapBytes": 134217728,
+    "controllerSeconds": 13.211670000106096,
+    "minimumObservedAvailableRAMBytes": 7219068928,
+    "observedPressure": [
+      1
+    ],
+    "swapouts": [
+      51074441
+    ]
+  },
+  "rootIndependentClosure": [
+    {
+      "kind": "PID",
+      "id": 55606,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55616,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55617,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55619,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55620,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55621,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55622,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55623,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55639,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55647,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55648,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55649,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55650,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55651,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55652,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55653,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55952,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55606,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55616,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55617,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55952,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "rootSignalsSent": 0,
+  "limits": [
+    "Source retrieval/checkout/custody only; no installer/resolve/compiler/test/device/sign/release executed.",
+    "Original failed attempt01 f23d and retained temporary pack e876 remain unchanged and FAILED; no replacement or cleanup.",
+    "Actual fetch0.7457s and observed allocation fit the originalcap; no packet-level wire-byte reduction measurement is claimed.",
+    "Own sampled allocation cap is not a hard filesystem quota."
+  ],
+  "recordedUTC": "2026-12-08T13:21:50.871743+00:00"
+}

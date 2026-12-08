@@ -1,0 +1,37 @@
+{
+  "owner": "/root/miniapps_share",
+  "status": "EXACT_FOUR_RAW_FILES_TRANSFER",
+  "utc": "2026-12-08T13:29:38.401176+00:00",
+  "sourceRoot": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "files": [
+    {
+      "path": "MATERIALIZATION.json",
+      "sourcePath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/MATERIALIZATION.json",
+      "bytes": 3358,
+      "sha256": "3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a",
+      "mode": 420
+    },
+    {
+      "path": "CUSTODY203.json",
+      "sourcePath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/stage-readback01/CUSTODY203.json",
+      "bytes": 51979,
+      "sha256": "a3eaac266a5d5de877cec5723f93b6c50ee9778a230e24ee7eccf26bfdeeb0b2",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE.json",
+      "sourcePath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/stage-readback01/INDEPENDENT-CLOSURE.json",
+      "bytes": 1441,
+      "sha256": "adb286ef38759cb4c85e762d21ef462d930683be2149e1bba8a6af0ac8596a9a",
+      "mode": 420
+    },
+    {
+      "path": "OBSERVER-CLOSURE.json",
+      "sourcePath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/stage-readback01/OBSERVER-CLOSURE.json",
+      "bytes": 624,
+      "sha256": "c576082bf22b21074774202762aecfa1e44e0c22c5320f0ca538bc58b0ad7477",
+      "mode": 420
+    }
+  ],
+  "nativeAcceptanceClaimed": false
+}

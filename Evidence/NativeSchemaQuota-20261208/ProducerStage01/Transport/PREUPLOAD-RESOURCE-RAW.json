@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1258c91d306c406c80e8631b44ce527e/script.py\"],\"output\":\"{\\\"scope\\\": \\\"READ_ONLY_ORIGINAL_RESOURCE_AND_ABSENT_OWNERSHIP_PREFLIGHT\\\", \\\"owner\\\": \\\"/root/miniapps_share\\\", \\\"stageSourceSHA256\\\": \\\"05d4c4f1705f1966b1ad72484b35a140aa09e9c7f52a04e76de6c34e70db44ad\\\", \\\"stageAdmissionSHA256\\\": \\\"33fdbed183318df063ed0bd7ea204f48cfc196058c5d003a45de0a3705af728b\\\", \\\"startedAtUTC\\\": \\\"2026-12-08T13:26:12.874064+00:00\\\", \\\"pid\\\": 5152, \\\"pgid\\\": 5152, \\\"uid\\\": 501, \\\"pythonExecutable\\\": \\\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\\\", \\\"target\\\": \\\"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01\\\", \\\"uploadDirectory\\\": \\\"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-producer-stage01\\\", \\\"targetExists\\\": false, \\\"targetSymlink\\\": false, \\\"parentExists\\\": false, \\\"parentSymlink\\\": false, \\\"uploadDirectoryExists\\\": false, \\\"uploadDirectorySymlink\\\": false, \\\"mutations\\\": 0, \\\"sample\\\": {\\\"utc\\\": \\\"2026-12-08T13:26:12.878997+00:00\\\", \\\"freeBytes\\\": 49622003712, \\\"pressure\\\": 1, \\\"availableBytes\\\": 3879583744, \\\"swapouts\\\": 23973022, \\\"pageSize\\\": 16384}, \\\"requiredFreeBytes\\\": 11425284096, \\\"admissionPredicates\\\": {\\\"pressureNormal\\\": true, \\\"availableAtLeast2_5GiB\\\": true, \\\"freeAtLeastPeerPlusOSPlusStage\\\": true, \\\"stagePairedSwapPredicateStillRequired\\\": true}, \\\"status\\\": \\\"READ_ONLY_PREFLIGHT_PASS_NOT_STAGE_ADMISSION\\\", \\\"endedAtUTC\\\": \\\"2026-12-08T13:26:12.882915+00:00\\\", \\\"elapsedSeconds\\\": 0.008879625000000002}\",\"duration\":0.08,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1258c91d306c406c80e8631b44ce527e/script.py"
+    ],
+    "output": "{\"scope\": \"READ_ONLY_ORIGINAL_RESOURCE_AND_ABSENT_OWNERSHIP_PREFLIGHT\", \"owner\": \"/root/miniapps_share\", \"stageSourceSHA256\": \"05d4c4f1705f1966b1ad72484b35a140aa09e9c7f52a04e76de6c34e70db44ad\", \"stageAdmissionSHA256\": \"33fdbed183318df063ed0bd7ea204f48cfc196058c5d003a45de0a3705af728b\", \"startedAtUTC\": \"2026-12-08T13:26:12.874064+00:00\", \"pid\": 5152, \"pgid\": 5152, \"uid\": 501, \"pythonExecutable\": \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"target\": \"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01\", \"uploadDirectory\": \"/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-producer-stage01\", \"targetExists\": false, \"targetSymlink\": false, \"parentExists\": false, \"parentSymlink\": false, \"uploadDirectoryExists\": false, \"uploadDirectorySymlink\": false, \"mutations\": 0, \"sample\": {\"utc\": \"2026-12-08T13:26:12.878997+00:00\", \"freeBytes\": 49622003712, \"pressure\": 1, \"availableBytes\": 3879583744, \"swapouts\": 23973022, \"pageSize\": 16384}, \"requiredFreeBytes\": 11425284096, \"admissionPredicates\": {\"pressureNormal\": true, \"availableAtLeast2_5GiB\": true, \"freeAtLeastPeerPlusOSPlusStage\": true, \"stagePairedSwapPredicateStillRequired\": true}, \"status\": \"READ_ONLY_PREFLIGHT_PASS_NOT_STAGE_ADMISSION\", \"endedAtUTC\": \"2026-12-08T13:26:12.882915+00:00\", \"elapsedSeconds\": 0.008879625000000002}",
+    "duration": 0.08,
+    "returncode": 0
+  },
+  "isError": false
+}

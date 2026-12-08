@@ -1,0 +1,44 @@
+{
+  "owner": "/root/presentation_sdk",
+  "runUUID": "e90ba73a-b516-42d5-97df-b6b6ea9ab3a7",
+  "sequence": 1,
+  "startedAtUTC": "2026-12-08T13:40:52.680436+00:00",
+  "startedClock": 424040.588015,
+  "originalProbeArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+    "none",
+    "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+  ],
+  "actualWrapperArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-c",
+    "import faulthandler,json,os,runpy,sys,time\nprobe=sys.argv[1]\nsys.argv=sys.argv[1:]\nsys.path.insert(0,os.path.dirname(probe))\nprint(json.dumps({\"diagnostic\":\"START\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\nfaulthandler.dump_traceback_later(3,repeat=False,file=sys.stderr)\ntry:runpy.run_path(probe,run_name=\"__main__\")\nfinally:\n faulthandler.cancel_dump_traceback_later()\n print(json.dumps({\"diagnostic\":\"END\",\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\n",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+    "none",
+    "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+  ],
+  "observedTargetGroup": null,
+  "originalProbeSHA256": "5e2c0d410c285ce18b481a9bbc5ec8d85421cd746d655ea192e6dc87c10d4cd7",
+  "wrapperSHA256": "9fb474f3e330b3aeeeb36955602672d116681f3a929d5cf68142fe96187f8b1c",
+  "outerBoundSeconds": 4,
+  "faulthandlerAfterSeconds": 3,
+  "partialOutputIsAdmissionSample": false,
+  "status": "COMPLETED",
+  "returnCode": 0,
+  "stdout": {
+    "type": "str",
+    "text": "{\"utc\": \"2026-12-08T13:40:53.957398+00:00\", \"ownAllocatedBytes\": 1277984768, \"deviceAllocatedBytes\": 2109710336, \"ownFiles\": 3792, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 48236199936, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 4538.75M  free = 1605.25M  (encrypted)\", \"swapouts\": 23973022, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                    10422.\\nPages active:                                 219693.\\nPages inactive:                               221290.\\nPages speculative:                              1079.\\nPages throttled:                                   0.\\nPages wired down:                             314486.\\nPages purgeable:                                 680.\\n\\\"Translation faults\\\":                    25507807228.\\nPages copy-on-write:                       622005072.\\nPages zero filled:                       15247680063.\\nPages reactivated:                         991532989.\\nPages purged:                               66886577.\\nFile-backed pages:                            199901.\\nAnonymous pages:                              242161.\\nPages stored in compressor:                   763145.\\nPages occupied by compressor:                 248078.\\nDecompressions:                           1040488194.\\nCompressions:                             1467367087.\\nPageins:                                   852494953.\\nPageouts:                                    3207945.\\nSwapins:                                    19730702.\\nSwapouts:                                   23973022.\\n\", \"uid\": 501, \"uidProcesses\": 2133, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 533, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 3796369408, \"globalProcesses\": 2341, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1659, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n"
+  },
+  "stderr": {
+    "type": "str",
+    "text": "{\"diagnostic\": \"START\", \"pid\": 10679, \"pgid\": 10673, \"clock\": 424040.616662}\n{\"diagnostic\": \"END\", \"clock\": 424041.928179}\n"
+  },
+  "finishedAtUTC": "2026-12-08T13:40:54.024486+00:00",
+  "finishedClock": 424041.932098,
+  "elapsedSeconds": 1.3440840000403114
+}

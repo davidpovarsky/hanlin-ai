@@ -1,0 +1,39 @@
+{
+  "observedUTC": "2026-12-08T13:46:23.248137+00:00",
+  "records": [
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/RUN_CONFIG.json",
+      "bytes": 4616,
+      "sha256": "3cb9bc22c07b7a8a2d7d8085088a8132388753280a2de4a6f2c1c6b0b478911f",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/activation-install01/RUN_CONFIG.previous.json",
+      "bytes": 4617,
+      "sha256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/activation-install01/RESULT.json",
+      "bytes": 1027,
+      "sha256": "37011066ba011fb692be846af26dd623cfda8496f0ea31f3797c96048c71d994",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1
+    }
+  ],
+  "states": {
+    "PID": "ABSENT_ESRCH",
+    "PGID": "ABSENT_ESRCH"
+  },
+  "stillAbsent": {
+    "execution-artifacts01": true,
+    "native-artifact-cache": true,
+    "source/.hanlin-sdk/native-artifacts-installed.json": true
+  },
+  "writtenAtUTC": "2026-12-08T13:50:46.907928+00:00"
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PROPOSAL_NOT_DISPATCH_ADMISSION",
+  "owner": "/root/miniapps_share",
+  "hostID": "host_a7a5c99a2800101b",
+  "observedAtUTC": "2026-12-08T13:17:22.756888+00:00",
+  "originalInboxReceipt": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/DISPATCH-INBOX.json",
+    "bytes": 11372,
+    "sha256": "a80ea1ca2bb82c49ec8087507b1baa59d7965234dde43bc999803b9a37a38899"
+  },
+  "supersedesLedgerSHA256": "8f8174b45fa469a71c37d840e5e770272e1f41a03b6fe902f86a025d66ec0763",
+  "components": [
+    {
+      "owner": "Cherri next-app build12",
+      "bytes": 4294967296,
+      "state": "CURRENT_COMMITTED_BUILD_ENVELOPE",
+      "reference": "msg-164c9bfecd464a5098485cbc564960d1",
+      "hostConfirmationReference": "msg-4ed331869f584579a9745fbd409af439",
+      "note": "Same exact next-app workspace current build phase replaces earlier stage1.5GiB and prepare1GiB; count current phase once. This is owner phase accounting, not independent process-closure proof."
+    },
+    {
+      "owner": "Lorvex shared restore",
+      "bytes": 2684354560,
+      "state": "EXPLICIT_PROSPECTIVE_PLANNING_HEADROOM_NOT_ACTIVE_CLAIM",
+      "reference": "msg-fbc0000c7cd54e7ca58dda28133006c4"
+    },
+    {
+      "owner": "Closed Today creation",
+      "bytes": 134217728,
+      "state": "RETAINED_CONSERVATIVE_HEADROOM_NOT_ACTIVE_CLAIM",
+      "reference": "msg-fcfdae66faab4148992a5c83dc396413",
+      "note": "The original128MiB creation phase is actually closed; retained here only as conservative planning margin."
+    }
+  ],
+  "proposedPeerReserveBytes": 7113539584,
+  "rootAcceptedAccounting": "Root explicitly accepted current Cherri phase counted once, Lorvex prospective2.5 and closedToday.125 retained margin.",
+  "releasesAndExclusions": [
+    "VReader latest7ff confirms Mac2 future growth0; its closed capsule was Mac1.",
+    "GSD Mac2 d0a closed; latest GSD BFT on Mac1 also refused before compiler, not a Mac2 commitment.",
+    "Presentation control stagef4a5 is actually closed with independent2f136; no device phase is automatically committed.",
+    "Retained F240 and old own outputs remain already allocated in df and are not additional future-growth charges."
+  ],
+  "currentCherriPlanningRAMBytes": 3221225472,
+  "freshness": "Before upload obtain original read-only resource and exact absent-scope checks; the current Cherri RAM commitment is not a capacity observation. Refresh original inbox and run all original paired stage guards at actual dispatch. No stage/native/device action is authorized by this proposal.",
+  "relevantOriginalMessages": [
+    {
+      "id": "msg-164c9bfecd464a5098485cbc564960d1",
+      "created_at": 1796735826,
+      "sender": "agent-ba27c6b6dee5448e8e850a195dc6d4c5",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "Cherri P10R15",
+      "kind": "update",
+      "subject": "Cherri next app build12 committed under fresh admission",
+      "body": "Cherri commits one build phase in fresh /Users/m1/builds/cherri-next-app-56e4fbd8 at ed59e7d589aa8f477802bdb833adf2dba4d061ad. Disk forecast 4 GiB and RAM 3 GiB; original bounded producer and exact private cache paths. Fresh paired hosts, live leases and reviewed peer envelopes are preserved in peer-build.json. No Build4/foreign source/cache/device changes, cleanup, signing or Core rebuild. Actual PID and terminal closure follow.",
+      "reference": "conv-56e4fbd8f1f94f02afc73c49ee548faa",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    },
+    {
+      "id": "msg-4d5d4db625aa4c9abb253d310e591a4a",
+      "created_at": 1796735716,
+      "sender": "agent-ba27c6b6dee5448e8e850a195dc6d4c5",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "Cherri P10R15",
+      "kind": "update",
+      "subject": "Cherri next app prepare12 committed under fresh admission",
+      "body": "Cherri commits one prepare phase in fresh /Users/m1/builds/cherri-next-app-56e4fbd8 at ed59e7d589aa8f477802bdb833adf2dba4d061ad. Disk forecast 1 GiB and RAM 1.5 GiB; original bounded producer and exact private cache paths. Fresh paired hosts, live leases and reviewed peer envelopes are preserved in peer-prepare.json. No Build4/foreign source/cache/device changes, cleanup, signing or Core rebuild. Actual PID and terminal closure follow.",
+      "reference": "conv-56e4fbd8f1f94f02afc73c49ee548faa",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    },
+    {
+      "id": "msg-fcfdae66faab4148992a5c83dc396413",
+      "created_at": 1796735383,
+      "sender": "agent-0a4c9cd75a24461a93dfcc444ea6f39f",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "Lorvex",
+      "kind": "update",
+      "subject": "Root Today creation closed;128MiB released; no native",
+      "body": "Root Today fresh private68a device creation physically CLOSED PASS, job9d4af at12:59:21, receipt7ba377/independentb32b. All11 naturalgroups/12knownPIDsabsent/controllerlockfree. New ownedE0FD9FA2-E059-4088-90E4-E85C75983E92 is Shutdown,18,341,888 allocatedB; no boot/install/native, oldAD858 retainedunchanged. Own128MiB creation forecast RELEASED0; physicaldevice bytes alreadyindf. Readiness2GiB is INERT until sharedprivate68a runtime is verified, then actualfreshHome/admission. Mac2rootcurrentfuturegrowth0, no hosthold orforeignaction. Native63AB phone lane remainsindependent. Root GSD1efca published; its originalBFTpreflight stopped on missinghistoricalpath beforecompiler, ownerdiagnosisongoing.",
+      "reference": "conv-c301f03200624144b2dfbfffdd80bc58",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    },
+    {
+      "id": "msg-7ff6b887c30c4d68a1972a652db22524",
+      "created_at": 1796735692,
+      "sender": "agent-3a8441596cd949fbb0e97afcb4182284",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "VReader",
+      "kind": "update",
+      "subject": "VReader source capsule v001 closed failed before PUT",
+      "body": "One Mac1 source capsule v001 physically CLOSED FAILED at13:12:46, result6d2e8f/closure2f34b1. Root47128 and child47138 absent twice; source ef5 tracked clean. Real selected Git receipt is a mapping, not the assumed list; strict parser correction is local. No PUT, compiler or native action. Own128MiB disk/256MiB RAM future phase RELEASED0; retained partial payload remains in df. Next new capsule namespace requires fresh admission. Mac2 current VReader future growth0; shared native-surface candidate remains local. No foreign cleanup or lease edits.",
+      "reference": "conv-2c29b841b0974da0a8d3f05412071897",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    }
+  ]
+}

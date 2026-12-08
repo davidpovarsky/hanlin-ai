@@ -1,0 +1,95 @@
+{
+  "status": "SOURCE59_CONFIG_ACTIVATION_ACCEPTED_PREPARATION_NOT_EXECUTED",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "observedUTC": "2026-12-08T14:01:17.468512+00:00",
+  "activationSHA256": "fa30eead1537ad7a640fad55d758cae8b2a247f99c99892c30767d5e7b6acab1",
+  "closureSHA256": "b05acb82ffa11c3678f1a5b8ef3980e575287cdd6566399361ecfb6240d506b4",
+  "observerClosureSHA256": "970b74c1f5cc97bf544bcecd43f5572a562a7b665e6e5b471fa42a8ab244d0b6",
+  "configs": [
+    {
+      "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/controller/RUN_CONFIG.json",
+      "bytes": 5453,
+      "sha256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/prepare-activation01/ORIGINAL-RUN_CONFIG.json",
+      "bytes": 5163,
+      "sha256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/prepare-activation01/ACTIVATED-RUN_CONFIG.json",
+      "bytes": 5453,
+      "sha256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1
+    }
+  ],
+  "knownStates": [
+    {
+      "kind": "PID",
+      "id": 26545,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 26545,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 26882,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 26882,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "phaseAbsent": {
+    "execution-prepare01": true,
+    "execution-generate01": true,
+    "execution-build01": true
+  },
+  "sourceBoundary": {
+    "files": 203,
+    "currentBytes": 2224840,
+    "onlyDifference": "Exact approved four-field67ae\u2192fbf3 config activation",
+    "sourceVerifiedByIndependentObserver": true
+  },
+  "actualCASResources": [
+    {
+      "phase": "first",
+      "utc": "2026-12-08T13:58:18.797499+00:00",
+      "availableBytes": 4597825536,
+      "swapouts": 23984102,
+      "pressure": 1,
+      "freeBytes": 45097459712
+    },
+    {
+      "phase": "second",
+      "utc": "2026-12-08T13:58:19.992190+00:00",
+      "availableBytes": 4638851072,
+      "swapouts": 23984102,
+      "pressure": 1,
+      "freeBytes": 45096202240
+    },
+    {
+      "phase": "post",
+      "utc": "2026-12-08T13:58:20.164158+00:00",
+      "availableBytes": 4488183808,
+      "swapouts": 23984102,
+      "pressure": 1,
+      "freeBytes": 45325250560
+    }
+  ],
+  "scope": "Metadata config CAS accepted only; original prepare remains an independently admitted phase.",
+  "writtenAtUTC": "2026-12-08T14:02:32.568806+00:00"
+}

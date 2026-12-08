@@ -1,0 +1,39 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "INDEPENDENT_SOURCE_STAGE_CUSTODY_AND_EXACT_KNOWN_PROCESS_CLOSURE",
+  "startedAtUTC": "2026-12-08T13:28:38.035153+00:00",
+  "observerPID": 7088,
+  "observerPGID": 7088,
+  "materializerPID": 6696,
+  "jobID": "job_9b3ea4bec692",
+  "rootAdmissionSHA256": "33fdbed183318df063ed0bd7ea204f48cfc196058c5d003a45de0a3705af728b",
+  "knownProcessStates": [
+    {
+      "pid": 5152,
+      "pidState": "ABSENT_ESRCH",
+      "pgid": 5152,
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 6696,
+      "pidState": "ABSENT_ESRCH",
+      "pgid": 6696,
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "signals": 0,
+  "prepareExecuted": false,
+  "compilerInvocations": 0,
+  "testsExecuted": 0,
+  "deviceAction": false,
+  "status": "STAGE_SOURCE_CUSTODY_AND_KNOWN_PROCESS_CLOSURE_VERIFIED",
+  "materializationSHA256": "3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a",
+  "custodyPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/stage-readback01/CUSTODY203.json",
+  "custodySHA256": "a3eaac266a5d5de877cec5723f93b6c50ee9778a230e24ee7eccf26bfdeeb0b2",
+  "verifiedSourceFiles": 203,
+  "verifiedSourceBytes": 2224550,
+  "allPhaseAuthorizationsRemainFalse": true,
+  "currentConfigSHA256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+  "noPreparedObjectsOrDerivedProducts": true,
+  "finishedAtUTC": "2026-12-08T13:28:38.094787+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "owner": "/root/presentation_sdk",
+  "runUUID": "e90ba73a-b516-42d5-97df-b6b6ea9ab3a7",
+  "sequence": 5,
+  "startedAtUTC": "2026-12-08T13:41:05.322184+00:00",
+  "startedClock": 424053.22977,
+  "originalProbeArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+    "10896",
+    "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+  ],
+  "actualWrapperArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-c",
+    "import faulthandler,json,os,runpy,sys,time\nprobe=sys.argv[1]\nsys.argv=sys.argv[1:]\nsys.path.insert(0,os.path.dirname(probe))\nprint(json.dumps({\"diagnostic\":\"START\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\nfaulthandler.dump_traceback_later(3,repeat=False,file=sys.stderr)\ntry:runpy.run_path(probe,run_name=\"__main__\")\nfinally:\n faulthandler.cancel_dump_traceback_later()\n print(json.dumps({\"diagnostic\":\"END\",\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\n",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+    "10896",
+    "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+  ],
+  "observedTargetGroup": 10896,
+  "originalProbeSHA256": "5e2c0d410c285ce18b481a9bbc5ec8d85421cd746d655ea192e6dc87c10d4cd7",
+  "wrapperSHA256": "9fb474f3e330b3aeeeb36955602672d116681f3a929d5cf68142fe96187f8b1c",
+  "outerBoundSeconds": 4,
+  "faulthandlerAfterSeconds": 3,
+  "partialOutputIsAdmissionSample": false,
+  "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+  "exceptionType": "TimeoutExpired",
+  "exceptionMessage": "Command '['/Applications/Xcode.app/Contents/Developer/usr/bin/python3', '-c', 'import faulthandler,json,os,runpy,sys,time\\nprobe=sys.argv[1]\\nsys.argv=sys.argv[1:]\\nsys.path.insert(0,os.path.dirname(probe))\\nprint(json.dumps({\"diagnostic\":\"START\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\\nfaulthandler.dump_traceback_later(3,repeat=False,file=sys.stderr)\\ntry:runpy.run_path(probe,run_name=\"__main__\")\\nfinally:\\n faulthandler.cancel_dump_traceback_later()\\n print(json.dumps({\"diagnostic\":\"END\",\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\\n', '/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py', '/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01', '10896', 'F240BF28-7B1A-45F1-9388-4D3065E2E15B', '531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804']' timed out after 4 seconds",
+  "timeoutSeconds": 4,
+  "stdout": {
+    "type": "NoneType",
+    "value": null
+  },
+  "stderr": {
+    "type": "bytes",
+    "bytes": 77,
+    "base64": "eyJkaWFnbm9zdGljIjogIlNUQVJUIiwgInBpZCI6IDEwOTE3LCAicGdpZCI6IDEwNjczLCAiY2xvY2siOiA0MjQwNTUuMDU2NTM5fQo="
+  },
+  "finishedAtUTC": "2026-12-08T13:41:09.523379+00:00",
+  "finishedClock": 424057.431257,
+  "elapsedSeconds": 4.2014880000497214
+}

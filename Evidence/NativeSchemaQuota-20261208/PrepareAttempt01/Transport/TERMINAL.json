@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_6f53ca3563ab",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796738643.6776042,
+    "started_at": "2026-12-08T14:04:03.733362+00:00",
+    "finished_at": "2026-12-08T14:04:04.114811+00:00",
+    "duration_s": 0.38,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 140,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"EXEC_ONE_ORIGINAL_SOURCE59_PREPARE01\", \"utc\": \"2026-12-08T14:04:03.858013+00:00\", \"pid\": 28150, \"pgid\": 28150, \"argv\": [\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"-B\", \"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/controller/run_phase.py\", \"--phase\", \"prepare\", \"--attempt\", \"01\", \"--peer-reserve-bytes\", \"7113539584\"], \"outerSentinelSeconds\": 140, \"outerScope\": \"Current root transport envelope; original guardian90 unchanged\", \"rootAdmissionSHA256\": \"a4f4deaf91d98edbe59f4afe4ca7755a80e3da678f0bb495a21b4589cd2e5d93\", \"sourceBoundaryFilesVerified\": 203, \"configSHA256\": \"fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e\", \"environmentExplicit\": {\"PYTHONDONTWRITEBYTECODE\": \"1\", \"DEVELOPER_DIR\": \"/Applications/Xcode_27.2.app/Contents/Developer\", \"SWIFTC_MAXIMUM_DETERMINISM\": \"1\", \"NSUnbufferedIO\": \"YES\"}}\nTraceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/controller/run_phase.py\", line 199, in <module>\n    assert pre[\"availablePagesEstimateBytes\"]>=cfg[\"minimumAvailablePagesEstimateBytes\"],\"Insufficient measured available-page estimate\"\nAssertionError: Insufficient measured available-page estimate"
+  }
+}

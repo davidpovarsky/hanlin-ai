@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_ONLY_NO_MAC_ACTION",
+  "operations": [
+    {
+      "file": "STAGE-CONFIG.json",
+      "before": "\"peerReserveBytes\": 4429185024",
+      "after": "\"peerReserveBytes\": 7113539584",
+      "count": 1
+    },
+    {
+      "file": "STAGE-CONFIG.json",
+      "before": "\"currentOwnerLedgerReference\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/CURRENT-OWNER-LEDGER.json#sha256=8f8174b45fa469a71c37d840e5e770272e1f41a03b6fe902f86a025d66ec0763\"",
+      "after": "\"currentOwnerLedgerReference\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/CURRENT-OWNER-LEDGER.json#sha256=98462ddafb49d8b8fdd08aff424554b937f8a36cefada297de701a84aeb6f6b5\"",
+      "count": 1
+    },
+    {
+      "file": "STAGE-CONFIG.json",
+      "before": "\"rootAdmissionReference\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/ROOT-ADMISSION.json\"",
+      "after": "\"rootAdmissionReference\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/ROOT-ADMISSION.json\"",
+      "count": 1
+    },
+    {
+      "file": "MATERIALIZER59-PRODUCER.py",
+      "before": "STAGE_CONFIG_SHA=\"f078d6ff02e8bf984aa98b88a99dcff0dd9c0709d18c23e74d488fd450ae2ed9\"",
+      "after": "STAGE_CONFIG_SHA=\"3044ac94fe1f1d3e790dcb84460f7882713802154a770e48b568969df611c5f8\"",
+      "count": 1
+    }
+  ],
+  "reverseExactToF078AndB83": true,
+  "materializerSingleLiteralReverseAlsoExactToEd737": true,
+  "originalFunctionASTsUnchanged": [
+    "allocated",
+    "call",
+    "check_cap",
+    "deadline",
+    "sample",
+    "scope_bytes",
+    "sha",
+    "utc"
+  ],
+  "unchangedArchiveSHA256": "408e45b2c83724b4c106262b5454d33b3091ec6dafe7ded7c9eee11ae2f809ae"
+}

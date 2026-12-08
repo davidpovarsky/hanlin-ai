@@ -1,0 +1,347 @@
+{
+  "utc": "2026-12-08T13:43:19.021683+00:00",
+  "owner": "/root/presentation_sdk",
+  "phaseResultSHA256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+  "runUUID": "e90ba73a-b516-42d5-97df-b6b6ea9ab3a7",
+  "ownershipSHA256": "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804",
+  "knownPIDCount": 14,
+  "knownGroupCount": 8,
+  "identityChecks": [
+    {
+      "kind": "PID",
+      "id": 10673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10679,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10703,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10714,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10723,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10739,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10751,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10815,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10826,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10896,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10917,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10941,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10723,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10739,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10751,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10815,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10896,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "probeIdentities": [
+    {
+      "path": "PROBE-DIAGNOSTIC-001.json",
+      "sha256": "bc5034a6a4afad4beacf438b912c998bacacaf7feb99b2fcfd1b0de50cb2165c",
+      "pid": 10679,
+      "pgid": 10673,
+      "status": "COMPLETED",
+      "seconds": 1.3440840000403114
+    },
+    {
+      "path": "PROBE-DIAGNOSTIC-002.json",
+      "sha256": "e857ce4fc85c5f37b340068f43ac9596c7d974b6d814c7212002d81a0eea499b",
+      "pid": 10703,
+      "pgid": 10673,
+      "status": "COMPLETED",
+      "seconds": 0.9450179999694228
+    },
+    {
+      "path": "PROBE-DIAGNOSTIC-003.json",
+      "sha256": "3cba675d6621ff48e4ff25a1b35352ad78694f02df45844427c4701fcae3015a",
+      "pid": 10714,
+      "pgid": 10673,
+      "status": "COMPLETED",
+      "seconds": 0.760824000055436
+    },
+    {
+      "path": "PROBE-DIAGNOSTIC-004.json",
+      "sha256": "d01970869f0bd3c87cafd76618b470c000ca89e806c588cf3981a76946ecd8c9",
+      "pid": 10826,
+      "pgid": 10673,
+      "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+      "seconds": 4.150408999994397
+    },
+    {
+      "path": "PROBE-DIAGNOSTIC-005.json",
+      "sha256": "706ba93fcc874651eebdc5a14c60bf353ba899a8bf9e6a82d4a3b28996edcb53",
+      "pid": 10917,
+      "pgid": 10673,
+      "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+      "seconds": 4.2014880000497214
+    },
+    {
+      "path": "PROBE-DIAGNOSTIC-006.json",
+      "sha256": "354c8be24c29c753d37f188fd942bcda85ddb9a55b66b91e4b56531dd26136c6",
+      "pid": 10941,
+      "pgid": 10673,
+      "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+      "seconds": 4.0384590000030585
+    }
+  ],
+  "signalsSent": 0,
+  "resourceProbeReplay": false,
+  "runtimeReady": false,
+  "runtimeTests": 0,
+  "appInstalls": 0,
+  "originalPhaseStatus": "EXISTING_DEVICE_READINESS_FAILED_OR_BLOCKED",
+  "originalCleanupShutdown": null,
+  "originalFinalDevice": null,
+  "stageSummary": [
+    {
+      "stage": "installed-device-type",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devicetypes"
+      ],
+      "pid": 10713,
+      "pgid": 10713,
+      "startedClock": 424044.056136,
+      "hardDeadlineClock": 424048.056136,
+      "budgetSeconds": 4,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424044.657925,
+      "elapsedSeconds": 0.6017889999784529,
+      "terminationReason": null
+    },
+    {
+      "stage": "installed-runtime",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "runtimes"
+      ],
+      "pid": 10723,
+      "pgid": 10723,
+      "startedClock": 424044.658211,
+      "hardDeadlineClock": 424048.658211,
+      "budgetSeconds": 4,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424044.917315,
+      "elapsedSeconds": 0.25910400005523115,
+      "terminationReason": null
+    },
+    {
+      "stage": "existing-device-identity",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devices",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 10739,
+      "pgid": 10739,
+      "startedClock": 424044.91755,
+      "hardDeadlineClock": 424048.91755,
+      "budgetSeconds": 4,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424045.123577,
+      "elapsedSeconds": 0.2060269999783486,
+      "terminationReason": null
+    },
+    {
+      "stage": "boot",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 10751,
+      "pgid": 10751,
+      "startedClock": 424045.123745,
+      "hardDeadlineClock": 424065.123745,
+      "budgetSeconds": 20,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424046.433581,
+      "elapsedSeconds": 1.3098360000294633,
+      "terminationReason": null
+    },
+    {
+      "stage": "readiness",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+        "-b"
+      ],
+      "pid": 10815,
+      "pgid": 10815,
+      "startedClock": 424046.433639,
+      "hardDeadlineClock": 424106.433639,
+      "budgetSeconds": 60,
+      "signals": [
+        {
+          "label": "SIGTERM_OWN_GROUP",
+          "stateBefore": "PRESENT",
+          "clock": 424051.274251
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": -15,
+      "finishedClock": 424051.47073,
+      "elapsedSeconds": 5.037091000005603,
+      "terminationReason": "CONTROLLER_ABORT_OR_EOF"
+    },
+    {
+      "stage": "pre-shutdown-created-identity",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devices",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 10896,
+      "pgid": 10896,
+      "startedClock": 424051.471377,
+      "hardDeadlineClock": 424055.471377,
+      "budgetSeconds": 4,
+      "signals": [
+        {
+          "label": "SIGTERM_OWN_GROUP",
+          "stateBefore": "PRESENT",
+          "clock": 424054.796081
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": -15,
+      "finishedClock": 424054.958336,
+      "elapsedSeconds": 3.4869590000016615,
+      "terminationReason": "INDEPENDENT_STAGE_DEADLINE"
+    }
+  ],
+  "publicQuery": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "list",
+      "-j",
+      "devices",
+      "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"devices\" : {\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\" : [\n      {\n        \"dataPath\" : \"\\/Users\\/m1\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\\/data\",\n        \"dataPathSize\" : 3289001984,\n        \"logPath\" : \"\\/Users\\/m1\\/Library\\/Logs\\/CoreSimulator\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"udid\" : \"F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"lastUsedAt\" : \"2026-12-08T13:40:57Z\",\n        \"isAvailable\" : true,\n        \"logPathSize\" : 131072,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\",\n        \"state\" : \"Booted\",\n        \"name\" : \"Hanlin-Lower19-7e906-3be487f3-20261208-01\"\n      }\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.watchOS-27-0\" : [\n\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\" : [\n\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  "exactDevice": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/F240BF28-7B1A-45F1-9388-4D3065E2E15B/data",
+    "dataPathSize": 3289001984,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "udid": "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "lastUsedAt": "2026-12-08T13:40:57Z",
+    "isAvailable": true,
+    "logPathSize": 131072,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Lower19-7e906-3be487f3-20261208-01",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+  },
+  "status": "KNOWN_OWNED_GROUPS_CLOSED_EXACT_DEVICE_STATE_RECORDED"
+}

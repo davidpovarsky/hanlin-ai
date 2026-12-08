@@ -1,0 +1,47 @@
+{
+  "owner": "/root/presentation_sdk",
+  "runUUID": "e90ba73a-b516-42d5-97df-b6b6ea9ab3a7",
+  "sequence": 4,
+  "startedAtUTC": "2026-12-08T13:40:58.944373+00:00",
+  "startedClock": 424046.851959,
+  "originalProbeArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+    "10815",
+    "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+  ],
+  "actualWrapperArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-c",
+    "import faulthandler,json,os,runpy,sys,time\nprobe=sys.argv[1]\nsys.argv=sys.argv[1:]\nsys.path.insert(0,os.path.dirname(probe))\nprint(json.dumps({\"diagnostic\":\"START\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\nfaulthandler.dump_traceback_later(3,repeat=False,file=sys.stderr)\ntry:runpy.run_path(probe,run_name=\"__main__\")\nfinally:\n faulthandler.cancel_dump_traceback_later()\n print(json.dumps({\"diagnostic\":\"END\",\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\n",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+    "10815",
+    "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+  ],
+  "observedTargetGroup": 10815,
+  "originalProbeSHA256": "5e2c0d410c285ce18b481a9bbc5ec8d85421cd746d655ea192e6dc87c10d4cd7",
+  "wrapperSHA256": "9fb474f3e330b3aeeeb36955602672d116681f3a929d5cf68142fe96187f8b1c",
+  "outerBoundSeconds": 4,
+  "faulthandlerAfterSeconds": 3,
+  "partialOutputIsAdmissionSample": false,
+  "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+  "exceptionType": "TimeoutExpired",
+  "exceptionMessage": "Command '['/Applications/Xcode.app/Contents/Developer/usr/bin/python3', '-c', 'import faulthandler,json,os,runpy,sys,time\\nprobe=sys.argv[1]\\nsys.argv=sys.argv[1:]\\nsys.path.insert(0,os.path.dirname(probe))\\nprint(json.dumps({\"diagnostic\":\"START\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\\nfaulthandler.dump_traceback_later(3,repeat=False,file=sys.stderr)\\ntry:runpy.run_path(probe,run_name=\"__main__\")\\nfinally:\\n faulthandler.cancel_dump_traceback_later()\\n print(json.dumps({\"diagnostic\":\"END\",\"clock\":time.clock_gettime(time.CLOCK_MONOTONIC)}),file=sys.stderr,flush=True)\\n', '/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py', '/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01', '10815', 'F240BF28-7B1A-45F1-9388-4D3065E2E15B', '531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804']' timed out after 4 seconds",
+  "timeoutSeconds": 4,
+  "stdout": {
+    "type": "NoneType",
+    "value": null
+  },
+  "stderr": {
+    "type": "bytes",
+    "bytes": 2071,
+    "base64": "eyJkaWFnbm9zdGljIjogIlNUQVJUIiwgInBpZCI6IDEwODI2LCAicGdpZCI6IDEwNjczLCAiY2xvY2siOiA0MjQwNDYuOTY4MzkyfQpUaW1lb3V0ICgwOjAwOjAzKSEKVGhyZWFkIDB4MDAwMDAwMDFlOGJhYmY4MCAobW9zdCByZWNlbnQgY2FsbCBmaXJzdCk6CiAgRmlsZSAiL0FwcGxpY2F0aW9ucy9YY29kZS5hcHAvQ29udGVudHMvRGV2ZWxvcGVyL0xpYnJhcnkvRnJhbWV3b3Jrcy9QeXRob24zLmZyYW1ld29yay9WZXJzaW9ucy8zLjkvbGliL3B5dGhvbjMuOS9wb3NpeHBhdGgucHkiLCBsaW5lIDE2NyBpbiBpc2xpbmsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTcgaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvQXBwbGljYXRpb25zL1hjb2RlLmFwcC9Db250ZW50cy9EZXZlbG9wZXIvTGlicmFyeS9GcmFtZXdvcmtzL1B5dGhvbjMuZnJhbWV3b3JrL1ZlcnNpb25zLzMuOS9saWIvcHl0aG9uMy45L29zLnB5IiwgbGluZSA0MTggaW4gX3dhbGsKICBGaWxlICIvVXNlcnMvbTEvYnVpbGRzL2hhbmxpbi1yaWNoLXN0YXRlLTdlOTA2LTNiZTQ4N2YzL25hdGl2ZS1yZXVzZS1hdHRlbXB0MDEvY29udHJvbGxlci1leGlzdGluZy1kZXZpY2UtcmVhZGluZXNzMDIvcmVzb3VyY2VfcHJvYmUucHkiLCBsaW5lIDMzIGluIDxtb2R1bGU+CiAgRmlsZSAiL0FwcGxpY2F0aW9ucy9YY29kZS5hcHAvQ29udGVudHMvRGV2ZWxvcGVyL0xpYnJhcnkvRnJhbWV3b3Jrcy9QeXRob24zLmZyYW1ld29yay9WZXJzaW9ucy8zLjkvbGliL3B5dGhvbjMuOS9ydW5weS5weSIsIGxpbmUgODcgaW4gX3J1bl9jb2RlCiAgRmlsZSAiL0FwcGxpY2F0aW9ucy9YY29kZS5hcHAvQ29udGVudHMvRGV2ZWxvcGVyL0xpYnJhcnkvRnJhbWV3b3Jrcy9QeXRob24zLmZyYW1ld29yay9WZXJzaW9ucy8zLjkvbGliL3B5dGhvbjMuOS9ydW5weS5weSIsIGxpbmUgOTcgaW4gX3J1bl9tb2R1bGVfY29kZQogIEZpbGUgIi9BcHBsaWNhdGlvbnMvWGNvZGUuYXBwL0NvbnRlbnRzL0RldmVsb3Blci9MaWJyYXJ5L0ZyYW1ld29ya3MvUHl0aG9uMy5mcmFtZXdvcmsvVmVyc2lvbnMvMy45L2xpYi9weXRob24zLjkvcnVucHkucHkiLCBsaW5lIDI2OCBpbiBydW5fcGF0aAogIEZpbGUgIjxzdHJpbmc+IiwgbGluZSA3IGluIDxtb2R1bGU+Cg=="
+  },
+  "finishedAtUTC": "2026-12-08T13:41:03.094715+00:00",
+  "finishedClock": 424051.002367,
+  "elapsedSeconds": 4.150408999994397
+}

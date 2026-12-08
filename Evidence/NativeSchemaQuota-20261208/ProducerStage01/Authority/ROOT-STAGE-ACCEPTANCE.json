@@ -1,0 +1,44 @@
+{
+  "status": "SOURCE59_MATERIALIZATION_ACCEPTED_PREPARATION_NOT_ADMITTED",
+  "owner": "/root/miniapps_share",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "materializationSHA256": "3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a",
+  "custodySHA256": "a3eaac266a5d5de877cec5723f93b6c50ee9778a230e24ee7eccf26bfdeeb0b2",
+  "closureSHA256": "adb286ef38759cb4c85e762d21ef462d930683be2149e1bba8a6af0ac8596a9a",
+  "observerClosureSHA256": "c576082bf22b21074774202762aecfa1e44e0c22c5320f0ca538bc58b0ad7477",
+  "configSHA256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+  "rootReadback": {
+    "actualFilesObservedUTC": "2026-12-08T13:30:17.254339+00:00",
+    "closureObservedUTC": "2026-12-08T13:31:44.826515+00:00",
+    "payloadRows": 202,
+    "payloadBytes": 2102310,
+    "manifestBytes": 122240,
+    "totalFiles": 203,
+    "totalBytes": 2224550,
+    "allRegularUID501Mode0644SingleLink": true,
+    "knownPIDsAndPGIDsAbsent": [
+      5152,
+      6696,
+      7088
+    ],
+    "signals": 0,
+    "correctPrepareNamespaceAbsent": true
+  },
+  "pathCorrection": "The13:30 root probe included an extra execution-source_prepare01 absence check. The actual supported execution-prepare01 was independently checked absent at13:31; no incorrect-path claim is substituted for that observation.",
+  "actualStage": {
+    "job": "job_9b3ea4bec692",
+    "elapsedSeconds": 14.3876105,
+    "allocatedIncludingUploadBytes": 3121152
+  },
+  "authorizations": {
+    "prepare": false,
+    "generate": false,
+    "build": false,
+    "sign": false,
+    "tests": false
+  },
+  "limit": "203 source files accepted only. No prepared archive/module, binary, producer, native or test acceptance.",
+  "writtenAtUTC": "2026-12-08T13:39:50.622249+00:00"
+}

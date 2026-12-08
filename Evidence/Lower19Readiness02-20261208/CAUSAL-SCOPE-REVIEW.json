@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-08T13:56:23.862232+00:00",
+  "status": "READINESS02_FAILED_CLEANUP_RECOVERY_PASSED",
+  "nativeTestsRun": 0,
+  "runtimeReady": false,
+  "readinessResultSHA256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+  "diagnostic004SHA256": "d01970869f0bd3c87cafd76618b470c000ca89e806c588cf3981a76946ecd8c9",
+  "cleanupResultSHA256": "be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9",
+  "closureSHA256": "9d0708b939676a41b3e24ebd879718789361bc86684571b8fe2f7ebd64defe14",
+  "observed004Component": "Python 3.9 posixpath.islink -> os._walk -> original resource_probe.py:33, owned device filesystem traversal",
+  "diagnostic005and006": "Only START. The blocking component is unknown; delayed START left less than three seconds before the original four-second outer timeout.",
+  "historicalCause": "UNKNOWN for 94dfa and e455; do not extrapolate diagnostic004 to those phases.",
+  "finalDevice": "F240BF28-7B1A-45F1-9388-4D3065E2E15B Shutdown",
+  "closure": {
+    "knownPIDs": 18,
+    "knownPGIDs": 12,
+    "state": "ABSENT_ESRCH"
+  },
+  "limits": [
+    "No app install or product test.",
+    "Recovery shutdown is not readiness acceptance.",
+    "Public dataPathSize is not allocated bytes.",
+    "Target-group arguments 10815 and 10896 are not probe PIDs.",
+    "The initially truncated terminal tool response is transport evidence only.",
+    "No new probe, create, boot or readiness invocation was performed to create this custody package."
+  ]
+}

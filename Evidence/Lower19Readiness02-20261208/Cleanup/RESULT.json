@@ -1,0 +1,228 @@
+{
+  "owner": "/root/presentation_sdk",
+  "runUUID": "6315731f-8b89-4922-a05a-96f2b001f898",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "startedClock": 424248.217303,
+  "finishedAtUTC": "2026-12-08T13:44:24.373702+00:00",
+  "elapsedSeconds": 4.0640000000130385,
+  "controllerPID": 12003,
+  "controllerPGID": 12003,
+  "priorResultSHA256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+  "ownershipSHA256": "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804",
+  "originalGuardianSHA256": "d70b9e7a50a2a29776e2bde165f1d1d680401e2cd27724b0d4b891734fccd6ed",
+  "reusedHelperNames": [
+    "small_emit",
+    "state",
+    "send_to_owned",
+    "input_abort",
+    "read_output",
+    "observer_poll",
+    "drain",
+    "command",
+    "checked",
+    "helper_command",
+    "devices_from",
+    "exact_device"
+  ],
+  "helperASTsEqualOriginal": true,
+  "before": {
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/F240BF28-7B1A-45F1-9388-4D3065E2E15B/data",
+    "dataPathSize": 3289268224,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "udid": "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "lastUsedAt": "2026-12-08T13:40:57Z",
+    "isAvailable": true,
+    "logPathSize": 131072,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Booted",
+    "name": "Hanlin-Lower19-7e906-3be487f3-20261208-01"
+  },
+  "shutdown": {
+    "stage": "recovery-shutdown",
+    "argv": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "shutdown",
+      "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+    ],
+    "pid": 12013,
+    "pgid": 12013,
+    "startedClock": 424248.730653,
+    "hardDeadlineClock": 424268.730653,
+    "budgetSeconds": 20,
+    "signals": [],
+    "observations": [
+      {
+        "state": "PRESENT",
+        "clock": 424248.738969,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 424252.078203,
+        "childReturnCode": 0
+      }
+    ],
+    "finalGroupState": "ABSENT_ESRCH",
+    "childReturnCode": 0,
+    "finishedClock": 424252.078225,
+    "elapsedSeconds": 3.3475730000063777,
+    "terminationReason": null,
+    "stdout": ""
+  },
+  "after": {
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/F240BF28-7B1A-45F1-9388-4D3065E2E15B/data",
+    "dataPathSize": 3048046592,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "udid": "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+    "lastUsedAt": "2026-12-08T13:40:57Z",
+    "isAvailable": true,
+    "logPathSize": 131072,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Shutdown",
+    "name": "Hanlin-Lower19-7e906-3be487f3-20261208-01"
+  },
+  "stages": [
+    {
+      "stage": "recovery-pre-shutdown-identity",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devices",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 12004,
+      "pgid": 12004,
+      "startedClock": 424248.231647,
+      "hardDeadlineClock": 424252.231647,
+      "budgetSeconds": 4,
+      "signals": [],
+      "observations": [
+        {
+          "state": "PRESENT",
+          "clock": 424248.233994,
+          "childReturnCode": null
+        },
+        {
+          "state": "ABSENT_ESRCH",
+          "clock": 424248.730032,
+          "childReturnCode": 0
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424248.730088,
+      "elapsedSeconds": 0.49844200001098216,
+      "terminationReason": null,
+      "stdout": "{\n  \"devices\" : {\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\" : [\n      {\n        \"dataPath\" : \"\\/Users\\/m1\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\\/data\",\n        \"dataPathSize\" : 3289268224,\n        \"logPath\" : \"\\/Users\\/m1\\/Library\\/Logs\\/CoreSimulator\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"udid\" : \"F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"lastUsedAt\" : \"2026-12-08T13:40:57Z\",\n        \"isAvailable\" : true,\n        \"logPathSize\" : 131072,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\",\n        \"state\" : \"Booted\",\n        \"name\" : \"Hanlin-Lower19-7e906-3be487f3-20261208-01\"\n      }\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.watchOS-27-0\" : [\n\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\" : [\n\n    ]\n  }\n}\n"
+    },
+    {
+      "stage": "recovery-shutdown",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "shutdown",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 12013,
+      "pgid": 12013,
+      "startedClock": 424248.730653,
+      "hardDeadlineClock": 424268.730653,
+      "budgetSeconds": 20,
+      "signals": [],
+      "observations": [
+        {
+          "state": "PRESENT",
+          "clock": 424248.738969,
+          "childReturnCode": null
+        },
+        {
+          "state": "ABSENT_ESRCH",
+          "clock": 424252.078203,
+          "childReturnCode": 0
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424252.078225,
+      "elapsedSeconds": 3.3475730000063777,
+      "terminationReason": null,
+      "stdout": ""
+    },
+    {
+      "stage": "recovery-final-device-state",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devices",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 12038,
+      "pgid": 12038,
+      "startedClock": 424252.078249,
+      "hardDeadlineClock": 424256.078249,
+      "budgetSeconds": 4,
+      "signals": [],
+      "observations": [
+        {
+          "state": "PRESENT",
+          "clock": 424252.083839,
+          "childReturnCode": null
+        },
+        {
+          "state": "ABSENT_ESRCH",
+          "clock": 424252.28049,
+          "childReturnCode": 0
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424252.280502,
+      "elapsedSeconds": 0.20225299999583513,
+      "terminationReason": null,
+      "stdout": "{\n  \"devices\" : {\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\" : [\n      {\n        \"dataPath\" : \"\\/Users\\/m1\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\\/data\",\n        \"dataPathSize\" : 3048046592,\n        \"logPath\" : \"\\/Users\\/m1\\/Library\\/Logs\\/CoreSimulator\\/F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"udid\" : \"F240BF28-7B1A-45F1-9388-4D3065E2E15B\",\n        \"lastUsedAt\" : \"2026-12-08T13:40:57Z\",\n        \"isAvailable\" : true,\n        \"logPathSize\" : 131072,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Hanlin-Lower19-7e906-3be487f3-20261208-01\"\n      }\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.watchOS-27-0\" : [\n\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\" : [\n\n    ]\n  }\n}\n"
+    }
+  ],
+  "groups": [
+    {
+      "stage": "recovery-pre-shutdown-identity",
+      "pid": 12004,
+      "pgid": 12004,
+      "state": "ABSENT_ESRCH",
+      "exit": 0,
+      "signals": []
+    },
+    {
+      "stage": "recovery-shutdown",
+      "pid": 12013,
+      "pgid": 12013,
+      "state": "ABSENT_ESRCH",
+      "exit": 0,
+      "signals": []
+    },
+    {
+      "stage": "recovery-final-device-state",
+      "pid": 12038,
+      "pgid": 12038,
+      "state": "ABSENT_ESRCH",
+      "exit": 0,
+      "signals": []
+    }
+  ],
+  "errors": [],
+  "eventErrors": [],
+  "status": "OWNED_DEVICE_SHUTDOWN_RECOVERY_PASSED",
+  "create": false,
+  "boot": false,
+  "readinessRetry": false,
+  "install": false,
+  "testsExecuted": 0,
+  "priorFailureRetained": true,
+  "runtimeReady": false
+}

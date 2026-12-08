@@ -1,0 +1,50 @@
+{
+  "status": "BINDING_ONLY_ACTIVATION_PROPOSAL_NO_MAC_ADMISSION",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "supersedesUnusedStageAuthoritySHA256": "597cf01bb021bf05a8f2b86b9d4c8bac72dec1fe8a8fe8c7c624132ec80bbb24",
+  "rootAdmissionTarget": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/ROOT-ADMISSION.json",
+  "rootAdmissionExistsClaimed": false,
+  "currentOwnerLedgerReference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/CURRENT-OWNER-LEDGER.json#sha256=98462ddafb49d8b8fdd08aff424554b937f8a36cefada297de701a84aeb6f6b5",
+  "peerReserveBytes": 7113539584,
+  "exactConfigFieldDelta": {
+    "peerReserveBytes": {
+      "before": 4429185024,
+      "after": 7113539584
+    },
+    "currentOwnerLedgerReference": {
+      "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/CURRENT-OWNER-LEDGER.json#sha256=8f8174b45fa469a71c37d840e5e770272e1f41a03b6fe902f86a025d66ec0763",
+      "after": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/CURRENT-OWNER-LEDGER.json#sha256=98462ddafb49d8b8fdd08aff424554b937f8a36cefada297de701a84aeb6f6b5"
+    },
+    "rootAdmissionReference": {
+      "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/ROOT-ADMISSION.json",
+      "after": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/ROOT-ADMISSION.json"
+    }
+  },
+  "materializerChange": "Only STAGE_CONFIG_SHA. All other bytes and all8functionASTs unchanged.",
+  "configSHA256": "3044ac94fe1f1d3e790dcb84460f7882713802154a770e48b568969df611c5f8",
+  "materializerSHA256": "05d4c4f1705f1966b1ad72484b35a140aa09e9c7f52a04e76de6c34e70db44ad",
+  "archiveSHA256": "408e45b2c83724b4c106262b5454d33b3091ec6dafe7ded7c9eee11ae2f809ae",
+  "archiveBytes": 427115,
+  "unchangedRoot": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "unchangedUpload": "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-producer-stage01/source-payload-408e45b2.tar.gz",
+  "bounds": {
+    "stageBytes": 16777216,
+    "bodySeconds": 30,
+    "requiredOuterSeconds": 45,
+    "RAMBytes": 2684354560,
+    "OSBytes": 4294967296,
+    "pressure": 1,
+    "newSwapoutBytes": 0
+  },
+  "allPrepareGenerateBuildSignTestDeviceRuntimeFlagsRemainFalse": true,
+  "conditions": [
+    "Root reviews exact successor and issues actual superseding ONE stage authority.",
+    "Read fresh inbox and obtain original read-only resources/absent ownership preflight before upload; stage retains original internal paired guards.",
+    "Presentation16MiB control stage is physically closed; device phase remains held during Source59 source materialization.",
+    "No originalprepare/generate/build after source staging without root actual result review."
+  ],
+  "MacUpload": 0,
+  "MacStage": 0,
+  "createdAtUTC": "2026-12-08T13:20:21.026990+00:00"
+}

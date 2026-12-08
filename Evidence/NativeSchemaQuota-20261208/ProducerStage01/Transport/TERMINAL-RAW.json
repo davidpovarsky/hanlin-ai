@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_9b3ea4bec692\",\"type\":\"job_result\",\"source\":\"script_run@host_a7a5c99a2800101b\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_a7a5c99a2800101b\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796736448.947857,\"started_at\":\"2026-12-08T13:27:29.054717+00:00\",\"finished_at\":\"2026-12-08T13:27:49.279939+00:00\",\"duration_s\":20.23,\"error\":null,\"output_truncated\":false,\"timeout_s\":45,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"event\\\": \\\"EXACT_ORIGINAL_SOURCE_STAGE_EXEC\\\", \\\"utc\\\": \\\"2026-12-08T13:27:32.556006+00:00\\\", \\\"owner\\\": \\\"/root/miniapps_share\\\", \\\"pid\\\": 6696, \\\"pgid\\\": 6696, \\\"uid\\\": 501, \\\"pythonExecutable\\\": \\\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\\\", \\\"materializerSHA256\\\": \\\"05d4c4f1705f1966b1ad72484b35a140aa09e9c7f52a04e76de6c34e70db44ad\\\", \\\"configSHA256\\\": \\\"3044ac94fe1f1d3e790dcb84460f7882713802154a770e48b568969df611c5f8\\\", \\\"rootAdmissionSHA256\\\": \\\"33fdbed183318df063ed0bd7ea204f48cfc196058c5d003a45de0a3705af728b\\\", \\\"bodySeconds\\\": 30, \\\"outerSeconds\\\": 45, \\\"prepare\\\": false, \\\"compiler\\\": false, \\\"device\\\": false}\\n{\\\"status\\\": \\\"MATERIALIZED_SOURCE_ONLY_FULL_HASH_MODE_MATCH\\\", \\\"receipt\\\": \\\"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/MATERIALIZATION.json\\\", \\\"receiptSHA256\\\": \\\"3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a\\\", \\\"allocatedBytes\\\": 3121152, \\\"verifiedFiles\\\": 203, \\\"all202\\\": true, \\\"configSHA256\\\": \\\"67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45\\\", \\\"controlSourceReverseReviewSHA256\\\": \\\"7e018a82d4dfa6045d5223cb07ba8584d4edcfa5e2f1a74f04fdf7fa1009f067\\\", \\\"elapsedSeconds\\\": 14.3876105, \\\"nativeBuildAuthorized\\\": false, \\\"prepareExecuted\\\": false, \\\"compileExecuted\\\": false, \\\"testsExecuted\\\": 0, \\\"error\\\": null}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_9b3ea4bec692",
+      "type": "job_result",
+      "source": "script_run@host_a7a5c99a2800101b",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_a7a5c99a2800101b",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796736448.947857,
+      "started_at": "2026-12-08T13:27:29.054717+00:00",
+      "finished_at": "2026-12-08T13:27:49.279939+00:00",
+      "duration_s": 20.23,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 45,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"event\": \"EXACT_ORIGINAL_SOURCE_STAGE_EXEC\", \"utc\": \"2026-12-08T13:27:32.556006+00:00\", \"owner\": \"/root/miniapps_share\", \"pid\": 6696, \"pgid\": 6696, \"uid\": 501, \"pythonExecutable\": \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"materializerSHA256\": \"05d4c4f1705f1966b1ad72484b35a140aa09e9c7f52a04e76de6c34e70db44ad\", \"configSHA256\": \"3044ac94fe1f1d3e790dcb84460f7882713802154a770e48b568969df611c5f8\", \"rootAdmissionSHA256\": \"33fdbed183318df063ed0bd7ea204f48cfc196058c5d003a45de0a3705af728b\", \"bodySeconds\": 30, \"outerSeconds\": 45, \"prepare\": false, \"compiler\": false, \"device\": false}\n{\"status\": \"MATERIALIZED_SOURCE_ONLY_FULL_HASH_MODE_MATCH\", \"receipt\": \"/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/MATERIALIZATION.json\", \"receiptSHA256\": \"3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a\", \"allocatedBytes\": 3121152, \"verifiedFiles\": 203, \"all202\": true, \"configSHA256\": \"67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45\", \"controlSourceReverseReviewSHA256\": \"7e018a82d4dfa6045d5223cb07ba8584d4edcfa5e2f1a74f04fdf7fa1009f067\", \"elapsedSeconds\": 14.3876105, \"nativeBuildAuthorized\": false, \"prepareExecuted\": false, \"compileExecuted\": false, \"testsExecuted\": 0, \"error\": null}"
+    }
+  },
+  "isError": false
+}

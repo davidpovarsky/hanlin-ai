@@ -1,0 +1,27 @@
+{
+  "status": "ONE_BOOLEAN_CONTROL_ACTIVATION_COMPLETED_INSTALL_NOT_STARTED",
+  "owner": "/root/shortcuts_source",
+  "executor": "/root",
+  "observedUTC": "2026-12-08T13:45:49.709389+00:00",
+  "pid": 3076,
+  "pgid": 3076,
+  "oldConfigSHA256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+  "newConfigSHA256": "3cb9bc22c07b7a8a2d7d8085088a8132388753280a2de4a6f2c1c6b0b478911f",
+  "backup": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/activation-install01/RUN_CONFIG.previous.json",
+  "changedFields": {
+    "installAuthorized": [
+      false,
+      true
+    ]
+  },
+  "flags": {
+    "sourceStageAuthorized": false,
+    "installAuthorized": true,
+    "resolveAuthorized": false,
+    "nativeBuildAuthorized": false,
+    "runtimeAuthorized": false
+  },
+  "installerInvocations": 0,
+  "sourceStageResultSHA256": "02fc8382f0397637707a7c4975b2dbf2c7be761c9ab3e9c7b41dcb6364fc1883",
+  "stageClosureSHA256": "d8ec70d12cbe455b0eb157eb24c321dcd22d960f3fa8cb7d21d9d1a12d4a5f54"
+}
