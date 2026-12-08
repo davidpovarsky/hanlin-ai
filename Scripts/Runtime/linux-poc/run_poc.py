@@ -47,14 +47,23 @@ def invoke(command, workspace, environment, timeout, stem):
     timed_out = False
     with (receipts / (stem + ".stdout.log")).open("wb") as output, (receipts / (stem + ".stderr.log")).open("wb") as errors:
         process = subprocess.Popen(command, cwd=workspace, env=environment, stdout=output, stderr=errors, start_new_session=True)
+        write_json(receipts / (stem + "-running.json"), {"started_at": started, "owned_pid": process.pid,
+                   "owned_process_group": process.pid, "command": command, "timeout_seconds": timeout})
         try:
             process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
             os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
+            process.wait(timeout=5)
+        except BaseException:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait(timeout=5)
+            raise
     result = {
         "command": command,
+        "owned_pid": process.pid,
+        "owned_process_group": process.pid,
         "started_at": started,
         "finished_at": utc_now(),
         "duration_seconds": time.monotonic() - clock,
@@ -231,7 +240,13 @@ def main():
     parser.add_argument("--candidate-spec", type=Path, help="Internal all-phase probe only: explicit immutable candidate input receipt; default baseline pin remains unchanged")
     parser.add_argument("--soak-seconds", type=int, help="Soak only: 1800 through 3600 seconds of one live runtime; defaults to 1800")
     parser.add_argument("--dry-run", action="store_true", help="Print the execution plan without writing, downloading, building, or running")
+    parser.add_argument("--rehearsal-spec", type=Path, help="Explicit internal 0801-to-0802-to-0801 fixture export/import rehearsal; no product update")
     args = parser.parse_args()
+    if args.rehearsal_spec is not None:
+        if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None:
+            parser.error("rehearsal cannot be combined with candidate, soak or other POC phases")
+        import rehearsal_driver
+        return rehearsal_driver.run(args, Path(__file__).resolve().parent)
     if args.soak_seconds is not None and args.phase != "soak":
         parser.error("--soak-seconds requires --phase soak")
     if args.phase == "soak":
