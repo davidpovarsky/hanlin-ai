@@ -1,0 +1,8 @@
+ Sources/SwiptermKit/LinuxRuntime.swift |  5 ++-
+ go.mod                                 |  2 +-
+ go.sum                                 |  4 +-
+ internal/netstack/device_pairing.go    | 76 ++++++++++++++++++++++++++++++++++
+ internal/netstack/handler.go           | 10 +++--
+ internal/netstack/stack.go             | 38 +++++++++--------
+ libswipterm/network.go                 |  4 +-
+ 7 files changed, 112 insertions(+), 27 deletions(-)

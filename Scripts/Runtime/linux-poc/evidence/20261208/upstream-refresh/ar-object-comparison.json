@@ -1,0 +1,489 @@
+{
+  "LibSwipterm": [
+    {
+      "changed_member_payloads": [
+        {
+          "index": 0,
+          "new": {
+            "header_date": "1796731529",
+            "header_sha256": "59cab184333a44b0ef4af4a5a32040b2036ee5c1c3bff7233c296a31d4a2b324",
+            "name": "__.SYMDEF",
+            "payload_bytes": 31248,
+            "payload_sha256": "a34ce5bad022a244f1a1e1b13d6d74512be6f81c1d958f309d18e6da21a31078"
+          },
+          "old": {
+            "header_date": "1796691572",
+            "header_sha256": "f7af2d97e0ef1c45f0a9d26b02fea890811a8af0f1b07aa95c388a67aced5af1",
+            "name": "__.SYMDEF",
+            "payload_bytes": 31248,
+            "payload_sha256": "792eeec0e643513875dfee5322cef326d9fc7383df65d7adb1991588258a1995"
+          }
+        },
+        {
+          "index": 1,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "6a8e4debceec8960f70e4ee574795600a41f07cc58b752dcb7066b60fadc9db4",
+            "name": "go.o",
+            "payload_bytes": 10122464,
+            "payload_sha256": "d49705e1395c10b5a56420a98cef4d23c362bbd22b92426a661b0a11e6007702"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "c064b12948f862121ee569b8d0c080925bee324d9738c81649ec429629c7182e",
+            "name": "go.o",
+            "payload_bytes": 10103392,
+            "payload_sha256": "e40ed671d5df12914ede6a3e1a31239ef1cdfa6d2b079eaaf92b397d58063141"
+          }
+        },
+        {
+          "index": 2,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "ad58dd4caa18a855301c446c88eddfa89395dd49248f4d385fc3d735cc0aead4",
+            "name": "000000.o",
+            "payload_bytes": 65296,
+            "payload_sha256": "01dd6e91271856bc5e9d0ecce94c5e3bae92167170ce87f6d96e12714a2afc8e"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "1c4fe4035674fa4b6a08d978b43d1cb7cc046b746d0eac0df436c3b8b8abcbcd",
+            "name": "000000.o",
+            "payload_bytes": 65232,
+            "payload_sha256": "c3362768a404315e6ae137a6ffc69872dab16f1e412892e488c84f8068146d0b"
+          }
+        },
+        {
+          "index": 3,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "2ea89f06cbc52ec6dfa2bfe45dde60e7192536afedba9f449c8d744462826a47",
+            "name": "000001.o",
+            "payload_bytes": 5592,
+            "payload_sha256": "65bcfc5c91d0010c87115d8684814ff5fa28412d7c46e97f28eb889a2d50ad1d"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "2ea89f06cbc52ec6dfa2bfe45dde60e7192536afedba9f449c8d744462826a47",
+            "name": "000001.o",
+            "payload_bytes": 5592,
+            "payload_sha256": "fd07ae7824b4fdb477f9e6ac9798f3e486516262c4d4349abfb7db657fdd3092"
+          }
+        },
+        {
+          "index": 4,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "7fc38a639ecbed31eab897c6dcbaebd3d9a368932891eaeff192766c270587bb",
+            "name": "000002.o",
+            "payload_bytes": 5240,
+            "payload_sha256": "4ab3e94d0402dbe2d0d298a7f8e71752897fa784d1881a5d5eed2bf125e92ad2"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "7fc38a639ecbed31eab897c6dcbaebd3d9a368932891eaeff192766c270587bb",
+            "name": "000002.o",
+            "payload_bytes": 5240,
+            "payload_sha256": "7c18a29aa3f91d301f4e841f522ab2411ad94f8b062a6b96859fe192a79c6124"
+          }
+        },
+        {
+          "index": 5,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "3a14ad4592700fe7e60cf95f50a76ecd8db52aabe974a276732251034e2b6762",
+            "name": "000003.o",
+            "payload_bytes": 5136,
+            "payload_sha256": "e901d45521cc1ada27a1fa11efc584481c1531b51979b2e6ca56d47118bfe87a"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "3a14ad4592700fe7e60cf95f50a76ecd8db52aabe974a276732251034e2b6762",
+            "name": "000003.o",
+            "payload_bytes": 5136,
+            "payload_sha256": "de34c05c707a3dde011b8af478aa0f9fc214f5379bae748db4aa8bc8c636925f"
+          }
+        },
+        {
+          "index": 6,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "b422415ef2301070578e242fdb206004a6f8efe3d7395bf1c9054db206fbb4bc",
+            "name": "000004.o",
+            "payload_bytes": 4672,
+            "payload_sha256": "766163342d9cb96589a7cbb7d2248896573988379c9be70b52de37fb50d020e3"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "b422415ef2301070578e242fdb206004a6f8efe3d7395bf1c9054db206fbb4bc",
+            "name": "000004.o",
+            "payload_bytes": 4672,
+            "payload_sha256": "cefaa6aa42c57ae5ac40f75c5986baf05e2b89d4d46723ea56ee4def1ae5f1e7"
+          }
+        },
+        {
+          "index": 7,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "fd6c9686b33bc2a0dba9829c1c77a35cd03f623e27202028b4e4da428acfeaf2",
+            "name": "000005.o",
+            "payload_bytes": 155776,
+            "payload_sha256": "88d8e6e5019aa7dc62254bdd8a98184968acf811dac19f31043adc2fcf0ec91c"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "956e5be94db9564f880603a35d046aa634ba787c890cb5f54d37e65a8dc88376",
+            "name": "000005.o",
+            "payload_bytes": 155672,
+            "payload_sha256": "a4981b6469de826ca60cb5bf12dfaff6774a80b9174da158aca55ac39e978e65"
+          }
+        }
+      ],
+      "member_headers_changed": 4,
+      "new_bytes": 18800648,
+      "new_sha256": "041ca4316b1026220351ef5beadea3efc592f804ddeab10e8d9024052137ba4f",
+      "object_member_count": 108,
+      "old_bytes": 18781408,
+      "old_sha256": "1138999ee36c9b872b56742ffc6b2f1fd9edd60976c35806c6f54731ff0e6ccd",
+      "platform": "ios-arm64",
+      "unchanged_member_payloads": 100,
+      "zip_member": "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm"
+    },
+    {
+      "changed_member_payloads": [
+        {
+          "index": 0,
+          "new": {
+            "header_date": "1796731529",
+            "header_sha256": "8262fb080f73a1564f8658abae11eadb5edf3d566011347b987f43d3d6b2f1b1",
+            "name": "__.SYMDEF",
+            "payload_bytes": 31224,
+            "payload_sha256": "df3d6c3720e429034b3cfefd39c980026f74209061682c9ba83a9052abb6edb1"
+          },
+          "old": {
+            "header_date": "1796691572",
+            "header_sha256": "3cf12779f2bfb60b3adadeda01aff55595f8dfac1561a89bf8f2f36f66c2f03b",
+            "name": "__.SYMDEF",
+            "payload_bytes": 31224,
+            "payload_sha256": "bb06a983ad2cb0674f25f74624d8529caf89f9ce1de2d4d2253cdb10749e586e"
+          }
+        },
+        {
+          "index": 1,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "6a8e4debceec8960f70e4ee574795600a41f07cc58b752dcb7066b60fadc9db4",
+            "name": "go.o",
+            "payload_bytes": 10122464,
+            "payload_sha256": "5efb2238193f7143cbf95cab6e5e1c52937061c7fb101c2015f9929d609c14a7"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "c064b12948f862121ee569b8d0c080925bee324d9738c81649ec429629c7182e",
+            "name": "go.o",
+            "payload_bytes": 10103392,
+            "payload_sha256": "1c69a8b7a099bd9c1bd732955709a1601ef16aae220abee9dfb8bcf5b0ba8b50"
+          }
+        },
+        {
+          "index": 2,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "3563a630b0f17526f63b4d1292a7aacb37d2d27221bd0ae81ad2565c9df6e30d",
+            "name": "000000.o",
+            "payload_bytes": 66224,
+            "payload_sha256": "356628488a48407c252adc6610bf0100f3ff45cbd976291282e946f8bf5e42cf"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "a39bbc21285afc5565f474589cc491518ea67edeced32c0d3c2d4bc43daaced8",
+            "name": "000000.o",
+            "payload_bytes": 66168,
+            "payload_sha256": "b1f3166690e629633746834db92bc757989324921312e85e206f33be9cd6252c"
+          }
+        },
+        {
+          "index": 3,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "f67ebb61ae3f37e4e40a62a02d4a90561560f2471750cf80174dfeab17d25bd4",
+            "name": "000001.o",
+            "payload_bytes": 6264,
+            "payload_sha256": "35cd12010b72d98928e95d84181de04a655917baec13cb5e5c27beaf337483c9"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "f67ebb61ae3f37e4e40a62a02d4a90561560f2471750cf80174dfeab17d25bd4",
+            "name": "000001.o",
+            "payload_bytes": 6264,
+            "payload_sha256": "9f15a173a5c235edb178a0c1e9381c3a77070e7a0019fcc6a376aa8bd3e30c37"
+          }
+        },
+        {
+          "index": 4,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "325d40ffbace32ff57bd89fb86a9fde7508117be96c21796af6440908f36d0a1",
+            "name": "000002.o",
+            "payload_bytes": 5904,
+            "payload_sha256": "e15982cedf36d9f814c409d3f8587ada412ff3da5dcefce6224549bedc660ea8"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "325d40ffbace32ff57bd89fb86a9fde7508117be96c21796af6440908f36d0a1",
+            "name": "000002.o",
+            "payload_bytes": 5904,
+            "payload_sha256": "e70c315b4027e51f196e9a5f06cb0af7240125ae7956472dd3b76c3f97935428"
+          }
+        },
+        {
+          "index": 5,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "0d65ae506529d5591bdcbc947da72b4d6017df5842d270ea49cc9ec9eb3974b3",
+            "name": "000003.o",
+            "payload_bytes": 5808,
+            "payload_sha256": "50b6ab7b92d4e709703b7e884adf19adc1a73d45f78223400a28a1cd2a04f008"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "0d65ae506529d5591bdcbc947da72b4d6017df5842d270ea49cc9ec9eb3974b3",
+            "name": "000003.o",
+            "payload_bytes": 5808,
+            "payload_sha256": "6f0a5d8ffc80b4ad9c2124658ef69029082bbd3caf80b05620c89db157d90089"
+          }
+        },
+        {
+          "index": 6,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "9b70b745299f60e9e5890b2f951ecd501750a5a087c86809c1793d9dfa82f49d",
+            "name": "000004.o",
+            "payload_bytes": 5328,
+            "payload_sha256": "0ea8d8e20c32b37fd53adbd907dbb61353fd665943c50fd3e6c3c620ad44e68f"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "9b70b745299f60e9e5890b2f951ecd501750a5a087c86809c1793d9dfa82f49d",
+            "name": "000004.o",
+            "payload_bytes": 5328,
+            "payload_sha256": "c50da8da57aee0bd84893956c9686088ae761cbcadcda1f4a0f6dc719e5f8de3"
+          }
+        },
+        {
+          "index": 7,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "d2ba2f3ec3991bfc7c0aeff4086176f7942337ae96ceae610587705e2d2cad68",
+            "name": "000005.o",
+            "payload_bytes": 156384,
+            "payload_sha256": "f1eb9cc3ec88745c465f24ab508632d315ea6c2224b49c9f27ca37bb97577846"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "8885d532a2765263c9917e4a184c3c42ce0bb833f3191cfbae04fce3ceecd586",
+            "name": "000005.o",
+            "payload_bytes": 156296,
+            "payload_sha256": "9d7bc018370547e6ee6de860d37f08a2f718f95ff6de6bb7ac364abf1d6febfd"
+          }
+        }
+      ],
+      "member_headers_changed": 4,
+      "new_bytes": 18825496,
+      "new_sha256": "101a9b6d51caba456c2e1f3e3ecc21ae54d468e12109bf53be8d3d5c64c53114",
+      "object_member_count": 108,
+      "old_bytes": 18806280,
+      "old_sha256": "00a17cba5d0958c5d0bf02279fba11094b01f67f205db24aca9c0810c9b6714d",
+      "platform": "ios-arm64-simulator",
+      "unchanged_member_payloads": 100,
+      "zip_member": "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm"
+    },
+    {
+      "changed_member_payloads": [
+        {
+          "index": 0,
+          "new": {
+            "header_date": "1796731529",
+            "header_sha256": "0bdff85e3903e6b0f5b861430e50897d9095466ae17034687043024a644cafd5",
+            "name": "__.SYMDEF",
+            "payload_bytes": 30848,
+            "payload_sha256": "76db4b8da707592942233ea89da5794174ea4be42eb6b06cebab5765769741ab"
+          },
+          "old": {
+            "header_date": "1796691572",
+            "header_sha256": "f42b0a6b148101f57bd6d0e3ad8050a0538894348dea20ae216a25595c9c9a8a",
+            "name": "__.SYMDEF",
+            "payload_bytes": 30848,
+            "payload_sha256": "3ee0a607e758ac53373224d6538bb95ca9c4f10c9397ee9e4c78e37bbd774462"
+          }
+        },
+        {
+          "index": 1,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "04e16bef0040584ef3227e0da82a02c2b16c6667aa780628e745eb8bad1ba39b",
+            "name": "go.o",
+            "payload_bytes": 10143248,
+            "payload_sha256": "9e492dffc02514428b782d9eca20e4bcfffd47d173a0d1eea0e44c5fcff2224e"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "8b7c72809e28244d230b6dc66dcc0496ee5c79791eea7630a5e6e603532f91c4",
+            "name": "go.o",
+            "payload_bytes": 10140560,
+            "payload_sha256": "bed992791383d155e5279ebb2383e3564306c8df08915daac357dfd9642a0980"
+          }
+        },
+        {
+          "index": 2,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "3323f2aca4acfbcb481ff3b404fb71c70e92ee9463d57997b36dc2831eebefe8",
+            "name": "000000.o",
+            "payload_bytes": 66512,
+            "payload_sha256": "ba619f8e333552eaa5f71dd9b53c3763fee79de56a879222fc95bbd8c9262c63"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "d53ebd7bcd849c1b6519b56b8e094393339a950b6fa05d099f8469f99133192e",
+            "name": "000000.o",
+            "payload_bytes": 66456,
+            "payload_sha256": "e1322e1c84f319912c28bc9ee2934b09abe6785e4205860a0435b7a6e2cb1e8a"
+          }
+        },
+        {
+          "index": 3,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "40936cc75953eb354f9c8324748546cfd472e98f75002263a69abf5bc7939396",
+            "name": "000001.o",
+            "payload_bytes": 6488,
+            "payload_sha256": "60fefc227fb8f7f3733f47058a12682db0c175816f8004c6daee2ed30b5cee7a"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "40936cc75953eb354f9c8324748546cfd472e98f75002263a69abf5bc7939396",
+            "name": "000001.o",
+            "payload_bytes": 6488,
+            "payload_sha256": "cb15bf004b607933ed521085dc4e6185968a4feed6aa855adb7f0604abcc31ee"
+          }
+        },
+        {
+          "index": 4,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "83ee3ba308357a5513ad0b82270a5273f9e3f5ca7fe068554604ce5771eb6963",
+            "name": "000002.o",
+            "payload_bytes": 6144,
+            "payload_sha256": "0a518ff86a6ca6f37b6c37311eb80ea0edb2fb7c1bdb30ec9b748cbfbbf46163"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "83ee3ba308357a5513ad0b82270a5273f9e3f5ca7fe068554604ce5771eb6963",
+            "name": "000002.o",
+            "payload_bytes": 6144,
+            "payload_sha256": "4eb2b635f16ef76118c6c84ebd66d5290fe943c50027150573ffe9c8d1ba893a"
+          }
+        },
+        {
+          "index": 5,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "320c0549106c33a0ff17dbc0ea057a836b544c9c15ecc0dc28dd885a925e7d74",
+            "name": "000003.o",
+            "payload_bytes": 6032,
+            "payload_sha256": "c71937ca94ac500eec4b9f987a62ad5a6a98e93a34233fccdabf7a565ac934e8"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "320c0549106c33a0ff17dbc0ea057a836b544c9c15ecc0dc28dd885a925e7d74",
+            "name": "000003.o",
+            "payload_bytes": 6032,
+            "payload_sha256": "8535ab1b29371de3ef6ea6d6a8331e7a69353af6b8a4a664df13544704b75505"
+          }
+        },
+        {
+          "index": 6,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "de51db9199fdbc00fb9d3649848bc57369626242aa3219a1714a9973f60077bb",
+            "name": "000004.o",
+            "payload_bytes": 5568,
+            "payload_sha256": "c2fa6fa86c3e4b0502f30d30c780fce1354cace3fa3f1d5a5f5b579baf260470"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "de51db9199fdbc00fb9d3649848bc57369626242aa3219a1714a9973f60077bb",
+            "name": "000004.o",
+            "payload_bytes": 5568,
+            "payload_sha256": "13c024a46b096920cfd1a8fb5ed12e009d793977203f4a2ac0ae72c43084cb7e"
+          }
+        },
+        {
+          "index": 7,
+          "new": {
+            "header_date": "0",
+            "header_sha256": "f53767665de2f56560a773700d46759a2483f950d1a8fdc6f3d5010b81482d1f",
+            "name": "000005.o",
+            "payload_bytes": 156624,
+            "payload_sha256": "09ebbfd9c4dee1b07c9595b30437cf0ff0371202f5184fb21d5ed4ba198b1f0e"
+          },
+          "old": {
+            "header_date": "0",
+            "header_sha256": "e26c3ed466328446a59eb50f4c82ffff06c9e94b1ce066d1ac11dcc69fa41ebe",
+            "name": "000005.o",
+            "payload_bytes": 156536,
+            "payload_sha256": "b0488c49236f86938eb75b79a44005637d81eaf71b10884ae59fcff0793b6a97"
+          }
+        }
+      ],
+      "member_headers_changed": 4,
+      "new_bytes": 18807192,
+      "new_sha256": "3edc20e61254d26033c0c8781343e0a8cc741b699a0241ae21d052d2392d1fcf",
+      "object_member_count": 106,
+      "old_bytes": 18804360,
+      "old_sha256": "f40c702902892497bf8d524b2efabfb29e0a75514290155afd69643312071c47",
+      "platform": "macos-arm64",
+      "unchanged_member_payloads": 98,
+      "zip_member": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm"
+    }
+  ],
+  "LibSwiptermKernel": [
+    {
+      "changed_member_payloads": [],
+      "member_headers_changed": 6,
+      "new_bytes": 22662360,
+      "new_sha256": "56d58862b767fb6ea8d8dca44230829fc2c1fef1205546d2e2a0bb69d782f36a",
+      "object_member_count": 6,
+      "old_bytes": 22662360,
+      "old_sha256": "7a39b8e422b5f191b69bcf3e4a0e52468bcfbe9681b799f3fbc0b08ee5e96728",
+      "platform": "ios-arm64",
+      "unchanged_member_payloads": 6,
+      "zip_member": "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel"
+    },
+    {
+      "changed_member_payloads": [],
+      "member_headers_changed": 6,
+      "new_bytes": 22662576,
+      "new_sha256": "f8b94779021a79e24d5ff947c2ba3027206da1e52700c7040ebd0aa2f7e4a246",
+      "object_member_count": 6,
+      "old_bytes": 22662576,
+      "old_sha256": "aa25e2c1a368764133b26342f1d9d16ef6cbd8cd60b96d8524d0a0d9b430f9de",
+      "platform": "ios-arm64-simulator",
+      "unchanged_member_payloads": 6,
+      "zip_member": "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel"
+    },
+    {
+      "changed_member_payloads": [],
+      "member_headers_changed": 6,
+      "new_bytes": 22662312,
+      "new_sha256": "3593cb223341371b0705001ba3f83e68013d88fc1c0a16187c05ac028149cafc",
+      "object_member_count": 6,
+      "old_bytes": 22662312,
+      "old_sha256": "548b59868ea201abe724080a54271b5ff4a116c1522930104bd5711d4f3b2fbc",
+      "platform": "macos-arm64",
+      "unchanged_member_payloads": 6,
+      "zip_member": "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel"
+    }
+  ]
+}

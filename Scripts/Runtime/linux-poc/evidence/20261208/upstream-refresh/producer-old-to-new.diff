@@ -1,0 +1,245 @@
+diff --git a/Sources/SwiptermKit/LinuxRuntime.swift b/Sources/SwiptermKit/LinuxRuntime.swift
+index 28e69943e75f4b64d5e0b042d0ed63dec8f489d8..e20c5050c171ecbe681e009e96e9f4bb3d158293 100644
+--- a/Sources/SwiptermKit/LinuxRuntime.swift
++++ b/Sources/SwiptermKit/LinuxRuntime.swift
+@@ -20,6 +20,7 @@ public final class LinuxRuntime: @unchecked Sendable {
+         let kernel: Kernel
+         let hostname: String
+         let forwarding: [LinuxPort: Bool]
++        let blocksDevicePairing: Bool
+         let consoleOutput: (@Sendable (Data) -> Void)?
+         let haltHandler: (@Sendable (HaltReason) -> Void)?
+         let clipboard: (any LinuxClipboard)?
+@@ -30,6 +31,7 @@ public final class LinuxRuntime: @unchecked Sendable {
+             kernel: Kernel = .installed,
+             hostname: String,
+             forwarding: [LinuxPort: Bool] = [:],
++            blocksDevicePairing: Bool = false,
+             consoleOutput: (@Sendable (Data) -> Void)? = nil,
+             haltHandler: (@Sendable (HaltReason) -> Void)? = nil,
+             clipboard: (any LinuxClipboard)? = nil
+@@ -39,6 +41,7 @@ public final class LinuxRuntime: @unchecked Sendable {
+             self.kernel = kernel
+             self.hostname = hostname
+             self.forwarding = forwarding
++            self.blocksDevicePairing = blocksDevicePairing
+             self.consoleOutput = consoleOutput
+             self.haltHandler = haltHandler
+             self.clipboard = clipboard
+@@ -202,7 +205,7 @@ public final class LinuxRuntime: @unchecked Sendable {
+             clipboard: configuration.clipboard
+         )
+         var networkError: NSError?
+-        guard let network = LibswiptermCreateNetwork(&networkError) else {
++        guard let network = LibswiptermCreateNetwork(configuration.blocksDevicePairing, &networkError) else {
+             throw networkError!
+         }
+         for (port, enabled) in configuration.forwarding {
+diff --git a/go.mod b/go.mod
+index 9c9051e815f6f1e1a35fc7e8d85e7f80daf7781b..c8e4b2e29a3448ef7073786a3e62e3b14b932fc1 100644
+--- a/go.mod
++++ b/go.mod
+@@ -6,7 +6,7 @@ require (
+ 	github.com/miekg/dns v1.1.72
+ 	github.com/sagernet/gomobile v0.1.13
+ 	github.com/sagernet/sing v0.9.7-0.20261110095940-27b73774b240
+-	github.com/sagernet/sing-tun v0.9.7-0.20261204115249-8b7d7d5de8e8
++	github.com/sagernet/sing-tun v0.9.7-0.20261208115507-8bea429fe24d
+ 	golang.org/x/sync v0.20.0
+ 	golang.org/x/sys v0.47.0
+ )
+diff --git a/go.sum b/go.sum
+index 7478ec5209fb702749fffb8bdb63838ed8924081..6b061eb63d243bf9cbf7d9343cf03a0fcb2149af 100644
+--- a/go.sum
++++ b/go.sum
+@@ -32,8 +32,8 @@ github.com/sagernet/nftables v0.3.0-mod.4.0.20261114074246-0b310c3e010b h1:dgnXJ
+ github.com/sagernet/nftables v0.3.0-mod.4.0.20261114074246-0b310c3e010b/go.mod h1:8kslHG4VvYNihcco+i6uxIX7qbT8A56T0y5q7U44ZaQ=
+ github.com/sagernet/sing v0.9.7-0.20261110095940-27b73774b240 h1:VtsWVLrPqf1brgvW4pwNxmROSitei/2OrFNsOHQ3/o8=
+ github.com/sagernet/sing v0.9.7-0.20261110095940-27b73774b240/go.mod h1:K3Owt3xPhHugvlnlPPxZJ/exXdaJfEPOTNorGk4AXjo=
+-github.com/sagernet/sing-tun v0.9.7-0.20261204115249-8b7d7d5de8e8 h1:gp2zvFJkmiBdlcehqwodm1yg3WnCyT/MwEEa2UdVbOQ=
+-github.com/sagernet/sing-tun v0.9.7-0.20261204115249-8b7d7d5de8e8/go.mod h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=
++github.com/sagernet/sing-tun v0.9.7-0.20261208115507-8bea429fe24d h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=
++github.com/sagernet/sing-tun v0.9.7-0.20261208115507-8bea429fe24d/go.mod h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=
+ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+ github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
+ github.com/vishvananda/netns v0.0.4 h1:Oeaw1EM2JMxD51g9uhtC0D7erkIjgmj8+JZc26m1YX8=
+diff --git a/internal/netstack/device_pairing.go b/internal/netstack/device_pairing.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..341c1feac549b2fab13179a8a78cda1cb5ae37f4
+--- /dev/null
++++ b/internal/netstack/device_pairing.go
+@@ -0,0 +1,76 @@
++package netstack
++
++import "github.com/sagernet/sing-tun"
++
++// Every RPPairing frame starts with a magic (idevice 49e9584,
++// idevice/src/remote_pairing/mod.rs:43; idevice/src/remote_pairing/socket.rs:73-74),
++// and lockdownd answers with a big-endian length followed by an XML or binary
++// property list (libimobiledevice 0d84d1c, src/property_list_service.c:210, 238-248).
++var (
++	remotePairingSignatures = []string{"RPPairing"}
++	lockdownReplySignatures = []string{"<?xml", "bplist00"}
++)
++
++const lockdownLengthSize = 4
++
++type streamSignature struct {
++	offset     int
++	signatures []string
++	head       [12]byte
++	length     int
++	excluded   bool
++}
++
++func (s *streamSignature) matches(data []byte) bool {
++	if s.excluded {
++		return false
++	}
++	s.length += copy(s.head[s.length:], data)
++	if s.length <= s.offset {
++		return false
++	}
++	head := s.head[s.offset:s.length]
++	possible := false
++	for _, signature := range s.signatures {
++		length := min(len(head), len(signature))
++		if string(head[:length]) != signature[:length] {
++			continue
++		}
++		if length == len(signature) {
++			return true
++		}
++		possible = true
++	}
++	s.excluded = !possible
++	return false
++}
++
++type devicePairingInspector struct {
++	forward streamSignature
++	reverse streamSignature
++}
++
++func newDevicePairingInspector() tun.Inspector {
++	return &devicePairingInspector{
++		forward: streamSignature{signatures: remotePairingSignatures},
++		reverse: streamSignature{offset: lockdownLengthSize, signatures: lockdownReplySignatures},
++	}
++}
++
++func (i *devicePairingInspector) InspectForward(data []byte) tun.InspectAction {
++	return i.inspect(&i.forward, data)
++}
++
++func (i *devicePairingInspector) InspectReverse(data []byte) tun.InspectAction {
++	return i.inspect(&i.reverse, data)
++}
++
++func (i *devicePairingInspector) inspect(stream *streamSignature, data []byte) tun.InspectAction {
++	if stream.matches(data) {
++		return tun.InspectReject
++	}
++	if i.forward.excluded && i.reverse.excluded {
++		return tun.InspectAccept
++	}
++	return tun.InspectContinue
++}
+diff --git a/internal/netstack/handler.go b/internal/netstack/handler.go
+index 3b27038fe43e2e54110cd577ab3832fff2507906..7cf4f4941798feea3d4042b89d2ae4e3eb9f6e1e 100644
+--- a/internal/netstack/handler.go
++++ b/internal/netstack/handler.go
+@@ -21,14 +21,18 @@ func (s *Stack) JudgeFlow(network uint8, source netip.AddrPort, destination neti
+ 		}
+ 		return tun.FlowVerdict{Action: tun.ActionFlow, Port: s.icmp}
+ 	}
++	tcp := network == uint8(header.TCPProtocolNumber)
++	accept := tun.FlowVerdict{Action: tun.ActionAccept}
++	if s.blockDevicePairing && tcp {
++		accept.NewInspector = newDevicePairingInspector
++	}
+ 	if !virtual {
+-		return tun.FlowVerdict{Action: tun.ActionAccept}
++		return accept
+ 	}
+ 	if address == inet4Gateway || address == inet6Gateway {
+-		tcp := network == uint8(header.TCPProtocolNumber)
+ 		udp := network == uint8(header.UDPProtocolNumber)
+ 		if (tcp || udp) && !s.mirror.hasHostListener(udp, address.Is6(), destination.Port()) && (tcp || hostServesUDP(address.Is6(), destination.Port())) {
+-			return tun.FlowVerdict{Action: tun.ActionAccept}
++			return accept
+ 		}
+ 	}
+ 	return tun.FlowVerdict{Action: tun.ActionReject}
+diff --git a/internal/netstack/stack.go b/internal/netstack/stack.go
+index 029067397c132b92e877d2a3c21221c10e74230f..c5b0ccf444f4fe622775bf467635ba5557871b2d 100644
+--- a/internal/netstack/stack.go
++++ b/internal/netstack/stack.go
+@@ -32,32 +32,34 @@ var (
+ )
+ 
+ type Stack struct {
+-	ctx            context.Context
+-	cancel         context.CancelFunc
+-	network        *vmm.Network
+-	tun            *tun.MemoryTun
+-	stack          *tun.Go
+-	icmp           *ping.Port
+-	dns            *dnsResolver
+-	mirror         *portMirror
+-	connection     *ConnectionManager
+-	outboundAccess sync.Mutex
+-	closed         bool
+-	loops          sync.WaitGroup
++	ctx                context.Context
++	cancel             context.CancelFunc
++	network            *vmm.Network
++	tun                *tun.MemoryTun
++	stack              *tun.Go
++	icmp               *ping.Port
++	dns                *dnsResolver
++	mirror             *portMirror
++	connection         *ConnectionManager
++	blockDevicePairing bool
++	outboundAccess     sync.Mutex
++	closed             bool
++	loops              sync.WaitGroup
+ }
+ 
+-func New() (*Stack, error) {
++func New(blockDevicePairing bool) (*Stack, error) {
+ 	network, err := vmm.NewNetwork()
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	s := &Stack{
+-		ctx:     ctx,
+-		cancel:  cancel,
+-		network: network,
+-		icmp:    ping.NewPort(ctx, logger.NOP(), nil, udpTimeout),
+-		dns:     &dnsResolver{ctx: ctx, queries: make(map[uint64]*dnsPendingQuery)},
++		ctx:                ctx,
++		cancel:             cancel,
++		network:            network,
++		icmp:               ping.NewPort(ctx, logger.NOP(), nil, udpTimeout),
++		dns:                &dnsResolver{ctx: ctx, queries: make(map[uint64]*dnsPendingQuery)},
++		blockDevicePairing: blockDevicePairing,
+ 	}
+ 	s.tun = tun.NewMemoryTun(tun.MemoryTunOptions{
+ 		MTU:             vmm.MTU,
+diff --git a/libswipterm/network.go b/libswipterm/network.go
+index 168b7bcb22b8d0b0fbff97f28069784786ecbef6..5ae5001490d52517e1155cd2031e48d54817d349 100644
+--- a/libswipterm/network.go
++++ b/libswipterm/network.go
+@@ -41,8 +41,8 @@ type NetworkBinding struct {
+ 	Error        string
+ }
+ 
+-func CreateNetwork() (*Network, error) {
+-	stack, err := netstack.New()
++func CreateNetwork(blockDevicePairing bool) (*Network, error) {
++	stack, err := netstack.New(blockDevicePairing)
+ 	if err != nil {
+ 		return nil, err
+ 	}
