@@ -1,0 +1,7 @@
+{"at":"2026-12-08T10:20:42Z","check":"jitless","enabled":false,"prepared":false,"status":"passed"}
+{"at":"2026-12-08T10:20:42Z","check":"rootfs","seconds":0.15798245799999999,"status":"passed"}
+{"at":"2026-12-08T10:20:42Z","check":"native_boot","device_kind":"macOS_host_not_iOS","kernel_mode":"native","seconds":0.32517354199999998,"status":"passed"}
+{"at":"2026-12-08T10:20:42Z","check":"process_pty_exit","output":"HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n","seconds":0.13347262500000001,"status":"passed","streams":"combined_pty_not_separate","termination":"exited(7)"}
+{"at":"2026-12-08T10:20:42Z","bytes":29,"check":"file_roundtrip","status":"passed"}
+{"at":"2026-12-08T10:20:43Z","check":"host_mount_boundary","output":"HANLIN_ALLOWED_FIXTURE\r\n\/bin\/sh: line 2: can't create \/mnt\/host-fixture\/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n","status":"passed"}
+{"at":"2026-12-08T10:20:44Z","check":"poc","error":"failed(\"guest loopback failed\")","status":"failed"}

@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-08T10:37:04.777496+00:00",
+  "tar_xz_url": "https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz",
+  "tar_xz_bytes": 7337236,
+  "tar_xz_sha256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b",
+  "tar_sha256": "0aa08dd4eacb96a842c159509a508f716640ec0a15ac388ea113e2ecc44f1c07",
+  "key_identity_source": {
+    "source": "https://kernel.org/.well-known/openpgpkey/hu/j5japanjmw9bbgj15hniocq37ozar1j8?l=tytso",
+    "sha256": "068c15652aaf4ac7ff35a5720a2190452ac47ef628efaa2d4d214f39f6bfc310",
+    "bytes": 15364
+  },
+  "primary_fingerprint": "3AB057B7E78D945C8C5591FBD36F769BC11804F0",
+  "signing_subkey": "2B69B954DBFE0879288137C9F2F95956950D81A3",
+  "verification": {
+    "exit": 0,
+    "status": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 3AB057B7E78D945C8C5591FBD36F769BC11804F0 0\n[GNUPG:] SIG_ID pj8y6fPOSiZNpQhEsQBY6o9woUc 2026-03-06 1772830806\n[GNUPG:] GOODSIG F2F95956950D81A3 Theodore Ts'o <tytso@mit.edu>\n[GNUPG:] VALIDSIG 2B69B954DBFE0879288137C9F2F95956950D81A3 2026-03-06 1772830806 0 4 0 1 8 00 3AB057B7E78D945C8C5591FBD36F769BC11804F0\n[GNUPG:] KEY_CONSIDERED 3AB057B7E78D945C8C5591FBD36F769BC11804F0 0\n[GNUPG:] TRUST_UNDEFINED 0 pgp\n",
+    "stderr": "gpg: Signature made Fri Mar  6 23:00:06 2026 IST\ngpg:                using RSA key 2B69B954DBFE0879288137C9F2F95956950D81A3\ngpg: Good signature from \"Theodore Ts'o <tytso@mit.edu>\" [unknown]\ngpg:                 aka \"Theodore Ts'o <tytso@debian.org>\" [unknown]\ngpg:                 aka \"Theodore Ts'o <tytso@google.com>\" [unknown]\ngpg: WARNING: This key is not certified with a trusted signature!\ngpg:          There is no indication that the signature belongs to the owner.\nPrimary key fingerprint: 3AB0 57B7 E78D 945C 8C55  91FB D36F 769B C118 04F0\n     Subkey fingerprint: 2B69 B954 DBFE 0879 2881  37C9 F2F9 5956 950D 81A3\n"
+  },
+  "key_refresh": {
+    "source": "https://keys.openpgp.org/vks/v1/by-fingerprint/3AB057B7E78D945C8C5591FBD36F769BC11804F0",
+    "sha256": "aefee846527b1ac909a61d1251f0ba67ca66fd5a3be66d97169f5dc18d1720f9",
+    "bytes": 70446,
+    "initial_wkd_copy_status": "EXPKEYSIG; old signing-subkey binding expired at1580062441",
+    "refreshed_same_primary_status": "GOODSIG and VALIDSIG; no KEYEXPIRED or EXPKEYSIG",
+    "trust_override_applied": false
+  }
+}

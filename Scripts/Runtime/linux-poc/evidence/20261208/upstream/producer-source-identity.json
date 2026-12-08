@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-12-08T10:34:19.376196+00:00",
+  "binary_producer": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "package_release": "3ddefa0506f162e45c7191497f959726c9530334",
+  "observed_main": "fa890771f27f9d64760afdaa8b8926522be621ea",
+  "producer_to_release_diff": " Package.swift | 6 ++++--\n 1 file changed, 4 insertions(+), 2 deletions(-)\n",
+  "release_to_main_diff": " Package.swift                          |  6 +--\n Sources/SwiptermKit/LinuxRuntime.swift |  5 ++-\n internal/netstack/connection.go        | 68 +++++++++++++++++++++++++++++++++-\n internal/netstack/stack.go             |  4 +-\n libswipterm/network.go                 |  4 +-\n 5 files changed, 76 insertions(+), 11 deletions(-)\n",
+  "producer_files_sha256": {
+    "go.mod": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+    "go.sum": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18",
+    "LICENSE": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb",
+    ".github/workflows/release.yml": "bb496f627d8838a23cbd696e28af6e81c9dbaede57140f0990c037aa9ac4fd1b",
+    "internal/cmd/build_guest/build.go": "8a9038693adf2eaa3288e21df8c3a9c630cb5154dc6af903d046b8d0a4702694",
+    "internal/cmd/build_guest/main.go": "0e28d6cfec7ced3150d438aa5ffb09a7b581c5a67afd9186fd25d0bd0ba90829",
+    "internal/cmd/build_kernel/main.go": "9e4d424c01e62f0402d05df61710eabacceac5cc30168f81e437987020b17488",
+    "internal/cmd/build_kernel/Dockerfile": "6bc83bb0b2972a442d2898279f464c130768b2d476ed6385a875716400a2cb14",
+    "internal/cmd/build_libswipterm/main.go": "afd68996621dba1ac11a09b74a2a88194ad83e66297fb8f9e50c631856f95d9d",
+    "internal/cmd/build_libswipterm/kernel.go": "85f41a51e1e4d339962a543055c51afb596b533275c68edc039a3acac8f64048",
+    "internal/artifact/artifact.go": "fbd1b05c58b15a0519f108680beacb8028641289fdd094f807708e12b7d08c02"
+  },
+  "independently_recomputed_artifact_tags": {
+    "guest": {
+      "computed_tag": "guest.919cf88c6f1b",
+      "git_index_input_bytes": 2311,
+      "git_index_input_sha256": "6c9b42969960d59c91821e30eed500aa7c465de6122ecdfa46511d754c06d0dc",
+      "inputs": [
+        "Guest",
+        "internal/cmd/build_guest",
+        "internal/cpio",
+        "internal/tool"
+      ]
+    },
+    "kernel": {
+      "computed_tag": "kernel.72b4d3a7325d",
+      "git_index_input_bytes": 314,
+      "git_index_input_sha256": "8be8a94de134723da02d4e7ad396c86bd122ecdb1ffbce9f90897b3ad94d6212",
+      "inputs": [
+        "internal/cmd/build_kernel",
+        "internal/cpio",
+        "internal/tool"
+      ]
+    },
+    "binary": {
+      "computed_tag": "binary.2efe5362f42b",
+      "git_index_input_bytes": 19675,
+      "git_index_input_sha256": "35fa5b5a8ef859f2a881b6fdcb199c5e0334be644b75d8d476d174e51316ba8c",
+      "inputs": [
+        "VMM",
+        "Kernel",
+        "Tools/gen_a64",
+        "Guest",
+        "go.mod",
+        "go.sum",
+        "internal",
+        "libswipterm",
+        ":(exclude)internal/cmd/release"
+      ]
+    }
+  },
+  "binary_tag_matches_published": true
+}
