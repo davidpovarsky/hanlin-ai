@@ -19,6 +19,19 @@ final class HanlinResponseMotionTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(HanlinResponseMotion.self, from: data), motion)
     }
 
+    func testExclusiveToolbarPlacementAndSavedPreferences() throws {
+        XCTAssertEqual(HanlinThinkingAnimation.allCases.count, 3)
+        for mode in HanlinThinkingAnimation.allCases {
+            XCTAssertFalse(mode.displaysInlineOrb && mode.displaysToolbarOrb)
+            let motion = HanlinResponseMotion(thinking: mode, streaming: .wordReveal)
+            XCTAssertEqual(try JSONDecoder().decode(HanlinResponseMotion.self,
+                from: JSONEncoder().encode(motion)), motion)
+        }
+        XCTAssertTrue(HanlinThinkingAnimation.dotOrb.displaysInlineOrb)
+        XCTAssertTrue(HanlinThinkingAnimation.toolbarOrb.displaysToolbarOrb)
+        XCTAssertEqual(HanlinThinkingAnimation(rawValue: "dotOrb"), .dotOrb)
+    }
+
     func testAllOriginalOrbShapesRemainAvailable() {
         XCTAssertEqual(HanlinOrbPhase.allCases.map(\.rawValue), Array(0...8))
     }

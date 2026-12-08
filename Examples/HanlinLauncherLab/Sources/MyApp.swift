@@ -248,7 +248,7 @@ final class LabSession {
     private var activityCursor = 0
     private var activityInterval: Double = 1.4
     private var activityEvents: [LabActivityEvent] = []
-    private var conversationID = UUID()
+    private(set) var conversationID = UUID()
 
     var waitingForApproval: Bool {
         guard let index = responseIndex else { return false }
@@ -403,6 +403,12 @@ final class LabSession {
 
     func isPendingResponse(_ id: UUID) -> Bool { pendingSendUserID != nil && activeResponseID == id }
     func isCurrent(_ id: UUID) -> Bool { !isPendingResponse(id) && activeResponseID == id && isResponseActive }
+    var toolbarActivitySnapshot: HanlinAgentActivitySnapshot {
+        guard let index = responseIndex, isCurrent(messages[index].id) else { return .init() }
+        let run = messages[index].agentRun
+        return .init(run: run, isActive: true, hasAnswerText: run?.finalAnswerStartedAt != nil)
+    }
+
     private var responseIndex: Int? {
         guard let activeResponseID else { return nil }
         return messages.firstIndex(where: { $0.id == activeResponseID })
@@ -860,6 +866,14 @@ private struct LabReader: View {
             }
         }
         .hanlinChatPresentation(controller: presentation, labels: labels, transition: transition) { _ in
+            HanlinToolbarActivityTitle(snapshot: session.toolbarActivitySnapshot, showsIdleOrb: true) {
+                Label(labels.title, systemImage: "sparkles").font(.headline).lineLimit(1)
+            } idle: {
+                Image(systemName: "sparkles")
+            }
+            .hanlinResponseMotion(session.responseMotion)
+            .hanlinOrbDisplayConfiguration(.init(stoppedAt: session.demoPausedAt))
+        } chat: { _ in
             LabChat(session: session, labels: labels)
         }
         .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
@@ -881,6 +895,7 @@ private struct LabReader: View {
 @MainActor
 private struct LabExperimentRoot: View {
     @State private var session = LabSession()
+    @State private var savedSessions: [LabSession] = []
     @State private var remoteHistory = LabRemoteHistory()
     @State private var remotePreview: LabRemoteConversation?
     @State private var hebrew = true
@@ -888,6 +903,27 @@ private struct LabExperimentRoot: View {
     @State private var showsPluginCenter = false
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var compactColumn: NavigationSplitViewColumn = .detail
+
+    private func startNewChat() {
+        // Preserve the original conversation, draft and attachment ownership.
+        session.stop()
+        let previous = session
+        let motion = previous.responseMotion
+        savedSessions.append(previous)
+        session = LabSession()
+        session.responseMotion = motion
+        session.messages = [.init(isUser: false, text: hebrew ? "שלום! איך אפשר לעזור?" : "Hi! How can I help?")]
+        compactColumn = .detail
+    }
+
+    private func openSavedChat(_ saved: LabSession) {
+        guard let index = savedSessions.firstIndex(where: { $0.conversationID == saved.conversationID }) else { return }
+        session.stop()
+        savedSessions.remove(at: index)
+        savedSessions.append(session)
+        session = saved
+        compactColumn = .detail
+    }
 
     private var labels: HanlinLauncherLabels {
         hebrew ? .init(title: "Hanlin", ask: "שאל את Hanlin", placeholder: "אפשר לשאול כל שאלה",
@@ -899,18 +935,21 @@ private struct LabExperimentRoot: View {
             List {
                 Section {
                     Button {
-                        compactColumn = .detail
-                        session.stop()
-                        session.draft.text = ""
-                        session.plugins.clear()
-                        session.clearMedia()
-                        session.plugins.resetModes()
-                        session.retireTranscriptAttachments()
-                        session.messages = [.init(isUser: false, text: hebrew ? "שלום! איך אפשר לעזור?" : "Hi! How can I help?")]
+                        startNewChat()
                     } label: { Label(hebrew ? "צ׳אט חדש" : "New chat", systemImage: "square.and.pencil") }
                     .accessibilityIdentifier("lab-new-chat")
                     Label(hebrew ? "השיחה הנוכחית" : "Current chat", systemImage: "bubble.left")
                         .foregroundStyle(.secondary)
+                    ForEach(savedSessions, id: \.conversationID) { saved in
+                        Button {
+                            openSavedChat(saved)
+                        } label: {
+                            Label(saved.messages.first(where: { $0.isUser })?.text
+                                ?? (hebrew ? "שיחה קודמת" : "Previous chat"), systemImage: "bubble.left")
+                                .lineLimit(1)
+                        }
+                        .accessibilityIdentifier("lab-saved-chat")
+                    }
                 }
                 LabRemoteHistorySection(history: remoteHistory,hebrew: hebrew) { remotePreview = $0 }
                 Section {
@@ -943,6 +982,7 @@ private struct LabExperimentRoot: View {
                     Picker(hebrew ? "חשיבה" : "Thinking", selection: Binding(get: { session.responseMotion.thinking }, set: { session.responseMotion.thinking = $0 })) {
                         Text("Hanlin Original").tag(HanlinThinkingAnimation.original)
                         Text("Dot Orb").tag(HanlinThinkingAnimation.dotOrb)
+                        Text(hebrew ? "Dot Orb בסרגל העליון" : "Dot Orb in toolbar").tag(HanlinThinkingAnimation.toolbarOrb)
                     }
                     Picker(hebrew ? "סטרימינג" : "Streaming", selection: Binding(get: { session.responseMotion.streaming }, set: { session.responseMotion.streaming = $0 })) {
                         Text("Hanlin Original").tag(HanlinStreamingAnimation.original)
@@ -959,22 +999,33 @@ private struct LabExperimentRoot: View {
             .navigationSplitViewColumnWidth(min: 230, ideal: 275, max: 340)
         } detail: {
             LabChat(session: session, labels: labels, showsResponseControls: true)
-                .navigationTitle(hebrew ? "צ׳אט חדש" : "New chat")
+                .id(session.conversationID)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
+                    HanlinChatNavigationToolbar(onNewChat: startNewChat) {
+                        HanlinToolbarActivityTitle(snapshot: session.toolbarActivitySnapshot, showsIdleOrb: true) {
+                            Text(hebrew ? "צ׳אט חדש" : "New chat")
+                                .font(.headline).lineLimit(1)
+                        } idle: {
+                            Image(systemName: "sparkles")
+                        }
+                        .hanlinOrbDisplayConfiguration(.init(stoppedAt: session.demoPausedAt))
+                    } actions: {
                         Button { session.showDemoControls.toggle() } label: {
-                            Label(hebrew ? "הדגמות" : "Demos", systemImage: "sparkles.rectangle.stack").labelStyle(.iconOnly)
+                            Label(hebrew ? "הדגמות" : "Demos", systemImage: "sparkles.rectangle.stack")
                         }
                         .accessibilityIdentifier("motion-toggle-controls")
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
                         Button { showsPluginCenter = true } label: {
-                            Label("Plugins", systemImage: "square.grid.2x2")
-                                .labelStyle(.iconOnly)
+                            Label("Plugin Center", systemImage: "square.grid.2x2")
                         }
-                        .accessibilityLabel("Plugin Center")
                         .accessibilityIdentifier("lab-top-plugin-center")
+                        Picker(hebrew ? "אנימציית חשיבה" : "Thinking animation",
+                               selection: $session.responseMotion.thinking) {
+                            Text(hebrew ? "חשיבה מקורית" : "Original thinking").tag(HanlinThinkingAnimation.original)
+                            Text(hebrew ? "Dot Orb בשיחה" : "Dot Orb in chat").tag(HanlinThinkingAnimation.dotOrb)
+                            Text(hebrew ? "Dot Orb בסרגל העליון" : "Dot Orb in toolbar").tag(HanlinThinkingAnimation.toolbarOrb)
+                        }
+                        .accessibilityIdentifier("lab-thinking-placement-menu")
                     }
                 }
         }
@@ -988,6 +1039,10 @@ private struct LabExperimentRoot: View {
             if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }
             session.loadDrawerFixture()
             session.loadScrollStabilityFixture()
+            if ProcessInfo.processInfo.arguments.contains("-LabToolbarOrbFixture") {
+                session.loadOrbAcceptanceFixture(original: false)
+                session.responseMotion.thinking = .toolbarOrb
+            }
             #if targetEnvironment(simulator)
             if ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture") {
                 session.plugins.selectModel(.reasoning)

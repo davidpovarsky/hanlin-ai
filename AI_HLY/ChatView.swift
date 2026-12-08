@@ -172,6 +172,8 @@ struct ChatView: View {
     @State private var chatTitle = String(localized: "新群聊", bundle: HanlinLocalization.bundle)                 // 群聊标题
     @State private var isEditingTitle = false              // 是否正在编辑群聊标题
     @State private var newChatTitle = ""                   // 编辑群聊标题时的临时变量
+    @AppStorage("hanlin.responseMotion.thinking") private var thinkingAnimation: HanlinThinkingAnimation = .original
+    @Environment(\.hanlinStartNewConversation) private var startNewConversation
 
     // 媒体与附件相关
     @State private var selectedImages: [UIImage] = []      // 存储选定的图片
@@ -841,30 +843,6 @@ struct ChatView: View {
             HanlinPresentationProfileStyleNotice(issues: currentPresentationStyle.issues)
         }
         .environment(\.hanlinAgentDelegationControls, liveDelegationControls)
-        .toolbar {
-            ToolbarItem(placement: .secondaryAction) {
-                Button { showsAgentWorkspace = true } label: {
-                    Label(HanlinWorkspaceText.value("workspace.title"), systemImage: "folder")
-                }
-            }
-            ToolbarItem(placement: .secondaryAction) {
-                if let profileID = workflowProfileID {
-                    Button { workflowPanelProfileID = profileID } label: {
-                        Label(HanlinWorkflowRunText.value("workflow.run.title"), systemImage: "point.3.connected.trianglepath.dotted")
-                    }
-                }
-            }
-            ToolbarItem(placement: .secondaryAction) {
-                Menu {
-                    Button(hanlin: "Standard conversation") { richPresentation.select("hanlin.standard", conversation: chatRecord,
-                        conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord) }
-                    Button(hanlin: "Research conversation") { richPresentation.select("hanlin.research", conversation: chatRecord,
-                        conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord) }
-                    if resolvedChatShell.usesSourcesSidebar { Button(hanlin: "Sources") { showsResearchSources.toggle() } }
-                } label: { Label(hanlin: "Conversation presentation", systemImage: "rectangle.3.group") }
-                .disabled(isResponding)
-            }
-        }
         .sheet(isPresented: $showsAgentWorkspace) {
             NavigationStack {
                 HanlinAgentWorkspaceBrowserView(conversation: chatRecord, conversationID: effectiveChatSessionID,
@@ -1142,173 +1120,186 @@ struct ChatView: View {
         }
     }
 
-    private var navigationWorkspace: some View {
-        lifecycleWorkspace
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            // 群聊名称（中间，带有可编辑功能）
-            ToolbarItem(placement: .principal) {
-                if TemporaryRecord {
-                    HStack {
-                        Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle)
-                            .accessibilityIdentifier("hanlin-temporary-chat-mode")
-                            .font(HanlinTypography.caption)
-                            .padding(6)
-                    }
-                    .background(
-                        BlurView(style: .systemUltraThinMaterial)
-                            .clipShape(RoundedRectangle(cornerRadius: 26))
-                            .shadow(color: .primary, radius: 1)
-                    )
-                    .transition(.move(edge: .top).combined(with: .opacity))
-                    .animation(.spring(response: 0.5, dampingFraction: 0.7), value: TemporaryRecord)
-                } else {
-                    ZStack {
-                        // 普通显示模式
-                        Text(chatTitle)
-                            .font(HanlinTypography.headline)
-                            .foregroundColor(.primary)
-                            .lineLimit(1)
-                            .truncationMode(.tail)
-                            .opacity(isEditingTitle ? 0 : 1)
-                            .onTapGesture {
-                                newChatTitle = chatTitle
-                                isEditingTitle = true
-                            }
-                        
-                        // 编辑模式
-                        TextField(String(localized: "请输入群聊名称", bundle: HanlinLocalization.bundle, locale: hanlinLocalizationLocale), text: $newChatTitle, onCommit: {
-                            if !newChatTitle.isEmpty {
-                                if chatTitle != newChatTitle {
-                                    do {
-                                        let newMessage = try HanlinConversationMutation.rename(chatRecord,
-                                            title: newChatTitle, announceChange: true, in: context,
-                                            temporary: TemporaryRecord)
-                                        chatTitle = newChatTitle
-                                        if let newMessage, !chatTemps.contains(where: { $0.id == newMessage.id }) {
-                                            chatTemps.append(newMessage)
-                                        }
-                                    } catch {
-                                        print("Failed to save message: \(error)")
-                                    }
-                                }
-                            }
-                            isEditingTitle = false
-                        })
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                        .frame(minWidth: 120, maxWidth: 220) // 限制输入框宽度
-                        .multilineTextAlignment(.center)
-                        .opacity(isEditingTitle ? 1 : 0) // 仅编辑模式可见
-                    }
-                }
+    private var toolbarActivitySnapshot: HanlinAgentActivitySnapshot {
+        .init(run: activeAgentRun,
+              isActive: admitsCurrentExecutionScene && isResponding,
+              hasAnswerText: activeAgentRun?.finalAnswerStartedAt != nil)
+    }
+
+    @ViewBuilder private var conversationToolbarTitle: some View {
+        HStack(spacing: 5) {
+            HanlinToolbarActivityTitle(snapshot: toolbarActivitySnapshot) {
+                Text(chatTitle)
+                    .font(HanlinTypography.headline)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+            } idle: {
+                Image(hanlinAsset: "applogo")
+                    .resizable().scaledToFit()
+                    .frame(width: 28, height: 28)
+                    .accessibilityLabel(Text("Hanlin", bundle: HanlinLocalization.bundle))
             }
-            
-            // 在右上角菜单按钮左侧增加 TemporaryRecord 状态图标
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button(action: {
-                    TemporaryRecord.toggle() // 点击切换状态
-                }) {
-                    if TemporaryRecord {
-                        Image(systemName: "exclamationmark.bubble.fill")
-                            .font(HanlinTypography.body)
-                            .foregroundColor(.primary)
-                            .transition(.opacity.combined(with: .move(edge: .trailing)))
-                            .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: TemporaryRecord)
-                    } else {
-                        Image(systemName: "checkmark.bubble")
-                            .font(HanlinTypography.body)
-                            .foregroundColor(.primary)
-                            .transition(.opacity.combined(with: .move(edge: .leading)))
-                            .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: TemporaryRecord)
-                    }
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("hanlin-temporary-chat-toggle")
-                .accessibilityLabel(Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle))
-                .accessibilityValue(TemporaryRecord ? "on" : "off")
-            }
-            
-            // 右侧按钮
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Menu {
-                    // ------ 调整参数 ------
-                    Menu(hanlin: "调整模型参数", systemImage: "slider.horizontal.3"){
-                        Button(action: {
-                            showTopPSlider = false
-                            showMaxTokensSlider = false
-                            showMaxMessagesNumSlider = false
-                            showTemperatureSlider.toggle()
-                        }) {
-                            Label(hanlin: "调整采样温度", systemImage: "thermometer.variable")
-                        }
-                        
-                        Button(action: {
-                            showTemperatureSlider = false
-                            showMaxTokensSlider = false
-                            showMaxMessagesNumSlider = false
-                            showTopPSlider.toggle()
-                        }) {
-                            Label(hanlin: "调整累积概率", systemImage: "percent")
-                        }
-                        
-                        Button(action: {
-                            showTemperatureSlider = false
-                            showTopPSlider = false
-                            showMaxMessagesNumSlider = false
-                            showMaxTokensSlider.toggle()
-                        }) {
-                            Label(hanlin: "最大回复长度", systemImage: "textformat.characters.arrow.left.and.right")
-                        }
-                        
-                        Button(action: {
-                            showTemperatureSlider = false
-                            showTopPSlider = false
-                            showMaxTokensSlider = false
-                            showMaxMessagesNumSlider.toggle()
-                        }) {
-                            Label(hanlin: "消息数量上限", systemImage: "arrow.up.and.down.text.horizontal")
-                        }
-                    }
-                    
-                    // ------ 聊天记录管理 ------
-                    Menu(hanlin: "聊天记录管理", systemImage: "bubble.left.and.bubble.right"){
-                        Button(action: {
-                            showSystemMessageSheet = true
-                        }) {
-                            Label(hanlin: "设置系统消息", systemImage: "paintbrush.pointed")
-                        }
-                        Button(action: {
-                            isMultiSelectMode.toggle()
-                        }) {
-                            Label(isMultiSelectMode ? "退出编辑模式" : "编辑聊天记录", systemImage: "checkmark.circle")
-                        }
-                        
-                        Button(action: {
-                            showingExportOptions = true
-                        }) {
-                            Label(hanlin: "导出聊天记录", systemImage: "square.and.arrow.up")
-                        }
-                        
-                        Button(action: {
-                            beginChatImport()
-                        }) {
-                            Label(hanlin: "导入聊天记录", systemImage: "square.and.arrow.down")
-                        }
-                        
-                        Button(action: {
-                            showClearChatConfirmation = true
-                        }) {
-                            Label(hanlin: "清空聊天记录", systemImage: "eraser.line.dashed")
-                        }
-                    }
-                } label: {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(HanlinTypography.body)
-                        .foregroundColor(.primary)
-                        .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: TemporaryRecord)
-                }
+            // Temporary mode remains clearly visible even with a brand/Orb
+            // principal. The toggle itself belongs exclusively to More.
+            if TemporaryRecord {
+                Image(systemName: "exclamationmark.bubble.fill")
+                    .font(.caption)
+                    .accessibilityLabel(Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("hanlin-temporary-chat-mode")
             }
         }
+    }
+
+    @ViewBuilder private var conversationToolbarActions: some View {
+        Button {
+            newChatTitle = chatTitle
+            isEditingTitle = true
+        } label: {
+            Label(hanlin: "Rename conversation", systemImage: "pencil")
+        }
+        .disabled(!admitsCurrentExecutionScene || TemporaryRecord)
+        .accessibilityIdentifier("hanlin-rename-conversation")
+        Button {
+            TemporaryRecord.toggle()
+        } label: {
+            Label(hanlin: " 临 时 对 话 模 式 ", systemImage: TemporaryRecord ? "checkmark.bubble.fill" : "bubble.left")
+        }
+        .accessibilityIdentifier("hanlin-temporary-chat-toggle")
+        .accessibilityValue(TemporaryRecord ? "on" : "off")
+
+        Picker(selection: $thinkingAnimation) {
+            Text("Original thinking", bundle: HanlinLocalization.bundle).tag(HanlinThinkingAnimation.original)
+            Text("Dot Orb in chat", bundle: HanlinLocalization.bundle).tag(HanlinThinkingAnimation.dotOrb)
+            Text("Dot Orb in toolbar", bundle: HanlinLocalization.bundle).tag(HanlinThinkingAnimation.toolbarOrb)
+        } label: {
+            Label(hanlin: "Thinking animation", systemImage: "circle.dotted")
+        }
+        .accessibilityIdentifier("hanlin-thinking-animation-menu")
+
+        Button { showsAgentWorkspace = true } label: {
+            Label(HanlinWorkspaceText.value("workspace.title"), systemImage: "folder")
+        }
+        if let profileID = workflowProfileID {
+            Button { workflowPanelProfileID = profileID } label: {
+                Label(HanlinWorkflowRunText.value("workflow.run.title"), systemImage: "point.3.connected.trianglepath.dotted")
+            }
+        }
+        Menu {
+            Button(hanlin: "Standard conversation") { richPresentation.select("hanlin.standard", conversation: chatRecord,
+                conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord) }
+            Button(hanlin: "Research conversation") { richPresentation.select("hanlin.research", conversation: chatRecord,
+                conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord) }
+            if resolvedChatShell.usesSourcesSidebar { Button(hanlin: "Sources") { showsResearchSources.toggle() } }
+        } label: { Label(hanlin: "Conversation presentation", systemImage: "rectangle.3.group") }
+        .disabled(isResponding)
+        Divider()
+        // ------ 调整参数 ------
+        Menu(hanlin: "调整模型参数", systemImage: "slider.horizontal.3"){
+            Button(action: {
+                showTopPSlider = false
+                showMaxTokensSlider = false
+                showMaxMessagesNumSlider = false
+                showTemperatureSlider.toggle()
+            }) {
+                Label(hanlin: "调整采样温度", systemImage: "thermometer.variable")
+            }
+
+            Button(action: {
+                showTemperatureSlider = false
+                showMaxTokensSlider = false
+                showMaxMessagesNumSlider = false
+                showTopPSlider.toggle()
+            }) {
+                Label(hanlin: "调整累积概率", systemImage: "percent")
+            }
+
+            Button(action: {
+                showTemperatureSlider = false
+                showTopPSlider = false
+                showMaxMessagesNumSlider = false
+                showMaxTokensSlider.toggle()
+            }) {
+                Label(hanlin: "最大回复长度", systemImage: "textformat.characters.arrow.left.and.right")
+            }
+
+            Button(action: {
+                showTemperatureSlider = false
+                showTopPSlider = false
+                showMaxTokensSlider = false
+                showMaxMessagesNumSlider.toggle()
+            }) {
+                Label(hanlin: "消息数量上限", systemImage: "arrow.up.and.down.text.horizontal")
+            }
+        }
+
+        // ------ 聊天记录管理 ------
+        Menu(hanlin: "聊天记录管理", systemImage: "bubble.left.and.bubble.right"){
+            Button(action: {
+                showSystemMessageSheet = true
+            }) {
+                Label(hanlin: "设置系统消息", systemImage: "paintbrush.pointed")
+            }
+            Button(action: {
+                isMultiSelectMode.toggle()
+            }) {
+                Label(isMultiSelectMode ? "退出编辑模式" : "编辑聊天记录", systemImage: "checkmark.circle")
+            }
+
+            Button(action: {
+                showingExportOptions = true
+            }) {
+                Label(hanlin: "导出聊天记录", systemImage: "square.and.arrow.up")
+            }
+
+            Button(action: {
+                beginChatImport()
+            }) {
+                Label(hanlin: "导入聊天记录", systemImage: "square.and.arrow.down")
+            }
+
+            Button(role: .destructive, action: {
+                showClearChatConfirmation = true
+            }) {
+                Label(hanlin: "清空聊天记录", systemImage: "eraser.line.dashed")
+            }
+        }
+    }
+
+    private func renameCurrentConversation() {
+        let title = newChatTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard ownsCurrentMutationOrigin, admitsCurrentExecutionScene, !TemporaryRecord,
+              !title.isEmpty, chatTitle != title else { return }
+        do {
+            let newMessage = try HanlinConversationMutation.rename(chatRecord,
+                title: title, announceChange: true, in: context, temporary: TemporaryRecord)
+            chatTitle = title
+            if let newMessage, !chatTemps.contains(where: { $0.id == newMessage.id }) {
+                chatTemps.append(newMessage)
+            }
+        } catch {
+            persistenceFailure = (String(localized: "Rename conversation", bundle: HanlinLocalization.bundle),
+                error.localizedDescription)
+        }
+    }
+
+    private var navigationWorkspace: some View {
+        lifecycleWorkspace
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                HanlinChatNavigationToolbar(onNewChat: startNewConversation,
+                    newChatEnabled: admitsCurrentExecutionScene && sessionBridge?.navigationPreparationID == nil) {
+                    conversationToolbarTitle
+                } actions: {
+                    conversationToolbarActions
+                }
+            }
+            .transformEnvironment(\.hanlinResponseMotion) { $0.thinking = thinkingAnimation }
+            .alert(Text("Rename conversation", bundle: HanlinLocalization.bundle), isPresented: $isEditingTitle) {
+                TextField(String(localized: "请输入群聊名称", bundle: HanlinLocalization.bundle, locale: hanlinLocalizationLocale),
+                    text: $newChatTitle)
+                Button(hanlin: "Save") { renameCurrentConversation() }
+                Button(hanlin: "Cancel", role: .cancel) {}
+            }
     }
 
     var body: some View {

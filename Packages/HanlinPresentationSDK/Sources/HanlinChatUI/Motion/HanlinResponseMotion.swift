@@ -3,7 +3,12 @@ import SwiftUI
 
 /// Independent choices. The original behavior remains the default for every host.
 public enum HanlinThinkingAnimation: String, CaseIterable, Codable, Sendable {
-    case original, dotOrb
+    case original, dotOrb, toolbarOrb
+
+    /// The placement is mutually exclusive. The existing raw values are
+    /// preserved for clients with previously saved motion preferences.
+    public var displaysInlineOrb: Bool { self == .dotOrb }
+    public var displaysToolbarOrb: Bool { self == .toolbarOrb }
 }
 
 public enum HanlinStreamingAnimation: String, CaseIterable, Codable, Sendable {
@@ -207,7 +212,7 @@ public struct HanlinThinkingIndicator: View {
 
     public var body: some View {
         Group {
-            if style.thinking == .original {
+            if !style.thinking.displaysInlineOrb {
                 if isThinking { ProgressView().controlSize(.small).accessibilityLabel(title) }
             } else {
                 HStack(spacing: 12) {

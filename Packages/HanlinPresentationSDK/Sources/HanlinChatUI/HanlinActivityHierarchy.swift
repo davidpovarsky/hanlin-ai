@@ -29,7 +29,7 @@ public struct HanlinActivityHierarchyHeader: View {
 
     public var body: some View {
         HStack(spacing: 9) {
-            if responseMotion.thinking == .dotOrb, isActive, !isHistory,
+            if responseMotion.thinking.displaysInlineOrb, isActive, !isHistory,
                let phase = orbPhase, let startedAt = orbStartedAt {
                 // The original orb replaces the symbol/title pair within the
                 // SAME disclosure label. Tool rows and its arrow are unchanged.

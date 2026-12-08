@@ -540,4 +540,49 @@ final class SelectedComponentsUITests: XCTestCase {
         loaded.tap()
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format:"label CONTAINS %@", "שיחת דוגמה בלבד")).firstMatch.waitForExistence(timeout: 8))
     }
+
+
+    func testToolbarOrbUsesSingleCanonicalActivityAndMoreMenu() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-LabToolbarOrbFixture", "-LabSentLTR"]
+        app.launch()
+        let more = app.buttons["hanlin-chat-more-menu"].firstMatch
+        let compose = app.buttons["hanlin-chat-compose-new"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 12), app.debugDescription)
+        XCTAssertTrue(compose.exists, app.debugDescription)
+        XCTAssertFalse(app.buttons["lab-top-plugin-center"].exists)
+        more.tap()
+        XCTAssertTrue(app.buttons["lab-top-plugin-center"].waitForExistence(timeout: 5), app.debugDescription)
+        // Dismiss without choosing an action.
+        app.tapAtCoordinateForToolbarTest(x: 0.45, y: 0.48)
+        let run = app.buttons.matching(NSPredicate(format: "identifier IN %@ AND label IN %@",
+            ["motion-run", "motion-inline-controls"], ["Run", "הפעל"])).firstMatch
+        XCTAssertTrue(run.waitForExistence(timeout: 10), app.debugDescription)
+        run.tap()
+        let breathing = app.descendants(matching: .any)["hanlin-toolbar-orb-phase-3"].firstMatch
+        XCTAssertTrue(breathing.waitForExistence(timeout: 8), app.debugDescription)
+        let search = app.descendants(matching: .any)["hanlin-toolbar-orb-phase-0"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 12), app.debugDescription)
+        let root = app.buttons["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(root.waitForExistence(timeout: 6), app.debugDescription)
+        XCTAssertTrue(root.staticTexts["Searching the web"].exists, app.debugDescription)
+        XCTAssertFalse(root.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[0-9]{1,2}:[0-9]{2}")).firstMatch.exists)
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "Toolbar Orb while searching"; attachment.lifetime = .keepAlways; add(attachment)
+        let stop = app.buttons["motion-stop"].firstMatch
+        XCTAssertTrue(stop.exists)
+        stop.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-toolbar-orb-idle"].firstMatch.waitForExistence(timeout: 6))
+        XCTAssertFalse(search.exists)
+        XCTAssertTrue(root.exists)
+        compose.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-toolbar-orb-idle"].firstMatch.waitForExistence(timeout: 6))
+    }
+}
+
+private extension XCUIApplication {
+    func tapAtCoordinateForToolbarTest(x: CGFloat, y: CGFloat) {
+        coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+    }
 }

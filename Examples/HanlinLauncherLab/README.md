@@ -500,3 +500,32 @@ The composer now has a persistent model choice and a direct thinking-depth
 button. Model selection uses a native local popover adapter with the
 existing Hanlin compact/catalog design and SDK styling. Model names and
 capabilities are explicit local fixtures, not real connected providers.
+
+
+### Build 50 — native conversation toolbar and Dot Orb placement
+
+The SDK has three mutually exclusive thinking styles: original, dotOrb
+(inline), and toolbarOrb. Existing stored raw values and the Original default
+are unchanged. A native host can consume HanlinChatNavigationToolbar with its
+own principal content, optional new-conversation callback and More menu.
+HanlinToolbarActivityTitle consumes a HanlinAgentActivitySnapshot from the
+current admitted run, uses HanlinOrbActivityPolicy and the original ML-231
+Canvas, and supports a host-supplied idle view or static orb. The transcript
+retains the original activity title, disclosure, tool rows and history when
+the toolbar owns the orb. No alternate provider/phase timer is introduced.
+
+HanlinChatPresentation also has an optional header builder for the original
+Sheet and Inspector. Existing consumers without this argument keep their
+original title and native controls. The Lab demonstrates the shared toolbar
+and optional header. Its new-chat action retains prior local LabSession
+instances (including draft, messages and attachments) for the lifetime of the
+Lab process. The production app uses its existing authorized conversation
+creation and guarded navigation; the SDK has no storage mutation authority.
+The production temporary conversation policy is unchanged.
+
+Try Thinking animation → Dot Orb in toolbar and Activity · Web search &
+sources. More contains the demonstration and plugin controls. The pencil
+creates a different local conversation; earlier local conversations can be
+reopened from the sidebar. The app's new-chat action is not the original
+destructive clear-history action. The full app release gate is separate from
+the focused Lab build and simulator acceptance.

@@ -106,6 +106,9 @@ final class SeparateDrawerUITests: XCTestCase {
         XCTAssertFalse(handle.exists)
         assertSameForeground(app, baseline)
         capture("12-foreground-after-removal", app)
+        let more = app.buttons["hanlin-chat-more-menu"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
         let library = app.buttons["lab-top-plugin-center"]
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         library.tap()

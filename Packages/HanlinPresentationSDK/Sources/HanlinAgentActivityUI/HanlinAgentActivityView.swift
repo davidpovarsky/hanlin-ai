@@ -86,21 +86,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     }
 
     @MainActor
-    private func headerPhase(for activities: [AgentDisplayActivity],
-                             approvals: [String: AgentToolApproval]) -> AgentActivityHeaderPhase {
-        AgentActivityHeaderPhase.resolve(isRunActive: isActive,
-            hasPendingApproval: toolApproval != nil || run?.approvals.contains {
-                $0.disposition == .awaiting || $0.disposition == .providerRequired
-            } == true,
-            hasAnswerText: hasFinalAnswer,
-            hasActiveOperation: run?.delegations.contains { $0.status == .running } == true || activities.contains {
-                $0.status == .running && $0.kind != .reasoning && $0.kind != .narrative
-                    && toolApproval?.callID != $0.id
-                    && approvals[$0.id]?.disposition != .awaiting
-                    && approvals[$0.id]?.disposition != .providerRequired
-            },
-            hasActiveReasoning: activities.contains { $0.kind == .reasoning && $0.status == .running },
-            hasPendingModelRequest: hasLiveModelRequest)
+    private func headerPhase(for activities: [AgentDisplayActivity]) -> AgentActivityHeaderPhase {
+        HanlinOrbActivityPolicy.headerPhase(run: run, activities: activities,
+            isActive: isActive, hasAnswerText: hasAnswerText, pendingApprovalCallID: toolApproval?.callID)
     }
 
     @MainActor
@@ -208,7 +196,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         }
         let approvals = Dictionary((run?.approvals ?? []).map { ($0.callID, $0) },
             uniquingKeysWith: { _, latest in latest })
-        let phase = headerPhase(for: activities, approvals: approvals)
+        let phase = headerPhase(for: activities)
         let activeActivities = liveActivities(in: activities, phase: phase, approvals: approvals)
         let paths = activeActivities.filter { $0.kind != .reasoning }.map {
             AgentActivityShimmerOwner.Path(activityID: $0.id, roundID: nil, isRoundExpanded: true)
@@ -230,7 +218,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
             || reasoningTime?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false)
         let reasoningOnly = activities.allSatisfy { $0.kind == .reasoning || $0.kind == .narrative }
             && run?.delegations.isEmpty != false && toolApproval == nil
-        let usesOrb = responseMotion.thinking == .dotOrb && delegation == nil && hierarchyDepth == 0
+        let usesOrb = responseMotion.thinking.displaysInlineOrb && delegation == nil && hierarchyDepth == 0
         let orbPhase = usesOrb ? HanlinOrbActivityPolicy.resolve(run: run, activities: activities,
             headerPhase: phase, pendingApprovalCallID: toolApproval?.callID) : nil
         // Keep the root label mounted across pending request -> first tool ->

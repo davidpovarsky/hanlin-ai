@@ -25,6 +25,39 @@ public enum HanlinOrbActivityPolicy {
         }
     }
 
+    /// One canonical root lifecycle, consumed by both the transcript and the
+    /// toolbar. Provisional text is not a confirmed final answer.
+    public static func headerPhase(run: AgentRun?, activities: [AgentDisplayActivity],
+        isActive: Bool, hasAnswerText: Bool, pendingApprovalCallID: String? = nil) -> AgentActivityHeaderPhase {
+        let approvals = Dictionary((run?.approvals ?? []).map { ($0.callID, $0.disposition) },
+            uniquingKeysWith: { _, latest in latest })
+        let pending = pendingApprovalCallID != nil || approvals.values.contains(.awaiting)
+            || approvals.values.contains(.providerRequired)
+        let hasFinalAnswer = run.map { $0.finalAnswerStartedAt != nil } ?? hasAnswerText
+        return AgentActivityHeaderPhase.resolve(isRunActive: isActive,
+            hasPendingApproval: pending, hasAnswerText: hasFinalAnswer,
+            hasActiveOperation: run?.delegations.contains { $0.status == .running } == true || activities.contains {
+                $0.status == .running && $0.kind != .reasoning && $0.kind != .narrative
+                    && pendingApprovalCallID != $0.id
+                    && approvals[$0.id] != .awaiting && approvals[$0.id] != .providerRequired
+            },
+            hasActiveReasoning: activities.contains { $0.kind == .reasoning && $0.status == .running },
+            hasPendingModelRequest: AgentActivityHeaderPhase.showsModelRequestStatus(isRunActive: isActive,
+                requestID: run?.pendingModelRequestID, hasAnswerText: hasFinalAnswer, hasPendingApproval: pending))
+    }
+
+    /// A toolbar consumes the current admitted snapshot, never historical rows
+    /// or an independent phase timer. Terminal and approval-only runs are idle.
+    public static func toolbarPhase(for snapshot: HanlinAgentActivitySnapshot,
+                                   pendingApprovalCallID: String? = nil) -> HanlinOrbPhase? {
+        guard snapshot.isActive, let run = snapshot.run else { return nil }
+        let activities = AgentActivityComposer.compose(run).activities
+        let phase = headerPhase(run: run, activities: activities, isActive: snapshot.isActive,
+            hasAnswerText: snapshot.hasAnswerText, pendingApprovalCallID: pendingApprovalCallID)
+        return resolve(run: run, activities: activities, headerPhase: phase,
+            pendingApprovalCallID: pendingApprovalCallID)
+    }
+
     public static func resolve(run: AgentRun?, activities: [AgentDisplayActivity],
                                headerPhase: AgentActivityHeaderPhase,
                                pendingApprovalCallID: String? = nil) -> HanlinOrbPhase? {

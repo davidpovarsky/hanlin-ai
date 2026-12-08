@@ -244,6 +244,7 @@ struct LabResponseControls: View {
                         Picker("Thinking", selection: $session.responseMotion.thinking) {
                             Text("Original").tag(HanlinThinkingAnimation.original)
                             Text("Dot Orb").tag(HanlinThinkingAnimation.dotOrb)
+                            Text(hebrew ? "עליון" : "Toolbar").tag(HanlinThinkingAnimation.toolbarOrb)
                         }.pickerStyle(.segmented).accessibilityIdentifier("motion-thinking-picker")
                         Picker("Streaming", selection: $session.responseMotion.streaming) {
                             Text("Original").tag(HanlinStreamingAnimation.original)

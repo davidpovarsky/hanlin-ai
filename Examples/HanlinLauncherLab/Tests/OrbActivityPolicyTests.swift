@@ -70,6 +70,41 @@ struct OrbActivityPolicyTests {
         #expect(phase(run) == nil)
     }
 
+    @Test func toolbarSharesAllNineCanonicalPhasesAndRetires() {
+        var run = LabActivityReceipts.begin(groupID: UUID(), startedAt: .now)
+        func toolbar(_ active: Bool = true) -> HanlinOrbPhase? {
+            HanlinOrbActivityPolicy.toolbarPhase(for: .init(run: run, isActive: active))
+        }
+        #expect(toolbar() == .breathing)
+        for value in HanlinOrbPhase.allCases {
+            LabActivityReceipts.progress("Local fixture", family: HanlinOrbActivityPolicy.semanticFamily(for: value), in: &run)
+            #expect(toolbar() == value)
+        }
+        #expect(toolbar(false) == nil)
+        LabActivityReceipts.answerStarted(in: &run)
+        #expect(toolbar() == nil)
+        LabActivityReceipts.finish(.completed, in: &run)
+        #expect(toolbar() == nil)
+    }
+
+    @Test func toolbarUsesRealToolReceiptsAndDoesNotAnimateApprovalOnly() {
+        var run = LabActivityReceipts.begin(groupID: UUID(), startedAt: .now)
+        func toolbar() -> HanlinOrbPhase? {
+            HanlinOrbActivityPolicy.toolbarPhase(for: .init(run: run, isActive: true))
+        }
+        LabActivityReceipts.start(.search, in: &run)
+        #expect(toolbar() == .scanning)
+        LabActivityReceipts.start(.terminal, in: &run)
+        #expect(toolbar() == .braiding)
+        LabActivityReceipts.complete(.search, in: &run)
+        #expect(toolbar() == .solving)
+        LabActivityReceipts.complete(.terminal, in: &run)
+        LabActivityReceipts.requestApproval(in: &run)
+        #expect(toolbar() == nil)
+        LabActivityReceipts.finish(.cancelled, in: &run)
+        #expect(toolbar() == nil)
+    }
+
     @Test func titlesAndRawOutputAreNotPhaseHints() {
         var run = LabActivityReceipts.begin(groupID: UUID(), startedAt: .now)
         LabActivityReceipts.progress("Searching the web then listening to audio", in: &run)
