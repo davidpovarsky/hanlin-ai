@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import io
 import json
 import math
 from pathlib import Path
@@ -27,6 +28,14 @@ METRICS = ("cpuMs", "peakRSSBytes", "physicalFootprintBytes", "energyJoules", "s
            "ipaBytes", "rootfsBytes", "bootMs", "installMs", "cancelMs", "networkMs", "uiHitchMs")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 SHA1 = re.compile(r"^[0-9a-f]{40}$")
+
+# Evidence intake is bounded before hashing or JSON decoding. These are tooling
+# input limits, not limits imposed on an application runtime or workload.
+MAX_MANIFEST_BYTES = 4 * 1024 * 1024
+MAX_RAW_BYTES = 16 * 1024 * 1024
+MAX_RECEIPT_BYTES = 1024 * 1024
+MAX_RECORD_BYTES = 64 * 1024
+MAX_SAMPLES = 10_000
 
 
 class EvidenceError(ValueError):
@@ -69,7 +78,21 @@ def _json(text: str, label: str) -> Any:
         raise EvidenceError(f"{label}: {exc}") from exc
 
 
-def _artifact(root: Path, reference: Any, label: str) -> tuple[Path, bytes]:
+def _read_bounded(path: Path, label: str, limit: int, expected: int | None = None) -> bytes:
+    _require(path.is_file(), f"{label}: regular file required")
+    size = path.stat().st_size
+    _require(size <= limit, f"{label}: size limit {limit} bytes exceeded")
+    if expected is not None:
+        _require(size == expected, f"{label}: artifact byte count mismatch")
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    _require(len(data) <= limit, f"{label}: size limit {limit} bytes exceeded")
+    _require(len(data) == size, f"{label}: artifact changed during read")
+    return data
+
+
+def _artifact(root: Path, reference: Any, label: str,
+              limit: int = MAX_RECEIPT_BYTES) -> tuple[Path, bytes]:
     _require(isinstance(reference, dict), f"{label}: artifact reference required")
     name = _text(reference.get("path"), label + ".path")
     _require("\\" not in name and "\0" not in name, f"{label}: invalid artifact path")
@@ -83,11 +106,12 @@ def _artifact(root: Path, reference: Any, label: str) -> tuple[Path, bytes]:
         _require(not ancestor.is_symlink(), f"{label}: symlink artifact rejected")
     _require(path.resolve().is_relative_to(root.resolve()), f"{label}: artifact escapes evidence directory")
     _require(path.is_file(), f"{label}: artifact missing")
-    data = path.read_bytes()
+    expected = reference.get("bytes")
+    _require(type(expected) is int and expected >= 0, f"{label}: artifact byte count required")
+    _require(expected <= limit, f"{label}: size limit {limit} bytes exceeded")
+    data = _read_bounded(path, label, limit, expected)
     _require(hashlib.sha256(data).hexdigest() == _hash(reference.get("sha256"), label + ".sha256"),
              f"{label}: artifact hash mismatch")
-    _require(type(reference.get("bytes")) is int and len(data) == reference["bytes"],
-             f"{label}: artifact byte count mismatch")
     return path, data
 
 
@@ -135,8 +159,14 @@ def _measurement(root: Path, row: dict, observed: dict, global_ids: set) -> dict
     _require(observed.get("evidenceKind") == "raw-execution", "synthetic/fixture evidence cannot be a measurement")
     _require(observed.get("independentInvocations") is True, "independent invocation assertion required")
     _require(observed.get("clock") == "monotonic", "monotonic measurement clock required")
-    raw_path, raw = _artifact(root, observed.get("rawSamples"), "rawSamples")
-    samples = [_json(line, str(raw_path) + f":{index}") for index, line in enumerate(raw.decode("utf-8").splitlines(), 1) if line.strip()]
+    raw_path, raw = _artifact(root, observed.get("rawSamples"), "rawSamples", MAX_RAW_BYTES)
+    samples = []
+    for index, line in enumerate(io.BytesIO(raw), 1):
+        _require(len(line) <= MAX_RECORD_BYTES, "rawSamples: record size limit exceeded")
+        if not line.strip():
+            continue
+        _require(len(samples) < MAX_SAMPLES, "rawSamples: sample count limit exceeded")
+        samples.append(_json(line.decode("utf-8"), str(raw_path) + f":{index}"))
     _require(bool(samples), "no raw measurement samples")
     warmups, timed = [], []
     sequence, rounds = set(), set()
@@ -225,7 +255,12 @@ def _measurement(root: Path, row: dict, observed: dict, global_ids: set) -> dict
 
 
 def _comparison(spec: dict, rows: dict, requirements: dict) -> dict:
+    _require(isinstance(spec, dict), "comparison object required")
     identity = _text(spec.get("id"), "comparison.id")
+    baseline = _text(spec.get("baseline"), "comparison.baseline")
+    candidate = _text(spec.get("candidate"), "comparison.candidate")
+    _require(baseline in requirements and candidate in requirements and baseline != candidate,
+             "comparison must reference two distinct matrix rows")
     before, after = rows.get(spec.get("baseline")), rows.get(spec.get("candidate"))
     result = {"id": identity, "baseline": spec.get("baseline"), "candidate": spec.get("candidate"),
               "status": "NOT_COMPARABLE", "p95DeltaPercent": None, "routingDecision": "UNCHANGED"}
@@ -260,7 +295,8 @@ def _comparison(spec: dict, rows: dict, requirements: dict) -> dict:
 
 def collect(path: Path) -> dict:
     path = path.resolve()
-    manifest = _json(path.read_text(encoding="utf-8"), str(path))
+    manifest_bytes = _read_bounded(path, "manifest", MAX_MANIFEST_BYTES)
+    manifest = _json(manifest_bytes.decode("utf-8"), str(path))
     _require(isinstance(manifest, dict) and type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
              "benchmark schemaVersion must be 1")
     campaign = _text(manifest.get("campaignID"), "campaignID")
@@ -308,10 +344,11 @@ def collect(path: Path) -> dict:
     comparison_specs = manifest.get("comparisons", [])
     _require(isinstance(comparison_specs, list), "comparisons must be an array")
     comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+    _require(len({item["id"] for item in comparisons}) == len(comparisons), "duplicate comparison ID")
     failed = any(row["status"] in {"FAILED", "INVALID_EVIDENCE"} for row in results)
     complete = all(row["status"] == "MEASURED" for row in results)
     return {"schemaVersion": 1, "campaignID": campaign, "sourceSHA": manifest["sourceSHA"],
-            "manifestSHA256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "manifestSHA256": hashlib.sha256(manifest_bytes).hexdigest(),
             "status": "FAILED" if failed else "MEASUREMENTS_COMPLETE" if complete else "INCOMPLETE",
             "rows": results, "matrix": matrix, "comparisons": comparisons,
             "physicalAcceptance": "NOT_ESTABLISHED_BY_INTAKE", "eligibleToChangeRouting": False,

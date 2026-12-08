@@ -1,0 +1,107 @@
+test_oversized_manifest_is_rejected_before_read (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ERROR
+test_oversized_raw_artifact_is_rejected_before_read (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ERROR
+test_declared_size_must_match_stat_before_hashing (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_oversized_receipt_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ERROR
+test_oversized_jsonl_record_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ERROR
+test_malformed_and_unknown_comparisons_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... test_duplicate_comparison_ids_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... FAIL
+
+======================================================================
+ERROR: test_oversized_manifest_is_rejected_before_read (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 240, in test_oversized_manifest_is_rejected_before_read
+    stream.truncate(evidence.MAX_MANIFEST_BYTES + 1)
+AttributeError: module 'runtime_benchmark_evidence' has no attribute 'MAX_MANIFEST_BYTES'
+
+======================================================================
+ERROR: test_oversized_raw_artifact_is_rejected_before_read (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 248, in test_oversized_raw_artifact_is_rejected_before_read
+    stream.truncate(evidence.MAX_RAW_BYTES + 1)
+AttributeError: module 'runtime_benchmark_evidence' has no attribute 'MAX_RAW_BYTES'
+
+======================================================================
+ERROR: test_oversized_receipt_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 264, in test_oversized_receipt_is_rejected
+    stream.truncate(evidence.MAX_RECEIPT_BYTES + 1)
+AttributeError: module 'runtime_benchmark_evidence' has no attribute 'MAX_RECEIPT_BYTES'
+
+======================================================================
+ERROR: test_oversized_jsonl_record_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 271, in test_oversized_jsonl_record_is_rejected
+    samples[0]["unusedPadding"] = "x" * (evidence.MAX_RECORD_BYTES + 1)
+AttributeError: module 'runtime_benchmark_evidence' has no attribute 'MAX_RECORD_BYTES'
+
+======================================================================
+ERROR: test_malformed_and_unknown_comparisons_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) (item=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 283, in test_malformed_and_unknown_comparisons_raise_evidence_error
+    self.collect()
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 83, in collect
+    return evidence.collect(path)
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 310, in collect
+    comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 310, in <listcomp>
+    comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 228, in _comparison
+    identity = _text(spec.get("id"), "comparison.id")
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+ERROR: test_malformed_and_unknown_comparisons_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) (item=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 283, in test_malformed_and_unknown_comparisons_raise_evidence_error
+    self.collect()
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 83, in collect
+    return evidence.collect(path)
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 310, in collect
+    comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 310, in <listcomp>
+    comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 228, in _comparison
+    identity = _text(spec.get("id"), "comparison.id")
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_malformed_and_unknown_comparisons_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) (item='bad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 283, in test_malformed_and_unknown_comparisons_raise_evidence_error
+    self.collect()
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 83, in collect
+    return evidence.collect(path)
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 310, in collect
+    comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 310, in <listcomp>
+    comparisons = [_comparison(spec, {row["id"]: row for row in results}, requirements) for spec in comparison_specs]
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/runtime_benchmark_evidence.py", line 228, in _comparison
+    identity = _text(spec.get("id"), "comparison.id")
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+FAIL: test_malformed_and_unknown_comparisons_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) (item={'id': 'c', 'baseline': 'before', 'candidate': 'missing'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 283, in test_malformed_and_unknown_comparisons_raise_evidence_error
+    self.collect()
+AssertionError: EvidenceError not raised
+
+======================================================================
+FAIL: test_duplicate_comparison_ids_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-admission-ff770f81/Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py", line 291, in test_duplicate_comparison_ids_raise_evidence_error
+    self.collect()
+AssertionError: EvidenceError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.010s
+
+FAILED (failures=2, errors=7)

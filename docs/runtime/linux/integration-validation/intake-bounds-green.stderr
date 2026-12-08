@@ -1,0 +1,32 @@
+test_candidate_source_must_match_campaign (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_consumer_cannot_be_relabelled (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_declared_size_must_match_stat_before_hashing (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_duplicate_comparison_ids_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_duplicate_invocation_is_not_independent (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_duplicate_matrix_ids_and_unavailable_without_evidence_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_escaping_and_symlink_evidence_paths_are_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_existing_runner_evidence_only_mode_never_starts_xcode (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_fixture_or_device_mismatch_prevents_comparison (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_long_tasks_require_five_timed_samples (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_macos_measurements_cannot_establish_ipad_comparison (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_malformed_and_unknown_comparisons_raise_evidence_error (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_missing_and_explicit_not_run_have_no_statistics (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_missing_metric_cannot_be_silently_zero_filled (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_missing_or_mismatched_physical_signing_receipt_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_mock_samples_cannot_be_admitted (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_non_alternating_measurements_are_not_comparable (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_nonfinite_json_and_duplicate_keys_are_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_output_mismatch_and_crash_are_failures (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_oversized_jsonl_record_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_oversized_manifest_is_rejected_before_read (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_oversized_raw_artifact_is_rejected_before_read (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_oversized_receipt_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_paired_physical_comparison_is_descriptive_not_routing_approval (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_raw_counts_statistics_and_unavailable_energy_are_preserved (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_short_tasks_require_thirty_timed_and_five_warmup_samples (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_tampered_raw_file_is_rejected (Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.113s
+
+OK

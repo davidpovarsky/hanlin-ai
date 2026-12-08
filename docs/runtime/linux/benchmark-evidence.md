@@ -154,3 +154,7 @@ expiry, filesystem/network security, complete chat/agent/tool and MiniApp/Studio
 scenarios, signing and TestFlight remain independent required gates. This
 tooling and its synthetic negative tests are not completion evidence for those
 tasks. Do not mark HANLIN-LINUX-06 complete from a validator test pass.
+
+## Evidence intake resource limits
+
+The existing collector rejects oversized input before reading or hashing it: manifests are limited to 4 MiB, raw sample artifacts to 16 MiB, and receipts/capability evidence to 1 MiB. Each raw JSONL record is limited to 64 KiB and each row to 10,000 samples. The declared byte count must match the observed regular file. Reads remain bounded if a file grows during intake. These limits govern evidence files only; they do not alter any runtime workload quota. Comparison IDs must be unique and reference two distinct existing rows.

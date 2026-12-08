@@ -234,5 +234,62 @@ class RuntimeBenchmarkEvidenceTests(unittest.TestCase):
         self.assertNotIn("Starting Phase", result.stdout)
 
 
+    def test_oversized_manifest_is_rejected_before_read(self):
+        path = self.root / "huge-manifest.json"
+        with path.open("wb") as stream:
+            stream.truncate(evidence.MAX_MANIFEST_BYTES + 1)
+        with self.assertRaisesRegex(evidence.EvidenceError, "size limit"):
+            evidence.collect(path)
+
+    def test_oversized_raw_artifact_is_rejected_before_read(self):
+        observed, _ = self.measured()
+        path = self.root / observed["rawSamples"]["path"]
+        with path.open("wb") as stream:
+            stream.truncate(evidence.MAX_RAW_BYTES + 1)
+        report = self.collect()
+        self.assertEqual(report["rows"][0]["status"], "INVALID_EVIDENCE")
+        self.assertIn("size limit", report["rows"][0]["reason"])
+
+    def test_declared_size_must_match_stat_before_hashing(self):
+        observed, _ = self.measured()
+        observed["rawSamples"]["bytes"] = 1
+        report = self.collect()
+        self.assertEqual(report["rows"][0]["status"], "INVALID_EVIDENCE")
+        self.assertIn("byte count", report["rows"][0]["reason"])
+
+    def test_oversized_receipt_is_rejected(self):
+        observed, _ = self.measured()
+        path = self.root / observed["deviceReceipt"]["path"]
+        with path.open("wb") as stream:
+            stream.truncate(evidence.MAX_RECEIPT_BYTES + 1)
+        report = self.collect()
+        self.assertEqual(report["rows"][0]["status"], "INVALID_EVIDENCE")
+        self.assertIn("size limit", report["rows"][0]["reason"])
+
+    def test_oversized_jsonl_record_is_rejected(self):
+        observed, samples = self.measured()
+        samples[0]["unusedPadding"] = "x" * (evidence.MAX_RECORD_BYTES + 1)
+        self.rewrite_samples(observed, samples)
+        report = self.collect()
+        self.assertEqual(report["rows"][0]["status"], "INVALID_EVIDENCE")
+        self.assertIn("record size limit", report["rows"][0]["reason"])
+
+    def test_malformed_and_unknown_comparisons_raise_evidence_error(self):
+        self.row()
+        for item in [None, [], "bad", {"id": "c", "baseline": "before", "candidate": "missing"}]:
+            with self.subTest(item=item):
+                self.manifest["comparisons"] = [item]
+                with self.assertRaises(evidence.EvidenceError):
+                    self.collect()
+
+    def test_duplicate_comparison_ids_raise_evidence_error(self):
+        self.row()
+        self.row("after", "candidate-on")
+        item = {"id": "c", "baseline": "before", "candidate": "after"}
+        self.manifest["comparisons"] = [item, item]
+        with self.assertRaises(evidence.EvidenceError):
+            self.collect()
+
+
 if __name__ == "__main__":
     unittest.main()
