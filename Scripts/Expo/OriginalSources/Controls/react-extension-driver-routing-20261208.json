@@ -11,5 +11,7 @@
     "ObjectiveC UIApplication.sharedApplication": "REJECTED_WITH_EXTENSION_FLAG"
   },
   "ordinary_application_controls": "BOTH_COMPILE",
-  "native_qualification": "PENDING"
+  "native_qualification": "PENDING_NATIVE07",
+  "native06_observation": "Real RCTSwiftUI compile showed original OTHER_SWIFT_FLAGS shadows SwiftPM flags; exact supervisor stopped before qualification. Native07 adds explicit same Swift/Clang-import checks to original command.",
+  "native06_receipt_sha256": "7d8773e7327a3f6f0f4704b83b4c4fa020f2a93276fa76d841418d69274a3cde"
 }

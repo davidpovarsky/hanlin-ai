@@ -17,7 +17,7 @@
       "beforeSHA256": "3612cca094b7513cc61cb2ffdae58f10a13570fc0eb03de1e2bffce18d9f3373",
       "afterSHA256": "270d9801d27ed0ee63fa05bcf040e8fe013f848328e0277a847b9d9ce75991e2",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52",
+      "patchSHA256": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433",
       "change": "Use the unchanged documented RCTSharedApplication helper in the one Fabric scroll action. Normal application behavior remains; app extensions receive nil, as in the original supported helper."
     },
     {
@@ -25,7 +25,7 @@
       "beforeSHA256": "dfa0fc3bf5415fb88d198928a41dbcfc502c81f42000f12fc9b5a3eebe0b2284",
       "afterSHA256": "3b64807fc798147def355574980dfd8c3c563a076c0bc6419d0f766ce0a50e26",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52",
+      "patchSHA256": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433",
       "change": "Route original RNTarget C, C++, Objective-C and Swift application-extension availability checks through their own compiler settings. Preserve the original RNTarget application-extension linker assertion, original target graph and all original linked frameworks. Avoid Xcode global APPLICATION_EXTENSION_API_ONLY injecting a Clang-only flag into the Swift link driver."
     },
     {
@@ -33,7 +33,7 @@
       "beforeSHA256": "5536c6ba6385ce7db0761dee1012345da5c29c5a1f8c4dfa517b91b87b54c830",
       "afterSHA256": "df191e0678f107974f4e5a49211811071caec1b01036470c279271ba8b229a04",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52",
+      "patchSHA256": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433",
       "change": "Use the unchanged original RCTSharedApplication helper for frame-timing window lookup. Ordinary applications retain the same connected-scenes traversal; app extensions receive nil and follow the existing no-window fallback. The original observer, capture logic, target graph and extension API checking remain enabled."
     },
     {
@@ -42,7 +42,7 @@
       "afterSHA256": "68c3f40795250cff13bfa45a2d3ca490fad63af154c6e3d4103dfaa05afdc80c",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
       "change": "Use the unchanged original RCTSharedApplication helper for the existing foreground-transition frame-skip check. The iOS-only import preserves the macOS branch. Ordinary apps retain the same inactive-state condition; extensions have no application singleton and do not incorrectly suppress display-link ticks. No animation callback, clock, target, ownership or extension check is removed.",
-      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52"
+      "patchSHA256": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433"
     },
     {
       "path": "packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTHost.mm",
@@ -50,7 +50,15 @@
       "afterSHA256": "1d2e1cb5e1728079224f75ffe86eb689db3a29ce8bcd73caa3a74398d0b6300c",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
       "change": "Use the already imported original RCTSharedApplication helper in the debugger screenshot scene traversal, matching the existing onSetEmulatedMedia method in this same file. Ordinary app scene lookup is unchanged; extensions follow the existing no-window/nullopt path. All debugger conditions, screenshot body and target graph remain.",
-      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52"
+      "patchSHA256": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433"
+    },
+    {
+      "path": "packages/react-native/scripts/ios-prebuild/build.js",
+      "beforeSHA256": "5c1ad50fc595d45a6f4ed64e885058b12bf01c8bd92058008f0da1f9edcda1b4",
+      "afterSHA256": "654c4f99ce072b3c427bf00788b796459b9e8376caaf05c2152612b355cb917b",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
+      "change": "Original getSwiftPackageBuildCommand explicitly sets OTHER_SWIFT_FLAGS and therefore shadows package Swift flags. Preserve its interface check setting and add the language-correct Swift application-extension flag plus Clang-import availability flag. Do not set global APPLICATION_EXTENSION_API_ONLY.",
+      "patchSHA256": "d6883e6a5665438f699dfd1880b3cb6db40b43fac16fefce7bff61791d159433"
     }
   ],
   "original_source_inputs": {
@@ -61,8 +69,7 @@
     "packages/react-native/scripts/ios-prebuild/cli.js": "913aefed836b1f4ba03d124cb70b68f6896a4d5a4a17451772fff32c2e228c1e",
     "packages/react-native/React/Base/RCTUtils.h": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9",
     "packages/react-native/React/Base/RCTUtils.mm": "f6214442bd03413c00eeea9c527b4c0968d6ee33b932e1df040630e9a279b0ca",
-    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc",
-    "packages/react-native/scripts/ios-prebuild/build.js": "5c1ad50fc595d45a6f4ed64e885058b12bf01c8bd92058008f0da1f9edcda1b4"
+    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc"
   },
   "command": [
     "node",
