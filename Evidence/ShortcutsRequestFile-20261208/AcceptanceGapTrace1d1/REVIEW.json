@@ -1,0 +1,626 @@
+{
+  "atUTC": "2026-12-08T05:12:39.973458+00:00",
+  "reviewer": "/root/miniapps_share",
+  "sourceCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "status": "READ_ONLY_SOURCE_AND_PRIOR_EVIDENCE_TRACE",
+  "source": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880",
+      "bytes": 3758,
+      "declarations": [
+        {
+          "line": 9,
+          "text": "public struct HanlinPrepareMiniAppShareIntent: AppIntent {"
+        },
+        {
+          "line": 27,
+          "text": "public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {"
+        },
+        {
+          "line": 44,
+          "text": "public struct HanlinNativeShareEntityQuery: EnumerableEntityQuery, EntityStringQuery {"
+        },
+        {
+          "line": 54,
+          "text": "public func allEntities() async throws -> [HanlinNativeSnippetEntity] {"
+        },
+        {
+          "line": 66,
+          "text": "public func suggestedEntities() async throws -> [HanlinNativeSnippetEntity] { try await allEntities() }"
+        },
+        {
+          "line": 67,
+          "text": "public func entities(for identifiers: [String]) async throws -> [HanlinNativeSnippetEntity] {"
+        },
+        {
+          "line": 70,
+          "text": "public func entities(matching string: String) async throws -> [HanlinNativeSnippetEntity] {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0",
+      "bytes": 1760,
+      "declarations": [
+        {
+          "line": 8,
+          "text": "public enum HanlinSharedMiniAppRequestFile {"
+        },
+        {
+          "line": 9,
+          "text": "public nonisolated static func make("
+        },
+        {
+          "line": 23,
+          "text": "public nonisolated static func make("
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "bytes": 1461,
+      "declarations": [
+        {
+          "line": 6,
+          "text": "public struct HanlinGetInvocationResultIntent: AppIntent {"
+        },
+        {
+          "line": 24,
+          "text": "public func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "bytes": 3619,
+      "declarations": [
+        {
+          "line": 9,
+          "text": "public enum HanlinShortcutResultFile {"
+        },
+        {
+          "line": 10,
+          "text": "public nonisolated static func make(_ value: HanlinValue) throws -> IntentFile {"
+        },
+        {
+          "line": 30,
+          "text": "enum HanlinInvocationResultFile {"
+        },
+        {
+          "line": 31,
+          "text": "static func invocationID(from value: String) throws -> UUID {"
+        },
+        {
+          "line": 38,
+          "text": "static func read(_ invocationID: UUID, from store: HanlinScriptExtensionStore) throws -> IntentFile {"
+        },
+        {
+          "line": 66,
+          "text": "enum HanlinGetInvocationResultError: LocalizedError, Equatable {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+      "bytes": 8946,
+      "declarations": [
+        {
+          "line": 12,
+          "text": "final class HanlinMiniAppShareSession: ObservableObject {"
+        },
+        {
+          "line": 44,
+          "text": "func prepareRich(generation: UUID) async {"
+        },
+        {
+          "line": 75,
+          "text": "func wait(present: () throws -> Void) async throws -> HanlinValue {"
+        },
+        {
+          "line": 92,
+          "text": "func received(_ execution: HanlinNativePresentationExecution, generation: UUID) {"
+        },
+        {
+          "line": 98,
+          "text": "func loadingChanged(_ loading: Bool, generation: UUID) {"
+        },
+        {
+          "line": 105,
+          "text": "func refresh() {"
+        },
+        {
+          "line": 115,
+          "text": "func confirm(endingInput: @escaping @MainActor () throws -> Void = {}) {"
+        },
+        {
+          "line": 161,
+          "text": "func cancel() async {"
+        },
+        {
+          "line": 165,
+          "text": "private func finishCancellation(reporting error: any Error) async {"
+        },
+        {
+          "line": 180,
+          "text": "private func performCancellation(reporting requestedError: any Error) async {"
+        },
+        {
+          "line": 210,
+          "text": "private func finish(_ result: Result<HanlinValue, any Error>) {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+      "bytes": 10334,
+      "declarations": [
+        {
+          "line": 16,
+          "text": "open class HanlinMiniAppShareViewController: HanlinShareViewController {"
+        },
+        {
+          "line": 17,
+          "text": "open override func handleCommittedBatch("
+        },
+        {
+          "line": 68,
+          "text": "private func present("
+        },
+        {
+          "line": 100,
+          "text": "private func endInteractiveInput() throws {"
+        },
+        {
+          "line": 102,
+          "text": "func unmark(in candidate: UIView) -> Bool {"
+        },
+        {
+          "line": 115,
+          "text": "private enum HanlinMiniAppShareError: Error, LocalizedError {"
+        },
+        {
+          "line": 122,
+          "text": "private struct HanlinMiniAppShareView: View {"
+        },
+        {
+          "line": 206,
+          "text": "private struct HanlinMiniAppRichConfirmationButton: View {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56",
+      "bytes": 10153,
+      "declarations": [
+        {
+          "line": 7,
+          "text": "open class HanlinShareViewController: UIViewController {"
+        },
+        {
+          "line": 48,
+          "text": "open func handleCommittedBatch("
+        },
+        {
+          "line": 55,
+          "text": "public final func presentInteractiveContent(_ controller: UIViewController) throws {"
+        },
+        {
+          "line": 74,
+          "text": "public final func completeSharing(returningItems: [NSExtensionItem]? = nil) {"
+        },
+        {
+          "line": 82,
+          "text": "public final func cancelSharing() {"
+        },
+        {
+          "line": 86,
+          "text": "open override func viewDidLoad() {"
+        },
+        {
+          "line": 110,
+          "text": "open override func viewDidAppear(_ animated: Bool) {"
+        },
+        {
+          "line": 118,
+          "text": "private func importItems() async {"
+        },
+        {
+          "line": 172,
+          "text": "@objc private func finish() {"
+        },
+        {
+          "line": 177,
+          "text": "@objc private func cancelImport() {"
+        },
+        {
+          "line": 201,
+          "text": "private func finishCancellation() {"
+        },
+        {
+          "line": 207,
+          "text": "private func removeInteractiveContent() {"
+        },
+        {
+          "line": 217,
+          "text": "open override func viewDidDisappear(_ animated: Bool) {"
+        },
+        {
+          "line": 225,
+          "text": "private func discardStaging() {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+      "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753",
+      "bytes": 8857,
+      "declarations": [
+        {
+          "line": 6,
+          "text": "public struct HanlinSharedMiniAppRequest: Encodable, Hashable, Sendable {"
+        },
+        {
+          "line": 25,
+          "text": "public static func prepare("
+        },
+        {
+          "line": 61,
+          "text": "public func encoded(limits: HanlinValueLimits = .canonical) throws -> Data {"
+        },
+        {
+          "line": 73,
+          "text": "public static func decode("
+        },
+        {
+          "line": 92,
+          "text": "public func validatedPresentation("
+        },
+        {
+          "line": 101,
+          "text": "private struct Wire: Decodable {"
+        },
+        {
+          "line": 107,
+          "text": "private static func validateHeader(_ data: Data, limits: HanlinValueLimits) throws {"
+        },
+        {
+          "line": 128,
+          "text": "private func resolve("
+        },
+        {
+          "line": 187,
+          "text": "public enum HanlinSharedMiniAppRequestError: Error, Equatable, Sendable {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "sha256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b",
+      "bytes": 6477,
+      "declarations": [
+        {
+          "line": 10,
+          "text": "public static func fromCommittedBatch("
+        },
+        {
+          "line": 84,
+          "text": "private static func hasLiteralMarker(in text: String) -> Bool {"
+        },
+        {
+          "line": 89,
+          "text": "private static func oversizedRequest(measured: Int, limits: HanlinValueLimits) -> HanlinContractError {"
+        },
+        {
+          "line": 94,
+          "text": "private static func readOwnedFile("
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "bytes": 6454,
+      "declarations": [
+        {
+          "line": 4,
+          "text": "public struct HanlinInvocationDispatchError: Error, Sendable {"
+        },
+        {
+          "line": 14,
+          "text": "public struct HanlinInvocationNotStarted: Error, Sendable {"
+        },
+        {
+          "line": 27,
+          "text": "public func execute(_ invocationID: UUID, handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {"
+        },
+        {
+          "line": 37,
+          "text": "public func execute(_ command: HanlinScriptResumeCommand,"
+        },
+        {
+          "line": 46,
+          "text": "private func execute(_ claim: HanlinInvocationClaim, releaseUnstarted: Bool,"
+        },
+        {
+          "line": 120,
+          "text": "func record(_ result: Result<HanlinValue, any Error>) { self.result = result }"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "sha256": "559397402995fd72c3d5eb862c3150328d738add7b6d6c96c919a63a0c2123e4",
+      "bytes": 10095,
+      "declarations": [
+        {
+          "line": 4,
+          "text": "public enum HanlinShareItemLoader {"
+        },
+        {
+          "line": 9,
+          "text": "public static func load(_ extensionItems: [NSExtensionItem], store: HanlinShareInboxStore,"
+        },
+        {
+          "line": 48,
+          "text": "public static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,"
+        },
+        {
+          "line": 71,
+          "text": "public static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,"
+        },
+        {
+          "line": 78,
+          "text": "private static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,"
+        },
+        {
+          "line": 139,
+          "text": "private static func copy(_ url: URL, store: HanlinShareInboxStore, batchID: UUID,"
+        },
+        {
+          "line": 157,
+          "text": "final class HanlinShareItemLoadContinuation: @unchecked Sendable {"
+        },
+        {
+          "line": 164,
+          "text": "func begin(_ continuation: CheckedContinuation<HanlinShareItem, Error>) -> Bool {"
+        },
+        {
+          "line": 177,
+          "text": "func install(_ progress: Progress?) {"
+        },
+        {
+          "line": 185,
+          "text": "func complete(_ item: HanlinShareItem) {"
+        },
+        {
+          "line": 189,
+          "text": "func cancel() {"
+        },
+        {
+          "line": 194,
+          "text": "func checkCancellation() throws {"
+        },
+        {
+          "line": 198,
+          "text": "private func resolve(_ result: Result<HanlinShareItem, Error>, cancelled: Bool) {"
+        }
+      ],
+      "readScope": "production file"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "sha256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+      "bytes": 11525,
+      "declarations": [
+        {
+          "line": 9,
+          "text": "struct HanlinGetInvocationResultTests {"
+        },
+        {
+          "line": 10,
+          "text": "@Test func actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier() throws {"
+        },
+        {
+          "line": 30,
+          "text": "func originalReceiptReturnsNativeBytesOrLosslessJSON(value: HanlinValue) async throws {"
+        },
+        {
+          "line": 55,
+          "text": "@Test func aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded() throws {"
+        },
+        {
+          "line": 75,
+          "text": "@Test func pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults() throws {"
+        },
+        {
+          "line": 102,
+          "text": "func terminalFailuresNeverExposeAValue(status: HanlinInvocationReceipt.Status) throws {"
+        },
+        {
+          "line": 116,
+          "text": "@Test func realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes() throws {"
+        },
+        {
+          "line": 154,
+          "text": "@Test func parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() async throws {"
+        },
+        {
+          "line": 190,
+          "text": "private func recordBytes(in store: HanlinScriptExtensionStore) throws -> [String: Data] {"
+        },
+        {
+          "line": 202,
+          "text": "private func temporaryRoot() -> URL {"
+        },
+        {
+          "line": 207,
+          "text": "private func command() throws -> HanlinScriptResumeCommand {"
+        }
+      ],
+      "readScope": "test inventory; no execution"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f",
+      "bytes": 13616,
+      "declarations": [
+        {
+          "line": 10,
+          "text": "struct HanlinSharedMiniAppRequestFileTests {"
+        },
+        {
+          "line": 13,
+          "text": "@Test func theOriginalFileSurvivesItsIntentFileAndReopensWithTheSameWire() throws {"
+        },
+        {
+          "line": 42,
+          "text": "@Test func anAlreadyCancelledCallerDoesNotMaterializeOrQueueARequest() async throws {"
+        },
+        {
+          "line": 70,
+          "text": "@Test func concurrentInvocationsWithTheSamePublicFilenameKeepSeparateBytes() async throws {"
+        },
+        {
+          "line": 109,
+          "text": "@Test func repeatedMaterializationKeepsTheOriginalArtifactWithoutQueueAdmission() throws {"
+        },
+        {
+          "line": 123,
+          "text": "@Test func aCorruptedExistingRequestArtifactFailsWithoutBeingOverwritten() throws {"
+        },
+        {
+          "line": 141,
+          "text": "func unavailableRequestsDoNotMaterializeNewFiles(change: String) throws {"
+        },
+        {
+          "line": 169,
+          "text": "@Test func theOriginalPayloadBudgetIsAppliedBeforeMaterializing() throws {"
+        },
+        {
+          "line": 187,
+          "text": "@Test func theOriginalRetainedInboxAcceptsTheUnchangedLegacyJSONWire() throws {"
+        },
+        {
+          "line": 215,
+          "text": "@Test func changedBytesForTheSameUUIDStillFailTheOriginalQueueIdentityCheck() throws {"
+        },
+        {
+          "line": 240,
+          "text": "private func files(in root: URL) throws -> Set<String> {"
+        },
+        {
+          "line": 254,
+          "text": "func arrive() async {"
+        }
+      ],
+      "readScope": "test inventory; no execution"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareItemLoaderCancellationTests.swift",
+      "sha256": "3e6e984c4300f3f4c858205f4d78bf96a62a932521090a6165868beb86ede210",
+      "bytes": 8418,
+      "declarations": [
+        {
+          "line": 7,
+          "text": "struct HanlinShareItemLoaderCancellationTests {"
+        },
+        {
+          "line": 8,
+          "text": "private func item(_ text: String) -> HanlinShareItem {"
+        },
+        {
+          "line": 12,
+          "text": "@Test func cancellationBeforeContinuationRegistrationResumesWithoutStarting() async {"
+        },
+        {
+          "line": 25,
+          "text": "@Test func cancellationResumesPendingImportWithoutProviderCompletion() async {"
+        },
+        {
+          "line": 48,
+          "text": "@Test func progressRegisteredAfterCancellationIsCancelledImmediately() async {"
+        },
+        {
+          "line": 64,
+          "text": "@Test func synchronousCompletionBeforeProgressRegistrationKeepsOriginalItem() async throws {"
+        },
+        {
+          "line": 77,
+          "text": "@Test func duplicateProviderCompletionsResumeOnlyTheFirstItem() async throws {"
+        },
+        {
+          "line": 90,
+          "text": "@Test func lateCompletionCannotResurrectCancelledImportOrAffectAnotherImport() async throws {"
+        },
+        {
+          "line": 112,
+          "text": "@Test func racingCancellationAndCompletionHaveOneTerminalOutcome() async {"
+        },
+        {
+          "line": 137,
+          "text": "func realProviderCancellationDoesNotWaitForMissingCompletion() async throws {"
+        },
+        {
+          "line": 184,
+          "text": "func realItemProviderUsesOriginalLoaderAndAtomicInboxCommit() async throws {"
+        }
+      ],
+      "readScope": "test inventory; no execution"
+    }
+  ],
+  "priorEvidence": [
+    {
+      "path": "Evidence/ShareTerminalSystem-20261207/README.md",
+      "sha256": "57c3517970559b1768566eefdcf4a58bb75e60277166fbe67826586d5fb156d7",
+      "bytes": 4853
+    },
+    {
+      "path": "Evidence/ShareTerminalSystem-20261207/ROOT-INTAKE.json",
+      "sha256": "4b7170180174beddb4282987824f6d5b2e930ad570d81478dd6f3faa59f16196",
+      "bytes": 34310
+    },
+    {
+      "path": "Evidence/ShortcutsExecutionTargets-20261207/apple-ui-runtime02/README.md",
+      "sha256": "ea79231f2da4434d256eb38df6c071e5924f7b1e58f83a78bd836bc3d7ac30ee",
+      "bytes": 4198
+    },
+    {
+      "path": "Evidence/ShortcutsRequestFile-20261208/PROPOSAL.json",
+      "sha256": "9590f89829da204bc55c12cb3d909064e071b35f7142b6971b4f33c844e312a3",
+      "bytes": 3045
+    },
+    {
+      "path": "Evidence/ShortcutsExecutionTargets-20261207/native-qualified02/metadata-qualification01/SUMMARY.json",
+      "sha256": "f301c8853fab04c8bea0d9623300fa5df3a77ab6b400cf55fc251e496184714e",
+      "bytes": 16041
+    }
+  ],
+  "newRuntimeTests": 0,
+  "newNativeBuild": false,
+  "newDeviceActions": false,
+  "newProductEdits": false,
+  "newProvenProductDefects": [],
+  "frozenCausalCandidate": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "currentIntegratedSourceNotEquivalentToCausalCandidate": true,
+  "prepare03EvidenceCommit": "6ad358d39ba6b0351cf9ab009e184b57ae6c3244",
+  "actualShortcutsRoundtrip": "NOT_COMPLETED",
+  "existingSystemHostProof": "95dfb600 real UIKit system Share 3/3; not actual Shortcuts Get/next-step dispatch",
+  "nextSourceAcceptance": "Original whole module and existing11; actual Prepare consumer producer; exact-ID real Shortcuts chain; later combined quota/rich/schema separate"
+}

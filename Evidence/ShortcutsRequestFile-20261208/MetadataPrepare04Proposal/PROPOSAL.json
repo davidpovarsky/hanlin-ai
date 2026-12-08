@@ -1,0 +1,62 @@
+{
+  "atUTC": "2026-12-08T05:09:01.892074+00:00",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_RUN_NO_RETRY_ADMITTED",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "nextPhaseDirectory": "execution-prepare04",
+  "command": [
+    "python3",
+    "controller/run_phase.py",
+    "--phase",
+    "prepare",
+    "--attempt",
+    "04",
+    "--peer-reserve-bytes",
+    "ACTUAL_CURRENT_FORECAST_AT_LEAST_13_GIB"
+  ],
+  "runnerSHA256": "bcee302cba318f38ed0d41a2956b976ea911ca1a598c735dac5f2d18aeee4bf0",
+  "configSHA256": "c30002b5d79347a4a5983b5052da8ab7737c4e9b963354631b209f974c988b6f",
+  "patchSHA256": "a1d12500e201332752a3a8fada50615fedad511b06f31625b4288bab4e583386",
+  "originalRunnerRestoredByteIdentical": true,
+  "scope": "Only allowed attempt04/metadata phase binding and corresponding controller hash; all runtime/resource/product assertions identical to825. No implicit retry or automatic admission.",
+  "predecessor": {
+    "job": "job_4e8453317106",
+    "finishedUTC": "2026-12-08T04:57:01.366417+00:00",
+    "status": "PRECHILD_RAM_ADMISSION_BLOCKED",
+    "closureSHA256": "d5c9dbe27f5bb237cf2b26388822fd6682e3371ea29efc2337f1ef84cefb70ac",
+    "firstSHA256": "0fc1eda39ae26add3f24c64506ea910fd38e0c20ae785f526ced963c93b4afc7",
+    "secondSHA256": "0c452e997abde752f735d1bc0d954df06d3df48cfcaa380d59c6718f29337cf7",
+    "publishedEvidenceCommit": "6ad358d39ba6b0351cf9ab009e184b57ae6c3244",
+    "preserveOldPhase": true
+  },
+  "unchanged": {
+    "inventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+    "freshByteModeFiles": 353,
+    "copyActions": "353REUSED_EXISTING_IDENTICAL",
+    "incrementCapBytes": 16777216,
+    "absoluteOwnCapBytes": 4294967296,
+    "minimumAvailablePagesEstimateBytes": 2684354560,
+    "memoryPressure": 1,
+    "maximumSwapoutGrowthBytes": 67108864,
+    "deadlineSeconds": 90,
+    "minimumOSMarginBytes": 4294967296,
+    "minimumPeerReserveBytes": 13958643712,
+    "observerSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+    "prepareScriptSHA256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3",
+    "fixtureFiles": 176,
+    "originalSwiftFiles": 147,
+    "originalTargetCopies": 32,
+    "externalHeaders": 80,
+    "buildAuthorized": false,
+    "testsExecuted": 0,
+    "device": null
+  },
+  "requiredBeforeAnyDispatch": [
+    "Actual resource/owner change plus one new explicit phase admission",
+    "Current353inputs/config/fixture/cache/readback closure unchanged; old03failure files retained",
+    "Absent-only04 directory and new byte/mode backup of825/054a before installing two private controls",
+    "Original fresh paired pressure/RAM/swap/disk/source predicates pass before child; failure closes that one attempt",
+    "Generation30 needs separately reviewed bounded metadata growth if original4GiB gate is unsuitable"
+  ]
+}

@@ -1,0 +1,54 @@
+--- executed-prepare03/run_phase.py
++++ proposed-prepare04/run_phase.py
+@@ -8,7 +8,7 @@
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+-ap.add_argument("--attempt",choices=["01","02","03"],default="01")
++ap.add_argument("--attempt",choices=["01","02","03","04"],default="01")
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="af437518b474f38bacec7325d0fc888d1b79483c" and cfg["owner"]=="/root/miniapps_share"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+@@ -46,11 +46,11 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-metadata_prepare=args.phase=="prepare" and args.attempt=="03"
++metadata_prepare=args.phase=="prepare" and args.attempt=="04"
+ metadata_policy=cfg.get("metadataOnlyPreparation") if metadata_prepare else None
+ def verify_existing_prepare_copies():
+  if not metadata_prepare:return True
+- assert metadata_policy["phase"]=="prepare" and metadata_policy["attempt"]=="03"
++ assert metadata_policy["phase"]=="prepare" and metadata_policy["attempt"]=="04"
+  assert metadata_policy["maximumIncrementBytes"]==16*1024**2
+  inventory_path=root/metadata_policy["inventoryPath"]
+  assert not inventory_path.is_symlink() and sha(inventory_path)==metadata_policy["inventorySHA256"]
+--- executed-prepare03/RUN_CONFIG.json
++++ proposed-prepare04/RUN_CONFIG.json
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 19537,
+-      "sha256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6"
++      "bytes": 19542,
++      "sha256": "bcee302cba318f38ed0d41a2956b976ea911ca1a598c735dac5f2d18aeee4bf0"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+@@ -68,13 +68,13 @@
+   },
+   "metadataOnlyPreparation": {
+     "phase": "prepare",
+-    "attempt": "03",
++    "attempt": "04",
+     "maximumIncrementBytes": 16777216,
+     "inventoryPath": "PREPARE03-REMAINING-COPY-INVENTORY.json",
+     "inventorySHA256": "d260de2331c4f5900346fb54bd125f3d076a66e6955f30c4280059ef65d98e63",
+     "expectedFiles": 353,
+     "expectedExistingBytes": 102045596,
+     "requiredNewCopyBytes": 0,
+-    "scope": "Metadata-only original prepare03 after all source/destination bytes and modes revalidate; future build4GiB is not allocated by this phase."
++    "scope": "Metadata-only original prepare04 after all source/destination bytes and modes revalidate; future build4GiB is not allocated by this phase."
+   }
+ }
