@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-08T16:06:03.531255+00:00",
+  "status": "CLOSED_WITH_PARTIAL_REMOTE_RETENTION",
+  "objects": [
+    {
+      "name": "source0804local",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-0804-1b12fd54.zip",
+      "bytes": 551542117,
+      "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869",
+      "observed": {
+        "bytes": 551542117,
+        "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869"
+      },
+      "verified": true
+    },
+    {
+      "name": "updateRollback0804",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-update-rollback-7d3fe2d80.zip",
+      "bytes": 157302379,
+      "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a",
+      "observed": {
+        "bytes": 157302379,
+        "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
+      },
+      "verified": true
+    },
+    {
+      "name": "sourceReachability0804",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-reachability-0804-20261208T144512Z.zip",
+      "bytes": 15789315,
+      "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31",
+      "observed": {
+        "bytes": 15789315,
+        "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31"
+      },
+      "verified": true
+    },
+    {
+      "name": "node0802",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-coexistence-dbcf9637d.zip",
+      "bytes": 373965935,
+      "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195",
+      "observed": {
+        "bytes": 373965935,
+        "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195"
+      },
+      "verified": true
+    },
+    {
+      "name": "source0801local",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-native-ci3-20261208T131525Z.zip",
+      "bytes": 596110475,
+      "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34",
+      "observed": {
+        "bytes": 596110475,
+        "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34"
+      },
+      "verified": true
+    },
+    {
+      "name": "vmm0804",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/vmm-0804-r1-closed.zip",
+      "bytes": 112801585,
+      "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337",
+      "observed": {
+        "bytes": 112801585,
+        "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337"
+      },
+      "verified": true
+    },
+    {
+      "name": "inspector0804Transferred",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/closed-original0804-inspector-20261208T142925Z.zip",
+      "bytes": 15243289,
+      "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526",
+      "observed": {
+        "bytes": 15243289,
+        "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526"
+      },
+      "verified": true
+    },
+    {
+      "name": "inspector0804Restored",
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/inspector-offload-r1/restored/closed-original0804-inspector-20261208T142925Z.zip",
+      "bytes": 15243289,
+      "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526",
+      "observed": {
+        "bytes": 15243289,
+        "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526"
+      },
+      "verified": true
+    }
+  ],
+  "archiveProcessesObserved": [],
+  "hostFreeBytes": 39775768576,
+  "archiveOperationPerformed": false,
+  "sourceDeletionPerformed": false,
+  "inspectorOffloadExplicitRestoreVerified": true,
+  "fiveObjectBatch": "STOPPED_FIRST_PUT_403_ZERO_ACCEPTED_UPLOADS_OR_RESTORES",
+  "vmmOffload": "NOT_ATTEMPTED_AFTER_403"
+}

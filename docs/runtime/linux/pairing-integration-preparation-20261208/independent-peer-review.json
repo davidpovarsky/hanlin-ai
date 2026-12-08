@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "reviewedAtUTC": "2026-12-08 16:04:59 UTC",
+  "reviewer": "/root/quality_upstream",
+  "owner": "/root/upstream_gate",
+  "conversationId": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "scope": "Independent read-only review of a single original-local0804 native consumer build and two fresh native JIT-disabled processes for eight owned synthetic TCP pairing cases. No reviewer test, socket, compiler, native runtime, upload or owner-source mutation.",
+  "source": {
+    "worktree": "/Users/m1/builds/hanlin-linux-pairing-source-ff770f81",
+    "initialCommit": "aab2edad6c2c6dddc8cb5eedf34cd2bf11054fa4",
+    "frozenCommit": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+    "trackedGitStatusPorcelain": "",
+    "untrackedOwnMetadata": [
+      ".storage-pin"
+    ],
+    "files": [
+      {
+        "path": "Scripts/Runtime/linux-poc/pairing_driver.py",
+        "bytes": 30532,
+        "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+        "bytes": 55626,
+        "sha256": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/run_poc.py",
+        "bytes": 24472,
+        "sha256": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+        "bytes": 34670,
+        "sha256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/test_pairing.py",
+        "bytes": 14035,
+        "sha256": "e87eae4fc21528dddeb07bb91a90840d1ba235f8fca3712d0ed7bab1398c4bd7"
+      }
+    ],
+    "preservedCanonicalMainSha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "preservationMethod": "Remove the new explicit pairing dispatch line and appended pairing mode/separator, then hash the original newline-terminated canonical prefix.",
+    "approvedSharedController": "0cfdf2c73008f65d351d37652cf6d51636f43517",
+    "sharedWatchdogCandidateAndRehearsalFilesByteIdentical": true
+  },
+  "specification": {
+    "path": "docs/runtime/linux/pairing-integration-preparation-20261208/pairing-spec.json",
+    "bytes": 1218,
+    "sha256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e"
+  },
+  "closedFindings": [
+    {
+      "id": "PAIRING-R1",
+      "origin": "Root initial review, independently confirmed against retained original BusyBox source",
+      "problem": "Netcat inactivity timeout returns zero and is silent without sufficient verbosity; an empty receive was not positive block evidence.",
+      "resolution": "Original nc -n -vv with C locale; exact successful-open and complete sent/received counter lines; optional exact net-read reset line; exit0. Every timeout line, absent diagnostics, unknown error, nonzero exit or wrong counter is rejected. Both blocked-case timeout negatives are retained."
+    },
+    {
+      "id": "PAIRING-R2",
+      "origin": "Independent review",
+      "problem": "Blocked forward case could accept an empty/partial greeting and infer case identity from connection order.",
+      "resolution": "Fresh guest FIFO holds the signature until the complete case-specific greeting is observed; bounded100-iteration readiness loop. The write end is closed before waiting for netcat. Blocked forward requires host sent bytes and guest received bytes to equal that complete greeting."
+    },
+    {
+      "id": "PAIRING-R3",
+      "origin": "Independent review",
+      "problem": "Default SIGTERM could terminate the Python owner before shared child cleanup and socket finally blocks.",
+      "resolution": "Owned signal context installs an exception-producing SIGTERM handler around the operation and restores the prior handler in finally, allowing the unchanged reviewed watchdog and fixture context to unwind."
+    },
+    {
+      "id": "PAIRING-R4",
+      "origin": "Independent review",
+      "problem": "Host record was published in memory before its raw evidence file was successfully written.",
+      "resolution": "Exclusive raw-file save now precedes publication under the lock; a failed save cannot supply an in-memory passing record."
+    }
+  ],
+  "inspectedInvariants": [
+    "Source-built original0804 producer3e36254af48c34214e739f5b5a0c09ae220a49ca, local receipt630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09 and exact existing local consumer Package.swift2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6 remain mandatory.",
+    "Original compiled source files are checked against pinned Git blobs with no additional source entries, and actual framework file/symlink bytes are checked against both closed local archives. Original source/framework/rootfs identity is compared before and after execution.",
+    "The local source-based consumer manifest selects the existing original native runtime/frameworks; no original library rebuild, replacement engine, production adapter or new production manager is introduced.",
+    "Both exclusive listeners bind127.0.0.1 ports49151/49152 before any guest launch. There is no wildcard, reuse-port or fallback connection to an existing service.",
+    "The original gateway100.115.92.1 maps to127.0.0.1 in exact upstream handler.go. No alternate destination or port is admitted by the frozen specification.",
+    "Each endpoint record binds run ID, case ID, kind, port and option value. Complete positive request/reply byte and hash matching is required; blocked cases require exact signature-prefix limits and positive EOF/reset diagnostics.",
+    "Original inspector accepts early only when both stream directions are excluded; the nonmatching HELLO excludes reverse inspection only and preserves forward signature rejection.",
+    "One build at two jobs/180seconds and two distinct fresh-root original native processes at60seconds each. Option sequence must contain actual boolean false then true. No canonical-suite replay or automated retry.",
+    "The exact approvedf6c watchdog is reused with stricter2GiB sampled owned RSS,1GiB owned allocation and6GiB host free-disk reserve. Native child environment is explicitly constructed without inherited credential variables.",
+    "All six controller/source hashes, including transitive shared imports, are bound by the frozen specification and rechecked. Original canonical source prefix and existing launch modes are preserved.",
+    "No full network-confinement, physical-device, product, security-clearance or distribution acceptance is inferred from these eight internal fixture cases."
+  ],
+  "sourceSemantics": {
+    "busyboxArchive": {
+      "path": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/busybox-1.38.0.tar.bz2",
+      "bytes": 2695723,
+      "sha256": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+      "independentlyRehashed": true
+    },
+    "ncSourceSha256": "82313a93cc3b1262f4f91bebb5f5e9738a93c626f7959e49945b0d25b9d3cf67",
+    "configSha256": "850ba29236b8535c0336351ac6a3259e2009a3cb15b7755687f0d4b57b6faec2",
+    "inspectedConfig": [
+      "NC_110_COMPAT=y",
+      "MKFIFO=y",
+      "OD=y",
+      "TR=y",
+      "NC=y"
+    ],
+    "inspectorSha256": "ac259c4a2ff4695144afdcbd17bb0a1831a224d5bca880f62469421eda33f467",
+    "gatewayHandlerSha256": "72108e66fbff771fac090b249fdd8b52e03a7130aa2ca743ed1fb91a27e6bfda",
+    "ownerOracleReceipt": {
+      "path": "docs/runtime/linux/pairing-integration-preparation-20261208/busybox-nc-oracle.json",
+      "bytes": 19678,
+      "sha256": "88cf1bd96c0058dd5c74075ded3ba798cff0cacf21472f6f2f9b153f7ff39ccd"
+    },
+    "patchInventoryScope": "Inspected owner's authenticated42-patch inventory with no nc targets; reviewer did not repeat all42 patch checks or download source."
+  },
+  "ownerControlsInspected": {
+    "count": 19,
+    "receipt": "docs/runtime/linux/pairing-integration-preparation-20261208/review-controls.json",
+    "sha256": "bc62c22e28002816b941f0453acdb17c6ad67aaa4524538411e236c26d947a56",
+    "recordedReturncode": 0,
+    "stderrSha256": "ee9f61df8ba2c2234406028186488b442e807ffa8473c0ebd39c2aaf4f1c929e",
+    "scope": "Source-bound pure controls by owner; no reviewer test execution or native/network result."
+  },
+  "reviewerExecution": {
+    "tests": 0,
+    "socketFixtures": 0,
+    "nativeBuilds": 0,
+    "nativeRuntimeInvocations": 0,
+    "uploads": 0,
+    "ownerSourceEdits": 0
+  },
+  "limits": [
+    "This is attributed peer review, not a signature, runtime pass or security clearance.",
+    "Root retains final execution authorization. Owner must retain this receipt and perform the existing fresh resource/source/spec dispatch checks.",
+    "Observed PID/start-time and resource watchdog controls are operational safeguards, not kernel-enforced isolation or proof of continuous resource maxima.",
+    "EOF/reset classification is limited to the retained original BusyBox version/config and exact allowed diagnostics; an unrecognized actual result must fail without replay or relabelling.",
+    "Actual eight-case results must come from the forthcoming real two-process run; none are asserted here."
+  ]
+}
+

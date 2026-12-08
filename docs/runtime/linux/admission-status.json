@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved. Explicit local0804 original producer and rebuilt consumer12/12 PASS with complete closed inputs/executable; comparison LIMITED/non-DWARF differences. Pairing12groups82subtestsPASS with six-module consumed-source proof; raw verifier failures retained. Source scan11 advisory IDs have conservative library call traces; security/license/fullCPython/products/physical acceptance remain open.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved. Explicit local0804 original producer and rebuilt consumer12/12 PASS with complete closed inputs/executable; comparison LIMITED/non-DWARF differences. Pairing12groups82subtestsPASS with six-module consumed-source proof; raw verifier failures retained. Source scan11 advisory IDs have conservative library call traces; security/license/fullCPython/products/physical acceptance remain open. Original published0804 VMM-only consumer now one build/one runtime12/12 PASS; actual link/map/symbol proof excludes separate native kernel product for this binary only. Original Swift option-to-host-gateway pairing integration now8/8 synthetic TCP cases PASS in two fresh native processes, false then true; raw closeout pending, not full security/device acceptance.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -47,7 +47,7 @@
     {
       "id": "G4",
       "status": "IN_PROGRESS",
-      "reason": "70 same-Mac2 reference invocations and57tooling controls completed. Original0801 actual1800s soak/590cycles/1965operations passed strict closeout; RSS grew66.5MiB within cap. Five shared-host power/thermal samples retained. Full physical/product/energy/routing matrix not accepted.",
+      "reason": "70 same-Mac2 reference invocations and57tooling controls completed. Original0801 actual1800s soak/590cycles/1965operations passed strict closeout; RSS grew66.5MiB within cap. Five shared-host power/thermal samples retained. Full physical/product/energy/routing matrix not accepted. Exact0804 native/VMM paired campaign is source preparation only; one VMM feasibility boot is not comparative performance evidence.",
       "tasks": [
         "1221274717703468"
       ]
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved.",
+      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T15:14:35.167430+00:00",
+  "observedAtUTC": "2026-12-08T16:11:07.396287+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -342,14 +342,18 @@
       "coordinatedReport": "archive-coordination-20261208/README.md",
       "soakCurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE",
       "published0802CurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE",
-      "coexistenceCurrentRetention": "FAILED_FIRST_COPY_403_SOURCE_RETAINED",
-      "sourceNativeCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
-      "published0804RollbackCurrentRetention": "NOT_ATTEMPTED_AFTER_403",
-      "source0804Local": "FAILED_FIRST_COPY_403_SOURCE_RETAINED",
+      "coexistenceCurrentRetention": "BOTH_MAC_COPIES_VERIFIED_EARLIER_COPY403_NOT_REATTEMPTED",
+      "sourceNativeCurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
+      "published0804RollbackCurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
+      "source0804Local": "FAILED_FIRST_COPY_403_ON_MAC2_BOTH_MAC_COPIES_VERIFIED",
       "current0804Attempt": "STOPPED_ON_FIRST_ERROR_WITH_ZERO_NEW_OFFLOADS_OR_RESTORES",
       "current0804ArchiveReport": "archive-current0804-20261208/README.md",
-      "inspector0804CurrentRetention": "CLOSED_LOCAL_NOT_ATTEMPTED_AFTER_403",
-      "sourceReachability0804CurrentRetention": "CLOSED_LOCAL_NOT_ATTEMPTED_AFTER_403"
+      "inspector0804CurrentRetention": "VERIFIED_OFFLOAD_AND_EXPLICIT_RESTORE_MAC2",
+      "sourceReachability0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
+      "vmm0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NOT_ATTEMPTED_AFTER_403",
+      "mac2RecoveryBatch": "STOPPED_FIRST_PUT_403_ZERO_ACCEPTED_NEW_OFFLOADS_OR_RESTORES",
+      "mac2RecoveryReport": "archive-recovery-mac2-20261208/README.md",
+      "lastReadOnlyCloseoutSHA256": "d8f789e72fb29794caf80eb78bb0acc77fe79c231941b4141a65691b49c1148a"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -393,7 +397,7 @@
     },
     "originalUpdateRollbackFixture": {
       "status": "EXECUTED_PASS",
-      "path": "0801→0804→0801",
+      "path": "0801\u21920804\u21920801",
       "fixtureRows": 19,
       "canonicalBoots": 1,
       "rehearsalBoots": 3,
@@ -500,6 +504,51 @@
       "globalAttestationAbsenceProven": false,
       "sourceToBinaryEquivalenceAccepted": false,
       "report": "official-producer-0804-20261208/README.md"
+    },
+    "originalVMM0804": {
+      "status": "EXECUTED_PASS",
+      "controllerRevision": "0cfdf2c73008f65d351d37652cf6d51636f43517",
+      "sentinelJob": "job_3728b4051e1f",
+      "release": "0.2.2026120804",
+      "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "functionalChecks": 12,
+      "actualBuilds": 1,
+      "actualRuntimeStarts": 1,
+      "jitEnabled": false,
+      "bootSecondsSingleObservation": 1.290570417,
+      "comparisonAccepted": false,
+      "binaryBytes": 13904240,
+      "binarySHA256": "569e5027b82be3c756a627564b24c5661a751a4f56bc26a69f2e6a3124258b6d",
+      "summarySHA256": "a1b1483ba8d705801168ce5852438bcc47f2904cfb809d9a2aa8b825c72d0567",
+      "separateNativeKernelProductLinked": false,
+      "linkProofSHA256": "4cc889574680fa9f593cade5bc66577e6196ad30e2bb716e2600f3d72a37308c",
+      "commonNativeSupportCodeAbsenceClaim": false,
+      "privateArchiveSHA256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337",
+      "physicalDeviceAcceptance": false,
+      "securityAccepted": false,
+      "distributionAllowed": false,
+      "report": "vmm-0804-20261208/RESULT.md"
+    },
+    "originalPairingNetwork0804": {
+      "status": "EXECUTED_PASS_CLOSEOUT_PENDING",
+      "controllerRevision": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+      "sentinelJob": "job_214f584e0309",
+      "specSHA256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
+      "peerReviewSHA256": "65db2007faa2158720d8cb57749edc5ff05c7cb30493fd36592fb1df320197e7",
+      "plannedConsumerBuilds": 1,
+      "plannedFreshNativeProcesses": 2,
+      "plannedCases": 8,
+      "actualOutcomeAccepted": true,
+      "report": "pairing-integration-preparation-20261208/REVIEW_CORRECTIONS.md",
+      "actualConsumerBuilds": 1,
+      "actualFreshNativeProcesses": 2,
+      "actualCasesPassed": 8,
+      "scope": "eight synthetic owned-loopback TCP cases; no product/security/device/distribution acceptance",
+      "binarySHA256": "8cadc067f31bda78af3772df5ebba8660b2c34cfd9db37943cc5e44f1a9f5754",
+      "summarySHA256": "3aede564537ed09ccf2aaf01b6d2c690de0ca4ca5b679a8c739f3db675e6e096",
+      "securityAccepted": false,
+      "physicalDeviceAcceptance": false,
+      "distributionAllowed": false
     }
   }
 }
