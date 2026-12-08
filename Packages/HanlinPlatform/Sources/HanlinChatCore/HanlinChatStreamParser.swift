@@ -26,6 +26,42 @@ public struct HanlinAnthropicStreamError: LocalizedError, Sendable, Equatable {
     }
 }
 
+/// A Chat Completions provider error carried by a successful HTTP stream.
+/// The provider code is wire data, not an inferred HTTP response status.
+public struct HanlinOpenAIStreamError: LocalizedError, Sendable, Equatable {
+    public enum Code: Decodable, Sendable, Equatable {
+        case string(String)
+        case integer(Int)
+
+        public init(from decoder: any Decoder) throws {
+            let value = try decoder.singleValueContainer()
+            if let text = try? value.decode(String.self) {
+                self = .string(text)
+            } else {
+                self = .integer(try value.decode(Int.self))
+            }
+        }
+    }
+
+    public let providerErrorCode: Code?
+    public let providerErrorType: String?
+    public let providerMessage: String?
+
+    public init(providerErrorCode: Code?, providerErrorType: String?, providerMessage: String?) {
+        self.providerErrorCode = providerErrorCode
+        self.providerErrorType = providerErrorType
+        self.providerMessage = providerMessage
+    }
+
+    public var errorDescription: String? {
+        guard let providerMessage,
+              !providerMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "The provider reported a streaming error."
+        }
+        return providerMessage
+    }
+}
+
 public final class HanlinChatStreamParser: @unchecked Sendable {
     private let apiType: String
     private var inThinkTag: Bool = false
@@ -49,9 +85,31 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         self.apiType = (apiType ?? "OpenAI").lowercased()
     }
 
-    /// Live transport rejects an explicit Anthropic error before ordinary decoding.
+    /// Live transport rejects explicit provider errors before ordinary decoding.
     /// The public nonthrowing parser also serves response-only diagnostic replay.
     func parseLive(line: String) throws -> HanlinChatStreamEvent? {
+        // Match the same default Chat Completions family as parse(line:).
+        // A documented top-level error must win over any choices in that chunk.
+        if apiType != "anthropic", apiType != "gemini" {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.hasPrefix("data:"),
+               let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let detail = json["error"] as? [String: Any] {
+                try Task.checkCancellation()
+                let codeData: Data? = detail["code"].flatMap {
+                    try? JSONSerialization.data(withJSONObject: $0, options: .fragmentsAllowed)
+                }
+                let code = codeData.flatMap {
+                    try? JSONDecoder().decode(HanlinOpenAIStreamError.Code.self, from: $0)
+                }
+                throw HanlinOpenAIStreamError(
+                    providerErrorCode: code,
+                    providerErrorType: detail["type"] as? String,
+                    providerMessage: detail["message"] as? String
+                )
+            }
+        }
         guard apiType == "anthropic" else { return parse(line: line) }
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("data:"),
