@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "312c9f355a9def55bffa2783bae22ad4bc81c88b",
+  "share": {
+    "task": "1220374076182161",
+    "modifiedAt": "2026-12-08T01:57:24.219Z",
+    "completed": false,
+    "exactAddedSection": "[MINIAPPS_SHARE | Prepared request budget | 08.12.2026]\nפורסם מועמד מקור 312c9f355a9def55bffa2783bae22ad4bc81c88b, ענף hanlin/shortcuts-request-budget-20261208-3be487f3. Push ו-HEAD מרוחק אומתו; worktree נקי. בעלות: agent-9c293c1cf55e4140a146da3aff2a16c1, שיחה conv-3be487f363704f81bcec61339386b15f; סקירות מקור: root ו-shortcuts_source. אין שינוי בעלות אינטגרציה/הפצה.\n\nמקור/API: HanlinScriptExtensionStore.materializePreparedRequestArtifact, טיפוס HanlinPreparedRequestStorageBudget ו-overload של HanlinSharedMiniAppRequestFile.make. הצרכן נשאר Prepare MiniApp Share המקורי. משתמשים באותו store, transaction lock, content-addressed writer/verifier ו-App Group; אין package/engine/store/queue/catalog/dependency חדש, וה-SDK העצמאי אינו מקבל תלות Hanlin.\n\nתחום התקציב: ארטיפקטים חדשים וייחודיים שהתקבלו דרך API זה בלבד, לכל installedPackageID לאורך generations. ברירת המחדל 1,048,576 bytes מה-App Intent execution policy המקורי; עד 4,096 reservations ועד 1,048,576 bytes למטא-דאטה, מהגבולות הקנוניים. Host יכול לבחור תקציב מפורש. שימוש חוזר בבייטים זהים ומאומתים אינו מוסיף חיוב; generic publishers וארטיפקטים קיימים אינם נכללים בטענה זו. Reservation נשמרת לפני כתיבה ונשארת שמרנית לאחר כשל; corruption/partial accounting נדחים. כל שלוש קריאות ארטיפקט הבקשה במסלול החדש מוגבלות ל-data.count; ה-API הציבורי הישן שומר התנהגות nil-limit.\n\nאין מכאן מגבלה על כלל האחסון, מחיקת קלט, TTL או טענת erasure. שמירת metadata היא תנאי מפורש; מחיקת כל accounting מבחוץ אינה ניתנת להבחנה מהפעלה ראשונה. אין purge או מחיקת ארטיפקט משתמש. filename/UTType.json וחוזה הבקשה נשמרו.\n\nקבלה: source review בלבד; 14 מתודות / 27 מקרים נכתבו, כולם NOT_RUN. בדיקת native11 של af437 נשארת מועמד נפרד ללא שינוי. נדרשים native compile/tests, producer metadata ו-Shortcuts Share→Get→next-action אמיתיים. אין ייחוס PASS היסטורי למועמד זה.\nראיות, exact source hashes, שלוש דלתאות וסקירות: https://github.com/davidpovarsky/hanlin-ai/tree/312c9f355a9def55bffa2783bae22ad4bc81c88b/Evidence/ShortcutsRequestBudget-20261208\n[/MINIAPPS_SHARE]",
+    "readbackSectionExact": true,
+    "priorContentChange": "Only service-normalized existing Asana URL trailing /f to /f/; all other prior lines retained."
+  },
+  "arch": {
+    "task": "1221233946586333",
+    "descriptionWrite": {
+      "status": "REJECTED_UNCHANGED",
+      "message": "html_notes: Value is too large, 73498 > 65400 bytes"
+    },
+    "richNotesPreserved": true,
+    "technicalContext": {
+      "id": "1221266199828908",
+      "createdAt": "2026-12-08T01:59:16.923Z",
+      "text": "תוספת טכנית למפת ARCH-01 — prepared Share request admission, על פי הוראת הבעלים להרחיב את האחסון המקורי.\n\nמקור/גרסה: 312c9f355a9def55bffa2783bae22ad4bc81c88b בענף hanlin/shortcuts-request-budget-20261208-3be487f3.\nhttps://github.com/davidpovarsky/hanlin-ai/commit/312c9f355a9def55bffa2783bae22ad4bc81c88b\n\nמקור הבעלות וה-API:\nHanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift מוסיף materializePreparedRequestArtifact מעל lock/writer/verifier המקוריים. HanlinPreparedRequestStorageBudget הוא ערך מדיניות; overload של HanlinSharedMiniAppRequestFile.make צורך אותו. הצרכן נשאר HanlinPrepareMiniAppShareIntent שב-HanlinAppExtensionsSDK. בעלות המקור miniapps_share, סקירת shortcuts_source ו-root, שילוב באחריות root. אין package/product/dependency/catalog/store/queue/receipt/service חדש, וה-iTorahShortcutsKit העצמאי אינו תלוי ב-Hanlin.\n\nהגבול המדויק:\nהתקציב סופר רק ארטיפקטים חדשים וייחודיים שנרשמו במסלול API זה, לכל installedPackageID לאורך generations. ברירת המחדל 1,048,576 bytes היא maximumStorageBytes של מדיניות App Intent המקורית. 4,096 entries ו-1,048,576 bytes למטא-דאטה נגזרים מ-HanlinValueLimits.canonical. Host רשאי לספק budget מפורש. בייטים זהים מאומתים ניתנים לשימוש חוזר בלי חיוב נוסף. generic publishers וארטיפקט legacy שכבר קיים אינם חלק מהסכום הזה.\n\nאותו transaction lock מגן על validation/reservation/write. Reservation נשמרת לפני כתיבת הארטיפקט ונשארת לאחר כשל; retry של אותו תוכן אינו מחויב שוב. ledger קנוני ו-marker צמוד מזהים corruption או מחיקה חלקית; אין reset אוטומטי. שמירת מטא-דאטת accounting היא תנאי: מחיקה חיצונית של כל העדים אינה ניתנת להבחנה מהפעלה ראשונה. אין טענת tamper-proof quota, whole-store/device bound, TTL, purge או erasure.\n\nשלוש קריאות ארטיפקט הבקשה — לפני reservation, במסלול writer אם קובץ הופיע במקביל, ואימות לאחר כתיבה — משתמשות בקורא nofollow המקורי עם data.count. ה-writer/verifier הציבוריים נשארים במסלול nil-limit הישן; סקירות מקור השוו את גופיהם byte-for-byte. filename, UTType.json וחוזה envelope נשמרים. לא נוסף hook מלאכותי לבדיקת מרוץ.\n\nראיות וקבלה:\nhttps://github.com/davidpovarsky/hanlin-ai/tree/312c9f355a9def55bffa2783bae22ad4bc81c88b/Evidence/ShortcutsRequestBudget-20261208\n14 methods / 27 cases נכתבו וכולם NOT_RUN. המבחנים משתמשים ב-store המקורי; concurrency המוגדר בהם הוא בין מופעים באותו process, ותרחישי crash הם persisted-state fixtures. אין טענת race execution או OS acceptance. source review03 dfd55f45 ו-root69cf זמינים לצד כל raw candidate01/02/03. בדיקת native11 של af437, בניית producer metadata והמסלול האמיתי Shortcuts→Share→Get→next action נשארים שערים נפרדים. אין כאן שינוי סטטוס/בעלות או סגירת משימה.\n\nהתוספת המקבילה ב-INT-04 נשמרה בתיאור המשימה. תיאור ARCH הקיים נשמר ללא שכתוב לאחר דחיית מגבלת הגודל של html_notes; תוספת זו מספקת את הקשר הטכני וההפניות."
+    },
+    "referenceClarification": "69cf is SOURCE-CALL-PATH-03 independently reviewed by root; it is not a root-authored review receipt. Root source approval is recorded in FINAL-SOURCE-REVIEW.json."
+  },
+  "taskClosure": false,
+  "native27": "NOT_RUN",
+  "native11": "SEPARATE_NOT_RUN",
+  "recordedAtUTC": "2026-12-08T02:11:03.558689+00:00"
+}

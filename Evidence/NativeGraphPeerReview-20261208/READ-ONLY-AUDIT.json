@@ -1,0 +1,480 @@
+{
+  "original24": [
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinParityMiniApp/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinQuickJS/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinSkillFormat/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/IOSSystemLite/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/TorahLibraryKit/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    },
+    {
+      "path": "Vendor/NodeMobile/Package.swift",
+      "hashMatches": true,
+      "exit": 0
+    }
+  ],
+  "presentation": [
+    {
+      "member": "execution02/native-manifests/b31f11c440111da097ff8801f8194614446de77fcc06c8679fb4034f04d3ccd6.stdout.json",
+      "receipt": {
+        "args": [
+          "package",
+          "--package-path",
+          "/Users/m1/builds/hanlin-taskworkspace-graph-3be487f3/attempt01/source/Packages/HanlinPresentationSDK",
+          "dump-package"
+        ],
+        "exit": 0,
+        "seconds": 0.649210416,
+        "stdoutSHA256": "c80b5adfb5a633d07d0a6f0b516865fe7ebbc2b22d41d731993a36a091bd64e7",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutHashMatches": true,
+      "sourceHash": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4"
+    }
+  ],
+  "prefixOccurrences": 97,
+  "badSuffixOccurrences": [],
+  "joinedPrefixValues": [
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/0",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/11",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/13",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/15",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/23",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/31",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/39",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/1/settings/1/kind/unsafeFlags/_0/47",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/11",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/13",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/15",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/23",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/31",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/39",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift/targets/3/settings/2/kind/unsafeFlags/_0/47",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/10",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/11",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/12",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/13",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/14",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/15",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/16",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/17",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/18",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/0/kind/unsafeFlags/_0/19",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/0/settings/4/kind/unsafeFlags/_0/0",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/7",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64/ExpoModulesCore.framework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/14",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/15",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/16",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/17",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/18",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/19",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/20",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/21",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/22",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/metadata/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/23",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios/vendor/libffi/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/24",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/25",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated/NativeScriptNativeApiSpec",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/26",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/27",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/28",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/29",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/30",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/31",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/32",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/33",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/34",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/0/kind/unsafeFlags/_0/35",
+      "value": "-I/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift/targets/1/settings/4/kind/unsafeFlags/_0/0",
+      "value": "-F/Users/m1/builds/hanlin-shortcuts-share-3be487f3/manifest-native-final/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "suffixBoundaryFailures": [],
+      "standaloneOrJoined": false
+    }
+  ],
+  "actualSourceCount": 761,
+  "commitSourceCount": 761,
+  "sameSourcePaths": true,
+  "sourceAdded": [],
+  "sourceMissing": [],
+  "canonicalInputs": [
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "hash": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "gitSame": true
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "hash": "b983f6675bd64dcdf51e76ae0f656cb6435e03432923784fce75214852d70454",
+      "gitSame": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "hash": "6e3fe1048c0a65bc924fa8bbce7187f0e3c780ff82cc7fab86ea972394c84317",
+      "gitSame": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "hash": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "gitSame": true
+    }
+  ],
+  "manifestAmbientReads": {
+    "Packages/HanlinPresentationSDK/Package.swift": [],
+    "Packages/HanlinAppExtensionsSDK/Package.swift": [],
+    "Packages/HanlinAgentSDK/Package.swift": []
+  },
+  "replaySyntax": "AST_PARSE_ONLY"
+}

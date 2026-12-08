@@ -1,0 +1,87 @@
+{
+  "status": "READ_ONLY_SOURCE_REVIEW_CLEAR_FOR_GATED_REPLAY",
+  "priorReviewSHA256": "60254611403b90d8acd9982225dafb221b14cc83e84c62329a8903eee0f4170c",
+  "reviewer": "/root/miniapps_share",
+  "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+  "replaySHA256": "d9983d3929938f410766675e12d7cd786e3773773e3fce9d2b2eb0f04c2013b6",
+  "priorReplaySHA256": "7af60ad8240fc603211e4e27559f339636c0e638a138060dcf3e583328f34f3a",
+  "deltaSHA256": "4039d530c0627d71243c49c432ee58d6bce9318b167b090e2c91bc1b4ece28c3",
+  "actualAddedLines": [
+    "    assert result[\"owner\"] == \"/root/shortcuts_source\"",
+    "    for identity_field in [\"owner\", \"sourceCommit\", \"phase\", \"runUUID\"]:",
+    "        assert guard[identity_field] == result[identity_field], (phase, identity_field)"
+  ],
+  "sourceConclusion": "The only3 new lines bind expected producer owner and all4 nested guardian identity fields to RESULT. Existing terminal/raw hash/source unchanged gates remain intact. Original generator is unchanged.",
+  "actualAgentNative": {
+    "resultPath": "/mnt/development/projects/shortcuts-lab-native-3be487f3/schema-manifests-61d240f8/execution-agent01/RESULT.json",
+    "resultSHA256": "3682b2c34f6319b4836c1169f44bb825784d5e65ecc7f38ebde81fdcd127e5fc",
+    "rawSHA256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e",
+    "rawBytes": 11778,
+    "dump": {
+      "sha256": "0a8897c0cb507152c37ffd0a93fc92339fb87ab9b3c03e7ca7c03a135dc9462e",
+      "bytes": 11778,
+      "name": "HanlinAgentSDK",
+      "targets": 17,
+      "products": 6,
+      "dependencies": 2
+    },
+    "status": "NATIVE_MANIFEST_DUMP_COMPLETED_REQUIRES_SCOPE_REVIEW",
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+    "phase": "agent",
+    "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8",
+    "guardianIdentity": {
+      "owner": "/root/shortcuts_source",
+      "sourceCommit": "61d240f80db8178e56202ef9827e338af687ec53",
+      "phase": "agent",
+      "runUUID": "54e6755e-b026-4f28-a838-b98ac2a08cb8"
+    },
+    "guardianTerminal": {
+      "childReturnCode": 0,
+      "status": "CHILD_FINISHED_GROUP_ABSENT",
+      "finalGroupState": "ABSENT_ESRCH",
+      "terminationReason": null,
+      "signals": [],
+      "error": null
+    },
+    "errors": [],
+    "sourceUnchanged": true,
+    "ownGroupObserved": "ABSENT_ESRCH",
+    "guardianGroupObserved": "ABSENT_ESRCH",
+    "nativeProductBuild": false,
+    "nativeTestsExecuted": 0,
+    "resolve": false,
+    "simulator": false,
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/source/Packages/HanlinAgentSDK",
+      "--scratch-path",
+      "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/scratch/HanlinAgentSDK",
+      "--cache-path",
+      "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/cache",
+      "--config-path",
+      "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/config",
+      "--security-path",
+      "/Users/m1/builds/shortcuts-schema-manifests-61d240f8-3be487f3/security",
+      "dump-package"
+    ],
+    "finishedAtUTC": "2026-12-08T02:06:11.665303+00:00",
+    "elapsedSeconds": 1.4403940001502633
+  },
+  "agentBindingsMatch": true,
+  "actualAgentDumpScope": "Native original HanlinAgentSDK manifest evaluation only; no product build, test, resolve or simulator.",
+  "remaining": [
+    "Actual accepted AppExtensions dump must pass identical gates.",
+    "Original graph generation and selected4-target selector must then actually run under root ownership.",
+    "Native root evaluation/product/test/UI gates remain separate."
+  ],
+  "replayExecution": "NOT_RUN_BY_REVIEWER",
+  "graphAcceptance": "NOT_RUN",
+  "sourceMutation": "No root files changed by reviewer",
+  "atUTC": "2026-12-08T02:11:03.558689+00:00"
+}
