@@ -4,6 +4,7 @@
 import argparse
 import base64
 from datetime import datetime, timezone
+import gzip
 import hashlib
 import importlib.util
 import io
@@ -57,6 +58,8 @@ LOCAL_CONTEXT = None
 HANLIN_REPOSITORY = "davidpovarsky/hanlin-ai"
 SOURCE_REPOSITORY = "swipt-automation/SwiptermKit"
 SOURCE_WORKFLOW = ".github/workflows/check-runtime-dependency-updates.yml"
+MAX_SOURCE_TAR = 64 * 1024 * 1024
+MAX_SOURCE_MEMBERS = 4096
 
 
 class EvidenceError(ValueError):
@@ -213,9 +216,17 @@ def zip_member_digest(bundle, name, maximum=MAX_FILE):
 
 def verify_source_tar(raw, source):
     tracked = set(run(["git", "ls-files", "-z"], source).split("\0")) - {""}
-    seen, expanded = set(), 0
-    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+    # Bound all decompressed bytes before tar parses PAX or directory headers.
+    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+        expanded_tar = stream.read(MAX_SOURCE_TAR + 1)
+    if len(expanded_tar) > MAX_SOURCE_TAR:
+        raise EvidenceError("Original producer source tar exceeds its total decompressed byte bound")
+    seen, expanded, count = set(), 0, 0
+    with tarfile.open(fileobj=io.BytesIO(expanded_tar), mode="r:") as archive:
         for member in archive:
+            count += 1
+            if count > MAX_SOURCE_MEMBERS:
+                raise EvidenceError("Original producer source tar exceeds its finite member count")
             name = member.name
             if member.isdir():
                 continue
@@ -223,7 +234,7 @@ def verify_source_tar(raw, source):
                 raise EvidenceError("Original source archive has an unknown, duplicate or unsafe member")
             seen.add(name)
             expanded += member.size
-            if expanded > 64 * 1024 * 1024:
+            if expanded > MAX_SOURCE_TAR:
                 raise EvidenceError("Original producer source archive exceeds its bounded expansion")
             actual = source / name
             if member.issym():
@@ -238,6 +249,20 @@ def verify_source_tar(raw, source):
                     raise EvidenceError("Original source archive bytes differ from the official Git checkout")
     if seen != tracked:
         raise EvidenceError("Original source archive omits tracked producer inputs")
+
+
+def verify_local_untracked(source, pristine):
+    # Include ignored paths: extra .go/.c files can otherwise enter the producer.
+    paths = [name for name in run(["git", "ls-files", "--others", "-z"], source).split("\0") if name]
+    if pristine and paths:
+        raise EvidenceError("Initial original source checkout must contain no untracked or ignored files")
+    for name in paths:
+        path = PurePosixPath(name)
+        generated = (name.startswith(("build/", "Frameworks/")) or
+                     (path.parts[:2] == ("Tools", "gen_a64") and "__pycache__" in path.parts and path.suffix == ".pyc"))
+        if path.is_absolute() or ".." in path.parts or not generated:
+            raise EvidenceError("Unexpected untracked producer input outside explicit generated locations: " + name)
+    return paths
 
 
 def authenticate_containers(spec, source):
@@ -321,6 +346,7 @@ def configure_local(spec_path, source, output, authenticate=False):
             run(["git", "remote", "get-url", "origin"], source).removesuffix(".git") !=
             "https://github.com/" + SOURCE_REPOSITORY):
         raise EvidenceError("Local source is not the exact clean official producer checkout")
+    generated_paths = verify_local_untracked(source, pristine=authenticate)
     execution = {"kind": "local-native-continuation", "executor": "sentinelx-host",
                  "executorID": spec["executorID"], "localRunID": spec["localRunID"],
                  "controllerRevision": spec["controllerRevision"],
@@ -352,7 +378,8 @@ def configure_local(spec_path, source, output, authenticate=False):
         if previous.get("status") != "AUTHENTICATED" or any(previous.get(key) != value for key, value in bound.items()):
             raise EvidenceError("Frozen local authentication receipt or original inputs changed")
     LOCAL_CONTEXT = {"execution": execution, "originExecution": origin_identity(spec),
-                     "inputRoot": Path(spec["inputRoot"]), "authentication": digest(receipt_path, MAX_JSON)}
+                     "inputRoot": Path(spec["inputRoot"]), "authentication": digest(receipt_path, MAX_JSON),
+                     "permittedGeneratedPaths": generated_paths}
     return LOCAL_CONTEXT
 
 
@@ -548,9 +575,12 @@ def verify_inputs(source, incoming, output):
             target = source / name
             if target.exists() or target.is_symlink():
                 raise EvidenceError("Refusing to replace an existing native input: " + name)
-            pending.append((name, original, target))
-    for name, original, target in pending:
-        verified[name] = copy_file(original, target)
+            pending.append((name, original, target, expected))
+    for name, original, target, expected in pending:
+        copied = copy_file(original, target)
+        if copied != expected:
+            raise EvidenceError("Input artifact changed between authentication and staging: " + name)
+        verified[name] = copied
     write_json(output / "verified-inputs.json", {
         "sourceRevision": SOURCE, "execution": execution, "inputs": verified,
         "publishedReleaseFallbackAllowed": False,

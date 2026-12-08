@@ -79,6 +79,16 @@ class InputEvidenceTests(unittest.TestCase):
             self.verify()
         self.assertEqual(list(self.source.rglob('*')), [])
 
+    def test_input_mutation_between_validation_and_copy_never_qualifies(self):
+        original_copy = poc.copy_file
+        def mutate_before_copy(source, target, maximum=poc.MAX_FILE):
+            source.write_bytes(b'changed after receipt validation')
+            return original_copy(source, target, maximum)
+        with patch.object(poc, 'copy_file', side_effect=mutate_before_copy):
+            with self.assertRaisesRegex(poc.EvidenceError, 'changed between authentication and staging'):
+                self.verify()
+        self.assertFalse((self.output / 'verified-inputs.json').exists())
+
     def test_failed_stage_cannot_qualify_even_with_all_files(self):
         self.change('guest', lambda r: r.update(status='FAILED'))
         with self.assertRaisesRegex(poc.EvidenceError, 'same-run'):

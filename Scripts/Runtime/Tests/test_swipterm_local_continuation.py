@@ -1,6 +1,7 @@
 """Adversarial local source-continuation evidence controls; no native build claims."""
 
 import copy
+import gzip
 import hashlib
 import importlib.util
 import io
@@ -85,6 +86,8 @@ class LocalContinuationTests(unittest.TestCase):
     def git_read(self, argv, cwd=None, **kwargs):
         if argv == ["git", "ls-files", "-z"]:
             return "\0".join(self.source_files) + "\0"
+        if argv == ["git", "ls-files", "--others", "-z"]:
+            return ""
         raise AssertionError("Unexpected command in fixture-only test: " + repr(argv))
 
     def repack(self, stage, identifier=None):
@@ -313,6 +316,39 @@ class LocalContinuationTests(unittest.TestCase):
         poc.write_json(spec_path, self.spec)
         with self.assertRaisesRegex(poc.EvidenceError, "frozen clean source"):
             poc.configure_local(spec_path, self.source, self.output)
+
+    def test_source_tar_bounds_headers_before_tar_parsing(self):
+        raw = gzip.compress(b'\0' * 4097)
+        with patch.object(poc, "MAX_SOURCE_TAR", 4096), patch.object(poc.tarfile, "open", side_effect=AssertionError("parsed before total bound")):
+            with self.assertRaisesRegex(poc.EvidenceError, "total decompressed byte bound"):
+                poc.verify_source_tar(raw, self.source)
+
+    def test_source_tar_directory_members_count_toward_finite_limit(self):
+        raw = io.BytesIO()
+        with tarfile.open(fileobj=raw, mode="w:gz") as bundle:
+            for index in range(4):
+                member = tarfile.TarInfo("dir" + str(index))
+                member.type = tarfile.DIRTYPE
+                bundle.addfile(member)
+        with patch.object(poc, "MAX_SOURCE_MEMBERS", 3):
+            with self.assertRaisesRegex(poc.EvidenceError, "finite member count"):
+                poc.verify_source_tar(raw.getvalue(), self.source)
+
+    def test_initial_untracked_or_ignored_source_cannot_be_authenticated(self):
+        for name in ("internal/cmd/build_libswipterm/injected.go", "VMM/cpu/injected.c", "build/generated/injected.inc"):
+            with self.subTest(name=name), patch.object(poc, "run", return_value=name + "\0"):
+                with self.assertRaisesRegex(poc.EvidenceError, "no untracked or ignored files"):
+                    poc.verify_local_untracked(self.source, pristine=True)
+
+    def test_later_generated_inputs_are_explicit_and_do_not_allow_new_engine_sources(self):
+        allowed = ["build/vmlinux", "build/generated/a64_decode.inc", "Frameworks/LibSwipterm.xcframework/Info.plist",
+                   "Tools/gen_a64/__pycache__/decode.cpython-313.pyc"]
+        with patch.object(poc, "run", return_value="\0".join(allowed)):
+            self.assertEqual(poc.verify_local_untracked(self.source, pristine=False), allowed)
+        for name in ("internal/cmd/build_libswipterm/injected.go", "VMM/cpu/injected.c", "Tools/gen_a64/injected.py", "build/../injected.go"):
+            with self.subTest(name=name), patch.object(poc, "run", return_value=name):
+                with self.assertRaisesRegex(poc.EvidenceError, "outside explicit generated locations"):
+                    poc.verify_local_untracked(self.source, pristine=False)
 
 
 if __name__ == "__main__":
