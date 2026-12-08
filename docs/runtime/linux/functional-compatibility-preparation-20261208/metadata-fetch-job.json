@@ -1,0 +1,24 @@
+{
+  "id": "job_cbb4ba00e3bc",
+  "type": "job_result",
+  "source": "script_run@host_4b47bdb65d00e49d",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_4b47bdb65d00e49d",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796748046.3118346,
+  "started_at": "2026-12-08T16:40:46.367586+00:00",
+  "finished_at": "2026-12-08T16:40:46.619498+00:00",
+  "duration_s": 0.25,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 90,
+  "read": true,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"repository\": \"community\", \"url\": \"https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/APKINDEX.tar.gz\", \"startedUTC\": \"2026-12-08T16:40:46.484754+00:00\", \"authenticatedUTC\": \"2026-12-08T16:40:46.557659+00:00\", \"index\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/APKINDEX.tar.gz\", \"bytes\": 2498435, \"sha256\": \"0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948\"}, \"authentication\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/authentication.json\", \"bytes\": 2309, \"sha256\": \"3b1b6bc4f7900430056135dc46541237638d38c35440f2e9730893dbf2755ffc\"}, \"plainIndex\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/APKINDEX\", \"bytes\": 10283182, \"sha256\": \"9f225c44cfc9dcc0cee976ab7249c78a42ad599a07ef0cb0a05268f701d14191\"}, \"description\": \"v3.25.0-88-g3368a7e24fb\", \"keySha256\": \"d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d\", \"status\": \"AUTHENTICATED_METADATA_ONLY\"}\n{\"repository\": \"main\", \"url\": \"https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz\", \"startedUTC\": \"2026-12-08T16:40:46.574773+00:00\", \"authenticatedUTC\": \"2026-12-08T16:40:46.609165+00:00\", \"index\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX.tar.gz\", \"bytes\": 539859, \"sha256\": \"e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191\"}, \"authentication\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/authentication.json\", \"bytes\": 2280, \"sha256\": \"f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27\"}, \"plainIndex\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX\", \"bytes\": 2432940, \"sha256\": \"695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9\"}, \"description\": \"v3.25.0-82-gf9da859990d\", \"keySha256\": \"d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d\", \"status\": \"AUTHENTICATED_METADATA_ONLY\"}\n{\"summary\": {\"path\": \"/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/summary.json\", \"bytes\": 2718, \"sha256\": \"a1a890d6cc89659d708140da2b1240dbe297e16b84d956cb078fee4b61646020\"}}"
+}

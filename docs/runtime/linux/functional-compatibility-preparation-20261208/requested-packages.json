@@ -1,0 +1,213 @@
+{
+  "bash": {
+    "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 542094,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [
+      "/bin/sh",
+      "so:libc.musl-aarch64.so.1",
+      "so:libreadline.so.8"
+    ],
+    "indexControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+    "installIf": [],
+    "installedBytesFromMetadata": 3563731,
+    "licenseFromMetadata": "GPL-3.0-or-later",
+    "name": "bash",
+    "originPackage": "bash",
+    "providerPriority": null,
+    "provides": [
+      "cmd:bash=5.3.9-r2"
+    ],
+    "recordSha256": "e0c6068ffe0077e9474f948982a10ad5a4d7f837c9af0f143e08a95b05b993c5",
+    "repository": "main",
+    "version": "5.3.9-r2"
+  },
+  "git": {
+    "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 3771020,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [
+      "so:libc.musl-aarch64.so.1",
+      "so:libcurl.so.4",
+      "so:libexpat.so.1",
+      "so:libpcre2-8.so.0",
+      "so:libz.so.1"
+    ],
+    "indexControlChecksum": "Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=",
+    "installIf": [],
+    "installedBytesFromMetadata": 7592096,
+    "licenseFromMetadata": "GPL-2.0-only",
+    "name": "git",
+    "originPackage": "git",
+    "providerPriority": null,
+    "provides": [
+      "cmd:git-receive-pack=2.56.1-r0",
+      "cmd:git-shell=2.56.1-r0",
+      "cmd:git-upload-archive=2.56.1-r0",
+      "cmd:git-upload-pack=2.56.1-r0",
+      "cmd:git=2.56.1-r0"
+    ],
+    "recordSha256": "189f103d6160054ca71acc5b877457241b8a30e4c10d16b7f4a02be21ece1d28",
+    "repository": "main",
+    "version": "2.56.1-r0"
+  },
+  "icu-data-full": {
+    "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 12731144,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [],
+    "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+    "installIf": [],
+    "installedBytesFromMetadata": 33107232,
+    "licenseFromMetadata": "ICU",
+    "name": "icu-data-full",
+    "originPackage": "icu",
+    "providerPriority": "10",
+    "provides": [
+      "icu-data=78.3-r0"
+    ],
+    "recordSha256": "4bcac703c156d70eef61b05715ed161fdb6b9b41eee29fa82ec4240024434c53",
+    "repository": "main",
+    "version": "78.3-r0"
+  },
+  "nodejs": {
+    "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 21441791,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [
+      "ca-certificates",
+      "/bin/sh",
+      "so:libada.so.4",
+      "so:libbrotlidec.so.1",
+      "so:libbrotlienc.so.1",
+      "so:libc.musl-aarch64.so.1",
+      "so:libcares.so.2",
+      "so:libcrypto.so.3",
+      "so:libffi.so.8",
+      "so:libgcc_s.so.1",
+      "so:libhdr_histogram.so.6",
+      "so:libicui18n.so.78",
+      "so:libicuuc.so.78",
+      "so:libllhttp.so.9.4",
+      "so:libnghttp2.so.14",
+      "so:libsimdjson.so.37",
+      "so:libsimdutf.so.38",
+      "so:libsqlite3.so.0",
+      "so:libssl.so.3",
+      "so:libstdc++.so.6",
+      "so:libz.so.1",
+      "so:libzstd.so.1"
+    ],
+    "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+    "installIf": [],
+    "installedBytesFromMetadata": 58153648,
+    "licenseFromMetadata": "MIT",
+    "name": "nodejs",
+    "originPackage": "nodejs",
+    "providerPriority": "100",
+    "provides": [
+      "nodejs-lts=26.13.1-r1",
+      "cmd:node=26.13.1-r1"
+    ],
+    "recordSha256": "058ca0138db066f785bce979b9ec74a92f778f0d8b679712561483d4faa8421b",
+    "repository": "main",
+    "version": "26.13.1-r1"
+  },
+  "npm": {
+    "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 2428162,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [
+      "nodejs"
+    ],
+    "indexControlChecksum": "Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=",
+    "installIf": [],
+    "installedBytesFromMetadata": 8833979,
+    "licenseFromMetadata": "Artistic-2.0",
+    "name": "npm",
+    "originPackage": "npm",
+    "providerPriority": null,
+    "provides": [
+      "cmd:node-gyp=12.2.3-r0",
+      "cmd:npm=12.2.3-r0",
+      "cmd:npx=12.2.3-r0"
+    ],
+    "recordSha256": "f97b0f4397f640406af785fb9d2dce2919513dfccf97a4e61f2a5361d50d0a0b",
+    "repository": "community",
+    "version": "12.2.3-r0"
+  },
+  "py3-pip": {
+    "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 1672644,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [
+      "python3",
+      "python3~3.14"
+    ],
+    "indexControlChecksum": "Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=",
+    "installIf": [],
+    "installedBytesFromMetadata": 5667068,
+    "licenseFromMetadata": "MIT",
+    "name": "py3-pip",
+    "originPackage": "py3-pip",
+    "providerPriority": null,
+    "provides": [
+      "py-pip=26.2.1-r1",
+      "cmd:pip3=26.2.1-r1",
+      "cmd:pip=26.2.1-r1",
+      "py3.14:pip=26.2.1-r1"
+    ],
+    "recordSha256": "2fb0a7688c59d945003a2fd56bf9f69c18d77f352068af55950ff08a98fda473",
+    "repository": "main",
+    "version": "26.2.1-r1"
+  },
+  "python3": {
+    "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+    "architecture": "aarch64",
+    "archiveBytesFromMetadata": 8394781,
+    "archiveSha256": "NOT_DOWNLOADED",
+    "dependencies": [
+      "libssl3>=3.3.0",
+      "libexpat>=2.9.0",
+      "so:libbz2.so.1",
+      "so:libc.musl-aarch64.so.1",
+      "so:libcrypto.so.3",
+      "so:libexpat.so.1",
+      "so:libffi.so.8",
+      "so:liblzma.so.5",
+      "so:libmpdec.so.4",
+      "so:libncursesw.so.6",
+      "so:libpanelw.so.6",
+      "so:libreadline.so.8",
+      "so:libsqlite3.so.0",
+      "so:libssl.so.3",
+      "so:libz.so.1"
+    ],
+    "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+    "installIf": [],
+    "installedBytesFromMetadata": 26403910,
+    "licenseFromMetadata": "PSF-2.0",
+    "name": "python3",
+    "originPackage": "python3",
+    "providerPriority": null,
+    "provides": [
+      "pythonispython3=3.14.10-r1",
+      "cmd:pydoc3.14=3.14.10-r1",
+      "cmd:pydoc3=3.14.10-r1",
+      "cmd:python3.14=3.14.10-r1",
+      "cmd:python3=3.14.10-r1",
+      "cmd:python=3.14.10-r1",
+      "so:libpython3.14.so.1.0=1.0",
+      "so:libpython3.so=0"
+    ],
+    "recordSha256": "2f773780270d9e94bef9220a537bc47f2994b00d7216fab9d2df792359de5015",
+    "repository": "main",
+    "version": "3.14.10-r1"
+  }
+}
