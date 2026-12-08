@@ -1,0 +1,24 @@
+{
+  "atUTC": "2026-12-08T03:52:22.353868+00:00",
+  "scope": "Deterministic GCP Python control-source unit checks with explicit mock ps replies and mocked signal APIs; no Mac native/cleanup qualification.",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/process-observer-proposal01/test_observer_identity.py"
+  ],
+  "returncode": 0,
+  "durationSeconds": 0.2178930629743263,
+  "sourceHashes": {
+    "owned_workers-original.py": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+    "owned_workers.py": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+    "test_observer_identity.py": "e110553eae4336565a9d1f5a4a3fc644a7e24ad6e9876c672d99c95fb385d39e",
+    "OBSERVER.patch": "cc5eae341917b47a139c526fdc4b8fa8ac24394197ad5da551660a105542eb62",
+    "PLAN.json": "737951689c2ed5290cb0f1faf77ab2a2de0d31e2d57a4faede0b5b72865419d6"
+  },
+  "originalOwnershipPredicateASTUnchanged": true,
+  "nativeCompilerInvocations": 0,
+  "deviceActions": 0,
+  "native19CasesExecuted": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e04a7b56533dd932b4f5d614d86cc7e243f404271ed27a227a3c10721d4020f7"
+}

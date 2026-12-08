@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-08T03:55:43.731447+00:00",
+  "status": "SOURCE_PROPOSAL_AND_DETERMINISTIC_CONTROL_UNIT_PASS_NATIVE_NOT_RUN",
+  "candidateSHA256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843",
+  "originalSHA256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+  "controlUnitMethodsPassed": 13,
+  "controlUnitEvidenceSHA256": "9843380db58ed39188a4e5e74b9fd103a6796a67afc1bb70f3734c85c9c9200c",
+  "controlUnitMechanism": "Explicit synthetic ps replies and mocked signal APIs on GCP. No native process cleanup/deadline proof.",
+  "currentMacObserverApplied": false,
+  "nativeCompilerInvocations": 0,
+  "native19CasesExecuted": 0,
+  "historical0234Or0243RootCauseClaimed": false,
+  "specificObservedFailure": "2026-12-08T03:34:35 resource checkpoint exited before a sample because original global argv ps timed out after1s; exact stderr retained.",
+  "originalNativeBudgetsAndOwnershipPredicatesUnchanged": true,
+  "actualInstalledAliases": {
+    "swiftc": "swift-frontend",
+    "clang++": "clang"
+  },
+  "remainingGates": [
+    "Independent source review.",
+    "One separately authorized read-only installed-OS observation before applying to a control phase.",
+    "Exact source/control-binding successor and fresh resource admission before generation/build.",
+    "Native product/link/resource validation and separate original app/device lifecycle gate before19 actual cases."
+  ]
+}

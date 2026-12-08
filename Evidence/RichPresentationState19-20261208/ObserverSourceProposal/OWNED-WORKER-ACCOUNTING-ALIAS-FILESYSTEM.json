@@ -1,0 +1,316 @@
+{
+  "atUTC": "2026-12-08T03:40:14.469181+00:00",
+  "scope": "read_only_installed_exact_original_toolchain_paths_and_public_ps_manual",
+  "priorXcrunLookup": "One xcrun --find sequence timed out at clang++ after1s; tool failure retained, no native invocation. This filesystem observation does not relabel that failure.",
+  "tools": [
+    {
+      "tool": "swift-frontend",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+      "exists": true,
+      "resolvedPath": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+      "resolvedName": "swift-frontend",
+      "symlink": false,
+      "linkTarget": null,
+      "resolvedSize": 174291824,
+      "resolvedInode": 4891491
+    },
+    {
+      "tool": "swiftc",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "exists": true,
+      "resolvedPath": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+      "resolvedName": "swift-frontend",
+      "symlink": true,
+      "linkTarget": "swift-frontend",
+      "resolvedSize": 174291824,
+      "resolvedInode": 4891491
+    },
+    {
+      "tool": "clang",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "exists": true,
+      "resolvedPath": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "resolvedName": "clang",
+      "symlink": false,
+      "linkTarget": null,
+      "resolvedSize": 124520368,
+      "resolvedInode": 4851604
+    },
+    {
+      "tool": "clang++",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+      "exists": true,
+      "resolvedPath": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "resolvedName": "clang",
+      "symlink": true,
+      "linkTarget": "clang",
+      "resolvedSize": 124520368,
+      "resolvedInode": 4851604
+    },
+    {
+      "tool": "ld",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "exists": true,
+      "resolvedPath": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "resolvedName": "ld",
+      "symlink": false,
+      "linkTarget": null,
+      "resolvedSize": 2749968,
+      "resolvedInode": 4867032
+    },
+    {
+      "tool": "swift-autolink-extract",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-autolink-extract",
+      "exists": false
+    },
+    {
+      "tool": "appintentsmetadataprocessor",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor",
+      "exists": true,
+      "resolvedPath": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor",
+      "resolvedName": "appintentsmetadataprocessor",
+      "symlink": false,
+      "linkTarget": null,
+      "resolvedSize": 99312,
+      "resolvedInode": 4829869
+    }
+  ],
+  "psManualSHA256": "fbddf023ce4960c7e6eadebcfb7f0badf0ab6c3f59b2b97c2807d3f67a85142d",
+  "manualRelevantLines": [
+    {
+      "179": ".Pq Ql ="
+    },
+    {
+      "180": "sign and a string."
+    },
+    {
+      "181": "This causes the printed header to use the specified string instead of"
+    },
+    {
+      "182": "the standard header."
+    },
+    {
+      "183": ".It Fl o"
+    },
+    {
+      "184": "Display information associated with the space or comma separated"
+    },
+    {
+      "185": "list of keywords specified."
+    },
+    {
+      "186": "Multiple keywords may also be given in the form of more than one"
+    },
+    {
+      "187": ".Fl o"
+    },
+    {
+      "188": "option."
+    },
+    {
+      "189": "Keywords may be appended with an equals"
+    },
+    {
+      "190": ".Pq Ql ="
+    },
+    {
+      "191": "sign and a string."
+    },
+    {
+      "192": "This causes the printed header to use the specified string instead of"
+    },
+    {
+      "193": "the standard header."
+    },
+    {
+      "194": "If all keywords have empty header texts, no header line is written."
+    },
+    {
+      "195": ".It Fl p"
+    },
+    {
+      "196": "Display information about processes which match the specified process IDs."
+    },
+    {
+      "197": ".It Fl r"
+    },
+    {
+      "198": "Sort by current CPU usage, instead of the combination of controlling"
+    },
+    {
+      "199": "terminal and process ID."
+    },
+    {
+      "200": ".It Fl S"
+    },
+    {
+      "201": "Change the way the process time is calculated by summing all exited"
+    },
+    {
+      "202": "children to their parent process."
+    },
+    {
+      "203": ".It Fl T"
+    },
+    {
+      "204": "Display information about processes attached to the device associated"
+    },
+    {
+      "205": "with the standard input."
+    },
+    {
+      "206": ".It Fl t"
+    },
+    {
+      "207": "Display information about processes attached to the specified terminal"
+    },
+    {
+      "208": "devices."
+    },
+    {
+      "209": ".It Fl U"
+    },
+    {
+      "210": "Display the processes belonging to the specified real user IDs."
+    },
+    {
+      "211": ".It Fl u"
+    },
+    {
+      "224": ".It Fl w"
+    },
+    {
+      "225": "Use 132 columns to display information, instead of the default which"
+    },
+    {
+      "226": "is your window size."
+    },
+    {
+      "227": "If the"
+    },
+    {
+      "228": ".Fl w"
+    },
+    {
+      "229": "option is specified more than once,"
+    },
+    {
+      "230": ".Nm"
+    },
+    {
+      "231": "will use as many columns as necessary without regard for your window size."
+    },
+    {
+      "232": "When output is not to a terminal, an unlimited number of columns are"
+    },
+    {
+      "233": "always used."
+    },
+    {
+      "234": ".It Fl X"
+    },
+    {
+      "235": "When displaying processes matched by other options, skip any processes"
+    },
+    {
+      "236": "which do not have a controlling terminal."
+    },
+    {
+      "237": ".It Fl x"
+    },
+    {
+      "404": ".Dq Li <defunct> ,"
+    },
+    {
+      "405": "and a process which is blocked while trying"
+    },
+    {
+      "406": "to exit is listed as"
+    },
+    {
+      "407": ".Dq Li <exiting> ."
+    },
+    {
+      "408": "If the arguments cannot be located (usually because it has not been set, as is"
+    },
+    {
+      "409": "the case of system processes and/or kernel threads) the command name is printed"
+    },
+    {
+      "410": "within square brackets."
+    },
+    {
+      "411": "The process can change the arguments shown with"
+    },
+    {
+      "412": ".Xr setproctitle 3 ."
+    },
+    {
+      "413": "Otherwise,"
+    },
+    {
+      "414": ".Nm"
+    },
+    {
+      "415": "makes an educated guess as to the file name and arguments given when the"
+    },
+    {
+      "416": "process was created by examining memory or the swap area."
+    },
+    {
+      "417": "The method is inherently somewhat unreliable and in any event a process"
+    },
+    {
+      "418": "is entitled to destroy this information."
+    },
+    {
+      "419": "The ucomm (accounting) keyword can, however, be depended on."
+    },
+    {
+      "420": "If the arguments are unavailable or do not agree with the ucomm keyword,"
+    },
+    {
+      "421": "the value for the ucomm keyword is appended to the arguments in parentheses."
+    },
+    {
+      "422": ".Sh KEYWORDS"
+    },
+    {
+      "437": ".It Cm args"
+    },
+    {
+      "438": "command and arguments"
+    },
+    {
+      "439": ".It Cm comm"
+    },
+    {
+      "440": "command"
+    },
+    {
+      "441": ".It Cm command"
+    },
+    {
+      "442": "command and arguments"
+    },
+    {
+      "443": ".It Cm cpu"
+    },
+    {
+      "555": ".It Cm ucomm"
+    },
+    {
+      "556": "name to be used for accounting"
+    },
+    {
+      "557": ".It Cm uid"
+    },
+    {
+      "558": "effective user ID"
+    },
+    {
+      "559": ".It Cm upr"
+    }
+  ],
+  "nativeCompilerInvocations": 0
+}

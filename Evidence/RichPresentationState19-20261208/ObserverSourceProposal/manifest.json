@@ -1,0 +1,60 @@
+{
+  "scope": "SOURCE_PROPOSAL_AND_DETERMINISTIC_CONTROL_UNIT_PASS_NATIVE_NOT_RUN",
+  "files": [
+    {
+      "path": "OBSERVER.patch",
+      "bytes": 5565,
+      "sha256": "cc5eae341917b47a139c526fdc4b8fa8ac24394197ad5da551660a105542eb62"
+    },
+    {
+      "path": "OWNED-WORKER-ACCOUNTING-ALIAS-FILESYSTEM.json",
+      "bytes": 8235,
+      "sha256": "3a6820b28169bbd894963b552413e014616078f02995f5ee28820eae9f0b9132"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1717,
+      "sha256": "737951689c2ed5290cb0f1faf77ab2a2de0d31e2d57a4faede0b5b72865419d6"
+    },
+    {
+      "path": "PRE-GENERATE-LOOKUP02-CHECKPOINT02.json",
+      "bytes": 3021,
+      "sha256": "25a3391ad9a6e0a11654892d059761f3daee69524bdd0510c86395c8d62b6e57"
+    },
+    {
+      "path": "REVIEW-BOUNDARY.json",
+      "bytes": 1430,
+      "sha256": "80d2367890a3c93701e731a5fd49564892ebf0c0c1629345dfefd304ca99f402"
+    },
+    {
+      "path": "owned_workers-original.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7818,
+      "sha256": "93b1ae0e57d370969bf1484601f3e8c6508909f39cf602b24bd64a15dc905843"
+    },
+    {
+      "path": "source-unit01/RESULT.json",
+      "bytes": 1280,
+      "sha256": "9843380db58ed39188a4e5e74b9fd103a6796a67afc1bb70f3734c85c9c9200c"
+    },
+    {
+      "path": "source-unit01/stderr.log",
+      "bytes": 2071,
+      "sha256": "e04a7b56533dd932b4f5d614d86cc7e243f404271ed27a227a3c10721d4020f7"
+    },
+    {
+      "path": "source-unit01/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test_observer_identity.py",
+      "bytes": 6828,
+      "sha256": "e110553eae4336565a9d1f5a4a3fc644a7e24ad6e9876c672d99c95fb385d39e"
+    }
+  ]
+}
