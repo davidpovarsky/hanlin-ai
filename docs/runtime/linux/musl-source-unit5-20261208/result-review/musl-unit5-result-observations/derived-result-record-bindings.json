@@ -1,0 +1,153 @@
+{
+  "HTTPStatus": 200,
+  "actualCopiedTextMappings": 17,
+  "actualRequestSeconds": 1.030695,
+  "allFrozenGitBlobIdentitiesMatch": true,
+  "archiveIdentityFromActualReceipt": {
+    "bytes": 1082499,
+    "filename": "musl-1.2.6.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-musl-source-ff770f81-r1/musl-1.2.6.tar.gz",
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+    "sha512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c"
+  },
+  "atUTC": "2026-12-08T22:31:53.176895+00:00",
+  "cleanupObservation": {
+    "argv": [
+      "/bin/ps",
+      "-p",
+      "77543",
+      "-o",
+      "pid=",
+      "-o",
+      "ppid=",
+      "-o",
+      "pgid=",
+      "-o",
+      "lstart=",
+      "-o",
+      "command="
+    ],
+    "dispatcherActions": [],
+    "dispatcherReportedNormalReap": true,
+    "exitCode": 1,
+    "expectedOwnedPID": 77543,
+    "finishedUTC": "2026-12-08T22:24:44.898423+00:00",
+    "identityDisposition": "ABSENT_AT_OBSERVATION",
+    "pidPresentAtObservation": false,
+    "schema": 1,
+    "scope": "One targeted post-terminal PID/start observation; no signals, no descendant scan and no replay.",
+    "signalsSent": 0,
+    "startedUTC": "2026-12-08T22:24:44.895373+00:00",
+    "stderr": "",
+    "stdout": "",
+    "temporaryDirectoryEntries": [],
+    "unit": "UNIT5_MUSL_ORIGINAL_SOURCE"
+  },
+  "collectorSeconds": 1.475801959,
+  "controllerCommit": "9edf4c18acf78159debb52f1b7441cfd1e228cb1",
+  "dispatcherSeconds": 1.707722917,
+  "exitCode": 0,
+  "expandedBytesRecorded": 5754880,
+  "extensionHeadersRecorded": 1,
+  "inheritedPrivateReviewAndDeltaBindings": 2,
+  "jobID": "job_1c7429301600",
+  "ledgerDelta": {
+    "archiveFilenameHintsWithoutCustodyAfter": 37,
+    "archiveFilenameHintsWithoutCustodyBefore": 38,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 78,
+    "withReferencedCustodyBefore": 77,
+    "withoutReferencedCustodyAfter": 188,
+    "withoutReferencedCustodyBefore": 189
+  },
+  "licenseSecurityProductDistributionOrSourceCompletenessGranted": false,
+  "maximumOwnedAllocatedBytesRecorded": 7454720,
+  "memberRecordObservations": {
+    "count": 2897,
+    "first": {
+      "bytes": 0,
+      "mode": 493,
+      "offset": 1024,
+      "path": "musl-1.2.6",
+      "payloadOffset": 1536,
+      "type": "5"
+    },
+    "last": {
+      "bytes": 209,
+      "mode": 420,
+      "offset": 5745664,
+      "path": "musl-1.2.6/tools/version.sh",
+      "payloadOffset": 5746176,
+      "sha256": "0a728e940376c9df6922ca2a723aef4900c02af462bdd91b7348f20af07e216e",
+      "type": "0"
+    },
+    "maximumPaddedEnd": 5746688,
+    "maximumPayloadEnd": 5746385,
+    "noticeRecords": [
+      {
+        "bytes": 6196,
+        "mode": 420,
+        "offset": 3584,
+        "path": "musl-1.2.6/COPYRIGHT",
+        "payloadOffset": 4096,
+        "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+        "type": "0"
+      },
+      {
+        "bytes": 1028,
+        "mode": 420,
+        "offset": 26624,
+        "path": "musl-1.2.6/README",
+        "payloadOffset": 27136,
+        "sha256": "99be6432b41de50d702dbee423149c8abcd52d06e29dc1715013c25865a2eda8",
+        "type": "0"
+      }
+    ],
+    "scope": "JSONL metadata records only; compressed archive and tar payload not opened, hashed or parsed.",
+    "sumDeclaredBytes": 3499201,
+    "typeCounts": {
+      "0": 2660,
+      "5": 237
+    },
+    "uniquePaths": 2897
+  },
+  "noticesRecorded": [
+    {
+      "archivePath": "musl-1.2.6/COPYRIGHT",
+      "bytes": 6196,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+    },
+    {
+      "archivePath": "musl-1.2.6/README",
+      "bytes": 1028,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "99be6432b41de50d702dbee423149c8abcd52d06e29dc1715013c25865a2eda8"
+    }
+  ],
+  "originalArchiveRecordInheritedWithoutRehash": 1,
+  "physicalHeadersRecorded": 2898,
+  "privateAllocatedBytesRecorded": 1810432,
+  "privateEntriesMatchingPublicText": 16,
+  "privateLogicalBytesRecorded": 1760568,
+  "privateManifestEntries": 21,
+  "privateOwnershipRecordsNotOpened": 2,
+  "publicManifestPayloads": 20,
+  "rawPAXObservedMetadataOnly": "9fa28ece75d8a2191de7c5bb53bed224c5947417",
+  "redirects": 0,
+  "remainingExpandedBytesAfterLastPaddedMember": 8192,
+  "remainingLocalRecipeInputs": 14,
+  "requestCount": 1,
+  "retries": 0,
+  "rootArchiveTransferVerification": "Separate root-owned custody; not repeated or substituted by this record review.",
+  "schema": 1,
+  "scope": "Only saved text and member JSONL metadata records were compared; no compressed archive or tar payload was opened, hashed, decompressed, parsed or extracted.",
+  "sentinelSeconds": 1.86,
+  "sourceResultCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+  "sourceReviewSHA256": "527fac20ba6ea1d3a937b5092a0610ec9af8e7443a35a82689cc5426b84f95e8",
+  "status": "RETAINED_UNIT5_RESULT_BINDINGS_CONSISTENT",
+  "textBytes": 677251,
+  "textFiles": 21,
+  "upstreamGitRevisionAsserted": false
+}
