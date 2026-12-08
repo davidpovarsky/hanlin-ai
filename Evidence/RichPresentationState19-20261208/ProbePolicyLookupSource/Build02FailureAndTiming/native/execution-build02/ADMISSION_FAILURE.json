@@ -1,0 +1,22 @@
+{
+  "reviewedAtUTC": "2026-12-08T02:55:50.783179+00:00",
+  "phase": "build02",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "PRE_NATIVE_RESOURCE_PROBE_TIMEOUT",
+  "nativeCompilerStarted": false,
+  "nativeTestsExecuted": 0,
+  "controllerPID": 84417,
+  "controllerExit": 1,
+  "probeTimeoutSeconds": 4,
+  "probeStage": "first sample, before RESOURCE-ADMISSION-FIRST.json",
+  "pressureValue": null,
+  "pressureInference": "NOT_AVAILABLE; this is not evidence that pressure was 2",
+  "historicalBlockedComponent": "UNKNOWN: no per-component progress was recorded",
+  "stderrSHA256": "54dfebc88fc03365853c76fa3ab4a7058f6c9491427a1268a4c679c91c6d9889",
+  "closureObservationPath": "BUILD02-ACTUAL-OBSERVATION.json",
+  "closureObservationSHA256": "597b50cb4557174b630b542421f78a7455afcc6648385d4c53f60d8dda7993a1",
+  "closureScope": "Actual 02:44:18 narrow known controller PID/PGID descendant observation returned empty; no guardian or native child was launched.",
+  "originalResultExists": false,
+  "nativeLogExists": false,
+  "automaticRetryPerformed": false
+}

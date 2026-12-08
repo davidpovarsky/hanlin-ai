@@ -1,0 +1,26 @@
+{
+  "startedUTC": "2026-12-08T02:43:26.799300+00:00",
+  "finishedUTC": "2026-12-08T02:43:34.979222+00:00",
+  "controllerPID": 84417,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-build02/run_phase.py",
+    "--phase",
+    "build",
+    "--peer-reserve-bytes",
+    "34359738368"
+  ],
+  "returncode": 1,
+  "inputHashes": {
+    "controller-build02/run_phase.py": "3846300f8ec8674e2c308130d39cc085a5380245d22aaac080356611ac11169b",
+    "controller-build02/RUN_CONFIG.json": "fb3457301fcfe502b9a3d94ebe285f28af38ea3a7b139d8e7cda5e6d5020413e",
+    "controller-build02/phase_guard.py": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+    "controller-build02/owned_workers.py": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d",
+    "PREPARED_INPUTS.json": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+    "PREPARED_CONSUMER_BINDING.json": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+    "fixture/host/HanlinRichStateLab.xcodeproj/project.pbxproj": "1404e3c264c4d4d8fd338ae578c179c1ca2223545f814b5b98abc1a7aceb9806"
+  },
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "54dfebc88fc03365853c76fa3ab4a7058f6c9491427a1268a4c679c91c6d9889",
+  "resultExists": false
+}

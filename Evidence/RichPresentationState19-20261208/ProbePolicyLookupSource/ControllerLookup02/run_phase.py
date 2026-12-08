@@ -1,0 +1,184 @@
+"""Frozen original component gate; explicit one-shot phases, no implicit simulator use."""
+from pathlib import Path
+import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+controller=root/"controller-lookup02";fixture=root/"fixture-lookup02"
+cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["generate","build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+args=ap.parse_args()
+assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+for row in cfg["controllerFiles"]:
+ assert sha(controller/row["path"])==row["sha256"],row["path"]
+assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+ p=fixture/row["path"];assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
+def verify_lookup_inputs():
+ if sha(root/"PREPARED_INPUTS.json")!=cfg["originalPreparedInputsSHA256"]:return False
+ if sha(root/"PREPARED_CONSUMER_BINDING.json")!=cfg["originalConsumerBindingSHA256"]:return False
+ binding_path=root/"PREPARED_LOOKUP02_BINDING.json"
+ if not binding_path.exists():return False
+ binding=json.loads(binding_path.read_text())
+ if binding["sourceCommit"]!=cfg["sourceCommit"] or binding["fixtureManifestSHA256"]!=cfg["fixtureManifestSHA256"] or binding["sourceManifestSHA256"]!=cfg["sourceManifestSHA256"]:return False
+ expected=json.loads((controller/"LOOKUP_EXPECTED.json").read_text())
+ for row in expected["paths"]:
+  p=Path(row["path"])
+  if (row["kind"]=="file" and not p.is_file()) or (row["kind"]=="directory" and not p.is_dir()):return False
+ for dependency in expected["dependencies"]:
+  base=Path(dependency["root"])
+  for row in dependency["files"]:
+   p=base/row["path"]
+   if p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
+  current={str(p.relative_to(base)) for scope in dependency["scopes"] for p in (base/scope).rglob("*") if p.is_file()}
+  if current!={row["path"] for row in dependency["files"]}:return False
+ return True
+def verify_cached_inputs():
+ if not (root/"PREPARED_INPUTS.json").exists():return args.phase=="prepare"
+ prepared=json.loads((root/"PREPARED_INPUTS.json").read_text())
+ def stream_sha(path):
+  digest=hashlib.sha256()
+  with Path(path).open("rb") as f:
+   for block in iter(lambda:f.read(1024*1024),b""):digest.update(block)
+  return digest.hexdigest()
+ archive=prepared["retainedArchive"]
+ if stream_sha(archive["path"])!=archive["sha256"]:return False
+ for row in prepared["moduleFileHashes"]+prepared["originalResourceFiles"]+prepared["reusedInputFiles"]:
+  if stream_sha(row["path"])!=row["sha256"] or Path(row["path"]).stat().st_size!=row["bytes"]:return False
+ for row in prepared["reusedInputFiles"]:
+  if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+ return prepared["sourceCommit"]==cfg["sourceCommit"] and verify_lookup_inputs()
+assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+phase=root/("execution-generate-lookup02" if args.phase=="generate" else "execution-build03");phase.mkdir(exist_ok=False)
+child_pgid=None
+probe_sequence=0
+def probe():
+ global probe_sequence
+ probe_sequence+=1
+ command=[sys.executable,str(controller/"resource_probe.py"),str(root)]
+ if child_pgid is not None:command.append(str(child_pgid))
+ try:
+  p=subprocess.run(command,text=True,capture_output=True,timeout=4)
+ except subprocess.TimeoutExpired as exc:
+  # Preserve bounded partial progress; the unchanged 4s timeout still rejects this probe.
+  def partial(value):
+   data=value if isinstance(value,bytes) else (value or "").encode()
+   return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"retainedPrefix":data[:8192].decode(errors="replace"),"truncated":len(data)>8192}
+  failure={"atUTC":now(),"probeSequence":probe_sequence,"timeoutSeconds":4,"stdout":partial(exc.stdout),"stderr":partial(exc.stderr)}
+  (phase/("RESOURCE-PROBE-%04d-TIMEOUT.json"%probe_sequence)).write_text(json.dumps(failure,indent=2)+"\n")
+  raise
+ assert p.returncode==0,p.stderr
+ result=json.loads(p.stdout)
+ result["boundedProbeProgress"]=p.stderr
+ return result
+pre=probe()
+(phase/"RESOURCE-ADMISSION-FIRST.json").write_text(json.dumps(pre,indent=2)+"\n")
+own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
+assert pre["ownAllocatedBytes"]<own_cap
+assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+assert pre["pressure"]==1,"Measured memory pressure is not normal"
+assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+time.sleep(1)
+fresh=probe()
+(phase/"RESOURCE-ADMISSION-SECOND.json").write_text(json.dumps(fresh,indent=2)+"\n")
+assert fresh["ownAllocatedBytes"]<own_cap
+assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+assert fresh["pressure"]==1,"Second admission memory pressure"
+assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+elif args.phase=="generate":
+ assert (root/"PREPARED_INPUTS.json").exists()
+ argv=["/opt/homebrew/bin/xcodegen","generate","--spec",str(fixture/"host/project.yml"),"--project",str(fixture/"host")];cwd=fixture/"host";budget=30
+elif args.phase=="build":
+ assert cfg["nativeBuildAuthorized"] is True,"Build remains separately admitted after actual generation review"
+ assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRichStateLab.xcodeproj").exists()
+ argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=180
+else:
+ assert args.device_id,"No implicit device ownership"
+ lease=json.loads((root/"DEVICE_HANDOFF.json").read_text())
+ assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True
+ assert lease.get("postTestLifecycleApproved") is True,"No test phase until explicit own test-host termination/retention review"
+ gate=json.loads((root/"BUILD_ADMISSION.json").read_text())
+ assert gate["sourceCommit"]==cfg["sourceCommit"] and gate["packageIdentitiesVerified"] and gate["singleImageLinkMapsVerified"] and gate["resourcesVerified"]
+ argv=[common[0],"test-without-building",*common[1:],"-destination","platform=iOS Simulator,id="+args.device_id,"-resultBundlePath",str(phase/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1"];cwd=fixture/"host";budget=240
+env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode_27.2.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"
+run=str(uuid.uuid4());start=clock()
+spec={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"phase":args.phase,"runUUID":run,"argv":argv,"cwd":str(cwd),"logPath":str(phase/"native.log"),"env":env,"budgetSeconds":budget,"startClock":start,"deadlineClock":start+budget}
+# Environment is passed via private stdin-spec file with restrictive permissions; do not expose unrelated values in receipts.
+specpath=phase/"private-phase-spec.json"
+fd=os.open(specpath,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+with os.fdopen(fd,"w") as f:json.dump(spec,f)
+records=[];resources=[];errors=[];guardian=None;result=None;child_pgid=None;abort_sent=False;pending=b""
+def consume(data):
+ global pending,result,child_pgid,armed
+ pending+=data
+ while b"\n" in pending:
+  line,pending=pending.split(b"\n",1)
+  if not line:continue
+  record=json.loads(line);assert record["runUUID"]==run;records.append(record)
+  if record["event"]=="WATCHDOG_ARMED":armed=True
+  if record["event"]=="OWN_CHILD_STARTED":
+   assert armed;child_pgid=record["pgid"];assert child_pgid==record["pid"]
+  if record["event"]=="GUARDIAN_RESULT":result=record["report"]
+try:
+ guardian=subprocess.Popen([sys.executable,str(controller/"phase_guard.py"),str(specpath)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0,start_new_session=True)
+ selector=selectors.DefaultSelector();selector.register(guardian.stdout,selectors.EVENT_READ)
+ next_probe=clock();armed=False
+ while guardian.poll() is None:
+  for key,mask in selector.select(timeout=.1):
+   data=os.read(key.fileobj.fileno(),65536)
+   if data:consume(data)
+   else:selector.unregister(key.fileobj)
+  if clock()>=next_probe:
+   try:
+    measure=probe();resources.append(measure)
+    assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
+    assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+    assert measure["pressure"]==1,"MEMORY_PRESSURE"
+    assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+    assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"ACTIVE_SWAPOUT_GROWTH"
+   except BaseException as exc:
+    errors.append(type(exc).__name__+": "+str(exc))
+    if not abort_sent:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush();abort_sent=True
+   next_probe=clock()+2
+  if not armed and clock()-start>2:
+   errors.append("Guardian arm acknowledgement exceeded2s")
+   if not abort_sent:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush();abort_sent=True
+  if clock()>start+budget+10:
+   errors.append("Guardian completion observation exceeded budget+10s");break
+ tail,stderr=guardian.communicate(timeout=5)
+ consume(tail)
+ if stderr:errors.append("Guardian stderr: "+stderr.decode(errors="replace"))
+except BaseException as exc:errors.append(type(exc).__name__+": "+str(exc))
+finally:
+ if guardian is not None and guardian.poll() is None:
+  try:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush()
+  except BaseException:pass
+  try:guardian.communicate(timeout=6)
+  except BaseException as exc:errors.append("Guardian drain: "+str(exc))
+ # Normal EOF/leader termination is never accepted as descendant closure.
+ observed=None
+ if child_pgid is not None:
+  try:os.killpg(child_pgid,0);observed="PRESENT"
+  except OSError as e:observed="ABSENT_ESRCH" if e.errno==3 else "INDETERMINATE_EPERM" if e.errno==1 else "ERROR_"+str(e.errno)
+  if observed!="ABSENT_ESRCH":errors.append("Owned group not proven absent: "+str(observed))
+ try:specpath.unlink()
+ except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
+ source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+ for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+  p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"]
+ cached_ok=False
+ try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+ except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+ final={"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+ (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+ print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)

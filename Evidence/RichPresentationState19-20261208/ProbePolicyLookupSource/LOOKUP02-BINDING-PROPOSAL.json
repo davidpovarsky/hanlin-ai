@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PROPOSAL_NOT_NATIVE_MATERIALIZED",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixtureManifestSHA256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "originalFixtureManifestSHA256": "a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933",
+  "originalGeneratedProjectSHA256": "1404e3c264c4d4d8fd338ae578c179c1ca2223545f814b5b98abc1a7aceb9806",
+  "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+  "originalSourceFiles": 159,
+  "originalSwiftInputs": 145,
+  "originalWholeTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "originalMethods": 15,
+  "expectedExpandedCases": 19,
+  "fixturePayloads": 175,
+  "changedFixturePayloads": [
+    "host/project.yml"
+  ],
+  "hostFlagChanges": 14,
+  "removedFlags": 0,
+  "reusedProductFiles": 57,
+  "productRecopyRequired": false,
+  "lookupExpectedSHA256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+  "generationCommand": [
+    "python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-lookup02/run_phase.py",
+    "--phase",
+    "generate",
+    "--peer-reserve-bytes",
+    "CURRENT_REVIEWED_BYTES"
+  ],
+  "generationBudgetSeconds": 30,
+  "nativeBuildAuthorized": false,
+  "testOrDeviceAuthorized": false
+}

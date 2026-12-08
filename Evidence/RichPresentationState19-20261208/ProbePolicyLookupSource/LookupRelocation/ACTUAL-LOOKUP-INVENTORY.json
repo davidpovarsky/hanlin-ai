@@ -1,0 +1,524 @@
+{
+  "observedAtUTC": "2026-12-08T03:00:20.613627+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "hostYAMLSHA256": "cc2dadc0d07bd8ebcbe052f3ff9f1c82b7710df67da7d99811d384e425248842",
+  "flagCount": 136,
+  "lookupEntries": [
+    {
+      "index": 2,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": true
+    },
+    {
+      "index": 4,
+      "kind": "required-module-map",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 6,
+      "kind": "required-module-map",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath/module.modulemap",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 8,
+      "kind": "required-module-map",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 10,
+      "kind": "required-module-map",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap",
+      "exists": true,
+      "isFile": true,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 12,
+      "kind": "required-module-map",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+      "exists": true,
+      "isFile": true,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 14,
+      "kind": "required-module-map",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+      "exists": true,
+      "isFile": true,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 16,
+      "kind": "required-module-map",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 18,
+      "kind": "required-module-map",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include/module.modulemap",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 20,
+      "kind": "required-module-map",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 22,
+      "kind": "required-module-map",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+      "exists": true,
+      "isFile": true,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 24,
+      "kind": "required-module-map",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+      "exists": true,
+      "isFile": true,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 26,
+      "kind": "required-module-map",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap",
+      "exists": true,
+      "isFile": true,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 28,
+      "kind": "framework-search",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 30,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 32,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 34,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 36,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 38,
+      "kind": "framework-search",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 47,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 49,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 51,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 53,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 55,
+      "kind": "SDK",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 63,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 65,
+      "kind": "framework-search",
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 67,
+      "kind": "framework-search",
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 69,
+      "kind": "framework-search",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 71,
+      "kind": "framework-search",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 73,
+      "kind": "framework-search",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 79,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 81,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 83,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 85,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 87,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 89,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 91,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter/lib/include",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 93,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter-bash/bindings/swift",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 95,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 97,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 99,
+      "kind": "include",
+      "path": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include",
+      "exists": false,
+      "isFile": false,
+      "isDirectory": false,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 101,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 103,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 105,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 107,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 109,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 111,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 113,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 115,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 117,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 119,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 121,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 123,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 125,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 127,
+      "kind": "include",
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    },
+    {
+      "index": 133,
+      "kind": "owned-future-cache",
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/module-cache",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": true
+    },
+    {
+      "index": 135,
+      "kind": "plugin",
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "exists": true,
+      "isFile": false,
+      "isDirectory": true,
+      "underOwnedRoot": false
+    }
+  ],
+  "uniqueLookupPaths": 47,
+  "sourceMutation": false,
+  "nativeLaunch": false
+}

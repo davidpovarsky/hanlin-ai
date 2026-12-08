@@ -1,0 +1,106 @@
+--- reviewed-probe-policy/run_phase.py
++++ lookup02/run_phase.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-build03";fixture=root/"fixture"
++controller=root/"controller-lookup02";fixture=root/"fixture-lookup02"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["generate","build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+@@ -16,6 +16,25 @@
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+ for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+  p=fixture/row["path"];assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
++def verify_lookup_inputs():
++ if sha(root/"PREPARED_INPUTS.json")!=cfg["originalPreparedInputsSHA256"]:return False
++ if sha(root/"PREPARED_CONSUMER_BINDING.json")!=cfg["originalConsumerBindingSHA256"]:return False
++ binding_path=root/"PREPARED_LOOKUP02_BINDING.json"
++ if not binding_path.exists():return False
++ binding=json.loads(binding_path.read_text())
++ if binding["sourceCommit"]!=cfg["sourceCommit"] or binding["fixtureManifestSHA256"]!=cfg["fixtureManifestSHA256"] or binding["sourceManifestSHA256"]!=cfg["sourceManifestSHA256"]:return False
++ expected=json.loads((controller/"LOOKUP_EXPECTED.json").read_text())
++ for row in expected["paths"]:
++  p=Path(row["path"])
++  if (row["kind"]=="file" and not p.is_file()) or (row["kind"]=="directory" and not p.is_dir()):return False
++ for dependency in expected["dependencies"]:
++  base=Path(dependency["root"])
++  for row in dependency["files"]:
++   p=base/row["path"]
++   if p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
++  current={str(p.relative_to(base)) for scope in dependency["scopes"] for p in (base/scope).rglob("*") if p.is_file()}
++  if current!={row["path"] for row in dependency["files"]}:return False
++ return True
+ def verify_cached_inputs():
+  if not (root/"PREPARED_INPUTS.json").exists():return args.phase=="prepare"
+  prepared=json.loads((root/"PREPARED_INPUTS.json").read_text())
+@@ -30,9 +49,9 @@
+   if stream_sha(row["path"])!=row["sha256"] or Path(row["path"]).stat().st_size!=row["bytes"]:return False
+  for row in prepared["reusedInputFiles"]:
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+- return prepared["sourceCommit"]==cfg["sourceCommit"]
++ return prepared["sourceCommit"]==cfg["sourceCommit"] and verify_lookup_inputs()
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/("execution-"+args.phase+"03");phase.mkdir(exist_ok=False)
++phase=root/("execution-generate-lookup02" if args.phase=="generate" else "execution-build03");phase.mkdir(exist_ok=False)
+ child_pgid=None
+ probe_sequence=0
+ def probe():
+@@ -78,6 +97,7 @@
+  assert (root/"PREPARED_INPUTS.json").exists()
+  argv=["/opt/homebrew/bin/xcodegen","generate","--spec",str(fixture/"host/project.yml"),"--project",str(fixture/"host")];cwd=fixture/"host";budget=30
+ elif args.phase=="build":
++ assert cfg["nativeBuildAuthorized"] is True,"Build remains separately admitted after actual generation review"
+  assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRichStateLab.xcodeproj").exists()
+  argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=180
+ else:
+--- reviewed-probe-policy/RUN_CONFIG.json
++++ lookup02/RUN_CONFIG.json
+@@ -2,13 +2,13 @@
+   "owner": "/root/presentation_sdk",
+   "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+   "root": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+-  "fixtureManifestSHA256": "a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933",
++  "fixtureManifestSHA256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+   "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+   "expectedOriginalSwiftInputs": 145,
+   "expectedMethods": 15,
+   "expectedExpandedCases": 19,
+   "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+-  "nativeBuildAuthorized": true,
++  "nativeBuildAuthorized": false,
+   "phases": {
+     "prepare": 90,
+     "generate": 30,
+@@ -46,8 +46,13 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 12640,
+-      "sha256": "1f21218bd74ccb8ba6514621f36387a2f93c7bb93b5f531158d2ad73ec79a125"
++      "bytes": 14042,
++      "sha256": "f375cfc152d9dd8ba0bb86b01cbb411f84df3f0771b56b3f281914e0bf3db888"
++    },
++    {
++      "path": "LOOKUP_EXPECTED.json",
++      "bytes": 18886,
++      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+@@ -65,5 +70,7 @@
+         "sha256": "62673228f9b05e6f590fd45db443887c437a456da4f9cc37e7bccebbb315ddd4"
+       }
+     ]
+-  }
++  },
++  "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
++  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50"
+ }

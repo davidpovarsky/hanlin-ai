@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-08T02:58:47.936243+00:00",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_ADMITTED",
+  "base": "controller-build02 3846300f/fb345730",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "namespace": "controller-build03 / execution-build03",
+  "removedAdmissionAssertions": [
+    "assert pre[\"uidProcessHeadroom\"]>=cfg[\"minimumUIDProcessHeadroom\"],\"Insufficient actual per-UID process headroom\"",
+    "assert pre[\"globalProcessHeadroom\"]>=128,\"Insufficient actual global process headroom\"",
+    "assert fresh[\"uidProcessHeadroom\"]>=cfg[\"minimumUIDProcessHeadroom\"],\"Second admission process headroom\"",
+    "assert fresh[\"globalProcessHeadroom\"]>=128,\"Second admission global process headroom\"",
+    "    assert measure[\"uidProcessHeadroom\"]>=32,\"PROCESS_HEADROOM\"",
+    "    assert measure[\"globalProcessHeadroom\"]>=32,\"GLOBAL_PROCESS_HEADROOM\""
+  ],
+  "preserved": [
+    "4s total probe timeout",
+    "180s native build",
+    "jobs2 + original task-local determinism",
+    "145 complete original Swift inputs and whole19 cases",
+    "source/project/cached57 producer+consumer hashes",
+    "memory pressure,available pages,swap,disk,own RSS predicates",
+    "exact original compiler ownership and independent guardian unchanged"
+  ],
+  "diagnostics": "At most24 fixed stage events <=256B each, nonblocking writes; actual script has19 events. On TimeoutExpired runner retains stdout/stderr prefixes up to8192B with full length/hash and rethrows. No timeout or measured predicate relaxed.",
+  "historicalDiagnosis": "One later0.68s timing observation does not identify the historical blocked component.",
+  "sharedLookupInputs": "Pending current source-cache map review from sibling; this proposal does not restore or remove lookup flags.",
+  "nativeLaunchAuthorized": false
+}

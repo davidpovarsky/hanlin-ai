@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f193b2d4031b491a892c394a4bf0936e/script.py"
+  ],
+  "output": "{\"observation\": \"READ_ONLY_COMPONENT_TIMING_NOT_BUILD_ADMISSION\", \"utc\": \"2026-12-08T02:54:20.170133+00:00\", \"pid\": 87454, \"sourceSHA256\": \"a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d\", \"root\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01\"}\n{\"name\": \"exact_own_allocation_traversal\", \"elapsedSeconds\": 0.01841199997579679, \"status\": \"RETURNED\", \"value\": {\"allocatedBytes\": 99356672, \"entries\": 394, \"disappeared\": 0}}\n{\"name\": \"statvfs\", \"elapsedSeconds\": 1.8000020645558834e-05, \"status\": \"RETURNED\", \"value\": {\"freeBytes\": 53944291328}}\n{\"name\": \"sysctl_pressure\", \"elapsedSeconds\": 0.003077999979723245, \"status\": \"RETURNED\", \"value\": {\"stdoutBytes\": 2, \"stdout\": \"1\"}}\n{\"name\": \"sysctl_swap\", \"elapsedSeconds\": 0.0026809999835677445, \"status\": \"RETURNED\", \"value\": {\"stdoutBytes\": 64, \"stdout\": \"total = 7168.00M  used = 6103.69M  free = 1064.31M  (encrypted)\"}}\n{\"name\": \"vm_stat\", \"elapsedSeconds\": 0.002654000010807067, \"status\": \"RETURNED\", \"value\": {\"stdoutBytes\": 1247, \"stdout\": \"vm_stat retained in original probe; timing only\"}}\n{\"name\": \"sysctl_maxprocperuid\", \"elapsedSeconds\": 0.0025210000458173454, \"status\": \"RETURNED\", \"value\": {\"stdoutBytes\": 5, \"stdout\": \"2666\"}}\n{\"name\": \"sysctl_maxproc\", \"elapsedSeconds\": 0.002207999990787357, \"status\": \"RETURNED\", \"value\": {\"stdoutBytes\": 5, \"stdout\": \"4000\"}}\n{\"name\": \"exact_ps_and_identity_parse\", \"elapsedSeconds\": 0.10507499997038394, \"status\": \"RETURNED\", \"value\": {\"processRows\": 1923, \"sameUIDRows\": 1737, \"allArgvBytes\": 488152, \"sameUIDArgvBytes\": 476868}}\n{\"name\": \"exact_owned_output_full_snapshot\", \"elapsedSeconds\": 0.40536400000564754, \"status\": \"RETURNED\", \"value\": {\"processedRows\": 1923, \"ownMatches\": []}}\n{\"ownershipRowsProcessed\": 1923, \"snapshotRows\": 1923}\n{\"complete\": true, \"nativeChildrenLaunched\": 0, \"testsExecuted\": 0}",
+  "duration": 0.68,
+  "returncode": 0,
+  "_notice": "You have 23 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+}

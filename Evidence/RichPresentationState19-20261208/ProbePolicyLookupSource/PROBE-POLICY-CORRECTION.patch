@@ -1,0 +1,196 @@
+--- controller-build02/run_phase.py
++++ controller-build03/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-build02";fixture=root/"fixture"
++controller=root/"controller-build03";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -32,14 +32,28 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/("execution-"+args.phase+"02");phase.mkdir(exist_ok=False)
++phase=root/("execution-"+args.phase+"03");phase.mkdir(exist_ok=False)
+ child_pgid=None
++probe_sequence=0
+ def probe():
++ global probe_sequence
++ probe_sequence+=1
+  command=[sys.executable,str(controller/"resource_probe.py"),str(root)]
+  if child_pgid is not None:command.append(str(child_pgid))
+- p=subprocess.run(command,text=True,capture_output=True,timeout=4)
++ try:
++  p=subprocess.run(command,text=True,capture_output=True,timeout=4)
++ except subprocess.TimeoutExpired as exc:
++  # Preserve bounded partial progress; the unchanged 4s timeout still rejects this probe.
++  def partial(value):
++   data=value if isinstance(value,bytes) else (value or "").encode()
++   return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"retainedPrefix":data[:8192].decode(errors="replace"),"truncated":len(data)>8192}
++  failure={"atUTC":now(),"probeSequence":probe_sequence,"timeoutSeconds":4,"stdout":partial(exc.stdout),"stderr":partial(exc.stderr)}
++  (phase/("RESOURCE-PROBE-%04d-TIMEOUT.json"%probe_sequence)).write_text(json.dumps(failure,indent=2)+"\n")
++  raise
+  assert p.returncode==0,p.stderr
+- return json.loads(p.stdout)
++ result=json.loads(p.stdout)
++ result["boundedProbeProgress"]=p.stderr
++ return result
+ pre=probe()
+ (phase/"RESOURCE-ADMISSION-FIRST.json").write_text(json.dumps(pre,indent=2)+"\n")
+ own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
+@@ -47,8 +61,6 @@
+ assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+-assert pre["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Insufficient actual per-UID process headroom"
+-assert pre["globalProcessHeadroom"]>=128,"Insufficient actual global process headroom"
+ time.sleep(1)
+ fresh=probe()
+ (phase/"RESOURCE-ADMISSION-SECOND.json").write_text(json.dumps(fresh,indent=2)+"\n")
+@@ -56,8 +68,6 @@
+ assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+-assert fresh["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Second admission process headroom"
+-assert fresh["globalProcessHeadroom"]>=128,"Second admission global process headroom"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+@@ -112,9 +122,7 @@
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+-    assert measure["uidProcessHeadroom"]>=32,"PROCESS_HEADROOM"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+-    assert measure["globalProcessHeadroom"]>=32,"GLOBAL_PROCESS_HEADROOM"
+     assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"ACTIVE_SWAPOUT_GROWTH"
+    except BaseException as exc:
+     errors.append(type(exc).__name__+": "+str(exc))
+--- controller-build02/resource_probe.py
++++ controller-build03/resource_probe.py
+@@ -1,10 +1,28 @@
+ from pathlib import Path
+ from owned_workers import read_rows,owned_output
+-import os,sys,json,subprocess,datetime,re
++import os,sys,json,subprocess,datetime,re,time
+ root=Path(sys.argv[1]).resolve()
+ group=int(sys.argv[2]) if len(sys.argv)>2 else None
+ assert str(root)=="/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01"
++# Fixed-size, nonblocking diagnostic events only; measurement errors and deadlines are unchanged.
++probe_started=time.clock_gettime(time.CLOCK_MONOTONIC)
++diagnostic_events=0;diagnostic_dropped=0;diagnostic_sink_error=None
++try:os.set_blocking(2,False)
++except OSError as error:diagnostic_sink_error=type(error).__name__+":"+str(error.errno)
++def progress(component,event):
++ global diagnostic_events,diagnostic_dropped,diagnostic_sink_error
++ diagnostic_events+=1
++ record={"component":component,"event":event,"elapsedSeconds":round(time.clock_gettime(time.CLOCK_MONOTONIC)-probe_started,6)}
++ data=(json.dumps(record,separators=(",",":"))+"\n").encode()
++ if diagnostic_events>24 or len(data)>256 or diagnostic_sink_error is not None:
++  diagnostic_dropped+=1;return
++ try:
++  if os.write(2,data)!=len(data):diagnostic_dropped+=1
++ except BlockingIOError:diagnostic_dropped+=1
++ except OSError as error:
++  diagnostic_dropped+=1;diagnostic_sink_error=type(error).__name__+":"+str(error.errno)
+ allocated=0;files=0;disappeared=0
++progress("own_allocation","start")
+ def traversal_error(error):
+  global disappeared
+  if isinstance(error,FileNotFoundError):disappeared+=1
+@@ -14,20 +32,28 @@
+   try:s=(Path(current)/name).lstat()
+   except FileNotFoundError:disappeared+=1;continue
+   allocated+=s.st_blocks*512;files+=1
+-def get(argv):
++progress("own_allocation","returned")
++def get(argv,label):
++ progress(label,"start")
+  p=subprocess.run(argv,text=True,capture_output=True,timeout=1)
+  if p.returncode:raise RuntimeError(str(argv)+":"+p.stderr)
++ progress(label,"returned")
+  return p.stdout
++progress("statvfs","start")
+ stat=os.statvfs(root)
+-pressure=int(get(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]).strip())
+-swap=get(["/usr/sbin/sysctl","-n","vm.swapusage"]).strip()
+-vm=get(["/usr/bin/vm_stat"])
++progress("statvfs","returned")
++pressure=int(get(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"],"memory_pressure").strip())
++swap=get(["/usr/sbin/sysctl","-n","vm.swapusage"],"swap_usage").strip()
++vm=get(["/usr/bin/vm_stat"],"vm_stat")
+ out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"ownAllocatedBytes":allocated,"ownFiles":files,"concurrentDisappearedEntries":disappeared,"freeBytes":stat.f_bavail*stat.f_frsize,"pressure":pressure,"swap":swap,"swapouts":int(re.search(r"Swapouts:\s+(\d+)",vm).group(1)),"pageSize":int(re.search(r"page size of (\d+)",vm).group(1)),"vmStat":vm}
+ uid=os.getuid()
+-limit=int(get(["/usr/sbin/sysctl","-n","kern.maxprocperuid"]).strip())
++limit=int(get(["/usr/sbin/sysctl","-n","kern.maxprocperuid"],"uid_process_limit").strip())
++progress("process_identity_snapshot","start")
+ process_rows=read_rows()
+-global_limit=int(get(["/usr/sbin/sysctl","-n","kern.maxproc"]).strip())
++progress("process_identity_snapshot","returned")
++global_limit=int(get(["/usr/sbin/sysctl","-n","kern.maxproc"],"global_process_limit").strip())
+ owned_uid=0;group_rss=0;group_pids=[];compiler_pids=[];union_rss=0
++progress("owned_process_classification","start")
+ for row in process_rows:
+  pid,pgid,puid,rss=row["pid"],row["pgid"],row["uid"],row["rssBytes"]
+  if puid==uid:owned_uid+=1
+@@ -38,9 +64,12 @@
+   group_rss+=rss;group_pids.append(pid)
+  if compiler:compiler_pids.append(pid)
+  if in_group or compiler:union_rss+=rss
++progress("owned_process_classification","returned")
+ def pages(label):
+  match=re.search(re.escape(label)+r":\s+(\d+)",vm)
+  if not match:raise RuntimeError("Missing vm_stat field: "+label)
+  return int(match.group(1))
+ out.update({"uid":uid,"uidProcesses":owned_uid,"uidProcessLimit":limit,"uidProcessHeadroom":limit-owned_uid,"ownGroupID":group,"ownGroupRSSBytes":group_rss,"ownGroupPIDs":group_pids,"availablePagesEstimateBytes":(pages("Pages free")+pages("Pages inactive"))*out["pageSize"],"globalProcesses":len(process_rows),"globalProcessLimit":global_limit,"globalProcessHeadroom":global_limit-len(process_rows),"observedOwnCompilerPIDs":compiler_pids,"observedOwnCompilerAndGroupRSSBytes":union_rss,"groupRSSScope":"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."})
++progress("complete","returned")
++out.update({"probeDiagnosticEvents":diagnostic_events,"probeDiagnosticDroppedEvents":diagnostic_dropped,"probeDiagnosticSinkError":diagnostic_sink_error,"processCountsPolicy":"Diagnostic observations only; no count/headroom admission predicates."})
+ print(json.dumps(out),flush=True)
+--- controller-build02/RUN_CONFIG.json
++++ controller-build03/RUN_CONFIG.json
+@@ -17,7 +17,6 @@
+   },
+   "minimumPeerReserveBytes": 8589934592,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+-  "minimumUIDProcessHeadroom": 128,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 2147483648,
+   "osPeerDiskMarginBytes": 4294967296,
+@@ -42,15 +41,29 @@
+     },
+     {
+       "path": "resource_probe.py",
+-      "bytes": 2907,
+-      "sha256": "de616bdf6f9e9c71fca028eb840487ebf18719498e9ab711c3a707189225b49f"
++      "bytes": 4643,
++      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 12422,
+-      "sha256": "3846300f8ec8674e2c308130d39cc085a5380245d22aaac080356611ac11169b"
++      "bytes": 12640,
++      "sha256": "1f21218bd74ccb8ba6514621f36387a2f93c7bb93b5f531158d2ad73ec79a125"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+-  "actualFreshSwiftCompilationFiles": 3
++  "actualFreshSwiftCompilationFiles": 3,
++  "processCountPolicy": {
++    "classification": "diagnostic-only",
++    "directive": "mac-process-admission-policy-20261202",
++    "paths": [
++      {
++        "path": "/mnt/development/projects/AGENTS.md",
++        "sha256": "406b584600a72b8a7e4a8f3c4234ef9b2e6a44a1c801a68d8b2c054737234510"
++      },
++      {
++        "path": "/mnt/development/projects/worktrees/AGENTS.md",
++        "sha256": "62673228f9b05e6f590fd45db443887c437a456da4f9cc37e7bccebbb315ddd4"
++      }
++    ]
++  }
+ }

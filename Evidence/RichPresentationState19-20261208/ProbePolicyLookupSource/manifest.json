@@ -1,0 +1,181 @@
+{
+  "atUTC": "2026-12-08T03:09:38.260968+00:00",
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "files": [
+    {
+      "path": "Build02FailureAndTiming/COMPONENT-TIMING-RAW.json",
+      "bytes": 2483,
+      "sha256": "7df7848e03b718903d8ddc7f419d8eb3dc1400647b944fab0ae2af01f2286752"
+    },
+    {
+      "path": "Build02FailureAndTiming/OWNER-PROCESS-POLICY.json",
+      "bytes": 3279,
+      "sha256": "b4444932792c8bf8a273905b1efb57c77f7618e1b54d244dcfab52e1a461f149"
+    },
+    {
+      "path": "Build02FailureAndTiming/REVIEW.json",
+      "bytes": 675,
+      "sha256": "32b28d405b80c1ac1d0b8d5c9bfd5d91f88fd22325a394d8e13df776222b96b7"
+    },
+    {
+      "path": "Build02FailureAndTiming/component-timing.py",
+      "bytes": 3668,
+      "sha256": "572f8b3e578e214e79554c9742d5cac599a4a3a009b4e5b1e04d4f4f503d9209"
+    },
+    {
+      "path": "Build02FailureAndTiming/manifest.json",
+      "bytes": 2062,
+      "sha256": "aa7e3183dc5b975dc1308d779f6a2d3c56625ed3d62b257d7b0bd60b4d88a7bb"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/BUILD02-ACTUAL-OBSERVATION.json",
+      "bytes": 547,
+      "sha256": "597b50cb4557174b630b542421f78a7455afcc6648385d4c53f60d8dda7993a1"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/build02-dispatch/ADMISSION.json",
+      "bytes": 1212,
+      "sha256": "1546947cba84ea24aca0d07ae6cbc1d6fd0ba528ec883d58a595c0d64e4ea67e"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/build02-dispatch/CONTROLLER-STARTED.json",
+      "bytes": 377,
+      "sha256": "843d84ac1de5eeef63a50dc858ded2844f8fb02dd3fc1310ce0196290b00aa71"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/build02-dispatch/DISPATCH.json",
+      "bytes": 1414,
+      "sha256": "1ff3a283e73f6d8d63a04cd0bdfae2ee67dea4209d387bc000f05a962d504ae4"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/build02-dispatch/stderr.log",
+      "bytes": 1546,
+      "sha256": "54dfebc88fc03365853c76fa3ab4a7058f6c9491427a1268a4c679c91c6d9889"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/build02-dispatch/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Build02FailureAndTiming/native/execution-build02/ADMISSION_FAILURE.json",
+      "bytes": 1085,
+      "sha256": "ef9ef9241f8da6860d0f21bbf67133be1974c78649dc7fa52fcbb9e5e06b6599"
+    },
+    {
+      "path": "Build02FailureAndTiming/original-resource-probe.py",
+      "bytes": 2907,
+      "sha256": "de616bdf6f9e9c71fca028eb840487ebf18719498e9ab711c3a707189225b49f"
+    },
+    {
+      "path": "ControllerLookup02/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "ControllerLookup02/RUN_CONFIG.json",
+      "bytes": 2973,
+      "sha256": "02f4140af1190f912b83922342084587bb9327fa4e16b50e47f3afbbdc3da8a3"
+    },
+    {
+      "path": "ControllerLookup02/owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
+    },
+    {
+      "path": "ControllerLookup02/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "ControllerLookup02/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "ControllerLookup02/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "ControllerLookup02/run_phase.py",
+      "bytes": 14042,
+      "sha256": "f375cfc152d9dd8ba0bb86b01cbb411f84df3f0771b56b3f281914e0bf3db888"
+    },
+    {
+      "path": "LOOKUP02-BINDING-PROPOSAL.json",
+      "bytes": 1568,
+      "sha256": "dc1524bbc86695435e7f63f65ce0ef916b142b064659aee441d6420ed5b6f6d9"
+    },
+    {
+      "path": "LOOKUP02-CONTROLLER.patch",
+      "bytes": 6086,
+      "sha256": "869ffe3a7ef264b131b6fd45abad5040f797f37713ef9d52681235df981c4826"
+    },
+    {
+      "path": "LookupRelocation/ACTUAL-LOOKUP-INVENTORY.json",
+      "bytes": 17719,
+      "sha256": "0b9bb6738c4476762c8471e47162e97d790197fd2b8870b5ba7cfcb1a45ad02c"
+    },
+    {
+      "path": "LookupRelocation/E355-HEADER-GIT-IDENTITY.json",
+      "bytes": 25144,
+      "sha256": "3e5273c3cd39dc467b31df349c566d91f9072e8c15111ed253f4955a773736b5"
+    },
+    {
+      "path": "LookupRelocation/EXACT-PIN-TREE-PATH-MAP.json",
+      "bytes": 14681,
+      "sha256": "ab0edebc9227e8e6bea708a225dbc9349b683c9810fbb039027a171e9b6310c6"
+    },
+    {
+      "path": "LookupRelocation/HOST-LOOKUP-RELOCATION.patch",
+      "bytes": 17279,
+      "sha256": "55c42f28bf32ddf9082e61a653c83ee73decc7bf5ea400874c8c08d1bb1e7cb9"
+    },
+    {
+      "path": "LookupRelocation/REVIEW.json",
+      "bytes": 5325,
+      "sha256": "b6db4ed42cdf4906298b4325165f8606e46dce772b7d25157710b0c8ccb6c507"
+    },
+    {
+      "path": "LookupRelocation/original-7e-Package.resolved",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+    },
+    {
+      "path": "LookupRelocation/project.yml",
+      "bytes": 10947,
+      "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2"
+    },
+    {
+      "path": "Materialization/PLAN.json",
+      "bytes": 828,
+      "sha256": "09dd58b4fe8dd6e1ffbfdd50422f48928d844932ef7ea4cbdb37b0870cba94ae"
+    },
+    {
+      "path": "Materialization/materialize_lookup02.py",
+      "bytes": 5077,
+      "sha256": "4e7712c51ede89a6a005ebd09810e8524888480aefc22ba954f6d5cf63a7ebbf"
+    },
+    {
+      "path": "Materialization/source-packet.json.gz",
+      "bytes": 31236,
+      "sha256": "747327d85df2014511f1577eac606e5bb9453787099a6a275bcb24b4f3918275"
+    },
+    {
+      "path": "PROBE-POLICY-CORRECTION-REVIEW.json",
+      "bytes": 1831,
+      "sha256": "b8829e8c575468f34248975d3e4633778e3e2997d7cf3e826322f96f3198452a"
+    },
+    {
+      "path": "PROBE-POLICY-CORRECTION.patch",
+      "bytes": 11059,
+      "sha256": "0b13f400a4ed9d8ca7d17b699c141b2953f4347aa1af4467ed1482bddca373d8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2930,
+      "sha256": "ddb223540af705e55b701edfb012f7a8bf764e71dc4b3cf9c5de914b7cdff6cc"
+    }
+  ]
+}

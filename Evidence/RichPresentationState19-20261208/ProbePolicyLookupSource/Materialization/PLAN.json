@@ -1,0 +1,15 @@
+{
+  "atUTC": "2026-12-08T03:08:39.607815+00:00",
+  "status": "SOURCE_ONLY_NO_MAC_MUTATION",
+  "packet": {
+    "path": "source-packet.json.gz",
+    "bytes": 31236,
+    "sha256": "747327d85df2014511f1577eac606e5bb9453787099a6a275bcb24b4f3918275",
+    "decodedBytes": 117057,
+    "payloadFiles": 10
+  },
+  "materializerSHA256": "4e7712c51ede89a6a005ebd09810e8524888480aefc22ba954f6d5cf63a7ebbf",
+  "materializerBudgetSeconds": 45,
+  "operations": "Verify original175+new175 source payloads, unchanged57 original/reused products,80 exact mapped headers; copy only own original2.2MB fixture and small controller/proof packet; no products/cache mutation/Xcode/boot/test",
+  "next": "One separately admitted originalXcodeGen generate30 through reviewed independent guardian. No native build until actual generated binding reviewed."
+}

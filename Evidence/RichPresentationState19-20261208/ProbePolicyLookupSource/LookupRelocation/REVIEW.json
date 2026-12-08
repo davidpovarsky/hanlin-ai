@@ -1,0 +1,94 @@
+{
+  "atUTC": "2026-12-08T03:01:04.262351+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_GENERATED_NOT_ADMITTED",
+  "originalLock": {
+    "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+  },
+  "sharedInventoryOwner": "/root/miniapps_share",
+  "mapSHA256": "ab0edebc9227e8e6bea708a225dbc9349b683c9810fbb039027a171e9b6310c6",
+  "headerIdentitySHA256": "3e5273c3cd39dc467b31df349c566d91f9072e8c15111ed253f4955a773736b5",
+  "oldHostYAMLSHA256": "cc2dadc0d07bd8ebcbe052f3ff9f1c82b7710df67da7d99811d384e425248842",
+  "newHostYAMLSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+  "originalFlagCount": 136,
+  "newFlagCount": 136,
+  "exactChanges": [
+    {
+      "index": 4,
+      "before": "-fmodule-map-file=/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "after": "-fmodule-map-file=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap"
+    },
+    {
+      "index": 6,
+      "before": "-fmodule-map-file=/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath/module.modulemap",
+      "after": "-fmodule-map-file=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap"
+    },
+    {
+      "index": 8,
+      "before": "-fmodule-map-file=/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "after": "-fmodule-map-file=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap"
+    },
+    {
+      "index": 16,
+      "before": "-fmodule-map-file=/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "after": "-fmodule-map-file=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap"
+    },
+    {
+      "index": 18,
+      "before": "-fmodule-map-file=/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include/module.modulemap",
+      "after": "-fmodule-map-file=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap"
+    },
+    {
+      "index": 20,
+      "before": "-fmodule-map-file=/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "after": "-fmodule-map-file=/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap"
+    },
+    {
+      "index": 79,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include"
+    },
+    {
+      "index": 81,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath"
+    },
+    {
+      "index": 83,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include"
+    },
+    {
+      "index": 91,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter/lib/include",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include"
+    },
+    {
+      "index": 93,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter-bash/bindings/swift",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift"
+    },
+    {
+      "index": 95,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include"
+    },
+    {
+      "index": 97,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include"
+    },
+    {
+      "index": 99,
+      "before": "-I/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include",
+      "after": "-I/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include"
+    }
+  ],
+  "missingExternalPathsAllMapped": true,
+  "otherCurrentLookupPathsPresent": true,
+  "normalizedNonPathTextIdentical": true,
+  "sharedCacheMutation": false,
+  "sourceBodiesChanged": 0,
+  "requiredNextStep": "Root-reviewed new isolated fixture/project binding; oldfixture/project1404/raw936e/b2c unchanged. No build execution authorized by this receipt."
+}

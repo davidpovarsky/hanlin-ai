@@ -1,0 +1,417 @@
+{
+  "scope": "SOURCE_ONLY_COMPATIBLE_ORIGINAL_LOOKUP_RELOCATION_PROPOSAL",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "producerCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "cachedDependencyProducerCommit": "7de4b7fd086e8278bfb1cd3de73205c2c20f019e",
+  "locks": [
+    {
+      "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "pins": [
+        {
+          "identity": "iosmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/junyan72/iosMath",
+          "state": {
+            "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+          }
+        },
+        {
+          "identity": "swift-cmark",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-cmark",
+          "state": {
+            "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+            "version": "0.9.0"
+          }
+        },
+        {
+          "identity": "swift-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-markdown.git",
+          "state": {
+            "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+            "version": "0.7.3"
+          }
+        },
+        {
+          "identity": "swift-system",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-system.git",
+          "state": {
+            "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+            "version": "1.4.0"
+          }
+        },
+        {
+          "identity": "tree-sitter",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/tree-sitter/tree-sitter",
+          "state": {
+            "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+          }
+        },
+        {
+          "identity": "tree-sitter-bash",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/tree-sitter/tree-sitter-bash",
+          "state": {
+            "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+          }
+        },
+        {
+          "identity": "yams",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/jpsim/Yams.git",
+          "state": {
+            "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+            "version": "6.2.2"
+          }
+        }
+      ]
+    },
+    {
+      "sourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "pins": [
+        {
+          "identity": "iosmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/junyan72/iosMath",
+          "state": {
+            "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+          }
+        },
+        {
+          "identity": "swift-cmark",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-cmark",
+          "state": {
+            "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+            "version": "0.9.0"
+          }
+        },
+        {
+          "identity": "swift-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-markdown.git",
+          "state": {
+            "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+            "version": "0.7.3"
+          }
+        },
+        {
+          "identity": "swift-system",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-system.git",
+          "state": {
+            "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+            "version": "1.4.0"
+          }
+        },
+        {
+          "identity": "tree-sitter",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/tree-sitter/tree-sitter",
+          "state": {
+            "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+          }
+        },
+        {
+          "identity": "tree-sitter-bash",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/tree-sitter/tree-sitter-bash",
+          "state": {
+            "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+          }
+        },
+        {
+          "identity": "yams",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/jpsim/Yams.git",
+          "state": {
+            "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+            "version": "6.2.2"
+          }
+        }
+      ]
+    },
+    {
+      "sourceCommit": "7de4b7fd086e8278bfb1cd3de73205c2c20f019e",
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "pins": [
+        {
+          "identity": "iosmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/junyan72/iosMath",
+          "state": {
+            "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+          }
+        },
+        {
+          "identity": "swift-cmark",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-cmark",
+          "state": {
+            "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+            "version": "0.9.0"
+          }
+        },
+        {
+          "identity": "swift-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-markdown.git",
+          "state": {
+            "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+            "version": "0.7.3"
+          }
+        },
+        {
+          "identity": "swift-system",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-system.git",
+          "state": {
+            "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+            "version": "1.4.0"
+          }
+        },
+        {
+          "identity": "tree-sitter",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/tree-sitter/tree-sitter",
+          "state": {
+            "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+          }
+        },
+        {
+          "identity": "tree-sitter-bash",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/tree-sitter/tree-sitter-bash",
+          "state": {
+            "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+          }
+        },
+        {
+          "identity": "yams",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/jpsim/Yams.git",
+          "state": {
+            "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+            "version": "6.2.2"
+          }
+        }
+      ]
+    }
+  ],
+  "checkouts": [
+    {
+      "name": "swift-markdown",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown",
+      "head": {
+        "code": 0,
+        "output": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "80eecf4b57a467e0ee5bfda6236c2c84e7f74c0b",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "iosMath",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath",
+      "head": {
+        "code": 0,
+        "output": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "f923c1b6def95e5ea8c22cba23a8a818612461f5",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Yams",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams",
+      "head": {
+        "code": 0,
+        "output": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "afa76be22517df34683a7b2e2c4ffc4cac2ba41d",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "swift-system",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system",
+      "head": {
+        "code": 0,
+        "output": "c8a44d836fe7913603e246acab7c528c2e780168",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "cfe49fe2fd14eaa36712237f638fd76d7c3a1a7d",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "swift-cmark",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark",
+      "head": {
+        "code": 0,
+        "output": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "15395b13f57670f7b99bf9c077f6294bc8b3ff74",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "tree-sitter",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter",
+      "head": {
+        "code": 0,
+        "output": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "25ee41dacf474af5043bc7a479cca55808a2f708",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "tree-sitter-bash",
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash",
+      "head": {
+        "code": 0,
+        "output": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+        "stderr": ""
+      },
+      "tree": {
+        "code": 0,
+        "output": "af30bca0e56969365471adad71664d474194cdf6",
+        "stderr": ""
+      },
+      "status": {
+        "code": 0,
+        "output": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "headerReceipt": {
+    "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/E355-HEADER-GIT-IDENTITY.json",
+    "sha256": "3e5273c3cd39dc467b31df349c566d91f9072e8c15111ed253f4955a773736b5",
+    "files": 80,
+    "bytes": 1671605
+  },
+  "oldPrefix": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+  "newPrefix": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+  "pathMap": [
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter/lib/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter-bash/bindings/swift",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include"
+    },
+    {
+      "from": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include",
+      "to": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include"
+    }
+  ],
+  "all7HEADsMatchAll3Locks": true,
+  "allSelectedHeaderBytesMatchGit": true,
+  "noExtraFilesWithinSelectedHeaderScopes": true,
+  "cacheMutations": 0,
+  "flagsApplied": false,
+  "prepareRetry": false,
+  "nativeBuildAuthorized": false
+}
