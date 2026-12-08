@@ -1,0 +1,246 @@
+{
+  "blockingFindings": [],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "correctionDisposition": [
+    {
+      "detail": "Full porcelain status includes untracked files and permits only no changes or the one exact ownership marker. It is retained in source proof before shared-module import. Tracked dirt or any other reported untracked input rejects the operation.",
+      "id": "untracked-import-scope",
+      "result": "ADDRESSED_IN_FROZEN_SUCCESSOR"
+    },
+    {
+      "detail": "After final input hashing and owned cleanup, the controller checks its received cancellation marker and records FAILED before writing the summary. This check does not throw through cleanup. Signal handlers remain installed through that final outcome decision and are restored afterward.",
+      "id": "late-cancellation-outcome",
+      "result": "ADDRESSED_IN_FROZEN_SUCCESSOR"
+    },
+    {
+      "detail": "After identity-qualified Shutdown, cleanup requires the exact newly owned non-symlink device path and executes a bounded three-second du read. The allocated-byte value is retained; unavailable or more than 2GiB fails cleanup and the overall result.",
+      "id": "final-owned-device-storage",
+      "result": "ADDRESSED_IN_FROZEN_SUCCESSOR"
+    }
+  ],
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_FROZEN_SOURCE; ACTUAL_SETUP_AND_EXECUTION_NOT_RUN",
+  "executionConditions": [
+    "Root must separately authorize and launch at most the one exact frozen operation, after retaining these attributed bytes and checking current resource and other-owner capacity.",
+    "Before dispatch, consumed code/spec must still match24d470 and recorded hashes, source status must pass the full-status guard, and the exact owned workspace must remain absent.",
+    "No resolver, sandbox-profile application, build, simulator mutation, native/test/signature operation occurred during this review. Their eventual outcomes are independent setup/result gates.",
+    "If the original cache-only sandboxed resolver fails, preserve the first failure; no automatic unsandboxed retry, dependency fetch, repin or fallback is authorized by this receipt.",
+    "Only the newly created owned device may be shut down; historical device3A73CCDD-42D6-464B-9E94-2C79BBCA23A0 and all other-owner devices/workspaces remain outside scope.",
+    "A future pass is standalone original0804 Simulator evidence only; it does not satisfy physical-device, product-integration, fullG1, licensing, security or distribution gates."
+  ],
+  "fixedLimits": {
+    "activeSeconds": 600,
+    "campaignSeconds": 650,
+    "cleanupSeconds": 45,
+    "compilerJobs": 2,
+    "maximumTestDestinations": 1,
+    "measurementStatus": "Source limits and estimates only; no actual capacity or usage is established by this review.",
+    "minimumHostFreeReserveBytes": 6442450944,
+    "minimumStartFreeBytes": 10737418240,
+    "ownedCommandRSSBytes": 4294967296,
+    "ownedDeviceAllocatedBytes": 2147483648,
+    "ownedDeviceReadinessSeconds": 120,
+    "resolverSeconds": 120,
+    "runningMemoryPressureFreePercent": 20,
+    "startMemoryPressureFreePercent": 40,
+    "unchangedXCTestSeconds": 90,
+    "workspaceAllocatedBytes": 2147483648,
+    "xcodeTestCommandSeconds": 300
+  },
+  "frozenIdentity": {
+    "candidateManifestSHA256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+    "consumedSourceFiles": [
+      {
+        "bytes": 11363,
+        "expected": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+        "sameAsPrevious": true,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      {
+        "bytes": 18624,
+        "expected": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+        "sameAsPrevious": true,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+      },
+      {
+        "bytes": 25105,
+        "expected": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/run_poc.py",
+        "sameAsPrevious": true,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+      },
+      {
+        "bytes": 8721,
+        "expected": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+        "sameAsPrevious": true,
+        "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+      },
+      {
+        "bytes": 101,
+        "expected": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md",
+        "sameAsPrevious": true,
+        "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+      },
+      {
+        "bytes": 736,
+        "expected": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+        "sameAsPrevious": true,
+        "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+      },
+      {
+        "bytes": 41966,
+        "expected": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+        "sameAsPrevious": false,
+        "sha256": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07"
+      },
+      {
+        "bytes": 299,
+        "expected": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb",
+        "sameAsPrevious": true,
+        "sha256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65"
+      },
+      {
+        "bytes": 35819,
+        "expected": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "matches": true,
+        "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+        "sameAsPrevious": true,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      }
+    ],
+    "dispatcherBytes": 41966,
+    "dispatcherPath": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+    "dispatcherSHA256": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
+    "finalControllerCommit": "24d4708717a3a6f716d652be77e4e032f4b646ca",
+    "initialControllerCommit": "fbde45f6db15addb78d632673b3b04b85fe364d8",
+    "originalPOCLauncherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "originalPreparationSpecificationSHA256": "05042f64ba82fd0377efce9acaee3fe1a7563de812fe83126176248ace1eb56e",
+    "originalXCTestSHA256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+    "priorMinimalSourceReviewSHA256": "64a60f7e6319c20d17932a72bcbb54a3f73832b381b359a778a08ac6c309da4e",
+    "profileSHA256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
+    "sharedGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "specificationBytes": 6180,
+    "specificationPath": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification.json",
+    "specificationSHA256": "6d8eeca65095d90092dde7413367dd1801f10ba1e12fbb5ea753bce42700a3cd",
+    "successorManifestSHA256": "e4992b6688fede692850cf082011b91a50b39b5c7ebdb84226dbaa563961d34d",
+    "worktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81"
+  },
+  "inputIdentity": {
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "publishedAssetClosureSHA256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "release": "0.2.2026120804",
+    "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "sourceOfExpectedBinaryHashes": "Previously closed official published0804 and donor receipts; reviewer did not repeat binary hashes or network authentication. Future dispatcher checks actual privately consumed copies/slices.",
+    "upstreamManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+  },
+  "nativeDispatcher": "/root",
+  "observations": [
+    {
+      "bytes": 4661,
+      "path": "../simulator-0804-dispatch-observations/derived-successor-source-bindings.json",
+      "sha256": "704b9c3fbad5b0836f544b1aca1705f13459c6f41b025791d9811c5d25155ea5"
+    },
+    {
+      "bytes": 28291,
+      "path": "../simulator-0804-dispatch-observations/frozen-apple-documentation-and-qualification.json",
+      "sha256": "f2c71b87aa12d5aeb5b1b2fd5507650be24f15657aaa302838cec33089a1702c"
+    },
+    {
+      "bytes": 77136,
+      "path": "../simulator-0804-dispatch-observations/frozen-dispatch-source.json",
+      "sha256": "2edd3fb531ac68c9f4014a9e1e35be3d95bba1641a0dd9f2e648bb4f34613c23"
+    },
+    {
+      "bytes": 73125,
+      "path": "../simulator-0804-dispatch-observations/frozen-shared-guard-and-imports.json",
+      "sha256": "e736f67041e996625d4c80d238fc663e93cd6a44c8e0508d703ab523b02529b1"
+    },
+    {
+      "bytes": 68454,
+      "path": "../simulator-0804-dispatch-observations/frozen-successor-delta-and-source-binding.json",
+      "sha256": "ee9fc0bb3b4d5b1c90c3681610eafe3cd7d854a548f68aaf43654de62fae3a66"
+    },
+    {
+      "bytes": 5075,
+      "path": "../simulator-0804-dispatch-observations/frozen-successor-qualification.json",
+      "sha256": "e918ec5e1efa0af264c2ad676fdf05f69eb281f737c3c6fb26b7862f028396bd"
+    },
+    {
+      "bytes": 11692,
+      "path": "../simulator-0804-dispatch-observations/historical-result-format-source.json",
+      "sha256": "5aedbea9b22b985d562e8abe0c387ff1cfadd3527f97c6daa1449f763171d1a6"
+    },
+    {
+      "bytes": 2878,
+      "path": "../simulator-0804-dispatch-observations/initial-dispatch-review-findings.json",
+      "sha256": "5900072b4dc78ca176f4f7b4368ba72dd62cdff90850642e6f19a0f9bb51d2c1"
+    }
+  ],
+  "owner": "/root/upstream_gate",
+  "reviewedAtUTC": "2026-12-08T21:37:59.479983+00:00",
+  "reviewedChecks": [
+    {
+      "check": "Frozen source and minimal manifest delta",
+      "detail": "All nine consumed source hashes match exact final Git blobs and the frozen spec. Eight other consumed files are byte-identical to the initial dispatcher freeze; the successor changes only the controller, its spec hash/correction descriptions and additive source documentation. Original XCTest, baseline0801 manifest/lock and original guard/POC launcher are not changed. The candidate manifest itself changes only the original dependency revision to12384d7, as separately reviewed.",
+      "result": "SOURCE_CONSISTENT"
+    },
+    {
+      "check": "Original published input and cache custody",
+      "detail": "The controller binds the previously authenticated original0804 package/producer/asset closure and original rootfs. It privately copies the two exact artifact-cache ZIPs and a bounded local bare repository after identity reads, rejecting links, external alternates and live lock files; copies are hash checked. It does not copy donor checkout, workspace-state, consumer lock or originHash. Original source/donor inputs and fixed staged files are rechecked at closeout.",
+      "result": "SOURCE_CONSISTENT; ACTUAL_COPY_NOT_RUN"
+    },
+    {
+      "check": "Original resolver and honest network scope",
+      "detail": "The original xcodebuild resolver receives the owned cache, new SourcePackages and explicit same owned DerivedData. A fixed task-local sandbox-exec profile denies network* for its target and inherited descendants and denies writes to donor/baseline paths. Retained installed Apple manual confirms child inheritance and labels sandbox-exec deprecated. No general restriction on pre-existing XPC/system services or later test/guest traffic is claimed. Profile refusal, nested sandbox incompatibility or cache failure stops before device creation; no unsandboxed fallback or new download route is implemented. -skipPackageUpdates alone is not treated as offline enforcement.",
+      "result": "SOURCE_CONSISTENT; ACTUAL_SANDBOX_AND_RESOLVE_NOT_RUN"
+    },
+    {
+      "check": "Actual consumption gates after resolver",
+      "detail": "The original resolver must emit its own version3 lock with sole exact remote pin, generated originHash, clean exact checkout, original manifest and private Git common/alternate/origin paths. The new workspace-state must bind the same dependency and exactly the two official remote artifacts with declared URL/checksum; actual iOS-arm64-simulator static binary bytes are checked. These checks repeat after XCTest and the generated lock must remain unchanged.",
+      "result": "SOURCE_CONSISTENT; ACTUAL_OUTPUTS_NOT_RUN"
+    },
+    {
+      "check": "Single original device/test operation",
+      "detail": "A fresh exact workspace is mandatory. The device is created once with unique owned name, exact installed iPhone17/iOS27 type/runtime, returned unique UDID and absence from the before set. The original bootstatus -b is the one readiness/boot operation. One unchanged90-second XCTest is selected with two compiler jobs, one destination and parallel testing disabled. There is no alternative target, repeated test, reboot, erase or delete.",
+      "result": "SOURCE_CONSISTENT; ACTUAL_DEVICE_AVAILABILITY_NOT_RUN"
+    },
+    {
+      "check": "Ownership, resource limits and cancellation",
+      "detail": "Resolver, readiness and XCTest use unchanged shared guard69c32 and original launcher. Their actual process identity and observed descendants are tracked using PID/start time; the existing bounded cleanup and failure semantics remain. The callback applies campaign cancellation and bounded exact-device storage observations. Parent environment is rebuilt without incidental auth/proxy/signing variables while preserving real HOME. Host CPU/load are observations rather than admission gates. Simulator daemon RSS outside the owned command ancestry is not represented as fully attributed; host memory-pressure monitoring remains the shared-resource safeguard.",
+      "result": "SOURCE_CONSISTENT; ACTUAL_TELEMETRY_NOT_RUN"
+    },
+    {
+      "check": "Failure and bounded cleanup semantics",
+      "detail": "Any original command/guard/input/result failure stops further phases and retains the first failed phase/logs. Failed create can be reconciled only through its unique absent-before name and exact runtime/type/UDID, for shutdown cleanup only. Cleanup neither retries the test nor targets an existing other-owner device. Incomplete process/device/storage cleanup prevents PASS. A separate after-failure donor-input observation is not substituted for missing historical success-path inputs-after.",
+      "result": "SOURCE_CONSISTENT"
+    },
+    {
+      "check": "Current XCTest result and scope oracle",
+      "detail": "The controller requires one Passed current XCTest, exact owned UDID/platform/arm64, one current expected attachment, all11 ordered original passed rows, JIT disabled/unprepared, exact rootfs/kernel/output/exit7/file29-byte/cancel identity, finite row timings in the current result interval and false acceptance flags. Historical0801 summary/attachment/signature paths were read only to confirm original schema compatibility; no old result is admitted for0804. Actual current test binary hash, IOSSIMULATOR metadata, and code-sign display/strict verification are retained only if the future run reaches those stages.",
+      "result": "SOURCE_CONSISTENT; CURRENT0804_RESULT_NOT_RUN"
+    },
+    {
+      "check": "Documentation, qualification and acceptance wording",
+      "detail": "Initial qualification and additive successor explicitly report AST syntax-only preparation, no behavioural tests/native work and pending independent review. This review is source clearance only. All G0/G1/product/security/physical-device/distribution flags remain false. Historical CI183 is limited to its39 explicit unchanged inputs and is not expanded to these later candidate files.",
+      "result": "SOURCE_CONSISTENT"
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": "Independent read-only review of the concrete single-operation dispatcher for the unchanged original 11-row iOS Simulator fixture, exact published SwiptermKit0804. No dispatcher/helper import, behavioural control, resolver, compiler, Simulator creation/boot, XCTest, signature command, download or source/runtime execution was performed by the reviewer."
+}
