@@ -1,0 +1,37 @@
+{
+  "arguments": {
+    "output": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/apk-runtime-sbom-20261208",
+    "repository": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81"
+  },
+  "binaryPayloadOrFullIndexRead": false,
+  "checks": [
+    "Frozen Git/text/hash parity",
+    "Actual 56 + initial 16 + downloaded 40 exact identity sets",
+    "Verbatim DB/query/catalog identity and relationship equality",
+    "Later payload receipt/install-gate/closed-manifest metadata equality",
+    "Historical NOT_DOWNLOADED receipt preserved",
+    "Original input custody and source-recipe evidence references"
+  ],
+  "counts": {
+    "actualDownloadedArchiveBytes": 65581656,
+    "declaredDependencyTokens": 137,
+    "declaredInstalledBytesAllPackages": 189137561,
+    "downloadedAPKPackages": 40,
+    "embeddedRootfsPackages": 16,
+    "exactRetainedRecipeOrigins": 2,
+    "installedAPKPackages": 56,
+    "originCommitGroups": 40,
+    "packagesWithReferencedExactRecipe": 5,
+    "packagesWithoutReferencedExactRecipe": 51,
+    "separateOwnedFixtureGroups": 2,
+    "verbatimLicenseExpressionGroups": 22
+  },
+  "finishedAtUTC": "2026-12-08T20:31:53.741665+00:00",
+  "nativeOrTestOrSignatureOrNetworkExecution": false,
+  "projectionScriptSHA256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae",
+  "schema": 1,
+  "sourceEvidenceGitCommit": "e059cdf1c69c176b98938e343053ac49380461c9",
+  "startedAtUTC": "2026-12-08T20:31:53.394549+00:00",
+  "status": "CLOSED_METADATA_PROJECTION_CREATED",
+  "textInputCount": 32
+}
