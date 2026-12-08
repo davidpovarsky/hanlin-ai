@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:54:18.307333+00:00",
+  "observedAtUTC": "2026-12-08T20:04:35.332424+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -822,7 +822,7 @@
       "kitImmutable": false
     },
     "ordinaryCompatibility0804": {
-      "status": "R5_FETCH_FAILURE_CLOSED_R6_GUARD_SOURCE_ONLY",
+      "status": "R6_SEPARATELY_AUTHORIZED_DISPATCHED_RESULT_PENDING",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -1039,14 +1039,14 @@
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
       "preparedSuccessor": {
         "runID": "compatibility-0804-ff770f81-r6",
-        "status": "SOURCE_FROZEN_INDEPENDENT_REVIEW_IN_PROGRESS",
-        "executionStatus": "NOT_RUN",
-        "runtimeAuthorized": false,
+        "status": "DISPATCHED_PENDING_ACTUAL_OUTCOME",
+        "executionStatus": "DISPATCHED_RESULT_PENDING_REVIEW",
+        "runtimeAuthorized": true,
         "metadataUniqueness": "ALL40_UNIQUE_DIRECT_NAMES_IN28524_RECORDS",
         "independentObservationSHA256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
         "zeroFieldDispositionSHA256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9",
         "alternateProvider": "Only nodejs-current providing nodejs; excluded by original nonrecursive exact-name check",
-        "remaining": "Independent source review, one read-only input/resource preflight and separate root runtime authorization",
+        "remaining": "Actual original runtime result and independent outcome review",
         "originalAPKChanged": false,
         "productAcceptance": false,
         "distributionAllowed": false,
@@ -1058,7 +1058,14 @@
         "sourceReport": "functional-compatibility-source-20261208/fetch-binding-r6/README.md",
         "sourceManifestSHA256": "9d67d5419a72f285edde898253e7eeeecfd663f3e77cdc108affcd41979bec1a",
         "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
-        "sourceInputCount": 12
+        "sourceInputCount": 12,
+        "runtimeAuthorizationScope": "One internal original R6 compatibility fixture only; no product or distribution acceptance",
+        "jobID": "job_c81fb48d6e58",
+        "docsOnlyHeadAtDispatch": "6bc5618a2d97490d2f78b2fb8620fb5bf03eb772",
+        "sourceReviewSHA256": "9e2628f2d128b2cd79c1e13a7510f9c97d5882c894c1489c6510bd53373657ae",
+        "preflightSHA256": "14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14",
+        "reviewRetentionManifestSHA256": "b8b77d627c8f26742078e67fb83c6e727627937e775654742a99cfc6d5bdc4cb",
+        "automaticRetry": false
       }
     },
     "originalUpstreamPocControlsCI": {
