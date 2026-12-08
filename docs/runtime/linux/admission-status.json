@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:40:27.087969+00:00",
+  "observedAtUTC": "2026-12-08T19:43:37.151341+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -1135,6 +1135,22 @@
       "unknownRealityRows": 0,
       "physicalDeviceAcceptance": false,
       "rawIdentifiersPublished": false
+    },
+    "currentSourceOwnershipBeforeR6": {
+      "status": "CURRENT_REFS_AND_EIGHT_CONTRACTS_VERIFIED",
+      "report": "freshness-before-r6-20261208/README.md",
+      "manifestSHA256": "511f857b8bfe47c6b8c5696a51374aff28dd6a59e4e5c4b3d172d45dcff0234b",
+      "heads": {
+        "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+        "miniapps": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+        "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+        "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+      },
+      "miniAppsIncrementalPaths": 5,
+      "miniAppsOverlapPaths": 0,
+      "otherOwnerChangedPaths": 24,
+      "otherOwnerOverlapPaths": 0,
+      "existingReleaseBranchesMutated": false
     }
   }
 }
