@@ -1,0 +1,111 @@
+{
+  "files": [
+    {
+      "bytes": 6181,
+      "path": "compatibility-spec-r6.json",
+      "sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+    },
+    {
+      "bytes": 2374,
+      "path": "consumed-source-identity.json",
+      "sha256": "dbdc2740e8c006f91fb5f24956d760198c671c86a0dde6fdc95487488ae9ce2a"
+    },
+    {
+      "bytes": 3110,
+      "path": "fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+    },
+    {
+      "bytes": 5973,
+      "path": "metadata-custody.json",
+      "sha256": "286dfef2fe76676daae689a2069fd0da4bcf60f416b5e7ceb21634b9aeffe403"
+    },
+    {
+      "bytes": 13884,
+      "path": "original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 295,
+      "path": "owned-process-observation.json",
+      "sha256": "2cdec34aa20c081570d78616c0f2f15e7748b803df3d6f8f3c855b439ad4747c"
+    },
+    {
+      "bytes": 9926,
+      "path": "preflight-script.py",
+      "sha256": "a0463ee3f9e29dc1b04ff3ba04d64f1175f7ad7c2a7bbb08e72bff6ae6058f3a"
+    },
+    {
+      "bytes": 8301,
+      "path": "preflight.json",
+      "sha256": "14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/host-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 67,
+      "path": "raw/host-cpu.stdout",
+      "sha256": "29d75f6f2e5992970aaa7ca8491cc05e6c3cdb2dc12d4cd311768599d7417878"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "raw/memory-pressure.stdout",
+      "sha256": "c10484ed720a021ab1725206ac74d7e4b3cb5d565eb491cac9df310d535d6e05"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/swap-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "path": "raw/swap-after.stdout",
+      "sha256": "17751c5a9600ffd22aba4d9852b952337a231e3d9d70ff27c394f96319d697af"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/swap-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "path": "raw/swap-before.stdout",
+      "sha256": "17751c5a9600ffd22aba4d9852b952337a231e3d9d70ff27c394f96319d697af"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/vm-stat.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1247,
+      "path": "raw/vm-stat.stdout",
+      "sha256": "337a54ea414d3a4b0bb92349111cf9b7ba61d55c8a88b3ef850aac70fe0f667f"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/xcode.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "path": "raw/xcode.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 16,
+      "path": "source-status.txt",
+      "sha256": "486d71421a7dc9fbb6539510c36e93e9ad3492c2796e0eaf90ce59040b740115"
+    }
+  ],
+  "schema": 1,
+  "scope": "One read-only original-input and capacity preflight; no test, compiler, guest, package, network, signature or provider enumeration execution"
+}

@@ -1,0 +1,830 @@
+{
+  "R6RuntimeStatus": "NOT_RUN",
+  "closedAtUTC": "2026-12-08T19:57:58.697896+00:00",
+  "controllerRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS_IN_FROZEN_R6_SOURCE_AND_READ_ONLY_PREFLIGHT",
+  "findings": [],
+  "gitParity": {
+    "allChangedPathsEqualFrozenGit": true,
+    "changedPathCount": 22,
+    "paths": [
+      {
+        "bytes": 80140,
+        "equalsFrozenGit": true,
+        "relative": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+        "sha256": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0"
+      },
+      {
+        "bytes": 28884,
+        "equalsFrozenGit": true,
+        "relative": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+        "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+      },
+      {
+        "bytes": 27399,
+        "equalsFrozenGit": true,
+        "relative": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+        "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+      },
+      {
+        "bytes": 22550,
+        "equalsFrozenGit": true,
+        "relative": "Scripts/Runtime/linux-poc/compatibility_driver.py",
+        "sha256": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2"
+      },
+      {
+        "bytes": 40352,
+        "equalsFrozenGit": true,
+        "relative": "Scripts/Runtime/linux-poc/test_compatibility.py",
+        "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+      },
+      {
+        "bytes": 2546,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/MANIFEST.json",
+        "sha256": "9d67d5419a72f285edde898253e7eeeecfd663f3e77cdc108affcd41979bec1a"
+      },
+      {
+        "bytes": 5696,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/README.md",
+        "sha256": "68ee9e1ce905e06b43ea507c99497c154790c04cdbf008cf845df201be01648b"
+      },
+      {
+        "bytes": 6181,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/compatibility-spec-r6.json",
+        "sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+      },
+      {
+        "bytes": 2452,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/controls-r1/pure-controls.json",
+        "sha256": "cd6e55df5c868aba122d5d8b2a5f51ba976ed385a5d619a7ad7702b6f73c681d"
+      },
+      {
+        "bytes": 1923,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/controls-r1/pure-controls.stderr",
+        "sha256": "a7f285c6643cebe78d7cb7438b9b2ae2abd3d28cf20c06482f307625d6b74506"
+      },
+      {
+        "bytes": 0,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/controls-r1/pure-controls.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 4450,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/derive_fetch_binding.py",
+        "sha256": "64ef81fcd78e04afd706a2fdd5b8a35d9abb1337c394818071635c912baad6cb"
+      },
+      {
+        "bytes": 1085,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/freeze-diff-check.json",
+        "sha256": "7f2ba40f188403fa68e1e28b617c45446ef0d58cdb722de8ce8de3c65a752109"
+      },
+      {
+        "bytes": 352,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/manifest.json",
+        "sha256": "0bb0c7054fb3a18f5044eee373669eb36f88f0e67e87d0cae4455e433f10726c"
+      },
+      {
+        "bytes": 127081,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/observation.json",
+        "sha256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264"
+      },
+      {
+        "bytes": 13652,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/observe_uniqueness.py",
+        "sha256": "d26ec47ebf73480e339201644bd2b24943e25d96c3e3014bd444ff186fba7024"
+      },
+      {
+        "bytes": 10216,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/zero-disposition/dispose_zero_omission.py",
+        "sha256": "d0d460bbbef873cdca869288740bde02a5fe14484f16d2d4a5851503f8ac44d5"
+      },
+      {
+        "bytes": 34624,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/zero-disposition/disposition.json",
+        "sha256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9"
+      },
+      {
+        "bytes": 552,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/zero-disposition/manifest.json",
+        "sha256": "b22b7f95f267529516a2974f3f51068b2c172b3f70d771fbf5124a8da6a8181b"
+      },
+      {
+        "bytes": 2007,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-freeze.json",
+        "sha256": "7c0e2cf62e0de0d163f10fc73761d58ede16ce1be6b6cc4ad82ffcca2924e930"
+      },
+      {
+        "bytes": 1268,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-qualification.json",
+        "sha256": "7b4967187bfa5b18f7fb74de150565f0492f5ae61d28c62e79e45ab328b1063f"
+      },
+      {
+        "bytes": 29185,
+        "equalsFrozenGit": true,
+        "relative": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source.diff",
+        "sha256": "839339f87db7d0c57272f25e752a9542c583d6a4c88c99a564bfce2b1aeceef6"
+      }
+    ],
+    "trackedChangesAtPreflight": false,
+    "untrackedOwnershipMarkerPresent": true
+  },
+  "indexProofParity": [
+    {
+      "archiveEqual": true,
+      "authenticationEqual": true,
+      "plaintextEqual": true,
+      "recordCountEqual": true,
+      "repository": "main"
+    },
+    {
+      "archiveEqual": true,
+      "authenticationEqual": true,
+      "plaintextEqual": true,
+      "recordCountEqual": true,
+      "repository": "community"
+    }
+  ],
+  "limitations": [
+    "R6 native build, guest execution, fetch/download, package verification/install and tool workloads are NOT_RUN at review closure.",
+    "This is an attributed source review and hash-bound evidence comparison, not a new cryptographic signature or independent repetition of mac2's full-index scan.",
+    "Full product, CPython same-process coexistence, physical-device, distribution, license and security gates are not passed by this internal fixture.",
+    "Mutable repository state may differ during a future original apk update. The exact frozen metadata checks must stop that operation rather than choose new packages or retry.",
+    "The first attributed-schema probe used a wrong assumed name key and returned no matching special-case rows; it is retained as a limited read and superseded by the exact requestedBareName read. A tool-runtime reset before an earlier attributed read returned no retained result; the documented bounded replacement read is retained.",
+    "The raw source.diff retains original single-space blank patch-context lines. The owner's source-scoped diff check passed; the whole-evidence trailing-whitespace observation remains unchanged."
+  ],
+  "ownerControls": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures",
+      "test_compatibility.EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate",
+      "test_compatibility.EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request",
+      "test_compatibility.FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape",
+      "test_compatibility.FinalOutcomeTests.test_frozen_spec_rejects_wrong_producer_receipt_guard_and_source_bytes",
+      "test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact"
+    ],
+    "compilerOrGuestOrNetworkOrPackageExecution": false,
+    "cwd": "/workspace/scratch/0eb5500e7ead/compatibility-source",
+    "finishedUTC": "2026-12-08T19:41:30.682087+00:00",
+    "fullSuiteRun": false,
+    "requestedMethods": 11,
+    "returncode": 0,
+    "seconds": 0.2311081659863703,
+    "sourceSHA256": {
+      "Sources/HanlinLinuxUpstreamPOC/main.swift": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0",
+      "compatibility/fetch-name-bindings.json": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+      "compatibility_contract.py": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9",
+      "compatibility_driver.py": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2",
+      "test_compatibility.py": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+    },
+    "startedUTC": "2026-12-08T19:41:30.450981+00:00",
+    "streams": {
+      "stderr": {
+        "bytes": 1923,
+        "sha256": "a7f285c6643cebe78d7cb7438b9b2ae2abd3d28cf20c06482f307625d6b74506"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "parentRevision": "9851ae7dbce0aedfaafd382e0f1ee26c94fb9004",
+  "proofRowParity": [
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "ada-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "bash",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "brotli-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "c-ares",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "ca-certificates",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "git",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "git-init-template",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "hdrhistogram-c",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "icu-data-full",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "icu-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libbz2",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libcurl",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libexpat",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libffi",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libgcc",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libidn2",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libncursesw",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libpanelw",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libpsl",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libstdc++",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "libunistring",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "llhttp",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "mpdecimal",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "ncurses-terminfo-base",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "nghttp2-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [
+        {
+          "allFieldsEqual": true,
+          "declaredToken": "nodejs",
+          "sourceExclusionExact": true
+        }
+      ],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "nodejs",
+      "proofAliasCount": 1,
+      "rawAliasCount": 1,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "npm",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "pcre2",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "py3-pip",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "py3-pip-pyc",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "pyc",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "python3",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "python3-pyc",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "python3-pycache-pyc0",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "readline",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "simdjson",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "simdutf",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "sqlite-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "xz-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    },
+    {
+      "aliasBindings": [],
+      "directCandidateCount": 1,
+      "matchesFinalDisposition": true,
+      "matchesRawAttributedCandidateProjection": true,
+      "name": "zstd-libs",
+      "proofAliasCount": 0,
+      "rawAliasCount": 0,
+      "rawDirectCount": 1
+    }
+  ],
+  "rawObservations": [
+    {
+      "bytes": 18202,
+      "path": "attributed-special-cases-corrected.json",
+      "sha256": "bac8dddd42c1a8232141b40e43a67a119bf02d06ae50b22c6e5ecceb1e9dd336"
+    },
+    {
+      "bytes": 1284,
+      "path": "attributed-special-cases.json",
+      "sha256": "517f7e2b92c87270c0b2d4932e1779c2bf275efe8e89e81dfc6d7376fef45877"
+    },
+    {
+      "bytes": 42255,
+      "path": "attributed-uniqueness-and-disposition.json",
+      "sha256": "a960b9011744340053607057cbdcd3db0d816f8d2fa9210fa01956f8321c2e0c"
+    },
+    {
+      "bytes": 8783,
+      "path": "attributed-uniqueness-schema-read.json",
+      "sha256": "af1be6536925f12a5184f65b4d835d3020dabc9fbd2ac5bcfa68d2a3dc43c1a9"
+    },
+    {
+      "bytes": 15410,
+      "path": "closed-preflight-readback.json",
+      "sha256": "4e1be25dc12b41d3f7df3ebf26f57a23c18dee9ffbb7d979790d9873824aacf9"
+    },
+    {
+      "bytes": 39122,
+      "path": "controls-proof-and-git-parity.json",
+      "sha256": "ff331032311517028ca5977964abaed3db18bc4e63251591fbe84c9ba0f67b27"
+    },
+    {
+      "bytes": 68673,
+      "path": "frozen-r6-source-and-proof.json",
+      "sha256": "1356e0cb6a37006f126ef846618cb517bddd580ef7a57794feb8a201aff4ac5e"
+    },
+    {
+      "bytes": 1638,
+      "path": "single-preflight-execution.json",
+      "sha256": "7243806ffdf95b82ad825c3ec8ad6f8b3809bf214aaa8113d003ffc1e6f79ded"
+    }
+  ],
+  "reviewedDecisions": [
+    {
+      "finding": "The unchanged original default nonrecursive name matcher accepts bare actual package names. R5 name=version arguments failed exact-name matching before the entire fetch loop. R6 changes only those dynamic fetch arguments, after a finite exact identity proof; it adds no recursive selector, provider-ranking policy or dependency resolver.",
+      "originalReference": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+      "sourceSHA256": {
+        "app_fetch.c": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1",
+        "database.c": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4",
+        "package.c": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228",
+        "query.c": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+      },
+      "topic": "Original fetch selector scope"
+    },
+    {
+      "bindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+      "finalDispositionStatus": "UNIQUE_METADATA_BINDING_FOR_ALL40_AFTER_ZERO_SERIALIZER_DISPOSITION",
+      "finding": "The frozen 28,884-byte proof is derived from mac2_inventory's retained complete-index observation and its separate source-backed zero-omission disposition. I compared every one of the 40 finite direct candidate projections, both index metadata groups and the sole alias projection to those attributed receipts, without repeating their 28,524-record enumeration or signatures. Every projection matched.",
+      "initialObservationSHA256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
+      "initialObservationStatusPreserved": "METADATA_BINDING_BLOCKED",
+      "recordCounts": {
+        "community": 22402,
+        "main": 6122
+      },
+      "topic": "Attributed complete-index identity proof",
+      "zeroDispositionSHA256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9"
+    },
+    {
+      "finding": "qualify_fetch_names requires the exact bounded proof SHA, original APK/source/selector/review identities, both full-index bindings and exactly 40 unique actual selected names. Each must have exactly one direct candidate matching original solver version, aarch64, repository, signed-index control checksum and exact integer sizes. Exact URL and record-text identity are required; missing/extra/duplicated/ambiguous or different selections fail before fetch admission.",
+      "topic": "Missing, ambiguous or altered candidate bindings"
+    },
+    {
+      "finding": "Only the already-reviewed original serializer omission of numeric zero is used by unchanged qualify_solver. pyc and python3-pyc omitted installed-size map to their exact authenticated zero values. R6 does not broaden normalization; proof sizes require exact int types, and an explicit false-as-zero negative control rejects.",
+      "topic": "Zero omitted integer semantics"
+    },
+    {
+      "finding": "The one independently observed nodejs-current 26.13.1-r2/community/aarch64 plain nodejs provider is retained in the proof and excluded only by original query.c:738 actual-package-name mismatch. Its exact alternative identity and record hash match the attributed proof. Provider priorities are not used to justify exclusion. This applies only to the frozen default nonrecursive exact-name route.",
+      "topic": "Plain nodejs alias exclusion"
+    },
+    {
+      "finding": "The only Swift delta adds two bounded original SDK copies immediately before the existing fetch gate: the repository file and empty APK_CONFIG. Unique raw labels enter that same phase-bound request. Admission requires exact repository bytes and an empty config; missing, mutated or misplaced captures fail before any new fetch command is admitted. The source control also verifies these captures precede the existing gate and occur exactly once.",
+      "topic": "Immediate original SDK configuration captures"
+    },
+    {
+      "finding": "Admission keeps the original installed-before, actual query stdout and strict add simulation checks. It rechecks unchanged initial DB/world and no payload files, then checks current solver output against the finite proof. verify_fetch_inputs rehashes both full closed index archives, plaintext files and authentication receipts plus the frozen closure. A new immutable receipt binds current run ID, phase SHA, request SHA and query stdout SHA; the admission binds that receipt SHA. Historical R5 output is only derivation context and cannot substitute for the current run.",
+      "topic": "Current-run binding and closed metadata custody"
+    },
+    {
+      "finding": "Pinned query and strict simulation remain byte-identical. Only fetch uses bare names; the following original verify, offline local simulation and install retain exact versioned payload paths and existing byte/hash/size checks. The original index control checksum verification in the downloader is not replaced by whole-file SHA recording. Whole APK payload hashes remain NOT_DOWNLOADED until an actual successful payload stage.",
+      "topic": "Original package integrity and downstream stages"
+    },
+    {
+      "finding": "The fixed 17 command IDs/order, five dynamic IDs, six one-use gates, help-only expected exit1 exceptions and all-other exit0 rule remain unchanged. Original JIT-off/source-built0804 route, two-job build, shared PID/start-time watchdog, cancellation, cleanup, time/output/package/storage/RSS limits and no-retry behavior are preserved. The 12 consumed sources and 11 guest fixtures are frozen and revalidated.",
+      "topic": "Inherited execution and ownership contract"
+    },
+    {
+      "finding": "Reviewed owner raw execution shows exactly 11 focused pure methods passed once: seven new and four affected. There are 44 total test methods; 36 prior method ASTs are unchanged and one old success method is strengthened. No full44 run is claimed, and I reran no tests. New controls cover missing/mutated proof, missing/duplicate/ambiguous bindings, candidate identity/alias/source mismatch, changed/missing complete input files, absent/mutated fresh config and Swift capture placement.",
+      "topic": "Meaningful owner controls"
+    },
+    {
+      "finding": "R5 fetch exit40, R1-R4 first failures, raw stdout/stderr, prior metadata ambiguity receipt and all historical reviews remain immutable. Source review and preflight do not imply that a new runtime operation will succeed: a later repository update can drift and must fail the unchanged exact index gate.",
+      "topic": "Historical custody and limits"
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "reviewerActions": {
+    "archiveUploads": 0,
+    "compilerExecutions": 0,
+    "fullIndexProviderEnumerations": 0,
+    "guestExecutions": 0,
+    "networkDownloads": 0,
+    "packageOperations": 0,
+    "preflightExecutions": 1,
+    "signatureReplays": 0,
+    "sourceEdits": 0,
+    "testExecutions": 0
+  },
+  "runtimeExecutionAuthorizedByThisReceipt": false,
+  "schema": 1,
+  "scope": "Independent source, finite proof, attributed evidence and read-only preflight review for one proposed internal compatibility operation; no R6 runtime acceptance or execution authorization",
+  "singleReadOnlyPreflight": {
+    "bytes": 8301,
+    "capacityRule": "Measured memory/swap/disk envelope; no CPU idle, load or job count gate",
+    "closedMetadataFiles": 23,
+    "consumedControllerFiles": 12,
+    "endedAtUTC": "2026-12-08T19:56:04.711366+00:00",
+    "frameworkEntries": 45,
+    "guestFixtures": 11,
+    "limits": {
+      "build_seconds": 180,
+      "maximum_archive_bytes": 104857600,
+      "maximum_installed_bytes": 314572800,
+      "maximum_new_packages": 64,
+      "outer_seconds": 540,
+      "package_seconds": 180,
+      "root_and_boot_seconds": 45,
+      "stream_bytes": 4194304,
+      "tools_seconds": 90
+    },
+    "manifestSHA256": "852d937ab257ff3a970fe0b80d92bc150e679010f0b14df148eaac8a2120d499",
+    "method": "Reused reviewed read_spec and pairing_driver.verify_original_inputs; only rehashed all23 closed metadata files and proof. Did not call verify_metadata, enumerate full indexes, verify signatures, run a compiler/guest/package/test, or launch the R6 workspace.",
+    "observed": {
+      "capacityDisposition": "GO_RESOURCE_ENVELOPE_ONLY",
+      "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+      "freeDiskBytes": 12456034304,
+      "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+      "memoryPressureFreePercent": 67,
+      "observedOwnedProcesses": [],
+      "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+      "specSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+      "swapObservedGrowthBytes": 0,
+      "workspaceAbsent": true
+    },
+    "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+    "originalSourceFiles": 24,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/preflight.json",
+    "resourceScope": "A live observation, not a resource reservation or runtime authorization; final live dispatch guards remain the executor owner's responsibility.",
+    "result": "READ_ONLY_PREFLIGHT_PASS",
+    "sha256": "14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14",
+    "startedAtUTC": "2026-12-08T19:56:03.779669+00:00",
+    "watchdogLimits": {
+      "maximum_owned_allocated_bytes": 1073741824,
+      "maximum_owned_group_rss_bytes": 2147483648,
+      "minimum_host_free_disk_bytes": 6442450944
+    }
+  },
+  "sourceFilesSHA256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "compatibility/fetch-name-bindings.json": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+    "compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "compatibility_contract.py": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9",
+    "compatibility_driver.py": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "specification": {
+    "bytes": 6181,
+    "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/compatibility-spec-r6.json",
+    "runID": "compatibility-0804-ff770f81-r6",
+    "sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+  },
+  "testAST": {
+    "changedOldNames": [
+      "EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request"
+    ],
+    "newCount": 44,
+    "newNames": [
+      "EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate",
+      "EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields",
+      "EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes",
+      "EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures"
+    ],
+    "previousCount": 37,
+    "unchangedOldCount": 36
+  },
+  "testSourceSHA256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+}

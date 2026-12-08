@@ -1,0 +1,175 @@
+{
+  "attributedProofs": {
+    "initialObservationSHA256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
+    "zeroDispositionSHA256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9"
+  },
+  "bindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+  "closureBytes": 4181,
+  "closureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+  "files": [
+    {
+      "bytes": 10283182,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/APKINDEX",
+      "sha256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86"
+    },
+    {
+      "bytes": 2498430,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/APKINDEX.tar.gz",
+      "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    },
+    {
+      "bytes": 23,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/DESCRIPTION",
+      "sha256": "51ffbdc9dbe790f784180de842b9d463b323c7725efd33e3dbe5a3af9a3591aa"
+    },
+    {
+      "bytes": 2161,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/authentication.json",
+      "sha256": "49374b00974bd5febce1c4c5271817cdb63f88342b64bc008f52ec961efdd09e"
+    },
+    {
+      "bytes": 512,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/index.signature",
+      "sha256": "86496bf6dd5167ade298f1aa35c8b118ed84149ee9c7dd77b63cc186c3454ebb"
+    },
+    {
+      "bytes": 2497684,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/index.signed.gz",
+      "sha256": "11b3fa8ba071424736849fea1d942b3d9151ee33f498e0ff7815a029f8d5d27f"
+    },
+    {
+      "bytes": 0,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "community/verify.stdout",
+      "sha256": "80a53f76c7ed6969dade3b6ee47cdb753162db7c00be625448999d08bae77ed8"
+    },
+    {
+      "bytes": 29876,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "comparison/catalog-invariance.json",
+      "sha256": "767ec37ef1fd3f19cb281ac48b91a6cc6470c241e30f9e5097a6c84859df14ac"
+    },
+    {
+      "bytes": 7185,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "comparison/full-index-delta.json",
+      "sha256": "0918179aa991e758473277874e51cb88a787f2230db166058be4e14b43477d4f"
+    },
+    {
+      "bytes": 2432940,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "main/APKINDEX",
+      "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+    },
+    {
+      "bytes": 539859,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "main/APKINDEX.tar.gz",
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    {
+      "bytes": 23,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "main/DESCRIPTION",
+      "sha256": "11acd0207b1fa136e239c16974c834321bb9587f0126018082a969275f979a5c"
+    },
+    {
+      "bytes": 2280,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "main/authentication.json",
+      "sha256": "f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27"
+    },
+    {
+      "bytes": 1664,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "original-update/apk-update.command.json",
+      "sha256": "57be67199e2ae27c66d59c3cccbbd3b7065c494e5e9a0c9173f62494aa4f8556"
+    },
+    {
+      "bytes": 0,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "original-update/apk-update.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 193,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "original-update/apk-update.stdout",
+      "sha256": "f8e9f0efda26ba0929adf4e8ed1622a669cf06e598d723a0b60962fe21a53899"
+    },
+    {
+      "bytes": 303,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "original-update/cli.admission.json",
+      "sha256": "b696a37361a1f11b2ac0b6a256406366a171adb269c65060c6f815f259c5560a"
+    },
+    {
+      "bytes": 685,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "original-update/indexes.request.json",
+      "sha256": "ed504dcdc9ac54730f5ebe534130c41e8678b9439283e7ba8c6cfc42f2ac3eea"
+    },
+    {
+      "bytes": 13884,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "original-update/inputs-before.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 7582,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "snapshot-origin.json",
+      "sha256": "3cf27cfb09417c69a82e8514389c5dbd94917fcf7651d0256fc16b1a7f8c0335"
+    },
+    {
+      "bytes": 451,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+    },
+    {
+      "bytes": 800,
+      "matchesClosedManifest": true,
+      "noWriteModeBits": true,
+      "path": "trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    }
+  ],
+  "inputRoot": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3",
+  "providerEnumerationRepeated": false,
+  "signatureVerificationRepeated": false
+}
