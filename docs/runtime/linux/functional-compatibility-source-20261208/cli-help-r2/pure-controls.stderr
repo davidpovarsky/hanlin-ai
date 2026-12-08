@@ -1,0 +1,13 @@
+test_qualified_help_and_original_version (test_compatibility.EvidenceAdmissionTests.test_qualified_help_and_original_version) ... ok
+test_exact_known_help_requires_one_and_rejects_other_statuses (test_compatibility.EvidenceAdmissionTests.test_exact_known_help_requires_one_and_rejects_other_statuses) ... ok
+test_help_exit_exception_rejects_relabelled_argv_and_unknown_id (test_compatibility.EvidenceAdmissionTests.test_help_exit_exception_rejects_relabelled_argv_and_unknown_id) ... ok
+test_help_groups_diagnostics_and_option_token_boundaries_are_qualified (test_compatibility.EvidenceAdmissionTests.test_help_groups_diagnostics_and_option_token_boundaries_are_qualified) ... ok
+test_unsupported_original_cli_fails_before_payload (test_compatibility.EvidenceAdmissionTests.test_unsupported_original_cli_fails_before_payload) ... ok
+test_nonzero_timeout_signal_and_nan_duration_cannot_pass (test_compatibility.EvidenceAdmissionTests.test_nonzero_timeout_signal_and_nan_duration_cannot_pass) ... ok
+test_shared_guard_and_original_canonical_modes_remain_byte_exact (test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact) ... ok
+test_canonical_workload_bytes_remain_exact (test_pairing.SpecificationTests.test_canonical_workload_bytes_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK
