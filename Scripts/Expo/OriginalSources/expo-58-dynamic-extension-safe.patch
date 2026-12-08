@@ -1,13 +1,20 @@
 --- a/tools/src/prebuilds/SPMBuild.ts
 +++ b/tools/src/prebuilds/SPMBuild.ts
-@@ -368,6 +368,7 @@
-     '-configuration',
-     buildType,
-     'SKIP_INSTALL=NO',
-+    'APPLICATION_EXTENSION_API_ONLY=YES',
-     ...(containsSwiftTargets ? ['BUILD_LIBRARY_FOR_DISTRIBUTION=YES'] : []),
-     // Mirror Xcode's default project-level preprocessor definitions for each configuration.
-     // SPM targets do NOT inherit these automatically (unlike .xcodeproj targets), so we must
+@@ -377,11 +377,11 @@
+       ? ['GCC_PREPROCESSOR_DEFINITIONS=$(inherited) NDEBUG=1 NS_BLOCK_ASSERTIONS=1']
+       : ['GCC_PREPROCESSOR_DEFINITIONS=$(inherited) DEBUG=1']),
+     'DEBUG_INFORMATION_FORMAT=dwarf-with-dsym',
+-    `OTHER_CFLAGS=$(inherited) ${allCPrefixMaps}${extraIncludeFlags.length > 0 ? ' ' + extraIncludeFlags.join(' ') : ''}`,
+-    `OTHER_CPLUSPLUSFLAGS=$(inherited) ${allCPrefixMaps}${extraIncludeFlags.length > 0 ? ' ' + extraIncludeFlags.join(' ') : ''}`,
++    `OTHER_CFLAGS=$(inherited) -fapplication-extension ${allCPrefixMaps}${extraIncludeFlags.length > 0 ? ' ' + extraIncludeFlags.join(' ') : ''}`,
++    `OTHER_CPLUSPLUSFLAGS=$(inherited) -fapplication-extension ${allCPrefixMaps}${extraIncludeFlags.length > 0 ? ' ' + extraIncludeFlags.join(' ') : ''}`,
+     ...(containsSwiftTargets
+       ? [
+-          `OTHER_SWIFT_FLAGS=$(inherited) ${allSwiftPrefixMaps} ${allXccPrefixMaps}${
++          `OTHER_SWIFT_FLAGS=$(inherited) -application-extension -Xcc -fapplication-extension ${allSwiftPrefixMaps} ${allXccPrefixMaps}${
+             extraIncludeFlags.length > 0
+               ? ' ' + extraIncludeFlags.map((f) => `-Xcc ${f}`).join(' ')
+               : ''
 --- a/packages/expo-modules-core/spm.config.json
 +++ b/packages/expo-modules-core/spm.config.json
 @@ -19,6 +19,7 @@
