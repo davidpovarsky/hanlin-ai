@@ -1,0 +1,91 @@
+--- control01/run_phase.py
++++ control02/controller-metadata04-generation01/run_phase.py
+@@ -2,15 +2,16 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
+-controller=root/"controller";fixture=root/"fixture"
++controller=root/"controller-metadata04-generation01";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+ ap.add_argument("--attempt",choices=["01","02","03","04"],default="01")
+ ap.add_argument("--prepare-result-sha256")
+ args=ap.parse_args()
++assert (args.phase,args.attempt) in {("prepare","04"),("generate","01")},"Only prepare04 or generate01 is in this controller scope"
+ assert cfg["sourceCommit"]=="af437518b474f38bacec7325d0fc888d1b79483c" and cfg["owner"]=="/root/miniapps_share"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
+ for row in cfg["controllerFiles"]:
+--- original27d3/prepare_native.py
++++ control02/controller-metadata04-generation01/prepare_native.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ import json,hashlib,re,datetime,struct,shutil,stat
+ root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
+-fixture=root/"fixture";cfg=json.loads((root/"controller/RUN_CONFIG.json").read_text())
++fixture=root/"fixture";cfg=json.loads((root/"controller-metadata04-generation01/RUN_CONFIG.json").read_text())
+ old=Path("/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01")
+ def sha(path):
+  digest=hashlib.sha256()
+--- control01/RUN_CONFIG.json
++++ control02/controller-metadata04-generation01/RUN_CONFIG.json
+@@ -36,8 +36,8 @@
+     },
+     {
+       "path": "prepare_native.py",
+-      "bytes": 8555,
+-      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3"
++      "bytes": 8579,
++      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+     },
+     {
+       "path": "resource_probe.py",
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 26052,
+-      "sha256": "fdfffc773201cc89ef43131a01002c270cbbed93f788d5fcbaf7551b4425049a"
++      "bytes": 26193,
++      "sha256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+@@ -90,11 +90,29 @@
+     "minimumBytes": 7516192768,
+     "basisOwner": "/root",
+     "componentsGiB": {
+-      "Today": 2,
+-      "VReader": 1,
+-      "CherriSequentialMaximum": 3,
+-      "buffer": 1
++      "GSD": 4,
++      "CherriSigning": 3
+     },
+-    "scope": "Current prospective remaining-growth forecast; raise from fresh owner evidence. Not all components are active. No host reservation."
++    "scope": "Current GSD4GiB and Cherri signing3GiB prospective remaining growth, after original Today and VReader closures. Raise from fresh owner evidence; not a host reservation.",
++    "evidenceRefs": [
++      "Root coordination receipt cb8d167d",
++      "Original inbox msg-3243b2a5b1934222b45d7d472c11f084",
++      "Original inbox msg-172c229b872b409c9608e7c4b485b73e"
++    ]
++  },
++  "controllerScope": {
++    "directory": "controller-metadata04-generation01",
++    "allowedPhaseAttempts": [
++      [
++        "prepare",
++        "04"
++      ],
++      [
++        "generate",
++        "01"
++      ]
++    ],
++    "priorInstalledControllerRetained": true,
++    "nativeBuildAuthorized": false
+   }
+ }

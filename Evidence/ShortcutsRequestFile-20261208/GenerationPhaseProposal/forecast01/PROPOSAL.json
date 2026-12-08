@@ -1,0 +1,90 @@
+{
+  "atUTC": "2026-12-08T05:34:36.392499+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_REVIEW_PROPOSAL_ONLY_NOT_APPLIED",
+  "baseRunnerSHA256": "bcee302cba318f38ed0d41a2956b976ea911ca1a598c735dac5f2d18aeee4bf0",
+  "baseConfigSHA256": "c30002b5d79347a4a5983b5052da8ab7737c4e9b963354631b209f974c988b6f",
+  "currentMacInstalledRunnerSHA256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+  "currentMacInstalledConfigSHA256": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "observedSource": {
+    "prepare04": {
+      "budgetSeconds": 90,
+      "maximumObservedIncrementBytes": 16777216,
+      "requiredNewCopyBytes": 0,
+      "verifiedOriginalExistingFiles": 353,
+      "verifiedExistingBytes": 102045596,
+      "prePostChecks": "Original source/destination bytes and modes; successful output requires353 exact REUSED_EXISTING_IDENTICAL entries."
+    },
+    "generate01": {
+      "budgetSeconds": 30,
+      "currentAdmissionIncrement": "ownAllocationCapBytes - ownAllocatedBytes",
+      "currentAbsoluteCapBytes": 4294967296,
+      "phaseSpecificIncrementPolicy": false,
+      "phaseSpecificGrowthGuard": false,
+      "finalResourceProbe": false,
+      "originalCommand": "/opt/homebrew/bin/xcodegen generate --spec <fixture>/host/project.yml --project <fixture>/host"
+    },
+    "fourteenMiBBoundPresent": false,
+    "sourceAnchors": [
+      {
+        "first": 47,
+        "last": 72,
+        "text": " return prepared[\"sourceCommit\"]==cfg[\"sourceCommit\"]\nassert verify_cached_inputs(),\"Retained exact dependency inputs changed\"\nmetadata_prepare=args.phase==\"prepare\" and args.attempt==\"04\"\nmetadata_policy=cfg.get(\"metadataOnlyPreparation\") if metadata_prepare else None\ndef verify_existing_prepare_copies():\n if not metadata_prepare:return True\n assert metadata_policy[\"phase\"]==\"prepare\" and metadata_policy[\"attempt\"]==\"04\"\n assert metadata_policy[\"maximumIncrementBytes\"]==16*1024**2\n inventory_path=root/metadata_policy[\"inventoryPath\"]\n assert not inventory_path.is_symlink() and sha(inventory_path)==metadata_policy[\"inventorySHA256\"]\n inventory=json.loads(inventory_path.read_text())\n assert inventory[\"sourceCommit\"]==cfg[\"sourceCommit\"] and inventory[\"owner\"]==cfg[\"owner\"]\n assert inventory[\"nativePrepareStarted\"] is False and inventory[\"newCopyBytesRequired\"]==0\n rows=inventory[\"records\"]\n assert len(rows)==metadata_policy[\"expectedFiles\"]==353\n assert sum(row[\"bytes\"] for row in rows)==metadata_policy[\"expectedExistingBytes\"]==102045596\n assert len({row[\"destination\"] for row in rows})==len(rows)\n for row in rows:\n  assert row[\"state\"]==\"EXISTING_BYTE_MODE_IDENTICAL\" and row[\"destinationExists\"] is True\n  destination=Path(row[\"destination\"]);source=Path(row[\"source\"])\n  assert destination.is_relative_to(root) and \"..\" not in destination.parts\n  for path in (source,destination):\n   assert path.is_file() and not path.is_symlink() and path.stat().st_size==row[\"bytes\"]\n   assert path.stat().st_mode & 0o777==row[\"sourceMode\"]\n   assert sha(path)==row[\"sha256\"]\n return True"
+      },
+      {
+        "first": 88,
+        "last": 120,
+        "text": "},indent=2)+\"\\n\")\nown_cap=cfg[\"ownAllocationCapBytes\"];margin=4*1024**3\nmetadata_baseline_bytes=pre[\"ownAllocatedBytes\"] if metadata_prepare else None\nmetadata_increment_bytes=metadata_policy[\"maximumIncrementBytes\"] if metadata_prepare else None\ndef remaining_phase_increment(sample):\n if not metadata_prepare:return own_cap-sample[\"ownAllocatedBytes\"]\n return max(0,metadata_increment_bytes-max(0,sample[\"ownAllocatedBytes\"]-metadata_baseline_bytes))\ndef verify_metadata_growth(sample):\n if metadata_prepare:assert sample[\"ownAllocatedBytes\"]-metadata_baseline_bytes<=metadata_increment_bytes,\"METADATA_PREPARE_16_MIB_GROWTH_CAP\"\nassert pre[\"ownAllocatedBytes\"]<own_cap\nassert pre[\"freeBytes\"] >= remaining_phase_increment(pre)+margin+args.peer_reserve_bytes\nassert pre[\"pressure\"]==1,\"Measured memory pressure is not normal\"\nassert pre[\"availablePagesEstimateBytes\"]>=cfg[\"minimumAvailablePagesEstimateBytes\"],\"Insufficient measured available-page estimate\"\ntime.sleep(1)\nfresh=probe()\n(phase/\"ADMISSION-SECOND.json\").write_text(json.dumps({\n \"owner\":cfg[\"owner\"],\"sourceCommit\":cfg[\"sourceCommit\"],\"phase\":args.phase,\n \"attempt\":args.attempt,\"recordedAtUTC\":now(),\"sample\":fresh,\n \"peerReserveBytes\":args.peer_reserve_bytes,\"ownCapBytes\":cfg[\"ownAllocationCapBytes\"],\n \"minimumMarginBytes\":4*1024**3\n},indent=2)+\"\\n\")\nassert fresh[\"ownAllocatedBytes\"]<own_cap\nverify_metadata_growth(fresh)\nassert fresh[\"freeBytes\"] >= remaining_phase_increment(fresh)+margin+args.peer_reserve_bytes\nassert fresh[\"pressure\"]==1,\"Second admission memory pressure\"\nassert fresh[\"availablePagesEstimateBytes\"]>=cfg[\"minimumAvailablePagesEstimateBytes\"],\"Second admission available-page estimate\"\nswap_growth=(fresh[\"swapouts\"]-pre[\"swapouts\"])*fresh[\"pageSize\"]\nassert swap_growth<=64*1024**2,\"Active swap-out burst exceeds bounded admission\"\n(phase/\"PREFLIGHT.json\").write_text(json.dumps({\"first\":pre,\"second\":fresh,\"swapoutGrowthBytes\":swap_growth,\"peerReserveBytes\":args.peer_reserve_bytes,\"ownCapBytes\":own_cap,\"minimumMarginBytes\":margin,\"metadataOnlyPreparation\":metadata_prepare,\"metadataBaselineBytes\":metadata_baseline_bytes,\"metadataIncrementCapBytes\":metadata_increment_bytes,\"admittedRemainingIncrementBytes\":remaining_phase_increment(fresh)},indent=2)+\"\\n\")\nxcode=\"/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild\"\ncommon=[xcode,\"-project\",str(fixture/\"host/HanlinRequestFileLab.xcodeproj\"),\"-scheme\",\"HanlinRequestFileLab\",\"-configuration\",\"Debug\",\"-derivedDataPath\",str(root/\"xcode-derived\"),\"-disableAutomaticPackageResolution\",\"-skipPackageUpdates\",\"-jobs\",\"1\",\"CODE_SIGNING_ALLOWED=NO\",\"ENABLE_TESTABILITY=YES\",\"COMPILER_INDEX_STORE_ENABLE=NO\",\"LD_GENERATE_MAP_FILE=YES\",\"ARCHS=arm64\"]\nif args.phase==\"prepare\":argv=[sys.executable,str(controller/\"prepare_native.py\")];cwd=root;budget=90\nelif args.phase==\"generate\":"
+      },
+      {
+        "first": 124,
+        "last": 130,
+        "text": " assert cfg[\"nativeBuildAuthorized\"] is True,\"Native build remains unadmitted\"\n assert (root/\"PREPARED_INPUTS.json\").exists() and (fixture/\"host/HanlinRequestFileLab.xcodeproj\").exists()\n argv=[common[0],\"build-for-testing\",*common[1:],\"-sdk\",\"iphonesimulator\",\"-destination\",\"generic/platform=iOS Simulator\",\"-resultBundlePath\",str(phase/\"Build.xcresult\")];cwd=fixture/\"host\";budget=600\nelse:\n assert cfg[\"nativeBuildAuthorized\"] is True,\"Native test remains unadmitted\"\n assert args.device_id,\"No implicit device ownership\"\n lease=json.loads((root/\"DEVICE_HANDOFF.json\").read_text())"
+      },
+      {
+        "first": 169,
+        "last": 183,
+        "text": "    if metadata_prepare:assert measure[\"freeBytes\"]>=remaining_phase_increment(measure)+margin+args.peer_reserve_bytes,\"METADATA_REMAINING_INCREMENT_MARGIN\"\n    assert measure[\"freeBytes\"]>=margin+args.peer_reserve_bytes,\"OS_AND_PEER_MARGIN\"\n    assert measure[\"pressure\"]==1,\"MEMORY_PRESSURE\"\n    assert measure[\"observedOwnCompilerAndGroupRSSBytes\"]<=cfg[\"maximumObservedOwnGroupRSSBytes\"],\"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP\"\n    assert (measure[\"swapouts\"]-fresh[\"swapouts\"])*measure[\"pageSize\"]<=64*1024**2,\"ACTIVE_SWAPOUT_GROWTH\"\n   except BaseException as exc:\n    errors.append(type(exc).__name__+\": \"+str(exc))\n    if not abort_sent:guardian.stdin.write(b\"ABORT\\n\");guardian.stdin.flush();abort_sent=True\n   next_probe=clock()+2\n  if not armed and clock()-start>2:\n   errors.append(\"Guardian arm acknowledgement exceeded2s\")\n   if not abort_sent:guardian.stdin.write(b\"ABORT\\n\");guardian.stdin.flush();abort_sent=True\n  if clock()>start+budget+10:\n   errors.append(\"Guardian completion observation exceeded budget+10s\");break\n tail,stderr=guardian.communicate(timeout=5)"
+      },
+      {
+        "first": 216,
+        "last": 250,
+        "text": " for row in json.loads((fixture/\"FIXTURE_COMPLETE_MANIFEST.json\").read_text())[\"files\"]:\n  p=fixture/row[\"path\"];source_ok=source_ok and sha(p)==row[\"sha256\"]\n cached_ok=False\n try:cached_ok=(root/\"PREPARED_INPUTS.json\").exists() and verify_cached_inputs()\n except BaseException as exc:errors.append(\"Cached dependency verification: \"+str(exc))\n metadata_postflight_ok=not metadata_prepare\n metadata_prepared_sha=None;metadata_reused_copy_count=None\n if metadata_prepare:\n  try:\n   assert verify_existing_prepare_copies()\n   inventory=json.loads((root/metadata_policy[\"inventoryPath\"]).read_text())\n   expected={row[\"destination\"]:row[\"sha256\"] for row in inventory[\"records\"]}\n   prepared_path=root/\"PREPARED_INPUTS.json\"\n   prepared=json.loads(prepared_path.read_text())\n   actions=prepared[\"copyActions\"]\n   assert len(actions)==len(expected)==353\n   assert {row[\"path\"] for row in actions}==set(expected)\n   for action in actions:\n    assert action[\"action\"]==\"REUSED_EXISTING_IDENTICAL\",\"Unexpected artifact copy in metadata-only phase\"\n    assert action[\"sha256\"]==expected[action[\"path\"]]\n   metadata_prepared_sha=sha(prepared_path);metadata_reused_copy_count=len(actions)\n   post=probe();resources.append(post)\n   assert post[\"ownAllocatedBytes\"]<=own_cap,\"POSTFLIGHT_OWN_ALLOCATION_CAP\"\n   verify_metadata_growth(post)\n   assert post[\"freeBytes\"]>=remaining_phase_increment(post)+margin+args.peer_reserve_bytes,\"POSTFLIGHT_METADATA_MARGIN\"\n   assert post[\"pressure\"]==1,\"POSTFLIGHT_MEMORY_PRESSURE\"\n   assert post[\"availablePagesEstimateBytes\"]>=cfg[\"minimumAvailablePagesEstimateBytes\"],\"POSTFLIGHT_AVAILABLE_RAM\"\n   assert post[\"observedOwnCompilerAndGroupRSSBytes\"]<=cfg[\"maximumObservedOwnGroupRSSBytes\"],\"POSTFLIGHT_OWN_RSS_CAP\"\n   assert (post[\"swapouts\"]-fresh[\"swapouts\"])*post[\"pageSize\"]<=64*1024**2,\"POSTFLIGHT_SWAPOUT_GROWTH\"\n   metadata_postflight_ok=True\n  except BaseException as exc:errors.append(\"Metadata preparation postflight: \"+type(exc).__name__+\": \"+str(exc))\n final={\"attempt\":args.attempt,\"externalLookupIdentitySHA256\":sha(fixture/\"provenance/EXTERNAL_LOOKUP_IDENTITY.json\"),\"sourceManifestSHA256\":sha(fixture/\"SOURCE_MANIFEST.json\"),\"cachedInputsUnchanged\":cached_ok,\"owner\":cfg[\"owner\"],\"sourceCommit\":cfg[\"sourceCommit\"],\"fixtureManifestSHA256\":cfg[\"fixtureManifestSHA256\"],\"phase\":args.phase,\"runUUID\":run,\"argv\":argv,\"taskLocalEnvironment\":{\"DEVELOPER_DIR\":env[\"DEVELOPER_DIR\"],\"SWIFTC_MAXIMUM_DETERMINISM\":\"1\",\"NSUnbufferedIO\":\"YES\"},\"startedClock\":start,\"finishedAtUTC\":now(),\"elapsedSeconds\":clock()-start,\"guardianExit\":guardian.returncode if guardian else None,\"guardianResult\":result,\"ownGroupObserved\":observed,\"guardianGroupObserved\":guardian_group,\"privateSpecRemoved\":spec_removed,\"metadataOnlyPreparation\":metadata_prepare,\"metadataBaselineBytes\":metadata_baseline_bytes,\"metadataIncrementCapBytes\":metadata_increment_bytes,\"metadataPostflightPassed\":metadata_postflight_ok,\"metadataPreparedInputsSHA256\":metadata_prepared_sha,\"metadataReusedCopyCount\":metadata_reused_copy_count,\"events\":records,\"resourceSamples\":resources,\"errors\":errors,\"originalSourceUnchanged\":source_ok,\"nativeTestsExecuted\":\"NOT_YET_RECONCILED\" if args.phase==\"test\" else 0}\n final[\"status\"]=\"PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW\" if guardian and guardian.returncode==0 and result and result.get(\"childReturnCode\")==0 and result.get(\"status\")==\"CHILD_FINISHED_GROUP_ABSENT\" and result.get(\"finalGroupState\")==\"ABSENT_ESRCH\" and result.get(\"terminationReason\") is None and not result.get(\"signals\") and not result.get(\"error\") and (args.phase!=\"build\" or (result.get(\"compilerWorkers\",{}).get(\"finalStatus\")==\"NO_OWN_COMPILER_WORKERS\" and not result.get(\"compilerWorkers\",{}).get(\"unknown\") and not result.get(\"compilerWorkers\",{}).get(\"errors\") and not result.get(\"compilerWorkers\",{}).get(\"signals\"))) and observed==\"ABSENT_ESRCH\" and guardian_group==\"ABSENT_ESRCH\" and spec_removed and source_ok and cached_ok and metadata_postflight_ok and not errors else \"PHASE_FAILED_OR_BLOCKED\"\n (phase/\"RESULT.json\").write_text(json.dumps(final,indent=2)+\"\\n\")\n print(json.dumps({\"phase\":args.phase,\"status\":final[\"status\"],\"resultPath\":str(phase/\"RESULT.json\"),\"resultSHA256\":sha(phase/\"RESULT.json\"),\"guardianResult\":result,\"errors\":errors}),flush=True)"
+      }
+    ]
+  },
+  "proposedMinimalDelta": [
+    "Keep existing prepare04 policy and every assertion unchanged. Add a projectOnlyGeneration policy that applies only to phase generate/attempt01, with an explicit 16MiB observed incremental bound.",
+    "Gate bounded generation on the actual accepted prepare04 RESULT and exact PREPARED_INPUTS/derived consumer binding, using real hashes obtained only after that preparation succeeds. A missing, stale or failed receipt blocks generation; no placeholder receipt is valid.",
+    "Reuse the existing353 source/destination byte-and-mode verifier and original80 external header/lookup verifier before and after generation. Preserve archive/module/resource/source identity checks; no producer copy or dependency resolution is planned in generation.",
+    "Require the first project output to be absent. Keep the original XcodeGen command, fixture source and thirty-second guardian budget. Generated project files are the only planned new product; no compiler/test/device permission is added.",
+    "Use an explicit selected phase budget in remaining_phase_increment: remaining16MiB for metadata preparation or project-only generation, and the original ownCap-minus-currentAllocation branch for other phases. Retain the absolute4GiB cap in every phase.",
+    "Enforce phase allocation growth against the first actual ownAllocatedBytes sample during the existing monitor and a required final resource sample; retain the original OS plus peer margin and subtract only actually observed own growth from the phase remainder.",
+    "Apply the same paired pressure1, minimum available RAM2.5GiB, swapout-growth64MiB, measured own RSS2GiB, source/cache checks, strict child/guardian/worker closure and private-spec retention rules. Include final growth and unchanged-input verification in the phase success predicate.",
+    "Record phaseBudgetKind, admittedIncrementBytes, actual baseline/final allocated bytes and sampled growth in the receipt. Preserve historical metadata-only fields for previous receipts; do not label generation as an executed preparation."
+  ],
+  "budgetBasis": {
+    "generate16MiB": "Conservative proposed admission forecast plus a sampled enforced bound; no run of this exact generation has measured its actual growth yet.",
+    "notClaimed": [
+      "14MiB measured generation",
+      "instantaneous filesystem quota",
+      "native product or runtime acceptance",
+      "total-store allocation bound"
+    ],
+    "peerReserve": "Separate from own phase increment. The existing13GiB config floor remains unchanged unless root binds a successor to current authenticated owner forecasts; this proposal does not reduce it.",
+    "absoluteOwnCapBytes": 4294967296,
+    "osMarginBytes": 4294967296,
+    "minimumAvailableRAMBytes": 2684354560
+  },
+  "implementationState": {
+    "sourceControllersChanged": 0,
+    "MacWrites": 0,
+    "prepareDispatches": 0,
+    "generationDispatches": 0,
+    "buildAuthorized": false,
+    "testAuthorized": false,
+    "deviceActions": 0
+  },
+  "nextReview": "Root may authorize the narrow source successor after inspecting this proposal; no live controller or GCP controller candidate has been changed by this receipt."
+}

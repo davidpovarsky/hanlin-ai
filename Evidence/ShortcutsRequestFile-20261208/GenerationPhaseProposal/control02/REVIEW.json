@@ -1,0 +1,40 @@
+{
+  "atUTC": "2026-12-08T05:55:47.909723+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_RUN",
+  "parentRunnerSHA256": "fdfffc773201cc89ef43131a01002c270cbbed93f788d5fcbaf7551b4425049a",
+  "runnerSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "configSHA256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+  "prepareSHA256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+  "originalPrepareSHA256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3",
+  "runnerNamespaceAndCLIReverseExact": true,
+  "prepareOnlyConfigLiteralReverseExact": true,
+  "configProvenanceAndBindingsReverseExact": true,
+  "ASTParsedOnly": true,
+  "newMacControllerDirectory": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01",
+  "originalInstalledControllerMustRemain": [
+    "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+    "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35"
+  ],
+  "helperReuse": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-control04/controller/owned_workers.py",
+      "path": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native-plan/af437518-reuse-attempt01/controller/phase_guard.py",
+      "path": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native-plan/af437518-reuse-attempt01/controller/resource_probe.py",
+      "path": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    }
+  ],
+  "unchangedPolicy": "Generation16MiB sampled/final cap; exact accepted prepare04 receipt;353+80 pre/post;three original generator outputs;absolute4GiB/RAM2.5/OS4/peer7;original guardian/timeouts and nativeBuildAuthorized=false. No command/SDK/test/source-body changes.",
+  "artifactCopies": "GCP source/controller copies only; no Mac product/input copy.",
+  "nativeExecutions": 0,
+  "MacWrites": 0
+}

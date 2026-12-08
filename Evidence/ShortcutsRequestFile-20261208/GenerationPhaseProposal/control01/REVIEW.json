@@ -1,0 +1,31 @@
+{
+  "atUTC": "2026-12-08T05:51:12.833182+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NOT_INSTALLED_NOT_EXECUTED",
+  "baseRunnerSHA256": "bcee302cba318f38ed0d41a2956b976ea911ca1a598c735dac5f2d18aeee4bf0",
+  "baseConfigSHA256": "c30002b5d79347a4a5983b5052da8ab7737c4e9b963354631b209f974c988b6f",
+  "runnerSHA256": "fdfffc773201cc89ef43131a01002c270cbbed93f788d5fcbaf7551b4425049a",
+  "configSHA256": "fddcbe23060f945fa9f118a60493a4f1591df08a54a0f9d91619c12ebb88f3e1",
+  "patchSHA256": "95f7ebd23b326239a59a9540158c361aa77c69c13becd9606dfc3bcf62d31bcf",
+  "sourceSyntaxASTParsed": true,
+  "allReplacementsReverseByteIdentical": true,
+  "configReverseByteIdentical": true,
+  "productChanges": 0,
+  "MacWrites": 0,
+  "nativeDispatches": 0,
+  "measureProposalSHA256": "576183cf3ad223b7fac791a5da4de952fab1a376989c434afed4eddf4f6e5747",
+  "runtimeQualification": "NOT_RUN",
+  "preserved": {
+    "originalFixture": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+    "originalSourceManifest": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+    "originalCommand": "xcodegen generate --spec <unchanged> --project <unchanged>",
+    "generationSeconds": 30,
+    "preparationSeconds": 90,
+    "absoluteOwnCapBytes": 4294967296,
+    "minimumAvailableRAMBytes": 2684354560,
+    "OSMarginBytes": 4294967296,
+    "nativeBuildAuthorized": false
+  },
+  "futureControllerInvocation": "run_phase.py --phase generate --attempt 01 --peer-reserve-bytes <fresh at least7GiB> --prepare-result-sha256 <actual root-reviewed prepare04 RESULT hash>",
+  "hardLimits": "Observed allocation growth only; neither global quota nor instantaneous allocation proof. Project file set and final resource sample are required in addition to unchanged source/cache and strict guardian closure."
+}

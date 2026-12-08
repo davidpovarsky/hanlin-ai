@@ -1,0 +1,67 @@
+{
+  "scope": "Historical original XcodeGen measured comparison, not current native11 acceptance or guaranteed upper bound",
+  "originalReceipts": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-generation-observer03/execution-generate-observer03/RESULT.json",
+      "sha256": "3e435991710020237735fe53f9e82ebce34188024830ff640ad027b1f8370cb1"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-generation-observer03/execution-generate-observer03/PREFLIGHT.json",
+      "sha256": "95e1d136ca49a129763dd21cd23eb3b5723ba04df231edc129b877c79807cec0"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-generation-observer03/execution-generate-observer03/POSTFLIGHT-AND-GENERATED-PROJECT.json",
+      "sha256": "6278a096f387d5c58a78fbcae2bbe2219eee3120bcebadf6eabe32f6b8e64b08"
+    }
+  ],
+  "originalNativeSeconds": 0.25366499996744096,
+  "allocatedFirstBytes": 101703680,
+  "allocatedSecondBytes": 101707776,
+  "allocatedPostflightBytes": 101789696,
+  "observedIncrementFromFirstBytes": 86016,
+  "observedIncrementFromSecondBytes": 81920,
+  "originalProjectOutputs": [
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "fixture-lookup02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "originalProjectOutputBytes": 42355,
+  "shapeComparison": {
+    "lower": {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/host/project.yml",
+      "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+      "bytes": 10947,
+      "targets": 2,
+      "schemes": 1,
+      "testFileReferences": 1,
+      "dependencyKind": "prebuilt original framework"
+    },
+    "requestFile": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native-plan/af437518-reuse-attempt01/prepare02-source-proposal/fixture/host/project.yml",
+      "sha256": "ba33f1238da6151a0ab1dd23677296a2b1244669643275e57ceed22122dac293",
+      "bytes": 11219,
+      "targets": 2,
+      "schemes": 1,
+      "testFileReferences": 2,
+      "dependencyKind": "one local Swift package product referenced by both targets"
+    },
+    "notEqual": "The target names, source-file references and local package declaration differ. No output hash or runtime result is transferred from lower19 to native11."
+  },
+  "proposedObservedIncrementCapBytes": 16777216,
+  "ratioToObservedLowerGrowth": 195.04761904761904,
+  "enforcement": "Admission forecast only; sampled phase allocation cap and final allocation/resource check are required. Absolute own4GiB and every original memory/swap/ownership/source/closure guard remain.",
+  "rawReceiptLimitation": "POSTFLIGHT6278 has a preserved numeric-PID metadata flaw corrected separately by its owner1ce4c615. This estimate uses only its unchanged raw allocation sample and generated-file records, not the flawed closure array as fresh identity proof.",
+  "noNewMeasurementRun": true
+}

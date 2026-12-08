@@ -1,0 +1,157 @@
+{
+  "cachedInputsUnchanged": true,
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixtureManifestSHA256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+  "phase": "generate",
+  "runUUID": "bcff5676-100a-4058-bb18-2915d38f74a8",
+  "argv": [
+    "/opt/homebrew/bin/xcodegen",
+    "generate",
+    "--spec",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-lookup02/host/project.yml",
+    "--project",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-lookup02/host"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 391218.076406,
+  "finishedAtUTC": "2026-12-08T04:33:50.726522+00:00",
+  "elapsedSeconds": 0.5579649999854155,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/presentation_sdk",
+    "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+    "phase": "generate",
+    "runUUID": "bcff5676-100a-4058-bb18-2915d38f74a8",
+    "guardianPID": 70381,
+    "parentPID": 70366,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 391248.076406,
+    "startClock": 391218.076406,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 391218.10549,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 391218.329885,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 70383,
+    "targetPGID": 70383,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T04:33:50.422449+00:00",
+    "elapsedSeconds": 0.25366499996744096
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "privateSpecRemoved": true,
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "bcff5676-100a-4058-bb18-2915d38f74a8",
+      "atUTC": "2026-12-08T04:33:50.195912+00:00",
+      "clock": 391218.103641,
+      "deadlineClock": 391248.076406,
+      "guardianPID": 70381
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "bcff5676-100a-4058-bb18-2915d38f74a8",
+      "atUTC": "2026-12-08T04:33:50.197825+00:00",
+      "clock": 391218.105436,
+      "pid": 70383,
+      "pgid": 70383
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "bcff5676-100a-4058-bb18-2915d38f74a8",
+      "atUTC": "2026-12-08T04:33:50.422486+00:00",
+      "clock": 391218.330083,
+      "report": {
+        "owner": "/root/presentation_sdk",
+        "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+        "phase": "generate",
+        "runUUID": "bcff5676-100a-4058-bb18-2915d38f74a8",
+        "guardianPID": 70381,
+        "parentPID": 70366,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 391248.076406,
+        "startClock": 391218.076406,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 391218.10549,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 391218.329885,
+            "childReturnCode": 0
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 70383,
+        "targetPGID": 70383,
+        "childReturnCode": 0,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T04:33:50.422449+00:00",
+        "elapsedSeconds": 0.25366499996744096
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T04:33:50.253542+00:00",
+      "ownAllocatedBytes": 101732352,
+      "ownFiles": 650,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 24502562816,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4900.69M  free = 1243.31M  (encrypted)",
+      "swapouts": 23649002,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8374.\nPages active:                                 266412.\nPages inactive:                               264948.\nPages speculative:                               434.\nPages throttled:                                   0.\nPages wired down:                             285907.\nPages purgeable:                                3998.\n\"Translation faults\":                    24459756825.\nPages copy-on-write:                       571406417.\nPages zero filled:                       14882652735.\nPages reactivated:                         951711270.\nPages purged:                               62133356.\nFile-backed pages:                            196160.\nAnonymous pages:                              335634.\nPages stored in compressor:                   563670.\nPages occupied by compressor:                 188973.\nDecompressions:                            992693876.\nCompressions:                             1392083994.\nPageins:                                   780588661.\nPageouts:                                    3059755.\nSwapins:                                    19438432.\nSwapouts:                                   23649002.\n",
+      "uid": 501,
+      "uidProcesses": 1794,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 872,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4478107648,
+      "globalProcesses": 1995,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 2005,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates.",
+      "boundedProbeProgress": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":2.7e-05}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.010357}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.010375}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.01039}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.010424}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.013303}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.013336}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.01558}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.015615}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.018006}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.018418}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.020654}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.020728}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.05947}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.059499}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.06201}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.062035}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.067635}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.067841}\n"
+    }
+  ],
+  "errors": [],
+  "originalSourceUnchanged": true,
+  "nativeTestsExecuted": 0,
+  "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
+}
