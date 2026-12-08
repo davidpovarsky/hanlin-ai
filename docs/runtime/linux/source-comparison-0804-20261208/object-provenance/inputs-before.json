@@ -1,0 +1,220 @@
+{
+  "archives": [
+    {
+      "bytes": 24432993,
+      "ctimeNs": 1796741335691090289,
+      "device": 16777232,
+      "inode": 130788756,
+      "mtimeNs": 1796741335691060330,
+      "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+      "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757"
+    },
+    {
+      "bytes": 24422555,
+      "ctimeNs": 1796737644657848300,
+      "device": 16777232,
+      "inode": 130502447,
+      "mtimeNs": 1796737554418855273,
+      "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8"
+    },
+    {
+      "bytes": 30842556,
+      "ctimeNs": 1796741335731398137,
+      "device": 16777232,
+      "inode": 130788757,
+      "mtimeNs": 1796741335731370429,
+      "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwiptermKernel.xcframework.zip",
+      "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b"
+    },
+    {
+      "bytes": 30842714,
+      "ctimeNs": 1796737644657861675,
+      "device": 16777232,
+      "inode": 130502448,
+      "mtimeNs": 1796737554494128480,
+      "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    }
+  ],
+  "at": "2026-12-08T17:32:04.050084+00:00",
+  "parserSHA256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5",
+  "reportSHA256": "a3446808c4f9e0963e2d4fc9bef7e8c1e41063aa0528dd68f7102a48139c6783",
+  "stagedObjects": [
+    {
+      "arMemberPath": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+      "arSHA256": "1c0d2f1c96e90e39da22f18368d66c5c943fbfae630476150fc8b38bb5e078e7",
+      "container": {
+        "kind": "local",
+        "library": "LibSwipterm",
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+        "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757",
+        "sizeBytes": 24432993
+      },
+      "embeddedLLVMCommandLine": [
+        {
+          "bytes": 518,
+          "literalTokens": [
+            "-cc1",
+            "-triple",
+            "arm64-apple-macosx14.0.0",
+            "-emit-obj",
+            "-disable-llvm-passes",
+            "-fobjc-msgsend-selector-stubs",
+            "-fno-sized-deallocation",
+            "-target-sdk-version=27.0",
+            "-fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+            "-fvisibility-inlines-hidden-static-local-var",
+            "-fno-modulemap-allow-subdirectory-search",
+            "-fdefine-target-os-macros",
+            "-fno-assume-unique-vtables",
+            "-fno-modulemap-allow-subdirectory-search",
+            "-ffp-contract=on",
+            "-fno-rounding-math",
+            "-target-abi",
+            "darwinpcs"
+          ],
+          "rawPath": "raw/local-LibSwipterm-000005.o.llvm-cmdline.bin",
+          "section": "__LLVM,__cmdline",
+          "sha256": "e4351ff0e0c488fb810ef0bf2731fa0d27786aa9c0cc3645e43fa7f800d0b902",
+          "status": "LITERAL_NUL_SEPARATED_UTF8"
+        }
+      ],
+      "library": "LibSwipterm",
+      "member": "000005.o",
+      "memberIndex": 7,
+      "objectBytes": 157008,
+      "objectPath": "/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/local-LibSwipterm-000005.o",
+      "objectSHA256": "759ff3a550d18039c06bafdd2aa9aefadd55ab4c39c41e9470b3aa1b0a886b1d",
+      "platform": "macos-arm64",
+      "side": "local"
+    },
+    {
+      "arMemberPath": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+      "arSHA256": "1c0d2f1c96e90e39da22f18368d66c5c943fbfae630476150fc8b38bb5e078e7",
+      "container": {
+        "kind": "local",
+        "library": "LibSwipterm",
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+        "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757",
+        "sizeBytes": 24432993
+      },
+      "embeddedLLVMCommandLine": [],
+      "library": "LibSwipterm",
+      "member": "machine.c.o",
+      "memberIndex": 26,
+      "objectBytes": 133384,
+      "objectPath": "/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/local-LibSwipterm-machine.c.o",
+      "objectSHA256": "cb49604e0dbf0ef3d271503cd22eb837fadf481d0326eba14ccd76c787b7fcdb",
+      "platform": "macos-arm64",
+      "side": "local"
+    },
+    {
+      "arMemberPath": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+      "arSHA256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+      "container": {
+        "kind": "published0804",
+        "library": "LibSwipterm",
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+        "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "sizeBytes": 24422555
+      },
+      "embeddedLLVMCommandLine": [
+        {
+          "bytes": 386,
+          "literalTokens": [
+            "-cc1",
+            "-triple",
+            "arm64-apple-macosx14.0.0",
+            "-emit-obj",
+            "-disable-llvm-passes",
+            "-fobjc-msgsend-selector-stubs",
+            "-fno-sized-deallocation",
+            "-target-sdk-version=26.5",
+            "-fvisibility-inlines-hidden-static-local-var",
+            "-fno-modulemap-allow-subdirectory-search",
+            "-fdefine-target-os-macros",
+            "-fno-assume-unique-vtables",
+            "-fno-modulemap-allow-subdirectory-search",
+            "-ffp-contract=on",
+            "-fno-rounding-math",
+            "-target-abi",
+            "darwinpcs"
+          ],
+          "rawPath": "raw/published-LibSwipterm-000005.o.llvm-cmdline.bin",
+          "section": "__LLVM,__cmdline",
+          "sha256": "5b0668490d601ded4330debb254c95a1f730e5c3659e31ddbe1506ab0fc4ebcb",
+          "status": "LITERAL_NUL_SEPARATED_UTF8"
+        }
+      ],
+      "library": "LibSwipterm",
+      "member": "000005.o",
+      "memberIndex": 7,
+      "objectBytes": 156624,
+      "objectPath": "/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/published-LibSwipterm-000005.o",
+      "objectSHA256": "09ebbfd9c4dee1b07c9595b30437cf0ff0371202f5184fb21d5ed4ba198b1f0e",
+      "platform": "macos-arm64",
+      "side": "published"
+    },
+    {
+      "arMemberPath": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+      "arSHA256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+      "container": {
+        "kind": "published0804",
+        "library": "LibSwipterm",
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+        "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "sizeBytes": 24422555
+      },
+      "embeddedLLVMCommandLine": [],
+      "library": "LibSwipterm",
+      "member": "machine.c.o",
+      "memberIndex": 26,
+      "objectBytes": 133184,
+      "objectPath": "/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/published-LibSwipterm-machine.c.o",
+      "objectSHA256": "cc0ace240ff9c6a1cd9ba7d27f5a77735516894ef4d4fa4599483cdafaa17d65",
+      "platform": "macos-arm64",
+      "side": "published"
+    },
+    {
+      "arMemberPath": "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel",
+      "arSHA256": "90f4d0e1144a9b5c0d202ebf0ea643626ce9ca94ae9d0422b76b218094c92d41",
+      "container": {
+        "kind": "local",
+        "library": "LibSwiptermKernel",
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwiptermKernel.xcframework.zip",
+        "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b",
+        "sizeBytes": 30842556
+      },
+      "embeddedLLVMCommandLine": [],
+      "library": "LibSwiptermKernel",
+      "member": "runtime.c.o",
+      "memberIndex": 2,
+      "objectBytes": 48904,
+      "objectPath": "/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/local-LibSwiptermKernel-runtime.c.o",
+      "objectSHA256": "6720146f8c245bf6857fed5777a6196854825275c20b91f63c56aba19f65dc89",
+      "platform": "macos-arm64",
+      "side": "local"
+    },
+    {
+      "arMemberPath": "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel",
+      "arSHA256": "6ec3818bddc8e692ba7e4264375b3eea301c3fcabbe9cec1173f8538bd142eb1",
+      "container": {
+        "kind": "published0804",
+        "library": "LibSwiptermKernel",
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+        "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+        "sizeBytes": 30842714
+      },
+      "embeddedLLVMCommandLine": [],
+      "library": "LibSwiptermKernel",
+      "member": "runtime.c.o",
+      "memberIndex": 2,
+      "objectBytes": 49104,
+      "objectPath": "/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/published-LibSwiptermKernel-runtime.c.o",
+      "objectSHA256": "ed686adb0cfd53aad240d342f81f9747283e33695bd611fc868b02242783ba1d",
+      "platform": "macos-arm64",
+      "side": "published"
+    }
+  ]
+}

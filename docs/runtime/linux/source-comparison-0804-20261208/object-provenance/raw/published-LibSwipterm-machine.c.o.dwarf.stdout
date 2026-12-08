@@ -1,0 +1,16 @@
+/Users/m1/builds/hanlin-linux-object-provenance-0804-ff770f81/inputs/published-LibSwipterm-machine.c.o:	file format Mach-O arm64
+
+.debug_info contents:
+0x00000000: Compile Unit: length = 0x000077f1, format = DWARF32, version = 0x0004, abbr_offset = 0x0000, addr_size = 0x08 (next unit at 0x000077f5)
+
+0x0000000b: DW_TAG_compile_unit
+              DW_AT_producer	("Apple clang version 21.0.0 (clang-2100.1.1.101)")
+              DW_AT_language	(DW_LANG_C11)
+              DW_AT_name	("VMM/board/machine.c")
+              DW_AT_LLVM_sysroot	("/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk")
+              DW_AT_APPLE_sdk	("MacOSX26.5.sdk")
+              DW_AT_stmt_list	(0x00000000)
+              DW_AT_comp_dir	("/Users/runner/work/SwiptermKit/SwiptermKit")
+              DW_AT_APPLE_optimized	(true)
+              DW_AT_low_pc	(0x0000000000000000)
+              DW_AT_high_pc	(0x0000000000004588)
