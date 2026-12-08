@@ -15,15 +15,15 @@ GUEST = '/work/hanlin-compat'
 SOURCE = '3e36254af48c34214e739f5b5a0c09ae220a49ca'
 SOURCE_RECEIPT = '630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09'
 GUARD_SHA = '69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4'
-INPUT_ROOT = Path('/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81')
-INPUT_CLOSURE_SHA = 'e6bc35e50054bae9320ead11d1d723bd2957576d2f454c5975021950db86d5bf'
+INPUT_ROOT = Path('/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3')
+INPUT_CLOSURE_SHA = '0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d'
 ROOTFS_SHA = 'd5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672'
 INITIAL_DB_SHA = '3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792'
 INITIAL_WORLD = b'alpine-baselayout\nalpine-keys\nalpine-release\napk-tools\nbusybox\nmusl-utils\n'
 APK_SHA = '2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca'
 INDEXES = {
     'main': (539859, 'e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191'),
-    'community': (2498435, '0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948'),
+    'community': (2498430, '2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5'),
 }
 KEYS = {
     'alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub': (800, 'd11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d'),
@@ -111,8 +111,8 @@ def qualify_catalog(catalog, raw_by_repo, initial_database):
     require(catalog.get('schema') == 1 and len(catalog['records']) <= 80, 'bounded metadata catalog required')
     installed = parse_database(initial_database)
     require(sha(initial_database) == INITIAL_DB_SHA and set(installed) == set(catalog['installed_names']), 'initial installed metadata identity')
-    # The authenticated community plaintext is 10,283,182 bytes. Its input
-    # closure is already hash-bound; the guest installed DB stays capped at 8MiB.
+    # The authenticated community plaintext fits the explicit 16MiB bound. Its
+    # input closure is hash-bound; the guest installed DB stays capped at 8MiB.
     # Original indexes can contain multiple versions of an unrelated name.
     # Index lookup uses the already-frozen exact version; it chooses no provider.
     sources = {name: parse_database(data,16*1024**2,version_keys=True) for name, data in raw_by_repo.items()}
