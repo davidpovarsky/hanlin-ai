@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; monitor0804 binding closing separately.",
+      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -213,7 +213,12 @@
       "automaticPromotion": false,
       "candidateNativeGate": "EXECUTED_PASS",
       "historicalReceiptsUnchanged": true,
-      "productAdmission": false
+      "productAdmission": false,
+      "currentCandidateRelease": "0.2.2026120804",
+      "currentCandidateManifestSHA256": "ba4bc0d59dad4f4cfbcea162ba15b5d3982b6b393693fd5e026d84033dfe7ce3",
+      "currentLoaderExecutions": 1,
+      "historicalControlsScope": "120 original receipt-schema and negative controls before0804 selection; no duplicate suite run",
+      "report": "monitor-candidate-binding-0804-20261208/README.md"
     },
     "hostPower": {
       "samples": 5,
