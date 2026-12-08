@@ -1,0 +1,79 @@
+{
+  "atUTC": "2026-12-08T17:23:08.078204+00:00",
+  "observerPID": 11548,
+  "observerPGID": 11548,
+  "stageSHA256": "b7983b2195950650a51eac07c6913ec2c24abc210ba76ab42876f4fa6cbd9923",
+  "stageStatus": "OWNED80_SOURCE_SUCCESSOR_STAGED_NO_PHASE",
+  "observedPayloadFiles": 284,
+  "payloadInventorySHA256": "92c447f561ec24a1b711df4abff8866501af823c412a6dd3b767403aa811705d",
+  "originalCustodyFilesRechecked": 203,
+  "priorPrepare02FilesRechecked": 7,
+  "priorReceiptsRechecked": {
+    "execution-prepare01/ADMISSION-FIRST.json": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+    "prepare01-readback01/POST-REFUSAL-CLOSURE.json": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+    "prepare01-readback01/OBSERVER-CLOSURE.json": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4",
+    "SOURCE59-PREPARE02-CONTROLLER-STAGE01.json": "dc6504839d0dfc3c1580367e1e21811c8d12d16c9f7e4442ee2b2ee57d559a4b",
+    "prepare02-stage01-readback/CUSTODY.json": "c416167df5b9c7afa9fe70277488bec54ca8c9fa5c4eca62db41bbd1628d9895",
+    "prepare02-stage01-readback/CLOSURE.json": "e49883bc83fff843227168a08af7946d1072a9621dba5107d5a5809f48292e10",
+    "prepare02-stage01-readback/OBSERVER-CLOSURE.json": "e1af9c14531acd11b0ba5bc5532ac126d7112170c4c75b27e50820fd55afab6c",
+    "ARCHIVE-B5B0D4A-INPUT-STAGE01.json": "48a49a97d2dd79f07a85663b60d01ffb3d5b3d282e7fbd8d2381ab4775d83583",
+    "archive-input-stage01-readback/REFUSAL-CUSTODY-CLOSURE.json": "9191ac745a55bc0455d17c91d36a1fefd140e190b4354af8a26305c55df345f3",
+    "archive-input-stage01-readback/OBSERVER-CLOSURE.json": "20508a06ba0d8cb452ef194e8f8afdb983ec1c58e9e98fdb8efc903bb1f3b97b"
+  },
+  "newConfigSHA256": "4d1365267818f89228aa75a3d96dde8940e76aad3264148528e9bdfe4a0967c9",
+  "allPhaseFlagsFalse": true,
+  "acceptedMaterializationUnbound": true,
+  "knownProcessObservations": [
+    {
+      "atUTC": "2026-12-08T17:23:08.076860+00:00",
+      "pids": {
+        "10785": "ABSENT_ESRCH",
+        "10685": "ABSENT_ESRCH",
+        "10693": "ABSENT_ESRCH",
+        "8655": "ABSENT_ESRCH"
+      },
+      "pgids": {
+        "10785": "ABSENT_ESRCH",
+        "10685": "ABSENT_ESRCH",
+        "10693": "ABSENT_ESRCH",
+        "8655": "ABSENT_ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-08T17:23:08.077083+00:00",
+      "pids": {
+        "10785": "ABSENT_ESRCH",
+        "10685": "ABSENT_ESRCH",
+        "10693": "ABSENT_ESRCH",
+        "8655": "ABSENT_ESRCH"
+      },
+      "pgids": {
+        "10785": "ABSENT_ESRCH",
+        "10685": "ABSENT_ESRCH",
+        "10693": "ABSENT_ESRCH",
+        "8655": "ABSENT_ESRCH"
+      }
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "resolveOrGenerationStarted": false,
+  "sourceOnly": true,
+  "resourceSummary": {
+    "availableRAM": [
+      5165301760,
+      5176033280,
+      5171511296
+    ],
+    "pressure": [
+      1,
+      1,
+      1
+    ],
+    "swapouts": [
+      24140186,
+      24140186,
+      24140186
+    ],
+    "newAllocatedBytes": 4612096
+  }
+}

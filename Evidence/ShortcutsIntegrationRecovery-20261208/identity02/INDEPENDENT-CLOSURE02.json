@@ -1,0 +1,78 @@
+{
+  "owner": "/root",
+  "atUTC": "2026-12-08T17:58:44.548215+00:00",
+  "observerPID": 39186,
+  "observerPGID": 39186,
+  "status": "FAILED_Q02_KNOWN_PROCESSES_CLOSED_NO_QUALIFICATION",
+  "runUUID": "3f6bc3bd-6c70-4f2a-baaa-700d6f0594e5",
+  "resultSHA256": "fae75a51a2e41a4f629edd0aed34ca7bdde27008e2bd1148582031afda3508a1",
+  "custodySHA256": "6ed785fdaf289438cd470a159f0295b881a52d05ef407266d732628bc17f9153",
+  "safeDiagnostic": {
+    "stage": "HELPER_EXIT_NONZERO",
+    "errorCode": "HELPER_NONZERO",
+    "helper": {
+      "stage": "SELF_CONTROL",
+      "errorCode": "PRIVATE_API_SELF_CONTROL_FAILED",
+      "apiSizes": {
+        "pointerBytes": 8,
+        "intBytes": 4,
+        "bsdInfoBytes": 136,
+        "vInfoStatBytes": 136,
+        "vnodePathOffset": 152,
+        "vnodePathsBytes": 2352,
+        "argmaxReturnedBytes": 4,
+        "argmaxCapacityBytes": 1048580,
+        "pidInfoReturnedBytes": 2352,
+        "pidInfoExpectedBytes": 2352,
+        "executableReturnedBytes": 125,
+        "executableCapacityBytes": 4096,
+        "executableNulOffset": 125,
+        "procargsReturnedBytes": 1156,
+        "procargsCapacityBytes": 1048580
+      }
+    }
+  },
+  "privateReadElapsedSeconds": 0.1316039999946952,
+  "childReturnCode": 0,
+  "knownProcessObservations": [
+    {
+      "atUTC": "2026-12-08T17:58:44.547707+00:00",
+      "states": {
+        "pid32886": "ABSENT_ESRCH",
+        "pid33428": "ABSENT_ESRCH",
+        "pid33486": "ABSENT_ESRCH",
+        "pid33489": "ABSENT_ESRCH",
+        "pid33490": "ABSENT_ESRCH",
+        "pid33509": "ABSENT_ESRCH",
+        "pgid32886": "ABSENT_ESRCH",
+        "pgid33428": "ABSENT_ESRCH",
+        "pgid33486": "ABSENT_ESRCH",
+        "pgid33489": "ABSENT_ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-08T17:58:44.548159+00:00",
+      "states": {
+        "pid32886": "ABSENT_ESRCH",
+        "pid33428": "ABSENT_ESRCH",
+        "pid33486": "ABSENT_ESRCH",
+        "pid33489": "ABSENT_ESRCH",
+        "pid33490": "ABSENT_ESRCH",
+        "pid33509": "ABSENT_ESRCH",
+        "pgid32886": "ABSENT_ESRCH",
+        "pgid33428": "ABSENT_ESRCH",
+        "pgid33486": "ABSENT_ESRCH",
+        "pgid33489": "ABSENT_ESRCH"
+      }
+    }
+  ],
+  "control7BytesAndModesUnchanged": true,
+  "installed4HeadersUnchanged": true,
+  "prior20HistoricalFilesUnchanged": true,
+  "privateSpecAbsent": true,
+  "signalsSent": [],
+  "historicalQ01Cause": "UNKNOWN",
+  "currentSelfControlFailingComponent": "UNKNOWN",
+  "sourceOrRuntimeAcceptance": false,
+  "rerun": false
+}

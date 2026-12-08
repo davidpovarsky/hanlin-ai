@@ -1,0 +1,24 @@
+{
+  "id": "job_de6b8f709ff4",
+  "type": "job_result",
+  "source": "script_run@host_4b47bdb65d00e49d",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_4b47bdb65d00e49d",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796752548.7401428,
+  "started_at": "2026-12-08T17:55:48.801811+00:00",
+  "finished_at": "2026-12-08T17:55:51.918774+00:00",
+  "duration_s": 3.12,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 70,
+  "read": true,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"dispatchPID\": 33428, \"dispatchPGID\": 33428, \"scope\": \"ONE reviewed known child diagnostic02\"}\n{\"phase\": \"owned-identity\", \"status\": \"PHASE_FAILED_OR_BLOCKED\", \"resultPath\": \"/Users/m1/builds/hanlin-s3-darwin-identity-3be487f3/execution-owned-identity02/RESULT.json\", \"resultSHA256\": \"fae75a51a2e41a4f629edd0aed34ca7bdde27008e2bd1148582031afda3508a1\", \"guardianResult\": {\"owner\": \"/root/shortcuts_source\", \"sourceCommit\": \"d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51\", \"phase\": \"owned-identity\", \"runUUID\": \"3f6bc3bd-6c70-4f2a-baaa-700d6f0594e5\", \"guardianPID\": 33486, \"parentPID\": 33428, \"uid\": 501, \"euid\": 501, \"deadlineClock\": 1236389.790053, \"startClock\": 1236359.790053, \"signals\": [], \"closureObservations\": [{\"state\": \"PRESENT\", \"clock\": 1236359.922907, \"childReturnCode\": null}, {\"state\": \"ABSENT_ESRCH\", \"clock\": 1236360.569898, \"childReturnCode\": 1}], \"status\": \"CHILD_FINISHED_GROUP_ABSENT\", \"targetPID\": 33489, \"targetPGID\": 33489, \"childReturnCode\": 1, \"groupState\": \"ABSENT_ESRCH\", \"terminationReason\": null, \"finalGroupState\": \"ABSENT_ESRCH\", \"finishedAtUTC\": \"2026-12-08T17:55:51.733257+00:00\", \"elapsedSeconds\": 0.7803160001058131}, \"errors\": [\"Source custody inspection: Owned-child identity custody failed\"]}"
+}

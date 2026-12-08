@@ -1,0 +1,145 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "fixtureManifestSHA256": "dbac7a2da1343c15dff3f62bc95a237b7ee77c6a4bb600a196c63214890b880a",
+  "sourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "expectedOriginalSwiftInputs": 160,
+  "expectedMethods": 34,
+  "expectedExpandedCases": 59,
+  "nativeBuildAuthorized": false,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 600,
+    "test": 240
+  },
+  "minimumPeerReserveBytes": 7113539584,
+  "minimumAvailablePagesEstimateBytes": 4294967296,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 4294967296,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.schemaquota.unit59.conv3be487f3",
+  "deviceID": null,
+  "guardScope": "Owned80 source-only physical adapter; only separately admitted original prepare03 is reachable. Original203 and prepare02/failures retained. Generation/build/signing/device/runtime remain disabled.",
+  "controllerFiles": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7277,
+      "sha256": "5b18e391f2e071e6a45d3b92cca444f945cb24a7bfeccccc9b3233ab6ce1c0c6"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 9123,
+      "sha256": "1fd93532e250f90a91920e75becb7920e4fa6d5d61a80d6d310b66aba953b996"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 2906,
+      "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 31062,
+      "sha256": "14a1f002b69025428bb42683ed9d14e95e0dab0d8d87bed732c9524358b9fdc4"
+    },
+    {
+      "path": "verify_producer_project.py",
+      "bytes": 7476,
+      "sha256": "57cf6be4a92f813ffad232c237f49d103b26b4fe5e2eaf12297def27f6ff6574"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "freshWholeTargets": [
+    "HanlinMiniAppCore",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions"
+  ],
+  "reusedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "projectOnlyGeneration": {
+    "phase": "generate",
+    "attempt": "01",
+    "maximumIncrementBytes": 16777216,
+    "requiredPreparationResult": "execution-prepare01/RESULT.json",
+    "scope": "Original XcodeGen only after accepted actual current preparation hash; no fake predecessor receipt."
+  },
+  "controllerScope": {
+    "directory": "controller-owned80-prepare03",
+    "allowedPhaseAttempts": [
+      [
+        "prepare",
+        "03"
+      ]
+    ],
+    "priorInstalledControllersRetained": true,
+    "nativeBuildAuthorized": false,
+    "nativeTestAuthorized": false,
+    "localSimulatorSigningAuthorized": false
+  },
+  "freshOriginalSwiftFiles": 104,
+  "expectedReusedInputFiles": 27,
+  "nativeTestAuthorized": false,
+  "preparationAuthorized": false,
+  "projectGenerationAuthorized": false,
+  "acceptedPreparationResultSHA256": null,
+  "minimumObservedAvailablePagesEstimateBytes": 3221225472,
+  "maximumNewSwapoutBytes": 0,
+  "originalPreparedInputsPath": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/PREPARED_INPUTS.json",
+  "originalPreparedInputsSHA256": "459d7df9bc5f5fcd1ab40cffb1937677f1b9556831fce16190c82ede6e90eadb",
+  "fixtureEvidenceCommit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "sourcePreparation": {
+    "phase": "prepare",
+    "attempt": "03",
+    "maximumIncrementBytes": 536870912,
+    "freshRecipeSHA256": "1fd93532e250f90a91920e75becb7920e4fa6d5d61a80d6d310b66aba953b996",
+    "scope": "Original a766 recipe with exact14 verified existing owned inputs and immutable fixture/config bindings only. No mkdir in the snapshot."
+  },
+  "peerReserveForecast": {
+    "minimumBytes": 7113539584,
+    "currentOwnerLedgerRequired": true,
+    "scope": "Historical6.625GiB conservative source-only floor; refresh actual same-host commitments before separately admitted stage or prepare. No current allocation is claimed."
+  },
+  "localSimulatorSigningAuthorized": false,
+  "acceptedGenerationResultSHA256": null,
+  "producerOnlyBuild": {
+    "phase": "build",
+    "attempt": "01",
+    "maximumIncrementBytes": 2147483648,
+    "requiredPreparationResult": "execution-prepare01/RESULT.json",
+    "requiredGenerationResult": "execution-generate01/RESULT.json",
+    "action": "build",
+    "scheme": "HanlinSchemaQuotaLab",
+    "carrier": "HanlinSchemaQuotaHost",
+    "unitTargetExcludedByActualGeneratedRoles": "HanlinScriptExtensionsTests",
+    "scope": "Compile the whole104 original production sources and original import carrier only; actual generated graph checked before build. Produced framework/module/resource ABI requires separate qualification before any consumer."
+  },
+  "producerQualification": {
+    "actualBuildResultSHA256": null,
+    "frameworkSHA256": null,
+    "moduleABIManifestSHA256": null,
+    "resourceManifestSHA256": null,
+    "consumerBuildAuthorized": false
+  },
+  "ownedLookupInputs": {
+    "bindingPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/BINDING.json",
+    "bindingSHA256": "2a805bd6392c649f8ddedba253e5c39338dec05a9aa3cb9879cc497115a9c378",
+    "verifierPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/verify_owned_lookups.py",
+    "verifierSHA256": "c3d92289bd2b1d0f8e259b1e0ec39b68f2bb4faa4c30a02989062ab72a4424fe",
+    "originalIdentitySHA256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+    "acceptedMaterialization": {
+      "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/OWNED80-SUCCESSOR-STAGE01.json",
+      "sha256": null
+    },
+    "fullSourceFamilyOrCompiledABIQualified": false
+  }
+}

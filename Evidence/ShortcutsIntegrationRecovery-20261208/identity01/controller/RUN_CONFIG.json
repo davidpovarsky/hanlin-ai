@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+  "sourceCommitScope": "Original mechanism reference only; no checkout/source advancement or product validation in this qualifier.",
+  "root": "/Users/m1/builds/hanlin-s3-darwin-identity-3be487f3",
+  "phase": "owned-identity",
+  "identityQualificationAuthorized": true,
+  "installAuthorized": false,
+  "resolveAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "runtimeAuthorized": false,
+  "rootAdmission": null,
+  "nativeBudgetSeconds": 30,
+  "softDeadlineSeconds": 27,
+  "outerFinallyDrainSeconds": 8,
+  "outerRunnerSeconds": 70,
+  "identityObservationSeconds": 1,
+  "childReadySeconds": 2,
+  "childAutonomousSeconds": 5,
+  "childAfterEOFWaitSeconds": 2,
+  "ownIncrementalAllocationCapBytes": 16777216,
+  "minimumOSMarginBytes": 4294967296,
+  "minimumPeerReserveBytes": 0,
+  "currentPeerLedgerReference": null,
+  "pairedAdmissionAvailableRAMBytes": 4294967296,
+  "observedAvailableRAMBytes": 3221225472,
+  "maximumNewSwapoutBytes": 0,
+  "normalPressureValue": 1,
+  "observerSHA256": "5d2ca4bc64e826324649c56fd4eb5fe61152c41ca50c53a547b3f875d06e4259",
+  "helperSHA256": "bb7bf573867ac5640466a86c3e2597bfb3b013939e3132f204b9f399a02ebf34",
+  "installedHeaders": [
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libproc.h",
+      "bytes": 7575,
+      "sha256": "246d87709fc6b9157ce5cf3c475656ac48e0e1ae8bbdc46cf45acd34294448cd"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/proc_info.h",
+      "bytes": 31262,
+      "sha256": "e427fa96b348537b21552b9de71e01039410bcad2cedee5584c5e5fddafd70fc"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/param.h",
+      "bytes": 9948,
+      "sha256": "10d7a9553d341c5bc0b473444802920a7ec2e6222281eeaeb61b32dfff29c4b4"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/syslimits.h",
+      "bytes": 6296,
+      "sha256": "170629c923b4ef2b7132dc8a9d71e9f010332bada56363f619b7c758e17d2c83"
+    }
+  ],
+  "controllerFiles": [
+    {
+      "path": "darwin_identity.py",
+      "bytes": 12322,
+      "sha256": "bb7bf573867ac5640466a86c3e2597bfb3b013939e3132f204b9f399a02ebf34",
+      "mode": 420
+    },
+    {
+      "path": "identity_child.py",
+      "bytes": 1532,
+      "sha256": "5c436e6eb1725339506089c0990dd5facf2ca3454b0300eb33d3432a96bf52a5",
+      "mode": 420
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 27829,
+      "sha256": "5d2ca4bc64e826324649c56fd4eb5fe61152c41ca50c53a547b3f875d06e4259",
+      "mode": 420
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 5459,
+      "sha256": "b6ea14f65893cbc43242378db9fdb762d08688e12f83e51e6b6bf38ef176209a",
+      "mode": 420
+    },
+    {
+      "path": "qualify_identity.py",
+      "bytes": 9259,
+      "sha256": "303f3fa5e7c056a5e6f86a516dc6f25ce7b8e52feaca546aab7e6ae0d22952a3",
+      "mode": 420
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 1486,
+      "sha256": "90ccddf3c5da5bd8a53c699e47f72c66bc4ed441c68b49becd89828754f97022",
+      "mode": 420
+    },
+    {
+      "path": "run_identity_qualifier.py",
+      "bytes": 12445,
+      "sha256": "5346ba3683c2f4b876b7c4a341bd6d71a16934b42f49aa92d76f9aed58df817e",
+      "mode": 420
+    }
+  ],
+  "noFleetScan": true,
+  "noGitOrResolver": true,
+  "signalsOnlyOriginalGuardianOwnedGroup": true,
+  "actualRouteQualificationPending": true
+}

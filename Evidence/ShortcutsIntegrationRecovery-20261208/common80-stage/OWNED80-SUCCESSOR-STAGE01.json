@@ -1,0 +1,2021 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "OWNED80_SNAPSHOT_AND_ISOLATED_SOURCE_SUCCESSOR_ONLY_NO_PHASE_INVOCATION",
+  "startedAtUTC": "2026-12-08T17:20:51.926987+00:00",
+  "controllerPID": 10785,
+  "controllerPGID": 10785,
+  "rootAdmissionSHA256": "169577aca66d144296af6118c53b23225080057b6b13f827addf48b29dd9c8cd",
+  "peerLedgerReference": "root47-inbox-through-17:16UTC-msg7fe34d0-042dd567-unknown-preserved",
+  "peerReserveBytes": 7113539584,
+  "stageIncrementCapBytes": 16777216,
+  "stageOnlyEnvelopeBytes": 16777216,
+  "futureBuildIncrementAllocated": false,
+  "sourceCopies": [
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/BINDING.json",
+      "sha256": "2a805bd6392c649f8ddedba253e5c39338dec05a9aa3cb9879cc497115a9c378",
+      "bytes": 28615,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/ORIGINAL-IDENTITY.json",
+      "sha256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+      "bytes": 33174,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/RECOVERY.json",
+      "sha256": "090658ea849375bce41c6665c0e2a9133f33c139f5861ca54f97156d34051ab2",
+      "bytes": 39080,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include/CYaml.h",
+      "sha256": "1034b7397806523b3d6a6f8a631fe66a0a881dd429312e879dbe576b8c6c7040",
+      "bytes": 18,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583",
+      "bytes": 35,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include/yaml.h",
+      "sha256": "e64f1da89c04ab728f828965a510dadd99d39778f4c48617d95cfbb9da069af8",
+      "bytes": 54763,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/fonts/GUST-FONT-LICENSE.txt",
+      "sha256": "2bd69affc3da00715116f713f57eab9707e96daf3562ad0215987b15b9c16f73",
+      "bytes": 1456,
+      "mode": 493
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/fonts/README-Latin-Modern-Math.txt",
+      "sha256": "e6fdd5fb44b656146fa988d191f58901c09a347d3f4fbaa3b45b24a6ad7ec30b",
+      "bytes": 4588,
+      "mode": 493
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/fonts/latinmodern-math.otf",
+      "sha256": "6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f",
+      "bytes": 733736,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/fonts/latinmodern-math.plist",
+      "sha256": "06258c04cf0d54116c0de1cfabcfc5100ba4c22146eab7d2ab1de61a5793f8b9",
+      "bytes": 309222,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/fonts/math_table_to_plist.py",
+      "sha256": "0e3711dfe2c82e46b2d9191d05e77317ac570272390d6fc1ecb35ea21774ea21",
+      "bytes": 7851,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathAtomFactory.h",
+      "sha256": "cc100f5c597ee39854d87ab8b5db2f3c1fb967fe40bb2c19db169b33c584bee4",
+      "bytes": 10396,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathAtomFactory.m",
+      "sha256": "578442bf0132a189657c8144f25eb906e2040243d43839426e6449a5ce2a788d",
+      "bytes": 69490,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathList.h",
+      "sha256": "78154cd633a0a16cad414005e6a74f16a60670996ca3279f701505efdd04be6d",
+      "bytes": 28349,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathList.m",
+      "sha256": "14be2755015b3905209e1f0f01cef9c7aeb7497d724592f4d3ecbd4dbe7dd5e2",
+      "bytes": 45781,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathListBuilder.h",
+      "sha256": "9daa7fc9cbfe43226ad4d57ee9cdb98d203c8658a871d1f49907c8c9f135b449",
+      "bytes": 3504,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathListBuilder.m",
+      "sha256": "2ce738af750c674217c773d42325f7f1e7d8a38e94219767b7c19f5804edbad5",
+      "bytes": 47210,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathListIndex.h",
+      "sha256": "71466537a30030711394264a3a266621e4a29ce6a5866921679de6a67c21d67a",
+      "bytes": 5850,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTMathListIndex.m",
+      "sha256": "48813e15838fef1c82eb5c5c2c37bb825235f65fde071e806ee85587349d75c4",
+      "bytes": 7163,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTUnicode.h",
+      "sha256": "1d7eb409da2700f2d56d794165db3694caa92dc913f64c18de7817e52f50e72e",
+      "bytes": 346,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/lib/MTUnicode.m",
+      "sha256": "78902d70c0c1586334a8f0b72d3cd021f721948012abdae520dc00ce3e18ff4b",
+      "bytes": 475,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/module.modulemap",
+      "sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551",
+      "bytes": 676,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTConfig.h",
+      "sha256": "a36211b9452564ca02e267ab6dbea12fb0050c50d14e30e1ddedbeeed6739f67",
+      "bytes": 1464,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTFont.h",
+      "sha256": "187329210150b51fc585a880baa10181d2b1d2b9b53df23e076b9f7b656c6fd4",
+      "bytes": 674,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTFont.m",
+      "sha256": "e4caa0d53740696acdfa70baea3869dec3174d995925999e7931069fd4e250d4",
+      "bytes": 3569,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTFontManager.h",
+      "sha256": "5e95873076c13272d7ae1cbc162f0cec41aaecb408dae50c703572a9e7517d71",
+      "bytes": 2421,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTFontManager.m",
+      "sha256": "6c740ebdc4ce231e28617882cc35ccda7c562b0f0ee643581a2df5e1e2fd5988",
+      "bytes": 3017,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTLabel.h",
+      "sha256": "a3b5a45b810d409199b293130821926325a222a4319948e77f9b51ee30d22261",
+      "bytes": 357,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTLabel.m",
+      "sha256": "8207d9aac7f6ca0de7f312e6f1c4417165665e6de80f59973f851a4cc66df03c",
+      "bytes": 703,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTMathListDisplay.h",
+      "sha256": "d23e6d97513c8be30dbd3a4cc52503072053c3ef24d740de0eab612cf01690ba",
+      "bytes": 7958,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTMathListDisplay.m",
+      "sha256": "d72404382bef6d08088c7e8758a22d5c708a0c297bacffd0841ba84722fad775",
+      "bytes": 30271,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTMathUILabel.h",
+      "sha256": "692f751e384b10e706e1bbdfb84bcbff351044aef00fd27c6796a312cdcf3d55",
+      "bytes": 3905,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/MTMathUILabel.m",
+      "sha256": "e1029779c858bb0f61b7932f8b2e16d38766c78d43b8bd203887047760783496",
+      "bytes": 6130,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/NSBezierPath+addLineToPoint.h",
+      "sha256": "bdefa4f8e52b65c473c4bfa2f7f229bdb1e1d54a81c776d22fe8ac8ff67babe6",
+      "bytes": 397,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/NSBezierPath+addLineToPoint.m",
+      "sha256": "c3364d1751bdccf8386b77307a6588d75e255c85aa36b98ec39f7a4649c2bfbb",
+      "bytes": 418,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/NSColor+HexString.h",
+      "sha256": "db4a8402fdd5536598858f367c5f766577683aeaae0d0823ee52b97d7c1f1d29",
+      "bytes": 272,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/NSColor+HexString.m",
+      "sha256": "c82aabed2cb7c3bdad4d7c7a18f26d4f83360197c18291f207fb036b10627908",
+      "bytes": 1275,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/NSView+backgroundColor.h",
+      "sha256": "fb00361eb9e50c2fa2811a402e93e1ac1b3efca45053e583363107b6e5ba5e13",
+      "bytes": 393,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/NSView+backgroundColor.m",
+      "sha256": "672d702dd2d693d25ce215531bd0570fe07b2b3371a14de2b28aef4d8d25bf19",
+      "bytes": 653,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/UIColor+HexString.h",
+      "sha256": "143d00138a9cba448aa2a3316c53cb783d99cd8fb413db8c75e7b29da65380e1",
+      "bytes": 270,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/UIColor+HexString.m",
+      "sha256": "fda2887581714c06780fa7071513bd8f6cc248f92407b1b1482d936dab9512fd",
+      "bytes": 1092,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/internal/MTFont+Internal.h",
+      "sha256": "034379c3489308d31773da5e8eb04bcbd51b4c341c84e3ebd145e0c309b731d7",
+      "bytes": 1120,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/internal/MTFontMathTable.h",
+      "sha256": "67662fa4f254e7a8b8efa14db46b809dc7c191c53ff043f66fb3b6ec6b9c2c6c",
+      "bytes": 9490,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/internal/MTFontMathTable.m",
+      "sha256": "7cd2bd25e9d2470d82106a9a1e360d6bcef1cfd9bb9b8e46d48bb28fb8c7a478",
+      "bytes": 14938,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/internal/MTMathListDisplayInternal.h",
+      "sha256": "66e59c3a22a9a668ac5823e05615a0eab2a05e38d6fd5949daf66e4fa9e32372",
+      "bytes": 5793,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/internal/MTTypesetter.h",
+      "sha256": "57d6d25e8b9f279e61a62731aee9804d4b8480ba29359c3507daa156e41682ab",
+      "bytes": 596,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/render/internal/MTTypesetter.m",
+      "sha256": "199b071f4bc7f6668f7043269fbc90068ee319f2d560e40985ab2145eae5f06b",
+      "bytes": 102594,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/extensions/include/cmark-gfm-core-extensions.h",
+      "sha256": "f80353e8c81df01c15eb6e3e27c7beb66763350443fb93862909680eaf12cd09",
+      "bytes": 2691,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+      "bytes": 73,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/buffer.h",
+      "sha256": "3686f08a83fe00e0e1038eeb7bd4b1d290f17d2d00acfc898243311213a5156f",
+      "bytes": 2758,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/chunk.h",
+      "sha256": "f9d917447677c5d260c54214cfff40e8808be31b5a6f8874dd7a04ae14a97c03",
+      "bytes": 3219,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/cmark-gfm-extension_api.h",
+      "sha256": "3a69f68d60a1e14ba003c8a4f9dd32025b53e4c5aaf7279da06f386020c0a47f",
+      "bytes": 27240,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/cmark-gfm.h",
+      "sha256": "c061df42192328cdd57a1dcd93a7495ef78f18b3a087ed8b39b5a39bfccb2711",
+      "bytes": 28954,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/cmark-gfm_config.h",
+      "sha256": "cf7855cdf55b4f073e1b42bddcd5fb20f49033ddd63bfaf27228928d583f8318",
+      "bytes": 577,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/cmark-gfm_version.h",
+      "sha256": "64d3fcaa338ce0767ee1782f5229b49906e10ef81a5c02aa6299581b3c8a550b",
+      "bytes": 181,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/cmark_ctype.h",
+      "sha256": "8e2147baf68432d63f01c9e7ad17e096254ec4de4cd660bc713ddb393859819b",
+      "bytes": 513,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/export.h",
+      "sha256": "7d4d3bd057b27f1423379d85abf9a2b3f34d86a8515d92881199dc1b1d0716be",
+      "bytes": 1157,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/footnotes.h",
+      "sha256": "cd3137246058d58b3325969f96472b8e3c39ae2de93e0b07fddfb22bad952401",
+      "bytes": 450,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/houdini.h",
+      "sha256": "b349fa2ece6692bc6c767a89d18bb0d92a2ac1739a0dcb6ed1361e6c9f29b376",
+      "bytes": 1379,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/html.h",
+      "sha256": "a08818883616ed43aff04f2b6b2cd9a5632a16056952a080ac7b62d0e0afbf06",
+      "bytes": 710,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/inlines.h",
+      "sha256": "3e0c50c30528806792d3fbbfc347291a9aa61bc17dc8c9a3c2e7d2cb28f82718",
+      "bytes": 1264,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/iterator.h",
+      "sha256": "1d5918515c8988f40d2cc36b922cf642b5fcbd6fc6ff5318fdcfab7ed3d1068b",
+      "bytes": 348,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/map.h",
+      "sha256": "5dbbada38f11efd95bf1da887b87a1e067eaf4e1bcd8df6e7f6fd1642fe46010",
+      "bytes": 850,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/module.modulemap",
+      "sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+      "bytes": 568,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/mutex.h",
+      "sha256": "0749f23b1bd3149cd72bad3b9504aa5d6947ed9dd96a578643634852f2697cbc",
+      "bytes": 1974,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/node.h",
+      "sha256": "b29753bf772fae23afd5cc13f1a09e109a87f38961a4f972ce65422e4c29ea39",
+      "bytes": 4101,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/parser.h",
+      "sha256": "32c0ce4a0de51426bfb0a29d87a6dc37caeb97d7ae0dff64e7f72b4016c21ec4",
+      "bytes": 2093,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/plugin.h",
+      "sha256": "b85a2ab01ec3901fb0f3f476f92278bf5636345c33a9d426df38e745380910ce",
+      "bytes": 511,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/references.h",
+      "sha256": "1509b3f8a9c83a04b8d154daa10be33356c99aea943e115e51e08396f26680c1",
+      "bytes": 696,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/registry.h",
+      "sha256": "11ca96b42f74da9df9df6af07948858aabb7be85e2fa1e636b47aa6fd342152f",
+      "bytes": 394,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/render.h",
+      "sha256": "7567a60ca76dac77af1dfd6ece062e63c31f80ca4c1f2675e03f9de052582f54",
+      "bytes": 1695,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/scanners.h",
+      "sha256": "c0cc707d1c3c0daaa78f79fa0ed47c625b25f6e6e9004f09be6d8979472bd630",
+      "bytes": 3504,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/syntax_extension.h",
+      "sha256": "f5af7704c60d7892857c6cbcfb8339d79c614fd8064070de2e0fb24089cbb69e",
+      "bytes": 1419,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/utf8.h",
+      "sha256": "34aa29b8756685437dd330ba8cbea4df97cce70bac9254bdbde093361dacc291",
+      "bytes": 727,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-markdown/Sources/CAtomic/include/CAtomic.h",
+      "sha256": "a50969310bb42f61b2a76bb9ca338401b52dd674488fc7152e013a0790f06e85",
+      "bytes": 555,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+      "bytes": 51,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include/CSystemLinux.h",
+      "sha256": "9a5142a138e4d336eac9eb618f7e2b90170f0869e24bb17ff06d7436c8278fba",
+      "bytes": 560,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include/CSystemWASI.h",
+      "sha256": "5e4e6e5cdf19a41dc7b067bfb6a06ab67d4985314d3d4c63676b13d19d155ab7",
+      "bytes": 1170,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include/CSystemWindows.h",
+      "sha256": "1a6d9c03bf58db3dd8977bab8a1d009753d7fabf85b3c0e100e895c63663a97c",
+      "bytes": 386,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9",
+      "bytes": 109,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter-bash/bindings/swift/TreeSitterBash/bash.h",
+      "sha256": "44704e34a3a119bca9ef28dba6d18643927e9f5ef6e90d44f4a5a87046231caf",
+      "bytes": 238,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter-bash/bindings/swift/TreeSitterBashTests/TreeSitterBashTests.swift",
+      "sha256": "a56701265fd94a51fa00dd157ed95f595f70fd5b7fd9790736788562e83aa044",
+      "bytes": 359,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter/lib/include/tree_sitter/api.h",
+      "sha256": "937c5389713f99318ac7adbdb3a95e9976bbd211e35e37ed5df878f29aa86c30",
+      "bytes": 47452,
+      "mode": 420
+    },
+    {
+      "name": "Inputs/OriginalLookups/e355-17510d6e/verify_owned_lookups.py",
+      "sha256": "c3d92289bd2b1d0f8e259b1e0ec39b68f2bb4faa4c30a02989062ab72a4424fe",
+      "bytes": 10499,
+      "mode": 420
+    },
+    {
+      "name": "OWNED80-SOURCE-PAYLOAD-MANIFEST.json",
+      "sha256": "078100874785c15bb2632b8848085d895b9d625c10aacd53a2ede4f26e9d0e6a",
+      "bytes": 73659,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/RUN_CONFIG.json",
+      "sha256": "4d1365267818f89228aa75a3d96dde8940e76aad3264148528e9bdfe4a0967c9",
+      "bytes": 6074,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/phase_guard.py",
+      "sha256": "5b18e391f2e071e6a45d3b92cca444f945cb24a7bfeccccc9b3233ab6ce1c0c6",
+      "bytes": 7277,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/prepare_native.py",
+      "sha256": "1fd93532e250f90a91920e75becb7920e4fa6d5d61a80d6d310b66aba953b996",
+      "bytes": 9123,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/resource_probe.py",
+      "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584",
+      "bytes": 2906,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/run_phase.py",
+      "sha256": "14a1f002b69025428bb42683ed9d14e95e0dab0d8d87bed732c9524358b9fdc4",
+      "bytes": 31062,
+      "mode": 420
+    },
+    {
+      "name": "controller-owned80-prepare03/verify_producer_project.py",
+      "sha256": "57cf6be4a92f813ffad232c237f49d103b26b4fe5e2eaf12297def27f6ff6574",
+      "bytes": 7476,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/FIXTURE_COMPLETE_MANIFEST.json",
+      "sha256": "dbac7a2da1343c15dff3f62bc95a237b7ee77c6a4bb600a196c63214890b880a",
+      "bytes": 47667,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/PROJECTION.json",
+      "sha256": "b3cbcb7a2dce94f92877728d0c6093f370349ddc2e5cd83a9d1b401c47904a1c",
+      "bytes": 3971,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/SOURCE_MANIFEST.json",
+      "sha256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+      "bytes": 65886,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/host/OriginalResources.json",
+      "sha256": "9e1ce97620a6877bdf909c7ecfa8dba10ec66f613abccdd075be580fd9e49bef",
+      "bytes": 2733,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/host/Sources/HanlinSchemaQuotaHost.swift",
+      "sha256": "9a769f28b187ce768a424836484fa9026eb43f79e438203731e8f4d7815653c5",
+      "bytes": 331,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/host/Sources/NativeLinkIdentity.swift",
+      "sha256": "e60dddceaa02de1c4b715be49758cd3452979d28711bbc4e5861f731067d73e7",
+      "bytes": 2481,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/host/copy_original_resources.py",
+      "sha256": "0c2fdaa388ae4dacdfec3552d40da35990dd6fafe384bdd79b124a0baf941c83",
+      "bytes": 730,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/host/project.yml",
+      "sha256": "e07aa45e641d6f11713154bf2ee87170ac36af2b6286aaaa574ebc0cf260f105",
+      "bytes": 12001,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Package.swift",
+      "sha256": "2872a075ef4a33d56429972608e8e8767919e1012494843f9f8b1632f4a63407",
+      "bytes": 10547,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCanonicalMiniAppCatalog.swift",
+      "sha256": "408ce934d6c195498caf4ac62c6de8e2b8239833f01974d0da810645073de5ff",
+      "bytes": 7112,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "sha256": "51e5059bb9e1ec6848024bd31e5e4be78774dff600ad25e2ae2bd01b9c29bab8",
+      "bytes": 4344,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e",
+      "bytes": 5359,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionCompletion.swift",
+      "sha256": "523105b13b0b56a8d87cf190945c6c770eb5f11689e35abfa1822dbe331d87cd",
+      "bytes": 1566,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDataStore.swift",
+      "sha256": "e5e9761a8cb3e21572a75e6ba76f11c397ea4b9fe1ef748b4a1a601c2b286c29",
+      "bytes": 12150,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDismissControl.swift",
+      "sha256": "260461f29d4c492f206fc428b203c818476b2adc5c6225b3ff8f41db1a88e01e",
+      "bytes": 1326,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppKeyValueStore.swift",
+      "sha256": "7a38aaa9dcf97b384f54a5d63bca83457c63f4b1b44252526d29585eed859c2b",
+      "bytes": 10202,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004",
+      "bytes": 9597,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppVisibilityStore.swift",
+      "sha256": "a4ddcbc48b6fc68d4dd1e1de234fa0188fbb44178c80d973e8e5bdc452ef0e3b",
+      "bytes": 4479,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinSQLiteService.swift",
+      "sha256": "4db5be3b30a95efc7cecbdbdc136c561a4a5f748788a118214ba048519e269bc",
+      "bytes": 23631,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+      "sha256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+      "bytes": 2897,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+      "bytes": 5839,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "sha256": "c2e7d99680eae1616d6170833b6eca2f5ac4177f77919b1189dda2b2d5e8a966",
+      "bytes": 6978,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+      "sha256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+      "bytes": 9413,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+      "sha256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+      "bytes": 3784,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+      "bytes": 15251,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+      "sha256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+      "bytes": 6030,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+      "bytes": 5423,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "bytes": 45063,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+      "sha256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+      "bytes": 21909,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "bytes": 16108,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "sha256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "bytes": 4842,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+      "sha256": "bafbb89f6bc69858fbc2a523bc4c466107434b610537ae112076f58bef887145",
+      "bytes": 3832,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+      "sha256": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+      "bytes": 565,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+      "bytes": 5169,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+      "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+      "bytes": 6472,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+      "sha256": "f6575497334b398e1822fac3620ae1a8c7bcd66147ea547853b98e1291b6e4bc",
+      "bytes": 2058,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+      "sha256": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+      "bytes": 1600,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+      "sha256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+      "bytes": 8912,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+      "bytes": 1806,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+      "sha256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+      "bytes": 12525,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "sha256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+      "bytes": 5825,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+      "sha256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+      "bytes": 32209,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+      "sha256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+      "bytes": 6805,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+      "sha256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+      "bytes": 881,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+      "sha256": "be5460363c80ea395595b0928bed3898b3bd0764ecae6e1078a91a27183f9584",
+      "bytes": 3401,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+      "sha256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+      "bytes": 3494,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+      "bytes": 523,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+      "sha256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+      "bytes": 2265,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+      "sha256": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+      "bytes": 7298,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+      "sha256": "2aa2a0e4f1e686ad146bfe914350cb87df271903312667a2e66cfbb7c579f350",
+      "bytes": 9250,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "bytes": 57167,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "sha256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+      "bytes": 15847,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+      "sha256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+      "bytes": 6725,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "bytes": 26766,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinArchivePolicy.swift",
+      "sha256": "57b142d4770a8f8916d3d651f1a727a0ae55254cc05a082db12e1c5d22f30ba2",
+      "bytes": 19717,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+      "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d",
+      "bytes": 825,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+      "sha256": "cd98b6ffb24ec4c0463d021a30204b68bcb96f1bd8dc3e2749ca5862f21dac2b",
+      "bytes": 12371,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinProductionCompilerProfile.swift",
+      "sha256": "9224d4d6d72a0430ea1b3c07b6bc6a790f51f75aec64962481a66ae2c54c68ac",
+      "bytes": 3422,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "sha256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6",
+      "bytes": 60765,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptingBundler.swift",
+      "sha256": "307afa1ce693a21d812686f7aae776eab452437a55aa29d28c44f0042ddc37ae",
+      "bytes": 22741,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptingPackageExporter.swift",
+      "sha256": "4d158ffb982801c23b5a159db580ea74b54ccaa7a8027532e12e4192a1581ed5",
+      "bytes": 3772,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift",
+      "sha256": "bc97d6796d5dc12bc958745fd4e5e6f6f6caf5efa0b31f4c403eeab3824d170e",
+      "bytes": 4853,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptCompiler/Resources/production-compiler-profile.json",
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057",
+      "bytes": 629,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift",
+      "sha256": "b021f04ed6dfff4b8191d14c9d2749fc9169033f9d6b3255bc23dd9aa9ad3604",
+      "bytes": 527,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "sha256": "b811c01bb354a8c8bf9e1dbe1a354bf2dd08cd822f82438661286cc5872b08e6",
+      "bytes": 17756,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "sha256": "99949d3e4d9b1ade6309b773e2978a3bd1a47d1c76441fd65a30ecabb8f3b844",
+      "bytes": 2471,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11",
+      "bytes": 4572,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751",
+      "bytes": 16364,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+      "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+      "bytes": 5004,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptingPerformanceBudgets.swift",
+      "sha256": "1c77659ebf79acd2cb167bd81ed08683ff623d541a203f0602e06e6964fe982a",
+      "bytes": 2837,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+      "bytes": 5834,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js",
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "bytes": 3936,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json",
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "bytes": 839,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsDynamicView.swift",
+      "sha256": "2af39598371a388df133f71fe02658049e401102429addca084f0a8a4f139281",
+      "bytes": 561,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift",
+      "sha256": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0",
+      "bytes": 5638,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsViewRenderer.swift",
+      "sha256": "fb03a5fe6484c8d2edce4c062a118c975300b191a4d8e9344e4a5db37cc2a123",
+      "bytes": 1664,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift",
+      "sha256": "d53215ffb9fd0d8dc011e9baf3cab0a9164cfcae868c3666192c9fdcddbe8e41",
+      "bytes": 16921,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift",
+      "sha256": "ce2b136f95d1eccfd27fc876e10307133602d673fd42d860816559510b5a5960",
+      "bytes": 3434,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "sha256": "6786d5c976ec088a374cd3f62dcd49f67cbefcda881889d860a6e9a49848ab2c",
+      "bytes": 11863,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift",
+      "sha256": "c3185b8015f5e1e2d464334b4c512b93b3d9989111626a2035f0ee2f742ad5df",
+      "bytes": 6726,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "bytes": 1461,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+      "bytes": 4806,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "bytes": 6454,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "bytes": 18267,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "bytes": 3619,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "bytes": 8677,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinKeychainCredentialStore.swift",
+      "sha256": "b570d0cd074bc3429f02ad37ac9392fddbf520fa64b45880e39e0607b815e597",
+      "bytes": 6353,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "sha256": "48ef8e2ec6f03f7556415321b569b08c84c8a4f9da1cebbebc1d5612000dbc2b",
+      "bytes": 1924,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift",
+      "sha256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0",
+      "bytes": 3570,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityUILayout.swift",
+      "sha256": "66c09d350448177587f4687feefde5d308aede3d4bc6e2f7e785235ea8a22e1f",
+      "bytes": 2731,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinManagedStateTransaction.swift",
+      "sha256": "b0ce80f8f1ccf68cd148134cdbad5f16f67ba3053db6c37110551a9f9e3ed1a1",
+      "bytes": 2797,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinMiniAppCardView.swift",
+      "sha256": "371b3260a99a490ca36756b4446ddcf279a58c3472b6adad5116100f59db9223",
+      "bytes": 6380,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+      "bytes": 40618,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "sha256": "867613ea9cf2785e6eff3caad96c620a8c50d16fd22d266eeda899b7ab784f69",
+      "bytes": 6159,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "sha256": "210a1266c9b276cd0865bf9238faec73c8caaf464329a22b2c470f71f6f76706",
+      "bytes": 4618,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationPresentation.swift",
+      "sha256": "13e1bc6edb1892c5935e4cb66743b3f31a24c7ed30f49d10cecf07e79c5ac35c",
+      "bytes": 4395,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7",
+      "bytes": 1255,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+      "bytes": 22385,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "sha256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+      "bytes": 6256,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+      "bytes": 2993,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+      "bytes": 31860,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "sha256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31",
+      "bytes": 71525,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptLiveActivityController.swift",
+      "sha256": "99675397879b584e31377583f7ca16868dbb6b03447f359ab6cd9e94dcf7c5ce",
+      "bytes": 3070,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetControls.swift",
+      "sha256": "19b69515575e91d74c9215e0b0c68b8c67276f0dd00b183b0a7575dfbf68aa90",
+      "bytes": 5984,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetDynamicIsland.swift",
+      "sha256": "03e1c7b50fde061b576d7610ff0800f583b462ca01ab4673ac8a8e85940e5287",
+      "bytes": 1507,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift",
+      "sha256": "da02231a6919954cfd98af515cd9589b49954c5c0d84014878df747160f4d6cc",
+      "bytes": 18821,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinShareInvocation.swift",
+      "sha256": "d224c7023b43f56e8a6cacd3748161b3ff8cf44374db84040b5378038291c393",
+      "bytes": 2716,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "sha256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b",
+      "bytes": 6477,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+      "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753",
+      "bytes": 8857,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0",
+      "bytes": 1760,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+      "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+      "bytes": 11028,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b",
+      "bytes": 15077,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "sha256": "0c211cf56adf9ad479b3407d99a1c4a88f233a6a9bf64d8f84c3d48d399d65df",
+      "bytes": 1771,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift",
+      "sha256": "48964d94564682a653ed7dd4e7189c4fc64ccccd5b1c3d760c5fa3d545f7cf8d",
+      "bytes": 17644,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift",
+      "sha256": "60f21b8917461d7b1b4db94034644d08f11c433bb1b4c1f774388adc0b267787",
+      "bytes": 4838,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle",
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "bytes": 102063,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/moment.min.js",
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "bytes": 58862,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/util.js",
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "bytes": 1025,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetDynamicView.swift",
+      "sha256": "8e1241685ccf78f906f881fd47894bc46f91bb0504f91b292f8de8d168db25e0",
+      "bytes": 665,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+      "sha256": "7372481af84e7e8991bbd77dbcf598b7ca09bd204f63ffdcb2c73d6b93dc43e0",
+      "bytes": 2635,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetResources.swift",
+      "sha256": "28ed2b062341db64975f53781064b7d523640ea5a07ccaa31e351c23635e053d",
+      "bytes": 4670,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4",
+      "bytes": 30192,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetServicesView.swift",
+      "sha256": "75e3086e3955db3e84986927dc49d8f5655a9366abaef0e11159f43b8023d177",
+      "bytes": 2477,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt",
+      "sha256": "2b5c87b938161c9f49206716a34ebfba16529657e45634aee8939ec9b02dc18e",
+      "bytes": 1060,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift",
+      "sha256": "5055ea7277afe42bf3fc914bd1fe4462722cf68a1e67ca24b8177f8900b3772e",
+      "bytes": 6165,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ScriptWidgetAttributeAnimationModifier.swift",
+      "sha256": "7ace3ba526338edd6e2762945c29d2d8e84f88420394c8ce80ec23efac2dfcf8",
+      "bytes": 9276,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/SwingAnimationModifier.swift",
+      "sha256": "e1106f90fd48eca8b26b21bdc576f088991c855ad3ce47fcc1e964ccb75be0ed",
+      "bytes": 4650,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Debug/ScriptWidgetAttributeDebugModeModifier.swift",
+      "sha256": "79de4d21274385da3ff06a1083e69990f8da50d3008d9bd4441156e7bd70c4c4",
+      "bytes": 652,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotation3DEffectModifier.swift",
+      "sha256": "5fe5feb87c529694157a277c9305ca29280b2ec080bee93bf764c761c7c7e927",
+      "bytes": 1771,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotationEffectModifier.swift",
+      "sha256": "0fcbb02e023eafae89323e31db6ea41d7e385126d1ca9031e127262149e09ec3",
+      "bytes": 725,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeShadowModifier.swift",
+      "sha256": "5b7dfa96d2251454f6cd8f05bc6af9a18dfa69b0ceebfd048aa5e93ab3683eb7",
+      "bytes": 1517,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeBackgroundModifier.swift",
+      "sha256": "f960547f57144faa6b7c607e80bc231a769076256e3376ec7beaa05f0435cd7e",
+      "bytes": 5711,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeClippedModifier.swift",
+      "sha256": "6cbf7d96d5be2efbd09ca7bf1abc1eecfb5fa98df060b1961d24bc06dc6e9492",
+      "bytes": 1119,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeCornerRadiusModifier.swift",
+      "sha256": "45a279c32e99a601cb68654ec9226b328987fd7fc7b140c99c9d3a135d75c39f",
+      "bytes": 704,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeFrameModifier.swift",
+      "sha256": "57ebbad1315c3fbc86b48aec79f5e8c2a14bfc8209eee3ca09384a9854d5e9f2",
+      "bytes": 7037,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeOpacityModifier.swift",
+      "sha256": "43affb943131baea0a4b5dd0c7ba817f29863cdbd93d3ef4111fdb013e3248fd",
+      "bytes": 654,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributePaddingModifier.swift",
+      "sha256": "416a203d7e946bbb8a907b9a01be1835c7646a49776dd277e4e225d4a313f188",
+      "bytes": 3306,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Image/ScriptWidgetAttributeImageModifier.swift",
+      "sha256": "e56758652d71ab08cec689c82320af4bea8612fc7417618a2a19702db165098d",
+      "bytes": 1137,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeGeneral.swift",
+      "sha256": "837579d921ec14adfeeac7b4c3b1f341448f2c587a9b0c7c8e5ab74abf3eb5ef",
+      "bytes": 1687,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeText.swift",
+      "sha256": "441e3b05222c1588ff762ec3074ab7fe485ff55f39082e2fad33a42c117762b4",
+      "bytes": 612,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeFontModifier.swift",
+      "sha256": "dbf56b866365155530809fb49efcffbcfed7240ae3183fe18e9c9dbcf411d4ca",
+      "bytes": 5719,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeForegroundModifier.swift",
+      "sha256": "59020ef3cb119759d208e79270bd2c047e5cb69358c14edeb6ca8290ea0ea901",
+      "bytes": 1458,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeTextAlignmentModifier.swift",
+      "sha256": "7b7b20487bfc956c42ce0b33298a8f0a7c12de08c1a597bb2c763b97dbf5fb17",
+      "bytes": 1212,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "sha256": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c",
+      "bytes": 4099,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagChart.swift",
+      "sha256": "9b77de749cc363bcb7147375730313b9278ea4f10a375b7fd8e541bcfccf961f",
+      "bytes": 27457,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagDate.swift",
+      "sha256": "1247f4d44e566d3c2a08dc9d674a7fc08ecac6b16737cc39bf1892fdb9286446",
+      "bytes": 3121,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagExtras.swift",
+      "sha256": "4d1267a89e671b81a3c34e0f44680465956af24c0a60b650297870f64c51fd85",
+      "bytes": 12023,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "sha256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+      "bytes": 8351,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGif.swift",
+      "sha256": "8aeead9cd540e565ab6b1cd2f168ad0001701cc30e583786d7a7bffcf61ce06d",
+      "bytes": 7963,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGrid.swift",
+      "sha256": "14a57077b13cfb47bd485a752ae27870aca8b213daba44da85f5578e63addbf5",
+      "bytes": 5123,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagImage.swift",
+      "sha256": "d075f2e5e2776f859695160b1482fa99600589234aaf340ef03ae38b8fb5f0e3",
+      "bytes": 13572,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagLink.swift",
+      "sha256": "94fef7c6700785d51d46d321d385e483f3c9b5c6175bcb17dad72f86b0b4817a",
+      "bytes": 2119,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagShape.swift",
+      "sha256": "39ffb53d22a1a01fce310e3503d828478341aec60bffe425e21ea65bc2d60ac8",
+      "bytes": 8640,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagSpacer.swift",
+      "sha256": "a04e4665e5ee585b7936027be34d4a724c1aaabf5fcc8cb1934941b1b497143b",
+      "bytes": 438,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagStack.swift",
+      "sha256": "88bc7858b237c269ea5551cefd5ba9ea014897f2d4d6032f171a5db43a3a9b2f",
+      "bytes": 8483,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagText.swift",
+      "sha256": "0aeb8bcb8953c39cc4a1f440e66ff07281c34203fd79d982feba09d062fe9549",
+      "bytes": 1007,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
+      "sha256": "74087e81c5fd3c5cac536c945410b668c72112a58f05e37708524200aea456b8",
+      "bytes": 3194,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagZStack.swift",
+      "sha256": "70424ae1eb2dd629ce1b59c30f96ce2fdfe517c82ea6f8d14cdf5e9788f3cd7b",
+      "bytes": 827,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+      "sha256": "55ef079020840873491c983687a2839b7da84ee80f4270fb7d4ad3b91d1fc1b3",
+      "bytes": 6916,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
+      "sha256": "01700ef51410fbb254fe2d44267c15e1c0e1bd19cbeea6be55807504f722de87",
+      "bytes": 7415,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/MIT-previous.txt",
+      "sha256": "ffba69d85a7743331776b725f9834d171dbc74a880776f87e44544fa82df21d2",
+      "bytes": 1071,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/NOTICE.txt",
+      "sha256": "9c66a31a160e44905959f8e02f59f91325439e75e869d9ef7de52ad1983a1a06",
+      "bytes": 621,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineGaugeView.swift",
+      "sha256": "925deb00b1dc893b3bd94fa4890d234c667fe1b131106343ee31b10317e18e46",
+      "bytes": 5804,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineRingView.swift",
+      "sha256": "77738eb7a15cb1ed538510431bc06ea771d518c79a1740c018e509f6ee013f54",
+      "bytes": 356,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementColor.swift",
+      "sha256": "86332a92b2e49d08cdbddead5ead6b72e21499f7c1b808f33cb3dc74b70fb7f0",
+      "bytes": 7577,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementGradient.swift",
+      "sha256": "3e08a463970ed8e8ed63df5f8fb39fee0261f397c0648f1c7849486fca4bc14b",
+      "bytes": 5346,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementPoint.swift",
+      "sha256": "c312b0e86709aed3250b96b1915c37d1bd2754f5cad3040e538cb53cad8779ca",
+      "bytes": 1206,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+      "sha256": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d",
+      "bytes": 40516,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinProductTransfer.swift",
+      "sha256": "479c062a9c59a3ae2b040ee2c829686d83293b195a542847670b31152062972e",
+      "bytes": 20798,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift",
+      "sha256": "997d3531db8de5cf63fe7cf84374de5c39490debbc42cf88677b8f4bc8da8fe5",
+      "bytes": 1600,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "bytes": 19904,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "sha256": "559397402995fd72c3d5eb862c3150328d738add7b6d6c96c919a63a0c2123e4",
+      "bytes": 10095,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+      "bytes": 18734,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore/HanlinScriptExtensionContracts.swift",
+      "sha256": "da5f1877fc9ce1a1f5b49e67429935c2514bb6b00e977302679107bc0413c28e",
+      "bytes": 10670,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore/HanlinScriptExtensionStore.swift",
+      "sha256": "c44d53ad45e2b0b42ad2eb488cf971c814ca8ffa9a8acf415a369504d9944ab4",
+      "bytes": 5562,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore/PROVENANCE.txt",
+      "sha256": "f25ad5faf038b5e38d4530e1c1d3d6dd1449fdf0be3b9a4061a1a1ec1d981487",
+      "bytes": 123,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinSchemaQuotaNativeHost/Package.swift",
+      "sha256": "4fdeab8657ddf2c19e7c4a49ecbe83a08047a807eae6fa685bbf23519f496d67",
+      "bytes": 10970,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/packages/HanlinSchemaQuotaNativeHost/Sources/HanlinSchemaQuotaNativeHost/NativeHost.swift",
+      "sha256": "d0ad8b6ce10aa8aa886b4602c57b301b5a897611f8eed6a5347e10832422e0bb",
+      "bytes": 333,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/ADDITIVE_UPSTREAM_CONTRACT_DIFF.patch",
+      "sha256": "59e44bc734ef3b4fde3fbcca34c6272aa242a9878751769f925ee6103e4af224",
+      "bytes": 8064,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/BASELINE_REUSED_ORIGINAL_TARGETS.json",
+      "sha256": "018e71478d37711cc98d607f5ef08539ade52280c7efcb4f7cf9bd001f5d078c",
+      "bytes": 58283,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/COMPILED_DEPENDENCY_REVIEW.json",
+      "sha256": "8159ed51d7be59964df74be031e44c385bf75aa2a878c0b85538382277b164d1",
+      "bytes": 30066,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/CURRENT_REUSE_SOURCE_TREES.json",
+      "sha256": "08b0f7a6c71f1504d349af54017ca30641cc08462bf8e60d24dce0941bb396ad",
+      "bytes": 3056,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/EXTERNAL_LOOKUP_IDENTITY.json",
+      "sha256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+      "bytes": 33174,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/OriginalHanlinPlatformPackage.resolved",
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "bytes": 1771,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/OriginalHanlinPlatformPackage.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "bytes": 11187,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/PRESERVED-PRIOR-INPUTS.json",
+      "sha256": "c05c72575deb2f308f81d286ee2760241a07af7ec5be8f65d84c83924897b482",
+      "bytes": 3265,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/RETAINED_MODULE_INVENTORY.json",
+      "sha256": "02f24c7fa01551bfe6a63a48ff1800d8d32690aadc5afbdc70b8f925f71b2512",
+      "bytes": 9104,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/provenance/REUSED_ORIGINAL_TARGETS.json",
+      "sha256": "eca32fe0bcea68e6da16b848d90247bf410db249d0bc74acf4755ea769ba80ab",
+      "bytes": 56164,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+      "bytes": 30563,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "sha256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8",
+      "bytes": 25095,
+      "mode": 420
+    },
+    {
+      "name": "fixture-owned80-01/tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift",
+      "sha256": "2dfbe168fa6e8d08af6618d396ba29d524d288359ed86f0c63fda11c4598ae9a",
+      "bytes": 17370,
+      "mode": 420
+    }
+  ],
+  "nativeBuildStarted": false,
+  "generatorStarted": false,
+  "signingStarted": false,
+  "testsExecuted": 0,
+  "deviceAction": false,
+  "inputPreflight": {
+    "originalSourceCustodyFiles": 203,
+    "originalActiveConfigSHA256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+    "priorPrepare02Files": 7,
+    "preservedReceiptHashes": {
+      "execution-prepare01/ADMISSION-FIRST.json": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+      "prepare01-readback01/POST-REFUSAL-CLOSURE.json": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+      "prepare01-readback01/OBSERVER-CLOSURE.json": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4",
+      "SOURCE59-PREPARE02-CONTROLLER-STAGE01.json": "dc6504839d0dfc3c1580367e1e21811c8d12d16c9f7e4442ee2b2ee57d559a4b",
+      "prepare02-stage01-readback/CUSTODY.json": "c416167df5b9c7afa9fe70277488bec54ca8c9fa5c4eca62db41bbd1628d9895",
+      "prepare02-stage01-readback/CLOSURE.json": "e49883bc83fff843227168a08af7946d1072a9621dba5107d5a5809f48292e10",
+      "prepare02-stage01-readback/OBSERVER-CLOSURE.json": "e1af9c14531acd11b0ba5bc5532ac126d7112170c4c75b27e50820fd55afab6c",
+      "ARCHIVE-B5B0D4A-INPUT-STAGE01.json": "48a49a97d2dd79f07a85663b60d01ffb3d5b3d282e7fbd8d2381ab4775d83583",
+      "archive-input-stage01-readback/REFUSAL-CUSTODY-CLOSURE.json": "9191ac745a55bc0455d17c91d36a1fefd140e190b4354af8a26305c55df345f3",
+      "archive-input-stage01-readback/OBSERVER-CLOSURE.json": "20508a06ba0d8cb452ef194e8f8afdb983ec1c58e9e98fdb8efc903bb1f3b97b"
+    },
+    "historicalExternalIdentityPreserved": true,
+    "oldSharedPhysicalFamilyReclassifiedPresent": false
+  },
+  "consumerPreflight": {
+    "preservedFailedAttemptHashes": {
+      "execution-prepare01/ADMISSION-FIRST.json": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+      "prepare01-readback01/POST-REFUSAL-CLOSURE.json": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+      "prepare01-readback01/OBSERVER-CLOSURE.json": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4"
+    },
+    "originalFailureStillBeforeChild": true,
+    "absentPreparationAndFuturePaths": [
+      "PREPARED_INPUTS.json",
+      "RetainedModules",
+      "RetainedOriginalDependencies-112.a",
+      "xcode-derived",
+      "execution-prepare02",
+      "execution-prepare03",
+      "execution-generate01",
+      "execution-build01",
+      "fixture/host/HanlinSchemaQuotaLab.xcodeproj"
+    ],
+    "prepare02InvocationStarted": false,
+    "prepare03InvocationStarted": false
+  },
+  "rawProbeResults": [
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T17:20:52.088885+00:00\", \"ownAllocatedBytes\": 3055616, \"ownFiles\": 281, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 34259378176, \"pressure\": 1, \"swap\": \"total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)\", \"swapouts\": 24140186, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     5595.\\nPages active:                                 311718.\\nPages inactive:                               309670.\\nPages speculative:                               933.\\nPages throttled:                                   0.\\nPages wired down:                             290159.\\nPages purgeable:                                4379.\\n\\\"Translation faults\\\":                    26180767697.\\nPages copy-on-write:                       671123573.\\nPages zero filled:                       15459730983.\\nPages reactivated:                        1017201429.\\nPages purged:                               69251430.\\nFile-backed pages:                            182123.\\nAnonymous pages:                              440198.\\nPages stored in compressor:                   310722.\\nPages occupied by compressor:                  96973.\\nDecompressions:                           1068491488.\\nCompressions:                             1510998700.\\nPageins:                                   903276592.\\nPageouts:                                    3288812.\\nSwapins:                                    19810467.\\nSwapouts:                                   24140186.\\n\", \"uid\": 501, \"uidProcesses\": 1886, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 780, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 5165301760, \"globalProcesses\": 2081, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1919, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    },
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T17:20:53.326873+00:00\", \"ownAllocatedBytes\": 3055616, \"ownFiles\": 281, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 34259378176, \"pressure\": 1, \"swap\": \"total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)\", \"swapouts\": 24140186, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     6102.\\nPages active:                                 311327.\\nPages inactive:                               309818.\\nPages speculative:                               934.\\nPages throttled:                                   0.\\nPages wired down:                             289894.\\nPages purgeable:                                4379.\\n\\\"Translation faults\\\":                    26180797431.\\nPages copy-on-write:                       671125455.\\nPages zero filled:                       15459736998.\\nPages reactivated:                        1017201429.\\nPages purged:                               69251430.\\nFile-backed pages:                            182133.\\nAnonymous pages:                              439946.\\nPages stored in compressor:                   310722.\\nPages occupied by compressor:                  96973.\\nDecompressions:                           1068491488.\\nCompressions:                             1510998700.\\nPageins:                                   903276616.\\nPageouts:                                    3288812.\\nSwapins:                                    19810467.\\nSwapouts:                                   24140186.\\n\", \"uid\": 501, \"uidProcesses\": 1882, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 784, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 5176033280, \"globalProcesses\": 2077, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1923, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    },
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T17:20:54.310255+00:00\", \"ownAllocatedBytes\": 7667712, \"ownFiles\": 641, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 34254626816, \"pressure\": 1, \"swap\": \"total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)\", \"swapouts\": 24140186, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     5519.\\nPages active:                                 311603.\\nPages inactive:                               310125.\\nPages speculative:                               934.\\nPages throttled:                                   0.\\nPages wired down:                             289895.\\nPages purgeable:                                4379.\\n\\\"Translation faults\\\":                    26180806189.\\nPages copy-on-write:                       671126613.\\nPages zero filled:                       15459741511.\\nPages reactivated:                        1017201429.\\nPages purged:                               69251430.\\nFile-backed pages:                            182574.\\nAnonymous pages:                              440088.\\nPages stored in compressor:                   310710.\\nPages occupied by compressor:                  96972.\\nDecompressions:                           1068491500.\\nCompressions:                             1510998700.\\nPageins:                                   903276639.\\nPageouts:                                    3288812.\\nSwapins:                                    19810467.\\nSwapouts:                                   24140186.\\n\", \"uid\": 501, \"uidProcesses\": 1882, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 784, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 5171511296, \"globalProcesses\": 2077, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1923, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    }
+  ],
+  "first": {
+    "utc": "2026-12-08T17:20:52.088885+00:00",
+    "ownAllocatedBytes": 3055616,
+    "ownFiles": 281,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 34259378176,
+    "pressure": 1,
+    "swap": "total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)",
+    "swapouts": 24140186,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5595.\nPages active:                                 311718.\nPages inactive:                               309670.\nPages speculative:                               933.\nPages throttled:                                   0.\nPages wired down:                             290159.\nPages purgeable:                                4379.\n\"Translation faults\":                    26180767697.\nPages copy-on-write:                       671123573.\nPages zero filled:                       15459730983.\nPages reactivated:                        1017201429.\nPages purged:                               69251430.\nFile-backed pages:                            182123.\nAnonymous pages:                              440198.\nPages stored in compressor:                   310722.\nPages occupied by compressor:                  96973.\nDecompressions:                           1068491488.\nCompressions:                             1510998700.\nPageins:                                   903276592.\nPageouts:                                    3288812.\nSwapins:                                    19810467.\nSwapouts:                                   24140186.\n",
+    "uid": 501,
+    "uidProcesses": 1886,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 780,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 5165301760,
+    "globalProcesses": 2081,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1919,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "second": {
+    "utc": "2026-12-08T17:20:53.326873+00:00",
+    "ownAllocatedBytes": 3055616,
+    "ownFiles": 281,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 34259378176,
+    "pressure": 1,
+    "swap": "total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)",
+    "swapouts": 24140186,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6102.\nPages active:                                 311327.\nPages inactive:                               309818.\nPages speculative:                               934.\nPages throttled:                                   0.\nPages wired down:                             289894.\nPages purgeable:                                4379.\n\"Translation faults\":                    26180797431.\nPages copy-on-write:                       671125455.\nPages zero filled:                       15459736998.\nPages reactivated:                        1017201429.\nPages purged:                               69251430.\nFile-backed pages:                            182133.\nAnonymous pages:                              439946.\nPages stored in compressor:                   310722.\nPages occupied by compressor:                  96973.\nDecompressions:                           1068491488.\nCompressions:                             1510998700.\nPageins:                                   903276616.\nPageouts:                                    3288812.\nSwapins:                                    19810467.\nSwapouts:                                   24140186.\n",
+    "uid": 501,
+    "uidProcesses": 1882,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 784,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 5176033280,
+    "globalProcesses": 2077,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1923,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "ownedLookupPostflight": {
+    "originalIdentitySHA256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+    "expectationSHA256": "17510d6e668f73f1cbf15bf729bd8b180c3b4fa4a21938496230109199d7c7e3",
+    "bindingSHA256": "2a805bd6392c649f8ddedba253e5c39338dec05a9aa3cb9879cc497115a9c378",
+    "snapshotRoot": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts",
+    "fileCount": 80,
+    "totalBytes": 1671605,
+    "existingInputPaths": [
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/module.modulemap",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/module.modulemap",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-markdown/Sources/CAtomic/include",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter/lib/include",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter-bash/bindings/swift",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include",
+      "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/extensions/include"
+    ],
+    "pathMap": [
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "kind": "file"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath/module.modulemap",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath/module.modulemap",
+        "kind": "file"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+        "kind": "file"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+        "kind": "file"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include/module.modulemap",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include/module.modulemap",
+        "kind": "file"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include/module.modulemap",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/extensions/include/module.modulemap",
+        "kind": "file"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown/Sources/CAtomic/include",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-markdown/Sources/CAtomic/include",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath/iosMath",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/iosMath/iosMath",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams/Sources/CYaml/include",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/Yams/Sources/CYaml/include",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter/lib/include",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter/lib/include",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash/bindings/swift",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/tree-sitter-bash/bindings/swift",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system/Sources/CSystem/include",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-system/Sources/CSystem/include",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/src/include",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/src/include",
+        "kind": "directory"
+      },
+      {
+        "historicalPath": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark/extensions/include",
+        "physicalPath": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/Inputs/OriginalLookups/e355-17510d6e/checkouts/swift-cmark/extensions/include",
+        "kind": "directory"
+      }
+    ],
+    "sourceBytesAndModesVerified": true,
+    "fullSourceRepositoryClaim": false,
+    "compiledABIQualified": false
+  },
+  "inputPostflight": {
+    "originalSourceCustodyFiles": 203,
+    "originalActiveConfigSHA256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+    "priorPrepare02Files": 7,
+    "preservedReceiptHashes": {
+      "execution-prepare01/ADMISSION-FIRST.json": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+      "prepare01-readback01/POST-REFUSAL-CLOSURE.json": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+      "prepare01-readback01/OBSERVER-CLOSURE.json": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4",
+      "SOURCE59-PREPARE02-CONTROLLER-STAGE01.json": "dc6504839d0dfc3c1580367e1e21811c8d12d16c9f7e4442ee2b2ee57d559a4b",
+      "prepare02-stage01-readback/CUSTODY.json": "c416167df5b9c7afa9fe70277488bec54ca8c9fa5c4eca62db41bbd1628d9895",
+      "prepare02-stage01-readback/CLOSURE.json": "e49883bc83fff843227168a08af7946d1072a9621dba5107d5a5809f48292e10",
+      "prepare02-stage01-readback/OBSERVER-CLOSURE.json": "e1af9c14531acd11b0ba5bc5532ac126d7112170c4c75b27e50820fd55afab6c",
+      "ARCHIVE-B5B0D4A-INPUT-STAGE01.json": "48a49a97d2dd79f07a85663b60d01ffb3d5b3d282e7fbd8d2381ab4775d83583",
+      "archive-input-stage01-readback/REFUSAL-CUSTODY-CLOSURE.json": "9191ac745a55bc0455d17c91d36a1fefd140e190b4354af8a26305c55df345f3",
+      "archive-input-stage01-readback/OBSERVER-CLOSURE.json": "20508a06ba0d8cb452ef194e8f8afdb983ec1c58e9e98fdb8efc903bb1f3b97b"
+    },
+    "historicalExternalIdentityPreserved": true,
+    "oldSharedPhysicalFamilyReclassifiedPresent": false
+  },
+  "consumerPostflight": {
+    "preservedFailedAttemptHashes": {
+      "execution-prepare01/ADMISSION-FIRST.json": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+      "prepare01-readback01/POST-REFUSAL-CLOSURE.json": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+      "prepare01-readback01/OBSERVER-CLOSURE.json": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4"
+    },
+    "originalFailureStillBeforeChild": true,
+    "absentPreparationAndFuturePaths": [
+      "PREPARED_INPUTS.json",
+      "RetainedModules",
+      "RetainedOriginalDependencies-112.a",
+      "xcode-derived",
+      "execution-prepare02",
+      "execution-prepare03",
+      "execution-generate01",
+      "execution-build01",
+      "fixture/host/HanlinSchemaQuotaLab.xcodeproj"
+    ],
+    "prepare02InvocationStarted": false,
+    "prepare03InvocationStarted": false
+  },
+  "post": {
+    "utc": "2026-12-08T17:20:54.310255+00:00",
+    "ownAllocatedBytes": 7667712,
+    "ownFiles": 641,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 34254626816,
+    "pressure": 1,
+    "swap": "total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)",
+    "swapouts": 24140186,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5519.\nPages active:                                 311603.\nPages inactive:                               310125.\nPages speculative:                               934.\nPages throttled:                                   0.\nPages wired down:                             289895.\nPages purgeable:                                4379.\n\"Translation faults\":                    26180806189.\nPages copy-on-write:                       671126613.\nPages zero filled:                       15459741511.\nPages reactivated:                        1017201429.\nPages purged:                               69251430.\nFile-backed pages:                            182574.\nAnonymous pages:                              440088.\nPages stored in compressor:                   310710.\nPages occupied by compressor:                  96972.\nDecompressions:                           1068491500.\nCompressions:                             1510998700.\nPageins:                                   903276639.\nPageouts:                                    3288812.\nSwapins:                                    19810467.\nSwapouts:                                   24140186.\n",
+    "uid": 501,
+    "uidProcesses": 1882,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 784,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 5171511296,
+    "globalProcesses": 2077,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1923,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "status": "OWNED80_SOURCE_SUCCESSOR_STAGED_NO_PHASE",
+  "ownedLookupBindingSHA256": "2a805bd6392c649f8ddedba253e5c39338dec05a9aa3cb9879cc497115a9c378",
+  "payloadManifestSHA256": "078100874785c15bb2632b8848085d895b9d625c10aacd53a2ede4f26e9d0e6a",
+  "preservedOriginalCustodyFiles": 203,
+  "allPhaseAuthorizationsFalse": true,
+  "verifiedProducerInputsBytesAndModesUnchanged": true,
+  "configSHA256": "4d1365267818f89228aa75a3d96dde8940e76aad3264148528e9bdfe4a0967c9",
+  "packetSHA256": "cdc06bb6ab43f4968f6d8c41e103266f6e0c0eebaa9ceef100e2f22502c66d71",
+  "finishedAtUTC": "2026-12-08T17:20:54.366788+00:00",
+  "elapsedSeconds": 2.439826625,
+  "newControllerExists": true,
+  "writtenFiles": 284,
+  "newSourceAllocatedBytes": 4612096,
+  "prepare02PhaseExists": false,
+  "prepare03PhaseExists": false,
+  "generationPhaseExists": false,
+  "producerBuildPhaseExists": false,
+  "finalBoundReceiptHashes": {
+    "execution-prepare01/ADMISSION-FIRST.json": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+    "prepare01-readback01/POST-REFUSAL-CLOSURE.json": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+    "prepare01-readback01/OBSERVER-CLOSURE.json": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4",
+    "controller/RUN_CONFIG.json": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e"
+  }
+}

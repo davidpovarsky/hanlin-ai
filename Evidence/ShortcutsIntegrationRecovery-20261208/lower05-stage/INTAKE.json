@@ -1,0 +1,22 @@
+{
+  "status": "FAILED_ORIGINAL_CACHED_RESOURCE_MISSING",
+  "acceptance": false,
+  "rawFiles": [
+    {
+      "path": "STAGE-EXISTING-DEVICE-READINESS-CONTROLLER05.json",
+      "bytes": 937,
+      "sha256": "e7eddaaf4b29cb35f1b99e56ecc6a3a201c31da7891d861ee6eaa83c685a8bf6"
+    },
+    {
+      "path": "EXISTING-DEVICE-READINESS05-STAGE-INDEPENDENT-CLOSURE.json",
+      "bytes": 1106,
+      "sha256": "0cb25062f246d777e8fce4f1a0a626ddfaa0b5a68b199933a93e1dd6decccab4"
+    }
+  ],
+  "jobSHA256": "038278ea29a4c0d316de081bc4c3f72a2ad66cedff0f33f5b0ab9b188850e2ec",
+  "newControllerFiles": 0,
+  "resourceProbes": 0,
+  "deviceActions": 0,
+  "knownPIDPGID23531AbsentTwice": true,
+  "phaseRerun": false
+}

@@ -1,0 +1,64 @@
+{
+  "owner": "/root",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "atUTC": "2026-12-08T17:46:25.485559+00:00",
+  "status": "FAILED_ORIGINAL_PREPARATION_MISSING_LEGACY_FRAMEWORK_SEARCH_PATH",
+  "sourceNativeJob": "c0adeac3782a",
+  "resultSHA256": "eb3c93da6a51b6844401987f11b47df885b4359f48b4f7aff6d00a13029450d4",
+  "closureSHA256": "8f64e8c1f7ece0fe6385fb4abf8d6da859d924b28ac5db7636b3e22cec2079a9",
+  "partialFiles": 335,
+  "partialBytes": 330420116,
+  "partialDataRetained": true,
+  "preparedInputsSHA256": null,
+  "nativeCompilerOrTests": false,
+  "phaseRerun": false,
+  "sourceAcceptanceOrRuntimeAcceptance": false,
+  "common80AcceptanceRetained": "1b266bfe688412eb8e846d69e2dca0a16ebce35ea8f844b5b90f5ba4322ad9a9",
+  "rawFiles": [
+    {
+      "path": "execution-prepare03/ADMISSION-FIRST.json",
+      "bytes": 2501,
+      "sha256": "24d96e190985a33496dd454d13017e9199d9446f16e5759c52be3e9d2b7885ff"
+    },
+    {
+      "path": "execution-prepare03/ADMISSION-SECOND.json",
+      "bytes": 2501,
+      "sha256": "f2adb49c824ea3ed6d21aa80c9bd1b3e4177463d9d45a44968781c047b3ee958"
+    },
+    {
+      "path": "execution-prepare03/PREFLIGHT.json",
+      "bytes": 4810,
+      "sha256": "88c33329db6fefe8365cfc372a24cc630307d3c886af2d70f1700f7dd2736154"
+    },
+    {
+      "path": "execution-prepare03/RESULT.json",
+      "bytes": 15054,
+      "sha256": "eb3c93da6a51b6844401987f11b47df885b4359f48b4f7aff6d00a13029450d4"
+    },
+    {
+      "path": "execution-prepare03/native.log",
+      "bytes": 351,
+      "sha256": "906c285a6a756682a667e219145f4dab62f3d5388b0da10fff90ea7421543929"
+    },
+    {
+      "path": "owned80-prepare03-activation01/ACTIVATION.json",
+      "bytes": 611,
+      "sha256": "63c228199302216ee15e267efd8d29f78a12832e96d9d2a6b2ea93318c7b32e2"
+    },
+    {
+      "path": "owned80-prepare03-activation01/RUN_CONFIG.inert4d1365.json",
+      "bytes": 6074,
+      "sha256": "4d1365267818f89228aa75a3d96dde8940e76aad3264148528e9bdfe4a0967c9"
+    },
+    {
+      "path": "owned80-prepare03-readback01/PARTIAL-INVENTORY.json",
+      "bytes": 74714,
+      "sha256": "755861441e794471b4a2c59d1db7e7ed3f069bc3e1427bd49baf1ca2e9545207"
+    },
+    {
+      "path": "owned80-prepare03-readback01/CUSTODY-CLOSURE.json",
+      "bytes": 1910,
+      "sha256": "8f64e8c1f7ece0fe6385fb4abf8d6da859d924b28ac5db7636b3e22cec2079a9"
+    }
+  ]
+}

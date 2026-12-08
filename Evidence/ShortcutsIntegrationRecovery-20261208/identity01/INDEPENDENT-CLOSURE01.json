@@ -1,0 +1,108 @@
+{
+  "scope": "qualifier01 exact known process closure; no other process actions",
+  "observerPID": 89699,
+  "observerPGID": 89699,
+  "atUTC": "2026-12-08T17:09:22.889480+00:00",
+  "observations": [
+    {
+      "atUTC": "2026-12-08T17:09:22.889288+00:00",
+      "pids": {
+        "88430": "ABSENT_ESRCH",
+        "88439": "ABSENT_ESRCH",
+        "88440": "ABSENT_ESRCH",
+        "88442": "ABSENT_ESRCH",
+        "88446": "ABSENT_ESRCH"
+      },
+      "pgids": {
+        "88430": "ABSENT_ESRCH",
+        "88439": "ABSENT_ESRCH",
+        "88440": "ABSENT_ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-08T17:09:22.889469+00:00",
+      "pids": {
+        "88430": "ABSENT_ESRCH",
+        "88439": "ABSENT_ESRCH",
+        "88440": "ABSENT_ESRCH",
+        "88442": "ABSENT_ESRCH",
+        "88446": "ABSENT_ESRCH"
+      },
+      "pgids": {
+        "88430": "ABSENT_ESRCH",
+        "88439": "ABSENT_ESRCH",
+        "88440": "ABSENT_ESRCH"
+      }
+    }
+  ],
+  "phaseFiles": [
+    {
+      "path": "execution-owned-identity01/HOST-PROVENANCE.json",
+      "bytes": 560,
+      "sha256": "9b7c777271b8f9dfc710a22853775edd93abb33e0fcf0cdcca138985108a69cc",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/IDENTITY-CUSTODY.json",
+      "bytes": 2824,
+      "sha256": "ca4ca85ddee240976b442cd71a0f3bde078dfb8edfa1b24a0371ec9226b1860b",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "2a9d5a013ea0eeab91b8b69484a738f4bbb0e3237df146360e3dc89e26116ddf",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "47b8c03eadb2dfebf94e3003e5abb679b458d916d7a62aff7b8e63a5ae4527e6",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT.json",
+      "bytes": 3737,
+      "sha256": "68f95381d95a89670cd8bb12ff03b889935ad0483326d0baf075be0a4f7d489a",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/RESULT.json",
+      "bytes": 7594,
+      "sha256": "e80c7a5cae9afdbc092d78eadb8213ea8cbe6abb06817437175e960d770b0848",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/source.stderr.log",
+      "bytes": 777,
+      "sha256": "bd6d2ac469b5c7b33556d8db3791461ae0c567a57b61c235622ea25db98da227",
+      "nlink": 1,
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-owned-identity01/source.stdout.log",
+      "bytes": 293,
+      "sha256": "52f1102b8259abea3e1784efd9e4bd0f60760bbe99b64b493aff18532aaefe71",
+      "nlink": 1,
+      "mode": "0o644"
+    }
+  ],
+  "signalsSent": [],
+  "outcome": "OWN_CHILD_IDENTITY_NOT_QUALIFIED",
+  "nativeProductBuild": false,
+  "nativeTestsExecuted": 0,
+  "resolve": false
+}

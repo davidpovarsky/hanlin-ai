@@ -1,0 +1,79 @@
+{
+  "atUTC": "2026-12-08T17:11:05.550721+00:00",
+  "files": [
+    {
+      "path": "execution-owned-identity01/HOST-PROVENANCE.json",
+      "bytes": 560,
+      "sha256": "9b7c777271b8f9dfc710a22853775edd93abb33e0fcf0cdcca138985108a69cc"
+    },
+    {
+      "path": "execution-owned-identity01/IDENTITY-CUSTODY.json",
+      "bytes": 2824,
+      "sha256": "ca4ca85ddee240976b442cd71a0f3bde078dfb8edfa1b24a0371ec9226b1860b"
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "2a9d5a013ea0eeab91b8b69484a738f4bbb0e3237df146360e3dc89e26116ddf"
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "47b8c03eadb2dfebf94e3003e5abb679b458d916d7a62aff7b8e63a5ae4527e6"
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT.json",
+      "bytes": 3737,
+      "sha256": "68f95381d95a89670cd8bb12ff03b889935ad0483326d0baf075be0a4f7d489a"
+    },
+    {
+      "path": "execution-owned-identity01/RESULT.json",
+      "bytes": 7594,
+      "sha256": "e80c7a5cae9afdbc092d78eadb8213ea8cbe6abb06817437175e960d770b0848"
+    },
+    {
+      "path": "execution-owned-identity01/child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution-owned-identity01/source.stderr.log",
+      "bytes": 777,
+      "sha256": "bd6d2ac469b5c7b33556d8db3791461ae0c567a57b61c235622ea25db98da227"
+    },
+    {
+      "path": "execution-owned-identity01/source.stdout.log",
+      "bytes": 293,
+      "sha256": "52f1102b8259abea3e1784efd9e4bd0f60760bbe99b64b493aff18532aaefe71"
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE01.json",
+      "bytes": 3104,
+      "sha256": "ce39236d5c3c72ef4e28b066a81a5fcfbd67d848ad11f51ee928035d95d3226f"
+    },
+    {
+      "path": "controller/activation-identity01/ACTIVATION.json",
+      "bytes": 852,
+      "sha256": "9b879fcdf763f6441b84e034eda8cf0957965f316e5ec88d3d57b203aa0e41ac"
+    },
+    {
+      "path": "controller/activation-identity01/RUN_CONFIG.inert12c3.json",
+      "bytes": 3706,
+      "sha256": "12c312f3a9ac7b05bec1d7d32734c0ec8ccd35c700ea1f9389c1fdf888bad7d1"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 3705,
+      "sha256": "04e4d98fdd6fc9fba55d30d11a8387bee9b91d24c33338ff3d5868f3d6031333"
+    }
+  ],
+  "sourceHost": "host_4b47bdb65d00e49d",
+  "sourceRoot": "/Users/m1/builds/hanlin-s3-darwin-identity-3be487f3",
+  "knownNativeProcessesAbsent": true,
+  "priorClosureObserver89699": "ABSENT_ESRCH",
+  "proofReaderPID": 89916,
+  "outcome": "FAILED_IDENTITY_NOT_QUALIFIED",
+  "futureAllocationReleasedMiB": 16,
+  "noRetry": true,
+  "nativeTestAcceptance": false
+}
