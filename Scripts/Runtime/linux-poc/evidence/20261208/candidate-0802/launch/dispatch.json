@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native",
+    "--phase",
+    "all",
+    "--candidate-spec",
+    "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/candidate-0802.json",
+    "--rootfs-archive",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+  ],
+  "outer_timeout_seconds": 600,
+  "runner_pid": 39856,
+  "source_commit": "d299b7fad268f25a86052836474402fd0b81587c",
+  "source_files_sha256": {
+    "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+    "candidate-0802.json": "4a96e4664f3e19e791fe3b7f9a4c75baffa659e2d0bc2c0f069c102b099b81c3",
+    "candidate_identity.py": "0741eda03198c93d30e6bc11694ca1193c3e7c8a32e308077c699305c6d03286",
+    "run_poc.py": "bcd86939ce7b516fec9f8a3dde8422c32ae128e5859d25f28a2235fe1e03c302"
+  },
+  "started_at": "2026-12-08T12:33:42.561374+00:00"
+}
