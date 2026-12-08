@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "phase": "BEFORE_FIX",
+  "startedAt": "2026-12-08T12:18:26.465627+00:00",
+  "endedAt": "2026-12-08T12:18:26.770667+00:00",
+  "command": [
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-name-pattern=0802 cannot inherit",
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs"
+  ],
+  "exitCode": 1,
+  "baseCommit": "d46f03c37d839caa37f93183f702d457ea774a0e",
+  "loaderSHA256": "6bd23d0fb9fab5d3113cef3081ef47e9d8f54419ebe425f2309ee525e393ca64",
+  "testSHA256": "2bee55b08fed2b8ab59e247742963e43fcdcf2f1bf78521af085f0e4fe4bbd14",
+  "stdoutSHA256": "6e3b09bcf75f2e7a75d73fdcddd0bf70897b48dbee16b56de689e276af3977e9",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Two negative cross-release controls only; no native execution or acceptance."
+}
