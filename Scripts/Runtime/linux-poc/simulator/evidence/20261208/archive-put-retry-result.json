@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "evidence",
+    "--subpath",
+    "hanlin-linux/conv-ff770f81/simulator-20261208T112119Z",
+    "--source",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/archive/closed-simulator-poc-20261208T112119Z-v2.zip"
+  ],
+  "started_at": "2026-12-08T11:31:38.988130+00:00",
+  "finished_at": "2026-12-08T11:31:50.736625+00:00",
+  "seconds": 11.7485585,
+  "exit": 0,
+  "timed_out": false,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-08T11:31:50.732494+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/archive/closed-simulator-poc-20261208T112119Z-v2.zip\", \"remote\": \"dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/simulator-20261208T112119Z/closed-simulator-poc-20261208T112119Z-v2.zip\", \"bytes\": 24987693, \"sha256\": \"fe193fc8d10be415e2e991992bcd26e201cedcce9a13f9ca29071dd168ea1b79\", \"local_deleted\": false}\n",
+  "stderr": "2026/12/08 12:31:39 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/08 12:31:45 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+  "retry_reason": "One bounded retry of external shared-client Google Drive 403 quota error after independent work."
+}

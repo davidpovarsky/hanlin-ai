@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-08T11:33:30.192104+00:00",
+  "scope": "Exact simulator source, documentation and retained compact/raw evidence. Manifest intentionally excludes itself. Full xcresult and signed products are in verified encrypted archive.",
+  "canonical_native_r5_summary_sha256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e",
+  "files": [
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/Package.resolved",
+      "bytes": 371,
+      "sha256": "e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/Package.swift",
+      "bytes": 736,
+      "sha256": "4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/README.md",
+      "bytes": 5772,
+      "sha256": "17860a599672a82951f1e44d00e6265319dc7305abfa527cbb4975d69b222ef9"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "bytes": 8721,
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md",
+      "bytes": 101,
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/Package.resolved",
+      "bytes": 371,
+      "sha256": "e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/archive-input.json",
+      "bytes": 986,
+      "sha256": "81ce3fe5592e96e93bbbd82c10834e078ad9284cdf99ae69429c64d099a6d583"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/archive-put-result.json",
+      "bytes": 2862,
+      "sha256": "cb4f7d0f7e7ec9efaaf7d34e8b8a50f5e477243ebb4531f4c03347c5f78ee9d9"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/archive-put-retry-result.json",
+      "bytes": 1698,
+      "sha256": "e55f2aade189577d2c3362ab258bb00c78a63135be74265bb3efb946d08ac1df"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/archive-restore-result.json",
+      "bytes": 1716,
+      "sha256": "9730c5229c406f189e96345c58a36e4fef250016ee1828669edf94b797095727"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/archive-summary.json",
+      "bytes": 861,
+      "sha256": "7f4d2ae9af230f51a7df09044b262b1c98c84efdd7294a4f7d4e8f102e4482c9"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attachments/9E628CE4-9785-4DC8-9393-CB70948E60A3.json",
+      "bytes": 2463,
+      "sha256": "d98189725936621067bcf1f3b1bef7ece7ca15b7bcdf3d7821f89b72b9265501"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attachments/manifest.json",
+      "bytes": 756,
+      "sha256": "85b3627acd7f025e8c50f19dd04b29dbe24d89b8fcd8aba31256fbcea59d5d57"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt1-xcresult-summary.json",
+      "bytes": 714,
+      "sha256": "4497780c48363b555bc4c3b6e2ededc020aa01bd34a2cb1364f8be56cb745acd"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt2-bootstatus.json",
+      "bytes": 7326,
+      "sha256": "249f83dad7fc0359729bbd27f0810b4f13e6636fc76b5f24ef31037827dc2bad"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt2-build-launch.json",
+      "bytes": 1541,
+      "sha256": "c0283a404cecd4605de644759f82e501ed3ad41b633c2949458204454c674631"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt2-build-result.json",
+      "bytes": 1366,
+      "sha256": "dd42d429be3a1b468c9c793a7c102423a1500c22838a7d863dc40401377d2329"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt2-build-xcresult-summary.json",
+      "bytes": 707,
+      "sha256": "ad0f7807d3b9237e8119efbc2ea3d9e375baa5bfa3356a42ca5c6a6abc1c6e0c"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt2-preflight.json",
+      "bytes": 615,
+      "sha256": "46b3aa9ab2ac67c9d73bc2f29fa659a60b16b7e76bb0174181194a799cf468b2"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt2-xcode-build.log",
+      "bytes": 8168,
+      "sha256": "2a126a64a408e0838711c575d0aacc612938614b114cfe7468257938e6095696"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt3-attachment-export.json",
+      "bytes": 709,
+      "sha256": "cc918f571045fe9bc9b2a1d992be24c058dd613db37b5b192f396de6bb1d89c8"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt3-resolve.json",
+      "bytes": 1123,
+      "sha256": "7f9984e955bd191eaee32842fd17ec1a8456c872e3562fadf2e0f3879cadbb0a"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt3-test-launch.json",
+      "bytes": 1519,
+      "sha256": "dc73fc7b6f12ad53be285e99d4a2a015a1b47a8d9495c9fa728132bdf136e1df"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt3-test-result.json",
+      "bytes": 1353,
+      "sha256": "b164baefcad05279e7711f14d42131dac6f6e8a96a8763520a65919fb8f68b56"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt3-xcode-test.log",
+      "bytes": 146666,
+      "sha256": "360ec5a268a6b1b7937a6cd1e874173bf77ec6b3cd51516b825bf2184d139ae9"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/attempt3-xcresult-summary.json",
+      "bytes": 1134,
+      "sha256": "0865be5444794e5723eb12fca0d568aeda972cec0aa03fc95519ce6bfc19f695"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/build-warnings.json",
+      "bytes": 374,
+      "sha256": "877228ee00e50626812b92a82d67e900919161ab5963342701716e1dc1e29eec"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/built-test-signature-platform.json",
+      "bytes": 5147,
+      "sha256": "3a92499451e62b66d9f8226cf3837ba12f8b006cee07fe64146bba3c250128fe"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/controlled-reboot-status.log",
+      "bytes": 1282,
+      "sha256": "a2c68338cf5876cc0da7bc0bb883573c3d462c3e47cae47e71492c3c77980e12"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/controlled-reboot.json",
+      "bytes": 773,
+      "sha256": "3ee34f98c5d2e5d24e04d227f1b607e7dc4efe5cffeea5554e1cbf73395eb4cb"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/final-resource-state.json",
+      "bytes": 1573,
+      "sha256": "bbb8875088d025c5d353c185a1b95488bb25efd84abf2ede89ec9d3203a7e0c0"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/functional-checks.json",
+      "bytes": 2365,
+      "sha256": "f0dc26cde61efcda68d316d6a8a0d06d34ffe6d87b9754dfddf38d9f57e510c3"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/owned-simulator.json",
+      "bytes": 370,
+      "sha256": "4b58f2d10ca5b8ed1aba10c2c63b12be8172e4fe30f89be69f1a6853eb1601ac"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/preflight-owned-scope.json",
+      "bytes": 2865,
+      "sha256": "0b5ea0187b9e42bc60052327bc0758e467cb2496e67a21f00a081642e215f695"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/resource-packaging-correction.json",
+      "bytes": 762,
+      "sha256": "450e9f6a82e3d5be69e6714a4b1fe4ca4e623b71392b37c939e50f6ca44a0a30"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/simulator-boot.json",
+      "bytes": 34037,
+      "sha256": "b577cf4dbcbb6b913344b5431ff11604a2893db9d3f64ab4b2cdc446bb4d85d9"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/simulator-poc-summary.json",
+      "bytes": 4209,
+      "sha256": "47716457695d240346b7e0429c7a5083f2748c5d189c74d111ac688fe487bba1"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/source-artifact-toolchain-identity.json",
+      "bytes": 3027,
+      "sha256": "5a0cc84d04ae2591231cf76f9faa9b661810b7e31e70a4d994d94c68863c476f"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/source-attempts/NativeRuntimeSimulatorTests.swift.attempt1",
+      "bytes": 8748,
+      "sha256": "78c4c2a171147c690c5f208c4e7291dacf550b47cff2cf313ad07e73f6885290"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/source-attempts/Package.swift.attempt1",
+      "bytes": 650,
+      "sha256": "8f6d059d3e5f59b78055dcd1f02151f63feaef042b4cea008cc4571a4319e06c"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/storage-plan.json",
+      "bytes": 886,
+      "sha256": "d93742133a7f2754a72db8a3625bb77ac7e911e8ca73c563d1ff38107662b015"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/test-launch.json",
+      "bytes": 1421,
+      "sha256": "75aa89c73cd9d6d743d2bb4942d181662dbf887c22010754cd7f24aa08758b07"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/test-result.json",
+      "bytes": 1406,
+      "sha256": "62d8cfacb8b4bfa9fef8fd3657bbdeb026424e0aa4a631612644c6941cd89dbe"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/xcode-test.log",
+      "bytes": 39187,
+      "sha256": "c4bb22a1ea7ff33181565804e730cff2eac443521b39cce217ea3fa7c5cb549f"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/evidence/20261208/xcresult-file-manifest.json",
+      "bytes": 17125,
+      "sha256": "defcae53989bf1a484c5fcf5f109ecf3e2b712e399acc8086342833345a4a328"
+    },
+    {
+      "path": "docs/runtime/linux/simulator-poc-20261208.md",
+      "bytes": 9305,
+      "sha256": "e0b0d6276bb714c86ed2d7d3a5ea27a4ceb5109f1c6194dc96d32613dd954f3f"
+    }
+  ]
+}

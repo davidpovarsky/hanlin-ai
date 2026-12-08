@@ -1,0 +1,16 @@
+{
+  "command": [
+    "xcrun",
+    "xcresulttool",
+    "get",
+    "test-results",
+    "summary",
+    "--path",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SimulatorPOC.xcresult",
+    "--compact"
+  ],
+  "exit": 0,
+  "seconds": 0.0820215,
+  "stdout": "{\"devicesAndConfigurations\":[],\"environmentDescription\":\"HanlinLinuxSimulatorPOC-Package \u00b7 Built with macOS 27.0\",\"expectedFailures\":0,\"failedTests\":0,\"finishTime\":1796728359,\"passedTests\":0,\"result\":\"unknown\",\"runtimeWarnings\":[],\"skippedTests\":0,\"startTime\":1796728358.131,\"statistics\":[],\"testFailures\":[],\"title\":\"Test - HanlinLinuxSimulatorPOC-Package\",\"topInsights\":[],\"totalTestCount\":0}\n",
+  "stderr": ""
+}

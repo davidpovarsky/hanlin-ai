@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-08T11:23:30.053257+00:00",
+  "owned_udid": "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+  "shutdown": {
+    "command": [
+      "xcrun",
+      "simctl",
+      "shutdown",
+      "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "own_final_state": [
+    {
+      "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/3A73CCDD-42D6-464B-9E94-2C79BBCA23A0/data",
+      "dataPathSize": 506191872,
+      "logPath": "/Users/m1/Library/Logs/CoreSimulator/3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+      "udid": "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+      "lastUsedAt": "2026-12-08T11:19:03Z",
+      "isAvailable": true,
+      "logPathSize": 188416,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+      "state": "Shutdown",
+      "name": "HanlinLinuxPOC-ff770f81-d4f31c"
+    }
+  ],
+  "workspace_du": {
+    "command": [
+      "du",
+      "-sk",
+      "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81"
+    ],
+    "exit": 0,
+    "stdout": "434896\t/Users/m1/builds/hanlin-linux-sim-poc-ff770f81\n",
+    "stderr": ""
+  },
+  "device_data_du": {
+    "command": [
+      "du",
+      "-sk",
+      "/Users/m1/Library/Developer/CoreSimulator/Devices/3A73CCDD-42D6-464B-9E94-2C79BBCA23A0"
+    ],
+    "exit": 0,
+    "stdout": "494336\t/Users/m1/Library/Developer/CoreSimulator/Devices/3A73CCDD-42D6-464B-9E94-2C79BBCA23A0\n",
+    "stderr": ""
+  },
+  "free_bytes": 62893936640,
+  "load": [
+    2.73291015625,
+    6.43701171875,
+    5.22021484375
+  ],
+  "unrelated_devices_touched": false
+}

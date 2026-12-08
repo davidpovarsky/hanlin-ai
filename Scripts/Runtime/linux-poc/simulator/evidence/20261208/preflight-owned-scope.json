@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-12-08T11:04:34.013404+00:00",
+  "free_bytes": 71150182400,
+  "storage_helper": "/opt/homebrew/bin/mac-storage",
+  "xcodegen": "/opt/homebrew/bin/xcodegen",
+  "memory": {
+    "exit": 0,
+    "stdout": "17179869184",
+    "stderr": ""
+  },
+  "load": {
+    "exit": 0,
+    "stdout": "{ 1.40 2.11 2.16 }",
+    "stderr": ""
+  },
+  "memory_pressure": {
+    "exit": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 72%",
+    "stderr": ""
+  },
+  "vm_stat": {
+    "exit": 0,
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   103783.\nPages active:                                 247669.\nPages inactive:                               372514.\nPages speculative:                             12822.\nPages throttled:                                   0.\nPages wired down:                             161287.\nPages purgeable:                                 855.\n\"Translation faults\":                    53645778753.\nPages copy-on-write:                      1644423754.\nPages zero filled:                       22544656161.\nPages reactivated:                        3159006814.\nPages purged:                              179636561.\nFile-backed pages:                            525009.\nAnonymous pages:                              107996.\nPages stored in compressor:                   423094.\nPages occupied by compressor:                 116973.\nDecompressions:                           2880580433.\nCompressions:                             4200000927.\nPageins:                                  2653647835.\nPageouts:                                   10853083.\nSwapins:                                    42405767.\nSwapouts:                                   51074441.",
+    "stderr": ""
+  },
+  "xcode": {
+    "exit": 0,
+    "stdout": "Xcode 27.0\nBuild version 27A266a",
+    "stderr": ""
+  },
+  "active_native_tool_counts": {
+    "xcodebuild": 0,
+    "swift-build": 0,
+    "swift-frontend": 0,
+    "clang": 0,
+    "ld": 0,
+    "actool": 0,
+    "ibtoold": 0,
+    "Simulator": 0,
+    "SimulatorTrampoline": 2
+  },
+  "available_ios_runtimes": [
+    {
+      "name": "iOS 27.0",
+      "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "version": "27.0",
+      "buildversion": "24A434",
+      "isAvailable": true
+    },
+    {
+      "name": "iOS 27.2",
+      "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+      "version": "27.2",
+      "buildversion": "24B8117",
+      "isAvailable": true
+    }
+  ],
+  "simulator_state_counts": {
+    "Shutdown": 24
+  },
+  "owned_name_collisions": [],
+  "unabridged_raw_sha256": "888e9b79b3b5555f667f942c307a9cc177101b81562673dfce8468a42b2c656f",
+  "unabridged_location": "closed encrypted archive receipts/preflight.json"
+}
