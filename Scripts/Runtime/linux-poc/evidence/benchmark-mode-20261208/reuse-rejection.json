@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "benchmark",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/benchmark-validation-root",
+    "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/Fixtures/shell-sum.sh",
+    "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/Fixtures/shell-sum.expected.txt"
+  ],
+  "exit": 1,
+  "stdout": "{\"at\":\"2026-12-08T10:54:43Z\",\"check\":\"poc\",\"error\":\"Error Domain=NSCocoaErrorDomain Code=516 \\\"The file \u201c.hanlin-benchmark-used\u201d couldn\u2019t be saved in the folder \u201cbenchmark-validation-root\u201d because a file with the same name already exists.\\\" UserInfo={NSFilePath=\\/Users\\/m1\\/builds\\/hanlin-linux-poc-ff770f81\\/benchmark-validation-root\\/.hanlin-benchmark-used, NSURL=file:\\/\\/\\/Users\\/m1\\/builds\\/hanlin-linux-poc-ff770f81\\/benchmark-validation-root\\/.hanlin-benchmark-used, NSUnderlyingError=0x104d67490 {Error Domain=NSPOSIXErrorDomain Code=17 \\\"File exists\\\"}}\",\"status\":\"failed\"}\n",
+  "stderr": "",
+  "status": "EXECUTED_PASS expected refusal before boot",
+  "native_runtime_started": false
+}
