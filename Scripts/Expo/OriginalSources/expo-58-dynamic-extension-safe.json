@@ -1,0 +1,135 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "Expo58 original dynamic Core, Worklets and Brownfield factory",
+  "original_source": {
+    "repository": "https://github.com/expo/expo.git",
+    "revision": "e579718110a93144461d58bbebbf32451cfb5f2a",
+    "tree": "2e3e330e338eb045eb14fed5c9a71bdf8dd9f875",
+    "packages": {
+      "expo-modules-core": "58.1.0",
+      "expo-brownfield": "58.0.20",
+      "expo-modules-jsi": "58.0.23"
+    }
+  },
+  "source_transforms": [
+    {
+      "path": "tools/src/prebuilds/SPMBuild.ts",
+      "beforeSHA256": "98de2e93bc73a92e296d01becd3b690bd9075b70b00ae597639d2aa7aec516de",
+      "afterSHA256": "b2ac96581d60d0929aee9f7757ce983368de0fd8aad060a4fed429770aeb6164",
+      "patch": "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+      "patchSHA256": "90d022a7ead4478609c6f28028cb2f1ed5fae98b3ddf17f41dab3cd6c47639ba",
+      "change": "Enable real extension API checks in the original package compiler command; retain flags, source maps, flavor and platform selection."
+    },
+    {
+      "path": "packages/expo-modules-core/spm.config.json",
+      "beforeSHA256": "cdc34b44e4d1f72d2d57812dbd06124ea9f8b95a2022af6ce64571651dea89e0",
+      "afterSHA256": "56f44184c3949613c5020a2b6cfa4605379dc3f53f53e3effda2fe5aea2d74fe",
+      "patch": "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+      "patchSHA256": "90d022a7ead4478609c6f28028cb2f1ed5fae98b3ddf17f41dab3cd6c47639ba",
+      "change": "Use original linkerFlags schema/generator for compiled dynamic targets only; source-only adapter and every original setting remain exact."
+    },
+    {
+      "path": "packages/expo-brownfield/spm.config.json",
+      "beforeSHA256": "720f9988d4a3f7453d888d15f3d6e46ed97cf598a4dd1f45e5e94de02a2256e4",
+      "afterSHA256": "44984983283bfed7f44adea0152a85f492c00168aaf37ae28d245acd63719f66",
+      "patch": "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+      "patchSHA256": "90d022a7ead4478609c6f28028cb2f1ed5fae98b3ddf17f41dab3cd6c47639ba",
+      "change": "Use original linkerFlags schema/generator for the compiled dynamic target; every original setting remains exact."
+    },
+    {
+      "path": "packages/expo-modules-core/ios/Legacy/EXUtilities.m",
+      "beforeSHA256": "fbb9807d1eae7508162c0e634f19e0bebca6ac1347ed03e4005cee6a4d23b349",
+      "afterSHA256": "d3917270eb64e0325c9ba5c6e35e27db5559d4683ef503712b115d5426435214",
+      "patch": "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+      "patchSHA256": "90d022a7ead4478609c6f28028cb2f1ed5fae98b3ddf17f41dab3cd6c47639ba",
+      "change": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "path": "packages/expo-modules-core/ios/Utilities/ConstantsProvider.swift",
+      "beforeSHA256": "609029a3cf19fcb27760d1145293fa6806aba829975a89b29ff5a86fdabbe297",
+      "afterSHA256": "5bb0e56ce9a38cbf1518bec2d08cee857796e97a66d97f536e6a1c7287670027",
+      "patch": "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+      "patchSHA256": "90d022a7ead4478609c6f28028cb2f1ed5fae98b3ddf17f41dab3cd6c47639ba",
+      "change": "Use the original React Native extension-aware application helper; preserve normal application status bar behavior and return zero only when no application exists."
+    },
+    {
+      "path": "packages/expo-modules-core/ios/Utilities/SceneGeometry.swift",
+      "beforeSHA256": "8f1a560709b79ce775e7efc69160af2bbcbf7063303ac3697e1c12b3ac4394ed",
+      "afterSHA256": "c1e151d54fc3731276dd872f4987869414e4505a4b51e7be94a857d132ef54b3",
+      "patch": "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+      "patchSHA256": "90d022a7ead4478609c6f28028cb2f1ed5fae98b3ddf17f41dab3cd6c47639ba",
+      "change": "Use the original React Native extension-aware application helper for the existing scene lookup; preserve normal application scenes and the existing no-scene fallback in extensions."
+    }
+  ],
+  "source_review": {
+    "recipeSHA256": "70cc9be61c28fc675b319880dd240db8814a730affe11a086c8c99aee1231d81",
+    "exactSelectedNativeInputParitySHA256": "cb2082226b5f1c03b7dd72796ebfa2cc430ed015facf9c9a3ae33df27e3111d5",
+    "originalCommandAndLinkerControlsSHA256": "1f1636d5abcaf90decb29b19745c31d585c7a61029f3d2a9841b0261d476eac7",
+    "compiledTargets": [
+      "ExpoModulesCore_common_cpp",
+      "ExpoModulesCore_ios_objc",
+      "ExpoModulesCore",
+      "ExpoModulesWorklets_ios_objc",
+      "ExpoModulesWorklets",
+      "ExpoBrownfield"
+    ],
+    "sourceOnlyAdapterUnchanged": true,
+    "sharedSPMDependencyBuildPathUnchanged": "Selected original products have no spmPackages; their original buildSwiftPackageAsync uses buildXcodeBuildArgs. No unrelated shared-SPM producer change."
+  },
+  "original_source_inputs": {
+    "tools/bin/expotools.js": "dabb698cc12822e2905df2881dd779203d0bab602c9a86b0bfe495ecc80419af",
+    "tools/src/commands/PrebuildPackages.ts": "a27e2940823a47e2b5aa9455f44cd9f097943ef44311c13dd7a2a3f305c451b1",
+    "tools/src/prebuilds/SPMPackage.ts": "947e20008866ff13919fcb2ab5295a6a73c357bfb468715c841e1f914b0035fd",
+    "tools/src/prebuilds/SPMGenerator.ts": "bbc060893df56cbc95435d1e3ad5c24190c6baedeec07cf1499fae9976a7afdb",
+    "tools/src/prebuilds/Dependencies.ts": "cdcfb10d069bda89d16546bb1d4985c5d1fff8900d22934bfdedc33233f049ed",
+    "tools/src/prebuilds/ExternalPackage.ts": "47c23cf337be3b758664cb567650e149952d457c1ae6ae9400e376b11d789309",
+    "tools/src/Packages.ts": "9bc97c783a9bc8e5100e918608aeffa1b2560f3fd68b2512a5eb0c65e069c955",
+    "tools/src/prebuilds/CustomBuild.ts": "77ab62f6148650272f9c454448d6ebcecee29b34674ce7d4ce3ef159b9995371",
+    "tools/src/prebuilds/schemas/spm.config.schema.json": "233aa256b4a6b5d9b274a220800998585b3a9cecc20e3ae3ab7e0616fc761e7b",
+    "pnpm-lock.yaml": "6724b616d54f9579a0c183357cf0beef18d17ad3bd025dbd08e3022b48ba51db"
+  },
+  "required_original_jsi_profile": {
+    "path": "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.json",
+    "sha256": "10ee806ec3a23921205345b045c9e1a726ddcb3ee7c5db486ba3bfa2f6dfb305"
+  },
+  "command": [
+    "node",
+    "tools/bin/expotools.js",
+    "prebuild-packages",
+    "--flavor",
+    "Release",
+    "--platform",
+    "iOS",
+    "--concurrency",
+    "1",
+    "--react-native-version",
+    "0.88.1",
+    "--hermes-version",
+    "260318099.0.5",
+    "--local-react-native-tarball",
+    "<genuine-qualified-new-React-Release-tar>",
+    "--local-hermes-tarball",
+    "<genuine-qualified-new-Hermes-Release-tar>",
+    "--local-react-native-deps-tarball",
+    "<genuine-qualified-new-RNDependencies-Release-tar>",
+    "expo-modules-jsi",
+    "expo-modules-core",
+    "expo-brownfield"
+  ],
+  "working_directory": "owned transformed original e579 Expo repository with its original frozen pnpm tool closure",
+  "input_contract": "Use real qualified local tarballs from the new extension-safe original RN/Hermes/RNDependencies producers. Bind exact hashes, actual flavor and source proof before native dispatch. Retain original generation, compilation, composition and verification. No --skip-* switches; no old58 binaries substituted or Release relabelled Debug.",
+  "original_custom_jsi_reuse": "Original CustomBuild.ts always compiles JSI Release and reuses its own exact valid source/header/tool keyed output. An independently completed original JSI phase may be reused only through that original cache identity and factory path, with verified current inputs. Do not run duplicate JSI builds.",
+  "expected_outputs": [
+    "ExpoModulesCore.xcframework and original headers/ABI/dSYM exports",
+    "ExpoModulesWorklets.xcframework and original exports",
+    "ExpoBrownfield.xcframework and original exports",
+    "Original separately qualified ExpoModulesJSI.xcframework retained as dependency"
+  ],
+  "evidence_required": [
+    "Actual original xcodebuild commands, compiler flags and final linker commands for each source product/platform.",
+    "All device arm64 and simulator arm64/x86_64 slices carry MH_APP_EXTENSION_SAFE; record architectures, UUID/dSYM equality, load/install names, all physical hashes and source/import interfaces.",
+    "Original factory validation and full shared-host resolution, editor/runtime/data and app/distribution qualification still mandatory.",
+    "Canonical final Hanlin installer/catalog/source-validator and all15 original products must be sealed after genuine new native output; this profile alone gives no SDK qualification."
+  ],
+  "acceptance": "PREPARED_SOURCE_ONLY_NATIVE_NOT_RUN"
+}

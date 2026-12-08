@@ -1,0 +1,118 @@
+--- a/tools/src/prebuilds/SPMBuild.ts
++++ b/tools/src/prebuilds/SPMBuild.ts
+@@ -368,6 +368,7 @@
+     '-configuration',
+     buildType,
+     'SKIP_INSTALL=NO',
++    'APPLICATION_EXTENSION_API_ONLY=YES',
+     ...(containsSwiftTargets ? ['BUILD_LIBRARY_FOR_DISTRIBUTION=YES'] : []),
+     // Mirror Xcode's default project-level preprocessor definitions for each configuration.
+     // SPM targets do NOT inherit these automatically (unlike .xcodeproj targets), so we must
+--- a/packages/expo-modules-core/spm.config.json
++++ b/packages/expo-modules-core/spm.config.json
+@@ -19,6 +19,7 @@
+         {
+           "type": "cpp",
+           "name": "ExpoModulesCore_common_cpp",
++          "linkerFlags": ["-Xlinker", "-application_extension"],
+           "path": "common/cpp",
+           "pattern": "**/*.cpp",
+           "headerPattern": "**/*.h",
+@@ -34,6 +35,7 @@
+         {
+           "type": "objc",
+           "name": "ExpoModulesCore_ios_objc",
++          "linkerFlags": ["-Xlinker", "-application_extension"],
+           "path": "ios",
+           "pattern": "**/*.{m,mm}",
+           "headerPattern": "**/*.h",
+@@ -70,6 +72,7 @@
+         {
+           "type": "swift",
+           "name": "ExpoModulesCore",
++          "linkerFlags": ["-Xlinker", "-application_extension"],
+           "path": "ios",
+           "pattern": "**/*.swift",
+           "exclude": [
+@@ -116,6 +119,7 @@
+         {
+           "type": "objc",
+           "name": "ExpoModulesWorklets_ios_objc",
++          "linkerFlags": ["-Xlinker", "-application_extension"],
+           "moduleName": "ExpoModulesWorklets",
+           "path": "ios/Worklets",
+           "pattern": "**/*.{m,mm}",
+@@ -133,6 +137,7 @@
+         {
+           "type": "swift",
+           "name": "ExpoModulesWorklets",
++          "linkerFlags": ["-Xlinker", "-application_extension"],
+           "path": "ios/Worklets",
+           "pattern": "**/*.swift",
+           "dependencies": [
+--- a/packages/expo-brownfield/spm.config.json
++++ b/packages/expo-brownfield/spm.config.json
+@@ -16,6 +16,7 @@
+         {
+           "type": "swift",
+           "name": "ExpoBrownfield",
++          "linkerFlags": ["-Xlinker", "-application_extension"],
+           "path": "ios",
+           "pattern": "*.swift",
+           "dependencies": [
+--- a/packages/expo-modules-core/ios/Legacy/EXUtilities.m
++++ b/packages/expo-modules-core/ios/Legacy/EXUtilities.m
+@@ -2,6 +2,7 @@
+ 
+ #import <ExpoModulesCore/EXDefines.h>
+ #import <ExpoModulesCore/EXUtilities.h>
++#import <React/RCTUtils.h>
+ #import <React/RCTLog.h>
+ 
+ @interface EXUtilities ()
+@@ -47,7 +48,7 @@
+     return [utilService currentViewController];
+   }
+ 
+-  UIViewController *controller = [[[UIApplication sharedApplication] keyWindow] rootViewController];
++  UIViewController *controller = [[RCTSharedApplication() keyWindow] rootViewController];
+   UIViewController *presentedController = controller.presentedViewController;
+ 
+   while (presentedController && ![presentedController isBeingDismissed]) {
+--- a/packages/expo-modules-core/ios/Utilities/ConstantsProvider.swift
++++ b/packages/expo-modules-core/ios/Utilities/ConstantsProvider.swift
+@@ -1,4 +1,6 @@
+ // Copyright 2025-present 650 Industries. All rights reserved.
++
++import React
+ 
+ internal final class ConstantsProvider: EXConstantsInterface {
+   nonisolated(unsafe) static let shared = ConstantsProvider()
+@@ -48,7 +50,7 @@
+ @MainActor
+ private func getStatusBarHeight() -> Double {
+   #if os(iOS)
+-  let statusBarSize = UIApplication.shared.statusBarFrame.size
++  let statusBarSize = RCTSharedApplication()?.statusBarFrame.size ?? .zero
+   return min(statusBarSize.width, statusBarSize.height)
+   #else
+   return 0
+--- a/packages/expo-modules-core/ios/Utilities/SceneGeometry.swift
++++ b/packages/expo-modules-core/ios/Utilities/SceneGeometry.swift
+@@ -3,6 +3,7 @@
+ #if os(iOS) || os(tvOS)
+ 
+ import UIKit
++import React
+ 
+ /**
+  Geometry lookups that start from the view asking the question, because iOS 27 makes iPhone apps
+@@ -30,7 +31,7 @@
+   }
+ 
+   private static func windowScenes() -> [UIWindowScene] {
+-    return UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
++    return RCTSharedApplication()?.connectedScenes.compactMap { $0 as? UIWindowScene } ?? []
+   }
+ 
+   public static func keyWindow(for view: UIView? = nil) -> UIWindow? {
