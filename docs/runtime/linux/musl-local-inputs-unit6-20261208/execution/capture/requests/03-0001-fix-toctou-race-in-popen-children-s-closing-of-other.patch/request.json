@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "expectedPath": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+  "expectedRecipeSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+  "method": "GET",
+  "number": 3,
+  "origin": "musl",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T22:56:03.379906+00:00",
+  "startedMonotonic": 1.003454958,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+}

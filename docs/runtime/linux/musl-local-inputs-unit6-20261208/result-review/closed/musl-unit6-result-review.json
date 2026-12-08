@@ -1,0 +1,683 @@
+{
+  "actualExecution": {
+    "aggregateDecodedBytes": 54403,
+    "aggregateRawResponseBytes": 78989,
+    "alternateRequests": 0,
+    "approvedOuterIdentity": {
+      "bytes": 4117,
+      "gitBlob": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+      "path": "dispatch/dispatch.py",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    "argv": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+      "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "--execute-authorized-once",
+      "--expected-commit",
+      "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "--expected-spec-sha256",
+      "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+    ],
+    "authenticatedInputs": 14,
+    "automaticRetries": 0,
+    "childEnvironment": {
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "TMPDIR": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81/tmp"
+    },
+    "closureIdentity": {
+      "bytes": 31257,
+      "gitBlob": "f1e61be7548667c10ea034e99c7fbfd86ea2ba1e",
+      "path": "closure.json",
+      "sha256": "1c852a3a21f45b6630ff5ee4f320d8c8090bdc0123aac9a651f39b6d88c7f58f"
+    },
+    "closureStatus": "ONE_ORIGINAL_MUSL_FOURTEEN_LOCAL_INPUT_CUSTODY_OPERATION_CLOSED",
+    "collectorDurationSeconds": 4.458700791,
+    "collectorExitCode": 0,
+    "collectorFinishedUTC": "2026-12-08T22:56:07.002003+00:00",
+    "collectorStartedUTC": "2026-12-08T22:56:02.543334+00:00",
+    "dispatcherResultIdentity": {
+      "bytes": 1957,
+      "gitBlob": "ff6b29b9b6aba60a04790713a1339d063ac14cdd",
+      "path": "dispatch/dispatch-result.json",
+      "sha256": "68bff316a03648f735ffd811f75ac6d5708892f15c05c5ac2a973c60adbc7de5"
+    },
+    "dispatcherStartIdentity": {
+      "bytes": 1475,
+      "gitBlob": "1e83a4fc2d319256dccd9cd8cfb38f65901c89d8",
+      "path": "dispatch/dispatch-start.json",
+      "sha256": "1b0721813d6a767231608df5141bb92f36169c2d38042d68cc55cb09a56cb663"
+    },
+    "firstFailure": null,
+    "inputsNotStarted": [],
+    "jobID": "job_ffcde5e40ae1",
+    "outerDurationSeconds": 4.723625875,
+    "outerResultEqualsRetainedSentinelOutputObject": true,
+    "redirectsAllowed": false,
+    "requestsStarted": 14,
+    "rootAuthorization": {
+      "bytes": 1878,
+      "gitBlob": "1cff4bbf96090269ebd991c7cdd9827a5e0593f1",
+      "path": "dispatch/root-authorization.json",
+      "sha256": "74e28593cb5910400cb075eec4c22c0e173100c3c01a959fb24cf7e68be9f818"
+    },
+    "sentinelDurationSeconds": 4.87,
+    "sentinelOutputTruncated": false,
+    "stderrIdentity": {
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdoutCumulativeByteAndCountRowsMatchAllReceipts": true,
+    "stdoutFinalSummarySHA256MatchesActualSummary": true,
+    "stdoutFormat": "Fifteen original JSONL records: fourteen ordered support_file_closed events and one campaign_closed event.",
+    "stdoutIdentity": {
+      "bytes": 3359,
+      "gitBlob": "224bb23bcb0f3a6bac445d6353e0a7d3a566a25f",
+      "path": "dispatch/collector.stdout",
+      "sha256": "d675feac3b98f74188daaaafcd8891117bb5ad59cad790595310c831a653437f"
+    },
+    "summaryIdentity": {
+      "bytes": 14713,
+      "gitBlob": "a3b2f5f641c37635daf1f9417399ad1cb95536df",
+      "path": "capture/summary.json",
+      "sha256": "d7b4f081e87123a3f8d23815a8dfd1bb90b84f94bdf2e803f718a822a58c7068"
+    },
+    "summaryStatus": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "terminalIdentity": {
+      "bytes": 2574,
+      "gitBlob": "cd4a45c642fe749293078fec57bb0b8f7003f690",
+      "path": "dispatch/sentinel-job.json",
+      "sha256": "5a3daafd5182363ad9e058c5f93c9a8b8be916083502c9096accabfca0d0a711"
+    },
+    "terminalStatus": "succeeded",
+    "timingLimit": "Elapsed source-custody timings only; no runtime speed, stability or benchmark claim.",
+    "wrapperExitCode": 0
+  },
+  "additiveLedger": {
+    "all14RowsMatchExactPriorUNIT5UnresolvedLocalInputsAndActualUNIT6Receipts": true,
+    "checksumRowAccounting": {
+      "archiveFilenameHintsWithoutCustodyAfter": 37,
+      "archiveFilenameHintsWithoutCustodyBefore": 37,
+      "originalFrozenWithReferencedCustody": 76,
+      "total": 266,
+      "withReferencedCustodyAfter": 92,
+      "withReferencedCustodyBefore": 78,
+      "withoutReferencedCustodyAfter": 174,
+      "withoutReferencedCustodyBefore": 188
+    },
+    "coverageQualification": "The fourteen local rows plus the separately retained UNIT5 archive cover the fifteen literal musl checksum declarations. The broader ledger has 92 referenced rows out of 266, leaving 174 without referenced custody; archive-name hints without custody remain 37. These counters do not establish all conditional build inputs, corresponding-source obligations, notice completeness or executable/source correspondence.",
+    "identity": {
+      "bytes": 9468,
+      "gitBlob": "3459a8fd0ef315680c78126eb3e1230dd29e6643",
+      "path": "ledger-delta.json",
+      "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+    },
+    "muslDeclaredChecksumRows": 15,
+    "muslDeclaredRowsWithReferencedCustody": 15,
+    "newDistinctRows": 14,
+    "originalSourceLedger": {
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    "precedingDeltaHashAndCountsMatchSavedAcceptedUNIT5Review": true,
+    "precedingUNIT5Delta": {
+      "bytes": 5331,
+      "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+      "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+      "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+    },
+    "priorSnapshotModified": false,
+    "remainingMuslDeclaredLocalRowsWithoutCustody": 0,
+    "sourceDeclarationsReparsed": false
+  },
+  "blockingFindings": [],
+  "boundsAndResources": {
+    "allFourteenResponseAndDecodedCountsWithinDeclaredBounds": true,
+    "declaredLimits": {
+      "campaign_seconds": 600,
+      "closeout_reserve_seconds": 30,
+      "maximum_aggregate_decoded_bytes": 8388608,
+      "maximum_aggregate_response_bytes": 16777216,
+      "maximum_decoded_bytes": 1048576,
+      "maximum_owned_bytes": 67108864,
+      "maximum_requests": 14,
+      "maximum_response_bytes": 2097152,
+      "minimum_host_free_bytes": 134217728,
+      "request_seconds": 20,
+      "work_seconds": 570
+    },
+    "hostFreeBytesAtCollectorStart": 32645718016,
+    "maximumDecodedBytes": 12947,
+    "maximumRecordedRequestSeconds": 0.7530466669999996,
+    "maximumResponseBytes": 17693,
+    "measurementLimit": "Start free-space and final custody allocation are scoped observations, not a continuous host-resource or memory-peak trace. No idle/job-count inference or native performance claim is made.",
+    "outerProcessSeconds": 600,
+    "privateAllocatedBytesAtClosureExcludingManifest": 552960,
+    "recordedCollectorAndOuterDurationsWithinCaps": true,
+    "sentinelMarginSeconds": 640
+  },
+  "cleanup": {
+    "dispatcherActions": [],
+    "evidence": {
+      "bytes": 739,
+      "gitBlob": "144de32b5c534f4aa61859825e4df16fa19c5b79",
+      "path": "dispatch/cleanup.json",
+      "sha256": "9c15fccbb80ef7308356eaea3e1fd896dbf04c020b73b07cb4afa00e2934cf18"
+    },
+    "identityDisposition": "ABSENT_AT_OBSERVATION",
+    "laterObservationEndUTC": "2026-12-08T23:01:10.186955+00:00",
+    "laterObservationStartUTC": "2026-12-08T23:01:10.183618+00:00",
+    "normalReapRecorded": true,
+    "ownedLeaderPID": 10108,
+    "savedObservationExitCode": 1,
+    "savedStderr": "",
+    "savedStdout": "",
+    "savedTargetedArgv": [
+      "/bin/ps",
+      "-p",
+      "10108",
+      "-o",
+      "pid=",
+      "-o",
+      "ppid=",
+      "-o",
+      "pgid=",
+      "-o",
+      "lstart=",
+      "-o",
+      "comm="
+    ],
+    "scope": "Original dispatcher normal reap plus one later targeted PID/start-format observation. No new reviewer process query, signal or host-wide descendant/cleanup claim.",
+    "signalsSent": 0,
+    "temporaryDirectoryEntries": []
+  },
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "custodyAndMapping": {
+    "all85CopiedTextRowsMatchFrozenInventory": true,
+    "allOriginal74CapturePayloadIdentitiesMapped": true,
+    "allPublicPayloadPathsSizesSHA256MatchFrozenGitTextInventory": true,
+    "closureCopiedTextEvidenceRows": 85,
+    "originalCaptureLayout": "Four campaign inputs/summary records plus fourteen groups of five files: request, raw response, response receipt, decoded source text and authenticated-source receipt.",
+    "originalCaptureManifest": {
+      "bytes": 14042,
+      "gitBlob": "7f40c0b826efeac1b53e7bd29099d05003996200",
+      "path": "capture/manifest.json",
+      "sha256": "d060ec82afa71c60220f39a4e0829a13872c51832551809de754df1dcfe644f2"
+    },
+    "originalCapturePayloads": 74,
+    "privateAllocatedBytesExcludingManifest": 552960,
+    "privateCustodyClosedUTC": "2026-12-08T23:05:44.915357+00:00",
+    "privateCustodyManifest": {
+      "bytes": 30965,
+      "gitBlob": "3b321bb4cf900885f21b708ddd47eb0aeb0a6ae5",
+      "path": "capture/custody-manifest.json",
+      "sha256": "89a13da79cd88834444cfdd1a118ed139011ff24dc8d3759ae097e1513115212"
+    },
+    "privateCustodyPayloads": 87,
+    "privateLogicalBytesExcludingManifest": 333717,
+    "privateMappedPublicPayloads": 84,
+    "privateOnlyReferences": [
+      {
+        "allocatedBytes": 4096,
+        "bytes": 120,
+        "origin": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1/.storage-pin",
+        "path": "capture/.storage-pin",
+        "sha256": "e870aefb135fe7513484367045cb41f76c53622d6b694bc8734245f1d9a47c47"
+      },
+      {
+        "allocatedBytes": 4096,
+        "bytes": 105,
+        "origin": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81/.storage-pin",
+        "path": "dispatch/.storage-pin",
+        "sha256": "8da2404b1e2881716a54fc5f0ec78bfdb96ef8e25b4a457098320bd91d0007c2"
+      },
+      {
+        "allocatedBytes": 32768,
+        "bytes": 28770,
+        "origin": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81/independent-source-review.json",
+        "path": "dispatch/independent-source-review.json",
+        "sha256": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+      }
+    ],
+    "privateOnlySourceReviewDisposition": "The already accepted source review is hash-bound in the private dispatcher copy and remains once at its canonical public parent path; it is not copied again into this result.",
+    "privatePermissionsScope": "The frozen closeout records pinned read-only private roots. This reviewer did not reprobe their live permission bits or storage.",
+    "publicManifest": {
+      "bytes": 16970,
+      "gitBlob": "eec79fcedd77ed25fd2138da987c7d70ca0b820f",
+      "path": "manifest.json",
+      "sha256": "8ad03e8bdce448d18dceb24544bf7740bc3e0d5108491613c4245d5994ec37a2"
+    },
+    "publicManifestPayloadBytes": 379341,
+    "publicManifestPayloads": 88,
+    "rawArchivesOrBinariesPublished": false,
+    "retainedSourceScope": "Original decoded text bytes, notices and attribution are retained unchanged; no semantic source or license analysis was performed by this result review."
+  },
+  "disposition": "RETAINED_UNIT6_ONE_CAMPAIGN_RESULT_CONSISTENT; SOURCE_CUSTODY_ONLY",
+  "fourteenInputBindings": {
+    "actualRequestMethod": "GET",
+    "allDecodedTextGitAndSHA256IdentitiesMatchFrozenGitInventoryAndReceipts": true,
+    "allHTTPStatuses": 200,
+    "allRecordedDecodedSHA512ValuesMatchTheExactPriorRecipeDeclarations": true,
+    "allRequestURLsEqualApprovedFrozenPlanAndReturnedURLs": true,
+    "allReturnedPathsNamesDeclaredSizesAndBlobIDsAgree": true,
+    "allReturnedRefAndCommitIDValuesEqualPinnedAportsCommit": true,
+    "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "attestationLimit": "This is original HTTPS API byte/content/Git/ref and declared recipe-checksum custody. It is not a signed upstream attestation, selected-patch applicability proof, binary reproduction or security disposition.",
+    "declaredVersion": "1.2.6-r7",
+    "exactApprovedNamesAndOrder": true,
+    "lastCommitIDScope": "Per-file last_commit_id metadata is retained and matched between API and authentication/header records; it is not incorrectly required to equal the repository ref commit.",
+    "lexicalDeclarationsSHA256": "d75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298",
+    "origin": "musl",
+    "originalBase64NotDecodedAgainByReviewer": true,
+    "originalSHA512AuthenticationNotReexecutedByReviewer": true,
+    "rawResponseHashAndBytesAgreeWithReceiptAndFrozenInventory": true,
+    "recipeAuthenticationSHA256": "fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a",
+    "recipeGitBlob": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+    "recipeSHA256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06",
+    "recordedSequentialIntervalsDoNotOverlap": true,
+    "rows": [
+      {
+        "aportsPath": "main/musl/handle-aux-at_base.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 1214,
+        "decodedSHA256": "2a65e03b94217063d72fe998e5fb2e25cd01716078a3ba1b0ab574ab205111e6",
+        "durationSeconds": 0.5140430420000001,
+        "filename": "handle-aux-at_base.patch",
+        "finishedAtUTC": "2026-12-08T22:56:03.189815+00:00",
+        "gitBlob": "7c9f2dc5fc05abaf82f2e7b59704862b325c0aab",
+        "httpStatus": 200,
+        "number": 1,
+        "recipeSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+        "responseBytes": 2080,
+        "startedAtUTC": "2026-12-08T22:56:02.675799+00:00"
+      },
+      {
+        "aportsPath": "main/musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 896,
+        "decodedSHA256": "b2067680c66af9eb9f4fdc1fa5d9337a9fd62bdab2c437b416aa97d79eb884ee",
+        "durationSeconds": 0.1882110829999999,
+        "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+        "finishedAtUTC": "2026-12-08T22:56:03.378806+00:00",
+        "gitBlob": "0afb1fbc2e96c3f6a41d02635d64115184b8e614",
+        "httpStatus": 200,
+        "number": 2,
+        "recipeSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+        "responseBytes": 1719,
+        "startedAtUTC": "2026-12-08T22:56:03.190615+00:00"
+      },
+      {
+        "aportsPath": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 2819,
+        "decodedSHA256": "f93dacf1044877a7d1a50dd34df00ce982e3599bc37b89c3753111cd9d5a4284",
+        "durationSeconds": 0.1715067079999999,
+        "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+        "finishedAtUTC": "2026-12-08T22:56:03.551392+00:00",
+        "gitBlob": "8f62213836c6cfeb6c21bac3fd4323caea231965",
+        "httpStatus": 200,
+        "number": 3,
+        "recipeSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+        "responseBytes": 4298,
+        "startedAtUTC": "2026-12-08T22:56:03.379906+00:00"
+      },
+      {
+        "aportsPath": "main/musl/fix-loongarch64-zero-len-extcontext.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 738,
+        "decodedSHA256": "92c8e965798ed516c15cb2a4e7c4ac45ec1eb68b6abff16c73adff2a3bae1b14",
+        "durationSeconds": 0.23480441600000002,
+        "filename": "fix-loongarch64-zero-len-extcontext.patch",
+        "finishedAtUTC": "2026-12-08T22:56:03.787485+00:00",
+        "gitBlob": "7955bddd4db379bdf668d80666a141cbf175c986",
+        "httpStatus": 200,
+        "number": 4,
+        "recipeSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+        "responseBytes": 1477,
+        "startedAtUTC": "2026-12-08T22:56:03.552698+00:00"
+      },
+      {
+        "aportsPath": "main/musl/CVE-2026-6042.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 7506,
+        "decodedSHA256": "1d0be2e72b9d5bd16546b923aa8af861d271322f01644716a81823bec4065c99",
+        "durationSeconds": 0.1846435420000001,
+        "filename": "CVE-2026-6042.patch",
+        "finishedAtUTC": "2026-12-08T22:56:03.973320+00:00",
+        "gitBlob": "4c52c0a3211ec70c5010bc6bce0446c183914380",
+        "httpStatus": 200,
+        "number": 5,
+        "recipeSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+        "responseBytes": 10458,
+        "startedAtUTC": "2026-12-08T22:56:03.788693+00:00"
+      },
+      {
+        "aportsPath": "main/musl/CVE-2026-40200.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 5594,
+        "decodedSHA256": "1ee29f64f9ca8e8ad7c349779d661ff6b52126a27575d3586981357a52c406fb",
+        "durationSeconds": 0.18289479199999992,
+        "filename": "CVE-2026-40200.patch",
+        "finishedAtUTC": "2026-12-08T22:56:04.157341+00:00",
+        "gitBlob": "88298ca471d38b2c8861f817caf394a591fcdc26",
+        "httpStatus": 200,
+        "number": 6,
+        "recipeSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+        "responseBytes": 7912,
+        "startedAtUTC": "2026-12-08T22:56:03.974462+00:00"
+      },
+      {
+        "aportsPath": "main/musl/fstatat-null.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 451,
+        "decodedSHA256": "1a3407b311b0b65f50330496986124c987c31ce25254b271a3c7b2bffea1f626",
+        "durationSeconds": 0.14809249999999996,
+        "filename": "fstatat-null.patch",
+        "finishedAtUTC": "2026-12-08T22:56:04.306576+00:00",
+        "gitBlob": "ec2dc1f4bf708a987246e7384493c89e085046d1",
+        "httpStatus": 200,
+        "number": 7,
+        "recipeSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+        "responseBytes": 1051,
+        "startedAtUTC": "2026-12-08T22:56:04.158506+00:00"
+      },
+      {
+        "aportsPath": "main/musl/adjust-paths.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 1578,
+        "decodedSHA256": "a918356c67939dfbe3cc2888a18cdff2bf74915f547ee3f35089a5d5c5321285",
+        "durationSeconds": 0.153097292,
+        "filename": "adjust-paths.patch",
+        "finishedAtUTC": "2026-12-08T22:56:04.460867+00:00",
+        "gitBlob": "45668d5988a928637e59a7cf875bb0a8b1b1d630",
+        "httpStatus": 200,
+        "number": 8,
+        "recipeSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+        "responseBytes": 2552,
+        "startedAtUTC": "2026-12-08T22:56:04.307785+00:00"
+      },
+      {
+        "aportsPath": "main/musl/CVE-2026-107891.patch",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 5943,
+        "decodedSHA256": "0cf0090ab433e8f9ed08ae03a0c93aff557c1d3e347260f62a61a10281f5333b",
+        "durationSeconds": 0.15735408299999998,
+        "filename": "CVE-2026-107891.patch",
+        "finishedAtUTC": "2026-12-08T22:56:04.619515+00:00",
+        "gitBlob": "2abae19db458c2b3e9b45281a6f4867347c7c26f",
+        "httpStatus": 200,
+        "number": 9,
+        "recipeSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+        "responseBytes": 8378,
+        "startedAtUTC": "2026-12-08T22:56:04.461998+00:00"
+      },
+      {
+        "aportsPath": "main/musl/ldconfig",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 393,
+        "decodedSHA256": "7065021e04a5060957b5c6907af671a7028230d91927fb0c25892cadd9312b7c",
+        "durationSeconds": 0.22972420799999993,
+        "filename": "ldconfig",
+        "finishedAtUTC": "2026-12-08T22:56:04.850450+00:00",
+        "gitBlob": "9a6c05978d1bfae6871fb96a862dfd3e7bb9c326",
+        "httpStatus": 200,
+        "number": 10,
+        "recipeSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+        "responseBytes": 951,
+        "startedAtUTC": "2026-12-08T22:56:04.620742+00:00"
+      },
+      {
+        "aportsPath": "main/musl/__stack_chk_fail_local.c",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 133,
+        "decodedSHA256": "299a7d75a09de3e2e11e7fb4acc3182e4a14e868093d2f30938fce9bfcff13da",
+        "durationSeconds": 0.623788292,
+        "filename": "__stack_chk_fail_local.c",
+        "finishedAtUTC": "2026-12-08T22:56:05.475347+00:00",
+        "gitBlob": "2b403a6e046fb288af4b3d16eda76980a599aea4",
+        "httpStatus": 200,
+        "number": 11,
+        "recipeSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+        "responseBytes": 639,
+        "startedAtUTC": "2026-12-08T22:56:04.851586+00:00"
+      },
+      {
+        "aportsPath": "main/musl/getconf.c",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 11614,
+        "decodedSHA256": "d87d0cbb3690ae2c5d8cc218349fd8278b93855dd625deaf7ae50e320aad247c",
+        "durationSeconds": 0.6235219999999999,
+        "filename": "getconf.c",
+        "finishedAtUTC": "2026-12-08T22:56:06.099999+00:00",
+        "gitBlob": "c4235242b0ef70bb7a99cb210a134d19c15dc0b9",
+        "httpStatus": 200,
+        "number": 12,
+        "recipeSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+        "responseBytes": 15919,
+        "startedAtUTC": "2026-12-08T22:56:05.476506+00:00"
+      },
+      {
+        "aportsPath": "main/musl/getent.c",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 12947,
+        "decodedSHA256": "d3e8e0c6e40a4f905757b607ed3d7476d46bb49ff9a8e641eb5233ac4208e8c5",
+        "durationSeconds": 0.1455716250000001,
+        "filename": "getent.c",
+        "finishedAtUTC": "2026-12-08T22:56:06.246861+00:00",
+        "gitBlob": "ae9a884b989558a9aae1bc04f24f726c4d7bf4c4",
+        "httpStatus": 200,
+        "number": 13,
+        "recipeSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+        "responseBytes": 17693,
+        "startedAtUTC": "2026-12-08T22:56:06.101301+00:00"
+      },
+      {
+        "aportsPath": "main/musl/iconv.c",
+        "approvedPlanAndRequestAndAPIAndAuthAndSummaryAndLedgerBound": true,
+        "decodedBytes": 2577,
+        "decodedSHA256": "f79a2930a2e5bb0624321589edf8b889d1e9b603e01e6b7ae214616605b3fdd7",
+        "durationSeconds": 0.7530466669999996,
+        "filename": "iconv.c",
+        "finishedAtUTC": "2026-12-08T22:56:07.000987+00:00",
+        "gitBlob": "f5d5ce2aa730461df126cdf8bc8b084b4ebb881c",
+        "httpStatus": 200,
+        "number": 14,
+        "recipeSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+        "responseBytes": 3862,
+        "startedAtUTC": "2026-12-08T22:56:06.247969+00:00"
+      }
+    ],
+    "safeIdentityHeaderFieldsAgreeWithRetainedAPIAndAuthenticationRecords": true
+  },
+  "frozenIdentity": {
+    "actualInputRoot": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+    "actualOuterRoot": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81",
+    "all89WorkingTextFilesMatchFrozenGitBlobs": true,
+    "collector": {
+      "bytes": 30650,
+      "gitBlob": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+      "path": "capture/collector.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    "executedControllerCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "frozenTextBytes": 396311,
+    "frozenTextFileCount": 89,
+    "observedHeadEqualsResultCommit": true,
+    "observedStatus": "",
+    "planSHA256": "c366fc9b7d72ac88b8a496b6190a13ffed9c9241553066d99e7e36a660ebb3d1",
+    "prefix": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution",
+    "priorUNIT5Review": {
+      "bytes": 24903,
+      "reusedWithoutArchiveActivity": true,
+      "sha256": "4ac9d0be57976619cec7ebf9171992a08312071b7871062db7ad94582450306a"
+    },
+    "resultCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "reviewedSourceCommit": "ddd6dfb96decb3b269483d4ade591c63ae7186dd",
+    "sourceAndSpecCapturedBytesEqualAcceptedFreeze": true,
+    "sourceAndSpecUnchangedAfterRecorded": true,
+    "sourceReview": {
+      "bytes": 28770,
+      "canonicalRelativePath": "../source-review/closed/musl-unit6-source-review.json",
+      "reusedWithoutSourceAnalysisOrControls": true,
+      "sha256": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+    },
+    "specification": {
+      "bytes": 8418,
+      "gitBlob": "93f78b51e812db4e26cd8e82299004733eab30e3",
+      "path": "capture/specification.json",
+      "sha256": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+    },
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  },
+  "gatesAndLimits": {
+    "G0Approved": false,
+    "archiveOperations": 0,
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newSourceUnitAuthorizedByReview": false,
+    "noticeInventoryComplete": false,
+    "packageOrNativeExecutions": 0,
+    "productAcceptance": false,
+    "securityBehaviorOrReproducerExecuted": false,
+    "securityClearance": false,
+    "signatureVerifications": 0,
+    "sourceArchivesFetchedInUNIT6": 0,
+    "sourcePatchesApplied": false,
+    "sourceShellEvaluated": false,
+    "testsExecuted": 0
+  },
+  "owner": "/root/mac2_inventory",
+  "reviewActivity": {
+    "historySeparation": "Root's earlier post-terminal single-JSON-versus-JSONL reader error is separately attributed and has no supplied original trace. The reviewer's later tool-output truncation is a different retained event. Neither changes the successful source-custody operation.",
+    "immutableOwnerFilesModified": false,
+    "independentOriginalTextHashesAndGitBindingsOnly": true,
+    "initialReaderFailurePreserved": {
+      "description": "The initial combined text read contained Sentinel truncation of 15,422 bytes and failed local JSON parsing at character 67,341. Its exact returned bytes and failure were preserved. The same immutable inventory and texts were recovered in bounded slices; no provider request, source collector, process or original operation was repeated.",
+      "failureReceipt": "../musl-unit6-result-observations/initial-local-reader-failure.json",
+      "file": "../musl-unit6-result-observations/frozen-result-inventory-and-core-text.json"
+    },
+    "mechanicalBindings": {
+      "bytes": 14718,
+      "path": "../musl-unit6-result-observations/derived-unit6-result-bindings.json",
+      "sha256": "8419ee6f1a24d90b8cf3c5e486312cfd22e12d6e6cdb400241ec1a48fbccbb9f",
+      "status": "FROZEN_UNIT6_RETAINED_RESULT_BINDINGS_CONSISTENT"
+    },
+    "observations": [
+      {
+        "bytes": 18754,
+        "path": "../musl-unit6-result-observations/derive-unit6-result-bindings.py",
+        "sha256": "f9e50dc00cdfa1b1a7f233c828a35f3e29342f79e118049a19e0c8e39e12469f"
+      },
+      {
+        "bytes": 435,
+        "path": "../musl-unit6-result-observations/derived-reader-result.json",
+        "sha256": "6642c226431974ab3b130de1f03cca2f3c93583bb5724dd8f42e522bd0d64b83"
+      },
+      {
+        "bytes": 14718,
+        "path": "../musl-unit6-result-observations/derived-unit6-result-bindings.json",
+        "sha256": "8419ee6f1a24d90b8cf3c5e486312cfd22e12d6e6cdb400241ec1a48fbccbb9f"
+      },
+      {
+        "bytes": 21921,
+        "path": "../musl-unit6-result-observations/dispatch-terminal-and-marker.json",
+        "sha256": "b91126173e6a5805316d009bd4ad9912e874037961e686e14007aec169155a2a"
+      },
+      {
+        "bytes": 126231,
+        "path": "../musl-unit6-result-observations/frozen-result-inventory-and-core-text.json",
+        "sha256": "54d18bb9652ec317ffe63c820355787e461874b6b9480dcb20e4c38793ee14a3"
+      },
+      {
+        "bytes": 377,
+        "path": "../musl-unit6-result-observations/initial-local-reader-failure.json",
+        "sha256": "2bdeb9abe0362cfc7b293ed97d425b5e26ff813e12c6338f9c8a658b9a2d1a8c"
+      },
+      {
+        "bytes": 37872,
+        "path": "../musl-unit6-result-observations/private-custody-manifest.json",
+        "sha256": "62028f2df294acb62b0898b7f596d449a26d1744ac5bb765bf77c17bf315f775"
+      },
+      {
+        "bytes": 39138,
+        "path": "../musl-unit6-result-observations/public-and-original-manifests.json",
+        "sha256": "f344235f7df04946914fcb23f39d314eba85bc9e21ddd5e63150db4f38bfec21"
+      },
+      {
+        "bytes": 38252,
+        "path": "../musl-unit6-result-observations/recovered-closure.json",
+        "sha256": "070868b80c730b9480d71003387f04b7dc8b80ac4d60e0630f04838e11d3942b"
+      },
+      {
+        "bytes": 22811,
+        "path": "../musl-unit6-result-observations/recovered-frozen-inventory.json",
+        "sha256": "9683b005d2e6c8da3717d8bf4430591a83fe509d20bd9d38e95fe1ab7c6baa0b"
+      },
+      {
+        "bytes": 31693,
+        "path": "../musl-unit6-result-observations/recovered-summary-cleanup.json",
+        "sha256": "9b031a0c8715f573cbf41fc249efb8ffce6e0704a1289a82fd107f02d4ec2760"
+      },
+      {
+        "bytes": 39231,
+        "path": "../musl-unit6-result-observations/request-records-1-5.json",
+        "sha256": "257f99e72749753c637a12c3aa708c4df32140158c859930d2dbe586c8a09230"
+      },
+      {
+        "bytes": 30095,
+        "path": "../musl-unit6-result-observations/request-records-11-14.json",
+        "sha256": "211dc1487dd4f6c37ebc75442a155c89cb9c00e26150c9b4a69180894cb982a5"
+      },
+      {
+        "bytes": 37461,
+        "path": "../musl-unit6-result-observations/request-records-6-10.json",
+        "sha256": "e4602a0ea03f30841282caccd99cea1cde241f671f67312d3b5f7d5a2ccbd152"
+      }
+    ],
+    "operations": {
+      "archiveHashing": 0,
+      "archiveParsing": 0,
+      "collectorExecution": 0,
+      "jobQuery": 0,
+      "native": 0,
+      "processProbe": 0,
+      "requests": 0,
+      "securityBehavior": 0,
+      "signatureVerification": 0,
+      "sourceEvaluation": 0,
+      "sourcePatchApplication": 0,
+      "tests": 0
+    },
+    "rootTerminalReaderHistory": {
+      "attribution": "/root terminal handoff",
+      "originalErrorTraceSupplied": false,
+      "scope": "After terminal was safely retained, a single-JSON read of JSONL failed; no job or operation replay."
+    }
+  },
+  "reviewClosedAtUTC": "2026-12-08T23:11:38.895207+00:00",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": {
+    "excluded": "No API request, collector/import execution, original source or patch evaluation, application, security behavior or vulnerability reproduction, signature verification, payload base64 decoding, archive parsing or hashing, native build/runtime, process probe, job query, device action, help or test execution.",
+    "included": "One frozen result text package, source/spec/plan and accepted source-review bindings, fourteen approved request/authentication/API metadata records, stdout JSONL/terminal identity, original/public/private custody mappings, scoped cleanup and additive literal checksum-row ledger.",
+    "reviewBasis": "Actual retained records and inert text/Git identities, with the accepted UNIT6 source review and previous UNIT5 result review reused. No actual-operation claim is inferred only from source or exit code.",
+    "reviewerPerformedOriginalOperation": false,
+    "rootOwnsPublicationAndReplication": true
+  },
+  "type": "independent_retained_record_outcome_review",
+  "unit": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+}

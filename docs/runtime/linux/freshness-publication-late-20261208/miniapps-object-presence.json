@@ -1,0 +1,14 @@
+{
+  "commit": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+  "command": [
+    "git",
+    "--no-optional-locks",
+    "cat-file",
+    "-e",
+    "47e71e4036e9f50c10fe2d1b3365d8d671b91e54^{commit}"
+  ],
+  "exitCode": 128,
+  "locallyPresent": false,
+  "stderrSHA256": "958c3bdf966a18ddec8ee1d90868658f8368ec187800d798836a1fa3148e85c8",
+  "stderrBytes": 81
+}

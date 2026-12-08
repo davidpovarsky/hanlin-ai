@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_804bc626fbd84861935e850f0d582026/script.py", line 6, in <module>
+    p=Path('/var/lib/project-heartbeat/latest.json');assert p.stat().st_size<=4*1024*1024;started=now();b=p.read_bytes();(out/'heartbeat-source.json').write_bytes(b);h=json.loads(b)
+                                                            ^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/var/lib/project-heartbeat/latest.json'

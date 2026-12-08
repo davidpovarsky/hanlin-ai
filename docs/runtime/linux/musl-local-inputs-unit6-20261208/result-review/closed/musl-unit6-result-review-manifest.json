@@ -1,0 +1,85 @@
+{
+  "createdAtUTC": "2026-12-08T23:11:38.895207+00:00",
+  "files": [
+    {
+      "bytes": 33280,
+      "path": "musl-unit6-result-review.json",
+      "sha256": "4be2cfa82863ad22c0ad39274c153a9d7785dc46a25eb2822fe701ecf14689dd"
+    },
+    {
+      "bytes": 18754,
+      "path": "../musl-unit6-result-observations/derive-unit6-result-bindings.py",
+      "sha256": "f9e50dc00cdfa1b1a7f233c828a35f3e29342f79e118049a19e0c8e39e12469f"
+    },
+    {
+      "bytes": 435,
+      "path": "../musl-unit6-result-observations/derived-reader-result.json",
+      "sha256": "6642c226431974ab3b130de1f03cca2f3c93583bb5724dd8f42e522bd0d64b83"
+    },
+    {
+      "bytes": 14718,
+      "path": "../musl-unit6-result-observations/derived-unit6-result-bindings.json",
+      "sha256": "8419ee6f1a24d90b8cf3c5e486312cfd22e12d6e6cdb400241ec1a48fbccbb9f"
+    },
+    {
+      "bytes": 21921,
+      "path": "../musl-unit6-result-observations/dispatch-terminal-and-marker.json",
+      "sha256": "b91126173e6a5805316d009bd4ad9912e874037961e686e14007aec169155a2a"
+    },
+    {
+      "bytes": 126231,
+      "path": "../musl-unit6-result-observations/frozen-result-inventory-and-core-text.json",
+      "sha256": "54d18bb9652ec317ffe63c820355787e461874b6b9480dcb20e4c38793ee14a3"
+    },
+    {
+      "bytes": 377,
+      "path": "../musl-unit6-result-observations/initial-local-reader-failure.json",
+      "sha256": "2bdeb9abe0362cfc7b293ed97d425b5e26ff813e12c6338f9c8a658b9a2d1a8c"
+    },
+    {
+      "bytes": 37872,
+      "path": "../musl-unit6-result-observations/private-custody-manifest.json",
+      "sha256": "62028f2df294acb62b0898b7f596d449a26d1744ac5bb765bf77c17bf315f775"
+    },
+    {
+      "bytes": 39138,
+      "path": "../musl-unit6-result-observations/public-and-original-manifests.json",
+      "sha256": "f344235f7df04946914fcb23f39d314eba85bc9e21ddd5e63150db4f38bfec21"
+    },
+    {
+      "bytes": 38252,
+      "path": "../musl-unit6-result-observations/recovered-closure.json",
+      "sha256": "070868b80c730b9480d71003387f04b7dc8b80ac4d60e0630f04838e11d3942b"
+    },
+    {
+      "bytes": 22811,
+      "path": "../musl-unit6-result-observations/recovered-frozen-inventory.json",
+      "sha256": "9683b005d2e6c8da3717d8bf4430591a83fe509d20bd9d38e95fe1ab7c6baa0b"
+    },
+    {
+      "bytes": 31693,
+      "path": "../musl-unit6-result-observations/recovered-summary-cleanup.json",
+      "sha256": "9b031a0c8715f573cbf41fc249efb8ffce6e0704a1289a82fd107f02d4ec2760"
+    },
+    {
+      "bytes": 39231,
+      "path": "../musl-unit6-result-observations/request-records-1-5.json",
+      "sha256": "257f99e72749753c637a12c3aa708c4df32140158c859930d2dbe586c8a09230"
+    },
+    {
+      "bytes": 30095,
+      "path": "../musl-unit6-result-observations/request-records-11-14.json",
+      "sha256": "211dc1487dd4f6c37ebc75442a155c89cb9c00e26150c9b4a69180894cb982a5"
+    },
+    {
+      "bytes": 37461,
+      "path": "../musl-unit6-result-observations/request-records-6-10.json",
+      "sha256": "e4602a0ea03f30841282caccd99cea1cde241f671f67312d3b5f7d5a2ccbd152"
+    }
+  ],
+  "manifestExcludesItself": true,
+  "payloadBytes": 492269,
+  "payloadFileCount": 15,
+  "purpose": "Exact UNIT6 attributed retained-record result-review custody; preserve relative layout.",
+  "schema": 1
+}
