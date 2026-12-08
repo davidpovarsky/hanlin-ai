@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
+  "allOriginalManifestPathsAndGitBlobIDsMatchHEAD": true,
+  "expectedManifestCount": 1888,
+  "actualManifestCount": 1888,
+  "workingTreeOverrides": [],
+  "noMaterialization": true,
+  "sourceMonitorNativePOC": "NOT_RUN",
+  "nativeAcceptanceVerified": false,
+  "rawReport": {
+    "path": "full-inventory-after.json.gz",
+    "encoding": "gzip; original JSON bytes recover exactly",
+    "uncompressedBytes": 7427114,
+    "uncompressedSHA256": "103b8d57d0daef6070b7744547db759cf2c0f275a5cd6ef5bf3c8f87dd36a779",
+    "compressedBytes": 739001,
+    "compressedSHA256": "d453a2485a2b6eefea0be156b62c24af4b3973baf6a804cb67eca3003c752001"
+  },
+  "before": {
+    "sourceSHA": "758cc1801a4983147b15f766872b127b668559e1",
+    "exitCode": 1,
+    "durationSeconds": 1.459668041,
+    "stderrSHA256": "bb69954412748864ee2251f4464109bab5f0121d18231795bc2670b5f3c1a5d9",
+    "stderrBytes": 21830,
+    "errorHasENOBUFS": true,
+    "allTrackedPathBytes": 2454948,
+    "targetedIndexBytes": 539253,
+    "eligibleCountIncludingNativeLock": 1889,
+    "modes": [
+      "100644"
+    ],
+    "skipWorktreeCount": 1883
+  },
+  "after": {
+    "schemaVersion": 1,
+    "sourceSHA": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
+    "exitCode": 0,
+    "durationSeconds": 0.36298979200000003,
+    "headUnchanged": true,
+    "trackedStatusAfter": "",
+    "stderr": "",
+    "nativeAcceptanceVerified": false,
+    "reportBytes": 7427114,
+    "reportSHA256": "103b8d57d0daef6070b7744547db759cf2c0f275a5cd6ef5bf3c8f87dd36a779",
+    "manifests": 1888,
+    "reportedSourceSHA": "b26e7e3c8d8ce9c7af8ab3b3dd7c33f8e8b10f00",
+    "readEvidence": {
+      "filenameQuery": "original manifest basenames and native lock only",
+      "filenameBytes": 539253,
+      "eligibleFilesIncludingNativeLock": 1889,
+      "gitBlobFallbackCount": 1883,
+      "workingTreeOverrides": [],
+      "aggregateManifestBytes": 7616574,
+      "nativeLockContentSource": "working-tree",
+      "nativeLockSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "limits": {
+        "filenameBytes": 8388608,
+        "manifestBytes": 16777216,
+        "aggregateBytes": 134217728,
+        "reportBytes": 134217728,
+        "manifests": 20000
+      }
+    },
+    "sourceMonitoring": {
+      "schemaVersion": 1,
+      "sourceCount": 5,
+      "monitors": [
+        {
+          "repository": "https://github.com/swipt-automation/SwiptermKit",
+          "sourceRevision": "fa890771f27f9d64760afdaa8b8926522be621ea",
+          "release": {
+            "tag": "0.2.2026120801",
+            "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+            "binaryTag": "binary.2efe5362f42b",
+            "binaryTagRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+            "immutable": false
+          },
+          "metadataStatus": "MONITOR_ONLY",
+          "productDependency": false,
+          "distributionAllowed": false,
+          "automaticPromotion": false,
+          "nativeAcceptanceVerified": false,
+          "reportedGates": {
+            "license": {
+              "status": "BLOCKED",
+              "reason": "No compatible distribution model or alternate grant established; kernel/wrapper linking and trademark conditions require review"
+            },
+            "sourceToBinary": {
+              "status": "NOT_RUN",
+              "reason": "Published binary digests are separate from reproducing source/toolchain/dependency correspondence"
+            },
+            "nativePOC": {
+              "status": "NOT_RUN",
+              "reason": "Original upstream native POC results are owned by HANLIN-LINUX-01 and must be supplied with their immutable evidence"
+            },
+            "guestBoundaries": {
+              "status": "NOT_RUN",
+              "reason": "Guest filesystem, network and lifecycle boundaries not accepted"
+            },
+            "physicalDevice": {
+              "status": "NOT_RUN",
+              "reason": "Signed physical-device comparison and both consumer acceptance not supplied"
+            },
+            "updateRollback": {
+              "status": "NOT_RUN",
+              "reason": "A source-metadata rollback fixture is not native binary/guest-data update and rollback acceptance"
+            }
+          },
+          "limitation": "Structural provenance metadata only; source-to-binary, license and physical evidence require independent acceptance.",
+          "manifestPath": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json",
+          "manifestSHA256": "7b65c0a5fbc6970f201825828a9581d581fc984e37e0beb429d7c7e9dd1681db"
+        }
+      ]
+    }
+  }
+}
