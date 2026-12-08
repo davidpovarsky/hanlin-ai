@@ -1,0 +1,41 @@
+(node:3275181) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/development/projects/worktrees/hanlin-expo-action-cancellation-3be487f3/Packages/HanlinExpoUI/src/miniapp-actions.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/development/projects/worktrees/hanlin-expo-action-cancellation-3be487f3/Packages/HanlinExpoUI/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registers handlers and returns the actual awaited result with the same invocation id (3.736589ms)
+✔ handler rejection is a failed reply and does not claim a successful value (0.637785ms)
+✔ non-JSON and cyclic results are explicit failures rather than lossy successes (3.784361ms)
+✔ a cancelled delivered invocation is acknowledged and the same service handles the next request (1.15992ms)
+✔ the original loop awaits both its one handler and its completion ACK before reading again (0.707334ms)
+▶ a token-aware completion rejects malformed, unrelated or mismatched acknowledgements
+  ✔ wrong invocation (0.663596ms)
+  ✔ wrong delivery (1.088636ms)
+  ✔ missing delivery (0.362291ms)
+  ✔ unknown disposition (0.364236ms)
+  ✔ negative ACK (0.508536ms)
+  ✔ legacy ACK for a token-aware delivery (0.218374ms)
+  ✔ null ACK (0.138976ms)
+  ✔ string ACK (0.11212ms)
+✔ a token-aware completion rejects malformed, unrelated or mismatched acknowledgements (5.446575ms)
+▶ transport, authorization and native identity errors are never treated as cancellation
+  ✔ unknownInvocation (0.340966ms)
+  ✔ invalid invocation id (0.333293ms)
+  ✔ unauthorized (0.144154ms)
+  ✔ transport disconnected (0.564855ms)
+✔ transport, authorization and native identity errors are never treated as cancellation (2.189364ms)
+✔ a token-aware handler failure remains a failed reply and the next request is serviced (1.028276ms)
+▶ an invalid delivery token fails before invoking the handler or sending completion
+  ✔ null (0.471595ms)
+  ✔ "" (0.194326ms)
+  ✔ 4 (0.203963ms)
+  ✔ false (0.144653ms)
+✔ an invalid delivery token fails before invoking the handler or sending completion (1.869309ms)
+✔ an unversioned request cannot accept an unsolicited cancellation acknowledgement (0.379253ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.69027

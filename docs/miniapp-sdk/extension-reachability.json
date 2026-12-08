@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "cf3db9a7710f07b4b20b9919a20e58a122982514",
+  "sourceCommit": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [
-    "Scripts/Audit/audit_miniapp_reachability.py"
+    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift"
   ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
@@ -170,7 +170,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-      "sha256": "d5d38fc209d8d8dedb2832ffd037e53d4eabd8b8c92320bd79e791fdfef2c607"
+      "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f"
     },
     {
       "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
@@ -1017,9 +1017,9 @@
     },
     "expoAdapter": {
       "file": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "line": 118,
+      "line": 134,
       "anchor": "case \"runtime.execute\":",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
     },
     "runtimeBroker": {
       "file": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
@@ -1089,9 +1089,9 @@
     },
     "expoRuntimeDispatch": {
       "file": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "line": 119,
+      "line": 135,
       "anchor": "HanlinRuntimeWireProtocol.execute(",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
     },
     "nativePresentationExecutor": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",

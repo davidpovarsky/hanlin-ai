@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-08T23:18:46.176614+00:00",
+  "commands": [
+    {
+      "label": "authority-generate",
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exit": 0,
+      "seconds": 1.2114137529861182,
+      "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "authority-check",
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.8515707390615717,
+      "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "reachability-generate",
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exit": 0,
+      "seconds": 10.173944066977128,
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "reachability-check",
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 9.732744493987411,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "PASS",
+  "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "scope": "Existing inventory authority and dependent reachability producer/check only. Earlier stale-authority failure1b2e retained. No strict typecheck, Node replay, Swift or native PASS inference."
+}

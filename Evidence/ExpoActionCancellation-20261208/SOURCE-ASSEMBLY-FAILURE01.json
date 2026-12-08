@@ -1,0 +1,13 @@
+{
+  "kind": "SOURCE_PACKET_ASSEMBLY_FAILURE",
+  "scope": "Metadata assembly, not a product test or native execution",
+  "exitCode": 1,
+  "rawOutput": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7da66262eab1468e9e1aae674bfc1c40/script.py\", line 41, in <module>\n    assert checks[\"swiftAuthoredMethodCount\"]==12 and checks[\"javascriptTopLevelTestCount\"]==10\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "cause": "The documentation counter incorrectly required a word boundary before @Test; both the line indentation and @ are non-word characters.",
+  "incorrectPattern": "\\b@Test\\(",
+  "incorrectObservedCount": 0,
+  "correctPattern": "^    @Test\\(",
+  "correctObservedCount": 12,
+  "candidateSourceChanged": false,
+  "partialPreserved": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable02"
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "INDEPENDENT_EXPO_CANCELLATION_IMMUTABLE03_DOCUMENTATION_ADDENDUM",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_ADDENDUM",
+  "reviewer": "/root/presentation_sdk",
+  "priorReview": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-action-cancellation-source01/REVIEW.json",
+    "bytes": 12191,
+    "sha256": "5fe20bbf6ca5d71bc0c33754741226452a5cf7430be418802a9a4204e35e0583"
+  },
+  "candidateDirectory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable03",
+  "manifest": {
+    "bytes": 4750,
+    "sha256": "d7bc87a0113344606d8fa9a7db493dfa56d9dd308345fd67d2cf52fa699c688b"
+  },
+  "patch": {
+    "path": "FULL.patch",
+    "bytes": 41497,
+    "sha256": "9a5768f43f28a6d7aca4f070182587d2fbf82eec0de64f1960f7cf65ec0afab9",
+    "mode": "0644"
+  },
+  "documentation": {
+    "path": "source/docs/miniapps/entrypoints-and-system-surfaces.md",
+    "bytes": 25026,
+    "sha256": "46c9518eae6c7bc60e26869fb0d5655d5631a5487b397893eb7eb7a38aefb908",
+    "mode": "0644"
+  },
+  "handoff": {
+    "path": "ARCH-01-HANDOFF.md",
+    "bytes": 8136,
+    "sha256": "f1c2ee4724f59f6464b6b710b27764f82293f5de68ebfea10287373bc81382f4",
+    "mode": "0644"
+  },
+  "checks": [
+    "All26 manifest rows were independently rehashed, sized and checked as regular files at their durable GCP paths.",
+    "All five candidate operational/test source files, all five corresponding originals and the eight existing baseline/current raw evidence files are exact immutable01 bytes.",
+    "The full immutable03 patch has the exact original five-file immutable01 patch as its prefix, followed only by the original entrypoint documentation diff.",
+    "Removing the one 3209-byte documentation insertion restores the exact original documentation text; every previous paragraph and table is preserved.",
+    "The handoff and inserted documentation accurately separate a native invocation result from completed/cancelled transport acknowledgement, bind same-channel id/deliveryID and preserve the generic API identity discipline.",
+    "Compatibility explicitly states that old prepared no-token bundles retain the cancellation error. Updated host and updated service are both needed for the new cancellation continuation behavior.",
+    "Raw Node counts remain10 top-level,16 nested,26 reported outcomes/23 leaf checks. All12 Swift methods, adapter/typecheck/native acceptance remain NOT_RUN. No Form52 replay or new aggregate is asserted.",
+    "The owner metadata-assembly counter failure is preserved separately from product/tests; its corrected method-count pattern changes no source. Historical initial ownership wording about one UUID slot is provenance; the final API/handoff states the reviewed per-invocation token contract."
+  ],
+  "findings": [],
+  "limits": [
+    "This extends source review5fe20 to the one documentation change and final evidence metadata only.",
+    "No product/test/helper/private API or Mac execution by reviewer. No native/release admission.",
+    "Original native19/11/59/15 and physical acceptance remain separate open gates."
+  ],
+  "readyFor": "Root source integration review of the exact six-file delta plus retained evidence; native execution remains separately admitted."
+}

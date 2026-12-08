@@ -1,0 +1,12 @@
+{
+  "kind": "UNEXECUTED_SWIFT_TEST_SOURCE_CORRECTION",
+  "finding": "The queued test's two guard bindings introduced the same error name in one lexical scope; distinct names avoid redeclaration.",
+  "scope": "Four identifier replacements only; no assertion/type/control-flow/fixture change",
+  "oldSHA256": "5674b5a58d30bc6f596023f08d929acf454c49f2593909b80bfc37e01df899f6",
+  "newSHA256": "ea8299c85cd6226a0fc135801b306ef778db0b0a86f7b9882fed52154976cfc0",
+  "fourLiteralReverseByteExact": true,
+  "originalSwiftMethodsUnchanged": true,
+  "javascriptSourceAndTestsUnchanged": true,
+  "testsReplayed": false,
+  "swiftNative": "NOT_RUN"
+}

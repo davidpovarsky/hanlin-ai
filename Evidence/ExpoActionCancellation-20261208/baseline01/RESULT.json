@@ -1,0 +1,20 @@
+{
+  "kind": "ORIGINAL_TS_SERVICE_TRANSPORT_FIXTURE_BASELINE",
+  "scope": "Actual original TypeScript serve loop; transport fixture is not an executed Swift channel",
+  "startUTC": "2026-12-08T22:53:01.885347+00:00",
+  "elapsedSeconds": 0.31653756101150066,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "--test-name-pattern=^a cancelled delivered invocation is acknowledged and the same service handles the next request$",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-action-cancellation-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 1,
+  "sourceSHA256": "d5d38fc209d8d8dedb2832ffd037e53d4eabd8b8c92320bd79e791fdfef2c607",
+  "testSHA256": "863439582e4ff1a1f5c046a611d737524edf0d6f3ea0410a631fa59bfe71426c",
+  "stdoutSHA256": "d98c6254c21600f7ed6819f9b1bb2c9f4f3802185558e9dccb7c7206900d3273",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN"
+}

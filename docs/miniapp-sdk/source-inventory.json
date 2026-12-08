@@ -1,6 +1,9 @@
 {
-  "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
-  "uncommittedSourcePaths": [],
+  "sourceCommit": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+  "uncommittedSourcePaths": [
+    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts"
+  ],
   "schemaVersion": 1,
   "auditParser": {
     "package": "@typescript/typescript6",
@@ -7016,6 +7019,12 @@
             "type": "string"
           },
           {
+            "name": "deliveryID",
+            "kind": "PropertySignature",
+            "optional": true,
+            "type": "string"
+          },
+          {
             "name": "action",
             "kind": "PropertySignature",
             "optional": false,
@@ -7037,28 +7046,28 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-        "line": 10,
+        "line": 12,
         "name": "MiniAppActionHandler",
         "kind": "TypeAliasDeclaration",
         "type": "(invocation: MiniAppActionInvocation) => MiniAppJSONValue | Promise<MiniAppJSONValue>"
       },
       {
         "source": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-        "line": 11,
+        "line": 13,
         "name": "MiniAppActionHandlers",
         "kind": "TypeAliasDeclaration",
         "type": "Readonly<Record<string, MiniAppActionHandler>>"
       },
       {
         "source": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-        "line": 12,
+        "line": 14,
         "name": "MiniAppInvoke",
         "kind": "TypeAliasDeclaration",
         "type": "<T>(operation: string, payload: unknown) => Promise<T>"
       },
       {
         "source": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-        "line": 38,
+        "line": 42,
         "name": "serveMiniAppActions",
         "kind": "FunctionDeclaration",
         "type": "Promise<void>"
@@ -16246,7 +16255,7 @@
   "sources": [
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73"
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
@@ -16406,7 +16415,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-      "sha256": "d5d38fc209d8d8dedb2832ffd037e53d4eabd8b8c92320bd79e791fdfef2c607"
+      "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f"
     },
     {
       "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",

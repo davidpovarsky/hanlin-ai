@@ -1,0 +1,777 @@
+diff --git a/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift b/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift
+index 8157bc694ba..6a24cee7c92 100644
+--- a/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift
++++ b/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift
+@@ -95,7 +95,7 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
+             return "{\"ok\":true}"
+ 
+         case "actions.next":
+-            let request = try await actionChannel.next()
++            let request = try await actionChannel.nextForRuntime()
+             return String(decoding: try request.jsonData(), as: UTF8.self)
+ 
+         case "actions.complete":
+@@ -103,12 +103,28 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
+                   case let .string(rawID)? = object["id"], let id = UUID(uuidString: rawID) else {
+                 throw HanlinHostServiceError.invalidRequest("Action completion requires a valid invocation id")
+             }
++            let result: Result<HanlinValue, HanlinMiniAppActionChannel.ChannelError>
+             if case let .string(message)? = object["error"] {
+-                try await actionChannel.complete(id: id, result: .failure(.executionFailed(message)))
++                result = .failure(.executionFailed(message))
+             } else {
+                 let value = try HanlinValue(jsonValue: object["value"] ?? .null)
+-                try await actionChannel.complete(id: id, result: .success(value))
++                result = .success(value)
+             }
++            if let rawDelivery = object["deliveryID"] {
++                guard case let .string(rawDeliveryID) = rawDelivery,
++                      let deliveryID = UUID(uuidString: rawDeliveryID) else {
++                    throw HanlinHostServiceError.invalidRequest("Action completion requires a valid delivery id")
++                }
++                let acknowledgement = try await actionChannel.acknowledgeCompletion(
++                    id: id, deliveryID: deliveryID, result: result)
++                return String(decoding: try HanlinJSONValue.object([
++                    "ok": .bool(true), "id": .string(id.uuidString),
++                    "deliveryID": .string(deliveryID.uuidString),
++                    "disposition": .string(acknowledgement == .cancelled ? "cancelled" : "completed")
++                ]).canonicalJSONData(limits: .unbounded), as: UTF8.self)
++            }
++            // Older JS bundles keep the original throwing completion contract.
++            try await actionChannel.complete(id: id, result: result)
+             return "{\"ok\":true}"
+ 
+         case "capabilities.has":
+diff --git a/Packages/HanlinExpoUI/src/miniapp-actions.ts b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+index 62d386f2fcc..ec2af30b441 100644
+--- a/Packages/HanlinExpoUI/src/miniapp-actions.ts
++++ b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+@@ -2,6 +2,8 @@ export type MiniAppJSONValue = null | boolean | number | string | MiniAppJSONVal
+ 
+ export interface MiniAppActionInvocation {
+   id: string;
++  /** Native delivery identity; absent only on the legacy no-token transport. */
++  deliveryID?: string;
+   action: string;
+   caller: string;
+   parameters: MiniAppJSONValue;
+@@ -33,13 +35,19 @@ function assertJSONValue(value: unknown, ancestors = new Set<object>()): asserts
+ 
+ /** Serves a complete handler table for the lifetime of this Expo session.
+  * The returned promise remains pending while serving, and rejects on transport
+- * errors. Each request is acknowledged only after its handler returns.
++ * errors. It serves one handler at a time and awaits its completion ACK before
++ * reading again. Only that sequential runtime path uses the native one-slot
++ * delivered-cancellation acknowledgement; it never publishes a cancelled result.
+  */
+ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniAppActionHandlers): Promise<void> {
+   await invoke('actions.register', { names: Object.keys(handlers) });
+   for (;;) {
+     const request = await invoke<MiniAppActionInvocation>('actions.next', {});
+-    let response: { id: string; value?: MiniAppJSONValue; error?: string };
++    const deliveryID = request.deliveryID;
++    if (deliveryID !== undefined && (typeof deliveryID !== 'string' || deliveryID.length === 0)) {
++      throw new Error('Invalid action delivery identity.');
++    }
++    let response: { id: string; deliveryID?: string; value?: MiniAppJSONValue; error?: string };
+     try {
+       const handler = handlers[request.action];
+       if (!handler) throw new Error(`No registered handler for ${request.action}`);
+@@ -54,6 +62,21 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
+     } catch (error) {
+       response = { id: request.id, error: error instanceof Error ? error.message : String(error) };
+     }
+-    await invoke('actions.complete', response);
++    if (deliveryID !== undefined) response.deliveryID = deliveryID;
++    // Deliberately outside the handler catch: unknown IDs, malformed tokens,
++    // authorization and transport failures must still stop this service.
++    const acknowledgement = await invoke<unknown>('actions.complete', response);
++    const ack = acknowledgement !== null && typeof acknowledgement === 'object'
++      ? acknowledgement as Record<string, unknown> : undefined;
++    if (deliveryID !== undefined) {
++      if (ack?.ok !== true || ack.id !== request.id || ack.deliveryID !== deliveryID ||
++          (ack.disposition !== 'completed' && ack.disposition !== 'cancelled')) {
++        throw new Error('Invalid action completion acknowledgement.');
++      }
++    } else if (ack && 'disposition' in ack) {
++      // Preserve the old {ok:true} protocol without accepting a fabricated
++      // cancellation for a request that never received a delivery identity.
++      throw new Error('Invalid action completion acknowledgement.');
++    }
+   }
+ }
+diff --git a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+index 0da67c0122d..c18cbea11cf 100644
+--- a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
++++ b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+@@ -42,3 +42,227 @@ test('non-JSON and cyclic results are explicit failures rather than lossy succes
+     assert.equal(Object.hasOwn(completion, 'value'), false);
+   }
+ });
++
++// This is the original service's transport boundary, not an implementation of
++// the Swift channel. Native cancellation/retirement is tested in its Swift suite.
++const firstDelivery = {
++  id: 'A09F34E4-9018-4AE6-9B20-81F6FA688BCB',
++  deliveryID: '8C917B54-0D1A-4B31-8E96-59532E99D472',
++  action: 'search', caller: 'hanlin.host', parameters: { query: 'first' }
++};
++const secondDelivery = {
++  ...firstDelivery,
++  id: '9A866AA4-D17F-4623-B902-A04C07CA87CD',
++  deliveryID: '192DCC2E-96C5-4ABC-98CB-D0ED07606BC4',
++  parameters: { query: 'second' }
++};
++function completionACK(request, disposition = 'completed') {
++  return { ok: true, id: request.id, deliveryID: request.deliveryID, disposition };
++}
++
++test('a cancelled delivered invocation is acknowledged and the same service handles the next request', async () => {
++  const operations = [];
++  const started = Promise.withResolvers();
++  const finishHandler = Promise.withResolvers();
++  const closed = new Error('test session closed');
++  const unknownInvocation = new Error('native unknownInvocation fixture');
++  let reads = 0;
++  let cancelled = false;
++  const invoke = async (operation, payload) => {
++    operations.push({ operation, payload });
++    if (operation === 'actions.register') return { ok: true };
++    if (operation === 'actions.next') {
++      if (reads === 0) { reads++; return firstDelivery; }
++      if (reads === 1) { reads++; return secondDelivery; }
++      throw closed;
++    }
++    assert.equal(operation, 'actions.complete');
++    if (payload.id === firstDelivery.id) {
++      assert.equal(cancelled, true);
++      // The preserved legacy no-token completion is rejected after cancellation.
++      if (payload.deliveryID !== firstDelivery.deliveryID) throw unknownInvocation;
++      return completionACK(firstDelivery, 'cancelled');
++    }
++    assert.deepEqual(payload, {
++      id: secondDelivery.id, deliveryID: secondDelivery.deliveryID, value: 'second-result'
++    });
++    return completionACK(secondDelivery);
++  };
++  const served = serveMiniAppActions(invoke, { search: async request => {
++    if (request.id === firstDelivery.id) {
++      started.resolve();
++      await finishHandler.promise;
++      return 'cancelled-first-result';
++    }
++    assert.equal(request.id, secondDelivery.id);
++    return 'second-result';
++  } });
++  // Attach the expected terminal rejection before releasing the in-flight handler.
++  const ended = assert.rejects(served, error => error === closed);
++  await started.promise;
++  assert.equal(reads, 1);
++  cancelled = true;
++  finishHandler.resolve();
++  await ended;
++  assert.equal(reads, 2);
++  assert.deepEqual(operations.map(x => x.operation), [
++    'actions.register', 'actions.next', 'actions.complete',
++    'actions.next', 'actions.complete', 'actions.next'
++  ]);
++  assert.equal(operations.filter(x => x.operation === 'actions.register').length, 1);
++});
++
++test('the original loop awaits both its one handler and its completion ACK before reading again', async () => {
++  const handlerStarted = Promise.withResolvers();
++  const finishHandler = Promise.withResolvers();
++  const completionStarted = Promise.withResolvers();
++  const finishCompletion = Promise.withResolvers();
++  const closed = new Error('test session closed');
++  let reads = 0;
++  let runningHandlers = 0;
++  const invoke = async (operation, payload) => {
++    if (operation === 'actions.register') return { ok: true };
++    if (operation === 'actions.next') {
++      if (reads === 0) { reads++; return firstDelivery; }
++      if (reads === 1) { reads++; return secondDelivery; }
++      throw closed;
++    }
++    assert.equal(operation, 'actions.complete');
++    assert.equal(runningHandlers, 0);
++    if (payload.id === firstDelivery.id) {
++      completionStarted.resolve();
++      return await finishCompletion.promise;
++    }
++    return completionACK(secondDelivery);
++  };
++  const served = serveMiniAppActions(invoke, { search: async request => {
++    runningHandlers++;
++    assert.equal(runningHandlers, 1);
++    if (request.id === firstDelivery.id) {
++      handlerStarted.resolve();
++      await finishHandler.promise;
++    }
++    runningHandlers--;
++    return request.parameters.query;
++  } });
++  const ended = assert.rejects(served, error => error === closed);
++  await handlerStarted.promise;
++  assert.equal(reads, 1);
++  finishHandler.resolve();
++  await completionStarted.promise;
++  assert.equal(reads, 1);
++  finishCompletion.resolve(completionACK(firstDelivery));
++  await ended;
++  assert.equal(reads, 2);
++  assert.equal(runningHandlers, 0);
++});
++
++test('a token-aware completion rejects malformed, unrelated or mismatched acknowledgements', async t => {
++  const valid = completionACK(firstDelivery, 'cancelled');
++  for (const [name, acknowledgement] of [
++    ['wrong invocation', { ...valid, id: secondDelivery.id }],
++    ['wrong delivery', { ...valid, deliveryID: secondDelivery.deliveryID }],
++    ['missing delivery', { ok: true, id: firstDelivery.id, disposition: 'cancelled' }],
++    ['unknown disposition', { ...valid, disposition: 'ignored' }],
++    ['negative ACK', { ...valid, ok: false }],
++    ['legacy ACK for a token-aware delivery', { ok: true }],
++    ['null ACK', null],
++    ['string ACK', 'cancelled']
++  ]) {
++    await t.test(name, async () => {
++      let reads = 0;
++      let completions = 0;
++      const invoke = async operation => {
++        if (operation === 'actions.register') return { ok: true };
++        if (operation === 'actions.next') {
++          assert.equal(reads++, 0, 'invalid ACK must not advance the service');
++          return firstDelivery;
++        }
++        completions++;
++        return acknowledgement;
++      };
++      await assert.rejects(serveMiniAppActions(invoke, { search: () => null }),
++        /Invalid action completion acknowledgement/);
++      assert.equal(reads, 1);
++      assert.equal(completions, 1);
++    });
++  }
++});
++
++test('transport, authorization and native identity errors are never treated as cancellation', async t => {
++  for (const message of ['unknownInvocation', 'invalid invocation id', 'unauthorized', 'transport disconnected']) {
++    await t.test(message, async () => {
++      const failure = new Error(message);
++      let reads = 0;
++      let completions = 0;
++      const invoke = async operation => {
++        if (operation === 'actions.register') return { ok: true };
++        if (operation === 'actions.next') { reads++; return firstDelivery; }
++        completions++;
++        throw failure;
++      };
++      await assert.rejects(serveMiniAppActions(invoke, { search: () => null }), error => error === failure);
++      assert.equal(reads, 1);
++      assert.equal(completions, 1);
++    });
++  }
++});
++
++test('a token-aware handler failure remains a failed reply and the next request is serviced', async () => {
++  const replies = [];
++  const closed = new Error('test session closed');
++  let reads = 0;
++  const invoke = async (operation, payload) => {
++    if (operation === 'actions.register') return { ok: true };
++    if (operation === 'actions.next') {
++      if (reads === 0) { reads++; return firstDelivery; }
++      if (reads === 1) { reads++; return secondDelivery; }
++      throw closed;
++    }
++    replies.push(payload);
++    return completionACK(payload.id === firstDelivery.id ? firstDelivery : secondDelivery);
++  };
++  await assert.rejects(serveMiniAppActions(invoke, { search: request => {
++    if (request.id === firstDelivery.id) throw new Error('handler failed');
++    return 'second-result';
++  } }), error => error === closed);
++  assert.deepEqual(replies, [
++    { id: firstDelivery.id, deliveryID: firstDelivery.deliveryID, error: 'handler failed' },
++    { id: secondDelivery.id, deliveryID: secondDelivery.deliveryID, value: 'second-result' }
++  ]);
++});
++
++test('an invalid delivery token fails before invoking the handler or sending completion', async t => {
++  for (const token of [null, '', 4, false]) {
++    await t.test(JSON.stringify(token), async () => {
++      let handlerCalls = 0;
++      let completions = 0;
++      const invoke = async operation => {
++        if (operation === 'actions.register') return { ok: true };
++        if (operation === 'actions.next') return { ...firstDelivery, deliveryID: token };
++        completions++;
++        throw new Error('invalid delivery reached completion');
++      };
++      await assert.rejects(serveMiniAppActions(invoke, { search: () => { handlerCalls++; return null; } }),
++        /Invalid action delivery identity/);
++      assert.equal(handlerCalls, 0);
++      assert.equal(completions, 0);
++    });
++  }
++});
++
++test('an unversioned request cannot accept an unsolicited cancellation acknowledgement', async () => {
++  let reads = 0;
++  const invoke = async operation => {
++    if (operation === 'actions.register') return { ok: true };
++    if (operation === 'actions.next') {
++      assert.equal(reads++, 0);
++      const { deliveryID, ...legacy } = firstDelivery;
++      return legacy;
++    }
++    return completionACK(firstDelivery, 'cancelled');
++  };
++  await assert.rejects(serveMiniAppActions(invoke, { search: () => null }),
++    /Invalid action completion acknowledgement/);
++  assert.equal(reads, 1);
++});
+diff --git a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift
+index a2aa64e90c9..e3276433a39 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift
+@@ -7,20 +7,30 @@ import HanlinPlatformContracts
+ public actor HanlinMiniAppActionChannel {
+     public struct Request: Sendable, Equatable {
+         public let id: UUID
++        /// Present only for the sequential runtime read/acknowledgement path.
++        public let deliveryID: UUID?
+         public let action: String
+         public let caller: String
+         public let parameters: HanlinValue
+ 
+         public func jsonData() throws -> Data {
+-            try HanlinJSONValue.object([
++            var object: [String: HanlinJSONValue] = [
+                 "id": .string(id.uuidString),
+                 "action": .string(action),
+                 "caller": .string(caller),
+-                "parameters": parameters.jsonValue(destination: .javaScriptBinary64)
+-            ]).canonicalJSONData(limits: .unbounded)
++                "parameters": try parameters.jsonValue(destination: .javaScriptBinary64)
++            ]
++            if let deliveryID { object["deliveryID"] = .string(deliveryID.uuidString) }
++            return try HanlinJSONValue.object(object).canonicalJSONData(limits: .unbounded)
+         }
+     }
+ 
++    public enum CompletionAcknowledgement: Sendable, Equatable {
++        case completed
++        /// The caller still receives CancellationError; no result is published.
++        case cancelled
++    }
++
+     public enum ChannelError: Error, Equatable, Sendable {
+         case closed
+         case actionNotRegistered(String)
+@@ -32,13 +42,23 @@ public actor HanlinMiniAppActionChannel {
+ 
+     private struct Pending {
+         let request: Request
++        let deliveryID: UUID
+         let continuation: CheckedContinuation<HanlinValue, any Error>
+         var delivered = false
+     }
++    private struct RuntimeDelivery {
++        let id: UUID
++        let deliveryID: UUID
++        var cancelled = false
++    }
+     private var actions: Set<String>?
+     private var pending: [UUID: Pending] = [:]
+     private var order: [UUID] = []
+-    private var reader: (id: UUID, continuation: CheckedContinuation<Request, any Error>)?
++    private var reader: (id: UUID, runtime: Bool, continuation: CheckedContinuation<Request, any Error>)?
++    // serveMiniAppActions awaits one handler and its ACK before reading again.
++    // Only this opt-in path holds a slot, from delivery until exact ACK or close.
++    // Generic next/complete callers may still have multiple delivered requests.
++    private var runtimeDelivery: RuntimeDelivery?
+     private var isClosed = false
+ 
+     public init() {}
+@@ -63,27 +83,39 @@ public actor HanlinMiniAppActionChannel {
+         guard !isClosed else { throw ChannelError.closed }
+         guard pending[id] == nil else { throw ChannelError.duplicateInvocation }
+         if let actions, !actions.contains(action) { throw ChannelError.actionNotRegistered(action) }
++        let deliveryID = UUID()
+         return try await withTaskCancellationHandler {
+             try Task.checkCancellation()
+             return try await withCheckedThrowingContinuation { continuation in
+-                pending[id] = Pending(request: Request(id: id, action: action, caller: caller,
+-                    parameters: parameters), continuation: continuation)
++                pending[id] = Pending(request: Request(id: id, deliveryID: nil, action: action, caller: caller,
++                    parameters: parameters), deliveryID: deliveryID, continuation: continuation)
+                 order.append(id)
+                 deliverNext()
+             }
+         } onCancel: {
+-            Task { await self.cancel(id) }
++            Task { await self.cancel(id, deliveryID: deliveryID) }
+         }
+     }
+ 
+     public func next() async throws -> Request {
++        try await next(runtime: false)
++    }
++
++    /// Reads one runtime delivery. Another runtime read must wait for its ACK,
++    /// including after cancellation. This does not restrict generic next().
++    public func nextForRuntime() async throws -> Request {
++        try await next(runtime: true)
++    }
++
++    private func next(runtime: Bool) async throws -> Request {
+         guard !isClosed else { throw ChannelError.closed }
+         guard reader == nil else { throw ChannelError.duplicateReader }
++        guard !runtime || runtimeDelivery == nil else { throw ChannelError.duplicateReader }
+         let readerID = UUID()
+         return try await withTaskCancellationHandler {
+             try Task.checkCancellation()
+             return try await withCheckedThrowingContinuation { continuation in
+-                reader = (readerID, continuation)
++                reader = (readerID, runtime, continuation)
+                 deliverNext()
+             }
+         } onCancel: {
+@@ -95,14 +127,36 @@ public actor HanlinMiniAppActionChannel {
+         guard let item = pending[id], item.delivered else { throw ChannelError.unknownInvocation }
+         pending.removeValue(forKey: id)
+         order.removeAll { $0 == id }
++        if runtimeDelivery?.id == id, runtimeDelivery?.deliveryID == item.deliveryID {
++            runtimeDelivery = nil
++        }
+         item.continuation.resume(with: result.mapError { $0 as any Error })
+     }
+ 
++    /// Completes only the exact delivery issued by nextForRuntime in this channel.
++    /// A delivered cancellation is acknowledged once without publishing its value.
++    /// Unknown, queued, stale and duplicate deliveries retain a throwing boundary.
++    /// Legacy complete(id:result:) still rejects every cancelled invocation.
++    public func acknowledgeCompletion(id: UUID, deliveryID: UUID,
++                                      result: Result<HanlinValue, ChannelError>) throws -> CompletionAcknowledgement {
++        guard let delivery = runtimeDelivery, delivery.id == id,
++              delivery.deliveryID == deliveryID else { throw ChannelError.unknownInvocation }
++        if delivery.cancelled {
++            runtimeDelivery = nil
++            return .cancelled
++        }
++        guard let item = pending[id], item.delivered,
++              item.deliveryID == deliveryID else { throw ChannelError.unknownInvocation }
++        try complete(id: id, result: result)
++        return .completed
++    }
++
+     public func close() {
+         isClosed = true
+         let requests = Array(pending.values)
+         pending.removeAll()
+         order.removeAll()
++        runtimeDelivery = nil
+         let previousReader = reader
+         reader = nil
+         previousReader?.continuation.resume(throwing: ChannelError.closed)
+@@ -118,12 +172,23 @@ public actor HanlinMiniAppActionChannel {
+         item.delivered = true
+         pending[id] = item
+         self.reader = nil
+-        reader.continuation.resume(returning: item.request)
++        if reader.runtime {
++            runtimeDelivery = RuntimeDelivery(id: id, deliveryID: item.deliveryID)
++            reader.continuation.resume(returning: Request(id: id, deliveryID: item.deliveryID,
++                action: item.request.action, caller: item.request.caller, parameters: item.request.parameters))
++        } else {
++            reader.continuation.resume(returning: item.request)
++        }
+     }
+ 
+-    private func cancel(_ id: UUID) {
+-        guard let item = pending.removeValue(forKey: id) else { return }
++    private func cancel(_ id: UUID, deliveryID: UUID) {
++        // An older task's scheduled cancellation must not remove a reused UUID.
++        guard let item = pending[id], item.deliveryID == deliveryID else { return }
++        pending.removeValue(forKey: id)
+         order.removeAll { $0 == id }
++        if item.delivered, runtimeDelivery?.id == id, runtimeDelivery?.deliveryID == deliveryID {
++            runtimeDelivery?.cancelled = true
++        }
+         item.continuation.resume(throwing: CancellationError())
+     }
+ 
+diff --git a/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift
+index beaf3b0202f..3e14c3beb7e 100644
+--- a/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift
+@@ -75,4 +75,210 @@ struct HanlinMiniAppActionChannelTests {
+         #expect(try await second.value == .string("second-result"))
+         await channel.close()
+     }
++
++    @Test("An exact runtime ACK retires cancellation and permits the next handler")
++    func runtimeCancellationACKKeepsServiceAvailable() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let first = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let request = try await channel.nextForRuntime()
++        let deliveryID = try #require(request.deliveryID)
++        let wire = try HanlinJSONValue.decodeCanonicalJSON(request.jsonData(), limits: .unbounded)
++        guard case let .object(object) = wire else { Issue.record("Expected object"); return }
++        #expect(object["deliveryID"] == .string(deliveryID.uuidString))
++        first.cancel()
++        await #expect(throws: CancellationError.self) { try await first.value }
++        // The original API does not become a cancellation-success fallback.
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.complete(id: request.id, result: .success(.string("late")))
++        }
++        #expect(try await channel.acknowledgeCompletion(id: request.id, deliveryID: deliveryID,
++            result: .success(.string("late"))) == .cancelled)
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: request.id, deliveryID: deliveryID,
++                result: .success(.string("duplicate")))
++        }
++        let second = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let next = try await channel.nextForRuntime()
++        let nextDeliveryID = try #require(next.deliveryID)
++        #expect(try await channel.acknowledgeCompletion(id: next.id, deliveryID: nextDeliveryID,
++            result: .success(.string("second-result"))) == .completed)
++        #expect(try await second.value == .string("second-result"))
++        await channel.close()
++    }
++
++    @Test("Only runtime reads are serial; independent generic readers keep their old behavior")
++    func runtimeDeliveryLimitLeavesGenericReadersIndependent() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let runtime = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let runtimeRequest = try await channel.nextForRuntime()
++        let runtimeToken = try #require(runtimeRequest.deliveryID)
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.duplicateReader) {
++            try await channel.nextForRuntime()
++        }
++        let generic = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let genericRequest = try await channel.next()
++        #expect(genericRequest.deliveryID == nil)
++        let wire = try HanlinJSONValue.decodeCanonicalJSON(genericRequest.jsonData(), limits: .unbounded)
++        guard case let .object(object) = wire else { Issue.record("Expected object"); return }
++        #expect(object["deliveryID"] == nil)
++        runtime.cancel()
++        await #expect(throws: CancellationError.self) { try await runtime.value }
++        generic.cancel()
++        await #expect(throws: CancellationError.self) { try await generic.value }
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: genericRequest.id, deliveryID: UUID(), result: .success(.null))
++        }
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.duplicateReader) {
++            try await channel.nextForRuntime()
++        }
++        #expect(try await channel.acknowledgeCompletion(id: runtimeRequest.id, deliveryID: runtimeToken,
++            result: .failure(.executionFailed("late error"))) == .cancelled)
++        await channel.close()
++    }
++
++    @Test("Cancelling a queued undelivered invocation cannot retire the running handler")
++    func queuedCancellationDoesNotChangeRunningDelivery() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let running = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let request = try await channel.nextForRuntime()
++        let token = try #require(request.deliveryID)
++        let queuedID = UUID()
++        let (events, continuation) = AsyncStream<Result<HanlinValue, any Error>>.makeStream()
++        // The duplicate error proves the other invocation is actually enqueued;
++        // no sleep, scheduler assumption or test-only channel inspection is used.
++        let queued = (0..<2).map { _ in Task {
++            do {
++                continuation.yield(.success(try await channel.invoke(id: queuedID, action: "search",
++                    caller: "hanlin.host", parameters: .string("queued"))))
++            } catch { continuation.yield(.failure(error)) }
++        } }
++        var iterator = events.makeAsyncIterator()
++        let firstEvent = try #require(await iterator.next())
++        guard case let .failure(duplicateError) = firstEvent else { Issue.record("Expected duplicate invocation"); return }
++        #expect(duplicateError as? HanlinMiniAppActionChannel.ChannelError == .duplicateInvocation)
++        for task in queued { task.cancel() }
++        let cancelledEvent = try #require(await iterator.next())
++        guard case let .failure(cancellationError) = cancelledEvent else { Issue.record("Expected queued cancellation"); return }
++        #expect(cancellationError is CancellationError)
++        for task in queued { await task.value }
++        continuation.finish()
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: queuedID, deliveryID: token, result: .success(.null))
++        }
++        #expect(try await channel.acknowledgeCompletion(id: request.id, deliveryID: token,
++            result: .success(.string("running-result"))) == .completed)
++        #expect(try await running.value == .string("running-result"))
++        await channel.close()
++    }
++
++    @Test("UUID reuse and generic completion cannot consume an older runtime cancellation")
++    func reusedInvocationIDCannotConsumeCancelledDelivery() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let id = UUID()
++        let first = Task { try await channel.invoke(id: id, action: "search", caller: "hanlin.host", parameters: .null) }
++        let old = try await channel.nextForRuntime()
++        let oldToken = try #require(old.deliveryID)
++        first.cancel()
++        await #expect(throws: CancellationError.self) { try await first.value }
++        let generic = Task { try await channel.invoke(id: id, action: "search", caller: "hanlin.host", parameters: .null) }
++        let reused = try await channel.next()
++        #expect(reused.id == id)
++        try await channel.complete(id: id, result: .success(.string("generic-result")))
++        #expect(try await generic.value == .string("generic-result"))
++        // Legacy completion of the reused id must not erase the old token slot.
++        #expect(try await channel.acknowledgeCompletion(id: id, deliveryID: oldToken,
++            result: .success(.string("old-result"))) == .cancelled)
++        let current = Task { try await channel.invoke(id: id, action: "search", caller: "hanlin.host", parameters: .null) }
++        let fresh = try await channel.nextForRuntime()
++        let freshToken = try #require(fresh.deliveryID)
++        #expect(freshToken != oldToken)
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: id, deliveryID: oldToken,
++                result: .success(.string("duplicate-old-result")))
++        }
++        #expect(try await channel.acknowledgeCompletion(id: id, deliveryID: freshToken,
++            result: .success(.string("current-result"))) == .completed)
++        #expect(try await current.value == .string("current-result"))
++        await channel.close()
++    }
++
++    @Test("Wrong token, unknown id and another session cannot acknowledge a delivery")
++    func unrelatedRuntimeCompletionIsRejected() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        let other = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        try await other.register(actions: ["search"])
++        let invocation = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let request = try await channel.nextForRuntime()
++        let token = try #require(request.deliveryID)
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: request.id, deliveryID: UUID(), result: .success(.null))
++        }
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: UUID(), deliveryID: token, result: .success(.null))
++        }
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await other.acknowledgeCompletion(id: request.id, deliveryID: token, result: .success(.null))
++        }
++        #expect(try await channel.acknowledgeCompletion(id: request.id, deliveryID: token,
++            result: .success(.string("valid"))) == .completed)
++        #expect(try await invocation.value == .string("valid"))
++        await channel.close()
++        await other.close()
++    }
++
++    @Test("Closing the session clears cancelled runtime delivery without accepting its late result")
++    func closeRemovesRuntimeCancellationSlot() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let invocation = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let request = try await channel.nextForRuntime()
++        let token = try #require(request.deliveryID)
++        invocation.cancel()
++        await #expect(throws: CancellationError.self) { try await invocation.value }
++        await channel.close()
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {
++            try await channel.acknowledgeCompletion(id: request.id, deliveryID: token, result: .success(.null))
++        }
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.closed) { try await channel.nextForRuntime() }
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.closed) {
++            try await channel.invoke(id: request.id, action: "search", caller: "hanlin.host", parameters: .null)
++        }
++    }
++
++    @Test("A runtime error completes transport but still fails its native invocation")
++    func runtimeHandlerFailureRemainsFailure() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let invocation = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let request = try await channel.nextForRuntime()
++        let token = try #require(request.deliveryID)
++        #expect(try await channel.acknowledgeCompletion(id: request.id, deliveryID: token,
++            result: .failure(.executionFailed("handler failed"))) == .completed)
++        await #expect(throws: HanlinMiniAppActionChannel.ChannelError.executionFailed("handler failed")) {
++            try await invocation.value
++        }
++        await channel.close()
++    }
++
++    @Test("The legacy no-token completion still releases a normally completed runtime delivery")
++    func legacyNoTokenCompletionReleasesRuntimeSlot() async throws {
++        let channel = HanlinMiniAppActionChannel()
++        try await channel.register(actions: ["search"])
++        let legacy = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let request = try await channel.nextForRuntime()
++        try await channel.complete(id: request.id, result: .success(.string("legacy-result")))
++        #expect(try await legacy.value == .string("legacy-result"))
++        let current = Task { try await channel.invoke(action: "search", caller: "hanlin.host", parameters: .null) }
++        let next = try await channel.nextForRuntime()
++        let token = try #require(next.deliveryID)
++        #expect(try await channel.acknowledgeCompletion(id: next.id, deliveryID: token,
++            result: .success(.null)) == .completed)
++        #expect(try await current.value == .null)
++        await channel.close()
++    }
+ }
+diff --git a/docs/miniapps/entrypoints-and-system-surfaces.md b/docs/miniapps/entrypoints-and-system-surfaces.md
+index 4b18476324b..932352c9221 100644
+--- a/docs/miniapps/entrypoints-and-system-surfaces.md
++++ b/docs/miniapps/entrypoints-and-system-surfaces.md
+@@ -40,6 +40,52 @@ void hostServices.actions.register({
+ 
+ The registration promise lives for the native session's lifetime. Each invocation uses a unique request ID and receives the awaited handler result. Undefined, nonfinite values, cycles, thrown errors, cancellation, and native session closure do not become successful replies. Return JSON values.
+ 
++### Expo cancellation and completion identity
++
++The original `serveMiniAppActions` service awaits one handler, then its
++`actions.complete` acknowledgement, before requesting another action. The
++session's existing `HanlinMiniAppActionChannel` supplies that service through
++`nextForRuntime()`. Each runtime delivery includes the invocation `id` and a fresh
++`deliveryID`; the service echoes both when completing it. The host binds these
++identities to that same channel. The action author does not allocate or replace
++the delivery identity.
++
++| Completion | Native invocation | Transport acknowledgement |
++| --- | --- | --- |
++| Current delivered handler returns a JSON value | Publishes that value once | `ok: true`, exact `id` / `deliveryID`, `disposition: "completed"` |
++| Current delivered handler fails | Throws the original `executionFailed` error | Same exact identities and `disposition: "completed"`; this is acknowledgement of a failed reply |
++| Caller cancels after delivery; handler later finishes | Remains cancelled; its late result is discarded | Exact identities and `disposition: "cancelled"`, accepted once |
++| Unknown, never-delivered, stale or duplicate delivery | Does not complete another invocation | Throws; the service does not swallow the error |
++
++Only this sequential runtime path holds a single delivery slot, from delivery
++until its exact acknowledgement or session closure. A second runtime read before
++acknowledgement is rejected. Cancelling an undelivered request or an independent
++generic request does not replace the slot. The original generic `next()` and
++throwing `complete(id:result:)` APIs still support independent delivered requests.
++Runtime acknowledgement and scheduled cancellation compare the per-invocation identity,
++so a late callback cannot affect a newer invocation that reuses the same UUID.
++Session closure clears the slot and fails pending work as before.
++
++The delivery protocol requires the updated host and Expo action service together.
++An older service may ignore `deliveryID` and send the original no-token completion;
++normal completion still returns the original `{ok:true}`, and cancellation still
++throws through the legacy API. An updated service also accepts an older host's
++no-token requests with the original behavior. A present but malformed token never
++selects the legacy path. Authorization, transport and identity errors still reject
++the registration promise; there is no automatic session restart or error-string
++fallback.
++
++The focused original `Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs` run
++executes the real TypeScript loop against controlled transport responses. Its
++retained baseline fails before the second request; the updated source passes
++10 top-level tests (26 Node-reported outcomes including 16 nested cases). These
++are transport-fixture results, not execution of the Swift channel or Expo host.
++The original `HanlinMiniAppActionChannelTests` now contains 12 authored methods,
++including its four unchanged methods. The eight new Swift cases and native
++adapter acceptance remain **NOT_RUN** until the original native gate executes
++them. Exact source and raw results are retained in
++`Evidence/ExpoActionCancellation-20261208/`.
++
+ ## Actual native entrypoints
+ 
+ | Surface | Execution and result |

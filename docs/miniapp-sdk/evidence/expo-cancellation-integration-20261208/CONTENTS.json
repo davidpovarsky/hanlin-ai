@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "path": "MERGE-REVIEW.json",
+      "bytes": 5209,
+      "sha256": "23b4bf314cae4657401c912b48050d3343dfa10ea8090200792f22092dae46f2"
+    },
+    {
+      "path": "MAP-DELTA.json",
+      "bytes": 3374,
+      "sha256": "4b05d38e9367f18bfab1b3e6ee84c3ec0d4d22ae8336cc08d19d1fea471f40ca"
+    },
+    {
+      "path": "MERGE-MATERIALIZATION-DIAGNOSTIC.json",
+      "bytes": 1291,
+      "sha256": "912cbb9c9298a18feab305634e1313264decda470c9b9c5c84f0913e7081651b"
+    },
+    {
+      "path": "audit01/RESULT.json",
+      "bytes": 4076,
+      "sha256": "1b2ed5fe288dc5b0ba99c1e6e029069456e92129a240d5489227d7480f32c7c3"
+    },
+    {
+      "path": "audit01/generate.stderr",
+      "bytes": 760,
+      "sha256": "6034439713e19624d4dba47ac14bd6c30b9a5fd1504d494d7b4ddadc1773c8b7"
+    },
+    {
+      "path": "audit01/generate.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/RESULT.json",
+      "bytes": 2319,
+      "sha256": "e70c1de505bc2d173c282286f29135ab7ea1d93028ac56bb11dc552fc744a6b9"
+    },
+    {
+      "path": "audit02/authority-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/authority-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b"
+    },
+    {
+      "path": "audit02/authority-generate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/authority-generate.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221"
+    },
+    {
+      "path": "audit02/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "path": "audit02/reachability-generate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/reachability-generate.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1727,
+      "sha256": "9b29befb2789033986aef202ae34fc3fa11f4083660b397c4fc6556299bf6b3a"
+    }
+  ],
+  "count": 16,
+  "scope": "Root source integration evidence; no native acceptance"
+}
