@@ -10,7 +10,17 @@ The original Linux POC remains
 [ISH-ARM64-07](https://app.asana.com/0/0/1220546608369952); these results extend
 that POC rather than creating another production engine.
 
-## Current source and ownership
+## Current execution checkpoint — source custody and Simulator setup
+
+The [R2 actual outcome](simulator-0804-attempt-r2-20261208/ROOT-INTAKE.md) is independently closed: wrapper exit 0 carried controller/resolver exit 1. The original manifest compiled and linked with the original SwiftPM sandbox enabled; resolution then stopped on an invalid copied Git repository. No target/library build, device creation or XCTest occurred. The [separate bounded diagnosis](simulator-0804-r2-cache-diagnosis-20261208/README.md) found required empty Git directories omitted by the existing file-only copy. A minimal correction to that stage is being prepared for a fresh R3 workspace. R1 and R2 remain unchanged; no successor success is assumed.
+
+Original [zlib](zlib-source-unit4-20261208/execution/README.md) and [musl](musl-source-unit5-20261208/ROOT-INTAKE.md) source archives each passed their original recipe SHA512 in one actual request, with independently reviewed retained records. The original 266-row source ledger is unchanged; additive custody now covers 78 rows, leaving 188 without referenced custody. Fourteen local musl recipe inputs are the next separate unit and have not been requested. These observations do not establish complete corresponding source, notices, build reproduction or legal/security clearance.
+
+[Fresh 22:34 device listings](device-readiness-late-20261208/README.md) found seven and twenty-three explicitly simulated rows on the two Macs and zero physical or unknown-reality rows. Physical connection, trust and unlock readiness were not observed. [Official 22:47 metadata](current-candidate-pre-r3-20261208/README.md) confirms current Kit0804, its exact package/producer and both original asset identities unchanged. The last full other-owner source snapshot below remains attributed to its own observation time.
+
+Eighteen distinct source/evidence objects now have verified private copies on both Macs, totaling 2,295,981,132 payload bytes per full replica set; [latest musl transfer](archive-musl-source-replica-20261208/README.md). The cloud write failure remains unresolved. G0/G1/G6 and downstream product/distribution gates stay open. The 1,925-manifest inventory below is historical; actual newly retained Package.swift inputs will be included in one fresh original inventory before the next publication checkpoint.
+
+## Source and ownership checkpoint — 20:26–20:35 UTC
 
 The [20:26–20:35 UTC source and ownership checkpoint](freshness-publication-20261208/README.md) revalidated App160 at
 `b597867b63772a6bf8e691348466bafaf7fbe5b6`, MiniApps at
@@ -218,7 +228,7 @@ The [19:44 repository-name check](upstream-activation-readiness-current-20261208
 
 The [frozen R6 source](functional-compatibility-source-20261208/fetch-binding-r6/README.md) passed11 affected pure controls and is bound to12 consumed source files. Its complete metadata fixture and immediate repository/config captures passed independent source review. One read-only original-input/resource preflight passed. Root separately authorized and dispatched one original R6 operation as jobc81fb48d6e58 with the unchanged finite budgets; its actual scoped pass and independent outcome review are now [closed and retained](functional-compatibility-run-r6-20261208/README.md). The [20:09 publication readback](publication-2009-20261208/README.md) binds the exact draft PR48 head and body without changing any release owner branch.
 
-## Final original inventory execution
+## Historical original inventory execution — 20:30–20:31 UTC
 
 The [actual original inventory and independent Git parity](final-original-inventory-20261208/README.md) passed on c164f23c at20:30–20:31 UTC:1925 manifests plus the native lock,1884 sparse Git-blob fallbacks and zero working-tree overrides. The existing monitor loader verified the canonical0804 receipt and exact asset/release/producer bindings, while retaining monitor-only status and all shipping/promotion flags false. The verifier did not rerun the inventory, loader or native tests. Later evidence-only commits require unchanged selected-input proof; the historical1888 count is not the current report.
 
@@ -226,7 +236,7 @@ The [actual original inventory and independent Git parity](final-original-invent
 
 The [56-package evidence projection](apk-runtime-sbom-20261208/README.md) passed independent text/Git review. Forty downloaded whole-APK hashes are linked to the later successful runtime receipt; the16 embedded packages retain rootfs custody and null per-APK hashes. Earlier NOT_DOWNLOADED metadata remains immutable. The report preserves22 declared license expressions,137 dependency tokens and40 origin/commit groups without introducing another resolver or inferring legal approval.
 
-The frozen projection originally referenced two exact recipe origins/five installed packages. The [subsequent actual recipe recovery](apk-recipe-recovery-20261208/result/README.md) authenticated all38 missing recipes in38 first-candidate requests, with independent result review and no retry. The additive coverage is now40 origin groups/all56 installed packages; the original projection remains unchanged. The [complete original apk-tools source archive](apk-tools-source-unit3-20261208/execution/README.md) also passed its exact recipe SHA512, PAX commit and21 retained-source identity checks, with445 regular member hashes retained. Other complete archives, support inputs, notices and build/toolchain closure remain separate obligations. The30 ordinary BusyBox support inputs are a separately reviewed next unit, not yet observed executed here.
+The frozen projection originally referenced two exact recipe origins/five installed packages. The [subsequent actual recipe recovery](apk-recipe-recovery-20261208/result/README.md) authenticated all38 missing recipes in38 first-candidate requests, with independent result review and no retry. The additive coverage is now40 origin groups/all56 installed packages; the original projection remains unchanged. The [complete original apk-tools source archive](apk-tools-source-unit3-20261208/execution/README.md) also passed its exact recipe SHA512, PAX commit and21 retained-source identity checks, with445 regular member hashes retained. Other complete archives, support inputs, notices and build/toolchain closure remain separate obligations. The subsequent30-input BusyBox operation is closed below with its exact first-execution evidence.
 
 The [publication freshness record](freshness-publication-20261208/README.md) also preserves the original inbox and bounded active-owner observations. Mini13 build success remains an attributed report from its release owner; live unrelated VReader build processes were left untouched. These observations transfer no test, device, signing or TestFlight acceptance to this lane.
 
@@ -236,6 +246,6 @@ The latest source-custody results do not grant G0 or product acceptance. Root is
 
 The single UNIT2 operation completed21:16:55-21:17:08UTC: all30official exact-commit API requests and original recipe SHA512 checks passed, retaining53,429decoded source bytes. Independent review and root Git-blob intake preserve original raw captures, terminal events, cleanup, and the separate documentation-staging timeout without replay. No fetched source was executed. [Actual evidence and limits](busybox-support-unit2-20261208/execution/README.md).
 
-The [additive original source ledger](apk-runtime-sbom-20261208/source-recovery-ledger/README.md) maps40origins/all56installed packages. It records266literal checksum rows:76with referenced custody and190without. Those rows include conditional/unselected declarations; they do not prove a complete source graph, notices, reproduction or legal clearance. Its proposed next zlib1.4 archive is not yet fetched. The original APK projection remains unchanged.
+The [additive original source ledger](apk-runtime-sbom-20261208/source-recovery-ledger/README.md) maps40origins/all56installed packages. It records266literal checksum rows:76with referenced custody and190without. Those rows include conditional/unselected declarations; they do not prove a complete source graph, notices, reproduction or legal clearance. The subsequent zlib and musl archive operations are closed in the current checkpoint above; this frozen ledger remains unchanged. The original APK projection remains unchanged.
 
 [Official21:26-21:27metadata](current-candidate-2127-20261208/README.md) still binds latest0804 to the same exact package, producer and original artifact IDs/digests; ownPR48 remains published202fb until a separately verified later publication.
