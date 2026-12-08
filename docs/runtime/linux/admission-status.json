@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved. Existing workflow175-control operation is prepared and focused controller checks passed; first full hosted execution remains NOT_RUN.",
+      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved. Existing workflow176-control operation is prepared and focused controller checks passed; first full hosted execution remains NOT_RUN.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:08:49.680212+00:00",
+  "observedAtUTC": "2026-12-08T19:13:42.864309+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -985,8 +985,8 @@
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
       "preparedSuccessor": {
         "runID": "compatibility-0804-ff770f81-r5",
-        "status": "SOURCE_FROZEN_PEER_REVIEW_PENDING",
-        "executionStatus": "NOT_AUTHORIZED_NOT_RUN",
+        "status": "SOURCE_REVIEW_CLOSED_ONE_OPERATION_AUTHORIZED_AWAITING_DISPATCH",
+        "executionStatus": "AUTHORIZED_AFTER_EXACT_REVIEW_RETENTION_AND_FINAL_LIVE_GUARDS",
         "scope": "Explicit fixed command count17 and meaningful cross-language fixed command-shape control; no original engine changes",
         "sourceRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
         "specSHA256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe",
@@ -994,25 +994,27 @@
         "testModuleSHA256": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
         "focusedControlsPassed": 2,
         "sourceReport": "functional-compatibility-source-20261208/command-count-r5/README.md",
-        "originalEngineSourceChanged": false
+        "originalEngineSourceChanged": false,
+        "sourceReviewSHA256": "a0e8efcf734e0de34b30fd26bcbf9c57406c9a21bd0362bdf9e3dececb8a4fbf",
+        "preflightSHA256": "d3456cacdaa316bbe8156de16a9c0a8fc617863d8702cc946f66383016a36afd"
       }
     },
     "originalUpstreamPocControlsCI": {
       "status": "SOURCE_FROZEN_HOSTED_NOT_RUN",
       "workflow": ".github/workflows/check-runtime-dependency-updates.yml",
       "operation": "linux-poc-controls",
-      "workflowSHA256": "156618b2690d5f47f8fde06dbc27a8200613eb2e42142e6da8924346ee191b43",
+      "workflowSHA256": "ec249a3f968e507d7aef547b276d95e5812906432ac9bae46759753fec5c8f0c",
       "requiredSuiteMinimums": {
         "dispatcher": 24,
         "poc": 91,
         "frameworkIdentity": 24,
-        "compatibility": 36
+        "compatibility": 37
       },
-      "totalMinimum": 175,
+      "totalMinimum": 176,
       "sourcePaths": 38,
       "runtimeAcceptance": false,
       "sourceReport": "upstream-poc-controls-ci-20261208/README.md",
-      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility36/README.md",
+      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility37/README.md",
       "focusedCountControls": 2,
       "focusedCountControlsStatus": "PASS",
       "fullHostedSuiteExecuted": false
