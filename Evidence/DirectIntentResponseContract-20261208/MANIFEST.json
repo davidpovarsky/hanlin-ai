@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:22:34.643415+00:00",
+  "integrationParent": "2fb0915d295824e765874d6875df5bb268e869ca",
+  "testSourceCommit": "e0af27daa413faab2e78dd433e290a97efb310da",
+  "owner": "/root",
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "productionAndTestFiles": [
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "bytes": 6479,
+      "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366"
+    },
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "bytes": 30206,
+      "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197"
+    }
+  ],
+  "originalTestBytesPreserved": 20734,
+  "testEditsOnlyInsertions": true,
+  "newTestMethods": 8,
+  "expectedExpandedCases": 14,
+  "nativeTestExecutions": 0,
+  "evidenceFiles": [
+    {
+      "path": "PEER-REVIEW.json",
+      "bytes": 4190,
+      "sha256": "0f4c9a6e061c277ed079cfa91165177afa93f9233eb412341852a170ad9e7df7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6018,
+      "sha256": "a79ad36773cff86a98277b929eece61e46b994a5ab75268db518376c6309729d"
+    },
+    {
+      "path": "TEST-SOURCE-HANDOFF.json",
+      "bytes": 2905,
+      "sha256": "05e7084f1a3c89dc2b42c0cbed744fa5835c47818a4ac5a804fd955bef58c961"
+    }
+  ]
+}

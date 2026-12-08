@@ -2757,6 +2757,29 @@ final class HanlinScriptingPlatform {
         }
     }
 
+    /// Direct compiled/legacy registrations keep their exact names and reuse the
+    /// same declared-action binding as the original presentation surfaces.
+    static func prepareDirectIntentResponseValidation(
+        actionName: String, handler: String, exportedSymbol: String? = nil,
+        declaredActions: [HanlinActionDescriptor]
+    ) throws -> HanlinMiniAppRequestBroker.ResponseValidator? {
+        // Older declarations can omit a handler. If one is declared, it must
+        // describe this entrypoint; never borrow another action's output schema.
+        let hasDeclaredHandler = declaredActions.contains {
+            $0.id.rawValue == actionName && $0.handler != nil
+        }
+        let schema: HanlinJSONSchemaDocument?
+        do {
+            schema = try HanlinNativePresentationSchemaBinding.outputSchema(
+                actionID: actionName, exportedSymbol: exportedSymbol,
+                requiredHandler: hasDeclaredHandler ? handler : nil,
+                declaredActions: declaredActions)
+        } catch {
+            throw HanlinInvocationDispatchError(.failed, .invalidTarget)
+        }
+        return try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema)
+    }
+
     func dispatchResumeCommand(_ command: HanlinScriptResumeCommand) async throws -> HanlinValue {
         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         activeStoreOperations += 1
@@ -2781,7 +2804,15 @@ final class HanlinScriptingPlatform {
                   command.invocation.delivery == nil || command.invocation.delivery?.appID == provider.descriptor.id else {
                 throw HanlinInvocationDispatchError(.stale, .invalidTarget)
             }
+            try Task.checkCancellation()
+            let validateResponse = try Self.prepareDirectIntentResponseValidation(
+                actionName: actionName, handler: intentEntrypoint.handler,
+                declaredActions: provider.descriptor.actions)
+            try Task.checkCancellation()
             let value = try await provider.performIntent(actionName, command.invocation.parameters)
+            try Task.checkCancellation()
+            try validateResponse?(value)
+            try Task.checkCancellation()
             WidgetCenter.shared.reloadTimelines(ofKind: "com.hanlin.scripting.widget")
             return value
         }
@@ -2885,7 +2916,52 @@ final class HanlinScriptingPlatform {
             WidgetCenter.shared.reloadTimelines(ofKind: "com.hanlin.scripting.widget")
             return response.value
         }
+        // Legacy registration has no schema of its own. Read declared actions
+        // through the existing canonical parser, only when that metadata exists.
+        let declaredActions: [HanlinActionDescriptor]
+        if package.manifest?.unknownFields["actions"] != nil {
+            declaredActions = try package.appDescriptor().actions
+        } else {
+            declaredActions = []
+        }
+        try Task.checkCancellation()
+        let validateResponse = try Self.prepareDirectIntentResponseValidation(
+            actionName: actionName, handler: entrypoint.sourcePath,
+            exportedSymbol: entrypoint.exportedSymbol, declaredActions: declaredActions)
         let artifactRoot = try await store.activeArtifactURL(for: identity.installedPackageID)
+        // Artifact resolution suspends. Recheck the persisted identity and bind
+        // the returned path to this generation before the session evaluates JS.
+        // This is a caller-side fence, not a cross-process generation lease.
+        installedPackages = try await store.restore()
+        guard let currentPackage = installedPackages.first(where: {
+            $0.record.installedPackageID == identity.installedPackageID &&
+            $0.record.packageID == identity.packageID
+        }) else { throw HanlinInvocationDispatchError(.stale, .invalidTarget) }
+        guard currentPackage.enabled else {
+            throw HanlinInvocationDispatchError(.stale, .disabledPackage)
+        }
+        guard currentPackage.record.activeGeneration == identity.generation,
+              currentPackage.appID == package.appID,
+              currentPackage.entrypoints.contains(entrypoint),
+              let expectedArtifactRoot = activeArtifactURL(for: currentPackage),
+              artifactRoot.standardizedFileURL == expectedArtifactRoot.standardizedFileURL else {
+            throw HanlinInvocationDispatchError(.stale, .staleGeneration)
+        }
+        let currentActions: [HanlinActionDescriptor]
+        if currentPackage.manifest?.unknownFields["actions"] != nil {
+            currentActions = try currentPackage.appDescriptor().actions
+        } else {
+            currentActions = []
+        }
+        guard currentActions == declaredActions else {
+            throw HanlinInvocationDispatchError(.stale, .staleGeneration)
+        }
+        if command.invocation.delivery?.source == .notification {
+            try HanlinNotificationInvocation.validateTarget(command, packages: installedPackages,
+                                                             hostIsActive: UIApplication.shared.applicationState == .active)
+        }
+        try validateForegroundHostAction(command)
+        try Task.checkCancellation()
         let compiledPath = try Self.compiledPath(for: entrypoint.sourcePath)
         let program = try String(contentsOf: artifactRoot.appending(path: compiledPath, directoryHint: .notDirectory), encoding: .utf8)
         let session = try HanlinScriptingApplicationSession(
@@ -2895,8 +2971,12 @@ final class HanlinScriptingPlatform {
             packageSourceDirectory: artifactRoot.appending(path: "source", directoryHint: .isDirectory))
         defer { session.dispose() }
         let value = try await session.invokeAppIntent(name: actionName, parameters: command.invocation.parameters) ?? .null
+        try Task.checkCancellation()
+        try validateResponse?(value)
+        try Task.checkCancellation()
         if session.requestedWidgetReload {
             try await refreshExtensionSnapshot()
+            try Task.checkCancellation()
             WidgetCenter.shared.reloadTimelines(ofKind: "com.hanlin.scripting.widget")
         }
         return value

@@ -90,10 +90,13 @@ public enum HanlinNativePresentationContentDescriptor: Hashable, Sendable {
     }
 }
 
-/// One binding policy for both original presentation descriptors, over the
-/// original registered actions. This owns neither a catalog nor a schema engine.
-enum HanlinNativePresentationSchemaBinding {
-    static func outputSchema(actionID: String, exportedSymbol: String?,
+/// Resolves the optional output contract for one exact registered action.
+/// Shared by the original presentation surfaces and direct host intent adapters;
+/// this owns neither a catalog nor a schema engine.
+public enum HanlinNativePresentationSchemaBinding {
+    /// Undeclared legacy actions have no output contract. A declaration must be
+    /// unique and match any supplied exported symbol and required handler.
+    public static func outputSchema(actionID: String, exportedSymbol: String?,
                              requiredHandler: String?,
                              declaredActions: [HanlinActionDescriptor]) throws -> HanlinJSONSchemaDocument? {
         let declared = declaredActions.filter { $0.id.rawValue == actionID }

@@ -1,0 +1,97 @@
+{
+  "atUTC": "2026-12-08T08:19:44.797741+00:00",
+  "branch": "test/direct-response-contract-20261208-3be487f3",
+  "base": "7cc4de6881202a865960fcb1533c9b1e48837e36",
+  "head": "e0af27daa413faab2e78dd433e290a97efb310da",
+  "tree": "d57e7464a666012ed150c07f432706a03be572da",
+  "remote": "e0af27daa413faab2e78dd433e290a97efb310da\trefs/heads/test/direct-response-contract-20261208-3be487f3",
+  "changedPaths": [
+    "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift"
+  ],
+  "testSHA256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197",
+  "clean": true,
+  "mode": "normal non-force explicit single branch push; mirror false command-local only",
+  "nativeStatus": "NOT_RUN",
+  "newMethods": 8,
+  "expectedCases": 14,
+  "steps": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "e0af27daa413faab2e78dd433e290a97efb310da\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "e0af27daa413faab2e78dd433e290a97efb310da"
+      ],
+      "exit": 0,
+      "stdout": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "remote.origin.mirror=false",
+        "push",
+        "-u",
+        "origin",
+        "test/direct-response-contract-20261208-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "branch 'test/direct-response-contract-20261208-3be487f3' set up to track 'origin/test/direct-response-contract-20261208-3be487f3'.\n",
+      "stderr": "remote: \nremote: Create a pull request for 'test/direct-response-contract-20261208-3be487f3' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/hanlin-ai/pull/new/test/direct-response-contract-20261208-3be487f3        \nremote: \nTo https://github.com/davidpovarsky/hanlin-ai.git\n * [new branch]              test/direct-response-contract-20261208-3be487f3 -> test/direct-response-contract-20261208-3be487f3\n"
+    },
+    {
+      "command": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/test/direct-response-contract-20261208-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "e0af27daa413faab2e78dd433e290a97efb310da\trefs/heads/test/direct-response-contract-20261208-3be487f3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "stdout": "d57e7464a666012ed150c07f432706a03be572da\n",
+      "stderr": ""
+    }
+  ]
+}

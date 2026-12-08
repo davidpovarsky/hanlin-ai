@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "agent": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "baseCommit": "7cc4de6881202a865960fcb1533c9b1e48837e36",
+  "scope": "SOURCE_ONLY review of three root-owned production changes; no edits to production, native, simulator, signing, or device claims",
+  "productionInputs": [
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "bytes": 6479,
+      "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366"
+    }
+  ],
+  "findings": [],
+  "conclusions": [
+    "The original offline HanlinSchemaValidation plan and canonical lossless HanlinValue.jsonValue() conversion are moved unchanged into a nonisolated host helper; nil returns before conversion.",
+    "The original broker ResponseValidatorFactory still prepares after authorization and before the admitted handler; extraction adds no catalog, parser, storage or dependency.",
+    "The direct helper uses the now-public original exact binding. Matching declarations with no handler remain compatible. Declared duplicates, wrong explicit handler and wrong supplied symbol map to failed/invalidTarget; schema errors retain original executor redaction.",
+    "Compiled ReadSwiftParityState has no matching declared action and returns nil validation, preserving its existing provider route.",
+    "Legacy JS keeps registration names verbatim; schema capture precedes activeArtifactURL suspension, then persisted identity/enabled/generation/entrypoint/appID/actions and original generation path are rechecked before constructing the session.",
+    "Cancellation is checked before user code and before/after validation. Reload follows successful validation."
+  ],
+  "limitations": [
+    "Source review does not compile the actual AI_Hanlin host or execute either direct dispatch path.",
+    "The caller-side generation fence is not an atomic cross-process lease and does not remove the post-fence external-writer race.",
+    "No new whole-host, Apple AppIntent or end-to-end acceptance is inferred from helper tests.",
+    "The nil-helper non-finite sample proves absence of an added conversion only, not acceptance by other pre-existing broker/storage encoders."
+  ],
+  "testPlan": {
+    "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+    "newMethods": 8,
+    "expectedExpandedCases": 14,
+    "runtimeStatus": "NOT_RUN",
+    "existingFileBytes": 20734,
+    "existingFileSHA256": "c5f3f716c15ba596ae7803a3d29768713e8b3962cdee4a0488ae8b8d6526bd5d",
+    "cases": [
+      {
+        "method": "hostResponseSchemaAbsenceKeepsLegacyValues",
+        "cases": 1
+      },
+      {
+        "method": "hostResponseSchemaPreservesNativeIntegers",
+        "cases": 3
+      },
+      {
+        "method": "hostResponseSchemaRejectsMismatchedOutput",
+        "cases": 1
+      },
+      {
+        "method": "hostResponseSchemaFailurePrecedesBrokerHandler",
+        "cases": 2
+      },
+      {
+        "method": "directResponseSchemaKeepsUndeclaredCompiledIntent",
+        "cases": 1
+      },
+      {
+        "method": "directResponseSchemaKeepsHandlerlessDeclaration",
+        "cases": 1
+      },
+      {
+        "method": "directResponseSchemaKeepsExactRegistrationName",
+        "cases": 2
+      },
+      {
+        "method": "directResponseSchemaRejectsInvalidBinding",
+        "cases": 3
+      }
+    ]
+  },
+  "observedAtUTC": "2026-12-08T08:18:43.531819+00:00",
+  "originalTestFilePreservedByteForByte": true,
+  "testCandidate": {
+    "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+    "bytes": 30206,
+    "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197",
+    "mode": "0o664"
+  }
+}

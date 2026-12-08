@@ -86,6 +86,20 @@ final class HanlinMiniAppHost {
         }
     }
 
+    /// Prepare the original schema engine once, before this action's user code.
+    /// A legacy action without a schema keeps its original native value untouched.
+    nonisolated static func prepareResponseValidation(
+        outputSchema: HanlinJSONSchemaDocument?
+    ) throws -> HanlinMiniAppRequestBroker.ResponseValidator? {
+        guard let outputSchema else { return nil }
+        let plan = try HanlinSchemaValidation(schemaJSON: outputSchema.canonicalJSONData())
+        return { output in
+            // Plain JSON preserves native Int64 values. Tagged persistence
+            // encoding is not the action's declared JSON Schema contract.
+            try plan.validate(argumentsJSON: output.jsonValue().canonicalJSONData(limits: .canonical))
+        }
+    }
+
     public func registerFallbackRoutes() async {
         let broker = requestBroker
         let store = dataStore
@@ -111,12 +125,7 @@ final class HanlinMiniAppHost {
                 let prepareResponseValidation: HanlinMiniAppRequestBroker.ResponseValidatorFactory?
                 if let schema = action.outputSchema {
                     prepareResponseValidation = {
-                        let plan = try HanlinSchemaValidation(schemaJSON: schema.canonicalJSONData())
-                        return { output in
-                            // Plain JSON preserves native Int64 values. Tagged persistence
-                            // encoding is not the action's declared JSON Schema contract.
-                            try plan.validate(argumentsJSON: output.jsonValue().canonicalJSONData(limits: .canonical))
-                        }
+                        try Self.prepareResponseValidation(outputSchema: schema)
                     }
                 } else {
                     prepareResponseValidation = nil
