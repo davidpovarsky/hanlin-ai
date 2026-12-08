@@ -1,0 +1,42 @@
+{
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceBase": "65901ab12e170d140b6317a71a238f6a464bf895",
+  "branch": "fix/native-artifact-libffi-20261208-3be487f3",
+  "originalInstallerSHA256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+  "candidateInstallerSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+  "candidateTestSHA256": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43",
+  "catalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+  "sourceCommitPending": true,
+  "macS1Commit": "47b3db96c19146f05ff87190777635c3e410a7c2",
+  "s1ReceiptSHA256": "da05748ae6da462653bbb3c03b91970a80b3fd859d8d7f7e53119bea27865995",
+  "baseline": {
+    "methods": 1,
+    "errors": 1,
+    "expectedRefusal": "Refusing to replace unmanaged prepared input",
+    "group": "ESRCH"
+  },
+  "focused": {
+    "methods": 9,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "expandedLeafExecutions": 21,
+    "rawSuccessfulSubtestEvents": 17,
+    "nonparameterMethods": 4,
+    "scope": "8 new Git/ZIP protocol tests +1 existing selected-install compatibility test"
+  },
+  "genuineArchive": {
+    "bytes": 52120,
+    "sha256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+    "reportSHA256": "10c987d144f7ba4b07efdb7d69d10a5e7fce258c41990b25b998c4c4882756d8",
+    "scope": "One real published Libffi installed and verified in disposable GCP Git fixture, not MacS2; original16inputs and23total tracked fixture files preserved"
+  },
+  "notRun": [
+    "Mac artifact installation S2",
+    "all15 artifact acceptance on Mac",
+    "Swift package resolution",
+    "native compilation",
+    "native/runtime/device tests"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "utc": "2026-12-08T11:47:17.041961+00:00",
+  "decision": "SOURCE_AND_FOCUSED_ORIGINAL_INSTALLER_TESTS_ACCEPTED_FOR_INTEGRATION",
+  "sourceCandidate": {
+    "base": "65901ab12e170d140b6317a71a238f6a464bf895",
+    "branch": "fix/native-artifact-libffi-20261208-3be487f3",
+    "sourceFiles": [
+      {
+        "path": "Scripts/SDK/native_artifacts.py",
+        "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+        "bytes": 55791
+      },
+      {
+        "path": "Scripts/SDK/tests/test_native_artifacts.py",
+        "sha256": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43",
+        "bytes": 33015
+      }
+    ],
+    "productPatchSHA256": "021ca899493884e6c320b1a7fde0dc87f0d3a44e22709597b983ae23820bfba2",
+    "fullPatchSHA256": "0db19f846bbfc2497d7857bb0b961f90c6448c2c759b014aa2347d1352380d92",
+    "nativeRun": false
+  },
+  "peerReviewSHA256": "82f38edfa1260de165dd163384f8af074261f9cc9ad4f137000a52331e24f6fe",
+  "sourceReadScope": [
+    "Complete installer and test delta0db19f84",
+    "New pristine tracked Libffi helper and its insertion into original install",
+    "Eight new actual Git/ZIP methods plus affected original selected-install test",
+    "Actual test result/method/subtest events and actual published-archive install/verify-source/inventory report"
+  ],
+  "blockingFindings": [],
+  "retainedMechanism": "Original catalog/download/checksum/slice verifier and original atomic backup/rename/rollback/receipt; fixed Libffi target only. No alternate installer or synthetic receipt.",
+  "verifiedTests": {
+    "resultSHA256": "fee1a2b861fd1b2dfd08dc0db2b2040f277fb37c5c60e874346a2d164776023a",
+    "methods": 9,
+    "parameterSubtests": 17,
+    "directMethods": 4,
+    "leafExecutions": 21,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "elapsedSeconds": 6.5332181920530275,
+    "pid": 2869073,
+    "pgid": 2869073,
+    "ownedGroupState": "ESRCH",
+    "sourceBytesBeforeAfterExact": true
+  },
+  "verifiedPublishedArchive": {
+    "reportSHA256": "10c987d144f7ba4b07efdb7d69d10a5e7fce258c41990b25b998c4c4882756d8",
+    "archiveSHA256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+    "archiveBytes": 52120,
+    "sourceFilesPreserved": 23,
+    "declaredInputs": 16,
+    "libraryIdentities": [
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "binary": "ios-arm64_x86_64-simulator/libffi.a",
+        "binarySHA256": "bc606b462e39d126c40accc8b87a7fb293b6ddf9e29b038d71c56b5a8df4edb1",
+        "identifier": "ios-arm64_x86_64-simulator",
+        "platform": "ios",
+        "variant": "simulator"
+      },
+      {
+        "architectures": [
+          "arm64"
+        ],
+        "binary": "ios-arm64/libffi.a",
+        "binarySHA256": "b9af1e0fa8fef0ef42f2318909edf2d45a589388fb4927b48585bec99123d4ab",
+        "identifier": "ios-arm64",
+        "platform": "ios",
+        "variant": null
+      }
+    ],
+    "installedTargets": [
+      "Libffi"
+    ],
+    "otherRequiredTargetsStillMissing": 14
+  },
+  "limitations": [
+    "Tests use tiny explicit protocol fixtures; they do not qualify native binary execution",
+    "Published-archive acceptance is in an isolated GCP Git fixture, not Mac S2",
+    "No whole-host native compile, package resolution or device acceptance",
+    "No app/SDK version or dependency lock is changed by this source delta"
+  ],
+  "macSource47b3Changed": false,
+  "nativeExecutions": 0
+}

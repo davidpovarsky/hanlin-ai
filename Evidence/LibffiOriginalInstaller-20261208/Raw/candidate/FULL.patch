@@ -1,0 +1,306 @@
+diff --git a/Scripts/SDK/native_artifacts.py b/Scripts/SDK/native_artifacts.py
+index 26888b10806..d81e2d35c85 100755
+--- a/Scripts/SDK/native_artifacts.py
++++ b/Scripts/SDK/native_artifacts.py
+@@ -720,6 +720,61 @@ def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None
+             "nodeHostSourceValidated": node, "selectedRecords": [item["target"] for item in records]}
+ 
+ 
++def verify_pristine_tracked_libffi(root: Path, staged: Path, revision: str) -> None:
++    """Permit completion of the original tracked headers, without adopting other files."""
++    name = TARGETS["Libffi"]
++    destination = root / name
++    for ancestor in (destination, *destination.parents):
++        if ancestor == root:
++            break
++        if ancestor.is_symlink():
++            raise ValueError("Tracked Libffi contains a symlink: " + str(ancestor))
++    _, originals = pinned_files(root, (name,), revision)
++    tree = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z", revision, "--", name])
++    modes = {}
++    for entry in tree.split(b"\0"):
++        if not entry:
++            continue
++        metadata, path = entry.split(b"\t", 1)
++        mode, kind, _ = metadata.split()
++        if kind != b"blob" or mode not in (b"100644", b"100755"):
++            raise ValueError("Tracked Libffi is not a regular Git file")
++        modes[path.decode("utf-8")] = 0o755 if mode == b"100755" else 0o644
++    if not originals or set(originals) != set(modes):
++        raise ValueError("Tracked Libffi source inventory is missing or changed")
++    directories = {destination}
++    for path in originals:
++        parent = (root / path).parent
++        while parent != destination:
++            directories.add(parent)
++            parent = parent.parent
++    files_seen, directories_seen = set(), set()
++    for path in (destination, *destination.rglob("*")):
++        current = path.lstat()
++        replacement = staged / path.relative_to(destination)
++        if stat.S_ISDIR(current.st_mode):
++            if path not in directories:
++                raise ValueError("Untracked directory in Libffi: " + str(path))
++            directories_seen.add(path)
++            prepared = replacement.lstat()
++            if (not stat.S_ISDIR(prepared.st_mode)
++                    or stat.S_IMODE(prepared.st_mode) != stat.S_IMODE(current.st_mode)):
++                raise ValueError("Published Libffi changes an existing directory mode")
++        elif stat.S_ISREG(current.st_mode):
++            key = str(path.relative_to(root))
++            if key not in originals or stat.S_IMODE(current.st_mode) != modes[key]:
++                raise ValueError("Untracked or modified file mode in Libffi: " + key)
++            files_seen.add(key)
++            prepared = replacement.lstat()
++            if (not stat.S_ISREG(prepared.st_mode) or stat.S_IMODE(prepared.st_mode) != modes[key]
++                    or path.read_bytes() != originals[key] or replacement.read_bytes() != originals[key]):
++                raise ValueError("Published Libffi changes tracked source bytes or mode: " + key)
++        else:
++            raise ValueError("Tracked Libffi contains a non-regular entry: " + str(path))
++    if files_seen != set(originals) or directories_seen != directories:
++        raise ValueError("Tracked Libffi source inventory is incomplete")
++
++
+ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, support: bool) -> None:
+     if catalog["state"] != "published":
+         raise ValueError("Only a published, readback-verified catalog can be installed")
+@@ -772,6 +827,10 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
+                         _, originals = pinned_files(root, tuple(sorted(PREPARED_WIDGET_FILES)), revision)
+                         if actual != {path: hashlib.sha256(data).hexdigest() for path, data in originals.items()}:
+                             raise ValueError("Refusing to replace modified tracked Widget resources")
++                    elif item["target"] == "Libffi" and item["kind"] == "xcframework" and name == TARGETS["Libffi"]:
++                        # Clean Git includes Libffi headers/Info.plist but not its
++                        # binaries. The verified archive must preserve that exact tree.
++                        verify_pristine_tracked_libffi(root, temp / item["root"], revision)
+                     else:
+                         raise ValueError(f"Refusing to replace unmanaged prepared input: {destination}")
+                 source = temp / item["root"]
+diff --git a/Scripts/SDK/tests/test_native_artifacts.py b/Scripts/SDK/tests/test_native_artifacts.py
+index b8b045badf5..6701bfe0d42 100644
+--- a/Scripts/SDK/tests/test_native_artifacts.py
++++ b/Scripts/SDK/tests/test_native_artifacts.py
+@@ -342,5 +342,224 @@ class NativeArtifactsTests(unittest.TestCase):
+                 native.load_catalog(path)
+ 
+ 
++class NativeLibffiInstallTests(unittest.TestCase):
++    """Real Git/ZIP installation checks; tiny library bytes are protocol fixtures only."""
++
++    def fixture(self):
++        temporary = tempfile.TemporaryDirectory(prefix="hanlin-libffi-install-")
++        self.addCleanup(temporary.cleanup)
++        root = Path(temporary.name)
++        spec = importlib.util.spec_from_file_location("libffi_source_fixture",
++            Path(__file__).with_name("test_native_provenance.py"))
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        fixture = module.NativeSourceFixture(root)
++        fixture.libffi = fixture.sdk / native.TARGETS["Libffi"]
++        fixture.prepared_libffi = root / "Libffi.xcframework"
++        fixture.prepared_libffi.mkdir()
++        libraries = []
++        for variant in ("device", "simulator"):
++            identifier = "ios-arm64" + ("-simulator" if variant == "simulator" else "")
++            headers = fixture.prepared_libffi / identifier / "Headers"
++            headers.mkdir(parents=True)
++            for name in ("ffi.h", "ffitarget.h"):
++                (headers / name).write_text("original tracked " + variant + " " + name + "\n")
++            libraries.append({"LibraryIdentifier": identifier, "LibraryPath": "libffi.a",
++                "SupportedPlatform": "ios", "SupportedArchitectures": ["arm64"],
++                **({"SupportedPlatformVariant": "simulator"} if variant == "simulator" else {})})
++        (fixture.prepared_libffi / "Info.plist").write_bytes(plistlib.dumps({"AvailableLibraries": libraries}))
++        shutil.copytree(fixture.prepared_libffi, fixture.libffi)
++        fixture.git("add", native.TARGETS["Libffi"])
++        fixture.git("commit", "-m", "Original tracked Libffi scaffold without binaries")
++        for library in libraries:
++            (fixture.prepared_libffi / library["LibraryIdentifier"] / "libffi.a").write_bytes(
++                b"!<arch>\nLibffi-install-protocol-fixture-only")
++        fixture.libffi_item = {"target": "Libffi", "kind": "xcframework",
++            "root": "Libffi.xcframework", "installPath": native.TARGETS["Libffi"],
++            "archive": "Libffi.xcframework.zip",
++            "libraries": native.framework_libraries(fixture.prepared_libffi, "Libffi")}
++        fixture.catalog["artifacts"] = [fixture.libffi_item]
++        fixture.catalog["supportArtifacts"] = []
++        self.repack(fixture)
++        fixture.native_receipt.unlink()
++        return fixture
++
++    def repack(self, fixture):
++        archive = fixture.root / "Libffi.xcframework.zip"
++        native.archive_paths(archive, [(fixture.prepared_libffi, native.PurePosixPath("Libffi.xcframework"))])
++        item = fixture.libffi_item
++        item.update(checksum=native.digest(archive), bytes=archive.stat().st_size)
++        identity = hashlib.sha256(json.dumps({"Libffi": item["checksum"]},
++            sort_keys=True, separators=(",", ":")).encode()).hexdigest()
++        tag = "sdk-native-v1-" + identity
++        item["url"] = f"https://github.com/{native.REPOSITORY}/releases/download/{tag}/{item['archive']}"
++        fixture.catalog.update(releaseTag=tag, contentSHA256=identity)
++        native.json_write(fixture.sdk / "docs/native-artifacts.json", fixture.catalog)
++        fixture.git("add", "docs/native-artifacts.json")
++        fixture.git("commit", "--allow-empty", "-m", "Immutable Libffi fixture catalog")
++        fixture.cache.mkdir(exist_ok=True)
++        shutil.copyfile(archive, fixture.cache / (item["checksum"] + "-" + item["archive"]))
++        fixture.catalog = native.load_catalog(fixture.sdk / "docs/native-artifacts.json")
++        fixture.libffi_item = fixture.catalog["artifacts"][0]
++
++    def snapshot(self, root):
++        result = {}
++        for path in (root, *root.rglob("*")):
++            mode = path.lstat().st_mode
++            result[str(path.relative_to(root))] = (
++                stat.S_IMODE(mode),
++                ("link", os.readlink(path)) if stat.S_ISLNK(mode) else
++                ("file", path.read_bytes()) if stat.S_ISREG(mode) else ("directory",))
++        return result
++
++    def install(self, fixture):
++        # Preloaded immutable ZIPs exercise the real downloader/cache verification;
++        # no network, native compiler, replacement installer, or slice-validator stub.
++        with patch.object(native.urllib.request, "urlopen", side_effect=AssertionError("Unexpected network")):
++            native.install(fixture.catalog, fixture.sdk, fixture.cache, ["Libffi"], False)
++
++    def refused_unchanged(self, fixture):
++        before = self.snapshot(fixture.libffi)
++        with self.assertRaises((ValueError, OSError)):
++            self.install(fixture)
++        self.assertEqual(self.snapshot(fixture.libffi), before)
++        self.assertFalse(fixture.native_receipt.exists())
++        self.assertFalse(list(fixture.sdk.glob("hanlin-sdk-install-*")))
++
++    def test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes(self):
++        fixture = self.fixture()
++        before = self.snapshot(fixture.libffi)
++        with self.assertRaisesRegex(ValueError, "Missing prepared library"):
++            native.verify_installed_source(fixture.catalog, fixture.sdk, ["Libffi"], False)
++        self.install(fixture)
++        after = self.snapshot(fixture.libffi)
++        self.assertEqual({name: after[name] for name in before}, before)
++        self.assertEqual(set(after) - set(before), {"ios-arm64/libffi.a", "ios-arm64-simulator/libffi.a"})
++        self.assertEqual(native.framework_libraries(fixture.libffi, "Libffi"), fixture.libffi_item["libraries"])
++        verified = native.verify_installed_source(fixture.catalog, fixture.sdk, None, False)
++        self.assertEqual(verified["selectedRecords"], ["Libffi"])
++        receipt = fixture.native_receipt.read_bytes()
++        self.assertEqual(json.loads(receipt)["paths"], {native.TARGETS["Libffi"]: fixture.libffi_item["checksum"]})
++        fixture.git("diff", "--exit-code", "HEAD", "--", native.TARGETS["Libffi"])
++        with patch.object(native, "download", side_effect=AssertionError("Managed Libffi should be reused")):
++            self.install(fixture)
++        self.assertEqual(fixture.native_receipt.read_bytes(), receipt)
++
++    def test_dirty_missing_extra_and_mode_changed_source_are_refused(self):
++        for mutation in ("dirty", "staged_dirty", "missing", "extra_file", "extra_directory", "mode"):
++            with self.subTest(mutation=mutation):
++                fixture = self.fixture()
++                header = fixture.libffi / "ios-arm64/Headers/ffi.h"
++                if mutation in ("dirty", "staged_dirty"):
++                    header.write_text("edited source\n")
++                    if mutation == "staged_dirty":
++                        fixture.git("add", str(header.relative_to(fixture.sdk)))
++                elif mutation == "missing":
++                    header.unlink()
++                elif mutation == "extra_file":
++                    (fixture.libffi / "untracked").write_text("owned data must survive")
++                elif mutation == "extra_directory":
++                    (fixture.libffi / "untracked-empty-directory").mkdir()
++                else:
++                    fixture.git("config", "core.filemode", "false")
++                    header.chmod(0o755)
++                self.refused_unchanged(fixture)
++
++    def test_symlinked_tracked_files_directories_and_root_are_refused(self):
++        for mutation in ("file", "directory", "root"):
++            with self.subTest(mutation=mutation):
++                fixture = self.fixture()
++                if mutation == "file":
++                    header = fixture.libffi / "ios-arm64/Headers/ffi.h"
++                    header.unlink()
++                    header.symlink_to("ffitarget.h")
++                elif mutation == "directory":
++                    directory = fixture.libffi / "ios-arm64/Headers"
++                    saved = fixture.sdk / "original-headers"
++                    directory.rename(saved)
++                    directory.symlink_to(saved)
++                else:
++                    saved = fixture.sdk / "original-libffi"
++                    fixture.libffi.rename(saved)
++                    fixture.libffi.symlink_to(saved)
++                self.refused_unchanged(fixture)
++
++    def test_archive_cannot_change_tracked_source_bytes_or_modes(self):
++        for mutation in ("header_bytes", "header_mode", "missing_header", "directory_mode"):
++            with self.subTest(mutation=mutation):
++                fixture = self.fixture()
++                header = fixture.prepared_libffi / "ios-arm64/Headers/ffi.h"
++                if mutation == "header_bytes":
++                    header.write_text("published but different header\n")
++                elif mutation == "header_mode":
++                    header.chmod(0o755)
++                elif mutation == "missing_header":
++                    header.unlink()
++                else:
++                    header.parent.chmod(0o700)
++                self.repack(fixture)
++                self.refused_unchanged(fixture)
++
++    def test_missing_or_changed_published_binary_rejects_before_replacement(self):
++        for mutation in ("missing_binary", "changed_binary"):
++            with self.subTest(mutation=mutation):
++                fixture = self.fixture()
++                library = fixture.prepared_libffi / "ios-arm64-simulator/libffi.a"
++                if mutation == "missing_binary":
++                    library.unlink()
++                else:
++                    library.write_bytes(b"!<arch>\ndifferent-library-bytes")
++                # Updating the ZIP identity must not replace the expected slice identity.
++                self.repack(fixture)
++                with patch.object(Path, "rename", side_effect=AssertionError("Replacement before slice validation")):
++                    self.refused_unchanged(fixture)
++
++    def test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted(self):
++        for mutation in ("untracked_scaffold", "unmanaged_binaries"):
++            with self.subTest(mutation=mutation):
++                fixture = self.fixture()
++                if mutation == "untracked_scaffold":
++                    fixture.git("rm", "-r", "--cached", native.TARGETS["Libffi"])
++                    fixture.git("commit", "-m", "No tracked Libffi scaffold")
++                else:
++                    for library in fixture.libffi_item["libraries"]:
++                        shutil.copyfile(fixture.prepared_libffi / library["binary"], fixture.libffi / library["binary"])
++                self.refused_unchanged(fixture)
++
++    def test_failed_staged_rename_restores_pristine_tree_and_omits_receipt(self):
++        fixture = self.fixture()
++        before = self.snapshot(fixture.libffi)
++        original_rename = Path.rename
++        attempted = []
++        def fail_replacement(path, target):
++            if path.name == "Libffi.xcframework" and path.parent.name.startswith("hanlin-sdk-install-"):
++                attempted.append(str(path))
++                raise OSError("injected staged rename failure")
++            return original_rename(path, target)
++        with patch.object(Path, "rename", new=fail_replacement):
++            with self.assertRaisesRegex(OSError, "injected staged rename failure"):
++                self.install(fixture)
++        self.assertEqual(len(attempted), 1)
++        self.assertEqual(self.snapshot(fixture.libffi), before)
++        self.assertFalse(fixture.native_receipt.exists())
++        self.assertFalse(list(fixture.sdk.glob("hanlin-sdk-install-*")))
++
++    def test_other_unmanaged_frameworks_are_still_refused(self):
++        temporary = tempfile.TemporaryDirectory(prefix="hanlin-other-artifact-")
++        self.addCleanup(temporary.cleanup)
++        spec = importlib.util.spec_from_file_location("other_source_fixture",
++            Path(__file__).with_name("test_native_provenance.py"))
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        fixture = module.NativeSourceFixture(Path(temporary.name))
++        fixture.native_receipt.unlink()
++        before = self.snapshot(fixture.sdk / native.TARGETS["NodeMobile"])
++        with patch.object(native, "download", return_value=fixture.archives["NodeMobile"]):
++            with self.assertRaisesRegex(ValueError, "unmanaged prepared input"):
++                native.install(fixture.catalog, fixture.sdk, fixture.cache, ["NodeMobile"], False)
++        self.assertEqual(self.snapshot(fixture.sdk / native.TARGETS["NodeMobile"]), before)
++        self.assertFalse(fixture.native_receipt.exists())
++
++
+ if __name__ == "__main__":
+     unittest.main()

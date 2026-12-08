@@ -1,0 +1,25 @@
+[fixture (root-commit) fb2b91e] Exact declared inputs and pristine tracked Libffi test fixture
+ 23 files changed, 20287 insertions(+)
+ create mode 100644 Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/Info.plist
+ create mode 100644 Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64/Headers/ffi.h
+ create mode 100644 Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64/Headers/ffitarget.h
+ create mode 100644 Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/Headers/ffi.h
+ create mode 100644 Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/Headers/ffitarget.h
+ create mode 100644 RuntimeDependencies.lock.json
+ create mode 100644 Scripts/Expo/babel.config.cjs
+ create mode 100644 Scripts/Expo/build-original-expo-source.mjs
+ create mode 100644 Scripts/Expo/build-original-widget-runtime.mjs
+ create mode 100644 Scripts/Expo/dependency-lock.json
+ create mode 100644 Scripts/Expo/package-lock.json
+ create mode 100644 Scripts/Expo/prepare-ios-dependencies.mjs
+ create mode 100644 Scripts/ExpoNativeAPI/dependency-lock.json
+ create mode 100644 Scripts/ExpoNativeAPI/multiscene-patch.mjs
+ create mode 100644 Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs
+ create mode 100644 Scripts/NativeScript/build-metadata-tool.py
+ create mode 100755 Scripts/NativeScript/build-step-metadata-generator-wrapper.py
+ create mode 100644 Scripts/NativeScript/dependency-lock.json
+ create mode 100644 Scripts/NativeScript/package-lock.json
+ create mode 100644 Scripts/NativeScript/prepare-ios-dependencies.mjs
+ create mode 100755 Scripts/Runtime/prepare-runtime-core.sh
+ create mode 100755 Scripts/SDK/native_artifacts.py
+ create mode 100644 docs/native-artifacts.json

@@ -1,0 +1,57 @@
+{
+  "requiredTargets": {
+    "ReactNativeHeaders": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework",
+    "React": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework",
+    "ReactNativeDependencies": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework",
+    "hermesvm": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
+    "ExpoModulesJSI": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework",
+    "ExpoModulesCore": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework",
+    "ExpoModulesWorklets": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework",
+    "ExpoUI": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
+    "ExpoAsset": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework",
+    "ExpoBrownfield": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
+    "Libffi": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework",
+    "TNSWidgets": "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework",
+    "NSCWinterTC": "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework",
+    "NodeMobile": "Vendor/NodeMobile/NodeMobile.xcframework",
+    "Python": "Vendor/Python/Python.xcframework"
+  },
+  "availableTargets": [
+    "Libffi"
+  ],
+  "missingTargets": [
+    "ReactNativeHeaders",
+    "React",
+    "ReactNativeDependencies",
+    "hermesvm",
+    "ExpoModulesJSI",
+    "ExpoModulesCore",
+    "ExpoModulesWorklets",
+    "ExpoUI",
+    "ExpoAsset",
+    "ExpoBrownfield",
+    "TNSWidgets",
+    "NSCWinterTC",
+    "NodeMobile",
+    "Python"
+  ],
+  "sourceCommit": "fb2b91e264cd5b91ec20fd512a1e93360c4fc604",
+  "inputSHA256": {
+    "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+    "Scripts/Expo/dependency-lock.json": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+    "Scripts/Expo/prepare-ios-dependencies.mjs": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+    "Scripts/Expo/build-original-expo-source.mjs": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+    "Scripts/Expo/build-original-widget-runtime.mjs": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+    "Scripts/Expo/package-lock.json": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+    "Scripts/Expo/babel.config.cjs": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+    "Scripts/ExpoNativeAPI/dependency-lock.json": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+    "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+    "Scripts/ExpoNativeAPI/multiscene-patch.mjs": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+    "Scripts/NativeScript/dependency-lock.json": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+    "Scripts/NativeScript/package-lock.json": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+    "Scripts/NativeScript/build-metadata-tool.py": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+    "Scripts/Runtime/prepare-runtime-core.sh": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "base": "65901ab12e170d140b6317a71a238f6a464bf895",
+  "branch": "fix/native-artifact-libffi-20261208-3be487f3",
+  "sourceFiles": [
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "bytes": 55791
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "sha256": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43",
+      "bytes": 33015
+    }
+  ],
+  "productPatchSHA256": "021ca899493884e6c320b1a7fde0dc87f0d3a44e22709597b983ae23820bfba2",
+  "fullPatchSHA256": "0db19f846bbfc2497d7857bb0b961f90c6448c2c759b014aa2347d1352380d92",
+  "nativeRun": false
+}

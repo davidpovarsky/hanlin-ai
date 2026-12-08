@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-08T11:23:30.707407+00:00",
+  "scope": "READ_ONLY_ORIGINAL_LIBFFI_SOURCE_VERIFICATION",
+  "files": [
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/Info.plist",
+      "bytes": 1240,
+      "sha256": "f325c4d09803ebb474cd48e065536a8ecc1677e03365a9b9ac21210e26c07b05",
+      "mode": 420,
+      "symlink": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64/Headers/ffi.h",
+      "bytes": 13915,
+      "sha256": "d01ff1babadee18dba60094915a04f91dd305a81adbedfc63e80d767a5c1d793",
+      "mode": 420,
+      "symlink": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64/Headers/ffitarget.h",
+      "bytes": 2676,
+      "sha256": "ee109c2bc130655caedd91d71543428fb133146c3a0a33c51bffcfbfdacfa2f7",
+      "mode": 420,
+      "symlink": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/Headers/ffi.h",
+      "bytes": 28106,
+      "sha256": "11bd6e5b58ff0372a722b4f73b869da9cc4bbe46c09f178be3f26256f7ce4510",
+      "mode": 420,
+      "symlink": false
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/Headers/ffitarget.h",
+      "bytes": 7309,
+      "sha256": "62d0aac2260cdade953ca41cf334ee2d179c7750cd670a5914a40bb604b3278d",
+      "mode": 420,
+      "symlink": false
+    }
+  ],
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/Scripts/SDK/native_artifacts.py",
+    "verify-source",
+    "--catalog",
+    "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/docs/native-artifacts.json",
+    "--root",
+    "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source",
+    "--targets",
+    "Libffi",
+    "--without-host-support"
+  ],
+  "pid": 92306,
+  "pgid": 92306,
+  "signals": [],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Hanlin native artifacts: Missing prepared library: /Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/libffi.a\n",
+  "group": "ESRCH"
+}

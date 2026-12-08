@@ -1,0 +1,14 @@
+test_archive_cannot_change_tracked_source_bytes_or_modes (test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes) ... ok
+test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) ... ok
+test_failed_staged_rename_restores_pristine_tree_and_omits_receipt (test_native_artifacts.NativeLibffiInstallTests.test_failed_staged_rename_restores_pristine_tree_and_omits_receipt) ... ok
+test_missing_or_changed_published_binary_rejects_before_replacement (test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement) ... ok
+test_other_unmanaged_frameworks_are_still_refused (test_native_artifacts.NativeLibffiInstallTests.test_other_unmanaged_frameworks_are_still_refused) ... ok
+test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes) ... ok
+test_symlinked_tracked_files_directories_and_root_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused) ... ok
+test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted (test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted) ... ok
+test_selected_install_does_not_download_unrelated_runtime_or_host_support (test_native_artifacts.NativeArtifactsTests.test_selected_install_does_not_download_unrelated_runtime_or_host_support) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.304s
+
+OK

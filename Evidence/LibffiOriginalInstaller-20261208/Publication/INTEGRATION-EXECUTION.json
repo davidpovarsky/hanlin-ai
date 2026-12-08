@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-08T11:48:17.476861+00:00",
+  "endUTC": "2026-12-08T11:48:18.002434+00:00",
+  "duration": 0.5255593709880486,
+  "argv": [
+    "python3",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+    "--event-name",
+    "push",
+    "--base-sha",
+    "531956acdc557f394529292e2efd2c0b8959ef39",
+    "--head-sha",
+    "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/root-libffi-integration01/original-affected-plan.json"
+  ],
+  "returncode": 0,
+  "priorHead": "531956acdc557f394529292e2efd2c0b8959ef39",
+  "sourceCommit": "3b3b4358a4bc13dfca10b4cb228082f414bc5a40",
+  "integrationCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "sourceFileSHA256": {
+    "Scripts/SDK/native_artifacts.py": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+    "Scripts/SDK/tests/test_native_artifacts.py": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43"
+  },
+  "existingTestEvidenceReusedWithoutRerun": true,
+  "unitMethods": 9,
+  "unitLeafExecutions": 21,
+  "nativeExecutions": 0
+}

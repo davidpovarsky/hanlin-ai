@@ -1,0 +1,21 @@
+{
+  "atUTC": "2026-12-08T11:39:20.029140+00:00",
+  "scope": "ORIGINAL_INSTALLER_BASELINE_GIT_ZIP_PROTOCOL_ONLY",
+  "argv": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes"
+  ],
+  "sourceSHA256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+  "testSHA256": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43",
+  "exit": 1,
+  "pid": 2868534,
+  "pgid": 2868534,
+  "group": "ESRCH",
+  "signals": [],
+  "seconds": 0.5798737399745733,
+  "stdout": "",
+  "stderr": "test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes) ... ERROR\n\n======================================================================\nERROR: test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3/Scripts/SDK/tests/test_native_artifacts.py\", line 434, in test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes\n    self.install(fixture)\n  File \"/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3/Scripts/SDK/tests/test_native_artifacts.py\", line 419, in install\n    native.install(fixture.catalog, fixture.sdk, fixture.cache, [\"Libffi\"], False)\n  File \"/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3/Scripts/SDK/native_artifacts.py\", line 776, in install\n    raise ValueError(f\"Refusing to replace unmanaged prepared input: {destination}\")\nValueError: Refusing to replace unmanaged prepared input: /tmp/hanlin-libffi-install-3esdmai9/host/Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework\n\n----------------------------------------------------------------------\nRan 1 test in 0.303s\n\nFAILED (errors=1)\n"
+}
