@@ -225,17 +225,17 @@ public actor HanlinChatEngine {
                     guard byte == 0x0A else { continue }
                     let line = String(decoding: pending, as: UTF8.self)
                     pending.removeAll(keepingCapacity: true)
-                    if let event = parser.parse(line: line) {
+                    if let event = try parser.parseLive(line: line) {
                         publish(event)
                         if event.isDone { break }
                     }
                 }
                 if !pending.isEmpty {
-                    if let event = parser.parse(line: String(decoding: pending, as: UTF8.self)) {
+                    if let event = try parser.parseLive(line: String(decoding: pending, as: UTF8.self)) {
                         publish(event)
                     }
                 }
-                if let tail = parser.finish() {
+                if let tail = parser.finishLive() {
                     try Task.checkCancellation()
                     publish(tail)
                 }
