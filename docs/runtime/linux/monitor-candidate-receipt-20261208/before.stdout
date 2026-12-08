@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: historical 0801 native observation is bound to its exact R5 release without promoting acceptance
+ok 1 - historical 0801 native observation is bound to its exact R5 release without promoting acceptance
+  ---
+  duration_ms: 10.361833
+  type: 'test'
+  ...
+# Subtest: actual unmodified 0802 receipt binds release, producer and both assets without accepting the product
+not ok 2 - actual unmodified 0802 receipt binds release, producer and both assets without accepting the product
+  ---
+  duration_ms: 5.8015
+  type: 'test'
+  location: '/Users/m1/builds/hanlin-linux-monitor-receipt-ff770f81/Scripts/Runtime/Tests/upstream-source-monitor.test.mjs:319:1'
+  failureType: 'testCodeFailure'
+  error: 'UPSTREAM_SOURCE_MONITOR: native POC evidence must report a canonical executed pass'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    fail (file:///Users/m1/builds/hanlin-linux-monitor-receipt-ff770f81/Scripts/Runtime/upstream-source-monitor.mjs:11:33)
+    verifyReportedGateEvidence (file:///Users/m1/builds/hanlin-linux-monitor-receipt-ff770f81/Scripts/Runtime/upstream-source-monitor.mjs:107:9)
+    async loadUpstreamSourceMonitors (file:///Users/m1/builds/hanlin-linux-monitor-receipt-ff770f81/Scripts/Runtime/upstream-source-monitor.mjs:143:28)
+    async TestContext.<anonymous> (file:///Users/m1/builds/hanlin-linux-monitor-receipt-ff770f81/Scripts/Runtime/Tests/upstream-source-monitor.test.mjs:321:20)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.851417
