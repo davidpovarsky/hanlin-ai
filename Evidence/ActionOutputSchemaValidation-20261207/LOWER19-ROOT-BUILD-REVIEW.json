@@ -1,0 +1,33 @@
+{
+  "reviewedAtUTC": "2026-12-08T00:56:21.833440+00:00",
+  "reviewer": "/root",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "originalInputsIndependentlyVerified": 159,
+  "sourceMismatches": 0,
+  "retainedWholeOriginalTreesIndependentlyEqual": 8,
+  "fixtureManifestSHA256": "deafa9aa27db480a7e0b8748aadb4023acb56d688d1db1f763384c12933b1c48",
+  "sourceManifestSHA256": "60ce2a079a45fef73b9abb3b4ae4e4acf14088f80644975644110ed4e7505b05",
+  "controllerRunnerSHA256": "240dfd06ba851b89b980a9180dbc0ad22fa60d14ab35de2b155b42fbd94c6d84",
+  "controllerConfigSHA256": "bc48ce42856d168a3d1776eddb38a02122eff6cce69975cb8ac89c2adee4bd47",
+  "readComponents": [
+    "full runner",
+    "independent own-group guardian",
+    "resource probe",
+    "prepare script",
+    "both Swift packages and flags",
+    "host project",
+    "resource copier",
+    "runtime image diagnostics"
+  ],
+  "conditionalAdmission": [
+    "One prepare90 after all staged inputs/hash/resource/ownership checks",
+    "Only accepted prepare receipt allows one generate30",
+    "Only accepted generate receipt plus fresh guards allows one build600",
+    "Additional read-only global process headroom at least128 vs kern.maxproc before dispatch",
+    "Peer floor8GiB plus any higher actual obligations; own4GiB and OS4GiB; original memory, swap, RSS and UID guards unchanged",
+    "Test and device boot remain locked pending successful package/link/resource review and separate actual test-host/CoreSimulator lifecycle control"
+  ],
+  "nativeExecutedByThisReview": false,
+  "scope": "Original lower19 state and authority contracts on frozen d411; no full package, UI, Share, physical, ABI or integrated after-fix PASS from this review."
+}

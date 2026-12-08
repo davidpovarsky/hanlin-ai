@@ -1,0 +1,35 @@
+{
+  "reviewedAtUTC": "2026-12-08T00:56:21.832881+00:00",
+  "reviewer": "/root",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "integratedSourceCommit": "066c6771f7bd2f2f9e19bc8aa2300a6b58554fba",
+  "crashEvidenceCommit": "d95d614a187d7bb53033f598a61f7206d68f0a77",
+  "integratedEvidenceCommit": "490348ffbb4548da386b898c3c047c075bcaafbc",
+  "sourceFiles": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "sha256": "0c617553f0c0176fb70c0b38cf69947035b16f53e29b3e8896339d812217a6a0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
+    }
+  ],
+  "sourceReview": "Full candidate01 and exact candidate02 delta independently read; cancellation resolve path verified. Original materializeResources content-addressed URL, existing generation validation and legacy JSON contract preserved. No new queue, receipt, catalog or storage engine.",
+  "sourceScope": "Original ScriptExtensions helper plus original Prepare producer callsite. No physical or real Shortcuts after-fix acceptance claimed.",
+  "cancelScope": "Explicit entry cancellation check is defensive; original resolve already checked before materialization. No demonstrated prior pre-cancel write or mid-write rollback claim.",
+  "authoredMethods": 9,
+  "expandedCases": 11,
+  "nativeTests": "NOT_RUN",
+  "actualShortcutsAfterFix": "NOT_RUN",
+  "retention": "Original input bytes persist as generation artifacts. Expiry does not erase them. TTL/pruning/size policy remains open before broad release.",
+  "crashEvidencePayloadsVerified": 28,
+  "allIncomingEvidenceFilesVerified": 35,
+  "evidenceConflictResolution": "Git inferred a directory rename for three newly added evidence files. Preserved their exact original incoming paths and bytes; verified no HEAD file existed at inferred destinations. No original file removed.",
+  "observedRawLogSHA256": "2b3d69cdf2797a85a95866b4006d941212c52096f274696fa8287c152d313f4e",
+  "actualPriorResult": "AllowOnce permission step passed; Apple deleted temporary file then prewarm threw. Share/Get/nextaction NOT_COMPLETED."
+}
