@@ -1,0 +1,14 @@
+{
+  "correction": {
+    "native_operation_authorized": false,
+    "policy": "Reuse the existing source commit's author identity through this one git commit command; no global/repository configuration write, no source-data replay."
+  },
+  "firstCommitAttempt": {
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7e5eeb0cdc014d4eb39d41bb2c85ef52/script.py\", line 33, in <module>\n    print(git('commit','-m','Prepare original sandboxed SwiftPM Simulator 0804 R2').decode())\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7e5eeb0cdc014d4eb39d41bb2c85ef52/script.py\", line 8, in git\n    if p.returncode:raise RuntimeError(str(args)+': '+p.stderr.decode())\nRuntimeError: ('commit', '-m', 'Prepare original sandboxed SwiftPM Simulator 0804 R2'): Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got 'm1@109bcd84-6a7a-475f-9c53-0cf427912d04.(none)')",
+    "reason": "Explicit GIT_CONFIG_GLOBAL=/dev/null removed the installed commit identity from the isolated write environment.",
+    "status": "FAILED_BEFORE_COMMIT",
+    "tool_returncode": 1
+  },
+  "schema": 1,
+  "scope": "Source-control preparation only; no resolver/native/test operation"
+}

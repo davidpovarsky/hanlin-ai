@@ -1,0 +1,569 @@
+{
+  "actualExecutionBlocker": {
+    "classification": "ORIGINAL_SWIFTPM_RESOLVER_REJECTED_OWNED_STAGED_GIT_REPOSITORY",
+    "observedFailure": "fatal: not a git repository: /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages/repositories/SwiptermKit-6a01125a",
+    "preciseCacheLayoutCause": "NOT_ESTABLISHED_BY_THIS_FROZEN_OUTCOME_OR_REVIEW",
+    "requestedRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6^{commit}",
+    "separateLaterDiagnosisAllowedToRewriteThisOutcome": false
+  },
+  "actualExecutionLayers": {
+    "controller": {
+      "elapsedSeconds": 2.0917957080000003,
+      "error": "RuntimeError: original-resolver failed: exit=1, timed_out=False; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/receipts",
+      "failedPhase": "original-swiftpm-resolver-local-manifest-cache",
+      "finishedUTC": "2026-12-08T22:30:38.809889+00:00",
+      "startedUTC": "2026-12-08T22:30:36.718110+00:00",
+      "status": "FAILED",
+      "summary": {
+        "bytes": 6937,
+        "gitBlob": "d59bf73cb90832cc249ea19ad974d5405cf31f2e",
+        "path": "inner/receipts/summary.json",
+        "sha256": "24e32e7f7b59323e50621fb0e0b0456007ac2dd6f7dfabcd461045516140bda5"
+      }
+    },
+    "controllerStdoutMatchesInnerSummaryFields": true,
+    "jobID": "job_b85d78d5286d",
+    "noHarnessRetryOrFallback": true,
+    "originalResolver": {
+      "command": [
+        "/usr/bin/nice",
+        "-n",
+        "19",
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache",
+        "--config-path",
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageConfig",
+        "--security-path",
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageSecurity",
+        "--manifest-cache",
+        "local",
+        "--skip-update",
+        "--disable-prefetching",
+        "--disable-netrc",
+        "--disable-keychain",
+        "--disable-scm-to-registry-transformation",
+        "--resolver-fingerprint-checking",
+        "strict",
+        "--enable-signature-validation",
+        "--verbose",
+        "-j",
+        "2",
+        "resolve"
+      ],
+      "commandMatchesAcceptedSourcePlusNice19": true,
+      "elapsedSeconds": 1.0027017919999999,
+      "exitCode": 1,
+      "finishedUTC": "2026-12-08T22:30:38.676736+00:00",
+      "ownedPID": 90917,
+      "ownedProcessGroup": 90917,
+      "receipt": {
+        "bytes": 1330,
+        "gitBlob": "cdf35e798af2488b07fa381482eb57ef33bbf914",
+        "path": "inner/receipts/original-resolver.json",
+        "sha256": "b5457c2bbfdb582aa91f7b8015697c176f122c3d6367ab9a60e80b7be05fbc9c"
+      },
+      "startedUTC": "2026-12-08T22:30:37.674123+00:00",
+      "timedOut": false,
+      "timeoutSeconds": 120
+    },
+    "outer": {
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "19",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+        "--spec",
+        "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r2.json",
+        "--controller-revision",
+        "c56ced0b0025004157fbd6394fa7912a56e8d3c2",
+        "--workspace",
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2",
+        "--execute"
+      ],
+      "automaticRetry": false,
+      "elapsedSeconds": 2.2747835,
+      "exitCode": 1,
+      "finishedUTC": "2026-12-08T22:30:38.953797+00:00",
+      "ownedLeaderReaped": true,
+      "ownedPID": 90891,
+      "receipt": {
+        "bytes": 2652,
+        "gitBlob": "45070d2b9054244791f79fad7d745728929ef140",
+        "path": "outer/dispatch-result.json",
+        "sha256": "85bcca00ff96ab0620a57dc382510fc3373cfe72e8baede805c9736893a82ec6"
+      },
+      "signalsSent": [],
+      "startReceipt": {
+        "bytes": 1497,
+        "gitBlob": "0fbaafccf2e8b81198a5a9e2d8adf071c2727f9d",
+        "path": "outer/dispatch-start.json",
+        "sha256": "5c78ea877f0e05e140a88b4ff2be96dd54a11f6d93cbb418f6eff9c685dfd761"
+      },
+      "startedUTC": "2026-12-08T22:30:36.678857+00:00",
+      "timedOut": false
+    },
+    "outerResultBindsExactInnerSummary": true,
+    "sentinel": {
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T22:30:38.962712+00:00",
+      "interpretation": "The wrapper successfully retained the failed child outcome; wrapper0 is not a Simulator success.",
+      "outputTruncated": false,
+      "receipt": {
+        "bytes": 3121,
+        "gitBlob": "5f6c42b9fe46d04d5b8684cbb81b31ba842dc78c",
+        "path": "outer/sentinel-job.json",
+        "sha256": "a0b0378bd51a3976f5bd27b251d8f6a9274b8ef16da7d5d401502d84d31aa71b"
+      },
+      "reportedSeconds": 2.42,
+      "serializationScope": "Root-retained structured terminal response; not a transport-byte serialization claim.",
+      "startedUTC": "2026-12-08T22:30:36.541607+00:00",
+      "status": "succeeded"
+    },
+    "stderrContentSHA256": "bc2c43dce9903905ce7b096fdf360d74cea320a00f66572f852aa5e7b8d6ad85",
+    "streams": [
+      {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "inner/receipts/original-resolver.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 4287,
+        "gitBlob": "eeb270e5f362407d862dbcacada2c1404fcc4e49",
+        "path": "inner/receipts/original-resolver.stderr.log",
+        "sha256": "bc2c43dce9903905ce7b096fdf360d74cea320a00f66572f852aa5e7b8d6ad85"
+      },
+      {
+        "bytes": 172,
+        "gitBlob": "41ddfdefcc29eb77ea8defc1ab07cb60ab1ed442",
+        "path": "outer/controller.stdout",
+        "sha256": "3e407444baa511c875507b1b7fa828a00b14514100fa556e57d337178ea8b759"
+      },
+      {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "outer/controller.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "terminalOutputParsesToExactOuterResult": true
+  },
+  "attempt": 2,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "RETAINED_R2_FIRST_FAILURE_EVIDENCE_CONSISTENT; CURRENT_0804_SIMULATOR_ACCEPTANCE_NOT_ESTABLISHED",
+  "frozenIdentity": {
+    "all54GitBlobsMatched": true,
+    "controllerSHA256": "778138eefdf7757e66d68a408fb97e807f38f754bf2ee5f910a7795e5f802284",
+    "evidencePrefix": "docs/runtime/linux/simulator-0804-attempt-r2-20261208",
+    "executedDocsRetentionHEAD": "d4b493a50dfced43b9ff8715520838453e51d37e",
+    "frozenTextBytes": 171513,
+    "frozenTextFiles": 54,
+    "fullStatusAtExecution": [
+      "?? .storage-pin"
+    ],
+    "historicalR1ClosureUnchanged": "1428f74c6525793ab65ca218bd8bb8bb7ce7c1b5",
+    "historicalR1ResultReviewSHA256": "0c9f0da67e175ca0bbf830b75ed57f018d20198f2bcba4f09c029c22fc630aa4",
+    "manifest": {
+      "bytes": 9216,
+      "gitBlob": "4ebd60e069725f07c2595e201e5d240152a3e945",
+      "path": "manifest.json",
+      "sha256": "d528f549aed71ace771c06a03fcd90bd5afa9618ea44cbaabf113378968d159c"
+    },
+    "originalSharedGuardUnchanged": true,
+    "originalSourceAndSpecUnchangedAfterReported": true,
+    "originalXCTestSourceUnchanged": true,
+    "outcome": {
+      "bytes": 11316,
+      "gitBlob": "f46ad778aa511bfc9e81c0fed78d4bed779065b4",
+      "path": "outcome.json",
+      "sha256": "7e5c3837eb4fc9c538024b4def7aeae6c79f5998f2e55a401d1c97b8ec9b3254"
+    },
+    "outerWorkspace": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r2",
+    "publicManifestPayloads": 53,
+    "resultCommit": "5db108527ebca94238d49bb303a0abcd3f4b5907",
+    "reviewedControllerCommit": "c56ced0b0025004157fbd6394fa7912a56e8d3c2",
+    "sameEightConsumedSourceHashesAsReviewed": true,
+    "sourceFiles": {
+      "Scripts/Runtime/linux-poc/candidate_identity.py": {
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      "Scripts/Runtime/linux-poc/rehearsal_driver.py": {
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+      },
+      "Scripts/Runtime/linux-poc/run_poc.py": {
+        "bytes": 25105,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+      },
+      "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": {
+        "bytes": 8721,
+        "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+      },
+      "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": {
+        "bytes": 101,
+        "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": {
+        "bytes": 736,
+        "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+        "bytes": 44369,
+        "sha256": "778138eefdf7757e66d68a408fb97e807f38f754bf2ee5f910a7795e5f802284"
+      },
+      "Scripts/Runtime/linux-poc/vmm_driver.py": {
+        "bytes": 35819,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      }
+    },
+    "sourceIdentity": {
+      "bytes": 1807,
+      "gitBlob": "900bc9feb9643586e00f9316f3913686f67d3bb3",
+      "path": "inner/receipts/source-identity.json",
+      "sha256": "3ad49876f4247480310b52f184d696d982ea5154e0ef4e982c8fd24b4655e08a"
+    },
+    "sourceReview": {
+      "bytes": 24876,
+      "retainedResultCopy": {
+        "bytes": 24876,
+        "gitBlob": "5abbd422a5c6fdac7183732569d8de7eb5bf7a2a",
+        "path": "outer/independent-source-review.json",
+        "sha256": "acf300d5bf5fec899b00b22f44058e8e5e348f68a79686de51ca4e888dd8092f"
+      },
+      "reviewReusedWithoutSourceAnalysisReplay": true,
+      "sha256": "acf300d5bf5fec899b00b22f44058e8e5e348f68a79686de51ca4e888dd8092f"
+    },
+    "specification": {
+      "bytes": 10478,
+      "gitBlob": "9162585d53e9c68e8154b2a95e6a8b3432d4055a",
+      "path": "inner/receipts/dispatch-plan.json",
+      "sha256": "9506b96bf8c6ff3f15b06e5fb50cdc59a4b162eb6bd147096c85f09f7902fdf6"
+    },
+    "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2",
+    "worktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81"
+  },
+  "inputCustody": {
+    "afterFailure": {
+      "bytes": 15789,
+      "gitBlob": "b39e177990fcb475b4aaea0a52f285f79a2bebc9",
+      "path": "inner/receipts/inputs-after-failure.json",
+      "sha256": "e76adaaebe2df23ab90fa4c2760097478bebbb247a4a3b2167a536112cd7a461"
+    },
+    "afterFailureUTC": "2026-12-08T22:30:38.773987+00:00",
+    "allRecordsAndActualSourceHashesEqual": true,
+    "bareConfigurationSHA256": "15bc52679115ef51b76ec786edee9c733a46a725964662aadb6ff7b0a25ef592",
+    "before": {
+      "bytes": 15789,
+      "gitBlob": "d323a4caa4eaf9b9c231ee057fc02e833fdbc39a",
+      "path": "inner/receipts/inputs-before.json",
+      "sha256": "e04c637f3fb119a47912320c3389562e0274501a5e9c35517e910f5c8eabec33"
+    },
+    "beforeUTC": "2026-12-08T22:30:37.673226+00:00",
+    "binaryInputsRehashedByReviewer": false,
+    "custodyScope": "Recorded original donor/staged input equality is preserved. No new whole-binary hash, donor cache probe or generated repository layout analysis was performed.",
+    "donorMutationRequested": false,
+    "inheritedCandidateIdentity": {
+      "bytes": 10603,
+      "gitBlob": "358902b9c17bb00974c35dd659f52d49c9dfac53",
+      "path": "inner/receipts/inherited-candidate-consumed-identity.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2"
+    },
+    "inheritedClosedAssets": {
+      "bytes": 6944,
+      "gitBlob": "e74b27c20930840f481cb4e4cc8f7d00b70cdc7e",
+      "path": "inner/receipts/inherited-closed-assets.json",
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2"
+    },
+    "inheritedEarlierConsumerProofTreatedAsCurrentSimulatorAcceptance": false,
+    "originalRecords": 30,
+    "privateResolverGeneratedStateClaimedImmutable": false,
+    "publishedZIPIdentitiesFromFrozenRecords": {
+      "LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "separateAfterFailurePreservedWithoutFabrication": true,
+    "stagedConsumerManifest": {
+      "bytes": 736,
+      "gitBlob": "624e4fc5ee09411c397a2be72b22bc180f71f1f4",
+      "path": "inner/Package.swift",
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+    },
+    "stagedTextIdentityCrossChecks": 5,
+    "successPathInputsAfterPresent": false,
+    "unchangedOriginalTest": {
+      "bytes": 8721,
+      "gitBlob": "ecc0f063d4d29263a5d74dc11094144425e345b8",
+      "path": "inner/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    },
+    "unchangedResourceReadme": {
+      "bytes": 101,
+      "gitBlob": "646b4f247a9960278eb2b5d15d782b5b1ee5a83e",
+      "path": "inner/Tests/SwiptermSimulatorTests/Resources/README.md",
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+    },
+    "uniqueTargets": 30
+  },
+  "recordCustody": {
+    "all53PublicManifestEntriesBoundToFrozenGitText": true,
+    "allPrimaryReceiptReferencesHashAndSizeMatch": true,
+    "approvedOuterEqualsExecutedOuterBytes": true,
+    "archiveOrReplicaOperationByReviewer": false,
+    "binaryPayloadsAddedToGit": false,
+    "copiedOriginalTextFiles": 48,
+    "historicalR1OrSourceEvidenceRewritten": false,
+    "independentOutcomeReviewPendingFieldPreserved": "The frozen outcome PENDING field is historical; this new attributed review is additive and does not alter it.",
+    "laterTwoOuterStreamSupplement": {
+      "bytes": 466,
+      "gitBlob": "ff28932afe53732d4456c097c93c33c9c6140448",
+      "path": "outer-stream-supplement.json",
+      "sha256": "225aa52da21220795bc1eabc464a9caf9a16fdc7a864593620b52e3480aeccc0"
+    },
+    "mainRetentionObservation": {
+      "bytes": 2595,
+      "gitBlob": "086633e7d768e4eb7cd98ea97ef94d74db17b8a4",
+      "path": "retention-observation.json",
+      "sha256": "cb1fde621530fb3acf088f1faebfdc6ac8a12a25e331099306454f397b973911"
+    },
+    "privateCustody": {
+      "bytes": 955,
+      "gitBlob": "c0ec649712bfa9b99fd2b88fc9c69e9292b2b65e",
+      "path": "private-custody.json",
+      "sha256": "57d15a686786718b5ce092b9a072a995d850fe34d4e4ca7235befd8de50ec331"
+    },
+    "rootAuthorization": {
+      "bytes": 884,
+      "gitBlob": "f9a315ca94bc830ee2e18997b0a054510494383f",
+      "path": "outer/authorization.json",
+      "sha256": "5752dab68dc7f4bec6326b20af46842e348a4e6682475a08462a01e68128c71e"
+    },
+    "rootPreflightAndSourceReviewSHAReferencesMatch": true
+  },
+  "recordIntegrityBlockingFindings": [],
+  "remainingGates": {
+    "G0Accepted": false,
+    "G1Accepted": false,
+    "current0804SimulatorAccepted": false,
+    "distributionAllowed": false,
+    "physicalDeviceAccepted": false,
+    "productAccepted": false,
+    "securityClearance": false,
+    "summary": "The first R2 setup failure is accurately retained. Neither the original source review nor manifest compilation supplies current-candidate Simulator functional acceptance."
+  },
+  "resourcesAndCleanup": {
+    "authorizedLimits": {
+      "active_seconds": 600,
+      "campaign_seconds": 650,
+      "cleanup_seconds": 45,
+      "host_free_disk_bytes": 6442450944,
+      "jobs": 2,
+      "owned_group_rss_bytes": 4294967296,
+      "readiness_seconds": 120,
+      "resolver_seconds": 120,
+      "simulator_allocated_bytes": 2147483648,
+      "test_seconds": 300,
+      "workspace_allocated_bytes": 2147483648,
+      "xctest_seconds": 90
+    },
+    "capacityPassRecorded": true,
+    "cleanupGraceSeconds": [
+      10,
+      5
+    ],
+    "cleanupReceipt": {
+      "bytes": 1425,
+      "gitBlob": "7eeb2cb5baf66d8e08da9831715e71e5d21a8912",
+      "path": "inner/receipts/cleanup.json",
+      "sha256": "e7b22caf37a05d03c21d6ac06ea4bf0f3fba01c0c2b2d3235773cc9ceb52241e"
+    },
+    "cleanupScope": "Two actually observed PID/start identities were absent in the original cleanup check, and the outer controller was reaped. No universe of unobserved descendants or host-wide cleanup is claimed.",
+    "cpuLoadOrOtherJobCountGate": false,
+    "deleteEraseRestartRequested": false,
+    "deviceCreationAttempted": false,
+    "finalFreeDiskBytes": 39561895936,
+    "finalOwnedAllocatedBytes": 66252800,
+    "guardStopReason": null,
+    "guardSummary": {
+      "bytes": 1680,
+      "gitBlob": "84c9c82a0d1c3092de54e5a8eeb6149f45db28a5",
+      "path": "inner/receipts/original-resolver-resource-summary.json",
+      "sha256": "41f5eb40174e11b4c174df78ffd12a2ef111fa5a58a1a2738d348e89dc0f61d0"
+    },
+    "guardThreadClosed": true,
+    "observedOwnedPIDStartIdentities": [
+      {
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve",
+        "pgid": 90917,
+        "pid": 90917,
+        "ppid": 90891,
+        "rss_bytes": 18694144,
+        "started": "Tue Dec 8 23:30:37 2026"
+      },
+      {
+        "command": "(swift-frontend)",
+        "pgid": 90919,
+        "pid": 90919,
+        "ppid": 90917,
+        "rss_bytes": 4243456,
+        "started": "Tue Dec 8 23:30:37 2026"
+      }
+    ],
+    "otherDevicesTargeted": false,
+    "outerControllerPID": 90891,
+    "outerControllerReaped": true,
+    "outerWaitSeconds": 650,
+    "ownedUDID": null,
+    "preflight": {
+      "bytes": 4416,
+      "gitBlob": "484aaa0395f6e3125123f70e093bd7178b64038c",
+      "path": "outer/preflight.json",
+      "sha256": "50027582e7bd24052379b1323e90f48620696e4de93d08533725be5c8aae5aa4"
+    },
+    "preflightAtUTC": "2026-12-08T22:30:12.569821+00:00",
+    "preflightFreeDiskBytes": 39626366976,
+    "preflightMemoryFreePercent": 68,
+    "remainingMatchingIdentities": [],
+    "resourceLimitInterpretation": "The recorded sample and final allocations remain within the accepted bounds. One short sample does not establish true peak compiler usage, engine performance or stability.",
+    "reviewerRepeatedProcessOrResourceObservation": false,
+    "sampleRecord": {
+      "bytes": 1838,
+      "gitBlob": "afc33ff3e6e45f913029a980931a7a869474514c",
+      "path": "inner/receipts/original-resolver-resources.jsonl",
+      "sha256": "7dfe09e385fe128d0b61ca721638428d03477d6e55a15ed94a382ee59c3bb78e"
+    },
+    "sampledFreeDiskBytes": 39562645504,
+    "sampledMemoryFreePercent": 68,
+    "sampledOwnedAllocatedBytes": 62464000,
+    "sampledOwnedRSSBytes": 22937600,
+    "samples": 1,
+    "sentinelTimeoutSeconds": 700,
+    "signalsSent": [],
+    "workspaceAbsentAtPreflight": true
+  },
+  "reviewClosedAtUTC": "2026-12-08T22:47:39Z",
+  "reviewer": "/root/quality_upstream",
+  "reviewerReadHistory": {
+    "binaryOrArchiveHashReplay": false,
+    "boundedRecovery": "A compact frozen text inventory plus four bounded text slices recovered the evidence. Fifty-one text bodies were parsed; the remaining accepted review/test/resource copies were hash-bound to already held accepted identities.",
+    "derivedReaderExitCode": 0,
+    "derivedReaderStatus": "RETAINED_R2_FIRST_FAILURE_RECORDS_CONSISTENT",
+    "derivedRecordSHA256": "cdc2fc0e5ab9be36ce024083720109572b523658b91390f21afa8255a819b4bb",
+    "initialParseFailure": "The transport-truncated JSON could not be parsed; the exact response and failure record were retained.",
+    "jobPolling": false,
+    "liveCacheLayoutOrProcessProbe": false,
+    "manifestScope": "All ten saved read observations, transport-history and local reader outputs are retained with the report.",
+    "nativeResolverCompilerOrTestReplay": false,
+    "originalLargeFrozenTextRead": {
+      "continuationAvailable": false,
+      "deliveredBytes": 124306,
+      "executionCompleted": true,
+      "originalBytes": 222212,
+      "path": "../simulator-0804-r2-result-observations/frozen-result-text-and-git-custody.json",
+      "responseTruncated": true,
+      "returncode": 0
+    },
+    "sourceOrEvidenceModification": false
+  },
+  "sandboxNetworkAndCacheScope": {
+    "additionalOuterSeatbeltApplied": false,
+    "allInternalToolTransportAttemptsCounted": false,
+    "credentialsInRetainedChildEnvironment": false,
+    "historicalR1SandboxFailureRemainsSeparate": true,
+    "keychainEnabledForResolver": false,
+    "manifestCache": "local",
+    "minimalEnvironment": {
+      "bytes": 642,
+      "gitBlob": "7c63d2d7c6e8a20c7ef11f96552d58c40e76fdaf",
+      "path": "inner/receipts/minimal-environment.json",
+      "sha256": "5942a1cfa46cee66d0f6f154467cccaadb4862a2bdf10336c4547e585dd1d26b"
+    },
+    "netrcEnabled": false,
+    "networkScope": {
+      "artifactSHA256": {
+        "LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+      },
+      "artifactURLs": [
+        "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+        "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+      ],
+      "credentialControls": "Minimal child environment excludes inherited token/proxy/signing variables; original HOME is preserved. Git global/system configuration is disabled for children without writing global configuration. Original bare config is hash bound. SwiftPM --disable-netrc and --disable-keychain apply to this resolver; no new credential is provided.",
+      "exactCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "extraOuterSeatbeltApplied": false,
+      "failurePolicy": "First failure in source, staging, resolver, generated lock/state, device, test, custody or cleanup is terminal. No switch to manifest-cache none, no --disable-sandbox, fallback, repin, automatic retry or second resolver invocation.",
+      "laterXcodeScope": "Existing test argv disables automatic package resolution and skips updates after exact generated lock/state and Simulator slices pass. Later Xcode incidental diagnostics and system-service behavior are not claimed to be fully private or network confined.",
+      "originalSwiftPMManifestSandboxDisabled": false,
+      "osEnforcedEndpointAllowlist": false,
+      "privateCacheReuse": "Copy the exact authenticated artifact ZIPs and bounded original bare repository, then let the original resolver manage its new private state. Cache hits are not presumed before execution.",
+      "redirectScope": "Only provider redirects necessary for those original declared resources; no new repository, registry substitution, mirror, proxy, credentials or alternative download route is supplied.",
+      "skipUpdateIsOfflineEnforcement": false,
+      "sourceRepository": "https://github.com/swipt-automation/SwiptermKit.git",
+      "status": "SOURCE_PREPARED_FOR_SEPARATE_ROOT_DISPATCH_DECISION",
+      "transportEvidenceLimit": "The dispatcher supplies only the pinned original manifest, repository and two binary declarations. It does not intercept HTTP or enforce a network endpoint firewall, and does not claim all original-tool transport internals are single-attempt. One resolver invocation is permitted; no harness retry or fallback."
+    },
+    "observedCompilerPaths": {
+      "linkedManifest": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/tmp/TemporaryDirectory.olhWmL/hanlin-linux-sim-0804-ff770f81-r2-manifest",
+      "moduleCache": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/swift-cache",
+      "primaryFile": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/Package.swift",
+      "temporaryObject": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/tmp/TemporaryDirectory.S8qr3c/Package-1.o"
+    },
+    "observedFromCacheLogQualification": "An original tool log reports the official repository fetched from cache. This is not a packet/endpoint trace or a general offline guarantee.",
+    "offlineOrEndpointAllowlistProven": false,
+    "originalDisableSandboxFlagPresent": false,
+    "originalHOMEUnchanged": "/Users/m1",
+    "policy": {
+      "bytes": 3024,
+      "gitBlob": "b8d5114234d6e95e280876889788df8d8e29de93",
+      "path": "inner/receipts/resolver-policy.json",
+      "sha256": "cbee54c06160c3533b514b4f212a2c4c9af570b538ad72a09b224ce55780fc78"
+    },
+    "preciseSandboxInternalsProven": false,
+    "privacyQualification": "The observed manifest object/module-cache paths are inside the owned workspace. No global-cache scan or complete incidental/system-service isolation claim follows.",
+    "providerTrafficTraced": false,
+    "sandboxApplyErrorObservedInR2Stderr": false
+  },
+  "schema": 1,
+  "scope": "Review of immutable R2 result text and existing accepted source-review identities only. No original resolver, compiler, Simulator, runtime, tests, help, job query, network request, archive operation, binary-input hashing, process query, cache-layout probe or source correction was performed by the reviewer.",
+  "stageEvidence": {
+    "absenceEvidence": {
+      "bytes": 2595,
+      "gitBlob": "086633e7d768e4eb7cd98ea97ef94d74db17b8a4",
+      "path": "retention-observation.json",
+      "sha256": "cb1fde621530fb3acf088f1faebfdc6ac8a12a25e331099306454f397b973911"
+    },
+    "cleanup": "Recorded complete for observed owned identities and outer leader.",
+    "generatedLockWorkspaceStateAndConsumedArtifactAdmission": "NOT_REACHED",
+    "manifestCompilationTarget": "arm64-apple-macosx14.0 with MacOSX27.0.sdk; this is the host package manifest, not an iOS Simulator target build.",
+    "originalManifestCompilationAndLinking": "EXECUTED_AS_RECORDED_IN_ORIGINAL_TOOL_DIAGNOSTICS; frontend compiles the staged Package.swift, clang links its manifest object, and the resolver advances to dependency fetching.",
+    "originalRepositoryResolution": "EXECUTED_EXIT1; log reports fetching/fetched the exact official repository from cache, followed by inability to obtain the exact requested commit from the owned repository path.",
+    "originalXCTest11Rows": "NOT_RUN",
+    "recordedAbsences": {
+      "Package.resolved": true,
+      "SourcePackages/workspace-state.json": true,
+      "receipts/attachments/manifest.json": true,
+      "receipts/consumed-before-test.json": true,
+      "receipts/inputs-after-failure.json": false,
+      "receipts/inputs-after.json": true,
+      "receipts/owned-device-intent.json": true,
+      "receipts/owned-device.json": true,
+      "receipts/xcresult-summary.json": true
+    },
+    "resourceGuard": "One sample retained, no stop reason, thread closed.",
+    "simulatorCreationBoot": "NOT_RUN",
+    "sourceAndInputStaging": "EXECUTED; original records retained and equal before/after failure.",
+    "sourcePreparationPolicyStatus": "The copied network policy still contains its preparation-stage status. Actual summary/terminal records determine execution state; this literal is not relabelled as a run success.",
+    "testOrLibraryTargetBuild": "NOT_RUN",
+    "warningDisposition": "The original tool warns that --skip-update is deprecated. The retained terminal error is the repository failure; no causal attribution or argv correction is made here."
+  },
+  "type": "INDEPENDENT_RETAINED_ACTUAL_RESULT_REVIEW"
+}

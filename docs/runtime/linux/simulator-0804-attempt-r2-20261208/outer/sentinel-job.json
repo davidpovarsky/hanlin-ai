@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796769036.4877295,
+    "duration_s": 2.42,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T22:30:38.962712+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_b85d78d5286d",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"startedUTC\": \"2026-12-08T22:30:36.678857+00:00\", \"finishedUTC\": \"2026-12-08T22:30:38.953797+00:00\", \"elapsedSeconds\": 2.2747835, \"ownedPID\": 90891, \"exitCode\": 1, \"outerTimedOut\": false, \"signalsSent\": [], \"ownedLeaderReaped\": true, \"stdoutSHA256\": \"3e407444baa511c875507b1b7fa828a00b14514100fa556e57d337178ea8b759\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sourceSHA256After\": \"778138eefdf7757e66d68a408fb97e807f38f754bf2ee5f910a7795e5f802284\", \"specSHA256After\": \"9506b96bf8c6ff3f15b06e5fb50cdc59a4b162eb6bd147096c85f09f7902fdf6\", \"automaticRetry\": false, \"innerSummarySHA256\": \"24e32e7f7b59323e50621fb0e0b0456007ac2dd6f7dfabcd461045516140bda5\", \"innerOutcome\": {\"status\": \"FAILED\", \"failed_phase\": \"original-swiftpm-resolver-local-manifest-cache\", \"error\": \"RuntimeError: original-resolver failed: exit=1, timed_out=False; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/receipts\", \"duration_seconds\": 2.0917957080000003, \"owned_device\": null, \"cleanup\": {\"complete\": true, \"delete_erase_or_restart_requested\": false, \"device_creation_attempted\": false, \"errors\": [], \"finished_at\": \"2026-12-08T22:30:38.809587+00:00\", \"observed_owned_identities\": [{\"command\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve\", \"pgid\": 90917, \"pid\": 90917, \"ppid\": 90891, \"rss_bytes\": 18694144, \"started\": \"Tue Dec 8 23:30:37 2026\"}, {\"command\": \"(swift-frontend)\", \"pgid\": 90919, \"pid\": 90919, \"ppid\": 90917, \"rss_bytes\": 4243456, \"started\": \"Tue Dec 8 23:30:37 2026\"}], \"other_devices_targeted\": false, \"owned_udid\": null, \"remaining_matching_identities\": [], \"started_at\": \"2026-12-08T22:30:38.774473+00:00\"}, \"executed_test\": null}}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T22:30:36.541607+00:00",
+    "status": "succeeded",
+    "timeout_s": 700,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
