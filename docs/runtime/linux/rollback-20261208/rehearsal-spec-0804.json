@@ -1,0 +1,65 @@
+{
+  "candidate_input_qualification": {
+    "nativeAcceptance": false,
+    "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/closed-assets.json",
+    "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "status": "AUTHENTICATED_CLOSED"
+  },
+  "purpose": "internal-update-rollback-rehearsal",
+  "releases": {
+    "baseline": {
+      "assets": {
+        "LibSwipterm": {
+          "bytes": 24403537,
+          "sha256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
+          "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwipterm.xcframework.zip"
+        },
+        "LibSwiptermKernel": {
+          "bytes": 30842711,
+          "sha256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
+          "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwiptermKernel.xcframework.zip"
+        }
+      },
+      "binary_tag": "binary.2efe5362f42b",
+      "canonical_main_sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+      "producer_revision": "05619decd1b7af167232d589cbd9081931d2ad51",
+      "purpose": "internal-update-rollback-rehearsal",
+      "release_tag": "0.2.2026120801",
+      "repository": "https://github.com/swipt-automation/SwiptermKit.git",
+      "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+      "schema": 1,
+      "upstream_manifest_sha256": "6cbd5ed35a87326bc0005d70b8a988167b377ed3727dbbd22960589b22a3d078"
+    },
+    "candidate": {
+      "assets": {
+        "LibSwipterm": {
+          "bytes": 24422555,
+          "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+          "source_path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+          "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+        },
+        "LibSwiptermKernel": {
+          "bytes": 30842714,
+          "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+          "source_path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+          "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+        }
+      },
+      "binary_tag": "binary.b5c4478e10b3",
+      "canonical_main_sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+      "producer_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "purpose": "internal-update-rollback-rehearsal",
+      "release_tag": "0.2.2026120804",
+      "repository": "https://github.com/swipt-automation/SwiptermKit.git",
+      "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "schema": 1,
+      "upstream_manifest_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+    }
+  },
+  "schema": 1,
+  "sequence": [
+    "baseline-write",
+    "candidate-update",
+    "rollback-read"
+  ]
+}
