@@ -1,0 +1,1189 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-08T11:43:53.007830+00:00",
+  "source_revision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "source_inputs_sha256": {
+    "go.mod": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+    "go.sum": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18"
+  },
+  "ci_run": "48047989349",
+  "ci_module_inventory_sha256": "8f2650fbf023405872ed7fe45556d646f1fbb7a5de3b9d9055fdfbb4aac2d6d8",
+  "scope": "24 root go.mod requirements; archive content and retained legal-file inventory",
+  "legal_clearance": "NOT_ESTABLISHED",
+  "full_build_graph_license_closure": "NOT_ESTABLISHED",
+  "header_scan_limit": "SPDX strings in first 65536 bytes of each archive member; not legal interpretation",
+  "go_sum_only_entries": [
+    {
+      "module": "github.com/davecgh/go-spew",
+      "version": "v1.1.1",
+      "h1": "h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c="
+    },
+    {
+      "module": "github.com/davecgh/go-spew",
+      "version": "v1.1.1/go.mod",
+      "h1": "h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38="
+    },
+    {
+      "module": "github.com/jsimonetti/rtnetlink/v2",
+      "version": "v2.2.0",
+      "h1": "h1:/KfZ310gOAFrXXol5VwnFEt+ucldD/0dsSRZwpHCP9w="
+    },
+    {
+      "module": "github.com/jsimonetti/rtnetlink/v2",
+      "version": "v2.2.0/go.mod",
+      "h1": "h1:lbjDHxC+5RJ08lzPeA90Ls2pEoId3F08MoEMlhfHxeI="
+    },
+    {
+      "module": "github.com/pmezard/go-difflib",
+      "version": "v1.0.0",
+      "h1": "h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM="
+    },
+    {
+      "module": "github.com/pmezard/go-difflib",
+      "version": "v1.0.0/go.mod",
+      "h1": "h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4="
+    },
+    {
+      "module": "github.com/stretchr/testify",
+      "version": "v1.11.1",
+      "h1": "h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U="
+    },
+    {
+      "module": "github.com/stretchr/testify",
+      "version": "v1.11.1/go.mod",
+      "h1": "h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U="
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.1.0/go.mod",
+      "h1": "h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg="
+    },
+    {
+      "module": "gopkg.in/yaml.v3",
+      "version": "v3.0.1",
+      "h1": "h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA="
+    },
+    {
+      "module": "gopkg.in/yaml.v3",
+      "version": "v3.0.1/go.mod",
+      "h1": "h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM="
+    }
+  ],
+  "modules": [
+    {
+      "module": "github.com/miekg/dns",
+      "version": "v1.1.72",
+      "indirect": false,
+      "go_sum_h1": "h1:vhmr+TF2A3tuoGNkLDFK9zi36F2LS+hKTRW0Uf8kbzI=",
+      "go_mod_sum_h1": "h1:+EuEPhdHOsfk6Wk5TT2CzssZdqkmFhf8r+aVyDEToIs=",
+      "retained_archive_relative_path": "source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.zip",
+      "zip_bytes": 260654,
+      "zip_sha256": "092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6",
+      "license_files": [
+        {
+          "source_path": "AUTHORS",
+          "bytes": 27,
+          "sha256": "74a7b790488334d8a15bb0349ef1ceed3d4bb107f1c175460d5049217f0b5b89",
+          "retained_path": "licenses/5587c5fb4745786d/AUTHORS",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "CONTRIBUTORS",
+          "bytes": 150,
+          "sha256": "1a2373574fbd2a2700c2dec917421f9fdab15e2ccbb9608edd6bfbb3ea0ec724",
+          "retained_path": "licenses/5587c5fb4745786d/CONTRIBUTORS",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "COPYRIGHT",
+          "bytes": 512,
+          "sha256": "66550c0ad5ca7ec1e08683e5f872cc45c741f311eee3b8ee484206ecbf9c740d",
+          "retained_path": "licenses/5587c5fb4745786d/COPYRIGHT",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "LICENSE",
+          "bytes": 1568,
+          "sha256": "f200ff9bad73385db2ed81e23ee2c1fe069eb5776e17fae4ee85ad0a9e1361a5",
+          "retained_path": "licenses/5587c5fb4745786d/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:+EuEPhdHOsfk6Wk5TT2CzssZdqkmFhf8r+aVyDEToIs=",
+      "recomputed_go_h1": "h1:vhmr+TF2A3tuoGNkLDFK9zi36F2LS+hKTRW0Uf8kbzI=",
+      "archive_files": 105,
+      "archive_uncompressed_bytes": 936037,
+      "member_inventory_path": "members/5587c5fb4745786d.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/gomobile",
+      "version": "v0.1.13",
+      "indirect": false,
+      "go_sum_h1": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "go_mod_sum_h1": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "retained_archive_relative_path": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+      "zip_bytes": 295211,
+      "zip_sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1479,
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+          "retained_path": "licenses/012af5f6463b2f7a/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/012af5f6463b2f7a/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "recomputed_go_h1": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "archive_files": 92,
+      "archive_uncompressed_bytes": 771775,
+      "member_inventory_path": "members/012af5f6463b2f7a.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/sing",
+      "version": "v0.9.7-0.20261110095940-27b73774b240",
+      "indirect": false,
+      "go_sum_h1": "h1:VtsWVLrPqf1brgvW4pwNxmROSitei/2OrFNsOHQ3/o8=",
+      "go_mod_sum_h1": "h1:K3Owt3xPhHugvlnlPPxZJ/exXdaJfEPOTNorGk4AXjo=",
+      "retained_archive_relative_path": "source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.zip",
+      "zip_bytes": 374264,
+      "zip_sha256": "872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 674,
+          "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+          "retained_path": "licenses/d346d0daa65809d8/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "contrab/freelru/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "retained_path": "licenses/d346d0daa65809d8/contrab/freelru/LICENSE",
+          "scope": "nested"
+        },
+        {
+          "source_path": "contrab/freelru/NOTICE",
+          "bytes": 49,
+          "sha256": "0ff9ab6ed7706295e43814a14122085ea139755d065f0ad835317403d4043b00",
+          "retained_path": "licenses/d346d0daa65809d8/contrab/freelru/NOTICE",
+          "scope": "nested"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:K3Owt3xPhHugvlnlPPxZJ/exXdaJfEPOTNorGk4AXjo=",
+      "recomputed_go_h1": "h1:VtsWVLrPqf1brgvW4pwNxmROSitei/2OrFNsOHQ3/o8=",
+      "archive_files": 349,
+      "archive_uncompressed_bytes": 981131,
+      "member_inventory_path": "members/d346d0daa65809d8.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "indirect": false,
+      "go_sum_h1": "h1:gp2zvFJkmiBdlcehqwodm1yg3WnCyT/MwEEa2UdVbOQ=",
+      "go_mod_sum_h1": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "retained_archive_relative_path": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+      "zip_bytes": 1370913,
+      "zip_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 674,
+          "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+          "retained_path": "licenses/0bd01e402c67a00c/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [
+        {
+          "path": "internal/winfw/winfw.go",
+          "sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/interface_change_handler.go",
+          "sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/luid.go",
+          "sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/mksyscall.go",
+          "sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/netsh.go",
+          "sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/route_change_handler.go",
+          "sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/types.go",
+          "sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/types_32.go",
+          "sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/types_64.go",
+          "sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/types_test.go",
+          "sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/types_test_32.go",
+          "sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/types_test_64.go",
+          "sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/unicast_address_change_handler.go",
+          "sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/winipcfg.go",
+          "sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/winipcfg/winipcfg_test.go",
+          "sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/dll_windows.go",
+          "sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/dll_windows_386.go",
+          "sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/dll_windows_amd64.go",
+          "sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/dll_windows_arm.go",
+          "sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/dll_windows_arm64.go",
+          "sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows.go",
+          "sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_32.go",
+          "sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_386.go",
+          "sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_64.go",
+          "sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_amd64.go",
+          "sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_arm.go",
+          "sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_arm64.go",
+          "sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/syscall_windows.go",
+          "sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/syscall_windows_32.go",
+          "sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/memmod/syscall_windows_64.go",
+          "sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/session_windows.go",
+          "sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "internal/wintun/wintun_windows.go",
+          "sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        },
+        {
+          "path": "stack_gvisor_tcpbuf_default.go",
+          "sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05",
+          "expressions_verbatim": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "path": "stack_gvisor_tcpbuf_ios.go",
+          "sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52",
+          "expressions_verbatim": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "path": "tun_offload_linux.go",
+          "sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df",
+          "expressions_verbatim": [
+            "MIT"
+          ]
+        }
+      ],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "recomputed_go_h1": "h1:gp2zvFJkmiBdlcehqwodm1yg3WnCyT/MwEEa2UdVbOQ=",
+      "archive_files": 258,
+      "archive_uncompressed_bytes": 3528558,
+      "member_inventory_path": "members/0bd01e402c67a00c.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/sync",
+      "version": "v0.20.0",
+      "indirect": false,
+      "go_sum_h1": "h1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=",
+      "go_mod_sum_h1": "h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=",
+      "retained_archive_relative_path": "source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.zip",
+      "zip_bytes": 25681,
+      "zip_sha256": "7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/2e02e44b066e55e6/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/2e02e44b066e55e6/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=",
+      "recomputed_go_h1": "h1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=",
+      "archive_files": 19,
+      "archive_uncompressed_bytes": 59203,
+      "member_inventory_path": "members/2e02e44b066e55e6.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.47.0",
+      "indirect": false,
+      "go_sum_h1": "h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+      "go_mod_sum_h1": "h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=",
+      "retained_archive_relative_path": "source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.zip",
+      "zip_bytes": 2022425,
+      "zip_sha256": "cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/dc957412cc909276/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/dc957412cc909276/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=",
+      "recomputed_go_h1": "h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+      "archive_files": 549,
+      "archive_uncompressed_bytes": 9555598,
+      "member_inventory_path": "members/dc957412cc909276.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/florianl/go-nfqueue/v2",
+      "version": "v2.1.0",
+      "indirect": true,
+      "go_sum_h1": "h1:Fywt30TY/evxyDySpXjxQ1jsRW7nQbLpOhELqpr4068=",
+      "go_mod_sum_h1": "h1:8PKUM5rYoVFO5IZV1bifx4/b0jHAglKkHXr9PRwzi4Y=",
+      "retained_archive_relative_path": "source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.zip",
+      "zip_bytes": 19151,
+      "zip_sha256": "899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1108,
+          "sha256": "5425254065e61bfe5f0b686aebe1132b4a1596e0e14ede729cfc52cc3e187af6",
+          "retained_path": "licenses/85b20acff346ee8e/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:8PKUM5rYoVFO5IZV1bifx4/b0jHAglKkHXr9PRwzi4Y=",
+      "recomputed_go_h1": "h1:Fywt30TY/evxyDySpXjxQ1jsRW7nQbLpOhELqpr4068=",
+      "archive_files": 19,
+      "archive_uncompressed_bytes": 40221,
+      "member_inventory_path": "members/85b20acff346ee8e.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/fsnotify/fsnotify",
+      "version": "v1.9.0",
+      "indirect": true,
+      "go_sum_h1": "h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=",
+      "go_mod_sum_h1": "h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=",
+      "retained_archive_relative_path": "source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.zip",
+      "zip_bytes": 116946,
+      "zip_sha256": "94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1531,
+          "sha256": "2dfbe6d2b5eb18b55148f3805d88648a09e0d17e38428123259afb08c8996e37",
+          "retained_path": "licenses/378f777c98af074f/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=",
+      "recomputed_go_h1": "h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=",
+      "archive_files": 119,
+      "archive_uncompressed_bytes": 254430,
+      "member_inventory_path": "members/378f777c98af074f.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/go-ole/go-ole",
+      "version": "v1.3.0",
+      "indirect": true,
+      "go_sum_h1": "h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=",
+      "go_mod_sum_h1": "h1:5LS6F96DhAwUc7C+1HLexzMXY1xGRSryjyPPKW6zv78=",
+      "retained_archive_relative_path": "source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.zip",
+      "zip_bytes": 83920,
+      "zip_sha256": "bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1119,
+          "sha256": "d883dbca28769ff23dd4368a8edb7ad9f9f23a8f86adde2875c6e41a828aac62",
+          "retained_path": "licenses/4dbe05cbdb75cb34/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:5LS6F96DhAwUc7C+1HLexzMXY1xGRSryjyPPKW6zv78=",
+      "recomputed_go_h1": "h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=",
+      "archive_files": 90,
+      "archive_uncompressed_bytes": 194267,
+      "member_inventory_path": "members/4dbe05cbdb75cb34.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/google/btree",
+      "version": "v1.1.3",
+      "indirect": true,
+      "go_sum_h1": "h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=",
+      "go_mod_sum_h1": "h1:qOPhT0dTNdNzV6Z/lhRX0YXUafgPLFUh+gZMl761Gm4=",
+      "retained_archive_relative_path": "source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.zip",
+      "zip_bytes": 31297,
+      "zip_sha256": "11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "retained_path": "licenses/e4abff79393a81b9/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:qOPhT0dTNdNzV6Z/lhRX0YXUafgPLFUh+gZMl761Gm4=",
+      "recomputed_go_h1": "h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=",
+      "archive_files": 9,
+      "archive_uncompressed_bytes": 113530,
+      "member_inventory_path": "members/e4abff79393a81b9.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/google/go-cmp",
+      "version": "v0.7.0",
+      "indirect": true,
+      "go_sum_h1": "h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=",
+      "go_mod_sum_h1": "h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=",
+      "retained_archive_relative_path": "source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.zip",
+      "zip_bytes": 130179,
+      "zip_sha256": "64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1479,
+          "sha256": "17b5d209ba8f9684257ecfcff87df6ceda6194143a8fbd074f29727cff6f0c40",
+          "retained_path": "licenses/68154086d1bb97c0/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=",
+      "recomputed_go_h1": "h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=",
+      "archive_files": 48,
+      "archive_uncompressed_bytes": 470126,
+      "member_inventory_path": "members/68154086d1bb97c0.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/mdlayher/netlink",
+      "version": "v1.11.2",
+      "indirect": true,
+      "go_sum_h1": "h1:HKh2jqe+omdSWcQ88nrT7INE61B0NXfiSPFdgL4YbNI=",
+      "go_mod_sum_h1": "h1:uT2Yc/QLaZubzDpZIBi9d4GoeLwtp3x1AMeqSRrK2sA=",
+      "retained_archive_relative_path": "source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.zip",
+      "zip_bytes": 75541,
+      "zip_sha256": "2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a",
+      "license_files": [
+        {
+          "source_path": "LICENSE.md",
+          "bytes": 1075,
+          "sha256": "756eb71e459f59a9d187b8f6d09181157f8a5fb2b1d30ca359e1d7f35f91cb9d",
+          "retained_path": "licenses/df87380eaff7fba4/LICENSE.md",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:uT2Yc/QLaZubzDpZIBi9d4GoeLwtp3x1AMeqSRrK2sA=",
+      "recomputed_go_h1": "h1:HKh2jqe+omdSWcQ88nrT7INE61B0NXfiSPFdgL4YbNI=",
+      "archive_files": 48,
+      "archive_uncompressed_bytes": 245233,
+      "member_inventory_path": "members/df87380eaff7fba4.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/mdlayher/socket",
+      "version": "v0.6.0",
+      "indirect": true,
+      "go_sum_h1": "h1:ScZPaAGyO1icQnbFrhPM8mnXyMu9qukC1K4ZoM2IQKU=",
+      "go_mod_sum_h1": "h1:q7vozUAnxSqnjHc12Fik5yUKIzfZ8ITCfMkhOtE9z18=",
+      "retained_archive_relative_path": "source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.zip",
+      "zip_bytes": 29741,
+      "zip_sha256": "0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af",
+      "license_files": [
+        {
+          "source_path": "LICENSE.md",
+          "bytes": 1070,
+          "sha256": "7ac20f598f63dfd35c7c6c3844073af0bebfa436cfe58b91af9ac17cd727ea42",
+          "retained_path": "licenses/799ee64aa89e2c0f/LICENSE.md",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:q7vozUAnxSqnjHc12Fik5yUKIzfZ8ITCfMkhOtE9z18=",
+      "recomputed_go_h1": "h1:ScZPaAGyO1icQnbFrhPM8mnXyMu9qukC1K4ZoM2IQKU=",
+      "archive_files": 24,
+      "archive_uncompressed_bytes": 73986,
+      "member_inventory_path": "members/799ee64aa89e2c0f.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/fswatch",
+      "version": "v0.1.2",
+      "indirect": true,
+      "go_sum_h1": "h1:/TT7k4mkce1qFPxamLO842WjqBgbTBiXP2mlUjp9PFk=",
+      "go_mod_sum_h1": "h1:5BpGmpUQVd3Mc5r313HRpvADHRg3/rKn5QbwFteB880=",
+      "retained_archive_relative_path": "source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.zip",
+      "zip_bytes": 7921,
+      "zip_sha256": "657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 674,
+          "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+          "retained_path": "licenses/15a9b9320d2676bd/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:5BpGmpUQVd3Mc5r313HRpvADHRg3/rKn5QbwFteB880=",
+      "recomputed_go_h1": "h1:/TT7k4mkce1qFPxamLO842WjqBgbTBiXP2mlUjp9PFk=",
+      "archive_files": 12,
+      "archive_uncompressed_bytes": 15719,
+      "member_inventory_path": "members/15a9b9320d2676bd.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/gvisor",
+      "version": "v0.0.0-20260727.0-sing-box-mod.1",
+      "indirect": true,
+      "go_sum_h1": "h1:IdQ7yTKkB2wv8txwshxUroPlO4npOYAV71xb7xQ7Lys=",
+      "go_mod_sum_h1": "h1:9O3SQskYuCfdHNvHEsWuEAgoyKEF74PiWp4NsNUia8g=",
+      "retained_archive_relative_path": "source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.zip",
+      "zip_bytes": 1646945,
+      "zip_sha256": "4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329",
+      "license_files": [
+        {
+          "source_path": "AUTHORS",
+          "bytes": 365,
+          "sha256": "16818597d03ff1b20e9a5e6eeedb3108acde75ec30c3edba534892b1a66b1e71",
+          "retained_path": "licenses/4262d0dce5e02de8/AUTHORS",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "LICENSE",
+          "bytes": 14110,
+          "sha256": "0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9",
+          "retained_path": "licenses/4262d0dce5e02de8/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:9O3SQskYuCfdHNvHEsWuEAgoyKEF74PiWp4NsNUia8g=",
+      "recomputed_go_h1": "h1:IdQ7yTKkB2wv8txwshxUroPlO4npOYAV71xb7xQ7Lys=",
+      "archive_files": 727,
+      "archive_uncompressed_bytes": 6273521,
+      "member_inventory_path": "members/4262d0dce5e02de8.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/netlink",
+      "version": "v0.0.0-20261125120807-b006b90aa077",
+      "indirect": true,
+      "go_sum_h1": "h1:L1pxwVWz02wU/ojtL/TpR9jfT/LUsDlP7AoXrc2SX+0=",
+      "go_mod_sum_h1": "h1:xLnfdiJbSp8rNqYEdIW/6eDO4mVoogml14Bh2hSiFpM=",
+      "retained_archive_relative_path": "source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.zip",
+      "zip_bytes": 253905,
+      "zip_sha256": "fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 10796,
+          "sha256": "04cf148229e562c643203d1ee8c43aae2022e5130e95ceb8ba8357a27c1a9abe",
+          "retained_path": "licenses/d38be71e2ba03c09/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:xLnfdiJbSp8rNqYEdIW/6eDO4mVoogml14Bh2hSiFpM=",
+      "recomputed_go_h1": "h1:L1pxwVWz02wU/ojtL/TpR9jfT/LUsDlP7AoXrc2SX+0=",
+      "archive_files": 124,
+      "archive_uncompressed_bytes": 942526,
+      "member_inventory_path": "members/d38be71e2ba03c09.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/sagernet/nftables",
+      "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b",
+      "indirect": true,
+      "go_sum_h1": "h1:dgnXJAbP71bzUrl31YvQNO3DGqQq20tz7h8MaroD4fY=",
+      "go_mod_sum_h1": "h1:8kslHG4VvYNihcco+i6uxIX7qbT8A56T0y5q7U44ZaQ=",
+      "retained_archive_relative_path": "source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.zip",
+      "zip_bytes": 118172,
+      "zip_sha256": "b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "retained_path": "licenses/fee0ccd12f75d25f/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:8kslHG4VvYNihcco+i6uxIX7qbT8A56T0y5q7U44ZaQ=",
+      "recomputed_go_h1": "h1:dgnXJAbP71bzUrl31YvQNO3DGqQq20tz7h8MaroD4fY=",
+      "archive_files": 77,
+      "archive_uncompressed_bytes": 285701,
+      "member_inventory_path": "members/fee0ccd12f75d25f.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "github.com/vishvananda/netns",
+      "version": "v0.0.4",
+      "indirect": true,
+      "go_sum_h1": "h1:Oeaw1EM2JMxD51g9uhtC0D7erkIjgmj8+JZc26m1YX8=",
+      "go_mod_sum_h1": "h1:SpkAiCQRtJ6TvvxPnOSyH3BMl6unz3xZlaprSwhNNJM=",
+      "retained_archive_relative_path": "source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.zip",
+      "zip_bytes": 13298,
+      "zip_sha256": "cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 10796,
+          "sha256": "04cf148229e562c643203d1ee8c43aae2022e5130e95ceb8ba8357a27c1a9abe",
+          "retained_path": "licenses/58fbfac5b949c741/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:SpkAiCQRtJ6TvvxPnOSyH3BMl6unz3xZlaprSwhNNJM=",
+      "recomputed_go_h1": "h1:Oeaw1EM2JMxD51g9uhtC0D7erkIjgmj8+JZc26m1YX8=",
+      "archive_files": 14,
+      "archive_uncompressed_bytes": 29281,
+      "member_inventory_path": "members/58fbfac5b949c741.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "go4.org/netipx",
+      "version": "v0.0.0-20231129151722-fdeea329fbba",
+      "indirect": true,
+      "go_sum_h1": "h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=",
+      "go_mod_sum_h1": "h1:PLyyIXexvUFg3Owu6p/WfdlivPbZJsZdgWZlrGope/Y=",
+      "retained_archive_relative_path": "source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.zip",
+      "zip_bytes": 29600,
+      "zip_sha256": "e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044",
+      "license_files": [
+        {
+          "source_path": "AUTHORS",
+          "bytes": 120,
+          "sha256": "7868b053d41a7d213354d2c0417ca82c3a045d7cf5f9c2e3bb749b3882c52136",
+          "retained_path": "licenses/f066bcb2a6a3f58e/AUTHORS",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "LICENSE",
+          "bytes": 1487,
+          "sha256": "1bfc4f32f4ec8ca8fce54bd2d97784f003786753a69a78ca74ffae1574037fb9",
+          "retained_path": "licenses/f066bcb2a6a3f58e/LICENSE",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:PLyyIXexvUFg3Owu6p/WfdlivPbZJsZdgWZlrGope/Y=",
+      "recomputed_go_h1": "h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=",
+      "archive_files": 18,
+      "archive_uncompressed_bytes": 88197,
+      "member_inventory_path": "members/f066bcb2a6a3f58e.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "indirect": true,
+      "go_sum_h1": "h1:TS73t7x3KarrNd5qAipmspBDS1rkMcgVG/fS1aRb4Rc=",
+      "go_mod_sum_h1": "h1:A+z0yzpGtvnG90cToK5n2tu8UJVP2XUATh+r+sfOOOc=",
+      "retained_archive_relative_path": "source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.zip",
+      "zip_bytes": 622649,
+      "zip_sha256": "01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/52da72f7ded38455/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/52da72f7ded38455/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:A+z0yzpGtvnG90cToK5n2tu8UJVP2XUATh+r+sfOOOc=",
+      "recomputed_go_h1": "h1:TS73t7x3KarrNd5qAipmspBDS1rkMcgVG/fS1aRb4Rc=",
+      "archive_files": 498,
+      "archive_uncompressed_bytes": 1505913,
+      "member_inventory_path": "members/52da72f7ded38455.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/mod",
+      "version": "v0.31.0",
+      "indirect": true,
+      "go_sum_h1": "h1:HaW9xtz0+kOcWKwli0ZXy79Ix+UW/vOfmWI5QVd2tgI=",
+      "go_mod_sum_h1": "h1:43JraMp9cGx1Rx3AqioxrbrhNsLl2l/iNAvuBkrezpg=",
+      "retained_archive_relative_path": "source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.zip",
+      "zip_bytes": 172422,
+      "zip_sha256": "9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/fbbdce652763a40b/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/fbbdce652763a40b/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:43JraMp9cGx1Rx3AqioxrbrhNsLl2l/iNAvuBkrezpg=",
+      "recomputed_go_h1": "h1:HaW9xtz0+kOcWKwli0ZXy79Ix+UW/vOfmWI5QVd2tgI=",
+      "archive_files": 133,
+      "archive_uncompressed_bytes": 482078,
+      "member_inventory_path": "members/fbbdce652763a40b.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/net",
+      "version": "v0.57.0",
+      "indirect": true,
+      "go_sum_h1": "h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=",
+      "go_mod_sum_h1": "h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=",
+      "retained_archive_relative_path": "source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.zip",
+      "zip_bytes": 1870963,
+      "zip_sha256": "f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/249afe93c89fea27/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/249afe93c89fea27/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=",
+      "recomputed_go_h1": "h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=",
+      "archive_files": 864,
+      "archive_uncompressed_bytes": 7679269,
+      "member_inventory_path": "members/249afe93c89fea27.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/time",
+      "version": "v0.15.0",
+      "indirect": true,
+      "go_sum_h1": "h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=",
+      "go_mod_sum_h1": "h1:Y4YMaQmXwGQZoFaVFk4YpCt4FLQMYKZe9oeV/f4MSno=",
+      "retained_archive_relative_path": "source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.zip",
+      "zip_bytes": 15014,
+      "zip_sha256": "8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/45c2972ee85c68bd/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/45c2972ee85c68bd/PATENTS",
+          "scope": "module_root"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:Y4YMaQmXwGQZoFaVFk4YpCt4FLQMYKZe9oeV/f4MSno=",
+      "recomputed_go_h1": "h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=",
+      "archive_files": 9,
+      "archive_uncompressed_bytes": 39955,
+      "member_inventory_path": "members/45c2972ee85c68bd.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    },
+    {
+      "module": "golang.org/x/tools",
+      "version": "v0.40.0",
+      "indirect": true,
+      "go_sum_h1": "h1:yLkxfA+Qnul4cs9QA3KnlFu0lVmd8JJfoq+E41uSutA=",
+      "go_mod_sum_h1": "h1:Ik/tzLRlbscWpqqMRjyWYDisX8bG13FrdXp3o4Sr9lc=",
+      "retained_archive_relative_path": "source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.zip",
+      "zip_bytes": 2873030,
+      "zip_sha256": "5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780",
+      "license_files": [
+        {
+          "source_path": "LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "retained_path": "licenses/b694a842e1e1ec0a/LICENSE",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "retained_path": "licenses/b694a842e1e1ec0a/PATENTS",
+          "scope": "module_root"
+        },
+        {
+          "source_path": "copyright/copyright.go",
+          "bytes": 2392,
+          "sha256": "baba6d0b0c166373f5691e3982176d15519c6150bc9ead641b89366670618bf0",
+          "retained_path": "licenses/b694a842e1e1ec0a/copyright/copyright.go",
+          "scope": "nested"
+        },
+        {
+          "source_path": "copyright/copyright_test.go",
+          "bytes": 446,
+          "sha256": "4496ed3ad571fb90f8abd650c6973565c834d650cff2d2c57cb970ff462dc4bf",
+          "retained_path": "licenses/b694a842e1e1ec0a/copyright/copyright_test.go",
+          "scope": "nested"
+        }
+      ],
+      "source_spdx_headers": [],
+      "source_header_scan_bytes_per_file": 65536,
+      "archive_go_mod_h1": "h1:Ik/tzLRlbscWpqqMRjyWYDisX8bG13FrdXp3o4Sr9lc=",
+      "recomputed_go_h1": "h1:yLkxfA+Qnul4cs9QA3KnlFu0lVmd8JJfoq+E41uSutA=",
+      "archive_files": 1652,
+      "archive_uncompressed_bytes": 8043507,
+      "member_inventory_path": "members/b694a842e1e1ec0a.json",
+      "ci_archive_identity_matches": true,
+      "ci_module_sums_match_producer": true,
+      "go_h1_matches_producer_go_sum": true,
+      "go_mod_h1_matches_producer_go_sum": true,
+      "status": "HASH_VERIFIED_AWAITING_LICENSE_REVIEW"
+    }
+  ],
+  "summary": {
+    "declared_modules": 24,
+    "archives_present": 24,
+    "hash_verified": 24,
+    "candidate_legal_files_retained": 41
+  }
+}

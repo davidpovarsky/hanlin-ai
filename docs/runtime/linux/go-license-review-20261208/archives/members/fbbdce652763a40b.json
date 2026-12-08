@@ -1,0 +1,667 @@
+[
+  {
+    "path": "LICENSE",
+    "bytes": 1453,
+    "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  {
+    "path": "PATENTS",
+    "bytes": 1303,
+    "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  {
+    "path": "README.md",
+    "bytes": 754,
+    "sha256": "4bee66980eb5d0cf36fcd758981fa6dd37fd0995b24915a0b71fc1d0fb10c626"
+  },
+  {
+    "path": "codereview.cfg",
+    "bytes": 21,
+    "sha256": "7c54d4c5f43de8c5cba7ec4ed15d1a497e075b1656ba5e8a51d86a86543a516d"
+  },
+  {
+    "path": "go.mod",
+    "bytes": 86,
+    "sha256": "1ec2b9183f0adf8dc4d6d5dffb6eaece5457f5fb88fa3e8843941389e72f2977"
+  },
+  {
+    "path": "go.sum",
+    "bytes": 157,
+    "sha256": "543470da38c88744cd9e5ceb4a103c074b4e4c1d784b3b6f7bfa48005d3a074c"
+  },
+  {
+    "path": "gosumcheck/main.go",
+    "bytes": 5200,
+    "sha256": "90baba8432741b1fdd49d8fb45df3f4e4586fd556e140581e70d75a78dcf0bc5"
+  },
+  {
+    "path": "gosumcheck/test.bash",
+    "bytes": 178,
+    "sha256": "7c40c11de6871f2ac4baa14741d0f0376b1bcff639e5543eac4ead7b9fb99b62"
+  },
+  {
+    "path": "gosumcheck/test.sum",
+    "bytes": 496,
+    "sha256": "235b7887fbed86d0b5137982df2a7d1ce45e62b4f4fae51223019ac52e372e1e"
+  },
+  {
+    "path": "internal/lazyregexp/lazyre.go",
+    "bytes": 1871,
+    "sha256": "2c98e15329ce3fb10d4348f791446d1a7f557b92c954a26a7188dad26f78974b"
+  },
+  {
+    "path": "modfile/print.go",
+    "bytes": 3862,
+    "sha256": "9e5fcaa2123a5f0548b3a320a8c3e363a9c7ca84aaae774e7e8cdf4d9023a54b"
+  },
+  {
+    "path": "modfile/read.go",
+    "bytes": 23969,
+    "sha256": "9d2aefbd87d5be050d2c70cddf35321c233253b06da9b1733495b7ef0fbeaa4a"
+  },
+  {
+    "path": "modfile/read_test.go",
+    "bytes": 18825,
+    "sha256": "e2794c5e2ddbc01f5ae4cef9bc67ee0808846432f551cdfcd137310b789cf10b"
+  },
+  {
+    "path": "modfile/rule.go",
+    "bytes": 50397,
+    "sha256": "f2bdb140f6a94c5d3b9a11770d59205f7a6cf1882f3d745a440bac53dd34dd88"
+  },
+  {
+    "path": "modfile/rule_test.go",
+    "bytes": 38068,
+    "sha256": "8f9651851506cdd716e4b9f5bd01aca644ac83fd69073d7f969816d52850cbe3"
+  },
+  {
+    "path": "modfile/testdata/block.golden",
+    "bytes": 335,
+    "sha256": "83fc7586efc53825bea17b058fa5affd03724060af3e3be4d8ef00a85c62bb3a"
+  },
+  {
+    "path": "modfile/testdata/block.in",
+    "bytes": 340,
+    "sha256": "59a8111665c432d4bff4c51cf90af759a3f9c1695614fa59d919cfc7f09e33aa"
+  },
+  {
+    "path": "modfile/testdata/comment.golden",
+    "bytes": 111,
+    "sha256": "0e7a151dbf5857dc35791a1525295eba69864b208c9288a4368e85302195cea2"
+  },
+  {
+    "path": "modfile/testdata/comment.in",
+    "bytes": 109,
+    "sha256": "786a7367bac65d47b8449afcda8af8eac607c75fb0f927ef4f541fd5ae3b447a"
+  },
+  {
+    "path": "modfile/testdata/empty.golden",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "modfile/testdata/empty.in",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "modfile/testdata/goline.golden",
+    "bytes": 28,
+    "sha256": "2051dbf794e936dc5115651a19ed5469e68a7a90063ff03f266b2d2406a23080"
+  },
+  {
+    "path": "modfile/testdata/goline.in",
+    "bytes": 27,
+    "sha256": "1b7cd31ae30b94d24f9b4a0fc42ca96fec5222722df3f46ac26d6572d1f67bf4"
+  },
+  {
+    "path": "modfile/testdata/gopkg.in.golden",
+    "bytes": 99,
+    "sha256": "d721f2cea69d01fd07281b911a9ef96c04b110179fae9bad709b66830ef06de7"
+  },
+  {
+    "path": "modfile/testdata/issue70632.golden",
+    "bytes": 62,
+    "sha256": "4442ba4009a1c248eba1dbc208fb079c50f829c0aa3d3bcde719c02d47789549"
+  },
+  {
+    "path": "modfile/testdata/issue70632.in",
+    "bytes": 72,
+    "sha256": "f1bc88fcd5c40fd5d1a95a6ccd4ba7c663084be4ada515e0a3c8067d4b8746ac"
+  },
+  {
+    "path": "modfile/testdata/module.golden",
+    "bytes": 11,
+    "sha256": "da0c5040b5217b8143d290b4d0328a455c0d36e2a977293bf8a883e89e15ee1e"
+  },
+  {
+    "path": "modfile/testdata/module.in",
+    "bytes": 13,
+    "sha256": "7063e6eef021ef07432c53a678809e057e6a06aaee568f4fa4673f5f3e8d06c0"
+  },
+  {
+    "path": "modfile/testdata/replace.golden",
+    "bytes": 177,
+    "sha256": "0144eca5985a65f21891a36dd58ead79d7217751dce22d84441860baadc7d4d4"
+  },
+  {
+    "path": "modfile/testdata/replace.in",
+    "bytes": 195,
+    "sha256": "7b4d0010778692ddb08322751025a1ad39786981b6b40a7057ca86e80456e289"
+  },
+  {
+    "path": "modfile/testdata/replace2.golden",
+    "bytes": 165,
+    "sha256": "6f451f1b9ffc13b826b3cb0446ac27b2e09e9f4de8f7c9b322447a6d31836fb9"
+  },
+  {
+    "path": "modfile/testdata/replace2.in",
+    "bytes": 179,
+    "sha256": "caee26cdd7e17db14e4cd310fe66c86e0aa39abbe71a0011b843950ca5f734e5"
+  },
+  {
+    "path": "modfile/testdata/retract.golden",
+    "bytes": 93,
+    "sha256": "02fa705ae03d70b808a7d94708d317dd82c7948f5a0fe8d2465dadd467a097aa"
+  },
+  {
+    "path": "modfile/testdata/retract.in",
+    "bytes": 111,
+    "sha256": "7408a1ed5db93755b583f13cc00b5b1e74e152643b5ed5aed5b3b3ecea861bc7"
+  },
+  {
+    "path": "modfile/testdata/rule1.golden",
+    "bytes": 47,
+    "sha256": "12807d309c21559b046bc8c5c8b289b6fdb9b24b02a9f4a48f9c5cb120df37a2"
+  },
+  {
+    "path": "modfile/testdata/work/comment.golden",
+    "bytes": 101,
+    "sha256": "6756d9ffcdac9c39db5a05423175f4927cea8c33aefaa44afefe6b14ffa72e3f"
+  },
+  {
+    "path": "modfile/testdata/work/comment.in",
+    "bytes": 103,
+    "sha256": "23edba7055d7d4499deca9bc45c2bd4f977706212255905cb158eac465d9082b"
+  },
+  {
+    "path": "modfile/testdata/work/empty.golden",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "modfile/testdata/work/empty.in",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "modfile/testdata/work/goline.golden",
+    "bytes": 28,
+    "sha256": "2051dbf794e936dc5115651a19ed5469e68a7a90063ff03f266b2d2406a23080"
+  },
+  {
+    "path": "modfile/testdata/work/goline.in",
+    "bytes": 27,
+    "sha256": "1b7cd31ae30b94d24f9b4a0fc42ca96fec5222722df3f46ac26d6572d1f67bf4"
+  },
+  {
+    "path": "modfile/testdata/work/replace.golden",
+    "bytes": 174,
+    "sha256": "bbbedb4b3d9b8902dccd2869c4ce73021303f6e4195e33d53cbdd9b3d42d1b61"
+  },
+  {
+    "path": "modfile/testdata/work/replace.in",
+    "bytes": 192,
+    "sha256": "1e4eace2d2f9ce3e6d63e953efa230fabfc36cf7935acac38a4f6f925e059972"
+  },
+  {
+    "path": "modfile/testdata/work/replace2.golden",
+    "bytes": 162,
+    "sha256": "90bdd3a0ebe1262b9f7feaa8c0858817b2dc1d7656967fcd7b48f0a00f2dfecd"
+  },
+  {
+    "path": "modfile/testdata/work/replace2.in",
+    "bytes": 176,
+    "sha256": "5a79c49079affbbc254f1824ef4ff3f3dd646a9f5fa6550d81455f98a90c0e0e"
+  },
+  {
+    "path": "modfile/testdata/work/use.golden",
+    "bytes": 32,
+    "sha256": "ab561b5310a3542a54a35389994f4a66b29f35c50cfa637d8f1750a4bfffcfb9"
+  },
+  {
+    "path": "modfile/testdata/work/use.in",
+    "bytes": 38,
+    "sha256": "bba399b4e0a9c279a99a12078384afe33d5d602319ac5cd21ee5623747ba3b06"
+  },
+  {
+    "path": "modfile/work.go",
+    "bytes": 7829,
+    "sha256": "ad31b233b102190481c0b6bb6a4b350c9b34ae8836f349431fe297687cb68fc5"
+  },
+  {
+    "path": "modfile/work_test.go",
+    "bytes": 7551,
+    "sha256": "77758d30682ba106444e3fd0b1665d81cae20d52b1e2ede4cc6bf829a8972fe1"
+  },
+  {
+    "path": "module/module.go",
+    "bytes": 27529,
+    "sha256": "aa2b672b6d0bbc701d46556d7d46399b2ef6ce1fb918687bd067bf8d5efd7741"
+  },
+  {
+    "path": "module/module_test.go",
+    "bytes": 11786,
+    "sha256": "b02b623f5e8e84d5335bbdc66b20dd180b6a22cd8c90712e5b5ebcb4816d5084"
+  },
+  {
+    "path": "module/pseudo.go",
+    "bytes": 8630,
+    "sha256": "55f36593e394a3595a52f636028442f6be9ed010a6a7e0403dac980b545a374d"
+  },
+  {
+    "path": "module/pseudo_test.go",
+    "bytes": 4451,
+    "sha256": "33ee076a3f5f0332058489ea51dd0599de71460d5bba0316c5d9ccfaef54ca85"
+  },
+  {
+    "path": "semver/semver.go",
+    "bytes": 9260,
+    "sha256": "58528919e1a4a35f2bf95c7dbe2124c8aa8d151ca8f5dbe87f70058f7bb35a0d"
+  },
+  {
+    "path": "semver/semver_test.go",
+    "bytes": 4824,
+    "sha256": "16691b910acbc440d06b37ecd8a14d8ef07e9a459ec3619160d172e99694ab0b"
+  },
+  {
+    "path": "sumdb/cache.go",
+    "bytes": 1443,
+    "sha256": "3ca7a2d27f6b6941afcf39256232baaadd6ed32683f56c4c768afc6a88793a5f"
+  },
+  {
+    "path": "sumdb/client.go",
+    "bytes": 19645,
+    "sha256": "501edf8486a1dbbe30b3a95a16d81a7ef21f9eeffe70f326218d39b153702483"
+  },
+  {
+    "path": "sumdb/client_test.go",
+    "bytes": 13582,
+    "sha256": "d1b9a283f4725ef774cc8473c2d9fcabf99feff3a8739a8bd3d0a2c820a5d7c2"
+  },
+  {
+    "path": "sumdb/dirhash/hash.go",
+    "bytes": 4094,
+    "sha256": "24de6a735c1605e39b6381e6962787faa5c59adab896fb66dbc1ac8b6afcb297"
+  },
+  {
+    "path": "sumdb/dirhash/hash_test.go",
+    "bytes": 3666,
+    "sha256": "a9010c2c3dfcdf89fc72f664eb7d72c369b12e38f3ad5203e7d45be3b6a6be8e"
+  },
+  {
+    "path": "sumdb/note/example_test.go",
+    "bytes": 3179,
+    "sha256": "6253f1bedb1bbe9ee9d757c5c0c6ec899d25e71a8b3bc6d8f51f814154a7a5d1"
+  },
+  {
+    "path": "sumdb/note/note.go",
+    "bytes": 20374,
+    "sha256": "5d0612c1993bff1951f782b5965490a82be4872065919963e5ce1313d12f9945"
+  },
+  {
+    "path": "sumdb/note/note_test.go",
+    "bytes": 15563,
+    "sha256": "c14edc9f28a65e695805f791d4bb60dd460fbed08a12e6c5b372595224fc3491"
+  },
+  {
+    "path": "sumdb/server.go",
+    "bytes": 5101,
+    "sha256": "e8a1cb9209a12ec4cb2c9e994cd53506772d4092ae4eb453e7da123045b2275a"
+  },
+  {
+    "path": "sumdb/storage/mem.go",
+    "bytes": 2705,
+    "sha256": "d92063a7d2d677353ad2d75b888e099287dd9032179e773ff8b25a375181ef01"
+  },
+  {
+    "path": "sumdb/storage/mem_test.go",
+    "bytes": 290,
+    "sha256": "20083878cff2a9bda1ecdeb10f51cb6f6fc5c40065293ff157c63faa769473da"
+  },
+  {
+    "path": "sumdb/storage/storage.go",
+    "bytes": 2644,
+    "sha256": "90751ef983855355b7f95c0cd6edb986fb3cbbd8a4878e705ed501e12e0070aa"
+  },
+  {
+    "path": "sumdb/storage/test.go",
+    "bytes": 1739,
+    "sha256": "d7355b04518fdcb167f4b3323c8526a5fd602cabdcf03d929e71bad40ce489e6"
+  },
+  {
+    "path": "sumdb/test.go",
+    "bytes": 2878,
+    "sha256": "d0c8a6e36bfefb5054b62b428c43481bb00d1f29bf3b3ae3096d700ac0944d2d"
+  },
+  {
+    "path": "sumdb/tlog/ct_test.go",
+    "bytes": 2205,
+    "sha256": "bbe9b71f1e94dcfc3b34e10d896e3c89962813b0f3cf5413c6f6dac5a2ed7460"
+  },
+  {
+    "path": "sumdb/tlog/note.go",
+    "bytes": 3931,
+    "sha256": "c1d9ff098f27aab7d354385795f175a4bc0f05c46e3c37f3b3e2223f44b76236"
+  },
+  {
+    "path": "sumdb/tlog/note_test.go",
+    "bytes": 3972,
+    "sha256": "f929271440f24831366a5edfff0efb29ea26fdf424b0ccb04e3af940853e3306"
+  },
+  {
+    "path": "sumdb/tlog/tile.go",
+    "bytes": 13348,
+    "sha256": "6673789960e1048fb62fbc56f2a986a020f7e916b736c396479e03b4e60c241e"
+  },
+  {
+    "path": "sumdb/tlog/tile_test.go",
+    "bytes": 1149,
+    "sha256": "1638a26166ac62d772a78ef08849d17f1dd387403d8a8490e58374fdebdb67c0"
+  },
+  {
+    "path": "sumdb/tlog/tlog.go",
+    "bytes": 18552,
+    "sha256": "c4bb27943a3ec8ea08ae2e0325259dc2707132ab7295d16bd3d238ba699ec628"
+  },
+  {
+    "path": "sumdb/tlog/tlog_test.go",
+    "bytes": 8055,
+    "sha256": "6c26689316b3f8124179e921535e30f4a7032725211d8db632a53cd9225e7f20"
+  },
+  {
+    "path": "zip/testdata/check_dir/empty.txt",
+    "bytes": 38,
+    "sha256": "1ec2221e50d03e323610dbc67cfceb3b2716b600f6031ecf5f3f2673f4837441"
+  },
+  {
+    "path": "zip/testdata/check_dir/various.txt",
+    "bytes": 648,
+    "sha256": "66a8043472ea8315f086049b28e26f9b1ad426deb7277f103823ccddd3949a48"
+  },
+  {
+    "path": "zip/testdata/check_dir/various_go123.txt",
+    "bytes": 616,
+    "sha256": "37b34348638d501b12fdc40e156ee2118ba684aea6c5c07567ea3b703de12a2b"
+  },
+  {
+    "path": "zip/testdata/check_dir/various_go124.txt",
+    "bytes": 624,
+    "sha256": "3ab5c2eb5c51436a084f6f5fcdc2d53e79a1a77a221313b2ab27b64cb6d045a9"
+  },
+  {
+    "path": "zip/testdata/check_files/empty.txt",
+    "bytes": 38,
+    "sha256": "1ec2221e50d03e323610dbc67cfceb3b2716b600f6031ecf5f3f2673f4837441"
+  },
+  {
+    "path": "zip/testdata/check_files/various.txt",
+    "bytes": 696,
+    "sha256": "58838350decae9f15e1ff3423897ad52ba8def9ceef92bb3bcb4b42cb7c2efdc"
+  },
+  {
+    "path": "zip/testdata/check_files/various_go123.txt",
+    "bytes": 664,
+    "sha256": "99bdc82b3951aa515079131cb88f2d8330fc7003f49b2ca671f02352c322e3e6"
+  },
+  {
+    "path": "zip/testdata/check_files/various_go124.txt",
+    "bytes": 672,
+    "sha256": "707d79cff6df03e3f50bfb8762afebf51ae34caac22c9476488544eb46f35844"
+  },
+  {
+    "path": "zip/testdata/check_zip/empty.txt",
+    "bytes": 76,
+    "sha256": "28328a24a9def87e6a18ee61001d43fbccff9071daae7287aa0621c54b90bb18"
+  },
+  {
+    "path": "zip/testdata/check_zip/various.txt",
+    "bytes": 725,
+    "sha256": "9b9af12d55b62b9682728d0e490f607d5f31f49d5fceeed6c2e5335ed4ddd4b6"
+  },
+  {
+    "path": "zip/testdata/create/bad_file_path.txt",
+    "bytes": 117,
+    "sha256": "cdb649e80ffbcae279adb86e22b1d69e7a9611deeb1fc5519ff6bd82a5b09abc"
+  },
+  {
+    "path": "zip/testdata/create/bad_gomod_case.txt",
+    "bytes": 123,
+    "sha256": "b844e05f9543f03cdeb53369d0870d4bffc206aa59ad4b7a9e0cdf83455c8b7e"
+  },
+  {
+    "path": "zip/testdata/create/bad_mod_path.txt",
+    "bytes": 68,
+    "sha256": "7024aa68952d9afd8c0d137b114da2f8cc480101756b0a3910e11f63015de274"
+  },
+  {
+    "path": "zip/testdata/create/bad_mod_path_version_suffix.txt",
+    "bytes": 86,
+    "sha256": "5acd9e2a27d23375e246d0ec00966b971d65ae11075a1682a765d0dc694c0ff5"
+  },
+  {
+    "path": "zip/testdata/create/bad_version.txt",
+    "bytes": 105,
+    "sha256": "7e02d0ad9bb4ade7ef2c912f0aa5397eb19a02aa6a65273229a8b62b3e1ac25a"
+  },
+  {
+    "path": "zip/testdata/create/dup_file.txt",
+    "bytes": 125,
+    "sha256": "44f9c14eb52b4a9f2b2487323bbfe483ea6338289d60af085b334d6e92805c2c"
+  },
+  {
+    "path": "zip/testdata/create/dup_file_and_dir.txt",
+    "bytes": 133,
+    "sha256": "6559437a2b2e336f6aea76f4281ad1edb8ee20e30c8d98286a30d8becb33bf34"
+  },
+  {
+    "path": "zip/testdata/create/empty.txt",
+    "bytes": 91,
+    "sha256": "d21b4a8aea46f6cf7d6f61127271a0a1c4e60d7c07f428624a138b4109fbdbaf"
+  },
+  {
+    "path": "zip/testdata/create/exclude_cap_go_mod_submodule.txt",
+    "bytes": 169,
+    "sha256": "33d4b8233d99a57ecfb48efa0388f82dbf9735792fe92c2e8598005e2c906ff4"
+  },
+  {
+    "path": "zip/testdata/create/exclude_submodule.txt",
+    "bytes": 229,
+    "sha256": "939c53eeaea5dc867d9a2bb90df4d31e5adb1885b3b1105c53d1326d3a38b09b"
+  },
+  {
+    "path": "zip/testdata/create/exclude_vendor.txt",
+    "bytes": 396,
+    "sha256": "a0af9a40442d95542e4ca248dd7850ac6e715498a9cff4f94537c8f45116cf81"
+  },
+  {
+    "path": "zip/testdata/create/exclude_vendor_go124.txt",
+    "bytes": 457,
+    "sha256": "ade2c9046158828324ffc684f0a1489432bb3801e9e504975741892392524a30"
+  },
+  {
+    "path": "zip/testdata/create/file_case_conflict.txt",
+    "bytes": 140,
+    "sha256": "b799e60730f50174b690cdfca4dcf40a49299e764c448ddb77416f483e84eb70"
+  },
+  {
+    "path": "zip/testdata/create/go_mod_dir.txt",
+    "bytes": 115,
+    "sha256": "21d638c0a4d5de3ad5957cd7db8af958f7fd1d8430b9df6a5579b28041aaf1db"
+  },
+  {
+    "path": "zip/testdata/create/invalid_utf8_mod_path.txt",
+    "bytes": 82,
+    "sha256": "d9fb2b5b62ed70ecee93291657a3e06ceb2b2897eb2471418821a0b6955a3c1e"
+  },
+  {
+    "path": "zip/testdata/create/simple.txt",
+    "bytes": 297,
+    "sha256": "80e9e95b123bc8bc755b0f21071fbe70f968184a64e0bdb014e2a83845616f53"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/bad_file_path.txt",
+    "bytes": 117,
+    "sha256": "cdb649e80ffbcae279adb86e22b1d69e7a9611deeb1fc5519ff6bd82a5b09abc"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/bad_gomod_case.txt",
+    "bytes": 123,
+    "sha256": "b844e05f9543f03cdeb53369d0870d4bffc206aa59ad4b7a9e0cdf83455c8b7e"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/bad_mod_path.txt",
+    "bytes": 68,
+    "sha256": "7024aa68952d9afd8c0d137b114da2f8cc480101756b0a3910e11f63015de274"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/bad_mod_path_version_suffix.txt",
+    "bytes": 86,
+    "sha256": "5acd9e2a27d23375e246d0ec00966b971d65ae11075a1682a765d0dc694c0ff5"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/bad_version.txt",
+    "bytes": 105,
+    "sha256": "7e02d0ad9bb4ade7ef2c912f0aa5397eb19a02aa6a65273229a8b62b3e1ac25a"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/empty.txt",
+    "bytes": 91,
+    "sha256": "d21b4a8aea46f6cf7d6f61127271a0a1c4e60d7c07f428624a138b4109fbdbaf"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/exclude_submodule.txt",
+    "bytes": 229,
+    "sha256": "939c53eeaea5dc867d9a2bb90df4d31e5adb1885b3b1105c53d1326d3a38b09b"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/exclude_vcs.txt",
+    "bytes": 194,
+    "sha256": "3bed2aba284bff2fcaeaf19a6c7115cc53e05ec8944a27514435b3ff6549c050"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/exclude_vendor.txt",
+    "bytes": 396,
+    "sha256": "a0af9a40442d95542e4ca248dd7850ac6e715498a9cff4f94537c8f45116cf81"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/exclude_vendor_go124.txt",
+    "bytes": 457,
+    "sha256": "ade2c9046158828324ffc684f0a1489432bb3801e9e504975741892392524a30"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/go_mod_dir.txt",
+    "bytes": 115,
+    "sha256": "21d638c0a4d5de3ad5957cd7db8af958f7fd1d8430b9df6a5579b28041aaf1db"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/invalid_utf8_mod_path.txt",
+    "bytes": 82,
+    "sha256": "d9fb2b5b62ed70ecee93291657a3e06ceb2b2897eb2471418821a0b6955a3c1e"
+  },
+  {
+    "path": "zip/testdata/create_from_dir/simple.txt",
+    "bytes": 297,
+    "sha256": "80e9e95b123bc8bc755b0f21071fbe70f968184a64e0bdb014e2a83845616f53"
+  },
+  {
+    "path": "zip/testdata/unzip/bad_file_path.txt",
+    "bytes": 138,
+    "sha256": "33b761b8b68e349521927afa9128cf4c45e869f01d0bd4f8b7be01f6dc17e166"
+  },
+  {
+    "path": "zip/testdata/unzip/bad_gomod_case.txt",
+    "bytes": 136,
+    "sha256": "1858ff7f822d9577af641531238d70a83fbb551f5f4a496f9f9e7ad9a0e260d4"
+  },
+  {
+    "path": "zip/testdata/unzip/bad_mod_path.txt",
+    "bytes": 68,
+    "sha256": "7024aa68952d9afd8c0d137b114da2f8cc480101756b0a3910e11f63015de274"
+  },
+  {
+    "path": "zip/testdata/unzip/bad_mod_path_version_suffix.txt",
+    "bytes": 86,
+    "sha256": "5acd9e2a27d23375e246d0ec00966b971d65ae11075a1682a765d0dc694c0ff5"
+  },
+  {
+    "path": "zip/testdata/unzip/bad_submodule.txt",
+    "bytes": 210,
+    "sha256": "688de771dbcb4fb7d740635cc7a594b0cc1e2079dbb7e74cbfb815f2504be4b6"
+  },
+  {
+    "path": "zip/testdata/unzip/bad_version.txt",
+    "bytes": 105,
+    "sha256": "7e02d0ad9bb4ade7ef2c912f0aa5397eb19a02aa6a65273229a8b62b3e1ac25a"
+  },
+  {
+    "path": "zip/testdata/unzip/cap_go_mod_not_submodule.txt",
+    "bytes": 228,
+    "sha256": "660de990012cc2e7bf29698643008cfc1d14ead1ea0656ed885075d3e802930d"
+  },
+  {
+    "path": "zip/testdata/unzip/dup_file.txt",
+    "bytes": 167,
+    "sha256": "f3793a4b9edc6a49dfb2261470eee9619a800e8fd6a899c2cd073abf5f1d8a8e"
+  },
+  {
+    "path": "zip/testdata/unzip/dup_file_and_dir.txt",
+    "bytes": 175,
+    "sha256": "142a23e2fae34e06d3d176ab4dfdd9a4d3f618f33bf537e34c849c19ad679fe8"
+  },
+  {
+    "path": "zip/testdata/unzip/empty.txt",
+    "bytes": 91,
+    "sha256": "d21b4a8aea46f6cf7d6f61127271a0a1c4e60d7c07f428624a138b4109fbdbaf"
+  },
+  {
+    "path": "zip/testdata/unzip/file_case_conflict.txt",
+    "bytes": 182,
+    "sha256": "ee248a276fbec64ee765979772a9ecf364bde03b7cef9fe05771733e50dc396a"
+  },
+  {
+    "path": "zip/testdata/unzip/go_mod_dir.txt",
+    "bytes": 136,
+    "sha256": "3ac0ac0aae605a7132a91be3ef76c022d725f2b1eb79d85b569bc3e06e013a53"
+  },
+  {
+    "path": "zip/testdata/unzip/invalid_utf8_mod_path.txt",
+    "bytes": 82,
+    "sha256": "d9fb2b5b62ed70ecee93291657a3e06ceb2b2897eb2471418821a0b6955a3c1e"
+  },
+  {
+    "path": "zip/testdata/unzip/prefix_only.txt",
+    "bytes": 196,
+    "sha256": "7f9319bea627706f2928b54a7e4da696393108188689baf2968e4987fecf9916"
+  },
+  {
+    "path": "zip/testdata/unzip/simple.txt",
+    "bytes": 360,
+    "sha256": "ca188b89f0efeb9388f9a8f89a4e039f9633c82bc6d63b6ba99077187bbcdf11"
+  },
+  {
+    "path": "zip/vendor_test.go",
+    "bytes": 1800,
+    "sha256": "8ba76396d8f4d0ec8463508e565de76d7a69d402fd6791ff7a5a1f303ff9c5cb"
+  },
+  {
+    "path": "zip/zip.go",
+    "bytes": 34137,
+    "sha256": "3a0fd2c978e20233b6bd904a9c510dd746a7a50825c35a2e4ab1d8618f9de77b"
+  },
+  {
+    "path": "zip/zip_test.go",
+    "bytes": 54069,
+    "sha256": "951489783939f022dfd8463306af217b02986d79158c41f0ac9fcbe7d810f9ba"
+  }
+]
