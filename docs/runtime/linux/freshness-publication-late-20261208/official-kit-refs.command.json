@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "ls-remote",
+    "https://github.com/swipt-automation/SwiptermKit.git",
+    "refs/heads/main",
+    "refs/tags/0.2.2026120804",
+    "refs/tags/0.2.2026120804^{}"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "elapsedSeconds": 0.363494541,
+  "exitCode": 0,
+  "finishedUTC": "2026-12-08T22:56:17.162213+00:00",
+  "launchError": null,
+  "priorCommandSHA256": "e47b9603891a3d85dfc401b27855d7a9f1a00b8ebdf0db470fe4897b30ff518c",
+  "startedUTC": "2026-12-08T22:56:16.798720+00:00",
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 123,
+  "stdoutSHA256": "12cb6429ba15cac7c8cf3b4832b965f099c47d3d3ac9bf7ed35b463a104fdc4c",
+  "timedOut": false,
+  "timeoutSeconds": 20
+}

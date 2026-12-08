@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "fetch",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "origin",
+    "47e71e4036e9f50c10fe2d1b3365d8d671b91e54:refs/hanlin-observations/ff770f81/miniapps-20261208T2256"
+  ],
+  "checkout": false,
+  "exitCode": 0,
+  "fetchHeadUnchanged": true,
+  "finishedUTC": "2026-12-08T22:58:56.691301+00:00",
+  "gcAndMaintenanceDisabledForThisCommandOnly": true,
+  "ownedObservationRef": "refs/hanlin-observations/ff770f81/miniapps-20261208T2256",
+  "ownerBranchesAfterSHA256": "05f97e17b8f3584899b6110d5c9ddd08cac57a28d03f246757d7a2769559bc88",
+  "ownerBranchesBeforeSHA256": "05f97e17b8f3584899b6110d5c9ddd08cac57a28d03f246757d7a2769559bc88",
+  "ownerBranchesUnchanged": true,
+  "push": false,
+  "sourceFilesModified": false,
+  "startedUTC": "2026-12-08T22:58:55.011937+00:00",
+  "stderrSHA256": "81ed77483c4b844e12623315d1cc3f1b8c0e57d94a80b885689487a70c573ff0",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
