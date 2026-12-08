@@ -1,0 +1,440 @@
+{
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "goModSHA256": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+  "rootfsSBOMSHA256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b",
+  "rows": [
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/miekg/dns",
+          "ecosystem": "Go"
+        },
+        "version": "v1.1.72"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/gomobile",
+          "ecosystem": "Go"
+        },
+        "version": "v0.1.13"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/sing",
+          "ecosystem": "Go"
+        },
+        "version": "v0.9.7-0.20261110095940-27b73774b240"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/sing-tun",
+          "ecosystem": "Go"
+        },
+        "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/sync",
+          "ecosystem": "Go"
+        },
+        "version": "v0.20.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/sys",
+          "ecosystem": "Go"
+        },
+        "version": "v0.47.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/florianl/go-nfqueue/v2",
+          "ecosystem": "Go"
+        },
+        "version": "v2.1.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/fsnotify/fsnotify",
+          "ecosystem": "Go"
+        },
+        "version": "v1.9.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/go-ole/go-ole",
+          "ecosystem": "Go"
+        },
+        "version": "v1.3.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/google/btree",
+          "ecosystem": "Go"
+        },
+        "version": "v1.1.3"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/google/go-cmp",
+          "ecosystem": "Go"
+        },
+        "version": "v0.7.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/mdlayher/netlink",
+          "ecosystem": "Go"
+        },
+        "version": "v1.11.2"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/mdlayher/socket",
+          "ecosystem": "Go"
+        },
+        "version": "v0.6.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/fswatch",
+          "ecosystem": "Go"
+        },
+        "version": "v0.1.2"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/gvisor",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20260727.0-sing-box-mod.1"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/netlink",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20261125120807-b006b90aa077"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/nftables",
+          "ecosystem": "Go"
+        },
+        "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/vishvananda/netns",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.4"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "go4.org/netipx",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20231129151722-fdeea329fbba"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/exp",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20250711185948-6ae5c78190dc"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/mod",
+          "ecosystem": "Go"
+        },
+        "version": "v0.31.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/net",
+          "ecosystem": "Go"
+        },
+        "version": "v0.57.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/time",
+          "ecosystem": "Go"
+        },
+        "version": "v0.15.0"
+      }
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/tools",
+          "ecosystem": "Go"
+        },
+        "version": "v0.40.0"
+      }
+    },
+    {
+      "category": "producer-bootstrap-distinct-version",
+      "query": {
+        "package": {
+          "name": "golang.org/x/mod",
+          "ecosystem": "Go"
+        },
+        "version": "v0.27.0"
+      }
+    },
+    {
+      "category": "producer-bootstrap-distinct-version",
+      "query": {
+        "package": {
+          "name": "golang.org/x/sync",
+          "ecosystem": "Go"
+        },
+        "version": "v0.16.0"
+      }
+    },
+    {
+      "category": "producer-bootstrap-distinct-version",
+      "query": {
+        "package": {
+          "name": "golang.org/x/tools",
+          "ecosystem": "Go"
+        },
+        "version": "v0.36.0"
+      }
+    },
+    {
+      "category": "compiler-standard-library",
+      "query": {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "version": "1.26.8"
+      }
+    },
+    {
+      "category": "compiler-toolchain",
+      "query": {
+        "package": {
+          "name": "toolchain",
+          "ecosystem": "Go"
+        },
+        "version": "1.26.8"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "alpine-release"
+      ],
+      "query": {
+        "package": {
+          "name": "alpine-base",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.25.0-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "alpine-baselayout",
+        "alpine-baselayout-data"
+      ],
+      "query": {
+        "package": {
+          "name": "alpine-baselayout",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.8.0-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "alpine-keys"
+      ],
+      "query": {
+        "package": {
+          "name": "alpine-keys",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "2.6-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "apk-tools",
+        "libapk"
+      ],
+      "query": {
+        "package": {
+          "name": "apk-tools",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.0.11-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "busybox",
+        "busybox-binsh",
+        "ssl_client"
+      ],
+      "query": {
+        "package": {
+          "name": "busybox",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.38.0-r9"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "ca-certificates-bundle"
+      ],
+      "query": {
+        "package": {
+          "name": "ca-certificates",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "20261020-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "musl",
+        "musl-utils"
+      ],
+      "query": {
+        "package": {
+          "name": "musl",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.2.6-r7"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "libcrypto3",
+        "libssl3"
+      ],
+      "query": {
+        "package": {
+          "name": "openssl",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.5.10-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "scanelf"
+      ],
+      "query": {
+        "package": {
+          "name": "pax-utils",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.3.11-r0"
+      }
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "zlib"
+      ],
+      "query": {
+        "package": {
+          "name": "zlib",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.4-r0"
+      }
+    }
+  ],
+  "unassessed": [
+    "Go linked-package reachability",
+    "kernel fork/configuration",
+    "C/C++ libraries and all build system packages",
+    "Apple SDK and platform",
+    "Hanlin product integration and untrusted runtime security"
+  ]
+}

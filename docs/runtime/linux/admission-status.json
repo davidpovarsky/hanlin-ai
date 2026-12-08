@@ -12,7 +12,7 @@
     {
       "id": "G0",
       "status": "BLOCKED",
-      "reason": "No documented accepted combined-work distribution model or explicit alternate rightsholder license; full kernel/transitive graph and Apple review remain open.",
+      "reason": "No documented accepted combined-work distribution model or alternate rightsholder license. Root24 notice inventory complete; bootstrap/target/source obligations and app-specific Apple acceptance remain open.",
       "tasks": [
         "1221274730156742"
       ]
@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Canonical original native macOS R5 and iOS27 Simulator functional POCs executed PASS. Original kernel3 outputs byte-identical to published artifacts. Corrected source run48047989349 active; complete AARCHMRS/bootstrap input retention in progress. Zero physical devices; full security/device/input-closure G1 not accepted.",
+      "reason": "Pinned0801 original macOS R5, actual iOS27 Simulator and CI2 rebuilt-runtime functional execution PASS.3kernel outputs byte-identical. CI3 authenticated input closure active.32Go version advisories/16actual-binary IDs unresolved; physical0. New0802 mutable candidate separately assessed; no transferred0801 acceptance.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -47,7 +47,7 @@
     {
       "id": "G4",
       "status": "IN_PROGRESS",
-      "reason": "Existing tooling corrected with57unique controlsPASS;70same-Mac2 reference invocations completed with contention/interruption disclosed. No physical/both-consumer or routing admission.",
+      "reason": "70same-Mac2 reference invocations and57tooling controls PASS within disclosed host scope. Frozen0801 native30minsoak running since11:50:24UTC; final strictcloseout pending. No physical/product/routing admission.",
       "tasks": [
         "1221274717703468"
       ]
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original Renovate extraction,34monitor controls,10inventory controls and actual full1888-manifest inventory PASS. Source CI actually running. Protected activation credentials absent; update/consumer-regression/data-rollback acceptance pending.",
+      "reason": "Original Renovate and complete1888manifest inventory executed. CI2 source/runtimePASS;CI3 closure active. Actual cross-release evidence-binding gap being fixed. Newly observed0802 mutable refs under review. Protected updater credentials absent; update/consumer/data rollback acceptance pending.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T11:36:25.727574+00:00",
+  "observedAtUTC": "2026-12-08T12:14:55.122373+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -85,9 +85,11 @@
       "nativeStage": "SKIPPED"
     },
     "currentSourceCI": {
-      "runID": 48047989349,
-      "workflowSource": "975b2a4e98998bf819fb153a76273a9212cd1726",
-      "status": "RUNNING"
+      "runID": 48054994062,
+      "workflowSource": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70",
+      "status": "QUEUED_NATIVE_AFTER_LINUX_SUCCESS",
+      "observedAtUTC": "2026-12-08T12:12:40Z",
+      "baselineRelease": "0.2.2026120801"
     },
     "pairedHostReference": {
       "actualInvocations": 70,
@@ -123,13 +125,50 @@
       "combinedRootReceiptPending": true
     },
     "sourceInputClosurePending": [
-      "Original Arm AARCHMRS archive, JSON and notice retention with supported owned-directory override",
-      "Exact gomobile/gobind bootstrap graph source archives and actual build-info binding"
+      "CI3 executed verification of authenticated Arm archive/JSON/notices/generated tables",
+      "CI3 exact bootstrap3 distinct source versions and installed tool build-info",
+      "CI3 exact successful functional executable retained"
     ],
     "nativeHostSoak": {
-      "status": "PREPARING",
-      "plannedDurationSeconds": 1800,
+      "status": "RUNNING",
+      "startedAtUTC": "2026-12-08T11:50:24Z",
+      "requestedDurationSeconds": 1800,
+      "completedAcceptance": false,
+      "release": "0.2.2026120801",
       "scope": "one long-lived original JITless runtime;1/2/4 guest concurrency; host-only"
+    },
+    "secondSourceCI": {
+      "runID": 48047989349,
+      "workflowSource": "975b2a4e98998bf819fb153a76273a9212cd1726",
+      "status": "SUCCESS",
+      "guestStage": "BUILT",
+      "kernelStage": "BUILT",
+      "nativeStage": "BUILT",
+      "functionalRows": 12,
+      "functionalStatus": "PASS",
+      "report": "source-build-20261208.md",
+      "fullInputClosureAccepted": false
+    },
+    "rootGoLicenses": {
+      "status": "BOUNDED_INVENTORY_COMPLETE",
+      "modules": 24,
+      "distributionAccepted": false,
+      "report": "go-license-review-20261208.md"
+    },
+    "security": {
+      "versionQueryCount": 39,
+      "distinctGoAdvisoryIDs": 32,
+      "actualR5BinaryAdvisoryIDs": 16,
+      "actualR5FunctionSymbolIDs": 11,
+      "callerReachabilityEstablished": false,
+      "securityAccepted": false,
+      "report": "security-advisory-20261208.md"
+    },
+    "newUpstreamRelease": {
+      "tag": "0.2.2026120802",
+      "status": "FRESHNESS_AND_MUTABLE_REF_REVIEW",
+      "oldReceiptReuseAllowed": false,
+      "nativeCandidateRun": "NOT_RUN"
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "evidence",
+    "--subpath",
+    "hanlin-linux/conv-ff770f81/source-run-48047989349",
+    "--source",
+    "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48047989349/closed-source-run-48047989349.zip"
+  ],
+  "exit": 0,
+  "stdout": {
+    "sizeBytes": 488,
+    "sha256": "a25dd01ad104ea2a631608bf1c77d23cb7f39c1b62f8212581cf224d2246ce83"
+  },
+  "stderr": {
+    "sizeBytes": 526,
+    "sha256": "a7f99216f17756faec5d2c2d0e9e72ca841c68f7de281bf26365834db7fed9f3"
+  },
+  "at": "2026-12-08T12:05:01.329571+00:00"
+}

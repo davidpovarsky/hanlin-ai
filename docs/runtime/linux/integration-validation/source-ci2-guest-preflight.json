@@ -1,0 +1,37 @@
+{
+  "byteReproducibility": "NOT_ESTABLISHED",
+  "distributionAllowed": false,
+  "e2fsprogs": {
+    "sha256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b",
+    "signerPrimaryFingerprint": "3AB057B7E78D945C8C5591FBD36F769BC11804F0",
+    "sizeBytes": 7337236,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz",
+    "verification": "SHA256 matched independently signature-verified archive pin; CI does not claim a new GPG verification"
+  },
+  "execution": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48047989349",
+    "GITHUB_SHA": "975b2a4e98998bf819fb153a76273a9212cd1726"
+  },
+  "goMod": {
+    "sha256": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+    "sizeBytes": 1282
+  },
+  "goSum": {
+    "sha256": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18",
+    "sizeBytes": 5328
+  },
+  "goVersion": "go1.26.8",
+  "physicalDeviceAcceptance": false,
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "productAcceptance": false,
+  "rootfsAdmission": "NOT_RUN",
+  "schemaVersion": 1,
+  "sourceArchive": {
+    "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+    "sizeBytes": 882737
+  },
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "stage": "guest"
+}

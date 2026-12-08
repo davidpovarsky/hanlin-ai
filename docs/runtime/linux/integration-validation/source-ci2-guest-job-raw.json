@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "--allow-escape-sequences",
+    "repos/davidpovarsky/hanlin-ai/actions/jobs/147414030727/logs"
+  ],
+  "exit": 0,
+  "stdout": {
+    "sizeBytes": 78564,
+    "sha256": "967e42211ece2479687f62063563d01a4e96c5fdef324c4f7282bacfa0ddd24f"
+  },
+  "stderr": {
+    "sizeBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "at": "2026-12-08T12:03:48.330205+00:00"
+}

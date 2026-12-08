@@ -46,7 +46,10 @@ admission tranche, with production integration still dependent on G0/G1.
 | JIT and process behavior | JIT disabled and unprepared; eight guest processes ready before release; PTY stdout/stderr, exit7, SIGKILL and lifecycle PASS | Original framework runtime, not a mock or rewritten engine |
 | Files and networking | Unicode roundtrip, controlled readonly/parent/symlink mount fixtures and guest loopback PASS | Narrow executed fixtures; complete tenant/network security admission remains open |
 | Corresponding-source producer | First run's original guest and kernel commands succeeded; guest evidence collection failed | [Run48045992874](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48045992874); exact e2fsprogs notice filename corrected, failure retained |
-| Complete corrected source chain | RUNNING from `975b2a4e98998bf819fb153a76273a9212cd1726` | [Run48047989349](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48047989349); native producer and rebuilt-binary functional test not yet accepted |
+| Original 0801 source chain | Guest/kernel/native BUILT and actual rebuilt-consumer 12 records PASS | [Source/binary comparison report](source-build-20261208.md); same-run inputs, original commands; full admission remains open |
+| Corrective source-input closure | 43 combined controls PASS; CI3 guest/kernel PASS, Apple job queued at12:12UTC | [Run48054994062](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48054994062); authenticated Arm/bootstrap inputs and executed-binary retention |
+| Actual Go license inventory | All24root ZIP SHA/bytes/content h1/go.mod h1 PASS; exact notices retained | [Bounded license review](go-license-review-20261208.md); not combined-license or complete-graph approval |
+| Dependency security | 32distinct version advisories; actual R5 binary16IDs,11with function-symbol evidence | [Query report](security-advisory-20261208.md); symbol presence is not caller/exploit proof |
 | iSH ARM64 reference | Seven of eight functional checks PASS; host CLI nonzero exit propagation FAILED | [Comparator report](benchmark-ish-comparator.md); this does not establish the behavior of iSH's embedded API |
 | Same-Mac2 paired reference campaign | 70 unique invocations completed: 5 warmups and 30 timed samples per engine; all output checks PASS | [Full report and raw evidence](benchmark-host-paired.md); bounded intake verified both host rows; no physical-device or automatic-routing admission |
 | iOS Simulator | One actual XCTest PASS, zero failures,11 functional rows PASS | [Simulator report](simulator-poc-20261208.md); exact original release, verified IOSSIMULATOR binary/ad-hoc signature; prior packaging/init failures retained |
@@ -55,20 +58,28 @@ admission tranche, with production integration still dependent on G0/G1.
 | Original source monitor | 34 controls PASS and actual canonical receipt bytes/hash verified | A POC observation never sets native/product/distribution acceptance |
 | Original Renovate extraction | Actual extraction PASS, all five tracked sources discovered | Original manager/config retained; protected live activation credentials absent |
 | Complete dependency inventory | Actual ENOBUFS reproduced and fixed; complete inventory PASS | 1,888 manifests plus native lock; exact Git path/blob set independently verified |
-| Source/build controls | 18 producer/input/routing,10 rebuilt-consumer and10 inventory controls PASS;15 original dispatcher controls PASS | Tooling controls, distinct from actual source execution |
-| Evidence retention | Encrypted canonical POC archive uploaded and restored with exact binary hash | No cleanup/deletion of local producer or unrelated owners' data |
+| Source/build controls | 43combined source-control checks,10inventory and15original-dispatcher controls PASS | Tooling controls, distinct from actual source execution |
+| Evidence retention | Canonical POC, simulator and both CI source bundles encrypted/offloaded and explicitly restored with matching hashes | [CI2 archive receipt](integration-validation/source-ci-run2-archive-summary.json); local originals retained |
 
-The source-built native operation verifies all four guest/kernel inputs
-against the exact workflow source, run and attempt, hashes all six generated
-framework slices, and runs the canonical functional harness linked to the
-newly built local frameworks. The first failure cannot qualify for that
-chain: its recorder did not retain the guest output before the notice
-failure. A complete new run preserves the original provenance rule. Independent audit
-then identified two remaining source-input retention gaps: the original Arm
-AARCHMRS generator archive/cache and the distinct gomobile/gobind bootstrap
-module versions. Supported preseed/retention controls are being added without
-changing the upstream engine. Current source execution does not close these
-gaps by itself. A separate 30-minute bounded native-host soak is being prepared.
+The source-built native operation verified all four guest/kernel inputs against
+the exact workflow source, run and attempt, hashed all six generated framework
+slices and executed the canonical harness linked to the rebuilt local frameworks.
+All three kernel outputs match the published bytes. All non-DWARF framework
+section payloads and relocations match; raw Apple archives differ. The 246
+changed debug-string members differ only in the build-directory path, without
+establishing equality of all other Mach-O metadata.
+
+CI2 did not retain the Arm AARCHMRS source input, all distinct bootstrap module
+versions or the successful executable bytes. Corrective controls are integrated
+and CI3 is executing the same immutable0801 producer. A separate30-minute
+native-host soak has been running since11:50:24UTC; it is not complete at this
+checkpoint. OriginalR5 and simulator receipts remain immutable.
+
+A new official0802 release appeared during this campaign. Its package tag was
+observed at two different commit objects, with changed asset checksums. The
+latest candidate is being authenticated separately. Prior0801 receipts remain
+observations of0801; they do not qualify the newer release. The original monitor
+is being hardened to reject hash-valid evidence for a different release.
 
 The paired host experiment's initial external-lifetime median/p95 was
 748.747/944.040ms for iSH and1004.475/1188.846ms for SwiptermKit. An11.154580s
@@ -118,6 +129,8 @@ GPL distribution.
 The review record must distinguish the native kernel from the VMM path.
 It must also address Apple rules 2.5.1, 2.5.2, 2.5.4 and 4.7.2–4.7.3:
 [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).
+The [app-specific engineering evidence map](apple-admission-20261208.md) records
+actual entitlement-source observations and the missing signed/device/API proof.
 No JIT enablement, private API, OTA engine replacement, permission bypass or
 silent network exposure is admitted.
 
