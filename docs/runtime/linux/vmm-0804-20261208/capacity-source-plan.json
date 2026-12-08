@@ -1,0 +1,51 @@
+{
+  "timeUTC": "2026-12-08T15:01:00Z",
+  "sourceStatus": "",
+  "memoryPressure": {
+    "argv": [
+      "/usr/bin/memory_pressure"
+    ],
+    "rc": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 5069 \nPages purgeable: 601 \nPages purged: 179681072 \n\nSwap I/O:\nSwapins: 42406947 \nSwapouts: 51074441 \n\nPage Q counts:\nPages active: 281789 \nPages inactive: 408949 \nPages speculative: 400 \nPages throttled: 0 \nPages wired down: 182485 \n\nCompressor Stats:\nPages used by compressor: 136356 \nPages decompressed: 2880922260 \nPages compressed: 4200544557 \n\nFile I/O:\nPageins: 2663786835 \nPageouts: 10854124 \n\nSystem-wide memory free percentage: 68%\n",
+    "stderr": ""
+  },
+  "swap": {
+    "argv": [
+      "/usr/sbin/sysctl",
+      "vm.swapusage"
+    ],
+    "rc": 0,
+    "stdout": "vm.swapusage: total = 2048.00M  used = 1128.62M  free = 919.38M  (encrypted)\n",
+    "stderr": ""
+  },
+  "memoryTotal": {
+    "argv": [
+      "/usr/sbin/sysctl",
+      "hw.memsize"
+    ],
+    "rc": 0,
+    "stdout": "hw.memsize: 17179869184\n",
+    "stderr": ""
+  },
+  "disk": {
+    "argv": [
+      "/bin/df",
+      "-k",
+      "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81"
+    ],
+    "rc": 0,
+    "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 426736500  11125624    98% 7738687 111256240    7%   /System/Volumes/Data\n",
+    "stderr": ""
+  },
+  "ownedAndNativeProcesses": {
+    "argv": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,rss=,etime=,command="
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "boardExcerpts": []
+}

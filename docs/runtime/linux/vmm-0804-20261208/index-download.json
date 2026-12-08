@@ -1,0 +1,66 @@
+{
+  "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz",
+  "timeUTC": "2026-12-08T14:57:41Z",
+  "durationSeconds": 0.03132796287536621,
+  "argv": [
+    "/usr/bin/curl",
+    "--fail",
+    "--silent",
+    "--show-error",
+    "--location",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--connect-timeout",
+    "10",
+    "--max-time",
+    "18",
+    "--max-filesize",
+    "4194304",
+    "--dump-header",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.headers",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.gz",
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "",
+  "sizeBytes": 539859,
+  "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191",
+  "gzipMembers": [
+    {
+      "offset": 0,
+      "compressedBytes": 749,
+      "uncompressedBytes": 2048,
+      "sha256": "59a1c36d5fd1bb06a9f30044c782a762149a7f5337bef688cc53fbff0ea756f8",
+      "entries": [
+        {
+          "name": ".SIGN.RSA.alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+          "size": 512,
+          "sha256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10"
+        }
+      ]
+    },
+    {
+      "offset": 749,
+      "compressedBytes": 539110,
+      "uncompressedBytes": 2435584,
+      "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2",
+      "entries": [
+        {
+          "name": "DESCRIPTION",
+          "size": 23,
+          "sha256": "11acd0207b1fa136e239c16974c834321bb9587f0126018082a969275f979a5c"
+        },
+        {
+          "name": "APKINDEX",
+          "size": 2432940,
+          "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+        }
+      ]
+    }
+  ],
+  "linuxVirtRecord": "C:Q1tqBHeZRMnOb6YQwFIYoJaLXSNig=\nP:linux-virt\nV:7.3.8-r0\nA:aarch64\nS:43258262\nI:85289244\nT:Linux lts kernel\nU:https://www.kernel.org\nL:GPL-2.0-only\no:linux-lts\nm:Natanael Copa <ncopa@alpinelinux.org>\nt:1796675772\nc:fd1bc3abe501b7769522616ca94e4f4023fa4784\nD:initramfs-generator"
+}
