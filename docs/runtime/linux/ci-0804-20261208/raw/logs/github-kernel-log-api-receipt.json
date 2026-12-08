@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-08T14:24:44.966577+00:00",
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "--hostname",
+    "github.com",
+    "--allow-escape-sequences",
+    "repos/davidpovarsky/hanlin-ai/actions/jobs/147516154482/logs"
+  ],
+  "exit": 0,
+  "stdout_bytes": 65456,
+  "stdout_sha256": "61366e987cbc2c7032986ffce0b57699e8c79a06d50c09b0806238fb9247a2cd",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "escaped_output_rendered": false,
+  "retention": "raw API response copied directly to file"
+}

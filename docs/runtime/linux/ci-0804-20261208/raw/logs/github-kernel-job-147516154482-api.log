@@ -1,0 +1,781 @@
+﻿2026-12-08T14:06:15.1096917Z Current runner version: '2.338.2'
+2026-12-08T14:06:15.1129961Z ##[group]Runner Image Provisioner
+2026-12-08T14:06:15.1131049Z Hosted Compute Agent
+2026-12-08T14:06:15.1132177Z Version: 20261111.635
+2026-12-08T14:06:15.1132988Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:06:15.1133741Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:06:15.1134588Z Worker ID: {7c86ae4c-a6a1-44e4-b51c-682242d99b97}
+2026-12-08T14:06:15.1135829Z Region: northcentralus
+2026-12-08T14:06:15.1136460Z Cloud: Azure
+2026-12-08T14:06:15.1137198Z ##[endgroup]
+2026-12-08T14:06:15.1139548Z ##[group]Operating System
+2026-12-08T14:06:15.1140450Z Ubuntu
+2026-12-08T14:06:15.1141024Z 24.04.5
+2026-12-08T14:06:15.1141603Z LTS
+2026-12-08T14:06:15.1142296Z ##[endgroup]
+2026-12-08T14:06:15.1142955Z ##[group]Runner Image
+2026-12-08T14:06:15.1143727Z Image: ubuntu-24.04-arm
+2026-12-08T14:06:15.1144487Z Version: 20261129.199.1
+2026-12-08T14:06:15.1146420Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-08T14:06:15.1148091Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-08T14:06:15.1149210Z ##[endgroup]
+2026-12-08T14:06:15.1150488Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T14:06:15.1154130Z Contents: read
+2026-12-08T14:06:15.1154863Z Metadata: read
+2026-12-08T14:06:15.1155828Z ##[endgroup]
+2026-12-08T14:06:15.1159377Z Secret source: Actions
+2026-12-08T14:06:15.1160440Z Cache mode: write
+2026-12-08T14:06:15.1161714Z Prepare workflow directory
+2026-12-08T14:06:15.1790456Z Prepare all required actions
+2026-12-08T14:06:15.1866667Z Getting action download info
+2026-12-08T14:06:15.4535884Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-08T14:06:15.5541617Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-08T14:06:15.9647083Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-08T14:06:16.1337671Z Complete job name: Original SwiptermKit kernel source producer
+2026-12-08T14:06:16.2212230Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:16.2214119Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:16.2215223Z [36;1mswipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"[0m
+2026-12-08T14:06:16.2216712Z [36;1mmkdir -p "$swipterm_job_root"[0m
+2026-12-08T14:06:16.2217437Z [36;1m{[0m
+2026-12-08T14:06:16.2218195Z [36;1m  printf 'GOPATH=%s/go\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:16.2219093Z [36;1m  printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:16.2219999Z [36;1m  printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:16.2221036Z [36;1m  printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:16.2221979Z [36;1m  printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:16.2222891Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-08T14:06:16.2259149Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:16.2260516Z env:
+2026-12-08T14:06:16.2261430Z   GOTOOLCHAIN: local
+2026-12-08T14:06:16.2262057Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:16.2262742Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:16.2263474Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:16.2264152Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:16.2264905Z ##[endgroup]
+2026-12-08T14:06:16.2667565Z ##[group]Run actions/checkout@v7.0.1
+2026-12-08T14:06:16.2668457Z with:
+2026-12-08T14:06:16.2669108Z   ref: 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:16.2669955Z   path: hanlin
+2026-12-08T14:06:16.2670617Z   sparse-checkout: Scripts/Runtime
+.github/workflows
+
+2026-12-08T14:06:16.2671468Z   persist-credentials: false
+2026-12-08T14:06:16.2672250Z   repository: davidpovarsky/hanlin-ai
+2026-12-08T14:06:16.2676861Z   token: ***
+2026-12-08T14:06:16.2677639Z   ssh-strict: true
+2026-12-08T14:06:16.2678210Z   ssh-user: git
+2026-12-08T14:06:16.2679320Z   clean: true
+2026-12-08T14:06:16.2679954Z   sparse-checkout-cone-mode: true
+2026-12-08T14:06:16.2680644Z   fetch-depth: 1
+2026-12-08T14:06:16.2681667Z   fetch-tags: false
+2026-12-08T14:06:16.2682304Z   show-progress: true
+2026-12-08T14:06:16.2683028Z   lfs: false
+2026-12-08T14:06:16.2683644Z   submodules: false
+2026-12-08T14:06:16.2684288Z   set-safe-directory: true
+2026-12-08T14:06:16.2685135Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:06:16.2686057Z env:
+2026-12-08T14:06:16.2686700Z   GOTOOLCHAIN: local
+2026-12-08T14:06:16.2687349Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:16.2687957Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:16.2688701Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:16.2689457Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:16.2690335Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:16.2691386Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:16.2692428Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:16.2693564Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:16.2694649Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:16.2695798Z ##[endgroup]
+2026-12-08T14:06:16.3584060Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-08T14:06:16.3586960Z ##[group]Getting Git version info
+2026-12-08T14:06:16.3588162Z Working directory is '/home/runner/work/hanlin-ai/hanlin-ai/hanlin'
+2026-12-08T14:06:16.3589505Z [command]/usr/bin/git version
+2026-12-08T14:06:16.3648801Z git version 2.56.1
+2026-12-08T14:06:16.3667455Z ##[endgroup]
+2026-12-08T14:06:16.3681611Z Temporarily overriding HOME='/home/runner/work/_temp/f03a8fc5-1c4c-49aa-b211-a8404e268538' before making global git config changes
+2026-12-08T14:06:16.3683775Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:06:16.3687653Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/hanlin
+2026-12-08T14:06:16.3740727Z ##[group]Determining repository object format
+2026-12-08T14:06:16.3742531Z ##[endgroup]
+2026-12-08T14:06:16.3744233Z ##[group]Initializing the repository
+2026-12-08T14:06:16.3745918Z [command]/usr/bin/git init /home/runner/work/hanlin-ai/hanlin-ai/hanlin
+2026-12-08T14:06:16.3830601Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:06:16.3832402Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:06:16.3836524Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:06:16.3838180Z hint: call:
+2026-12-08T14:06:16.3839299Z hint:
+2026-12-08T14:06:16.3840719Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:06:16.3842142Z hint:
+2026-12-08T14:06:16.3850427Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:06:16.3852019Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:06:16.3852976Z hint:
+2026-12-08T14:06:16.3853673Z hint: 	git branch -m <name>
+2026-12-08T14:06:16.3854356Z hint:
+2026-12-08T14:06:16.3855289Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:06:16.3856802Z Initialized empty Git repository in /home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/
+2026-12-08T14:06:16.3862281Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-08T14:06:16.3901933Z ##[endgroup]
+2026-12-08T14:06:16.3903247Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:06:16.3904156Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:06:16.3930221Z ##[endgroup]
+2026-12-08T14:06:16.3931847Z ##[group]Setting up auth
+2026-12-08T14:06:16.3933088Z Removing SSH command configuration
+2026-12-08T14:06:16.3936893Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:16.3972332Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:16.4290158Z Removing HTTP extra header
+2026-12-08T14:06:16.4294480Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:16.4329204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:16.4554638Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:16.4556826Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:16.4594723Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:16.4821502Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:06:16.4867775Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path /home/runner/work/_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:16.4902421Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:16.4937872Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/hanlin/.git.path /github/runner_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:16.4971838Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/hanlin/.git/worktrees/*.path /github/runner_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:16.5004498Z ##[endgroup]
+2026-12-08T14:06:16.5005910Z ##[group]Fetching the repository
+2026-12-08T14:06:16.5010266Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:16.9233105Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-08T14:06:16.9235219Z  * branch            08eb5e7c245fa31dfc2050c16def565f97a31599 -> FETCH_HEAD
+2026-12-08T14:06:16.9242975Z [command]/usr/bin/git rev-parse --verify --quiet 08eb5e7c245fa31dfc2050c16def565f97a31599^{object}
+2026-12-08T14:06:16.9269860Z 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:16.9275278Z ##[endgroup]
+2026-12-08T14:06:16.9277135Z ##[group]Determining the checkout info
+2026-12-08T14:06:16.9278944Z ##[endgroup]
+2026-12-08T14:06:16.9280559Z ##[group]Setting up sparse checkout
+2026-12-08T14:06:16.9283491Z [command]/usr/bin/git sparse-checkout set Scripts/Runtime .github/workflows
+2026-12-08T14:06:16.9321925Z ##[endgroup]
+2026-12-08T14:06:16.9323633Z ##[group]Checking out the ref
+2026-12-08T14:06:16.9325345Z [command]/usr/bin/git checkout --progress --force 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:17.6595229Z Note: switching to '08eb5e7c245fa31dfc2050c16def565f97a31599'.
+2026-12-08T14:06:17.6596294Z 
+2026-12-08T14:06:17.6596706Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T14:06:17.6597919Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T14:06:17.6598778Z state without impacting any branches by switching back to a branch.
+2026-12-08T14:06:17.6599173Z 
+2026-12-08T14:06:17.6599489Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T14:06:17.6600119Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T14:06:17.6600674Z 
+2026-12-08T14:06:17.6600887Z   git switch -c <new-branch-name>
+2026-12-08T14:06:17.6601248Z 
+2026-12-08T14:06:17.6601749Z Or undo this operation with:
+2026-12-08T14:06:17.6602067Z 
+2026-12-08T14:06:17.6602386Z   git switch -
+2026-12-08T14:06:17.6602609Z 
+2026-12-08T14:06:17.6603000Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T14:06:17.6603403Z 
+2026-12-08T14:06:17.6603790Z HEAD is now at 08eb5e7 docs(runtime): retain independent 0804 source profile review
+2026-12-08T14:06:17.6606048Z ##[endgroup]
+2026-12-08T14:06:17.6650223Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:06:17.6679572Z 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:17.6688359Z ##[group]Removing auth
+2026-12-08T14:06:17.6688912Z Removing SSH command configuration
+2026-12-08T14:06:17.6691960Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:17.6725927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:17.6994147Z Removing HTTP extra header
+2026-12-08T14:06:17.6997629Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:17.7033675Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:17.7302421Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:17.7304945Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:17.7333595Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path
+2026-12-08T14:06:17.7334436Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.7335303Z includeif.gitdir:/github/workspace/hanlin/.git.path
+2026-12-08T14:06:17.7336361Z includeif.gitdir:/github/workspace/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.7347009Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path
+2026-12-08T14:06:17.7366964Z /home/runner/work/_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:17.7377539Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-19ea77ab\-ac60\-47cd\-8697\-65991c4436c2\.config
+2026-12-08T14:06:17.7415150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.7440560Z /home/runner/work/_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:17.7449119Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-19ea77ab\-ac60\-47cd\-8697\-65991c4436c2\.config
+2026-12-08T14:06:17.7485062Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/hanlin/.git.path
+2026-12-08T14:06:17.7509241Z /github/runner_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:17.7515945Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/hanlin/.git.path \/github\/runner_temp\/git\-credentials\-19ea77ab\-ac60\-47cd\-8697\-65991c4436c2\.config
+2026-12-08T14:06:17.7551073Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.7576258Z /github/runner_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config
+2026-12-08T14:06:17.7591422Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/hanlin/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-19ea77ab\-ac60\-47cd\-8697\-65991c4436c2\.config
+2026-12-08T14:06:17.7619500Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:17.7874658Z Removing credentials config '/home/runner/work/_temp/git-credentials-19ea77ab-ac60-47cd-8697-65991c4436c2.config'
+2026-12-08T14:06:17.7884192Z ##[endgroup]
+2026-12-08T14:06:17.8064499Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:17.8065135Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:17.8066830Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"[0m
+2026-12-08T14:06:17.8097512Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:17.8098335Z env:
+2026-12-08T14:06:17.8098662Z   GOTOOLCHAIN: local
+2026-12-08T14:06:17.8099070Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:17.8099507Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:17.8099877Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:17.8100433Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:17.8101011Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:17.8101763Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:17.8102557Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:17.8103270Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:17.8103949Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:17.8104480Z ##[endgroup]
+2026-12-08T14:06:17.8848691Z ##[group]Run actions/checkout@v7.0.1
+2026-12-08T14:06:17.8849259Z with:
+2026-12-08T14:06:17.8849735Z   repository: swipt-automation/SwiptermKit
+2026-12-08T14:06:17.8850273Z   ref: 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:17.8850699Z   path: swipterm-source
+2026-12-08T14:06:17.8851154Z   persist-credentials: false
+2026-12-08T14:06:17.8854259Z   token: ***
+2026-12-08T14:06:17.8854731Z   ssh-strict: true
+2026-12-08T14:06:17.8855153Z   ssh-user: git
+2026-12-08T14:06:17.8855787Z   clean: true
+2026-12-08T14:06:17.8856241Z   sparse-checkout-cone-mode: true
+2026-12-08T14:06:17.8856677Z   fetch-depth: 1
+2026-12-08T14:06:17.8857047Z   fetch-tags: false
+2026-12-08T14:06:17.8857535Z   show-progress: true
+2026-12-08T14:06:17.8857875Z   lfs: false
+2026-12-08T14:06:17.8858280Z   submodules: false
+2026-12-08T14:06:17.8858713Z   set-safe-directory: true
+2026-12-08T14:06:17.8859100Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:06:17.8859652Z env:
+2026-12-08T14:06:17.8860098Z   GOTOOLCHAIN: local
+2026-12-08T14:06:17.8860640Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:17.8861034Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:17.8861500Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:17.8861959Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:17.8862479Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:17.8863200Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:17.8863908Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:17.8864660Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:17.8865362Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:17.8866124Z ##[endgroup]
+2026-12-08T14:06:17.9617738Z Syncing repository: swipt-automation/SwiptermKit
+2026-12-08T14:06:17.9619633Z ##[group]Getting Git version info
+2026-12-08T14:06:17.9620652Z Working directory is '/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source'
+2026-12-08T14:06:17.9670069Z [command]/usr/bin/git version
+2026-12-08T14:06:17.9709016Z git version 2.56.1
+2026-12-08T14:06:17.9728982Z ##[endgroup]
+2026-12-08T14:06:17.9737973Z Temporarily overriding HOME='/home/runner/work/_temp/a934fad4-9daa-4e2d-ac4e-6395b1c0b10e' before making global git config changes
+2026-12-08T14:06:17.9739688Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:06:17.9744451Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source
+2026-12-08T14:06:17.9779901Z ##[group]Determining repository object format
+2026-12-08T14:06:17.9781745Z ##[endgroup]
+2026-12-08T14:06:17.9782518Z ##[group]Initializing the repository
+2026-12-08T14:06:17.9785250Z [command]/usr/bin/git init /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source
+2026-12-08T14:06:17.9825700Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:06:17.9827867Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:06:17.9828784Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:06:17.9829339Z hint: call:
+2026-12-08T14:06:17.9829866Z hint:
+2026-12-08T14:06:17.9830365Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:06:17.9830873Z hint:
+2026-12-08T14:06:17.9831372Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:06:17.9832136Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:06:17.9832875Z hint:
+2026-12-08T14:06:17.9833268Z hint: 	git branch -m <name>
+2026-12-08T14:06:17.9833628Z hint:
+2026-12-08T14:06:17.9834283Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:06:17.9835177Z Initialized empty Git repository in /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/
+2026-12-08T14:06:17.9840222Z [command]/usr/bin/git remote add origin https://github.com/swipt-automation/SwiptermKit
+2026-12-08T14:06:17.9877144Z ##[endgroup]
+2026-12-08T14:06:17.9878098Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:06:17.9879101Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:06:17.9923616Z ##[endgroup]
+2026-12-08T14:06:17.9925155Z ##[group]Setting up auth
+2026-12-08T14:06:17.9926103Z Removing SSH command configuration
+2026-12-08T14:06:17.9928154Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:17.9964625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:18.0189712Z Removing HTTP extra header
+2026-12-08T14:06:18.0206789Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:18.0240465Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:18.0477568Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:18.0480043Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:18.0536756Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:18.0762376Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:06:18.0805662Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path /home/runner/work/_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.0840529Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.0877186Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/swipterm-source/.git.path /github/runner_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.0912174Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path /github/runner_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.0946320Z ##[endgroup]
+2026-12-08T14:06:18.0947075Z ##[group]Fetching the repository
+2026-12-08T14:06:18.0951104Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:18.6293464Z From https://github.com/swipt-automation/SwiptermKit
+2026-12-08T14:06:18.6294390Z  * branch            3e36254af48c34214e739f5b5a0c09ae220a49ca -> FETCH_HEAD
+2026-12-08T14:06:18.6298744Z [command]/usr/bin/git rev-parse --verify --quiet 3e36254af48c34214e739f5b5a0c09ae220a49ca^{object}
+2026-12-08T14:06:18.6325807Z 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:18.6330387Z ##[endgroup]
+2026-12-08T14:06:18.6331125Z ##[group]Determining the checkout info
+2026-12-08T14:06:18.6331699Z ##[endgroup]
+2026-12-08T14:06:18.6336451Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T14:06:18.6381726Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T14:06:18.6416598Z ##[group]Checking out the ref
+2026-12-08T14:06:18.6419153Z [command]/usr/bin/git checkout --progress --force 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:18.6619266Z Note: switching to '3e36254af48c34214e739f5b5a0c09ae220a49ca'.
+2026-12-08T14:06:18.6620075Z 
+2026-12-08T14:06:18.6620359Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T14:06:18.6621505Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T14:06:18.6622240Z state without impacting any branches by switching back to a branch.
+2026-12-08T14:06:18.6622566Z 
+2026-12-08T14:06:18.6622823Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T14:06:18.6623380Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T14:06:18.6623732Z 
+2026-12-08T14:06:18.6623899Z   git switch -c <new-branch-name>
+2026-12-08T14:06:18.6624159Z 
+2026-12-08T14:06:18.6624288Z Or undo this operation with:
+2026-12-08T14:06:18.6624529Z 
+2026-12-08T14:06:18.6624708Z   git switch -
+2026-12-08T14:06:18.6624888Z 
+2026-12-08T14:06:18.6625160Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T14:06:18.6625799Z 
+2026-12-08T14:06:18.6626150Z HEAD is now at 3e36254 Add option to block connections to lockdownd and remotepairingd
+2026-12-08T14:06:18.6627675Z ##[endgroup]
+2026-12-08T14:06:18.6666665Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:06:18.6694185Z 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:18.6702460Z ##[group]Removing auth
+2026-12-08T14:06:18.6702965Z Removing SSH command configuration
+2026-12-08T14:06:18.6706571Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:18.6741066Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:18.6965922Z Removing HTTP extra header
+2026-12-08T14:06:18.6969001Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:18.7003949Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:18.7226618Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:18.7229129Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:18.7256245Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path
+2026-12-08T14:06:18.7257301Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:18.7257920Z includeif.gitdir:/github/workspace/swipterm-source/.git.path
+2026-12-08T14:06:18.7259303Z includeif.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:18.7268867Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path
+2026-12-08T14:06:18.7293432Z /home/runner/work/_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.7303340Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d61cca7c\-f01b\-4c22\-b3fc\-63671d936a14\.config
+2026-12-08T14:06:18.7347298Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:18.7372136Z /home/runner/work/_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.7380476Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d61cca7c\-f01b\-4c22\-b3fc\-63671d936a14\.config
+2026-12-08T14:06:18.7414876Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/swipterm-source/.git.path
+2026-12-08T14:06:18.7442140Z /github/runner_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.7448855Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/swipterm-source/.git.path \/github\/runner_temp\/git\-credentials\-d61cca7c\-f01b\-4c22\-b3fc\-63671d936a14\.config
+2026-12-08T14:06:18.7484748Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:18.7509494Z /github/runner_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config
+2026-12-08T14:06:18.7515083Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d61cca7c\-f01b\-4c22\-b3fc\-63671d936a14\.config
+2026-12-08T14:06:18.7552861Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:18.7769630Z Removing credentials config '/home/runner/work/_temp/git-credentials-d61cca7c-f01b-4c22-b3fc-63671d936a14.config'
+2026-12-08T14:06:18.7779676Z ##[endgroup]
+2026-12-08T14:06:18.7958486Z ##[group]Run actions/setup-go@v5
+2026-12-08T14:06:18.7958972Z with:
+2026-12-08T14:06:18.7959417Z   go-version: 1.26.8
+2026-12-08T14:06:18.7959690Z   cache: false
+2026-12-08T14:06:18.7959938Z   check-latest: false
+2026-12-08T14:06:18.7962903Z   token: ***
+2026-12-08T14:06:18.7963202Z env:
+2026-12-08T14:06:18.7963552Z   GOTOOLCHAIN: local
+2026-12-08T14:06:18.7963826Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:18.7964103Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:18.7964508Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:18.7964887Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:18.7965371Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:18.7966268Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:18.7966789Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:18.7967395Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:18.7968060Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:18.7968564Z ##[endgroup]
+2026-12-08T14:06:18.9220536Z Setup go version spec 1.26.8
+2026-12-08T14:06:18.9229901Z Attempting to download 1.26.8...
+2026-12-08T14:06:18.9349165Z (node:2573) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T14:06:18.9350343Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T14:06:19.6859012Z matching 1.26.8...
+2026-12-08T14:06:19.6893399Z Acquiring 1.26.8 from https://github.com/actions/go-versions/releases/download/1.26.8-33583485350/go-1.26.8-linux-arm64.tar.gz
+2026-12-08T14:06:20.2123062Z Extracting Go...
+2026-12-08T14:06:20.2237169Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/0997ec88-0362-4106-b5ac-38c7c70fb219 -f /home/runner/work/_temp/a6b223b4-2fc0-4ce5-8235-4571646b76e8
+2026-12-08T14:06:21.3547668Z Successfully extracted go to /home/runner/work/_temp/0997ec88-0362-4106-b5ac-38c7c70fb219
+2026-12-08T14:06:21.3548275Z Adding to the cache ...
+2026-12-08T14:06:25.9172268Z Successfully cached go to /opt/hostedtoolcache/go/1.26.8/arm64
+2026-12-08T14:06:25.9174368Z Added go to the path
+2026-12-08T14:06:25.9177925Z Successfully set up Go version 1.26.8
+2026-12-08T14:06:25.9402583Z go version go1.26.8 linux/arm64
+2026-12-08T14:06:25.9402871Z 
+2026-12-08T14:06:25.9403427Z ##[group]go env
+2026-12-08T14:06:26.0653460Z AR='ar'
+2026-12-08T14:06:26.0653981Z CC='gcc'
+2026-12-08T14:06:26.0654298Z CGO_CFLAGS='-O2 -g'
+2026-12-08T14:06:26.0654568Z CGO_CPPFLAGS=''
+2026-12-08T14:06:26.0654857Z CGO_CXXFLAGS='-O2 -g'
+2026-12-08T14:06:26.0655157Z CGO_ENABLED='1'
+2026-12-08T14:06:26.0655771Z CGO_FFLAGS='-O2 -g'
+2026-12-08T14:06:26.0656059Z CGO_LDFLAGS='-O2 -g'
+2026-12-08T14:06:26.0656309Z CXX='g++'
+2026-12-08T14:06:26.0656603Z GCCGO='gccgo'
+2026-12-08T14:06:26.0656879Z GO111MODULE=''
+2026-12-08T14:06:26.0657106Z GOARCH='arm64'
+2026-12-08T14:06:26.0657409Z GOARM64='v8.0'
+2026-12-08T14:06:26.0657638Z GOAUTH='netrc'
+2026-12-08T14:06:26.0657885Z GOBIN=''
+2026-12-08T14:06:26.0658355Z GOCACHE='/home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build'
+2026-12-08T14:06:26.0658764Z GOCACHEPROG=''
+2026-12-08T14:06:26.0659059Z GODEBUG=''
+2026-12-08T14:06:26.0659303Z GOENV='/home/runner/.config/go/env'
+2026-12-08T14:06:26.0659625Z GOEXE=''
+2026-12-08T14:06:26.0659889Z GOEXPERIMENT=''
+2026-12-08T14:06:26.0660123Z GOFIPS140='off'
+2026-12-08T14:06:26.0661005Z GOFLAGS='-mod=readonly'
+2026-12-08T14:06:26.0661752Z GOGCCFLAGS='-fPIC -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3502156489=/tmp/go-build -gno-record-gcc-switches'
+2026-12-08T14:06:26.0662485Z GOHOSTARCH='arm64'
+2026-12-08T14:06:26.0662771Z GOHOSTOS='linux'
+2026-12-08T14:06:26.0663015Z GOINSECURE=''
+2026-12-08T14:06:26.0663290Z GOMOD='/dev/null'
+2026-12-08T14:06:26.0663672Z GOMODCACHE='/home/runner/work/_temp/swipterm-48077466209-1-kernel/modules'
+2026-12-08T14:06:26.0664561Z GONOPROXY=''
+2026-12-08T14:06:26.0664945Z GONOSUMDB=''
+2026-12-08T14:06:26.0665168Z GOOS='linux'
+2026-12-08T14:06:26.0665794Z GOPATH='/home/runner/work/_temp/swipterm-48077466209-1-kernel/go'
+2026-12-08T14:06:26.0666246Z GOPRIVATE=''
+2026-12-08T14:06:26.0666576Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-08T14:06:26.0667008Z GOROOT='/opt/hostedtoolcache/go/1.26.8/arm64'
+2026-12-08T14:06:26.0667345Z GOSUMDB='sum.golang.org'
+2026-12-08T14:06:26.0667650Z GOTELEMETRY='local'
+2026-12-08T14:06:26.0667969Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-08T14:06:26.0668353Z GOTMPDIR=''
+2026-12-08T14:06:26.0668626Z GOTOOLCHAIN='local'
+2026-12-08T14:06:26.0668993Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.8/arm64/pkg/tool/linux_arm64'
+2026-12-08T14:06:26.0669434Z GOVCS=''
+2026-12-08T14:06:26.0669679Z GOVERSION='go1.26.8'
+2026-12-08T14:06:26.0669955Z GOWORK=''
+2026-12-08T14:06:26.0670233Z PKG_CONFIG='pkg-config'
+2026-12-08T14:06:26.0670388Z 
+2026-12-08T14:06:26.0670796Z ##[endgroup]
+2026-12-08T14:06:26.0849804Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:26.0850281Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:26.0850722Z [36;1mmkdir -p "evidence/$SOURCE_STAGE"[0m
+2026-12-08T14:06:26.0851177Z [36;1msudo apt-get update 2>&1 | tee "evidence/$SOURCE_STAGE/apt-update.log"[0m
+2026-12-08T14:06:26.0852182Z [36;1msudo apt-get install -y --no-install-recommends bc bison ca-certificates ccache clang curl flex gcc git kmod libc6-dev lld llvm make perl python3 rsync xz-utils 2>&1 | tee "evidence/$SOURCE_STAGE/apt-install.log"[0m
+2026-12-08T14:06:26.0853442Z [36;1mecho '/usr/lib/ccache' >> "$GITHUB_PATH"[0m
+2026-12-08T14:06:26.0854548Z [36;1m{ printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"; uname -a; go version; python3 --version; clang --version; gcc --version; ld.lld --version; llvm-config --version; make --version; xz --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"[0m
+2026-12-08T14:06:26.0890827Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:26.0891426Z env:
+2026-12-08T14:06:26.0891700Z   GOTOOLCHAIN: local
+2026-12-08T14:06:26.0891995Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:26.0892339Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:26.0892635Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:26.0893007Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:26.0893375Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:26.0893910Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:26.0894492Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:26.0895000Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:26.0895791Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:26.0896268Z ##[endgroup]
+2026-12-08T14:06:26.1924567Z Get:1 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-08T14:06:26.2474208Z Get:2 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [833 kB]
+2026-12-08T14:06:26.2596659Z Get:3 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [911 kB]
+2026-12-08T14:06:26.3088436Z Hit:4 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+2026-12-08T14:06:26.3377564Z Get:5 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+2026-12-08T14:06:26.4623919Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+2026-12-08T14:06:26.5107252Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+2026-12-08T14:06:26.5564708Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1620 kB]
+2026-12-08T14:06:26.6867807Z Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main Translation-en [329 kB]
+2026-12-08T14:06:26.7193320Z Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [1823 kB]
+2026-12-08T14:06:26.7705297Z Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe Translation-en [363 kB]
+2026-12-08T14:06:26.8011549Z Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3111 kB]
+2026-12-08T14:06:26.8592116Z Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted Translation-en [471 kB]
+2026-12-08T14:06:26.8890126Z Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [95.0 kB]
+2026-12-08T14:06:26.9176402Z Get:15 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-08T14:06:26.9477020Z Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1386 kB]
+2026-12-08T14:06:26.9804201Z Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/main Translation-en [257 kB]
+2026-12-08T14:06:27.0798113Z Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1383 kB]
+2026-12-08T14:06:27.1113212Z Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/universe Translation-en [272 kB]
+2026-12-08T14:06:27.1404492Z Get:20 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3001 kB]
+2026-12-08T14:06:27.1796164Z Get:21 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted Translation-en [451 kB]
+2026-12-08T14:06:27.2096101Z Get:22 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [99.6 kB]
+2026-12-08T14:06:27.2382211Z Get:23 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse Translation-en [13.5 kB]
+2026-12-08T14:06:31.3049690Z Fetched 16.8 MB in 2s (10.5 MB/s)
+2026-12-08T14:06:33.1202990Z Reading package lists...
+2026-12-08T14:06:33.1544695Z Reading package lists...
+2026-12-08T14:06:33.5325887Z Building dependency tree...
+2026-12-08T14:06:33.5333311Z Reading state information...
+2026-12-08T14:06:33.7911207Z bc is already the newest version (1.07.1-3ubuntu4).
+2026-12-08T14:06:33.7911691Z bc set to manually installed.
+2026-12-08T14:06:33.7912134Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.24.04.1).
+2026-12-08T14:06:33.7912671Z curl is already the newest version (8.5.0-2ubuntu10.16).
+2026-12-08T14:06:33.7913091Z flex is already the newest version (2.6.4-8.2build1).
+2026-12-08T14:06:33.7914261Z gcc is already the newest version (4:13.2.0-7ubuntu1).
+2026-12-08T14:06:33.7914739Z git is already the newest version (1:2.56.1-0ppa1~ubuntu24.04.1).
+2026-12-08T14:06:33.7915128Z git set to manually installed.
+2026-12-08T14:06:33.7915990Z kmod is already the newest version (31+20240202-2ubuntu7.2).
+2026-12-08T14:06:33.7916406Z kmod set to manually installed.
+2026-12-08T14:06:33.7916788Z libc6-dev is already the newest version (2.39-0ubuntu8.12).
+2026-12-08T14:06:33.7917231Z libc6-dev set to manually installed.
+2026-12-08T14:06:33.7917570Z make is already the newest version (4.3-4.1build2).
+2026-12-08T14:06:33.7918032Z perl is already the newest version (5.38.2-3.2ubuntu0.7).
+2026-12-08T14:06:33.7918429Z perl set to manually installed.
+2026-12-08T14:06:33.7918779Z python3 is already the newest version (3.12.3-0ubuntu2.1).
+2026-12-08T14:06:33.7919296Z xz-utils is already the newest version (5.6.1+really5.4.5-1ubuntu0.4).
+2026-12-08T14:06:33.7919745Z The following additional packages will be installed:
+2026-12-08T14:06:33.7920162Z   libhiredis1.1.0 llvm-runtime
+2026-12-08T14:06:33.7924057Z Suggested packages:
+2026-12-08T14:06:33.7924634Z   distcc | icecc python3-braceexpand
+2026-12-08T14:06:33.8126427Z The following NEW packages will be installed:
+2026-12-08T14:06:33.8135108Z   ccache clang libhiredis1.1.0 lld llvm llvm-runtime
+2026-12-08T14:06:33.8139620Z The following packages will be upgraded:
+2026-12-08T14:06:33.8147804Z   ca-certificates rsync
+2026-12-08T14:06:34.0694793Z 2 upgraded, 6 newly installed, 0 to remove and 71 not upgraded.
+2026-12-08T14:06:34.0695316Z Need to get 1208 kB of archives.
+2026-12-08T14:06:34.0696280Z After this operation, 1935 kB of additional disk space will be used.
+2026-12-08T14:06:34.0697035Z Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 rsync arm64 3.2.8-0ubuntu0.24.04.1 [474 kB]
+2026-12-08T14:06:34.8301107Z Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+2026-12-08T14:06:34.9703160Z Get:3 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhiredis1.1.0 arm64 1.2.0-6ubuntu3 [40.7 kB]
+2026-12-08T14:06:35.0944356Z Get:4 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 ccache arm64 4.9.1-1 [541 kB]
+2026-12-08T14:06:35.3076075Z Get:5 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 clang arm64 1:18.0-59~exp2 [5854 B]
+2026-12-08T14:06:35.4254443Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 lld arm64 1:18.0-59~exp2 [5494 B]
+2026-12-08T14:06:35.5433141Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 llvm-runtime arm64 1:18.0-59~exp2 [5498 B]
+2026-12-08T14:06:35.6616221Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 llvm arm64 1:18.0-59~exp2 [4150 B]
+2026-12-08T14:06:35.9007647Z Preconfiguring packages ...
+2026-12-08T14:06:36.3494183Z Fetched 1208 kB in 2s (658 kB/s)
+2026-12-08T14:06:36.3902431Z (Reading database ... 
+2026-12-08T14:06:36.3903099Z (Reading database ... 5%
+2026-12-08T14:06:36.3903814Z (Reading database ... 10%
+2026-12-08T14:06:36.3904352Z (Reading database ... 15%
+2026-12-08T14:06:36.3904844Z (Reading database ... 20%
+2026-12-08T14:06:36.3905745Z (Reading database ... 25%
+2026-12-08T14:06:36.3906244Z (Reading database ... 30%
+2026-12-08T14:06:36.3906760Z (Reading database ... 35%
+2026-12-08T14:06:36.3907237Z (Reading database ... 40%
+2026-12-08T14:06:36.3908112Z (Reading database ... 45%
+2026-12-08T14:06:36.3908549Z (Reading database ... 50%
+2026-12-08T14:06:36.4021039Z (Reading database ... 55%
+2026-12-08T14:06:36.5472170Z (Reading database ... 60%
+2026-12-08T14:06:36.6938383Z (Reading database ... 65%
+2026-12-08T14:06:36.8999042Z (Reading database ... 70%
+2026-12-08T14:06:37.0042635Z (Reading database ... 75%
+2026-12-08T14:06:37.1973667Z (Reading database ... 80%
+2026-12-08T14:06:37.3422930Z (Reading database ... 85%
+2026-12-08T14:06:37.5050299Z (Reading database ... 90%
+2026-12-08T14:06:37.6532460Z (Reading database ... 95%
+2026-12-08T14:06:37.6532907Z (Reading database ... 100%
+2026-12-08T14:06:37.6533528Z (Reading database ... 219969 files and directories currently installed.)
+2026-12-08T14:06:37.6582547Z Preparing to unpack .../0-rsync_3.2.8-0ubuntu0.24.04.1_arm64.deb ...
+2026-12-08T14:06:37.6770585Z Unpacking rsync (3.2.8-0ubuntu0.24.04.1) over (3.2.7-1ubuntu1.5) ...
+2026-12-08T14:06:37.7443575Z Preparing to unpack .../1-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+2026-12-08T14:06:37.7517751Z Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260816ubuntu0.24.04.2) ...
+2026-12-08T14:06:37.8060283Z Selecting previously unselected package libhiredis1.1.0:arm64.
+2026-12-08T14:06:37.8177420Z Preparing to unpack .../2-libhiredis1.1.0_1.2.0-6ubuntu3_arm64.deb ...
+2026-12-08T14:06:37.8198271Z Unpacking libhiredis1.1.0:arm64 (1.2.0-6ubuntu3) ...
+2026-12-08T14:06:37.8435292Z Selecting previously unselected package ccache.
+2026-12-08T14:06:37.8543258Z Preparing to unpack .../3-ccache_4.9.1-1_arm64.deb ...
+2026-12-08T14:06:37.8553900Z Unpacking ccache (4.9.1-1) ...
+2026-12-08T14:06:37.8861747Z Selecting previously unselected package clang.
+2026-12-08T14:06:37.8971187Z Preparing to unpack .../4-clang_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:37.8980609Z Unpacking clang (1:18.0-59~exp2) ...
+2026-12-08T14:06:37.9188087Z Selecting previously unselected package lld:arm64.
+2026-12-08T14:06:37.9295860Z Preparing to unpack .../5-lld_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:37.9306094Z Unpacking lld:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:37.9514819Z Selecting previously unselected package llvm-runtime:arm64.
+2026-12-08T14:06:37.9620510Z Preparing to unpack .../6-llvm-runtime_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:37.9629820Z Unpacking llvm-runtime:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:37.9845711Z Selecting previously unselected package llvm.
+2026-12-08T14:06:37.9954384Z Preparing to unpack .../7-llvm_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:37.9991709Z Unpacking llvm (1:18.0-59~exp2) ...
+2026-12-08T14:06:38.0445323Z Setting up lld:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:38.0470464Z Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+2026-12-08T14:06:39.5522264Z Updating certificates in /etc/ssl/certs...
+2026-12-08T14:06:40.2471843Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-08T14:06:40.2513361Z 0 added, 8 removed; done.
+2026-12-08T14:06:40.2514060Z Running hooks in /etc/ca-certificates/update.d...
+2026-12-08T14:06:40.3193720Z /etc/ssl/certs/adoptium/cacerts successfully populated.
+2026-12-08T14:06:40.3195753Z done.
+2026-12-08T14:06:40.3455667Z Setting up clang (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.3629046Z Setting up llvm-runtime:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.3644051Z Setting up llvm (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.3660059Z Setting up libhiredis1.1.0:arm64 (1.2.0-6ubuntu3) ...
+2026-12-08T14:06:40.3678543Z Setting up rsync (3.2.8-0ubuntu0.24.04.1) ...
+2026-12-08T14:06:40.9180119Z rsync.service is a disabled or a static unit not running, not starting it.
+2026-12-08T14:06:40.9196522Z Setting up ccache (4.9.1-1) ...
+2026-12-08T14:06:40.9217086Z Updating symlinks in /usr/lib/ccache ...
+2026-12-08T14:06:40.9292242Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-08T14:06:40.9510381Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-08T14:06:40.9533945Z Not building database; man-db/auto-update is not 'true'.
+2026-12-08T14:06:43.4050737Z 
+2026-12-08T14:06:43.4051728Z Running kernel seems to be up-to-date.
+2026-12-08T14:06:43.4052036Z 
+2026-12-08T14:06:43.4052447Z No services need to be restarted.
+2026-12-08T14:06:43.4052648Z 
+2026-12-08T14:06:43.4076977Z No containers need to be restarted.
+2026-12-08T14:06:43.4077278Z 
+2026-12-08T14:06:43.4077443Z No user sessions are running outdated binaries.
+2026-12-08T14:06:43.4077977Z 
+2026-12-08T14:06:43.4078248Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-08T14:06:46.1409348Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:46.1409844Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:46.1411059Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/preflight.log"[0m
+2026-12-08T14:06:46.1445881Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:46.1446437Z env:
+2026-12-08T14:06:46.1446735Z   GOTOOLCHAIN: local
+2026-12-08T14:06:46.1447057Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:46.1447327Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:46.1447597Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:46.1447977Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:46.1448382Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:46.1449006Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:46.1449526Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:46.1450074Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:46.1450644Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:46.1451084Z ##[endgroup]
+2026-12-08T14:06:46.3475361Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:46.3476267Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:46.3476901Z [36;1mgo mod download -json > "../evidence/$SOURCE_STAGE/go-modules.json"[0m
+2026-12-08T14:06:46.3477467Z [36;1mgo mod verify 2>&1 | tee "../evidence/$SOURCE_STAGE/go-mod-verify.log"[0m
+2026-12-08T14:06:46.3477955Z [36;1mgit diff --exit-code -- go.mod go.sum[0m
+2026-12-08T14:06:46.3503951Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:46.3504423Z env:
+2026-12-08T14:06:46.3504658Z   GOTOOLCHAIN: local
+2026-12-08T14:06:46.3504990Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:46.3505257Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:46.3505829Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:46.3506223Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:46.3506585Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:46.3507226Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:46.3507745Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:46.3508326Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:46.3508895Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:46.3509298Z ##[endgroup]
+2026-12-08T14:06:47.3080483Z all modules verified
+2026-12-08T14:06:47.3277638Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:47.3277959Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:47.3279026Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/module-retention.log"[0m
+2026-12-08T14:06:47.3301763Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:47.3302070Z env:
+2026-12-08T14:06:47.3302234Z   GOTOOLCHAIN: local
+2026-12-08T14:06:47.3302426Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:47.3302931Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:47.3303144Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:47.3303399Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:47.3303698Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:47.3304147Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:47.3304588Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:47.3305029Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:47.3305839Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:47.3306209Z ##[endgroup]
+2026-12-08T14:06:47.7307770Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:47.7308130Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:47.7308536Z [36;1mgo run "./internal/cmd/build_$SOURCE_STAGE" 2>&1 | tee "../evidence/$SOURCE_STAGE/producer.log"[0m
+2026-12-08T14:06:47.7330633Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:47.7330929Z env:
+2026-12-08T14:06:47.7331090Z   GOTOOLCHAIN: local
+2026-12-08T14:06:47.7331279Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:47.7331474Z   SOURCE_STAGE: kernel
+2026-12-08T14:06:47.7331681Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:47.7331932Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:47.7332232Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:06:47.7332649Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:06:47.7333089Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:06:47.7333571Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:06:47.7334034Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:06:47.7334381Z ##[endgroup]
+2026-12-08T14:18:29.3397522Z ##[group]Run python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+2026-12-08T14:18:29.3399374Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"[0m
+2026-12-08T14:18:29.3421895Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:18:29.3422201Z env:
+2026-12-08T14:18:29.3422363Z   GOTOOLCHAIN: local
+2026-12-08T14:18:29.3422553Z   GOFLAGS: -mod=readonly
+2026-12-08T14:18:29.3422750Z   SOURCE_STAGE: kernel
+2026-12-08T14:18:29.3422958Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:18:29.3423212Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:18:29.3423560Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:18:29.3423997Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:18:29.3424437Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:18:29.3424882Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:18:29.3425345Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:18:29.3426257Z   PRODUCER_OUTCOME: success
+2026-12-08T14:18:29.3426467Z ##[endgroup]
+2026-12-08T14:18:57.4972792Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-08T14:18:57.4973101Z with:
+2026-12-08T14:18:57.4973290Z   name: linux-source-kernel-48077466209-1
+2026-12-08T14:18:57.4973541Z   path: evidence/kernel
+2026-12-08T14:18:57.4973748Z   if-no-files-found: error
+2026-12-08T14:18:57.4973953Z   retention-days: 14
+2026-12-08T14:18:57.4974142Z   compression-level: 0
+2026-12-08T14:18:57.4974336Z   overwrite: false
+2026-12-08T14:18:57.4974523Z   include-hidden-files: false
+2026-12-08T14:18:57.4975050Z   archive: true
+2026-12-08T14:18:57.4975214Z env:
+2026-12-08T14:18:57.4975369Z   GOTOOLCHAIN: local
+2026-12-08T14:18:57.4975962Z   GOFLAGS: -mod=readonly
+2026-12-08T14:18:57.4976167Z   SOURCE_STAGE: kernel
+2026-12-08T14:18:57.4976378Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:18:57.4976637Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:18:57.4976939Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go
+2026-12-08T14:18:57.4977415Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/modules
+2026-12-08T14:18:57.4977859Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-kernel/go-build
+2026-12-08T14:18:57.4978303Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache
+2026-12-08T14:18:57.4978764Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-kernel/cache/ccache
+2026-12-08T14:18:57.4979117Z ##[endgroup]
+2026-12-08T14:18:57.6395710Z With the provided path, there will be 72 files uploaded
+2026-12-08T14:18:57.6396628Z Artifact name is valid!
+2026-12-08T14:18:57.6396992Z Root directory input is valid!
+2026-12-08T14:18:57.8832649Z Uploading artifact: linux-source-kernel-48077466209-1.zip
+2026-12-08T14:18:57.8864671Z Beginning upload of artifact content to blob storage
+2026-12-08T14:18:58.3956419Z Uploaded bytes 8388608
+2026-12-08T14:18:58.4145685Z Uploaded bytes 16777216
+2026-12-08T14:18:58.4483134Z Uploaded bytes 25165824
+2026-12-08T14:18:58.5523067Z Uploaded bytes 33554432
+2026-12-08T14:18:58.6337620Z Uploaded bytes 41943040
+2026-12-08T14:18:58.6583286Z Uploaded bytes 50331648
+2026-12-08T14:18:58.6972402Z Uploaded bytes 58720256
+2026-12-08T14:18:58.7786738Z Uploaded bytes 67108864
+2026-12-08T14:18:58.9037702Z Uploaded bytes 75497472
+2026-12-08T14:18:58.9204334Z Uploaded bytes 83886080
+2026-12-08T14:18:58.9741893Z Uploaded bytes 92274688
+2026-12-08T14:18:59.0509817Z Uploaded bytes 100663296
+2026-12-08T14:18:59.0918215Z Uploaded bytes 109051904
+2026-12-08T14:18:59.1799539Z Uploaded bytes 117440512
+2026-12-08T14:18:59.2001305Z Uploaded bytes 125829120
+2026-12-08T14:18:59.3451585Z Uploaded bytes 134217728
+2026-12-08T14:18:59.3573201Z Uploaded bytes 142606336
+2026-12-08T14:18:59.3921422Z Uploaded bytes 150994944
+2026-12-08T14:18:59.4168109Z Uploaded bytes 159383552
+2026-12-08T14:18:59.5644379Z Uploaded bytes 167772160
+2026-12-08T14:18:59.6012586Z Uploaded bytes 176160768
+2026-12-08T14:18:59.6225037Z Uploaded bytes 184549376
+2026-12-08T14:18:59.6292127Z Uploaded bytes 192937984
+2026-12-08T14:18:59.8866174Z Uploaded bytes 201326592
+2026-12-08T14:18:59.8943907Z Uploaded bytes 209715200
+2026-12-08T14:18:59.9129825Z Uploaded bytes 218103808
+2026-12-08T14:18:59.9198599Z Uploaded bytes 226492416
+2026-12-08T14:19:00.1048665Z Uploaded bytes 234881024
+2026-12-08T14:19:00.1371070Z Uploaded bytes 243269632
+2026-12-08T14:19:00.1775188Z Uploaded bytes 251658240
+2026-12-08T14:19:00.2030414Z Uploaded bytes 260046848
+2026-12-08T14:19:00.2805801Z Uploaded bytes 268435456
+2026-12-08T14:19:00.3910931Z Uploaded bytes 276824064
+2026-12-08T14:19:00.4231645Z Uploaded bytes 285212672
+2026-12-08T14:19:00.5290657Z Uploaded bytes 293601280
+2026-12-08T14:19:00.5645903Z Uploaded bytes 293750145
+2026-12-08T14:19:00.5998711Z Finished uploading artifact content to blob storage!
+2026-12-08T14:19:00.6000866Z SHA256 digest of uploaded artifact is 708aec8f419f611abfb251028a19323a949a4a1940791fc4bd7735b2183cce33
+2026-12-08T14:19:00.6002548Z Finalizing artifact upload
+2026-12-08T14:19:01.0518937Z Artifact linux-source-kernel-48077466209-1 successfully finalized. Artifact ID 16177276171
+2026-12-08T14:19:01.0519990Z Artifact linux-source-kernel-48077466209-1 has been successfully uploaded! Final size is 293750145 bytes. Artifact ID is 16177276171
+2026-12-08T14:19:01.0523631Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209/artifacts/16177276171
+2026-12-08T14:19:01.0791553Z Post job cleanup.
+2026-12-08T14:19:01.1900799Z (node:29053) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T14:19:01.1902092Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T14:19:01.2069032Z Post job cleanup.
+2026-12-08T14:19:01.2846622Z [command]/usr/bin/git version
+2026-12-08T14:19:01.2906230Z git version 2.56.1
+2026-12-08T14:19:01.2948344Z Temporarily overriding HOME='/home/runner/work/_temp/dbc13f49-91da-4e39-9638-de3d0d487dd5' before making global git config changes
+2026-12-08T14:19:01.2949090Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:19:01.2949746Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source
+2026-12-08T14:19:01.3006978Z Removing SSH command configuration
+2026-12-08T14:19:01.3007396Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:19:01.3048549Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:19:01.3293172Z Removing HTTP extra header
+2026-12-08T14:19:01.3299696Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:19:01.3337675Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:19:01.3575227Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:19:01.3586203Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:19:01.3620989Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:19:01.4007750Z Post job cleanup.
+2026-12-08T14:19:01.4785310Z [command]/usr/bin/git version
+2026-12-08T14:19:01.4827365Z git version 2.56.1
+2026-12-08T14:19:01.4865525Z Temporarily overriding HOME='/home/runner/work/_temp/b053678e-6b3d-4586-abdf-1bfa31808458' before making global git config changes
+2026-12-08T14:19:01.4871089Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:19:01.4878101Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/hanlin
+2026-12-08T14:19:01.4917757Z Removing SSH command configuration
+2026-12-08T14:19:01.4923886Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:19:01.4965618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:19:01.5262002Z Removing HTTP extra header
+2026-12-08T14:19:01.5268845Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:19:01.5309276Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:19:01.5596756Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:19:01.5602926Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:19:01.5643444Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:19:01.6063649Z Cleaning up orphan processes
+2026-12-08T14:19:01.6476951Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

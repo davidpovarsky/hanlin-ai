@@ -1,0 +1,125 @@
+{
+  "at": "20261208T141651Z",
+  "run": {
+    "status": "in_progress",
+    "conclusion": null,
+    "updated_at": "2026-12-08T14:06:15Z",
+    "head_sha": "08eb5e7c245fa31dfc2050c16def565f97a31599"
+  },
+  "jobs": [
+    {
+      "id": 147516154482,
+      "name": "Original SwiptermKit kernel source producer",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-08T14:06:14Z",
+      "completed_at": null,
+      "runner_id": 1000030544,
+      "runner_name": "GitHub Actions 1000030544",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "active_steps": [
+        "Run the original guest or kernel producer"
+      ],
+      "failed_steps": []
+    },
+    {
+      "id": 147516155180,
+      "name": "Original SwiptermKit guest source producer",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T14:06:14Z",
+      "completed_at": "2026-12-08T14:07:14Z",
+      "runner_id": 1000030545,
+      "runner_name": "GitHub Actions 1000030545",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "active_steps": [],
+      "failed_steps": []
+    },
+    {
+      "id": 147516157064,
+      "name": "Hanlin upstream acceptance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-08T14:06:10Z",
+      "completed_at": "2026-12-08T14:06:10Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "xcode-27"
+      ],
+      "active_steps": [],
+      "failed_steps": []
+    },
+    {
+      "id": 147516157570,
+      "name": "Hanlin SwiftPM upstream acceptance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-08T14:06:10Z",
+      "completed_at": "2026-12-08T14:06:10Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "xcode-27"
+      ],
+      "active_steps": [],
+      "failed_steps": []
+    },
+    {
+      "id": 147516239322,
+      "name": "dispatch",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-08T14:06:17Z",
+      "completed_at": "2026-12-08T14:06:10Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "active_steps": [],
+      "failed_steps": []
+    },
+    {
+      "id": 147516246038,
+      "name": "Pin, build, test, and propose RuntimeCore updates",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-08T14:06:18Z",
+      "completed_at": "2026-12-08T14:06:10Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "active_steps": [],
+      "failed_steps": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16175291350,
+      "node_id": "MDg6QXJ0aWZhY3QxNjE3NTI5MTM1MA==",
+      "name": "linux-source-guest-48077466209-1",
+      "size_in_bytes": 23399716,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16175291350",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16175291350/zip",
+      "expired": false,
+      "digest": "sha256:525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33",
+      "created_at": "2026-12-08T14:07:09Z",
+      "updated_at": "2026-12-08T14:07:09Z",
+      "expires_at": "2026-12-22T14:07:07Z",
+      "workflow_run": {
+        "id": 48077466209,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "hanlin/linux-admission-20261208-ff770f81",
+        "head_sha": "08eb5e7c245fa31dfc2050c16def565f97a31599"
+      }
+    }
+  ]
+}

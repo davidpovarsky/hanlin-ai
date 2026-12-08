@@ -1,0 +1,60 @@
+{
+  "api_after_sha256": "5cfb7959fa1bbf6ac665d709ddf0133c302a0f694cb1d789ef7e8d311433cdca",
+  "api_before_sha256": "5cfb7959fa1bbf6ac665d709ddf0133c302a0f694cb1d789ef7e8d311433cdca",
+  "artifact_id": 16175291350,
+  "bytes": 23399716,
+  "container": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/guest-artifact.zip",
+  "container_sha256": "525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33",
+  "expected_bytes": 23399716,
+  "expected_sha256": "525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33",
+  "extracted": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/guest",
+  "finished_at": "2026-12-08T14:13:10.369125+00:00",
+  "free_bytes_before": 23616589824,
+  "full_member_crc_and_sha": true,
+  "member_count": 69,
+  "native_execution_performed": false,
+  "outputs": {
+    "build/initramfs.cpio.gz": {
+      "sha256": "a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc",
+      "sizeBytes": 2536836
+    }
+  },
+  "receipt_sha256": "f339f79c515e01af9f273e844372f026bfde9572ba6e1c550a0755d41ec7ac88",
+  "source_archive": {
+    "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258",
+    "sizeBytes": 883677
+  },
+  "source_profile": {
+    "binaryTag": "binary.b5c4478e10b3",
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "name": "original-0804",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+  },
+  "stage": "guest",
+  "started_at": "2026-12-08T14:13:06.745536+00:00",
+  "status": "AUTHENTICATED_BUILT_STAGE",
+  "top_level": [
+    "apt-install.log",
+    "apt-update.log",
+    "go-mod-verify.log",
+    "go-modules.json",
+    "module-retention.log",
+    "payload",
+    "preflight.json",
+    "preflight.log",
+    "producer.log",
+    "profile-selection.json",
+    "receipt.json",
+    "source",
+    "toolchain.log"
+  ]
+}

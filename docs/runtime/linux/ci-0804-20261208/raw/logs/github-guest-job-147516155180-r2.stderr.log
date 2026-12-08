@@ -1,0 +1,16 @@
+unknown flag: --allow-escape-sequences
+
+Usage:  gh run view [<run-id>] [flags]
+
+Flags:
+  -a, --attempt uint               The attempt number of the workflow run
+      --exit-status[=true|false]   Exit with non-zero status if run failed
+  -j, --job string                 View a specific job ID from a run
+  -q, --jq expression              Filter JSON output using a jq expression
+      --json fields                Output JSON with the specified fields
+      --log[=true|false]           View full log for either a run or specific job
+      --log-failed[=true|false]    View the log for any failed steps in a run or specific job
+  -t, --template string            Format JSON output using a Go template; see "gh help formatting"
+  -v, --verbose[=true|false]       Show job steps
+  -w, --web[=true|false]           Open run in the browser
+  
