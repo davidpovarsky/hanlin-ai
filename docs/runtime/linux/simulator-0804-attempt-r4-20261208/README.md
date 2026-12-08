@@ -1,0 +1,15 @@
+# Simulator0804 R4 first outcome
+
+The one root-dispatched R4 operation passed original Git-cache admission, original SwiftPM resolution and actual generated dependency/slice admission. It then stopped during owned Simulator readiness because the resource-monitor callback's original device-storage measurement exceeded its three-second limit. The readiness command recorded exit -9 with timed_out=false after 22.0176 seconds, against a 240-second readiness ceiling. This is a different first failure from R3's readiness deadline.
+
+The resource summary records caller_cancellation_callback_error and the exact /usr/bin/du -sk owned-device path timeout. Its owned-process cleanup reports complete and retains the actual signal records. The outer wrapper sent no signals; those are separate layers. The Sentinel wrapper exited 0, while the controller exited 1. No original target build, XCTest or 11 check rows were reached, and no engine fault or eventual readiness is inferred.
+
+The readiness JSONL contains six rows: five successful resource observations and one earlier three-second ps telemetry error. A following successful observation recovered that earlier error. The later device du callback error was terminal. Both records remain visible; the successful-sample counter is not misreported as the raw-row count. Two successful device-size samples preceded the failed callback. Why either measurement exceeded its budget is not established here.
+
+Cleanup records the exact new owned Simulator as Shutdown with 269,488,128 allocated bytes, six sampled PID/start identities absent, and the outer controller reaped. A separate final measurement of that same shutdown device completed in 0.2934 seconds. These are recorded observations, not a replay or proof about unobserved probe internals. All 30 original input records match before and after failure. The absent success-path after and test records are not manufactured.
+
+The actual original resolver returned 0 in 2.91244 seconds. Its generated Package.resolved, workspace-state.json, original current commit/manifest and two Simulator slice identities are retained. The lock's bytes match the earlier consumer's identity, but R4's own resolver-policy and invocation show new generation rather than a transplanted lock. No binary input hashes were repeated during closure. Actual dependency manifests retain their natural names.
+
+The authoritative raw text snapshot stays on Mac1. Closure read only that saved snapshot and returned compact metadata; it did not repeat a job query, native/Simulator/process/du/helper/help/signature/API operation or transfer a complete encoded snapshot. Private framework/rootfs/cache/device payloads remain in their owned locations; no binary payload is committed. Root owns archive, replica and publication operations.
+
+R1, R2, R3 and all earlier source/review records remain immutable. Any later source-only measurement-budget diagnosis is separate. The independent R4 actual-result review is pending and must be additive. Current 0804 Simulator, physical-device, product, security, distribution and G0/G1 acceptance remain false.
