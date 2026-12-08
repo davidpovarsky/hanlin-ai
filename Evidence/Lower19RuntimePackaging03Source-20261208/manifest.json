@@ -1,0 +1,204 @@
+{
+  "schema": 2,
+  "utc": "2026-12-08T08:48:39.547436+00:00",
+  "owner": "/root/presentation_sdk",
+  "baseCommit": "42ceb3fa7b6093db51b721fc896488c8aac1a2ed",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "SOURCE_ONLY_PACKAGING03_NOT_ADMITTED",
+  "files": [
+    {
+      "path": "EXPECTED-XCTEST-SUPPORT.json",
+      "bytes": 3016,
+      "sha256": "e527f3dd36619c9b17dc5a97ce8c539478477f8f61834348d5cb11e9046b5d7e",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "PACKAGING02-TO-03.patch",
+      "bytes": 17294,
+      "sha256": "1e66543bef41e75940847e69a35808acb07a6c2badc7c49726ff1d168e0ab63e",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 4175,
+      "sha256": "01e5d969d92ac45bb1d15d04793d0b050e3a009fd84ecb02de99f3b5252c1dd1",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "PREPARED_RUNTIME_PACKAGING03_BINDING.json",
+      "bytes": 2031,
+      "sha256": "f51184c9124445c1a7c0e0ec7efb109726af44936e869e9eae633b506479a2eb",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5024,
+      "sha256": "3ee77ae795da56d915cb60b8193417235e360062627814657a63199e00ff9169",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "REVERSE-AND-SOURCE-REVIEW.json",
+      "bytes": 3494,
+      "sha256": "888039c4f88f6cef3ed37d20cf7d775db84fb80ebcdeb3698d9842ee71b21cb7",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "STAGING-PAYLOAD-MANIFEST.json",
+      "bytes": 50565,
+      "sha256": "b52cd101138631318f3f703d19b3cb9c0c698615319797508bdba5fc6004f3a1",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 3892,
+      "sha256": "d68e38eac1999aedfd96501c58f4666f94785840e4a4f59ae057a296c28d7947",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 8541,
+      "sha256": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 23911,
+      "sha256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "fixture/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40040,
+      "sha256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "fixture/SOURCE_MANIFEST.json",
+      "bytes": 57261,
+      "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "fixture/host/copy_original_resources.py",
+      "bytes": 743,
+      "sha256": "f9cb286f61057aa830c729d412a31fec2c28fcc93da8b3e3fe771c6b821c5c2e",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "fixture/host/project.yml",
+      "bytes": 10989,
+      "sha256": "264950fb6666857ba9c29dd68cf8994dcf8f9ccd1369bf6f8ef8de2b66cf9382",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "primary/PRIMARY-SOURCE-RECEIPT.json",
+      "bytes": 4751,
+      "sha256": "85a4da6d6d8bba07918be426b43cad3fe481db941be07c688b92605e5339d5e5",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "primary/ProductPlan.swift",
+      "bytes": 112579,
+      "sha256": "607ef2637743fa6cd95b9fafadb4b0b24119a63a8e986998c60f1ae79c5a1bab",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "primary/UnitTestTaskConstructionTests.swift",
+      "bytes": 295363,
+      "sha256": "7e61693598e1e271c441a999bc1787408cbe4574fbabaefd9ea901ff4be59955",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "primary/XCTestProductTypeTaskProducer.swift",
+      "bytes": 29515,
+      "sha256": "1f16aa33115b530b7da791a10b522e5c7e0c239d3897726d6649863ea18fe56f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    },
+    {
+      "path": "staging-packet.json.gz",
+      "bytes": 582734,
+      "sha256": "f54b9102315da6ac2f5903851db7bb3e31970103121071582dc1fae911d49814",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644"
+    }
+  ],
+  "payloadCount": 23,
+  "sourceGitInputsVerified": 159,
+  "sourceGitMismatches": 0,
+  "fixturePayloads": 175,
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0,
+  "peerReview": "Primary-source mechanism independently read by Source sibling; complete Lower03 namespace/config delta remains pending external review.",
+  "modeSemantics": "Git preserves executable distinction only. Recorded nonexecutable0644/0664 both map to100644."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "SOURCE_DERIVED_EXPECTATION_NOT_INSTALLED_INVENTORY",
+  "officialRepository": "swiftlang/swift-build",
+  "commit": "780625808918e4384ed16ea091954dd2364d5397",
+  "producerSHA256": "1f16aa33115b530b7da791a10b522e5c7e0c239d3897726d6649863ea18fe56f",
+  "destinationExpression": "$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)",
+  "hostOnlySkipFlag": "NO",
+  "deploymentLocationRequired": "NO",
+  "frameworkCandidates": [
+    {
+      "name": "XCTest.framework",
+      "resolution": "Original platform developer variant Library/Frameworks, else Library/PrivateFrameworks, if present"
+    },
+    {
+      "name": "XCUnit.framework",
+      "resolution": "Original platform developer variant Library/Frameworks, else Library/PrivateFrameworks, if present"
+    },
+    {
+      "name": "XCUIAutomation.framework",
+      "resolution": "Original platform developer variant Library/Frameworks, else Library/PrivateFrameworks, if present"
+    },
+    {
+      "name": "XCTestCore.framework",
+      "resolution": "Original platform developer variant Library/Frameworks, else Library/PrivateFrameworks, if present"
+    },
+    {
+      "name": "XCTestSupport.framework",
+      "resolution": "Original platform developer variant Library/Frameworks, else Library/PrivateFrameworks, if present"
+    },
+    {
+      "name": "XCTAutomationSupport.framework",
+      "resolution": "Original platform developer variant Library/Frameworks, else Library/PrivateFrameworks, if present"
+    }
+  ],
+  "libraryCandidates": [
+    {
+      "name": "libXCTestSwiftSupport.dylib",
+      "resolution": "Original platform developer variant usr/lib"
+    },
+    {
+      "name": "libXCTestBundleInject.dylib",
+      "resolution": "Original platform developer variant usr/lib"
+    }
+  ],
+  "swiftTestingCandidates": [
+    {
+      "name": "Testing.framework",
+      "condition": "Original platform Developer/Library/Frameworks candidate present; otherwise original CLT fallback is source-defined but not assumed for this Xcode."
+    },
+    {
+      "name": "_Testing_Foundation.framework",
+      "condition": "Only when present next to selected Testing.framework."
+    },
+    {
+      "name": "lib_TestingInterop.dylib",
+      "condition": "Only when present under the selected Developer/usr/lib."
+    }
+  ],
+  "platformExtensions": "Original PlatformInfoExtensionPoint.additionalTestLibraryPaths may add paths; list is not asserted exhaustive before actual Xcode output.",
+  "originalMechanism": "XCTestHostTaskProducer builds copy tasks; original copyAndReSignTestFramework conditionally signs deployment-platform copies. No manual script selects/copies/signs Apple libraries.",
+  "actualAcceptanceRequired": [
+    "Actual Xcode host setting NO",
+    "Original Copy task source/destination records",
+    "Complete resulting support-file identities and strict signatures where applicable",
+    "Actual xctestrun paths and loader dependency closure",
+    "Future separately admitted owned-host19 execution"
+  ],
+  "noNativeActions": true
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:44:49.869935+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_REVERSE_AND_ORIGINAL_GIT_BINDING_PASS",
+  "originalSourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "originalGitInputsCompared": 159,
+  "originalGitMismatches": 0,
+  "originalSwiftInputs": 145,
+  "fixturePayloads": 175,
+  "changedFixturePayloads": [
+    "host/copy_original_resources.py",
+    "host/project.yml"
+  ],
+  "fixtureManifestSHA256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "wholeTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "YAML": {
+    "beforeSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+    "afterSHA256": "264950fb6666857ba9c29dd68cf8994dcf8f9ccd1369bf6f8ef8de2b66cf9382",
+    "exactReverse": true,
+    "parsedChangesOnly": [
+      "HanlinRichStateHost.dependencies[0].codeSign false->true",
+      "HanlinRichStateHost.settings.base.SKIP_COPYING_TEST_FRAMEWORKS NO"
+    ],
+    "testTargetUnchanged": true,
+    "globalSettingsUnchanged": true
+  },
+  "helper": {
+    "beforeSHA256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb",
+    "afterSHA256": "f9cb286f61057aa830c729d412a31fec2c28fcc93da8b3e3fe771c6b821c5c2e",
+    "singleAllowedParentReverseExact": true
+  },
+  "runner": {
+    "beforeSHA256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0",
+    "afterSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+    "namespaceReverseExact": true,
+    "originalGuardAndPhaseLogicUnchanged": true
+  },
+  "observer": {
+    "beforeSHA256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40",
+    "afterSHA256": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516",
+    "singleOwnedProductsPrefixReverseExact": true,
+    "classificationIdentityAndCleanupUnchanged": true
+  },
+  "unchangedHelperHashes": {
+    "LOOKUP_EXPECTED.json": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+    "phase_guard.py": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+    "prepare_native.py": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+    "resource_probe.py": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+  },
+  "oldAdmissionReferencesNotReused": {
+    "generationAdmissionReference": {
+      "sha256": "8e4fa8fdd7b1279067596a62db6142cd09f546f7ce7b8dadc7d2ad1e591796e4",
+      "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-GENERATION-ADMISSION.json"
+    },
+    "generationAcceptanceReference": {
+      "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-GENERATION-ROOT-INTAKE.json",
+      "sha256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+      "scope": "Actual generation result/project/closure only; not build admission"
+    },
+    "buildAdmissionReference": {
+      "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-BUILD-ADMISSION01.json",
+      "sha256": "762bb1728466dd68852e35ebd80c2fb56a0da938a90a8c0574f48e268dcda281"
+    }
+  },
+  "configSHA256": "d68e38eac1999aedfd96501c58f4666f94785840e4a4f59ae057a296c28d7947",
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "testBodiesAndAssertionsChanged": false,
+  "testsReplayed": false,
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0
+}

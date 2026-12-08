@@ -1,0 +1,214 @@
+--- packaging02/fixture/host/project.yml
++++ packaging03/fixture/host/project.yml
+@@ -22,7 +22,7 @@
+     dependencies:
+       - framework: ../../Inputs/Frameworks/HanlinRichStateNativeHost.framework
+         embed: true
+-        codeSign: false
++        codeSign: true
+     postBuildScripts:
+       - name: Copy verified retained original cached resources
+         basedOnDependencyAnalysis: false
+@@ -31,6 +31,7 @@
+       base:
+         PRODUCT_BUNDLE_IDENTIFIER: com.hanlin.richstate.lower19.conv3be487f3
+         PRODUCT_NAME: HanlinRichStateHost
++        SKIP_COPYING_TEST_FRAMEWORKS: "NO"
+         GENERATE_INFOPLIST_FILE: YES
+         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+--- packaging02/fixture/host/copy_original_resources.py
++++ packaging03/fixture/host/copy_original_resources.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,sys,hashlib,shutil
+ root=pathlib.Path(__file__).resolve().parent
+ target=pathlib.Path(sys.argv[1])
+-allowed=pathlib.Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02")
++allowed=pathlib.Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03")
+ assert allowed in target.parents
+ for source,files in json.loads((root/"OriginalResources.json").read_text()).items():
+  p=pathlib.Path(source)
+--- packaging02/controller/run_phase.py
++++ packaging03/controller/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-runtime-packaging02";fixture=root/"fixture-runtime-packaging02"
++controller=root/"controller-runtime-packaging03";fixture=root/"fixture-runtime-packaging03"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -25,7 +25,7 @@
+ def verify_lookup_inputs():
+  if sha(root/"PREPARED_INPUTS.json")!=cfg["originalPreparedInputsSHA256"]:return False
+  if sha(root/"PREPARED_CONSUMER_BINDING.json")!=cfg["originalConsumerBindingSHA256"]:return False
+- binding_path=root/"PREPARED_RUNTIME_PACKAGING02_BINDING.json"
++ binding_path=root/"PREPARED_RUNTIME_PACKAGING03_BINDING.json"
+  if not binding_path.exists():return False
+  if sha(binding_path)!=cfg["runtimePackagingBindingSHA256"]:return False
+  if sha(root/"PREPARED_LOOKUP02_BINDING.json")!=cfg["originalLookupBindingSHA256"]:return False
+@@ -79,12 +79,12 @@
+   if digest.hexdigest()!=row["sha256"]:return False
+  return {str(x.relative_to(products)) for x in products.rglob("*") if x.is_file()}=={row["path"] for row in rows}
+ assert args.device_id is None,"Packaging is not a device phase"
+-assert not (root/"xcode-runtime-packaging02").exists(),"Preserve every previous packaging output"
++assert not (root/"xcode-runtime-packaging03").exists(),"Preserve every previous packaging output"
+ assert sha(Path("/usr/bin/codesign"))==cfg["codeSignExecutableSHA256"]
+ assert verify_original_products(),"Unsigned build06 originals changed"
+ # Reuse the original Share generation-to-build receipt and file fences.
+ generation_project=fixture/"host/HanlinRichStateLab.xcodeproj"
+-generation_result_path=root/"execution-runtime-packaging02-generate/RESULT.json"
++generation_result_path=root/"execution-runtime-packaging03-generate/RESULT.json"
+ def read_generated_project():
+  assert generation_project.is_dir() and not generation_project.is_symlink()
+  expected={"project.pbxproj","project.xcworkspace/contents.xcworkspacedata","xcshareddata/xcschemes/HanlinRichStateLab.xcscheme"}
+@@ -96,14 +96,14 @@
+ def verify_build_inputs():
+  if args.phase!="build":return True
+  policy=cfg["acceptedGeneration"]
+- assert policy["requiredResult"]=="execution-runtime-packaging02-generate/RESULT.json"
++ assert policy["requiredResult"]=="execution-runtime-packaging03-generate/RESULT.json"
+  assert re.fullmatch(r"[0-9a-f]{64}",args.generation_result_sha256 or ""),"An exact accepted generation receipt hash is required"
+  assert args.generation_result_sha256==policy["resultSHA256"]
+  assert generation_result_path.is_file() and not generation_result_path.is_symlink()
+  assert sha(generation_result_path)==args.generation_result_sha256,"Generation receipt changed"
+  generation=json.loads(generation_result_path.read_text())
+  assert generation["owner"]==cfg["owner"] and generation["sourceCommit"]==cfg["sourceCommit"]
+- assert generation["phase"]=="generate" and generation["runtimePackagingNamespace"]=="runtime-packaging02"
++ assert generation["phase"]=="generate" and generation["runtimePackagingNamespace"]=="runtime-packaging03"
+  assert generation["fixturePath"]==str(fixture)
+  assert generation["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
+  assert generation["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
+@@ -130,7 +130,7 @@
+ if args.phase=="generate":
+  assert not generation_project.exists() and not generation_project.is_symlink(),"A new generation requires an absent project"
+ assert verify_build_inputs()
+-phase=root/("execution-runtime-packaging02" if args.phase=="build" else "execution-runtime-packaging02-generate");phase.mkdir(exist_ok=False)
++phase=root/("execution-runtime-packaging03" if args.phase=="build" else "execution-runtime-packaging03-generate");phase.mkdir(exist_ok=False)
+ child_pgid=None
+ probe_sequence=0
+ def probe():
+@@ -170,7 +170,7 @@
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+-common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-runtime-packaging02"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=YES","CODE_SIGN_IDENTITY=-","CODE_SIGNING_REQUIRED=NO","DEVELOPMENT_TEAM=","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
++common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-runtime-packaging03"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=YES","CODE_SIGN_IDENTITY=-","CODE_SIGNING_REQUIRED=NO","DEVELOPMENT_TEAM=","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+ if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+ elif args.phase=="generate":
+  assert (root/"PREPARED_INPUTS.json").exists()
+@@ -297,7 +297,7 @@
+   assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=64*1024**2,"POSTFLIGHT_SWAPOUT_GROWTH"
+   postflight_resource_ok=True
+  except BaseException as exc:errors.append("Packaging postflight resource: "+type(exc).__name__+": "+str(exc))
+- final={"runtimePackagingNamespace":"runtime-packaging02","fixturePath":str(fixture),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"runtimePackagingBindingSHA256":cfg["runtimePackagingBindingSHA256"],"originalPreparedInputsSHA256":sha(root/"PREPARED_INPUTS.json"),"originalConsumerBindingSHA256":sha(root/"PREPARED_CONSUMER_BINDING.json"),"projectOnlyGeneration":args.phase=="generate","generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"buildGenerationResultSHA256":args.generation_result_sha256 if args.phase=="build" else None,"buildGenerationRunUUID":cfg["acceptedGeneration"]["runUUID"] if args.phase=="build" else None,"buildProjectFiles":cfg["acceptedGeneration"]["generatedProjectFiles"] if args.phase=="build" else None,"buildPostflightPassed":build_postflight_ok,"postflightResourcePassed":postflight_resource_ok,"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final={"runtimePackagingNamespace":"runtime-packaging03","fixturePath":str(fixture),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"runtimePackagingBindingSHA256":cfg["runtimePackagingBindingSHA256"],"originalPreparedInputsSHA256":sha(root/"PREPARED_INPUTS.json"),"originalConsumerBindingSHA256":sha(root/"PREPARED_CONSUMER_BINDING.json"),"projectOnlyGeneration":args.phase=="generate","generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"buildGenerationResultSHA256":args.generation_result_sha256 if args.phase=="build" else None,"buildGenerationRunUUID":cfg["acceptedGeneration"]["runUUID"] if args.phase=="build" else None,"buildProjectFiles":cfg["acceptedGeneration"]["generatedProjectFiles"] if args.phase=="build" else None,"buildPostflightPassed":build_postflight_ok,"postflightResourcePassed":postflight_resource_ok,"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+  final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and protected_ok and generation_postflight_ok and build_postflight_ok and postflight_resource_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+--- packaging02/controller/owned_workers.py
++++ packaging03/controller/owned_workers.py
+@@ -78,7 +78,7 @@
+         if index+1>=len(args) or args[index+1]!="-":return False
+         target=Path(args[-1])
+         if not target.is_absolute() or ".." in target.parts:return False
+-        prefix=str(root/"xcode-runtime-packaging02/Build/Products")+"/"
++        prefix=str(root/"xcode-runtime-packaging03/Build/Products")+"/"
+         return str(target).startswith(prefix)
+     if executable.name not in COMPILERS: return False
+     if not str(executable).startswith("/Applications/Xcode_27.2.app/Contents/Developer/"): return False
+--- packaging02/controller/RUN_CONFIG.json
++++ packaging03/controller/RUN_CONFIG.json
+@@ -2,13 +2,13 @@
+   "owner": "/root/presentation_sdk",
+   "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+   "root": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+-  "fixtureManifestSHA256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
++  "fixtureManifestSHA256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+   "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+   "expectedOriginalSwiftInputs": 145,
+   "expectedMethods": 15,
+   "expectedExpandedCases": 19,
+   "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+-  "nativeBuildAuthorized": true,
++  "nativeBuildAuthorized": false,
+   "phases": {
+     "prepare": 90,
+     "generate": 30,
+@@ -37,7 +37,7 @@
+     {
+       "path": "owned_workers.py",
+       "bytes": 8541,
+-      "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40"
++      "sha256": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516"
+     },
+     {
+       "path": "prepare_native.py",
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 23917,
+-      "sha256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b"
++      "bytes": 23911,
++      "sha256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e"
+     },
+     {
+       "path": "resource_probe.py",
+@@ -73,49 +73,17 @@
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+   "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+-  "purpose": "ROOT_ADMITTED_ONE_ORIGINAL_PACKAGING02_BUILD180_ONLY; accepted generation/result/project/source remain pinned. No tests, device, installation or distribution.",
++  "purpose": "SOURCE_ONLY_ORIGINAL_PACKAGING03_HOST_COPY_AND_SIGN_OPT_IN; generation/build separately require new parent admission. No test/device/install/manual signing or library copying.",
+   "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+   "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+   "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+-  "runtimePackagingBindingSHA256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
++  "runtimePackagingBindingSHA256": "f51184c9124445c1a7c0e0ec7efb109726af44936e869e9eae633b506479a2eb",
+   "originalLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+   "nativeGenerationAuthorized": false,
+   "acceptedGeneration": {
+-    "requiredResult": "execution-runtime-packaging02-generate/RESULT.json",
+-    "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+-    "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+-    "generatedProjectFiles": [
+-      {
+-        "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+-        "bytes": 37284,
+-        "mode": 420,
+-        "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+-      },
+-      {
+-        "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+-        "bytes": 135,
+-        "mode": 420,
+-        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+-      },
+-      {
+-        "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+-        "bytes": 4936,
+-        "mode": 420,
+-        "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+-      }
+-    ]
+-  },
+-  "generationAdmissionReference": {
+-    "sha256": "8e4fa8fdd7b1279067596a62db6142cd09f546f7ce7b8dadc7d2ad1e591796e4",
+-    "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-GENERATION-ADMISSION.json"
+-  },
+-  "generationAcceptanceReference": {
+-    "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-GENERATION-ROOT-INTAKE.json",
+-    "sha256": "94149a5d810dcdfb718efbfa90ecdb1f98fe50347de70801e38580c115f54cbe",
+-    "scope": "Actual generation result/project/closure only; not build admission"
+-  },
+-  "buildAdmissionReference": {
+-    "path": "Evidence/NativePhaseAdmission-20261208/LOWER19-PACKAGING02-BUILD-ADMISSION01.json",
+-    "sha256": "762bb1728466dd68852e35ebd80c2fb56a0da938a90a8c0574f48e268dcda281"
++    "requiredResult": "execution-runtime-packaging03-generate/RESULT.json",
++    "resultSHA256": null,
++    "runUUID": null,
++    "generatedProjectFiles": []
+   }
+ }

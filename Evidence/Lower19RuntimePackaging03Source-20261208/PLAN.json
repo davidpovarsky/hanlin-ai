@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:44:49.870700+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_AWAITING_ROOT_AND_PEER_REVIEW",
+  "purpose": "Use original Xcode framework sign-on-copy and host test-support copy opt-in in one source-bound packaging successor.",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixture": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal/fixture",
+  "controller": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal/controller",
+  "futureRoot": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+  "futureFixture": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging03",
+  "futureController": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging03",
+  "futureDerivedData": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03",
+  "futureGenerationEvidence": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-runtime-packaging03-generate",
+  "futureBuildEvidence": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-runtime-packaging03",
+  "frozenPredecessorEvidenceCommit": "42ceb3fa7b6093db51b721fc896488c8aac1a2ed",
+  "actualPredecessorResultSHA256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+  "rootNativeAdmissionRequired": true,
+  "nativeGenerationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "expectedOriginalCases": {
+    "methods": 15,
+    "expanded": 19,
+    "status": "NOT_RUN"
+  },
+  "phaseBudgetsSeconds": {
+    "generate": 30,
+    "build": 180
+  },
+  "xcodeJobs": 2,
+  "originalAbsoluteOwnAllocationCapBytes": 2147483648,
+  "originalOSDiskMarginBytes": 4294967296,
+  "originalMinimumAvailablePageEstimateBytes": 2684354560,
+  "originalOwnRSSLimitBytes": 2147483648,
+  "minimumPeerReserveBytes": 2147483648,
+  "currentPeerForecast": "Must be reconciled from fresh original owner inbox before any later dispatch; no allocation is claimed by this source proposal.",
+  "newSupportAllocation": "Not measured yet. The same absolute own2GiB cap applies; original output of the previous build is preserved. Installed support inventory may inform admission; no speculative lowered cap or manual library copy.",
+  "originalControlsPreserved": [
+    "Paired pressure/RAM/swap/disk guards and postflight",
+    "Original1s observer/4s probe/absolute native deadline",
+    "UID/PID/start/executable/output/descendant identity and before-signal recheck",
+    "Source159/fixture175/cached57/header80/unsigned40 fences",
+    "Actual generation RESULT/UUID/strict closure and exact3generated project files before/after build",
+    "Original four simulator signing flags and Swift6/arm64 compiler args",
+    "No numerical process admission gate"
+  ],
+  "predecessorsToPreserve": [
+    "xcode-derived unsigned40",
+    "xcode-runtime-packaging01 failure",
+    "xcode-runtime-packaging02 signed42 and all original raw logs/receipts",
+    "fixture-runtime-packaging02 and accepted46c/3outputs",
+    "all original cached source/modules/resource bundles"
+  ],
+  "sequence": [
+    "Review this source-only successor",
+    "Separately admit absent namespace staging plus original XcodeGen30",
+    "Review actual generated files/receipt/closure",
+    "Bind actual result and admit original signed build180 if fresh capacity fits",
+    "Review actual nested signatures/resources/XCTest closure; runtime19 remains separate"
+  ],
+  "openLimits": [
+    "Public swift-build780625 source is not claimed binary-identical to installed Xcode27.2.",
+    "Original source construction test for opt-in is macOS; iOS actual outcome remains pending.",
+    "Predecessor missing injection file is not called a runtime failure; no original test-preparation behavior has been observed.",
+    "No test/boot/install/manual codesign/Apple-library copy is authorized or performed."
+  ]
+}

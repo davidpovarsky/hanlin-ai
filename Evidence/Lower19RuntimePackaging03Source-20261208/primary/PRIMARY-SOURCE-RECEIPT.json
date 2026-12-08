@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T08:41:02.465556+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "OFFICIAL_SOURCE_READ_NO_NATIVE",
+  "transport": "Authenticated original GitHub connector search/fetch; exact commit and Git blob hash verified",
+  "repository": "swiftlang/swift-build",
+  "commit": "780625808918e4384ed16ea091954dd2364d5397",
+  "files": [
+    {
+      "name": "XCTestProductTypeTaskProducer.swift",
+      "path": "Sources/SWBTaskConstruction/TaskProducers/OtherTaskProducers/XCTestProductTypeTaskProducer.swift",
+      "blobSHA1": "f8c5f77ab7e0210bf41a6ec86d942a59615453dc",
+      "repository": "swiftlang/swift-build",
+      "commit": "780625808918e4384ed16ea091954dd2364d5397",
+      "url": "https://github.com/swiftlang/swift-build/blob/780625808918e4384ed16ea091954dd2364d5397/Sources/SWBTaskConstruction/TaskProducers/OtherTaskProducers/XCTestProductTypeTaskProducer.swift",
+      "localPath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal/primary/XCTestProductTypeTaskProducer.swift",
+      "bytes": 29515,
+      "sha256": "1f16aa33115b530b7da791a10b522e5c7e0c239d3897726d6649863ea18fe56f"
+    },
+    {
+      "name": "UnitTestTaskConstructionTests.swift",
+      "path": "Tests/SWBTaskConstructionTests/UnitTestTaskConstructionTests.swift",
+      "blobSHA1": "a2635afe962649fb9bfed73206f83d7b625345f0",
+      "repository": "swiftlang/swift-build",
+      "commit": "780625808918e4384ed16ea091954dd2364d5397",
+      "url": "https://github.com/swiftlang/swift-build/blob/780625808918e4384ed16ea091954dd2364d5397/Tests/SWBTaskConstructionTests/UnitTestTaskConstructionTests.swift",
+      "localPath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal/primary/UnitTestTaskConstructionTests.swift",
+      "bytes": 295363,
+      "sha256": "7e61693598e1e271c441a999bc1787408cbe4574fbabaefd9ea901ff4be59955"
+    },
+    {
+      "name": "ProductPlan.swift",
+      "path": "Sources/SWBTaskConstruction/ProductPlanning/ProductPlan.swift",
+      "blobSHA1": "38164cf9e48cd0a5948f0cc5f9c764b5ccd0cceb",
+      "repository": "swiftlang/swift-build",
+      "commit": "780625808918e4384ed16ea091954dd2364d5397",
+      "url": "https://github.com/swiftlang/swift-build/blob/780625808918e4384ed16ea091954dd2364d5397/Sources/SWBTaskConstruction/ProductPlanning/ProductPlan.swift",
+      "localPath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-source-proposal/primary/ProductPlan.swift",
+      "bytes": 112579,
+      "sha256": "607ef2637743fa6cd95b9fafadb4b0b24119a63a8e986998c60f1ae79c5a1bab"
+    }
+  ],
+  "anchors": {
+    "XCTestProductTypeTaskProducer.swift": [
+      {
+        "lines": [
+          323,
+          347
+        ],
+        "meaning": "Original platform libraries plus SwiftTesting and platform extension additions."
+      },
+      {
+        "lines": [
+          388,
+          428
+        ],
+        "meaning": "Six XCTest framework names; libXCTestSwiftSupport; BundleInject included for host."
+      },
+      {
+        "lines": [
+          436,
+          478
+        ],
+        "meaning": "Host build tasks copy via original copy/sign helper unless skip flag or deployment location."
+      }
+    ],
+    "UnitTestTaskConstructionTests.swift": [
+      {
+        "lines": [
+          964,
+          1003
+        ],
+        "meaning": "Original macOS task construction test explicitly opts into copies with SKIP_COPYING_TEST_FRAMEWORKS=NO; comments say copying no longer default."
+      }
+    ],
+    "ProductPlan.swift": [
+      {
+        "lines": [
+          406,
+          457
+        ],
+        "meaning": "Original TEST_HOST path maps hosted target to executable product."
+      }
+    ]
+  },
+  "actualFrozenBuild": {
+    "nativeLogSHA256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595",
+    "hostSkipFlag": {
+      "line": 1080,
+      "value": "YES"
+    },
+    "hostDeploymentLocation": {
+      "line": 735,
+      "value": "NO"
+    },
+    "descriptorSHA256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50",
+    "IsAppHostedTestBundle": true
+  },
+  "limits": [
+    "Public source commit is not claimed byte-identical to the installed Xcode27.2 build service.",
+    "The cited construction test is macOS; no iOS native result is inferred.",
+    "Current missing library is not a runtime failure. Original test-preparation copy timing remains unproven.",
+    "Any proposed host opt-in requires source review and new native admission; no manual signing or library copy."
+  ],
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0
+}
