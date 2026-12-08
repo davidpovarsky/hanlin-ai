@@ -38,6 +38,31 @@ public final class MessageOpenUIStateStore {
     public private(set) var revision: UInt64 = 0
     @ObservationIgnored public var onChange: (@MainActor (MessagePresentationSnapshot) -> Void)?
 
+    /// Ephemeral, allowlisted rendered text only. No tool state or wire source
+    /// is exported. Matching the original part prevents stale copy after edits.
+    @ObservationIgnored private var clipboardParts: [String: (MessageRichPart, String)] = [:]
+
+    package func recordRenderedClipboardText(_ text: String, part: MessageRichPart) {
+        guard part.identity == identity, part.isComplete, !text.isEmpty,
+              text.utf8.count <= 131_072 else { return }
+        guard clipboardParts[part.id] != nil || clipboardParts.count < 48 else { return }
+        clipboardParts[part.id] = (part, text)
+    }
+
+    public func renderedClipboardText(for parts: [MessageRichPart]) -> [String: String] {
+        var result: [String: String] = [:]
+        for part in parts where part.identity == identity && part.isComplete {
+            guard case .openUI = part.payload else { continue }
+            let matches = clipboardParts.values.filter { stored, _ in
+                stored.identity == part.identity && stored.payload == part.payload
+                    && (stored.id == part.id || stored.id.hasSuffix("/" + part.id))
+            }
+            // Ambiguous projections never guess which displayed block was copied.
+            if matches.count == 1 { result[part.id] = matches[0].1 }
+        }
+        return result
+    }
+
     public init(snapshot: MessagePresentationSnapshot) {
         self.identity = snapshot.identity; self.profile = snapshot.profile
         self.values = snapshot.values; self.expandedActivityIDs = snapshot.expandedActivityIDs

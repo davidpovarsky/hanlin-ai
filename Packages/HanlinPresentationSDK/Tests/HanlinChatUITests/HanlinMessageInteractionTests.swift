@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 import Testing
 @testable import HanlinChatUI
+import HanlinPresentationKit
 
 @Suite("Shared original message preview geometry")
 struct HanlinMessagePreviewMetricsTests {
@@ -232,6 +233,102 @@ struct HanlinSendGeometryTests {
         #expect(HanlinSendGeometry.frame(from: source, to: destination, progress: 0.5) ==
             CGRect(x: 110, y: 350, width: 180, height: 38))
         #expect(HanlinSendGeometry.frame(from: source, to: destination, progress: 2) == destination)
+    }
+}
+#endif
+
+#if canImport(UIKit)
+@MainActor
+@Suite("Rendered clipboard and immutable message quote")
+struct HanlinQuoteAndClipboardTests {
+    private let identity = PresentationMessageIdentity(appID: "test",
+        conversationID: UUID(), messageID: UUID())
+
+    @Test func quoteOwnsAnExactSnapshotAndCannotCrossConversation() throws {
+        let original = "שלום 👩🏽‍💻 עולם"
+        let range = (original as NSString).range(of: "👩🏽‍💻")
+        let quote = try #require(HanlinMessageQuote(conversationID: identity.conversationID,
+            messageID: identity.messageID, text: "👩🏽‍💻", sourceBlockID: "block",
+            renderedText: original, range: range))
+        #expect(quote.hasExactRenderedRange)
+        #expect(HanlinMessageQuote(conversationID: identity.conversationID,
+            messageID: identity.messageID, text: "bad", renderedText: original,
+            range: NSRange(location: range.location + 1, length: 1)) == nil)
+        #expect(try JSONDecoder().decode(HanlinMessageQuote.self,
+            from: JSONEncoder().encode(quote)) == quote)
+        let draft = HanlinComposerDraft(text: "Explain")
+        #expect(draft.attachQuote(quote))
+        #expect(!draft.attachQuote(quote))
+        let captured = draft.quoteSnapshot
+        draft.requestQuoteNavigation(quote)
+        #expect(draft.quoteNavigationRequest?.quote == quote)
+        draft.clearQuotes()
+        #expect(captured == [quote])
+        #expect(draft.text == "Explain")
+        #expect(HanlinMessageQuote.contextualizedPrompt("Explain", quotes: captured,
+            conversationID: UUID()) == "Explain")
+        #expect(HanlinMessageQuote.contextualizedPrompt("Explain", quotes: captured,
+            conversationID: identity.conversationID).contains("👩🏽‍💻"))
+    }
+
+    @Test func renderedCopyKeepsSemanticFormattingButNeverRawPrograms() async {
+        let source = """
+        # כותרת
+
+        **Bold** and *italic*
+
+        1. First
+        2. Second
+
+        | Name | Value |
+        | --- | --- |
+        | Alpha | 42 |
+
+        ```swift
+        let a = 42
+        ```
+
+        ```openui-lang renderTarget=swiftui
+        root = Secret("not clipboard")
+        ```
+        """
+        let result = await HanlinRenderedMessageClipboard.payload(markdown: source, identity: identity)
+        #expect(result.plainText.contains("כותרת"))
+        #expect(result.plainText.contains("Bold and italic"))
+        #expect(result.plainText.contains("1. First"))
+        #expect(result.plainText.contains("let a = 42"))
+        #expect(result.html.contains("<h1>"))
+        #expect(result.html.contains("<strong>Bold</strong>"))
+        #expect(result.html.contains("<em>italic</em>"))
+        #expect(result.html.contains("<table"))
+        #expect(result.html.contains("<pre><code>"))
+        #expect(!result.plainText.contains("**"))
+        #expect(!result.plainText.contains("not clipboard"))
+        #expect(!result.html.contains("not clipboard"))
+    }
+
+    @Test func renderedRichPartsMaintainOrderAndExcludeProgram() async {
+        let source = "Before\n\n```openui-lang renderTarget=swiftui\nroot = Secret()\n```\n\nAfter"
+        let parts = OpenUIInlineParts.split(source, identity: identity, catalogs: [], isStreaming: false)
+        let rich = parts.first { if case .openUI = $0.payload { return true }; return false }
+        #expect(rich != nil)
+        guard let rich else { return }
+        let result = await HanlinRenderedMessageClipboard.payload(parts: parts,
+            renderedRichText: [rich.id: "Displayed value: 42"])
+        #expect(result.plainText == "Before\n\nDisplayed value: 42\n\nAfter")
+        #expect(!result.html.contains("Secret()"))
+        let selection = HanlinRenderedMessageClipboard.selection("**literal** <&>")
+        #expect(selection.plainText == "**literal** <&>")
+        #expect(selection.html.contains("&lt;&amp;&gt;"))
+    }
+
+    @Test func quoteOnlyAppearsInAssistantMenu() {
+        var count = 0
+        let actions = HanlinMessageActions(quote: { count += 1 })
+        #expect(actions.userMenu.isEmpty)
+        #expect(actions.assistantMenu().map(\.id) == ["quote"])
+        actions.assistantMenu().first?.perform()
+        #expect(count == 1)
     }
 }
 #endif

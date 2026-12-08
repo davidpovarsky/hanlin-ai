@@ -56,26 +56,27 @@ public struct HanlinMessageActionBar: View {
             // 复制按钮
             if let copy = actions.copy {
             Button(action: copy) {
-                Image(systemName: isCopy ? "checkmark.circle" : "square.on.square")
+                HanlinCopyFeedbackGlyph(isCopied: isCopy, allowsAnimation: animationScope.allowsAnimation)
                     .font(HanlinTypography.fixed(size: size_15, weight: .medium))
-                    .foregroundColor(isCopy ? Color.hanlinHLGreen : .secondary)
                     .frame(width: size_24, height: size_24)
-                    .clipShape(Circle())
-                    .modifier(MessageActionScale(scale: isCopy ? 1.2 : 1.0,
-                        allowsAnimation: animationScope.allowsAnimation, targetScale: isCopy ? 1.2 : 1.0))
-                    .animation(scopedAnimation(.spring(response: 0.3, dampingFraction: 0.7)), value: isCopy)
             }
-            .buttonStyle(PlainButtonStyle())
+            .buttonStyle(.plain)
+            .accessibilityLabel(HanlinQuoteCopyStrings.copy)
+            .accessibilityValue(isCopy ? HanlinQuoteCopyStrings.copied : "")
             .accessibilityIdentifier("hanlin-action-copy")
             .modifier(HanlinFeedbackModifier(.success, trigger: isSuccess))
-
-            if isCopy {
-                Text("已复制", bundle: HanlinLocalization.bundle)
-                    .font(HanlinTypography.fixed(size: size_12, weight: .medium))
-                    .foregroundColor(.hanlinHLGreen)
-                    .transition(.opacity.combined(with: .move(edge: .leading)))
             }
 
+            if let quote = actions.quote {
+                Button(action: quote) {
+                    Image(systemName: "quote.bubble")
+                        .font(HanlinTypography.fixed(size: size_15, weight: .medium))
+                        .frame(width: size_24, height: size_24)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(HanlinQuoteCopyStrings.quote)
+                .accessibilityIdentifier("hanlin-action-quote")
             }
 
             // 选择文本
@@ -235,7 +236,7 @@ public struct HanlinMessageActionBar: View {
         .padding(.leading, 5)
         .animation(
             scopedAnimation(.spring(response: 0.8, dampingFraction: 0.9, blendDuration: 0.5)),
-            value: [isPersonallySaved, isTranslating, isCopy, isSpeechPreparing]
+            value: [isPersonallySaved, isTranslating, isSpeechPreparing]
         )
         .transaction { transaction in
             if !animationScope.allowsAnimation {

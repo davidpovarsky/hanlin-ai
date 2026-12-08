@@ -1,6 +1,7 @@
 import HanlinLocalization
 import HanlinHostContracts
 import Foundation
+import HanlinPresentationKit
 import SwiftData
 
 /// The original ChatView's stream-to-row projection, shared by the mounted UI
@@ -557,9 +558,15 @@ final class HanlinConversationStreamProjection {
         try save()
     }
 
-    static func requestMessages(from messages: [ChatMessages], limit: Int) -> [RequestMessage] {
+    static func requestMessages(from messages: [ChatMessages], limit: Int,
+                                conversationID: UUID? = nil) -> [RequestMessage] {
         messages.suffix(limit < 0 ? 999 : limit).map { chat in
-            RequestMessage(role: chat.role ?? "system", text: HanlinComposerCapabilities.messageText(for: chat),
+            let baseText = HanlinComposerCapabilities.messageText(for: chat)
+            let scope = conversationID ?? chat.record?.id
+            let text = chat.role == "user" && scope != nil
+                ? HanlinMessageQuote.contextualizedPrompt(baseText, quotes: chat.replyQuotes, conversationID: scope)
+                : baseText
+            return RequestMessage(role: chat.role ?? "system", text: text,
                 images: chat.imageArray.isEmpty ? nil : chat.imageArray,
                 imageText: chat.images_text ?? "",
                 document: chat.documentURLs?.isEmpty == false ? chat.documentURLs : nil,

@@ -25,6 +25,7 @@ struct ChatMarkdownView: View {
     var allowsRemoteImages = true
     @Environment(\.hanlinMessageCitations) private var citations
     @Environment(\.chatExcerptSource) private var source
+    @Environment(\.chatAttachReplyQuote) private var attachReplyQuote
     @Environment(\.chatSourceDestination) private var destination
     @Environment(\.chatMarkdownSelectionActivity) private var selectionActivity
     @Environment(\.chatMarkdownDidRender) private var markdownDidRender
@@ -76,9 +77,12 @@ struct ChatMarkdownView: View {
     }
 
     private var selectionActionHandler: @MainActor @Sendable (String, MarkdownTextSelection) -> Void {
-        { [savePersonal = scopedSavePersonal, saveKnowledge] actionID, selection in
+        { [savePersonal = scopedSavePersonal, saveKnowledge, reply = scopedReplyQuote] actionID, selection in
             if actionID == "hanlin.savePersonal" {
                 savePersonal?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
+                    range: selection.range, sourceBlockID: selection.sourceBlockID))
+            } else if actionID == "hanlin.quote" {
+                reply?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
                     range: selection.range, sourceBlockID: selection.sourceBlockID))
             } else if actionID == "hanlin.saveKnowledge" {
                 saveKnowledge?(selection.text)
@@ -159,8 +163,24 @@ struct ChatMarkdownView: View {
         }
     }
 
+    private var scopedReplyQuote: (@MainActor @Sendable (ChatTextQuote) -> Void)? {
+        guard let attachReplyQuote, messageText != nil || documentSelectionMode else { return nil }
+        let prefix: String
+        if documentSelectionMode { prefix = "hanlin-message:" }
+        else if documentParts == nil, let selectionPartID { prefix = "hanlin-part:\(selectionPartID.uuidString):" }
+        else { prefix = "" }
+        return { selection in
+            attachReplyQuote(selection.text, .init(text: selection.text, renderedText: selection.renderedText,
+                range: selection.range, sourceBlockID: selection.sourceBlockID.map { prefix + $0 }))
+        }
+    }
+
     private var contextMenuItems: [TextContextMenuItem] {
         var items: [TextContextMenuItem] = []
+        if scopedReplyQuote != nil {
+            items.append(TextContextMenuItem(id: "hanlin.quote", title: HanlinQuoteCopyStrings.quote,
+                image: UIImage(systemName: "quote.bubble")))
+        }
         if savePersonal != nil { items.append(TextContextMenuItem(id: "hanlin.savePersonal", title: String(localized: "Save for myself", bundle: HanlinLocalization.bundle), image: UIImage(systemName: "bookmark"))) }
         if saveKnowledge != nil { items.append(TextContextMenuItem(id: "hanlin.saveKnowledge", title: String(localized: "Save to knowledge", bundle: HanlinLocalization.bundle), image: UIImage(systemName: "backpack"))) }
         return items

@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 import SwiftData
 import SwiftUI
+import HanlinPresentationKit
 
 /// A personal bookmark, deliberately independent of KnowledgeRecords and agent memory.
 /// Scalar source IDs keep the snapshot after the original conversation is deleted.
@@ -112,6 +113,7 @@ struct ChatExcerptSource: Sendable {
 
 extension EnvironmentValues {
     @Entry var chatExcerptSource: ChatExcerptSource? = nil
+    @Entry var chatAttachReplyQuote: (@MainActor @Sendable (String, ChatTextQuote?) -> Void)? = nil
     @Entry var chatSourceDestination: ChatSourceDestination? = nil
     @Entry var chatOpenSavedSource: (@MainActor (ChatRecords, ChatSourceDestination) -> Void)? = nil
     @Entry var chatMarkdownSelectionActivity: (@MainActor @Sendable (UUID, Bool) -> Void)? = nil
@@ -147,6 +149,20 @@ struct ChatSourceDestination: Sendable, Equatable, Identifiable {
     enum Surface {
         case original
         case translation
+    }
+
+    init(replyQuote: HanlinMessageQuote, markdown: String) {
+        chatRecordID = replyQuote.conversationID
+        messageID = replyQuote.messageID
+        quote = replyQuote.text
+        sourceDigest = ChatSavedExcerpt.digest(markdown)
+        prefix = ""
+        suffix = ""
+        if let rendered = replyQuote.renderedText, let range = replyQuote.range {
+            let candidate = ChatTextQuote(text: replyQuote.text, renderedText: rendered,
+                range: range, sourceBlockID: replyQuote.sourceBlockID)
+            selection = candidate.isExactRenderedRange ? candidate : nil
+        } else { selection = nil }
     }
 
     init?(excerpt: ChatSavedExcerpt) {

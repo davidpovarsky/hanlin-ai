@@ -14,7 +14,7 @@ public final class HanlinMessageCopyFeedback {
     @ObservationIgnored private var generation = UUID()
     @ObservationIgnored private var resetTask: Task<Void, Never>?
 
-    public nonisolated init(resetDelay: Duration = .seconds(3)) {
+    public nonisolated init(resetDelay: Duration = .milliseconds(1400)) {
         self.resetDelay = max(.zero, resetDelay)
     }
 

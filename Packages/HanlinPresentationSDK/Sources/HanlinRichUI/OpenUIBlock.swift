@@ -130,6 +130,12 @@ public struct OpenUIBlock: View {
                     // read-only projection retires the invisible evaluator.
                     if target == .swiftui, let tree = settled ?? runtime.visibleTree(for: part, state: state, configuration: configuration) {
                         NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
+                            .onChange(of: settled, initial: true) { _, finalTree in
+                                if let finalTree, HanlinEditorialProjectionCache.isInert(finalTree) {
+                                    state.recordRenderedClipboardText(
+                                        NativeOpenUINode.renderedClipboardText(finalTree), part: part)
+                                }
+                            }
                     }
                     if settled == nil && target == .react {
                         webRuntime(program: program, target: target)
@@ -646,6 +652,14 @@ private struct OpenUIWebRuntime {
                             parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
                             parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
                         }
+                    }
+                    if parent.target == .swiftui, parent.part.isComplete,
+                       sourcePart == parent.part, sourceState == ObjectIdentifier(parent.state),
+                       body["updateSequence"] as? Int == updateSequence,
+                       body["complete"] as? Bool == true, body["valid"] as? Bool == true,
+                       body["readOnly"] as? Bool == true, HanlinEditorialProjectionCache.isInert(tree) {
+                        parent.state.recordRenderedClipboardText(
+                            NativeOpenUINode.renderedClipboardText(tree), part: parent.part)
                     }
                     // Capture only a current, completed, inert projection. Do
                     // not retain pending/interactive/failed/other-owner trees.
