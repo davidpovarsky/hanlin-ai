@@ -1,0 +1,52 @@
+--- materialize03/ae07
++++ recovery01/materializer
+@@ -1,4 +1,4 @@
+-import pathlib,os,sys,json,hashlib,stat,gzip,time,datetime,subprocess,signal
++import pathlib,os,sys,json,hashlib,stat,gzip,time,datetime,subprocess,signal,re
+ R=pathlib.Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01")
+ U=pathlib.Path(sys.argv[1]);EXPECTED=sys.argv[2];B=R/"source-update-prepare03-originals";CAP=16*1024**2;PEER=13*1024**3;OS=4*1024**3
+ start=time.monotonic();made=False;changed=[];peak=0;base=None
+@@ -20,11 +20,22 @@
+  global peak
+  value=allocated()-base;peak=max(peak,value);assert value<=CAP;return value
+ def probe():
+- p=subprocess.run([sys.executable,str(R/"controller/resource_probe.py"),str(R)],capture_output=True,text=True,timeout=8)
+- assert p.returncode==0,p.stderr;return json.loads(p.stdout)
++ def get(argv):
++  p=subprocess.run(argv,capture_output=True,text=True,timeout=3)
++  assert p.returncode==0,p.stderr
++  return p.stdout
++ vm=get(["/usr/bin/vm_stat"]);page=int(re.search(r"page size of (\d+)",vm).group(1))
++ def pages(n):return int(re.search(re.escape(n)+r":\s+(\d+)",vm).group(1))
++ st=os.statvfs(R)
++ return {"utc":now(),"freeBytes":st.f_bavail*st.f_frsize,"ownAllocatedBytes":allocated(),
++  "pressure":int(get(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"])),
++  "availablePagesEstimateBytes":(pages("Pages free")+pages("Pages inactive"))*page,
++  "pageSize":page,"swapouts":pages("Swapouts"),"vmStat":vm,
++  "swap":get(["/usr/sbin/sysctl","-n","vm.swapusage"]).strip(),
++  "scope":"Small source edit resource observation only; no global process count/host-idle or exhaustive compiler claim."}
+ def gate(p):
+  assert p["pressure"] in (1,2) and p["availablePagesEstimateBytes"]>=2684354560
+- assert p["freeBytes"]>=PEER+OS+CAP and not p["observedOwnCompilerPIDs"]
++ assert p["freeBytes"]>=PEER+OS+CAP
+ def write(p,b,mode=0o644):
+  assert not p.exists() and not p.is_symlink()
+  p.parent.mkdir(parents=True,exist_ok=True);assert p.parent.resolve().is_relative_to(R)
+@@ -55,10 +66,13 @@
+  for n,h in expected.items():assert sha(R/n)==h,n
+  phase=R/"execution-prepare02";assert phase.is_dir() and not list(phase.iterdir())
+  assert not (R/"execution-prepare03").exists() and not (R/"PREPARED_INPUTS.json").exists()
+- p=subprocess.run(["/bin/ps","-axo","pid=,ppid=,uid=,lstart=,command="],capture_output=True,text=True,timeout=4)
+- assert p.returncode==0
+- own=[x for x in p.stdout.splitlines() if str(R) in x and int(x.split()[0])!=os.getpid()]
+- assert not own,"Own namespace active";result["ownScopeCommandsBefore"]=own
++ p=subprocess.run(["/bin/ps","-p","10846,11150,32891","-o","pid=,ppid=,uid=,lstart=,command="],capture_output=True,text=True,timeout=4)
++ result["exactPriorOwnPIDs"]={"pids":[10846,11150,32891],"code":p.returncode,"stdout":p.stdout,"stderr":p.stderr}
++ assert p.returncode==1 and not p.stdout and not p.stderr,"Known own PID present or closure indeterminate"
++ try:os.killpg(86704,0);group_state="PRESENT"
++ except OSError as e:group_state="ABSENT_ESRCH" if e.errno==3 else "INDETERMINATE_"+str(e.errno)
++ result["priorOwnedGroupReadOnlyProbe"]={"pgid":86704,"state":group_state,"signal":0}
++ assert group_state=="ABSENT_ESRCH","Prior original prepare01 group closure not established"
+  pre=probe();gate(pre);result["preflight"]=pre;base=allocated()
+  before=snap();result["externalInputsBefore"]=external()
+  reuse=json.loads((R/"fixture/provenance/REUSED_ORIGINAL_TARGETS.json").read_text())

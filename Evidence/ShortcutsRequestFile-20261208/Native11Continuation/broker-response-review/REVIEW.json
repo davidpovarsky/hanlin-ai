@@ -1,0 +1,70 @@
+{
+  "scope": "READ_ONLY_ORIGINAL_BROKER_OUTPUT_SCHEMA_BINDING_REVIEW",
+  "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-native-output-schema-3be487f3",
+  "sourceMutations": 0,
+  "nativeExecuted": false,
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "sha256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "sha256": "e06bb7c03e0a10845d7e82ac5cb1b818b604e7a453745f207e95d7c5beb31b9d"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    }
+  ],
+  "findings": [
+    "Original broker registrations contain capability+handler only. request captures a registration before authorization await, dispatches its handler, enforces response size, then audits success and returns without semantic schema validation.",
+    "HanlinAppDescriptor.actions already carries exact HanlinActionDescriptor.outputSchema. Nonthrowing constructor does not validate duplicates. validate() detects duplicateAction at998-1002; installed appDescriptor() invokes it at396 before returning.",
+    "HanlinMiniAppHost.registerFallbackRoutes lines108-121 is the existing action/route authority. Bind from this exact immutable action snapshot; never select latest action/schema at response time.",
+    "HanlinValue.canonicalJSONData is tagged persistence and is NOT the declared output-schema instance encoding. Existing native adapter uses output.jsonValue().canonicalJSONData(limits:.canonical). Binary64 restriction is specific to rich/JavaScript surfaces, not all native broker outputs.",
+    "Original HanlinSchemaValidation is a bounded offline plan with cancellation, original exact parser/schema compiler, empty external registry and complete-diagnostic requirement. Reuse this existing lean product; no validator implementation or plan store is required.",
+    "executeHeadlessAction resolves declaredAction synchronously1720-1725 before first await1731/1774. Exact expectedAction optional parameter comparison there is a narrow stale route/schema fence. Preserve existing cold NativeScript restore/activeGeneration check1801-1805.",
+    "Existing Expo/live NativeScript session paths rely on their original session lifecycle. Pre-await descriptor equality alone does not qualify later session/generation race behavior."
+  ],
+  "agreedNarrowDesign": [
+    "Root refinement supersedes initial once-at-registration plan suggestion: optional @Sendable response-validator FACTORY on captured RouteRegistration, plus @Sendable throwing validator; both defaults nil preserve old registration calls.",
+    "Invoke factory after original authorization and cancellation check but before handler side effects. Factory captures original schema and compiles a fresh existing plan per invocation. Do not capture Result<CancellationError> during refresh or introduce shared mutable plan cache.",
+    "Invoke returned validator after original response-size bound and before success audit/response, preserving cancellation and original requestID.",
+    "Host conversion uses plain original jsonValue().canonicalJSONData(limits:.canonical); JSON-native data without representable projection must fail honestly when a declared schema requires JSON.",
+    "Append expectedAction: HanlinActionDescriptor? = nil to original headless execution and compare full equality with declaredAction before first await. Existing routeNotFound can represent a no-longer-matching registered route without a new error taxonomy. Do not delete existing generation checks.",
+    "MiniAppCore retains only HanlinPlatformContracts dependency; upper host imports existing HanlinSchemaValidation lean product. No HanlinAgentCore/AI runtime dependency is added to the core.",
+    "Keep original handler timeout scope explicit; source review does not establish new wall-clock budget coverage for schema compilation/validation."
+  ],
+  "suggestedMeaningfulGates": [
+    "Nil factory retains legacy successful native response and original requestID/limits.",
+    "Unauthorized request never calls factory or handler.",
+    "Factory/schema compilation failure prevents original handler side effects; exact failure is asserted.",
+    "Invalid response fails before success audit/return; valid exact Int64 response is validated using plain JSON.",
+    "Response-size refusal occurs before validator and preserves existing error behavior.",
+    "Cancellation while factory/validation runs remains cancellation; a cancelled refresh/request cannot permanently poison later registration.",
+    "Replacing the route while an invocation is suspended cannot pair old handler with new schema; captures stay coherent.",
+    "Declared action/schema/handler mismatch is rejected before headless runtime side effects; existing cold generation fence remains exercised."
+  ],
+  "status": "SOURCE_REVIEW_ONLY_NO_NATIVE_OR_PRODUCT_PASS"
+}

@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c407f1a8f2934e5a80f1e95d747f1ecb/script.py",
+    "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/prepare03-control-5500d8d3.json.gz",
+    "5500d8d3745387f2fefe44aba448313d31d5f7baf90be3c72dbe4404a5f5643b"
+  ],
+  "output": "{\"scope\": \"PREPARE03_TWO_CONTROL_FILES_ONLY\", \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"owner\": \"/root/miniapps_share\", \"startedAtUTC\": \"2026-12-08T03:34:29.723219+00:00\", \"pid\": 32891, \"packetSHA256\": \"5500d8d3745387f2fefe44aba448313d31d5f7baf90be3c72dbe4404a5f5643b\", \"peerReserveBytes\": 13958643712, \"peerScope\": \"Prospective13GiB conservative floor; actual HQ18 old23GiB reservation released, unadmitted24 excluded.\", \"stageGrowthCapBytes\": 16777216, \"prepareChildStarted\": false, \"nativeBuildAuthorized\": false, \"testsExecuted\": 0, \"deviceAction\": false, \"status\": \"SOURCE_UPDATE_FAILED_OR_BLOCKED\", \"error\": \"TimeoutExpired: Command '['/bin/ps', '-axo', 'pid=,ppid=,uid=,lstart=,command=']' timed out after 4 seconds\", \"finishedAtUTC\": \"2026-12-08T03:34:39.308536+00:00\", \"elapsedSeconds\": 9.585653791, \"changedFiles\": [], \"peakObservedGrowthBytes\": 0}",
+  "duration": 10.05,
+  "returncode": 1,
+  "hub_request_id": "hreq_78e9cc7aa17f4f15"
+}

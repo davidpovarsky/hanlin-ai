@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_08f86a15190f4efbac403281a0aadc89/script.py"
+  ],
+  "output": "{\"utc\": \"2026-12-08T03:18:27.725547+00:00\", \"probeCode\": 0, \"probe\": \"{\\\"utc\\\": \\\"2026-12-08T03:18:25.062702+00:00\\\", \\\"ownAllocatedBytes\\\": 105447424, \\\"ownFiles\\\": 723, \\\"concurrentDisappearedEntries\\\": 0, \\\"freeBytes\\\": 44718628864, \\\"pressure\\\": 2, \\\"swap\\\": \\\"total = 6144.00M  used = 4435.44M  free = 1708.56M  (encrypted)\\\", \\\"swapouts\\\": 23508590, \\\"pageSize\\\": 16384, \\\"vmStat\\\": \\\"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\\\nPages free:                                    55534.\\\\nPages active:                                 159076.\\\\nPages inactive:                               142339.\\\\nPages speculative:                             14967.\\\\nPages throttled:                                   0.\\\\nPages wired down:                             342694.\\\\nPages purgeable:                                 319.\\\\n\\\\\\\"Translation faults\\\\\\\":                    24252154417.\\\\nPages copy-on-write:                       561213234.\\\\nPages zero filled:                       14807190765.\\\\nPages reactivated:                         941164209.\\\\nPages purged:                               61031710.\\\\nFile-backed pages:                            137373.\\\\nAnonymous pages:                              179009.\\\\nPages stored in compressor:                   889765.\\\\nPages occupied by compressor:                 300438.\\\\nDecompressions:                            979984034.\\\\nCompressions:                             1372369100.\\\\nPageins:                                   771129706.\\\\nPageouts:                                    3020709.\\\\nSwapins:                                    19330830.\\\\nSwapouts:                                   23508590.\\\\n\\\", \\\"uid\\\": 501, \\\"uidProcesses\\\": 2078, \\\"uidProcessLimit\\\": 2666, \\\"uidProcessHeadroom\\\": 588, \\\"ownGroupID\\\": null, \\\"ownGroupRSSBytes\\\": 0, \\\"ownGroupPIDs\\\": [], \\\"availablePagesEstimateBytes\\\": 3241951232, \\\"globalProcesses\\\": 2273, \\\"globalProcessLimit\\\": 4000, \\\"globalProcessHeadroom\\\": 1727, \\\"observedOwnCompilerPIDs\\\": [], \\\"observedOwnCompilerAndGroupRSSBytes\\\": 0, \\\"groupRSSScope\\\": \\\"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\\\"}\\n\", \"probeStderr\": \"\", \"ownCommandLines\": [], \"psCode\": 0, \"configSHA256\": \"75b812d0e465d9f0d69d7012c38d2871a41880dffcbdfa176ba485963993fcab\", \"fixtureSHA256\": \"737a8de6ee29ff4e12b85af258029dfa629e22889730e13145be5b6a9645b966\", \"preparedPresent\": false, \"prepare02Present\": false}",
+  "duration": 4.28,
+  "returncode": 0,
+  "_notice": "You have 35 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+}

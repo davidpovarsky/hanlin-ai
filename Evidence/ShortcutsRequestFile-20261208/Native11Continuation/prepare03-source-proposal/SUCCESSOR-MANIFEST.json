@@ -1,0 +1,29 @@
+{
+  "status": "SOURCE_ONLY_NOT_INSTALLED_NOT_EXECUTED",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "nativeBuildAuthorized": false,
+  "originalMemoryDiskTimePredicatesUnchanged": true,
+  "files": [
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 13640,
+      "sha256": "50195f2c818760e12ed2cd7d2f2f47bf17d1e9824ba0d41c27623b84173e42b1"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 2618,
+      "sha256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5"
+    },
+    {
+      "path": "PROPOSAL.md",
+      "bytes": 2186,
+      "sha256": "936c6af1a484a0f17c85a84e30dfea4a4a6cb65bfa7841b41cab6006d614b9d6"
+    },
+    {
+      "path": "CONTROLLER-DELTA.diff",
+      "bytes": 2549,
+      "sha256": "c55de48657058c0f93b324ddd1710370dadeb5b80c0002c826d2c73218bf5ad8"
+    }
+  ]
+}

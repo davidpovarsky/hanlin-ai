@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_51f249f5c4d0",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796700143.667808,
+    "started_at": "2026-12-08T03:22:23.713562+00:00",
+    "finished_at": "2026-12-08T03:22:24.559536+00:00",
+    "duration_s": 0.85,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 135,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"DISPATCH_REVIEWED_PREPARE02_ONLY\", \"utc\": \"2026-12-08T03:22:23.780492+00:00\", \"pid\": 11150, \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"peerReserveBytes\": 34359738368, \"nativeBuildAuthorized\": false, \"phaseBudgetSeconds\": 90}\nTraceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/run_phase.py\", line 60, in <module>\n    assert pre[\"freeBytes\"] >= (own_cap-pre[\"ownAllocatedBytes\"])+margin+args.peer_reserve_bytes\nAssertionError"
+  }
+}

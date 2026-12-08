@@ -1,0 +1,19 @@
+{
+  "scope": "PROSPECTIVE_REMAINING_ALLOCATION_NOT_ALL_ACTIVE",
+  "source": "Root authenticated owner inbox reconciliation",
+  "rootAuthorizedFloorBytes": 13958643712,
+  "componentsGiB": {
+    "lower19": 2,
+    "GSD": 4,
+    "VReader": 1,
+    "LorvexArtifactPairing": 1.5
+  },
+  "componentSumGiB": 8.5,
+  "conservativeMarginGiB": 4.5,
+  "excludeCompletedHQ18GiB": 23,
+  "excludeUnadmittedProposedHQGiB": 24,
+  "ownMaximumBytes": 4294967296,
+  "osMarginBytes": 4294967296,
+  "configMinimumUnchanged": true,
+  "noNativeRetryFromThisReceipt": true
+}

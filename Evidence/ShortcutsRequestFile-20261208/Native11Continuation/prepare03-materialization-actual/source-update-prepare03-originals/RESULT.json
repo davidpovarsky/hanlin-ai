@@ -1,0 +1,68 @@
+{
+  "scope": "PREPARE03_TWO_CONTROL_FILES_ONLY",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "owner": "/root/miniapps_share",
+  "startedAtUTC": "2026-12-08T03:37:53.034075+00:00",
+  "pid": 49675,
+  "packetSHA256": "5500d8d3745387f2fefe44aba448313d31d5f7baf90be3c72dbe4404a5f5643b",
+  "peerReserveBytes": 13958643712,
+  "peerScope": "Prospective13GiB conservative floor; actual HQ18 old23GiB reservation released, unadmitted24 excluded.",
+  "stageGrowthCapBytes": 16777216,
+  "prepareChildStarted": false,
+  "nativeBuildAuthorized": false,
+  "testsExecuted": 0,
+  "deviceAction": false,
+  "exactPriorOwnPIDs": {
+    "pids": [
+      10846,
+      11150,
+      32891
+    ],
+    "code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "priorOwnedGroupReadOnlyProbe": {
+    "pgid": 86704,
+    "state": "ABSENT_ESRCH",
+    "signal": 0
+  },
+  "preflight": {
+    "utc": "2026-12-08T03:37:53.045605+00:00",
+    "freeBytes": 35193274368,
+    "ownAllocatedBytes": 105730048,
+    "pressure": 2,
+    "availablePagesEstimateBytes": 3637133312,
+    "pageSize": 16384,
+    "swapouts": 23640362,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    66683.\nPages active:                                 150693.\nPages inactive:                               155310.\nPages speculative:                             14058.\nPages throttled:                                   0.\nPages wired down:                             342928.\nPages purgeable:                                 343.\n\"Translation faults\":                    24336672031.\nPages copy-on-write:                       567918966.\nPages zero filled:                       14836755394.\nPages reactivated:                         946317033.\nPages purged:                               61540697.\nFile-backed pages:                            178427.\nAnonymous pages:                              141634.\nPages stored in compressor:                   795619.\nPages occupied by compressor:                 285376.\nDecompressions:                            985686148.\nCompressions:                             1380806421.\nPageins:                                   775209432.\nPageouts:                                    3042883.\nSwapins:                                    19415924.\nSwapouts:                                   23640362.\n",
+    "swap": "total = 6144.00M  used = 5125.75M  free = 1018.25M  (encrypted)",
+    "scope": "Small source edit resource observation only; no global process count/host-idle or exhaustive compiler claim."
+  },
+  "externalInputsBefore": 80,
+  "externalInputsAfter": 80,
+  "postflight": {
+    "utc": "2026-12-08T03:37:53.488931+00:00",
+    "freeBytes": 35193077760,
+    "ownAllocatedBytes": 105893888,
+    "pressure": 2,
+    "availablePagesEstimateBytes": 3629498368,
+    "pageSize": 16384,
+    "swapouts": 23640362,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    58106.\nPages active:                                 151246.\nPages inactive:                               163421.\nPages speculative:                             14059.\nPages throttled:                                   0.\nPages wired down:                             342883.\nPages purgeable:                                 343.\n\"Translation faults\":                    24336686857.\nPages copy-on-write:                       567919814.\nPages zero filled:                       14836757843.\nPages reactivated:                         946317033.\nPages purged:                               61540697.\nFile-backed pages:                            186541.\nAnonymous pages:                              142185.\nPages stored in compressor:                   795442.\nPages occupied by compressor:                 285333.\nDecompressions:                            985686327.\nCompressions:                             1380806421.\nPageins:                                   775214621.\nPageouts:                                    3042883.\nSwapins:                                    19415924.\nSwapouts:                                   23640362.\n",
+    "swap": "total = 6144.00M  used = 5125.75M  free = 1018.25M  (encrypted)",
+    "scope": "Small source edit resource observation only; no global process count/host-idle or exhaustive compiler claim."
+  },
+  "allOtherFilesAnd32PartialCopiesUnchanged": true,
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "configSHA256": "6c2682b43e469466cba41be28be49d84eb5ca940ef61a657599c6bb9b4eea3b5",
+  "status": "CONTROL_SOURCE_MATERIALIZED_ONLY",
+  "finishedAtUTC": "2026-12-08T03:37:53.505967+00:00",
+  "elapsedSeconds": 0.471912334,
+  "changedFiles": [
+    "controller/run_phase.py",
+    "controller/RUN_CONFIG.json"
+  ],
+  "peakObservedGrowthBytes": 163840
+}
