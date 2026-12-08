@@ -1,0 +1,15 @@
+{
+  "schema": "hanlin.original-native-driver-control/1",
+  "manufacturer_base": "9367b7b9a2f875b3410f5b07b943477204261e36",
+  "source_revision": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+  "issue": "APPLICATION_EXTENSION_API_ONLY adds Clang-only -fapplication-extension to Xcode27.2 aggregate Swift linker",
+  "fix": "Compiler-specific C/C++/Swift flags in original RNTarget factory; unchanged original build command; retained linker application_extension",
+  "regular_targets": 70,
+  "compiler_control_receipt_sha256": "9ab40e1f9d9dc2e8ead0cecb2fabf32f442168ba0533f8a3a5ab999ff3861463",
+  "negative_controls": {
+    "Swift UIApplication.shared": "REJECTED_WITH_EXTENSION_FLAG",
+    "ObjectiveC UIApplication.sharedApplication": "REJECTED_WITH_EXTENSION_FLAG"
+  },
+  "ordinary_application_controls": "BOTH_COMPILE",
+  "native_qualification": "PENDING"
+}

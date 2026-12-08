@@ -13,35 +13,27 @@
   },
   "source_transforms": [
     {
-      "path": "packages/react-native/scripts/ios-prebuild/build.js",
-      "beforeSHA256": "5c1ad50fc595d45a6f4ed64e885058b12bf01c8bd92058008f0da1f9edcda1b4",
-      "afterSHA256": "b65105c1778d4a4e519ad1e93ffbcbdc44e4efe4ed12275841f415307d17051d",
-      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "84901e345f9b448393f47ea7b016c0541702e583e83a09066c5437fae689b199",
-      "change": "Pass application-extension API checking through the original SwiftPM React native command. All original configuration, optimization, interface, source graph and compose checks remain."
-    },
-    {
       "path": "packages/react-native/React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm",
       "beforeSHA256": "3612cca094b7513cc61cb2ffdae58f10a13570fc0eb03de1e2bffce18d9f3373",
       "afterSHA256": "270d9801d27ed0ee63fa05bcf040e8fe013f848328e0277a847b9d9ce75991e2",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "84901e345f9b448393f47ea7b016c0541702e583e83a09066c5437fae689b199",
+      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52",
       "change": "Use the unchanged documented RCTSharedApplication helper in the one Fabric scroll action. Normal application behavior remains; app extensions receive nil, as in the original supported helper."
     },
     {
       "path": "packages/react-native/Package.swift",
       "beforeSHA256": "dfa0fc3bf5415fb88d198928a41dbcfc502c81f42000f12fc9b5a3eebe0b2284",
-      "afterSHA256": "bfb15c785c9eb1aab7b5972eb9143f635e8508faae8abf62b7f0b582196c6d96",
+      "afterSHA256": "3b64807fc798147def355574980dfd8c3c563a076c0bc6419d0f766ce0a50e26",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "84901e345f9b448393f47ea7b016c0541702e583e83a09066c5437fae689b199",
-      "change": "Pass the application-extension linker assertion through the original RNTarget linkerSettings factory to the synthetic dynamic React product, preserving all original linked frameworks and target graph."
+      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52",
+      "change": "Route original RNTarget C, C++, Objective-C and Swift application-extension availability checks through their own compiler settings. Preserve the original RNTarget application-extension linker assertion, original target graph and all original linked frameworks. Avoid Xcode global APPLICATION_EXTENSION_API_ONLY injecting a Clang-only flag into the Swift link driver."
     },
     {
       "path": "packages/react-native/React/DevSupport/RCTFrameTimingsObserver.mm",
       "beforeSHA256": "5536c6ba6385ce7db0761dee1012345da5c29c5a1f8c4dfa517b91b87b54c830",
       "afterSHA256": "df191e0678f107974f4e5a49211811071caec1b01036470c279271ba8b229a04",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
-      "patchSHA256": "84901e345f9b448393f47ea7b016c0541702e583e83a09066c5437fae689b199",
+      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52",
       "change": "Use the unchanged original RCTSharedApplication helper for frame-timing window lookup. Ordinary applications retain the same connected-scenes traversal; app extensions receive nil and follow the existing no-window fallback. The original observer, capture logic, target graph and extension API checking remain enabled."
     },
     {
@@ -50,7 +42,7 @@
       "afterSHA256": "68c3f40795250cff13bfa45a2d3ca490fad63af154c6e3d4103dfaa05afdc80c",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
       "change": "Use the unchanged original RCTSharedApplication helper for the existing foreground-transition frame-skip check. The iOS-only import preserves the macOS branch. Ordinary apps retain the same inactive-state condition; extensions have no application singleton and do not incorrectly suppress display-link ticks. No animation callback, clock, target, ownership or extension check is removed.",
-      "patchSHA256": "84901e345f9b448393f47ea7b016c0541702e583e83a09066c5437fae689b199"
+      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52"
     },
     {
       "path": "packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTHost.mm",
@@ -58,7 +50,7 @@
       "afterSHA256": "1d2e1cb5e1728079224f75ffe86eb689db3a29ce8bcd73caa3a74398d0b6300c",
       "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-extension-safe.patch",
       "change": "Use the already imported original RCTSharedApplication helper in the debugger screenshot scene traversal, matching the existing onSetEmulatedMedia method in this same file. Ordinary app scene lookup is unchanged; extensions follow the existing no-window/nullopt path. All debugger conditions, screenshot body and target graph remain.",
-      "patchSHA256": "84901e345f9b448393f47ea7b016c0541702e583e83a09066c5437fae689b199"
+      "patchSHA256": "5cd420f7592e566c5445cb24ba9edfc9ca1ae6e08845829924b8f4e331b14f52"
     }
   ],
   "original_source_inputs": {
@@ -69,7 +61,8 @@
     "packages/react-native/scripts/ios-prebuild/cli.js": "913aefed836b1f4ba03d124cb70b68f6896a4d5a4a17451772fff32c2e228c1e",
     "packages/react-native/React/Base/RCTUtils.h": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9",
     "packages/react-native/React/Base/RCTUtils.mm": "f6214442bd03413c00eeea9c527b4c0968d6ee33b932e1df040630e9a279b0ca",
-    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc"
+    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc",
+    "packages/react-native/scripts/ios-prebuild/build.js": "5c1ad50fc595d45a6f4ed64e885058b12bf01c8bd92058008f0da1f9edcda1b4"
   },
   "command": [
     "node",
