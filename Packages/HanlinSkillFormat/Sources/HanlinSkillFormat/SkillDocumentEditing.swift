@@ -50,9 +50,21 @@ public extension SkillMarkdownDocument {
             let newBody = normalized.replacingOccurrences(of: "\n", with: String(decoding: newline, as: UTF8.self))
             // The UI operates on normalized instructions; retain the original leading/trailing
             // body line breaks when replacing its content.
-            let bytes = originalSource[bodyRange]
-            let leading = bytes.prefix(while: { $0 == 10 || $0 == 13 })
-            let trailing = bytes.dropFirst(leading.count).reversed().prefix(while: { $0 == 10 || $0 == 13 }).reversed()
+            let originalBody = body
+            let scalars = originalBody.unicodeScalars
+            let newlines = CharacterSet.newlines
+            var lower = scalars.startIndex
+            var upper = scalars.endIndex
+            while lower < upper, newlines.contains(scalars[lower]) {
+                scalars.formIndex(after: &lower)
+            }
+            while lower < upper {
+                let previous = scalars.index(before: upper)
+                guard newlines.contains(scalars[previous]) else { break }
+                upper = previous
+            }
+            let leading = originalBody.utf8[..<lower]
+            let trailing = originalBody.utf8[upper...]
             var replacement = Data(leading)
             if bodyRange.isEmpty, bodyRange.lowerBound > 0,
                ![10, 13].contains(originalSource[bodyRange.lowerBound - 1]) {

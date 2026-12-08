@@ -196,4 +196,69 @@ struct HanlinAgentCreationSummaryPrivacyTests {
         #expect(original.report.findings.isEmpty)
         #expect(original.report.canSave)
     }
+
+    @Test(arguments: ["nested-array", "second-workflow", "encoded-sensitive-key"])
+    func workflowDefaultCredentialsKeepOriginalSemanticKeys(_ shape: String) throws {
+        let credential = "fixture-workflow-natural-credential-41e8"
+        let echo = "Original label: " + credential
+        let nested: HanlinJSONValue
+        switch shape {
+        case "nested-array":
+            nested = .array([.object(["password": .string(credential)])])
+        case "second-workflow":
+            nested = .object(["password": .string(credential)])
+        case "encoded-sensitive-key":
+            nested = .object(["access%5Ftoken": .string(credential)])
+        default:
+            Issue.record("Unknown workflow default fixture")
+            return
+        }
+        var profile = HanlinAgentProfile(name: echo,
+            model: .init(provider: "fixture", modelID: echo))
+        profile.workflows = [.init(title: "Original workflow",
+            defaultInputs: ["settings": nested])]
+        if shape == "second-workflow" {
+            profile.workflows.insert(.init(title: "Earlier ordinary workflow",
+                defaultInputs: ["label": .string("Keep this exact value")]), at: 0)
+        }
+        let kind = try #require(HanlinAgentComponentProposal.Kind.allCases.first)
+        let original = review(profile: profile, explanation: echo,
+            findings: [finding(reference: echo, explanation: echo)],
+            missing: [.init(kind: kind, title: echo, explanation: echo)])
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let originalBytes = try encoder.encode(original)
+        let projection = try HanlinAgentCreationReviewProjection(review: original)
+
+        let values = displayedStrings(projection.summary)
+        #expect(values.count == 7)
+        for value in values {
+            #expect(value == "Original label: <redacted>")
+        }
+        #expect(projection.review == original)
+        #expect(projection.review.proposal.profile.workflows == profile.workflows)
+        #expect(try encoder.encode(projection.review) == originalBytes)
+        #expect(original.proposal.profile.name.utf8.elementsEqual(echo.utf8))
+    }
+
+    @Test func ordinaryWorkflowDefaultsKeepExactInlineBytes() throws {
+        let text = "עברית e\u{301} / é **literal** <value>"
+        var profile = HanlinAgentProfile(name: text,
+            model: .init(provider: "fixture", modelID: text))
+        profile.workflows = [.init(title: "Ordinary workflow",
+            defaultInputs: ["settings": .array([.object([
+                "label": .string(text), "type": .string("object"), "value": .string(text)
+            ])])])]
+        let kind = try #require(HanlinAgentComponentProposal.Kind.allCases.first)
+        let original = review(profile: profile, explanation: text,
+            findings: [finding(reference: text, explanation: text)],
+            missing: [.init(kind: kind, title: text, explanation: text)])
+        let projection = try HanlinAgentCreationReviewProjection(review: original)
+
+        for value in displayedStrings(projection.summary) {
+            #expect(value.utf8.elementsEqual(text.utf8))
+        }
+        #expect(projection.review == original)
+        #expect(projection.profile.workflows == profile.workflows)
+    }
 }

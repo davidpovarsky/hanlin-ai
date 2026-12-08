@@ -86,32 +86,37 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 }
 
                 ZStack {
-                    content(insets)
-                        .padding(.bottom, bottomInset)
-                        .environment(\.layoutDirection, contentDirection)
-                        // Keep the original subtree mounted while preventing a
-                        // tap on the exposed strip from sending or editing a chat.
-                        .disabled(presented)
-                        .allowsHitTesting(!presented)
-                        .accessibilityHidden(presented)
-                    if presented {
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .onTapGesture { settle(presented: false) }
-                            .accessibilityHidden(true)
-                    }
+                    foregroundContent(insets: insets, bottomInset: bottomInset,
+                                      accessibilityHidden: presented)
                 }
                 .frame(width: width, height: geometry.size.height)
                 .background(Color(uiColor: .systemBackground))
                 // Native navigation controls behind the retained workspace must
                 // share its explicit front-to-back interaction boundary.
                 .accessibilityElement(children: .contain)
+                // Hide the retained foreground container with its content
+                // while the sidebar owns accessibility.
+                .accessibilityHidden(presented)
                 .contentShape(Rectangle())
                 .clipShape(RoundedRectangle(cornerRadius: 20 * progress, style: .continuous))
                 .shadow(color: .black.opacity(reduceMotion ? 0 : 0.13 * progress),
                         radius: 18, x: -4 * direction)
                 .offset(x: direction * sidebarWidth * progress)
                 .zIndex(1)
+                // History owns interaction while the retained chat is shifted.
+                // Disable its complete native hosting surface, not only its
+                // SwiftUI content; dismiss through the exposed strip below.
+                .allowsHitTesting(!presented)
+
+                if presented {
+                    Color.clear
+                        .frame(width: max(0, width - sidebarWidth * progress), height: geometry.size.height)
+                        .contentShape(Rectangle())
+                        .onTapGesture { settle(presented: false) }
+                        .offset(x: direction * sidebarWidth * progress)
+                        .zIndex(2)
+                        .accessibilityHidden(true)
+                }
             }
             .frame(width: width, height: geometry.size.height, alignment: physicalLeading)
             .contentShape(Rectangle())
@@ -155,6 +160,27 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container))
     }
 
+    @ViewBuilder
+    private func foregroundContent(insets: EdgeInsets, bottomInset: CGFloat,
+                                   accessibilityHidden: Bool) -> some View {
+        let original = content(insets)
+            .padding(.bottom, bottomInset)
+            .environment(\.layoutDirection, contentDirection)
+            .disabled(accessibilityHidden)
+            .allowsHitTesting(!accessibilityHidden)
+            .accessibilityHidden(accessibilityHidden)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // This host remains the same in wide and compact layouts, including
+            // while History is closed. Opening History never recreates the
+            // navigation stack, native editor, or their original state owners.
+            HanlinSidebarForegroundHost(accessibilityHidden: accessibilityHidden) {
+                original
+            }
+        } else {
+            original
+        }
+    }
+
     private func settle(presented: Bool) {
         withAnimation(settlingAnimation) {
             translation = 0
@@ -166,6 +192,102 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) { translation = 0 }
+    }
+}
+
+/// Only the explicitly owned foreground host participates in native split
+/// chrome reconciliation. History's separate host is never searched or adopted.
+@MainActor
+protocol HanlinSidebarForegroundNavigationOwner: AnyObject {
+    var sidebarForegroundNavigationControllers: [UINavigationController] { get }
+    var sidebarForegroundDidLayout: (() -> Void)? { get set }
+}
+
+/// SwiftUI's hidden modifier can leave bridged navigation and composer elements
+/// in the accessibility tree. The foreground's native root owns that boundary;
+/// History and its original footer remain outside it.
+private struct HanlinSidebarForegroundHost<Content: View>: UIViewControllerRepresentable {
+    let accessibilityHidden: Bool
+    let content: Content
+
+    init(accessibilityHidden: Bool, @ViewBuilder content: () -> Content) {
+        self.accessibilityHidden = accessibilityHidden
+        self.content = content()
+    }
+
+    struct HostedContent: View {
+        let content: Content
+        let environment: EnvironmentValues
+
+        var body: some View {
+            content.environment(\.self, environment)
+        }
+    }
+
+    @MainActor
+    final class Controller: UIHostingController<HostedContent>, HanlinSidebarForegroundNavigationOwner {
+        private var hidesForegroundFromAccessibility = false
+        var sidebarForegroundDidLayout: (() -> Void)?
+
+        var sidebarForegroundNavigationControllers: [UINavigationController] {
+            children.compactMap { $0 as? UINavigationController }
+        }
+
+        func setForegroundAccessibilityHidden(_ hidden: Bool) {
+            hidesForegroundFromAccessibility = hidden
+            reconcileAccessibilityVisibility()
+        }
+
+        private func reconcileAccessibilityVisibility() {
+            guard let view = viewIfLoaded,
+                  view.accessibilityElementsHidden != hidesForegroundFromAccessibility else { return }
+            view.accessibilityElementsHidden = hidesForegroundFromAccessibility
+        }
+
+        override func viewDidLoad() {
+            super.viewDidLoad()
+            view.backgroundColor = .clear
+            reconcileAccessibilityVisibility()
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            // A full-screen destination preserves History's state. Reconcile
+            // that same state on return instead of unconditionally unhiding it.
+            reconcileAccessibilityVisibility()
+        }
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            reconcileAccessibilityVisibility()
+            sidebarForegroundDidLayout?()
+        }
+    }
+
+    func makeUIViewController(context: Context) -> Controller {
+        let controller = Controller(rootView: HostedContent(content: content, environment: context.environment))
+        // The original outer workspace already owns container and keyboard
+        // avoidance. This extra native boundary must not add another inset.
+        controller.safeAreaRegions = []
+        controller.setForegroundAccessibilityHidden(accessibilityHidden)
+        return controller
+    }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        withTransaction(context.transaction) {
+            controller.rootView = HostedContent(content: content, environment: context.environment)
+        }
+        controller.setForegroundAccessibilityHidden(accessibilityHidden)
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiViewController: Controller,
+                     context: Context) -> CGSize? {
+        guard let width = proposal.width, let height = proposal.height else { return nil }
+        return CGSize(width: width, height: height)
+    }
+
+    static func dismantleUIViewController(_ controller: Controller, coordinator: ()) {
+        controller.sidebarForegroundDidLayout = nil
     }
 }
 
