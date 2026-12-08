@@ -59,3 +59,33 @@
      if (scene.activationState == UISceneActivationStateForegroundActive &&
          [scene isKindOfClass:[UIWindowScene class]]) {
        auto windowScene = (UIWindowScene *)scene;
+--- a/packages/react-native/ReactApple/RCTAnimatedModuleProvider/RCTAnimatedModuleProvider.mm
++++ b/packages/react-native/ReactApple/RCTAnimatedModuleProvider/RCTAnimatedModuleProvider.mm
+@@ -15,6 +15,7 @@
+ #import <React/RCTPlatformDisplayLink.h>
+ #else
+ #import <QuartzCore/CADisplayLink.h>
++#import <React/RCTUtils.h>
+ #import <UIKit/UIKit.h>
+ #endif
+ 
+@@ -83,7 +84,7 @@
+   // See initWithSkipFramesDuringForegroundTransition: the frame is skipped,
+   // never the clock.
+   if (_skipFramesDuringForegroundTransition &&
+-      UIApplication.sharedApplication.applicationState == UIApplicationStateInactive) {
++      RCTSharedApplication().applicationState == UIApplicationStateInactive) {
+     return;
+   }
+ #endif
+--- a/packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTHost.mm
++++ b/packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTHost.mm
+@@ -182,7 +182,7 @@
+   std::optional<std::string> captureScreenshot(const PageCaptureScreenshotRequest &request) override
+   {
+     UIWindow *keyWindow = nil;
+-    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
++    for (UIScene *scene in RCTSharedApplication().connectedScenes) {
+       if (scene.activationState == UISceneActivationStateForegroundActive &&
+           [scene isKindOfClass:[UIWindowScene class]]) {
+         auto *windowScene = (UIWindowScene *)scene;
