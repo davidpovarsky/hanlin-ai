@@ -1,0 +1,556 @@
+{
+  "binding_sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+  "closed_inputs_observed": {
+    "community": {
+      "archive": {
+        "bytes": 2498430,
+        "path": "community/APKINDEX.tar.gz",
+        "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+      },
+      "authentication_receipt": {
+        "bytes": 2161,
+        "path": "community/authentication.json",
+        "sha256": "49374b00974bd5febce1c4c5271817cdb63f88342b64bc008f52ec961efdd09e"
+      },
+      "plaintext": {
+        "bytes": 10283182,
+        "path": "community/APKINDEX",
+        "sha256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86"
+      }
+    },
+    "main": {
+      "archive": {
+        "bytes": 539859,
+        "path": "main/APKINDEX.tar.gz",
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      },
+      "authentication_receipt": {
+        "bytes": 2280,
+        "path": "main/authentication.json",
+        "sha256": "f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27"
+      },
+      "plaintext": {
+        "bytes": 2432940,
+        "path": "main/APKINDEX",
+        "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+      }
+    }
+  },
+  "dependency_resolution_performed": false,
+  "excluded_aliases": [
+    {
+      "candidate": {
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 26388741,
+        "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/nodejs-current-26.13.1-r2.apk",
+        "indexControlChecksum": "Q1uML3gXqCu7+Aw/bDgd7mYiKr+wM=",
+        "installedBytesFromMetadata": 72068976,
+        "name": "nodejs-current",
+        "recordTextSHA256": "2261cd5f6fe1521f14cba4d7e4528c1ad7ad21ac0faee811cfaf859ee7d5ba7a",
+        "repository": "community",
+        "version": "26.13.1-r2"
+      },
+      "declared_token": "nodejs",
+      "exclusion": "original-query.c:738-different-actual-package-name"
+    }
+  ],
+  "indexes": {
+    "community": {
+      "archive": {
+        "bytes": 2498430,
+        "path": "community/APKINDEX.tar.gz",
+        "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+      },
+      "authentication_receipt": {
+        "bytes": 2161,
+        "path": "community/authentication.json",
+        "sha256": "49374b00974bd5febce1c4c5271817cdb63f88342b64bc008f52ec961efdd09e"
+      },
+      "plaintext": {
+        "bytes": 10283182,
+        "path": "community/APKINDEX",
+        "sha256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86"
+      },
+      "record_count": 22402
+    },
+    "main": {
+      "archive": {
+        "bytes": 539859,
+        "path": "main/APKINDEX.tar.gz",
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      },
+      "authentication_receipt": {
+        "bytes": 2280,
+        "path": "main/authentication.json",
+        "sha256": "f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27"
+      },
+      "plaintext": {
+        "bytes": 2432940,
+        "path": "main/APKINDEX",
+        "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+      },
+      "record_count": 6122
+    }
+  },
+  "input_closure_sha256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+  "metadata_reviews_sha256": {
+    "observation.json": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
+    "zero-disposition/disposition.json": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9"
+  },
+  "original_apk_sha256": "2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca",
+  "original_query_stdout_sha256": "146b61bcb9ea7d57e4f562f68df389b41ee123bb791865b3ffe33c798b2f0f06",
+  "original_solver_selection_sha256": "bd36bf5f0b4cf5999638facc13e0e46be7e648640251e10732cfd5292430f383",
+  "original_source_sha256": {
+    "app_fetch.c": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1",
+    "database.c": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4",
+    "package.c": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228",
+    "query.c": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+  },
+  "packages": [
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 280275,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ada-libs-4.1.1-r0.apk",
+      "indexControlChecksum": "Q17qeH4v2ai+3OT7w/Akh9MDobhuk=",
+      "installedBytesFromMetadata": 658520,
+      "name": "ada-libs",
+      "recordTextSHA256": "63b0767a3c0574388e687d02f9bddcf040a4aa2ae5e9eda3279bbefc1a150346",
+      "repository": "main",
+      "version": "4.1.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 542094,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/bash-5.3.9-r2.apk",
+      "indexControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+      "installedBytesFromMetadata": 3563731,
+      "name": "bash",
+      "recordTextSHA256": "e46f9c58a8b49d5fd86b50545269654cf75678d6b4b63c717f7dae6c03ae617f",
+      "repository": "main",
+      "version": "5.3.9-r2"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 424996,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/brotli-libs-1.2.1-r0.apk",
+      "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+      "installedBytesFromMetadata": 988752,
+      "name": "brotli-libs",
+      "recordTextSHA256": "bb688003c0e9b437d78e25b4865492f192fdac3d3c1f3be7ea77127d512c8cdd",
+      "repository": "main",
+      "version": "1.2.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 111043,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/c-ares-1.34.9-r0.apk",
+      "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+      "installedBytesFromMetadata": 263952,
+      "name": "c-ares",
+      "recordTextSHA256": "0db3efd8c667437aa9cec22d06dae0260f29eb9e5e8aa04953eab6858ecb109f",
+      "repository": "main",
+      "version": "1.34.9-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 130930,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ca-certificates-20261020-r0.apk",
+      "indexControlChecksum": "Q1ur8DN7z5G8Vq5thONYF6oFZbnT8=",
+      "installedBytesFromMetadata": 318601,
+      "name": "ca-certificates",
+      "recordTextSHA256": "c6c04e3bb089aa569db3e94700c331b1b2f46d2d474e56d9bdfdcde8d5ee3c0f",
+      "repository": "main",
+      "version": "20261020-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 3771020,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/git-2.56.1-r0.apk",
+      "indexControlChecksum": "Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=",
+      "installedBytesFromMetadata": 7592096,
+      "name": "git",
+      "recordTextSHA256": "6e8d6274c85efb55a3a4d8ceb4b889e7052e940f016d6717d2c50da7203bc6e4",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 10813,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/git-init-template-2.56.1-r0.apk",
+      "indexControlChecksum": "Q17VIM6ndC/CQje5GrUa4JCMhfUWs=",
+      "installedBytesFromMetadata": 22490,
+      "name": "git-init-template",
+      "recordTextSHA256": "f77995ace4e29967fdcb077dd0ec4ec950ec415a1453b818715487501e8c438d",
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 24032,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/hdrhistogram-c-0.12.1-r0.apk",
+      "indexControlChecksum": "Q1ouviD8B7JDgIiHPRKx5bFIfGwnM=",
+      "installedBytesFromMetadata": 67400,
+      "name": "hdrhistogram-c",
+      "recordTextSHA256": "b0cb10d47e75e625d67ba21b37a5c5e4e83344588af7b91d3221086b1e8a65a7",
+      "repository": "main",
+      "version": "0.12.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 12731144,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/icu-data-full-78.3-r0.apk",
+      "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+      "installedBytesFromMetadata": 33107232,
+      "name": "icu-data-full",
+      "recordTextSHA256": "357938f2ed22da5d4c018087980a60ec61a35a283bfd45eeca3fbd318792ce76",
+      "repository": "main",
+      "version": "78.3-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1957353,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/icu-libs-78.3-r0.apk",
+      "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+      "installedBytesFromMetadata": 5184720,
+      "name": "icu-libs",
+      "recordTextSHA256": "f06cfb30250e52a36a65fb7e0cc9b6a995deb886e8c13f2a556544c47952a230",
+      "repository": "main",
+      "version": "78.3-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 34259,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libbz2-1.0.8-r6.apk",
+      "indexControlChecksum": "Q14p2p7lLtDiIE0Teq2+XGbjgjpFA=",
+      "installedBytesFromMetadata": 70320,
+      "name": "libbz2",
+      "recordTextSHA256": "74d628ed2e4b337691f84149e8cd41d267a9c1e1c3cf25ba25d03bcd5f4b1a2d",
+      "repository": "main",
+      "version": "1.0.8-r6"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 365705,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libcurl-8.23.0-r0.apk",
+      "indexControlChecksum": "Q1fj86YuH3BjY0PnBciSjsMDaqOzE=",
+      "installedBytesFromMetadata": 791931,
+      "name": "libcurl",
+      "recordTextSHA256": "f0b50ee2df45ce86d458fb694cd5ba2e170355cda8b2fc46718090fb2171740c",
+      "repository": "main",
+      "version": "8.23.0-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 65801,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libexpat-2.11.0-r0.apk",
+      "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+      "installedBytesFromMetadata": 198392,
+      "name": "libexpat",
+      "recordTextSHA256": "06b4b5e2570c19052adce111abc71ad95bd80493aa70ec9c74988669bfff94b3",
+      "repository": "main",
+      "version": "2.11.0-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 19087,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libffi-3.8.2-r1.apk",
+      "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+      "installedBytesFromMetadata": 67544,
+      "name": "libffi",
+      "recordTextSHA256": "f94f89070fa556e8ce69d57c82f519e9f1152af8a2f86f4e4afbf1f80d4f5e64",
+      "repository": "main",
+      "version": "3.8.2-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 66314,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libgcc-15.2.0-r9.apk",
+      "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+      "installedBytesFromMetadata": 133008,
+      "name": "libgcc",
+      "recordTextSHA256": "159293114654ca1dddad2ab62d61f21205dba1e452e43e857a68e025eac1a4dd",
+      "repository": "main",
+      "version": "15.2.0-r9"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 105432,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libidn2-2.3.8-r0.apk",
+      "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+      "installedBytesFromMetadata": 198640,
+      "name": "libidn2",
+      "recordTextSHA256": "a1aeb833490e299670515c76cc8c4305b5355b2a46f38b3faed33f2f5dd35a32",
+      "repository": "main",
+      "version": "2.3.8-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 163842,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libncursesw-6.6_p20261114-r0.apk",
+      "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+      "installedBytesFromMetadata": 396160,
+      "name": "libncursesw",
+      "recordTextSHA256": "a31e2eff009ab117ac3d294b6cd0104676e9b0d959ecf09405792aca002550c4",
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 5899,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libpanelw-6.6_p20261114-r0.apk",
+      "indexControlChecksum": "Q1Ed4tpJqyeY9LnZJ3YVobH+jVdeI=",
+      "installedBytesFromMetadata": 67168,
+      "name": "libpanelw",
+      "recordTextSHA256": "d7e739961b187db2acfb1f73b5b2ee313c443dbcb8f228c4276e97eb2af615ec",
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 55304,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libpsl-0.21.5-r3.apk",
+      "indexControlChecksum": "Q1UBqIdMGSg6JpxKJhM8mOxwxL4vA=",
+      "installedBytesFromMetadata": 132936,
+      "name": "libpsl",
+      "recordTextSHA256": "e336e8e433a0dd204ea9d56ae6d2aa297d1adb058e4889177fe7e25f74d0095a",
+      "repository": "main",
+      "version": "0.21.5-r3"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 908698,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libstdc++-15.2.0-r9.apk",
+      "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+      "installedBytesFromMetadata": 2820600,
+      "name": "libstdc++",
+      "recordTextSHA256": "4fc7622b61b844f6bc0a389533d1b7f60b1cce13dfdd78fdaa16b265143801e2",
+      "repository": "main",
+      "version": "15.2.0-r9"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 746257,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libunistring-1.4.2-r0.apk",
+      "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+      "installedBytesFromMetadata": 1967944,
+      "name": "libunistring",
+      "recordTextSHA256": "06567c4a13640dfb373d957ff581097ce3183651241345a5416afe8a17621a86",
+      "repository": "main",
+      "version": "1.4.2-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 22646,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/llhttp-9.4.4-r0.apk",
+      "indexControlChecksum": "Q1Ok0XIDLbPEqBd3KIMoH5C+B93y0=",
+      "installedBytesFromMetadata": 67240,
+      "name": "llhttp",
+      "recordTextSHA256": "75c2af0a22467b115e8c4659b8dd4108313f6670b6f13868810e7f354405bf3d",
+      "repository": "main",
+      "version": "9.4.4-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 81033,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/mpdecimal-4.0.1-r0.apk",
+      "indexControlChecksum": "Q1RM3xMeJi9HDFZ2W56S/5mXD9MMQ=",
+      "installedBytesFromMetadata": 266272,
+      "name": "mpdecimal",
+      "recordTextSHA256": "2838932b6d3821bc24642f5415690ecfadb0244dbeedec90e05b8fc5005df7dd",
+      "repository": "main",
+      "version": "4.0.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 22566,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ncurses-terminfo-base-6.6_p20261114-r0.apk",
+      "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+      "installedBytesFromMetadata": 106044,
+      "name": "ncurses-terminfo-base",
+      "recordTextSHA256": "17fabb2c3739e7b209cd2c7a94aeae5fdf1293441a8769354acc7f04feedf6b8",
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 63970,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/nghttp2-libs-1.71.0-r0.apk",
+      "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+      "installedBytesFromMetadata": 198456,
+      "name": "nghttp2-libs",
+      "recordTextSHA256": "1b6b2d6eaa167cf7b1daa19ed93cb85fc6a27e2ccbd4dff7bb567da155d68e2f",
+      "repository": "main",
+      "version": "1.71.0-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 21441791,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/nodejs-26.13.1-r1.apk",
+      "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+      "installedBytesFromMetadata": 58153648,
+      "name": "nodejs",
+      "recordTextSHA256": "5348a65a3016339fb825b63986e09e5c04a94e4c52b2c129af30ad29df6e5238",
+      "repository": "main",
+      "version": "26.13.1-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2428162,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/npm-12.2.3-r0.apk",
+      "indexControlChecksum": "Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=",
+      "installedBytesFromMetadata": 8833979,
+      "name": "npm",
+      "recordTextSHA256": "d380fcd7c412034e95c6bc770ad4928c6e081b6305829fc4f4f48b732dd2e911",
+      "repository": "community",
+      "version": "12.2.3-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 320291,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/pcre2-10.49-r0.apk",
+      "indexControlChecksum": "Q129qUBDbBx0hWFK0n6rvlIqAZ0rM=",
+      "installedBytesFromMetadata": 855784,
+      "name": "pcre2",
+      "recordTextSHA256": "7808a0bc1950b4451c4536855f2630a808956dc28c8b48411e00df2088093242",
+      "repository": "main",
+      "version": "10.49-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1672644,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/py3-pip-26.2.1-r1.apk",
+      "indexControlChecksum": "Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=",
+      "installedBytesFromMetadata": 5667068,
+      "name": "py3-pip",
+      "recordTextSHA256": "219d4cd6481173f05405ac03402c9e9a1693d6a62a4bb93619814304062b0e8f",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 2265211,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/py3-pip-pyc-26.2.1-r1.apk",
+      "indexControlChecksum": "Q1GbffRfzxr4aqwsqwR7Kfz1JOzNQ=",
+      "installedBytesFromMetadata": 5781899,
+      "name": "py3-pip-pyc",
+      "recordTextSHA256": "687c7d4606a2cd2e77c5d6929ddcb86b62b6fea74a503f07b39f5d859cf5074c",
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1254,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/pyc-3.14.10-r1.apk",
+      "indexControlChecksum": "Q1lHGnEv3V2JkgtMSknH170Vngk4k=",
+      "installedBytesFromMetadata": 0,
+      "name": "pyc",
+      "recordTextSHA256": "4a14242885b8b79a6ff6db4dea4b4a30e9b5235ab4e54e6b994795ec6f108cb1",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 8394781,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-3.14.10-r1.apk",
+      "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+      "installedBytesFromMetadata": 26403910,
+      "name": "python3",
+      "recordTextSHA256": "5a7beeeb30af87e6c2bd49332fdf693bdaeb303e970eb5445d1b6cfce51f6e5c",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 1317,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-pyc-3.14.10-r1.apk",
+      "indexControlChecksum": "Q1blORY5uPDjD2WtpOB6EeLvOgzQE=",
+      "installedBytesFromMetadata": 0,
+      "name": "python3-pyc",
+      "recordTextSHA256": "60cd6040aacc9f8af0e33d5c3c2f278e1d6cf770ad87b423ae5a3932d7439de3",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 4641738,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-pycache-pyc0-3.14.10-r1.apk",
+      "indexControlChecksum": "Q1iK3ASRuBHmwsLBNzg3ptjsMcap0=",
+      "installedBytesFromMetadata": 12096172,
+      "name": "python3-pycache-pyc0",
+      "recordTextSHA256": "267a5de2fb743e0da35a5c3cff973e0f218d720086e7b273d47a7282810ff6a1",
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 129706,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/readline-8.3.3-r1.apk",
+      "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+      "installedBytesFromMetadata": 352692,
+      "name": "readline",
+      "recordTextSHA256": "65dc54f3a29bc647e3305342ab94925a5f67216316c9f4466e6f820237ecdc67",
+      "repository": "main",
+      "version": "8.3.3-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 111185,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/simdjson-5.2.0-r0.apk",
+      "indexControlChecksum": "Q19PO74yqBHq9gGne6/Ae37xkPE/E=",
+      "installedBytesFromMetadata": 264200,
+      "name": "simdjson",
+      "recordTextSHA256": "463162c7948490784b3217ad88c2a528cac48b66af5f7465a26db0db3d5cdfae",
+      "repository": "main",
+      "version": "5.2.0-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 135558,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/simdutf-9.4.0-r0.apk",
+      "indexControlChecksum": "Q1XcPKiDzGqfQNivFGxiBqUfvLqyQ=",
+      "installedBytesFromMetadata": 395264,
+      "name": "simdutf",
+      "recordTextSHA256": "007eb03f41778457c330227985bcc1246fd66ae642f7e6b5367410fe2b014208",
+      "repository": "main",
+      "version": "9.4.0-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 866489,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/sqlite-libs-3.54.1-r0.apk",
+      "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+      "installedBytesFromMetadata": 1591920,
+      "name": "sqlite-libs",
+      "recordTextSHA256": "112791f03c07ec5ba0ee5b30acaf5e7b114e9361dabe0d629f740fbdd71c62eb",
+      "repository": "main",
+      "version": "3.54.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 122000,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/xz-libs-5.8.5-r0.apk",
+      "indexControlChecksum": "Q1gs5GLfM45O+wPL5IHfRYXSsmk1M=",
+      "installedBytesFromMetadata": 263928,
+      "name": "xz-libs",
+      "recordTextSHA256": "4e6566d7f87c72a6651c5c08a2ac880e296d9429f5fcf7ab7ad0196ec60f7ce2",
+      "repository": "main",
+      "version": "5.8.5-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "archiveBytesFromMetadata": 339016,
+      "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/zstd-libs-1.6.0-r1.apk",
+      "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+      "installedBytesFromMetadata": 591800,
+      "name": "zstd-libs",
+      "recordTextSHA256": "3aa2d0f3bfa01a5720793a57d179dfedbdfbfdde3f05c9e8d809c83752ee6527",
+      "repository": "main",
+      "version": "1.6.0-r1"
+    }
+  ],
+  "payload_sha256": "NOT_DOWNLOADED",
+  "phase_spec_sha256": "fd9ef9f3d929ff8bea75268c7d380975271503d368303fa2f889e2baaa93ea92",
+  "request_sha256": "81db56a7b2fc75c45a17308f50889338951db8d0d3140c310b1ab51f40907cce",
+  "run_id": "compatibility-0804-ff770f81-r6",
+  "selector": "default-nonrecursive-exact-name-no-state"
+}

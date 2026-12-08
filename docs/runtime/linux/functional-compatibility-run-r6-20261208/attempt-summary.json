@@ -1,0 +1,179 @@
+{
+  "actualAdmissionGates": [
+    "cli",
+    "indexes",
+    "fetch",
+    "install",
+    "tools",
+    "complete"
+  ],
+  "actualPackageArchiveBytes": 65581656,
+  "actualPayloadSHA256Receipt": "49ea442001c4762644620c4572b32776baa28c6c6f25ab07b28a5af6e0717aa3",
+  "automaticPinRefresh": false,
+  "automaticRetries": 0,
+  "binaryBytes": 35462280,
+  "binarySHA256": "ada06f6934b2fe30c3b68294ff55bbf28f7fa4ecbc31b1ee1c2b2eba47a2e7ab",
+  "cleanup": {
+    "allObservedPIDsAbsent": true,
+    "distinctObservedPIDs": 14,
+    "observedAtUTC": "2026-12-08T20:05:14.291227+00:00",
+    "receiptSHA256": "f676df29c50de460e2df3aae3332b645522865dc67bd8df9d79a8c55b29dc2a2",
+    "repeatedIdentityRecords": 141,
+    "watchdogThreadsClosed": true
+  },
+  "closedAtUTC": "2026-12-08T20:12:41.322241+00:00",
+  "closureAllocationPlan": {
+    "freeDiskBeforeBytes": 14307848192,
+    "incrementalEstimateBytes": 527187486,
+    "selectedEvidenceBytes": 213262095
+  },
+  "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+  "consumerBuildSeconds": 22.874378,
+  "controllerRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
+  "distributionAllowed": false,
+  "docsOnlyHeadAtExecution": "6bc5618a2d97490d2f78b2fb8620fb5bf03eb772",
+  "durationSeconds": 116.98996725,
+  "engineJITEnabled": false,
+  "executedCommands": 22,
+  "fetchIdentityBindingSHA256": "ae211083e20f59d9b3a4cfb956e4ddcfd419b1cac8d936fe0f54056dfe954991",
+  "finalInstalledPackages": 56,
+  "finalInstalledStatuses": "exact installed",
+  "finishedAtUTC": "2026-12-08T20:04:07.350738+00:00",
+  "guestLanguageJITSettings": "ordinary package defaults; no fallback",
+  "independentOutcomeReviewSHA256": "5978165544573ada2246b6f22975bc1debd30ba6d2bdb30e58e48f159eab7346",
+  "initialInstalledPackages": 16,
+  "inputCloseoutReceiptSHA256": "51dee6b98e1a9d11cadf7fc80332bc1464df84a4d91edef9d38aafa1908130e5",
+  "installedBytesFromMetadata": 180502413,
+  "licenseClearance": false,
+  "nativeRuntimeSeconds": 92.189486333,
+  "newPackages": 40,
+  "nonHelpCommandsExit0": 17,
+  "originalDiscoveryRecords": 56,
+  "originalInputsBeforeAndActualSuccessPathAfterSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "originalRuntimeSummarySHA256": "f56957342c9747aec6ec4d28dbeb5fa7621873baf4d08115fa1ef1d05a768716",
+  "originalSolverSelectionSHA256": "9c5879de5d5be37b288fb9975443f515cf1428730ee65f52027a9f0cb407ec2a",
+  "packageStages": {
+    "apk-fetch": {
+      "exit": 0,
+      "seconds": 6.414672708,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "21f49c8a111dfa38c68731d11495496a30a9ed965f7b958beb0dacd1d8c93e4d"
+    },
+    "apk-install": {
+      "exit": 0,
+      "seconds": 5.847628292,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "4939f53e9c99cffab5e6f58ef25312d3905999434193a96a89bfa3a0dce971e9"
+    },
+    "apk-installed": {
+      "exit": 0,
+      "seconds": 0.125228167,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "80aec44c42c8f0dccaad24d653cadc6b274f525e2347d82b6401b847b67fea08"
+    },
+    "apk-simulate-local": {
+      "exit": 0,
+      "seconds": 1.550729875,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "5d302d8a53d7757767bd3bc9db3527400796e1b243d1fd79e69001c5ee3a7e32"
+    },
+    "apk-verify": {
+      "exit": 0,
+      "seconds": 4.099916583,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "660eab258aa935f675daa2060d2b9b9a30cb58af612f73efc16d272e85d92a02"
+    }
+  },
+  "physicalDeviceAcceptance": false,
+  "productAcceptance": false,
+  "qualifiedReadOnlyHelpCommandsExit1": 5,
+  "resourceObservations": {
+    "build": {
+      "maximum_owned_allocated_bytes": 115662848,
+      "maximum_owned_rss_bytes": 1017102336,
+      "memory_pressure_observations": 4,
+      "minimum_free_disk_bytes": 12347383808,
+      "minimum_memory_free_percent": 67,
+      "reason": null,
+      "samples": 20,
+      "samples_without_memory_pressure": 16,
+      "thread_closed": true
+    },
+    "runtime": {
+      "maximum_owned_allocated_bytes": 728379392,
+      "maximum_owned_rss_bytes": 1122435072,
+      "memory_pressure_observations": 17,
+      "minimum_free_disk_bytes": 11822137344,
+      "minimum_memory_free_percent": 67,
+      "reason": null,
+      "samples": 81,
+      "samples_without_memory_pressure": 64,
+      "thread_closed": true
+    }
+  },
+  "returnedStructuredSentinelResultSHA256": "56712b3bb6f6a7a703b557c1266edc8ecbf659a98f8261b5975fdeab4930a80e",
+  "schema": 1,
+  "scope": "One bounded private macOS native-kernel original0804 ordinary compatibility fixture; no general language/workload compatibility claim",
+  "securityClearance": false,
+  "sentinelJob": "job_c81fb48d6e58",
+  "sentinelSerializationScope": "Root JSON serialization of actual structured response; output string unchanged; not original transport-byte serialization",
+  "sevenToolResults": [
+    {
+      "exit": 0,
+      "output_sha256": "f12d1b48811474c3b437803392caf011addf905360e0f82b23331f760619e57a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "fb904e51647745dd06c16865ca960caceeec1e4bda687f37ddbc3d321b3967d5",
+      "tool": "sh"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "176b6723b095ed8bf974c70a21ca260ddf467b074979d2feab66f8c91b9c6225",
+      "tool": "git"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "eeb7ba37ce8699bce38b95b590818c9e8c0945445fc525945c3712fe5b9f6cd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4aa0fbe18db1d0a6fb882fb7764744e843bd43b92ca139fad22031db9f7f5638",
+      "tool": "bash"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "6b25274e9e5d1d433a78775672ed51eec569222bcaf1404ece97a9c55af8920e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d66dd81233bfff4e7d0d727f64501daf311dc9b5bc74bb9f0b825a9421c2cf3b",
+      "tool": "python"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "6b25274e9e5d1d433a78775672ed51eec569222bcaf1404ece97a9c55af8920e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "400e42b5c09fdcd4f69f0e09c8932479a6f652b7f8d5368e4b0ca1953a1a7988",
+      "tool": "node"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "stderr_sha256": "69b81504330c2f178829c109f0d1c8432566e300ad56362312975af70c1f6e09",
+      "stdout_sha256": "2ea7c38cb20044dd2b93f799c48e40487d160c11e4268e0db90c63a281c8f076",
+      "tool": "npm"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "stderr_sha256": "abd6f7249a473f07f501069dde0fe2436ada294e0816606ef6d35309752ff944",
+      "stdout_sha256": "bb4bcd3464b64d067570faea5592c50d34e886017e3d89dcc01be053293ec1e9",
+      "tool": "pip"
+    }
+  ],
+  "sourceProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "sourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "specSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+  "startedAtUTC": "2026-12-08T20:02:10.360914+00:00",
+  "status": "PASS_ORIGINAL_APK_AND_SEVEN_ORDINARY_TOOL_FIXTURES",
+  "stderrScope": "npm pack informational notice and pip root-user warning retained; their actual exit0 and exact fixture outputs passed",
+  "strictAddSimulation": "EXECUTED_EXIT0_SIMULATED_ONLY",
+  "supervisorTimeout": false
+}

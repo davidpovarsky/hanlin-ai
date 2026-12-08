@@ -1,0 +1,20 @@
+{
+  "kind": "read-only-existing-resource-custody-observation",
+  "toolResult": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_50876bbe1913411ba950ec15dbbc3d4a/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_50876bbe1913411ba950ec15dbbc3d4a/script.py\", line 36, in <module>\n    b=rb(p);out['dispatchFiles'].append({'name':name,'bytes':len(b),'sha256':sh(b),'value':json.loads(b)})\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_50876bbe1913411ba950ec15dbbc3d4a/script.py\", line 6, in rb\n    assert p.is_file() and not p.is_symlink() and p.stat().st_size<=1048576\nAssertionError",
+    "duration": 0.04,
+    "returncode": 1,
+    "hub_request_id": "hreq_b3bb3ac5b5834fbf"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "binary_sha256": "ada06f6934b2fe30c3b68294ff55bbf28f7fa4ecbc31b1ee1c2b2eba47a2e7ab",
+  "build": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "xcrun",
+      "swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6",
+      "--scratch-path",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6/build",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6/spm-cache",
+      "--config-path",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6/spm-config",
+      "--security-path",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6/spm-security",
+      "-c",
+      "release",
+      "-j",
+      "2"
+    ],
+    "duration_seconds": 22.874378,
+    "exit": 0,
+    "finished_at": "2026-12-08T20:02:33.965215+00:00",
+    "owned_pid": 72449,
+    "owned_process_group": 72449,
+    "started_at": "2026-12-08T20:02:11.090921+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8a04f9c64530c6891fa08897f1a41b15aa2f335b9fb42cfeb5e3ed967b285edb",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "distribution_allowed": false,
+  "duration_seconds": 116.77603045800001,
+  "finished_at": "2026-12-08T20:04:07.202511+00:00",
+  "guest_language_jit_settings": "ordinary package defaults; no fallback",
+  "new_packages": 40,
+  "package_archive_bytes": 65581656,
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "purpose": "internal-original0804-ordinary-compatibility",
+  "runtime": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "compatibility",
+      "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6/compatibility-phase.json"
+    ],
+    "duration_seconds": 92.189486333,
+    "exit": 0,
+    "finished_at": "2026-12-08T20:04:06.828017+00:00",
+    "owned_pid": 73316,
+    "owned_process_group": 73316,
+    "started_at": "2026-12-08T20:02:34.638786+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a57f9871b6a9415b5d325588c21e8491ca0f7c129722e8f25bffe4ea787b03cc",
+    "timed_out": false,
+    "timeout_seconds": 330
+  },
+  "source_inputs_unchanged": true,
+  "source_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "specification_sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+  "started_at": "2026-12-08T20:02:11.090447+00:00",
+  "status": "ORDINARY_APK_AND_SEVEN_TOOL_FIXTURES_PASSED",
+  "tool_results": [
+    {
+      "exit": 0,
+      "output_sha256": "f12d1b48811474c3b437803392caf011addf905360e0f82b23331f760619e57a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "fb904e51647745dd06c16865ca960caceeec1e4bda687f37ddbc3d321b3967d5",
+      "tool": "sh"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "176b6723b095ed8bf974c70a21ca260ddf467b074979d2feab66f8c91b9c6225",
+      "tool": "git"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "eeb7ba37ce8699bce38b95b590818c9e8c0945445fc525945c3712fe5b9f6cd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4aa0fbe18db1d0a6fb882fb7764744e843bd43b92ca139fad22031db9f7f5638",
+      "tool": "bash"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "6b25274e9e5d1d433a78775672ed51eec569222bcaf1404ece97a9c55af8920e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d66dd81233bfff4e7d0d727f64501daf311dc9b5bc74bb9f0b825a9421c2cf3b",
+      "tool": "python"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "6b25274e9e5d1d433a78775672ed51eec569222bcaf1404ece97a9c55af8920e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "400e42b5c09fdcd4f69f0e09c8932479a6f652b7f8d5368e4b0ca1953a1a7988",
+      "tool": "node"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "stderr_sha256": "69b81504330c2f178829c109f0d1c8432566e300ad56362312975af70c1f6e09",
+      "stdout_sha256": "2ea7c38cb20044dd2b93f799c48e40487d160c11e4268e0db90c63a281c8f076",
+      "tool": "npm"
+    },
+    {
+      "exit": 0,
+      "output_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "stderr_sha256": "abd6f7249a473f07f501069dde0fe2436ada294e0816606ef6d35309752ff944",
+      "stdout_sha256": "bb4bcd3464b64d067570faea5592c50d34e886017e3d89dcc01be053293ec1e9",
+      "tool": "pip"
+    }
+  ]
+}

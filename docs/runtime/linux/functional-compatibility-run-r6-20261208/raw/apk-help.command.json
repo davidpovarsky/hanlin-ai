@@ -1,0 +1,43 @@
+{
+  "command" : {
+    "argv" : [
+      "\/sbin\/apk",
+      "--help"
+    ],
+    "id" : "apk-help",
+    "timeout_seconds" : 30
+  },
+  "environment" : {
+    "APK_CONFIG" : "\/work\/hanlin-compat\/apk.conf",
+    "GIT_CONFIG_GLOBAL" : "\/dev\/null",
+    "GIT_CONFIG_NOSYSTEM" : "1",
+    "GIT_TERMINAL_PROMPT" : "0",
+    "HOME" : "\/work\/hanlin-compat\/home",
+    "LANG" : "C.UTF-8",
+    "LC_ALL" : "C.UTF-8",
+    "npm_config_ignore_scripts" : "true",
+    "npm_config_offline" : "true",
+    "PATH" : "\/usr\/sbin:\/usr\/bin:\/sbin:\/bin",
+    "PIP_CONFIG_FILE" : "\/dev\/null",
+    "PIP_NO_INDEX" : "1",
+    "PYTHONDONTWRITEBYTECODE" : "1"
+  },
+  "run_id" : "compatibility-0804-ff770f81-r6",
+  "seconds" : 0.091226334000000006,
+  "shell_exit" : 1,
+  "status_scope" : "original shell wait status for the named tool; not a reinterpreted child signal",
+  "stderr" : {
+    "bytes" : 0,
+    "guest_path" : "\/work\/hanlin-compat\/logs\/apk-help.stderr",
+    "path" : "raw\/apk-help.stderr",
+    "sha256" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout" : {
+    "bytes" : 1847,
+    "guest_path" : "\/work\/hanlin-compat\/logs\/apk-help.stdout",
+    "path" : "raw\/apk-help.stdout",
+    "sha256" : "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a"
+  },
+  "termination" : "exited(1)",
+  "timed_out" : false
+}

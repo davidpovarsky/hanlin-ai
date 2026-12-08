@@ -1,0 +1,49 @@
+{
+  "files" : {
+    "fetch-apk-config" : {
+      "bytes" : 0,
+      "guest_path" : "\/work\/hanlin-compat\/apk.conf",
+      "path" : "raw\/fetch-apk-config",
+      "sha256" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fetch-repositories" : {
+      "bytes" : 109,
+      "guest_path" : "\/work\/hanlin-compat\/repositories",
+      "path" : "raw\/fetch-repositories",
+      "sha256" : "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+    },
+    "simulated-db" : {
+      "bytes" : 15104,
+      "guest_path" : "\/lib\/apk\/db\/installed",
+      "path" : "raw\/simulated-db",
+      "sha256" : "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    "simulated-world" : {
+      "bytes" : 74,
+      "guest_path" : "\/etc\/apk\/world",
+      "path" : "raw\/simulated-world",
+      "sha256" : "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+    }
+  },
+  "indexes" : [
+    {
+      "bytes" : 2498430,
+      "guest_path" : "\/work\/hanlin-compat\/cache\/APKINDEX.b584e053.tar.gz",
+      "path" : "raw\/cache-before-fetch-0.bin",
+      "sha256" : "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    },
+    {
+      "bytes" : 539859,
+      "guest_path" : "\/work\/hanlin-compat\/cache\/APKINDEX.bfbff110.tar.gz",
+      "path" : "raw\/cache-before-fetch-1.bin",
+      "sha256" : "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    }
+  ],
+  "payload_files_before_fetch" : [
+
+  ],
+  "phase_spec_sha256" : "fd9ef9f3d929ff8bea75268c7d380975271503d368303fa2f889e2baaa93ea92",
+  "run_id" : "compatibility-0804-ff770f81-r6",
+  "schema" : 1,
+  "stage" : "fetch"
+}
