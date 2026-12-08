@@ -1,0 +1,14 @@
+{
+  "beforeNodeStage": "before_node_after_framework_load",
+  "afterNodeStage": "after_node_ready",
+  "changedAfterNode": [
+    "SIGINT",
+    "SIGTERM",
+    "SIGPIPE",
+    "SIGSEGV",
+    "SIGBUS",
+    "SIGUSR1"
+  ],
+  "unchangedAcrossGuestBootAndShutdown": true,
+  "signalDeliveryOrHandlerChainingTested": false
+}

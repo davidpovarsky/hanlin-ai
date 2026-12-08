@@ -348,6 +348,6 @@ final class OriginalEngineCoexistenceTests: XCTestCase {
         record("coexistence", "passed", ["cpython_executed": false, "runtime_core_acceptance": false,
             "broker_acceptance": false, "product_acceptance": false, "physical_device_acceptance": false,
             "distribution_allowed": false, "node_engine_cleanup": "Original process-lifetime engine remains live until the owned XCTest runner exits.",
-            "owned_fixture_retention": "Owned simulator test container retained for evidence; no shared data removed."])
+            "owned_fixture_retention": "Owned temporary fixtures were created; post-exit retention is verified separately because the Simulator may remove temporary data."])
     }
 }

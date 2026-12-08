@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/source/Scripts/Runtime/linux-poc/coexistence/run_coexistence.py", line 339, in <module>
+    main()
+  File "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/source/Scripts/Runtime/linux-poc/coexistence/run_coexistence.py", line 327, in main
+    run_test(work)
+  File "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/source/Scripts/Runtime/linux-poc/coexistence/run_coexistence.py", line 275, in run_test
+    invoke(work, 'test', ['xcodebuild', 'test', '-scheme', SCHEME,
+  File "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/source/Scripts/Runtime/linux-poc/coexistence/run_coexistence.py", line 149, in invoke
+    raise RuntimeError('Original operation failed: ' + name)
+RuntimeError: Original operation failed: test

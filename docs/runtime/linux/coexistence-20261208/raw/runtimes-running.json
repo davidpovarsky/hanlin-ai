@@ -1,0 +1,13 @@
+{
+  "command": [
+    "xcrun",
+    "simctl",
+    "list",
+    "runtimes",
+    "--json"
+  ],
+  "startedAt": "2026-12-08T12:44:56.281103+00:00",
+  "timeoutSeconds": 20,
+  "ownedPID": 41599,
+  "ownedProcessGroup": 41599
+}

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_input_staging.py"
+  ],
+  "startedAt": "2026-12-08T12:46:02.766201+00:00",
+  "timeoutSeconds": 20,
+  "ownedPID": 41871,
+  "ownedProcessGroup": 41871,
+  "timedOut": false,
+  "finishedAt": "2026-12-08T12:46:02.831275+00:00",
+  "seconds": 0.06508879100000001,
+  "exitCode": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "601813f211345703f7f4aa619a7d5bdd468c1917a0056dab6293e60c2bdfcec1",
+  "stdoutBytes": 0,
+  "stderrBytes": 507
+}

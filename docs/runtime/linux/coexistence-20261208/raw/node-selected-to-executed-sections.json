@@ -1,0 +1,102 @@
+{
+  "originalSHA256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0",
+  "originalBytes": 99995904,
+  "sectionSetsEqual": true,
+  "allSectionsEqual": true,
+  "sections": {
+    "__TEXT,__text": {
+      "type": 0,
+      "bytes": 29898912,
+      "sha256": "dd8603eb3a17028e5d82cd9c0cbbb51da317fe38902551c3cef61efbbff4d406"
+    },
+    "__TEXT,__stubs": {
+      "type": 8,
+      "bytes": 6204,
+      "sha256": "8ab8b8cbe3e742b8d748971ec4e191b84cb78c14014246ddfc1f6ba2af2e6fe3"
+    },
+    "__TEXT,__stub_helper": {
+      "type": 0,
+      "bytes": 6132,
+      "sha256": "37fdb2b402007dcc2675bda992e24412849445dc924f1b10b120a03b42cf5980"
+    },
+    "__TEXT,__const": {
+      "type": 0,
+      "bytes": 34007524,
+      "sha256": "dfaece13fdf439323afaeba148672cfda267b6c57e45b64a25382662e08153e3"
+    },
+    "__TEXT,__cstring": {
+      "type": 2,
+      "bytes": 10035234,
+      "sha256": "54dfbd2ba02b44cd88211cb00254ae29fc8522af578090d959935890d577f1eb"
+    },
+    "__TEXT,__ustring": {
+      "type": 0,
+      "bytes": 556922,
+      "sha256": "200ee2385c079c68395f0d89ffe1633ddf1e085d2812ed185a4922c4ad2295ce"
+    },
+    "__TEXT,__unwind_info": {
+      "type": 0,
+      "bytes": 37928,
+      "sha256": "d94266db7e79f73eb0444e78d206e5c0b6931b95aa374bd98e9f77ed5bfe6472"
+    },
+    "__TEXT,__eh_frame": {
+      "type": 11,
+      "bytes": 2792,
+      "sha256": "6c8d7b6af9c920c2121975672ae9771295d9c79a9454f55e747d2a7bea955081"
+    },
+    "__DATA_CONST,__got": {
+      "type": 6,
+      "bytes": 328,
+      "sha256": "7b4499c3cc6e82a9da3100028f52af7f8c1e9ee60e33010a108e401989782962"
+    },
+    "__DATA_CONST,__mod_init_func": {
+      "type": 9,
+      "bytes": 672,
+      "sha256": "81df55c0b127f9b730a14fcf192878a7054e01c7f0461cf338408d8e658465b4"
+    },
+    "__DATA_CONST,__const": {
+      "type": 0,
+      "bytes": 1258600,
+      "sha256": "3f706dd486a53f7093e7175f166761fd888425e2f8f34d485a5fd3ecee9b7d6b"
+    },
+    "__DATA,__la_symbol_ptr": {
+      "type": 7,
+      "bytes": 4072,
+      "sha256": "f4d0d0003217793a9bbfc2b96e9b2620d7f7fffaa1402fdb29e55b8e5ceff2a5"
+    },
+    "__DATA,__data": {
+      "type": 0,
+      "bytes": 215984,
+      "sha256": "63e609a3e4578af2fe80fb0458c01eef0100dbcc052c6d9e949680029252228b"
+    },
+    "__DATA,__thread_vars": {
+      "type": 19,
+      "bytes": 672,
+      "sha256": "3080ec4a9ede798effae9272389eb89fa6f1db8630abb675a4fe88b03188dc96"
+    },
+    "__DATA,__thread_data": {
+      "type": 17,
+      "bytes": 4,
+      "sha256": "ba1a19084d568615fe33c9718b557cb0073ea6fd24620da14d75f0b058455ee9"
+    },
+    "__DATA,__thread_bss": {
+      "type": 18,
+      "bytes": 320,
+      "zeroFill": true
+    },
+    "__DATA,__bss": {
+      "type": 1,
+      "bytes": 181225,
+      "zeroFill": true
+    },
+    "__DATA,__common": {
+      "type": 1,
+      "bytes": 3856,
+      "zeroFill": true
+    }
+  },
+  "differentSections": {},
+  "limitation": "Compares all Mach-O section payloads, not modified load-command/code-signature/link-edit metadata.",
+  "packagedCopySHA256": "171b76f4cc92f2b0f5a4f3265fd548ea2ea582df8f807d5c6ed6fc74ca279cb8",
+  "packagedCopyBytes": 99977920
+}

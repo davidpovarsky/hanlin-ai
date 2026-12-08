@@ -1,0 +1,21 @@
+{
+  "command": [
+    "xcrun",
+    "simctl",
+    "list",
+    "runtimes",
+    "--json"
+  ],
+  "startedAt": "2026-12-08T12:44:56.281103+00:00",
+  "timeoutSeconds": 20,
+  "ownedPID": 41599,
+  "ownedProcessGroup": 41599,
+  "timedOut": false,
+  "finishedAt": "2026-12-08T12:44:56.833902+00:00",
+  "seconds": 0.5528238329999997,
+  "exitCode": 0,
+  "stdoutSHA256": "c61655de42bf817fef5af79dee3aa7b962df2b24b7b7f6f084e4f3877bbc2a6e",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 45505,
+  "stderrBytes": 0
+}

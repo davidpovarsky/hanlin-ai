@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "Scripts/Runtime/linux-poc/coexistence/run_coexistence.py",
+    "--phase",
+    "prepare",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native",
+    "--repository",
+    "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/source",
+    "--conversation",
+    "conv-ff770f81be75451e8b0afb40f1d7e7da",
+    "--node-archive",
+    "/Users/m1/builds/hanlin-app160-original-host-8c41bf36/native-input-cache01/catalog/4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597-NodeMobile.xcframework.zip",
+    "--host-archive",
+    "/Users/m1/builds/hanlin-app160-original-host-8c41bf36/native-source01/build/runtime-host/RuntimeHostResources.zip",
+    "--rootfs",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "--swipterm-archives",
+    "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native/verified-candidate-inputs"
+  ],
+  "startedAt": "2026-12-08T12:44:50.351495+00:00",
+  "finishedAt": "2026-12-08T12:44:57.174606+00:00",
+  "exitCode": 0
+}

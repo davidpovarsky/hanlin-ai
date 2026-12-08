@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "dbcf9637d6e90278fd3b99481236739a5022ebab",
+  "upstreamRevision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+  "scope": "Closed internal two-engine Simulator proof; not product/distribution approval",
+  "remoteArchived": false,
+  "criticalFiles": {
+    "build/CoexistenceTests.xctest/CoexistenceTests": {
+      "bytes": 35823376,
+      "sha256": "06132ba3a26f4297470ff3496ae4fb835938ce2de3f98bc42897894b3f77c20c"
+    },
+    "build/CoexistenceTests.xctest/Frameworks/NodeMobile.framework/NodeMobile": {
+      "bytes": 99977920,
+      "sha256": "171b76f4cc92f2b0f5a4f3265fd548ea2ea582df8f807d5c6ed6fc74ca279cb8"
+    },
+    "build/PackageFrameworks/NodeMobile.framework/NodeMobile": {
+      "bytes": 99995904,
+      "sha256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0"
+    },
+    "build/PackageFrameworks/HanlinNodeBridge.framework/HanlinNodeBridge": {
+      "bytes": 72144,
+      "sha256": "124b523746cffe2570d9e5176c5b92506103195d1b428bf27c35d94ac02a31ff"
+    },
+    "receipts/attempt2-summary.json": {
+      "bytes": 501,
+      "sha256": "329e7a2a1b64e68f81c77ad76b8e1fc4a68c88f873207ad1acd809147880b082"
+    },
+    "receipts/attempt2-functional-rows.json": {
+      "bytes": 33400,
+      "sha256": "4c2ae35a3d662539c74b26f803c1a98c48b2f3240092f85f35dd3f300271cd31"
+    },
+    "receipts/inputs-attempt2.json": {
+      "bytes": 13541,
+      "sha256": "7ed7396d42a48dcec12c5d1e9721a2979f46de42726a446c9da7226e47d31867"
+    },
+    "inputs/LibSwipterm.xcframework.zip": {
+      "bytes": 24421698,
+      "sha256": "1dae450aa51a29b36ae74c08282f45301d38ac8bce53854c262cec42ab9b9f19"
+    },
+    "inputs/LibSwiptermKernel.xcframework.zip": {
+      "bytes": 30842705,
+      "sha256": "bc50f0f0b4aa5dd27713a70a975c5ba9ceb1c677d41cf0abd039ebd0d4411896"
+    },
+    "inputs/RuntimeHostResources.zip": {
+      "bytes": 82005404,
+      "sha256": "ca2f2d9744ce3e7d6a44c9bb34168234ebc3b9be206840bc7767eada293d66be"
+    },
+    "inputs/NodeMobile.xcframework.zip": {
+      "bytes": 62632862,
+      "sha256": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597"
+    },
+    "frozen-source/Scripts/Runtime/linux-poc/coexistence/Package.swift": {
+      "bytes": 1024,
+      "sha256": "ad2caff908adbb2bb26064e8b705c3b536f92ca0df4eb3ff96e6472fe241e7b9"
+    },
+    "frozen-source/Scripts/Runtime/linux-poc/coexistence/run_coexistence.py": {
+      "bytes": 19629,
+      "sha256": "26e2fa66949a07d2c78cabdc94416fe782c9ed82e8ab8af39b57ba3cd6ded5b7"
+    },
+    "frozen-source/Scripts/Runtime/linux-poc/coexistence/test_input_staging.py": {
+      "bytes": 3400,
+      "sha256": "1bb455789a1cdc4cd9e76b0b6ceabe4d558e48a65775ad1177ede78af2f36466"
+    },
+    "frozen-source/Scripts/Runtime/linux-poc/coexistence/Tests/CoexistenceTests/OriginalEngineCoexistenceTests.swift": {
+      "bytes": 21801,
+      "sha256": "e0eadb654a520ae06ce35a75cd2957df84b5c77bd5e45143ee6da15681b94f21"
+    },
+    "frozen-source/AI_HLY/Downstream/RuntimeCore/Node/Package.swift": {
+      "bytes": 882,
+      "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f"
+    },
+    "frozen-source/AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.mm": {
+      "bytes": 3160,
+      "sha256": "6cedab2e09c86ced071553b171baf5ae916c2bc9a3820b3c77ce2b1a5625ed06"
+    },
+    "frozen-source/AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.h": {
+      "bytes": 209,
+      "sha256": "f6ae805d989dbd8f633360efc4482c936a0ebc4e0a14180934540c1ab23fa876"
+    },
+    "frozen-source/AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift": {
+      "bytes": 949,
+      "sha256": "8f272880dd25ba961714b8520b8bfa979e5863745063f06a7aa034d2b0dea397"
+    },
+    "frozen-source/Vendor/NodeMobile/Package.swift": {
+      "bytes": 342,
+      "sha256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61"
+    },
+    "frozen-source/Vendor/NodeMobile/LICENSE.md": {
+      "bytes": 1269,
+      "sha256": "2c4a8f4065fc2925786e7791d945336f2d4bdb070cb5f20f9f9abedf844db879"
+    },
+    "frozen-source/Vendor/NodeMobile/THIRD_PARTY_NOTICES.md": {
+      "bytes": 727,
+      "sha256": "c222a36d32d95011ba206960400bf1d66ba4326c25866cb54cef2d7bf4e93cf2"
+    },
+    "frozen-source/SwiptermKit-9b6bfa2.tar": {
+      "bytes": 4229120,
+      "sha256": "a4933df100736fdf6a42e8c526a41181a2420fa0fee077726a0c53119b06c001"
+    }
+  },
+  "temporaryFixtureFilesRetained": false,
+  "loadedNodeImagePathCaptured": false,
+  "cpythonExecuted": false,
+  "productAcceptance": false,
+  "distributionAllowed": false
+}
