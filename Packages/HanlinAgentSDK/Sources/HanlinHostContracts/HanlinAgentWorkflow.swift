@@ -57,6 +57,15 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
         guard pointer.hasPrefix("/") else { throw HanlinHostError.invalidArguments }
         var value = root
         for encoded in pointer.dropFirst().split(separator: "/", omittingEmptySubsequences: false) {
+            // RFC 6901 permits only ~0 and ~1 escapes, including in existing member names.
+            var scalars = encoded.unicodeScalars.makeIterator()
+            while let scalar = scalars.next() {
+                if scalar == "~" {
+                    guard let escaped = scalars.next(), escaped == "0" || escaped == "1" else {
+                        throw HanlinHostError.invalidArguments
+                    }
+                }
+            }
             let key = String(encoded).replacingOccurrences(of: "~1", with: "/").replacingOccurrences(of: "~0", with: "~")
             switch value {
             case .object(let object):
