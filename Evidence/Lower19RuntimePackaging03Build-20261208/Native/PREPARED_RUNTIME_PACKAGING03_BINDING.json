@@ -1,0 +1,34 @@
+{
+  "status": "SOURCE_ONLY_DECLARED_NAMESPACE_BINDING_NOT_MATERIALIZED",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixtureManifestSHA256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "originalLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+  "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+  "predecessorRuntimePackagingBindingSHA256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+  "predecessorFixtureManifestSHA256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+  "predecessorBuildResultSHA256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+  "predecessorProductReviewSHA256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855",
+  "changedFixturePayloads": [
+    "host/copy_original_resources.py",
+    "host/project.yml"
+  ],
+  "originalHelperSHA256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb",
+  "successorHelperSHA256": "f9cb286f61057aa830c729d412a31fec2c28fcc93da8b3e3fe771c6b821c5c2e",
+  "originalHostYAMLSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+  "successorHostYAMLSHA256": "264950fb6666857ba9c29dd68cf8994dcf8f9ccd1369bf6f8ef8de2b66cf9382",
+  "singleAllowedOutputParent": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03",
+  "hostOnlySettings": {
+    "embeddedOriginalFrameworkCodeSign": true,
+    "SKIP_COPYING_TEST_FRAMEWORKS": "NO"
+  },
+  "unchangedOriginalSourceFiles": 159,
+  "unchangedOriginalSwiftInputs": 145,
+  "expectedMethods": 15,
+  "expectedExpandedCases": 19,
+  "reusedProductFiles": 57,
+  "lookupHeaderFiles": 80,
+  "productRecopyRequired": false,
+  "nativeActions": 0
+}

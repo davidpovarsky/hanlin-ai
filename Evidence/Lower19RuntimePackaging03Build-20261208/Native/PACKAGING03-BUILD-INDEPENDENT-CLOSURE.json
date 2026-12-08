@@ -1,0 +1,626 @@
+{
+  "utc": "2026-12-08T09:57:08.386584+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultSHA256": "c044844e34aa97e787a2fdea920904ff95911e690c39d8bbd1b061caf2312610",
+  "postflightSHA256": "3894e0cf9e007bac59bbadde17c20630d35dc3972768100005922be22b35de9c",
+  "nativeLogSHA256": "d03e2f047af5ecd71a8cb219f6898b155dc03fd129e352f2ee0ba61780afbb1c",
+  "runUUID": "4edda2fc-a0fd-45ba-97df-22f256c58d71",
+  "nativeElapsedSeconds": 21.389720000035595,
+  "controllerElapsedSeconds": 22.048135999997612,
+  "actualBuildFlags": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "build-for-testing",
+    "-project",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging03/host/HanlinRichStateLab.xcodeproj",
+    "-scheme",
+    "HanlinRichStateLab",
+    "-configuration",
+    "Debug",
+    "-derivedDataPath",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03",
+    "-disableAutomaticPackageResolution",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "CODE_SIGNING_ALLOWED=YES",
+    "CODE_SIGN_IDENTITY=-",
+    "CODE_SIGNING_REQUIRED=NO",
+    "DEVELOPMENT_TEAM=",
+    "ENABLE_TESTABILITY=YES",
+    "COMPILER_INDEX_STORE_ENABLE=NO",
+    "LD_GENERATE_MAP_FILE=YES",
+    "ARCHS=arm64",
+    "-sdk",
+    "iphonesimulator",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-resultBundlePath",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-runtime-packaging03/Build.xcresult"
+  ],
+  "nativeTests": 0,
+  "originalSourceUnchanged": true,
+  "cachedInputsUnchanged": true,
+  "unsignedBuild06ProductsUnchanged": true,
+  "buildPostflightPassed": true,
+  "postflightResourcePassed": true,
+  "guardianExit": 0,
+  "guardianChildReturnCode": 0,
+  "guardianFinalGroupState": "ABSENT_ESRCH",
+  "terminationReason": null,
+  "signals": [],
+  "errors": [],
+  "workerAnchors": [
+    {
+      "uid": 501,
+      "pid": 58576,
+      "ppid": 58462,
+      "pgid": 58576,
+      "startIdentity": "Tue Dec 8 10:54:49 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "3bcc3dbe27883a3620fc38f201492867f0aa917fe340948baaead5f8dfd80a3a"
+    },
+    {
+      "uid": 501,
+      "pid": 58631,
+      "ppid": 58462,
+      "pgid": 58631,
+      "startIdentity": "Tue Dec 8 10:54:50 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "e0f9aec382b6d9cc47b2723e81fbe29e5cc80d8b13ace2c232ba5b6959c4ee45"
+    },
+    {
+      "uid": 501,
+      "pid": 58635,
+      "ppid": 58462,
+      "pgid": 58635,
+      "startIdentity": "Tue Dec 8 10:54:50 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "820cd275faecb9c8f41bee7a120f39f83792ff3da97097a870b308ee6d715ff5"
+    },
+    {
+      "uid": 501,
+      "pid": 58655,
+      "ppid": 58462,
+      "pgid": 58655,
+      "startIdentity": "Tue Dec 8 10:54:51 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "f08efba39340cdc184ea7d97d99bf5d64a0a383cfe4bf2fa4aa2f86c7e8c3cc1"
+    },
+    {
+      "uid": 501,
+      "pid": 58700,
+      "ppid": 58462,
+      "pgid": 58700,
+      "startIdentity": "Tue Dec 8 10:54:52 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "8a089a93a2abf471d8a835bce94efa7908c7a88e899991252c301177c8e046ac"
+    },
+    {
+      "uid": 501,
+      "pid": 58708,
+      "ppid": 58462,
+      "pgid": 58708,
+      "startIdentity": "Tue Dec 8 10:54:53 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "8311e7dd20ead431ab59cde7e5878521d7391fd387dbbdcc1a83e00a6c36698b"
+    },
+    {
+      "uid": 501,
+      "pid": 58712,
+      "ppid": 58462,
+      "pgid": 58712,
+      "startIdentity": "Tue Dec 8 10:54:53 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "cf0d43d79845ef307ae48a421eafd1118ef03bd305da5e54452dfb0e2e5a94f0"
+    },
+    {
+      "uid": 501,
+      "pid": 58721,
+      "ppid": 58462,
+      "pgid": 58721,
+      "startIdentity": "Tue Dec 8 10:54:53 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "5022f9b3cdc648dbeab4f5831bdf5265366b43dbc93cce161aca5ab9d9a4084e"
+    },
+    {
+      "uid": 501,
+      "pid": 58727,
+      "ppid": 58462,
+      "pgid": 58727,
+      "startIdentity": "Tue Dec 8 10:54:54 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "7346d9b95a485f0dea5169c5b8c8491b7bbb6c33a5cac03d5aeba460d2c4c398"
+    },
+    {
+      "uid": 501,
+      "pid": 58746,
+      "ppid": 58462,
+      "pgid": 58746,
+      "startIdentity": "Tue Dec 8 10:54:54 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "503d5ec9ee3673d30830ee67cd0fdf526015e0dfb55a5e5e45d42aece2b81432"
+    },
+    {
+      "uid": 501,
+      "pid": 58757,
+      "ppid": 58462,
+      "pgid": 58757,
+      "startIdentity": "Tue Dec 8 10:54:55 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "9442af99c9fb5ce2e2a407dee73404c44ee74cc91b668c90ae0e6c37befeb246"
+    },
+    {
+      "uid": 501,
+      "pid": 58762,
+      "ppid": 58462,
+      "pgid": 58762,
+      "startIdentity": "Tue Dec 8 10:54:55 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "298b7ea3747b43689a274fd14bb20f23ebe282554318eade7c40f7433af1f91f"
+    },
+    {
+      "uid": 501,
+      "pid": 58781,
+      "ppid": 58462,
+      "pgid": 58781,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "3137ab3a2bc3074cfdb4a960f04f872e2a5ea3990028a74702533baa124f82d3"
+    },
+    {
+      "uid": 501,
+      "pid": 58797,
+      "ppid": 58462,
+      "pgid": 58797,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "fa36316f8dab17ec15ca140acca94d66200f550f7ffa1f21dadc46dd9700d24b"
+    },
+    {
+      "uid": 501,
+      "pid": 58802,
+      "ppid": 58462,
+      "pgid": 58802,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "33f66ea04b47caf5cf852f51e31a992b242a0654087abd3ceac4e8e2e1154015"
+    },
+    {
+      "uid": 501,
+      "pid": 58803,
+      "ppid": 58462,
+      "pgid": 58803,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "9fcfc768fc2477b2e72551c1181530136db156e9e393aa2c821c83178be918d5"
+    },
+    {
+      "uid": 501,
+      "pid": 58851,
+      "ppid": 58462,
+      "pgid": 58851,
+      "startIdentity": "Tue Dec 8 10:55:00 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "2da87c22a4648870df25c08ff1fead3b9656fc671d9dbb3158c5cc766d0495b7"
+    },
+    {
+      "uid": 501,
+      "pid": 58865,
+      "ppid": 58462,
+      "pgid": 58865,
+      "startIdentity": "Tue Dec 8 10:55:01 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "86429a12cf9b74cf3a4c5441b0b4a00c44bd044c3fc06605be5c6b97e248daa4"
+    },
+    {
+      "uid": 501,
+      "pid": 58866,
+      "ppid": 58462,
+      "pgid": 58866,
+      "startIdentity": "Tue Dec 8 10:55:01 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "983271e3e0addde9f98d91378feddf6dfdd31f123bf9ea7fb3717f732785f276"
+    },
+    {
+      "uid": 501,
+      "pid": 58882,
+      "ppid": 58462,
+      "pgid": 58882,
+      "startIdentity": "Tue Dec 8 10:55:02 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "a9abe087cf2a3572ea9b4e32c9e02fea2a5173e370ce4948fb2cb7f8e6cdfcf3"
+    },
+    {
+      "uid": 501,
+      "pid": 58883,
+      "ppid": 58882,
+      "pgid": 58882,
+      "startIdentity": "Tue Dec 8 10:55:02 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "71d54d35587febac614a965092e8c062859f67a119a04fa5c1aad94cf5228639"
+    },
+    {
+      "uid": 501,
+      "pid": 58902,
+      "ppid": 58462,
+      "pgid": 58902,
+      "startIdentity": "Tue Dec 8 10:55:03 2026",
+      "recordedClosure": "ABSENT_ESRCH",
+      "commandSHA256": "ba741ddd190db51db4f9fd58ff620acaf6739cd32899634586e25c3b5ee90fd0"
+    }
+  ],
+  "workerCount": 22,
+  "peakObservedCompilerRSSBytes": 467271680,
+  "knownPIDs": [
+    58416,
+    58439,
+    58442,
+    58576,
+    58631,
+    58635,
+    58655,
+    58700,
+    58708,
+    58712,
+    58721,
+    58727,
+    58746,
+    58757,
+    58762,
+    58781,
+    58797,
+    58802,
+    58803,
+    58851,
+    58865,
+    58866,
+    58882,
+    58883,
+    58902
+  ],
+  "knownOwnedPGIDs": [
+    58416,
+    58439,
+    58442,
+    58576,
+    58631,
+    58635,
+    58655,
+    58700,
+    58708,
+    58712,
+    58721,
+    58727,
+    58746,
+    58757,
+    58762,
+    58781,
+    58797,
+    58802,
+    58803,
+    58851,
+    58865,
+    58866,
+    58882,
+    58902
+  ],
+  "independentStates": [
+    {
+      "kind": "pid",
+      "id": 58416,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58439,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58442,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58576,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58631,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58635,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58655,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58700,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58708,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58721,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58727,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58746,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58757,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58762,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58781,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58797,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58802,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58803,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58851,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58865,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58866,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58882,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58883,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58902,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58416,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58439,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58442,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58576,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58631,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58635,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58655,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58700,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58708,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58721,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58727,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58746,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58757,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58762,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58781,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58797,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58802,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58803,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58851,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58865,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58866,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58882,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58902,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "targetedPs": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "freshOriginalProbe": {
+    "utc": "2026-12-08T09:57:08.328528+00:00",
+    "ownAllocatedBytes": 1275961344,
+    "ownFiles": 3707,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 8309440512,
+    "pressure": 1,
+    "swap": "total = 6144.00M  used = 4934.19M  free = 1209.81M  (encrypted)",
+    "swapouts": 23899228,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4042.\nPages active:                                 271465.\nPages inactive:                               268880.\nPages speculative:                              2092.\nPages throttled:                                   0.\nPages wired down:                             291565.\nPages purgeable:                                7088.\n\"Translation faults\":                    25122034279.\nPages copy-on-write:                       601779298.\nPages zero filled:                       15122936973.\nPages reactivated:                         977817087.\nPages purged:                               65198617.\nFile-backed pages:                            174982.\nAnonymous pages:                              367455.\nPages stored in compressor:                   529888.\nPages occupied by compressor:                 177004.\nDecompressions:                           1022781313.\nCompressions:                             1439893632.\nPageins:                                   811358338.\nPageouts:                                    3173225.\nSwapins:                                    19635748.\nSwapouts:                                   23899228.\n",
+    "uid": 501,
+    "uidProcesses": 1904,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 762,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4471554048,
+    "globalProcesses": 2143,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1857,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+    "probeDiagnosticEvents": 19,
+    "probeDiagnosticDroppedEvents": 0,
+    "probeDiagnosticSinkError": null,
+    "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+  },
+  "freshProbeProgress": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":4e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.050461}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.050481}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.050492}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.050498}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.053063}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.053095}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.055309}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.055349}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.057362}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.057786}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.059975}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.060007}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.103361}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.103393}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.105734}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.105764}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.111719}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.111917}\n",
+  "controllerPostflight": {
+    "utc": "2026-12-08T09:55:04.900067+00:00",
+    "ownAllocatedBytes": 1274945536,
+    "ownFiles": 3705,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 7799582720,
+    "pressure": 1,
+    "swap": "total = 6144.00M  used = 4942.19M  free = 1201.81M  (encrypted)",
+    "swapouts": 23899228,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    34430.\nPages active:                                 215682.\nPages inactive:                               262627.\nPages speculative:                              7684.\nPages throttled:                                   0.\nPages wired down:                             290708.\nPages purgeable:                                6788.\n\"Translation faults\":                    25114654767.\nPages copy-on-write:                       600416541.\nPages zero filled:                       15121537475.\nPages reactivated:                         977779050.\nPages purged:                               65186964.\nFile-backed pages:                            226924.\nAnonymous pages:                              259069.\nPages stored in compressor:                   605658.\nPages occupied by compressor:                 203917.\nDecompressions:                           1022672967.\nCompressions:                             1439822089.\nPageins:                                   811091993.\nPageouts:                                    3173210.\nSwapins:                                    19635257.\nSwapouts:                                   23899228.\n",
+    "uid": 501,
+    "uidProcesses": 1901,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 765,
+    "ownGroupID": 58442,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4866981888,
+    "globalProcesses": 2139,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1861,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+    "probeDiagnosticEvents": 19,
+    "probeDiagnosticDroppedEvents": 0,
+    "probeDiagnosticSinkError": null,
+    "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates.",
+    "boundedProbeProgress": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":6e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.051155}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.051176}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.05119}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.051196}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.053719}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.05375}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.055999}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.056031}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.058047}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.058437}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.060431}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.060465}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.115012}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.115049}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.1183}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.118337}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.124476}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.124717}\n"
+  },
+  "allKnownIdentitiesAbsent": true,
+  "freshOwnOutputCompilerListEmpty": true,
+  "privateSpecAbsent": true,
+  "scope": "Build and closure only; signatures/support/resources/xctestrun reviewed separately;19runtime NOT_RUN"
+}

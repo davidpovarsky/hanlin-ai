@@ -1,0 +1,429 @@
+{
+  "status": "DERIVED_CONSUMER_BINDING_VERIFIED_NO_PREPARE_RERUN",
+  "reviewUTC": "2026-12-08T02:12:58.182402+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixtureManifestSHA256": "a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "rawPreparedInputsPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/PREPARED_INPUTS.json",
+  "rawPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "rawInheritedMetadata": {
+    "utc": "2026-12-08T00:54:40.200777+00:00",
+    "fixtureManifestSHA256": "deafa9aa27db480a7e0b8748aadb4023acb56d688d1db1f763384c12933b1c48"
+  },
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "producerPreparationUTC": "2026-12-08T00:54:40.200777+00:00",
+  "producerFixtureManifestSHA256": "deafa9aa27db480a7e0b8748aadb4023acb56d688d1db1f763384c12933b1c48",
+  "actualConsumerPreparationResultPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-prepare02/RESULT.json",
+  "actualConsumerPreparationResultSHA256": "3a79fd26d3eba29a943a682425d183576660b5f48ac678f25fd81d1d0fb32f5c",
+  "actualConsumerPreparationFinishedUTC": "2026-12-08T02:07:59.444275+00:00",
+  "reusedFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 370720,
+      "sha256": "b8ea360c4654348963013287134585b9a519dcc88f565aafb68fd469b0fec62b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 50344,
+      "sha256": "5c8842cfce828c65bd5b360720b9e3f3acbeb5738e877f9639192ddf7d562334",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 2374728,
+      "sha256": "06e183a3c317f31ef9deb948d196f545f363ce6f68749f9a4762ba0d1963425d",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 77268,
+      "sha256": "fef8480d8034130f6536dc202338a27952cd4df3b4a797ff8c631345d91d04f3",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 6144,
+      "sha256": "42aa91b664282b155cce296b23c268666a18f5f10cdb1bd712a85dc131c2aac6",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 484172,
+      "sha256": "733b610f84e0ac1bcdd779ffd9be1589f9c8e191a698db915737ef256c8d2223",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 35680,
+      "sha256": "f2a5d7aa37e05a62e38a038892cb29e5b38e9f4126781bb7fce686f22f61392e",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3864,
+      "sha256": "f8a1595d9efe6d33697717f6f1c2011af1aca2699df45e5d92cbeb5d44fabd68",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 316228,
+      "sha256": "ba36be71a1a667b10e4842d24c497f8ab65f292ae05d61e8effa1492f37ff32b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 43356,
+      "sha256": "70f6a86ed84cfeec0b72eb0165835fcc19974989da32d1170a6b5d1f539ab92b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 9300,
+      "sha256": "64443f23e69c0a9c887c8214915248e980d6c7ee6f4b30639b291029acb70ed6",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 307052,
+      "sha256": "406c780c0fce2ca41fcd2521ef4a2b4b1992c9593b864649528c17791b46a27b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 367044,
+      "sha256": "a635f13b9f22d280f1a1e26805f746cf7bd194928ac5ad8b1a74f736cc607d71",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 60352,
+      "sha256": "86cfdf7e70fcc1d31058a9b2bcf18f36a01971c42b0de62a55852082aeebe903",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1660936,
+      "sha256": "751040112c05791dd793d650a848f1578a3d1aaed381e2d6146af347f5d86c41",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 22800,
+      "sha256": "14ecbb570f526a577db153f9a6cf956cadff0486621621a8cbaec48ec7dd6255",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 424,
+      "sha256": "70146ea278be9b1a23683ef07e60376714132d45a0c36a40b659126273016816",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 223272,
+      "sha256": "90dcfe7d42c2182a6f6309b86ba328d25f7c98daac902819b3631da40fb55663",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 920,
+      "sha256": "70cfb3be038042e1ebdd119790ce5fe48bd1792b3178eebca172ae67a0be6223",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420,
+      "sha256": "b1fe74d331ff913ebea6aa3b8b781478b3f246dc0a78fd46ab6d56fdc2ed7f6c",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 115784,
+      "sha256": "e083b6f0fe8827c6fd0c0b3edae47b390a3f5f072b375a82a31fb2cf54fec0bc",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392,
+      "sha256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+      "kind": "completed-dynamic-product"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "bytes": 782,
+      "sha256": "caab22aa170dd3d418baf7296308718f1a0cc3e10802289efbbc21c57f8de919",
+      "kind": "completed-dynamic-product"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "bytes": 629,
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "bytes": 3936,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "bytes": 839,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "bytes": 102063,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700,
+      "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681,
+      "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599,
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/PREPARED_INPUTS.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/PREPARED_INPUTS.json",
+      "bytes": 117731,
+      "sha256": "5839d452d6010ba3dbacb0dba8773d3c29714a411a52326eab734667556cb8e5",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/COMPLETED_PRODUCT_REUSE_REVIEW01.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/COMPLETED_PRODUCT_REUSE_REVIEW01.json",
+      "bytes": 371045,
+      "sha256": "22fc53d3b39ed791833bc5e3b2fe26738b81075a053b158c92c013c8e27c535d",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "bytes": 6821,
+      "sha256": "fdf52f3152f6b1d7285c778424a2d6901a798919edd83271db244942489b1cdd",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/RESULT.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/execution-build01/RESULT.json",
+      "bytes": 51871,
+      "sha256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/BUILD_DIAGNOSIS01.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/BUILD_DIAGNOSIS01.json",
+      "bytes": 8832,
+      "sha256": "ea937e16915fb10c4ab631869cf7ac36a918c72d76aa74b62fe9a067f098eac4",
+      "kind": "prior-native-provenance"
+    }
+  ],
+  "reusedFileCount": 57,
+  "reusedBytes": 96313818,
+  "frameworkSHA256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+  "originalFixturePayloadsVerified": 175,
+  "newCopyOperations": 0,
+  "nativeCompilerInvocations": 0,
+  "authoredTestsExecuted": 0,
+  "scope": "Read-only derived binding of actual prepare02 reused inputs to the current consumer source/fixture. Raw936e and original producer metadata preserved; reviewUTC is not a new preparation time."
+}
