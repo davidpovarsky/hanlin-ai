@@ -1,0 +1,15 @@
+{
+  "binding": {
+    "auditor": "bind_local_go_license_sources.py",
+    "auditor_sha256": "105ce08dc4aaba8d1b25bda254e413ce6cdfe7a52365eeee38e1b4ae2fd53a29",
+    "finished_at": "2026-12-08T13:20:25.601861+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "native_build_test_download_or_execution": false,
+    "result": "go-local-ci3-license-binding.json",
+    "result_sha256": "c91cac64cc3cfab2cdb3e19743c4170a51f6febd6e648fa22f00082dd1ee2c80",
+    "started_at": "2026-12-08T13:20:25.515507+00:00"
+  },
+  "note": "Result JSON retained from the completed read-only audit. No authentication/build collector rerun during this evidence copy.",
+  "schema_version": 1,
+  "transport": "SentinelX sentinel_script_run, interpreter python3"
+}

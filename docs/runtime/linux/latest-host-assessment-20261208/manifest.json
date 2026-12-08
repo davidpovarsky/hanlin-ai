@@ -1,0 +1,117 @@
+{
+  "base_commit": "801bebd709ca87d8f0cc6bf3dafb7cb266ba4502",
+  "complete_source_archives_or_native_binaries_published": false,
+  "created_at": "2026-12-08T13:30:35.875118+00:00",
+  "excluded": [
+    "manifest.json itself",
+    "private complete source/module archives, installed tool binaries and full host link map"
+  ],
+  "file_count": 17,
+  "files": [
+    {
+      "bytes": 52,
+      "path": ".gitattributes",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "de26a2e1364aee516a783e668236541ba8d99d576e0f00d3dd4f54a6ffc38f91"
+    },
+    {
+      "bytes": 7669,
+      "path": "README.md",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "d55aff78671029e80319dfe92c9e6162d02199eef814304a17cb5b4937413101"
+    },
+    {
+      "bytes": 942,
+      "path": "audit-execution.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "50e23f948d31c35117c004184f6703d143ac0115cff7459e5a2773ff5eb2815f"
+    },
+    {
+      "bytes": 15882,
+      "path": "audit_latest_host_scope.py",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "005e62dc6a2db549d5360f31ecbd62f79fd29462af50868621e163a3cd915a97"
+    },
+    {
+      "bytes": 10761,
+      "path": "latest-host-git-assessment.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "a0fdd67f55983a8d1964e67e9439e9754c8526875799bc04f603fb486b96fcf8"
+    },
+    {
+      "bytes": 5182,
+      "path": "latest-host-host-assessment.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "3958cbb249da5706642d8c5e6295d09af4406006832517fd0e6eedc93196d28c"
+    },
+    {
+      "bytes": 159884,
+      "path": "published/LOADER-LINK-RESOURCE-REVIEW.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "957bbc79c0e299a599e6d107871f08b76676b98f4bbb428d4c243584273b4310"
+    },
+    {
+      "bytes": 3282,
+      "path": "published/README.md",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "8f8cca24a136ac3f68ae0fa40976516ca2cc66f3530aaa62c2d821da0cc0c2fe"
+    },
+    {
+      "bytes": 14360,
+      "path": "published/RUNTIME-APP-MANIFEST.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "67eacf3b0c2ad4863b4cddb16f6431cdd1e0d1d47ad71a946df324f5dc9fcded"
+    },
+    {
+      "bytes": 11845,
+      "path": "published/RUN_CONFIG.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7"
+    },
+    {
+      "bytes": 25442,
+      "path": "published/SOURCE-COMPILE-LINK-REVIEW.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "1cbf2320ef2e1e31bb135634aab3539025ef8223256ca5f70cdf3944a9155714"
+    },
+    {
+      "bytes": 4596,
+      "path": "published/libffi-installer.diff",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "6164579763f2d546bed1291533c3128270f26c2c27efb369dc36c6059c1eeb32"
+    },
+    {
+      "bytes": 308,
+      "path": "retained-host-source/NativeHost.swift.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "ce8cf8bc73ee179fd639de76d816aae305f265f29b42213847a94b8fdada8acf"
+    },
+    {
+      "bytes": 2750,
+      "path": "retained-host-source/PROJECTION.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "5aced45363b036ee8ee3c37e80d40b3d1dcc0d6e4f7b6a8fb2bef502d37ccf02"
+    },
+    {
+      "bytes": 10423,
+      "path": "retained-host-source/Package.swift.txt",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "8adc387ab3bd96c397975dff2749ffaa8e593e3daaf01db98f35fd9f8ce4ae9c"
+    },
+    {
+      "bytes": 767,
+      "path": "retained-host-source-identities.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "6128db9ae93b78b9364db47a91485f57a8efc2edca00ae9eff56970622271c86"
+    },
+    {
+      "bytes": 1681,
+      "path": "retained-inputs.json",
+      "retention": "GIT_TEXT_PAYLOAD",
+      "sha256": "54dbd410742ac66a4fecba349edc88c121458bf1b346538c2578fdf72df61395"
+    }
+  ],
+  "payload_bytes": 275826,
+  "schema_version": 1,
+  "text_only": true
+}

@@ -1,0 +1,112 @@
+{
+  "engine_build_stage_or_run_performed": false,
+  "finished_at": "2026-12-08T13:25:52.892500+00:00",
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "read_only": true,
+  "result": {
+    "conclusion": "This newly signed RequestFile consumer does not supply the original CPython Swift callback and complete RuntimeCore service graph needed for the planned three-engine experiment.",
+    "header_visibility_caveat": "Compiler module-map/include flags mention original Python/Node headers; header visibility is not a linked definition of HanlinPythonInvokeApple or its Swift/runtime dependencies.",
+    "input_identities": [
+      {
+        "bytes": 51615,
+        "path": "BUILD01-PRODUCT-REUSE-REVIEW.json",
+        "sha256": "b284f94c1d7bf650b82a1eeba1a3a1376422ca3587a148f2136741d561cd4c38"
+      },
+      {
+        "bytes": 57938,
+        "path": "fixture/SOURCE_MANIFEST.json",
+        "sha256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727"
+      },
+      {
+        "bytes": 40248,
+        "path": "fixture/FIXTURE_COMPLETE_MANIFEST.json",
+        "sha256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8"
+      },
+      {
+        "bytes": 2750,
+        "path": "fixture/PROJECTION.json",
+        "sha256": "5aced45363b036ee8ee3c37e80d40b3d1dcc0d6e4f7b6a8fb2bef502d37ccf02"
+      },
+      {
+        "bytes": 10423,
+        "path": "fixture/packages/HanlinRequestFileNativeHost/Package.swift",
+        "sha256": "8adc387ab3bd96c397975dff2749ffaa8e593e3daaf01db98f35fd9f8ce4ae9c"
+      },
+      {
+        "bytes": 308,
+        "path": "fixture/packages/HanlinRequestFileNativeHost/Sources/HanlinRequestFileNativeHost/NativeHost.swift",
+        "sha256": "ce8cf8bc73ee179fd639de76d816aae305f265f29b42213847a94b8fdada8acf"
+      }
+    ],
+    "link_map": {
+      "bytes": 52984047,
+      "literal_match_counts": {
+        "AppRuntimeCore": 0,
+        "HanlinHostServicesBroker": 0,
+        "HanlinPythonInvokeApple": 0,
+        "HanlinRuntimeAppleBinding": 0,
+        "HanlinRuntimeBroker": 0,
+        "IOSSystemLite": 0,
+        "NodeRuntimeService": 0,
+        "PyConfig": 0,
+        "Py_Initialize": 0,
+        "PythonAppleContext": 0,
+        "PythonRuntimeBridge": 0,
+        "PythonRuntimeService": 0,
+        "RuntimeCommandDispatcher": 0,
+        "ShellRuntimeService": 0
+      },
+      "path": "xcode-derived/Build/Intermediates.noindex/HanlinRequestFileNativeHost.build/Debug-iphonesimulator/HanlinRequestFileNativeHost-product-t.build/HanlinRequestFileNativeHost-LinkMap-normal-arm64.txt",
+      "scope": "Authenticated original framework link-map text; not a new nm/binary/runtime observation",
+      "sha256": "c07f074d476cada0fdf69af389dddfa9669d3f3c01ee7e359ed710c20c31d0c6"
+    },
+    "mode": "retained-mac2-host-evidence",
+    "native_host_anchor": "import HanlinPlatformContracts\nimport HanlinScriptContracts\nimport HanlinScriptCompiler\nimport HanlinScriptStore\nimport HanlinScriptExtensions\nimport HanlinLegacyWidgetStoreFixture\n\n// Harness linkage anchor only; no production behavior or test substitute.\npublic enum HanlinRequestFileNativeHostIdentity {}\n",
+    "private_root": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+    "source_projection": {
+      "cached_whole_targets": [
+        "HanlinPlatformContracts",
+        "HanlinScriptContracts",
+        "HanlinScriptCompiler",
+        "HanlinScriptStore",
+        "HanlinLegacyWidgetStoreFixture",
+        "HanlinExtensionContracts",
+        "HanlinMiniAppCore",
+        "HanlinScriptWidgetOriginal",
+        "HanlinScriptDeviceServices",
+        "HanlinScriptServices",
+        "HanlinScriptUI",
+        "HanlinChatCore",
+        "HanlinWidgetCompiler"
+      ],
+      "fresh_whole_targets": [
+        "HanlinScriptExtensions"
+      ],
+      "original_production_and_fixture_sources": 145,
+      "original_runtime_core_source_entries": [],
+      "retained_dependency_archive": {
+        "freshModulesMustBeAbsent": [
+          "HanlinPlatformContracts",
+          "HanlinScriptContracts",
+          "HanlinScriptCompiler",
+          "HanlinScriptStore",
+          "HanlinScriptExtensions",
+          "HanlinLegacyWidgetStoreFixture"
+        ],
+        "linkedOnlyBy": "HanlinRequestFileNativeHost",
+        "members": 113,
+        "noForceLoad": true,
+        "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a",
+        "sha256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e"
+      },
+      "scope": "All87 original ScriptExtensions source files are freshly compiled, using5 complete source-identical d411 modules/objects and original113 dependency archive. All145 production/fixture and2 whole test source files remain preserved. Only11 RequestFile cases selected; no whole-app, Prepare metadata, Shortcuts or physical claim.",
+      "source_commit": "af437518b474f38bacec7325d0fc888d1b79483c",
+      "source_inventory_records": 161,
+      "source_tree": "5dc5c311250fe21b5a5b5d1188b0b64cace60aac",
+      "whole_test_sources": 2
+    }
+  },
+  "schema_version": 1,
+  "started_at": "2026-12-08T13:25:50.202336+00:00"
+}

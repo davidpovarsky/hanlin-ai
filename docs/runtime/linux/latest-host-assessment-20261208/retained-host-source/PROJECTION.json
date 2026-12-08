@@ -1,0 +1,59 @@
+{
+  "status": "PREPARATION_ONLY_NO_NATIVE",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "originalPackageIdentity": "HanlinPlatform",
+  "freshWholeTargets": [
+    "HanlinScriptExtensions"
+  ],
+  "cachedWholeTargets": [
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture",
+    "HanlinExtensionContracts",
+    "HanlinMiniAppCore",
+    "HanlinScriptWidgetOriginal",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptServices",
+    "HanlinScriptUI",
+    "HanlinChatCore",
+    "HanlinWidgetCompiler"
+  ],
+  "originalTestDependencies": [
+    "HanlinScriptExtensions",
+    "HanlinChatCore",
+    "HanlinScriptCompiler",
+    "HanlinScriptStore",
+    "HanlinLegacyWidgetStoreFixture"
+  ],
+  "projectedDependencyPolicy": "The source-faithful focused package declares fresh target edges. Cached internal/external original dependencies resolve through hash-bound module and archive inputs, not empty fake targets. Their original dependency graph remains recorded in COMPILED_DEPENDENCY_REVIEW. This is not a full shipping-package rebuild.",
+  "additionalBuildOrder": [],
+  "retainedArchive": {
+    "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a",
+    "sha256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e",
+    "members": 113,
+    "linkedOnlyBy": "HanlinRequestFileNativeHost",
+    "noForceLoad": true,
+    "freshModulesMustBeAbsent": [
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinScriptExtensions",
+      "HanlinLegacyWidgetStoreFixture"
+    ]
+  },
+  "parentFixtureManifestSHA256": "deafa9aa27db480a7e0b8748aadb4023acb56d688d1db1f763384c12933b1c48",
+  "semanticFlags": "Preserve corrected v6 flags and original Swift6 target policy; no new global feature or package-name flags. Task-local driver determinism is a controller setting.",
+  "nativeTestsExecuted": 0,
+  "expectedMethods": 9,
+  "expectedExpandedCases": 11,
+  "UIAcceptanceClaim": false,
+  "selectedSuite": "HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests",
+  "scope": "All87 original ScriptExtensions source files are freshly compiled, using5 complete source-identical d411 modules/objects and original113 dependency archive. All145 production/fixture and2 whole test source files remain preserved. Only11 RequestFile cases selected; no whole-app, Prepare metadata, Shortcuts or physical claim.",
+  "compiledWholeTargetReuse": "provenance/REUSED_ORIGINAL_TARGETS.json",
+  "freshOriginalProductionSwiftFiles": 87,
+  "retainedSourceUnchangedSwiftFiles": 58,
+  "sourceManifestPreserved": true
+}
