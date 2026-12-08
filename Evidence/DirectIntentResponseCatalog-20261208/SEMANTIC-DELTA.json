@@ -1,0 +1,217 @@
+{
+  "inventory": {
+    "keys": [
+      "sourceCommit",
+      "uncommittedSourcePaths",
+      "schemaVersion",
+      "auditParser",
+      "scope",
+      "status",
+      "evidenceBoundary",
+      "snapshotIdentity",
+      "extensionReachability",
+      "preparedRuntimeContract",
+      "nativeScript",
+      "expo",
+      "manifests",
+      "manifestCoverage",
+      "systemServices",
+      "gaps",
+      "sources"
+    ],
+    "changes": [
+      {
+        "path": "$.gaps[4].sourceReferences[1].sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.manifests[0].fields[1].sources[3]",
+        "added": {
+          "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+          "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+          "line": 2922
+        }
+      },
+      {
+        "path": "$.manifests[0].fields[77].sources[1].sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceCommit",
+        "before": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+        "after": "4a3496a4cb13d71d432b0f426545886dfb028859"
+      },
+      {
+        "path": "$.sources[6].sha256",
+        "before": "79abe6b19e8e14ebc2f211bcd4d3fe3df343da3917daf7dcde0e6008c00a9b1c",
+        "after": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07"
+      },
+      {
+        "path": "$.sources[11].sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.uncommittedSourcePaths[0]",
+        "removed": "Scripts/Audit/miniapp-manifest-contracts.mjs"
+      }
+    ],
+    "listCounts": {
+      "uncommittedSourcePaths": 0,
+      "auditParser": 5,
+      "preparedRuntimeContract": 11,
+      "nativeScript": 6,
+      "expo": 8,
+      "manifests": 8,
+      "manifestCoverage": 6,
+      "systemServices": 3,
+      "gaps": 8,
+      "sources": 104
+    }
+  },
+  "reachability": {
+    "keys": [
+      "schemaVersion",
+      "sourceCommit",
+      "snapshotIdentity",
+      "uncommittedSourcePaths",
+      "status",
+      "sdkAuthority",
+      "sdkSources",
+      "history",
+      "targetsDeclaredInProject",
+      "entitlements",
+      "optionalSurfaceSymbolScan",
+      "optionalSurfaceSymbolScanBoundary",
+      "sourceRefs",
+      "paths",
+      "matrix",
+      "originalLibrarySurfaces",
+      "localPresentationSurfaces",
+      "hostShareObservers",
+      "matrixScope",
+      "sourceReadPolicy",
+      "systemServices",
+      "acceptance"
+    ],
+    "changes": [
+      {
+        "path": "$.sdkSources[6].sha256",
+        "before": "79abe6b19e8e14ebc2f211bcd4d3fe3df343da3917daf7dcde0e6008c00a9b1c",
+        "after": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07"
+      },
+      {
+        "path": "$.sdkSources[11].sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceCommit",
+        "before": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+        "after": "4a3496a4cb13d71d432b0f426545886dfb028859"
+      },
+      {
+        "path": "$.sourceRefs.expoActionDispatch.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.headless.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.nativeOpenUIPublication.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.nativeOpenUIShareOnly.sha256",
+        "before": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+        "after": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366"
+      },
+      {
+        "path": "$.sourceRefs.nativeOutputSchemaAuthority.line",
+        "before": 95,
+        "after": 96
+      },
+      {
+        "path": "$.sourceRefs.nativeOutputSchemaAuthority.sha256",
+        "before": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+        "after": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366"
+      },
+      {
+        "path": "$.sourceRefs.nativePresentationPublication.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.notificationForeground.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.resume.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.resumeDispatch.line",
+        "before": 2760,
+        "after": 2783
+      },
+      {
+        "path": "$.sourceRefs.resumeDispatch.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.systemCatalogPublication.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.systemEntrypointAdmission.line",
+        "before": 2827,
+        "after": 2858
+      },
+      {
+        "path": "$.sourceRefs.systemEntrypointAdmission.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.systemEntrypointOpen.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.sourceRefs.translationContinuation.sha256",
+        "before": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "after": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      {
+        "path": "$.uncommittedSourcePaths[0]",
+        "removed": "Scripts/Audit/audit_miniapp_reachability.py"
+      }
+    ],
+    "listCounts": {
+      "uncommittedSourcePaths": 0,
+      "sdkSources": 104,
+      "history": 3,
+      "targetsDeclaredInProject": 18,
+      "entitlements": 13,
+      "optionalSurfaceSymbolScan": 9,
+      "sourceRefs": 178,
+      "paths": 10,
+      "matrix": 100,
+      "originalLibrarySurfaces": 4,
+      "localPresentationSurfaces": 2,
+      "hostShareObservers": 1,
+      "systemServices": 4,
+      "acceptance": 5
+    }
+  }
+}

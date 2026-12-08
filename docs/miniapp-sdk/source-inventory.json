@@ -1,8 +1,6 @@
 {
-  "sourceCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
-  "uncommittedSourcePaths": [
-    "Scripts/Audit/miniapp-manifest-contracts.mjs"
-  ],
+  "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "uncommittedSourcePaths": [],
   "schemaVersion": 1,
   "auditParser": {
     "package": "@typescript/typescript6",
@@ -8249,6 +8247,11 @@
               "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
               "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
               "line": 59
+            },
+            {
+              "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+              "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+              "line": 2922
             }
           ]
         },
@@ -9383,7 +9386,7 @@
             },
             {
               "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-              "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+              "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
               "line": 2198
             }
           ]
@@ -16206,7 +16209,7 @@
         },
         {
           "source": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-          "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+          "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
           "line": 1698,
           "anchor": "func executeHeadlessAction("
         },
@@ -16267,7 +16270,7 @@
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
-      "sha256": "79abe6b19e8e14ebc2f211bcd4d3fe3df343da3917daf7dcde0e6008c00a9b1c"
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07"
     },
     {
       "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
@@ -16287,7 +16290,7 @@
     },
     {
       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
     },
     {
       "path": "Fixtures/ExpoNativeAPIProbe/tsconfig.json",
