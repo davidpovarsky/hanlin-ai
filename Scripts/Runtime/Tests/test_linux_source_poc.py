@@ -222,10 +222,10 @@ def job_body(source, name):
 
 
 class WorkflowRoutingTests(unittest.TestCase):
-    def selected(self, ref, operation, event='workflow_dispatch'):
+    def selected(self, ref, operation, event='workflow_dispatch', native_executor='hosted'):
         source = WORKFLOW.read_text()
         context = {'github': SimpleNamespace(repository='davidpovarsky/hanlin-ai', ref_name=ref, event_name=event),
-                   'inputs': SimpleNamespace(operation=operation)}
+                   'inputs': SimpleNamespace(operation=operation, source_native_executor=native_executor)}
         selected = []
         for name in ('dispatch', 'update-and-verify', 'upstream', 'swiftpm', 'linux-source', 'linux-source-native'):
             guard = re.search(r'^    if: (.+)$', job_body(source, name), re.MULTILINE).group(1)
@@ -249,6 +249,11 @@ class WorkflowRoutingTests(unittest.TestCase):
         self.assertEqual(self.selected('main', '', 'schedule'), ['dispatch'])
         self.assertEqual(self.selected('original-maintained-branch', '', 'schedule'), ['upstream'])
 
+    def test_explicit_local_handoff_never_starts_hosted_native(self):
+        self.assertEqual(self.selected('hanlin/source-poc', 'linux-source-poc', native_executor='local'), ['linux-source'])
+        self.assertEqual(self.selected('hanlin/source-poc', 'linux-source-poc', native_executor=''), ['linux-source', 'linux-source-native'])
+        self.assertEqual(self.selected('hanlin/source-poc', 'linux-source-poc', native_executor='unknown'), ['linux-source'])
+
     def test_hosted_read_only_jobs_preserve_original_producer_commands(self):
         source = WORKFLOW.read_text()
         linux = job_body(source, 'linux-source')
@@ -258,7 +263,10 @@ class WorkflowRoutingTests(unittest.TestCase):
             self.assertNotRegex(job, r'permissions:\s*write|contents: write|actions: write|GH_TOKEN:|GITHUB_TOKEN:')
             self.assertNotRegex(job, r'gh release|git push|release manifest|actions/cache@|xcode-27')
             self.assertIn('timeout-minutes: 60', job)
-            self.assertIn('ref: ' + poc.SOURCE, job)
+            self.assertIn('ref: ${{ steps.source-profile.outputs.source_revision }}', job)
+            self.assertLess(job.index('swipterm-source-poc.py profile --stage'), job.index('repository: swipt-automation/SwiptermKit'))
+            self.assertIn('--profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"', job)
+            self.assertIn("inputs.source_profile || 'original-0801'", job)
             self.assertEqual(job.count('persist-credentials: false'), 2)
             self.assertIn("go-version: '1.26.8'", job)
             self.assertIn('cache: false', job)

@@ -20,6 +20,9 @@ import tarfile
 import zipfile
 
 SOURCE = "05619decd1b7af167232d589cbd9081931d2ad51"
+DEFAULT_PROFILE = "original-0801"
+ACTIVE_PROFILE = DEFAULT_PROFILE
+NATIVE_EXECUTOR = "hosted"
 KERNEL = "ace7923618bfcac92416d8a06b207040d9b4451b"
 GO = "go1.26.8"
 E2FS_NAME = "e2fsprogs-1.47.4.tar.xz"
@@ -54,6 +57,29 @@ PUBLISHED = {
     "build/LibSwipterm.xcframework.zip": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
     "build/LibSwiptermKernel.xcframework.zip": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
 }
+PROFILES = {
+    "original-0801": {
+        "release": "0.2.2026120801",
+        "sourceRevision": SOURCE,
+        "sourceTree": "2e8e60d143ae66a0cd255762d8d5aa9190b41cca",
+        "packageRevision": "3ddefa0506f162e45c7191497f959726c9530334",
+        "packageManifestSHA256": "6cbd5ed35a87326bc0005d70b8a988167b377ed3727dbbd22960589b22a3d078",
+        "binaryTag": "binary.2efe5362f42b",
+        "publishedArchives": dict(PUBLISHED),
+    },
+    "original-0804": {
+        "release": "0.2.2026120804",
+        "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f",
+        "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+        "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+        "binaryTag": "binary.b5c4478e10b3",
+        "publishedArchives": {
+            "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+            "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+        },
+    },
+}
 LOCAL_CONTEXT = None
 HANLIN_REPOSITORY = "davidpovarsky/hanlin-ai"
 SOURCE_REPOSITORY = "swipt-automation/SwiptermKit"
@@ -64,6 +90,51 @@ MAX_SOURCE_MEMBERS = 4096
 
 class EvidenceError(ValueError):
     pass
+
+
+def select_profile(name=DEFAULT_PROFILE, native_executor="hosted"):
+    global SOURCE, PUBLISHED, ACTIVE_PROFILE, NATIVE_EXECUTOR
+    if name not in PROFILES or native_executor not in ("hosted", "local"):
+        raise EvidenceError("Unknown immutable source profile or native executor")
+    if LOCAL_CONTEXT is not None:
+        raise EvidenceError("Cannot change profiles after local origin authentication")
+    ACTIVE_PROFILE, NATIVE_EXECUTOR = name, native_executor
+    SOURCE = PROFILES[name]["sourceRevision"]
+    PUBLISHED = dict(PROFILES[name]["publishedArchives"])
+    return profile_record()
+
+
+def profile_record():
+    # This is an audited comparison target, not proof that any native stage ran.
+    return {"name": ACTIVE_PROFILE, **json.loads(json.dumps(PROFILES[ACTIVE_PROFILE])),
+            "goVersion": GO, "kernelRevision": KERNEL}
+
+
+def validate_profile(row):
+    if not isinstance(row, dict):
+        raise EvidenceError("Source profile receipt must be an object")
+    observed = row.get("sourceProfile")
+    if observed is None and ACTIVE_PROFILE == DEFAULT_PROFILE:
+        # Original 0801 receipts predate profile selection. Their exact source,
+        # execution, container and payload checks remain mandatory elsewhere.
+        return
+    if observed != profile_record():
+        raise EvidenceError("Receipt is missing or differs from the exact immutable source profile")
+
+
+def describe_profile(output):
+    receipt = {"schemaVersion": 1, "sourceProfile": profile_record(), "execution": identity(),
+               "requestedNativeExecutor": NATIVE_EXECUTOR, "nativeStageStatus": "NOT_RUN",
+               "productAcceptance": False, "physicalDeviceAcceptance": False, "distributionAllowed": False,
+               "limitation": "Profile selection does not execute or admit a producer. A local continuation needs a separate authenticated local receipt."}
+    path = output / "profile-selection.json"
+    if path.exists() or path.is_symlink():
+        raise EvidenceError("Refusing to replace an existing source profile selection")
+    write_json(path, receipt)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as destination:
+            destination.write("source_revision=" + SOURCE + "\n")
+    return receipt
 
 
 def run(argv, cwd=None, timeout=120):
@@ -145,6 +216,7 @@ def validate_local_spec(spec, source, output):
             not re.fullmatch(r"[0-9a-f]{40}", spec.get("controllerRevision", "")) or
             not re.fullmatch(r"[0-9a-f]{64}", spec.get("controllerHelperSHA256", ""))):
         raise EvidenceError("Missing exact local executor, run, source or controller identity")
+    validate_profile(spec)
     origin = spec.get("origin", {})
     if (origin.get("repository") != HANLIN_REPOSITORY or origin.get("workflowPath") != SOURCE_WORKFLOW or
             not re.fullmatch(r"[0-9a-f]{40}", origin.get("headSHA", "")) or
@@ -287,6 +359,7 @@ def authenticate_containers(spec, source):
             receipt = read_json(root / stage / "receipt.json")
             preflight = read_json(root / stage / "preflight.json")
             for row in (receipt, preflight):
+                validate_profile(row)
                 if (row.get("stage") != stage or row.get("sourceRevision") != SOURCE or
                         row.get("execution") != expected_execution or row.get("goVersion") != GO or
                         row.get("distributionAllowed") is not False):
@@ -364,6 +437,7 @@ def configure_local(spec_path, source, output, authenticate=False):
         raise EvidenceError("Local producer Git tree differs from the official API source")
     containers = authenticate_containers(spec, source)
     bound = {"execution": execution, "origin": spec["origin"], "sourceRevision": SOURCE, "sourceTree": tree,
+             "sourceProfile": profile_record(),
              "specification": digest(spec_path, MAX_JSON), "containers": containers,
              "apiEvidence": {name: digest(destination / "github" / (name + ".json"), MAX_JSON) for name in metadata}}
     if authenticate:
@@ -512,6 +586,7 @@ def prepare(stage, source, output):
         raise EvidenceError("Wrong platform for the original producer stage")
     receipt = {
         "schemaVersion": 1, "stage": stage, "sourceRevision": SOURCE,
+        "sourceProfile": profile_record(),
         "execution": execution, "goVersion": GO, "platform": platform.platform(),
         "sourceArchive": source_archive(source, output),
         "goMod": digest(source / "go.mod"), "goSum": digest(source / "go.sum"),
@@ -522,6 +597,19 @@ def prepare(stage, source, output):
         "toolchainReceipt": digest(output / "toolchain.log", MAX_JSON),
         "toolchainLimitation": "Hosted image, apt repositories, compiler and SDK selection are mutable. Actual versions are retained; no hermetic or byte-reproducible build is claimed.",
     }
+    selection = output / "profile-selection.json"
+    if selection.exists():
+        selected = read_json(selection)
+        validate_profile(selected)
+        if (selected.get("execution") != execution or selected.get("requestedNativeExecutor") != NATIVE_EXECUTOR or
+                selected.get("nativeStageStatus") != "NOT_RUN"):
+            raise EvidenceError("Workflow source selection or requested executor changed before preparation")
+        receipt["profileSelection"] = digest(selection, MAX_JSON)
+    elif ACTIVE_PROFILE != DEFAULT_PROFILE and LOCAL_CONTEXT is None:
+        raise EvidenceError("Explicit source profile requires its same-run selection before checkout/build")
+    if stage != "native":
+        receipt["nativeHandoff"] = {"requestedExecutor": NATIVE_EXECUTOR, "status": "NOT_RUN",
+                                    "sameRunInputsRequired": True, "localReceiptRequiredForLocalExecution": True}
     if LOCAL_CONTEXT is not None:
         receipt.update(executorKind="local-native-continuation", originExecution=LOCAL_CONTEXT["originExecution"],
                        originAuthentication=LOCAL_CONTEXT["authentication"], hostedImage=None,
@@ -560,6 +648,7 @@ def verify_inputs(source, incoming, output):
     for stage in ("guest", "kernel"):
         artifact = incoming / stage
         receipt = read_json(safe_file(artifact, "receipt.json"))
+        validate_profile(receipt)
         if (not isinstance(receipt, dict) or receipt.get("stage") != stage or
                 receipt.get("sourceRevision") != SOURCE or receipt.get("execution") != expected_origin or
                 receipt.get("status") != "BUILT" or receipt.get("distributionAllowed") is not False):
@@ -583,6 +672,7 @@ def verify_inputs(source, incoming, output):
         verified[name] = copied
     write_json(output / "verified-inputs.json", {
         "sourceRevision": SOURCE, "execution": execution, "inputs": verified,
+        "sourceProfile": profile_record(),
         "publishedReleaseFallbackAllowed": False,
         **({"originExecution": expected_origin, "originAuthentication": LOCAL_CONTEXT["authentication"]}
            if LOCAL_CONTEXT is not None else {}),
@@ -678,7 +768,8 @@ def retain_cached_module(module, version, pins, output, directory, index):
 
 def assert_module_pins_unchanged(source, output):
     prepared = read_json(output / "preflight.json")
-    if (prepared.get("execution") != identity() or digest(source / "go.mod") != prepared.get("goMod") or
+    validate_profile(prepared)
+    if (prepared.get("sourceRevision") != SOURCE or prepared.get("execution") != identity() or digest(source / "go.mod") != prepared.get("goMod") or
             digest(source / "go.sum") != prepared.get("goSum") or
             run(["git", "diff", "--", "go.mod", "go.sum"], source)):
         raise EvidenceError("Original Go dependency pins changed during execution")
@@ -687,6 +778,7 @@ def assert_module_pins_unchanged(source, output):
 def retain_modules(source, output):
     modules, errors, seen, total = [], [], set(), 0
     receipt = {"status": "UNAVAILABLE", "execution": identity(), "sourceRevision": SOURCE,
+               "sourceProfile": profile_record(),
                "distributionAllowed": False, "errors": errors}
     try:
         assert_module_pins_unchanged(source, output)
@@ -765,6 +857,7 @@ def parse_tool_build_info(text, tool, pins):
 
 def retain_bootstrap_tools(source, output):
     receipt = {"status": "UNAVAILABLE", "execution": identity(), "sourceRevision": SOURCE,
+               "sourceProfile": profile_record(),
                "tools": {}, "modules": [], "errors": [], "distributionAllowed": False,
                "scope": "Actual installed tool build metadata and its original declared module graph; not a target linked-package or license-clearance claim"}
     pins = {}
@@ -824,6 +917,7 @@ def record(stage, source, output, outcome):
     receipt.update({"producerCommand": "go run ./internal/cmd/build_" + ("libswipterm" if stage == "native" else stage),
                     "producerOutcome": outcome, "status": "FAILED", "outputs": {}})
     try:
+        validate_profile(receipt)
         if (receipt.get("execution") != identity() or receipt.get("sourceRevision") != SOURCE or
                 receipt.get("stage") != stage):
             raise EvidenceError("Preflight source identity drift")
@@ -852,7 +946,8 @@ def record(stage, source, output, outcome):
             try:
                 assert_module_pins_unchanged(source, output)
                 modules = read_json(output / "source/go-modules-retention.json")
-                if modules.get("status") != "COMPLETE" or modules.get("execution") != identity():
+                validate_profile(modules)
+                if modules.get("status") != "COMPLETE" or modules.get("sourceRevision") != SOURCE or modules.get("execution") != identity():
                     raise EvidenceError("Root module input retention was not completed before producer execution")
                 if digest(output / "source/go-modules.json", MAX_JSON) != modules.get("inventory"):
                     raise EvidenceError("Root module source inventory changed after retention")
@@ -889,6 +984,7 @@ def record(stage, source, output, outcome):
             }
         else:
             inputs = read_json(output / "verified-inputs.json")
+            validate_profile(inputs)
             if inputs.get("execution") != identity() or set(inputs.get("inputs", {})) != set(OUTPUTS["guest"] + OUTPUTS["kernel"]):
                 raise EvidenceError("Native producer did not receive all four authenticated stage outputs")
             if LOCAL_CONTEXT is not None and (inputs.get("originExecution") != LOCAL_CONTEXT["originExecution"] or
@@ -922,6 +1018,7 @@ def local_consumer_manifest(template, source):
 
 
 def rebuilt_frameworks(source, receipt):
+    validate_profile(receipt)
     if (receipt.get("stage") != "native" or receipt.get("status") != "BUILT" or
             receipt.get("sourceRevision") != SOURCE or receipt.get("execution") != identity()):
         raise EvidenceError("Functional execution requires this run's successful original source producer")
@@ -1001,6 +1098,7 @@ def functional_smoke(source, output, canonical, workspace):
     retained = output / "functional"
     retained.mkdir(parents=True, exist_ok=True)
     summary = {"schemaVersion": 1, "status": "FAILED", "sourceRevision": SOURCE,
+               "sourceProfile": profile_record(),
                "execution": identity(), "phase": "all", "requestedJitEnabled": False,
                "distributionAllowed": False, "productAcceptance": False,
                "physicalDeviceAcceptance": False, "performanceAcceptance": False,
@@ -1103,7 +1201,10 @@ def functional_smoke(source, output, canonical, workspace):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("authenticate-local", "prepare", "retain-modules", "verify-inputs", "record", "smoke"))
+    parser.add_argument("operation", choices=("profile", "authenticate-local", "prepare", "retain-modules", "verify-inputs", "record", "smoke"))
+    parser.add_argument("--profile", choices=tuple(PROFILES), default=DEFAULT_PROFILE)
+    parser.add_argument("--native-executor", choices=("hosted", "local"), default="hosted",
+                        help="Requested workflow route; a local run still requires its explicit authenticated --local-spec")
     parser.add_argument("--stage", choices=tuple(OUTPUTS), required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -1116,11 +1217,16 @@ def main():
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
     try:
+        select_profile(args.profile, args.native_executor)
         if args.local_spec is not None:
             if args.stage != "native":
                 raise EvidenceError("Local continuation supports only the missing Apple native stage")
             configure_local(args.local_spec.absolute(), source, output, args.operation == "authenticate-local")
-        if args.operation == "authenticate-local":
+        if args.operation == "profile":
+            if args.local_spec is not None:
+                raise EvidenceError("Workflow profile selection cannot reuse a local executor identity")
+            describe_profile(output)
+        elif args.operation == "authenticate-local":
             if args.local_spec is None:
                 raise EvidenceError("Local authentication requires an explicit frozen local specification")
         elif args.operation == "prepare":
